@@ -1,4 +1,9 @@
 /-
+Source: https://github.com/ShangtongZhang/rl-theory-in-lean
+See LICENSES/LeanRLTheory.LICENSE for the MIT terms.
+-/
+
+/-
 SPDX-License-Identifier: MIT
 SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
 Authors: Shangtong Zhang
@@ -12,7 +17,7 @@ import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Algebra.Order.Star.Real
 
 import ReasLib.LinearAlgebra.Matrix.PosDef.Nonsymmetric
-import ReasLib.Probability.ReinforcementLearning.Data.Matrix.Mul
+import ReasLib.LinearAlgebra.Matrix.MulVec
 
 /-!
 # Invertibility from definite matrix quadratic forms

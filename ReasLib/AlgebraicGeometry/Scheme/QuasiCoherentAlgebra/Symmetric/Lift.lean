@@ -2,11 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Symmetric
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricAlgebra.CommRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Symmetric
 public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Underlying
 
 /-!

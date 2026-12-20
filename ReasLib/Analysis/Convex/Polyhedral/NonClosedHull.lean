@@ -1,3 +1,7 @@
+/-
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral.FiniteGeneration

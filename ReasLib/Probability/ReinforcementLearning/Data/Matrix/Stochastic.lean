@@ -1,4 +1,9 @@
 /-
+Source: https://github.com/ShangtongZhang/rl-theory-in-lean
+See LICENSES/LeanRLTheory.LICENSE for the MIT terms.
+-/
+
+/-
 SPDX-License-Identifier: MIT
 SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
 Authors: Shangtong Zhang
@@ -14,7 +19,7 @@ import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Logic.Function.Defs
 import Mathlib.Data.Nat.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Topology.MetricSpace.Bounded
 import Mathlib.Topology.UniformSpace.Cauchy
@@ -26,7 +31,7 @@ import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.LinearAlgebra.Matrix.Stochastic
 
 import ReasLib.Probability.ReinforcementLearning.Data.Int.GCD
-import ReasLib.Probability.ReinforcementLearning.Data.Matrix.Mul
+import ReasLib.LinearAlgebra.Matrix.MulVec
 
 /-!
 # Finite row-stochastic matrices

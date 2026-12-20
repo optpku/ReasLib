@@ -2,12 +2,13 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 import ReasLib.MeasureTheory.Measure.CharacteristicFunction
 import ReasLib.Probability.Distributions.RealRademacher
 import ReasLib.Probability.Entropy.Functional
 import ReasLib.StatisticalLearning.GaussianPoincare.TaylorBound
-import ReasLib.StatisticalLearning.GaussianPoincare.LevyContinuity
+import Mathlib.MeasureTheory.Measure.LevyConvergence
 import ReasLib.StatisticalLearning.GaussianLSI.Entropy
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.Probability.Distributions.Gaussian.Real

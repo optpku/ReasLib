@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Drift
@@ -182,8 +188,8 @@ theorem gradientRicciSoliton_trace
       ∑ i, ∑ j, G i j * g.inner x (B i) (B j) =
           ∑ i, ∑ j, G i j * chartGramMatrix (I := I) g x x j i := by
             refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-            rw [chartGramMatrix_apply, chartBasisVecFiber_self,
-              chartBasisVecFiber_self, g.symm]
+            rw [chartGramMatrix_apply, chartBasisVecFiber_center,
+              chartBasisVecFiber_center, g.symm]
       _ = ∑ i, (1 : Matrix (Fin (Module.finrank Real E))
           (Fin (Module.finrank Real E)) Real) i i := by
             refine Finset.sum_congr rfl (fun i _ => ?_)

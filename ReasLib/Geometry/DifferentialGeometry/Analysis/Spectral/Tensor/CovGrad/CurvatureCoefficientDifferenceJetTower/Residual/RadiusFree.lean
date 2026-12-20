@@ -1,8 +1,15 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.Base
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.TensorSymmetrizationNorm
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.TopOrder.CurvatureBounds
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.RadiusFreeIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Estimates.ProductBounds
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-
 
 noncomputable section
 
@@ -13,7 +20,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
-
 
 namespace DifferentialGeometry
 namespace Integral

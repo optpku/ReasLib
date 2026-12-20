@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionPositivity
@@ -393,9 +399,14 @@ theorem curvatureOperator_kernel_and_range_locally_constant_from_left
     have hrankt := hrank.1 t ht x x₀
     dsimp only [q] at hranks
     omega
-  have hk := continuousLinearMap_kernel_eq_of_constant_on_left
-    (show t - ε < t by linarith [hε.1])
-    (hevolution t ht x).differentiableAt.continuousAt hK hfin
+  have hk : (A s x).ker = (A t x).ker := by
+    apply Submodule.eq_of_le_of_finrank_eq ?_ hfin
+    have hcont := (hevolution t ht x).continuousAt
+    have hleft : ∀ᶠ r in 𝓝[<] t, r ∈ Ioo (t - ε) t :=
+      Ioo_mem_nhdsLT (sub_lt_self t hε.1)
+    exact LinearMap.le_ker_of_tendsto (A := fun r => (A r x).toLinearMap)
+      (fun v => (hcont.clm_apply (continuousAt_const (y := v))).continuousWithinAt.tendsto)
+      (hleft.mono fun r hr => (hK r hr).ge)
   refine ⟨hk, ?_⟩
   have horth : (A s x).rangeᗮ = (A t x).rangeᗮ := by
     rw [(hAsymm s x).orthogonal_range,
@@ -556,11 +567,15 @@ theorem curvatureOperator_reaction_annihilates_kernel_at_positive_time
   have hcont := (hevolution t ht x).differentiableAt.continuousAt
   have hQcont : ContinuousAt (fun s => Q x (A s x)) t :=
     curvatureOperatorReactionEndomorphism3_contDiff.continuous.continuousAt.comp hcont
-  exact continuousLinearMap_kernel_annihilation_of_constant_on_left
-    (show t - ε < t by linarith [hε.1]) hcont hQcont
-    (fun s hs => (hker s ⟨hs.1, hs.2.le⟩ x).1) rfl
-    (fun s hs w hw => hrigidity.2.1 s hs x w (LinearMap.mem_ker.mp hw)) v
-    (LinearMap.mem_ker.mpr hv)
+  have hleft : ∀ᶠ s in 𝓝[<] t, s ∈ Ioo (t - ε) t :=
+    Ioo_mem_nhdsLT (sub_lt_self t hε.1)
+  have hle : (A t x).ker ≤ (Q x (A t x)).ker := by
+    refine LinearMap.le_ker_of_tendsto (A := fun s => (Q x (A s x)).toLinearMap)
+      (fun w => (hQcont.clm_apply (continuousAt_const (y := w))).continuousWithinAt.tendsto)
+      (hleft.mono fun s hs => ?_)
+    rw [← (hker s ⟨hs.1, hs.2.le⟩ x).1]
+    exact fun {w} hw => hrigidity.2.1 s hs x w (LinearMap.mem_ker.mp hw)
+  exact hle (show v ∈ (A t x).ker from hv)
 
 theorem curvatureOperator_finrank_range_trichotomy_at_positive_time
     [I.Boundaryless] [ConnectedSpace M]
@@ -658,31 +673,26 @@ theorem curvatureOperator_smooth_parallel_kernel_at_right_endpoint
     have hcRank := hrange c (hO hc) x
     have hbRank := hrange b hb x
     omega
-  have hcont (x : M) : ContinuousWithinAt (fun t => A t x) (Ioo a b) b :=
-    (hevolution b hb x).continuousWithinAt.mono hO
-  have hKb (x : M) : (A c x).ker = (A b x).ker := by
-    apply Submodule.eq_of_le_of_finrank_eq ?_ (hfin x)
-    intro v hv
-    apply LinearMap.mem_ker.mpr
+  have hend (x : M) : (A c x).ker = (A b x).ker ∧ (A b x).ker ≤ (Q x (A b x)).ker := by
     let _ : (𝓝[Ioo a b] b).NeBot := right_nhdsWithin_Ioo_neBot hab
-    apply isClosed_singleton.mem_of_tendsto
-      ((hcont x).clm_apply continuousWithinAt_const).tendsto
-    filter_upwards [self_mem_nhdsWithin] with t ht
-    exact LinearMap.mem_ker.mp ((hK x t ht).symm ▸ hv)
-  have hQ (x : M) (v : V x) (hv : A b x v = 0) : Q x (A b x) v = 0 := by
-    have hvC : v ∈ (A c x).ker := (hKb x).symm ▸ LinearMap.mem_ker.mpr hv
-    have hQcont := (curvatureOperatorReactionEndomorphism3_contDiff.continuous.continuousAt.comp_continuousWithinAt
-      (hcont x)).clm_apply (continuousWithinAt_const (b := v))
-    let _ : (𝓝[Ioo a b] b).NeBot := right_nhdsWithin_Ioo_neBot hab
-    apply isClosed_singleton.mem_of_tendsto hQcont.tendsto
-    filter_upwards [self_mem_nhdsWithin] with t ht
-    exact hrigidity.2.1 t ht x v (LinearMap.mem_ker.mp ((hK x t ht).symm ▸ hvC))
+    have hcont := (hevolution b hb x).continuousWithinAt.mono hO
+    have hQcont := curvatureOperatorReactionEndomorphism3_contDiff.continuous.continuousAt.comp_continuousWithinAt
+      hcont
+    have hmem : ∀ᶠ t in 𝓝[Ioo a b] b, t ∈ Ioo a b := self_mem_nhdsWithin
+    exact LinearMap.ker_eq_and_le_of_tendsto
+      (A := fun s => (A s x).toLinearMap) (B := fun s => (Q x (A s x)).toLinearMap)
+      (fun v => (hcont.clm_apply (continuousWithinAt_const (b := v))).tendsto)
+      (fun v => (hQcont.clm_apply (continuousWithinAt_const (b := v))).tendsto)
+      (hmem.mono (hK x)) (hfin x)
+      (hmem.mono fun t ht {v} hv => hrigidity.2.1 t ht x v (LinearMap.mem_ker.mp hv))
+  have hQ (x : M) (v : V x) (hv : A b x v = 0) : Q x (A b x) v = 0 :=
+    (hend x).2 (show v ∈ (A b x).ker from hv)
   have hder (x : M) (v : V x) (hv : A b x v = 0) :
       (rawBundleEndomorphismConnLap (I := I) (g b) (cov b) (fun y => A b y) x +
         _root_.CovariantDerivative.hom
           I M F V F V (cov b) (cov b) (fun y => A b y) x (X b x) +
         Q x (A b x)) v = 0 := by
-    have hvC : v ∈ (A c x).ker := (hKb x).symm ▸ LinearMap.mem_ker.mpr hv
+    have hvC : v ∈ (A c x).ker := (hend x).1.symm ▸ LinearMap.mem_ker.mpr hv
     have hzero : ∀ t ∈ Ioc a b, A t x v = 0 := by
       intro t ht
       rcases ht.2.eq_or_lt with rfl | htb

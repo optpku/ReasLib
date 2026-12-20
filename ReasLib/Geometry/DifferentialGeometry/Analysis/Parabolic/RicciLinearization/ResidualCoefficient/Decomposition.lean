@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.PointwiseBounds
@@ -89,7 +95,7 @@ private theorem residualPerturbation_eq_metricDifference (g₀ g₁ : SmoothRiem
     rw [show metricDifferenceCcTensor (I := I) (M := M) g₀ g₁ =
         metricCcTensor (I := I) (M := M) g₀ g₁ - metricCcTensor (I := I) (M := M) g₀ g₀
         from rfl]
-    rw [unitModel_sub_local (I := I) (M := M) g₀ 2
+    rw [unitModel_sub (I := I) (M := M) g₀ 2
       (metricCcTensor (I := I) (M := M) g₀ g₁) (metricCcTensor (I := I) (M := M) g₀ g₀) x]
     rw [sub_apply]
     rw [residualMetricCcTensor_unitModel_apply (I := I) (M := M) g₀ g₁ x m,
@@ -100,7 +106,7 @@ private theorem residualPerturbation_eq_metricDifference (g₀ g₁ : SmoothRiem
       refine congrArg _ ?_
       funext k
       fin_cases k <;> rfl]
-    rw [unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀
+    rw [unitModel_eq_ccTensorBilin (I := I) (M := M) g₀
       (ccTensor02Symm (I := I) (M := M) g₀ P) x (m 0) (m 1)]
     rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ P x (m 0) (m 1)]
     rw [htie x (m 0) (m 1)]

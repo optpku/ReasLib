@@ -1,11 +1,14 @@
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WholeSpaceSobolev
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Poincare
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevPoincare
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.UnitBallApproximation
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Holder.PublicEstimate
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevChainRule
 
 namespace DifferentialGeometry.Sobolev.Euclidean

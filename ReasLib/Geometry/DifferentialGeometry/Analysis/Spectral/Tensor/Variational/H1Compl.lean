@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
 import Mathlib.Topology.UniformSpace.Completion
@@ -12,7 +18,7 @@ noncomputable section
 
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
+open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
 
 namespace DifferentialGeometry
@@ -52,6 +58,17 @@ omit [NeZero (Module.finrank ℝ E)] in
       (S : TensorH1Compl g r s) :=
   rfl
 
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
+lemma denseRange_smoothToTensorH1Compl
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+    DenseRange (smoothToTensorH1Compl g r s) :=
+  UniformSpace.Completion.denseRange_coe
+
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
+lemma isUniformInducing_smoothToTensorH1Compl
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+    IsUniformInducing (smoothToTensorH1Compl g r s) :=
+  UniformSpace.Completion.isUniformInducing_coe (SmoothCcTensorH1 g r s)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma SmoothCcTensor.norm_sq_eq_inner_self
@@ -105,6 +122,13 @@ lemma SmoothCcTensorH1.l2Norm_le_h1Norm
   have h_rhs_nn : 0 ≤ ‖S‖ := norm_nonneg _
   exact abs_le_of_sq_le_sq' h_sq h_rhs_nn |>.2
 
+
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
+lemma SmoothCcTensorH1.ofReal_tensorL2Norm_le
+    {g : SmoothRiemannianMetric I M} {r s : ℕ} (S : SmoothCcTensorH1 g r s) :
+    ENNReal.ofReal (tensorL2Norm g r s S.toCcTensor.toFun) ≤ (‖S‖₊ : ℝ≥0∞) := by
+  rw [← SmoothCcTensor.norm_def, ← enorm_eq_nnnorm, ← ofReal_norm]
+  exact ENNReal.ofReal_le_ofReal S.l2Norm_le_h1Norm
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

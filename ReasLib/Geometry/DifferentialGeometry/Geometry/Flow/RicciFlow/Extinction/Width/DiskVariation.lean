@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
@@ -14,6 +20,8 @@ import Mathlib.Geometry.Manifold.WhitneyEmbedding
 
 noncomputable section
 
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
@@ -27,7 +35,6 @@ open CurveShortening
 def diskLogPotential (kappa : ℂ → ℝ) (z : ℂ) : ℝ :=
   -(2 * Real.pi)⁻¹ * ∫ w in Metric.closedBall (0 : ℂ) 1,
     kappa w * (Real.log ‖z - w‖ + Real.log ‖1 - star w * z‖)
-
 
 def diskBoundaryCurve : CurveMap ℂ := fun z _ => (diskBoundary z : ℂ)
 
@@ -56,11 +63,11 @@ theorem diskLogPotential_eq_diskRegularizerPotential (kappa : ℂ → ℝ)
     simp only [hk, zero_mul]
   rw [hset]
   have hker : (∫ w : ℂ, kappa w * (Real.log ‖z - w‖ + Real.log ‖1 - star w * z‖)) =
-      ∫ w : ℂ, kappa w * DifferentialGeometry.Analysis.diskNeumannLogKernel w z := by
+      ∫ w : ℂ, kappa w * Complex.Disc.neumannLogKernel 1 w z := by
     refine MeasureTheory.integral_congr_ae ?_
     filter_upwards with w
-    rw [DifferentialGeometry.Analysis.diskNeumannLogKernel]
-    congr 2
+    rw [Complex.Disc.neumannLogKernel, Complex.Disc.imageLogKernel, Complex.Disc.reflected_one]
+    rfl
   rw [hker]
   ring
 
@@ -267,24 +274,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-
 def SmoothDisk.conformalFactor (u : SmoothDisk (I := I) (Q := Q))
-    (g : SmoothRiemannianMetric I Q) (z : Disk) : ℝ :=
+    (g : SmoothRiemannianMetric I Q) (z : closedDisk) : ℝ :=
   g.inner (u.map z) (u.differential z 1) (u.differential z 1)
 
 def SmoothDisk.sectionalDensity (u : SmoothDisk (I := I) (Q := Q))
-    (g : SmoothRiemannianMetric I Q) (z : Disk) : ℝ :=
+    (g : SmoothRiemannianMetric I Q) (z : closedDisk) : ℝ :=
   if 0 < u.conformalFactor g z then
     sectionalCurvature (I := I) g (u.map z)
       (u.differential z 1) (u.differential z Complex.I) * u.conformalFactor g z
   else 0
 
 def SmoothDisk.inwardConormal (u : SmoothDisk (I := I) (Q := Q))
-    (g : SmoothRiemannianMetric I Q) (z : Disk) : TangentSpace I (u.map z) :=
+    (g : SmoothRiemannianMetric I Q) (z : closedDisk) : TangentSpace I (u.map z) :=
   if 0 < u.conformalFactor g z then
     -(Real.sqrt (u.conformalFactor g z))⁻¹ • u.differential z (z : ℂ)
   else 0
-
 
 def SmoothDisk.boundarySpeed (u : SmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) (x : ℝ) : ℝ :=
@@ -292,15 +297,13 @@ def SmoothDisk.boundarySpeed (u : SmoothDisk (I := I) (Q := Q))
   let V := u.differential z ((2 * Real.pi : ℝ) • (Complex.I * (z : ℂ)))
   Real.sqrt (g.inner (u.map z) V V)
 
-
 def SmoothDisk.boundaryFluxDensity (u : SmoothDisk (I := I) (Q := Q))
-    (g : SmoothRiemannianMetric I Q) (V : ∀ z : Disk, TangentSpace I (u.map z)) (x : ℝ) : ℝ :=
+    (g : SmoothRiemannianMetric I Q) (V : ∀ z : closedDisk, TangentSpace I (u.map z)) (x : ℝ) : ℝ :=
     let z := diskBoundary (x : Surgery.Topology.Circle)
     g.inner (u.map z) (V z) (u.inwardConormal g z) * u.boundarySpeed g x
 
-
 def SmoothDisk.boundaryFlux (u : SmoothDisk (I := I) (Q := Q))
-    (g : SmoothRiemannianMetric I Q) (V : ∀ z : Disk, TangentSpace I (u.map z)) : ℝ :=
+    (g : SmoothRiemannianMetric I Q) (V : ∀ z : closedDisk, TangentSpace I (u.map z)) : ℝ :=
   ∫ x in (0 : ℝ)..1, u.boundaryFluxDensity g V x
 
 def SmoothDisk.boundaryCurvatureDensity (u : SmoothDisk (I := I) (Q := Q))
@@ -321,7 +324,7 @@ variable [I.Boundaryless] [T2Space Q] [CompactSpace Q] [hne : Nonempty Q]
 
 omit [CompleteSpace E] in
 theorem SmoothDisk.exists_smoothExtension (u : SmoothDisk (I := I) (Q := Q)) :
-    ∃ U : ℂ → Q, (∀ z : Disk, U z = u.map z) ∧
+    ∃ U : ℂ → Q, (∀ z : closedDisk, U z = u.map z) ∧
       ∃ N : Set ℂ, IsOpen N ∧ Metric.closedBall (0 : ℂ) 1 ⊆ N ∧
         ContMDiffOn 𝓘(ℝ, ℂ) I ∞ U N := by
   classical
@@ -330,7 +333,7 @@ theorem SmoothDisk.exists_smoothExtension (u : SmoothDisk (I := I) (Q := Q)) :
   obtain ⟨r, Ur, hUr, hrange, hr, hleft⟩ :=
     DifferentialGeometry.Geometry.exists_smooth_neighborhood_retraction he
       hemb.isEmbedding hi
-  let ext : (z : Disk) → DiskLocalExtension (I := I) u.map z :=
+  let ext : (z : closedDisk) → DiskLocalExtension (I := I) u.map z :=
     fun z => Classical.choice (u.smooth z)
   let Ucov : ℂ → Set ℂ := fun x =>
     if hx : x ∈ Metric.closedBall (0 : ℂ) 1 then (ext ⟨x, hx⟩).domain else Set.univ
@@ -378,7 +381,7 @@ theorem SmoothDisk.exists_smoothExtension (u : SmoothDisk (I := I) (Q := Q)) :
       · have hmem : z ∈ D i :=
           hsubD i (subset_tsupport (ρ i) (Function.mem_support.mpr h))
         dsimp only [g]
-        rw [ite_eq_left hmem, ((Fl i).agrees ⟨hmem, hz⟩).trans (diskExtension_coe u.map ⟨z, hz⟩)]
+        rw [ite_eq_left hmem, ((Fl i).agrees ⟨hmem, hz⟩).trans (Geometry.diskExtension_coe u.map ⟨z, hz⟩)]
     calc V z = ∑ᶠ i, ρ i z • g i z := rfl
       _ = ∑ᶠ i, ρ i z • e (u.map ⟨z, hz⟩) := finsum_congr hterm
       _ = (∑ᶠ i, ρ i z) • e (u.map ⟨z, hz⟩) := (finsum_smul' hfin _).symm
@@ -413,42 +416,42 @@ theorem SmoothDisk.sectionalDensity_eq (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q :=
     (hU : DifferentialGeometry.Geometry.SmoothDiskExtension (E := E) u.map U)
     {z : ℂ} (hz : z ∈ Metric.ball (0 : ℂ) 1) :
     DifferentialGeometry.Geometry.diskMapSectionalDensity g U z =
-      diskExtension (u.sectionalDensity g) z := by
+      Geometry.diskExtension (u.sectionalDensity g) z := by
   have hzcb : z ∈ Metric.closedBall (0 : ℂ) 1 := Metric.ball_subset_closedBall hz
-  have hUeq : U =ᶠ[𝓝 z] diskExtension u.map := by
+  have hUeq : U =ᶠ[𝓝 z] Geometry.diskExtension u.map := by
     filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
-    rw [diskExtension_coe u.map ⟨w, Metric.ball_subset_closedBall hw⟩]
+    rw [Geometry.diskExtension_coe u.map ⟨w, Metric.ball_subset_closedBall hw⟩]
     exact hU.1 ⟨w, Metric.ball_subset_closedBall hw⟩
-  have hUz : U z = diskExtension u.map z := hUeq.eq_of_nhds
+  have hUz : U z = Geometry.diskExtension u.map z := hUeq.eq_of_nhds
   have hmf : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z
-      = mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u.map) z := hUeq.mfderiv_eq
-  have hwin : mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u.map)
+      = mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Geometry.diskExtension u.map) z := hUeq.mfderiv_eq
+  have hwin : mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Geometry.diskExtension u.map)
         (Metric.closedBall (0 : ℂ) 1) z
-      = mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u.map) z :=
+      = mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Geometry.diskExtension u.map) z :=
     mfderivWithin_of_mem_nhds
       (Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall)
-  have hd1 : u.differential (⟨z, hzcb⟩ : Disk) (1 : ℂ) =
-      mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u.map)
+  have hd1 : u.differential (⟨z, hzcb⟩ : closedDisk) (1 : ℂ) =
+      mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Geometry.diskExtension u.map)
         (Metric.closedBall (0 : ℂ) 1) z (1 : ℂ) := rfl
-  have hdI : u.differential (⟨z, hzcb⟩ : Disk) Complex.I =
-      mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u.map)
+  have hdI : u.differential (⟨z, hzcb⟩ : closedDisk) Complex.I =
+      mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Geometry.diskExtension u.map)
         (Metric.closedBall (0 : ℂ) 1) z Complex.I := rfl
   simp only [DifferentialGeometry.Geometry.diskMapSectionalDensity,
     DifferentialGeometry.Geometry.diskMapConformalCoefficient,
     DifferentialGeometry.Geometry.diskMapPartial, SmoothDisk.sectionalDensity,
-    SmoothDisk.conformalFactor, diskExtension, dite_eq_left hzcb]
+    SmoothDisk.conformalFactor, Geometry.diskExtension_of_mem _ hzcb]
   rw [hUz, hmf]
   simp only [← hwin, hd1, hdI]
-  rw [← diskExtension_coe u.map ⟨z, hzcb⟩]
-  by_cases hpos : 0 < g.inner (diskExtension u.map z)
-      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z (1 : ℂ))
-      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z (1 : ℂ))
+  rw [← Geometry.diskExtension_coe u.map ⟨z, hzcb⟩]
+  by_cases hpos : 0 < g.inner (Geometry.diskExtension u.map z)
+      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z (1 : ℂ))
+      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z (1 : ℂ))
   · rw [ite_eq_left hpos]
   · rw [ite_eq_right hpos]
-    have hnn : 0 ≤ g.inner (diskExtension u.map z)
-        (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z (1 : ℂ))
-        (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z (1 : ℂ)) := by
-      by_cases hv : mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u.map)
+    have hnn : 0 ≤ g.inner (Geometry.diskExtension u.map z)
+        (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z (1 : ℂ))
+        (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z (1 : ℂ)) := by
+      by_cases hv : mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Geometry.diskExtension u.map)
           (Metric.closedBall (0 : ℂ) 1) z (1 : ℂ) = 0
       · simp [hv]
       · exact (g.pos _ _ hv).le
@@ -459,7 +462,7 @@ theorem SmoothDisk.sectionalDensity_ae_eq (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     (hU : DifferentialGeometry.Geometry.SmoothDiskExtension (E := E) u.map U) :
     (fun z => DifferentialGeometry.Geometry.diskMapSectionalDensity g U z) =ᵐ[volume.restrict (Metric.closedBall (0 : ℂ) 1)]
-      diskExtension (u.sectionalDensity g) := by
+      Geometry.diskExtension (u.sectionalDensity g) := by
   filter_upwards [DifferentialGeometry.Geometry.ae_disk_interior] with z hz
   exact SmoothDisk.sectionalDensity_eq u g U hU hz
 
@@ -469,7 +472,7 @@ variable [hBoundary : I.Boundaryless] [hT2 : T2Space Q] [hCompact : CompactSpace
 include hBoundary hT2 hCompact
 
 def SmoothDisk.metricVariationDensity (u : SmoothDisk (I := I) (Q := Q))
-    (g : ℝ → SmoothRiemannianMetric I Q) (J : Set ℝ) (t₀ : ℝ) (z : Disk) : ℝ :=
+    (g : ℝ → SmoothRiemannianMetric I Q) (J : Set ℝ) (t₀ : ℝ) (z : closedDisk) : ℝ :=
   if 0 < u.conformalFactor (g t₀) z then
     derivWithin (fun t => (g t).inner (u.map z) (u.differential z 1) (u.differential z 1)) J t₀ +
     derivWithin (fun t => (g t).inner (u.map z)
@@ -478,15 +481,13 @@ def SmoothDisk.metricVariationDensity (u : SmoothDisk (I := I) (Q := Q))
 
 def SmoothDisk.isotopyVelocity (u : SmoothDisk (I := I) (Q := Q))
     (Phi : ℝ → Diffeomorph I I Q Q ∞) (J : Set ℝ) (t₀ : ℝ)
-    (hid : ∀ q, Phi t₀ q = q) : ∀ z : Disk, TangentSpace I (u.map z) := by
+    (hid : ∀ q, Phi t₀ q = q) : ∀ z : closedDisk, TangentSpace I (u.map z) := by
   intro z
   simpa only [hid] using
     mfderivWithin 𝓘(ℝ, ℝ) I (fun t => Phi t (u.map z)) J t₀ 1
 
-
 def SmoothDisk.transportedArea (u : SmoothDisk (I := I) (Q := Q))
     (g : ℝ → SmoothRiemannianMetric I Q) (Phi : ℝ → Diffeomorph I I Q Q ∞) (t : ℝ) : ℝ :=
-  diskArea (g t) (fun z => Phi t (u.map z))
-
+  Geometry.riemannianDiskArea (g t) (fun z => Phi t (u.map z))
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Width

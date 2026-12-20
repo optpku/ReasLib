@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
-public import ReasLib.AlgebraicGeometry.Scheme.Artinian.Decomposition
+public import Mathlib.AlgebraicGeometry.Artinian
+public import ReasLib.AlgebraicGeometry.Scheme.Stalk.Coproduct
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Coproduct
 
 /-!

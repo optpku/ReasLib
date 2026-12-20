@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Retag
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.H1H2Composition
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.LoweringJetTower
@@ -10,7 +17,6 @@ open DifferentialGeometry.TensorMetric
 set_option autoImplicit false
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -124,7 +130,7 @@ theorem h1Lp6RS_uniform
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   let L : SmoothCcTensor g 0 (r + s) :=
     lowerCc (I := I) (M := M) g r s S.toCcTensor
-  let LB : SmoothCcTensor gBase 0 (r + s) := L.recast (g' := gBase)
+  let LB : SmoothCcTensor gBase 0 (r + s) := SmoothCcTensor.retagEquiv _ gBase _ _ L
   let SB : SmoothCcTensorH1 gBase 0 (r + s) := ⟨LB⟩
   let J : ℝ := ∑ k ∈ Finset.range 2,
     ‖iteratedCovGrad (I := I) g 0 (r + s) k L‖

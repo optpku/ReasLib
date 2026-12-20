@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.InnerProductSpace.ProjectionInequalities
 import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import Mathlib.Analysis.InnerProductSpace.Continuous
 import Mathlib.Topology.MetricSpace.HausdorffDistance
@@ -46,31 +53,16 @@ theorem isClosed_normalCone (C : Set E) (p : E) : IsClosed (normalCone C p) := b
 theorem sub_mem_normalCone_iff {C : Set E} (hC : Convex ℝ C) {z p : E} (hp : p ∈ C) :
     z - p ∈ normalCone C p ↔ ‖z - p‖ = Metric.infDist z C := by
   simp only [mem_normalCone, hp, true_and]
-  rw [Metric.infDist_eq_iInf]
-  simpa only [dist_eq_norm] using (norm_eq_iInf_iff_real_inner_le_zero hC hp).symm
+  exact (InnerProductSpace.norm_sub_eq_infDist_iff_inner_nonpos hC hp).symm
 
 theorem eq_of_sub_mem_normalCone {C : Set E} {z p q : E}
-    (hp : z - p ∈ normalCone C p) (hq : z - q ∈ normalCone C q) : p = q := by
-  have h1 := hp.2 q hq.1
-  have h2 := hq.2 p hp.1
-  have hsum : inner ℝ (p - q) (p - q) =
-      inner ℝ (z - p) (q - p) + inner ℝ (z - q) (p - q) := by
-    simp only [inner_sub_left, inner_sub_right]
-    ring
-  have hzero : inner ℝ (p - q) (p - q) = 0 :=
-    le_antisymm (by rw [hsum]; exact add_nonpos h1 h2) (real_inner_self_nonneg)
-  exact sub_eq_zero.mp (inner_self_eq_zero.mp hzero)
+    (hp : z - p ∈ normalCone C p) (hq : z - q ∈ normalCone C q) : p = q :=
+  InnerProductSpace.eq_of_projection_inequalities (hp.2 q hq.1) (hq.2 p hp.1)
 
 theorem existsUnique_norm_sub_eq_infDist {C : Set E}
     (hne : C.Nonempty) (hcomplete : IsComplete C) (hconvex : Convex ℝ C) (z : E) :
-    ∃! p, p ∈ C ∧ ‖z - p‖ = Metric.infDist z C := by
-  obtain ⟨p, hp, hmin⟩ := exists_norm_eq_iInf_of_complete_convex hne hcomplete hconvex z
-  have hpmin : ‖z - p‖ = Metric.infDist z C := by
-    rw [Metric.infDist_eq_iInf]
-    simpa only [dist_eq_norm] using hmin
-  refine ⟨p, ⟨hp, hpmin⟩, fun q hq => ?_⟩
-  exact eq_of_sub_mem_normalCone ((sub_mem_normalCone_iff hconvex hq.1).mpr hq.2)
-    ((sub_mem_normalCone_iff hconvex hp).mpr hpmin)
+    ∃! p, p ∈ C ∧ ‖z - p‖ = Metric.infDist z C :=
+  InnerProductSpace.existsUnique_nearestPoint hne hcomplete hconvex z
 
 theorem inner_sub_le_infDist_of_mem_normalCone {C : Set E} {p ν : E}
     (hν : ν ∈ normalCone C p) (hνnorm : ‖ν‖ ≤ 1) (y : E) :
@@ -100,5 +92,21 @@ theorem exists_unit_mem_normalCone_of_notMem {C : Set E}
       ((sub_mem_normalCone_iff hconvex hp).mpr hmin)
   exact ⟨p, hp, hmin, hnorm, hnormal,
     inner_sub_le_infDist_of_mem_normalCone hnormal hnorm.le⟩
+
+/-- At positive distance, the unit normal at a nearest point attains the
+distance bound. The radius can be supplied by a contact condition. -/
+theorem exists_unit_normal_of_infDist_eq {C : Set E} (hne : C.Nonempty)
+    (hc : IsComplete C) (hC : Convex ℝ C) {z : E} {r : ℝ}
+    (hr : 0 < r) (h : Metric.infDist z C = r) :
+    ∃ p ∈ C, ‖z - p‖ = r ∧ ‖r⁻¹ • (z - p)‖ = 1 ∧
+      r⁻¹ • (z - p) ∈ normalCone C p ∧
+      inner ℝ (r⁻¹ • (z - p)) (z - p) = Metric.infDist z C := by
+  have hz : z ∉ C := fun hz ↦ hr.ne' (h.symm.trans (Metric.infDist_zero_of_mem hz))
+  obtain ⟨p, hp, hmin, hunit, hn, _⟩ := exists_unit_mem_normalCone_of_notMem hne hc hC hz
+  have he := hmin.trans h
+  rw [he] at hunit hn
+  refine ⟨p, hp, he, hunit, hn, ?_⟩
+  rw [real_inner_smul_left, real_inner_self_eq_norm_sq, he, h, pow_two,
+    ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]
 
 end DifferentialGeometry.Analysis.Convex

@@ -2,13 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.ProductSlice.RightVertical.Comparison
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.ProductSlice.RightVertical.Basic
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Legs
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Diagonal.Computations.Diagonal
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Diagonal.Computations.Comparison
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Diagonal.Equivalence
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Diagonal.ComparisonConstruction
-public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.LeftDomain
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.LeftDomain.Computations
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.QuasiInverse
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Swap
 public import ReasLib.CategoryTheory.Functor.OverIso
 

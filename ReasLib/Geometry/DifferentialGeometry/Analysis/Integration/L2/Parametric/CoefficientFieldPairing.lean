@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.PathIntegralFibreNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ParametricSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Smoothness.Parametric
@@ -49,163 +55,12 @@ private local instance (r s : ℕ) :
       (fun x : M => TensorRSSpace r s I x) :=
   Tensor0SBundle.tensorRSBundleFiber r s
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem operatorFieldApplication_fixed_jointContMDiffOn
-    (g : SmoothRiemannianMetric I M) {b c : ℕ}
-    (A : ℝ → SmoothCcTensor g b c) (W : SmoothCcTensor g 0 b)
-    (S : Set ℝ)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((A p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 c ℝ E)
-        (E := fun x : M => TensorRSSpace 0 c I x) p.1
-        ((ccOperatorFieldComp (I := I) (M := M) g 0 b c (A p.2) W).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S) := by
-  have hW : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 b ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 b ℝ E)
-        (E := fun x : M => TensorRSSpace 0 b I x) p.1 (W.toSection p.1))
-      ((Set.univ : Set M) ×ˢ S) :=
-    (W.toSection.contMDiff.comp_contMDiffOn contMDiffOn_fst).mono
-      (Set.subset_univ _)
-  apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
-    (F₁ := Tensor0SModel 0 ℝ E) (V₁ := fun x : M => Tensor0SSpace 0 I x)
-    (F₂ := Tensor0SModel c ℝ E) (V₂ := fun x : M => Tensor0SSpace c I x)
-    (S := S)
-  intro Y
-  have hY : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, Tensor0SModel 0 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel 0 ℝ E)
-        (E := fun x : M => Tensor0SSpace 0 I x) p.1 (Y p.1))
-      ((Set.univ : Set M) ×ˢ S) :=
-    Y.contMDiff.comp_contMDiffOn contMDiffOn_fst
-  have hWY := ContMDiffOn.clm_bundle_apply (b := Prod.fst) hW hY
-  have hAWY := ContMDiffOn.clm_bundle_apply (b := Prod.fst) hA hWY
-  refine hAWY.congr (fun p _ => ?_)
-  refine congrArg (fun z => TotalSpace.mk' (Tensor0SModel c ℝ E)
-    (E := fun x : M => Tensor0SSpace c I x) p.1 z) ?_
-  rw [operatorFieldComposition_toSection]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-theorem operatorFieldApplication_pathIntegralCoeffField
-    (g : SmoothRiemannianMetric I M) {b c : ℕ}
-    (A : ℝ → SmoothCcTensor g b c) (W : SmoothCcTensor g 0 b)
-    (S : Set ℝ) (hS : IsOpen S) (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((A p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
-    operatorFieldApply (I := I) (M := M) g b c
-        (pathIntegralCoeffField (I := I) (M := M) g b c
-          A S hS hSI hA) W =
-      pathIntegralCoeffField (I := I) (M := M) g 0 c
-        (fun t => ccOperatorFieldComp (I := I) (M := M) g 0 b c (A t) W)
-        S hS hSI (operatorFieldApplication_fixed_jointContMDiffOn
-          (I := I) (M := M) g A W S hA) := by
-  classical
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
-  intro x
-  apply ContinuousMultilinearMap.ext
-  intro v
-  have hcontA : ∀ y : M, ContinuousOn
-      (fun t : ℝ => TensorRSSpace.toModel ((A t).toSection y)) S :=
-    fun y => jointContMDiff_toModel_continuous_slice
-      (I := I) g b c A S hA y
-  rw [pathIntegralCoeffField_operatorFieldApplication_eq
-    (I := I) (M := M) g b c A W S hS hSI hA hcontA x v]
-  let Ψ : ℝ → SmoothCcTensor g 0 c :=
-    fun t => ccOperatorFieldComp (I := I) (M := M) g 0 b c (A t) W
-  let u : Tensor0SModel 0 ℝ E :=
-    Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x)
-  have hΨ := operatorFieldApplication_fixed_jointContMDiffOn
-    (I := I) (M := M) g A W S hA
-  have hcontΨ : ContinuousOn
-      (fun t : ℝ => TensorRSSpace.toModel ((Ψ t).toSection x)) S :=
-    jointContMDiff_toModel_continuous_slice (I := I) g 0 c Ψ S hΨ x
-  have hΨInt : IntervalIntegrable
-      (fun t : ℝ => TensorRSSpace.toModel ((Ψ t).toSection x))
-      volume 0 1 := (hcontΨ.mono hSI).intervalIntegrable
-  have hcontApp : ContinuousOn
-      (fun t : ℝ => (TensorRSSpace.toModel ((Ψ t).toSection x)) u) S :=
-    (ContinuousLinearMap.apply ℝ (Tensor0SModel c ℝ E) u).continuous.comp_continuousOn
-      hcontΨ
-  have hΨAppInt : IntervalIntegrable
-      (fun t : ℝ => (TensorRSSpace.toModel ((Ψ t).toSection x)) u)
-      volume 0 1 := (hcontApp.mono hSI).intervalIntegrable
-  let L : Tensor0SModel c ℝ E →L[ℝ] ℝ :=
-    ContinuousMultilinearMap.apply ℝ (fun _ : Fin c => E) ℝ v
-  rw [unitModel, toModel_tensorRS_apply (I := I) 0 c x]
-  change _ = L (TensorRSSpace.toModel
-    ((pathIntegralCoeffField (I := I) (M := M) g 0 c Ψ
-      S hS hSI hΨ).toSection x) u)
-  rw [pathIntegralCoeffField_toModel]
-  rw [ContinuousLinearMap.intervalIntegral_apply hΨInt u]
-  change _ = L (∫ t in (0 : ℝ)..1,
-    (TensorRSSpace.toModel ((Ψ t).toSection x)) u)
-  rw [← ContinuousLinearMap.intervalIntegral_comp_comm L hΨAppInt]
-  refine intervalIntegral.integral_congr (fun t _ => ?_)
-  change unitModel (I := I) (M := M) g c
-      (operatorFieldApply (I := I) (M := M) g b c (A t) W) x v =
-    unitModel (I := I) (M := M) g c (Ψ t) x v
-  simp only [Ψ, operatorFieldComposition_zero_eq_operatorFieldApply]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem pathIntegralCoeffField_add_const
-    (g : SmoothRiemannianMetric I M) {b c : ℕ}
-    (A : ℝ → SmoothCcTensor g b c) (C : SmoothCcTensor g b c)
-    (S : Set ℝ) (hS : IsOpen S) (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((A p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
-    (hAC : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        (((A p.2) + C).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
-    pathIntegralCoeffField (I := I) (M := M) g b c A S hS hSI hA + C =
-      pathIntegralCoeffField (I := I) (M := M) g b c
-        (fun t => A t + C) S hS hSI hAC := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply TensorRSSpace.toModel_injective
-  have hcontA := jointContMDiff_toModel_continuous_slice
-    (I := I) g b c A S hA x
-  have hAInt : IntervalIntegrable
-      (fun t : ℝ => TensorRSSpace.toModel ((A t).toSection x)) volume 0 1 :=
-    (hcontA.mono hSI).intervalIntegrable
-  simp only [pathIntegralCoeffField_toModel, SmoothCcTensor.toSection_add,
-    ContMDiffSection.coe_add, Pi.add_apply, TensorRSSpace.toModel_add]
-  rw [intervalIntegral.integral_add hAInt intervalIntegrable_const,
-    intervalIntegral.integral_const]
-  norm_num
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem inner_pathIntegralCoeffField_data
     (g : SmoothRiemannianMetric I M)
     (V : SmoothCcTensor g 0 2) (Φ : ℝ → SmoothCcTensor g 0 2)
     (S : Set ℝ) (hS : IsOpen S) (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => TensorRSSpace 0 2 I z) q.1
-        ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g 0 2 S Φ) :
     (Inner.inner ℝ V
           (pathIntegralCoeffField (I := I) (M := M) g 0 2 Φ S hS hSI hjoint) =
         ∫ t in (0 : ℝ)..1, Inner.inner ℝ V (Φ t)) ∧
@@ -384,12 +239,7 @@ theorem inner_pathIntegralCoeffField_eq_intervalIntegral
     (g : SmoothRiemannianMetric I M)
     (V : SmoothCcTensor g 0 2) (Φ : ℝ → SmoothCcTensor g 0 2)
     (S : Set ℝ) (hS : IsOpen S) (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => TensorRSSpace 0 2 I z) q.1
-        ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g 0 2 S Φ) :
     Inner.inner ℝ V
         (pathIntegralCoeffField (I := I) (M := M) g 0 2 Φ S hS hSI hjoint) =
       ∫ t in (0 : ℝ)..1, Inner.inner ℝ V (Φ t) :=
@@ -401,12 +251,7 @@ theorem intervalIntegrable_inner_of_jointContMDiffOn
     (g : SmoothRiemannianMetric I M)
     (V : SmoothCcTensor g 0 2) (Φ : ℝ → SmoothCcTensor g 0 2)
     (S : Set ℝ) (hS : IsOpen S) (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => TensorRSSpace 0 2 I z) q.1
-        ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g 0 2 S Φ) :
     IntervalIntegrable (fun t : ℝ => Inner.inner ℝ V (Φ t))
       volume 0 1 :=
   (inner_pathIntegralCoeffField_data (I := I) (M := M)

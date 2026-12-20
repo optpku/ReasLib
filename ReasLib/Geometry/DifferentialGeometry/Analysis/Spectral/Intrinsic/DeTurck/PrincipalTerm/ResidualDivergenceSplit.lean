@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CometricSlotPairing
@@ -16,9 +22,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -312,7 +316,7 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
           Tensor0SBundle.contractCovariant 0 2 b (smoothOrthoFrame (I := I) g₀ b i b)
             (tensorCovDerivAt (I := I) (M := M) g₀ 0 (2 + 1)
               (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+                (slotInsertEndoCc (I := I) (M := M) g₀ 2
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
                 (covGrad (I := I) (M := M) g₀ 0 2 u₀)) b
               (tangentSpaceModelContinuousLinearEquiv (I := I) b
@@ -340,10 +344,10 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
   set Du : SmoothCcTensor g₀ 0 (2 + 1) := covGrad (I := I) (M := M) g₀ 0 2 u₀ with hDu
   set Λf := metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ with hΛf
   rw [termResidual_toModel_contract_covariant (I := I) (M := M) 2 b ei _ D m]
-  have hderiv := tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 Λf) Du b
+  have hderiv := tensorCovDerivAt_operatorFieldComposition_eq g₀ 0 (2 + 1) (2 + 1)
+    (slotInsertEndoCc (I := I) (M := M) g₀ 2 Λf) Du b
       (tangentSpaceModelContinuousLinearEquiv (I := I) b ei)
-  rw [hderiv]
+  rw [operatorFieldApply, hderiv]
   rw [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     Tensor0SSpace.toModel_add, add_apply]
   congr 1
@@ -391,8 +395,8 @@ private lemma termResidual_term_toModel_eq (g₀ g₁ : SmoothRiemannianMetric I
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
         (operatorFieldApply (I := I) (M := M) g₀ 4 2
           (DifferentialGeometry.Analysis.Spectral.ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2
-            (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
-            (DifferentialGeometry.Geometry.Connection.endoSlotZeroCcTensor (I := I) (M := M) g₀ 3
+            (pureTrace g₀ g₀ 2)
+            (DifferentialGeometry.Geometry.Connection.slotInsertEndoCc (I := I) (M := M) g₀ 3
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
           (iteratedCovGrad (I := I) g₀ 0 2 2 u₀)).toSection b) D) m =
     Tensor0SSpace.toModel
@@ -426,9 +430,9 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
         ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
           (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
             (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-              (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+              (pureTrace g₀ g₀ 2)
               (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+                (slotInsertEndoCc (I := I) (M := M) g₀ 2
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
             (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toSection b) D) m =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -446,23 +450,23 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from
         (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
           (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-            (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+            (pureTrace g₀ g₀ 2)
             (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+              (slotInsertEndoCc (I := I) (M := M) g₀ 2
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toSection b) D) m =
     Tensor0SSpace.toModel
       (DeTurck.cometricDoubleTraceFib (I := I) g₀ 2 b
         ((show Tensor0SSpace (2 + 1) I b →L[ℝ] Tensor0SSpace ((2 + 1) + 1) I b from
           (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+            (slotInsertEndoCc (I := I) (M := M) g₀ 2
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection b)
           ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
             (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D))) m from rfl]
   rw [termResidual_toModel_doubleTraceFib (I := I) (M := M) g₀ b
     ((show Tensor0SSpace (2 + 1) I b →L[ℝ] Tensor0SSpace ((2 + 1) + 1) I b from
       (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+        (slotInsertEndoCc (I := I) (M := M) g₀ 2
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection b)
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
         (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D)) m]
@@ -470,7 +474,7 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
   have hstep : Tensor0SSpace.toModel
       ((show Tensor0SSpace (2 + 1) I b →L[ℝ] Tensor0SSpace ((2 + 1) + 1) I b from
         (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+          (slotInsertEndoCc (I := I) (M := M) g₀ 2
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection b)
         ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
           (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D))
@@ -551,14 +555,14 @@ theorem termResidual_covDivergence_split (g₀ g₁ : SmoothRiemannianMetric I M
     (u₀ : SmoothCcTensor g₀ 0 2) :
     covDivergence (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
+          (slotInsertEndoCc (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀)) =
       deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀ +
         operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
           (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-            (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+            (pureTrace g₀ g₀ 2)
             (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+              (slotInsertEndoCc (I := I) (M := M) g₀ 2
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀) := by
   classical
@@ -573,14 +577,14 @@ theorem termResidual_covDivergence_split (g₀ g₁ : SmoothRiemannianMetric I M
   beta_reduce
   set P : SmoothCcTensor g₀ 0 (2 + 1) :=
     operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
+      (slotInsertEndoCc (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
       (covGrad (I := I) (M := M) g₀ 0 2 u₀) with hP
   set Garm : SmoothCcTensor g₀ 0 (2 + 0) :=
     operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
       (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-        (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+        (pureTrace g₀ g₀ 2)
         (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+          (slotInsertEndoCc (I := I) (M := M) g₀ 2
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
       (covGrad (I := I) (M := M) g₀ 0 2 u₀) with hGarm
   rw [show ((deTurckPrincipalCometricTerm (I := I) (M := M) g₀ g₁ u₀ + Garm).toSection b :

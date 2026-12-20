@@ -1,10 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.EmbeddedSequence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.Complex
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Energy
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.StrongConvergence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakLocalComparison
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroExtension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Integrability
 
@@ -124,8 +130,7 @@ theorem weak_replacement_energy_le_of_disk_energy_minimizing_sequence
     rintro y ⟨p, rfl⟩
     exact congrArg Φ (hleft p)
   obtain ⟨Vt, T, L, hVt, hKVt, _, _, hT, _, _, hTL, hTK, hTfix⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_retraction_extension_fderiv_bound
-      hK hU hΦU (Φ ∘ r) hret hretK hretfix
+    hret.exists_retraction_extension hK hU hΦU hretK hretfix
   obtain ⟨Ku, τ, Bu, _, huLip, huK, hτ, htrace, huInt, huBound, _, _, huMin⟩ :=
     exists_embedded_minimizing_sequence_bounds g (hΦ.of_le (by simp)) hU
       (hr.of_le (by simp)) hΦU hleft u hu hmin

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,11 @@ module
 public import Mathlib.Data.List.TFAE
 public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Notation
-public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Module
-public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Noetherian
+public import ReasLib.Algebra.Homology.ChainComplex.FreeResolution
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
+public import Mathlib.Algebra.Module.FinitePresentation
+public import ReasLib.Algebra.Module.FiniteFreeResolution
 public import ReasLib.CategoryTheory.Abelian.Projective.Resolution.ExtClass
 
 /-!

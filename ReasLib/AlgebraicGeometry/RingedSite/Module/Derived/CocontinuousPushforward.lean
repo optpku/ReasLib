@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.CocontinuousPushforward
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
 
 /-!

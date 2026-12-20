@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Topology.MetricSpace.Thickening
@@ -15,19 +22,7 @@ variable {X F : Type*} [MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasur
 omit [CompleteSpace F] in
 private theorem integral_norm_sq_le_integral_sq_norm {f : X → F} (hf : MemLp f 2 μ) :
     ‖∫ x, f x ∂μ‖ ^ 2 ≤ ∫ x, ‖f x‖ ^ 2 ∂μ := by
-  have hg : MemLp (fun x => ‖f x‖) (ENNReal.ofReal 2) μ := by simpa using hf.norm
-  have hh := integral_mul_le_Lp_mul_Lq_of_nonneg
-    (f := fun x => ‖f x‖) (g := fun _ : X => (1 : ℝ)) Real.HolderConjugate.two_two
-    (Filter.Eventually.of_forall fun x => norm_nonneg (f x))
-    (Filter.Eventually.of_forall fun _ => (by norm_num : (0 : ℝ) ≤ 1)) hg (memLp_const _)
-  have hn : 0 ≤ ∫ x, ‖f x‖ ∂μ := integral_nonneg fun x => norm_nonneg (f x)
-  have hs : 0 ≤ ∫ x, ‖f x‖ ^ 2 ∂μ := integral_nonneg fun x => sq_nonneg ‖f x‖
-  have hμ : μ.real univ = 1 := by simp [Measure.real]
-  simp only [mul_one, Real.rpow_two, one_pow, integral_const, hμ,
-    one_smul, Real.sqrt_one, mul_one, ← Real.sqrt_eq_rpow] at hh
-  have hsq := (sq_le_sq₀ hn (Real.sqrt_nonneg _)).mpr hh
-  rw [Real.sq_sqrt hs] at hsq
-  exact ((sq_le_sq₀ (norm_nonneg _) hn).mpr (norm_integral_le_integral_norm f)).trans hsq
+  simpa [Measure.real] using hf.norm_integral_sq_le_measure_mul_integral_norm_sq
 
 theorem integral_norm_sub_integral_sq_le_four_mul {f : X → F} (hf : MemLp f 2 μ) (a : F) :
     (∫ x, ‖f x - ∫ y, f y ∂μ‖ ^ 2 ∂μ) ≤ 4 * ∫ x, ‖f x - a‖ ^ 2 ∂μ := by

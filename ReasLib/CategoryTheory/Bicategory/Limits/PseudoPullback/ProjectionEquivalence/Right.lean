@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.ProjectionEquivalence.Left
-public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Symmetry.Bilimit
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Symmetry.Basic
 
 /-!
 # Right-leg equivalences and pseudopullback projections

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.PointwiseBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.FiniteProductHolder
 
@@ -279,7 +285,7 @@ theorem gagliardoNirenbergTwoAnchor (g₀ : SmoothRiemannianMetric I M) (r s : �
   simp only [hFapp] at hBraw
   rw [← SmoothCcTensor.norm_def (I := I) (M := M)
       (iteratedCovGrad (I := I) g₀ r (s + 1) n (iteratedCovGrad (I := I) g₀ r s 1 Ψ)),
-    iteratedCovGrad_norm_comp (I := I) (M := M) g₀ r s 1 n Ψ, mul_div_assoc] at hBraw
+    DifferentialGeometry.Analysis.Sobolev.norm_iteratedCovGrad_comp g₀ r s 1 n Ψ, mul_div_assoc] at hBraw
   have hFnn : ∀ x, 0 ≤ F x := by
     intro x
     rw [← hFapp x]

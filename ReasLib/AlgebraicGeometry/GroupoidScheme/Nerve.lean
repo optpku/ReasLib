@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,7 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.Rev
 public import Mathlib.AlgebraicTopology.SimplicialObject.Coskeletal
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 public import ReasLib.AlgebraicGeometry.GroupoidScheme
-public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.KanExtension.FiniteInstances
+public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.Finite
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Coskeleton.Degreewise
 
 /-!

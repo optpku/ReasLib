@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Trace.Estimate
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Optimization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.AncientLimit
@@ -189,26 +195,6 @@ private theorem scalar_path_differential_inequality
   rw [hwWithin]
   dsimp only [w] at htrace' hupperHalf ⊢
   nlinarith
-
-omit [SigmaCompactSpace M] [IsManifold I 1 M] [CompleteSpace E] [T2Space M] in
-private theorem tensor02_apply_eq_coordinate_sum
-    {Idx : Type*} [Fintype Idx]
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (T : Tensor02At (I := I) (M := M) x) (X Y : TangentSpace I x) :
-    T (vec2 X Y) = ∑ a, ∑ b,
-      T (vec2 (basis a) (basis b)) * basis.repr X a * basis.repr Y b := by
-  classical
-  rw [tensor0S_apply_eq_sum (I := I) basis T (vec2 X Y), sum_fin_two_fun]
-  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-  rw [component0S_apply]
-  have hslots : (fun q : Fin 2 => basis (if q = 0 then a else b)) =
-      vec2 (basis a) (basis b) := by
-    funext q
-    fin_cases q <;> rfl
-  rw [hslots]
-  simp [vec2, Fin.prod_univ_two, Module.Basis.coord_apply]
-  ring
-
 omit [SigmaCompactSpace M] [IsManifold I 1 M] [CompleteSpace E] [T2Space M] in
 private theorem tensor02_apply_basis_left_eq_sum
     {Idx : Type*} [Fintype Idx]

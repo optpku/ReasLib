@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrdersScaled
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialDistanceSupWeight
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.SectionalFromCurvatureBound
@@ -73,41 +80,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional Real E] [IsManifold I 1 M] in
-private theorem inner_eq_sum_repr {Idx : Type*} [Fintype Idx] {x : M}
-    (g : SmoothRiemannianMetric I M)
-    (bas : Module.Basis Idx Real (TangentSpace I x)) (X Y : TangentSpace I x) :
-    g.inner x X Y = ∑ m, bas.repr X m * g.inner x (bas m) Y := by
-  classical
-  have hX : (∑ m, bas.repr X m • bas m) = X := bas.sum_repr X
-  calc g.inner x X Y = g.inner x (∑ m, bas.repr X m • bas m) Y := by rw [hX]
-    _ = ∑ m, bas.repr X m * g.inner x (bas m) Y := by
-        rw [map_sum]
-        simp
-
-omit [FiniteDimensional Real E] [IsManifold I 1 M] in
-private theorem repr_eq_sum_gInv_mul_inner {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    {x : M} (g : SmoothRiemannianMetric I M)
-    (bas : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx → Idx → Real)
-    (hinv : MetricInverseInBasis (I := I) g x bas gInv)
-    (Y : TangentSpace I x) (i : Idx) :
-    bas.repr Y i = ∑ j, gInv i j * g.inner x Y (bas j) := by
-  classical
-  have step1 : ∑ j : Idx, gInv i j * g.inner x Y (bas j)
-      = ∑ j : Idx, ∑ k : Idx, bas.repr Y k * (gInv i j * g.inner x (bas j) (bas k)) := by
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [inner_eq_sum_repr (I := I) g bas Y (bas j), Finset.mul_sum]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [g.symm x (bas k) (bas j)]
-    ring
-  have step2 : ∀ k : Idx,
-      (∑ j : Idx, gInv i j * g.inner x (bas j) (bas k)) = if i = k then (1 : Real) else 0 :=
-    fun k => (hinv i k).1
-  rw [step1, Finset.sum_comm]
-  simp only [← Finset.mul_sum, step2]
-  simp
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
 private theorem tensor0S_sum_smul_apply {Idx : Type*} {x : M} {q : ℕ}
@@ -269,11 +241,11 @@ theorem continuousOn_connectionVariationSpeed_pairing
                 (coordinateFrameAtToBasis (I := I) x j)) *
             (S.base.metric 0).inner x (coordinateFrameAtToBasis (I := I) x i) v := by
     intro s _
-    rw [inner_eq_sum_repr (I := I) (S.base.metric 0) (coordinateFrameAtToBasis (I := I) x)
+    rw [DifferentialGeometry.Tensor0SBundle.metric_inner_eq_sum_repr (I := I) (S.base.metric 0) (coordinateFrameAtToBasis (I := I) x)
       (connectionVariationSpeed (I := I) S s x u w) v]
     refine Finset.sum_congr rfl fun i _ => ?_
     congr 1
-    rw [repr_eq_sum_gInv_mul_inner (I := I) (S.base.metric s)
+    rw [DifferentialGeometry.Tensor0SBundle.basis_repr_eq_sum_inv_inner (I := I) (S.base.metric s) x
       (coordinateFrameAtToBasis (I := I) x) (fun i j => coordInv (I := I) S x s x i j)
       (coordInvReal (I := I) S x s) (connectionVariationSpeed (I := I) S s x u w) i]
     refine Finset.sum_congr rfl fun j _ => ?_

@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Topology.Connected.Basic
-import Mathlib.Data.Fin.SuccPredOrder
+import Mathlib.Order.SuccPred.Fin
 
 open Set
 

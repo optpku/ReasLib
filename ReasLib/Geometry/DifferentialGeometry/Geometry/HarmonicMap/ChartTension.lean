@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
 
 section
 

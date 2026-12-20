@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.Pushforward
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
@@ -26,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-  hiding chartTargetEuclid
+  hiding chartTargetEuclid chartTargetEuclid_isOpen
 open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
 open DifferentialGeometry.Analysis.Laplacian.ChartBilinearSmooth
 open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
@@ -44,6 +52,61 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 def partialDerivOnEuclid (α : M) (i : Fin (Module.finrank ℝ E)) (u : M → ℝ) :
     EuclN → ℝ := fun y =>
   DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α u) ((toEuclidean (E := E)).symm y)
+
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] in
+lemma partialDerivOnEuclid_eq_fderiv {α : M} (i : Fin (Module.finrank ℝ E))
+    {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
+    {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) α) :
+    partialDerivOnEuclid (I := I) α i u y =
+      fderiv ℝ (chartPushedRaw I α u) y (EuclideanSpace.single i (1 : ℝ)) := by
+  let L := (toEuclidean (E := E)).symm
+  have he : chartPushedRaw I α u =ᶠ[𝓝 y] (scalarOnE (I := I) α u ∘ L) := by
+    filter_upwards [(chartTargetEuclid_isOpen (I := I) α).mem_nhds hy] with z hz
+    exact chartPushedRaw_apply_of_mem (I := I) α u hz
+  have hd : DifferentiableAt ℝ (scalarOnE (I := I) α u) (L y) :=
+    ((scalarOnE_contDiffOn (I := I) α hu).contDiffAt
+      ((isOpen_extChartAt_target (I := I) α).mem_nhds
+        (toEuclidean_symm_mem_target (I := I) hy))).differentiableAt (by simp)
+  rw [he.fderiv_eq, fderiv_comp y hd L.differentiable.differentiableAt, L.fderiv,
+    ContinuousLinearMap.comp_apply]
+  unfold partialDerivOnEuclid DifferentialGeometry.Tensor.Coordinates.partialDeriv
+  rw [DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] [T2Space M] in
+lemma partialDerivOnEuclid_ae_eq_chosenWeakPartial
+    {α : M} (i : Fin (Module.finrank ℝ E))
+    {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
+    (hu_support : tsupport u ⊆ (chartAt H α).source)
+    {p : ℝ≥0∞} (hp_one : 1 ≤ p) :
+    partialDerivOnEuclid (I := I) (M := M) α i u
+      =ᵐ[volume.restrict (chartTargetEuclid (I := I) (M := M) α)]
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+        (d := Module.finrank ℝ E) p i
+        (chartPushedRaw (I := I) (M := M) α u)
+        (chartTargetEuclid (I := I) (M := M) α) := by
+  have hΩ := chartTargetEuclid_isOpen (I := I) α
+  have hd := contDiff_chartPushedRaw (I := I) hu_smooth hu_support
+  have h := MemWkp_of_smooth_compactSupport hΩ hd
+    (hasCompactSupport_chartPushedRaw (I := I) hu_support)
+    (tsupport_chartPushedRaw_subset_target (I := I) hu_support) hp_one 1
+  refine Filter.EventuallyEq.trans ?_
+    (chosenWeakPartial_smooth_ae_eq hp_one hΩ hd h.memW1p i).symm
+  filter_upwards [ae_restrict_mem hΩ.measurableSet] with y hy
+  exact partialDerivOnEuclid_eq_fderiv i hu_smooth hy
+
+omit [NeZero (Module.finrank ℝ E)] [T2Space M] in
+theorem wkpNorm_partialDerivOnEuclid_le {α : M} (i : Fin (Module.finrank ℝ E))
+    {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) (hs : tsupport u ⊆ (chartAt H α).source)
+    (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) :
+    iteratedWeakSobolevNorm k p (partialDerivOnEuclid (I := I) α i u)
+      (chartTargetEuclid (I := I) α) ≤
+    iteratedWeakSobolevNorm (k + 1) p (chartPushedRaw I α u) (chartTargetEuclid (I := I) α) := by
+  rw [wkpNorm_congr_ae hp (chartTargetEuclid_isOpen (I := I) α)
+    (partialDerivOnEuclid_ae_eq_chosenWeakPartial i hu hs hp)]
+  exact wkpNorm_chosenWeakPartial_le_wkpNorm_succ k _ _
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in

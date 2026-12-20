@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Lipschitz.Smooth
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 
 section
 
@@ -96,7 +102,7 @@ theorem exists_lipschitzWith_comp_and_ae_norm_fderiv_sq_le
       (C : ℝ≥0∞) * riemannianEDistOf g (u x) (u y) ≤
           (C : ℝ≥0∞) * ((K : ℝ≥0∞) * edist x y) := by gcongr; exact hu x y
       _ = (↑(C * K) : ℝ≥0∞) * edist x y := by simp only [ENNReal.coe_mul, mul_assoc]
-  · filter_upwards [ae_mdifferentiableAt_of_riemannian_lipschitz g hu] with z hz
+  · filter_upwards [ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g hu] with z hz
     exact norm_fderiv_comp_sq_le_diskMapEnergyDensity g hΦ hbound hz
 
 variable [CompleteSpace F]

@@ -2,12 +2,13 @@
 Copyright (c) 2026 Wanli Ma, Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Wanli Ma, Zichen Wang
+Source: https://github.com/wl-ma/MatDecompFormal
 -/
 
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Block
-public import Mathlib.Data.Sum.Order
+public import Mathlib.Order.Sum.Order
 
 /-!
 # Block triangular matrices
@@ -55,5 +56,40 @@ theorem blockTriangular_fromBlocks_sumLex {α β R : Type*} [LT α] [LT β] [Zer
   · rcases j with (j | j)
     · simp
     · exact hD (Sum.Lex.inr_lt_inr_iff.mp hij)
+
+section Determinant
+
+variable {R ι κ σ : Type*} [CommRing R]
+  [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [Fintype σ] [DecidableEq σ]
+
+/-- A splitting of the indices and three blocks determine the determinant.
+The entries in the lower left block are arbitrary. -/
+theorem det_of_block_triangular (A : Matrix σ σ R) (e : ι ⊕ κ ≃ σ)
+    (B : Matrix ι ι R) (D : Matrix κ κ R)
+    (h₁₁ : ∀ i j, A (e (.inl i)) (e (.inl j)) = B i j)
+    (h₁₂ : ∀ i j, A (e (.inl i)) (e (.inr j)) = 0)
+    (h₂₂ : ∀ i j, A (e (.inr i)) (e (.inr j)) = D i j) :
+    A.det = B.det * D.det := by
+  have h : reindex e.symm e.symm A =
+      fromBlocks B 0 (A.submatrix (e ∘ Sum.inr) (e ∘ Sum.inl)) D := by
+    ext (i | i) (j | j)
+    · exact h₁₁ i j
+    · exact h₁₂ i j
+    · rfl
+    · exact h₂₂ i j
+  rw [← det_reindex_self e.symm A, h, det_fromBlocks_zero₁₂]
+
+/-- Split off a distinguished row whose only possible nonzero entry is diagonal. -/
+theorem det_option_of_none (A : Matrix (Option ι) (Option ι) R)
+    (h : ∀ i, A none (some i) = 0) :
+    A.det = A none none * (A.submatrix some some).det := by
+  let e : PUnit.{1} ⊕ ι ≃ Option ι :=
+    (Equiv.sumComm _ _).trans (Equiv.optionEquivSumPUnit ι).symm
+  let B : Matrix PUnit.{1} PUnit.{1} R := of fun _ _ => A none none
+  rw [det_of_block_triangular A e B (A.submatrix some some) (by intros; rfl)
+    (fun _ i => h i) (by intros; rfl), det_unique B]
+  rfl
+
+end Determinant
 
 end Matrix

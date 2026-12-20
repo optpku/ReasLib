@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,8 @@ public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.RingHom.Flat
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
-public import ReasLib.RingTheory.AdicCompletion.LocalizationAway.Map
+public import ReasLib.RingTheory.AdicCompletion.LocalizationAway
+public import Mathlib.RingTheory.AdicCompletion.RingHom
 public import ReasLib.RingTheory.AdicCompletion.TopologicallyFiniteType
 public import ReasLib.RingTheory.Topology.Adic.Complete
 public import ReasLib.RingTheory.Topology.Adic.Continuity

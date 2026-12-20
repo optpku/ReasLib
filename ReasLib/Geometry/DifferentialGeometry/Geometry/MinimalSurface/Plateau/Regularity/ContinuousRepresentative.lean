@@ -1,7 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanato
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import ReasLib.Geometry.DifferentialGeometry.Topology.MetricSpace.HolderContinuity
+import ReasLib.Topology.MetricSpace.Holder
+import Mathlib.Analysis.Normed.Group.Uniform
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 
 noncomputable section
@@ -171,7 +179,8 @@ theorem exists_continuous_weak_representative_of_disk_energy_minimizing_sequence
     have hhalf : Metric.ball x (a / 2) ⊆ Metric.ball x a :=
       Metric.ball_subset_ball (by linarith)
     exact ⟨Metric.ball x (a / 2), f, Metric.isOpen_ball, Metric.mem_ball_self (by positivity),
-      hhalf.trans hball, continuousOn_of_norm_sub_le_rpow hC hα hholder,
+      hhalf.trans hball, ContinuousOn.of_dist_le_rpow hC hα (fun x hx y hy => by
+      simpa only [dist_eq_norm] using hholder x hx y hy),
       ae_restrict_of_ae_restrict_of_subset hhalf hfw⟩
   obtain ⟨v, hvc, hvw⟩ := exists_continuousOn_ae_eq_of_locally_continuousOn_ae_eq volume hloc
   have hK : IsCompact (range Φ) := isCompact_range hΦ.continuous
@@ -193,7 +202,8 @@ theorem exists_continuous_weak_representative_of_disk_energy_minimizing_sequence
   have hsub : Metric.ball x₀ (a / 2) ⊆ Metric.ball (0 : V) 1 := hhalf.trans hball
   have hvc' : ContinuousOn v (Metric.ball x₀ (a / 2)) := hvc.mono hsub
   have hfc : ContinuousOn f (Metric.ball x₀ (a / 2)) :=
-    continuousOn_of_norm_sub_le_rpow hC hα hholder
+    ContinuousOn.of_dist_le_rpow hC hα (fun x hx y hy => by
+      simpa only [dist_eq_norm] using hholder x hx y hy)
   have hvwa : v =ᵐ[volume.restrict (Metric.ball x₀ (a / 2))] w :=
     ae_restrict_of_ae_restrict_of_subset hsub hvw
   have hfwa : f =ᵐ[volume.restrict (Metric.ball x₀ (a / 2))] w :=

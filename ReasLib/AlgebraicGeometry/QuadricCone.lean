@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,11 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 public import Mathlib.RingTheory.Polynomial.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Cartier.Weil
+public import ReasLib.Algebra.Category.Ring.Sheaf.Units
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
+public import Mathlib.CategoryTheory.Sites.Abelian
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Prime
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Weil
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec

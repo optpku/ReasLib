@@ -1,4 +1,14 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.InnerProductSpace.FirmlyNonexpansive
+import ReasLib.Analysis.SpecialFunctions.Pow.Weighted
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
+import ReasLib.Topology.DenseRange.Pointwise
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 
 noncomputable section
@@ -20,18 +30,7 @@ variable {T : ℝ}
 theorem integrableOn_bdd_mul_timeL2 {k : ℝ → ℝ} (hk : Continuous k)
     (f : timeL2 ℝ T) :
     IntegrableOn (fun s => k s * f s) (Set.Icc (0 : ℝ) T) volume := by
-  rcases le_or_gt 0 T with hT | hT
-  · obtain ⟨s₀, _, hs₀max⟩ :=
-      isCompact_Icc.exists_isMaxOn (s := Set.Icc (0 : ℝ) T)
-        ⟨0, ⟨le_refl 0, hT⟩⟩ hk.norm.continuousOn
-    have hfint : Integrable (fun s => f s) (timeMeasure T) := TimeSobolev.integrable f
-    have hbound : ∀ᵐ s ∂(timeMeasure T), ‖k s‖ ≤ ‖k s₀‖ := by
-      unfold timeMeasure
-      refine (ae_restrict_iff' measurableSet_Icc).2 (Eventually.of_forall fun s hs => ?_)
-      exact hs₀max hs
-    exact hfint.bdd_mul hk.aestronglyMeasurable hbound
-  · rw [Icc_eq_empty (by linarith)]
-    exact integrableOn_empty
+  exact (memLp_of_continuousOn hk.continuousOn).integrable_mul (Lp.memLp f)
 
 theorem intervalIntegrable_exp_mul_timeL2 (lam : ℝ) (f : timeL2 ℝ T) (hT : 0 ≤ T) :
     IntervalIntegrable (fun s => Real.exp (lam * s) * f s) volume 0 T := by
@@ -64,17 +63,11 @@ variable {T : ℝ}
 theorem perModeConvolution_timeL2_factor (lam : ℝ) (f : timeL2 ℝ T) (t : ℝ) :
     perModeConvolution lam (fun s => f s) t
       = Real.exp (-(lam * t)) * ∫ s in (0 : ℝ)..t, Real.exp (lam * s) * f s := by
-  rw [perModeConvolution, ← intervalIntegral.integral_const_mul]
-  refine intervalIntegral.integral_congr (fun s _ => ?_)
-  rw [show Real.exp (-(lam * (t - s))) = Real.exp (-(lam * t)) * Real.exp (lam * s) from by
-        rw [← Real.exp_add]; ring_nf, mul_assoc]
+  exact congrFun (perModeConvolution_factor lam f) t
 
 theorem continuousOn_perModeConvolution_timeL2 (lam : ℝ) (f : timeL2 ℝ T) (hT : 0 ≤ T) :
     ContinuousOn (perModeConvolution lam (fun s => f s)) (Set.Icc (0 : ℝ) T) := by
-  have hfun : perModeConvolution lam (fun s => f s)
-      = fun t => Real.exp (-(lam * t)) * ∫ s in (0 : ℝ)..t, Real.exp (lam * s) * f s := by
-    funext t; exact perModeConvolution_timeL2_factor lam f t
-  rw [hfun]
+  rw [perModeConvolution_factor]
   exact (Continuous.continuousOn (by fun_prop)).mul
     (continuousOn_exp_primitive_timeL2 lam f hT)
 
@@ -96,15 +89,10 @@ theorem perModeConvolution_timeL2_congr (lam : ℝ) {f₁ f₂ : ℝ → ℝ}
     (h : f₁ =ᵐ[volume.restrict (Set.Icc (0 : ℝ) T)] f₂)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     perModeConvolution lam f₁ t = perModeConvolution lam f₂ t := by
-  refine intervalIntegral.integral_congr_ae ?_
-  have himp : ∀ᵐ x ∂volume, x ∈ Set.Icc (0 : ℝ) T → f₁ x = f₂ x :=
-    (ae_restrict_iff' measurableSet_Icc).1 h
-  filter_upwards [himp] with x hx
-  intro hxI
-  have hxIcc : x ∈ Set.Icc (0 : ℝ) T := by
-    rw [Set.uIoc, min_eq_left ht.1, max_eq_right ht.1] at hxI
-    exact ⟨le_of_lt hxI.1, le_trans hxI.2 ht.2⟩
-  rw [hx hxIcc]
+  have he : (fun s => Real.exp (-(lam * (t - s))) * f₁ s)
+      =ᵐ[volume.restrict (Icc 0 T)] fun s => Real.exp (-(lam * (t - s))) * f₂ s :=
+    h.mono fun s hs => congrArg (Real.exp (-(lam * (t - s))) * ·) hs
+  exact he.intervalIntegral_eq_of_mem_Icc ⟨le_rfl, ht.1.trans ht.2⟩ ht
 
 theorem perModeConvolutionL2Fun_ofContinuousOn (lam : ℝ) (hT : 0 ≤ T) {f : ℝ → ℝ}
     (hf : ContinuousOn f (Set.Icc (0 : ℝ) T)) :
@@ -165,41 +153,12 @@ theorem perModeConvolutionL2Fun_smul (lam : ℝ) (hT : 0 ≤ T) (c : ℝ) (f : t
 theorem abs_perModeConvolution_timeL2_le (lam : ℝ) (hlam : 0 ≤ lam) (f : timeL2 ℝ T)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) T) :
     |perModeConvolution lam (fun s => f s) t| ≤ Real.sqrt T * ‖f‖ := by
-  obtain ⟨ht0, htT⟩ := ht
-  have hkernel_le : ∀ s ∈ Set.Ioc (0 : ℝ) t,
-      ‖Real.exp (-(lam * (t - s))) * f s‖ ≤ ‖f s‖ := by
-    intro s hs
-    rw [norm_mul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-    have hexp : Real.exp (-(lam * (t - s))) ≤ 1 :=
-      Real.exp_le_one_iff.mpr (by nlinarith [hs.1, hs.2])
-    nlinarith [norm_nonneg (f s), hexp]
-  have hint_kernel : IntegrableOn (fun s => Real.exp (-(lam * (t - s))) * f s)
-      (Set.Ioc (0 : ℝ) t) volume := by
-    have hsub : Set.Ioc (0 : ℝ) t ⊆ Set.Icc (0 : ℝ) T :=
-      Set.Ioc_subset_Icc_self.trans (Set.Icc_subset_Icc le_rfl htT)
-    exact (integrableOn_bdd_mul_timeL2 (k := fun s => Real.exp (-(lam * (t - s))))
-      (by fun_prop) f).mono_set hsub
-  have hint_f : IntegrableOn (fun s => f s) (Set.Ioc (0 : ℝ) t) volume :=
-    (TimeSobolev.integrableOn f).mono_set
-      (Set.Ioc_subset_Icc_self.trans (Set.Icc_subset_Icc le_rfl htT))
-  have hconv_le : |perModeConvolution lam (fun s => f s) t|
-      ≤ ∫ s in Set.Ioc (0 : ℝ) t, ‖f s‖ := by
-    rw [perModeConvolution, intervalIntegral.integral_of_le ht0, ← Real.norm_eq_abs]
-    refine le_trans (norm_integral_le_integral_norm _) ?_
-    refine setIntegral_mono_on hint_kernel.norm hint_f.norm measurableSet_Ioc ?_
-    intro s hs
-    exact hkernel_le s hs
-  have hmono : (∫ s in Set.Ioc (0 : ℝ) t, ‖f s‖)
-      ≤ ∫ s in Set.Icc (0 : ℝ) T, ‖f s‖ := by
-    have hintT : IntegrableOn (fun s => ‖f s‖) (Set.Icc (0 : ℝ) T) volume :=
-      (TimeSobolev.integrableOn f).norm
-    refine setIntegral_mono_set hintT (Eventually.of_forall fun s => norm_nonneg _) ?_
-    exact LE.le.eventuallyLE
-      (Set.Ioc_subset_Icc_self.trans (Set.Icc_subset_Icc le_rfl htT))
-  calc |perModeConvolution lam (fun s => f s) t|
-      ≤ ∫ s in Set.Ioc (0 : ℝ) t, ‖f s‖ := hconv_le
-    _ ≤ ∫ s in Set.Icc (0 : ℝ) T, ‖f s‖ := hmono
-    _ ≤ Real.sqrt T * ‖f‖ := TimeSobolev.integral_norm_le f
+  have h := perModeConvolution_endpoint_sq_le_of_memLp lam (Lp.memLp f) ht
+  apply (sq_le_sq₀ (abs_nonneg _) (by positivity : 0 ≤ Real.sqrt T * ‖f‖)).mp
+  rw [sq_abs, mul_pow, Real.sq_sqrt (ht.1.trans ht.2), TimeSobolev.norm_sq_eq_integral]
+  simp only [Real.norm_eq_abs, sq_abs]
+  exact h.trans (mul_le_mul_of_nonneg_right ((duhamelKernelSqIntegral_le_t hlam ht.1).trans ht.2)
+    (integral_nonneg fun _ => sq_nonneg _))
 
 theorem norm_perModeConvolutionL2Fun_le (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 ≤ T)
     (f : timeL2 ℝ T) :
@@ -265,59 +224,102 @@ theorem timeL2_le_of_boundedContinuous {T : ℝ} {φ ψ : timeL2 ℝ T → ℝ}
         ψ (BoundedContinuousFunction.toLp 2 (timeMeasure T) ℝ F))
     (f : timeL2 ℝ T) :
     φ f ≤ ψ f := by
-  set C : Set (timeL2 ℝ T) := {g | φ g ≤ ψ g} with hC_def
-  have hC_closed : IsClosed C := isClosed_le hφ hψ
-  have hrange : Set.range (BoundedContinuousFunction.toLp 2 (timeMeasure T) ℝ) ⊆ C := by
-    rintro g ⟨F, rfl⟩
-    exact hbc F
-  have hdense :
-      Dense (Set.range (BoundedContinuousFunction.toLp 2 (timeMeasure T) ℝ)) :=
-    BoundedContinuousFunction.toLp_denseRange ℝ (timeMeasure T) ℝ (by norm_num)
-  have huniv : C = Set.univ := by
-    refine Set.eq_univ_of_univ_subset ?_
-    rw [← hdense.closure_eq]
-    exact (hC_closed.closure_subset_iff).mpr hrange
-  have : f ∈ C := by rw [huniv]; exact Set.mem_univ f
-  exact this
-
-private theorem integral_zero_to_T_eq_Icc {T : ℝ} (hT : 0 ≤ T) (h : ℝ → ℝ) :
-    (∫ t in (0 : ℝ)..T, h t) = ∫ t in Set.Icc (0 : ℝ) T, h t := by
-  rw [intervalIntegral.integral_of_le hT, ← MeasureTheory.integral_Icc_eq_integral_Ioc]
+  exact (BoundedContinuousFunction.toLp_denseRange ℝ (timeMeasure T) ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
+    ).induction_on f (isClosed_le hφ hψ) hbc
 
 theorem perModeConvolutionL2_sq_le (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 ≤ T)
     (f : timeL2 ℝ T) :
     ‖(lam : ℝ) • perModeConvolutionL2 lam hlam hT f‖ ≤ ‖f‖ := by
-  refine timeL2_le_of_boundedContinuous
-    (φ := fun f => ‖(lam : ℝ) • perModeConvolutionL2 lam hlam hT f‖)
-    (ψ := fun f => ‖f‖) (by fun_prop) (by fun_prop) (fun F => ?_) f
-  set Ffun : timeL2 ℝ T := BoundedContinuousFunction.toLp 2 (timeMeasure T) ℝ F
-  have hsq : ‖(lam : ℝ) • perModeConvolutionL2 lam hlam hT Ffun‖ ^ 2 ≤ ‖Ffun‖ ^ 2 := by
-    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs,
-      norm_perModeConvolutionL2_sq_eq lam hlam hT Ffun]
-    have hcongr : ∫ t in Set.Icc (0 : ℝ) T,
-          (perModeConvolution lam (fun s => Ffun s) t) ^ 2
-        = ∫ t in Set.Icc (0 : ℝ) T, (perModeConvolution lam (fun s => F s) t) ^ 2 := by
-      refine setIntegral_congr_fun measurableSet_Icc (fun t ht => ?_)
-      rw [perModeConvolution_boundedContinuous_eq lam F ht]
-    rw [hcongr]
-    have hbase := perModeConvolution_sq_integral_le lam hlam F.continuous hT
-    have hlhs : ∫ t in (0 : ℝ)..T, (lam * perModeConvolution lam (fun s => F s) t) ^ 2
-        = ∫ t in Set.Icc (0 : ℝ) T, (lam * perModeConvolution lam (fun s => F s) t) ^ 2 :=
-      integral_zero_to_T_eq_Icc hT _
-    have hrhs : (∫ t in (0 : ℝ)..T, (fun s => F s) t ^ 2)
-        = ∫ t in Set.Icc (0 : ℝ) T, (F t) ^ 2 :=
-      integral_zero_to_T_eq_Icc hT _
-    rw [hlhs, hrhs] at hbase
-    have hpull : lam ^ 2 * ∫ t in Set.Icc (0 : ℝ) T,
-          (perModeConvolution lam (fun s => F s) t) ^ 2
-        = ∫ t in Set.Icc (0 : ℝ) T, (lam * perModeConvolution lam (fun s => F s) t) ^ 2 := by
-      rw [← MeasureTheory.integral_const_mul]
-      refine setIntegral_congr_fun measurableSet_Icc (fun t _ => ?_)
-      ring
-    rw [hpull, norm_boundedContinuous_toLp_sq_eq F]
-    exact hbase
-  have h := Real.sqrt_le_sqrt hsq
-  rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)] at h
+  have h := eLpNorm_mul_perModeConvolution_le (by norm_num : (1 : ℝ) ≤ 2) hlam
+    (Lp.aestronglyMeasurable f)
+  norm_num at h
+  rw [Lp.norm_def, Lp.norm_def]
+  apply ENNReal.toReal_mono (Lp.eLpNorm_ne_top _)
+  refine le_trans (le_of_eq (eLpNorm_congr_ae ?_)) h
+  filter_upwards [Lp.coeFn_smul lam (perModeConvolutionL2 lam hlam hT f),
+    perModeConvolutionL2_coeFn lam hlam hT f] with t ht he
+  rw [ht, Pi.smul_apply, he, smul_eq_mul]
+
+theorem lambda_mul_norm_perModeConvolutionL2_le (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 ≤ T)
+    (f : timeL2 ℝ T) :
+    lam * ‖perModeConvolutionL2 lam hlam hT f‖ ≤ ‖f‖ := by
+  simpa only [norm_smul, Real.norm_eq_abs, abs_of_nonneg hlam] using
+    perModeConvolutionL2_sq_le lam hlam hT f
+
+theorem one_add_lambda_mul_norm_perModeConvolutionL2_le (lam : ℝ) (hlam : 0 ≤ lam)
+    (hT : 0 ≤ T) (f : timeL2 ℝ T) :
+    (1 + lam) * ‖perModeConvolutionL2 lam hlam hT f‖ ≤ (1 + T) * ‖f‖ := by
+  rw [add_mul, one_mul, add_mul, one_mul, add_comm ‖f‖]
+  exact add_le_add (norm_perModeConvolutionL2Fun_le lam hlam hT f)
+    (lambda_mul_norm_perModeConvolutionL2_le lam hlam hT f)
+
+theorem sqrt_lambda_mul_norm_perModeConvolutionL2_le (lam : ℝ) (hlam : 0 ≤ lam)
+    (hT : 0 ≤ T) (f : timeL2 ℝ T) :
+    Real.sqrt lam * ‖perModeConvolutionL2 lam hlam hT f‖ ≤ Real.sqrt T * ‖f‖ := by
+  apply (sq_le_sq₀ (by positivity) (by positivity)).mp
+  rw [mul_pow, mul_pow, Real.sq_sqrt hlam, Real.sq_sqrt hT]
+  simpa only [mul_one, perModeConvolutionL2_apply] using Real.mul_sq_le_of_mul_le hlam (norm_nonneg _)
+    (norm_perModeConvolutionL2Fun_le lam hlam hT f)
+    (show lam * ‖perModeConvolutionL2 lam hlam hT f‖ ≤ 1 * ‖f‖ from
+      (lambda_mul_norm_perModeConvolutionL2_le lam hlam hT f).trans_eq (one_mul _).symm)
+
+/-- Integrate the moving endpoint estimate. This is valid for every nonnegative
+terminal time, with a squared factor at most 3T/4 for T ≤ 1. -/
+theorem one_add_lambda_mul_norm_perModeConvolutionL2_sq_le (lam : ℝ) (hlam : 0 ≤ lam)
+    (hT : 0 ≤ T) (f : timeL2 ℝ T) :
+    (1 + lam) * ‖perModeConvolutionL2 lam hlam hT f‖ ^ 2 ≤ heatSmoothingFactor T * ‖f‖ ^ 2 := by
+  let v := perModeConvolutionL2 lam hlam hT f
+  have hv : Integrable (fun t => ‖v t‖ ^ 2) (timeMeasure T) :=
+    (memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable v)).mp (Lp.memLp v)
+  have hfac : Integrable heatTraceFactor (timeMeasure T) :=
+    continuous_heatTraceFactor.continuousOn.integrableOn_Icc
+  rw [TimeSobolev.norm_sq_eq_integral, ← MeasureTheory.integral_const_mul]
+  refine le_trans ?_ (mul_le_mul_of_nonneg_right (integral_heatTraceFactor_le hT) (sq_nonneg _))
+  rw [← MeasureTheory.integral_mul_const]
+  refine integral_mono_ae (hv.const_mul _) (hfac.mul_const _) ?_
+  filter_upwards [perModeConvolutionL2_coeFn lam hlam hT f, ae_restrict_mem (μ := volume)
+    measurableSet_Icc] with t ht ht'
+  change (1 + lam) * ‖perModeConvolutionL2 lam hlam hT f t‖ ^ 2 ≤ _
+  rw [ht, Real.norm_eq_abs, sq_abs]
+  exact one_add_lambda_mul_perModeConvolution_sq_le_timeL2 lam hlam f ht'
+
+theorem weighted_perModeConvolutionL2_add_one_le_smoothingFactor (a lam : ℝ) (hlam : 0 ≤ lam)
+    (hT : 0 ≤ T) (f : timeL2 ℝ T) :
+    (1 + lam) ^ (a + 1) * ‖perModeConvolutionL2 lam hlam hT f‖ ^ 2 ≤
+      heatSmoothingFactor T * ((1 + lam) ^ a * ‖f‖ ^ 2) := by
+  apply Real.rpow_add_mul_sq_le (by positivity)
+  rw [Real.rpow_one]
+  exact one_add_lambda_mul_norm_perModeConvolutionL2_sq_le lam hlam hT f
+
+theorem sqrt_one_add_lambda_mul_norm_perModeConvolutionL2_le (lam : ℝ) (hlam : 0 ≤ lam)
+    (hT : 0 ≤ T) (f : timeL2 ℝ T) :
+    Real.sqrt (1 + lam) * ‖perModeConvolutionL2 lam hlam hT f‖ ≤
+      Real.sqrt (T * (1 + T)) * ‖f‖ := by
+  apply (sq_le_sq₀ (by positivity) (by positivity)).mp
+  rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]
+  exact (one_add_lambda_mul_norm_perModeConvolutionL2_sq_le lam hlam hT f).trans
+    (mul_le_mul_of_nonneg_right (by linarith [heatSmoothingFactor_le hT, heatSmoothingFactor_nonneg hT]) (sq_nonneg _))
+
+theorem sqrt_mul_one_add_le_two_mul_sqrt (hT : 0 ≤ T) (hT1 : T ≤ 1) :
+    Real.sqrt (T * (1 + T)) ≤ 2 * Real.sqrt T := by
+  apply (sq_le_sq₀ (by positivity) (by positivity)).mp
+  rw [Real.sq_sqrt (by positivity), mul_pow, Real.sq_sqrt hT]
+  nlinarith
+
+theorem weighted_perModeConvolutionL2_add_one_le (a lam : ℝ) (hlam : 0 ≤ lam)
+    (hT : 0 ≤ T) (f : timeL2 ℝ T) :
+    (1 + lam) ^ (a + 1) * ‖perModeConvolutionL2 lam hlam hT f‖ ^ 2 ≤
+      Real.sqrt (T * (1 + T)) ^ 2 * ((1 + lam) ^ a * ‖f‖ ^ 2) := by
+  rw [Real.sq_sqrt (by positivity)]
+  exact (weighted_perModeConvolutionL2_add_one_le_smoothingFactor a lam hlam hT f).trans
+    (mul_le_mul_of_nonneg_right (by linarith [heatSmoothingFactor_le hT, heatSmoothingFactor_nonneg hT]) (by positivity))
+
+theorem weighted_perModeConvolutionL2_add_two_le (a lam : ℝ) (hlam : 0 ≤ lam)
+    (hT : 0 ≤ T) (f : timeL2 ℝ T) :
+    (1 + lam) ^ (a + 2) * ‖perModeConvolutionL2 lam hlam hT f‖ ^ 2 ≤
+      (1 + T) ^ 2 * ((1 + lam) ^ a * ‖f‖ ^ 2) :=
+  Real.rpow_add_two_mul_sq_le (by positivity) a (norm_nonneg _)
+    (one_add_lambda_mul_norm_perModeConvolutionL2_le lam hlam hT f)
 
 def perModeConvolutionDerivL2 (lam : ℝ) (hlam : 0 ≤ lam) {T : ℝ} (hT : 0 ≤ T) :
     timeL2 ℝ T →L[ℝ] timeL2 ℝ T :=
@@ -337,44 +339,6 @@ theorem perModeConvolutionDerivL2_coeFn (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 �
   have hconv := perModeConvolutionL2_coeFn lam hlam hT f
   filter_upwards [hsub, hsmul, hconv] with t ht1 ht2 ht3
   rw [ht1, Pi.sub_apply, ht2, Pi.smul_apply, ht3, smul_eq_mul]
-
-theorem perModeConvolutionDerivL2_sq_le (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 ≤ T)
-    (f : timeL2 ℝ T) :
-    ‖perModeConvolutionDerivL2 lam hlam hT f‖ ≤ 2 * ‖f‖ := by
-  refine timeL2_le_of_boundedContinuous
-    (φ := fun f => ‖perModeConvolutionDerivL2 lam hlam hT f‖)
-    (ψ := fun f => 2 * ‖f‖) (by fun_prop) (by fun_prop) (fun F => ?_) f
-  set Ffun : timeL2 ℝ T := BoundedContinuousFunction.toLp 2 (timeMeasure T) ℝ F
-  have hsq : ‖perModeConvolutionDerivL2 lam hlam hT Ffun‖ ^ 2 ≤ (2 * ‖Ffun‖) ^ 2 := by
-    have hnormsq : ‖perModeConvolutionDerivL2 lam hlam hT Ffun‖ ^ 2
-        = ∫ t in Set.Icc (0 : ℝ) T,
-            (F t - lam * perModeConvolution lam (fun s => F s) t) ^ 2 := by
-      rw [TimeSobolev.norm_sq_eq_integral]
-      refine integral_congr_ae ?_
-      filter_upwards [perModeConvolutionDerivL2_coeFn lam hlam hT Ffun,
-        BoundedContinuousFunction.coeFn_toLp 2 (timeMeasure T) ℝ F,
-        ae_restrict_mem measurableSet_Icc] with t ht htF htmem
-      rw [ht, Real.norm_eq_abs, sq_abs, htF,
-        perModeConvolution_boundedContinuous_eq lam F htmem]
-    rw [hnormsq]
-    have hbase := perModeConvolution_deriv_sq_integral_le lam hlam F.continuous hT
-    have hlhs : ∫ t in (0 : ℝ)..T, (F t - lam * perModeConvolution lam (fun s => F s) t) ^ 2
-        = ∫ t in Set.Icc (0 : ℝ) T,
-            (F t - lam * perModeConvolution lam (fun s => F s) t) ^ 2 :=
-      integral_zero_to_T_eq_Icc hT _
-    have hrhs : (∫ t in (0 : ℝ)..T, F t ^ 2)
-        = ∫ t in Set.Icc (0 : ℝ) T, F t ^ 2 :=
-      integral_zero_to_T_eq_Icc hT _
-    rw [hlhs, hrhs] at hbase
-    calc ∫ t in Set.Icc (0 : ℝ) T,
-          (F t - lam * perModeConvolution lam (fun s => F s) t) ^ 2
-        ≤ 4 * ∫ t in Set.Icc (0 : ℝ) T, F t ^ 2 := hbase
-      _ = (2 * ‖Ffun‖) ^ 2 := by
-          rw [show (2 * ‖Ffun‖) ^ 2 = 4 * ‖Ffun‖ ^ 2 from by ring,
-            norm_boundedContinuous_toLp_sq_eq F]
-  have h := Real.sqrt_le_sqrt hsq
-  rwa [Real.sqrt_sq (norm_nonneg _),
-    Real.sqrt_sq (mul_nonneg (by norm_num) (norm_nonneg _))] at h
 
 end DensityExtension
 
@@ -441,50 +405,69 @@ theorem perModeConvolutionL2_eq_toFunL2_boundedContinuous (lam : ℝ) (hlam : 0 
   filter_upwards [hlhs, hrhs, ae_restrict_mem measurableSet_Icc]
     with t ht hrt htmem
   rw [ht, hrt, TimeSobolev.timeH1.toFun_apply, TimeSobolev.timeH1.initial_mk, zero_add]
-  have hintcongr : (∫ s in (0 : ℝ)..t, (TimeSobolev.timeH1.mk (0 : ℝ) v).deriv s)
-      = ∫ s in (0 : ℝ)..t, (F s - lam * perModeConvolution lam (fun r => F r) s) := by
-    rw [TimeSobolev.timeH1.deriv_mk]
-    refine intervalIntegral.integral_congr_ae ?_
-    have hae : ∀ᵐ s ∂volume, s ∈ Set.Icc (0 : ℝ) T →
-        (v s) = F s - lam * perModeConvolution lam (fun r => F r) s := by
-      have h1 : ∀ᵐ s ∂volume, s ∈ Set.Icc (0 : ℝ) T →
-          (v s) = Ffun s - lam * perModeConvolution lam (fun r => Ffun r) s :=
-        (ae_restrict_iff' measurableSet_Icc).1 hvcoe
-      have h2 : ∀ᵐ s ∂volume, s ∈ Set.Icc (0 : ℝ) T → Ffun s = F s :=
-        (ae_restrict_iff' measurableSet_Icc).1 hFcoe
-      filter_upwards [h1, h2] with s hs1 hs2 hsmem
-      rw [hs1 hsmem, hs2 hsmem, perModeConvolution_boundedContinuous_eq lam F hsmem]
-    filter_upwards [hae] with s hs hsI
-    have hsmem : s ∈ Set.Icc (0 : ℝ) T := by
-      rw [Set.uIoc, min_eq_left htmem.1, max_eq_right htmem.1] at hsI
-      exact ⟨le_of_lt hsI.1, le_trans hsI.2 htmem.2⟩
-    rw [hs hsmem]
-  rw [hintcongr, ← perModeConvolution_eq_integral_deriv lam F t,
-    perModeConvolution_boundedContinuous_eq lam F htmem]
+  have he : ⇑v =ᵐ[timeMeasure T] fun s => F s - lam * perModeConvolution lam F s := by
+    filter_upwards [hvcoe, hFcoe, ae_restrict_mem measurableSet_Icc] with s hs hF hm
+    rw [hs, hF, perModeConvolution_boundedContinuous_eq lam F hm]
+  rw [TimeSobolev.timeH1.deriv_mk, he.intervalIntegral_eq_of_mem_Icc ⟨le_rfl, hT⟩ htmem,
+    ← perModeConvolution_eq_integral_deriv lam F, perModeConvolution_boundedContinuous_eq lam F htmem]
 
 theorem perModeConvolutionL2_eq_toFunL2 (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 ≤ T)
     (f : timeL2 ℝ T) :
     perModeConvolutionL2 lam hlam hT f =
       TimeSobolev.timeH1.toFunL2
         (TimeSobolev.timeH1.mk (0 : ℝ) (perModeConvolutionDerivL2 lam hlam hT f)) := by
-  have hkey : ‖perModeConvolutionL2 lam hlam hT f -
-      TimeSobolev.timeH1.toFunL2
-        (TimeSobolev.timeH1.mk (0 : ℝ) (perModeConvolutionDerivL2 lam hlam hT f))‖ ≤ 0 := by
-    refine timeL2_le_of_boundedContinuous
-      (φ := fun f => ‖perModeConvolutionL2 lam hlam hT f -
-        TimeSobolev.timeH1.toFunL2
-          (TimeSobolev.timeH1.mk (0 : ℝ) (perModeConvolutionDerivL2 lam hlam hT f))‖)
-      (ψ := fun _ => 0)
-      (((perModeConvolutionL2 lam hlam hT).continuous.sub
-        (continuous_toFunL2_mk_zero_deriv lam hlam hT)).norm)
-      continuous_const (fun F => ?_) f
-    simp only [perModeConvolutionL2_eq_toFunL2_boundedContinuous lam hlam hT F, sub_self,
-      norm_zero, le_refl]
-  have hzero : ‖perModeConvolutionL2 lam hlam hT f -
-      TimeSobolev.timeH1.toFunL2
-        (TimeSobolev.timeH1.mk (0 : ℝ) (perModeConvolutionDerivL2 lam hlam hT f))‖ = 0 :=
-    le_antisymm hkey (norm_nonneg _)
-  exact sub_eq_zero.mp (norm_eq_zero.mp hzero)
+  exact (BoundedContinuousFunction.toLp_denseRange ℝ (timeMeasure T) ℝ
+    (by norm_num : (2 : ℝ≥0∞) ≠ ∞)).eq
+    (perModeConvolutionL2_eq_toFunL2_boundedContinuous lam hlam hT)
+    (perModeConvolutionL2 lam hlam hT).continuous
+    (continuous_toFunL2_mk_zero_deriv lam hlam hT) f
+
+theorem perModeConvolution_eq_toFun (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 ≤ T)
+    (f : timeL2 ℝ T) :
+    EqOn (perModeConvolution lam f)
+      (timeH1.mk (0 : ℝ) (perModeConvolutionDerivL2 lam hlam hT f)).toFun (Icc 0 T) := by
+  rcases hT.eq_or_lt with rfl | ht
+  · intro t ht
+    rw [Icc_self, mem_singleton_iff] at ht
+    rw [ht, perModeConvolution_zero_left, timeH1.toFun_zero, timeH1.initial_mk]
+  · have h := perModeConvolutionL2_coeFn lam hlam hT f
+    rw [perModeConvolutionL2_eq_toFunL2] at h
+    exact Measure.eqOn_Icc_of_ae_eq volume ht.ne
+      (h.symm.trans (TimeSobolev.coeFn_ofContinuousOn _))
+      (continuousOn_perModeConvolution_timeL2 lam f hT) (timeH1.continuousOn_toFun _)
+
+/-- The full energy identity, including the final trace, for arbitrary L² input. -/
+theorem perModeConvolutionL2_energy (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 ≤ T)
+    (f : timeL2 ℝ T) :
+    ‖f‖ ^ 2 = ‖perModeConvolutionDerivL2 lam hlam hT f‖ ^ 2 +
+      ‖lam • perModeConvolutionL2 lam hlam hT f‖ ^ 2 + lam * (perModeConvolution lam f T) ^ 2 := by
+  have h := (timeH1.mk (0 : ℝ) (perModeConvolutionDerivL2 lam hlam hT f)
+    ).norm_deriv_add_smul_sq hT lam
+  rw [timeH1.initial_mk, timeH1.deriv_mk, ← perModeConvolutionL2_eq_toFunL2,
+    ← perModeConvolution_eq_toFun lam hlam hT f ⟨hT, le_rfl⟩, norm_zero, zero_pow (by decide : 2 ≠ 0),
+    sub_zero, Real.norm_eq_abs, sq_abs] at h
+  simpa only [perModeConvolutionDerivL2_apply, sub_add_cancel] using h
+
+/-- The energy identity controls both the derivative and the diffusion
+term, even on differences of two forcings. -/
+theorem firmlyNonexpansive_perModeConvolutionDerivL2 (lam : ℝ)
+    (hlam : 0 ≤ lam) (hT : 0 ≤ T) :
+    SubtypeFirmness.FirmlyNonexpansive (perModeConvolutionDerivL2 lam hlam hT) := by
+  refine SubtypeFirmness.firmlyNonexpansive_iff_norm_sq_add_residual_le.mpr fun f g => ?_
+  rw [← map_sub, perModeConvolutionDerivL2_apply, sub_sub_cancel]
+  exact (le_add_of_nonneg_right (mul_nonneg hlam (sq_nonneg _))).trans_eq
+    (perModeConvolutionL2_energy lam hlam hT (f - g)).symm
+
+theorem norm_perModeConvolutionDerivL2_le (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 ≤ T)
+    (f : timeL2 ℝ T) :
+    ‖perModeConvolutionDerivL2 lam hlam hT f‖ ≤ ‖f‖ := by
+  exact (firmlyNonexpansive_perModeConvolutionDerivL2 lam hlam hT).norm_le (map_zero _) f
+
+theorem perModeConvolutionDerivL2_sq_le (lam : ℝ) (hlam : 0 ≤ lam) (hT : 0 ≤ T)
+    (f : timeL2 ℝ T) :
+    ‖perModeConvolutionDerivL2 lam hlam hT f‖ ≤ 2 * ‖f‖ := by
+  exact (norm_perModeConvolutionDerivL2_le lam hlam hT f).trans
+    (le_mul_of_one_le_left (norm_nonneg _) (by norm_num))
 
 end FTC
 

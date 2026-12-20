@@ -1,6 +1,11 @@
+/-
+Source: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+-/
+
 import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.Analysis.Calculus.MeanValue
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.IEANTN.SecondaryDefinitions
+import Mathlib.Analysis.Complex.ExponentialBounds
+import ReasLib.NumberTheory.ExplicitBounds.PrimeError
 
 /-! The analytic bounds from BKLNW with their original input hypotheses. -/
 
@@ -18,15 +23,17 @@ We also assume a numerical verification $\theta(x) < x$ for $x \leq x_1$ for som
 
 structure Pre_inputs where
   ε : ℝ → ℝ
-  hε : ∀ b ≥ 0, ∀ x ≥ exp b, |ψ x - x| ≤ ε b * x
+  hε : ∀ b ≥ 0, PrimeError.NumericalBound Eψ (ε b) (exp b)
   x₁ : ℝ
   hx₁ : x₁ ≥ exp 7
   hx₁' : ∀ x ∈ Set.Ioc 0 x₁, θ x < x
 
-lemma Pre_inputs.epsilon_nonneg (I : Pre_inputs) {b : ℝ} (hb : 0 ≤ b) : 0 ≤ I.ε b := by
-  have := I.hε b hb (exp b) (by grind)
-  grw [←abs_nonneg] at this
-  apply nonneg_of_mul_nonneg_left this (by positivity)
+lemma Pre_inputs.psi_bound (I : Pre_inputs) {b : ℝ} (hb : 0 ≤ b) :
+    ∀ x ≥ exp b, |ψ x - x| ≤ I.ε b * x :=
+  (PrimeError.numericalBound_div_iff (F := ψ) (exp_pos b)).mp (I.hε b hb)
+
+lemma Pre_inputs.epsilon_nonneg (I : Pre_inputs) {b : ℝ} (hb : 0 ≤ b) : 0 ≤ I.ε b :=
+  (div_nonneg (abs_nonneg _) (exp_pos b).le).trans (I.hε b hb (exp b) le_rfl)
 
 @[blueprint
   "bklnw-lemma-11a"
@@ -39,7 +46,7 @@ theorem lemma_11a (I : Pre_inputs) {x : ℝ} (hx : x > 0) : θ x ≤ (1 + I.ε (
   have hx₁_pos : 1 ≤ I.x₁ := (one_le_exp (7).ofNat_nonneg).trans I.hx₁
   by_cases h : x ≤ I.x₁
   · grw [I.hx₁' x ⟨hx, h⟩, ← I.epsilon_nonneg (Real.log_nonneg hx₁_pos), add_zero, one_mul]
-  · grw [add_mul, theta_le_psi, ← I.hε _ (Real.log_nonneg hx₁_pos)] <;> grind [exp_log]
+  · grw [add_mul, theta_le_psi, ← I.psi_bound (Real.log_nonneg hx₁_pos)] <;> grind [exp_log]
 
 structure Inputs extends Pre_inputs where
   α : ℝ
@@ -484,7 +491,7 @@ theorem prop_4_a (I : Inputs) {b x : ℝ} (hx : exp b ≤ x) :
     _ ≤ ψ (x ^ (1 / 2 : ℝ)) := theta_le_psi _
     _ ≤ (1 + I.ε (log I.x₁)) * x ^ (1 / 2 : ℝ) := by
       have := (le_abs_self (ψ (x ^ (1 / 2 : ℝ)) - x ^ (1 / 2 : ℝ))).trans <|
-        I.hε (log I.x₁) hb.le (x ^ (1 / 2 : ℝ)) (exp_log (by linarith : 0 < I.x₁) ▸ hp).le
+        I.psi_bound hb.le (x ^ (1 / 2 : ℝ)) (exp_log (by linarith : 0 < I.x₁) ▸ hp).le
       linarith
 
 @[blueprint
@@ -511,7 +518,7 @@ theorem prop_4_b (I : Inputs) {b x : ℝ} (hb : 7 ≤ b) (hx : exp b ≤ x) :
     have : exp (b / 2) ≤ x ^ (1 / 2 : ℝ) := by
       rw [exp_half, ← sqrt_eq_rpow]
       exact sqrt_monotone hx
-    have := (le_abs_self _).trans <| I.hε (b / 2) (by linarith) (x ^ (1 / 2 : ℝ)) this
+    have := (le_abs_self _).trans <| I.psi_bound (b := b / 2) (by linarith) (x ^ (1 / 2 : ℝ)) this
     linarith
 
 @[blueprint
@@ -574,9 +581,9 @@ theorem thm_5 (I : Inputs) {b x : ℝ} (hb : b ≥ 7) (hx : x ≥ exp b) :
   _ ≤ I.a₁ b * x^(1/2:ℝ) + I.a₂ b * x^(1/3:ℝ) := by
     gcongr
     · unfold Inputs.a₁
-      by_cases h : b ≤ 2 * log I.x₁
-      · simp only [if_pos h, prop_4_a I hx]
-      · simp only [if_neg h, prop_4_b I hb hx]
+      split_ifs
+      · exact prop_4_a I hx
+      · exact prop_4_b I hb hx
     · unfold Inputs.a₂
       convert! cor_3_1 I hb hx
       rw [← Int.natCast_floor_eq_floor (div_nonneg (by linarith) (log_nonneg (by norm_num)))]; rfl
@@ -596,32 +603,6 @@ For this section we focus on estimates that are useful when $x$ is extremely lar
 /-
 Show that the function g in the proof of the following lemma is decreasing
 -/
-lemma g_decreasing_interval (A C : ℝ) (hA : 0 < A) (hC : 0 < C) (u v : ℝ) (hu : 4 * A ^ 2 / C ^ 2 ≤ u) (huv : u ≤ v) :
-    v ^ A * Real.exp (-C * Real.sqrt v) ≤ u ^ A * Real.exp (-C * Real.sqrt u) := by
-      -- Let $f(t) = t^A e^{-C\sqrt{t}}$. The derivative is $f'(t) = t^{A-1} e^{-C\sqrt{t}} (A - \frac{C}{2}\sqrt{t})$.
-      set f := fun t : ℝ => t ^ A * Real.exp (-C * Real.sqrt t)
-      have h_deriv : ∀ t > 0, deriv f t = t ^ (A - 1) * Real.exp (-C * Real.sqrt t) * (A - C / 2 * Real.sqrt t) := by
-        intro t ht; norm_num [ f, ht.ne', Real.sqrt_eq_rpow, Real.rpow_sub ht ]
-        rw [deriv_fun_mul, Real.deriv_rpow_const, _root_.deriv_exp]
-        · simp only [deriv.fun_neg', deriv_const_mul_field',
-          Real.deriv_rpow_const, mul_neg]
-          rw [rpow_sub_one (by linarith), rpow_sub_one (by linarith)]
-          ring
-        all_goals fun_prop (disch := linarith)
-      -- Since $4A^2/C^2 \le u \le v$, we have $f'(t) \le 0$ for $t \ge 4A^2/C^2$.
-      have h_deriv_nonpos : ∀ t > 0, 4 * A ^ 2 / C ^ 2 ≤ t → deriv f t ≤ 0 := by
-        intro t ht ht'; rw [ h_deriv t ht ] ; exact mul_nonpos_of_nonneg_of_nonpos ( mul_nonneg ( Real.rpow_nonneg ht.le _ ) ( Real.exp_nonneg _ ) ) ( sub_nonpos_of_le <| by rw [ div_le_iff₀ <| by positivity ] at *; nlinarith [ show 0 ≤ Real.sqrt t * C by positivity, Real.mul_self_sqrt ht.le ] ) ;
-      by_contra h_contra;
-      -- Apply the mean value theorem to $f$ on the interval $[u, v]$.
-      obtain ⟨c, hc⟩ : ∃ c ∈ Set.Ioo u v, deriv f c = (f v - f u) / (v - u) := by
-        apply_rules [ exists_deriv_eq_slope ];
-        · exact huv.lt_of_ne ( by rintro rfl; linarith );
-        · exact continuousOn_of_forall_continuousAt fun t ht => ContinuousAt.mul ( ContinuousAt.rpow continuousAt_id continuousAt_const <| Or.inr <| by linarith ) <| ContinuousAt.rexp <| ContinuousAt.mul continuousAt_const <| Real.continuous_sqrt.continuousAt;
-        · exact fun x hx => DifferentiableAt.differentiableWithinAt ( by exact DifferentiableAt.mul ( DifferentiableAt.rpow ( differentiableAt_id ) ( by norm_num ) ( by linarith [ hx.1, show 0 < u by exact lt_of_lt_of_le ( by positivity ) hu ] ) ) ( DifferentiableAt.exp ( DifferentiableAt.mul ( differentiableAt_const _ ) ( DifferentiableAt.sqrt ( differentiableAt_id ) ( by linarith [ hx.1, show 0 < u by exact lt_of_lt_of_le ( by positivity ) hu ] ) ) ) ) );
-      simp +zetaDelta only [gt_iff_lt, neg_mul, ge_iff_le, not_le, Set.mem_Ioo] at *
-      rw [ eq_div_iff ] at hc <;> nlinarith [ h_deriv_nonpos c ( by linarith [ show 0 < u by exact lt_of_lt_of_le ( by positivity ) hu ] ) ( by linarith ) ]
-
-
 @[blueprint
   "bklnw-lem-6"
   (title := "BKLNW Lemma 6")
@@ -637,40 +618,28 @@ where
 $$
 \mathcal{A}_k(b) = c_1 \cdot b^{c_2 + k} e^{-c_3\sqrt{b}}.
 $$ -/)
-  (proof := /-- We denote $g(x) = (\log x)^{c_2 + k} \exp(-c_3 (\log x)^{\frac{1}{2}})$. By \eqref{bklnw_3.3}, $|\theta(x) - x| < \frac{c_1 g(x) x}{(\log x)^k}$ for all $x \geq c_4$. It suffices to bound $g$: by calculus, $g(x)$ decreases when $\log x \geq \frac{4(c_2 + k)^2}{c_3^2}$. Therefore $|\theta(x) - x| \leq \frac{c_1 g(e^b) x}{(\log x)^k}$. Note that $c_1 g(e^b) = \mathcal{A}_k(b)$ and the condition on $b$ follows from the conditions $e^b \geq c_4$ and $b \geq \frac{4(c_2 + k)^2}{c_3^2}$. -/)
+  (proof := /-- Apply the uniform numerical estimate after multiplying
+  by the logarithmic weight. -/)
   (latexEnv := "lemma")
   (discussion := 854)]
 theorem lem_6 {c₁ c₂ c₃ c₄ k b x : ℝ} (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) (hc₃ : 0 < c₃) (hc₄ : 0 < c₄)
-    (hθ : Eθ.classicalBound c₁ c₂ c₃ 1 c₄)
+    (hθ : PrimeError.ClassicalBound Eθ c₁ c₂ c₃ 1 c₄)
     (hk : 0 < k)
     (hb : b ≥ max (log c₄) (((4 * (c₂ + k) ^ 2) / (c₃ ^ 2))))
     (hx : x ≥ exp b) :
     let A := c₁ * b ^ (c₂ + k) * exp (-c₃ * sqrt b)
     Eθ x ≤ A / (log x) ^ k := by
-      /-NOTE: the hypothesis `hb` is modified from the original source material \cite{BKLNW}, from b ≥ log ((4 * (c₂ + k) ^ 2) / (c₃ ^ 2))) to b ≥ ((4 * (c₂ + k) ^ 2) / (c₃ ^ 2))).
-      This corresponds to the fact that in the proof sketch above, the claim "$g(x)$ decreases when $\log x \geq \frac{4(c_2 + k)^2}{c_3^2}$" should be "$g(x)$ decreases when $\log x \geq \frac{4(c_2 + k)^2}{c_3^2}$."  -/
-      -- By `hθ`, we have $E_\theta(x) \le c_1 (\log x)^{c_2} e^{-c_3\sqrt{\log x}}$.
-      have h_bound : Eθ x ≤ c₁ * (Real.log x) ^ c₂ * Real.exp (-c₃ * Real.sqrt (Real.log x)) := by
-        convert hθ x _ using 1 <;> norm_num;
-        · unfold admissible_bound ; norm_num;
-          exact Or.inl <| Or.inl <| Real.sqrt_eq_rpow _;
-        · exact le_trans ( Real.log_le_iff_le_exp ( by positivity ) |>.1 ( le_trans ( le_max_left _ _ ) hb ) ) hx;
-      -- By `g_decreasing_interval` with $A = c_2+k$ and $C = c_3$, $g$ is decreasing on $[4(c_2+k)^2/c_3^2, \infty)$.
-      have h_decreasing : ∀ u v : ℝ, 4 * (c₂ + k) ^ 2 / c₃ ^ 2 ≤ u → u ≤ v → v ^ (c₂ + k) * Real.exp (-c₃ * Real.sqrt v) ≤ u ^ (c₂ + k) * Real.exp (-c₃ * Real.sqrt u) := by
-        -- Apply the lemma g_decreasing_interval with A = c₂ + k and C = c₃.
-        apply g_decreasing_interval (c₂ + k) c₃ (by linarith) (by linarith);
-      -- Since $b \ge 4(c_2+k)^2/c_3^2$, we have $b \le \log x$.
-      have h_log_x_ge_b : b ≤ Real.log x := by
-        exact le_trans ( by norm_num ) ( Real.log_le_log ( by positivity ) hx );
-      have := h_decreasing b ( Real.log x ) ( by linarith [ le_max_right ( Real.log c₄ ) ( 4 * ( c₂ + k ) ^ 2 / c₃ ^ 2 ) ] ) h_log_x_ge_b; simp_all +decide only [ge_iff_le, sup_le_iff, neg_mul,
-        Real.rpow_add
-            (show 0 < Real.log x from
-              lt_of_lt_of_le
-                (by
-                  linarith [le_max_left (Real.log c₄) (4 * (c₂ + k) ^ 2 / c₃ ^ 2),
-                    le_max_right (Real.log c₄) (4 * (c₂ + k) ^ 2 / c₃ ^ 2),
-                    show 0 < 4 * (c₂ + k) ^ 2 / c₃ ^ 2 by positivity])
-                h_log_x_ge_b)]
-      rw [ le_div_iff₀ ( Real.rpow_pos_of_pos ( show 0 < Real.log x from lt_of_lt_of_le ( by linarith [ show 0 < 4 * ( c₂ + k ) ^ 2 / c₃ ^ 2 by positivity ] ) h_log_x_ge_b ) _ ) ] ; nlinarith [ Real.rpow_pos_of_pos ( show 0 < Real.log x from lt_of_lt_of_le ( by linarith [ show 0 < 4 * ( c₂ + k ) ^ 2 / c₃ ^ 2 by positivity ] ) h_log_x_ge_b ) k ] ;
+  have hc := add_pos hc₂ hk
+  have hb₀ : 0 < b :=
+    lt_of_lt_of_le (by positivity) ((le_max_right ..).trans hb)
+  have h₀ : c₄ ≤ exp b := (log_le_iff_le_exp hc₄).mp ((le_max_left ..).trans hb)
+  have h₁ : exp (1 * (2 * (c₂ + k) / c₃) ^ 2) ≤ exp b := by
+    apply exp_le_exp.mpr
+    rw [one_mul, div_pow, mul_pow, show (2 : ℝ)^2 = 4 by norm_num]
+    exact (le_max_right ..).trans hb
+  have h := hθ.mul_rpow hc₁.le hc hc₃ zero_lt_one h₀ h₁ x hx
+  apply (le_div_iff₀ (rpow_pos_of_pos (hb₀.trans_le
+    ((le_log_iff_exp_le ((exp_pos b).trans_le hx)).mpr hx)) k)).mpr
+  simpa only [PrimeError.admissible, div_one, log_exp, sqrt_eq_rpow] using h
 
 end BKLNW

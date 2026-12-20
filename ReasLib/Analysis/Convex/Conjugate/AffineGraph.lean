@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -275,7 +276,7 @@ theorem fenchelConjugate_partialAffine_tucker (n m : Nat) (hn : 0 < n) (hm : 0 <
         xStar (Fin.castAdd m j) =
           (∑ i : Fin m, (-α i j) * xStar (Fin.natAdd n i)) + α0 j)
   · -- Dual-feasible: the supremum is the constant value.
-    rw [if_pos hxStar]
+    rw [ite_eq_left hxStar]
     have hRHS :
         (((∑ i : Fin m, (-αi0 i) * xStar (Fin.natAdd n i) : Real) : EReal) + (α00 : EReal)) =
           (const : EReal) := by
@@ -410,7 +411,7 @@ theorem fenchelConjugate_partialAffine_tucker (n m : Nat) (hn : 0 < n) (hm : 0 <
                     ⊤))) := hx0_le_sSup
       exact hle
   · -- Dual-infeasible: the supremum is `⊤`.
-    rw [if_neg hxStar]
+    rw [ite_eq_right hxStar]
     -- Show `sSup ... = ⊤` by comparing all real upper bounds.
     refine EReal.eq_of_forall_le_coe_iff (a := _) (b := (⊤ : EReal)) (fun μ => ?_)
     constructor

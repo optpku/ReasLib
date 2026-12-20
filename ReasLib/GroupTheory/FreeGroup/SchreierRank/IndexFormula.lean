@@ -1,4 +1,9 @@
 /-
+Source: https://github.com/Arthur742Ramos/KuroshSubgroupTheorem
+Project credit: https://github.com/optpku/ReasBook
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: ReasBook Team
 -/

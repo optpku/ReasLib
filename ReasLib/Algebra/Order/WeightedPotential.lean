@@ -2,6 +2,7 @@
 Copyright (c) 2024 Yuxuan Wu, Chenyi Li. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuxuan Wu, Chenyi Li
+Project repository: https://github.com/optpku/ReasLib
 -/
 module
 public import Mathlib.Algebra.Order.Ring.Basic

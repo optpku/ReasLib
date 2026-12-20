@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/SheetFlows/Trajectories.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.ScheduledForce
 
@@ -62,42 +67,42 @@ theorem stageState_final {m : ℕ} (v : Fin m → Space → Space) (a : Space) :
   simpa only [Fin.is_lt, ite_true] using stageState_eq_sum v a (le_refl m)
 
 def launchPath {m : ℕ} (v : Fin m → Space → Space) (a : Space) (t : ℝ) : Space :=
-  a + ∑ i : Fin m, pulseClock (slotLeft m i) (slotRight m i) t • stageIncrement v a i
+  a + ∑ i : Fin m, Real.smoothStep (slotLeft m i) (slotRight m i) t • stageIncrement v a i
 
 theorem launchPath_start {m : ℕ} (v : Fin m → Space → Space) (a : Space)
     {t : ℝ} (ht : t ≤ 1/4) : launchPath v a t = a := by
-  have he (i : Fin m) : pulseClock (slotLeft m i) (slotRight m i) t = 0 :=
-    pulseClock_zero (slot_bounds i).2.1 (ht.trans (slot_bounds i).1)
+  have he (i : Fin m) : Real.smoothStep (slotLeft m i) (slotRight m i) t = 0 :=
+    Real.smoothStep.eq_zero (slot_bounds i).2.1 (ht.trans (slot_bounds i).1)
   simp [launchPath, he]
 
 theorem launchPath_finish {m : ℕ} (v : Fin m → Space → Space) (a : Space)
     {t : ℝ} (ht : 3/4 ≤ t) : launchPath v a t = stageState v a m := by
-  have he (i : Fin m) : pulseClock (slotLeft m i) (slotRight m i) t = 1 :=
-    pulseClock_one (slot_bounds i).2.1 ((slot_bounds i).2.2.trans ht)
+  have he (i : Fin m) : Real.smoothStep (slotLeft m i) (slotRight m i) t = 1 :=
+    Real.smoothStep.eq_one (slot_bounds i).2.1 ((slot_bounds i).2.2.trans ht)
   simp only [launchPath, he, one_smul, stageState_final]
 
 theorem launchPath_contDiff {m : ℕ} (v : Fin m → Space → Space) (a : Space) :
     ContDiff ℝ (⊤ : ℕ∞) (launchPath v a) := by
   exact contDiff_const.add (ContDiff.sum (fun i _ =>
-    (pulseClock_contDiff _ _).smul contDiff_const))
+    (Real.smoothStep.contDiff _ _).smul contDiff_const))
 
 theorem launchPath_active {m : ℕ} (v : Fin m → Space → Space) (a : Space)
     (i : Fin m) {t : ℝ} (ht : t ∈ Set.Icc (slotLeft m i) (slotRight m i)) :
     launchPath v a t = stageState v a i.val +
-      pulseClock (slotLeft m i) (slotRight m i) t • stageIncrement v a i := by
+      Real.smoothStep (slotLeft m i) (slotRight m i) t • stageIncrement v a i := by
   classical
   have he (j : Fin m) :
-      pulseClock (slotLeft m j) (slotRight m j) t • stageIncrement v a j =
+      Real.smoothStep (slotLeft m j) (slotRight m j) t • stageIncrement v a j =
       (if j.val < i.val then stageIncrement v a j else 0) +
       (if j = i then
-        pulseClock (slotLeft m i) (slotRight m i) t • stageIncrement v a i else 0) := by
+        Real.smoothStep (slotLeft m i) (slotRight m i) t • stageIncrement v a i else 0) := by
     rcases lt_trichotomy j i with hji | rfl | hij
     · have hjt := (slot_ordered hji).le.trans ht.1
-      rw [pulseClock_one (slot_bounds j).2.1 hjt]
+      rw [Real.smoothStep.eq_one (slot_bounds j).2.1 hjt]
       simp [hji, hji.ne]
     · simp
     · have hjt := ht.2.trans (slot_ordered hij).le
-      rw [pulseClock_zero (slot_bounds j).2.1 hjt]
+      rw [Real.smoothStep.eq_zero (slot_bounds j).2.1 hjt]
       simp [not_lt_of_gt hij, hij.ne']
   unfold launchPath
   rw [Finset.sum_congr rfl (fun j (_ : j ∈ (Finset.univ : Finset (Fin m))) => he j)]
@@ -115,36 +120,36 @@ theorem axialField_straightInvariant (i : Fin 3) (g : Space → ℝ) :
 theorem launchPath_hasDerivAt {m : ℕ} (v : Fin m → Space → Space)
     (hv : ∀ i, StraightInvariant (v i)) (a : Space) (t : ℝ) :
     HasDerivAt (launchPath v a)
-      (∑ i : Fin m, localPulse (slotLeft m i) (slotRight m i) t • v i (launchPath v a t)) t := by
+      (∑ i : Fin m, Real.smoothPulse (slotLeft m i) (slotRight m i) t • v i (launchPath v a t)) t := by
   have h : HasDerivAt (launchPath v a)
-      (∑ i, localPulse (slotLeft m i) (slotRight m i) t • stageIncrement v a i) t := by
+      (∑ i, Real.smoothPulse (slotLeft m i) (slotRight m i) t • stageIncrement v a i) t := by
     convert (hasDerivAt_const t a).fun_add
       (HasDerivAt.fun_sum (u := Finset.univ) (fun i _ =>
-        (((pulseClock_contDiff (slotLeft m i) (slotRight m i)).differentiable (by simp)
+        (((Real.smoothStep.contDiff (slotLeft m i) (slotRight m i)).differentiable (by simp)
           t).hasDerivAt.smul_const (stageIncrement v a i)))) using 1 <;>
-      first | rfl | simp only [zero_add, localPulse]
-  suffices he : (∑ i : Fin m, localPulse (slotLeft m i) (slotRight m i) t • v i (launchPath v a t)) =
-      (∑ i : Fin m, localPulse (slotLeft m i) (slotRight m i) t • stageIncrement v a i) by
+      first | rfl | simp only [zero_add, Real.smoothPulse]
+  suffices he : (∑ i : Fin m, Real.smoothPulse (slotLeft m i) (slotRight m i) t • v i (launchPath v a t)) =
+      (∑ i : Fin m, Real.smoothPulse (slotLeft m i) (slotRight m i) t • stageIncrement v a i) by
     rw [he]
     exact h
   apply Finset.sum_congr rfl
   intro i _
-  by_cases hi : localPulse (slotLeft m i) (slotRight m i) t = 0
+  by_cases hi : Real.smoothPulse (slotLeft m i) (slotRight m i) t = 0
   · rw [hi, zero_smul, zero_smul]
   · have hleft : slotLeft m i < t := by
       by_contra h
-      exact hi (localPulse_zero_left (slot_bounds i).2.1 (le_of_not_gt h))
+      exact hi (Real.smoothPulse.eq_zero_of_le (slot_bounds i).2.1 (le_of_not_gt h))
     have hright : t < slotRight m i := by
       by_contra h
-      exact hi (localPulse_zero_right (slot_bounds i).2.1 (le_of_not_gt h))
+      exact hi (Real.smoothPulse.eq_zero_of_ge (slot_bounds i).2.1 (le_of_not_gt h))
     rw [launchPath_active v a i ⟨hleft.le, hright.le⟩]
-    exact congrArg (localPulse (slotLeft m i) (slotRight m i) t • ·)
+    exact congrArg (Real.smoothPulse (slotLeft m i) (slotRight m i) t • ·)
       (hv i (stageState v a i.val) _)
 
 theorem launchPath_periodic_ode {m : ℕ} (v : Fin m → Space → Space)
     (hv : ∀ i, StraightInvariant (v i)) (a : Space) {t : ℝ} (ht : t ∈ Set.Icc 0 1) :
     HasDerivAt (launchPath v a) (scheduleVelocity v t (launchPath v a t)) t := by
-  have he (i : Fin m) : scheduledPulse m i t = localPulse (slotLeft m i) (slotRight m i) t :=
+  have he (i : Fin m) : scheduledPulse m i t = Real.smoothPulse (slotLeft m i) (slotRight m i) t :=
     periodicPulse_on_chart (slot_bounds i).2.1 (by linarith [(slot_bounds i).1])
       (by linarith [(slot_bounds i).2.2]) ht
   simpa only [scheduleVelocity, he] using launchPath_hasDerivAt v hv a t

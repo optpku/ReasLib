@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.DualPair.PairSumNegation
 
 set_option autoImplicit false
@@ -80,7 +85,7 @@ lemma exists_pairTheta_flip V' (l : G E t') (hl : V'.x.1 * l.mat = star (flipIde
   ⟨(b⁻¹ * upsilonU1 ^ card n).1 l.det / z, by simpa, by
     cases ht; intros; have : z ≠ 0 := by grind [norm_zero]
     simp [ext_mat (g' := l * .neg _) (by simpa), *, pairTheta, field, flipCoords_map_omega,
-    rep_apply_apply, ← onHom.map_mul, mul_pow]⟩
+    MonoidHom.apply_apply_eq_mul, ← onHom.map_mul, mul_pow]⟩
 
 /-- The ℂ-algebra map on polynomials sending the variable X_(τ,i,j) to −s_i t_j X_(τ,j,i):
 transposition with signs. -/

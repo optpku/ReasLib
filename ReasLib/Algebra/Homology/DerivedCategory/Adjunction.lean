@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import Mathlib.CategoryTheory.Localization.Adjunction
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Naturality
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

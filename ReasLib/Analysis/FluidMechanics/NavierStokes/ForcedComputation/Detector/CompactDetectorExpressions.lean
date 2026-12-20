@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/CompactDetectorExpressions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.ClockedVector
 
@@ -30,10 +34,8 @@ structure PlanarJetOracle (F : PlanarComponents) where
   bound : List (Fin 4) → Fin 2 → ℚ
   bound_nonneg : ∀ α j, 0 ≤ bound α j
   jet_bound : ∀ α j y, |componentJet F α j y| ≤ (bound α j : ℝ)
-  enclose : List (Fin 4) → Fin 2 → RationalSpaceTime → ℕ → QBall
-  enclose_contains : ∀ α j q n, (enclose α j q n).Contains
-    (componentJet F α j (rationalPoint q))
-  enclose_converges : ∀ α j q, QBall.Converges (enclose α j q)
+  enclose : List (Fin 4) → Fin 2 → RationalSpaceTime → ℕ → RatBall
+  enclose_approximates : ∀ α j q, RatBall.Approximates (enclose α j q)
     (componentJet F α j (rationalPoint q))
 
 inductive DetectorExpr

@@ -1,3 +1,8 @@
+/-
+Project credit: https://github.com/TropicalFatFish/ReasBook-integer-programming
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -9,7 +14,7 @@ Attribution scope: project formalization contributors, confirmed by the submitte
 
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Analysis.Normed.Module.Basic

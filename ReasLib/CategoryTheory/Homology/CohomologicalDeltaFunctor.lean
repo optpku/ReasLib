@@ -4,6 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/CategoryTheory/Abelian/DeltaFunctor/Basic.lean
+-/
+
 module
 
 public import Mathlib.Algebra.Homology.ExactSequence
@@ -65,14 +72,6 @@ structure Hom (F G : CohomologicalDeltaFunctor A B) where
   comm ⦃S : ShortComplex A⦄ (hS : S.ShortExact) (n : ℕ) :
     CommSq ((app n).app S.X₃) (F.δ hS n) (G.δ hS n) ((app (n + 1)).app S.X₁)
 
-namespace Hom
-
-end Hom
-
-namespace HomIso
-
-end HomIso
-
 /-- A cohomological delta functor is universal when every degree-zero natural
 transformation out of it extends uniquely to a morphism of delta functors. -/
 @[stacks 010S]
@@ -80,10 +79,6 @@ class IsUniversal (F : CohomologicalDeltaFunctor A B) : Prop where
   /-- The universal degree-zero extension property. -/
   existsUnique_hom (G : CohomologicalDeltaFunctor A B) (t : (F.F 0).obj ⟶ (G.F 0).obj) :
     ∃! τ : Hom F G, τ.app 0 = t
-
-namespace IsUniversal
-
-end IsUniversal
 
 end CohomologicalDeltaFunctor
 

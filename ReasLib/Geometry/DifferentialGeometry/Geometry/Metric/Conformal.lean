@@ -1,7 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Euclidean
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Scaling
 import Mathlib.Geometry.Manifold.Riemannian.Basic
-
-
 
 noncomputable section
 
@@ -15,8 +20,6 @@ open DifferentialGeometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
 
 def conformalMetric (g : SmoothRiemannianMetric I M) (f : M → ℝ)
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) : SmoothRiemannianMetric I M where
@@ -33,15 +36,5 @@ def conformalMetric (g : SmoothRiemannianMetric I M) (f : M → ℝ)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M)
     (v w : TangentSpace I x) :
     (conformalMetric g f hf).inner x v w = Real.exp (2 * f x) * g.inner x v w := rfl
-
-
-def euclideanMetric (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] :
-    SmoothRiemannianMetric 𝓘(ℝ, V) V :=
-  { riemannianMetricVectorSpace V with
-    contMDiff := (riemannianMetricVectorSpace V).contMDiff.of_le le_top }
-
-@[simp] theorem euclideanMetric_inner (V : Type*) [NormedAddCommGroup V]
-    [InnerProductSpace ℝ V] (x v w : V) :
-    (euclideanMetric V).inner x v w = inner ℝ v w := rfl
 
 end DifferentialGeometry.Geometry

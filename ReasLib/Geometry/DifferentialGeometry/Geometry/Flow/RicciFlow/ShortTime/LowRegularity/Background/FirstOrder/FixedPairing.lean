@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceFirstDerivativePairingBounds
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Forcing.GalerkinTerms
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.H2H3FirstOrder
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.ForcingTerms
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.SecondOrderSobolevBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.FiniteSpectral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScaleCauchySchwarz
@@ -41,7 +47,7 @@ def galerkinFirstOrderActionFixedVectorBackground
     (g gBase : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 ≤ R) (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
@@ -53,7 +59,7 @@ def galerkinFirstOrderActionFixedVectorBackground
       (galerkinCoreRep (I := I) (M := M) g R F c)
   let hT := galerkinRepFib (I := I) (M := M) g hR hreal F c
   let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
-  smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ)
+  ccTensorToHs (I := I) (M := M) g 2 ((1 : ℕ) : ℝ)
     (operatorFieldApply (I := I) (M := M) g 3 2
       (lowerScaleFirstOrderCoefficientBackgroundDifference (I := I) (M := M) g gBase T hδ hT hZ)
       (iteratedCovGrad (I := I) g 0 2 1 T))
@@ -62,7 +68,7 @@ def galerkinFirstOrderActionFixedPairingBackground
     (g gBase : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 ≤ R) (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
@@ -77,7 +83,7 @@ def galerkinFirstOrderActionRemainderVectorBackground
     (g gBase : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 ≤ R) (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
@@ -91,7 +97,7 @@ def galerkinFirstOrderActionRemainderVectorBackground
   let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
   let AB := lowerScaleActionCoefficients (I := I) (M := M) g gBase T hδ hT hZ
   let AS := lowerScaleActionCoefficients (I := I) (M := M) g g T hδ hT hZ
-  smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ)
+  ccTensorToHs (I := I) (M := M) g 2 ((1 : ℕ) : ℝ)
     (AB.secondOrderAction (I := I) (M := M) T +
       operatorFieldApply (I := I) (M := M) g 2 2 AB.zeroOrderCoefficient T +
       operatorFieldApply (I := I) (M := M) g 3 2 AS.firstOrderCoefficient
@@ -101,17 +107,17 @@ theorem galerkinTermVecBackground_split
     (g gBase : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 ≤ R) (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
     (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
     (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
-    galerkinActionVectorBackground (I := I) (M := M) g gBase hR hδ hreal F c =
+    galerkinActionVector (I := I) (M := M) g gBase hR hδ hreal F c =
       galerkinFirstOrderActionRemainderVectorBackground (I := I) (M := M) g gBase hR hδ hreal F c +
         galerkinFirstOrderActionFixedVectorBackground (I := I) (M := M) g gBase hR hδ hreal F c := by
-  simp only [galerkinActionVectorBackground, galerkinFirstOrderActionRemainderVectorBackground, galerkinFirstOrderActionFixedVectorBackground, lowerScaleFirstOrderCoefficientBackgroundDifference]
-  rw [← smoothCcToTensorHs_add]
+  simp only [galerkinActionVector, galerkinFirstOrderActionRemainderVectorBackground, galerkinFirstOrderActionFixedVectorBackground, lowerScaleFirstOrderCoefficientBackgroundDifference]
+  rw [← ccTensorToHs_add]
   apply congrArg
   simp only [LowerScaleActionCoefficients.firstOrderAction, operatorFieldApplication_sub_left]
   abel
@@ -120,7 +126,7 @@ def galerkinFirstOrderActionRemainderPairingBackground
     (g gBase : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 ≤ R) (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
@@ -135,14 +141,14 @@ theorem galerkinTermPair3_split
     (g gBase : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 ≤ R) (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
     (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 2))
     (c : TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
     (∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
-      (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+      (c i * (galerkinActionVector (I := I) (M := M) g gBase
         hR hδ hreal F c).coeff i)) =
       galerkinFirstOrderActionRemainderPairingBackground (I := I) (M := M) g gBase
           hR hδ hreal F c 3 +
@@ -195,7 +201,7 @@ theorem galerkinTermPair3_diag
     (g gBase : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 ≤ R) (hδ : δ < 1) (hδ0 : 0 ≤ δ) (hδ3 : δ ≤ 1 / 3)
     (hreal : ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
@@ -210,7 +216,7 @@ theorem galerkinTermPair3_diag
     let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
     let A := lowerScaleActionCoefficients (I := I) (M := M) g gBase T hδ hT hZ
     θ * (∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
-        (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+        (c i * (galerkinActionVector (I := I) (M := M) g gBase
           hR hδ hreal F c).coeff i)) =
       tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmoothIter (I := I) g 0 2 2 T).toFun
@@ -243,14 +249,14 @@ theorem galerkinTermPair3_diag
     1 2 θ hA
   rw [← hrep] at hpair
   have hgal :
-      galerkinActionVectorBackground (I := I) (M := M) g gBase hR hδ hreal F c =
-        smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ)
+      galerkinActionVector (I := I) (M := M) g gBase hR hδ hreal F c =
+        ccTensorToHs (I := I) (M := M) g 2 ((1 : ℕ) : ℝ)
           (A.secondOrderAction (I := I) (M := M) T +
             A.firstOrderAction (I := I) (M := M) T) := by
-    dsimp only [galerkinActionVectorBackground, A, T, hT, hZ]
+    dsimp only [galerkinActionVector, A, T, hT, hZ]
   rw [hgal]
   have hcoeff (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
-      (smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ)
+      (ccTensorToHs (I := I) (M := M) g 2 ((1 : ℕ) : ℝ)
         (A.secondOrderAction (I := I) (M := M) T +
           A.firstOrderAction (I := I) (M := M) T)).coeff i =
         tensorL2Coeff (I := I) (M := M)
@@ -258,7 +264,7 @@ theorem galerkinTermPair3_diag
           (SmoothCcTensor.toL2
             (A.secondOrderAction (I := I) (M := M) T +
               A.firstOrderAction (I := I) (M := M) T)) i :=
-    smoothCcToTensorHs_coeff (I := I) (M := M) g _ _ i
+    ccTensorToHs_coeff (I := I) (M := M) g 2 _ _ i
   simp_rw [hcoeff]
   have hthree : (((1 + 2 : ℕ) : ℝ)) = (3 : ℝ) := by norm_num
   rw [hthree] at hpair
@@ -274,7 +280,7 @@ theorem galerkinTermPair4_diag
     (g gBase : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 ≤ R) (hδ : δ < 1) (hδ0 : 0 ≤ δ) (hδ3 : δ ≤ 1 / 3)
     (hreal : ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
@@ -289,7 +295,7 @@ theorem galerkinTermPair4_diag
     let hZ := zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR hreal
     let A := lowerScaleActionCoefficients (I := I) (M := M) g gBase T hδ hT hZ
     θ * (∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
-        (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+        (c i * (galerkinActionVector (I := I) (M := M) g gBase
           hR hδ hreal F c).coeff i)) =
       tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmoothIter (I := I) g 0 2 3 T).toFun
@@ -322,14 +328,14 @@ theorem galerkinTermPair4_diag
     1 3 θ hA
   rw [← hrep] at hpair
   have hgal :
-      galerkinActionVectorBackground (I := I) (M := M) g gBase hR hδ hreal F c =
-        smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ)
+      galerkinActionVector (I := I) (M := M) g gBase hR hδ hreal F c =
+        ccTensorToHs (I := I) (M := M) g 2 ((1 : ℕ) : ℝ)
           (A.secondOrderAction (I := I) (M := M) T +
             A.firstOrderAction (I := I) (M := M) T) := by
-    dsimp only [galerkinActionVectorBackground, A, T, hT, hZ]
+    dsimp only [galerkinActionVector, A, T, hT, hZ]
   rw [hgal]
   have hcoeff (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
-      (smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ)
+      (ccTensorToHs (I := I) (M := M) g 2 ((1 : ℕ) : ℝ)
         (A.secondOrderAction (I := I) (M := M) T +
           A.firstOrderAction (I := I) (M := M) T)).coeff i =
         tensorL2Coeff (I := I) (M := M)
@@ -337,7 +343,7 @@ theorem galerkinTermPair4_diag
           (SmoothCcTensor.toL2
             (A.secondOrderAction (I := I) (M := M) T +
               A.firstOrderAction (I := I) (M := M) T)) i :=
-    smoothCcToTensorHs_coeff (I := I) (M := M) g _ _ i
+    ccTensorToHs_coeff (I := I) (M := M) g 2 _ _ i
   simp_rw [hcoeff]
   have hfour : (((1 + 3 : ℕ) : ℝ)) = (4 : ℝ) := by norm_num
   rw [hfour] at hpair
@@ -348,7 +354,6 @@ theorem galerkinTermPair4_diag
       g gBase T hδ hT hZ = A := rfl
   rw [hAfold]
   exact hpair
-
 
 theorem galerkinFirstOrderActionFixedPairing_h3_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -363,7 +368,7 @@ theorem galerkinFirstOrderActionFixedPairing_h3_bound
           ∀ {R δ : ℝ}, (hR : 0 ≤ R) → (hRcap : R ≤ 1) →
           (hδ_le : δ ≤ δ₀) → 0 ≤ δ →
           (hreal : ∀ T : SmoothCcTensor g 0 2,
-            ‖smoothCcToTensorHs (I := I) (M := M) g
+            ‖ccTensorToHs (I := I) (M := M) g 2
               (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
               gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g T) δ) →
@@ -381,7 +386,8 @@ theorem galerkinFirstOrderActionFixedPairing_h3_bound
     exists_lowerScaleFirstOrderCoefficient_backgroundDifference_covariantJetNormSq_two_uniform_bound (I := I) (M := M) hDim gBase hΛ hδ₀
   intro η hη g hEq hjet
   obtain ⟨Capp, hCapp, happ⟩ :=
-    operatorFieldApplication_h2_h3_h2 (I := I) (M := M) hDim g 2 2
+    exists_ccTensorToHs_operatorFieldApply_iteratedCovGrad_le hDim g 2 2 1 2
+      (σ := 3) (τ := 2) (by decide) (by norm_num) (by norm_num)
   let K : ℝ := Capp * Bc 1
   let G : ℝ := η⁻¹ * K ^ 2
   have hK : 0 ≤ K := mul_nonneg hCapp (hBc 1 zero_le_one)
@@ -400,7 +406,7 @@ theorem galerkinFirstOrderActionFixedPairing_h3_bound
     operatorFieldApply (I := I) (M := M) g 3 2 Correction
       (iteratedCovGrad (I := I) g 0 2 1 T)
   have hT2smooth :
-      ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) T‖ ≤ R := by
+      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R := by
     have hraw := symm_h2_of_state (I := I) (M := M) g
         (galerkinCoreRep (I := I) (M := M) g R F c)
         (galerkinCoreRep_ball (I := I) (M := M) g hR F c)
@@ -408,7 +414,6 @@ theorem galerkinFirstOrderActionFixedPairing_h3_bound
     simpa only [T] using hraw
   have hT2 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ 1 := by
-    rw [norm_ccHs_eq_smoothHs]
     exact hT2smooth.trans hRcap
   have hCorrection : covariantJetNormSq (I := I) (M := M) g 2 Correction ≤ (Bc 1) ^ 2 := by
     simpa only [Correction] using
@@ -423,27 +428,25 @@ theorem galerkinFirstOrderActionFixedPairing_h3_bound
         (sq_nonneg (c i))
   have hT3 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ≤ Real.sqrt E3 := by
-    rw [norm_ccHs_eq_smoothHs]
     simpa only [T, E3] using
       galerkinRepHs_le (I := I) (M := M) g (3 : ℝ) hR F c
   have hY :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
         K * Real.sqrt E3 := by
-    have hact := happ Correction T (Bc 1) (hBc 1 zero_le_one)
-      (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hCorrection)
+    have hact := happ Correction T (Bc 1) (hBc 1 zero_le_one) hCorrection
     have hmul := mul_le_mul_of_nonneg_left hT3
       (mul_nonneg hCapp (hBc 1 zero_le_one))
     exact hact.trans (by simpa only [K] using hmul)
   have hvec :
       galerkinFirstOrderActionFixedVectorBackground (I := I) (M := M) g gBase hR hδ_lt hreal F c =
-        smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ) Y := by
+        ccTensorToHs (I := I) (M := M) g 2 ((1 : ℕ) : ℝ) Y := by
     rfl
   have hmass :
       (∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (2 : ℝ) *
           ((galerkinFirstOrderActionFixedVectorBackground (I := I) (M := M) g gBase
             hR hδ_lt hreal F c).coeff i) ^ 2) ≤
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ^ 2 := by
-    simpa only [hvec, smoothCcToTensorHs_coeff] using
+    simpa only [hvec, ccTensorToHs_coeff] using
       cc_partial_le_norm (I := I) (M := M) g 2 (2 : ℝ) Y F
   have hmassK :
       (∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (2 : ℝ) *

@@ -2,22 +2,23 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Products
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Product
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocalCompleteIntersection
+public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion
 public import ReasLib.AlgebraicGeometry.BivariantClass.Gysin
-public import ReasLib.AlgebraicGeometry.BivariantClass.Gysin.Factorization
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion.Section
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Smooth
+public import ReasLib.AlgebraicGeometry.BivariantClass.Gysin.RegularImmersion
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Cartesian
 public import ReasLib.AlgebraicGeometry.BivariantClass.RegularImmersion
-public import ReasLib.AlgebraicGeometry.ChowGroup.Dedekind.ExteriorProduct.Cap
-public import ReasLib.AlgebraicGeometry.ChowGroup.ExteriorProduct
+public import ReasLib.AlgebraicGeometry.BivariantClass.Dedekind
+public import ReasLib.AlgebraicGeometry.CycleGroup.ExteriorProduct
 
 /-!
 # Graph Gysin maps of morphisms of schemes smooth over a field

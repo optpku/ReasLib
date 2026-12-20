@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -52,13 +53,13 @@ theorem isClosed_convex_le_add_coe_dotProduct
   simp_rw [coordinateForm_sum_eq_coe a]
   cases c using EReal.rec <;> cases α using EReal.rec <;>
     simp only [bot_add, top_add_coe, ← coe_add, EReal.coe_le_coe_iff, bot_le, le_top,
-      le_bot_iff, top_le_iff, coe_ne_bot, coe_ne_top, top_ne_bot, Set.setOf_true,
-      Set.setOf_false, isClosed_univ, isClosed_empty, convex_univ, convex_empty, and_self]
+      le_bot_iff, top_le_iff, coe_ne_bot, coe_ne_top, top_ne_bot, Set.ofPred_true,
+      Set.ofPred_false, isClosed_univ, isClosed_empty, convex_univ, convex_empty, and_self]
   rename_i s r
   have hEq : {x : Fin k → ℝ | r ≤ s + ∑ i, x i * a i} =
       {x : Fin k → ℝ | r - s ≤ ∑ i, x i * a i} := by
     ext x
-    simp only [Set.mem_setOf_eq, _root_.sub_le_iff_le_add, add_comm s]
+    simp only [Set.mem_ofPred_eq, _root_.sub_le_iff_le_add, add_comm s]
   rw [hEq]
   exact ⟨isClosed_Ici.preimage (coordinateForm_continuous a),
     convex_halfSpace_ge (coordinateForm_isLinear a) (r - s)⟩
@@ -72,13 +73,13 @@ theorem isClosed_convex_add_coe_dotProduct_le
   simp_rw [coordinateForm_sum_eq_coe a]
   cases c using EReal.rec <;> cases α using EReal.rec <;>
     simp only [bot_add, top_add_coe, ← coe_add, EReal.coe_le_coe_iff, bot_le, le_top,
-      le_bot_iff, top_le_iff, coe_ne_bot, coe_ne_top, top_ne_bot, Set.setOf_true,
-      Set.setOf_false, isClosed_univ, isClosed_empty, convex_univ, convex_empty, and_self]
+      le_bot_iff, top_le_iff, coe_ne_bot, coe_ne_top, top_ne_bot, Set.ofPred_true,
+      Set.ofPred_false, isClosed_univ, isClosed_empty, convex_univ, convex_empty, and_self]
   rename_i s r
   have hEq : {x : Fin k → ℝ | s + ∑ i, x i * a i ≤ r} =
       {x : Fin k → ℝ | ∑ i, x i * a i ≤ r - s} := by
     ext x
-    simp only [Set.mem_setOf_eq, _root_.le_sub_iff_add_le, add_comm s]
+    simp only [Set.mem_ofPred_eq, _root_.le_sub_iff_add_le, add_comm s]
   rw [hEq]
   exact ⟨isClosed_Iic.preimage (coordinateForm_continuous a),
     convex_halfSpace_le (coordinateForm_isLinear a) (r - s)⟩

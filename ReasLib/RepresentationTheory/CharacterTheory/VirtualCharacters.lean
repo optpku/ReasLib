@@ -1,4 +1,10 @@
-import ReasLib.Combinatorics.Average
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.RepresentationTheory.CharacterTheory.ClassFunction
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -8,6 +14,8 @@ set_option pp.unicode.fun true
 
 This file: Basic properties of characters and virtual characters of finite groups. -/
 
+
+attribute [local simp↓ low] finsum_eq_sum_of_fintype
 
 open ComplexConjugate Submodule AddChar LinearMap IsMulCommutative Classical Finset Fint Subgroup
 variable {S} [CommSemiring S] [Algebra S ℂ] {G} [Group G] {χ ψ f : G → ℂ}

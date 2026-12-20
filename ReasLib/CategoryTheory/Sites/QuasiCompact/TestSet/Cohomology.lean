@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
-public import ReasLib.CategoryTheory.Sites.QuasiCompact.Sheaf.Representable
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import Mathlib.CategoryTheory.Sites.Pullback
 public import ReasLib.CategoryTheory.Sites.QuasiCompact.TestSet
 import Mathlib.Tactic.CrossRefAttribute
 

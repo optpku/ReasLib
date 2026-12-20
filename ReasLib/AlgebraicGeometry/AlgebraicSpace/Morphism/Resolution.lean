@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,10 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Resolution
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Regular
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Modification
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Reduced
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PuncturedSpectrum
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Point.GenericPoints
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 
 /-!
 # Resolutions of singularities of algebraic spaces

@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingCenterSize.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingTimeJetBounds
 
 namespace OAI
@@ -41,7 +46,7 @@ theorem schedule_coefficient_bounds {S S' B : ℝ} (hS : 0 ≤ S) (hSS : S ≤ S
 
 theorem scheduledCenter_coordinate_jet_bound {C B S S' T : ℝ} {m n : ℕ}
     (hC0 : 0 ≤ C)
-    (hC : ∀ i ≤ m, ∀ t, |iteratedDeriv i (smoothRamp 0 1) t| ≤ C)
+    (hC : ∀ i ≤ m, ∀ t, |iteratedDeriv i (Real.smoothStep 0 1) t| ≤ C)
     (hS : 0 ≤ S) (hSS : S ≤ S') (hB : 0 ≤ B) (hT : 1 ≤ T)
     (hn : 1 ≤ n) (hnm : n ≤ m) (a : ℝ) (k target : ℕ)
     (hk : (k : ℝ) ≤ B) (ht : (target : ℝ) ≤ B)

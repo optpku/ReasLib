@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension.PullbackGram
 import ReasLib.Geometry.DifferentialGeometry.Topology.Handle.ClosedCell.InteriorCoordinates
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.ClosedCellPullback

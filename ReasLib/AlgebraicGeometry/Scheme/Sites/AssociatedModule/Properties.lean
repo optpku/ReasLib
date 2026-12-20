@@ -2,16 +2,31 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalProperties
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Flat
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.CommRing
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Pullback
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.CommRingCat.ULift
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 
 /-!
 # Properties of associated modules on standard sites

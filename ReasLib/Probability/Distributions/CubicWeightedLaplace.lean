@@ -2,12 +2,14 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Probability.Moments.MGF
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import ReasLib.MeasureTheory.Integral.Bochner.Positive
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
 /-!
@@ -113,20 +115,8 @@ lemma integrable_profile : Integrable profile := by
 
 /-- The normalizing constant `c` is strictly positive. -/
 lemma normalizer_pos : 0 < normalizer := by
-  -- The base integrand is everywhere positive, hence its integral over Lebesgue
-  -- measure is strictly positive.
-  change 0 < ∫ x, profile x ∂volume
-  have hnonneg : ∀ x : ℝ, 0 ≤ profile x := by
-    intro x
-    exact div_nonneg (by positivity) (by positivity)
-  have hsupport : Function.support profile = Set.univ := by
-    ext x
-    simp [profile, Function.mem_support,
-      show Real.exp (-|x|) ≠ 0 by positivity,
-      show (1 + |x| ^ (3 : ℕ)) ≠ 0 by positivity]
-  rw [MeasureTheory.integral_pos_iff_support_of_nonneg hnonneg
-    integrable_profile, hsupport]
-  simp
+  exact integrable_profile.integral_pos_of_forall fun x =>
+    div_pos (Real.exp_pos _) (by positivity)
 
 /-- The normalized density is pointwise nonnegative. -/
 lemma density_nonneg (x : ℝ) : 0 ≤ density x := by
@@ -280,8 +270,7 @@ private lemma integrableOn_cubicEnvelope :
         ContinuousOn (fun x : ℝ ↦ 1 / (1 + x ^ (3 : ℕ))) (Set.Icc (0 : ℝ) 1) := by
       refine ContinuousOn.div continuousOn_const ?_ ?_
       · fun_prop
-      · intro x
-        intro hx
+      · intro x hx
         have hx_nonneg : 0 ≤ x := hx.1
         positivity
     exact hcont.integrableOn_compact isCompact_Icc
@@ -297,8 +286,7 @@ private lemma integrableOn_cubicEnvelope :
     refine hrpow.congr_fun ?_ measurableSet_Ioi
     intro x hx
     have hx_pos : 0 < x := lt_trans zero_lt_one hx
-    simpa [one_div, Real.rpow_natCast] using
-      (Real.rpow_neg (le_of_lt hx_pos) (3 : ℝ))
+    simp [one_div, Real.rpow_neg hx_pos.le]
   have htail : IntegrableOn (fun x : ℝ ↦ 1 / (1 + x ^ (3 : ℕ))) (Set.Ioi (1 : ℝ)) := by
     -- Compare `(1 + x^3)⁻¹` with `x⁻³` on `x > 1`.
     change Integrable (fun x : ℝ ↦ 1 / (1 + x ^ (3 : ℕ))) (volume.restrict (Set.Ioi (1 : ℝ)))
@@ -765,7 +753,7 @@ theorem continuousOn_extendedCgf_and_not_continuous :
     by_cases hRight : t = 1
     · subst hRight
       have hMem : (1 : ℝ) ∈ integrableExpSet id measure := by
-        simpa [integrableExpSet_eq_Icc]
+        simp [integrableExpSet_eq_Icc]
       have hInt :
           Integrable (fun x : ℝ ↦ Real.exp (1 * x)) measure := by
         simpa [integrableExpSet] using hMem
@@ -788,7 +776,7 @@ theorem continuousOn_extendedCgf_and_not_continuous :
     · by_cases hLeft : t = -1
       · subst hLeft
         have hMem : (-1 : ℝ) ∈ integrableExpSet id measure := by
-          simpa [integrableExpSet_eq_Icc]
+          simp [integrableExpSet_eq_Icc]
         have hInt :
             Integrable (fun x : ℝ ↦ Real.exp ((-1) * x)) measure := by
           simpa [integrableExpSet] using hMem
@@ -850,7 +838,7 @@ theorem continuousOn_extendedCgf_and_not_continuous :
           (𝓝 (Λ(id; measure) 1)) :=
       hcont.continuousAt.tendsto.comp hu_tendsto
     have hMem : (1 : ℝ) ∈ integrableExpSet id measure := by
-      simpa [integrableExpSet_eq_Icc]
+      simp [integrableExpSet_eq_Icc]
     have hFinite : Λ(id; measure) 1 ≠ (⊤ : EReal) := by
       rw [extendedLogMomentGeneratingFunction_eq_cgf_of_mem_integrableExpSet id measure hMem]
       simp

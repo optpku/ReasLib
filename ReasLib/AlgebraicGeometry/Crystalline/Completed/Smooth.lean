@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic.Taylor
-public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Equivalence
+public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic.BaseChange
+public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Geometry
+public import ReasLib.AlgebraicGeometry.Crystalline.Connection
+public import ReasLib.RingTheory.AdicCompletion.Filtration
+public import ReasLib.Algebra.Module.IdealPower.Quotient.Hom
 public import Mathlib.RingTheory.AdicCompletion.Completeness
 
 /-!

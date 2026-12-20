@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Limits
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal.OpenImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal
 
 /-!
 # Étale locality in surjective squares

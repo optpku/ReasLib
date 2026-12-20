@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/Velocity.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Masks
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Pulses
 
@@ -251,7 +256,7 @@ theorem realizingVelocity_gaps (d : Input) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1
   have hz (j) : periodPulse j t = 0 := by
     rw [periodPulse_eq_on_period j ht]
     by_contra hj
-    exact hg j (smoothPulse_support (by exact_mod_cast (stage_intervals j).2.1) hj)
+    exact hg j (Real.smoothPulse.support_subset (by exact_mod_cast (stage_intervals j).2.1) hj)
   simp [Input.realizingVelocity, pulsedSum, hz]
 
 theorem realizingVelocity_empty (d : Input) (he : d.instructions = []) :

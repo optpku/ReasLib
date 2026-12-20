@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.LoopSpace.CoherentSmoothing
@@ -46,7 +52,7 @@ theorem exists_smooth_family_leastArea_approximation
         Continuous[inferInstance, finiteRegularLoopTopology a ha j]
           (fun k => (⟨(S k).val.val, (hs k).of_le (by exact_mod_cast le_top)⟩ :
             finiteRegularLoop j E M))) ∧
-      (∀ k, |regularLeastArea g (S k) - leastSpanningArea g ⟨Γ k, V, hV k⟩| < ε) ∧
+      (∀ k, |regularLeastArea g (S k) - leastSpanningArea g (Γ k).val| < ε) ∧
       (∀ k q, Γ k = ContractibleLoop.constants q → ∀ t, H (t, k) = ContractibleLoop.constants q) := by
   let he₁ := he.of_le (show (1 : ℕ∞ω) ≤ ((⊤ : ℕ∞) : ℕ∞ω) by exact_mod_cast le_top)
   let : TopologicalSpace (regularContractibleLoop E M) := regularContractibleLoopTopology e he₁

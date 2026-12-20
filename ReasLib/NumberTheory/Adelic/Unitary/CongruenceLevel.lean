@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.CharacterTheory.CompactMean
 import ReasLib.LinearAlgebra.Matrix.ColumnLattices
 import ReasLib.NumberTheory.Adelic.Adeles.LocalComponents

@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Measure.Haar.LinearEquiv
 import ReasLib.RepresentationTheory.Weil.Construction.WeilOperators
 
 set_option autoImplicit false

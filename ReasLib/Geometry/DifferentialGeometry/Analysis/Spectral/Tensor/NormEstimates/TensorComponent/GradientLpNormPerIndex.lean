@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Normed.FiniteSum
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient.PartitionOfUnityWeightedBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient.ChartBound
@@ -47,97 +54,11 @@ private local instance tensorRSRiemannianNormedAddCommGroup
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-lemma sqrt_add_le_sqrt_add_sqrt {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    Real.sqrt (a + b) ≤ Real.sqrt a + Real.sqrt b := by
-  have h_sum_nn : 0 ≤ a + b := add_nonneg ha hb
-  have h_sa_nn : 0 ≤ Real.sqrt a := Real.sqrt_nonneg _
-  have h_sb_nn : 0 ≤ Real.sqrt b := Real.sqrt_nonneg _
-  have h_sum_sq_nn : 0 ≤ Real.sqrt a + Real.sqrt b := add_nonneg h_sa_nn h_sb_nn
-  have h_lhs_sq : Real.sqrt (a + b) ^ 2 = a + b := Real.sq_sqrt h_sum_nn
-  have h_rhs_sq : (Real.sqrt a + Real.sqrt b) ^ 2 =
-      a + b + 2 * (Real.sqrt a * Real.sqrt b) := by
-    rw [add_pow_two, Real.sq_sqrt ha, Real.sq_sqrt hb]; ring
-  have h_cross_nn : 0 ≤ 2 * (Real.sqrt a * Real.sqrt b) := by positivity
-  have h_sq_le : Real.sqrt (a + b) ^ 2 ≤ (Real.sqrt a + Real.sqrt b) ^ 2 := by
-    rw [h_lhs_sq, h_rhs_sq]; linarith
-  exact (abs_le_of_sq_le_sq' h_sq_le h_sum_sq_nn).2
-
-lemma sqrt_add3_le_sum {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
-    Real.sqrt (a + b + c) ≤ Real.sqrt a + Real.sqrt b + Real.sqrt c := by
-  have h_ab_nn : 0 ≤ a + b := add_nonneg ha hb
-  have h_step1 : Real.sqrt (a + b + c) ≤ Real.sqrt (a + b) + Real.sqrt c :=
-    sqrt_add_le_sqrt_add_sqrt h_ab_nn hc
-  have h_step2 : Real.sqrt (a + b) ≤ Real.sqrt a + Real.sqrt b :=
-    sqrt_add_le_sqrt_add_sqrt ha hb
-  linarith
-
 lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
     (x : X) :
     (‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖ := by
   rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (enorm_eq_nnnorm x).symm,
     ← ofReal_norm x]
-
-lemma sum_norm_sq_le_card_mul_sum_norm_sq
-    {ι : Type*} {X : Type*} [SeminormedAddCommGroup X]
-    (s : Finset ι) (x : ι → X) :
-    ‖∑ i ∈ s, x i‖ ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, ‖x i‖ ^ 2 := by
-  classical
-  have h_tri : ‖∑ i ∈ s, x i‖ ≤ ∑ i ∈ s, ‖x i‖ := norm_sum_le _ _
-  have h_lhs_nn : 0 ≤ ‖∑ i ∈ s, x i‖ := norm_nonneg _
-  have h_rhs_nn : 0 ≤ ∑ i ∈ s, ‖x i‖ :=
-    Finset.sum_nonneg (fun i _ => norm_nonneg _)
-  have h_sq_tri : ‖∑ i ∈ s, x i‖ ^ 2 ≤ (∑ i ∈ s, ‖x i‖) ^ 2 := by
-    have := mul_self_le_mul_self h_lhs_nn h_tri
-    rw [← sq, ← sq] at this
-    exact this
-  have h_pmi : (∑ i ∈ s, ‖x i‖) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, ‖x i‖ ^ 2 :=
-    sq_sum_le_card_mul_sum_sq
-  exact h_sq_tri.trans h_pmi
-
-lemma norm_sq_neg_sum_add_sum_le_two_mul
-    {r' s' : ℕ} {X : Type*} [SeminormedAddCommGroup X]
-    (x : Fin r' → X) (y : Fin s' → X) :
-    ‖- (∑ i : Fin r', x i) + (∑ l : Fin s', y l)‖ ^ 2 ≤
-      2 * (‖∑ i : Fin r', x i‖ ^ 2 + ‖∑ l : Fin s', y l‖ ^ 2) := by
-  classical
-  set u : X := ∑ i : Fin r', x i with hu_def
-  set v : X := ∑ l : Fin s', y l with hv_def
-  have h_tri : ‖- u + v‖ ≤ ‖u‖ + ‖v‖ := by
-    calc ‖- u + v‖ ≤ ‖- u‖ + ‖v‖ := norm_add_le _ _
-      _ = ‖u‖ + ‖v‖ := by rw [norm_neg]
-  have h_lhs_nn : 0 ≤ ‖- u + v‖ := norm_nonneg _
-  have h_rhs_nn : 0 ≤ ‖u‖ + ‖v‖ := by positivity
-  have h_sq : ‖- u + v‖ ^ 2 ≤ (‖u‖ + ‖v‖) ^ 2 := by
-    have := mul_self_le_mul_self h_lhs_nn h_tri
-    rw [← sq, ← sq] at this
-    exact this
-  have h_abc : (‖u‖ + ‖v‖) ^ 2 ≤ 2 * (‖u‖ ^ 2 + ‖v‖ ^ 2) := by
-    have h_id : (‖u‖ + ‖v‖) ^ 2 + (‖u‖ - ‖v‖) ^ 2 = 2 * (‖u‖ ^ 2 + ‖v‖ ^ 2) := by
-      ring
-    have h_diff_nn : 0 ≤ (‖u‖ - ‖v‖) ^ 2 := sq_nonneg _
-    linarith
-  exact h_sq.trans h_abc
-
-lemma sqrt_sum_le_sum_sqrt_fin {n : ℕ} (a : Fin n → ℝ)
-    (ha : ∀ k, 0 ≤ a k) :
-    Real.sqrt (∑ k : Fin n, a k) ≤ ∑ k : Fin n, Real.sqrt (a k) := by
-  classical
-  suffices h : ∀ (s : Finset (Fin n)),
-      Real.sqrt (∑ k ∈ s, a k) ≤ ∑ k ∈ s, Real.sqrt (a k) by
-    simpa using h Finset.univ
-  intro s
-  induction s using Finset.induction_on with
-  | empty =>
-      simp
-  | @insert k₀ s' hk_notin ih =>
-      rw [Finset.sum_insert hk_notin, Finset.sum_insert hk_notin]
-      have h_a_nn : 0 ≤ a k₀ := ha k₀
-      have h_sum_nn : 0 ≤ ∑ k ∈ s', a k :=
-        Finset.sum_nonneg (fun k _ => ha k)
-      have h_sqrt_add :=
-        sqrt_add_le_sqrt_add_sqrt h_a_nn h_sum_nn
-      have h_sqrt_ind : Real.sqrt (∑ k ∈ s', a k) ≤ ∑ k ∈ s', Real.sqrt (a k) := ih
-      linarith
 
 private lemma norm_sq_map_neg_sum_add_sum_le
     {r' s' : ℕ} {X Y : Type*} [SeminormedAddCommGroup X]
@@ -146,59 +67,19 @@ private lemma norm_sq_map_neg_sum_add_sum_le
     (a : Fin r' → X) (c : Fin s' → X)
     (ha : ∀ i, ‖a i‖ ≤ M * t) (hc : ∀ l, ‖c l‖ ≤ M * t) :
     ‖F (- (∑ i : Fin r', a i) + (∑ l : Fin s', c l))‖ ^ 2 ≤
-      C ^ 2 * (2 * ((r' : ℝ) + (s' : ℝ))) * ((r' : ℝ) + (s' : ℝ)) *
+      C ^ 2 * ((r' : ℝ) + (s' : ℝ)) * ((r' : ℝ) + (s' : ℝ)) *
         M ^ 2 * t ^ 2 := by
-  classical
-  set u : X := - (∑ i : Fin r', a i) + (∑ l : Fin s', c l) with hu_def
-  have hFu_sq : ‖F u‖ ^ 2 ≤ C ^ 2 * ‖u‖ ^ 2 := by
-    have hsq := mul_self_le_mul_self (norm_nonneg (F u)) (hF u)
-    nlinarith [hsq, sq_nonneg C, norm_nonneg u]
-  have hu_split : ‖u‖ ^ 2 ≤
-      2 * (‖∑ i : Fin r', a i‖ ^ 2 + ‖∑ l : Fin s', c l‖ ^ 2) := by
-    simpa [hu_def] using norm_sq_neg_sum_add_sum_le_two_mul a c
-  have ha_sum : ‖∑ i : Fin r', a i‖ ^ 2 ≤
-      (r' : ℝ) * ∑ i : Fin r', ‖a i‖ ^ 2 := by
-    simpa using sum_norm_sq_le_card_mul_sum_norm_sq
-      (s := (Finset.univ : Finset (Fin r'))) a
-  have hc_sum : ‖∑ l : Fin s', c l‖ ^ 2 ≤
-      (s' : ℝ) * ∑ l : Fin s', ‖c l‖ ^ 2 := by
-    simpa using sum_norm_sq_le_card_mul_sum_norm_sq
-      (s := (Finset.univ : Finset (Fin s'))) c
-  have ha_each : ∀ i, ‖a i‖ ^ 2 ≤ M ^ 2 * t ^ 2 := by
-    intro i
-    have hsq := mul_self_le_mul_self (norm_nonneg (a i)) (ha i)
-    nlinarith [hsq]
-  have hc_each : ∀ l, ‖c l‖ ^ 2 ≤ M ^ 2 * t ^ 2 := by
-    intro l
-    have hsq := mul_self_le_mul_self (norm_nonneg (c l)) (hc l)
-    nlinarith [hsq]
-  have ha_total : ∑ i : Fin r', ‖a i‖ ^ 2 ≤
-      (r' : ℝ) * (M ^ 2 * t ^ 2) := by
-    have hle := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin r')))
-      (fun i _ => ha_each i)
-    simpa using hle
-  have hc_total : ∑ l : Fin s', ‖c l‖ ^ 2 ≤
-      (s' : ℝ) * (M ^ 2 * t ^ 2) := by
-    have hle := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin s')))
-      (fun l _ => hc_each l)
-    simpa using hle
-  have hMt : 0 ≤ M ^ 2 * t ^ 2 := mul_nonneg (sq_nonneg M) (sq_nonneg t)
-  have hu_bound : ‖u‖ ^ 2 ≤
-      2 * ((r' : ℝ) + (s' : ℝ)) * (((r' : ℝ) + (s' : ℝ)) * M ^ 2 * t ^ 2) := by
-    nlinarith [hu_split, ha_sum, hc_sum, ha_total, hc_total,
-      Finset.sum_nonneg (s := (Finset.univ : Finset (Fin r')))
-        (fun i _ => sq_nonneg ‖a i‖),
-      Finset.sum_nonneg (s := (Finset.univ : Finset (Fin s')))
-        (fun l _ => sq_nonneg ‖c l‖), hMt]
+  let u := - (∑ i : Fin r', a i) + (∑ l : Fin s', c l)
+  have hu : ‖u‖ ^ 2 ≤ ((r' : ℝ) + s') ^ 2 * (M * t) ^ 2 := by
+    simpa only [u, Finset.card_univ, Fintype.card_fin] using
+      Finset.norm_neg_sum_add_sum_sq_le_of_norm_le Finset.univ Finset.univ a c
+        (fun i _ => ha i) (fun l _ => hc l)
   calc
-    ‖F (- (∑ i : Fin r', a i) + (∑ l : Fin s', c l))‖ ^ 2
-        = ‖F u‖ ^ 2 := by rw [hu_def]
-    _ ≤ C ^ 2 * ‖u‖ ^ 2 := hFu_sq
-    _ ≤ C ^ 2 * (2 * ((r' : ℝ) + (s' : ℝ)) *
-          (((r' : ℝ) + (s' : ℝ)) * M ^ 2 * t ^ 2)) :=
-      mul_le_mul_of_nonneg_left hu_bound (sq_nonneg C)
-    _ = C ^ 2 * (2 * ((r' : ℝ) + (s' : ℝ))) * ((r' : ℝ) + (s' : ℝ)) *
-          M ^ 2 * t ^ 2 := by ring
+    ‖F u‖ ^ 2 ≤ (C * ‖u‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) (hF u) 2
+    _ = C ^ 2 * ‖u‖ ^ 2 := mul_pow _ _ _
+    _ ≤ C ^ 2 * (((r' : ℝ) + s') ^ 2 * (M * t) ^ 2) :=
+      mul_le_mul_of_nonneg_left hu (sq_nonneg C)
+    _ = _ := by ring
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace
@@ -236,7 +117,7 @@ private theorem tchr_model_triv_per_direction_le
               chartTensorRSOutputSlotCorrection (I := I) r s g α
                 (fun b' => T.toSection b')
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2 ≤
-        Cto ^ 2 * (2 * ((r : ℝ) + (s : ℝ))) * ((r : ℝ) + (s : ℝ)) *
+        Cto ^ 2 * ((r : ℝ) + (s : ℝ)) * ((r : ℝ) + (s : ℝ)) *
           M_F ^ 2 * ‖T.toSection b‖ ^ 2 := by
   classical
   let : Bundle.RiemannianBundle (fun y : M => TensorRSSpace r s I y) :=
@@ -300,7 +181,7 @@ private theorem tchr_model_triv_sum_le_const_mul_tensorInnerPointwise_on_pouTsup
     tensorRSChartFiberToModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
   have hCto_nn : 0 ≤ Cto := le_of_lt hCto_pos
-  refine ⟨Cto ^ 2 * (2 * ((r : ℝ) + (s : ℝ))) * (n : ℝ) *
+  refine ⟨Cto ^ 2 * ((r : ℝ) + (s : ℝ)) * (n : ℝ) *
       ((r : ℝ) + (s : ℝ)) * M_F ^ 2, by positivity, ?_⟩
   intro T b hb
   let tensorNorm : NormedAddCommGroup (TensorRSSpace r s I b) :=
@@ -325,7 +206,7 @@ private theorem tchr_model_triv_sum_le_const_mul_tensorInnerPointwise_on_pouTsup
               chartTensorRSOutputSlotCorrection (I := I) r s g α
                 (fun b' => T.toSection b')
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2 ≤
-        Cto ^ 2 * (2 * ((r : ℝ) + (s : ℝ))) * ((r : ℝ) + (s : ℝ)) *
+        Cto ^ 2 * ((r : ℝ) + (s : ℝ)) * ((r : ℝ) + (s : ℝ)) *
           M_F ^ 2 * ‖T.toSection b‖ ^ 2 := by
     intro k
     apply tchr_model_triv_per_direction_le (I := I) (M := M) g r s α T k Cto M_F
@@ -350,13 +231,13 @@ private theorem tchr_model_triv_sum_le_const_mul_tensorInnerPointwise_on_pouTsup
                     (fun b' => T.toSection b')
                     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l))‖ ^ 2)
       ≤ ∑ _k : Fin n,
-          (Cto ^ 2 * (2 * ((r : ℝ) + (s : ℝ))) * ((r : ℝ) + (s : ℝ)) *
+          (Cto ^ 2 * ((r : ℝ) + (s : ℝ)) * ((r : ℝ) + (s : ℝ)) *
             M_F ^ 2 * ‖T.toSection b‖ ^ 2) :=
         Finset.sum_le_sum (fun k _ => h_per_k k)
-    _ = Cto ^ 2 * (2 * ((r : ℝ) + (s : ℝ))) * (n : ℝ) * ((r : ℝ) + (s : ℝ)) *
+    _ = Cto ^ 2 * ((r : ℝ) + (s : ℝ)) * (n : ℝ) * ((r : ℝ) + (s : ℝ)) *
           M_F ^ 2 * ‖T.toSection b‖ ^ 2 := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
-    _ = Cto ^ 2 * (2 * ((r : ℝ) + (s : ℝ))) * (n : ℝ) * ((r : ℝ) + (s : ℝ)) *
+    _ = Cto ^ 2 * ((r : ℝ) + (s : ℝ)) * (n : ℝ) * ((r : ℝ) + (s : ℝ)) *
           M_F ^ 2 *
           tensorInnerPointwise (I := I) (M := M) g r s b (T.toFun b) (T.toFun b) := by
         rw [h_sec_iso]

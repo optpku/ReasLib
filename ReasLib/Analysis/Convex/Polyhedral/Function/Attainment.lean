@@ -1,3 +1,7 @@
+/-
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 public import ReasLib.Analysis.Convex.Polyhedral.Function.EpigraphRepresentations
@@ -92,7 +96,7 @@ private lemma continuous_coe_objective
   have hcont_real :
       Continuous (fun lam : Fin m → ℝ => (∑ i, lam i * α i : ℝ)) := by
     exact
-      continuous_finset_sum Finset.univ (by
+      continuous_finsetSum Finset.univ (by
         intro i hi
         exact (continuous_apply i).mul continuous_const)
   exact continuous_coe_real_ereal.comp hcont_real

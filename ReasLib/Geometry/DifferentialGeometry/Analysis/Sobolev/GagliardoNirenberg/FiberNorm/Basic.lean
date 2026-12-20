@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.MoserTameProduct
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
@@ -1927,7 +1933,7 @@ private theorem lpFiberJet_logConvex_iteratedCovGrad
       have hbridge : (∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 (s + i) x
             ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 s i u).toSection x)
           ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g)) = t ^ 2 := by
-        rw [ht, tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g (s + i)
+        rw [ht, DifferentialGeometry.Analysis.Sobolev.tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs g 0 (s + i)
           (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 s i u)]
       have hii : (i : ℝ) / i = 1 := by
         rw [div_self]; exact_mod_cast (show i ≠ 0 by omega)

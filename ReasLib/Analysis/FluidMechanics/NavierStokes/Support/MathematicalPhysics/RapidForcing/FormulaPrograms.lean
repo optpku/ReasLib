@@ -1,7 +1,12 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/FormulaPrograms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
-import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.RatOperations
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.ComputableProfiles
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.TypedPrograms
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -9,9 +14,6 @@ section
 open Encodable Nat.Partrec
 open scoped BigOperators
 namespace RapidForcing.EffectiveArithmetic
-
-@[fun_prop] lemma computable_rat_min : Computable (fun p : ℚ × ℚ => min p.1 p.2) := by
-  simpa only [min_def] using (show Computable (fun p : ℚ × ℚ => if p.1 ≤ p.2 then p.1 else p.2) by fun_prop)
 
 @[fun_prop] lemma computable_fin_app {S : Type} [Primcodable S] {d : ℕ} :
     Computable (fun p : (Fin d → S) × Fin d => p.1 p.2) := Computable.fin_app
@@ -56,43 +58,43 @@ variable {d : ℕ}
 
 abbrev EvalArgs (d : ℕ) := (Fin d → ℚ) × ℚ
 
-def evalConst (p : ℚ × EvalArgs d) : Part Ball := Part.some (Ball.exact p.1)
-def evalVar (p : Fin d × EvalArgs d) : Part Ball := Part.some (Ball.exact (p.2.1 p.1))
-def evalAdd (p : (Code × Code) × EvalArgs d) : Part Ball := do
-  let u : Ball ← runTyped p.1.1 (p.2.1, p.2.2 / 2)
-  let v : Ball ← runTyped p.1.2 (p.2.1, p.2.2 / 2)
+def evalConst (p : ℚ × EvalArgs d) : Part RatBall := Part.some (RatBall.point p.1)
+def evalVar (p : Fin d × EvalArgs d) : Part RatBall := Part.some (RatBall.point (p.2.1 p.1))
+def evalAdd (p : (Code × Code) × EvalArgs d) : Part RatBall := do
+  let u : RatBall ← runTyped p.1.1 (p.2.1, p.2.2 / 2)
+  let v : RatBall ← runTyped p.1.2 (p.2.1, p.2.2 / 2)
   pure (u.add v)
-def evalMul (p : (Formula d × Formula d × Code × Code) × EvalArgs d) : Part Ball :=
+def evalMul (p : (Formula d × Formula d × Code × Code) × EvalArgs d) : Part RatBall :=
   let R := 1 + ∑ i, |p.2.1 i|
   let η := min 1 (p.2.2 / (4 * (p.1.1.bound R + p.1.2.1.bound R + 2)))
   do
-    let u : Ball ← runTyped p.1.2.2.1 (p.2.1, η)
-    let v : Ball ← runTyped p.1.2.2.2 (p.2.1, η)
+    let u : RatBall ← runTyped p.1.2.2.1 (p.2.1, η)
+    let v : RatBall ← runTyped p.1.2.2.2 (p.2.1, η)
     pure (u.mul v)
-def evalProfile (p : (Expr × Code) × EvalArgs d) : Part Ball := do
-  let u : Ball ← runTyped p.1.2 (p.2.1, p.2.2 / (2 * (p.1.1.diff.bound + 1)))
+def evalProfile (p : (Expr × Code) × EvalArgs d) : Part RatBall := do
+  let u : RatBall ← runTyped p.1.2 (p.2.1, p.2.2 / (2 * (p.1.1.diff.bound + 1)))
   let v ← p.1.1.approx u.center (p.2.2 / 2)
   pure ⟨v.center, v.radius + p.1.1.diff.bound * u.radius⟩
 
 lemma partrec_evalConst : Partrec (@evalConst d) :=
-  (computable_ball_exact.comp Computable.fst).partrec
+  (Primrec.ratBall_point.to_comp.comp Computable.fst).partrec
 lemma partrec_evalVar : Partrec (@evalVar d) :=
-  (computable_ball_exact.comp (Computable.fin_app.comp
+  (Primrec.ratBall_point.to_comp.comp (Computable.fin_app.comp
     (Computable.fst.comp Computable.snd) Computable.fst)).partrec
 lemma partrec_evalAdd : Partrec (@evalAdd d) := by
   have ha : Computable (fun p : (Code × Code) × EvalArgs d => (p.2.1, p.2.2 / 2)) := by fun_prop
-  have hu := (partrec_runTyped (B := Ball)).comp
+  have hu := (partrec_runTyped (B := RatBall)).comp
     ((show Computable (fun p : (Code × Code) × EvalArgs d => p.1.1) by fun_prop).pair ha)
-  have hv := (partrec_runTyped (B := Ball)).comp
+  have hv := (partrec_runTyped (B := RatBall)).comp
     ((show Computable (fun p : (Code × Code) × EvalArgs d => p.1.2) by fun_prop).pair ha)
   have h := hu.bind (((hv.comp Computable.fst).bind
-    (computable_ball_add.comp ((Computable.snd.comp Computable.fst).pair Computable.snd)).partrec.to₂).to₂)
+    (Primrec.ratBall_add_pair.to_comp.comp ((Computable.snd.comp Computable.fst).pair Computable.snd)).partrec.to₂).to₂)
   exact h.of_eq (fun _ => rfl)
 
 lemma computable_operandBox : Computable (fun q : Fin d → ℚ => 1 + ∑ i, |q i|) := by
-  have h := computable_fin_sum computable_rat_add (f := fun q : Fin d → ℚ => fun i => |q i|)
-    (fun i => computable_rat_abs.comp (Computable.fin_app.comp Computable.id (Computable.const i)))
-  have h' := computable_rat_add.comp ((Computable.const 1).pair h)
+  have h := computable_fin_sum Primrec.rat_add_pair.to_comp (f := fun q : Fin d → ℚ => fun i => |q i|)
+    (fun i => Primrec.rat_abs.to_comp.comp (Computable.fin_app.comp Computable.id (Computable.const i)))
+  have h' := Primrec.rat_add_pair.to_comp.comp ((Computable.const 1).pair h)
   exact h'.of_eq (fun _ => rfl)
 
 private def mulTolerance (p : ℚ × ℚ × ℚ) : ℚ := min 1 (p.1 / (4 * (p.2.1 + p.2.2 + 2)))
@@ -114,24 +116,24 @@ lemma computable_evalMul_args : Computable (fun p :
   exact h.of_eq (fun _ => rfl)
 
 lemma partrec_evalMul : Partrec (@evalMul d) := by
-  have hu := (partrec_runTyped (B := Ball)).comp ((show
+  have hu := (partrec_runTyped (B := RatBall)).comp ((show
     Computable (fun p : (Formula d × Formula d × Code × Code) × EvalArgs d => p.1.2.2.1) by fun_prop).pair computable_evalMul_args)
-  have hv := (partrec_runTyped (B := Ball)).comp ((show
+  have hv := (partrec_runTyped (B := RatBall)).comp ((show
     Computable (fun p : (Formula d × Formula d × Code × Code) × EvalArgs d => p.1.2.2.2) by fun_prop).pair computable_evalMul_args)
   have h := hu.bind (((hv.comp Computable.fst).bind
-    (computable_ball_mul.comp ((Computable.snd.comp Computable.fst).pair Computable.snd)).partrec.to₂).to₂)
+    (Primrec.ratBall_mul_pair.to_comp.comp ((Computable.snd.comp Computable.fst).pair Computable.snd)).partrec.to₂).to₂)
   exact h.of_eq (fun _ => rfl)
 
 lemma partrec_evalProfile : Partrec (@evalProfile d) := by
   have ha : Computable (fun p : (Expr × Code) × EvalArgs d =>
       (p.2.1, p.2.2 / (2 * (p.1.1.diff.bound + 1)))) := by fun_prop
-  have hu := (partrec_runTyped (B := Ball)).comp
+  have hu := (partrec_runTyped (B := RatBall)).comp
     ((show Computable (fun p : (Expr × Code) × EvalArgs d => p.1.2) by fun_prop).pair ha)
   have hv := Expr.partrec_approx.comp (show Computable
-    (fun p : ((Expr × Code) × EvalArgs d) × Ball =>
+    (fun p : ((Expr × Code) × EvalArgs d) × RatBall =>
       (p.1.1.1, p.2.center, p.1.2.2 / 2)) by fun_prop)
-  have hresult : Computable (fun p : (((Expr × Code) × EvalArgs d) × Ball) × Ball =>
-      (⟨p.2.center, p.2.radius + p.1.1.1.1.diff.bound * p.1.2.radius⟩ : Ball)) := by fun_prop
+  have hresult : Computable (fun p : (((Expr × Code) × EvalArgs d) × RatBall) × RatBall =>
+      (⟨p.2.center, p.2.radius + p.1.1.1.1.diff.bound * p.1.2.radius⟩ : RatBall)) := by fun_prop
   exact (hu.bind (hv.bind hresult.partrec.to₂).to₂).of_eq (fun _ => rfl)
 
 noncomputable def constProgram (d : ℕ) : Code := typedCode (@evalConst d) partrec_evalConst
@@ -171,7 +173,7 @@ lemma runTyped_evaluator (a : Formula d) (q : Fin d → ℚ) (ε : ℚ) :
     simp only [evaluator, profileProgram, runTyped_curry, runTyped_typedCode, evalProfile, evalAt, ha]
 
 lemma partrec_evalAt : Partrec (fun p : Formula d × EvalArgs d => p.1.evalAt p.2.1 p.2.2) := by
-  exact ((partrec_runTyped (B := Ball)).comp
+  exact ((partrec_runTyped (B := RatBall)).comp
     ((computable_evaluator.comp Computable.fst).pair Computable.snd)).of_eq
     (fun p => runTyped_evaluator p.1 p.2.1 p.2.2)
 

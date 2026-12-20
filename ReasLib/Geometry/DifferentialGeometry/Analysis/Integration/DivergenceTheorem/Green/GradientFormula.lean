@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartDensityDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
@@ -93,51 +100,6 @@ lemma gradFun_exp_neg
     (-Real.exp (-(f x)))
     (mfderiv I 𝓘(ℝ, ℝ) f x).toLinearMap
 
-private lemma chartGramMatrixOnE_entry_contDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞
-      (fun y : E =>
-        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm y) i j)
-      (extChartAt I α).target := by
-  have hbase : ContMDiffOn I 𝓘(ℝ) ∞
-      (fun x : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j)
-      (trivializationAt E (TangentSpace I) α).baseSet :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
-  have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I α).symm
-      (extChartAt I α).target := contMDiffOn_extChartAt_symm (I := I) α
-  have hsubset : (extChartAt I α).target ⊆
-      (extChartAt I α).symm ⁻¹'
-        (trivializationAt E (TangentSpace I) α).baseSet := by
-    intro y hy
-    have hsource : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
-      (extChartAt I α).map_target hy
-    rw [extChartAt_source_eq_chartAt_source (I := I)] at hsource
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    exact hsource
-  have hcomp : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      ((fun x : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j) ∘
-        (extChartAt I α).symm)
-      (extChartAt I α).target := hbase.comp hsymm hsubset
-  exact hcomp.contDiffOn
-
-omit [FiniteDimensional ℝ E] in
-private lemma hasDerivAt_line_of_differentiableAt
-    {F : E → ℝ} {y₀ : E} (v : E)
-    (hF : DifferentiableAt ℝ F y₀) :
-    HasDerivAt (fun t : ℝ => F (y₀ + t • v))
-      (fderiv ℝ F y₀ v) 0 := by
-  have hline : HasDerivAt (fun t : ℝ => y₀ + t • v) v 0 := by
-    have hscale : HasDerivAt (fun t : ℝ => t • v) v 0 := by
-      simpa using (hasDerivAt_id' (x := (0 : ℝ))).smul_const v
-    have hsum : HasDerivAt (fun t : ℝ => y₀ + t • v) (0 + v) 0 :=
-      (hasDerivAt_const (x := (0 : ℝ)) (c := y₀)).add hscale
-    simpa using hsum
-  have hcomp :=
-    hF.hasFDerivAt.comp_hasDerivAt_of_eq (x := (0 : ℝ)) hline (by simp)
-  exact hcomp.congr_of_eventuallyEq
-    (Filter.Eventually.of_forall fun t => by rfl)
-
 lemma chartInvGramMatrix_symm
     (g : SmoothRiemannianMetric I M) (α x : M)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -148,59 +110,6 @@ lemma chartInvGramMatrix_symm
     unfold chartInvGramMatrix
     exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g α x).inv
   simpa using hherm.apply i j
-
-private lemma chartGramMatrixOnE_partial_symm
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (p i j : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-        (fun z : E =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm z) j i) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-        (fun z : E =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm z) i j) y := by
-  congr 2
-  funext z
-  have h := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g α ((extChartAt I α).symm z)
-  simpa using h.apply i j
-
-private lemma trace_invGram_mul_partialGram
-    (g : SmoothRiemannianMetric I M) (α x : M)
-    (p : Fin (Module.finrank ℝ E)) (y : E) :
-    Matrix.trace
-        (chartInvGramMatrix (I := I) g α x *
-          Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-              (fun z : E =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm z) i j) y))
-      =
-    ∑ i : Fin (Module.finrank ℝ E),
-      ∑ j : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g α x i j *
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-            (fun z : E =>
-              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm z) i j) y := by
-  classical
-  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.of_apply]
-  calc
-    (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g α x i j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-              (fun z : E =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm z) j i) y)
-        =
-      ∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g α x i j *
-            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-              (fun z : E =>
-                DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm z) i j) y := by
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      rw [chartGramMatrixOnE_partial_symm (I := I) g α p i j y]
-    _ = _ := rfl
 
 theorem chartDensityOnE_partial_div_eq_half_trace_invGram_partialGram
     [I.Boundaryless]
@@ -217,109 +126,23 @@ theorem chartDensityOnE_partial_div_eq_half_trace_invGram_partialGram
               (fun y : E =>
                 DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x ((extChartAt I x).symm y) i j)
               (extChartAt I x x) := by
-  classical
-  let y₀ : E := extChartAt I x x
-  let v : E := (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p
-  let Gline : ℝ → Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    fun t => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x ((extChartAt I x).symm (y₀ + t • v))
-  let Gprime : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
-    Matrix.of fun i j =>
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-        (fun y : E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x ((extChartAt I x).symm y) i j) y₀
-  have hxsrc : x ∈ (extChartAt I x).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
-    exact mem_chart_source H x
-  have hy₀_target : y₀ ∈ (extChartAt I x).target := by
-    simp [y₀]
-  have htarget_nhd : (extChartAt I x).target ∈ 𝓝 y₀ :=
-    (isOpen_extChartAt_target (I := I) x).mem_nhds hy₀_target
-  have hsymm_y₀ : (extChartAt I x).symm y₀ = x := by
-    simp [y₀]
-  have hxbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    exact mem_chart_source H x
-  have hρ_pos : 0 < chartDensityOnE (I := I) g x y₀ := by
-    simpa [chartDensityOnE, y₀, hsymm_y₀] using
-      chartDensity_pos (I := I) g x hxbase
-  have hρ_ne : chartDensityOnE (I := I) g x y₀ ≠ 0 := ne_of_gt hρ_pos
-  have hρ_diff : DifferentiableAt ℝ (chartDensityOnE (I := I) g x) y₀ := by
-    have hsmooth : ContDiffOn ℝ ∞ (chartDensityOnE (I := I) g x)
-        (extChartAt I x).target :=
-      chartDensityOnE_contDiffOn (I := I) g x
-    exact ((hsmooth y₀ hy₀_target).contDiffAt htarget_nhd).differentiableAt
-      (by simp)
-  have hρ_line : HasDerivAt
-      (fun t : ℝ => chartDensityOnE (I := I) g x (y₀ + t • v))
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (chartDensityOnE (I := I) g x) y₀) 0 := by
-    simpa [DifferentialGeometry.Tensor.Coordinates.partialDeriv, v] using
-      hasDerivAt_line_of_differentiableAt (E := E)
-        (F := chartDensityOnE (I := I) g x) (y₀ := y₀) v hρ_diff
-  have hEntries : ∀ i j : Fin (Module.finrank ℝ E),
-      HasDerivAt (fun t : ℝ => Gline t i j) (Gprime i j) 0 := by
-    intro i j
-    have hentry_diff : DifferentiableAt ℝ
-        (fun y : E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x ((extChartAt I x).symm y) i j)
-        y₀ := by
-      have hsmooth : ContDiffOn ℝ ∞
-          (fun y : E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x ((extChartAt I x).symm y) i j)
-          (extChartAt I x).target :=
-        chartGramMatrixOnE_entry_contDiffOn (I := I) g x i j
-      exact ((hsmooth y₀ hy₀_target).contDiffAt htarget_nhd).differentiableAt
-        (by simp)
-    simpa [Gline, Gprime, DifferentialGeometry.Tensor.Coordinates.partialDeriv, v] using
-      hasDerivAt_line_of_differentiableAt (E := E)
-        (F := fun y : E =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x ((extChartAt I x).symm y) i j)
-        (y₀ := y₀) v hentry_diff
-  have hpos_det : 0 < (Gline 0).det := by
-    simpa [Gline, y₀, v, hsymm_y₀] using
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) g x hxbase
-  have hjac := hasDerivAt_sqrt_det_eq_half_trace_inv_mul
-    (G := Gline) (G' := Gprime) (t := (0 : ℝ)) hEntries hpos_det
-  have hjacρ : HasDerivAt
-      (fun t : ℝ => chartDensityOnE (I := I) g x (y₀ + t • v))
-      ((1 / 2 : ℝ) *
-        Matrix.trace ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ * Gprime) *
-          chartDensityOnE (I := I) g x y₀) 0 := by
-    simpa [Gline, Gprime, chartDensityOnE, chartDensity, y₀, v, hsymm_y₀] using hjac
-  have hderiv :
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (chartDensityOnE (I := I) g x) y₀ =
-        ((1 / 2 : ℝ) *
-          Matrix.trace ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ * Gprime) *
-            chartDensityOnE (I := I) g x y₀) :=
-    hρ_line.unique hjacρ
-  have htrace :
-      Matrix.trace ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ * Gprime) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g x x i j *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-                (fun y : E =>
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x ((extChartAt I x).symm y) i j)
-                y₀ := by
-    simpa [Gprime, chartInvGramMatrix] using
-      trace_invGram_mul_partialGram (I := I) (M := M) g x x p y₀
-  calc
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (chartDensityOnE (I := I) g x) (extChartAt I x x) /
-        chartDensityOnE (I := I) g x (extChartAt I x x)
-        = DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (chartDensityOnE (I := I) g x) y₀ /
-            chartDensityOnE (I := I) g x y₀ := by rfl
-    _ = ((1 / 2 : ℝ) *
-          Matrix.trace ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ * Gprime) *
-            chartDensityOnE (I := I) g x y₀) /
-          chartDensityOnE (I := I) g x y₀ := by rw [hderiv]
-    _ = (1 / 2 : ℝ) *
-          Matrix.trace ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x)⁻¹ * Gprime) := by
-      field_simp [hρ_ne]
-    _ = (1 / 2 : ℝ) *
-        ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g x x i j *
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p
-                (fun y : E =>
-                  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x ((extChartAt I x).symm y) i j)
-                (extChartAt I x x) := by
-      rw [htrace]
+  let y := extChartAt I x x
+  have hy : y ∈ interior (extChartAt I x).target := by
+    rw [(isOpen_extChartAt_target (I := I) x).interior_eq]
+    simp [y]
+  have hpos : 0 < chartDensityOnE (I := I) g x y :=
+    chartDensity_pos (I := I) g x
+      (Tensor.Coordinates.extChartAt_symm_mem_trivializationAt_baseSet x (interior_subset hy))
+  rw [partialDeriv_chartDensityOnE (I := I) g x y p hy, mul_div_cancel_right₀ _ hpos.ne']
+  have he : (extChartAt I x).symm y = x := by simp [y]
+  rw [he, Matrix.trace]
+  congr 1
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Matrix.diag_apply, Matrix.mul_apply]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [Matrix.of_apply, show chartGramOnE (I := I) g x j i = chartGramOnE (I := I) g x i j
+    from funext (chartGramOnE_symm (I := I) g x j i)]
+  rfl
 
 private lemma gradChartCoeff_contMDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)

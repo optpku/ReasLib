@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.EmbeddingComposition
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.OpenEmbeddingBallCapture
@@ -414,9 +420,9 @@ private theorem window_image_subset_normalized_ball
       riemannianBallOf (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric)
         (w.window p) r := by
   let gn := scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric
-  let ge := DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace
+  let ge := DifferentialGeometry.euclideanMetric (E := ThreeSpace)
   have hed (x y : ThreeSpace) : riemannianEDistOf ge x y = edist x y :=
-    DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric x y
+    DifferentialGeometry.riemannianEDistOf_euclideanMetric x y
   obtain ⟨F, hsource, _, hmap⟩ := exists_window_partialDiffeomorph w
   have hnorm {z : ThreeSpace} (hz : z ∈ riemannianClosedBallOf ge p.val r) : ‖z‖ < D := by
     have hdist : dist z p.val ≤ r := by
@@ -580,9 +586,9 @@ theorem exists_uniform_window_isometric_ball_capture (R₀ : ℝ) :
     N _ _ _ _ gN F hF hiF hisom p hp
   let Φ := F ∘ w.window
   let gQ := scaleMetric (metricScalarAt g x₀) d.scalar_pos gN
-  let ge := DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace
+  let ge := DifferentialGeometry.euclideanMetric (E := ThreeSpace)
   have hed (x y : ThreeSpace) : riemannianEDistOf ge x y = edist x y :=
-    DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric x y
+    DifferentialGeometry.riemannianEDistOf_euclideanMetric x y
   have hball : riemannianClosedBallOf ge p.val 1 = Metric.closedBall p.val 1 := by
     ext x
     change riemannianEDistOf ge p.val x ≤ ENNReal.ofReal 1 ↔ dist x p.val ≤ 1

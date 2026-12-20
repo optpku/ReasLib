@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Sobolev.Cube
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.BesselOrthonormal
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
   let e :=
     (basisOneI.smulTower (A := 𝔰.FrameMat) (stdBasis ..)).equivFun.symm.toContinuousLinearEquiv
   obtain ⟨he, he'⟩ : MeasurePreserving (Z + e ·) ∧ ∀ x, ‖e x‖ ≤ _ * (‖x‖ + ‖x‖) := by
-    use (HasGaussianIntegral.measurePreserving e.1 ?_).add_left .., fun _ ↦ l2_opNorm_le_of_apply ?_
+    use (IsGaussianVolume.realSq.pi.measurePreserving IsGaussianVolume.complexSq.matrix e.1 ?_).add_left .., fun _ ↦ Matrix.l2_opNorm_le_card_mul_of_apply ?_
       <;> simp [e, ite_and, sum_prod_type, stdBasis_eq_single, Matrix.sum_apply, norm_le_pi_norm,
       ← sq, -norm_eq_abs, RCLike.norm_sq_eq_def, norm_add_le_of_le, single_apply]
   choose bg o bi bn _ using fun {y} h ↦ B (ball_half_subset y h (mem_ball_self (by bound)))
@@ -85,11 +91,11 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
   let ψ := List.foldr (fun ((a, b), c, d) ψ y ↦ ψ y * (y⁻¹.1 a d * y.1 c b / P ^ 40)) φ
   choose _ hψ using (List.rec (by tauto) fun _ _ ⟨h, k⟩ ↦ ⟨h.mul (by fun_prop), fun y ↦
     (norm_mul_le_of_le (k y) le_rfl).trans ((em' (φ y = 0)).elim (by grw [norm_div, norm_mul,
-    norm_apply_le_l2_opNorm, norm_apply_le_l2_opNorm, U.norm_inv, hφ' _ ·]; simp [*, field])
+    Matrix.norm_entry_le_l2_opNorm, Matrix.norm_entry_le_l2_opNorm, U.norm_inv, hφ' _ ·]; simp [*, field])
     (by simp [·]))⟩ : ∀ i, Measurable (ψ i) ∧ ∀ y, ‖ψ i y‖ ≤ ‖φ y‖)
   have iψ i := hi.mono (by fun_prop) (.of_forall (hψ i)); choose V v hW hd hs using hV
   let T i g y := ψ i y • V (i.map (·.1)) (g * y)
-  refine' (lintegral_congr (by simp [T, ψ, v])).trans_le ((sobolev_chain (fun i x (a, b) ↦
+  refine' (lintegral_congr (by simp [T, ψ, v])).trans_le ((Sobolev.trace_cube (fun i x (a, b) ↦
     ∫ y, T i (gramSection (Z + e x) * (embedH a⁻¹ * b.1⁻¹)) y) (by fun_prop) _ _
     (ae_restrict_of_forall_mem (by simp; fun_prop) fun ω h i j x _ k ↦ _) fun i hi ↦ _).trans _)
   rotate_left 5
@@ -110,11 +116,11 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
     refine ⟨_, (hasDerivAt_integral_of_dominated_loc_of_deriv_le (F' := fun t y ↦ ∑ l, (P ^ 40 •
       A) l.2.2 l.2.1 • T (l :: i) (g t) y) ((isOpen_ball.preimage (f := p) ?_).mem_nhds
       (hx k)) (.of_forall (by fun_prop)) ?_ ?_ (.of_forall fun y t ↦ (by grw [norm_sum_le,
-      norm_smul_le, norm_apply_le_l2_opNorm, hA ·, norm_smul_le, (hW _).bounded.choose_spec])) ?_
+      norm_smul_le, Matrix.norm_entry_le_l2_opNorm, hA ·, norm_smul_le, (hW _).bounded.choose_spec])) ?_
       (.of_forall fun y t q ↦ .congr_deriv (.fun_const_smul _ (hd _ (g · * y) (y⁻¹ * A * y) _
       (by simpa [mul_assoc] using (hA' q).mul_const _))) ?_)).2, by
       grw [integral_finsetSum, norm_sum_le, congr(‖$(integral_smul ..)‖).le,
-      norm_smul_le, norm_apply_le_l2_opNorm, hA (hx k)]; fun_prop⟩ <;> try fun_prop
+      norm_smul_le, Matrix.norm_entry_le_l2_opNorm, hA (hx k)]; fun_prop⟩ <;> try fun_prop
     simp [-sum_sum_type, T, ψ, Finset.smul_sum, smul_smul, sum_prod_type, mul_apply,
       Finset.sum_mul, Finset.sum_smul]; congr! 5; field
   · have ⟨χ, mχ, v⟩ := (@isUnimodularHaar_besselHaar₀ 𝔰).out
@@ -131,7 +137,7 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
       ((lintegral_mul_le_of_frameMatrix_le (w := (‖∫ y, T i · y‖ₑ ^ 2)) (by fun_prop) m
       (by simp +contextual [T, (hW _).enorm_integral_besselS_mul]) (by grw [indicator_le_self ..,
       v ·]) (by simp_intro y i s j k ..; simpa [realFrameGram_eq_frameMatrix_mul y j,
-      (o k.1).1] using (norm_apply_le_l2_opNorm ..).trans (norm_mul_le_of_le (bn i.1) (bi k.1))) (by
+      (o k.1).1] using (Matrix.norm_entry_le_l2_opNorm ..).trans (norm_mul_le_of_le (bn i.1) (bi k.1))) (by
       bound)).trans (by grw [hs .., i.length_map, hi, enorm_le_iff_norm_le.2 (hψ ..)] <;> simp [*]))
   simp (disch := bound) [← sq, ← mul_assoc, pow_mul, ← ENNReal.ofReal_mul, ← mul_pow,
     -ENNReal.ofReal_pow]; grw [le_of_mul_le_of_one_le hP, one_le_pow₀ h1 (n := 232)]

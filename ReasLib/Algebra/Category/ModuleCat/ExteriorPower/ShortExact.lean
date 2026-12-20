@@ -2,14 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Determinant.TwoTerm
+public import ReasLib.Algebra.Category.ModuleCat.Determinant.ExteriorPower
+public import ReasLib.Algebra.Homology.CochainComplex.Determinant.CanonicalElement
+public import ReasLib.Algebra.Homology.CochainComplex.TwoTerm
 public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.GradedProjection
 public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
-public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Epi
 public import ReasLib.Algebra.Category.ModuleCat.ShortComplex
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Projective

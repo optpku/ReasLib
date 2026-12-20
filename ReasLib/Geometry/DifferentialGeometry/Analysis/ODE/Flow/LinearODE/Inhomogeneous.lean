@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.Deriv.LinearMap
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Continuity
 
 
@@ -19,8 +26,7 @@ variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 noncomputable def inhomogAugmentedCoeff
     (A : F → ℝ → (G →L[ℝ] G)) (b : F → ℝ → G) (x : F) (t : ℝ) :
     (G × ℝ) →L[ℝ] (G × ℝ) :=
-  (((A x t).comp (ContinuousLinearMap.fst ℝ G ℝ)) +
-    ((ContinuousLinearMap.snd ℝ G ℝ).smulRight (b x t))).prod 0
+  _root_.ODE.affineLift ℝ G (A x t, b x t)
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace G] in
 @[simp] lemma inhomogAugmentedCoeff_apply
@@ -36,44 +42,8 @@ private lemma inhomogAugmentedCoeff_continuousOn
     (hb_cont : ContinuousOn (Function.uncurry b) (U ×ˢ Set.Ioo a b')) :
     ContinuousOn (Function.uncurry (inhomogAugmentedCoeff A b))
       (U ×ˢ Set.Ioo a b') := by
-  have h_first : ContinuousOn
-      (fun p : F × ℝ => (A p.1 p.2).comp (ContinuousLinearMap.fst ℝ G ℝ))
-      (U ×ˢ Set.Ioo a b') := by
-    exact hA_cont.clm_comp (continuousOn_const)
-  have h_second : ContinuousOn
-      (fun p : F × ℝ =>
-        (ContinuousLinearMap.snd ℝ G ℝ).smulRight (b p.1 p.2))
-      (U ×ˢ Set.Ioo a b') := by
-    have h_smul_cont :
-        Continuous (fun y : G => (ContinuousLinearMap.snd ℝ G ℝ).smulRight y) :=
-      (ContinuousLinearMap.smulRightL ℝ (G × ℝ) G
-        (ContinuousLinearMap.snd ℝ G ℝ)).continuous
-    exact h_smul_cont.comp_continuousOn hb_cont
-  have h_sum : ContinuousOn
-      (fun p : F × ℝ =>
-        ((A p.1 p.2).comp (ContinuousLinearMap.fst ℝ G ℝ)) +
-          ((ContinuousLinearMap.snd ℝ G ℝ).smulRight (b p.1 p.2)))
-      (U ×ˢ Set.Ioo a b') := h_first.add h_second
-  have h_prodL_cont :
-      Continuous (fun q : ((G × ℝ) →L[ℝ] G) × ((G × ℝ) →L[ℝ] ℝ) =>
-        q.1.prod q.2) :=
-    (ContinuousLinearMap.prodL (𝕜 := ℝ) (E := G × ℝ) (F := G) (G := ℝ)
-      ℝ).continuous
-  have h_pair : ContinuousOn
-      (fun p : F × ℝ =>
-        (((A p.1 p.2).comp (ContinuousLinearMap.fst ℝ G ℝ)) +
-          ((ContinuousLinearMap.snd ℝ G ℝ).smulRight (b p.1 p.2)),
-        (0 : (G × ℝ) →L[ℝ] ℝ)))
-      (U ×ˢ Set.Ioo a b') := h_sum.prodMk continuousOn_const
-  have hcomp : ContinuousOn
-      ((fun q : ((G × ℝ) →L[ℝ] G) × ((G × ℝ) →L[ℝ] ℝ) => q.1.prod q.2) ∘
-        (fun p : F × ℝ =>
-          (((A p.1 p.2).comp (ContinuousLinearMap.fst ℝ G ℝ)) +
-            ((ContinuousLinearMap.snd ℝ G ℝ).smulRight (b p.1 p.2)),
-          (0 : (G × ℝ) →L[ℝ] ℝ))))
-      (U ×ˢ Set.Ioo a b') :=
-    h_prodL_cont.comp_continuousOn h_pair
-  exact hcomp
+  exact (_root_.ODE.affineLift ℝ G).continuous.comp_continuousOn
+    (hA_cont.prodMk hb_cont)
 
 def HasInhomogLinearODESolution
     (A : F → ℝ → (G →L[ℝ] G)) (b : F → ℝ → G)
@@ -120,32 +90,11 @@ private theorem inhomogLinearODESolution_second_eq_one
   have hw_initial : w h₀ = 1 := by
     change (ZHat h₀).2 = 1
     rw [hZHat_initial]
-  have hw_deriv : ∀ s ∈ Set.Ioo a b', HasDerivAt w 0 s := by
-    intro s hs
-    have hd : HasDerivAt ZHat (AHat x s (ZHat s)) s := hZHat_deriv s hs
-    have h_snd_eq : (AHat x s (ZHat s)).2 = 0 := by
-      simp [hAHat_def, inhomogAugmentedCoeff_apply]
-    have h_fderiv_snd : HasFDerivAt (Prod.snd : G × ℝ → ℝ)
-        (ContinuousLinearMap.snd ℝ G ℝ) (ZHat s) := hasFDerivAt_snd
-    have h_comp := h_fderiv_snd.comp_hasDerivAt s hd
-    have h_eq_w : (Prod.snd : G × ℝ → ℝ) ∘ ZHat = w := rfl
-    rw [h_eq_w] at h_comp
-    have h_eq_val :
-        (ContinuousLinearMap.snd ℝ G ℝ) (AHat x s (ZHat s)) = (AHat x s (ZHat s)).2 := rfl
-    rw [h_eq_val, h_snd_eq] at h_comp
-    exact h_comp
-  have h_diff : DifferentiableOn ℝ w (Set.Ioo a b') := by
-    intro s hs
-    exact ((hw_deriv s hs).differentiableAt).differentiableWithinAt
-  have h_deriv_zero : Set.EqOn (deriv w) 0 (Set.Ioo a b') := by
-    intro s hs
-    have hd : HasDerivAt w 0 s := hw_deriv s hs
-    simp [hd.deriv]
-  have h_open : IsOpen (Set.Ioo a b' : Set ℝ) := isOpen_Ioo
-  have h_preconn : IsPreconnected (Set.Ioo a b' : Set ℝ) := isPreconnected_Ioo
-  have h_const := h_open.is_const_of_deriv_eq_zero h_preconn h_diff h_deriv_zero ht h₀_mem
-  change w t = 1
-  rw [h_const, hw_initial]
+  have hd (s : ℝ) (hs : s ∈ Ioo a b') : HasDerivAt w 0 s :=
+    (hZHat_deriv s hs).map_clm (ContinuousLinearMap.snd ℝ G ℝ)
+  exact (isOpen_Ioo.is_const_of_deriv_eq_zero isPreconnected_Ioo
+    (fun s hs => (hd s hs).differentiableAt.differentiableWithinAt)
+    (fun s hs => (hd s hs).deriv) ht h₀_mem).trans hw_initial
 
 omit [NormedSpace ℝ F] in
 theorem inhomogLinearODESolution_hasDerivAt
@@ -168,22 +117,11 @@ theorem inhomogLinearODESolution_hasDerivAt
   have h_snd_one : (ZHat t).2 = 1 :=
     inhomogLinearODESolution_second_eq_one
       h₀_mem hA_cont hb_cont hx ht
-  have h_fst_eq : (AHat x t (ZHat t)).1 = A x t (ZHat t).1 + (ZHat t).2 • b x t := by
-    simp [hAHat_def, inhomogAugmentedCoeff_apply]
-  have h_fderiv_fst : HasFDerivAt (Prod.fst : G × ℝ → G)
-      (ContinuousLinearMap.fst ℝ G ℝ) (ZHat t) := hasFDerivAt_fst
-  have h_comp := h_fderiv_fst.comp_hasDerivAt t hZHat_deriv
-  have h_proj : (Prod.fst : G × ℝ → G) ∘ ZHat =
-      (inhomogLinearODESolution A b a b' h₀ Z₀ x ·) := by
-    funext s
-    rfl
-  rw [h_proj] at h_comp
-  have h_fst_val :
-      (ContinuousLinearMap.fst ℝ G ℝ) (AHat x t (ZHat t)) = (AHat x t (ZHat t)).1 := rfl
-  rw [h_fst_val, h_fst_eq, h_snd_one, one_smul] at h_comp
-  have h_ZHat_fst : (ZHat t).1 = inhomogLinearODESolution A b a b' h₀ Z₀ x t := rfl
-  rw [h_ZHat_fst] at h_comp
-  exact h_comp
+  have h := hZHat_deriv.map_clm (ContinuousLinearMap.fst ℝ G ℝ)
+  change HasDerivAt (fun u => (ZHat u).1)
+    (A x t (ZHat t).1 + (ZHat t).2 • b x t) t at h
+  rw [h_snd_one, one_smul] at h
+  exact h
 
 omit [NormedSpace ℝ F] in
 theorem inhomogLinearODESolution_continuousOn
@@ -207,13 +145,6 @@ theorem inhomogLinearODESolution_continuousOn
         (linearODESolution AHat a b' h₀ (fun y => (Z₀ y, (1 : ℝ)))))
       (U ×ˢ Set.Ioo a b') :=
     linearODESolution_continuousOn h₀_mem hU hAHat_cont hZHat₀_cont
-  have h_eq : Function.uncurry (inhomogLinearODESolution A b a b' h₀ Z₀) =
-      Prod.fst ∘
-        Function.uncurry
-          (linearODESolution AHat a b' h₀ (fun y => (Z₀ y, (1 : ℝ)))) := by
-    funext p
-    rfl
-  rw [h_eq]
   exact continuous_fst.comp_continuousOn h_aug_cont
 
 end Inhomogeneous

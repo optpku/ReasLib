@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PolarizedAdjointBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.PathIntegralFibreNorm
@@ -23,7 +29,7 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
-  [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
+  [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
@@ -31,38 +37,21 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
-private abbrev JointRS
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : Set Real)
-    (Φ : Real → SmoothCcTensor g r s) : Prop :=
-  ContMDiffOn (I.prod 𝓘(Real, Real))
-    (I.prod 𝓘(Real, TensorRSModel r s Real E)) ∞
-    (fun p : M × Real => TotalSpace.mk' (TensorRSModel r s Real E)
-      (E := fun x : M => TensorRSSpace r s I x) p.1
-      ((Φ p.2).toSection p.1))
-    ((Set.univ : Set M) ×ˢ S)
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem fiber_path_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : Real → SmoothCcTensor g r s) (S : Set Real)
     (hS : IsOpen S) (hSI : Set.uIcc (0 : Real) 1 ⊆ S)
-    (hjoint : JointRS (I := I) g r s S Φ)
+    (hjoint : JointlySmoothCcTensorFamily (I := I) g r s S Φ)
     (x : M) (A : Real) (hA : 0 ≤ A)
     (hsup : ∀ t ∈ Set.Icc (0 : Real) 1,
       fiberLpFun g r s (Φ t) x ≤ A) :
     fiberLpFun g r s
         (pathIntegralCoeffField (I := I) (M := M) g r s
           Φ S hS hSI hjoint) x ≤ A := by
-  have hIcc : Set.Icc (0 : Real) 1 ⊆ S := by
-    simpa only [Set.uIcc_of_le zero_le_one] using hSI
-  have hcont : ContinuousOn
-      (fun t : Real => TensorRSSpace.toModel ((Φ t).toSection x))
-      (Set.Icc (0 : Real) 1) :=
-    (jointContMDiff_toModel_continuous_slice
-      (I := I) g r s Φ S hjoint x).mono hIcc
   have hsq :=
     riemannianFiberNormSq_pathIntegralCoeffField_le_sq
-      (I := I) (M := M) g r s Φ S hS hSI hjoint x A hcont
+      (I := I) (M := M) g r s Φ S hS hSI hjoint x A
       (fun t ht => by simpa only [fiberLpFun] using hsup t ht)
   have hroot := Real.sqrt_le_sqrt hsq
   simpa only [fiberLpFun, Real.sqrt_sq hA] using hroot

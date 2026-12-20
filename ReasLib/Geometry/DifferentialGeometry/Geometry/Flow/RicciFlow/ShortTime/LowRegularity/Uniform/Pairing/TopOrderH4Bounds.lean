@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.FirstOrderPathBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.LowerScaleCoefficientBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceSecondDerivativePairingBounds
@@ -30,8 +36,8 @@ open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
 open DifferentialGeometry.Analysis.Spectral
   (operatorFieldApply operatorFieldApplication_add_left operatorFieldComposition_zero_eq_operatorFieldApply operator_field_composition_h2_h2_to_h2_bound ccTensorToHs
    ccTensorToHs_coeff ccTensorToHs_smul deTurckMetricPrincipalDefectTotal hs2_low2 hsJet_le lieCorrectionZeroRiemann
-   norm_ccHs_eq_smoothHs oneMinusConnLapSmooth metricPrincipalDefectCurvCoeff smoothCcToTensorHs
-   smoothCcToTensorHs_even_norm_eq_toL2_iter)
+   oneMinusConnLapSmooth metricPrincipalDefectCurvCoeff
+   ccTensorToHs_even_norm_eq_toL2_iter)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -544,20 +550,20 @@ theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
       simp only [S3, tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
     simpa only [x, y, S3, heq] using hinc
   have hL2T : ‖L2T‖ = z := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 2 T
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (4 : ℝ) T‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ =
       ‖SmoothCcTensor.toL2 L2T‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
+    simpa only [z] using heven.symm
   have hLY : ‖LY‖ =
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 1 Y
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) Y‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ =
       ‖SmoothCcTensor.toL2 LY‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [norm_ccHs_eq_smoothHs] using heven.symm
+    exact heven.symm
   have hpair :
       |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
         ‖L2T‖ * ‖LY‖ := by
@@ -668,20 +674,20 @@ theorem fourth_order_energy_pairing_bound_of_h2_action_bound
     exact ccTensorToHs_norm_three_sq_le_norm_two_mul_norm_four
       (I := I) (M := M) g 2 T
   have hL2T : ‖L2T‖ = z := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 2 T
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (4 : ℝ) T‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ =
       ‖SmoothCcTensor.toL2 L2T‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
+    simpa only [z] using heven.symm
   have hLY : ‖LY‖ =
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 1 Y
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) Y‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ =
       ‖SmoothCcTensor.toL2 LY‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [norm_ccHs_eq_smoothHs] using heven.symm
+    exact heven.symm
   have hpair :
       |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
         ‖L2T‖ * ‖LY‖ := by
@@ -807,20 +813,20 @@ theorem fourth_order_energy_pairing_bound_of_affine_h2_action_bound
     exact ccTensorToHs_norm_three_sq_le_norm_two_mul_norm_four
       (I := I) (M := M) g 2 T
   have hL2T : ‖L2T‖ = z := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 2 T
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (4 : ℝ) T‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ =
       ‖SmoothCcTensor.toL2 L2T‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
+    simpa only [z] using heven.symm
   have hLY : ‖LY‖ =
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 1 Y
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) Y‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ =
       ‖SmoothCcTensor.toL2 LY‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [norm_ccHs_eq_smoothHs] using heven.symm
+    exact heven.symm
   have hpair :
       |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
         ‖L2T‖ * ‖LY‖ := by
@@ -944,20 +950,20 @@ theorem fourth_order_energy_pairing_bound_of_linear_quadratic_h2_action_bound
     exact ccTensorToHs_norm_three_sq_le_norm_two_mul_norm_four
       (I := I) (M := M) g 2 T
   have hL2T : ‖L2T‖ = z := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 2 T
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (4 : ℝ) T‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ =
       ‖SmoothCcTensor.toL2 L2T‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
+    simpa only [z] using heven.symm
   have hLY : ‖LY‖ =
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 1 Y
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) Y‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ =
       ‖SmoothCcTensor.toL2 LY‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [norm_ccHs_eq_smoothHs] using heven.symm
+    exact heven.symm
   have hpair :
       |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
         ‖L2T‖ * ‖LY‖ := by

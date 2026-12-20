@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,8 +12,10 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import ReasLib.NumberTheory.Padics.Localization
-public import ReasLib.RingTheory.DividedPowers.Padic
-public import ReasLib.RingTheory.DividedPowers.Prime.Characterization
+public import Mathlib.RingTheory.DividedPowers.Padic
+public import Mathlib.RingTheory.RingHom.Flat
+public import ReasLib.RingTheory.DividedPowers.Extension
+public import ReasLib.RingTheory.DividedPowers.Prime.Basic
 public import ReasLib.RingTheory.DividedPowers.Thickening
 
 /-!

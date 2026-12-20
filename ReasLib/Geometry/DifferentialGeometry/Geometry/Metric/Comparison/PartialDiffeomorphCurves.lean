@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.CompactMapDistance
-import ReasLib.Geometry.DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
+import ReasLib.Topology.EMetricSpace.LocalLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
 import Mathlib.Topology.Compactness.LocallyCompact
@@ -70,7 +76,7 @@ theorem lipschitzOnWith_comp_of_metric_upper
     have hcoe : (D : ℝ≥0∞) = ENNReal.ofReal L := ENNReal.coe_nnreal_eq _
     rw [hcoe]
     exact hbound'
-  apply DifferentialGeometry.Topology.lipschitzOnWith_comp_of_locally_lipschitzOn hgamma
+  apply LipschitzOnWith.comp_of_locally_lipschitzOn hgamma
   rintro x ⟨s, hs, rfl⟩
   exact hlocal (gamma s) (hmem hs)
 
@@ -278,7 +284,6 @@ theorem tendsto_dist_symm_curve_of_compact_metric_bounds
     filter_upwards [eventually_lipschitzOnWith_symm_comp_of_compact_metric_lower
       Φ g h hgnorm hhnorm hlower gamma hgamma htarget hcompact hD] with n hn
     exact hn.dist_le_mul s hs t ht
-
 
 end DistanceConvergence
 

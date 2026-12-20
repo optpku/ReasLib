@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -16,9 +21,8 @@ public import ReasLib.Analysis.Calculus.FiniteTaylorJet.TopCoefficientProjection
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.SectionContraction
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.UniformLimit
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.FixedSectionDerivativeBridge
-public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.PredecessorSecantLowOrder
 public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.ProofSupport.AffineCocycle
-public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.ProofSupport.AffineFiniteJet
+public import ReasLib.Analysis.Calculus.FiniteTaylorJet.ContDiff
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Normed.Group.Bounded
 

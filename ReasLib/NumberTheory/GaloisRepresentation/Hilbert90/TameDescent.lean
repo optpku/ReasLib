@@ -1,3 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.RingTheory.TameAction
+import ReasLib.RingTheory.Ideal.Quotient.Principal
 import ReasLib.LinearAlgebra.Matrix.ValuedMatrix
 import ReasLib.NumberTheory.Adelic.Adeles.AdeleIdempotent
 

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.UniformBochner
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regularity.SmoothPaths
@@ -35,12 +42,6 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-theorem norm_ccHs_eq_smoothHs (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
-    (T : SmoothCcTensor g₀ 0 2) :
-    ‖ccTensorToHs (I := I) (M := M) g₀ 2 σ T‖ =
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ T‖ := by
-  rw [ccHs_eq_smoothHs]
-
 theorem hsCovsum_smoothCc
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -50,10 +51,9 @@ theorem hsCovsum_smoothCc
           Fc p * ∑ a ∈ Finset.range (p + 2),
             ‖iteratedCovGrad (I := I) g₀ 0 r a S‖)
     (n : ℕ) (T : SmoothCcTensor g₀ 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ) T‖ ≤
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 (n : ℝ) T‖ ≤
       hsCovsumC Fc (Module.finrank ℝ E) n * ∑ j ∈ Finset.range (n + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-  rw [← norm_ccHs_eq_smoothHs]
   exact hsCovsum_uniform_const (I := I) (M := M) g₀ Fc hFc hcurv 2 n T
 
 theorem covsumHs_smoothCc
@@ -67,8 +67,7 @@ theorem covsumHs_smoothCc
     (n : ℕ) (T : SmoothCcTensor g₀ 0 2) :
     ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤
       covsumHsC Fc (Module.finrank ℝ E) n *
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ) T‖ := by
-  rw [← norm_ccHs_eq_smoothHs]
+        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (n : ℝ) T‖ := by
   exact covsum_hs_uniform_const (I := I) (M := M) g₀ Fc hFc hcurv 2 n T
 
 theorem covsumHs2_smoothCc
@@ -76,8 +75,7 @@ theorem covsumHs2_smoothCc
     (hact : IsCurvAction0 (I := I) (M := M) g₀ 2 K)
     (T : SmoothCcTensor g₀ 0 2) :
     ∑ j ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤
-      h2CovsumC K * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (2 : ℝ) T‖ := by
-  rw [← norm_ccHs_eq_smoothHs]
+      h2CovsumC K * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by
   exact covsum_hs_two (I := I) (M := M) g₀ 2 hact T
 
 def hs2FibreC (Cpt : ℝ) (Fc : ℕ → ℝ) (d : ℕ) : ℝ := Cpt * covsumHsC Fc d 2
@@ -190,7 +188,6 @@ theorem hs2_fiber_sq_action
       ∑ j ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g 0 2 j T‖ ≤
         h2CovsumC K * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ := by
     have h := covsumHs2_smoothCc (I := I) (M := M) g hact T
-    rw [← norm_ccHs_eq_smoothHs] at h
     exact h
   calc
     riemannianFiberNormSq (I := I) (M := M) g 0 2 x (T.toSection x)
@@ -350,8 +347,7 @@ theorem hs2_op_smoothCc_uniform
     (T : SmoothCcTensor g 0 2) :
     gFibreOpBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T)
       (hs2OpC Cpt Fc (Module.finrank ℝ E) *
-        ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) T‖) := by
-  rw [← norm_ccHs_eq_smoothHs]
+        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) := by
   exact hs2_op_bound_uniform (I := I) (M := M) hDim g Fc hFc hcurv hCpt hmorrey T
 
 def uniformRealizationRadius (Cpt : ℝ) (Fc : ℕ → ℝ) (d : ℕ) : ℝ :=
@@ -378,20 +374,19 @@ theorem realize_at_action
           Cpt ^ 2 * ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
             ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :
     ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) T‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤
           actionRealizationRadius Cpt K (Module.finrank ℝ E) →
         gFibreOpBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T)
           (deTurckRemainderContractionThreshold (Module.finrank ℝ E)) := by
   intro T hT
   have hOp : 0 < hs2OpActionC Cpt K := hs2OpActionC_pos hCpt K
-  have hTtwo : ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) T‖ ≤
+  have hTtwo : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤
       actionRealizationRadius Cpt K (Module.finrank ℝ E) := by
     rw [Nat.cast_one] at hT
     rw [show (1 : ℝ) + 1 = 2 by norm_num] at hT
     exact hT
   have hT' : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤
       actionRealizationRadius Cpt K (Module.finrank ℝ E) := by
-    rw [norm_ccHs_eq_smoothHs]
     exact hTtwo
   have hdelta : hs2OpActionC Cpt K *
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤
@@ -427,20 +422,19 @@ theorem realize_at_uniform
           Cpt ^ 2 * ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
             ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) :
     ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) T‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤
           uniformRealizationRadius Cpt Fc (Module.finrank ℝ E) →
         gFibreOpBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T)
           (deTurckRemainderContractionThreshold (Module.finrank ℝ E)) := by
   intro T hT
   have hOp : 0 < hs2OpC Cpt Fc (Module.finrank ℝ E) := hs2OpC_pos hCpt hFc _
-  have hTtwo : ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) T‖ ≤
+  have hTtwo : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤
       uniformRealizationRadius Cpt Fc (Module.finrank ℝ E) := by
     rw [Nat.cast_one] at hT
     rw [show (1 : ℝ) + 1 = 2 by norm_num] at hT
     exact hT
   have hT' : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤
       uniformRealizationRadius Cpt Fc (Module.finrank ℝ E) := by
-    rw [norm_ccHs_eq_smoothHs]
     exact hTtwo
   have hdelta : hs2OpC Cpt Fc (Module.finrank ℝ E) *
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤

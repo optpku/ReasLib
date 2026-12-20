@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Scheme
-public import ReasLib.CategoryTheory.Fibered.InSets.Slice
-public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.Basic
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids.PseudoPullback
 
 /-!

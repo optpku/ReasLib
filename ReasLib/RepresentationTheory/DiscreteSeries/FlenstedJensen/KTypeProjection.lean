@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Algebra.BigOperators.ZPow
 import ReasLib.RepresentationTheory.DiscreteSeries.FlenstedJensen.PsiBasic
 
 set_option autoImplicit false
@@ -67,7 +73,7 @@ lemma integral_conj_weightMinors_mul_dsCoeff {n} [Fintype n] {ε l h} (hg : @Has
       (by simp) (((isBorelMatrix_diagonal s).mul (tC k)).mul (isBorelMatrix_diagonal s⁻¹))
     simp at this; rw [mul_assoc, ← (A k s).mul_assoc, ← e] at this
     simp [G, S, mul_assoc, conj_weightMinors, dotProduct, diagChar, hN, ← _root_.zpow_mul,
-      ← zpow_sum_of_ne_zero,
+      ← Finset.zpow_sum₀,
       mul_sub, zpow_sub₀, ← s.coe_inv_eq_conj, ← zpow_natCast s.1] at *; simp [*]; field_simp; simp
   simp_intro s r; fun_prop (disch := simp [*, S, -det_mul, IsAccretive.det_ne_zero])
   simp [zero_pow_eq]; grind

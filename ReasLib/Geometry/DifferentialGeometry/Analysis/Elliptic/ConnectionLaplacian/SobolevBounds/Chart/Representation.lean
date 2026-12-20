@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.CovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.SecondDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Operator.Representation
@@ -144,30 +151,6 @@ theorem reprNormSq_le_sum_components_sq
         (tensorChartComponentRaw (I := I) (M := M) g r s T α p.1 p.2 b) ^ 2)]
   rw [h_sumSq_eq] at h_combined
   exact h_combined
-
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} {_ : MeasurableSpace α} (f : α → ℝ) (μ : Measure α)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-  classical
-  have h_rpow : eLpNorm f 2 μ = (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ≥0∞).toReal ∂μ) ^
-      (1 / (2 : ℝ≥0∞).toReal) :=
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) (f := f)
-      (by norm_num) (by norm_num) hf
-  have h_two_toReal : ((2 : ℝ≥0∞)).toReal = (2 : ℝ) := by norm_num
-  rw [h_rpow, h_two_toReal]
-  set I : ℝ≥0∞ := ∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂μ with hI_def
-  have hI_eq : I = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-    refine lintegral_congr ?_
-    intro x
-    rw [show ‖f x‖ₑ ^ (2 : ℝ) = ‖f x‖ₑ ^ ((2 : ℕ) : ℝ) from by norm_num,
-      ENNReal.rpow_natCast]
-  have h_step1 : (I ^ ((1 : ℝ) / 2)) ^ 2 = (I ^ ((1 : ℝ) / 2)) ^ ((2 : ℕ) : ℝ) := by
-    rw [ENNReal.rpow_natCast]
-  rw [h_step1]
-  rw [← ENNReal.rpow_mul]
-  have h_eq : ((1 : ℝ) / 2) * ((2 : ℕ) : ℝ) = 1 := by norm_num
-  rw [h_eq, ENNReal.rpow_one, hI_eq]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -382,10 +365,8 @@ theorem chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp_L2NormSq
       rw [ofReal_norm]
     rw [h_rhs_eq_enorm]
     have h_sq_eLp :=
-      sq_eLpNorm_two_eq_lintegral_enorm_sq
-        (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α))
+      eLpNorm_two_pow_two (f := (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)) (μ := ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)))
         ((tensorChartComp_continuous (I := I) (M := M) g r s T α Idx Jdx).measurable
           |>.aestronglyMeasurable)
     rw [show ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,

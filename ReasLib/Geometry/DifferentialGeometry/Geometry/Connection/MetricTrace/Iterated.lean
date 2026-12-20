@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
@@ -70,13 +76,7 @@ theorem iterCov_metricTrace_normSq_le
     (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e
       (iterCov (I := I) g (r + 2) A k) x)
   rw [Tensor0SField.domDomCongr_apply] at htrace
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have h := metricInverseInBasis_of_orthonormal (I := I) g basis hON
-    intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
-  have hperm := normSq0S_domDomCongr (I := I) g x basis hinv e
+  have hperm := normSq0S_domDomCongr (I := I) g x e
     (iterCov (I := I) g (r + 2) A k x)
   rw [metricTraceFirstTwoField_apply]
   exact htrace.trans_eq

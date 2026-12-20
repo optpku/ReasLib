@@ -2,15 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.SchemeComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.RingedComparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.DirectImage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.RestrictToScheme.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
 public import Mathlib.CategoryTheory.Adjunction.Unique
 

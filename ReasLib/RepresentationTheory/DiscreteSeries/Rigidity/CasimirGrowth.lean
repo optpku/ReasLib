@@ -1,3 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.OperatorNorm
+import ReasLib.Analysis.Normed.FiniteSum
 import ReasLib.RepresentationTheory.DiscreteSeries.Rigidity.HighestVectors
 
 set_option autoImplicit false
@@ -62,8 +69,8 @@ lemma HCParam.IsKHighest.casimirK_bound_of_highest {J : I → End ℂ H} (hx : l
     (innerSLFlip ℂ z).ker (by simp_all [h.1]) · (hs u))
   have p : l.IsKHighest ρ (wordWeight ν w) z := ⟨fun a ↦ by
     have := h.1 a a (ρ.word w x) z; simp_all [field, hx.E_word_eq_wordWeight_smul], T⟩
-  nlinarith [H w (by tauto) hw, pow_pos (norm_pos_iff.2 o) 2, univ.sum_nonneg'
-    (mul_self_nonneg ‖J · z‖), by simpa [A, p.casimirK_eq_smul, sq, ← i] using congr(re $(f z u))]
+  nlinarith [H w (by tauto) hw, pow_pos (norm_pos_iff.2 o) 2, univ.sum_nonneg
+    (fun i _ => mul_self_nonneg ‖J i z‖), by simpa [A, p.casimirK_eq_smul, sq, ← i] using congr(re $(f z u))]
 
 open Matrix.Norms.L2Operator in
 /-- Let l have some gap, `IsUnitaryCasimirGe` hold, x be K-highest of weight ν, |ν_a| ≤ L. For y in
@@ -78,8 +85,10 @@ lemma HCParam.IsKHighest.norm_apply_le_of_mem_filtration {L : ℕ} (hx : l.IsKHi
     apply @mul_le_mul_of_natAbs_le _ _ (L + s) (L + s + card n) <;> grind [twoRho,
       hx.E_word_eq_wordWeight_smul w a]))
   simp [ρ.apply_eq_sum X, ← sum_product', sum_smul_mem, E_mem_filtration_succ hy] at *
-  grw [← sq_le_sq₀ ?_ (by bound), norm_sum_le, norm_smul_le, norm_apply_le_l2_opNorm, ← mul_sum,
-    mul_pow, sq_sum_le_card_mul_sum_sq,
+  grw [← sq_le_sq₀ (norm_nonneg _) (by bound), Finset.norm_sum_sq_le_card_mul_sum_norm_sq,
+    norm_smul_le, Matrix.norm_entry_le_l2_opNorm]
+  simp_rw [mul_pow ‖X‖]
+  grw [← mul_sum,
     le_trans (a := ∑ _, _) ?_ (add_le_add_three f f (_root_.neg_le_neg
     (h.2 y)))] <;> simp [h.inner_casimir, sq, sum_filter, sum_prod_type_right, ← sum_add_distrib]
   grw [casimirValue, (sq_abs _).ge, cast_abs.ge, abs_twoRho_le, ← sub_nonneg]

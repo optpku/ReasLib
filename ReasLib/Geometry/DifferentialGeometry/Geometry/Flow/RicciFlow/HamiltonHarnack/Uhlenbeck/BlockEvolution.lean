@@ -1,5 +1,12 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MatrixHarnack
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.UhlenbeckTestJets
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Matrix.Perturbation
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Matrix.NullVector
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Uhlenbeck.TestJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricPullback
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.MultilinearPullback
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Multilinear
@@ -14,6 +21,8 @@ set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.PDE.RicciFlow
+
+open HamiltonHarnack
 
 open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Geometry.Operator
@@ -213,126 +222,63 @@ private theorem hamilton_test_jets_of_pullback
       (fun v => by simpa only [map_smul, Tensor0SSpace.smul_apply, smul_eq_mul] using hWt v)
 
 
-private theorem hamilton_harnack_block_evolution_of_pulled_test_jets
-    [I.Boundaryless] [T2Space M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (clock : HarnackClock) (ht : clock.time ∈ D.regular)
-    (gSource : RiemannianMetric (TangentSpace I : M → Type _))
-    (x : M) {n : ℕ}
-    (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
-    (horth : ∀ i j, gSource.inner x (basis i) (basis j) = if i = j then 1 else 0)
-    (U : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (W : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 1)
-    (hskew : ∀ X Y : TangentSpace I x,
-      U clock.time x ![X, Y] = -U clock.time x ![Y, X])
-    (φ : ℝ → ∀ y, TangentSpace I y ≃L[ℝ] TangentSpace I y)
-    (hφ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) 1
-      (fun y => (⟨y, (φ clock.time y).toContinuousLinearMap⟩ :
-        TotalSpace (E →L[ℝ] E) (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y))))
-    (hiso : ∀ X Y, (S.family.metric clock.time).inner x (φ clock.time x X) (φ clock.time x Y) = gSource.inner x X Y)
-    (hode : ∀ v, HasDerivAt (fun s => φ s x v)
-      ((ricciEndAt (S.family.metric clock.time) (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap (φ clock.time x v)) clock.time)
-    (hDW : ∀ X Y,
-      (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1
-        (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y))
-        x (φ clock.time x X) (fun _ => Y) = 0)
-    (hDU : ∀ X Y Z,
-      (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2
-        (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y))
-        x (φ clock.time x X) (vec2 Y Z) =
-      (1 / 2 : ℝ) *
-        (tensor0SPullbackCLE 2 (φ clock.time x).toLinearEquiv (metricRicci (S.family.metric clock.time) x) ![X, Y] *
-          tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) (fun _ => Z) -
-        tensor0SPullbackCLE 2 (φ clock.time x).toLinearEquiv (metricRicci (S.family.metric clock.time) x) ![X, Z] *
-          tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) (fun _ => Y)) +
-      (1 / (4 * clock.elapsed) : ℝ) *
-        (gSource.inner x X Y *
-          tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) (fun _ => Z) -
-        gSource.inner x X Z *
-          tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) (fun _ => Y)))
-    (hUt : ∀ v, HasDerivAt
-      (fun s => tensor0SPullbackCLE 2 (φ s x).toLinearEquiv (U s x) v)
-      (rawBundleConnLap (S.family.metric clock.time)
-        ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2)
-        (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y)) x v) clock.time)
-    (hWt : ∀ v, HasDerivAt
-      (fun s => tensor0SPullbackCLE 1 (φ s x).toLinearEquiv (W s x) v)
-      (rawBundleConnLap (S.family.metric clock.time)
-        ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1)
-        (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y)) x v +
-      (1 / clock.elapsed : ℝ) * tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) v) clock.time) :
-    let q := fun r y =>
-      inner0S (I := I) (S.base.metric r) y 4
-          (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
-            (S.base.rm04 r) y)
-          ((U r y).product (U r y)) +
-        2 * inner0S (I := I) (S.base.metric r) y 3
-          (hamiltonPField (I := I) (S.base.metric r) y)
-          ((U r y).product (W r y)) +
-        inner0S (I := I) (S.base.metric r) y 2
-          (hamiltonMOriginField (I := I) clock.origin r
-            (S.base.metric r) y)
-          ((W r y).product (W r y))
-    HasDerivAt (fun r : Real => q r x)
-        (deriv (fun r : Real => q r x) clock.time) clock.time ∧
-      deriv (fun r : Real => q r x) clock.time -
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
-            (q clock.time) x =
-        hamiltonBlockJ
-            (fun a b c d => S.base.rm04 clock.time x
-              (vec4 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b)) (φ clock.time x (basis d)) (φ clock.time x (basis c))))
-            (fun a b c => hamiltonPField (I := I)
-              (S.base.metric clock.time) x
-                (vec3 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b)) (φ clock.time x (basis c))))
-            (fun a b => hamiltonMOriginField (I := I) clock.origin clock.time
-              (S.base.metric clock.time) x
-                (vec2 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b))))
-            (fun a b => U clock.time x
-              (vec2 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b))))
-            (fun a => W clock.time x (fun _ : Fin 1 => φ clock.time x (basis a))) +
-          hamiltonBlockSigmaSquare
-            (fun a b c d => S.base.rm04 clock.time x
-              (vec4 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b)) (φ clock.time x (basis d)) (φ clock.time x (basis c))))
-            (fun a b c => hamiltonPField (I := I)
-              (S.base.metric clock.time) x
-                (vec3 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b)) (φ clock.time x (basis c))))
-            (fun a b => U clock.time x
-              (vec2 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b))))
-            (fun a => W clock.time x (fun _ : Fin 1 => φ clock.time x (basis a))) := by
-  obtain ⟨hDW', hDU', hUt', hWt'⟩ := hamilton_test_jets_of_pullback gSource
-    (S.family.metric clock.time) x clock.elapsed (metricRicci (S.family.metric clock.time) x)
-    U W φ hφ hiso hode hDW hDU hUt hWt
-  let B := basis.map (φ clock.time x).toLinearEquiv
-  have hB : ∀ i j, (S.base.metric clock.time).inner x (B i) (B j) = if i = j then 1 else 0 :=
-    fun i j => (hiso (basis i) (basis j)).trans (horth i j)
-  exact hamilton_harnack_block_exact_evolution_of_tensor_test_jet S hS clock ht x B hB
-    U W hskew hDW' hDU' hUt' hWt'
 
-private theorem hamilton_block_tensor_contraction_pullback {x y : M}
+namespace HamiltonHarnack
+
+/-- Isometric invariance of the full tensor contraction, with no assumptions
+on the symmetry of either test tensor. -/
+theorem tensorQuadratic_pullback {x y : M}
     (gSource gTarget : SmoothRiemannianMetric I M)
     (e : TangentSpace I x ≃ₗ[ℝ] TangentSpace I y)
     (hiso : ∀ u v, gTarget.inner y (e u) (e v) = gSource.inner x u v)
-    (K : Tensor0SSpace 4 I y) (P : Tensor0SSpace 3 I y) (Mbar : Tensor0SSpace 2 I y)
+    (K : Tensor0SSpace 4 I y) (P : Tensor0SSpace 3 I y) (B : Tensor0SSpace 2 I y)
     (U : Tensor0SSpace 2 I y) (W : Tensor0SSpace 1 I y) :
-    inner0S gSource x 4 (tensor0SPullbackCLE 4 e K)
-        ((tensor0SPullbackCLE 2 e U).product (tensor0SPullbackCLE 2 e U)) +
-      2 * inner0S gSource x 3 (tensor0SPullbackCLE 3 e P)
-        ((tensor0SPullbackCLE 2 e U).product (tensor0SPullbackCLE 1 e W)) +
-      inner0S gSource x 2 (tensor0SPullbackCLE 2 e Mbar)
-        ((tensor0SPullbackCLE 1 e W).product (tensor0SPullbackCLE 1 e W)) =
-    inner0S gTarget y 4 K (U.product U) + 2 * inner0S gTarget y 3 P (U.product W) +
-      inner0S gTarget y 2 Mbar (W.product W) := by
-  rw [← DifferentialGeometry.Tensor0SBundle.tensor0SPullbackCLE_product,
-    ← DifferentialGeometry.Tensor0SBundle.tensor0SPullbackCLE_product,
-    ← DifferentialGeometry.Tensor0SBundle.tensor0SPullbackCLE_product]
-  rw [DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE gSource gTarget x y 4 e hiso,
-    DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE gSource gTarget x y 3 e hiso,
-    DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE gSource gTarget x y 2 e hiso]
+    tensorQuadratic gSource (tensor0SPullbackCLE 4 e K) (tensor0SPullbackCLE 3 e P)
+      (tensor0SPullbackCLE 2 e B) (tensor0SPullbackCLE 2 e U) (tensor0SPullbackCLE 1 e W) =
+    tensorQuadratic gTarget K P B U W := by
+  unfold tensorQuadratic
+  rw [← tensor0SPullbackCLE_product, ← tensor0SPullbackCLE_product,
+    ← tensor0SPullbackCLE_product, inner0S_tensor0SPullbackCLE gSource gTarget x y 4 e hiso,
+    inner0S_tensor0SPullbackCLE gSource gTarget x y 3 e hiso,
+    inner0S_tensor0SPullbackCLE gSource gTarget x y 2 e hiso]
 
+variable [T2Space M] {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+variable (clock : HarnackClock) (gSource : SmoothRiemannianMetric I M)
+variable (φ : ℝ → ∀ y : M, TangentSpace I y ≃L[ℝ] TangentSpace I y)
+variable (U : ℝ → Tensor0SField (I := I) (M := M) ∞ 2)
+variable (W : ℝ → Tensor0SField (I := I) (M := M) ∞ 1)
+
+/-- Hamilton's quadratic form expressed in the reference metric. -/
+def pulledTestQuadratic (r : ℝ) (y : M) : ℝ :=
+  let e := (φ r y).toLinearEquiv
+  let g := S.base.metric r
+  tensorQuadratic gSource (tensor0SPullbackCLE 4 e (hamiltonKField S r y))
+    (tensor0SPullbackCLE 3 e (hamiltonPField g y))
+    (tensor0SPullbackCLE 2 e (hamiltonMOriginField clock.origin r g y))
+    (tensor0SPullbackCLE 2 e (U r y)) (tensor0SPullbackCLE 1 e (W r y))
+
+def pulledPerturbedTestQuadratic (phi : ℝ → M → ℝ) (psi : ℝ → ℝ) (r : ℝ) (y : M) : ℝ :=
+  let e := (φ r y).toLinearEquiv
+  pulledTestQuadratic S clock gSource φ U W r y +
+    (phi r y / (r - clock.origin)) * normSq0S gSource y 1 (tensor0SPullbackCLE 1 e (W r y)) +
+    psi r * normSq0S gSource y 2 (tensor0SPullbackCLE 2 e (U r y))
+
+theorem pulledTestQuadratic_eq (r : ℝ) (y : M)
+    (hiso : ∀ u v, (S.base.metric r).inner y (φ r y u) (φ r y v) = gSource.inner y u v) :
+    pulledTestQuadratic S clock gSource φ U W r y = testQuadratic S clock U W r y :=
+  tensorQuadratic_pullback gSource (S.base.metric r) (φ r y).toLinearEquiv hiso _ _ _ _ _
+
+theorem pulledPerturbedTestQuadratic_eq (phi : ℝ → M → ℝ) (psi : ℝ → ℝ)
+    (r : ℝ) (y : M)
+    (hiso : ∀ u v, (S.base.metric r).inner y (φ r y u) (φ r y v) = gSource.inner y u v) :
+    pulledPerturbedTestQuadratic S clock gSource φ U W phi psi r y =
+      perturbedTestQuadratic S clock U W phi psi r y := by
+  dsimp only [pulledPerturbedTestQuadratic, perturbedTestQuadratic, normSq0S]
+  rw [pulledTestQuadratic_eq S clock gSource φ U W r y hiso,
+    inner0S_tensor0SPullbackCLE gSource (S.base.metric r) y y 1 (φ r y).toLinearEquiv hiso,
+    inner0S_tensor0SPullbackCLE gSource (S.base.metric r) y y 2 (φ r y).toLinearEquiv hiso]
+
+end HamiltonHarnack
 
 theorem hamilton_harnack_block_evolution_pullback
     [I.Boundaryless] [T2Space M]
@@ -387,82 +333,31 @@ theorem hamilton_harnack_block_evolution_pullback
           (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1)
         (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y)) x v +
       (1 / clock.elapsed : ℝ) * tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) v) clock.time) :
-    let q := fun r y =>
-      inner0S gSource y 4
-          (tensor0SPullbackCLE 4 (φ r y).toLinearEquiv
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.base.rm04 r) y))
-          ((tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y))) +
-        2 * inner0S gSource y 3
-          (tensor0SPullbackCLE 3 (φ r y).toLinearEquiv (hamiltonPField (S.base.metric r) y))
-          ((tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y))) +
-        inner0S gSource y 2
-          (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv
-            (hamiltonMOriginField clock.origin r (S.base.metric r) y))
-          ((tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)).product
-            (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)))
+    let q := pulledTestQuadratic S clock gSource φ U W
     HasDerivAt (fun r : Real => q r x)
         (deriv (fun r : Real => q r x) clock.time) clock.time ∧
       deriv (fun r : Real => q r x) clock.time -
           laplacianAt (I := I) (flowG (I := I) S) clock.time
             (q clock.time) x =
-        hamiltonBlockJ
-            (fun a b c d => S.base.rm04 clock.time x
-              (vec4 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b)) (φ clock.time x (basis d)) (φ clock.time x (basis c))))
-            (fun a b c => hamiltonPField (I := I)
-              (S.base.metric clock.time) x
-                (vec3 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b)) (φ clock.time x (basis c))))
-            (fun a b => hamiltonMOriginField (I := I) clock.origin clock.time
-              (S.base.metric clock.time) x
-                (vec2 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b))))
-            (fun a b => U clock.time x
-              (vec2 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b))))
-            (fun a => W clock.time x (fun _ : Fin 1 => φ clock.time x (basis a))) +
-          hamiltonBlockSigmaSquare
-            (fun a b c d => S.base.rm04 clock.time x
-              (vec4 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b)) (φ clock.time x (basis d)) (φ clock.time x (basis c))))
-            (fun a b c => hamiltonPField (I := I)
-              (S.base.metric clock.time) x
-                (vec3 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b)) (φ clock.time x (basis c))))
-            (fun a b => U clock.time x
-              (vec2 (I := I) (φ clock.time x (basis a)) (φ clock.time x (basis b))))
-            (fun a => W clock.time x (fun _ : Fin 1 => φ clock.time x (basis a))) := by
+        let B := basis.map (φ clock.time x).toLinearEquiv
+        blockReaction S clock B
+          (fun i j => U clock.time x (vec2 (B i) (B j)))
+          (fun i => W clock.time x (fun _ : Fin 1 => B i)) := by
   dsimp only
   have htJ : clock.time ∈ J := mem_of_mem_nhds hJ
-  obtain ⟨hqd, hqheat⟩ := hamilton_harnack_block_evolution_of_pulled_test_jets
-    S hS clock ht gSource.toRiemannianMetric x basis horth U W hskew φ hφ
-      (hiso clock.time htJ x) hode hDW hDU hUt hWt
-  let qOriginal := fun r y =>
-    inner0S (I := I) (S.base.metric r) y 4
-          (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
-            (S.base.rm04 r) y)
-          ((U r y).product (U r y)) +
-        2 * inner0S (I := I) (S.base.metric r) y 3
-          (hamiltonPField (I := I) (S.base.metric r) y)
-          ((U r y).product (W r y)) +
-        inner0S (I := I) (S.base.metric r) y 2
-          (hamiltonMOriginField (I := I) clock.origin r
-            (S.base.metric r) y)
-          ((W r y).product (W r y))
-  let qFixed := fun r y =>
-    inner0S gSource y 4
-          (tensor0SPullbackCLE 4 (φ r y).toLinearEquiv
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.base.rm04 r) y))
-          ((tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y))) +
-        2 * inner0S gSource y 3
-          (tensor0SPullbackCLE 3 (φ r y).toLinearEquiv (hamiltonPField (S.base.metric r) y))
-          ((tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y))) +
-        inner0S gSource y 2
-          (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv
-            (hamiltonMOriginField clock.origin r (S.base.metric r) y))
-          ((tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)).product
-            (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)))
+  obtain ⟨hDW', hDU', hUt', hWt'⟩ := hamilton_test_jets_of_pullback
+    gSource.toRiemannianMetric (S.family.metric clock.time) x clock.elapsed
+    (metricRicci (S.family.metric clock.time) x) U W φ hφ
+    (hiso clock.time htJ x) hode hDW hDU hUt hWt
+  let B := basis.map (φ clock.time x).toLinearEquiv
+  have hB : ∀ i j, (S.base.metric clock.time).inner x (B i) (B j) = if i = j then 1 else 0 :=
+    fun i j => (hiso clock.time htJ x (basis i) (basis j)).trans (horth i j)
+  obtain ⟨hqd, hqheat⟩ := hamilton_harnack_block_exact_evolution_of_tensor_test_jet
+    S hS clock ht x B hB U W hskew hDW' hDU' hUt' hWt'
+  let qOriginal := testQuadratic S clock U W
+  let qFixed := pulledTestQuadratic S clock gSource φ U W
   have heq (r : ℝ) (hr : r ∈ J) (y : M) : qFixed r y = qOriginal r y :=
-    hamilton_block_tensor_contraction_pullback gSource (S.base.metric r) (φ r y).toLinearEquiv
-      (hiso r hr y) _ _ _ _ _
+    pulledTestQuadratic_eq S clock gSource φ U W r y (hiso r hr y)
   have hspace : qFixed clock.time = qOriginal clock.time := funext (heq clock.time htJ)
   have htime : (fun r => qFixed r x) =ᶠ[nhds clock.time] (fun r => qOriginal r x) := by
     filter_upwards [hJ] with r hr
@@ -488,21 +383,7 @@ theorem exists_uhlenbeck_isometry_with_hamilton_block_evolution [I.Boundaryless]
     (h₀ : ∀ x v w, (S.family.metric s).inner x (ι₀ x v) (ι₀ x w) =
       gSource.inner x v w) :
     ∃ ι : ℝ → ∀ x : M, TangentSpace I x ≃L[ℝ] TangentSpace I x,
-      (∀ x, ι s x = ι₀ x) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-        (fun p : ℝ × M => (⟨p.2, (ι p.1 p.2).toContinuousLinearMap⟩ :
-          TotalSpace (E →L[ℝ] E)
-            (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)))
-        (J ×ˢ (Set.univ : Set M)) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-        (fun p : ℝ × M => (⟨p.2, (ι p.1 p.2).symm.toContinuousLinearMap⟩ :
-          TotalSpace (E →L[ℝ] E)
-            (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)))
-        (J ×ˢ (Set.univ : Set M)) ∧
-      (∀ x v, ∀ t ∈ J, HasDerivWithinAt (fun r => ι r x v)
-        (ricciSharp (S.family.metric t) x (ι t x v)) J t) ∧
-      (∀ t ∈ J, ∀ x v w,
-        (S.family.metric t).inner x (ι t x v) (ι t x w) = gSource.inner x v w) ∧
+      IsUhlenbeckFrame S J s gSource.toRiemannianMetric ι₀ ι ∧
       ∀ (clock : HarnackClock) (_ : clock.time ∈ J) (x : M)
         (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
         (W₀ : StrongDual ℝ (TangentSpace I x)),
@@ -512,136 +393,34 @@ theorem exists_uhlenbeck_isometry_with_hamilton_block_evolution [I.Boundaryless]
             (fun y => (⟨y, (ι clock.time y).toContinuousLinearMap⟩ :
               TotalSpace (E →L[ℝ] E)
                 (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
-          let g := S.family.metric clock.time
-          let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
-          let fixedU := fun r y => tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)
-          let fixedW := fun r y => tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)
-          let fixedRic := tensor0SPullbackCLE 2 (ι clock.time x).toLinearEquiv (metricRicci g x)
-          ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
-            (fun p : ℝ × M => (⟨p.2, fixedU p.1 p.2⟩ :
-              TotalSpace (Tensor0SModel 2 ℝ E) (fun y : M => Tensor0SSpace 2 I y)))
-            (J ×ˢ Set.univ) ∧
-          ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 1 ℝ E)) ∞
-            (fun p : ℝ × M => (⟨p.2, fixedW p.1 p.2⟩ :
-              TotalSpace (Tensor0SModel 1 ℝ E) (fun y : M => Tensor0SSpace 1 I y)))
-            (J ×ˢ Set.univ) ∧
-          (∀ r y X Y, fixedU r y ![X, Y] = -fixedU r y ![Y, X]) ∧
-          fixedU clock.time x = U₀.toTensor0S ∧
-          (∀ X, fixedW clock.time x (fun _ => X) = W₀ X) ∧
-          (∀ X Y,
-            cov.multilinear 1 (fixedW clock.time) x (ι clock.time x X) (fun _ => Y) = 0) ∧
-          (∀ X Y Z,
-            cov.multilinear 2 (fixedU clock.time) x (ι clock.time x X) (vec2 Y Z) =
-              (1 / 2 : ℝ) * (fixedRic ![X, Y] * W₀ Z - fixedRic ![X, Z] * W₀ Y) +
-              (1 / (4 * clock.elapsed) : ℝ) *
-                (gSource.inner x X Y * W₀ Z - gSource.inner x X Z * W₀ Y)) ∧
-          (∀ v, HasDerivWithinAt (fun r => fixedU r x v)
-            (rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v) J clock.time) ∧
-          (∀ v, HasDerivWithinAt (fun r => fixedW r x v)
-            (rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v +
-              (1 / clock.elapsed : ℝ) * fixedW clock.time x v) J clock.time) ∧
-          (J ∈ nhds clock.time →
-            ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
-              (fun p : ℝ × M => (⟨p.2, fixedU p.1 p.2⟩ :
-                TotalSpace (Tensor0SModel 2 ℝ E) (fun y : M => Tensor0SSpace 2 I y)))
-              (clock.time, x) ∧
-            ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 1 ℝ E)) ∞
-              (fun p : ℝ × M => (⟨p.2, fixedW p.1 p.2⟩ :
-                TotalSpace (Tensor0SModel 1 ℝ E) (fun y : M => Tensor0SSpace 1 I y)))
-              (clock.time, x) ∧
-            (∀ v, HasDerivAt (fun r => fixedU r x v)
-              (rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v) clock.time) ∧
-            (∀ v, HasDerivAt (fun r => fixedW r x v)
-              (rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v +
-                (1 / clock.elapsed : ℝ) * fixedW clock.time x v) clock.time) ∧
-            (∀ v, deriv (fun r => fixedU r x v) clock.time -
-                rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v = 0) ∧
-            ∀ v, deriv (fun r => fixedW r x v) clock.time -
-                rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v =
-                  (1 / clock.elapsed : ℝ) * fixedW clock.time x v) ∧
+          IsFixedTestJet gSource.toRiemannianMetric (S.family.metric clock.time) x clock
+            (metricRicci (S.family.metric clock.time) x) U₀ W₀ ι J U W hι ∧
           (J ∈ nhds clock.time → ∀ (n : ℕ)
             (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
             (_ : ∀ i j, gSource.inner x (basis i) (basis j) = if i = j then 1 else 0),
-    let q := fun r y =>
-      inner0S gSource y 4
-          (tensor0SPullbackCLE 4 (ι r y).toLinearEquiv
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.base.rm04 r) y))
-          ((tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y))) +
-        2 * inner0S gSource y 3
-          (tensor0SPullbackCLE 3 (ι r y).toLinearEquiv (hamiltonPField (S.base.metric r) y))
-          ((tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y))) +
-        inner0S gSource y 2
-          (tensor0SPullbackCLE 2 (ι r y).toLinearEquiv
-            (hamiltonMOriginField clock.origin r (S.base.metric r) y))
-          ((tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)).product
-            (tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)))
+    let q := pulledTestQuadratic S clock gSource ι U W
     HasDerivAt (fun r : Real => q r x)
         (deriv (fun r : Real => q r x) clock.time) clock.time ∧
       deriv (fun r : Real => q r x) clock.time -
           laplacianAt (I := I) (flowG (I := I) S) clock.time
             (q clock.time) x =
-        hamiltonBlockJ
-            (fun a b c d => S.base.rm04 clock.time x
-              (vec4 (I := I) (ι clock.time x (basis a)) (ι clock.time x (basis b)) (ι clock.time x (basis d)) (ι clock.time x (basis c))))
-            (fun a b c => hamiltonPField (I := I)
-              (S.base.metric clock.time) x
-                (vec3 (I := I) (ι clock.time x (basis a)) (ι clock.time x (basis b)) (ι clock.time x (basis c))))
-            (fun a b => hamiltonMOriginField (I := I) clock.origin clock.time
-              (S.base.metric clock.time) x
-                (vec2 (I := I) (ι clock.time x (basis a)) (ι clock.time x (basis b))))
-            (fun a b => U clock.time x
-              (vec2 (I := I) (ι clock.time x (basis a)) (ι clock.time x (basis b))))
-            (fun a => W clock.time x (fun _ : Fin 1 => ι clock.time x (basis a))) +
-          hamiltonBlockSigmaSquare
-            (fun a b c d => S.base.rm04 clock.time x
-              (vec4 (I := I) (ι clock.time x (basis a)) (ι clock.time x (basis b)) (ι clock.time x (basis d)) (ι clock.time x (basis c))))
-            (fun a b c => hamiltonPField (I := I)
-              (S.base.metric clock.time) x
-                (vec3 (I := I) (ι clock.time x (basis a)) (ι clock.time x (basis b)) (ι clock.time x (basis c))))
-            (fun a b => U clock.time x
-              (vec2 (I := I) (ι clock.time x (basis a)) (ι clock.time x (basis b))))
-            (fun a => W clock.time x (fun _ : Fin 1 => ι clock.time x (basis a)))) := by
-  obtain ⟨ι, hinit, hjoint, hinv, hode, hiso, hjets⟩ :=
+        let B := basis.map (ι clock.time x).toLinearEquiv
+        blockReaction S clock B
+          (fun i j => U clock.time x (vec2 (B i) (B j)))
+          (fun i => W clock.time x (fun _ : Fin 1 => B i))) := by
+  obtain ⟨ι, hf, hjets⟩ :=
     exists_uhlenbeck_isometry_with_hamilton_test_jets S hS hJ hs hJD
       gSource.toRiemannianMetric ι₀ hι₀ h₀
-  refine ⟨ι, hinit, hjoint, hinv, hode, hiso, ?_⟩
+  refine ⟨ι, hf, ?_⟩
   intro clock ht x U₀ W₀
-  obtain ⟨U, W, hι, hUjoint, hWjoint, hskew, hU, hW, hDW, hDU, hUt, hWt, hlocal⟩ :=
-    hjets clock ht x U₀ W₀
-  refine ⟨U, W, hι, ?_⟩
-  dsimp only
-  refine ⟨hUjoint, hWjoint, hskew, hU, hW, hDW, hDU, hUt, hWt, hlocal, ?_⟩
+  obtain ⟨U, W, hι, jet⟩ := hjets clock ht x U₀ W₀
+  refine ⟨U, W, hι, jet, ?_⟩
+  have horigSkew := jet.skew
+  obtain ⟨_, _, _, _, hW, hDW, hDU, hUt, hWt, _⟩ := jet
   intro hnhds n basis horth
-  have hRicEnd :
-      (ricciEndAt (S.family.metric clock.time)
-        (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap =
-        ricciSharp (S.family.metric clock.time) x := by
-    ext v
-    apply ricciSharpVec_unique (S.family.metric clock.time) x v
-    intro w
-    rw [LinearMap.coe_toContinuousLinearMap', ricciEnd_inner]
-    exact metricRicciAt_apply_eq_ricciTensor (S.family.metric clock.time) x v w
-  have hRicODE : ∀ v, HasDerivAt (fun r => ι r x v)
-      ((ricciEndAt (S.family.metric clock.time)
-        (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap
-          (ι clock.time x v)) clock.time := by
-    intro v
-    simpa only [hRicEnd] using (hode x v clock.time ht).hasDerivAt hnhds
-  have horigSkew (X Y : TangentSpace I x) :
-      U clock.time x ![X, Y] = -U clock.time x ![Y, X] := by
-    have h := hskew clock.time x ((ι clock.time x).symm X) ((ι clock.time x).symm Y)
-    simp only [tensor0SPullbackCLE_apply, tensor0SPullbackCLM_apply] at h
-    have hv (A B : TangentSpace I x) :
-        (fun q => (ι clock.time x).toLinearEquiv
-          (![(ι clock.time x).symm A, (ι clock.time x).symm B] q)) = ![A, B] := by
-      funext q
-      fin_cases q <;> exact (ι clock.time x).apply_symm_apply _
-    simpa only [hv] using h
+  have hRicODE := fun v => (hf.hasDerivWithinAt ht x v).hasDerivAt hnhds
   apply hamilton_harnack_block_evolution_pullback S hS clock (hJD ht) gSource hnhds
-    x basis horth U W horigSkew ι hι hiso hRicODE hDW
+    x basis horth U W horigSkew ι hι hf.isometry hRicODE hDW
   · intro X Y Z
     simp only [hW]
     convert hDU X Y Z using 1
@@ -665,21 +444,7 @@ theorem exists_uhlenbeck_isometry_with_hamilton_block_heat_nonneg [I.Boundaryles
     (h₀ : ∀ x v w, (S.family.metric s).inner x (ι₀ x v) (ι₀ x w) =
       gSource.inner x v w) :
     ∃ ι : ℝ → ∀ x : M, TangentSpace I x ≃L[ℝ] TangentSpace I x,
-      (∀ x, ι s x = ι₀ x) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-        (fun p : ℝ × M => (⟨p.2, (ι p.1 p.2).toContinuousLinearMap⟩ :
-          TotalSpace (E →L[ℝ] E)
-            (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)))
-        (J ×ˢ (Set.univ : Set M)) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-        (fun p : ℝ × M => (⟨p.2, (ι p.1 p.2).symm.toContinuousLinearMap⟩ :
-          TotalSpace (E →L[ℝ] E)
-            (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)))
-        (J ×ˢ (Set.univ : Set M)) ∧
-      (∀ x v, ∀ t ∈ J, HasDerivWithinAt (fun r => ι r x v)
-        (ricciSharp (S.family.metric t) x (ι t x v)) J t) ∧
-      (∀ t ∈ J, ∀ x v w,
-        (S.family.metric t).inner x (ι t x v) (ι t x w) = gSource.inner x v w) ∧
+      IsUhlenbeckFrame S J s gSource.toRiemannianMetric ι₀ ι ∧
       ∀ (clock : HarnackClock) (_ : clock.time ∈ J) (x : M)
         (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
         (W₀ : StrongDual ℝ (TangentSpace I x)),
@@ -689,87 +454,24 @@ theorem exists_uhlenbeck_isometry_with_hamilton_block_heat_nonneg [I.Boundaryles
             (fun y => (⟨y, (ι clock.time y).toContinuousLinearMap⟩ :
               TotalSpace (E →L[ℝ] E)
                 (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
-          let g := S.family.metric clock.time
-          let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
-          let fixedU := fun r y => tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)
-          let fixedW := fun r y => tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)
-          let fixedRic := tensor0SPullbackCLE 2 (ι clock.time x).toLinearEquiv (metricRicci g x)
-          ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
-            (fun p : ℝ × M => (⟨p.2, fixedU p.1 p.2⟩ :
-              TotalSpace (Tensor0SModel 2 ℝ E) (fun y : M => Tensor0SSpace 2 I y)))
-            (J ×ˢ Set.univ) ∧
-          ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 1 ℝ E)) ∞
-            (fun p : ℝ × M => (⟨p.2, fixedW p.1 p.2⟩ :
-              TotalSpace (Tensor0SModel 1 ℝ E) (fun y : M => Tensor0SSpace 1 I y)))
-            (J ×ˢ Set.univ) ∧
-          (∀ r y X Y, fixedU r y ![X, Y] = -fixedU r y ![Y, X]) ∧
-          fixedU clock.time x = U₀.toTensor0S ∧
-          (∀ X, fixedW clock.time x (fun _ => X) = W₀ X) ∧
-          (∀ X Y,
-            cov.multilinear 1 (fixedW clock.time) x (ι clock.time x X) (fun _ => Y) = 0) ∧
-          (∀ X Y Z,
-            cov.multilinear 2 (fixedU clock.time) x (ι clock.time x X) (vec2 Y Z) =
-              (1 / 2 : ℝ) * (fixedRic ![X, Y] * W₀ Z - fixedRic ![X, Z] * W₀ Y) +
-              (1 / (4 * clock.elapsed) : ℝ) *
-                (gSource.inner x X Y * W₀ Z - gSource.inner x X Z * W₀ Y)) ∧
-          (∀ v, HasDerivWithinAt (fun r => fixedU r x v)
-            (rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v) J clock.time) ∧
-          (∀ v, HasDerivWithinAt (fun r => fixedW r x v)
-            (rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v +
-              (1 / clock.elapsed : ℝ) * fixedW clock.time x v) J clock.time) ∧
-          (J ∈ nhds clock.time →
-            ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
-              (fun p : ℝ × M => (⟨p.2, fixedU p.1 p.2⟩ :
-                TotalSpace (Tensor0SModel 2 ℝ E) (fun y : M => Tensor0SSpace 2 I y)))
-              (clock.time, x) ∧
-            ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 1 ℝ E)) ∞
-              (fun p : ℝ × M => (⟨p.2, fixedW p.1 p.2⟩ :
-                TotalSpace (Tensor0SModel 1 ℝ E) (fun y : M => Tensor0SSpace 1 I y)))
-              (clock.time, x) ∧
-            (∀ v, HasDerivAt (fun r => fixedU r x v)
-              (rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v) clock.time) ∧
-            (∀ v, HasDerivAt (fun r => fixedW r x v)
-              (rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v +
-                (1 / clock.elapsed : ℝ) * fixedW clock.time x v) clock.time) ∧
-            (∀ v, deriv (fun r => fixedU r x v) clock.time -
-                rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v = 0) ∧
-            ∀ v, deriv (fun r => fixedW r x v) clock.time -
-                rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v =
-                  (1 / clock.elapsed : ℝ) * fixedW clock.time x v) ∧
+          IsFixedTestJet gSource.toRiemannianMetric (S.family.metric clock.time) x clock
+            (metricRicci (S.family.metric clock.time) x) U₀ W₀ ι J U W hι ∧
           (J ∈ nhds clock.time → ∀
             (_ : ∀ (U : HamiltonHarnackTwoForm (TangentSpace I x))
               (W : Tensor0SSpace 1 I x),
               0 ≤ hamiltonHarnackQuadraticAt (I := I) S clock x U W),
-              let q := fun r y =>
-                inner0S gSource y 4
-                    (tensor0SPullbackCLE 4 (ι r y).toLinearEquiv
-                      (Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.base.rm04 r) y))
-                    ((tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)).product
-                      (tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y))) +
-                  2 * inner0S gSource y 3
-                    (tensor0SPullbackCLE 3 (ι r y).toLinearEquiv (hamiltonPField (S.base.metric r) y))
-                    ((tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)).product
-                      (tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y))) +
-                  inner0S gSource y 2
-                    (tensor0SPullbackCLE 2 (ι r y).toLinearEquiv
-                      (hamiltonMOriginField clock.origin r (S.base.metric r) y))
-                    ((tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)).product
-                      (tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)))
+              let q := pulledTestQuadratic S clock gSource ι U W
               HasDerivAt (fun r : Real => q r x)
                   (deriv (fun r : Real => q r x) clock.time) clock.time ∧
                 0 ≤ deriv (fun r : Real => q r x) clock.time -
                   laplacianAt (I := I) (flowG (I := I) S) clock.time (q clock.time) x) := by
-  obtain ⟨ι, hinit, hjoint, hinv, hode, hiso, hjets⟩ :=
+  obtain ⟨ι, hf, hjets⟩ :=
     exists_uhlenbeck_isometry_with_hamilton_block_evolution
       S hS hJ hs hJD gSource ι₀ hι₀ h₀
-  refine ⟨ι, hinit, hjoint, hinv, hode, hiso, ?_⟩
+  refine ⟨ι, hf, ?_⟩
   intro clock ht x U₀ W₀
-  obtain ⟨U, W, hι, hUjoint, hWjoint, hskew, hU, hW, hDW, hDU, hUt, hWt,
-      hlocal, hevo⟩ := hjets clock ht x U₀ W₀
-  refine ⟨U, W, hι, ?_⟩
-  dsimp only
-  refine ⟨hUjoint, hWjoint, hskew, hU, hW, hDW, hDU, hUt, hWt, hlocal, ?_⟩
+  obtain ⟨U, W, hι, jet, hevo⟩ := hjets clock ht x U₀ W₀
+  refine ⟨U, W, hι, jet, ?_⟩
   intro hnhds hnonneg
   classical
   obtain ⟨basis, horth⟩ :=
@@ -781,21 +483,14 @@ theorem exists_uhlenbeck_isometry_with_hamilton_block_heat_nonneg [I.Boundaryles
   let B := basis.map (ι clock.time x).toLinearEquiv
   have hB : ∀ i j, (S.base.metric clock.time).inner x (B i) (B j) =
       if i = j then 1 else 0 :=
-    fun i j => (hiso clock.time ht x (basis i) (basis j)).trans (horth i j)
-  have hM : hamiltonMOriginField clock.origin clock.time (S.base.metric clock.time) x =
-      hamiltonMAt clock (S.base.metric clock.time) x := by
-    rw [hamiltonMOriginField_apply]
-    exact (hamiltonMAt_eq_hamiltonDivPAt_add S hS clock (hJD ht) x).symm
+    fun i j => (hf.isometry clock.time ht x (basis i) (basis j)).trans (horth i j)
+  have hM := hamiltonMOriginField_eq_hamiltonMAt S hS clock (hJD ht) x
   have hUc (a b : Fin n) :
       U clock.time x (vec2 (B a) (B b)) = -U clock.time x (vec2 (B b) (B a)) := by
-    have h := hskew clock.time x (basis a) (basis b)
-    simp only [tensor0SPullbackCLE_apply, tensor0SPullbackCLM_apply] at h
-    have hv (a b : Fin n) :
-        (fun q => (ι clock.time x).toLinearEquiv (![basis a, basis b] q)) =
-          vec2 (B a) (B b) := by
+    have hv (a b : Fin n) : vec2 (B a) (B b) = ![B a, B b] := by
       funext q
       fin_cases q <;> rfl
-    simpa only [hv] using h
+    simpa only [hv] using jet.skew (B a) (B b)
   have hreaction := hamiltonBlockJ_add_sigmaSquare_nonneg_of_harnack_nonneg S clock (hJD ht) x
     B hB hnonneg (fun a b => U clock.time x (vec2 (B a) (B b)))
       (fun a => W clock.time x (fun _ : Fin 1 => B a)) hUc
@@ -805,135 +500,8 @@ theorem exists_uhlenbeck_isometry_with_hamilton_block_heat_nonneg [I.Boundaryles
   have hv3 (X Y Z : TangentSpace I x) : vec3 X Y Z = ![X, Y, Z] := by
     funext q
     fin_cases q <;> rfl
-  have hBapply (a : Fin n) : B a = ι clock.time x (basis a) := rfl
-  simpa only [hM, hamiltonPField_apply, tensor04StandardAt_apply, hBapply,
+  simpa only [blockReaction, hM, hamiltonPField_apply, tensor04StandardAt_apply, B,
     hv2, hv3] using hreaction
-
-
-private theorem hamilton_perturbed_harnack_block_evolution_within_of_pulled_test_jets
-    [I.Boundaryless] [T2Space M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (clock : HarnackClock) (ht : clock.time ∈ D.regular)
-    (gSource : RiemannianMetric (TangentSpace I : M → Type _))
-    (x : M) {T : Set Real} (hT : UniqueDiffWithinAt Real T clock.time) {n : ℕ}
-    (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
-    (horth : ∀ i j, gSource.inner x (basis i) (basis j) = if i = j then 1 else 0)
-    (U : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (W : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 1)
-    (hskew : ∀ X Y : TangentSpace I x,
-      U clock.time x ![X, Y] = -U clock.time x ![Y, X])
-    (φ : ℝ → ∀ y, TangentSpace I y ≃L[ℝ] TangentSpace I y)
-    (hφ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) 1
-      (fun y => (⟨y, (φ clock.time y).toContinuousLinearMap⟩ :
-        TotalSpace (E →L[ℝ] E) (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y))))
-    (hiso : ∀ X Y, (S.family.metric clock.time).inner x (φ clock.time x X) (φ clock.time x Y) = gSource.inner x X Y)
-    (hode : ∀ v, HasDerivAt (fun s => φ s x v)
-      ((ricciEndAt (S.family.metric clock.time) (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap (φ clock.time x v)) clock.time)
-    (hDW : ∀ X Y,
-      (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1
-        (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y))
-        x (φ clock.time x X) (fun _ => Y) = 0)
-    (hDU : ∀ X Y Z,
-      (CovariantDerivative.pullbackFiberwiseLinearEquiv
-        (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2
-        (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y))
-        x (φ clock.time x X) (vec2 Y Z) =
-      (1 / 2 : ℝ) *
-        (tensor0SPullbackCLE 2 (φ clock.time x).toLinearEquiv (metricRicci (S.family.metric clock.time) x) ![X, Y] *
-          tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) (fun _ => Z) -
-        tensor0SPullbackCLE 2 (φ clock.time x).toLinearEquiv (metricRicci (S.family.metric clock.time) x) ![X, Z] *
-          tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) (fun _ => Y)) +
-      (1 / (4 * clock.elapsed) : ℝ) *
-        (gSource.inner x X Y *
-          tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) (fun _ => Z) -
-        gSource.inner x X Z *
-          tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) (fun _ => Y)))
-    (hUt : ∀ v, HasDerivAt
-      (fun s => tensor0SPullbackCLE 2 (φ s x).toLinearEquiv (U s x) v)
-      (rawBundleConnLap (S.family.metric clock.time)
-        ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 2)
-        (fun y => tensor0SPullbackCLE 2 (φ clock.time y).toLinearEquiv (U clock.time y)) x v) clock.time)
-    (hWt : ∀ v, HasDerivAt
-      (fun s => tensor0SPullbackCLE 1 (φ s x).toLinearEquiv (W s x) v)
-      (rawBundleConnLap (S.family.metric clock.time)
-        ((CovariantDerivative.pullbackFiberwiseLinearEquiv
-          (fun y => (φ clock.time y).toLinearEquiv) hφ.clm_bundle_map (LeviCivita (S.family.metric clock.time))).multilinear 1)
-        (fun y => tensor0SPullbackCLE 1 (φ clock.time y).toLinearEquiv (W clock.time y)) x v +
-      (1 / clock.elapsed : ℝ) * tensor0SPullbackCLE 1 (φ clock.time x).toLinearEquiv (W clock.time x) v) clock.time)
-    (phi : Real → M → Real) (psi : Real → Real) (phi' psi' : Real)
-    (hphi : HasDerivWithinAt (fun r => phi r x) phi' T clock.time)
-    (hpsi : HasDerivWithinAt psi psi' T clock.time)
-    (hh : ContMDiffAt I 𝓘(Real, Real) 2 (phi clock.time) x) :
-    let q := fun r y =>
-      inner0S (I := I) (S.base.metric r) y 4
-          (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
-            (S.base.rm04 r) y)
-          ((U r y).product (U r y)) +
-        2 * inner0S (I := I) (S.base.metric r) y 3
-          (hamiltonPField (I := I) (S.base.metric r) y)
-          ((U r y).product (W r y)) +
-        inner0S (I := I) (S.base.metric r) y 2
-          (hamiltonMOriginField (I := I) clock.origin r
-            (S.base.metric r) y)
-          ((W r y).product (W r y)) +
-        (phi r y / (r - clock.origin)) *
-          normSq0S (I := I) (S.base.metric r) y 1 (W r y) +
-        psi r *
-          normSq0S (I := I) (S.base.metric r) y 2 (U r y)
-    HasDerivWithinAt (fun r : Real => q r x)
-        (derivWithin (fun r : Real => q r x) T clock.time) T clock.time ∧
-      derivWithin (fun r : Real => q r x) T clock.time -
-          laplacianAt (I := I) (flowG (I := I) S) clock.time
-            (q clock.time) x =
-        hamiltonBlockJ
-            (fun i j k l => S.base.rm04 clock.time x
-              (vec4 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)) (φ clock.time x (basis l)) (φ clock.time x (basis k))))
-            (fun i j k => hamiltonPField (I := I)
-              (S.base.metric clock.time) x
-                (vec3 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)) (φ clock.time x (basis k))))
-            (fun i j => hamiltonMOriginField (I := I) clock.origin clock.time
-              (S.base.metric clock.time) x
-                (vec2 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j))))
-            (fun i j => U clock.time x
-              (vec2 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j))))
-            (fun i => W clock.time x (fun _ : Fin 1 => φ clock.time x (basis i))) +
-          hamiltonBlockSigmaSquare
-            (fun i j k l => S.base.rm04 clock.time x
-              (vec4 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)) (φ clock.time x (basis l)) (φ clock.time x (basis k))))
-            (fun i j k => hamiltonPField (I := I)
-              (S.base.metric clock.time) x
-                (vec3 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)) (φ clock.time x (basis k))))
-            (fun i j => U clock.time x
-              (vec2 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j))))
-            (fun i => W clock.time x (fun _ : Fin 1 => φ clock.time x (basis i))) +
-          ((phi' -
-                laplacianAt (I := I) (flowG (I := I) S) clock.time (phi clock.time) x) /
-              clock.elapsed + phi clock.time x / clock.elapsed ^ 2) *
-            (∑ i : Fin n,
-              (W clock.time x (fun _ : Fin 1 => φ clock.time x (basis i))) ^ 2) +
-          psi' * (∑ i : Fin n, ∑ j : Fin n,
-            (U clock.time x
-              (vec2 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)))) ^ 2) -
-          2 * psi clock.time *
-            (∑ e : Fin n, ∑ i : Fin n, ∑ j : Fin n,
-              (hamiltonTestJetDU clock
-                (fun p q => metricRicci (I := I) (M := M)
-                  (S.base.metric clock.time) x
-                    (vec2 (I := I) (φ clock.time x (basis p)) (φ clock.time x (basis q))))
-                (fun p q => if p = q then (1 : Real) else 0)
-                (fun p => W clock.time x (fun _ : Fin 1 => φ clock.time x (basis p)))
-                e i j) ^ 2) := by
-  obtain ⟨hDW', hDU', hUt', hWt'⟩ := hamilton_test_jets_of_pullback gSource
-    (S.family.metric clock.time) x clock.elapsed (metricRicci (S.family.metric clock.time) x)
-    U W φ hφ hiso hode hDW hDU hUt hWt
-  let B := basis.map (φ clock.time x).toLinearEquiv
-  have hB : ∀ i j, (S.base.metric clock.time).inner x (B i) (B j) = if i = j then 1 else 0 :=
-    fun i j => (hiso (basis i) (basis j)).trans (horth i j)
-  exact hamilton_perturbed_harnack_block_exact_evolution_of_phi
-    (I := I) S hS clock ht x B hB U W hskew hDW' hDU' hUt' hWt'
-      hT phi psi phi' psi' hphi hpsi hh
 
 
 theorem hamilton_perturbed_harnack_block_evolution_within_pullback
@@ -993,122 +561,34 @@ theorem hamilton_perturbed_harnack_block_evolution_within_pullback
     (hphi : HasDerivWithinAt (fun r => phi r x) phi' T clock.time)
     (hpsi : HasDerivWithinAt psi psi' T clock.time)
     (hh : ContMDiffAt I 𝓘(Real, Real) 2 (phi clock.time) x) :
-    let q := fun r y =>
-      inner0S gSource y 4
-          (tensor0SPullbackCLE 4 (φ r y).toLinearEquiv
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.base.rm04 r) y))
-          ((tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y))) +
-        2 * inner0S gSource y 3
-          (tensor0SPullbackCLE 3 (φ r y).toLinearEquiv (hamiltonPField (S.base.metric r) y))
-          ((tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y))) +
-        inner0S gSource y 2
-          (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv
-            (hamiltonMOriginField clock.origin r (S.base.metric r) y))
-          ((tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)).product
-            (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y))) +
-        (phi r y / (r - clock.origin)) * normSq0S (I := I) gSource y 1
-          (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)) +
-        psi r * normSq0S (I := I) gSource y 2
-          (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y))
+    let q := pulledPerturbedTestQuadratic S clock gSource φ U W phi psi
     HasDerivWithinAt (fun r : Real => q r x)
         (derivWithin (fun r : Real => q r x) T clock.time) T clock.time ∧
       derivWithin (fun r : Real => q r x) T clock.time -
           laplacianAt (I := I) (flowG (I := I) S) clock.time
             (q clock.time) x =
-        hamiltonBlockJ
-            (fun i j k l => S.base.rm04 clock.time x
-              (vec4 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)) (φ clock.time x (basis l)) (φ clock.time x (basis k))))
-            (fun i j k => hamiltonPField (I := I)
-              (S.base.metric clock.time) x
-                (vec3 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)) (φ clock.time x (basis k))))
-            (fun i j => hamiltonMOriginField (I := I) clock.origin clock.time
-              (S.base.metric clock.time) x
-                (vec2 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j))))
-            (fun i j => U clock.time x
-              (vec2 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j))))
-            (fun i => W clock.time x (fun _ : Fin 1 => φ clock.time x (basis i))) +
-          hamiltonBlockSigmaSquare
-            (fun i j k l => S.base.rm04 clock.time x
-              (vec4 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)) (φ clock.time x (basis l)) (φ clock.time x (basis k))))
-            (fun i j k => hamiltonPField (I := I)
-              (S.base.metric clock.time) x
-                (vec3 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)) (φ clock.time x (basis k))))
-            (fun i j => U clock.time x
-              (vec2 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j))))
-            (fun i => W clock.time x (fun _ : Fin 1 => φ clock.time x (basis i))) +
-          ((phi' -
-                laplacianAt (I := I) (flowG (I := I) S) clock.time (phi clock.time) x) /
-              clock.elapsed + phi clock.time x / clock.elapsed ^ 2) *
-            (∑ i : Fin n,
-              (W clock.time x (fun _ : Fin 1 => φ clock.time x (basis i))) ^ 2) +
-          psi' * (∑ i : Fin n, ∑ j : Fin n,
-            (U clock.time x
-              (vec2 (I := I) (φ clock.time x (basis i)) (φ clock.time x (basis j)))) ^ 2) -
-          2 * psi clock.time *
-            (∑ e : Fin n, ∑ i : Fin n, ∑ j : Fin n,
-              (hamiltonTestJetDU clock
-                (fun p q => metricRicci (I := I) (M := M)
-                  (S.base.metric clock.time) x
-                    (vec2 (I := I) (φ clock.time x (basis p)) (φ clock.time x (basis q))))
-                (fun p q => if p = q then (1 : Real) else 0)
-                (fun p => W clock.time x (fun _ : Fin 1 => φ clock.time x (basis p)))
-                e i j) ^ 2) := by
+        let B := basis.map (φ clock.time x).toLinearEquiv
+        perturbedBlockReaction S clock B
+          (fun i j => U clock.time x (vec2 (B i) (B j)))
+          (fun i => W clock.time x (fun _ : Fin 1 => B i))
+          (phi clock.time x) (psi clock.time)
+          (phi' - laplacianAt (flowG S) clock.time (phi clock.time) x) psi' := by
   dsimp only
   have htJ : clock.time ∈ J := mem_of_mem_nhds hJ
-  obtain ⟨hqd, hqheat⟩ := hamilton_perturbed_harnack_block_evolution_within_of_pulled_test_jets
-    S hS clock ht gSource.toRiemannianMetric x hT basis horth U W hskew φ hφ
-      (hiso clock.time htJ x) hode hDW hDU hUt hWt
-      phi psi phi' psi' hphi hpsi hh
-  let qOriginal := fun r y =>
-    inner0S (I := I) (S.base.metric r) y 4
-          (Tensor0SField.domDomCongr ∞ curvatureSlotSwap
-            (S.base.rm04 r) y)
-          ((U r y).product (U r y)) +
-        2 * inner0S (I := I) (S.base.metric r) y 3
-          (hamiltonPField (I := I) (S.base.metric r) y)
-          ((U r y).product (W r y)) +
-        inner0S (I := I) (S.base.metric r) y 2
-          (hamiltonMOriginField (I := I) clock.origin r
-            (S.base.metric r) y)
-          ((W r y).product (W r y)) +
-        (phi r y / (r - clock.origin)) *
-          normSq0S (I := I) (S.base.metric r) y 1 (W r y) +
-        psi r * normSq0S (I := I) (S.base.metric r) y 2 (U r y)
-  let qFixed := fun r y =>
-    inner0S gSource y 4
-          (tensor0SPullbackCLE 4 (φ r y).toLinearEquiv
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.base.rm04 r) y))
-          ((tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y))) +
-        2 * inner0S gSource y 3
-          (tensor0SPullbackCLE 3 (φ r y).toLinearEquiv (hamiltonPField (S.base.metric r) y))
-          ((tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y))) +
-        inner0S gSource y 2
-          (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv
-            (hamiltonMOriginField clock.origin r (S.base.metric r) y))
-          ((tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)).product
-            (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y))) +
-        (phi r y / (r - clock.origin)) * normSq0S (I := I) gSource y 1
-          (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)) +
-        psi r * normSq0S (I := I) gSource y 2
-          (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y))
-  have heq (r : ℝ) (hr : r ∈ J) (y : M) : qFixed r y = qOriginal r y := by
-    have hBase := hamilton_block_tensor_contraction_pullback gSource (S.base.metric r)
-      (φ r y).toLinearEquiv (hiso r hr y)
-      (Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.base.rm04 r) y)
-      (hamiltonPField (S.base.metric r) y)
-      (hamiltonMOriginField clock.origin r (S.base.metric r) y) (U r y) (W r y)
-    have hWnorm := DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE
-      gSource (S.base.metric r) y y 1 (φ r y).toLinearEquiv
-      (hiso r hr y) (W r y) (W r y)
-    have hUnorm := DifferentialGeometry.Tensor0SBundle.inner0S_tensor0SPullbackCLE
-      gSource (S.base.metric r) y y 2 (φ r y).toLinearEquiv
-      (hiso r hr y) (U r y) (U r y)
-    dsimp only [qFixed, qOriginal, normSq0S]
-    rw [hBase, hWnorm, hUnorm]
+  obtain ⟨hDW', hDU', hUt', hWt'⟩ := hamilton_test_jets_of_pullback
+    gSource.toRiemannianMetric (S.family.metric clock.time) x clock.elapsed
+    (metricRicci (S.family.metric clock.time) x) U W φ hφ
+    (hiso clock.time htJ x) hode hDW hDU hUt hWt
+  let B := basis.map (φ clock.time x).toLinearEquiv
+  have hB : ∀ i j, (S.base.metric clock.time).inner x (B i) (B j) = if i = j then 1 else 0 :=
+    fun i j => (hiso clock.time htJ x (basis i) (basis j)).trans (horth i j)
+  obtain ⟨hqd, hqheat⟩ := hamilton_perturbed_harnack_block_exact_evolution_of_phi
+    S hS clock ht x B hB U W hskew hDW' hDU' hUt' hWt'
+    hT phi psi phi' psi' hphi hpsi hh
+  let qOriginal := perturbedTestQuadratic S clock U W phi psi
+  let qFixed := pulledPerturbedTestQuadratic S clock gSource φ U W phi psi
+  have heq (r : ℝ) (hr : r ∈ J) (y : M) : qFixed r y = qOriginal r y :=
+    pulledPerturbedTestQuadratic_eq S clock gSource φ U W phi psi r y (hiso r hr y)
   have hspace : qFixed clock.time = qOriginal clock.time := funext (heq clock.time htJ)
   have htime : (fun r => qFixed r x) =ᶠ[nhds clock.time] (fun r => qOriginal r x) := by
     filter_upwards [hJ] with r hr
@@ -1184,25 +664,7 @@ theorem exists_hamilton_perturbed_harnack_block_evolution_lower_bound_within_pul
     (_ : clock.elapsed ≤ S0)
     (_ : 0 ≤ phi clock.time x)
     (_ : 0 ≤ psi clock.time) (_ : psi clock.time ≤ 1),
-    let q := fun r y =>
-      inner0S gSource y 4
-          (tensor0SPullbackCLE 4 (φ r y).toLinearEquiv
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.base.rm04 r) y))
-          ((tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y))) +
-        2 * inner0S gSource y 3
-          (tensor0SPullbackCLE 3 (φ r y).toLinearEquiv (hamiltonPField (S.base.metric r) y))
-          ((tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y))) +
-        inner0S gSource y 2
-          (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv
-            (hamiltonMOriginField clock.origin r (S.base.metric r) y))
-          ((tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)).product
-            (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y))) +
-        (phi r y / (r - clock.origin)) * normSq0S (I := I) gSource y 1
-          (tensor0SPullbackCLE 1 (φ r y).toLinearEquiv (W r y)) +
-        psi r * normSq0S (I := I) gSource y 2
-          (tensor0SPullbackCLE 2 (φ r y).toLinearEquiv (U r y))
+    let q := pulledPerturbedTestQuadratic S clock gSource φ U W phi psi
     let B := basis.map (φ clock.time x).toLinearEquiv
     let R : Fin n → Fin n → Fin n → Fin n → Real := fun a b c d =>
       S.base.rm04 clock.time x
@@ -1275,21 +737,7 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_evolution_lower_
     (_ : ∀ x v w, (S.family.metric s).inner x (ι₀ x v) (ι₀ x w) =
       gSource.inner x v w),
     ∃ ι : ℝ → ∀ x : M, TangentSpace I x ≃L[ℝ] TangentSpace I x,
-      (∀ x, ι s x = ι₀ x) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-        (fun p : ℝ × M => (⟨p.2, (ι p.1 p.2).toContinuousLinearMap⟩ :
-          TotalSpace (E →L[ℝ] E)
-            (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)))
-        (J ×ˢ (Set.univ : Set M)) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-        (fun p : ℝ × M => (⟨p.2, (ι p.1 p.2).symm.toContinuousLinearMap⟩ :
-          TotalSpace (E →L[ℝ] E)
-            (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)))
-        (J ×ˢ (Set.univ : Set M)) ∧
-      (∀ x v, ∀ t ∈ J, HasDerivWithinAt (fun r => ι r x v)
-        (ricciSharp (S.family.metric t) x (ι t x v)) J t) ∧
-      (∀ t ∈ J, ∀ x v w,
-        (S.family.metric t).inner x (ι t x v) (ι t x w) = gSource.inner x v w) ∧
+      IsUhlenbeckFrame S J s gSource.toRiemannianMetric ι₀ ι ∧
       ∀ (clock : HarnackClock) (_ : clock.time ∈ J) (x : M)
         (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
         (W₀ : StrongDual ℝ (TangentSpace I x)),
@@ -1299,54 +747,8 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_evolution_lower_
             (fun y => (⟨y, (ι clock.time y).toContinuousLinearMap⟩ :
               TotalSpace (E →L[ℝ] E)
                 (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
-          let g := S.family.metric clock.time
-          let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
-          let fixedU := fun r y => tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)
-          let fixedW := fun r y => tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)
-          let fixedRic := tensor0SPullbackCLE 2 (ι clock.time x).toLinearEquiv (metricRicci g x)
-          ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
-            (fun p : ℝ × M => (⟨p.2, fixedU p.1 p.2⟩ :
-              TotalSpace (Tensor0SModel 2 ℝ E) (fun y : M => Tensor0SSpace 2 I y)))
-            (J ×ˢ Set.univ) ∧
-          ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 1 ℝ E)) ∞
-            (fun p : ℝ × M => (⟨p.2, fixedW p.1 p.2⟩ :
-              TotalSpace (Tensor0SModel 1 ℝ E) (fun y : M => Tensor0SSpace 1 I y)))
-            (J ×ˢ Set.univ) ∧
-          (∀ r y X Y, fixedU r y ![X, Y] = -fixedU r y ![Y, X]) ∧
-          fixedU clock.time x = U₀.toTensor0S ∧
-          (∀ X, fixedW clock.time x (fun _ => X) = W₀ X) ∧
-          (∀ X Y,
-            cov.multilinear 1 (fixedW clock.time) x (ι clock.time x X) (fun _ => Y) = 0) ∧
-          (∀ X Y Z,
-            cov.multilinear 2 (fixedU clock.time) x (ι clock.time x X) (vec2 Y Z) =
-              (1 / 2 : ℝ) * (fixedRic ![X, Y] * W₀ Z - fixedRic ![X, Z] * W₀ Y) +
-              (1 / (4 * clock.elapsed) : ℝ) *
-                (gSource.inner x X Y * W₀ Z - gSource.inner x X Z * W₀ Y)) ∧
-          (∀ v, HasDerivWithinAt (fun r => fixedU r x v)
-            (rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v) J clock.time) ∧
-          (∀ v, HasDerivWithinAt (fun r => fixedW r x v)
-            (rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v +
-              (1 / clock.elapsed : ℝ) * fixedW clock.time x v) J clock.time) ∧
-          (J ∈ nhds clock.time →
-            ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
-              (fun p : ℝ × M => (⟨p.2, fixedU p.1 p.2⟩ :
-                TotalSpace (Tensor0SModel 2 ℝ E) (fun y : M => Tensor0SSpace 2 I y)))
-              (clock.time, x) ∧
-            ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 1 ℝ E)) ∞
-              (fun p : ℝ × M => (⟨p.2, fixedW p.1 p.2⟩ :
-                TotalSpace (Tensor0SModel 1 ℝ E) (fun y : M => Tensor0SSpace 1 I y)))
-              (clock.time, x) ∧
-            (∀ v, HasDerivAt (fun r => fixedU r x v)
-              (rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v) clock.time) ∧
-            (∀ v, HasDerivAt (fun r => fixedW r x v)
-              (rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v +
-                (1 / clock.elapsed : ℝ) * fixedW clock.time x v) clock.time) ∧
-            (∀ v, deriv (fun r => fixedU r x v) clock.time -
-                rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v = 0) ∧
-            ∀ v, deriv (fun r => fixedW r x v) clock.time -
-                rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v =
-                  (1 / clock.elapsed : ℝ) * fixedW clock.time x v) ∧
+          IsFixedTestJet gSource.toRiemannianMetric (S.family.metric clock.time) x clock
+            (metricRicci (S.family.metric clock.time) x) U₀ W₀ ι J U W hι ∧
           (J ∈ nhds clock.time → ∀
             {T : Set Real} (_ : UniqueDiffWithinAt Real T clock.time) {n : Nat}
             (basis : Module.Basis (Fin n) Real (TangentSpace I x))
@@ -1361,25 +763,7 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_evolution_lower_
     (_ : clock.elapsed ≤ S0)
     (_ : 0 ≤ phi clock.time x)
     (_ : 0 ≤ psi clock.time) (_ : psi clock.time ≤ 1),
-    let q := fun r y =>
-      inner0S gSource y 4
-          (tensor0SPullbackCLE 4 (ι r y).toLinearEquiv
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.base.rm04 r) y))
-          ((tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y))) +
-        2 * inner0S gSource y 3
-          (tensor0SPullbackCLE 3 (ι r y).toLinearEquiv (hamiltonPField (S.base.metric r) y))
-          ((tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y))) +
-        inner0S gSource y 2
-          (tensor0SPullbackCLE 2 (ι r y).toLinearEquiv
-            (hamiltonMOriginField clock.origin r (S.base.metric r) y))
-          ((tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)).product
-            (tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y))) +
-        (phi r y / (r - clock.origin)) * normSq0S (I := I) gSource y 1
-          (tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)) +
-        psi r * normSq0S (I := I) gSource y 2
-          (tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y))
+    let q := pulledPerturbedTestQuadratic S clock gSource ι U W phi psi
     let B := basis.map (ι clock.time x).toLinearEquiv
     let R : Fin n → Fin n → Fin n → Fin n → Real := fun a b c d =>
       S.base.rm04 clock.time x
@@ -1412,45 +796,20 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_evolution_lower_
       (I := I) (M := M) K S0
   refine ⟨C, hC, ?_⟩
   intro D S hS J s hJ hs hJD gSource ι₀ hι₀ h₀
-  obtain ⟨ι, hinit, hjoint, hinv, hode, hiso, hjets⟩ :=
+  obtain ⟨ι, hf, hjets⟩ :=
     exists_uhlenbeck_isometry_with_hamilton_test_jets S hS hJ hs hJD
       gSource.toRiemannianMetric ι₀ hι₀ h₀
-  refine ⟨ι, hinit, hjoint, hinv, hode, hiso, ?_⟩
+  refine ⟨ι, hf, ?_⟩
   intro clock ht x U₀ W₀
-  obtain ⟨U, W, hι, hUjoint, hWjoint, hskew, hU, hW, hDW, hDU, hUt, hWt, hlocal⟩ :=
-    hjets clock ht x U₀ W₀
-  refine ⟨U, W, hι, ?_⟩
-  dsimp only
-  refine ⟨hUjoint, hWjoint, hskew, hU, hW, hDW, hDU, hUt, hWt, hlocal, ?_⟩
+  obtain ⟨U, W, hι, jet⟩ := hjets clock ht x U₀ W₀
+  refine ⟨U, W, hι, jet, ?_⟩
+  have horigSkew := jet.skew
+  obtain ⟨_, _, _, _, hW, hDW, hDU, hUt, hWt, _⟩ := jet
   intro hnhds T hT n basis horth phi psi phi' psi' hphi hpsi hh
     hderiv helapsed hphiNonneg hpsiNonneg hpsiOne
-  have hRicEnd :
-      (ricciEndAt (S.family.metric clock.time)
-        (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap =
-        ricciSharp (S.family.metric clock.time) x := by
-    ext v
-    apply ricciSharpVec_unique (S.family.metric clock.time) x v
-    intro w
-    rw [LinearMap.coe_toContinuousLinearMap', ricciEnd_inner]
-    exact metricRicciAt_apply_eq_ricciTensor (S.family.metric clock.time) x v w
-  have hRicODE : ∀ v, HasDerivAt (fun r => ι r x v)
-      ((ricciEndAt (S.family.metric clock.time)
-        (metricRicci (S.family.metric clock.time) x)).toContinuousLinearMap
-          (ι clock.time x v)) clock.time := by
-    intro v
-    simpa only [hRicEnd] using (hode x v clock.time ht).hasDerivAt hnhds
-  have horigSkew (X Y : TangentSpace I x) :
-      U clock.time x ![X, Y] = -U clock.time x ![Y, X] := by
-    have h := hskew clock.time x ((ι clock.time x).symm X) ((ι clock.time x).symm Y)
-    simp only [tensor0SPullbackCLE_apply, tensor0SPullbackCLM_apply] at h
-    have hv (A B : TangentSpace I x) :
-        (fun q => (ι clock.time x).toLinearEquiv
-          (![(ι clock.time x).symm A, (ι clock.time x).symm B] q)) = ![A, B] := by
-      funext q
-      fin_cases q <;> exact (ι clock.time x).apply_symm_apply _
-    simpa only [hv] using h
+  have hRicODE := fun v => (hf.hasDerivWithinAt ht x v).hasDerivAt hnhds
   apply hbound S hS clock (hJD ht) gSource hnhds x hT basis horth U W
-    horigSkew ι hι hiso hRicODE hDW
+    horigSkew ι hι hf.isometry hRicODE hDW
   · intro X Y Z
     simp only [hW]
     convert hDU X Y Z using 1
@@ -1484,21 +843,7 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_upper_support
     (_ : ∀ x v w, (S.family.metric s).inner x (ι₀ x v) (ι₀ x w) =
       gSource.inner x v w),
     ∃ ι : ℝ → ∀ x : M, TangentSpace I x ≃L[ℝ] TangentSpace I x,
-      (∀ x, ι s x = ι₀ x) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-        (fun p : ℝ × M => (⟨p.2, (ι p.1 p.2).toContinuousLinearMap⟩ :
-          TotalSpace (E →L[ℝ] E)
-            (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)))
-        (J ×ˢ (Set.univ : Set M)) ∧
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-        (fun p : ℝ × M => (⟨p.2, (ι p.1 p.2).symm.toContinuousLinearMap⟩ :
-          TotalSpace (E →L[ℝ] E)
-            (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)))
-        (J ×ˢ (Set.univ : Set M)) ∧
-      (∀ x v, ∀ t ∈ J, HasDerivWithinAt (fun r => ι r x v)
-        (ricciSharp (S.family.metric t) x (ι t x v)) J t) ∧
-      (∀ t ∈ J, ∀ x v w,
-        (S.family.metric t).inner x (ι t x v) (ι t x w) = gSource.inner x v w) ∧
+      IsUhlenbeckFrame S J s gSource.toRiemannianMetric ι₀ ι ∧
       ∀ (clock : HarnackClock) (_ : clock.time ∈ J) (x : M)
         (U₀ : HamiltonHarnackTwoForm (TangentSpace I x))
         (W₀ : StrongDual ℝ (TangentSpace I x)),
@@ -1508,54 +853,8 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_upper_support
             (fun y => (⟨y, (ι clock.time y).toContinuousLinearMap⟩ :
               TotalSpace (E →L[ℝ] E)
                 (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y)))),
-          let g := S.family.metric clock.time
-          let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-            (fun y => (ι clock.time y).toLinearEquiv) hι.clm_bundle_map (LeviCivita g)
-          let fixedU := fun r y => tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)
-          let fixedW := fun r y => tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)
-          let fixedRic := tensor0SPullbackCLE 2 (ι clock.time x).toLinearEquiv (metricRicci g x)
-          ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
-            (fun p : ℝ × M => (⟨p.2, fixedU p.1 p.2⟩ :
-              TotalSpace (Tensor0SModel 2 ℝ E) (fun y : M => Tensor0SSpace 2 I y)))
-            (J ×ˢ Set.univ) ∧
-          ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 1 ℝ E)) ∞
-            (fun p : ℝ × M => (⟨p.2, fixedW p.1 p.2⟩ :
-              TotalSpace (Tensor0SModel 1 ℝ E) (fun y : M => Tensor0SSpace 1 I y)))
-            (J ×ˢ Set.univ) ∧
-          (∀ r y X Y, fixedU r y ![X, Y] = -fixedU r y ![Y, X]) ∧
-          fixedU clock.time x = U₀.toTensor0S ∧
-          (∀ X, fixedW clock.time x (fun _ => X) = W₀ X) ∧
-          (∀ X Y,
-            cov.multilinear 1 (fixedW clock.time) x (ι clock.time x X) (fun _ => Y) = 0) ∧
-          (∀ X Y Z,
-            cov.multilinear 2 (fixedU clock.time) x (ι clock.time x X) (vec2 Y Z) =
-              (1 / 2 : ℝ) * (fixedRic ![X, Y] * W₀ Z - fixedRic ![X, Z] * W₀ Y) +
-              (1 / (4 * clock.elapsed) : ℝ) *
-                (gSource.inner x X Y * W₀ Z - gSource.inner x X Z * W₀ Y)) ∧
-          (∀ v, HasDerivWithinAt (fun r => fixedU r x v)
-            (rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v) J clock.time) ∧
-          (∀ v, HasDerivWithinAt (fun r => fixedW r x v)
-            (rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v +
-              (1 / clock.elapsed : ℝ) * fixedW clock.time x v) J clock.time) ∧
-          (J ∈ nhds clock.time →
-            ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
-              (fun p : ℝ × M => (⟨p.2, fixedU p.1 p.2⟩ :
-                TotalSpace (Tensor0SModel 2 ℝ E) (fun y : M => Tensor0SSpace 2 I y)))
-              (clock.time, x) ∧
-            ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, Tensor0SModel 1 ℝ E)) ∞
-              (fun p : ℝ × M => (⟨p.2, fixedW p.1 p.2⟩ :
-                TotalSpace (Tensor0SModel 1 ℝ E) (fun y : M => Tensor0SSpace 1 I y)))
-              (clock.time, x) ∧
-            (∀ v, HasDerivAt (fun r => fixedU r x v)
-              (rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v) clock.time) ∧
-            (∀ v, HasDerivAt (fun r => fixedW r x v)
-              (rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v +
-                (1 / clock.elapsed : ℝ) * fixedW clock.time x v) clock.time) ∧
-            (∀ v, deriv (fun r => fixedU r x v) clock.time -
-                rawBundleConnLap g (cov.multilinear 2) (fixedU clock.time) x v = 0) ∧
-            ∀ v, deriv (fun r => fixedW r x v) clock.time -
-                rawBundleConnLap g (cov.multilinear 1) (fixedW clock.time) x v =
-                  (1 / clock.elapsed : ℝ) * fixedW clock.time x v) ∧
+          IsFixedTestJet gSource.toRiemannianMetric (S.family.metric clock.time) x clock
+            (metricRicci (S.family.metric clock.time) x) U₀ W₀ ι J U W hι ∧
           (J ∈ nhds clock.time → ∀
             (stop : Real) (_ : clock.time ≤ stop) {n : Nat}
             (basis : Module.Basis (Fin n) Real (TangentSpace I x))
@@ -1573,25 +872,7 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_upper_support
     (_ : phi clock.time x = phiBar clock.time x)
     (_ : ∀ᶠ z in 𝓝[(Set.Ioc clock.origin stop ×ˢ (Set.univ : Set M))]
       (clock.time, x), phi z.1 z.2 ≤ phiBar z.1 z.2),
-    let q := fun f : Real → M → Real => fun r y =>
-      inner0S gSource y 4
-          (tensor0SPullbackCLE 4 (ι r y).toLinearEquiv
-            (Tensor0SField.domDomCongr ∞ curvatureSlotSwap (S.base.rm04 r) y))
-          ((tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y))) +
-        2 * inner0S gSource y 3
-          (tensor0SPullbackCLE 3 (ι r y).toLinearEquiv (hamiltonPField (S.base.metric r) y))
-          ((tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y)).product
-            (tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y))) +
-        inner0S gSource y 2
-          (tensor0SPullbackCLE 2 (ι r y).toLinearEquiv
-            (hamiltonMOriginField clock.origin r (S.base.metric r) y))
-          ((tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)).product
-            (tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y))) +
-        (f r y / (r - clock.origin)) * normSq0S (I := I) gSource y 1
-          (tensor0SPullbackCLE 1 (ι r y).toLinearEquiv (W r y)) +
-        psi r * normSq0S (I := I) gSource y 2
-          (tensor0SPullbackCLE 2 (ι r y).toLinearEquiv (U r y))
+    let q := fun f => pulledPerturbedTestQuadratic S clock gSource ι U W f psi
     let B := basis.map (ι clock.time x).toLinearEquiv
     let R : Fin n → Fin n → Fin n → Fin n → Real := fun a b c d =>
       S.base.rm04 clock.time x
@@ -1627,15 +908,12 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_upper_support
       (I := I) (M := M) K S0
   refine ⟨C, hC, ?_⟩
   intro D S hS J s hJ hs hJD gSource ι₀ hι₀ h₀
-  obtain ⟨ι, hinit, hjoint, hinv, hode, hiso, hjets⟩ :=
+  obtain ⟨ι, hf, hjets⟩ :=
     hproducer S hS hJ hs hJD gSource ι₀ hι₀ h₀
-  refine ⟨ι, hinit, hjoint, hinv, hode, hiso, ?_⟩
+  refine ⟨ι, hf, ?_⟩
   intro clock ht x U₀ W₀
-  obtain ⟨U, W, hι, hUjoint, hWjoint, hskew, hU, hW, hDW, hDU, hUt, hWt,
-      hlocal, hlower⟩ := hjets clock ht x U₀ W₀
-  refine ⟨U, W, hι, ?_⟩
-  dsimp only
-  refine ⟨hUjoint, hWjoint, hskew, hU, hW, hDW, hDU, hUt, hWt, hlocal, ?_⟩
+  obtain ⟨U, W, hι, jet, hlower⟩ := hjets clock ht x U₀ W₀
+  refine ⟨U, W, hι, jet, ?_⟩
   intro hnhds stop htstop n basis horth phi phiBar psi phi' psi' hphi hpsi hh
     hderiv helapsed hphiNonneg hpsiNonneg hpsiOne hcontact hupper
   have hphiBarNonneg : 0 ≤ phiBar clock.time x := by
@@ -1645,7 +923,7 @@ theorem exists_uhlenbeck_isometry_with_perturbed_hamilton_block_upper_support
     (uniqueDiffOn_Ioc clock.origin stop clock.time ⟨clock.origin_lt_time, htstop⟩)
     basis horth phiBar psi phi' psi' hphi hpsi hh hderiv helapsed
     hphiBarNonneg hpsiNonneg hpsiOne
-  dsimp only at hoper ⊢
+  dsimp only [pulledPerturbedTestQuadratic] at hoper ⊢
   refine ⟨?_, ?_, ?_⟩
   · rw [hcontact]
   · filter_upwards [hupper, self_mem_nhdsWithin] with z hz hzT

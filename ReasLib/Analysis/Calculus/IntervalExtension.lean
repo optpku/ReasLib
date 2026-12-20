@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -23,6 +25,49 @@ it agrees with the original sum on the interval when the base point lies there.
 
 @[expose] public section
 
+open Set MeasureTheory Filter
+open scoped Topology
+
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  {F v : ℝ → E} {a b s t : ℝ}
+
+/-- The primitive of a continuous velocity has the expected interval
+derivative even at either endpoint and for either orientation. -/
+theorem ContinuousOn.hasDerivWithinAt_intervalIntegral_Icc
+    (hv : ContinuousOn v (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
+    HasDerivWithinAt (fun y => ∫ r in s..y, v r) (v t) (Icc a b) t := by
+  let : Fact (t ∈ Icc a b) := ⟨ht⟩
+  have hm : StronglyMeasurableAtFilter v (𝓝[Icc a b] t) volume :=
+    ⟨Icc a b, self_mem_nhdsWithin, hv.aestronglyMeasurable measurableSet_Icc⟩
+  exact intervalIntegral.integral_hasDerivWithinAt_right
+    (hv.mono (uIcc_subset_Icc hs ht)).intervalIntegrable hm (hv t ht)
+
+/-- Recover increments on any subinterval from a continuous right derivative
+on the interior. No endpoint differentiability is needed. -/
+theorem ContinuousOn.integral_eq_sub_of_hasDeriv_right_Icc
+    (hf : ContinuousOn F (Icc a b)) (hv : ContinuousOn v (Icc a b))
+    (hd : ∀ r ∈ Ioo a b, HasDerivWithinAt F (v r) (Ioi r) r)
+    (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
+    ∫ r in s..t, v r = F t - F s := by
+  have hsub := uIcc_subset_Icc hs ht
+  exact intervalIntegral.integral_eq_sub_of_hasDeriv_right (hf.mono hsub)
+    (fun r hr => hd r ⟨(le_min hs.1 ht.1).trans_lt hr.1, hr.2.trans_le (max_le hs.2 ht.2)⟩)
+    (hv.mono hsub).intervalIntegrable
+
+/-- A continuous right derivative extends to a derivative within the entire
+closed interval. -/
+theorem ContinuousOn.hasDerivWithinAt_Icc_of_hasDeriv_right
+    (hf : ContinuousOn F (Icc a b)) (hv : ContinuousOn v (Icc a b))
+    (hd : ∀ r ∈ Ioo a b, HasDerivWithinAt F (v r) (Ioi r) r) (ht : t ∈ Icc a b) :
+    HasDerivWithinAt F (v t) (Icc a b) t := by
+  refine ((hv.hasDerivWithinAt_intervalIntegral_Icc ht ht).const_add (F t)).congr_of_mem ?_ ht
+  intro y hy
+  rw [hf.integral_eq_sub_of_hasDeriv_right_Icc hv hd ht hy, add_sub_cancel]
+
+end
+
 /-- The integral of the continuous ordinary derivative between two points of a closed interval equals the function difference, assuming differentiability on that interval. -/
 theorem intervalIntegral.integral_deriv_eq_sub_of_differentiableOn_Icc
     {a b : ℝ} (F : ℝ → ℝ)
@@ -30,34 +75,9 @@ theorem intervalIntegral.integral_deriv_eq_sub_of_differentiableOn_Icc
     (h_diff_cont : ContinuousOn (deriv F) (Set.Icc a b))
     {x0 x : ℝ} (hx0 : x0 ∈ Set.Icc a b) (hx : x ∈ Set.Icc a b) :
     ∫ t in x0..x, deriv F t = F x - F x0 := by
-  have huIcc_subset : Set.uIcc x0 x ⊆ Set.Icc a b :=
-    (Set.ordConnected_Icc).uIcc_subset hx0 hx
-  have hcont : ContinuousOn F (Set.uIcc x0 x) :=
-    h_diff.continuousOn.mono huIcc_subset
-  have hderiv :
-      ∀ t ∈ Set.Ioo (min x0 x) (max x0 x),
-        HasDerivWithinAt F (deriv F t) (Set.Ioi t) t := by
-    intro t ht
-    have htuIcc : t ∈ Set.uIcc x0 x := by
-      exact ⟨le_of_lt ht.1, le_of_lt ht.2⟩
-    have htIcc : t ∈ Set.Icc a b := huIcc_subset htuIcc
-    have hamin : a ≤ min x0 x := le_min hx0.1 hx.1
-    have hmaxb : max x0 x ≤ b := max_le hx0.2 hx.2
-    have hta : a < t := by
-      exact lt_of_le_of_lt hamin ht.1
-    have htb : t < b := by
-      exact lt_of_lt_of_le ht.2 hmaxb
-    have hdiffWithin : DifferentiableWithinAt ℝ F (Set.Icc a b) t :=
-      h_diff t htIcc
-    have hIccNhds : Set.Icc a b ∈ nhds t := Icc_mem_nhds hta htb
-    have hderivAt : HasDerivAt F (deriv F t) t :=
-      (hdiffWithin.differentiableAt hIccNhds).hasDerivAt
-    exact hderivAt.hasDerivWithinAt
-  have hint : IntervalIntegrable (fun t => deriv F t) MeasureTheory.volume x0 x :=
-    (h_diff_cont.mono huIcc_subset).intervalIntegrable
-  have hIntegral : ∫ t in x0..x, deriv F t = F x - F x0 := by
-    exact intervalIntegral.integral_eq_sub_of_hasDeriv_right hcont hderiv hint
-  exact hIntegral
+  apply h_diff.continuousOn.integral_eq_sub_of_hasDeriv_right_Icc h_diff_cont _ hx0 hx
+  intro t ht
+  exact (h_diff.differentiableAt (Icc_mem_nhds ht.1 ht.2)).hasDerivAt.hasDerivWithinAt
 
 /-- The extension of a successor-indexed partial sum obtained by integrating the interval extension of its derivative partial sum from a fixed basepoint. -/
 noncomputable def derivPartialSumExtension

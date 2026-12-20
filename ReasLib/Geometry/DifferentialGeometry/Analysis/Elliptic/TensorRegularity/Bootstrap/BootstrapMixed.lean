@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapStep
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.HigherOrderBound
 open DifferentialGeometry.Geometry.Curvature
@@ -87,81 +94,6 @@ private theorem exists_uniform_iteratedFDeriv_bound_on_precompact_open
   exact hC_bound x (subset_closure hx) j hj
 
 omit [NeZero d] in
-theorem memWkp_finset_sum
-    {k : ℕ} {Ω : Set EE} (hΩ : IsOpen Ω)
-    {ι : Type*} (S : Finset ι) (F : ι → EE → ℝ)
-    (hF : ∀ a ∈ S, MemWkp (d := d) k 2 (F a) Ω) :
-    MemWkp (d := d) k 2 (fun x => ∑ a ∈ S, F a x) Ω := by
-  classical
-  induction S using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      exact MemWkp_zero_fun (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ
-  | insert a S ha ih =>
-      have hF_a : MemWkp (d := d) k 2 (F a) Ω :=
-        hF a (Finset.mem_insert_self a S)
-      have hF_S : ∀ b ∈ S, MemWkp (d := d) k 2 (F b) Ω :=
-        fun b hb => hF b (Finset.mem_insert_of_mem hb)
-      have h_sum : MemWkp (d := d) k 2 (fun x => ∑ b ∈ S, F b x) Ω := ih hF_S
-      have h_add :=
-        MemWkp.add (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hF_a h_sum
-      have h_eq :
-          (fun x => F a x + ∑ b ∈ S, F b x) =
-            (fun x => ∑ b ∈ insert a S, F b x) := by
-        funext x
-        rw [Finset.sum_insert ha]
-      rwa [h_eq] at h_add
-
-omit [NeZero d] in
-theorem wkpNorm_finset_sum_le
-    {k : ℕ} {Ω : Set EE} (hΩ : IsOpen Ω)
-    {ι : Type*} (S : Finset ι) (F : ι → EE → ℝ)
-    (hF : ∀ a ∈ S, MemWkp (d := d) k 2 (F a) Ω)
-    (κ : ι → ℝ) (hκ_nn : ∀ a ∈ S, 0 ≤ κ a) (D : ℝ≥0∞)
-    (hbound : ∀ a ∈ S,
-      iteratedWeakSobolevNorm (d := d) k 2 (F a) Ω ≤ ENNReal.ofReal (κ a) * D) :
-    iteratedWeakSobolevNorm (d := d) k 2 (fun x => ∑ a ∈ S, F a x) Ω ≤
-      ENNReal.ofReal (∑ a ∈ S, κ a) * D := by
-  classical
-  induction S using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      rw [wkpNorm_zero_fun_zero (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ,
-        ENNReal.ofReal_zero, zero_mul]
-  | insert a S ha ih =>
-      have hF_a : MemWkp (d := d) k 2 (F a) Ω :=
-        hF a (Finset.mem_insert_self a S)
-      have hF_S : ∀ b ∈ S, MemWkp (d := d) k 2 (F b) Ω :=
-        fun b hb => hF b (Finset.mem_insert_of_mem hb)
-      have hκ_S : ∀ b ∈ S, 0 ≤ κ b :=
-        fun b hb => hκ_nn b (Finset.mem_insert_of_mem hb)
-      have hbound_S : ∀ b ∈ S,
-          iteratedWeakSobolevNorm (d := d) k 2 (F b) Ω ≤ ENNReal.ofReal (κ b) * D :=
-        fun b hb => hbound b (Finset.mem_insert_of_mem hb)
-      have h_sum_mem : MemWkp (d := d) k 2 (fun x => ∑ b ∈ S, F b x) Ω :=
-        memWkp_finset_sum (d := d) hΩ S F hF_S
-      have h_ih := ih hF_S hκ_S hbound_S
-      have h_eq :
-          (fun x => ∑ b ∈ insert a S, F b x) =
-            (fun x => F a x + ∑ b ∈ S, F b x) := by
-        funext x
-        rw [Finset.sum_insert ha]
-      rw [h_eq]
-      have h_tri :=
-        wkpNorm_add_le (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hF_a h_sum_mem
-      refine h_tri.trans ?_
-      have h_terms :
-          iteratedWeakSobolevNorm (d := d) k 2 (F a) Ω +
-              iteratedWeakSobolevNorm (d := d) k 2 (fun x => ∑ b ∈ S, F b x) Ω ≤
-            ENNReal.ofReal (κ a) * D + ENNReal.ofReal (∑ b ∈ S, κ b) * D :=
-        add_le_add (hbound a (Finset.mem_insert_self a S)) h_ih
-      refine h_terms.trans ?_
-      rw [Finset.sum_insert ha,
-        ENNReal.ofReal_add (hκ_nn a (Finset.mem_insert_self a S))
-          (Finset.sum_nonneg hκ_S),
-        add_mul]
-
-omit [NeZero d] in
 theorem classicalPartial_memWkp_of_memWkp_succ
     {k : ℕ} {Ω : Set EE} (hΩ : IsOpen Ω)
     {ψ : EE → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -192,6 +124,7 @@ theorem wkpNorm_classicalPartial_le
   rw [← wkpNorm_congr_ae (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ h_ae]
   exact wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) k ψ l
 
+omit [NeZero d] in
 private theorem exists_wkpNorm_smul_smooth_le_on_precompact
     (k : ℕ) {Ω : Set EE} (hΩ_open : IsOpen Ω)
     (hΩ_compact_closure : IsCompact (closure Ω))
@@ -340,24 +273,24 @@ theorem perturbedSource_memWkp_of_source_memWkp
   set termC_row : Fin d → EE → ℝ :=
     fun i x => ∑ j : Fin d, termC_summand i j x with hCrow_def
   have hCrow_mem : ∀ i : Fin d, MemWkp (d := d) m 2 (termC_row i) Ω := fun i =>
-    memWkp_finset_sum (d := d) hΩ_open Finset.univ (termC_summand i)
+    MemWkp.finset_sum (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open Finset.univ (termC_summand i)
       (fun j _ => hCsum_mem i j)
   have hCrow_norm : ∀ i : Fin d,
       iteratedWeakSobolevNorm (d := d) m 2 (termC_row i) Ω ≤
         ENNReal.ofReal (∑ j : Fin d, K_pair i j) *
           iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω := fun i =>
-    wkpNorm_finset_sum_le (d := d) hΩ_open Finset.univ (termC_summand i)
+    wkpNorm_sum_le_of_bounds (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open Finset.univ (termC_summand i)
       (fun j _ => hCsum_mem i j) (fun j => K_pair i j)
       (fun j _ => hK_pair_nn i j) (iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω)
       (fun j _ => hCsum_norm i j)
   set termC : EE → ℝ := fun x => ∑ i : Fin d, termC_row i x with hC_def
   have hC_mem : MemWkp (d := d) m 2 termC Ω :=
-    memWkp_finset_sum (d := d) hΩ_open Finset.univ termC_row
+    MemWkp.finset_sum (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open Finset.univ termC_row
       (fun i _ => hCrow_mem i)
   have hC_norm :
       iteratedWeakSobolevNorm (d := d) m 2 termC Ω ≤
         ENNReal.ofReal K_div * iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω := by
-    have h := wkpNorm_finset_sum_le (d := d) hΩ_open Finset.univ termC_row
+    have h := wkpNorm_sum_le_of_bounds (d := d) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open Finset.univ termC_row
       (fun i _ => hCrow_mem i) (fun i => ∑ j : Fin d, K_pair i j)
       (fun i _ => Finset.sum_nonneg (fun j _ => hK_pair_nn i j))
       (iteratedWeakSobolevNorm (d := d) (m + 2) 2 u Ω) (fun i _ => hCrow_norm i)

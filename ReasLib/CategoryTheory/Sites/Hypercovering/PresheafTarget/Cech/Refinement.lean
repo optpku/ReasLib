@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Presheaf.Cech
-public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Refinement
+public import ReasLib.AlgebraicTopology.SimplicialObject.HomotopyCategory
+public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Category
+public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Terminal
 public import ReasLib.CategoryTheory.Sites.Sheafification.FreeAbelian
 
 /-!

@@ -828,7 +828,7 @@ theorem CanonicalFrameKernelDataOn.centerResidual_zeroFilledQuotient_eq_kernel
   have hres := data.centerResidual_eq_mixedBracketCubicKernel hkernel hD
   have hweight : θ.1 * r ^ (3 : ℕ) ≠ 0 :=
     mul_ne_zero hθ (pow_ne_zero 3 hr)
-  simp only [centerBracketZeroFilledQuotient, hweight, if_false,
+  simp only [centerBracketZeroFilledQuotient, hweight, ite_false,
     physicalCenterCubicWeight, hres, smul_eq_mul]
   field_simp [hweight]
 
@@ -915,7 +915,7 @@ theorem FrameKernelDataOn.localFilledQuotient_eq_kernel
     {r : ℝ} (hr : |r| < radius) :
     centerResidualKernelFilledQuotient K θ r = K θ r := by
   by_cases hweight : physicalCenterCubicWeight θ r = 0
-  · simp only [centerResidualKernelFilledQuotient, hweight, if_pos]
+  · simp only [centerResidualKernelFilledQuotient, hweight, ite_eq_left]
   · have hθne : θ.1 ≠ 0 := by
       intro hθzero
       apply hweight
@@ -930,10 +930,10 @@ theorem FrameKernelDataOn.localFilledQuotient_eq_kernel
       simpa only [physicalCenterCubicWeight] using hweight
     have hquot :
         centerBracketZeroFilledQuotient physicalCenterResidual θ r = K θ r := by
-      simp only [centerBracketZeroFilledQuotient, hweight', if_false, hres,
+      simp only [centerBracketZeroFilledQuotient, hweight', ite_false, hres,
         smul_eq_mul]
       field_simp [hweight']
-    simp only [centerResidualKernelFilledQuotient, hweight, if_false]
+    simp only [centerResidualKernelFilledQuotient, hweight, ite_false]
     exact hquot
 
 /-- A removable-branch cover specializes to the punctured

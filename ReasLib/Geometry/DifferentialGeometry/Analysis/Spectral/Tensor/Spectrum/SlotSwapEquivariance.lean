@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCombination
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
@@ -241,17 +247,6 @@ private lemma tensorSobolevWeight_eq_of_fst_eq
   rw [lambda_eq_of_fst_eq (I := I) (M := M) g h]
 
 omit [BoundarylessManifold I M] in
-private lemma eigenbasis_eq_toL2_eigenSmooth
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
-    tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-        (hCompact (I := I) (M := M) g) i =
-      SmoothCcTensor.toL2 (eigenSmooth (I := I) (M := M) g i) := by
-  rw [tensorResolventHilbertEigenbasisSigma_apply (I := I) (M := M)
-      (hCompact (I := I) (M := M) g) i,
-    SmoothCcTensor.toL2_apply (eigenSmooth (I := I) (M := M) g i)]
-  exact (eigenvectorSmooth_toL2 (I := I) (M := M) g 0 2 i).symm
-
-omit [BoundarylessManifold I M] in
 private lemma tensorL2_ext_of_coeff_eq {U V : TensorL2 0 2 g}
     (h : ∀ k, tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g) U k =
       tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g) V k) :
@@ -261,26 +256,6 @@ private lemma tensorL2_ext_of_coeff_eq {U V : TensorL2 0 2 g}
   ext k
   exact h k
 
-theorem toL2_rawConnLapSmooth_eigenSmooth
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
-    SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g 0 2
-        (eigenSmooth (I := I) (M := M) g i)) =
-      (- TensorEigenIdx.lambda (I := I) (M := M) i) •
-        SmoothCcTensor.toL2 (eigenSmooth (I := I) (M := M) g i) := by
-  classical
-  refine tensorL2_ext_of_coeff_eq (I := I) (M := M) g (fun k => ?_)
-  rw [rawConnLapSmooth_tensorL2Coeff (I := I) (M := M) g
-      (eigenSmooth (I := I) (M := M) g i) k,
-    tensorL2Coeff_smul (I := I) (M := M) (hCompact (I := I) (M := M) g)
-      (- TensorEigenIdx.lambda (I := I) (M := M) i)
-      (SmoothCcTensor.toL2 (eigenSmooth (I := I) (M := M) g i)) k,
-    SmoothCcTensor.toL2_apply (eigenSmooth (I := I) (M := M) g i),
-    tensorL2Coeff_ofCompact_eigenSmooth (I := I) (M := M) g k i]
-  by_cases hk : k = i
-  · subst hk
-    simp
-  · simp [hk]
-
 theorem tensorL2Coeff_toL2_swap_eigenSmooth_eq_zero_of_fst_ne
     (i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2)
     (hij : i.1 ≠ j.1) :
@@ -288,17 +263,8 @@ theorem tensorL2Coeff_toL2_swap_eigenSmooth_eq_zero_of_fst_ne
       (SmoothCcTensor.toL2 (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
         (eigenSmooth (I := I) (M := M) g i))) j = 0 := by
   classical
-  have hL : tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
-      (SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g 0 2
-        (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
-          (eigenSmooth (I := I) (M := M) g i)))) j =
-      (- TensorEigenIdx.lambda (I := I) (M := M) j) *
-        tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
-          (SmoothCcTensor.toL2 (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
-            (eigenSmooth (I := I) (M := M) g i))) j :=
-    rawConnLapSmooth_tensorL2Coeff (I := I) (M := M) g
-      (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
-        (eigenSmooth (I := I) (M := M) g i)) j
+  have hL := rawLap_coeff g 2 (hCompact g)
+    (domDomCongrSection g (Equiv.swap (0 : Fin 2) 1) (eigenSmooth g i)) j
   have hR : tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
       (SmoothCcTensor.toL2 (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
         (rawTensorConnLapSmooth (I := I) g 0 2 (eigenSmooth (I := I) (M := M) g i)))) j =
@@ -306,15 +272,16 @@ theorem tensorL2Coeff_toL2_swap_eigenSmooth_eq_zero_of_fst_ne
         tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
           (SmoothCcTensor.toL2 (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
             (eigenSmooth (I := I) (M := M) g i))) j := by
-    rw [tensorL2Coeff_eq_inner, eigenbasis_eq_toL2_eigenSmooth (I := I) (M := M) g j,
+    rw [tensorL2Coeff_eq_inner, ← eigenvectorSmooth_eq_basis g 0 2 j,
+      ← SmoothCcTensor.toL2_apply,
       ← inner_toL2_domDomCongrSection_swap (I := I) (M := M) g
         (eigenSmooth (I := I) (M := M) g j)
         (rawTensorConnLapSmooth (I := I) g 0 2 (eigenSmooth (I := I) (M := M) g i)),
-      toL2_rawConnLapSmooth_eigenSmooth (I := I) (M := M) g i,
+      rawTensorConnLapSmooth_eigenvectorSmooth g 2 i, map_smul,
       real_inner_smul_right,
       inner_toL2_domDomCongrSection_swap (I := I) (M := M) g
         (eigenSmooth (I := I) (M := M) g j) (eigenSmooth (I := I) (M := M) g i),
-      ← eigenbasis_eq_toL2_eigenSmooth (I := I) (M := M) g j,
+      SmoothCcTensor.toL2_apply (eigenSmooth g j), eigenvectorSmooth_eq_basis g 0 2 j,
       ← tensorL2Coeff_eq_inner]
   rw [rawTensorConnLapSmooth_domDomCongrSection (I := I) (M := M) g
     (Equiv.swap (0 : Fin 2) 1) (eigenSmooth (I := I) (M := M) g i), hR] at hL
@@ -349,8 +316,8 @@ theorem orthonormal_toL2_swap_eigenSmooth :
           (eigenSmooth (I := I) (M := M) g j)),
       domDomCongrSection_swap_swap (I := I) (M := M) g (eigenSmooth (I := I) (M := M) g j),
       ← SmoothCcTensor.inner_toL2,
-      ← eigenbasis_eq_toL2_eigenSmooth (I := I) (M := M) g i,
-      ← eigenbasis_eq_toL2_eigenSmooth (I := I) (M := M) g j]
+      SmoothCcTensor.toL2_apply, SmoothCcTensor.toL2_apply,
+      eigenvectorSmooth_eq_basis g 0 2 i, eigenvectorSmooth_eq_basis g 0 2 j]
     have horth := (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
       (hCompact (I := I) (M := M) g)).orthonormal
     rw [orthonormal_iff_ite] at horth
@@ -418,7 +385,8 @@ private lemma tensorL2Coeff_toL2_domDomCongrSection_swap (X : SmoothCcTensor g 0
       ⟪SmoothCcTensor.toL2 (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1)
           (eigenSmooth (I := I) (M := M) g i)),
         SmoothCcTensor.toL2 X⟫_ℝ := by
-  rw [tensorL2Coeff_eq_inner, eigenbasis_eq_toL2_eigenSmooth (I := I) (M := M) g i,
+  rw [tensorL2Coeff_eq_inner, ← eigenvectorSmooth_eq_basis g 0 2 i,
+    ← SmoothCcTensor.toL2_apply,
     ← inner_toL2_domDomCongrSection_swap (I := I) (M := M) g
       (eigenSmooth (I := I) (M := M) g i) X]
 
@@ -889,17 +857,17 @@ private lemma tsum_weighted_ccTensor02Symm_le (X : SmoothCcTensor g 0 2) (σ : �
   have hsummX : Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
       (tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
         (SmoothCcTensor.toL2 X) i) ^ 2) :=
-    (smoothCcToTensorHs (I := I) (M := M) g σ X).weighted_summable
+    (ccTensorToHs (I := I) (M := M) g 2 σ X).weighted_summable
   have hsummSwap : Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
       (tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
         (SmoothCcTensor.toL2 (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) X)) i) ^
           2) :=
-    (smoothCcToTensorHs (I := I) (M := M) g σ
+    (ccTensorToHs (I := I) (M := M) g 2 σ
       (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) X)).weighted_summable
   have hsummSymm : Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
       (tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
         (SmoothCcTensor.toL2 (ccTensor02Symm (I := I) (M := M) g X)) i) ^ 2) :=
-    (smoothCcToTensorHs (I := I) (M := M) g σ
+    (ccTensorToHs (I := I) (M := M) g 2 σ
       (ccTensor02Symm (I := I) (M := M) g X)).weighted_summable
   have hswapLe : ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
         (tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
@@ -1013,15 +981,15 @@ private lemma tsum_weighted_ccTensor02Symm_le (X : SmoothCcTensor g 0 2) (σ : �
           (tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
             (SmoothCcTensor.toL2 X) i) ^ 2 := by ring
 
-theorem norm_smoothCcToTensorHs_ccTensor02Symm_le (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
+theorem norm_ccTensorToHs_ccTensor02Symm_le (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (X : SmoothCcTensor g₀ 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ (ccTensor02Symm (I := I) (M := M) g₀ X)‖ ≤
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ X‖ := by
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 σ (ccTensor02Symm (I := I) (M := M) g₀ X)‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 σ X‖ := by
   rw [TensorHs.norm_eq_sqrt_tsum
-      (smoothCcToTensorHs (I := I) (M := M) g₀ σ (ccTensor02Symm (I := I) (M := M) g₀ X)),
-    TensorHs.norm_eq_sqrt_tsum (smoothCcToTensorHs (I := I) (M := M) g₀ σ X)]
+      (ccTensorToHs (I := I) (M := M) g₀ 2 σ (ccTensor02Symm (I := I) (M := M) g₀ X)),
+    TensorHs.norm_eq_sqrt_tsum (ccTensorToHs (I := I) (M := M) g₀ 2 σ X)]
   apply Real.sqrt_le_sqrt
-  simp only [smoothCcToTensorHs_coeff]
+  simp only [ccTensorToHs_coeff]
   exact tsum_weighted_ccTensor02Symm_le (I := I) (M := M) g₀ X σ
 
 end Spectral

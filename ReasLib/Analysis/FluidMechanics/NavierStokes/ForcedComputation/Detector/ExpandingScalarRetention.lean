@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingScalarRetention.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingScalar
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingInitialCapture
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingFiniteRetention
@@ -25,7 +30,7 @@ theorem expanding_scalar_retention (hE : PlaneScalarExistence)
         (unitImpulse (configurationCenter M hM blank m σ D K 0 U₀)) w ∧
       (∀ t, 0 ≤ t → ∀ x, 0 ≤ w t x) ∧
       (∀ t, 0 ≤ t → Integrable (w t)) ∧
-      (∀ t, 0 ≤ t → (∫ x, w t x) = smoothRamp 0 1 t) ∧
+      (∀ t, 0 ≤ t → (∫ x, w t x) = Real.smoothStep 0 1 t) ∧
       ∀ n U, Steps (finiteMachine M hM) n U₀ U →
         1 - ν * ((radius σ D K 0)⁻¹ ^ 2 * C) * 2 -
           (∑ i ∈ Finset.range n, ν * ((radius σ D K i)⁻¹ ^ 2 * C) * duration σ D K i) ≤
@@ -48,7 +53,7 @@ theorem expanding_scalar_retention (hE : PlaneScalarExistence)
     (fun t ht => funext (fun x => expandingDrift_initial M hM blank m hσ hD hK ht.2.le x))
   have hq : 1 - ν * ((radius σ D K 0)⁻¹ ^ 2 * C) * 2 ≤
       ∫ x, concentrationCutoff (radius σ D K 0) p x * w 2 x := by
-    simpa only [smoothRamp_after (by norm_num : (0 : ℝ) < 1) (by norm_num : (1 : ℝ) ≤ 2)] using hc
+    simpa only [Real.smoothStep.eq_one (by norm_num : (0 : ℝ) < 1) (by norm_num : (1 : ℝ) ≤ 2)] using hc
   refine ⟨w, hw, hwn, hwi, hmass, ?_⟩
   intro n U hrun
   exact recorder_steps_mass_retention M hM blank hm hσ hD hK hν.le hC p

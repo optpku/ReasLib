@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import Mathlib.Analysis.Convex.Basic
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.MetricSpace.Lipschitz
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-
-
 
 noncomputable section
 
@@ -11,12 +16,9 @@ open scoped Topology NNReal
 
 namespace DifferentialGeometry.Analysis
 
-
 def unitStrip : Set ℂ := {z | z.re ∈ Icc (0 : ℝ) 1}
 
-
 def unitSquare : Set ℂ := {z | z.re ∈ Icc (0 : ℝ) 1 ∧ z.im ∈ Icc (0 : ℝ) 1}
-
 
 def stripClamp (z : ℂ) : ℂ :=
   Complex.equivRealProdCLM.symm (projIcc 0 1 zero_le_one z.re, z.im)
@@ -40,6 +42,10 @@ theorem exists_lipschitz_stripClamp : ∃ C : ℝ≥0, LipschitzWith C stripClam
     Complex.reCLM.lipschitzWith
   exact ⟨_, Complex.equivRealProdCLM.symm.lipschitzWith.comp
     (ht.prodMk Complex.imCLM.lipschitzWith)⟩
+
+theorem convex_unitSquare : Convex ℝ unitSquare :=
+  ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.reLm).inter
+    ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.imLm)
 
 theorem isCompact_unitSquare : IsCompact unitSquare :=
   Complex.equivRealProdCLM.toHomeomorph.isCompact_preimage.mpr (isCompact_Icc.prod isCompact_Icc)

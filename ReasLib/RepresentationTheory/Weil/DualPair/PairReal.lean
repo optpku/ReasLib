@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.MixedModel.NameModulus
 import ReasLib.NumberTheory.Adelic.CuspForms.Petersson
 import ReasLib.RepresentationTheory.Weil.DualPair.PairSplitting
@@ -49,7 +54,7 @@ y_w)^{γ_w} (det x_w)^{−γ′_w} times the Fock operator of z ↦ y z x⁻¹. 
 attribute [simp] principalMinor_of_forall principalMinor_of_forall_not
 
 lemma det_eq_prod_principalMinor {u : USign s} (h : ↑u ∈ blockDiagAlg s) : u.1.1.det = ∏ σ,
-  principalMinor u (s · = σ) := by
+  principalMinor u.1.1 (s · = σ) := by
   simpa using! BlockTriangular.det_fintype (mem_blockDiagAlg.1 h · · ·.ne')
 
 /-- For x, y block diagonal for signs s, s′ of signatures (p,q), (p′,q′): Ω(x,y)v_P = ∏_w (det
@@ -57,8 +62,8 @@ y⁺)^{γ−q}(det y⁻)^{γ−p}(det x⁺)^{q′−γ′}(det x⁻)^{p′−γ�
 y_{ia}(x⁻¹)_{bj}X_{ij} if s′_a = s_b, else ∑ (y⁻¹)_{ai}x_{jb}X_{ij}. -/
 lemma realPairWeil_polyVector (hx : ∀ w, ↑(x w) ∈ blockDiagAlg s) (hy : ∀ w,
   ↑(y w) ∈ blockDiagAlg s') P : realPairWeil γ γ' (x, y) (polyVector _ P) =
-  (∏ w, ∏ σ ∈ {1, -1}, principalMinor (y w) (s' · = σ) ^ (γ w - Nat.card {i //
-  s i = -σ}) * principalMinor (x w) (s · = σ) ^ (Nat.card {i // s' i = -σ} - γ' w)) •
+  (∏ w, ∏ σ ∈ {1, -1}, principalMinor (y w).1.1 (s' · = σ) ^ (γ w - Nat.card {i //
+  s i = -σ}) * principalMinor (x w).1.1 (s · = σ) ^ (Nat.card {i // s' i = -σ} - γ' w)) •
   polyVector _ (aeval (fun c ↦ ∑ i, ∑ j, ite (s' c.2.1 = s c.2.2) ((y c.1).1.1 i c.2.1 *
   (x c.1)⁻¹.1.1 c.2.2 j) ((y c.1)⁻¹.1.1 c.2.1 i * (x c.1).1.1 j c.2.2) • X (c.1, i, j)) P) := by
   have e := maxCompactU.coe_inv ⟨pairHomInf (x, y), ?_⟩
@@ -66,15 +71,15 @@ lemma realPairWeil_polyVector (hx : ∀ w, ↑(x w) ∈ blockDiagAlg s) (hy : �
     smul_smul, congr(_ * $(realMultiplier_blockU _)), ← prod_mul_distrib]
   congrm (∏ w, ?_) • ∫ _, ?_ • _ ∂_
   rw [realMultiplier, ← U.principalMinor_coe_inv,
-    ← div_eq_of_eq_mul _ (principalMinor_mul (b := y w ⊗ₖ 1) _)]
+    ← div_eq_of_eq_mul (G₀ := ℂ) _ (principalMinor_mul (𝕜 := ℂ) (b := (y w).1.1 ⊗ₖ (1 : Matrix n n ℂ)) _)]
   pick_goal 4
   simp [realVac, star_mulVec_dotProduct, *]
   simp [← e]; convert! (eval₂Hom_bind₁ ..).symm
   nth_rw 1 [holCoord_eq, e]; norm_cast
   repeat simp [← map_inv, principalMinor_kronecker_one, one_kronecker, pairHom, blockDiagonal_apply,
     sum_prod_type, holCoord_eq, ← fun w ↦ prod_fiberwise' s fun c ↦
-    principalMinor (y w) (s' · * c = -1), mul_zpow, zpow_sub₀, pairHomInf, pairSign, ← fun w ↦
-    prod_fiberwise' s' fun c ↦ principalMinor (x w) (c * s · = -1), det_eq_prod_principalMinor, *,
+    principalMinor (y w).1.1 (s' · * c = -1), mul_zpow, zpow_sub₀, pairHomInf, pairSign, ← fun w ↦
+    prod_fiberwise' s' fun c ↦ principalMinor (x w).1.1 (c * s · = -1), det_eq_prod_principalMinor, *,
     entrywise, mem_blockDiagAlg, mem_maxCompactU, mul_eq_one_iff_eq_inv,
     apply_ite] <;> (try split) <;> grind [mul_eq_zero, mem_blockDiagAlg, → blockDiagAlg.inv_mem]
 
@@ -113,4 +118,4 @@ lemma pairWeil_integrated_right {f} [ha : HasWeight a γ ψ] h v : pairWeil S T 
 lemma pairWeil_integrated_all {a b} [HasWeight a γ ψ] [HasWeight b γ' ψ'] x k y k' v f :
   pairWeil S T a b ((x, k), y, k')
   (integrated _ v f) = integrated _ (realPairWeil γ γ' (x, y) v) (pairWeil S T a b (k, k') f) := by
-  rw [← pairWeil_integrated_fin, ← pairWeil_integrated S T a b, rep_apply_apply]; simp
+  rw [← pairWeil_integrated_fin, ← pairWeil_integrated S T a b, MonoidHom.apply_apply_eq_mul]; simp

@@ -1,8 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.LeastArea
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homeomorph.Radial.Disk
-
-
 
 noncomputable section
 
@@ -15,8 +19,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M]
-
-
 
 def precomposeLipschitzContractibleLoop (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : lipschitzContractibleLoop g) (ψ : C(loopCircle, loopCircle)) {K : ℝ≥0}
@@ -56,22 +58,16 @@ theorem exists_competitor_precompose_circle (g : SmoothRiemannianMetric 𝓘(ℝ
   refine ⟨v, ⟨hvtrace, Cu * Kφ, hv⟩, ?_⟩
   exact riemannianDiskArea_reparametrize g hCu φ hφ hφ'
 
-
-
 theorem leastSpanningArea_precompose_le [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : lipschitzContractibleLoop g)
     (ψ : loopCircle ≃ₜ loopCircle) {K L : ℝ≥0}
     (hψ : LipschitzWith K ψ) (hψ' : LipschitzWith L ψ.symm) :
     leastSpanningArea g (precomposeLipschitzContractibleLoop g γ ⟨ψ, ψ.continuous⟩ hψ) ≤
       leastSpanningArea g γ := by
-  apply le_of_forall_pos_le_add
-  intro ε hε
-  obtain ⟨u, hu, harea⟩ := exists_spanningDisk_area_lt g γ hε
+  apply le_csInf (spanningDiskAreas_nonempty g γ)
+  rintro _ ⟨u, hu, rfl⟩
   obtain ⟨v, hv, hvarea⟩ := exists_competitor_precompose_circle g γ ψ hψ hψ' hu
-  have hle := leastSpanningArea_le_competitor g _ hv
-  linarith
-
-
+  exact (leastSpanningArea_le_competitor g _ hv).trans_eq hvarea
 
 theorem leastSpanningArea_precompose [Nonempty M] [PreconnectedSpace M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : lipschitzContractibleLoop g)

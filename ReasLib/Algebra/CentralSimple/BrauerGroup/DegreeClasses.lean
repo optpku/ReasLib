@@ -2,10 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
+public import Mathlib.Algebra.BrauerGroup.Defs
 public import ReasLib.Algebra.CentralSimple.BrauerGroup.Degree
 
 /-!
@@ -27,7 +35,7 @@ variable {K : Type u} [Field K]
 
 /-- The subtype of finite central simple `K`-algebras having prescribed degree `d`. -/
 def DegreeAlgebra (d : ℕ) : Type (max u (v + 1)) :=
-  {A : CSA.{u, v} K // A.degree = d}
+  {A : CSA.{u, v} K // Algebra.IsCentralSimple.degree K A = d}
 
 /-- Two degree-`d` central simple algebras are isomorphic when they are `K`-algebra equivalent. -/
 def DegreeAlgebra.Isomorphic {d : ℕ}

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,9 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.SeparatedQuasiFinite
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.Cech.Cokernel
+public import ReasLib.CategoryTheory.Sites.Point.MorphismOfSites
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.Stalk
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.Cech
 
 /-!
 # Stalks of separated Čech cokernels

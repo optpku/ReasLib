@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.InteriorTimeSmoothing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.SmoothCoordinateJetPreservation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseSpectralCoordinates
@@ -245,7 +251,7 @@ private theorem vec_iteratedPartialSnd_set_contMDiffOn_Icc_finiteOrder
     intro i
     have hfi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ((N + j : ℕ) : WithTop ℕ∞)
         (fun p : M × ℝ => A (Vf p.1 p.2) i) (U ×ˢ Set.Icc (0 : ℝ) T) :=
-      contMDiffOn_pi_space.1 hAVf i
+      contMDiffOn_pi_module_iff.1 hAVf i
     exact iteratedPartialSnd_set_contMDiffOn_Icc_finiteOrder U j
       (fun x s => A (Vf x s) i) N hfi
   have hkey : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, V) (N : WithTop ℕ∞)
@@ -256,7 +262,7 @@ private theorem vec_iteratedPartialSnd_set_contMDiffOn_Icc_finiteOrder
         (N : WithTop ℕ∞)
         (fun p : M × ℝ => (fun i => iteratedDerivWithin j (fun s => A (Vf p.1 s) i)
           (Set.Icc (0 : ℝ) T) p.2)) (U ×ˢ Set.Icc (0 : ℝ) T) :=
-      contMDiffOn_pi_space.2 hcoord
+      contMDiffOn_pi_module_iff.2 hcoord
     exact A.symm.toContinuousLinearMap.contMDiff.comp_contMDiffOn hpi
   refine hkey.congr ?_
   intro p hp

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBoundReduction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimTerminalDerivativeBound
@@ -65,13 +71,6 @@ theorem euclideanFlatFlow_nonnegativeCurvatureOperator (t : ℝ) :
   rw [euclideanFlatFlow_rm04,
     DifferentialGeometry.Geometry.euclideanMetric_metricRm04At_eq_zero]
   simp only [Tensor0SSpace.zero_apply, mul_zero, Finset.sum_const_zero, le_refl]
-
-theorem riemannianEDistOf_euclideanMetric (x y : ThreeSpace) :
-    riemannianEDistOf (I := I3) (euclideanMetric (E := ThreeSpace)) x y = edist x y := by
-  have hmetric : euclideanMetric (E := ThreeSpace) =
-      DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace := rfl
-  rw [hmetric]
-  exact DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric x y
 
 theorem riemannianBallOf_euclideanMetric (c : ThreeSpace) {r : ℝ} (hr : 0 < r) :
     riemannianBallOf (I := I3) (euclideanMetric (E := ThreeSpace)) c r = Metric.ball c r := by

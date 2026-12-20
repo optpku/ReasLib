@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -97,15 +103,10 @@ theorem tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm
         (Tensor0SBundle.metricTensorField (I := I) G - Tensor0SBundle.metricTensorField (I := I) g)
         R R x = metricDerivNorm (I := I) a G g R x := by
   classical
-  obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) R x
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) R x basis
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) :=
-    Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) R basis hON
   rw [tensor02CovDerivNormWith_eq_iterCov (I := I)
       (Tensor0SBundle.metricTensorField (I := I) G - Tensor0SBundle.metricTensorField (I := I) g)
-      R a basis hinv,
-    metricDerivNorm_eq_iterCov (I := I) G g R a basis hinv]
+      R a,
+    metricDerivNorm_eq_iterCov (I := I) G g R a]
 
 omit [SigmaCompactSpace M] in
 theorem tensor02CovDerivNormWith_metricTensorField_eq_metricDerivNorm
@@ -114,17 +115,9 @@ theorem tensor02CovDerivNormWith_metricTensorField_eq_metricDerivNorm
         (Tensor0SBundle.metricTensorField (I := I) G) g g x =
       metricDerivNorm (I := I) a G g g x := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) g x basis
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
-    change Tensor0SBundle.MetricInverseInBasis (I := I) g x basis
-      (fun i j => if i = j then (1 : Real) else 0)
-    exact h
   rw [tensor02CovDerivNormWith_eq_iterCov (I := I)
-      (Tensor0SBundle.metricTensorField (I := I) G) g a basis hinv,
-    metricDerivNorm_eq_iterCov (I := I) G g g a basis hinv]
+      (Tensor0SBundle.metricTensorField (I := I) G) g a,
+    metricDerivNorm_eq_iterCov (I := I) G g g a]
   obtain ⟨b, rfl⟩ := Nat.exists_eq_add_of_le ha
   rw [iterCov_sub, show 1 + b = b + 1 by omega,
     iterCov_metric_zero g b, sub_zero]

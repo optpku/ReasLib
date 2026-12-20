@@ -1,8 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Distance.Infinitesimal
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Euclidean
 import ReasLib.Geometry.DifferentialGeometry.Topology.FiberBundle.Separation
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.MeasureTheory.Function.L2Space

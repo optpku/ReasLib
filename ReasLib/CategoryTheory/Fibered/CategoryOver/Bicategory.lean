@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 -- `CategoryTheory.Bicategory.LocallyInduced.Lift` is public because the exported owner is the
 -- `Bicategory.LocallyInducedBicategory` and its hom property.
-public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Lift
+public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Construction
 public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Definition
 public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Property
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.ObjectProperty

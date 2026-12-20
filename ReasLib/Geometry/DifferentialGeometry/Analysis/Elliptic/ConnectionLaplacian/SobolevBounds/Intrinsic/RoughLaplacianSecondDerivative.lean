@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Reconstruction
@@ -430,45 +436,27 @@ theorem rawConnLap_fiberNormSq_le_secondCovGrad
     _ = (n : ℝ) ^ 2 * rhs := by ring
 
 omit [CompactSpace M] in
-theorem exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm_covariantTensor
-    (g : SmoothRiemannianMetric I M) :
-    ∃ K : ℝ, 1 ≤ K ∧
-      ∀ (s : ℕ) (S : Integral.L2.SmoothCcTensor g 0 s),
-        Integral.L2.tensorL2Norm (I := I) g 0 s
-            (rawTensorConnLapSmooth (I := I) g 0 s S).toFun ≤
-          K * Integral.L2.tensorL2Norm (I := I) g 0 (s + 1 + 1)
-            (covGrad (I := I) (M := M) g 0 (s + 1)
-              (covGrad (I := I) (M := M) g 0 s S)).toFun := by
+theorem rawConnLap_norm_le_finrank_mul_secondCovGrad
+    (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g₀ 0 s) :
+    ‖rawTensorConnLapSmooth (I := I) g₀ 0 s S‖ ≤
+      (Module.finrank ℝ E : ℝ) *
+        ‖covGrad (I := I) (M := M) g₀ 0 (s + 1)
+          (covGrad (I := I) (M := M) g₀ 0 s S)‖ := by
   classical
-  set n : ℕ := Module.finrank ℝ E with hn_def
-  have hn_pos : 0 < n := by
-    rw [hn_def]; exact Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
-  have hK1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn_pos
-  refine ⟨(n : ℝ), hK1, ?_⟩
-  intro s S
-  set HH : Integral.L2.SmoothCcTensor g 0 (s + 1 + 1) :=
-    covGrad (I := I) (M := M) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) with hHH_def
+  set HH : SmoothCcTensor g₀ 0 (s + 1 + 1) :=
+    covGrad (I := I) (M := M) g₀ 0 (s + 1) (covGrad (I := I) (M := M) g₀ 0 s S) with hHH_def
   have hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g 0 s x
-          ((rawTensorConnLapSmooth (I := I) g 0 s S).toSection x) ≤
-        (n : ℝ) ^ 2 * ∑ _i ∈ Finset.range 1,
-          riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1 + 1) x (HH.toSection x) := by
+      riemannianFiberNormSq (I := I) (M := M) g₀ 0 s x
+          ((rawTensorConnLapSmooth (I := I) g₀ 0 s S).toSection x) ≤
+        (Module.finrank ℝ E : ℝ) ^ 2 * ∑ _i ∈ Finset.range 1,
+          riemannianFiberNormSq (I := I) (M := M) g₀ 0 (s + 1 + 1) x (HH.toSection x) := by
     intro x
-    rw [Finset.sum_const, Finset.card_range, one_nsmul]
-    rw [hHH_def]
-    exact rawConnLap_fiberNormSq_le_secondCovGrad (I := I) (M := M) g s S x
-  have hpack :
-      ‖rawTensorConnLapSmooth (I := I) g 0 s S‖ ≤
-        (n : ℝ) * ∑ _i ∈ Finset.range 1, ‖HH‖ :=
-    tensorL2Norm_le_of_pointwise_fiberNormSq_bound_sum (I := I) (M := M) g 1
-      (fun _ => s + 1 + 1) (fun _ => HH)
-      (rawTensorConnLapSmooth (I := I) g 0 s S)
-      (n : ℝ) (Nat.cast_nonneg n) hpt
+    rw [Finset.sum_const, Finset.card_range, one_nsmul, hHH_def]
+    exact rawConnLap_fiberNormSq_le_secondCovGrad (I := I) (M := M) g₀ s S x
+  have hpack := tensorL2Norm_le_of_pointwise_fiberNormSq_bound_sum (I := I) (M := M) g₀ 1
+    (fun _ => s + 1 + 1) (fun _ => HH) (rawTensorConnLapSmooth (I := I) g₀ 0 s S)
+    (Module.finrank ℝ E : ℝ) (Nat.cast_nonneg _) hpt
   rw [Finset.sum_const, Finset.card_range, one_nsmul] at hpack
-  rw [Integral.L2.SmoothCcTensor.norm_def (I := I) (M := M)
-    (rawTensorConnLapSmooth (I := I) g 0 s S)] at hpack
-  rw [Integral.L2.SmoothCcTensor.norm_def (I := I) (M := M) HH] at hpack
-  rw [hHH_def] at hpack
   exact hpack
 
 end Elliptic

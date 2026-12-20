@@ -1,4 +1,9 @@
 /-
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long,
   ReasBook, Yifan Bai, Wanli Ma, Zichen Wang

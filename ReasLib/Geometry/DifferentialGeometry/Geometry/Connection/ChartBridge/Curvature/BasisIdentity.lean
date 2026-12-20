@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Ricci
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
@@ -6,13 +12,10 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.CovApplyCovRSCh
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle Filter
 open scoped Manifold Topology ContDiff BigOperators
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -266,12 +269,12 @@ lemma LeviCivita_chartBasisVec_secondCovDeriv [I.Boundaryless]
       mvfderiv (I := I) (Γc m) x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x a x) =
         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartChristoffel (I := I) g x b i m) (extChartAt I x x) := by
     intro m
-    rw [chartBasisVecFiber_self (I := I) x a]
+    rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x a]
     exact mvfderiv_comp_extChartAt_apply_basis (I := I) x
       (chartChristoffel_contDiffAt_self (I := I) g x b i m) a
   have hframe_x : ∀ m : Fin (Module.finrank ℝ E),
       DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x m x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x m :=
-    fun m => chartBasisVecFiber_self (I := I) x m
+    fun m => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x m
   have hΓc_x : ∀ m : Fin (Module.finrank ℝ E),
       Γc m x = chartChristoffel (I := I) g x b i m (extChartAt I x x) := fun m => rfl
   have hinner : ∀ m : Fin (Module.finrank ℝ E),
@@ -285,7 +288,7 @@ lemma LeviCivita_chartBasisVec_secondCovDeriv [I.Boundaryless]
       self_mem_chartLeviCivitaGoodSet (I := I) (α := x)
     rw [LeviCivita_chartBasisVec_alpha_basis_apply (I := I) g x a m hx_good]
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [chartBasisVecFiber_self (I := I) x l]
+    rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x l]
   rw [Finset.sum_congr rfl (fun m _ => by
     rw [hder m, hframe_x m, hΓc_x m, hinner m])]
   set e : Fin (Module.finrank ℝ E) → TangentSpace I x :=
@@ -426,11 +429,11 @@ lemma riemannOp_chartBasis_eq_chartRiemannCLM_basis [I.Boundaryless]
   have hXi_eqU : ∀ y ∈ U, Xi y = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i y :=
     fun y hy => hXi_eq y hy.2
   have hXj_x : Xj x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j := by
-    rw [hXj_eqU x hxU, chartBasisVecFiber_self (I := I) x j]
+    rw [hXj_eqU x hxU, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x j]
   have hXk_x : Xk x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k := by
-    rw [hXk_eqU x hxU, chartBasisVecFiber_self (I := I) x k]
+    rw [hXk_eqU x hxU, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x k]
   have hXi_x : Xi x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i := by
-    rw [hXi_eqU x hxU, chartBasisVecFiber_self (I := I) x i]
+    rw [hXi_eqU x hxU, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x i]
   rw [show DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j = Xj x from hXj_x.symm,
       show DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k = Xk x from hXk_x.symm,
       show DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i = Xi x from hXi_x.symm]

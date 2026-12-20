@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteLocallyFree
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.BaseChange
+public import Mathlib.Topology.Connected.Separation
+public import Mathlib.Topology.Spectral.ConstructibleTopology
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations
 public import ReasLib.AlgebraicGeometry.Scheme.LocallyClosedReduction
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree.LocallyQuasiFinite
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree.Stratification
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 

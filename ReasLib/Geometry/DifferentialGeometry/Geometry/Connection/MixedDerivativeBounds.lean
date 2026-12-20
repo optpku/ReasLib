@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.LoweredDifference
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
@@ -133,7 +139,7 @@ private theorem component_tower_le_lowered
   have hzero : ∀ s, compL2 (iterCovComp (I := I) frame chr B (s + 1) x) = 0 := by
     intro s
     rw [compL2_tower_eq G (metricTensorField G) frame hf e.open_baseSet hx hinv (s + 1),
-      ← metricCovDerivNorm_eq_iterCov G G (s + 1) (hf.toBasisAt hx) hinv,
+      ← metricCovDerivNorm_eq_iterCov G G (s + 1),
       covNorm_self_succ]
   have htop := compL2_contrTail_topU_le e.open_baseSet frame chr
     (fun d => frame_e_mdiffOn e basis d)
@@ -339,7 +345,6 @@ theorem exists_mixed_iterCov_bound
       ∑ s ∈ Finset.range (j + 1), ∑ t ∈ Finset.range (j + 1), P s t :=
     Finset.single_le_sum (fun s _ => Finset.sum_nonneg fun t _ => hP s t) hk
   exact h.trans ((hinner.trans houter).trans (by dsimp only [C]; linarith))
-
 
 end ManifoldBounds
 

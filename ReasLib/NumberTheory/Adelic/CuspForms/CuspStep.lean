@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.CuspForms.Petersson
 import ReasLib.RepresentationTheory.Weil.MixedModel.AdaptedSplitting
 
@@ -106,7 +111,7 @@ lemma _root_.Space.IsForm.norm_le_of_firstMinimum_lt (hF : V.IsForm e F) (he :
     obtain ⟨i, hi⟩ : ∃ i, m i * m i.rev < δ / (M * κ ^ 2) * κ := by
       simpa using mt (prod_le_prod₀ (s := univ) (g := fun i ↦ m i * m i.rev) fun _ _ ↦ u) (by
         grw [not_le, prod_mul_distrib, Fin.rev_bijective.prod_comp, ← sq, σ.prod_comp l,
-          Fin.prod_const, prod_option, @id (l (some _) ≤ _) (hy _).2, ← zpow_sum_of_ne_zero,
+          Fin.prod_const, prod_option, @id (l (some _) ≤ _) (hy _).2, ← Finset.zpow_sum₀,
           le_of_pow_le_pow_left₀ _ _ hx, @id (l none < _) h, ← mul_pow, ← pow_mul,
           pow_le_pow_of_le_one u v] <;> first | positivity | grind [card_pos_iff])
     exact (le_total ..).elim (⟨i, ·, hi⟩) fun h ↦ ⟨i.rev, by simpa, by simpa [mul_comm] using hi⟩
@@ -124,7 +129,7 @@ lemma _root_.Space.IsForm.norm_le_of_firstMinimum_lt (hF : V.IsForm e F) (he :
   let A k := W.x⁻¹.1 * (X k).map toAdele
   have S k o := (by simpa [A] using congr($(L k o).map toAdele) : (A i)ᴴ * (stdForm E s * A k) = 0)
   have T k : IsIntBounded _ (A k) := ⟨fun _ _ ↦ (Z _).2.1 _, fun w ↦
-    l2_opNorm_le_of_apply fun b a ↦ (PiLp.norm_apply_le _ (w, b)).trans (μ inf_le_left)⟩
+    Matrix.l2_opNorm_le_card_mul_of_apply fun b a ↦ (PiLp.norm_apply_le _ (w, b)).trans (μ inf_le_left)⟩
   -- Reduction in the radical of the cusp.
   obtain ⟨b, rfl⟩ := ((by simpa : IsUnit (2 * M : E)).map (algebraMap ..)).dvd (a := b)
   refine hF.norm_le_of_dist_le he (S i o) (fun _ e ↦ (Z _).2.2
@@ -133,7 +138,7 @@ lemma _root_.Space.IsForm.norm_le_of_firstMinimum_lt (hF : V.IsForm e F) (he :
     d⟩ ↦ by simpa [dist_eq_norm, ← hK _ d (g * (_, 1))] using c _ b) fun u ↦ ?_
   choose f ha hf using Prod.forall'.2 (exists_rat_near_of_mem_differentIdeal NeZero.out hN')
   have k c : IsIntBounded (n := n) _ (c - c.map (toAdele ∘ f)) :=
-    ⟨(ha <| c · ·), fun _ ↦ l2_opNorm_le_of_apply fun _ _ ↦ by simpa using hf ..⟩
+    ⟨(ha <| c · ·), fun _ ↦ Matrix.l2_opNorm_le_card_mul_of_apply fun _ _ ↦ by simpa using hf ..⟩
   have ⟨c, d, h₁, h₂, h₃⟩ :=
     radicalElem_spec u.2 (by simp) (by simp) (W.x⁻¹ * b.map toAdele) M (·.map (toAdele ∘ f))
     (S i o) (S _ le_rfl) (by simpa [A, M.cast_comm] using congr(W.x⁻¹ * ($hb).map toAdele * W.x))

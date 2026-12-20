@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
 
@@ -184,7 +190,7 @@ theorem exists_local_weak_time_derivative_equation_of_metric_divergence_equation
           ∫ p, A ij.1 ij.2 p * V ij.1 p * fderiv ℝ φ p (0, EuclideanSpace.single ij.2 1) ∂ν₀) -
           ∫ p, S p * φ p ∂ν₀ := by
     simpa only [Fintype.sum_prod_type] using hweak₀ φ hφ hφc hφs
-  obtain ⟨C, hC, hCweak⟩ := Sobolev.exists_lp_weak_deriv_weighted_divergence
+  obtain ⟨C, hC, hCweak⟩ := MeasureTheory.exists_lp_weak_deriv_weighted_divergence
     (μ := ν₀) (p := 2)
     (Finset.univ : Finset (Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN)))
     (isOpen_Ioo.prod hΩ₀) (by norm_num) (1, 0) (1, 0)
@@ -310,7 +316,7 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
     apply (Measure.ae_prod_iff_ae_ae (measurableSet_Ioo.prod hΩ₀.measurableSet)).mpr
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
     exact (ae_restrict_mem hΩ₀.measurableSet).mono fun z hz => ⟨ht, hz⟩
-  have hQalign : Q 0 e = R := Sobolev.lp_eq_of_weak_deriv_integral
+  have hQalign : Q 0 e = R := MeasureTheory.lp_eq_of_weak_deriv_integral
     (isOpen_Ioo.prod hΩ₀) hmem (by norm_num) (1, 0) hQtime hR
   have hDRalign (i) : Q 1 (Fin.cons i e) = DR i := by
     apply Lp.ext_curry

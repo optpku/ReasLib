@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.OperatorNorm
 import ReasLib.RepresentationTheory.DiscreteSeries.Bessel.BesselNormInvariance
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.GramSection
 
@@ -11,7 +17,7 @@ ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.FillingData).
 This file: Jacobian and injectivity of the open-cell double coset chart of U(p,q). Explicit
 perturbation bounds for determinant, inverse and discriminant near an open-cell matrix. -/
 
-open Fin Module Complex Finset HasGaussianIntegral Haar MatMul Matrix MeasureTheory Sum
+open Fin Module Complex Finset Haar MatMul Matrix MeasureTheory Sum
   Norms.L2Operator
 
 /-- The chart (Z, η, q, y, q') ↦ u(q)·c(η)·γ_Z·(u(q')·c(y))⁻¹ of G₁, with u = `unipotentOf` and
@@ -58,7 +64,12 @@ lemma logDerivU_unipotentOf_mul_embedH {𝔰 : Shape} {V} [NormedAddCommGroup V]
 
 lemma exists_symm_eq_chartCoords_skewOfReal {𝔰} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePreserving e ∧ ⇑e.symm =
   @chartCoords 𝔰 ∘ₗ skewOfReal := by
-  apply exists_measurePreserving_equiv; simp_intro _ [chartCoords, mul_inclMatrix,
+  apply (IsGaussianVolume.complexSq.matrix.prod_volume
+    ((IsGaussianVolume.realSq.prod_volume IsGaussianVolume.complexSq.pi).prod_volume
+      ((IsGaussianVolume.complexSq.matrix.prod_volume IsGaussianVolume.realSq.matrix).prod_volume
+        (IsGaussianVolume.realSq.matrix.prod_volume
+        (IsGaussianVolume.complexSq.matrix.prod_volume IsGaussianVolume.realSq.matrix))))).exists_measurePreserving_equiv
+  simp_intro _ [chartCoords, mul_inclMatrix,
     conjTranspose_inclMatrix_mul]; simp [skewOfReal, sum_univ_castSucc, div_pow,
     Fintype.sum_eq_add_sum_subtype_ne _ 𝔰.k₀, RCLike.norm_sq_eq_def]; ring_nf
   simp [sum_add_distrib, @sum_comm (Fin _) _ (@Subtype 𝔰.κ _)]; nth_rw 2 [sum_comm]; ring
@@ -146,10 +157,10 @@ lemma mem_openCell_and_bounds_of_near {𝔰 M P Z Z'} (hg : M⁻¹ ≤
   have p n := hP.trans' ∘ pow_le_pow_right₀ (m := n) (by grind)
   have k := h.out.trans_le (c := 1) (by bound)
   have z {Y} (h : dist Y Z < 1) a b : ‖Y a b‖ ≤ M ^ 3 := by
-    grw [norm_le_insert', hZ, ← Y.sub_apply, norm_apply_le_l2_opNorm, ← dist_eq_norm]; nlinarith
+    grw [norm_le_insert', hZ, ← Y.sub_apply, Matrix.norm_entry_le_l2_opNorm, ← dist_eq_norm]; nlinarith
   have s l := (abs_norm_sub_norm_le ..).trans ((norm_sub_le_of_holomorphic_bdd (f :=
     (leadingMinor · l ^ 2)) (fun _ _ ↦ ⟨by simp [leadingMinor, det_apply]; fun_prop, by grw
-    [norm_pow, leadingMinor, norm_det_le_norm_pow, l2_opNorm_le_of_apply
+    [norm_pow, leadingMinor, norm_det_le_norm_pow, Matrix.l2_opNorm_le_card_mul_of_apply
     (by tauto), ← sq, Fintype.card_fin, mul_pow, ← pow_mul, ← pow_mul, p, l.is_le, r, p] <;> lia⟩)
     _ k).trans (c := M⁻¹ / 4) (by grw [mem_ball_iff_norm.1 h]; field; nlinarith))
   have ⟨g, a⟩ : gramDiscReal Z ≤ 2 * gramDiscReal Z' ∧ 0 < gramDiscReal Z' := by
@@ -159,11 +170,11 @@ lemma mem_openCell_and_bounds_of_near {𝔰 M P Z Z'} (hg : M⁻¹ ≤
   grw [g, m, ← inv_mul_le_iff₀, ← sq, ← le_sqrt', gramDiscReal_eq n, sqrt_mul, sqrt_sq,
     inv_le_comm₀] at hg
   have d := hg; grw [mul_le_of_le_one_right] at d; rw [mul_inv, inv_mul_le_iff₀] at hg
-  simp [IsBoundedInCell, Z'.inv_def, norm_smul, mem_openCell_iff]; grw [d, l2_opNorm_le_of_apply (by
+  simp [IsBoundedInCell, Z'.inv_def, norm_smul, mem_openCell_iff]; grw [d, Matrix.l2_opNorm_le_card_mul_of_apply (by
     simp_intro .. [adjugate_fin_succ_eq_det_submatrix']
-    grw [norm_det_le_norm_pow, l2_opNorm_le_of_apply (by tauto), ← sq, Fintype.card_fin,
+    grw [norm_det_le_norm_pow, Matrix.l2_opNorm_le_card_mul_of_apply (by tauto), ← sq, Fintype.card_fin,
       𝔰.ϱ.le_succ, r]),
-    hg, norm_det_le_norm_pow, l2_opNorm_le_of_apply (z k), ← sq, Fintype.card_fin, r]
+    hg, norm_det_le_norm_pow, Matrix.l2_opNorm_le_card_mul_of_apply (z k), ← sq, Fintype.card_fin, r]
   ring; repeat first | bound | simp [*, cornerDefect, ← pow_add]
 
 lemma euclidean_enorm_sq_eq_sum {I} [Fintype I] (u : EuclideanSpace ℂ I) : ‖u‖ₑ ^ 2 =

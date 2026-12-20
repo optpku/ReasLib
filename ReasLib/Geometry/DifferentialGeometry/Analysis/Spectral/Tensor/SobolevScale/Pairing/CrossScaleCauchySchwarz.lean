@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Real.FiniteSum
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 open DifferentialGeometry.Geometry.Curvature
 
@@ -29,63 +36,10 @@ theorem abs_sum_sameScale_le
         tensorSobolevWeight (I := I) (M := M) i σ * (f i) ^ 2) *
       Real.sqrt (∑ i ∈ S,
         tensorSobolevWeight (I := I) (M := M) i σ * (h i) ^ 2) := by
-  let p : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * f i
-  let q : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * h i
-  have hp : ∀ i, p i ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i σ * (f i) ^ 2 := by
-    intro i
-    dsimp only [p]
-    rw [mul_pow,
-      Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)]
-  have hq : ∀ i, q i ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i σ * (h i) ^ 2 := by
-    intro i
-    dsimp only [q]
-    rw [mul_pow,
-      Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)]
-  have hpq : ∀ i,
-      tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i) = p i * q i := by
-    intro i
-    dsimp only [p, q]
-    have hsqrt := Real.mul_self_sqrt
-      (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)
-    calc
-      _ = (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-          Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)) *
-            (f i * h i) := by rw [hsqrt]
-      _ = _ := by ring
-  have hpqsum : ∑ i ∈ S, p i * q i =
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i) :=
-    Finset.sum_congr rfl fun i _ => (hpq i).symm
-  have hpsum : ∑ i ∈ S, p i ^ 2 =
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i) ^ 2 :=
-    Finset.sum_congr rfl fun i _ => hp i
-  have hqsum : ∑ i ∈ S, q i ^ 2 =
-      ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (h i) ^ 2 :=
-    Finset.sum_congr rfl fun i _ => hq i
-  have hpos := Real.sum_mul_le_sqrt_mul_sqrt S p q
-  have hneg := Real.sum_mul_le_sqrt_mul_sqrt S p (fun i => -q i)
-  have hpos' : ∑ i ∈ S,
-      tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i) ≤
-        Real.sqrt (∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i σ * (f i) ^ 2) *
-        Real.sqrt (∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i σ * (h i) ^ 2) := by
-    simpa only [hpqsum, hpsum, hqsum] using hpos
-  have hneg' : -(Real.sqrt (∑ i ∈ S,
-      tensorSobolevWeight (I := I) (M := M) i σ * (f i) ^ 2) *
-        Real.sqrt (∑ i ∈ S,
-          tensorSobolevWeight (I := I) (M := M) i σ * (h i) ^ 2)) ≤
-      ∑ i ∈ S,
-        tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i) := by
-    have hneg'' : -(∑ i ∈ S, p i * q i) ≤
-        Real.sqrt (∑ i ∈ S, p i ^ 2) * Real.sqrt (∑ i ∈ S, q i ^ 2) := by
-      simpa only [mul_neg, Finset.sum_neg_distrib, neg_sq] using hneg
-    rw [hpqsum, hpsum, hqsum] at hneg''
-    linarith
-  exact (abs_le).2 ⟨hneg', hpos'⟩
+  refine Real.abs_sum_weighted_mul_le S f h
+    (fun i _ => tensorSobolevWeight_nonneg i σ)
+    (fun i _ => tensorSobolevWeight_nonneg i σ) fun i _ => ?_
+  exact (Real.mul_self_sqrt (tensorSobolevWeight_nonneg i σ)).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorSobolevWeight_eq_sqrt_succ_mul_sqrt_pred
@@ -93,54 +47,7 @@ lemma tensorSobolevWeight_eq_sqrt_succ_mul_sqrt_pred
     tensorSobolevWeight (I := I) (M := M) i σ =
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (σ + 1)) *
         Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (σ - 1)) := by
-  have hbase : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
-    lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-  set x := 1 + TensorEigenIdx.lambda (I := I) (M := M) i with hx
-  unfold tensorSobolevWeight
-  rw [← hx]
-  have hsqrt_u : Real.sqrt (x ^ (σ + 1)) = x ^ ((σ + 1) / 2) := by
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hbase.le]
-    congr 1; ring
-  have hsqrt_l : Real.sqrt (x ^ (σ - 1)) = x ^ ((σ - 1) / 2) := by
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hbase.le]
-    congr 1; ring
-  rw [hsqrt_u, hsqrt_l, ← Real.rpow_add hbase]
-  congr 1; ring
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma sq_sum_crossScale_le
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
-    (f h : TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
-    (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i)) ^ 2 ≤
-      (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (f i) ^ 2) *
-        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) * (h i) ^ 2 := by
-  set p : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (σ + 1)) * f i with hp_def
-  set q : TensorEigenIdx (I := I) (M := M) g r s → ℝ :=
-    fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (σ - 1)) * h i with hq_def
-  have hsummand : ∀ i,
-      tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i) = p i * q i := by
-    intro i
-    rw [hp_def, hq_def,
-      tensorSobolevWeight_eq_sqrt_succ_mul_sqrt_pred (I := I) (M := M) i σ]
-    ring
-  rw [Finset.sum_congr rfl (fun i _ => hsummand i)]
-  have hCS : (∑ i ∈ S, p i * q i) ^ 2 ≤
-      (∑ i ∈ S, (p i) ^ 2) * ∑ i ∈ S, (q i) ^ 2 :=
-    Finset.sum_mul_sq_le_sq_mul_sq S p q
-  have hp_sq : ∀ i, (p i) ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (f i) ^ 2 := by
-    intro i
-    rw [hp_def, mul_pow,
-      Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ + 1))]
-  have hq_sq : ∀ i, (q i) ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i (σ - 1) * (h i) ^ 2 := by
-    intro i
-    rw [hq_def, mul_pow,
-      Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ - 1))]
-  rw [Finset.sum_congr rfl (fun i _ => hp_sq i),
-    Finset.sum_congr rfl (fun i _ => hq_sq i)] at hCS
-  exact hCS
+  exact tensorSobolevWeight_eq_sqrt_mul_sqrt i (by ring)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem abs_sum_crossScale_le
@@ -149,22 +56,24 @@ theorem abs_sum_crossScale_le
     |∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i)| ≤
       Real.sqrt (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (f i) ^ 2) *
         Real.sqrt (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) * (h i) ^ 2) := by
-  have hhi_nonneg :
-      0 ≤ ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (f i) ^ 2 :=
-    Finset.sum_nonneg (fun i _ =>
-      mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ + 1)) (sq_nonneg _))
-  have hlo_nonneg :
-      0 ≤ ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) * (h i) ^ 2 :=
-    Finset.sum_nonneg (fun i _ =>
-      mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ - 1)) (sq_nonneg _))
-  have hsq := sq_sum_crossScale_le (I := I) (M := M) S σ f h
-  have hprod_nonneg :
-      0 ≤ Real.sqrt (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (f i) ^ 2) *
-        Real.sqrt (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) * (h i) ^ 2) :=
-    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  refine abs_le_of_sq_le_sq ?_ hprod_nonneg
-  rw [mul_pow, Real.sq_sqrt hhi_nonneg, Real.sq_sqrt hlo_nonneg]
-  exact hsq
+  exact Real.abs_sum_weighted_mul_le S f h
+    (fun i _ => tensorSobolevWeight_nonneg i (σ + 1))
+    (fun i _ => tensorSobolevWeight_nonneg i (σ - 1))
+    (fun i _ => tensorSobolevWeight_eq_sqrt_succ_mul_sqrt_pred i σ)
+
+omit [NeZero (Module.finrank ℝ E)] in
+lemma sq_sum_crossScale_le
+    (S : Finset (TensorEigenIdx (I := I) (M := M) g r s)) (σ : ℝ)
+    (f h : TensorEigenIdx (I := I) (M := M) g r s → ℝ) :
+    (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i σ * (f i * h i)) ^ 2 ≤
+      (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ + 1) * (f i) ^ 2) *
+        ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i (σ - 1) * (h i) ^ 2 := by
+  have hle := pow_le_pow_left₀ (abs_nonneg _) (abs_sum_crossScale_le S σ f h) 2
+  rw [sq_abs, mul_pow, Real.sq_sqrt (Finset.sum_nonneg fun i _ =>
+    mul_nonneg (tensorSobolevWeight_nonneg i _) (sq_nonneg _)),
+    Real.sq_sqrt (Finset.sum_nonneg fun i _ =>
+    mul_nonneg (tensorSobolevWeight_nonneg i _) (sq_nonneg _))] at hle
+  exact hle
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem two_mul_sum_crossScale_le_eps

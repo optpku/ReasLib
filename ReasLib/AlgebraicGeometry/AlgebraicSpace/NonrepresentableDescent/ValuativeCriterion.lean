@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,12 +10,10 @@ module
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.RingTheory.PowerSeries.Basic
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.Space
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent.Descent
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.UniversallyClosed
-public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.UniversallyClosed
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 
 /-!
 # The valuative test for the nonrepresentable descent example

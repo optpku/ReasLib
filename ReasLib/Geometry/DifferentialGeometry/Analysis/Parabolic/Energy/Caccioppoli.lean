@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
@@ -405,16 +412,16 @@ theorem timeCutoff_caccioppoli_rhs_le
           (gradFun (I := I) g cutoff.toFun x)
           (gradFun (I := I) g cutoff.toFun x) ≤
         K * outer.toFun x ^ 2)
-    (hderiv_le : ∀ s ∈ Icc a t₁, timeCutoffDeriv a t₀ s ≤ D)
+    (hderiv_le : ∀ s ∈ Icc a t₁, Real.smoothPulse a t₀ s ≤ D)
     (houterMass_le :
       (∫ s in a..t₁,
         localizedL2Mass (I := I) (M := M) outer
           (smoothScalarSlice (I := I) g u hu s)) ≤ L) :
     (∫ s in a..t,
-      timeCutoffDeriv a t₀ s *
+      Real.smoothPulse a t₀ s *
           localizedL2Mass (I := I) (M := M) cutoff
             (smoothScalarSlice (I := I) g u hu s) +
-        timeCutoff a t₀ s *
+        Real.smoothStep a t₀ s *
           (4 * cutoffGradientError (I := I) (M := M) cutoff
             (smoothScalarSlice (I := I) g u hu s))) ≤
       (D + 4 * K) * L := by

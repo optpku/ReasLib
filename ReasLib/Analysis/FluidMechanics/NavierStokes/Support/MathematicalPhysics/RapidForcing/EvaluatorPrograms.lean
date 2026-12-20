@@ -1,6 +1,12 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/EvaluatorPrograms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.NamePrograms
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.RawSyntax
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -32,11 +38,11 @@ def evaluateVector (p : VectorArgs) : Part RationalVector := do
 lemma partrec_evaluateVector : Partrec evaluateVector := by
   have h₀ := partrec_evalCoordinates.comp (show Computable (fun p : VectorArgs =>
     (p.1 0, p.2.1, p.2.2 / 3)) by fun_prop)
-  have h₁ := partrec_evalCoordinates.comp (show Computable (fun p : VectorArgs × Ball =>
+  have h₁ := partrec_evalCoordinates.comp (show Computable (fun p : VectorArgs × RatBall =>
     (p.1.1 1, p.1.2.1, p.1.2.2 / 3)) by fun_prop)
-  have h₂ := partrec_evalCoordinates.comp (show Computable (fun p : (VectorArgs × Ball) × Ball =>
+  have h₂ := partrec_evalCoordinates.comp (show Computable (fun p : (VectorArgs × RatBall) × RatBall =>
     (p.1.1.1 2, p.1.1.2.1, p.1.1.2.2 / 3)) by fun_prop)
-  have hf : Computable (fun p : ((VectorArgs × Ball) × Ball) × Ball =>
+  have hf : Computable (fun p : ((VectorArgs × RatBall) × RatBall) × RatBall =>
       (p.1.1.2.center, p.1.2.center, p.2.center)) := by fun_prop
   exact (h₀.bind (h₁.bind (h₂.bind hf.partrec.to₂).to₂).to₂).of_eq (fun _ => rfl)
 end EffectiveProfile.Formula

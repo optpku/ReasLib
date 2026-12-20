@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,9 +10,13 @@ module
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.CategoryTheory.Adjunction.Unique
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.RestrictToScheme
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Pullback.Basic
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Quasicoherent.Pullback
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings.Equivalence
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Grothendieck
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Bifunctor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pullback
 
 /-! # Represented-scheme pullback and topology-change comparison

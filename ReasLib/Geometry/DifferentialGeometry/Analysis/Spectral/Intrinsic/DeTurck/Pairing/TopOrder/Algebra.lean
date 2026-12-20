@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.TameEstimates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.SlotInsertSelfAdjointPairing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.Divergence
@@ -160,10 +166,10 @@ omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
 omit [I.Boundaryless] in
 theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
-    secondMetricCometricDoubleTraceField (I := I) (M := M) g gm s =
+    pureTrace g gm s =
       ccOperatorFieldComp (I := I) (M := M) g (s + 2) (s + 2) s
-        (cometricDoubleTraceField (I := I) g s)
-        (endoSlotZeroCcTensor (I := I) (M := M) g (s + 1)
+        (pureTrace g g s)
+        (slotInsertEndoCc (I := I) (M := M) g (s + 1)
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)) := by
   classical
   apply SmoothCcTensor.ext
@@ -176,13 +182,13 @@ theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
   intro mm
   have hLHS : Tensor0SSpace.toModel
       ((show Tensor0SSpace (s + 2) I x →L[Real] Tensor0SSpace s I x from
-        (secondMetricCometricDoubleTraceField (I := I) (M := M) g gm s).toSection x) Z) mm =
+        (pureTrace g gm s).toSection x) Z) mm =
       ∑ c : Fin (Module.finrank Real E),
         Tensor0SSpace.toModel Z
           (Fin.cons ((smoothOrthoFrame (I := I) gm x c x : TangentSpace I x) : E)
             (Fin.cons ((smoothOrthoFrame (I := I) gm x c x : TangentSpace I x) : E) mm)) := by
     rw [show ((show Tensor0SSpace (s + 2) I x →L[Real] Tensor0SSpace s I x from
-        (secondMetricCometricDoubleTraceField (I := I) (M := M) g gm s).toSection x) Z) =
+        (pureTrace g gm s).toSection x) Z) =
         cometricDoubleTraceFib (I := I) gm s x Z from rfl]
     rw [cometricDoubleTraceFib_toModel (I := I) gm s x Z]
     rw [modelDoubleTrace_apply (E := E) s (cometricLmodel (I := I) gm x)]
@@ -194,8 +200,8 @@ theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
   have hRHS : Tensor0SSpace.toModel
       ((show Tensor0SSpace (s + 2) I x →L[Real] Tensor0SSpace s I x from
         (ccOperatorFieldComp (I := I) (M := M) g (s + 2) (s + 2) s
-          (cometricDoubleTraceField (I := I) g s)
-          (endoSlotZeroCcTensor (I := I) (M := M) g (s + 1)
+          (pureTrace g g s)
+          (slotInsertEndoCc (I := I) (M := M) g (s + 1)
             (metricComparisonEndomorphismField (I := I) (M := M) g gm))).toSection x) Z) mm =
       ∑ a : Fin (Module.finrank Real E),
         Tensor0SSpace.toModel Z
@@ -204,8 +210,8 @@ theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
             (Fin.cons ((smoothOrthoFrame (I := I) g x a x : TangentSpace I x) : E) mm)) := by
     rw [show ((show Tensor0SSpace (s + 2) I x →L[Real] Tensor0SSpace s I x from
         (ccOperatorFieldComp (I := I) (M := M) g (s + 2) (s + 2) s
-          (cometricDoubleTraceField (I := I) g s)
-          (endoSlotZeroCcTensor (I := I) (M := M) g (s + 1)
+          (pureTrace g g s)
+          (slotInsertEndoCc (I := I) (M := M) g (s + 1)
             (metricComparisonEndomorphismField (I := I) (M := M) g gm))).toSection x) Z) =
         cometricDoubleTraceFib (I := I) g s x
           (slotInsertEndomorphism (I := I) (M := M) (s + 2) 0 x
@@ -321,7 +327,7 @@ def pairSlot2 (g : SmoothRiemannianMetric I M)
     (j : Fin 2) (S : SmoothCcTensor g 0 2) : SmoothCcTensor g 0 2 :=
   domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j)
     (operatorFieldApply (I := I) (M := M) g 2 2
-      (endoSlotZeroCcTensor (I := I) (M := M) g 1 Λ)
+      (slotInsertEndoCc (I := I) (M := M) g 1 Λ)
       (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j) S))
 
 def pairProd4 (g : SmoothRiemannianMetric I M)

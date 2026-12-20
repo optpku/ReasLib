@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Solution.Pointwise
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.Absorption
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.Absorption
 
 noncomputable section
 
@@ -34,8 +40,8 @@ def IsAdaptedBackgroundLowRegularitySolution (g₀ g_bg : SmoothRiemannianMetric
       (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
     (Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ) : Prop :=
   IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap ∧
-    HasGalerkinEnergyThreeBoundBackground (I := I) (M := M) g₀ g_bg Ctop₂ Kr2 Kr1 Kcap ∧
-    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstantsBackground (I := I) (M := M) g₀ g_bg A B ∧
+    HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ g_bg Ctop₂ Kr2 Kr1 Kcap ∧
+    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstants (I := I) (M := M) g₀ g_bg A B ∧
       Ctop₂ * Kcap ≤ A ∧ Kr2 + Kr1 ≤ B ∧
       ∃ ε : ℝ, 0 < ε ∧
         A * (K.threshold / (1 - K.threshold) ^ 2) +
@@ -66,13 +72,13 @@ theorem toIsBackgroundLowRegularitySolution
 theorem toHasGalerkinEnergyThreeBoundBackground
     (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT hT1
       u gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
-    HasGalerkinEnergyThreeBoundBackground (I := I) (M := M) g₀ g_bg Ctop₂ Kr2 Kr1 Kcap :=
+    HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ g_bg Ctop₂ Kr2 Kr1 Kcap :=
   h.2.1
 
 theorem exists_absorption_constants_and_margin
     (h : IsAdaptedBackgroundLowRegularitySolution (I := I) (M := M) g₀ g_bg K hT hT1
       u gforce Rcap Ctop₂ Kr2 Kr1 Kcap) :
-    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstantsBackground (I := I) (M := M) g₀ g_bg A B ∧
+    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstants (I := I) (M := M) g₀ g_bg A B ∧
       Ctop₂ * Kcap ≤ A ∧ Kr2 + Kr1 ≤ B ∧
       ∃ ε : ℝ, 0 < ε ∧
         A * (K.threshold / (1 - K.threshold) ^ 2) +
@@ -104,7 +110,7 @@ theorem adaptedBackground_of_given
       (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
     (hsolve : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1
       u gforce Rcap)
-    {A B : ℝ} (hgate : HasEnergyLadderAbsorptionConstantsBackground (I := I) (M := M) g₀ g_bg A B)
+    {A B : ℝ} (hgate : HasEnergyLadderAbsorptionConstants (I := I) (M := M) g₀ g_bg A B)
     (hbudget : ∃ ε : ℝ, 0 < ε ∧
       A * (K.threshold / (1 - K.threshold) ^ 2) +
         B * lowRegularityStateRadius K.top K.slope K.outer K.realize + ε < 1) :

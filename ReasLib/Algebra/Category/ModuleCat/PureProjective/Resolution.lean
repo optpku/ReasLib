@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.PureProjective.Presentation
+public import ReasLib.Algebra.Category.ModuleCat.Pure
+public import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact.Criteria
 public import ReasLib.Algebra.Homology.ChainComplex.UniversallyExactResolution
 
 /-!

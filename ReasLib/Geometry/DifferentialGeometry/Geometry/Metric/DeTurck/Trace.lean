@@ -1,12 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff Matrix
@@ -14,7 +18,6 @@ open scoped Manifold Topology ContDiff Matrix
 namespace DifferentialGeometry
 namespace PDE
 namespace DeTurck
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -149,8 +152,8 @@ private lemma chartGramMatrix_self_eq_model (g : SmoothRiemannianMetric I M) (x 
     DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k l =
       g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
         (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) := by
-  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, chartBasisVecFiber_self (I := I) x k,
-    chartBasisVecFiber_self (I := I) x l]
+  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x k,
+    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x l]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma chartGramMatrix_eq_cob_conj (g : SmoothRiemannianMetric I M)

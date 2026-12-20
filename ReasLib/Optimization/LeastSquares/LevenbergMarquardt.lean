@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -160,7 +161,7 @@ theorem scaledStepNorm_eq_of_mu_ne_zero
     (iter : Iteration r J xk Δk Dk) (hmu : iter.mu ≠ 0) :
     ‖Dk.mulVec iter.step.ofLp‖ = Δk := by
   have hmu_ne_zero : iter.mu ≠ 0 := hmu
-  simpa [if_neg hmu_ne_zero] using iter.trustRegionCase
+  simpa [ite_eq_right hmu_ne_zero] using iter.trustRegionCase
 
 /-- If the trial residual norm is at most the current one, the next point is the trial point. -/
 theorem xNext_eq_of_accepted

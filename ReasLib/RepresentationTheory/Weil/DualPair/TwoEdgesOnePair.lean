@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.LinearAlgebra.TensorProduct.Separating
 import ReasLib.RepresentationTheory.Weil.DualPair.Flip
 import ReasLib.RepresentationTheory.Weil.Periods.BesselIntegral
 
@@ -140,7 +146,7 @@ lemma arrowProduct_twistedPairWeil g g' g'' : arrowProduct (twistedPairWeil (ran
 
 lemma leftInverse_arrowTensor : arrowTensor.leftInverse (arrowTensor t) = t :=
   leftInverse_apply_of_inj (ker_eq_bot'.2 fun t
-  ht ↦ tensor_eq_zero_of_separating (f := (θ _ ∘L ϱ _ · |>.1.domRestrict _)) (by aesop) t fun x ↦ by
+  ht ↦ TensorProduct.eq_zero_of_separating (f := (θ _ ∘L ϱ _ · |>.1.domRestrict _)) (by aesop) t fun x ↦ by
   obtain ⟨⟨x, ⟨⟩⟩, ⟨⟩⟩ := flipCoords star_normNegOne_mul_self rfl (t := ε) (s := ε').φ.surjective x,
     theta_arrowProduct V V' V''
   ext y; apply_fun (· ((x ⊕ᵥ y) ∘ Equiv.sumProdDistrib ..)) at ht

@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.WeilCohomology.CycleClass
-public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor.Bifunctor
+public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Module.Basic
 public import Mathlib.RingTheory.TensorProduct.Maps
 public import Mathlib.RingTheory.PowerSeries.Basic
 

@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Operator.Compact
+/-
+Source: https://github.com/abenenson/rellich-kondrachov
+-/
+
+import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import ReasLib.Geometry.Manifold.Sobolev.EmbeddingL2
 
 /-

@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
 import ReasLib.Geometry.DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix.Basic
-import Mathlib.Analysis.SpecificLimits.Normed
+import ReasLib.Analysis.Normed.Ring.InverseBounds
 
 noncomputable section
 
@@ -11,13 +17,6 @@ variable
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-theorem idAdd_isUnit [CompleteSpace Y]
-    (B : Y →L[ℝ] Y) (hB : ‖B‖ < 1) :
-    IsUnit (ContinuousLinearMap.id ℝ Y + B) := by
-  have hneg : ‖-B‖ < 1 := by simpa only [norm_neg]
-  have hu := isUnit_one_sub_of_norm_lt_one (x := -B) hneg
-  simpa only [sub_neg_eq_add, ContinuousLinearMap.one_def] using hu
-
 def neumannInv (B : Y →L[ℝ] Y) : Y →L[ℝ] Y :=
   Ring.inverse (ContinuousLinearMap.id ℝ Y + B)
 
@@ -26,7 +25,7 @@ theorem neumannInv_right [CompleteSpace Y]
     (ContinuousLinearMap.id ℝ Y + B).comp (neumannInv B) =
       ContinuousLinearMap.id ℝ Y := by
   rw [neumannInv, ← ContinuousLinearMap.mul_def]
-  exact (Ring.mul_inverse_cancel _ (idAdd_isUnit B hB)).trans
+  exact (Ring.mul_inverse_cancel _ (Ring.isUnit_one_add_of_norm_lt_one hB)).trans
     ContinuousLinearMap.one_def
 
 theorem neumannInv_left [CompleteSpace Y]
@@ -34,7 +33,7 @@ theorem neumannInv_left [CompleteSpace Y]
     (neumannInv B).comp (ContinuousLinearMap.id ℝ Y + B) =
       ContinuousLinearMap.id ℝ Y := by
   rw [neumannInv, ← ContinuousLinearMap.mul_def]
-  exact (Ring.inverse_mul_cancel _ (idAdd_isUnit B hB)).trans
+  exact (Ring.inverse_mul_cancel _ (Ring.isUnit_one_add_of_norm_lt_one hB)).trans
     ContinuousLinearMap.one_def
 
 theorem splitError_lt_half

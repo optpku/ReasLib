@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -604,7 +605,7 @@ private lemma activeMatrixQ_det_ne_zero
   -- Convert the row-independence witness into a matrix unit over `ℝ`, then descend nonvanishing
   -- of the determinant along the rational-to-real coefficient map.
   have hUnitR : IsUnit (activeMatrixR I) :=
-    (Matrix.linearIndependent_rows_iff_isUnit).mp
+    (Matrix.linearIndependent_row_iff_isUnit).mp
       hLinInd
   have hDetUnitR : IsUnit (activeMatrixR I).det :=
     (Matrix.isUnit_iff_isUnit_det (activeMatrixR I)).mp hUnitR
@@ -652,7 +653,7 @@ private lemma activeSystemSolution_eq_vertex
     ext i
     exact hActive i
   have hUnitR : IsUnit (activeMatrixR I) :=
-    (Matrix.linearIndependent_rows_iff_isUnit).mp
+    (Matrix.linearIndependent_row_iff_isUnit).mp
       hLinInd
   have hInj :
       Function.Injective (activeMatrixR I).mulVec :=

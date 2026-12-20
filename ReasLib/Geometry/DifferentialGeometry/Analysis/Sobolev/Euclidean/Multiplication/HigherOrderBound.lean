@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.FirstOrderBound
 
 noncomputable section
@@ -14,135 +21,7 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private lemma sum_fin_succ_to_iterWeakPartial_succ
-    (j : ℕ) (q : ℝ≥0∞) (u : E → ℝ) (Ω : Set E) :
-    ∑ α : Fin (j + 1) → Fin d,
-        eLpNorm (iterWeakPartial (d := d) q (j + 1) α u Ω) q (volume.restrict Ω) =
-      ∑ i : Fin d, ∑ α' : Fin j → Fin d,
-        eLpNorm
-          (iterWeakPartial (d := d) q j α'
-            (chosenWeakPartialOrZero (d := d) q i u Ω) Ω) q (volume.restrict Ω) := by
-  classical
-  rw [← Fintype.sum_equiv
-        (Fin.consEquiv (fun _ : Fin (j + 1) => Fin d))
-        (fun (pr : Fin d × (Fin j → Fin d)) =>
-          eLpNorm (iterWeakPartial (d := d) q (j + 1)
-            (Fin.cons pr.1 pr.2 : Fin (j + 1) → Fin d) u Ω) q (volume.restrict Ω))
-        (fun α : Fin (j + 1) → Fin d =>
-          eLpNorm (iterWeakPartial (d := d) q (j + 1) α u Ω) q (volume.restrict Ω))
-        (fun pr => by simp [Fin.consEquiv])]
-  rw [Fintype.sum_prod_type]
-  refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun α' _ => ?_))
-  rw [iterWeakPartial_succ]
-  have h_first : (Fin.cons i α' : Fin (j + 1) → Fin d) 0 = i := Fin.cons_zero _ _
-  have h_tail :
-      (fun (k : Fin j) => (Fin.cons i α' : Fin (j + 1) → Fin d) k.succ) = α' := by
-    funext k
-    exact Fin.cons_succ _ _ _
-  rw [h_first, h_tail]
-
-theorem wkpNorm_succ_eq_eLpNorm_add_sum_partial
-    (k : ℕ) (p : ℝ≥0∞) (Ω : Set E) (u : E → ℝ) :
-    iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω =
-      eLpNorm u p (volume.restrict Ω) +
-      ∑ i : Fin d,
-        iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i u Ω) Ω := by
-  classical
-  unfold iteratedWeakSobolevNorm
-  have h_split :
-      ∑ j ∈ Finset.range (k + 2),
-        ∑ α : Fin j → Fin d,
-          eLpNorm (iterWeakPartial (d := d) p j α u Ω) p (volume.restrict Ω) =
-      (∑ α : Fin 0 → Fin d,
-          eLpNorm (iterWeakPartial (d := d) p 0 α u Ω) p (volume.restrict Ω)) +
-      ∑ j' ∈ Finset.range (k + 1),
-        ∑ α : Fin (j' + 1) → Fin d,
-          eLpNorm (iterWeakPartial (d := d) p (j' + 1) α u Ω) p
-            (volume.restrict Ω) := by
-    have h_image : Finset.range (k + 2) =
-        insert 0 ((Finset.range (k + 1)).image (· + 1)) := by
-      ext j; rcases Nat.eq_zero_or_pos j with hj | hj
-      · rw [hj]; simp
-      · rw [Finset.mem_insert, Finset.mem_range, Finset.mem_image]
-        constructor
-        · intro h_in
-          right
-          refine ⟨j - 1, ?_, ?_⟩
-          · rw [Finset.mem_range]; omega
-          · omega
-        · rintro (h0 | ⟨j', hj'_mem, hj'_eq⟩)
-          · omega
-          · rw [Finset.mem_range] at hj'_mem; omega
-    have h_zero_not_in : 0 ∉ (Finset.range (k + 1)).image (· + 1) := by
-      simp [Finset.mem_image, Finset.mem_range]
-    rw [h_image]
-    rw [Finset.sum_insert h_zero_not_in]
-    rw [Finset.sum_image (fun j _ j' _ h => by omega)]
-  rw [h_split]
-  have h_zero_term :
-      (∑ α : Fin 0 → Fin d,
-        eLpNorm (iterWeakPartial (d := d) p 0 α u Ω) p (volume.restrict Ω)) =
-        eLpNorm u p (volume.restrict Ω) := by
-    have hUniq : ∀ α : Fin 0 → Fin d, α = (fun i : Fin 0 => i.elim0) := fun α => by
-      funext i; exact i.elim0
-    have : Unique (Fin 0 → Fin d) :=
-      { default := fun i : Fin 0 => i.elim0
-        uniq := fun α => (hUniq α).symm ▸ rfl }
-    rw [Fintype.sum_unique
-          (f := fun α : Fin 0 → Fin d =>
-            eLpNorm (iterWeakPartial (d := d) p 0 α u Ω) p (volume.restrict Ω))]
-    simp [iterWeakPartial_zero]
-  rw [h_zero_term]
-  have h_inner_swap :
-      ∑ j' ∈ Finset.range (k + 1),
-        ∑ α : Fin (j' + 1) → Fin d,
-          eLpNorm (iterWeakPartial (d := d) p (j' + 1) α u Ω) p
-            (volume.restrict Ω) =
-      ∑ i : Fin d,
-        ∑ j' ∈ Finset.range (k + 1),
-          ∑ α' : Fin j' → Fin d,
-            eLpNorm
-              (iterWeakPartial (d := d) p j' α'
-                (chosenWeakPartialOrZero (d := d) p i u Ω) Ω) p
-              (volume.restrict Ω) := by
-    have h_rewrite : ∀ j' ∈ Finset.range (k + 1),
-        (∑ α : Fin (j' + 1) → Fin d,
-          eLpNorm (iterWeakPartial (d := d) p (j' + 1) α u Ω) p
-            (volume.restrict Ω)) =
-        (∑ i : Fin d, ∑ α' : Fin j' → Fin d,
-          eLpNorm
-            (iterWeakPartial (d := d) p j' α'
-              (chosenWeakPartialOrZero (d := d) p i u Ω) Ω) p
-            (volume.restrict Ω)) :=
-      fun j' _ => sum_fin_succ_to_iterWeakPartial_succ (d := d) j' p u Ω
-    rw [Finset.sum_congr rfl h_rewrite]
-    rw [Finset.sum_comm]
-  rw [h_inner_swap]
-
-lemma wkpNorm_chosenWeakPartial_le_wkpNorm_succ
-    (k : ℕ) {p : ℝ≥0∞} {Ω : Set E} (u : E → ℝ) (i : Fin d) :
-    iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i u Ω) Ω ≤
-      iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω := by
-  classical
-  rw [wkpNorm_succ_eq_eLpNorm_add_sum_partial (d := d) k p Ω u]
-  have h_one_term :
-      iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i u Ω) Ω ≤
-        ∑ i' : Fin d,
-          iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i' u Ω) Ω := by
-    refine Finset.single_le_sum (f := fun i' : Fin d =>
-        iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i' u Ω) Ω)
-      (fun _ _ => bot_le) (Finset.mem_univ i)
-  have h_left_le : (∑ i' : Fin d,
-      iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i' u Ω) Ω) ≤
-      eLpNorm u p (volume.restrict Ω) +
-      ∑ i' : Fin d,
-        iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i' u Ω) Ω := by
-    exact le_add_self
-  exact h_one_term.trans h_left_le
-
 section LeibnizQuant
-
-variable [NeZero d]
 
 theorem wkpNorm_smul_smooth_bounded_le
     (k : ℕ) {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
@@ -192,38 +71,12 @@ theorem wkpNorm_smul_smooth_bounded_le
             ENNReal.ofReal (K_pi i) * iteratedWeakSobolevNorm (d := d) k p u Ω := fun i =>
         (h_partial_eta_ih i).choose_spec.2
       set K_partial_sum : ℝ := ∑ i : Fin d, K_pi i with hKPS_def
-      have hK_partial_sum_pos : 0 < K_partial_sum := by
-        rw [hKPS_def]
-        have hNeZero : (Finset.univ : Finset (Fin d)).Nonempty := by
-          have h_card : 0 < (Finset.univ : Finset (Fin d)).card := by
-            rw [Finset.card_univ, Fintype.card_fin]
-            exact Nat.pos_of_ne_zero (NeZero.ne d)
-          exact Finset.card_pos.mp h_card
-        refine Finset.sum_pos (fun i _ => hK_pi_pos i) hNeZero
-      set K_total : ℝ := max (C + 1) (K_eta + K_partial_sum) with hKt_def
-      have hC_le_K_total : C ≤ K_total := by
-        rw [hKt_def]; calc C ≤ C + 1 := by linarith
-          _ ≤ max (C + 1) (K_eta + K_partial_sum) := le_max_left _ _
-      have hC_plus_one_le_K_total : C + 1 ≤ K_total := le_max_left _ _
-      have hK_eta_le_K_total : K_eta ≤ K_total := by
-        rw [hKt_def]
-        calc K_eta ≤ K_eta + K_partial_sum := by linarith [hK_partial_sum_pos]
-          _ ≤ max (C + 1) (K_eta + K_partial_sum) := le_max_right _ _
-      have hK_pi_le_K_total : ∀ i : Fin d, K_pi i ≤ K_total := by
-        intro i
-        rw [hKt_def]
-        have h_le : K_pi i ≤ K_partial_sum := by
-          rw [hKPS_def]
-          refine Finset.single_le_sum (f := K_pi) ?_ (Finset.mem_univ i)
-          intro j _; exact (hK_pi_pos j).le
-        calc K_pi i ≤ K_partial_sum := h_le
-          _ ≤ K_eta + K_partial_sum := by linarith
-          _ ≤ max (C + 1) (K_eta + K_partial_sum) := le_max_right _ _
-      have hK_total_pos : 0 < K_total := lt_of_lt_of_le (by linarith) hC_plus_one_le_K_total
+      have hK_partial_sum_nn : 0 ≤ K_partial_sum :=
+        Finset.sum_nonneg fun i _ => (hK_pi_pos i).le
       set K_final : ℝ := C + K_eta + K_partial_sum + 1 with hKf_def
       have hK_final_pos : 0 < K_final := by
         rw [hKf_def]
-        linarith [hK_eta_pos, hK_partial_sum_pos]
+        linarith [hK_eta_pos, hK_partial_sum_nn]
       refine ⟨K_final, hK_final_pos, ?_⟩
       intro u hu
       have hηu_W : MemWkp (d := d) (k + 1) p (fun x => η x * u x) Ω :=
@@ -333,13 +186,13 @@ theorem wkpNorm_smul_smooth_bounded_le
         · intros _ _ _; exact bot_le
       have hC_plus_KPS_le_K_final : ENNReal.ofReal C + ENNReal.ofReal K_partial_sum ≤
           ENNReal.ofReal K_final := by
-        rw [← ENNReal.ofReal_add hC_nonneg hK_partial_sum_pos.le]
+        rw [← ENNReal.ofReal_add hC_nonneg hK_partial_sum_nn]
         refine ENNReal.ofReal_le_ofReal ?_
         rw [hKf_def]
         linarith [hK_eta_pos]
       have hK_eta_plus_KPS_le_K_final : ENNReal.ofReal K_eta + ENNReal.ofReal K_partial_sum ≤
           ENNReal.ofReal K_final := by
-        rw [← ENNReal.ofReal_add hK_eta_pos.le hK_partial_sum_pos.le]
+        rw [← ENNReal.ofReal_add hK_eta_pos.le hK_partial_sum_nn]
         refine ENNReal.ofReal_le_ofReal ?_
         rw [hKf_def]
         linarith [hC_nonneg]
@@ -420,6 +273,49 @@ theorem exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
   intro x j hj
   have hj_mem : j ∈ Finset.range (m + 1) := Finset.mem_range.mpr (Nat.lt_succ_of_le hj)
   exact le_trans (hCj_bound j x) (hC_ge j hj_mem)
+
+/-- The multiplier only needs to agree with a smooth function on the compact set
+supporting the input. In particular it may be truncated at its boundary. -/
+theorem wkpNorm_mul_le_of_eqOn_compact
+    (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞)
+    {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω)
+    {a c : E → ℝ} (ha : ContDiffOn ℝ (⊤ : ℕ∞) a Ω) (hc : EqOn a c K) :
+    ∃ C : ℝ, 0 < C ∧ ∀ u : E → ℝ, MemWkp (d := d) k p u Ω →
+      u =ᵐ[volume.restrict (Ω \ K)] (fun _ => 0) →
+      MemWkp (d := d) k p (fun x => c x * u x) Ω ∧
+        iteratedWeakSobolevNorm (d := d) k p (fun x => c x * u x) Ω ≤
+          ENNReal.ofReal C * iteratedWeakSobolevNorm (d := d) k p u Ω := by
+  obtain ⟨b, hb, hbc, _, he⟩ := ha.contMDiffOn.exists_compactSupport_extension hK hΩ hKΩ
+  obtain ⟨B, hB, hbB⟩ :=
+    exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport hb.contDiff hbc k
+  have hbound : ∀ j ≤ k, ∀ x ∈ Ω, ‖iteratedFDeriv ℝ j b x‖ ≤ B :=
+    fun j hj x _ => hbB x j hj
+  obtain ⟨C, hC, hCu⟩ := wkpNorm_smul_smooth_bounded_le k hp hp' hΩ hb.contDiff hB hbound
+  refine ⟨C, hC, fun u hu hz => ?_⟩
+  have heq : (fun x => b x * u x) =ᵐ[volume.restrict Ω] (fun x => c x * u x) := by
+    have hzero := (ae_restrict_iff' (hΩ.measurableSet.diff hK.measurableSet)).mp hz
+    filter_upwards [ae_restrict_mem hΩ.measurableSet, ae_restrict_of_ae hzero] with x hx h
+    by_cases h' : x ∈ K
+    · rw [(he.filter_mono (nhds_le_nhdsSet h')).eq_of_nhds, hc h']
+    · rw [show u x = 0 from h ⟨hx, h'⟩, mul_zero, mul_zero]
+  refine ⟨(MemWkp_congr_ae hp hΩ heq).mp
+    (MemWkp.smul_smooth_bounded k hp hΩ hb.contDiff hbound hu), ?_⟩
+  rw [← wkpNorm_congr_ae hp hΩ heq]
+  exact hCu hu
+
+/-- A smooth coefficient on an open set acts boundedly on Sobolev functions
+vanishing almost everywhere off a fixed compact subset. No bound on the
+coefficient near the boundary of the open set is needed. -/
+theorem wkpNorm_mul_contDiffOn_le_of_ae_zero_off_compact
+    (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞)
+    {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsCompact K) (hKΩ : K ⊆ Ω)
+    {a : E → ℝ} (ha : ContDiffOn ℝ (⊤ : ℕ∞) a Ω) :
+    ∃ C : ℝ, 0 < C ∧ ∀ u : E → ℝ, MemWkp (d := d) k p u Ω →
+      u =ᵐ[volume.restrict (Ω \ K)] (fun _ => 0) →
+      MemWkp (d := d) k p (fun x => a x * u x) Ω ∧
+        iteratedWeakSobolevNorm (d := d) k p (fun x => a x * u x) Ω ≤
+          ENNReal.ofReal C * iteratedWeakSobolevNorm (d := d) k p u Ω := by
+  exact wkpNorm_mul_le_of_eqOn_compact k hp hp' hΩ hK hKΩ ha (fun _ _ => rfl)
 
 end Euclidean
 end Sobolev

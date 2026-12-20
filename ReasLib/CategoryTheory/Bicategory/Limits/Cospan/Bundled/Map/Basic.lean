@@ -2,13 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Bundled.Modification
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Map.Coherence.Construction
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Map.Modification
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Basic
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

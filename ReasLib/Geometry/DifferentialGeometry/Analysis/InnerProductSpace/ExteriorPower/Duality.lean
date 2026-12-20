@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ExteriorPowerBundle
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.VectorBundle.Alternating
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
+import ReasLib.Analysis.InnerProductSpace.HilbertSchmidt
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Alternating.Bundle.Defs
 
 noncomputable section
@@ -103,7 +109,7 @@ theorem hilbertSchmidtInner_musicalEquiv_conjugate (k : ℕ) (x : B) :
         (E := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) y
     let e := exteriorPower.musicalEquiv (E := V x) k
     ∀ A C : (⋀[ℝ]^k (V x)) →L[ℝ] ⋀[ℝ]^k (V x),
-      @ContinuousLinearMap.hilbertSchmidtInner _ _ (alternatingNorm x) _ _ (alternatingNorm x) _
+      ContinuousLinearMap.hilbertSchmidtInner (𝕜 := ℝ)
           (e.toContinuousLinearMap.comp (A.comp e.symm.toContinuousLinearMap))
           (e.toContinuousLinearMap.comp (C.comp e.symm.toContinuousLinearMap)) =
         ContinuousLinearMap.hilbertSchmidtInner A C := by

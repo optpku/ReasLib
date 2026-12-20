@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,7 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.IrreducibleComponents
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over.Algebraic
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.GenericPoints
 public import ReasLib.FieldTheory.Separable.Generated

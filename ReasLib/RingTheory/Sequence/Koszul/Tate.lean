@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -13,7 +15,8 @@ public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.LinearAlgebra.StdBasis
 public import ReasLib.RingTheory.DividedPowers.Tate
 public import ReasLib.RingTheory.Ideal.FiniteGeneration.PowerFamily
-public import ReasLib.RingTheory.Sequence.Koszul.ChainDGA
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.NatRestriction
+public import ReasLib.RingTheory.Sequence.Koszul.Power
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -171,7 +173,7 @@ theorem intervalIntegralPrimitive_eq_integral_of_finite (φ : ℝ → EReal) (a 
     fun t ht ↦ mem_finiteProfileSet_of_mem_uIcc φ hmono ha hx (Set.uIoo_subset_uIcc_self ht)
   have hInt : IntervalIntegrable (fun t : ℝ ↦ (φ t).toReal) MeasureTheory.volume a x :=
     (monotoneOn_toReal_uIcc_of_finite φ hmono ha hx).intervalIntegrable
-  simp only [intervalIntegralPrimitive, dif_pos hFiniteOpen, dif_pos hInt]
+  simp only [intervalIntegralPrimitive, dite_eq_left hFiniteOpen, dite_eq_left hInt]
 
 /-- For a monotone profile finite at the basepoint `a` and at `x` and `y`, the primitive
 increment from `x` to `y` equals the oriented interval integral of the real profile. -/
@@ -404,7 +406,7 @@ private theorem primitive_eq_integral_of_mem_domain (φ : ℝ → EReal) (a x : 
     (hx : x ∈ scalarEffectiveDomain (intervalIntegralPrimitiveFinOne φ a)) :
     intervalIntegralPrimitive φ a x = ((∫ t in a..x, (φ t).toReal : ℝ) : EReal) := by
   obtain ⟨hOpen, hInt⟩ := (mem_primitiveDomain_iff φ a x).mp hx
-  simp only [intervalIntegralPrimitive, dif_pos hOpen, dif_pos hInt]
+  simp only [intervalIntegralPrimitive, dite_eq_left hOpen, dite_eq_left hInt]
 
 private theorem primitive_eq_top_of_not_mem_domain (φ : ℝ → EReal) (a x : ℝ)
     (hx : x ∉ scalarEffectiveDomain (intervalIntegralPrimitiveFinOne φ a)) :
@@ -1574,7 +1576,7 @@ theorem lowerSemicontinuousAt_intervalIntegralPrimitive_of_right
     have hxVal :
         F x = (((∫ t in a..x, (φ t).toReal) : ℝ) : EReal) := by
       dsimp [F, intervalIntegralPrimitive]
-      rw [if_pos hFiniteOpenX, if_pos hIntX]
+      rw [ite_eq_left hFiniteOpenX, ite_eq_left hIntX]
     have hxNotTop' : F x ≠ (⊤ : EReal) := by
       rw [hxVal]
       simp
@@ -1815,7 +1817,7 @@ theorem lowerSemicontinuousAt_intervalIntegralPrimitive_of_left
     have hxVal :
         F x = (((∫ t in a..x, (φ t).toReal) : ℝ) : EReal) := by
       dsimp [F, intervalIntegralPrimitive]
-      rw [if_pos hFiniteOpenX, if_pos hIntX]
+      rw [ite_eq_left hFiniteOpenX, ite_eq_left hIntX]
     have hxNotTop' : F x ≠ (⊤ : EReal) := by
       rw [hxVal]
       simp

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DirectLimit.Curvature
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Curvature
@@ -48,19 +54,12 @@ theorem MetricCPConvergenceOn.tendstoUniformlyOn_metricScalarAt
     have hb := hcBound x hx v
     have hq := (hn x hx v).1
     nlinarith
-  obtain ⟨B₀, hB₀⟩ := metricCovDerivNorm_bddOn hK 0 gInf gRef
-  obtain ⟨B₁, hB₁⟩ := metricCovDerivNorm_bddOn hK 1 gInf gRef
-  obtain ⟨B₂, hB₂⟩ := metricCovDerivNorm_bddOn hK 2 gInf gRef
-  let B := max 0 (max B₀ (max B₁ B₂)) + 1
+  obtain ⟨B₀, hB₀, hbound⟩ := metricCovDerivNorm_bddOn_le hK 2 gInf gRef
+  have hpos := zero_lt_one.trans_le hB₀
+  let B := B₀ + 1
   have hBlim : ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 → metricCovDerivNorm a gInf gRef x ≤ B - 1 := by
     intro x hx a ha
-    have h0 : B₀ ≤ B - 1 := by dsimp [B]; grind
-    have h1 : B₁ ≤ B - 1 := by dsimp [B]; grind
-    have h2 : B₂ ≤ B - 1 := by dsimp [B]; grind
-    interval_cases a
-    · exact (hB₀ x hx).trans h0
-    · exact (hB₁ x hx).trans h1
-    · exact (hB₂ x hx).trans h2
+    simpa only [B, add_sub_cancel_right] using hbound a ha x hx
   obtain ⟨n₀, hn₀⟩ := hconv 1 zero_lt_one
   have hBseq : ∀ᶠ n in atTop, ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 →
       metricCovDerivNorm a (gSeq n) gRef x ≤ B := by

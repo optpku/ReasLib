@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,9 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.HigherDirectImage
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
 /-!
 # Top-Degree Base Change

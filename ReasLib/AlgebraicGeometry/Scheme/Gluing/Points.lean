@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,7 @@ public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.Topology.Sheaves.Abelian
 public import ReasLib.Algebra.Category.Ring.Sheaf.Additive
-public import ReasLib.Algebra.Category.Ring.Sheaf.Units.Evaluation
+public import ReasLib.Algebra.Category.Ring.Sheaf.Units
 public import ReasLib.AlgebraicGeometry.RingedSpace.Skyscraper
 public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField

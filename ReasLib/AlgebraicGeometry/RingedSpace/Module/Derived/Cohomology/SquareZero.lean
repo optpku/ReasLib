@@ -2,15 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.RingTheory.Derivation.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KernelIdeal.Exact
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SquareZeroExtension.Module
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.GlobalSections
-public import ReasLib.CategoryTheory.Sites.Cohomology.Boundary
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SquareZeroExtension
+public import ReasLib.CategoryTheory.Sites.LocalIsoDescent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient.Module
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
+public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Integer
+public import ReasLib.CategoryTheory.Sites.Cohomology.Presheaf.Derived
 public import ReasLib.Topology.Opens.Instances
 import Mathlib.Tactic.CrossRefAttribute
 

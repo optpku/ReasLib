@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Fibered.FullSubcategory.Fiber
-public import ReasLib.CategoryTheory.Fibered.Stack.Basic
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
 import Mathlib.CategoryTheory.FiberedCategory.Fibered
 import Mathlib.Tactic.CrossRefAttribute
 

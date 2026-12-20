@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,8 @@ public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Evaluation
+public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Envelope
+public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Geometry
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
 public import Mathlib.RingTheory.Ideal.Prod
 

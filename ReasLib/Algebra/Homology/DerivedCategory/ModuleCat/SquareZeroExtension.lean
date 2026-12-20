@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -27,15 +28,14 @@ public import ReasLib.Algebra.Category.ModuleCat.Graded.Colimits
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor.ChangeOfRings
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
-public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.FixedRight
+public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Tensor
 public import ReasLib.CategoryTheory.DerivedCategory.Bounded
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Bifunctor
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Bifunctor
 public import ReasLib.Algebra.Category.ModuleCat.SquareZeroExtension.Kernel
-public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Bounded
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor.CellModel
-public import ReasLib.Algebra.Homology.CochainComplex.KFlat.ModuleCat.BoundedAbove
+public import ReasLib.Algebra.Homology.CochainComplex.KFlat
+public import ReasLib.Algebra.Category.ModuleCat.TensorProduct
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

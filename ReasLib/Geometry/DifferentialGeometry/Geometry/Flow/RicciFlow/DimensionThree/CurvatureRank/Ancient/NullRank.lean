@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank.Continuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.OperatorContinuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank.Ancient.NullPlane
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorEigenvalues

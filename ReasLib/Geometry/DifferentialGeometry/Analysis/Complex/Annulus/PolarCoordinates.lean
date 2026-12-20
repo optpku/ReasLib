@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Complex.Phase
 import ReasLib.Geometry.DifferentialGeometry.Topology.Circle.Metric
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Retraction.Normalization
 
@@ -11,33 +18,26 @@ open scoped NNReal
 namespace DifferentialGeometry.Topology
 
 
-def radialDirection (z : ℂ) : Circle :=
-  if h : z = 0 then 1 else
-    ⟨NormedSpace.normalize z, by
-      exact mem_sphere_zero_iff_norm.mpr (norm_normalize h)⟩
+/-- The polar direction is the unit phase with value one at zero. -/
+def radialDirection (z : ℂ) : Circle := Complex.unitPhase z
+
+theorem radialDirection_eq_exp_arg (z : ℂ) :
+    (radialDirection z : ℂ) = Complex.exp (z.arg * Complex.I) :=
+  Complex.phaseFactor_eq_exp_arg_mul_I z
 
 theorem radialDirection_coe {z : ℂ} (hz : z ≠ 0) :
-    (radialDirection z : ℂ) = NormedSpace.normalize z := by
-  unfold radialDirection
-  erw [dite_eq_right hz]
+    (radialDirection z : ℂ) = NormedSpace.normalize z :=
+  Complex.phaseFactor_eq_normalize hz
 
-theorem radialDirection_reconstruct (z : ℂ) : ‖z‖ • (radialDirection z : ℂ) = z := by
-  by_cases hz : z = 0
-  · simp [hz]
-  · rw [radialDirection_coe hz]
-    exact norm_smul_normalize z
+theorem radialDirection_reconstruct (z : ℂ) : ‖z‖ • (radialDirection z : ℂ) = z :=
+  Complex.norm_smul_unitPhase z
 
-theorem radialDirection_unit (z : Circle) : radialDirection (z : ℂ) = z := by
-  apply Subtype.ext
-  rw [radialDirection_coe z.coe_ne_zero, normalize_eq_self_of_norm_eq_one z.norm_coe]
+theorem radialDirection_unit (z : Circle) : radialDirection (z : ℂ) = z :=
+  Complex.unitPhase_coe z
 
 theorem radialDirection_pos_smul {r : ℝ} (hr : 0 < r) (z : Circle) :
     radialDirection (r • (z : ℂ)) = z := by
-  have hz : r • (z : ℂ) ≠ 0 := smul_ne_zero hr.ne' z.coe_ne_zero
-  apply Subtype.ext
-  rw [radialDirection_coe hz, normalize_smul_of_pos hr,
-    normalize_eq_self_of_norm_eq_one z.norm_coe]
-
+  rw [radialDirection, Complex.unitPhase_smul_of_pos hr, Complex.unitPhase_coe]
 
 def polarAnnulusCoordinates (z : ℂ) : ℝ × loopCircle :=
   (2 * ‖z‖ - 1, (AddCircle.homeomorphCircle (T := (1 : ℝ)) one_ne_zero).symm (radialDirection z))

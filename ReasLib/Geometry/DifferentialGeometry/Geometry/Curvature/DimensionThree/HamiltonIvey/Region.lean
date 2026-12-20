@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Reaction
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.MatrixRayleigh
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
+import ReasLib.Analysis.Matrix.TraceRegion
+import ReasLib.Analysis.Matrix.SymmetricPart
 import Mathlib.Analysis.Convex.Function
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Data.List.Sort
@@ -20,8 +26,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open DifferentialGeometry.Analysis.Convex
-open DifferentialGeometry.Analysis.InnerProductSpace
 open scoped BigOperators Matrix.Norms.Frobenius
 
 def sectionalSum3 (l1 l2 l3 : Real) : Real :=
@@ -46,80 +50,7 @@ def hamiltonIveyConvexEpigraph (K τ : Real) : Set (Real × Real) :=
   {p | 0 ≤ p.1 ∧ hamiltonIveyConvexBarrier K τ p.1 ≤ p.2}
 
 def hamiltonIveyConvexMatrixRegion (K τ : Real) : Set (Matrix (Fin 3) (Fin 3) Real) :=
-  {A | A.IsHermitian ∧
-    hamiltonIveyConvexBarrier K τ
-      (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0) ≤ A.trace}
-
-theorem nonempty_hamiltonIveyConvexMatrixRegion
-    {K τ : Real} (hK : 0 < K) (hτ : 0 ≤ τ) :
-    (hamiltonIveyConvexMatrixRegion K τ).Nonempty := by
-  refine ⟨0, ?_⟩
-  have hden : 0 < 1 + 4 * K * τ := by
-    nlinarith [mul_nonneg (mul_pos (by norm_num : (0 : Real) < 4) hK).le hτ]
-  have hscalar : scalarSectionalLowerBarrier3 K τ ≤ 0 := by
-    unfold scalarSectionalLowerBarrier3
-    have hnonpos : -(3 * K) ≤ 0 :=
-      neg_nonpos.mpr (mul_nonneg (by norm_num : (0 : Real) ≤ 3) (le_of_lt hK))
-    have hdiv := div_nonpos_of_nonpos_of_nonneg hnonpos (le_of_lt hden)
-    simpa using hdiv
-  refine ⟨by simp, ?_⟩
-  · unfold hamiltonIveyConvexBarrier
-    have hbar : hamiltonIveyBarrier K τ
-        (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 0) 0) ≤ 0 := by
-      rw [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_zero]
-      simp [hamiltonIveyBarrier]
-    simpa using (max_le (by simpa using hscalar) hbar)
-
-private theorem hamiltonIveyConvexMatrixRegion_conj_mem
-    {K τ : Real} {A Q : Matrix (Fin 3) (Fin 3) Real}
-    (hQ2 : Q * Q.transpose = 1)
-    (hA : A ∈ hamiltonIveyConvexMatrixRegion K τ) :
-    Q.transpose * A * Q ∈ hamiltonIveyConvexMatrixRegion K τ := by
-  rcases hA with ⟨hAh, hbar⟩
-  refine ⟨?_, ?_⟩
-  · have hconj : (Q.conjTranspose * A * Q).IsHermitian :=
-      Matrix.isHermitian_conjTranspose_mul_mul Q hAh
-    simpa using hconj
-  · have htrace : (Q.transpose * A * Q).trace = A.trace := by
-      have hcyc := Matrix.trace_mul_cycle Q.transpose A Q
-      rw [hQ2] at hcyc
-      simpa [Matrix.one_mul] using hcyc
-    have hB : (Q.transpose * A * Q).IsHermitian := by
-      have hconj : (Q.conjTranspose * A * Q).IsHermitian :=
-        Matrix.isHermitian_conjTranspose_mul_mul Q hAh
-      simpa using hconj
-    have hchar : (Q.transpose * A * Q).charpoly = A.charpoly := by
-      have hmul := Matrix.charpoly_mul_comm Q.transpose (A * Q)
-      rw [show Q.transpose * (A * Q) = Q.transpose * A * Q by simp [Matrix.mul_assoc]] at hmul
-      rw [hmul]
-      rw [show (A * Q) * Q.transpose = A * (Q * Q.transpose) by simp [Matrix.mul_assoc]]
-      rw [hQ2, Matrix.mul_one]
-    have heig := eigenvalues₀_eq_of_charpoly_eq_real hB hAh hchar
-    rw [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hB,
-      htrace, heig,
-      ← DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hAh]
-    exact hbar
-
-theorem hamiltonIveyConvexMatrixRegion_orthogonal_conj
-    {K τ : Real} {A Q : Matrix (Fin 3) (Fin 3) Real}
-    (hQ1 : Q.transpose * Q = 1) (hQ2 : Q * Q.transpose = 1) :
-    A ∈ hamiltonIveyConvexMatrixRegion K τ ↔
-      Q.transpose * A * Q ∈ hamiltonIveyConvexMatrixRegion K τ := by
-  constructor
-  · exact hamiltonIveyConvexMatrixRegion_conj_mem (K := K) (τ := τ) hQ2
-  · intro hB
-    have hQ2T : Q.transpose * Q.transpose.transpose = 1 := by
-      simpa using hQ1
-    have hconj := hamiltonIveyConvexMatrixRegion_conj_mem
-      (K := K) (τ := τ) (A := Q.transpose * A * Q) (Q := Q.transpose) hQ2T hB
-    have hmat : Q * (Q.transpose * A * Q) * Q.transpose = A := by
-      rw [show Q * (Q.transpose * A * Q) * Q.transpose =
-          ((Q * Q.transpose) * A) * (Q * Q.transpose) by
-        repeat rw [Matrix.mul_assoc]]
-      rw [hQ2]
-      simp only [Matrix.one_mul, Matrix.mul_one]
-    simpa [Matrix.transpose_transpose, hmat] using hconj
-
+  Matrix.traceRegion (fun x => hamiltonIveyConvexBarrier K τ (max (-x) 0))
 
 theorem hamiltonIveyBarrier_eq_mul_log_add_linear
     {K τ X : Real} (hK : 0 < K) :
@@ -214,36 +145,8 @@ theorem continuous_hamiltonIveyConvexBarrier
 theorem isClosed_hamiltonIveyConvexMatrixRegion
     {K τ : Real} (hK : 0 < K) :
     IsClosed (hamiltonIveyConvexMatrixRegion K τ) := by
-  rw [hamiltonIveyConvexMatrixRegion]
-  let X : Matrix (Fin 3) (Fin 3) Real → Real := fun A =>
-    max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0
-  have hXcont : Continuous X := by
-    dsimp [X]
-    exact DifferentialGeometry.Analysis.Convex.continuous_minimumRayleighQuotient3.neg.max
-      continuous_const
-  have hbarcont : Continuous (fun A : Matrix (Fin 3) (Fin 3) Real =>
-      hamiltonIveyConvexBarrier K τ (X A) - A.trace) := by
-    have ht : Continuous (fun A : Matrix (Fin 3) (Fin 3) Real => A.trace) := by
-      unfold Matrix.trace
-      fun_prop
-    exact ((continuous_hamiltonIveyConvexBarrier hK).comp hXcont).sub ht
-  have hHermClosed : IsClosed {A : Matrix (Fin 3) (Fin 3) Real | A.IsHermitian} := by
-    have hset : {A : Matrix (Fin 3) (Fin 3) Real | A.IsHermitian} =
-        {A : Matrix (Fin 3) (Fin 3) Real | A.transpose = A} := by
-      ext B
-      simp [Matrix.IsHermitian]
-    rw [hset]
-    have htrans : Continuous (fun A : Matrix (Fin 3) (Fin 3) Real => A.transpose) := by
-      fun_prop
-    exact isClosed_eq htrans continuous_id
-  change IsClosed ({A : Matrix (Fin 3) (Fin 3) Real | A.IsHermitian} ∩
-    {A : Matrix (Fin 3) (Fin 3) Real |
-      hamiltonIveyConvexBarrier K τ (X A) ≤ A.trace})
-  have hsecond : IsClosed {A : Matrix (Fin 3) (Fin 3) Real |
-      hamiltonIveyConvexBarrier K τ (X A) ≤ A.trace} :=
-    isClosed_le ((continuous_hamiltonIveyConvexBarrier hK).comp hXcont)
-      (by unfold Matrix.trace; fun_prop)
-  exact hHermClosed.inter hsecond
+  exact Matrix.isClosed_traceRegion
+    ((continuous_hamiltonIveyConvexBarrier hK).comp (continuous_id.neg.max continuous_const))
 
 theorem hamiltonIveyConvexBarrier_convexOn
     {K τ : Real} (hK : 0 < K) :
@@ -425,26 +328,26 @@ theorem mem_hamiltonIveyConvexMatrixRegion_initial_iff
     {A : Matrix (Fin 3) (Fin 3) Real} {K : Real} (hK : 0 < K) :
     A ∈ hamiltonIveyConvexMatrixRegion K 0 ↔
       A.IsHermitian ∧ -3 * K ≤ A.trace ∧
-        (minimumRayleighQuotient3 A ≤ -K →
-          (-minimumRayleighQuotient3 A) *
-            (Real.log ((-minimumRayleighQuotient3 A) / K) - 3) ≤ A.trace) := by
+        (Matrix.rayleighInf A ≤ -K →
+          (-Matrix.rayleighInf A) *
+            (Real.log ((-Matrix.rayleighInf A) / K) - 3) ≤ A.trace) := by
   constructor
   · rintro ⟨hA, hbound⟩
     have hparts := max_le_iff.mp hbound
     refine ⟨hA, by simpa [scalarSectionalLowerBarrier3] using hparts.1, ?_⟩
     intro hmin
-    have hneg : 0 ≤ -minimumRayleighQuotient3 A := by linarith
+    have hneg : 0 ≤ -Matrix.rayleighInf A := by linarith
     simpa only [max_eq_left hneg, hamiltonIveyBarrier, mul_zero,
       add_zero, Real.log_one] using hparts.2
   · rintro ⟨hA, htrace, hbound⟩
     refine ⟨hA, max_le ?_ ?_⟩
     · simpa [scalarSectionalLowerBarrier3] using htrace
-    · by_cases hmin : minimumRayleighQuotient3 A ≤ -K
-      · have hneg : 0 ≤ -minimumRayleighQuotient3 A := by linarith
+    · by_cases hmin : Matrix.rayleighInf A ≤ -K
+      · have hneg : 0 ≤ -Matrix.rayleighInf A := by linarith
         simpa only [max_eq_left hneg, hamiltonIveyBarrier, mul_zero,
           add_zero, Real.log_one] using hbound hmin
       · apply hamiltonIveyBarrier_initial_le_sectionalSum
-          (neg_three_mul_neg_part_minimumRayleighQuotient3_le_trace hA) hK
+          (by simpa using A.neg_card_mul_neg_part_rayleighInf_le_trace) hK
           (le_max_right _ _)
         exact max_le (by linarith) hK.le
 
@@ -455,15 +358,9 @@ theorem smul_mem_hamiltonIveyConvexMatrixRegion_initial
     (1 + 2 * K * t) • A ∈ hamiltonIveyConvexMatrixRegion K 0 := by
   let c := 1 + 2 * K * t
   have hc : 0 < c := by dsimp [c]; positivity
-  have hscale : minimumRayleighQuotient3 (c • A) =
-      c * minimumRayleighQuotient3 A := by
-    have hAs := hA.1.smul (show star c = c from rfl)
-    rw [minimumRayleighQuotient3_eq_min_eigenvalue hAs,
-      minimumRayleighQuotient3_eq_min_eigenvalue hA.1,
-      eigenvalues₀_smul_of_nonneg hA.1 hc.le hAs]
-    rfl
-  have hmax : max (-minimumRayleighQuotient3 (c • A)) 0 =
-      c * max (-minimumRayleighQuotient3 A) 0 := by
+  have hscale := A.rayleighInf_smul_of_nonneg hc.le
+  have hmax : max (-Matrix.rayleighInf (c • A)) 0 =
+      c * max (-Matrix.rayleighInf A) 0 := by
     rw [hscale, ← mul_neg, mul_max_of_nonneg _ _ hc.le, mul_zero]
   have hbar : ∀ X : Real,
       hamiltonIveyBarrier K 0 (c * X) = c * hamiltonIveyBarrier K t X := by
@@ -488,7 +385,7 @@ theorem smul_mem_hamiltonIveyConvexMatrixRegion_initial
       dsimp [c]
       nlinarith [mul_nonneg (sq_nonneg K) ht]
     exact hbound.trans (mul_le_mul_of_nonneg_left htr hc.le)
-  · change hamiltonIveyBarrier K 0 (max (-minimumRayleighQuotient3 (c • A)) 0) ≤
+  · change hamiltonIveyBarrier K 0 (max (-Matrix.rayleighInf (c • A)) 0) ≤
         (c • A).trace
     rw [hmax, hbar, Matrix.trace_smul]
     exact mul_le_mul_of_nonneg_left (max_le_iff.mp hA.2).2 hc.le
@@ -551,11 +448,6 @@ theorem diagonal_constant_mem_hamiltonIveyConvexMatrixRegion
     {σ K : Real} (hpinch : -K ≤ σ) (hK : 0 < K) :
     Matrix.diagonal (fun _ : Fin 3 => σ) ∈ hamiltonIveyConvexMatrixRegion K 0 := by
   let d : Fin 3 → Real := fun _ => σ
-  have hd : Antitone d := by
-    intro i j _hij
-    rfl
-  have heig : (Matrix.isHermitian_diagonal d).eigenvalues₀ = d :=
-    diagonal_eigenvalues₀_eq_of_antitone d hd
   have hbar := hamiltonIveyConvexBarrier_initial_le_sectionalSum_of_constant
     (σ := σ) (K := K) hpinch hK
   refine ⟨Matrix.isHermitian_diagonal d, ?_⟩
@@ -563,12 +455,8 @@ theorem diagonal_constant_mem_hamiltonIveyConvexMatrixRegion
       rw [Matrix.trace_diagonal]
       simp [d, sectionalSum3]
       ring
-    have heig₂ : (Matrix.isHermitian_diagonal d).eigenvalues₀ 2 = σ := by
-      rw [heig]
-    have hmin : DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3
-        (Matrix.diagonal d) = σ := by
-      rw [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue
-        (Matrix.isHermitian_diagonal d), heig₂]
+    have hmin : (Matrix.diagonal d).rayleighInf = σ :=
+      Matrix.rayleighInf_diagonal_eq_of_min d 0 fun _ => le_rfl
     rw [htrace]
     simpa [d, hmin, pinchHeight3] using hbar
 
@@ -1042,12 +930,12 @@ theorem hamiltonIveyConvexMatrixRegion_subset_tangent_halfspace
     (hK : 0 < K) (hτ : 0 ≤ τ)
     (hA : A ∈ hamiltonIveyConvexMatrixRegion K τ) :
     hamiltonIveyTangentLine K τ a
-        (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0) ≤
+        (max (-Matrix.rayleighInf A) 0) ≤
       A.trace := by
   rw [hamiltonIveyConvexMatrixRegion] at hA
   exact (hamiltonIveyTangentLine_le_hamiltonIveyConvexBarrier
     (K := K) (τ := τ) (a := a)
-    (X := max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0)
+    (X := max (-Matrix.rayleighInf A) 0)
     hK hτ (le_max_right _ _)).trans hA.2
 
 
@@ -1058,12 +946,12 @@ theorem mem_hamiltonIveyConvexMatrixRegion_of_forall_tangent_halfspace
     (hscalar : scalarSectionalLowerBarrier3 K τ ≤ A.trace)
     (hforall : ∀ a : Real,
       hamiltonIveyTangentLine K τ a
-          (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0) ≤
+          (max (-Matrix.rayleighInf A) 0) ≤
         A.trace) :
     A ∈ hamiltonIveyConvexMatrixRegion K τ := by
   rw [hamiltonIveyConvexMatrixRegion]
   refine ⟨hA, ?_⟩
-  let X : Real := max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0
+  let X : Real := max (-Matrix.rayleighInf A) 0
   have hX : 0 ≤ X := le_max_right _ _
   have hbar : hamiltonIveyBarrier K τ X ≤ A.trace := by
     by_cases hX0 : X = 0
@@ -1620,56 +1508,55 @@ theorem convex_hamiltonIveyConvexMatrixRegion
     have hB' : B.transpose = B := by simpa [Matrix.IsHermitian] using hBh
     change (a • A + b • B).conjTranspose = a • A + b • B
     simp [hA', hB']
-  have hx_convergence : max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 ≤
-      a * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0 + b * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0 := by
+  have hx_convergence : max (-Matrix.rayleighInf C) 0 ≤
+      a * max (-Matrix.rayleighInf A) 0 + b * max (-Matrix.rayleighInf B) 0 := by
     have hconv :=
-      (DifferentialGeometry.Analysis.Convex.convex_neg_part_minimumRayleighQuotient3.2)
+      (Matrix.convexOn_neg_part_rayleighInf.2)
         (x := A) (y := B)
       (by trivial) (by trivial) (a := a) (b := b) ha.le hb.le hab
     simpa [C, smul_eq_mul] using hconv
   have hbar_convergence : hamiltonIveyConvexBarrier K τ
-      (a * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0 + b * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0) ≤ C.trace := by
-    have hbarA : hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0) ≤ A.trace := by
-      simpa [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hAh] using hAbar
-    have hbarB : hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0) ≤ B.trace := by
-      simpa [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hBh] using hBbar
+      (a * max (-Matrix.rayleighInf A) 0 + b * max (-Matrix.rayleighInf B) 0) ≤ C.trace := by
+    have hbarA : hamiltonIveyConvexBarrier K τ (max (-Matrix.rayleighInf A) 0) ≤ A.trace := by
+      simpa [Matrix.IsHermitian.rayleighInf_eq_last (n := 2) hAh] using hAbar
+    have hbarB : hamiltonIveyConvexBarrier K τ (max (-Matrix.rayleighInf B) 0) ≤ B.trace := by
+      simpa [Matrix.IsHermitian.rayleighInf_eq_last (n := 2) hBh] using hBbar
     have hconv := ((hamiltonIveyConvexBarrier_convexOn (K := K) (τ := τ) hK).2)
-      (x := max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0) (y := max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0)
-      (by exact (le_max_right (a := -DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) (b := 0)))
-      (by exact (le_max_right (a := -DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) (b := 0)))
+      (x := max (-Matrix.rayleighInf A) 0) (y := max (-Matrix.rayleighInf B) 0)
+      (by exact (le_max_right (a := -Matrix.rayleighInf A) (b := 0)))
+      (by exact (le_max_right (a := -Matrix.rayleighInf B) (b := 0)))
       (a := a) (b := b) ha.le hb.le hab
-    have hmul : a * hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0) +
-          b * hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0) ≤ C.trace := by
+    have hmul : a * hamiltonIveyConvexBarrier K τ (max (-Matrix.rayleighInf A) 0) +
+          b * hamiltonIveyConvexBarrier K τ (max (-Matrix.rayleighInf B) 0) ≤ C.trace := by
       dsimp [C]
       have hsum := add_le_add (mul_le_mul_of_nonneg_left hbarA ha.le) (mul_le_mul_of_nonneg_left hbarB hb.le)
       simpa [Matrix.trace_add, Matrix.trace_smul, add_comm, add_left_comm, add_assoc] using hsum
     exact le_trans hconv hmul
-  have hmain : hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0) ≤ C.trace := by
+  have hmain : hamiltonIveyConvexBarrier K τ (max (-Matrix.rayleighInf C) 0) ≤ C.trace := by
     let x0 : ℝ := K / (1 + 2 * K * τ)
     have hden : 0 < 1 + 2 * K * τ := by
       nlinarith [mul_nonneg (mul_pos two_pos hK).le hτ]
-    by_cases hx0_le : x0 ≤ max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0
+    by_cases hx0_le : x0 ≤ max (-Matrix.rayleighInf C) 0
     · have hmono := hamiltonIveyConvexBarrier_monotoneOn_of_ge_subregion hK hτ
       have hle1 := hmono hx0_le (le_trans hx0_le hx_convergence) hx_convergence
       exact le_trans hle1 hbar_convergence
-    · have hlt : max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 < x0 := lt_of_not_ge hx0_le
-      have hC0x : 0 ≤ max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 := le_max_right _ _
-      have hsub : max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 ≤ K / (1 + 2 * K * τ) := le_of_lt hlt
-      have hraw : hamiltonIveyBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0) ≤
-          -3 * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 :=
+    · have hlt : max (-Matrix.rayleighInf C) 0 < x0 := lt_of_not_ge hx0_le
+      have hC0x : 0 ≤ max (-Matrix.rayleighInf C) 0 := le_max_right _ _
+      have hsub : max (-Matrix.rayleighInf C) 0 ≤ K / (1 + 2 * K * τ) := le_of_lt hlt
+      have hraw : hamiltonIveyBarrier K τ (max (-Matrix.rayleighInf C) 0) ≤
+          -3 * max (-Matrix.rayleighInf C) 0 :=
         hamiltonIveyBarrier_le_neg_three_pinchHeight_of_subregion hK hden hC0x hsub
-      have htrace_ge : -3 * max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0 ≤ C.trace := by
-        simpa using
-          (DifferentialGeometry.Analysis.Convex.neg_three_mul_neg_part_minimumRayleighQuotient3_le_trace hCh)
+      have htrace_ge : -3 * max (-Matrix.rayleighInf C) 0 ≤ C.trace := by
+        simpa using C.neg_card_mul_neg_part_rayleighInf_le_trace
       have hA_scalar : scalarSectionalLowerBarrier3 K τ ≤ A.trace := by
         have hbar := (scalarSectionalLowerBarrier3_le_hamiltonIveyConvexBarrier K τ
-          (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 A) 0)).trans (by
-            simpa [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hAh] using hAbar)
+          (max (-Matrix.rayleighInf A) 0)).trans (by
+            simpa [Matrix.IsHermitian.rayleighInf_eq_last (n := 2) hAh] using hAbar)
         exact hbar
       have hB_scalar : scalarSectionalLowerBarrier3 K τ ≤ B.trace := by
         have hbar := (scalarSectionalLowerBarrier3_le_hamiltonIveyConvexBarrier K τ
-          (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 B) 0)).trans (by
-            simpa [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hBh] using hBbar)
+          (max (-Matrix.rayleighInf B) 0)).trans (by
+            simpa [Matrix.IsHermitian.rayleighInf_eq_last (n := 2) hBh] using hBbar)
         exact hbar
       have hscalar_le : scalarSectionalLowerBarrier3 K τ ≤ C.trace := by
         dsimp [C]
@@ -1681,53 +1568,38 @@ theorem convex_hamiltonIveyConvexMatrixRegion
         have hsum' : scalarSectionalLowerBarrier3 K τ ≤ a * A.trace + b * B.trace := by
           rwa [hcalc] at hsum
         simpa [Matrix.trace_add, Matrix.trace_smul] using hsum'
-      have hconv_le : hamiltonIveyConvexBarrier K τ (max (-DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3 C) 0) ≤ C.trace := by
+      have hconv_le : hamiltonIveyConvexBarrier K τ (max (-Matrix.rayleighInf C) 0) ≤ C.trace := by
         unfold hamiltonIveyConvexBarrier
         exact max_le hscalar_le (le_trans hraw htrace_ge)
       exact hconv_le
   refine ⟨hCh, ?_⟩
-  simpa [C, DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hCh] using hmain
+  simpa [C, Matrix.IsHermitian.rayleighInf_eq_last (n := 2) hCh] using hmain
 
 noncomputable def hamiltonIveyConvexMatrixRegionEuclidean (K τ : Real) :
     Set (EuclideanSpace ℝ (Fin 3 × Fin 3)) :=
-  {A | euclideanToMatrix A ∈ hamiltonIveyConvexMatrixRegion K τ}
+  Matrix.frobeniusEuclidean.symm ⁻¹' hamiltonIveyConvexMatrixRegion K τ
 
 theorem mem_hamiltonIveyConvexMatrixRegionEuclidean_iff (K τ : Real)
     (A : EuclideanSpace ℝ (Fin 3 × Fin 3)) :
     A ∈ hamiltonIveyConvexMatrixRegionEuclidean K τ ↔
-      euclideanToMatrix A ∈ hamiltonIveyConvexMatrixRegion K τ := by
+      Matrix.frobeniusEuclidean.symm A ∈ hamiltonIveyConvexMatrixRegion K τ := by
   rfl
 
 theorem nonempty_hamiltonIveyConvexMatrixRegionEuclidean {K τ : Real}
-    (hK : 0 < K) (hτ : 0 ≤ τ) :
-    (hamiltonIveyConvexMatrixRegionEuclidean K τ).Nonempty := by
-  rcases nonempty_hamiltonIveyConvexMatrixRegion hK hτ with ⟨A, hA⟩
-  refine ⟨matrixToEuclidean A, ?_⟩
-  rw [mem_hamiltonIveyConvexMatrixRegionEuclidean_iff]
-  simpa using hA
+    : (hamiltonIveyConvexMatrixRegionEuclidean K τ).Nonempty :=
+  (Matrix.nonempty_traceRegion _).preimage Matrix.frobeniusEuclidean.symm.surjective
 
 theorem isClosed_hamiltonIveyConvexMatrixRegionEuclidean {K τ : Real}
     (hK : 0 < K) :
     IsClosed (hamiltonIveyConvexMatrixRegionEuclidean K τ) := by
-  have hf : Continuous (euclideanToMatrix :
-      EuclideanSpace ℝ (Fin 3 × Fin 3) → Matrix (Fin 3) (Fin 3) ℝ) :=
-    (matrixEuclideanLinearIsometryEquiv
-      (m := Fin 3) (n := Fin 3)).symm.continuous
-  rw [hamiltonIveyConvexMatrixRegionEuclidean]
-  change IsClosed (euclideanToMatrix ⁻¹' hamiltonIveyConvexMatrixRegion K τ)
-  exact IsClosed.preimage hf (isClosed_hamiltonIveyConvexMatrixRegion hK)
+  exact (isClosed_hamiltonIveyConvexMatrixRegion hK).preimage
+    Matrix.frobeniusEuclidean.symm.continuous
 
 theorem convex_hamiltonIveyConvexMatrixRegionEuclidean {K τ : Real}
     (hK : 0 < K) (hτ : 0 ≤ τ) :
     Convex Real (hamiltonIveyConvexMatrixRegionEuclidean K τ) := by
-  let f : EuclideanSpace ℝ (Fin 3 × Fin 3) →ₗ[ℝ] Matrix (Fin 3) (Fin 3) ℝ :=
-    { toFun := euclideanToMatrix
-      map_add' := euclideanToMatrix_add
-      map_smul' := euclideanToMatrix_smul }
-  have hpre : Convex Real (f ⁻¹' hamiltonIveyConvexMatrixRegion K τ) :=
-    Convex.linear_preimage (convex_hamiltonIveyConvexMatrixRegion hK hτ) f
-  change Convex Real (f ⁻¹' hamiltonIveyConvexMatrixRegion K τ)
-  exact hpre
+  exact Convex.linear_preimage (convex_hamiltonIveyConvexMatrixRegion hK hτ)
+    Matrix.frobeniusEuclidean.symm.toLinearEquiv.toLinearMap
 
 
 lemma continuousOn_hamiltonIveyBarrier_nonneg_time
@@ -1812,5 +1684,22 @@ theorem hamilton_ivey_perturbed_defect_nonneg_of_le_one
     0 ≤ r - z * (Real.log z - 3 - η) := by
   have hlog := Real.log_nonpos hz hz1
   nlinarith [mul_nonpos_of_nonneg_of_nonpos hz hlog, mul_nonneg hz hη]
+
+theorem continuousOn_infDist_hamiltonIveyRegion
+    {K T : ℝ} (hK : 0 < K) :
+    ContinuousOn (fun q : ℝ × EuclideanSpace ℝ (Fin 3 × Fin 3) =>
+      Metric.infDist q.2 (hamiltonIveyConvexMatrixRegionEuclidean K q.1))
+      (Set.Icc 0 T ×ˢ (Set.univ : Set (EuclideanSpace ℝ (Fin 3 × Fin 3)))) := by
+  let B (t x : ℝ) := hamiltonIveyConvexBarrier K t (max (-x) 0)
+  have hb : ContinuousOn (Function.uncurry B) (Set.Icc 0 T ×ˢ Set.univ) :=
+    (continuousOn_hamiltonIveyConvexBarrier_time_nonneg hK).comp
+      (continuous_fst.prodMk (continuous_snd.neg.max continuous_const)).continuousOn
+      (fun p h => ⟨h.1, le_max_right (-p.2) 0⟩)
+  have hc := Matrix.continuousOn_infDist_traceRegion (ι := Fin 3) isClosed_Icc hb
+  let e := Matrix.frobeniusEuclidean (m := Fin 3) (n := Fin 3)
+  refine (hc.comp (continuous_fst.prodMk (e.symm.continuous.comp continuous_snd)).continuousOn
+    (fun _ h => ⟨h.1, trivial⟩)).congr ?_
+  exact fun p _ => e.symm.isometry.infDist_preimage_of_surjective e.symm.surjective p.2
+    (hamiltonIveyConvexMatrixRegion K p.1)
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

@@ -2,12 +2,36 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.HilbertPolynomial
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.TwistCohomology.Naturality
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteKernel
+public import ReasLib.Algebra.Module.Graded.Decomposition
+public import ReasLib.Algebra.Module.Graded.LowerBound
+public import ReasLib.CategoryTheory.Sites.Cohomology.Zero
+public import ReasLib.Algebra.Module.Graded.Left.Category
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.Functorial
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
+public import ReasLib.Algebra.DirectSum.NatToInt
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Sections
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology.Map
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import ReasLib.RingTheory.Polynomial.Numerical
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.BaseChange
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.GradedPieces
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.FMap
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Biproduct
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases

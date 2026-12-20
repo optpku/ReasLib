@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/TTony2019/fixed-point-iterations-in-lean
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2025 Yantao Li, Yifan Bai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.

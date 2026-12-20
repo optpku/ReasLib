@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,7 +11,8 @@ module
 public import Mathlib.Basic.Finite.Sum
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Adjoin
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Basis
-public import ReasLib.CategoryTheory.Sites.Hypercovering.Properties
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Map
+public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Covering
 
 /-!
 # Finite basis coverings and hypercoverings

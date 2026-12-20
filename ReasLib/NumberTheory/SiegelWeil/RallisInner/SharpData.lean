@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.CuspKernel.BesselSchurBound
 import ReasLib.RepresentationTheory.Weil.Periods.DegreeOfT
 import ReasLib.RepresentationTheory.Weil.DualPair.Flip
@@ -63,7 +68,7 @@ def doubleDatum : 𝒮 (S.hom T) →L⋆[ℂ] 𝒮 (S.hom T) →L[ℂ] 𝒮 ((S.
   S.neg.hom T))
 
 attribute [local simp] add_mem localLevel mem_stdLattice coordMatrix add_mul doubleDatum ite_mem
-  mem_Kf_iff mem_LocInt mul_add mul_assoc pos_iff_ne_zero finMultiplier_inv rep_apply_apply
+  mem_Kf_iff mem_LocInt mul_add mul_assoc pos_iff_ne_zero finMultiplier_inv MonoidHom.apply_apply_eq_mul
 
 /-- For a rational isometry δ of S, the complete splitting of S ⊕ S⁻ whose Lagrangian kE^n is
 {(δu, −u)}. -/

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,8 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.Algebra.Module.LocalizedModule.Away
 public import Mathlib.RingTheory.Localization.Module
 public import Mathlib.GroupTheory.MonoidLocalization.Away
-public import ReasLib.Algebra.Module.RelativeDualizing
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.OpenImmersion.BasicOpen
+public import ReasLib.RingTheory.QuasiFinite.FiniteType
 public import ReasLib.Algebra.Module.LocalizedModule.Away.BaseChange
 public import ReasLib.Algebra.Module.LocalizedModule.Equiv
 public import ReasLib.LinearAlgebra.TensorProduct.Bimodule.Associator
@@ -31,7 +33,7 @@ algebra structure over `Localization.Away f` makes that image a unit in
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open scoped Algebra.DualModule TensorProduct TensorProduct.Right
+open scoped TensorProduct TensorProduct.Right
 
 universe u v
 

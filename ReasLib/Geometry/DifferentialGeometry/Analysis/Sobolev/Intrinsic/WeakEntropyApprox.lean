@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakSmoothDensity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothSobolevBound
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.EntropyUniform
+import ReasLib.MeasureTheory.Function.LpSpace.Entropy
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 set_option autoImplicit false
@@ -64,13 +70,8 @@ theorem HasWeakRiemannianGradLp.exists_smooth_entropy_integrals_approx
   have hInMeasure : TendstoInMeasure μ f atTop u :=
     tendstoInMeasure_of_tendsto_eLpNorm (f := f) (g := u) (p := (2 : ℝ≥0∞))
       (by norm_num) hscalar
-  obtain ⟨s, hs, hpoint⟩ := hInMeasure.exists_seq_tendsto_ae
-  have huq : MemLp u (ENNReal.ofReal q) μ := by
-    exact (Lp.eLpNorm_le_of_ae_tendsto (Eventually.of_forall fun n => hqbound (s n))
-      (fun n => (hf (s n)).continuous.aestronglyMeasurable) hu.aestronglyMeasurable hpoint).trans_lt hB.lt_top
-  have hentropy := Integration.tendsto_integral_sq_mul_log_sq_of_eLpNorm_bdd hq
-    (fun n => (hf (s n)).continuous.aestronglyMeasurable) huq hB
-    (fun n => hqbound (s n)) hpoint
+  have hentropy := hInMeasure.tendsto_integral_sq_mul_log_sq hq
+    (fun n ↦ (hf n).continuous.aestronglyMeasurable) hB hqbound
   have hmass := Integration.tendsto_integral_sq_of_eLpNorm_two hfn hu hscalar
   have hRtop : MemLp R ⊤ μ := hR.memLp_top_of_hasCompactSupport (isClosed_tsupport _).isCompact μ
   have hweighted := Integration.tendsto_integral_weighted_sq_of_eLpNorm_two hfn hu hRtop hscalar
@@ -82,7 +83,6 @@ theorem HasWeakRiemannianGradLp.exists_smooth_entropy_integrals_approx
   have henergy : Tendsto (fun n => ∫ x, g.inner x (gradFun g (f n) x) (gradFun g (f n) x) ∂μ)
       atTop (𝓝 (∫ x, g.inner x (G x) (G x) ∂μ)) := by
     simpa only [hV] using tendsto_integral_metric_energy_of_smooth_limit g V hmetricV
-  exact ⟨fun n => f (s n), fun n => hf (s n), hmass.comp hs.tendsto_atTop,
-    henergy.comp hs.tendsto_atTop, hweighted.comp hs.tendsto_atTop, hentropy⟩
+  exact ⟨f, hf, hmass, henergy, hweighted, hentropy⟩
 
 end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp

@@ -2,14 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.AlgebraExtension
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Presentation.Ext
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.SquareZero
-public import ReasLib.CategoryTheory.Sites.AlgebraicSheaf.FreeAlgebra.Evaluation
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TrivSqZeroExt
+public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.IsoClass
 
 /-!
 # Polynomial presentations of square-zero algebra extensions on ringed sites

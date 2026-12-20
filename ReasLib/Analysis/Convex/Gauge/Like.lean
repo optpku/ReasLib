@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -699,10 +700,10 @@ theorem isGaugeLikeClosedProperConvex_iff_exists_closedGauge_comp {n : ℕ}
               exact (EReal.coe_lt_coe_iff).2 (by norm_num)
             exact not_le_of_gt hlt
           have hk_not' : ¬ (2 • y1) ∈ {x | k x ≤ (1 : EReal)} := by
-            simpa [Set.mem_setOf_eq] using hk_not
+            simpa [Set.mem_ofPred_eq] using hk_not
           have hk_not'' : ¬ (2 • y1) ∈ {x | f x ≤ (β : EReal)} := by
             simpa [hsub] using hk_not'
-          simpa [Set.mem_setOf_eq] using hk_not''
+          simpa [Set.mem_ofPred_eq] using hk_not''
         have hfx_gt : (β : EReal) < f (2 • y1) := lt_of_not_ge hnot_mem
         have hfg0 : g (0 : EReal) = f 0 := by
           simp [hfg, hk0]

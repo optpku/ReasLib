@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchFocal
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
 
@@ -23,75 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem contMDiffWithinAt_smul_section
-    {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
-    {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP}
-    {P : Type*} [TopologicalSpace P] [ChartedSpace HP P]
-    {b : P → M} (v : ∀ p : P, TangentSpace I (b p)) (f : P → ℝ)
-    {s : Set P} {p₀ : P} {n : WithTop ℕ∞}
-    (hf : ContMDiffWithinAt IP 𝓘(ℝ, ℝ) n f s p₀)
-    (hv : ContMDiffWithinAt IP I.tangent n
-      (fun p : P => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-        (b p) (v p)) s p₀) :
-    ContMDiffWithinAt IP I.tangent n
-      (fun p : P => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-        (b p) (f p • v p)) s p₀ := by
-  classical
-  rw [contMDiffWithinAt_totalSpace] at hv ⊢
-  refine ⟨hv.1, ?_⟩
-  have hmem₀ : b p₀ ∈ (trivializationAt E (TangentSpace I) (b p₀)).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt' (b p₀)
-  have hbase : ∀ᶠ p in 𝓝[s] p₀,
-      b p ∈ (trivializationAt E (TangentSpace I) (b p₀)).baseSet :=
-    hv.1.continuousWithinAt.preimage_mem_nhdsWithin
-      ((trivializationAt E (TangentSpace I) (b p₀)).open_baseSet.mem_nhds hmem₀)
-  refine (hf.smul hv.2).congr_of_eventuallyEq ?_ ?_
-  · filter_upwards [hbase] with p hp
-    exact ((trivializationAt E (TangentSpace I) (b p₀)).linear ℝ hp).map_smul
-      (f p) (v p)
-  · exact ((trivializationAt E (TangentSpace I) (b p₀)).linear ℝ hmem₀).map_smul
-      (f p₀) (v p₀)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem contMDiffOn_smul_section
-    {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
-    {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP}
-    {P : Type*} [TopologicalSpace P] [ChartedSpace HP P]
-    {b : P → M} (v : ∀ p : P, TangentSpace I (b p)) (f : P → ℝ)
-    {s : Set P} {n : WithTop ℕ∞}
-    (hf : ContMDiffOn IP 𝓘(ℝ, ℝ) n f s)
-    (hv : ContMDiffOn IP I.tangent n
-      (fun p : P => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-        (b p) (v p)) s) :
-    ContMDiffOn IP I.tangent n
-      (fun p : P => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-        (b p) (f p • v p)) s :=
-  fun p₀ hp₀ =>
-    contMDiffWithinAt_smul_section (I := I) v f (hf p₀ hp₀) (hv p₀ hp₀)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem contMDiff_smul_section
-    {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
-    {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP}
-    {P : Type*} [TopologicalSpace P] [ChartedSpace HP P]
-    {b : P → M} (v : ∀ p : P, TangentSpace I (b p)) (f : P → ℝ)
-    {n : WithTop ℕ∞}
-    (hf : ContMDiff IP 𝓘(ℝ, ℝ) n f)
-    (hv : ContMDiff IP I.tangent n
-      (fun p : P => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-        (b p) (v p))) :
-    ContMDiff IP I.tangent n
-      (fun p : P => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-        (b p) (f p • v p)) := by
-  rw [← contMDiffOn_univ] at hf hv ⊢
-  exact contMDiffOn_smul_section (I := I) v f hf hv
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
@@ -120,8 +57,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-
-
 omit [ConnectedSpace M] in
 theorem contMDiffOn_parallelShift (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (y : M) (u : TangentSpace I y)
@@ -138,8 +73,7 @@ theorem contMDiffOn_parallelShift (g : SmoothRiemannianMetric I M)
   have hscaled : ContMDiffOn 𝓘(ℝ, ℝ) I.tangent ∞
       (fun t : ℝ => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
         (intrinsicGeodesic (I := I) g hEnorm y u t) (h • V t)) (Icc 0 L) :=
-    (contMDiffOn_smul_section (I := I) V (fun _ : ℝ => h) contMDiffOn_const
-      hVsmooth).mono hsub
+    (ContMDiffOn.smul_bundle (s := V) (f := fun _ : ℝ => h) contMDiffOn_const hVsmooth).mono hsub
   have hexp : ContMDiffOn 𝓘(ℝ, ℝ) I ∞
       (fun t : ℝ => expMapIntrinsic (I := I) g hEnorm
         (intrinsicGeodesic (I := I) g hEnorm y u t) (h • V t)) (Icc 0 L) :=
@@ -155,8 +89,6 @@ theorem hasParallelVariationC1 (g : SmoothRiemannianMetric I M)
   refine ⟨1, one_pos, fun y _ u _ ξ hξ h _ _ => ?_⟩
   exact (contMDiffOn_parallelShift (I := I) g hEnorm y u ξ hL hξ h).of_le
     (by exact_mod_cast le_top)
-
-
 
 omit [ConnectedSpace M] in
 theorem exists_smooth_isParallelPerpUnitField (g : SmoothRiemannianMetric I M)
@@ -210,8 +142,8 @@ theorem exists_smooth_isParallelPerpUnitField (g : SmoothRiemannianMetric I M)
         (intrinsicGeodesic (I := I) g hEnorm y u t) (W t)) := by
     intro t₀
     by_cases ht₀ : t₀ ∈ Ioo (-δ) (L + δ)
-    · exact (contMDiffOn_smul_section (I := I) V χ hχsm.contMDiffOn
-        hVsmooth).contMDiffAt (isOpen_Ioo.mem_nhds ht₀)
+    · exact (ContMDiffOn.smul_bundle (s := V) hχsm.contMDiffOn hVsmooth).contMDiffAt
+        (isOpen_Ioo.mem_nhds ht₀)
     · have hzero : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent ∞
           (fun t : ℝ => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
             (intrinsicGeodesic (I := I) g hEnorm y u t)
@@ -254,8 +186,7 @@ theorem contMDiff_parallelShift (g : SmoothRiemannianMetric I M)
   have hpair : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I.tangent ∞
       (fun p : ℝ × ℝ => TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
         (intrinsicGeodesic (I := I) g hEnorm y u p.1) (p.2 • W p.1)) :=
-    contMDiff_smul_section (I := I) (fun p : ℝ × ℝ => W p.1)
-      (fun p : ℝ × ℝ => p.2) contMDiff_snd (hW.comp contMDiff_fst)
+    ContMDiff.smul_bundle contMDiff_snd (hW.comp contMDiff_fst)
   exact (intrinsicExp_smooth (I := I) g hEnorm).comp hpair
 
 omit [ConnectedSpace M] in

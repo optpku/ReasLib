@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,10 +10,12 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Flat
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SameSiteTensorExtension
-public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.Ringed
+public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.Sheafification
+public import ReasLib.Algebra.Category.CommRingCat.Colimits
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
 public import ReasLib.AlgebraicGeometry.Scheme.OverSpec
 
 /-!

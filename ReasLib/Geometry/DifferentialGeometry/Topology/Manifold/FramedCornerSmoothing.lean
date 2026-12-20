@@ -2,10 +2,11 @@
 Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
+Source: https://github.com/qinz1yang/differential-geometry
 -/
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homeomorph.LocalizedGraph
 import ReasLib.Geometry.DifferentialGeometry.Topology.Diffeomorph.Graph
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothTransition
+import ReasLib.Analysis.SpecialFunctions.SmoothAbs
 import Mathlib.Analysis.Calculus.Deriv.Abs
 
 open Set Metric

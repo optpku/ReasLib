@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -20,7 +27,7 @@ public import ReasLib.CategoryTheory.Homology.DoubleComplex.CoaugmentedResolutio
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.Pages
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import ReasLib.CategoryTheory.Sites.Grothendieck.SectionsComplex
-public import ReasLib.CategoryTheory.Filtration.Complex.Realization.Abutment
+public import ReasLib.CategoryTheory.Filtration.Complex.Convergence
 
 /-!
 # Čech–injective double complex on a fiberwise simplicial site
@@ -36,7 +43,6 @@ first-page and abutment functors on `DerivedCategory.Plus` recover
 
 open CategoryTheory CategoryTheory.Limits Opposite Functor AlgebraicTopology
 open HomologicalComplex ComplexShape DerivedCategory ZeroObject
-open FilteredComplex.SpectralSequence.Realization
 open scoped HomologicalComplex₂
 
 noncomputable section

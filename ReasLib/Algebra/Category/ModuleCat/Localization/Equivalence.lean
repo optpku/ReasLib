@@ -4,13 +4,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/Algebra/Category/ModuleCat/Localization.lean
+-/
+
 module
 
+public import Mathlib.Algebra.Category.ModuleCat.Localization
 public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 public import Mathlib.RingTheory.Localization.Module
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Restrict
-public import ReasLib.RingTheory.Algebra.IsEpi.Localization.Basic
-public import ReasLib.RingTheory.Algebra.IsEpi.ModuleCat
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -105,17 +111,11 @@ theorem comp_ι :
 instance essSurj : (restrict.{u, v, w} S A).EssSurj where
   mem_essImage := by
     intro M
-    -- Local instance justification (proof-local temporary data): Mathlib's induced
-    -- localization action consumes the identity-localization property as a class.
-    letI : IsLocalizedModule S (LinearMap.id : M.obj →ₗ[R] M.obj) :=
+    let : IsLocalizedModule S (LinearMap.id : M.obj →ₗ[R] M.obj) :=
       (isLocalizedModule_id_iff S M.obj).2 M.property
-    -- Local instance justification (instance diamond): the induced `A`-action must not
-    -- compete globally with the existing `R`-action on the same carrier.
-    letI : Module A M.obj :=
+    let : Module A M.obj :=
       IsLocalizedModule.module S (LinearMap.id : M.obj →ₗ[R] M.obj)
-    -- Local instance justification (instance diamond): this compatibility belongs to
-    -- the just-selected localization action and cannot be a global carrier instance.
-    letI : IsScalarTower R A M.obj :=
+    let : IsScalarTower R A M.obj :=
       IsLocalizedModule.isScalarTower_module S
         (LinearMap.id : M.obj →ₗ[R] M.obj)
     refine ⟨ModuleCat.of A M.obj, ?_⟩
@@ -147,6 +147,232 @@ theorem obj_isUnit (M : ModuleCat.{v} A) (s : S) :
 
 end restrict
 
-#synth (ModuleCat.Localization.restrict.{u, v, w} S A).Faithful
+/-- Every map of restricted modules lifts uniquely to a map over the localization. -/
+instance restrict.full : (restrict.{u, v, w} S A).Full where
+  map_surjective {M N} f := by
+    let g : M →ₗ[R] N := f.hom.hom
+    exact ⟨ModuleCat.ofHom (g.extendScalarsOfIsLocalization S A), rfl⟩
+
+/-- Restriction is an equivalence for every model of the localized ring,
+without a size restriction on the ring of scalars. -/
+instance restrict.isEquivalence : (restrict.{u, v, w} S A).IsEquivalence := {}
 
 end ModuleCat.Localization
+
+noncomputable section
+
+namespace ModuleCat.Localization
+
+variable {R : Type u} [CommRing R] (S : Submonoid R)
+
+/-- `localizedModuleFunctor` restricted to the subcategory. -/
+@[implicit_reducible]
+def localize [Small.{v, u} R] :
+    Inverting S ⥤ ModuleCat.{v} (Localization S) :=
+  (inverting S).ι ⋙ localizedModuleFunctor S
+
+theorem isUnit_scalar_of_tower (R₀ : Type*) [CommSemiring R₀] [Algebra R R₀]
+    [IsLocalization S R₀] (N : Type*) [AddCommGroup N] [Module R N]
+    [Module R₀ N] [IsScalarTower R R₀ N] (s : S) :
+    IsUnit (algebraMap R (Module.End R N) s) := by
+  rw [← (Algebra.lsmul R (A := R₀) R N).commutes]
+  exact (IsLocalization.map_units R₀ s).map _
+
+/-- The identity map as an `R`-linear equivalence between a module with its scalars
+restricted along `algebraMap R A` and the same module with a compatible `R`-action:
+the restricted action agrees with the given one by the scalar tower. -/
+def restrictScalarsAlgebraMapEquiv {A : Type*} [CommRing A] [Algebra R A]
+    (M : ModuleCat.{v} A) [Module R M] [IsScalarTower R A M] :
+    ((restrictScalars (algebraMap R A)).obj M : Type v) ≃ₗ[R] M where
+  __ := AddEquiv.refl _
+  map_smul' r _ := algebraMap_smul A r _
+
+@[simp] lemma restrictScalarsAlgebraMapEquiv_apply {A : Type*} [CommRing A] [Algebra R A]
+    (M : ModuleCat.{v} A) [Module R M] [IsScalarTower R A M]
+    (x : ((restrictScalars (algebraMap R A)).obj M : Type v)) :
+    restrictScalarsAlgebraMapEquiv (R := R) M x = x := rfl
+
+@[simp] lemma restrictScalarsAlgebraMapEquiv_symm_apply {A : Type*} [CommRing A] [Algebra R A]
+    (M : ModuleCat.{v} A) [Module R M] [IsScalarTower R A M] (x : M) :
+    (restrictScalarsAlgebraMapEquiv (R := R) M).symm x = x := rfl
+
+/-- `restrictScalarsAlgebraMapEquiv` as an isomorphism in `ModuleCat R`. -/
+def restrictScalarsAlgebraMapIso {A : Type*} [CommRing A] [Algebra R A]
+    (M : ModuleCat.{v} A) [Module R M] [IsScalarTower R A M] :
+    (restrictScalars (algebraMap R A)).obj M ≅ of R M :=
+  LinearEquiv.toModuleIso (restrictScalarsAlgebraMapEquiv M)
+
+/-- Localizing and then restricting recovers a module already inverting the denominators. -/
+def localizeRestrictIso [Small.{v, u} R]
+    (X : Inverting S) :
+    (localize S ⋙ restrict S (Localization S)).obj X ≅ X :=
+  have := (isLocalizedModule_id_iff S X.obj).2 X.property
+  (inverting S).isoMk <|
+    restrictScalarsAlgebraMapIso (X.obj.localizedModule S) ≪≫
+      LinearEquiv.toModuleIso
+        (IsLocalizedModule.linearEquiv S (X.obj.localizedModuleMkLinearMap S)
+          (LinearMap.id : X.obj →ₗ[R] X.obj))
+
+/-- The localization map on an object of the full subcategory. -/
+noncomputable def unitMkLinearMap [Small.{v, u} R] (X : Inverting S) :
+    X.obj →ₗ[R] ((localize S ⋙
+      restrict S (Localization S)).obj X).obj :=
+  (restrictScalarsAlgebraMapEquiv (X.obj.localizedModule S)).symm.toLinearMap ∘ₗ
+    X.obj.localizedModuleMkLinearMap S
+
+instance isLocalizedModule_unit [Small.{v, u} R] (X : Inverting S) :
+    IsLocalizedModule S (unitMkLinearMap S X) :=
+  inferInstanceAs (IsLocalizedModule S
+    ((restrictScalarsAlgebraMapEquiv (X.obj.localizedModule S)).symm.toLinearMap ∘ₗ
+      X.obj.localizedModuleMkLinearMap S))
+
+/-- `localize ⋙
+restrict` applied to `f` sends `unitMk x` to `unitMk (f x)`. -/
+lemma localize_restrict_map_unit [Small.{v, u} R]
+    {X Y : Inverting S} (f : X ⟶ Y) (x : X.obj) :
+    ((localize S ⋙ restrict S (Localization S)).map
+        f).hom.hom (unitMkLinearMap S X x) =
+      unitMkLinearMap S Y (f.hom.hom x) :=
+  IsLocalizedModule.map_apply S (X.obj.localizedModuleMkLinearMap S)
+    (Y.obj.localizedModuleMkLinearMap S) f.hom.hom x
+
+/-- The unit component sends `unitMk x` to `x`. -/
+lemma localizeRestrictIso_hom_unit [Small.{v, u} R]
+    (X : Inverting S) (x : X.obj) :
+    (localizeRestrictIso S X).hom.hom.hom (unitMkLinearMap S X x) = x := by
+  have := (isLocalizedModule_id_iff S X.obj).2 X.property
+  exact IsLocalizedModule.linearEquiv_apply S (X.obj.localizedModuleMkLinearMap S)
+    (LinearMap.id : X.obj →ₗ[R] X.obj) x
+
+lemma localizeRestrictIso_naturality [Small.{v, u} R]
+    {X Y : Inverting S} (f : X ⟶ Y) :
+    (localize S ⋙ restrict S (Localization S)).map f ≫
+        (localizeRestrictIso S Y).hom =
+      (localizeRestrictIso S X).hom ≫ f := by
+  have := (isLocalizedModule_id_iff S Y.obj).2 Y.property
+  apply InducedCategory.Hom.ext
+  apply ModuleCat.hom_ext
+  apply IsLocalizedModule.linearMap_ext S (unitMkLinearMap S X)
+    (LinearMap.id : Y.obj →ₗ[R] Y.obj)
+  ext x
+  simp [-Functor.comp_map, -Functor.comp_obj, localize_restrict_map_unit,
+    localizeRestrictIso_hom_unit]
+
+/-- A restricted module is already local. -/
+theorem isLocalizedModule_restrict_id (M : ModuleCat.{v} (Localization S)) :
+    IsLocalizedModule S
+      (LinearMap.id :
+        ((restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R]
+          ((restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :=
+  isLocalizedModule_id S M (Localization S)
+
+/-- Counit component: localizing the restriction of a `Localization S`-module `M`
+recovers `M`, since `id : (restrict M) →ₗ[R] M` is itself a localization map. -/
+def restrictLocalizeIso [Small.{v, u} R] (M : ModuleCat.{v} (Localization S)) :
+    (restrict S (Localization S) ⋙ localize S).obj M ≅ M :=
+  have := isLocalizedModule_restrict_id S M
+  LinearEquiv.toModuleIso
+    ((IsLocalizedModule.linearEquiv S
+        (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S)
+        (LinearMap.id :
+          ((restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R] _)
+      ).extendScalarsOfIsLocalization S (Localization S))
+
+/-- The `R`-module structure on the underlying type of `(restrict S (Localization S) ⋙
+localize S).obj M`, given by the `R`-module structure on the
+localized module.  Registered at the composite-functor spelling so that instance search
+succeeds on the objects appearing in the counit naturality statement. -/
+noncomputable instance instModuleRestrictLocalize [Small.{v, u} R] (M : ModuleCat.{v} (Localization S)) :
+    Module R ((restrict S (Localization S) ⋙
+      localize S).obj M : Type v) :=
+  inferInstanceAs (Module R
+    (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModule S))
+
+instance instIsScalarTowerRestrictLocalize [Small.{v, u} R] (M : ModuleCat.{v} (Localization S)) :
+    IsScalarTower R (Localization S) ((restrict S (Localization S) ⋙
+      localize S).obj M : Type v) :=
+  inferInstanceAs (IsScalarTower R (Localization S)
+    (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModule S))
+
+/-- The localization map on the restriction of a localized module. -/
+noncomputable def counitMkLinearMap [Small.{v, u} R] (M : ModuleCat.{v} (Localization S)) :
+    ((restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R]
+    ((restrict S (Localization S) ⋙ localize S).obj M : Type v) :=
+  ((restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S
+
+instance isLocalizedModule_counit [Small.{v, u} R] (M : ModuleCat.{v} (Localization S)) :
+    IsLocalizedModule S (counitMkLinearMap S M) :=
+  inferInstanceAs (IsLocalizedModule S
+    (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S))
+
+lemma restrict_localize_map_counit [Small.{v, u} R]
+    {M N : ModuleCat.{v} (Localization S)} (g : M ⟶ N)
+    (x : ((restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :
+    ((restrict S (Localization S) ⋙ localize S).map g).hom
+        (counitMkLinearMap S M x) =
+      counitMkLinearMap S N
+        (((restrictScalars (algebraMap R (Localization S))).map g).hom x) :=
+  IsLocalizedModule.map_apply S
+    (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S)
+    (((restrictScalars (algebraMap R (Localization S))).obj N).localizedModuleMkLinearMap S)
+    ((restrictScalars (algebraMap R (Localization S))).map g).hom x
+
+lemma restrictLocalizeIso_hom_counit [Small.{v, u} R]
+    (M : ModuleCat.{v} (Localization S))
+    (x : ((restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :
+    (restrictLocalizeIso S M).hom.hom (counitMkLinearMap S M x) = x :=
+  have := isLocalizedModule_restrict_id S M
+  IsLocalizedModule.linearEquiv_apply S
+    (((restrictScalars (algebraMap R (Localization S))).obj M).localizedModuleMkLinearMap S)
+    (LinearMap.id :
+      ((restrictScalars (algebraMap R (Localization S))).obj M : Type v) →ₗ[R] _) x
+
+@[simp]
+lemma restrictScalars_algebraMap_map_hom_apply {M N : ModuleCat.{v} (Localization S)}
+    (g : M ⟶ N) (x : ((restrictScalars (algebraMap R (Localization S))).obj M : Type v)) :
+    ((restrictScalars (algebraMap R (Localization S))).map g).hom x = g.hom x := rfl
+
+lemma restrict_localize_hom_ext [Small.{v, u} R]
+    {M Z : ModuleCat.{v} (Localization S)}
+    {a b : (restrict S (Localization S) ⋙ localize S).obj M ⟶ Z}
+    (h : ∀ x, a.hom (counitMkLinearMap S M x) = b.hom (counitMkLinearMap S M x)) : a = b := by
+  have : IsLocalizedModule S (LinearMap.id (M := Z)) := isLocalizedModule_id S _ (Localization S)
+  refine ModuleCat.hom_ext (LinearMap.restrictScalars_injective R <| IsLocalizedModule.linearMap_ext
+    S (counitMkLinearMap S M) LinearMap.id ?_)
+  simpa [LinearMap.ext_iff] using h
+
+lemma restrictLocalizeIso_naturality [Small.{v, u} R]
+      {M N : ModuleCat.{v} (Localization S)} (g : M ⟶ N) :
+      (restrict S (Localization S) ⋙ localize S).map g ≫
+        (restrictLocalizeIso S N).hom =
+      (restrictLocalizeIso S M).hom ≫ g := by
+  apply restrict_localize_hom_ext
+  intro x
+  -- Only the composition applications are unfolded: unfolding `Functor.comp_map` as well
+  -- would destroy the `(res ⋙ locFun).map g` pattern the naturality lemma matches on.
+  simp only [hom_comp, LinearMap.coe_comp, Function.comp_apply]
+  rw [restrict_localize_map_counit,
+    restrictLocalizeIso_hom_counit,
+    restrictLocalizeIso_hom_counit,
+    restrictScalars_algebraMap_map_hom_apply]
+
+/-- **Stacks 07JY.** The category of `Localization S`-modules is equivalent to the full
+subcategory of `R`-modules on which every `s ∈ S` acts invertibly. The functor is
+`ModuleCat.localizedModuleFunctor` restricted to the subcategory; the quasi-inverse is
+restriction of scalars along `algebraMap R (Localization S)`. -/
+@[stacks 07JY]
+noncomputable def equivalence [Small.{v, u} R] :
+    Inverting S ≌ ModuleCat.{v} (Localization S) :=
+  CategoryTheory.Equivalence.mk
+    (localize S) (restrict S (Localization S))
+    ((NatIso.ofComponents (localizeRestrictIso S)
+      (localizeRestrictIso_naturality S)).symm)
+    (NatIso.ofComponents (restrictLocalizeIso S)
+      (restrictLocalizeIso_naturality S))
+
+instance localize_isEquivalence [Small.{v, u} R] : (localize S).IsEquivalence :=
+  (equivalence S).isEquivalence_functor
+
+end ModuleCat.Localization
+
+end

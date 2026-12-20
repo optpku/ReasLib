@@ -2,13 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.RingTheory.GradedAlgebra.Noetherian
 public import ReasLib.RingTheory.GradedAlgebra.GeneratedBy
-public import ReasLib.RingTheory.GradedAlgebra.Irrelevant
+public import Mathlib.RingTheory.GradedAlgebra.FiniteType
+public import Mathlib.RingTheory.GradedAlgebra.Radical
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
+public import Mathlib.RingTheory.Spectrum.Maximal.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

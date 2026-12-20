@@ -2,15 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafAdjunction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.Ring.Limits
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.ConcreteHom
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 
 /-!
 # Direct image and change of coefficients for sheaves

@@ -2,13 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Filtration.Complex.Quotient
-public import ReasLib.CategoryTheory.Filtration.Complex.Quotient.Map
-public import ReasLib.CategoryTheory.Filtration.Complex.Quotient.IsIso
 public import ReasLib.CategoryTheory.Filtration.Quotient.Comparison
 
 /-!
@@ -20,6 +25,9 @@ reused by Ext, spectral-sequence, and completion constructions.
 -/
 
 @[expose] public section
+
+open CategoryTheory.HomologicalComplex.Filtered
+open Opposite
 
 open CategoryTheory
 
@@ -38,7 +46,7 @@ complex. -/
 @[stacks 0BKI "projection to a filtered-complex quotient"]
 abbrev fromUnderlying (p : ℤ) :
     (underlyingFunctor : FilteredComplex A ⥤ CochainComplex A ℤ) ⟶ quotientFunctor p :=
-  NatTrans.mapHomologicalComplex (DecreasingFilteredObject.Quotient.fromForget p) (ComplexShape.up ℤ)
+  NatTrans.mapHomologicalComplex (FilteredObject.forgetToQuot (op p)) (ComplexShape.up ℤ)
 
 end Quotient
 

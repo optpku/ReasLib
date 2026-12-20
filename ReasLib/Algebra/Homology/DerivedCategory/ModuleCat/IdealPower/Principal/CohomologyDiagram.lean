@@ -2,11 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.DerivedCategory.Completeness.PrincipalCohomology
+public import ReasLib.Algebra.Homology.DerivedCategory.Completeness
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.Compatibility
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.Sequential.DerivedFunctor
 public import ReasLib.Algebra.Homology.DerivedCategory.TensorProduct
 public import ReasLib.Algebra.Homology.Koszul.PowerTower
 public import ReasLib.CategoryTheory.DerivedCategory.Limit.MilnorTriangle

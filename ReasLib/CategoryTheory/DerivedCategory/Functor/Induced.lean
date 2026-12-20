@@ -2,15 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import Mathlib.Algebra.Homology.HomotopyCategory.Shift
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Map.Naturality.Plus
 public import ReasLib.CategoryTheory.DerivedCategory.Bounded
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced.Preadditive.Computation
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced.Preadditive
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

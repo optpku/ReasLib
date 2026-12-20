@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.InnerProductSpace.GramSchmidt
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.BesselSystem
 
 set_option autoImplicit false
@@ -113,9 +119,8 @@ lemma besselSize_le_of_dual (hM : 1 ≤ M) (V : ℕ → _) (h : ∀ a, frameVect
     hu), sum_inner, sum_eq_single a (lt_or_ge · a |>.rec ?_ ?_)] <;> simp +contextual (disch := lia)
     [↓frameMatrix_unitriangular (inv_mem hu), inner_smul_left, *]
   have z a : 0 < ‖f a‖ := by nlinarith [l a]
-  replace d a : ‖f a‖ ≤ M := le_of_mul_le_mul_left (by
-    grw [← n a (by lia), ← h, ← @norm_inner_le_norm ℂ, d]; simp +contextual [f, ← mem_Iio,
-    ne_of_gt, gramSchmidt_orthogonal, sq, inner_add_right, inner_sum, inner_smul_right]) (z a)
+  replace d a : ‖f a‖ ≤ M :=
+    (norm_gramSchmidt_le ℂ (frameVector x) a).trans ((congrArg norm (h a)).trans_le (n a (by lia)))
   let v a := ‖f a‖⁻¹ ^ 2 • f a
   have ⟨q, k⟩ := (by simpa only [Matrix.mul_assoc, mul_mul_eq_of_mul_eq IsHermInvolution.mul_self,
     mul_inclMatrix, Matrix.one_mul] using

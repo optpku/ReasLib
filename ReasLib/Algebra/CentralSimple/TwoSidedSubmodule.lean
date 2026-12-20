@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -27,15 +34,12 @@ The main results are:
 - `two_sided_submodule_eq_generated_by_inter_tmul_one`: source-facing form
 - `Subbimodule.eq_baseChange_comap`: core/canonical form (base change of comap)
 - `two_sided_submodule_comm_eq_generated_by_inter_tmul_one`: commuted owner model form
-- `IsSimpleRing.tensorProduct_of_central_division`: tensor with a central division algebra is simple
 
 ## References
 
 * [Stacks Project, Tag 074B](https://stacks.math.columbia.edu/tag/074B)
-* [Stacks Project, Tag 074C](https://stacks.math.columbia.edu/tag/074C)
 
 @stack 074B
-@stack 074C
 -/
 
 set_option linter.unnecessarySimpa false
@@ -543,76 +547,5 @@ theorem two_sided_submodule_comm_eq_generated_by_inter_tmul_one
     Subbimodule.eq_baseChange_comap W
 
 end TwoSidedSubmodule
-
-end
-
-section TensorProductSimple
-
-open Algebra.TensorProduct Subbimodule
-
-variable {k : Type u} {A : Type v} {K : Type w}
-variable [Field k] [Ring A] [DivisionRing K] [Algebra k A] [Algebra k K]
-variable [Algebra.IsCentral k K]
-
-omit [Algebra.IsCentral k K] in
-/-- The left `K`-action on `K ⊗[k] A` is multiplication by the left tensor inclusion. -/
-private theorem left_smul_eq_includeLeft_mul (a : K) (x : K ⊗[k] A) :
-    a • x = ((includeLeft : K →ₐ[k] K ⊗[k] A) a) * x := by
-  induction x using TensorProduct.inductionOn with
-  | tmul b c =>
-      simp [includeLeft_apply, Algebra.TensorProduct.tmul_mul_tmul, TensorProduct.smul_tmul']
-  | add x y hx hy =>
-      simp [hx, hy, mul_add]
-
-omit [Algebra.IsCentral k K] in
-/-- The `Kᵐᵒᵖ`-action on `K ⊗[k] A` is right multiplication by the left tensor inclusion. -/
-private theorem rightOp_smul_eq_mul_includeLeft (a : Kᵐᵒᵖ) (x : K ⊗[k] A) :
-    a • x = x * ((includeLeft : K →ₐ[k] K ⊗[k] A) a.unop) := by
-  induction x using TensorProduct.inductionOn with
-  | tmul b c =>
-      cases a
-      simp [includeLeft_apply, Algebra.TensorProduct.tmul_mul_tmul, TensorProduct.smul_tmul']
-  | add x y hx hy =>
-      simp [hx, hy, add_mul]
-
-/-- If `A` is simple, then the tensor product `A ⊗[k] K` with a
-central `k`-division algebra `K` is simple. -/
-@[stacks 074C]
-theorem IsSimpleRing.tensorProduct_of_central_division [IsSimpleRing A] :
-    IsSimpleRing (A ⊗[k] K) := by
-  refine IsSimpleRing.of_ringEquiv (Algebra.TensorProduct.comm k A K).symm.toRingEquiv ?_
-  refine IsSimpleRing.of_eq_bot_or_eq_top fun I ↦ ?_
-  let J : Ideal A := I.asIdeal.comap (includeRight : A →ₐ[k] K ⊗[k] A)
-  let W : Submodule (K ⊗[k] Kᵐᵒᵖ) (K ⊗[k] A) :=
-    Subbimodule.mk I.asIdeal.toAddSubmonoid
-      (fun a {x} hx ↦ by
-        rw [left_smul_eq_includeLeft_mul]
-        exact I.mul_mem_left _ _ hx)
-      (fun a {x} hx ↦ by
-        rw [rightOp_smul_eq_mul_includeLeft]
-        exact I.mul_mem_right _ _ hx)
-  have hbase : ((J.restrictScalars k).baseChange K) = I.asIdeal.restrictScalars K := by
-    have h := Subbimodule.eq_baseChange_comap W
-    simp only [J, W] at h ⊢
-    exact h
-  rcases IsSimpleRing.simple.eq_bot_or_eq_top J.toTwoSided with hJ | hJ
-  · left
-    have hJ' : J = ⊥ := by
-      simpa [J] using congrArg TwoSidedIdeal.asIdeal hJ
-    have hI : I.asIdeal.restrictScalars K = ⊥ := by
-      simpa [J, hJ'] using hbase.symm
-    ext x
-    change x ∈ I.asIdeal.restrictScalars K ↔ x ∈ (⊥ : Submodule K (K ⊗[k] A))
-    simpa using Iff.of_eq (congrArg (fun S : Submodule K (K ⊗[k] A) ↦ x ∈ S) hI)
-  · right
-    have hJ' : J = ⊤ := by
-      simpa [J] using congrArg TwoSidedIdeal.asIdeal hJ
-    have hI : I.asIdeal.restrictScalars K = ⊤ := by
-      simpa [J, hJ'] using hbase.symm
-    ext x
-    change x ∈ I.asIdeal.restrictScalars K ↔ x ∈ (⊤ : Submodule K (K ⊗[k] A))
-    simpa using Iff.of_eq (congrArg (fun S : Submodule K (K ⊗[k] A) ↦ x ∈ S) hI)
-
-end TensorProductSimple
 
 end

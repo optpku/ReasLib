@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.FluxJetBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.Parametric
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.GalerkinPairing
@@ -35,7 +41,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem appRS_jet_bdd
     (q : SmoothRiemannianMetric I M) {alpha : Type*} {p a b : ℕ}
     (Phi : alpha → SmoothCcTensor q a b) (W : alpha → SmoothCcTensor q p a)
@@ -56,13 +62,13 @@ private theorem appRS_jet_bdd
   let D : ℕ → ℝ := fun j => diagonalGridGrowthFactor (E := E) j *
     ∑ i ∈ Finset.range (j + 1), BPhi i *
       ∑ l ∈ Finset.range (j + 1 - i), BW l
-  refine ⟨D, fun j => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j)
+  refine ⟨D, fun j => mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) j)
     (Finset.sum_nonneg fun i _ => mul_nonneg (hBPhi i)
       (Finset.sum_nonneg fun l _ => hBW l)), ?_⟩
   intro j t ht x
-  refine (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+  refine (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
     (I := I) (M := M) q j p a b (Phi t) (W t) x).trans ?_
-  refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) j)
+  refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) j)
   refine Finset.sum_le_sum (fun i _ => ?_)
   have hleft := hPhi i t ht x
   have hright :
@@ -75,29 +81,6 @@ private theorem appRS_jet_bdd
     (Finset.sum_nonneg fun l _ =>
       riemannianFiberNormSq_nonneg (I := I) (M := M) q p (a + l) x _)
     (hBPhi i)
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem fixed_jet_bdd
-    (q : SmoothRiemannianMetric I M) {r s : ℕ} (Phi : SmoothCcTensor q r s) :
-    ∃ B : ℕ → ℝ, (∀ i, 0 ≤ B i) ∧ ∀ i x,
-      riemannianFiberNormSq (I := I) (M := M) q r (s + i) x
-        ((iteratedCovGrad (I := I) q r s i Phi).toSection x) ≤ B i := by
-  let P : ℝ → SmoothCcTensor q r s := fun _ => Phi
-  have hPjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((P p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ (Set.univ : Set ℝ)) := by
-    with_unfolding_all exact
-      Phi.toSection.contMDiff.comp_contMDiffOn contMDiffOn_fst
-  obtain ⟨B, hB, hjet⟩ :=
-    joint_jet_bdd (I := I) (M := M) q r s P
-      (K := ({0} : Set ℝ)) (S := Set.univ) isCompact_singleton
-      (by simp only [Set.singleton_subset_iff, Set.mem_univ]) hPjoint
-  refine ⟨B, hB, fun i x => ?_⟩
-  simpa only [P] using hjet i 0 (Set.mem_singleton 0) x
 
 private lemma grid_mono {a b : ℕ → ℝ}
     (ha : ∀ j, 0 ≤ a j) (hab : ∀ j, a j ≤ b j) (i : ℕ) :
@@ -148,7 +131,7 @@ private theorem flux_jet_of_bdd
       (fun j => hP j t ht x) i
   exact hlocal.trans (mul_le_mul_of_nonneg_left hgrid (hC_nn i))
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem fluxDiv_jet_bdd
     (q : SmoothRiemannianMetric I M) {α : Type*}
     (C : α → SmoothCcTensor q 1 1) (A : Set α)
@@ -161,12 +144,12 @@ theorem fluxDiv_jet_bdd
         riemannianFiberNormSq (I := I) (M := M) q 1 (0 + i) x
           ((iteratedCovGrad (I := I) q 1 0 i
             (ccOperatorFieldComp (I := I) (M := M) q 1 2 0
-              (cometricDoubleTraceField (I := I) q 0)
+              (pureTrace q q 0)
               (covGrad (I := I) (M := M) q 1 1 (C t)))).toSection x) ≤ D i := by
-  obtain ⟨F, hF_nn, hF⟩ := fixed_jet_bdd (I := I) (M := M) q
-    (cometricDoubleTraceField (I := I) q 0)
+  obtain ⟨F, hF_nn, hF⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_bound q 2 0
+    (pureTrace q q 0)
   let Q : α → SmoothCcTensor q 2 0 := fun _ =>
-    cometricDoubleTraceField (I := I) q 0
+    pureTrace q q 0
   let W : α → SmoothCcTensor q 1 2 := fun t =>
     covGrad (I := I) (M := M) q 1 1 (C t)
   have hQ : ∀ i t, t ∈ A → ∀ x : M,
@@ -205,10 +188,10 @@ private theorem traceCast_jet_bdd
           ((iteratedCovGrad (I := I) q 2 0 i
             (traceCast (I := I) q (h t))).toSection x) ≤ D i := by
   classical
-  obtain ⟨F, hF_nn, hF⟩ := fixed_jet_bdd (I := I) (M := M) q
-    (cometricDoubleTraceField (I := I) q 0)
+  obtain ⟨F, hF_nn, hF⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_bound q 2 0
+    (pureTrace q q 0)
   let Q : alpha → SmoothCcTensor q 2 0 := fun _ =>
-    cometricDoubleTraceField (I := I) q 0
+    pureTrace q q 0
   let S : alpha → SmoothCcTensor q 2 2 := fun t =>
     slotExtend (I := I) (M := M) q 1 1
       (scalarFluxCoeff (I := I) q (h t))
@@ -242,7 +225,7 @@ private theorem traceCast_jet_bdd
   intro i t ht x
   have hcast : traceCast (I := I) q (h t) =
       scalarTraceCoeff (I := I) q (h t) +
-        cometricDoubleTraceField (I := I) q 0 := by
+        pureTrace q q 0 := by
     rw [scalarTraceCoeff]
     abel
   rw [hcast, iteratedCovGrad_add]
@@ -250,11 +233,11 @@ private theorem traceCast_jet_bdd
       ((iteratedCovGrad (I := I) q 2 0 i
           (scalarTraceCoeff (I := I) q (h t)) +
         iteratedCovGrad (I := I) q 2 0 i
-          (cometricDoubleTraceField (I := I) q 0)).toSection x) =
+          (pureTrace q q 0)).toSection x) =
         (iteratedCovGrad (I := I) q 2 0 i
           (scalarTraceCoeff (I := I) q (h t))).toSection x +
         (iteratedCovGrad (I := I) q 2 0 i
-          (cometricDoubleTraceField (I := I) q 0)).toSection x := by
+          (pureTrace q q 0)).toSection x := by
     rw [SmoothCcTensor.toSection_add]
     rfl
   rw [hsplit]
@@ -262,110 +245,73 @@ private theorem traceCast_jet_bdd
     (add_le_add (mul_le_mul_of_nonneg_left (hscalar i t ht x) (by norm_num))
       (mul_le_mul_of_nonneg_left (hF i x) (by norm_num)))
 
-theorem cc_comm_uniform
-    {D : RealTimeInterval}
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
-    (T : D.RegularTime) :
-    ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
-      ∀ n : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-        ∀ s ∈ Set.Icc (0 : ℝ) tau, ∀ U : SmoothCcTensor (g_fam (T : ℝ)) 0 0,
-          |tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 0
-              (oneMinusConnLapSmoothIter (I := I) (g_fam (T : ℝ)) 0 0 n U).toFun
-              (operatorFieldApply (I := I) (M := M) (g_fam (T : ℝ)) 2 0
-                (scalarTraceCoeff (I := I) (g_fam (T : ℝ))
-                  (g_fam ((T : ℝ) - s)))
-                (iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 2 U)).toFun +
-            tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 (1 + n)
-              (iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 1 n
-                (covGrad (I := I) (M := M) (g_fam (T : ℝ)) 0 0 U)).toFun
-              (ccOperatorFieldComp (I := I) (M := M) (g_fam (T : ℝ)) 0 (1 + n) (1 + n)
-                (slotExtendIter (I := I) (M := M) (g_fam (T : ℝ)) 1 1 n
-                  (scalarFluxCoeff (I := I) (g_fam (T : ℝ))
-                    (g_fam ((T : ℝ) - s))))
-                (iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 1 n
-                  (covGrad (I := I) (M := M) (g_fam (T : ℝ)) 0 0 U))).toFun| ≤
-            C * ((∑ j ∈ Finset.range (n + 1),
-                ‖iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 j U‖) *
-              (∑ j ∈ Finset.range (n + 2),
-                ‖iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 j U‖)) := by
-  classical
-  obtain ⟨tau, htau, htau_one, B, hB_nn, hB⟩ :=
-    scalarFlux_slab (I := I) (M := M) g_fam hG T
-  let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
-  let A : Set ℝ := Set.Icc (0 : ℝ) tau
-  let C₀ : ℝ → SmoothCcTensor q 1 1 := fun s =>
-    scalarFluxCoeff (I := I) q (g_fam ((T : ℝ) - s))
-  let Φ : ℝ → SmoothCcTensor q 1 0 := fun s =>
-    ccOperatorFieldComp (I := I) (M := M) q 1 2 0
-      (cometricDoubleTraceField (I := I) q 0)
-      (covGrad (I := I) (M := M) q 1 1 (C₀ s))
-  have hC₀ : ∀ i s, s ∈ A → ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) q 1 (1 + i) x
-        ((iteratedCovGrad (I := I) q 1 1 i (C₀ s)).toSection x) ≤ B i := by
+omit [SigmaCompactSpace M] in
+/-- A single bound on the variation of the metric controls the flux,
+second-order coefficient and connection term throughout a family. -/
+theorem scalarLapDiff_jet_bounds
+    (q : SmoothRiemannianMetric I M) {α : Type*}
+    (gm : α → SmoothRiemannianMetric I M) (A : Set α)
+    (J : ℕ → ℝ) (hJ_nn : ∀ i, 0 ≤ J i)
+    (hdata : ∀ t ∈ A,
+      metricCauchySchwarzBound q
+        (ccTensorBilinSymm q (metricDifferenceCcTensor q (gm t))) (1 / 4) ∧
+      ∀ i x, riemannianFiberNormSq q 0 (2 + i) x
+        ((iteratedCovGrad q 0 2 i (metricDifferenceCcTensor q (gm t))).toSection x) ≤ J i) :
+    ∃ BF B₂ B₁ : ℕ → ℝ, (∀ i, 0 ≤ BF i) ∧ (∀ i, 0 ≤ B₂ i) ∧ (∀ i, 0 ≤ B₁ i) ∧
+      (∀ i t, t ∈ A → ∀ x, riemannianFiberNormSq q 1 (1 + i) x
+        ((iteratedCovGrad q 1 1 i (scalarFluxCoeff q (gm t))).toSection x) ≤ BF i) ∧
+      (∀ i t, t ∈ A → ∀ x, riemannianFiberNormSq q 2 (0 + i) x
+        ((iteratedCovGrad q 2 0 i (scalarTraceCoeff q (gm t))).toSection x) ≤ B₂ i) ∧
+      ∀ i t, t ∈ A → ∀ x, riemannianFiberNormSq q 1 (0 + i) x
+        ((iteratedCovGrad q 1 0 i (connTraceCoeff q (gm t))).toSection x) ≤ B₁ i := by
+  let P : α → SmoothCcTensor q 0 2 := fun t => metricDifferenceCcTensor q (gm t)
+  have htie : ∀ s, s ∈ A → ∀ y v w,
+      (gm s).inner y v w = q.inner y v w +
+        ccTensorBilinSymm q (P s) y v w := by
+    intro s hs y v w
+    simp only [P]
+    rw [metricDifference_bilin]
+    ring
+  have hsmall : ∀ s, s ∈ A →
+      metricCauchySchwarzBound q
+        (ccTensorBilinSymm q (P s)) (1 / 4 : ℝ) := by
+    intro s hs
+    exact (hdata s hs).1
+  have hP : ∀ i s, s ∈ A → ∀ x : M,
+      riemannianFiberNormSq q 0 (2 + i) x
+        ((iteratedCovGrad q 0 2 i (P s)).toSection x) ≤ J i := by
     intro i s hs x
-    simpa only [q, A, C₀] using hB s hs i x
-  obtain ⟨D₀, hD₀_nn, hD₀⟩ :=
-    fluxDiv_jet_bdd (I := I) (M := M) q C₀ A B hB_nn hC₀
-  have hΦ : ∀ i s, s ∈ A → ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) q 1 (0 + i) x
-        ((iteratedCovGrad (I := I) q 1 0 i (Φ s)).toSection x) ≤ D₀ i := by
-    simpa only [Φ] using hD₀
-  obtain ⟨CG, hCG_nn, hCG⟩ :=
-    app_jet_of_bdd (I := I) (M := M) q 1 0 Φ A D₀ hD₀_nn hΦ
-  refine ⟨tau, htau, htau_one, fun n => ?_⟩
-  obtain ⟨Ct, hCt_nn, hCt⟩ :=
-    slot_iterL_uniform (I := I) (M := M) q 0 n C₀ A B hB_nn hC₀
-  obtain ⟨Cd, hCd_nn, hCd⟩ :=
-    iterL_pair_jet_of (I := I) (M := M) q 0 n Φ A CG hCG_nn hCG
-  refine ⟨Ct + Cd, add_nonneg hCt_nn hCd_nn, ?_⟩
-  intro s hs U
-  let P : ℝ := tensorL2Inner (I := I) (M := M) q 0 0
-    (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-    (operatorFieldApply (I := I) (M := M) q 2 0
-      (scalarTraceCoeff (I := I) q (g_fam ((T : ℝ) - s)))
-      (iteratedCovGrad (I := I) q 0 0 2 U)).toFun
-  let G₀ : ℝ := tensorL2Inner (I := I) (M := M) q 0 1
-    (covGrad (I := I) (M := M) q 0 0
-      (oneMinusConnLapSmoothIter (I := I) q 0 0 n U)).toFun
-    (operatorFieldApply (I := I) (M := M) q 1 1 (C₀ s)
-      (covGrad (I := I) (M := M) q 0 0 U)).toFun
-  let Htop : ℝ := tensorL2Inner (I := I) (M := M) q 0 (1 + n)
-    (iteratedCovGrad (I := I) q 0 1 n
-      (covGrad (I := I) (M := M) q 0 0 U)).toFun
-    (ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
-      (slotExtendIter (I := I) (M := M) q 1 1 n (C₀ s))
-      (iteratedCovGrad (I := I) q 0 1 n
-        (covGrad (I := I) (M := M) q 0 0 U))).toFun
-  let R : ℝ := tensorL2Inner (I := I) (M := M) q 0 0
-    (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-    (operatorFieldApply (I := I) (M := M) q 1 0 (Φ s)
-      (covGrad (I := I) (M := M) q 0 0 U)).toFun
-  let J : ℝ := (∑ j ∈ Finset.range (n + 1),
-      ‖iteratedCovGrad (I := I) q 0 0 j U‖) *
-    (∑ j ∈ Finset.range (n + 2),
-      ‖iteratedCovGrad (I := I) q 0 0 j U‖)
-  have htrans : |G₀ - Htop| ≤ Ct * J := by
-    with_unfolding_all exact hCt s hs U
-  have hder : |R| ≤ Cd * J := by
-    simpa only [R, J] using hCd s hs U
-  have hgrad : iteratedCovGrad (I := I) q 0 0 1 U =
-      covGrad (I := I) (M := M) q 0 0 U := rfl
-  have hsplit : P = -G₀ - R := by
-    simpa only [P, G₀, R, C₀, Φ, hgrad,
-      scalarFlux_eq_slot (I := I) (M := M)] using
-      cc_pair_split (I := I) (M := M) q (g_fam ((T : ℝ) - s))
-        (oneMinusConnLapSmoothIter (I := I) q 0 0 n U) U
-  have hid : P + Htop = -(G₀ - Htop) - R := by
-    linarith
-  change |P + Htop| ≤ (Ct + Cd) * J
-  rw [hid]
-  calc
-    |-(G₀ - Htop) - R| = |-(G₀ - Htop) + -R| := by rw [sub_eq_add_neg]
-    _ ≤ |-(G₀ - Htop)| + |-R| := abs_add_le _ _
-    _ = |G₀ - Htop| + |R| := by rw [abs_neg, abs_neg]
-    _ ≤ Ct * J + Cd * J := add_le_add htrans hder
-    _ = (Ct + Cd) * J := by ring
+    exact (hdata s hs).2 i x
+  obtain ⟨BF, hBF_nn, hBF⟩ := flux_jet_of_bdd
+    q gm P A J hJ_nn htie hsmall hP
+  obtain ⟨B₂, BT, hB₂_nn, hBT_nn, hB₂, hBT⟩ :=
+    traceCast_jet_bdd q gm A BF hBF_nn hBF
+  obtain ⟨CA, hCA_nn, hCA⟩ :=
+    exists_riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_tgrid
+      q (by norm_num : (1 / 2 : ℝ) < 1)
+  let BC : ℕ → ℝ := fun j => CA j *
+    ∑ k ∈ Finset.range (j + 2),
+      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid J k
+  have hBC_nn : ∀ j, 0 ≤ BC j := fun j =>
+    mul_nonneg (hCA_nn j) (Finset.sum_nonneg fun k _ =>
+      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_nonneg J hJ_nn k)
+  have hconn : ∀ j s, s ∈ A → ∀ x : M,
+      riemannianFiberNormSq q 1 (2 + j) x
+        ((iteratedCovGrad q 1 2 j
+          (connectionDifferenceSection (gm s) q)).toSection x) ≤ BC j := by
+    intro j s hs x
+    have hraw := hCA (gm s) (P s) (htie s hs)
+      (by norm_num : (1 / 4 : ℝ) ≤ 1 / 2)
+      (by norm_num : (0 : ℝ) ≤ 1 / 4) (hsmall s hs) j x
+    refine hraw.trans ?_
+    refine mul_le_mul_of_nonneg_left ?_ (hCA_nn j)
+    refine Finset.sum_le_sum (fun k _ => ?_)
+    exact grid_mono
+      (fun i => riemannianFiberNormSq_nonneg q 0 (2 + i) x _)
+      (fun i => hP i s hs x) k
+  obtain ⟨B₁, hB₁_nn, hB₁⟩ := appRS_jet_bdd q (fun s => traceCast q (gm s))
+    (fun s => connectionDifferenceSection (gm s) q) A BT BC hBT_nn hBC_nn hBT hconn
+  exact ⟨BF, B₂, B₁, hBF_nn, hB₂_nn, hB₁_nn, hBF, hB₂, hB₁⟩
 
 omit [SigmaCompactSpace M] in
 theorem lapCoeff_slab
@@ -396,412 +342,57 @@ theorem lapCoeff_slab
   let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
   let A : Set ℝ := Set.Icc (0 : ℝ) tau
   let gm : ℝ → SmoothRiemannianMetric I M := fun s => g_fam ((T : ℝ) - s)
-  let P : ℝ → SmoothCcTensor q 0 2 := fun s =>
-    metricDifferenceCcTensor (I := I) (M := M) q (gm s)
-  have hreg : ∀ s ∈ A, (T : ℝ) - s ∈ D.regular := by
-    intro s hs
-    exact (hdata s hs).1
-  have htie : ∀ s, s ∈ A → ∀ y v w,
-      (gm s).inner y v w = q.inner y v w +
-        ccTensorBilinSymm (I := I) q (P s) y v w := by
-    intro s hs y v w
-    simp only [P]
-    rw [metricDifference_bilin (I := I) (M := M)]
-    ring
-  have hsmall : ∀ s, s ∈ A →
-      metricCauchySchwarzBound (I := I) q
-        (ccTensorBilinSymm (I := I) q (P s)) (1 / 4 : ℝ) := by
-    intro s hs
-    simpa only [q, P, gm] using (hdata s hs).2.1
-  have hP : ∀ i s, s ∈ A → ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) q 0 (2 + i) x
-        ((iteratedCovGrad (I := I) q 0 2 i (P s)).toSection x) ≤ J i := by
-    intro i s hs x
-    simpa only [q, P, gm] using (hdata s hs).2.2 i x
-  obtain ⟨BF, hBF_nn, hBF⟩ := flux_jet_of_bdd (I := I) (M := M)
-    q gm P A J hJ_nn htie hsmall hP
-  obtain ⟨B₂, BT, hB₂_nn, hBT_nn, hB₂, hBT⟩ :=
-    traceCast_jet_bdd (I := I) (M := M) q gm A BF hBF_nn hBF
-  obtain ⟨CA, hCA_nn, hCA⟩ :=
-    exists_riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_tgrid
-      (I := I) (M := M) q (by norm_num : (1 / 2 : ℝ) < 1)
-  let BC : ℕ → ℝ := fun j => CA j *
-    ∑ k ∈ Finset.range (j + 2),
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid J k
-  have hBC_nn : ∀ j, 0 ≤ BC j := fun j =>
-    mul_nonneg (hCA_nn j) (Finset.sum_nonneg fun k _ =>
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_nonneg J hJ_nn k)
-  have hconn : ∀ j s, s ∈ A → ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) q 1 (2 + j) x
-        ((iteratedCovGrad (I := I) q 1 2 j
-          (connectionDifferenceSection (I := I) (gm s) q)).toSection x) ≤ BC j := by
-    intro j s hs x
-    have hraw := hCA (gm s) (P s) (htie s hs)
-      (by norm_num : (1 / 4 : ℝ) ≤ 1 / 2)
-      (by norm_num : (0 : ℝ) ≤ 1 / 4) (hsmall s hs) j x
-    refine hraw.trans ?_
-    refine mul_le_mul_of_nonneg_left ?_ (hCA_nn j)
-    refine Finset.sum_le_sum (fun k _ => ?_)
-    exact grid_mono
-      (fun i => riemannianFiberNormSq_nonneg (I := I) (M := M) q 0 (2 + i) x _)
-      (fun i => hP i s hs x) k
-  let Tr : ℝ → SmoothCcTensor q 2 0 := fun s => traceCast (I := I) q (gm s)
-  let Cd : ℝ → SmoothCcTensor q 1 2 := fun s => connectionDifferenceSection (I := I) (gm s) q
-  have hTr : ∀ i s, s ∈ A → ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) q 2 (0 + i) x
-        ((iteratedCovGrad (I := I) q 2 0 i (Tr s)).toSection x) ≤ BT i := by
-    intro i s hs x
-    simpa only [Tr] using hBT i s hs x
-  have hCd : ∀ i s, s ∈ A → ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) q 1 (2 + i) x
-        ((iteratedCovGrad (I := I) q 1 2 i (Cd s)).toSection x) ≤ BC i := by
-    intro i s hs x
-    simpa only [Cd] using hconn i s hs x
-  obtain ⟨B₁, hB₁_nn, hB₁⟩ := appRS_jet_bdd (I := I) (M := M)
-    q Tr Cd A BT BC hBT_nn hBC_nn hTr hCd
-  let Phi : ℝ → SmoothCcTensor q 1 0 := fun s =>
-    connTraceCoeff (I := I) q (gm s)
-  have hPhi : ∀ i s, s ∈ A → ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) q 1 (0 + i) x
-        ((iteratedCovGrad (I := I) q 1 0 i (Phi s)).toSection x) ≤ B₁ i := by
-    intro i s hs x
-    simpa only [Phi, Tr, Cd, connTraceCoeff] using hB₁ i s hs x
-  refine ⟨tau, htau, htau_one, B₂, B₁, hB₂_nn, hB₁_nn, ?_⟩
-  intro s hs
-  refine ⟨hreg s hs, ?_, ?_⟩
-  · intro i x
-    simpa only [q, gm] using hB₂ i s hs x
-  · intro i x
-    simpa only [q, gm, Phi] using hPhi i s hs x
+  obtain ⟨_, B₂, B₁, _, hB₂_nn, hB₁_nn, _, hB₂, hB₁⟩ :=
+    scalarLapDiff_jet_bounds q gm A J hJ_nn (fun s hs => (hdata s hs).2)
+  exact ⟨tau, htau, htau_one, B₂, B₁, hB₂_nn, hB₁_nn, fun s hs =>
+    ⟨(hdata s hs).1, fun i => hB₂ i s hs, fun i => hB₁ i s hs⟩⟩
 
-theorem cc_conn_uniform
-    {D : RealTimeInterval}
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
-    (T : D.RegularTime) :
-    ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
-      (∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular) ∧
-      ∀ n : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-        ∀ s ∈ Set.Icc (0 : ℝ) tau, ∀ U : SmoothCcTensor (g_fam (T : ℝ)) 0 0,
-          |tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 0
-              (oneMinusConnLapSmoothIter (I := I) (g_fam (T : ℝ)) 0 0 n U).toFun
-              (operatorFieldApply (I := I) (M := M) (g_fam (T : ℝ)) 1 0
-                (connTraceCoeff (I := I) (g_fam (T : ℝ))
-                  (g_fam ((T : ℝ) - s)))
-                (iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 1 U)).toFun| ≤
-            C * ((∑ j ∈ Finset.range (n + 1),
-                ‖iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 j U‖) *
-              (∑ j ∈ Finset.range (n + 2),
-                ‖iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 j U‖)) := by
-  classical
-  obtain ⟨tau, htau, htau_one, B₂, B₁, hB₂_nn, hB₁_nn, hcoeff⟩ :=
-    lapCoeff_slab (I := I) (M := M) g_fam hG T
-  let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
-  let A : Set ℝ := Set.Icc (0 : ℝ) tau
-  let gm : ℝ → SmoothRiemannianMetric I M := fun s => g_fam ((T : ℝ) - s)
-  have hreg : ∀ s ∈ A, (T : ℝ) - s ∈ D.regular := by
-    intro s hs
-    exact (hcoeff s hs).1
-  let Phi : ℝ → SmoothCcTensor q 1 0 := fun s =>
-    connTraceCoeff (I := I) q (gm s)
-  have hPhi : ∀ i s, s ∈ A → ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) q 1 (0 + i) x
-        ((iteratedCovGrad (I := I) q 1 0 i (Phi s)).toSection x) ≤ B₁ i := by
-    intro i s hs x
-    simpa only [q, gm, Phi] using (hcoeff s hs).2.2 i x
-  obtain ⟨CG, hCG_nn, hCG⟩ :=
-    app_jet_of_bdd (I := I) (M := M) q 1 0 Phi A B₁ hB₁_nn hPhi
-  refine ⟨tau, htau, htau_one, ?_, fun n => ?_⟩
-  · intro s hs
-    exact hreg s hs
-  · obtain ⟨C, hC_nn, hC⟩ :=
-      iterL_pair_jet_of (I := I) (M := M) q 0 n Phi A CG hCG_nn hCG
-    refine ⟨C, hC_nn, ?_⟩
-    intro s hs U
-    with_unfolding_all exact hC s hs U
-
-theorem cc_lap_uniform
-    {D : RealTimeInterval}
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
-    (T : D.RegularTime) :
-    ∃ tau : ℝ, 0 < tau ∧ tau ≤ 1 ∧
-      (∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular) ∧
-      ∀ n : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-        ∀ s ∈ Set.Icc (0 : ℝ) tau, ∀ U : SmoothCcTensor (g_fam (T : ℝ)) 0 0,
-          tensorL2Inner (I := I) (M := M) (g_fam (T : ℝ)) 0 0
-              (oneMinusConnLapSmoothIter (I := I) (g_fam (T : ℝ)) 0 0 n U).toFun
-              (scalarLapDiffCc (I := I) (g_fam (T : ℝ))
-                (g_fam ((T : ℝ) - s)) U).toFun ≤
-            ((1 : ℝ) / 3) *
-                ‖SmoothCcTensor.toL2
-                  (castCcTensorRank (I := I) (M := M) (g_fam (T : ℝ)) 0
-                    (by omega : 0 + (n + 1) = 1 + n)
-                    (iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 (n + 1) U))‖ ^ 2 +
-              C * ((∑ j ∈ Finset.range (n + 1),
-                  ‖iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 j U‖) *
-                (∑ j ∈ Finset.range (n + 2),
-                  ‖iteratedCovGrad (I := I) (g_fam (T : ℝ)) 0 0 j U‖)) := by
-  classical
-  obtain ⟨taup, htaup, htaup_one, hp⟩ := cc_comm_uniform (I := I) (M := M) g_fam hG T
-  obtain ⟨tauc, htauc, _, _, hc⟩ :=
-    cc_conn_uniform (I := I) (M := M) g_fam hG T
-  obtain ⟨taum, htaum, _, _, _, hm⟩ :=
-    metricDifference_slab (I := I) (M := M) g_fam hG T
-  let tau : ℝ := min taup (min tauc taum)
-  have htau : 0 < tau := by
-    exact lt_min htaup (lt_min htauc htaum)
-  have htau_one : tau ≤ 1 := by
-    exact (min_le_left taup (min tauc taum)).trans htaup_one
-  have htaup_le : tau ≤ taup := min_le_left _ _
-  have htauc_le : tau ≤ tauc :=
-    (min_le_right taup (min tauc taum)).trans (min_le_left tauc taum)
-  have htaum_le : tau ≤ taum :=
-    (min_le_right taup (min tauc taum)).trans (min_le_right tauc taum)
-  have hreg : ∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular := by
-    intro s hs
-    exact (hm s ⟨hs.1, hs.2.trans htaum_le⟩).1
-  refine ⟨tau, htau, htau_one, hreg, fun n => ?_⟩
-  obtain ⟨Cp, hCp_nn, hCp⟩ := hp n
-  obtain ⟨Cc, hCc_nn, hCc⟩ := hc n
-  refine ⟨Cp + Cc, add_nonneg hCp_nn hCc_nn, ?_⟩
-  intro s hs U
-  have hsp : s ∈ Set.Icc (0 : ℝ) taup := ⟨hs.1, hs.2.trans htaup_le⟩
-  have hsc : s ∈ Set.Icc (0 : ℝ) tauc := ⟨hs.1, hs.2.trans htauc_le⟩
-  have hsm : s ∈ Set.Icc (0 : ℝ) taum := ⟨hs.1, hs.2.trans htaum_le⟩
-  let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
-  let h : SmoothRiemannianMetric I M := g_fam ((T : ℝ) - s)
-  let K : SmoothCcTensor q 0 2 :=
-    metricDifferenceCcTensor (I := I) (M := M) q h
-  let k : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
-    ccTensorBilinSymm (I := I) q K
-  have htie : ∀ y v w, h.inner y v w = q.inner y v w + k y v w := by
-    intro y v w
-    simp only [k, K]
-    rw [metricDifference_bilin (I := I) (M := M)]
-    ring
-  have hsmall : metricCauchySchwarzBound (I := I) q k (1 / 4 : ℝ) := by
-    simpa only [q, h, K, k] using (hm s hsm).2.1
-  let X : SmoothCcTensor q 0 0 :=
-    oneMinusConnLapSmoothIter (I := I) q 0 0 n U
-  let A : SmoothCcTensor q 0 0 :=
-    operatorFieldApply (I := I) (M := M) q 2 0 (scalarTraceCoeff (I := I) q h)
-      (iteratedCovGrad (I := I) q 0 0 2 U)
-  let B : SmoothCcTensor q 0 0 :=
-    operatorFieldApply (I := I) (M := M) q 1 0 (connTraceCoeff (I := I) q h)
-      (iteratedCovGrad (I := I) q 0 0 1 U)
-  let Atop : SmoothCcTensor q 0 (1 + n) :=
-    castCcTensorRank (I := I) (M := M) q 0
-      (by omega : 0 + (n + 1) = 1 + n)
-      (iteratedCovGrad (I := I) q 0 0 (n + 1) U)
-  let P : ℝ := tensorL2Inner (I := I) (M := M) q 0 0 X.toFun A.toFun
-  let Q : ℝ := tensorL2Inner (I := I) (M := M) q 0 0 X.toFun B.toFun
-  let Htop : ℝ := tensorL2Inner (I := I) (M := M) q 0 (1 + n) Atop.toFun
-    (ccOperatorFieldComp (I := I) (M := M) q 0 (1 + n) (1 + n)
-      (slotExtendIter (I := I) (M := M) q 1 1 n
-        (scalarFluxCoeff (I := I) q h)) Atop).toFun
-  let Dtop : ℝ := ((1 : ℝ) / 3) * ‖SmoothCcTensor.toL2 Atop‖ ^ 2
-  let J : ℝ := (∑ j ∈ Finset.range (n + 1),
-      ‖iteratedCovGrad (I := I) q 0 0 j U‖) *
-    (∑ j ∈ Finset.range (n + 2),
-      ‖iteratedCovGrad (I := I) q 0 0 j U‖)
-  have hfront :
-      iteratedCovGrad (I := I) q 0 1 n
-          (covGrad (I := I) (M := M) q 0 0 U) = Atop := by
-    dsimp only [Atop]
-    apply eq_of_heq
-    exact HEq.trans
-      (iteratedCovGrad_covGrad_comm_heq (I := I) (M := M) q 0 0 n U)
-      (castCcTensorRank_heq (I := I) (M := M) q 0
-        (by omega : 0 + (n + 1) = 1 + n)
-        (iteratedCovGrad (I := I) q 0 0 (n + 1) U)).symm
-  have hcomm : |P + Htop| ≤ Cp * J := by
-    have hcomm' := hCp s hsp U
-    rw [hfront] at hcomm'
-    simpa only [q, h, X, A, P, Htop, J] using hcomm'
-  have hlast : -Htop ≤ Dtop := by
-    have hlast' := cc_last_pair (I := I) (M := M) q h k htie
-      (by norm_num : (1 / 4 : ℝ) < 1) (by norm_num : (0 : ℝ) ≤ 1 / 4)
-      hsmall n U
-    rw [show ((1 / 4 : ℝ) / (1 - 1 / 4)) = 1 / 3 by norm_num] at hlast'
-    simpa only [Htop, Atop, Dtop, scalarFlux_eq_slot (I := I) (M := M)] using hlast'
-  have hprincipal : P ≤ Dtop + Cp * J := by
-    have hsum : P + Htop ≤ Cp * J :=
-      le_trans (le_abs_self (P + Htop)) hcomm
-    linarith
-  have hconnection : -Q ≤ Cc * J := by
-    exact le_trans (neg_le_abs Q)
-      (by simpa only [q, h, X, B, Q, J] using hCc s hsc U)
-  have hsplit :
-      tensorL2Inner (I := I) (M := M) q 0 0 X.toFun
-          (scalarLapDiffCc (I := I) q h U).toFun = P - Q := by
-    rw [scalarLapDiffCc]
-    calc
-      tensorL2Inner (I := I) (M := M) q 0 0 X.toFun (A - B).toFun =
-          (⟪X, A - B⟫_ℝ : ℝ) :=
-        (SmoothCcTensor.inner_def (I := I) (M := M) X (A - B)).symm
-      _ = (⟪X, A⟫_ℝ : ℝ) - (⟪X, B⟫_ℝ : ℝ) := by rw [inner_sub_right]
-      _ = P - Q := by
-        rw [SmoothCcTensor.inner_def, SmoothCcTensor.inner_def]
-  rw [show
-    tensorL2Inner (I := I) (M := M) q 0 0
-        (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-        (scalarLapDiffCc (I := I) q h U).toFun = P - Q by
-      simpa only [X] using hsplit]
-  change P - Q ≤ Dtop + (Cp + Cc) * J
-  rw [sub_eq_add_neg]
-  calc
-    P + -Q ≤ (Dtop + Cp * J) + Cc * J := add_le_add hprincipal hconnection
-    _ = Dtop + (Cp + Cc) * J := by ring
-
-theorem finite_lap_uniform
-    (q : SmoothRiemannianMetric I M) {alpha : Type*}
-    (h : alpha → SmoothRiemannianMetric I M) (A : Set alpha)
-    (n : ℕ) (Clap : ℝ) (hClap_nn : 0 ≤ Clap)
-    (hlap : ∀ t, t ∈ A → ∀ U : SmoothCcTensor q 0 0,
-      tensorL2Inner (I := I) (M := M) q 0 0
-          (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-          (scalarLapDiffCc (I := I) q (h t) U).toFun ≤
-        ((1 : ℝ) / 3) *
-            ‖SmoothCcTensor.toL2
-              (castCcTensorRank (I := I) (M := M) q 0
-                (by omega : 0 + (n + 1) = 1 + n)
-                (iteratedCovGrad (I := I) q 0 0 (n + 1) U))‖ ^ 2 +
-          Clap * ((∑ j ∈ Finset.range (n + 1),
-              ‖iteratedCovGrad (I := I) q 0 0 j U‖) *
-            (∑ j ∈ Finset.range (n + 2),
-              ‖iteratedCovGrad (I := I) q 0 0 j U‖))) :
-    ∃ Cmid : ℝ, 0 ≤ Cmid ∧
-      ∀ t, t ∈ A → ∀ (v : TensorHs (I := I) (M := M) q 0 0 0)
-        (hv : (Function.support v.coeff).Finite),
-        2 * ∑ i ∈ hv.toFinset,
-            tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-              (v.coeff i *
-                tensorL2Coeff (I := I) (M := M)
-                  (tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0)
-                  (SmoothCcTensor.toL2
-                    (scalarLapDiffCc (I := I) q (h t)
-                      (tensorHsSmoothRepr (I := I) (M := M) v hv))) i) ≤
-          ((5 : ℝ) / 3) *
-              (∑ i ∈ hv.toFinset,
-                tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
-                  (v.coeff i) ^ 2) +
-            Cmid *
-              (∑ i ∈ hv.toFinset,
-                tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-                  (v.coeff i) ^ 2) := by
-  classical
-  obtain ⟨Cgap, hCgap_nn, hgap⟩ := cc_dirichlet_gap (I := I) (M := M) q 0 n
-  obtain ⟨Clo, hClo_nn, hlo⟩ := hsJet_le (I := I) (M := M) q 0 n
-  obtain ⟨Chi, hChi_nn, hhi⟩ := hsJet_le (I := I) (M := M) q 0 (n + 1)
-  let Pcoef : ℝ := Clap * Clo * Chi
-  refine ⟨((2 : ℝ) / 3) * Cgap + Pcoef ^ 2, by positivity, ?_⟩
-  intro t ht v hv
-  let U : SmoothCcTensor q 0 0 :=
-    tensorHsSmoothRepr (I := I) (M := M) v hv
-  let L : SmoothCcTensor q 0 0 := scalarLapDiffCc (I := I) q (h t) U
-  let Jlo : ℝ :=
-    ∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) q 0 0 j U‖
-  let Jhi : ℝ :=
-    ∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) q 0 0 j U‖
-  let Hlo : ℝ := ‖ccTensorToHs (I := I) (M := M) q 0 (n : ℝ) U‖
-  let Hhi : ℝ := ‖ccTensorToHs (I := I) (M := M) q 0 ((n + 1 : ℕ) : ℝ) U‖
-  have hcastNorm :
-      ‖SmoothCcTensor.toL2
-          (castCcTensorRank (I := I) (M := M) q 0
-            (by omega : 0 + (n + 1) = 1 + n)
-            (iteratedCovGrad (I := I) q 0 0 (n + 1) U))‖ =
-        ‖SmoothCcTensor.toL2
-          (iteratedCovGrad (I := I) q 0 0 (n + 1) U)‖ := by
-    rw [SmoothCcTensor.norm_toL2, SmoothCcTensor.norm_toL2,
-      DiffBilinOp.norm_castCcTensorRank]
-  have hlapU :
-      tensorL2Inner (I := I) (M := M) q 0 0
-          (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun L.toFun ≤
-        ((1 : ℝ) / 3) *
-            ‖SmoothCcTensor.toL2
-              (iteratedCovGrad (I := I) q 0 0 (n + 1) U)‖ ^ 2 +
-          Clap * (Jlo * Jhi) := by
-    have hmain := hlap t ht U
-    rw [hcastNorm] at hmain
-    simpa only [L, Jlo, Jhi] using hmain
-  have hgapU :
-      ‖SmoothCcTensor.toL2
-          (iteratedCovGrad (I := I) q 0 0 (n + 1) U)‖ ^ 2 ≤
-        Hhi ^ 2 + Cgap * Hlo ^ 2 := by
-    have hn : ((n + 1 : ℕ) : ℝ) = (n : ℝ) + 1 := by norm_num
-    dsimp only [Hhi, Hlo]
-    rw [hn]
-    exact hgap U
-  have hloU : Jlo ≤ Clo * Hlo := by
-    simpa only [Jlo, Hlo] using hlo U
-  have hhiU : Jhi ≤ Chi * Hhi := by
-    have hmain := hhi U
-    simpa only [Jhi, Hhi, show n + 1 + 1 = n + 2 by omega] using hmain
-  have hJlo_nn : 0 ≤ Jlo := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
-  have hJhi_nn : 0 ≤ Jhi := Finset.sum_nonneg (fun _ _ => norm_nonneg _)
-  have hHlo_nn : 0 ≤ Hlo := norm_nonneg _
-  have hprod : Jlo * Jhi ≤ (Clo * Hlo) * (Chi * Hhi) :=
-    mul_le_mul hloU hhiU hJhi_nn (mul_nonneg hClo_nn hHlo_nn)
-  have hrem : Clap * (Jlo * Jhi) ≤ Pcoef * Hlo * Hhi := by
-    calc
-      Clap * (Jlo * Jhi) ≤ Clap * ((Clo * Hlo) * (Chi * Hhi)) :=
-        mul_le_mul_of_nonneg_left hprod hClap_nn
-      _ = Pcoef * Hlo * Hhi := by simp only [Pcoef]; ring
-  have hyoung :
-      2 * (Clap * (Jlo * Jhi)) ≤ Hhi ^ 2 + Pcoef ^ 2 * Hlo ^ 2 := by
-    have hsquare : 0 ≤ (Hhi - Pcoef * Hlo) ^ 2 := sq_nonneg _
-    nlinarith [hrem]
-  have hmain :
-      2 * tensorL2Inner (I := I) (M := M) q 0 0
-          (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun L.toFun ≤
-        ((5 : ℝ) / 3) * Hhi ^ 2 +
-          (((2 : ℝ) / 3) * Cgap + Pcoef ^ 2) * Hlo ^ 2 := by
-    nlinarith [hlapU, hgapU, hyoung]
-  let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0
-  have hrepr (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) q 0 0) :
-      tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 U) i = v.coeff i := by
-    dsimp only [U]
-    rw [SmoothCcTensor.toL2_apply,
-      tensorHsSmoothRepr_toL2 (I := I) (M := M) (le_refl (0 : ℝ)) v hv,
-      tensorHsToL2_tensorL2Coeff (I := I) (M := M) (le_refl (0 : ℝ))]
-  have hhs (m : ℕ) :
-      ccTensorToHs (I := I) (M := M) q 0 (m : ℝ) U =
-        tensorHsOfFiniteSupport (I := I) (M := M) (m : ℝ) v.coeff hv := by
-    apply TensorHs.ext
-    funext i
-    rw [ccTensorToHs_coeff, tensorHsOfFiniteSupport_coeff]
-    exact hrepr i
-  have henergy (m : ℕ) :
-      ‖tensorHsOfFiniteSupport (I := I) (M := M) (m : ℝ) v.coeff hv‖ ^ 2 =
-        ∑ i ∈ hv.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i (m : ℝ) * (v.coeff i) ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum]
-    simp only [tensorHsOfFiniteSupport_coeff]
-    rw [tsum_eq_sum (s := hv.toFinset)]
-    intro i hi
-    have hcoeff : v.coeff i = 0 := by
-      by_contra hne
-      exact hi (hv.mem_toFinset.mpr (Function.mem_support.mpr hne))
-    norm_num [hcoeff]
-  have hmain' :
-      2 * tensorL2Inner (I := I) (M := M) q 0 0
-          (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun L.toFun ≤
-        ((5 : ℝ) / 3) *
-            (∑ i ∈ hv.toFinset,
-              tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
-                (v.coeff i) ^ 2) +
-          (((2 : ℝ) / 3) * Cgap + Pcoef ^ 2) *
-            (∑ i ∈ hv.toFinset,
-              tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-                (v.coeff i) ^ 2) := by
-    dsimp only [Hhi, Hlo] at hmain
-    rw [hhs (n + 1), hhs n, henergy (n + 1), henergy n] at hmain
-    exact hmain
-  have hpair := finite_cc_pair (I := I) (M := M) q 0 n v hv L
-  rw [hpair]
-  simpa only [U, L] using hmain'
+/-- The Galerkin estimate depends only on the common jet bounds. In particular,
+the same constant works for every parameter and every finite mode set. -/
+theorem scalarLapDiff_galerkin_uniform
+    (q : SmoothRiemannianMetric I M) {α : Type*}
+    (gm : α → SmoothRiemannianMetric I M) (A : Set α)
+    (J : ℕ → ℝ) (hJ_nn : ∀ i, 0 ≤ J i)
+    (hdata : ∀ t ∈ A,
+      metricCauchySchwarzBound q
+        (ccTensorBilinSymm q (metricDifferenceCcTensor q (gm t))) (1 / 4) ∧
+      ∀ i x, riemannianFiberNormSq q 0 (2 + i) x
+        ((iteratedCovGrad q 0 2 i (metricDifferenceCcTensor q (gm t))).toSection x) ≤ J i) (n : ℕ) :
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ t ∈ A,
+      ∀ (S : Finset (Parabolic.TensorHeatEquation.TensorEigenIdx q 0 0))
+        (v : TensorHs q 0 0 0) (hv : (Function.support v.coeff).Finite), hv.toFinset ⊆ S →
+        2 * ∑ i ∈ S, tensorSobolevWeight i (n : ℝ) *
+          (v.coeff i * tensorL2Coeff (tensorResolventL2_isCompactOperator q 0 0)
+            (SmoothCcTensor.toL2 (scalarLapDiffCc q (gm t) (tensorHsSmoothRepr v hv))) i) ≤
+          (5 / 3 : ℝ) * (∑ i ∈ S, tensorSobolevWeight i ((n + 1 : ℕ) : ℝ) * (v.coeff i) ^ 2) +
+            D * ∑ i ∈ S, tensorSobolevWeight i (n : ℝ) * (v.coeff i) ^ 2 := by
+  obtain ⟨B, _, L, hB, _, hL, hb, _, hl⟩ := scalarLapDiff_jet_bounds q gm A J hJ_nn hdata
+  obtain ⟨R, hR, hr⟩ := fluxDiv_jet_bdd q (fun t => scalarFluxCoeff q (gm t)) A B hB hb
+  let F := fun i => 2 * R i + 2 * L i
+  have hF : ∀ i, 0 ≤ F i := fun i => add_nonneg (mul_nonneg (by norm_num) (hR i))
+    (mul_nonneg (by norm_num) (hL i))
+  have hf : ∀ i t, t ∈ A → ∀ x, riemannianFiberNormSq q 1 (0 + i) x
+      ((iteratedCovGrad q 1 0 i (scalarLapDiffDrift q (gm t))).toSection x) ≤ F i := by
+    intro i t ht x
+    rw [scalarLapDiffDrift, iteratedCovGrad_add, SmoothCcTensor.toSection_add]
+    exact (riemannianFiberNormSq_add_le q 1 (0 + i) x _ _).trans
+      (add_le_add (mul_le_mul_of_nonneg_left (hr i t ht x) (by norm_num))
+        (mul_le_mul_of_nonneg_left (hl i t ht x) (by norm_num)))
+  obtain ⟨C, hC, hcomm⟩ := metricSlotPairing_commutator q 0 n gm A
+    (fun t => scalarLapDiffCc q (gm t)) (fun t => scalarLapDiffDrift q (gm t))
+    (fun t _ => scalarLapDiffCc_divergence q (gm t)) B F hB hF
+    (by simpa only [scalarFlux_eq_slot] using hb) hf
+  obtain ⟨D, hD, hfinite⟩ := finite_cc_energy_le q 0 n
+    (show (0 : ℝ) ≤ 1 / 3 by norm_num) hC (show (0 : ℝ) < 1 / 2 by norm_num)
+  rw [show 2 * ((1 : ℝ) / 3 + 1 / 2) = 5 / 3 by norm_num] at hfinite
+  refine ⟨D, hD, fun t ht S v hv hsub => hfinite S v hv hsub _ ?_⟩
+  have hp := metricSlotPairing_le q (gm t)
+    (ccTensorBilinSymm q (metricDifferenceCcTensor q (gm t)))
+    (fun y v w => by rw [metricDifference_bilin]; ring)
+    (by norm_num : (1 / 4 : ℝ) < 1) (by norm_num) (hdata t ht).1 0 n (tensorHsSmoothRepr v hv)
+  rw [show ((1 : ℝ) / 4) / (1 - 1 / 4) = 1 / 3 by norm_num] at hp
+  exact (sub_le_iff_le_add'.mp ((le_abs_self _).trans (hcomm t ht _))).trans
+    (add_le_add_left hp _)
 
 theorem cc_a2_uniform
     {D : RealTimeInterval}
@@ -837,78 +428,10 @@ theorem cc_a2_uniform
                       tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
                         (v.coeff i) ^ 2) := by
   classical
-  obtain ⟨tau, htau, htau_one, hreg, hlap⟩ :=
-    cc_lap_uniform (I := I) (M := M) g_fam hG T
-  let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
-  let gm : ℝ → SmoothRiemannianMetric I M := fun s => g_fam ((T : ℝ) - s)
-  let A : Set ℝ := Set.Icc (0 : ℝ) tau
-  refine ⟨tau, htau, htau_one, hreg, fun n => ?_⟩
-  obtain ⟨Clap, hClap_nn, hClap⟩ := hlap n
-  have hlap' : ∀ s, s ∈ A → ∀ U : SmoothCcTensor q 0 0,
-      tensorL2Inner (I := I) (M := M) q 0 0
-          (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun
-          (scalarLapDiffCc (I := I) q (gm s) U).toFun ≤
-        ((1 : ℝ) / 3) *
-            ‖SmoothCcTensor.toL2
-              (castCcTensorRank (I := I) (M := M) q 0
-                (by omega : 0 + (n + 1) = 1 + n)
-                (iteratedCovGrad (I := I) q 0 0 (n + 1) U))‖ ^ 2 +
-          Clap * ((∑ j ∈ Finset.range (n + 1),
-              ‖iteratedCovGrad (I := I) q 0 0 j U‖) *
-            (∑ j ∈ Finset.range (n + 2),
-              ‖iteratedCovGrad (I := I) q 0 0 j U‖)) := by
-    intro s hs U
-    simpa only [q, gm, A] using hClap s hs U
-  obtain ⟨Cmid, hCmid_nn, hcore⟩ :=
-    finite_lap_uniform (I := I) (M := M) q gm A n Clap hClap_nn hlap'
-  refine ⟨Cmid, hCmid_nn, ?_⟩
-  intro s hs F v hv hsub
-  have hcoeff {i} (hi : i ∉ hv.toFinset) : v.coeff i = 0 := by
-    by_contra hne
-    exact hi (hv.mem_toFinset.mpr (Function.mem_support.mpr hne))
-  have hlhs :
-      (∑ i ∈ hv.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-            (v.coeff i * tensorL2Coeff (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator
-                (I := I) (M := M) q 0 0)
-              (SmoothCcTensor.toL2
-                (scalarLapDiffCc (I := I) q (gm s)
-                  (tensorHsSmoothRepr (I := I) (M := M) v hv))) i)) =
-        ∑ i ∈ F,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-            (v.coeff i * tensorL2Coeff (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator
-                (I := I) (M := M) q 0 0)
-              (SmoothCcTensor.toL2
-                (scalarLapDiffCc (I := I) q (gm s)
-                  (tensorHsSmoothRepr (I := I) (M := M) v hv))) i) := by
-    apply Finset.sum_subset hsub
-    intro i hi hiF
-    rw [hcoeff hiF, zero_mul, mul_zero]
-  have hhi :
-      (∑ i ∈ hv.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
-            (v.coeff i) ^ 2) =
-        ∑ i ∈ F,
-          tensorSobolevWeight (I := I) (M := M) i ((n + 1 : ℕ) : ℝ) *
-            (v.coeff i) ^ 2 := by
-    apply Finset.sum_subset hsub
-    intro i hi hiF
-    norm_num [hcoeff hiF]
-  have hlo :
-      (∑ i ∈ hv.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-            (v.coeff i) ^ 2) =
-        ∑ i ∈ F,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-            (v.coeff i) ^ 2 := by
-    apply Finset.sum_subset hsub
-    intro i hi hiF
-    norm_num [hcoeff hiF]
-  have hmain := hcore s (by simpa only [A] using hs) v hv
-  rw [hlhs, hhi, hlo] at hmain
-  simpa only [q, gm, A] using hmain
+  obtain ⟨tau, htau, htau_one, J, hJ, hdata⟩ := metricDifference_slab g_fam hG T
+  exact ⟨tau, htau, htau_one, fun s hs => (hdata s hs).1,
+    scalarLapDiff_galerkin_uniform (g_fam (T : ℝ)) (fun s => g_fam ((T : ℝ) - s))
+      (Set.Icc (0 : ℝ) tau) J hJ (fun s hs => (hdata s hs).2)⟩
 
 end DifferentialGeometry.Analysis.Spectral
 

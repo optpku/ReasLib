@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.AlgebraicTopology.SimplicialObject.HomotopyEquiv.Functor
-public import ReasLib.AlgebraicTopology.SimplicialObject.HomotopyEquiv.QuasiIso
+public import Mathlib.Algebra.Homology.HomotopyCategory
+public import Mathlib.AlgebraicTopology.SimplicialObject.ChainHomotopy
+public import Mathlib.AlgebraicTopology.DoldKan.Normalized
+public import Mathlib.Algebra.Homology.QuasiIso
 public import ReasLib.AlgebraicTopology.SimplicialObject.Underlying.HomotopyEquivalence
 public import Mathlib.Algebra.Category.Grp.Adjunctions
 public import Mathlib.Algebra.Category.Grp.Abelian

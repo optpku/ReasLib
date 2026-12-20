@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.GradientCap
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.CapWindow
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.KernelRadiusFreeBounds
@@ -94,9 +100,9 @@ theorem lieCorrectionZeroMixedConnectionCap (g₀ g_bg : SmoothRiemannianMetric 
           (lieCorrectionZeroMixedConnection (I := I) (M := M) g₀ g₁ g_bg) K := by
   classical
   have hΛ0 : (0 : ℝ) ≤ Λ := le_trans zero_le_one hΛ1
-  obtain ⟨Ctr2, hCtr2_nn, htr2⟩ := trace_grid_rf (I := I) (M := M) 2 g₀ hδ₀
-  obtain ⟨Ctr3, hCtr3_nn, htr3⟩ := trace_grid_rf (I := I) (M := M) 3 g₀ hδ₀
-  obtain ⟨Ctr4, hCtr4_nn, htr4⟩ := trace_grid_rf (I := I) (M := M) 4 g₀ hδ₀
+  obtain ⟨Ctr2, hCtr2_nn, htr2⟩ := trace_grid_uniform (I := I) (M := M) 2 hδ₀
+  obtain ⟨Ctr3, hCtr3_nn, htr3⟩ := trace_grid_uniform (I := I) (M := M) 3 hδ₀
+  obtain ⟨Ctr4, hCtr4_nn, htr4⟩ := trace_grid_uniform (I := I) (M := M) 4 hδ₀
   obtain ⟨Km0, hKm0_nn, hm0⟩ :=
     metricConnectionDifferenceLoweredCoefficient_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ g₀ hδ₀
   obtain ⟨KmB, hKmB_nn, hmB⟩ :=
@@ -143,13 +149,13 @@ theorem lieCorrectionZeroMixedConnectionCap (g₀ g_bg : SmoothRiemannianMetric 
       (∀ (σ : Equiv.Perm (Fin (p + 2))) (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i) x
             ((iteratedCovGrad (I := I) g₀ (p + 2) p i
-              (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ)).toSection x) ≤
+              (reindexedPureTrace g₀ g₁ p σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
             Combinatorics.antidiagonalTupleGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) k) →
       ∀ σ : Equiv.Perm (Fin (p + 2)),
-        HasCapWin (I := I) (M := M) g₀ P (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ)
+        HasCapWin (I := I) (M := M) g₀ P (reindexedPureTrace g₀ g₁ p σ)
           (fun i => C i * antidiagonalTupleGridWindowShiftConstant Λ (i + 1)) := by
     intro p C hC hbd σ
     refine capOfTerm (I := I) (M := M) g₀ P hΛ1 hP0 hP1 _ hC (fun i y => ?_)
@@ -165,14 +171,14 @@ theorem lieCorrectionZeroMixedConnectionCap (g₀ g_bg : SmoothRiemannianMetric 
     rw [hwin]
     exact Combinatorics.antidiagonalTupleGridWindow_mono _ hbnn (by omega)
   have hT2 : ∀ σ : Equiv.Perm (Fin 4),
-      HasCapWin (I := I) (M := M) g₀ P (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 σ) KT2 :=
-    htrace 2 Ctr2 hCtr2_nn (fun σ i x => htr2 g₁ P htie hδ_le hδ0 hδ σ i x)
+      HasCapWin (I := I) (M := M) g₀ P (reindexedPureTrace g₀ g₁ 2 σ) KT2 :=
+    htrace 2 Ctr2 hCtr2_nn (fun σ i x => htr2 g₀ g₁ P htie hδ_le hδ0 hδ σ i x)
   have hT3 : HasCapWin (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour) KT3 :=
-    htrace 3 Ctr3 hCtr3_nn (fun σ i x => htr3 g₁ P htie hδ_le hδ0 hδ σ i x) _
+      (reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour) KT3 :=
+    htrace 3 Ctr3 hCtr3_nn (fun σ i x => htr3 g₀ g₁ P htie hδ_le hδ0 hδ σ i x) _
   have hT4 : HasCapWin (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) KT4 :=
-    htrace 4 Ctr4 hCtr4_nn (fun σ i x => htr4 g₁ P htie hδ_le hδ0 hδ σ i x) _
+      (reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) KT4 :=
+    htrace 4 Ctr4 hCtr4_nn (fun σ i x => htr4 g₀ g₁ P htie hδ_le hδ0 hδ σ i x) _
   have hmcd : ∀ (gb : SmoothRiemannianMetric I M) (Km : ℕ → ℝ), (∀ i, 0 ≤ Km i) →
       (∀ (n : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
@@ -201,7 +207,7 @@ theorem lieCorrectionZeroMixedConnectionCap (g₀ g_bg : SmoothRiemannianMetric 
         (lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g₀ g₁ g_bg σ) Khalf := by
     intro σ
     have htail := capApp (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
+      (reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
       (slotExtendIter (I := I) (M := M) g₀ 0 3 2
         (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀))
       hKT3_nn hKM0_nn hT3 hM0
@@ -210,10 +216,10 @@ theorem lieCorrectionZeroMixedConnectionCap (g₀ g_bg : SmoothRiemannianMetric 
         (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg)) _
       hKMB_nn hKtail_nn hMB htail
     have htr4' := capApp (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) _
+      (reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) _
       hKT4_nn hKmid_nn hT4 hmid
     exact capApp (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 σ) _ hKT2_nn hKtr4_nn (hT2 σ) htr4'
+      (reindexedPureTrace g₀ g₁ 2 σ) _ hKT2_nn hKtr4_nn (hT2 σ) htr4'
   refine capCongr (I := I) (M := M) g₀ P
     (lieCorrectionZeroMixedConnection_eq_expansion (I := I) (M := M) g₀ g₁ g_bg) ?_
   have hsum := capAdd (I := I) (M := M) g₀ P
@@ -222,53 +228,6 @@ theorem lieCorrectionZeroMixedConnectionCap (g₀ g_bg : SmoothRiemannianMetric 
   refine capMono (I := I) (M := M) g₀ P (fun i => ?_) hfin
   have := hKhalf_nn i
   nlinarith [this]
-
-private def aaP3201 : Equiv.Perm (Fin 4) := ⟨![3, 2, 0, 1], ![2, 3, 1, 0], by decide, by decide⟩
-private def aaP2301 : Equiv.Perm (Fin 4) := ⟨![2, 3, 0, 1], ![2, 3, 0, 1], by decide, by decide⟩
-private def aaP3102 : Equiv.Perm (Fin 4) := ⟨![3, 1, 0, 2], ![2, 1, 3, 0], by decide, by decide⟩
-private def aaP1302 : Equiv.Perm (Fin 4) := ⟨![1, 3, 0, 2], ![2, 0, 3, 1], by decide, by decide⟩
-private def aaP1203 : Equiv.Perm (Fin 4) := ⟨![1, 2, 0, 3], ![2, 0, 1, 3], by decide, by decide⟩
-private def aaP2103 : Equiv.Perm (Fin 4) := ⟨![2, 1, 0, 3], ![2, 1, 0, 3], by decide, by decide⟩
-private def aaP102 : Equiv.Perm (Fin 3) := ⟨![1, 0, 2], ![1, 0, 2], by decide, by decide⟩
-private def aaP120 : Equiv.Perm (Fin 3) := ⟨![1, 2, 0], ![2, 0, 1], by decide, by decide⟩
-
-def doublyPermutedConnectionDifferenceQuadraticCoefficient (g₀ g₁ : SmoothRiemannianMetric I M) (ρ : Equiv.Perm (Fin 4))
-    (ρ' : Equiv.Perm (Fin 3)) : SmoothCcTensor g₀ 2 4 :=
-  ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4 (permCoeff (I := I) (M := M) g₀ ρ)
-    (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-      (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3 (permCoeff (I := I) (M := M) g₀ ρ')
-        (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁)))
-
-def permutedConnectionDifferenceQuadraticCoefficient (g₀ g₁ : SmoothRiemannianMetric I M) (ρ : Equiv.Perm (Fin 4)) :
-    SmoothCcTensor g₀ 2 4 :=
-  ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4 (permCoeff (I := I) (M := M) g₀ ρ)
-    (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-      (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
-      (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁))
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem ricciConnectionDifferenceQuadraticKernel_eq_sum (g₀ g₁ : SmoothRiemannianMetric I M) :
-    ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g₀ g₁ =
-      doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP3201 aaP102 +
-        reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 4
-          (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP2301 aaP102) innerCoreInPerm10 +
-        doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP3102 aaP120 +
-        reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 4
-          (permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP1302) innerCoreInPerm10 +
-        permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP1203 +
-        reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 4
-          (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ aaP2103 aaP120) innerCoreInPerm10 := by
-  rw [ricciConnectionDifferenceQuadraticKernel]
-  apply congrArg₂ (· + ·)
-  · apply congrArg₂ (· + ·)
-    · apply congrArg₂ (· + ·)
-      · apply congrArg₂ (· + ·)
-        · apply congrArg₂ (· + ·) <;> rfl
-        · rfl
-      · rfl
-    · rfl
-  · rfl
 
 theorem exists_ricciConnectionDifferenceQuadraticTerm_capWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
@@ -287,65 +246,24 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_capWindow (g₀ : SmoothRi
   obtain ⟨Cins, hCins_nn, hins⟩ := insertAntidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   obtain ⟨Ccd, hCcd_nn, hcd⟩ := riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
   obtain ⟨Kft, hKft_nn, hft⟩ := fourTrAntidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
-  choose S4 hS4_nn hS4 using
-    (fun (ρ : Equiv.Perm (Fin 4)) (i : ℕ) =>
-      exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 4 (4 + i)
-        (iteratedCovGrad (I := I) g₀ 4 4 i (permCoeff (I := I) (M := M) g₀ ρ)))
-  choose S3 hS3_nn hS3 using
-    (fun (ρ : Equiv.Perm (Fin 3)) (i : ℕ) =>
-      exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 3 (3 + i)
-        (iteratedCovGrad (I := I) g₀ 3 3 i (permCoeff (I := I) (M := M) g₀ ρ)))
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : (0 : ℝ) ≤ fr := Nat.cast_nonneg _
-  set SP4 : ℕ → ℝ := fun i => ∑ ρ : Equiv.Perm (Fin 4), S4 ρ i with hSP4_def
-  set SP3 : ℕ → ℝ := fun i => ∑ ρ : Equiv.Perm (Fin 3), S3 ρ i with hSP3_def
-  have hSP4_nn : ∀ i, 0 ≤ SP4 i := fun i => Finset.sum_nonneg (fun ρ _ => hS4_nn ρ i)
-  have hSP3_nn : ∀ i, 0 ≤ SP3 i := fun i => Finset.sum_nonneg (fun ρ _ => hS3_nn ρ i)
   set KIns : ℕ → ℝ := fun i => Cins i * antidiagonalTupleGridWindowShiftConstant Λ (i + 1) with hKIns_def
   have hKIns_nn : ∀ i, 0 ≤ KIns i := fun i =>
     mul_nonneg (hCins_nn i) (antidiagonalTupleGridWindowShiftConstant_nonneg hΛ0 _)
   set KInn : ℕ → ℝ := fun i => fr * (Ccd i * antidiagonalTupleGridWindowShiftConstant Λ (i + 1)) with hKInn_def
   have hKInn_nn : ∀ i, 0 ≤ KInn i := fun i =>
     mul_nonneg hfr_nn (mul_nonneg (hCcd_nn i) (antidiagonalTupleGridWindowShiftConstant_nonneg hΛ0 _))
-  set KIC : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 SP3 KInn with hKIC_def
-  have hKIC_nn : ∀ i, 0 ≤ KIC i := fun i =>
-    operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hSP3_nn hKInn_nn i
-  set KMA : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 KIns KIC with hKMA_def
-  have hKMA_nn : ∀ i, 0 ≤ KMA i := fun i =>
-    operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hKIns_nn hKIC_nn i
-  set KMB : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 KIns KInn with hKMB_def
-  have hKMB_nn : ∀ i, 0 ≤ KMB i := fun i =>
-    operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hKIns_nn hKInn_nn i
-  set KA : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 SP4 KMA with hKA_def
-  have hKA_nn : ∀ i, 0 ≤ KA i := fun i =>
-    operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hSP4_nn hKMA_nn i
-  set KB : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 SP4 KMB with hKB_def
-  have hKB_nn : ∀ i, 0 ≤ KB i := fun i =>
-    operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hSP4_nn hKMB_nn i
-  set KQ : ℕ → ℝ := fun i => KA i + KB i with hKQ_def
-  have hKQ_nn : ∀ i, 0 ≤ KQ i := fun i => by
-    have := hKA_nn i; have := hKB_nn i; simp only [hKQ_def]; linarith
+  let KQ := operatorFieldCompositionGridConstant (E := E) 0 0 KIns KInn
+  have hK36_nn : ∀ i, 0 ≤ 36 * KQ i := fun i =>
+    mul_nonneg (by norm_num) (operatorFieldCompositionGridConstant_nonneg
+      (u := 0) (v := 0) hKIns_nn hKInn_nn i)
   set KFT : ℕ → ℝ := fun i => Kft i * antidiagonalTupleGridWindowShiftConstant Λ (i + 1) with hKFT_def
   have hKFT_nn : ∀ i, 0 ≤ KFT i := fun i =>
     mul_nonneg (hKft_nn i) (antidiagonalTupleGridWindowShiftConstant_nonneg hΛ0 _)
-  have hK94_nn : ∀ i, 0 ≤ 94 * KQ i := fun i => by have := hKQ_nn i; linarith
-  refine ⟨operatorFieldCompositionGridConstant (E := E) 0 0 KFT (fun i => 94 * KQ i),
-    fun i => operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hKFT_nn hK94_nn i, ?_⟩
+  refine ⟨operatorFieldCompositionGridConstant (E := E) 0 0 KFT (fun i => 36 * KQ i),
+    fun i => operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hKFT_nn hK36_nn i, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hP0 hP1
-  have hP4 : ∀ ρ : Equiv.Perm (Fin 4),
-      HasCapWin (I := I) (M := M) g₀ P (permCoeff (I := I) (M := M) g₀ ρ) SP4 := by
-    intro ρ
-    refine capMono (I := I) (M := M) g₀ P (fun i => ?_)
-      (capOfBnd (I := I) (M := M) g₀ P _ (fun i => hS4_nn ρ i) (fun i x => hS4 ρ i x))
-    exact Finset.single_le_sum (f := fun r => S4 r i)
-      (fun r _ => hS4_nn r i) (Finset.mem_univ ρ)
-  have hP3 : ∀ ρ : Equiv.Perm (Fin 3),
-      HasCapWin (I := I) (M := M) g₀ P (permCoeff (I := I) (M := M) g₀ ρ) SP3 := by
-    intro ρ
-    refine capMono (I := I) (M := M) g₀ P (fun i => ?_)
-      (capOfBnd (I := I) (M := M) g₀ P _ (fun i => hS3_nn ρ i) (fun i x => hS3 ρ i x))
-    exact Finset.single_le_sum (f := fun r => S3 r i)
-      (fun r _ => hS3_nn r i) (Finset.mem_univ ρ)
   have hIns : HasCapWin (I := I) (M := M) g₀ P
       (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁) KIns :=
     capOfTerm (I := I) (M := M) g₀ P hΛ1 hP0 hP1 _ hCins_nn
@@ -359,43 +277,16 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_capWindow (g₀ : SmoothRi
         (fun l y => hcd g₁ P htie hδ_le hδ0 hδ l y)
     refine capCongr (I := I) (M := M) g₀ P
       (connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend (I := I) (M := M) g₀ g₁) ?_
-    exact capReindex (I := I) (M := M) g₀ P innerCoreInPerm10
+    exact capReindex (I := I) (M := M) g₀ P perm210
       (capSlotExt (I := I) (M := M) g₀ P hcdcap)
-  have hShapeA : ∀ (ρ : Equiv.Perm (Fin 4)) (ρ' : Equiv.Perm (Fin 3)),
-      HasCapWin (I := I) (M := M) g₀ P (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ρ ρ') KA := by
-    intro ρ ρ'
-    exact capApp (I := I) (M := M) g₀ P _ _ hSP4_nn hKMA_nn (hP4 ρ)
-      (capApp (I := I) (M := M) g₀ P _ _ hKIns_nn hKIC_nn hIns
-        (capApp (I := I) (M := M) g₀ P _ _ hSP3_nn hKInn_nn (hP3 ρ') hInn))
-  have hShapeB : ∀ ρ : Equiv.Perm (Fin 4),
-      HasCapWin (I := I) (M := M) g₀ P (permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ρ) KB := by
-    intro ρ
-    exact capApp (I := I) (M := M) g₀ P _ _ hSP4_nn hKMB_nn (hP4 ρ)
-      (capApp (I := I) (M := M) g₀ P _ _ hKIns_nn hKInn_nn hIns hInn)
-  have hA' : ∀ (ρ : Equiv.Perm (Fin 4)) (ρ' : Equiv.Perm (Fin 3)),
-      HasCapWin (I := I) (M := M) g₀ P (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ρ ρ') KQ :=
-    fun ρ ρ' => capMono (I := I) (M := M) g₀ P
-      (fun i => by have := hKB_nn i; simp only [hKQ_def]; linarith) (hShapeA ρ ρ')
-  have hB' : ∀ ρ : Equiv.Perm (Fin 4),
-      HasCapWin (I := I) (M := M) g₀ P (permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ρ) KQ :=
-    fun ρ => capMono (I := I) (M := M) g₀ P
-      (fun i => by have := hKA_nn i; simp only [hKQ_def]; linarith) (hShapeB ρ)
-  have hKer : HasCapWin (I := I) (M := M) g₀ P
-      (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g₀ g₁) (fun i => 94 * KQ i) := by
-    refine capCongr (I := I) (M := M) g₀ P
-      (ricciConnectionDifferenceQuadraticKernel_eq_sum (I := I) (M := M) g₀ g₁) ?_
-    have hsum := capAdd (I := I) (M := M) g₀ P
-      (capAdd (I := I) (M := M) g₀ P
-        (capAdd (I := I) (M := M) g₀ P
-          (capAdd (I := I) (M := M) g₀ P
-            (capAdd (I := I) (M := M) g₀ P (hA' aaP3201 aaP102)
-              (capReindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hA' aaP2301 aaP102)))
-            (hA' aaP3102 aaP120))
-          (capReindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hB' aaP1302)))
-        (hB' aaP1203))
-      (capReindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hA' aaP2103 aaP120))
-    refine capMono (I := I) (M := M) g₀ P (fun i => ?_) hsum
-    exact le_of_eq (by ring)
+  have hKer : HasCapWin g₀ P (ricciConnectionDifferenceQuadraticKernel g₀ g₁)
+      (fun i => 36 * KQ i) := by
+    intro i x
+    rw [mul_assoc]
+    apply riemannianFiberNormSq_iteratedCovGrad_ricciConnectionDifferenceQuadraticKernel_le
+    intro W hW
+    exact capApp g₀ P _ W hKIns_nn hKInn_nn hIns
+      (fun j y => (hW j y).trans_le (hInn j y)) i x
   have hFT : HasCapWin (I := I) (M := M) g₀ P
       (ricciCometricFourTraceCastG0 (I := I) g₀ g₁) KFT := by
     refine capOfTerm (I := I) (M := M) g₀ P hΛ1 hP0 hP1 _ hKft_nn (fun n y => ?_)
@@ -403,7 +294,7 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_capWindow (g₀ : SmoothRi
     refine le_trans (hft g₁ P htie hδ_le hδ0 hδ n y) ?_
     refine mul_le_mul_of_nonneg_left ?_ (hKft_nn n)
     exact Combinatorics.antidiagonalTupleGridWindow_mono _ hbnn (by omega)
-  exact capApp (I := I) (M := M) g₀ P _ _ hKFT_nn hK94_nn hFT hKer
+  exact capApp (I := I) (M := M) g₀ P _ _ hKFT_nn hK36_nn hFT hKer
 
 end DifferentialGeometry.Integral.Connection
 

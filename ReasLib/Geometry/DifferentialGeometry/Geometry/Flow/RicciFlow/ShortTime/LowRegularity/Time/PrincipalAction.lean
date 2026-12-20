@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.TimeDependentH2
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.TimeDependent
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.DuhamelBootstrap
 
 noncomputable section
@@ -119,101 +125,83 @@ theorem lowRegularityState_ae_le
 def lowRegularityPrincipalSecondOrderActionTime
     (g : SmoothRiemannianMetric I M) {T R : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (metricH1 (I := I) (M := M) g) T)
+    (f : timeL2 (metricH1 g) T)
     (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂timeMeasure T,
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖tensorHsInclusion
         (g := g) (r := 0) (s := 2)
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
-        (maximalRegularityDuhamelSolutionField (I := I) (M := M)
+        (maximalRegularityDuhamelSolutionField
           (1 : ℝ) hT
-          (0 : metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
-    ℝ → (metricH4 (I := I) (M := M) g →L[ℝ]
-      metricH2 (I := I) (M := M) g) :=
-  timeDependentPrincipalOperatorH2 (I := I) (M := M) g hR
-    (lowRegularityStateL2 (I := I) (M := M)
-      g hT f hR hball)
+          (0 : metricThirdOrderSobolev g) f t)‖ ≤ R) :
+    ℝ → (metricH4 g →L[ℝ]
+      metricH2 g) :=
+  timeDependentPrincipalOperator g 2 2 hR (lowRegularityStateL2 g hT f hR hball)
 
 theorem lowRegularityPrincipalSecondOrderActionTime_ae
     (g : SmoothRiemannianMetric I M) {T R : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (metricH1 (I := I) (M := M) g) T)
+    (f : timeL2 (metricH1 g) T)
     (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂timeMeasure T,
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖tensorHsInclusion
         (g := g) (r := 0) (s := 2)
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
-        (maximalRegularityDuhamelSolutionField (I := I) (M := M)
+        (maximalRegularityDuhamelSolutionField
           (1 : ℝ) hT
-          (0 : metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R) :
-    lowRegularityPrincipalSecondOrderActionTime (I := I) (M := M)
+          (0 : metricThirdOrderSobolev g) f t)‖ ≤ R) :
+    lowRegularityPrincipalSecondOrderActionTime
         g hT f hR hball =ᵐ[timeMeasure T]
-      fun t => lowRegularityPrincipalOperatorH2 (I := I) (M := M) g
-        (orderOneH2Iso (I := I) (M := M) g
-          (tensorHsInclusion (I := I) (M := M)
+      fun t => lowRegularityPrincipalOperator g 2 2
+        (orderOneH2Iso g
+          (tensorHsInclusion
             (g := g) (r := 0) (s := 2)
             (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
-            (maximalRegularityDuhamelSolutionField (I := I) (M := M)
+            (maximalRegularityDuhamelSolutionField
               (1 : ℝ) hT
-              (0 : metricThirdOrderSobolev (I := I) (M := M) g) f t))) := by
-  have hstate := lowRegularityState_ae_le (I := I) (M := M)
-    g hT f hR hball
-  have hprincipal := timeDependentPrincipalOperatorH2_ae_eq (I := I) (M := M)
-    g hR
-      (lowRegularityStateL2 (I := I) (M := M)
-        g hT f hR hball) hstate
-  have hfield := lowRegularityState_ae (I := I) (M := M)
-    g hT f hR hball
-  filter_upwards [hprincipal, hfield] with t hp hf
-  simpa only [lowRegularityPrincipalSecondOrderActionTime] using hp.trans (congrArg
-    (lowRegularityPrincipalOperatorH2 (I := I) (M := M) g) hf)
+              (0 : metricThirdOrderSobolev g) f t))) := by
+  have hprincipal := timeDependentPrincipalOperator_ae_eq g 2 2 hR
+    (lowRegularityStateL2 g hT f hR hball) (lowRegularityState_ae_le g hT f hR hball)
+  filter_upwards [hprincipal, lowRegularityState_ae g hT f hR hball] with t hp hf
+  exact hp.trans (congrArg (lowRegularityPrincipalOperator g 2 2) hf)
 
 theorem lowRegularityPrincipalSecondOrderActionTime_measurable_bounded_and_ae_eq
-    (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ (ρ : ℝ) (C : NNReal), 0 < ρ ∧
       ∀ {R : ℝ} (hR : 0 ≤ R), R ≤ ρ →
         ∀ {T : ℝ} (hT : 0 < T)
-          (f : timeL2 (metricH1 (I := I) (M := M) g) T)
+          (f : timeL2 (metricH1 g) T)
           (hball : ∀ᵐ t ∂timeMeasure T,
-            ‖tensorHsInclusion (I := I) (M := M)
+            ‖tensorHsInclusion
               (g := g) (r := 0) (s := 2)
               (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
-              (maximalRegularityDuhamelSolutionField (I := I) (M := M)
+              (maximalRegularityDuhamelSolutionField
                 (1 : ℝ) hT
-                (0 : metricThirdOrderSobolev (I := I) (M := M) g) f t)‖ ≤ R),
+                (0 : metricThirdOrderSobolev g) f t)‖ ≤ R),
           AEStronglyMeasurable
-              (lowRegularityPrincipalSecondOrderActionTime (I := I) (M := M)
+              (lowRegularityPrincipalSecondOrderActionTime
                 g hT f hR hball)
               (timeMeasure T) ∧
             (∀ᵐ t ∂timeMeasure T,
-              ‖lowRegularityPrincipalSecondOrderActionTime (I := I) (M := M)
+              ‖lowRegularityPrincipalSecondOrderActionTime
                 g hT f hR hball t‖ ≤ (C : ℝ) * R) ∧
-            lowRegularityPrincipalSecondOrderActionTime (I := I) (M := M)
+            lowRegularityPrincipalSecondOrderActionTime
                 g hT f hR hball =ᵐ[timeMeasure T]
-              fun t => lowRegularityPrincipalOperatorH2 (I := I) (M := M) g
-                (orderOneH2Iso (I := I) (M := M) g
-                  (tensorHsInclusion (I := I) (M := M)
+              fun t => lowRegularityPrincipalOperator g 2 2
+                (orderOneH2Iso g
+                  (tensorHsInclusion
                     (g := g) (r := 0) (s := 2)
                     (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
-                    (maximalRegularityDuhamelSolutionField (I := I) (M := M)
+                    (maximalRegularityDuhamelSolutionField
                       (1 : ℝ) hT
-                      (0 : metricThirdOrderSobolev (I := I) (M := M) g) f t))) := by
-  obtain ⟨ρ, C, hρ, hdata⟩ :=
-    exists_timeDependentPrincipalOperatorH2_bounds (I := I) (M := M) hDim g
+                      (0 : metricThirdOrderSobolev g) f t))) := by
+  obtain ⟨ρ, C, hρ, hdata⟩ := exists_timeDependentPrincipalOperator_bounds g 2 2
   refine ⟨ρ, C, hρ, ?_⟩
   intro R hR hRρ T hT f hball
-  have hstate := lowRegularityState_ae_le (I := I) (M := M)
-    g hT f hR hball
-  obtain ⟨hmeas, hbound, _⟩ := hdata hR hRρ
-    (lowRegularityStateL2 (I := I) (M := M)
-      g hT f hR hball) hstate
-  exact ⟨by
-      simpa only [lowRegularityPrincipalSecondOrderActionTime] using hmeas,
-    by
-      simpa only [lowRegularityPrincipalSecondOrderActionTime] using hbound,
-    lowRegularityPrincipalSecondOrderActionTime_ae (I := I) (M := M)
-      g hT f hR hball⟩
+  obtain ⟨hmeas, hbound⟩ := hdata hR hRρ
+    (lowRegularityStateL2 g hT f hR hball) (lowRegularityState_ae_le g hT f hR hball)
+  exact ⟨hmeas, Filter.Eventually.of_forall hbound,
+    lowRegularityPrincipalSecondOrderActionTime_ae g hT f hR hball⟩
 
 end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
 

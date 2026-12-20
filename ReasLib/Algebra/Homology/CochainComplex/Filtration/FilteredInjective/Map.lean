@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -43,7 +50,7 @@ omit [F.PreservesMonomorphisms] in
 noncomputable abbrev termwiseComplex
     (I : CochainComplex.FilteredInjectivePlus A) (p : ℤ) : CochainComplex B ℤ :=
   (F.mapCochainComplexPlus.obj
-    ((DecreasingFilteredObject.Finite.Plus.GradedPiece.cochain A p).obj I.obj)).obj
+    ((FilteredObject.Finite.Plus.GradedPiece.cochain A p).obj I.obj)).obj
 
 omit [F.PreservesMonomorphisms] in
 /-- The termwise mapped graded-piece map induced by a morphism of bounded-below
@@ -53,7 +60,7 @@ noncomputable abbrev termwiseComplexMap
     {I J : CochainComplex.FilteredInjectivePlus A} (f : I ⟶ J) (p : ℤ) :
     termwiseComplex F I p ⟶ termwiseComplex F J p :=
   (F.mapHomologicalComplex (up ℤ)).map
-    (((DecreasingFilteredObject.Finite.Plus.GradedPiece.cochain A p).map f.hom).hom)
+    (((FilteredObject.Finite.Plus.GradedPiece.cochain A p).map f.hom).hom)
 
 end GradedPiece
 

@@ -1,6 +1,12 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/SheetFlows/CircuitPrograms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.Circuits
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -12,8 +18,8 @@ namespace Solenoidal.Computing
 open Nat.Partrec
 
 theorem atom_argument : Primrec₂ Atom.argument :=
-  rat_add.comp
-    (rat_mul.comp (Primrec.fst.comp (Primrec.snd.comp .fst))
+  Primrec.rat_add.comp
+    (Primrec.rat_mul.comp (Primrec.fst.comp (Primrec.snd.comp .fst))
       (Primrec.fin_app.comp .snd (Primrec.fst.comp .fst)))
     (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .fst)))
 
@@ -21,10 +27,10 @@ theorem atom_bound : Primrec₂ Atom.bound := by
   let k : Atom×ℚ → ℕ := fun p => p.1.2.2.2
   have hk : Primrec k := Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp .fst))
   exact Primrec.ite (Primrec.eq.comp hk (.const 0))
-    (rat_add.comp (rat_mul.comp (rat_abs.comp (Primrec.fst.comp (Primrec.snd.comp .fst)))
-        (rat_abs.comp .snd)) (rat_abs.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .fst)))))
-    (Primrec.ite (Primrec.eq.comp hk (.const 1)) (.const 16)
-      (rat_nat.comp (Primrec.nat_factorial.comp (Primrec.nat_sub.comp hk (.const 2)))))
+    (Primrec.rat_add.comp (Primrec.rat_mul.comp (Primrec.rat_abs.comp (Primrec.fst.comp (Primrec.snd.comp .fst)))
+        (Primrec.rat_abs.comp .snd)) (Primrec.rat_abs.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .fst)))))
+    (Primrec.ite (Primrec.eq.comp hk (.const 1)) (.const 9)
+      (Primrec.rat_nat.comp (Primrec.nat_factorial.comp (Primrec.nat_sub.comp hk (.const 2)))))
 
 theorem atom_approx : Primrec (fun p : Atom × (Fin 4 → ℚ) × ℕ => Atom.approx p.1 p.2.1 p.2.2) := by
   let k : Atom×(Fin 4 → ℚ)×ℕ → ℕ := fun p => p.1.2.2.2
@@ -32,9 +38,9 @@ theorem atom_approx : Primrec (fun p : Atom × (Fin 4 → ℚ) × ℕ => Atom.ap
   have hq : Primrec (fun p : Atom×(Fin 4 → ℚ)×ℕ => Atom.argument p.1 p.2.1) :=
     atom_argument.comp Primrec.fst (Primrec.fst.comp Primrec.snd)
   have hn : Primrec (fun p : Atom×(Fin 4 → ℚ)×ℕ => p.2.2) := Primrec.snd.comp .snd
-  exact Primrec.ite (Primrec.eq.comp hk (.const 0)) (ball_point.comp hq)
-    (Primrec.ite (Primrec.eq.comp hk (.const 1)) (ball_reciprocalApprox.comp hq hn)
-      (ball_flatApprox.comp ((Primrec.nat_sub.comp hk (.const 2)).pair (hq.pair hn))))
+  exact Primrec.ite (Primrec.eq.comp hk (.const 0)) (Primrec.ratBall_point.comp hq)
+    (Primrec.ite (Primrec.eq.comp hk (.const 1)) (Primrec.ratBall_invDenom.comp hq hn)
+      (Primrec.ratBall_invPowMul.comp ((Primrec.nat_sub.comp hk (.const 2)).pair (hq.pair hn))))
 
 theorem circuit_data {α : Type*} [Primcodable α] [Inhabited α] :
     Primrec (@Circuit.data α _ _) :=
@@ -54,12 +60,12 @@ theorem circuit_sub : Primrec₂ Circuit.sub :=
 theorem circuit_bound : Primrec₂ Circuit.bound := by
   have h := Code.primrec_recOn' (α := Circuit×ℚ) (σ := ℚ) Primrec.fst
     (Primrec.const 0) (Primrec.const 0) (Primrec.const 0) (Primrec.const 0)
-    (rat_add.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))
+    (Primrec.rat_add.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))
       (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))).to₂
-    (rat_mul.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))
+    (Primrec.rat_mul.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))
       (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))).to₂
     (atom_bound.comp (circuit_data.comp (Primrec.fst.comp .snd)) (Primrec.snd.comp .fst)).to₂
-    (rat_abs.comp (circuit_data.comp (Primrec.fst.comp .snd))).to₂
+    (Primrec.rat_abs.comp (circuit_data.comp (Primrec.fst.comp .snd))).to₂
   exact h.of_eq (fun p => by
     induction p.1 with
     | zero | succ | left | right => rfl
@@ -69,15 +75,15 @@ theorem circuit_bound : Primrec₂ Circuit.bound := by
     | rfind' a ha => rfl)
 
 theorem circuit_approx : Primrec (fun p : Circuit×(Fin 4 → ℚ)×ℕ => Circuit.approx p.1 p.2.1 p.2.2) := by
-  have h := Code.primrec_recOn' (α := Circuit×(Fin 4 → ℚ)×ℕ) (σ := QBall) Primrec.fst
-    (Primrec.const (QBall.point 0)) (Primrec.const (QBall.point 0))
-    (Primrec.const (QBall.point 0)) (Primrec.const (QBall.point 0))
-    (ball_add.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))
+  have h := Code.primrec_recOn' (α := Circuit×(Fin 4 → ℚ)×ℕ) (σ := RatBall) Primrec.fst
+    (Primrec.const (RatBall.point 0)) (Primrec.const (RatBall.point 0))
+    (Primrec.const (RatBall.point 0)) (Primrec.const (RatBall.point 0))
+    (Primrec.ratBall_add.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))
       (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))).to₂
-    (ball_mul.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))
+    (Primrec.ratBall_mul.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))
       (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp .snd)))).to₂
     (atom_approx.comp ((circuit_data.comp (Primrec.fst.comp .snd)).pair (Primrec.snd.comp .fst))).to₂
-    (ball_point.comp (circuit_data.comp (Primrec.fst.comp .snd))).to₂
+    (Primrec.ratBall_point.comp (circuit_data.comp (Primrec.fst.comp .snd))).to₂
   exact h.of_eq (fun p => by
     induction p.1 with
     | zero | succ | left | right => rfl
@@ -91,8 +97,8 @@ theorem atom_withKind : Primrec₂ Atom.withKind :=
     ((Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp .fst))).pair .snd))
 
 theorem atom_reflect : Primrec Atom.reflect :=
-  Primrec.fst.pair ((rat_neg.comp (Primrec.fst.comp .snd)).pair
-    ((rat_sub.comp (.const 1) (Primrec.fst.comp (Primrec.snd.comp .snd))).pair
+  Primrec.fst.pair ((Primrec.rat_neg.comp (Primrec.fst.comp .snd)).pair
+    ((Primrec.rat_sub.comp (.const 1) (Primrec.fst.comp (Primrec.snd.comp .snd))).pair
       (Primrec.snd.comp (Primrec.snd.comp .snd))))
 
 theorem circuit_atomDiff : Primrec₂ Circuit.atomDiff := by
@@ -111,7 +117,7 @@ theorem circuit_atomDiff : Primrec₂ Circuit.atomDiff := by
                 (hat _ (atom_reflect.comp .snd) _ (.const 4)))))
           (circuit_sub.comp
             (hat _ .snd _ (Primrec.nat_add.comp (Primrec.nat_sub.comp hk (.const 2)) (.const 4)))
-            (circuit_mul.comp (circuit_const.comp (rat_nat.comp (Primrec.nat_sub.comp hk (.const 2))))
+            (circuit_mul.comp (circuit_const.comp (Primrec.rat_nat.comp (Primrec.nat_sub.comp hk (.const 2))))
               (hat _ .snd _ (Primrec.nat_add.comp (Primrec.nat_sub.comp hk (.const 2)) (.const 3))))))))
     (.const (Circuit.const 0))
 
@@ -191,7 +197,7 @@ theorem wrapRat_correct (q : Fin 4 → ℚ) : ofRational (wrapRat q) =
   · ext j
     fin_cases j <;> simp [ofRational,wrapRat,wrapSpace,Rat.cast_fract]
 
-def jetApprox (e : Fin 3 → Circuit) (a : List (Fin 4)) (q : Fin 4 → ℚ) (n : ℕ) : Fin 3 → QBall :=
+def jetApprox (e : Fin 3 → Circuit) (a : List (Fin 4)) (q : Fin 4 → ℚ) (n : ℕ) : Fin 3 → RatBall :=
   fun j => approx (mixed (e j) a) (wrapRat q) n
 
 end Circuit
@@ -230,7 +236,7 @@ theorem circuit_periodic_approx {u : Field} (hu : Smooth u) (hx : SpatiallyPerio
     (ht : OnePeriodic u) {e : Fin 3 → Circuit}
     (he : Set.EqOn (fun z => u z.1 z.2) (fun z => Circuit.field e z.1 z.2) closedPeriodCell)
     (a : List (Fin 4)) (q : Fin 4 → ℚ) (j : Fin 3) :
-    QBall.Approximates (fun n => Circuit.jetApprox e a q n j)
+    RatBall.Approximates (fun n => Circuit.jetApprox e a q n j)
       (mixedDerivative u a (Circuit.ofRational q) j) := by
   rw [circuit_periodic_jet hu hx ht he, Circuit.mixed_field,← Circuit.wrapRat_correct]
   exact Circuit.approximates _ _
@@ -242,7 +248,7 @@ theorem fin_sum_rat {α : Type*} [Primcodable α] {n : ℕ} {f : α → Fin n �
   induction n with
   | zero => simpa using (Primrec.const (0:ℚ) : Primrec (fun _ : α => (0:ℚ)))
   | succ n ih =>
-    simpa [Fin.sum_univ_succ] using rat_add.comp (hf 0) (ih (fun i => hf i.succ))
+    simpa [Fin.sum_univ_succ] using Primrec.rat_add.comp (hf 0) (ih (fun i => hf i.succ))
 
 theorem circuit_jetBound (e : Fin 3 → Circuit) : Primrec (Circuit.jetBound e) :=
   fin_sum_rat (fun j => circuit_bound.comp (circuit_mixed.comp (.const (e j)) .id) (.const 10))
@@ -250,12 +256,12 @@ theorem circuit_jetBound (e : Fin 3 → Circuit) : Primrec (Circuit.jetBound e) 
 theorem circuit_wrapRat : Primrec Circuit.wrapRat := by
   apply Primrec.fin_curry.mpr
   apply Primrec₂.mk
-  exact rat_mul.comp
+  exact Primrec.rat_mul.comp
     (Primrec.ite (Primrec.eq.comp .snd (.const 0)) (.const 1) (.const 10))
-    (rat_sub.comp
-      (rat_div.comp Primrec.fin_app
+    (Primrec.rat_sub.comp
+      (Primrec.rat_div.comp Primrec.fin_app
         (Primrec.ite (Primrec.eq.comp .snd (.const 0)) (.const 1) (.const 10)))
-      (rat_int.comp (rat_floor.comp (rat_div.comp Primrec.fin_app
+      (Primrec.rat_int.comp (Primrec.rat_floor.comp (Primrec.rat_div.comp Primrec.fin_app
         (Primrec.ite (Primrec.eq.comp .snd (.const 0)) (.const 1) (.const 10))))))
 
 theorem circuit_jetApprox (e : Fin 3 → Circuit) :

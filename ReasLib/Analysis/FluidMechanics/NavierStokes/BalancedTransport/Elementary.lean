@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/Elementary.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.NumericAlgebra
 
@@ -189,7 +193,7 @@ lemma smoothTransition {f : (Fin d → ℝ) → ℝ} (hf : Elementary f) :
   have hρ' : Elementary (fun x => expNegInvGlue (1 - f x)) := by
     simpa only [rhoJet_zero] using (one.sub hf).rho 0
   have hi := (hρ.add hρ').inv 8 (fun x => by
-    simpa using transition_denom_lower (f x))
+    simpa using expNegInvGlue.one_div_nine_le_denom (f x))
   simpa only [Real.smoothTransition, div_eq_mul_inv] using hρ.mul hi
 
 end BalancedTransport.Effectivity.Elementary

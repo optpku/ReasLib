@@ -2,14 +2,21 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import ReasLib.CategoryTheory.DerivedCategory.Bounded.Homology
-public import ReasLib.CategoryTheory.Filtration.Complex.Realization.Abutment
-public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import ReasLib.CategoryTheory.Filtration.Complex.Convergence
 public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.CategoryTheory.Abelian.RightDerived
 
 /-!
 # Grothendieck Spectral Sequences

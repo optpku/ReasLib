@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Topology.Algebra.OpenSubgroup
 import ReasLib.NumberTheory.ClassFieldTheory.Places.ProfiniteGalois
 
 set_option autoImplicit false

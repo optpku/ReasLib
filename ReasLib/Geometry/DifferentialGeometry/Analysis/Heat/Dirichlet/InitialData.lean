@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Dirichlet.Semigroup
 
 noncomputable section
@@ -67,7 +73,7 @@ theorem dirichletHeatSemigroup_initial_data
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) :
     dirichletHeatSemigroup g 0 u₀ = u₀ := by
   rw [dirichletHeatSemigroup_apply]
-  have hzero := abstractSpectralSemigroup_apply_zero
+  have hzero := HilbertBasis.heatSemigroup_zero
     (dirichletLaplacianHilbertBasis g)
     (fun i => dirichletLaplacianEigenvalue_nonneg i)
   have hzero' := congrArg
@@ -89,11 +95,11 @@ theorem dirichletHeatSemigroup_tendsto_initial_data
     Tendsto (fun t : ℝ => dirichletHeatSemigroup g t u₀)
       (𝓝[Set.Ici (0 : ℝ)] 0) (𝓝 u₀) := by
   change Tendsto
-    (fun t : ℝ => abstractSpectralSemigroup
+    (fun t : ℝ => HilbertBasis.heatSemigroup
       (dirichletLaplacianHilbertBasis g)
       (fun i => dirichletLaplacianEigenvalue_nonneg i) t u₀)
     (𝓝[Set.Ici (0 : ℝ)] 0) (𝓝 u₀)
-  exact abstractSpectralSemigroup_continuous_at_zero
+  exact HilbertBasis.heatSemigroup_continuous_at_zero
     (dirichletLaplacianHilbertBasis g)
     (fun i => dirichletLaplacianEigenvalue_nonneg i) u₀
 

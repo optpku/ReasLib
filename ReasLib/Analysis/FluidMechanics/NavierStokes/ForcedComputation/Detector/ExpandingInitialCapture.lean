@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingInitialCapture.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.PlaneUnitImpulse
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.PlaneWeightedEvolution
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingMovingCutoff
@@ -41,22 +46,22 @@ theorem initial_concentration_capture
     (hwm : ∀ t ∈ Icc 0 T, (∫ x, w t x) ≤ 1)
     (hb : 0 ≤ b) (hbT : b ≤ T)
     (haz : ∀ t ∈ Ioo 0 b, a t = fun _ => 0) :
-    smoothRamp 0 1 b - ν * (R⁻¹ ^ 2 * C) * b ≤
+    Real.smoothStep 0 1 b - ν * (R⁻¹ ^ 2 * C) * b ≤
       ∫ x, concentrationCutoff R p x * w b x := by
   let φ := concentrationCutoff R p
-  let F : ℝ → ℝ := fun t => (∫ x, φ x * w t x) - smoothRamp 0 1 t
+  let F : ℝ → ℝ := fun t => (∫ x, φ x * w t x) - Real.smoothStep 0 1 t
   let L := R⁻¹ ^ 2 * C
   have hL : 0 ≤ L := mul_nonneg (sq_nonneg _) hC
   have hφ := concentrationCutoff_smooth R p
   have hc := concentrationCutoff_compactSupport (by linarith : 0 < R) p
   have hcont : ContinuousOn F (Icc 0 b) :=
     ((hw.test_integral_continuousOn hφ hc).sub
-      (smoothRamp_smooth 0 1).continuous.continuousOn).mono (Icc_subset_Icc le_rfl hbT)
+      (Real.smoothStep.contDiff 0 1).continuous.continuousOn).mono (Icc_subset_Icc le_rfl hbT)
   have hder (t : ℝ) (ht : t ∈ Ioo 0 b) :
       ∃ d, HasDerivAt F d t ∧ -(ν * L) ≤ d := by
     have htT : t ∈ Ioo 0 T := ⟨ht.1, ht.2.trans_le hbT⟩
     have hi := hw.test_integral_derivative ha (unitImpulse_smooth p) hdiv hφ hc htT
-    have he : (∫ x, φ x * unitImpulse p t x) = smoothPulse 0 1 t := by
+    have he : (∫ x, φ x * unitImpulse p t x) = Real.smoothPulse 0 1 t := by
       simp_rw [show ∀ x, φ x * unitImpulse p t x = unitImpulse p t x from
         concentrationCutoff_mul_unitImpulse hR p t]
       exact unitImpulse_mass p t
@@ -68,10 +73,10 @@ theorem initial_concentration_capture
         ν * (w t x * scalarLaplacian φ x) from fun x => by ring]
       exact integral_const_mul _ _
     rw [he, hg] at hi
-    have hd := hi.sub ((smoothRamp_smooth 0 1).differentiable (by simp) t).hasDerivAt
+    have hd := hi.sub ((Real.smoothStep.contDiff 0 1).differentiable (by simp) t).hasDerivAt
     have hd' : HasDerivAt F (ν * ∫ x, w t x * scalarLaplacian φ x) t := by
       convert hd using 1
-      simp [smoothPulse]
+      simp [Real.smoothPulse]
     refine ⟨_, hd', ?_⟩
     have hlap := concentrationCutoff_laplacian hΔ R p
     have heabs : (∫ x, |w t x|) = ∫ x, w t x := by
@@ -99,7 +104,7 @@ theorem initial_concentration_capture
   have hzero : F 0 = 0 := by
     dsimp [F]
     rw [hw.initial]
-    simp [smoothRamp_before (by norm_num : (0 : ℝ) < 1) le_rfl]
+    simp [Real.smoothStep.eq_zero (by norm_num : (0 : ℝ) < 1) le_rfl]
   rw [hzero] at hinc
   dsimp [F, L, φ] at hinc
   linarith

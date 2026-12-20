@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LinearTerms
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
@@ -115,17 +121,12 @@ theorem low1_pair_h4_uniform
       (mul_nonneg (hB1 1 zero_le_one) hy)
   have hT2one : x ≤ 1 := by
     exact hT2.trans hR1
-  have hzeroHs (σ : ℝ) :
-      ccTensorToHs (I := I) (M := M) g 2 σ
-          (0 : SmoothCcTensor g 0 2) = 0 := by
-    have h := ccTensorToHs_smul (I := I) (M := M) g 2 σ 0 T
-    simpa using h
   have hD1 :
       (∑ j ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 3 2 j D1‖ ^ 2) ≤ A ^ 2 := by
     have hraw := hcoeff g hEq hjet T 0 hδ hδZ 1 y
-      zero_le_one hy hT2one (by rw [hzeroHs, norm_zero]; exact zero_le_one)
-      (le_refl y) (by rw [hzeroHs, norm_zero]; exact hy)
+      zero_le_one hy hT2one (by rw [ccTensorToHs_zero, norm_zero]; exact zero_le_one)
+      (le_refl y) (by rw [ccTensorToHs_zero, norm_zero]; exact hy)
     simpa only [D1, A, x, y] using hraw
   have hY :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ ≤
@@ -138,22 +139,21 @@ theorem low1_pair_h4_uniform
   let LY : SmoothCcTensor g 0 2 :=
     oneMinusConnLapSmooth (I := I) g 0 2 Y
   have hL2T : ‖L2T‖ = z := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 2 T
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (4 : ℝ) T‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ =
       ‖SmoothCcTensor.toL2 L2T‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [z,
-      norm_ccHs_eq_smoothHs] using heven.symm
+    simpa only [z] using heven.symm
   have hLY : ‖LY‖ =
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 1 Y
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) Y‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Y‖ =
       ‖SmoothCcTensor.toL2 LY‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
     simpa only [
-      norm_ccHs_eq_smoothHs] using heven.symm
+     ] using heven.symm
   have hpair :
       |tensorL2Inner (I := I) (M := M) g 0 2 L2T.toFun LY.toFun| ≤
         ‖L2T‖ * ‖LY‖ := by

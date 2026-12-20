@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.LinearAlgebra.Dual.BaseChange
-public import ReasLib.Algebra.Module.RelativeDualizing
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.OpenImmersion.BasicOpen
+public import ReasLib.LinearAlgebra.TensorProduct.RightModule
+public import ReasLib.RingTheory.QuasiFinite.FiniteType
 
 /-!
 # The algebra map for base change of a finite model
@@ -23,7 +26,7 @@ algebra structure over `B ⊗[R] C'`.
 @[expose] public section
 
 open AlgebraicGeometry
-open scoped Algebra.DualModule TensorProduct TensorProduct.Right
+open scoped TensorProduct TensorProduct.Right
 
 universe u v
 

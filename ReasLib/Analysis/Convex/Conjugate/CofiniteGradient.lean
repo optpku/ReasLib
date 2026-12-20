@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -122,7 +123,7 @@ private theorem isBounded_primalWitnesses_of_gradient_escape
     have hImageBounded :
         Bornology.IsBounded
           ((e : EuclideanSpace ℝ (Fin n) →L[ℝ] (Fin n → ℝ)) '' Set.range primalSeq) :=
-      (e : EuclideanSpace ℝ (Fin n) →L[ℝ] (Fin n → ℝ)).lipschitz.isBounded_image hPrimalBounded
+      (e : EuclideanSpace ℝ (Fin n) →L[ℝ] (Fin n → ℝ)).lipschitzWith.isBounded_image hPrimalBounded
     have hImageEq :
         ((e : EuclideanSpace ℝ (Fin n) →L[ℝ] (Fin n → ℝ)) '' Set.range primalSeq) =
           Set.range xSeq := by
@@ -180,7 +181,7 @@ private theorem isBounded_primalWitnesses_of_gradient_escape
         Bornology.IsBounded
           (((e.symm : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n))) ''
             Set.range (fun k : ℕ => xStarSeq (φ k))) :=
-      (e.symm : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n)).lipschitz.isBounded_image hDualSubseqBounded
+      (e.symm : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n)).lipschitzWith.isBounded_image hDualSubseqBounded
     have hImageEq :
         (((e.symm : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n))) ''
             Set.range (fun k : ℕ => xStarSeq (φ k))) =
@@ -270,7 +271,7 @@ private theorem isBounded_primalWitnesses_of_cofinite
     (Metric.closedBall 0 R) (fun y _ => hp.2.2 y (mem_univ y))
     ((convexFunctionOn_univ_iff_is_convex_function G).mp hp.1)
     (isCompact_closedBall _ _) (by rw [hdom, interior_univ]; exact subset_univ _)
-  apply ((supportingSlopeEquiv n).symm.toContinuousLinearMap.lipschitz.isBounded_image hb).subset
+  apply ((supportingSlopeEquiv n).symm.toContinuousLinearMap.lipschitzWith.isBounded_image hb).subset
   rintro _ ⟨i, rfl⟩
   refine ⟨supportingSlopeEquiv n (xSeq i), mem_iUnion₂.mpr ⟨xStarSeq i, ?_, ?_⟩,
     (supportingSlopeEquiv n).symm_apply_apply _⟩
@@ -459,7 +460,7 @@ theorem isCofinite_iff_gradient_norm_tendsto_atTop
         Bornology.IsBounded
           (((e : EuclideanSpace ℝ (Fin n) →L[ℝ] (Fin n → ℝ)) ''
             Set.range (fun k : ℕ => gradient f (xSeq (φ k))))) :=
-      (e : EuclideanSpace ℝ (Fin n) →L[ℝ] (Fin n → ℝ)).lipschitz.isBounded_image hGradientSubseqBounded
+      (e : EuclideanSpace ℝ (Fin n) →L[ℝ] (Fin n → ℝ)).lipschitzWith.isBounded_image hGradientSubseqBounded
     have hDualSubseqImageEq :
         (((e : EuclideanSpace ℝ (Fin n) →L[ℝ] (Fin n → ℝ)) ''
             Set.range (fun k : ℕ => gradient f (xSeq (φ k))))) =
@@ -487,7 +488,7 @@ theorem isCofinite_iff_gradient_norm_tendsto_atTop
         Bornology.IsBounded
           (((e.symm : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n)) ''
             Set.range (fun k : ℕ => e (xSeq (φ k))))) :=
-      e.symm.toContinuousLinearMap.lipschitz.isBounded_image hCoordinateSubseqBounded
+      e.symm.toContinuousLinearMap.lipschitzWith.isBounded_image hCoordinateSubseqBounded
     have hPrimalSubseqImageEq :
         (((e.symm : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n)) ''
             Set.range (fun k : ℕ => e (xSeq (φ k))))) =

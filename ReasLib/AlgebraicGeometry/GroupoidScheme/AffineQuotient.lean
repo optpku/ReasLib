@@ -2,16 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.InvariantSpectrum.FiniteLocallyFree
+import ReasLib.Algebra.Amitsur.Complex
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.InvariantSpectrum.Quotient
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.Representability
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Subcanonical
 
 /-!
 # Affine quotients of finite locally free groupoid schemes

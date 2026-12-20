@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,8 +12,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.SmoothFiber
 public import Mathlib.Data.List.TFAE
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.AtPoint
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Differentials
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
 
 /-!
 # Local criteria for smooth morphisms

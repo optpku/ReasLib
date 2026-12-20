@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyFrontier
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauFrontierReduction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonDensity
@@ -5,6 +11,10 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
 
 noncomputable section
+
+open DifferentialGeometry.Topology (diskBoundary)
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
@@ -37,10 +47,10 @@ theorem smooth_exact_disk_density_of_plateauSmoothLoopDiskDensity
     (hd : PlateauSmoothLoopDiskDensity (I := I) (Q := Q) g)
     (γ : RegularLoop I Q)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop))
-    (v : DiskCompetitor g γ.toContinuousLoop) :
+    (v : Geometry.DiskCompetitor g γ.toContinuousLoop) :
     ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
       (∀ j θ, (w j).map (diskBoundary θ) = γ θ) ∧
-      Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map)) :=
+      Tendsto (fun j => Geometry.riemannianDiskArea g (w j).map) atTop (𝓝 (Geometry.riemannianDiskArea g v.1.map)) :=
   hd γ.toContinuousLoop hγ v
 
 omit hSigma in
@@ -50,7 +60,7 @@ theorem conformal_disk_producer_of_plateauSpanningFrontier
     ∃ u : SmoothDisk (I := I) (Q := Q), ∃ σ : SmoothWeaklyMonotoneCircleMap,
       (∀ θ, u.map (diskBoundary θ) = γ (σ.map θ)) ∧ u.IsConformal g ∧ u.IsHarmonic g ∧
       ∀ v : SmoothDisk (I := I) (Q := Q),
-        (∀ θ, v.map (diskBoundary θ) = γ θ) → diskArea g u.map ≤ diskArea g v.map := by
+        (∀ θ, v.map (diskBoundary θ) = γ θ) → Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map := by
   refine ⟨F.disk, F.sigma, F.trace, F.conformal, F.harmonic, ?_⟩
   intro v hv
   obtain ⟨w, hw⟩ := v.exists_lipschitz g
@@ -61,7 +71,7 @@ omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
 theorem not_forall_plateauDiskDensity_standardEuclideanLine :
     ¬ ∀ γ : DifferentialGeometry.Topology.freeLoop ℝ,
       PlateauDiskDensity (I := 𝓘(ℝ, ℝ)) (Q := ℝ)
-        (Geometry.standardEuclideanMetric ℝ) γ :=
+        (DifferentialGeometry.euclideanMetric (E := ℝ)) γ :=
   fun h => not_plateauDiskDensity_chordLengthLoop (h chordLengthLoop)
 
 section StandardEuclideanConstDisk
@@ -100,8 +110,8 @@ theorem rfs_plateau_upper_comparison_of_diskCompetitorMinimizer_and_firstVariati
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
     (hconformal : u.IsConformal (W.family.metric t₀))
     (hharmonic : u.IsHarmonic (W.family.metric t₀))
-    (hmin : ∀ v : DiskCompetitor (W.family.metric t₀) (gamma t₀).toContinuousLoop,
-      diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.1.map)
+    (hmin : ∀ v : Geometry.DiskCompetitor (W.family.metric t₀) (gamma t₀).toContinuousLoop,
+      Geometry.riemannianDiskArea (W.family.metric t₀) u.map ≤ Geometry.riemannianDiskArea (W.family.metric t₀) v.1.map)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
     (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
       (univ ×ˢ Icc a b))
@@ -111,27 +121,25 @@ theorem rfs_plateau_upper_comparison_of_diskCompetitorMinimizer_and_firstVariati
     let Vv := u.isotopyVelocity Phi (Icc a b) t₀ hid
     let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
     let variation := (1 / 2 : ℝ) *
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension metricTerm z) -
+      (∫ z in Metric.closedBall (0 : ℂ) 1, Geometry.diskExtension metricTerm z) -
         u.boundaryFlux (W.family.metric t₀) Vv
-    IntegrableOn (diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
+    IntegrableOn (Geometry.diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryFluxDensity (W.family.metric t₀) Vv) volume 0 1 ∧
       (∀ t ∈ Icc a b,
-        loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t ≤
+        leastSpanningAreaAlong W.family.metric (fun v => (gamma v).toContinuousLoop) t ≤
           u.transportedArea W.family.metric Phi t) ∧
-      loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀ =
+      leastSpanningAreaAlong W.family.metric (fun v => (gamma v).toContinuousLoop) t₀ =
         u.transportedArea W.family.metric Phi t₀ ∧
       HasDerivWithinAt (u.transportedArea W.family.metric Phi) variation (Icc a b) t₀ ∧
       ∀ epsilon > 0, ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t₀ + h ≤ b →
-        (loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) (t₀ + h) -
-          loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
+        (leastSpanningAreaAlong W.family.metric (fun v => (gamma v).toContinuousLoop) (t₀ + h) -
+          leastSpanningAreaAlong W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
             variation + epsilon := by
-  classical
-  let c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E :=
-    DifferentialGeometry.Geometry.Topology.standardModelCopy (I := I) (M := Q)
-      (e := ContinuousLinearEquiv.refl ℝ E)
-  let _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
-  exact rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_boundaryFlux c W t₀ ht₀
-    gamma hgamma hemb himm hctr u sigma htrace hconformal hharmonic hmin Phi hPhi hid hboundary
-    V.flux_integrable V.hasDerivWithinAt
+  let F : PlateauSpanningFrontier (W.family.metric t₀) (gamma t₀).toContinuousLoop :=
+    ⟨u, sigma, htrace, hconformal, hharmonic, hmin⟩
+  have C := rfs_plateau_upper_comparison_of_frontiers W t₀ ht₀ gamma hgamma hemb himm hctr
+    F Phi hPhi hid hboundary V
+  exact ⟨C.metric_integrable, C.flux_integrable, C.area_le, C.contact,
+    C.hasDerivWithinAt, C.slope_le ht₀⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Width

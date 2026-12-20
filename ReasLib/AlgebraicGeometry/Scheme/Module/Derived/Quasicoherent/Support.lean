@@ -2,12 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedSubset.Derived.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Affine
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.CardinalGeneration
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.RingedSpace
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Basic
 
 /-!
 # Closed support on affine schemes

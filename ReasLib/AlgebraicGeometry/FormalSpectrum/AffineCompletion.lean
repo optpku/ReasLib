@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,7 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Constructible
 public import Mathlib.Topology.Sets.Closeds
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AffineTypes
-public import ReasLib.AlgebraicGeometry.FormalSpectrum.Colimit
+public import ReasLib.AlgebraicGeometry.FormalSpectrum.QuotientDiagram
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.PowerStages
 public import ReasLib.RingTheory.AdicCompletion.Topology
 

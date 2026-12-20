@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.LoopSpace.GenericApproximation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyExtension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ContractibleLoopPerturbation
@@ -5,6 +11,8 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Convergence
 import Mathlib.Analysis.SpecificLimits.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 noncomputable section
 
@@ -101,8 +109,8 @@ theorem rfs_csf_generic_curves_of_slicewiseEmbedding
       ((∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
         (∀ j t, t ∈ Icc a b → ContinuousMap.Nullhomotopic (approximants j t)) ∧
         ∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
-          |loopFamilyLeastArea B.family.metric (approximants j) t -
-            loopFamilyLeastArea B.family.metric γ t| < ε) := by
+          |leastSpanningAreaAlong B.family.metric (approximants j) t -
+            leastSpanningAreaAlong B.family.metric γ t| < ε) := by
   refine ⟨fun _ => γ, ?_, ?_, ?_, ?_⟩
   · intro j
     exact ⟨hγ, hi, ⟨∅, fun t ht _ => hemb t ht⟩⟩
@@ -251,7 +259,7 @@ theorem exists_generic_loopFamily_approximation_sequence
       ((∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
         (∀ j t, t ∈ Icc a b → ContinuousMap.Nullhomotopic (approximants j t)) ∧
         ∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
-          |loopFamilyLeastArea g (approximants j) t - loopFamilyLeastArea g γ t| < ε) := by
+          |leastSpanningAreaAlong g (approximants j) t - leastSpanningAreaAlong g γ t| < ε) := by
   let _ : Nonempty M := ⟨γ a 0⟩
   let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   obtain ⟨r, U, hU, heU, hr, hleft⟩ :=

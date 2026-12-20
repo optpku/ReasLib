@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Cohomology
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Grothendieck
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
 /-!

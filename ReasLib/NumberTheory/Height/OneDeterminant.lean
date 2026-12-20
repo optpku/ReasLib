@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.InnerProductSpace.HilbertSchmidt
 import ReasLib.NumberTheory.Height.PadicFamilies
 
 attribute [local instance] instFactPrimeValNat
@@ -77,9 +83,8 @@ lemma finrank_sub_le_re_inner_dyadSum [FiniteDimensional ℂ H] (P : EuclideanSp
   obtain u := stdOrthonormalBasis ℂ U, congrArg re (trace_comp_comm' U.subtype
     (U.orthogonalProjectionOnto ∘ₗ (1 - P.adjoint ∘ₗ P))),
     ((stdOrthonormalBasis ℂ A).sum_sq_norm_inner_right <| orthogonalProjectionOnto _ ·)
-  have B (T : End ℂ H) : ∑ i, ‖T (P (basisFun n ℂ i))‖ ^ 2 ≥ ∑ j, ‖T (P (u j))‖ ^ 2
-  simp_rw [← b.sum_sq_norm_inner_left, ← adjoint_inner_right, @sum_comm m, sum_sq_norm_inner_right]
-  grw [Orthonormal.sum_inner_products_le]; exact u.orthonormal
+  have B (T : End ℂ H) : ∑ i, ‖T (P (basisFun n ℂ i))‖ ^ 2 ≥ ∑ j, ‖T (P (u j))‖ ^ 2 :=
+    (u.orthonormal.comp_linearIsometry U.subtypeₗᵢ).sum_norm_sq_map_le (T ∘ₗ P) (basisFun n ℂ)
   simp_all [trace_eq_sum_inner _ (basisFun ..), trace_eq_sum_inner _ u, ← ofReal_pow, norm_sub_rev,
     norm_coe, inner_sub_right, inner_single_left, adjoint_inner_right, -map_sub, sub_eq_iff_eq_add']
   grw (transparency := .all) [re_le_norm, PiLp.norm_apply_le, norm_starProjection_apply_le, ← B,

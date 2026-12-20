@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.FieldTheory.Finite.GaloisField
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Characteristic
-public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.Geometric
+public import ReasLib.AlgebraicGeometry.Scheme.Characteristic.Prime
+public import ReasLib.Algebra.CharP.Frobenius
+public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
 /-!
 # The rank of a finite field over its prime field

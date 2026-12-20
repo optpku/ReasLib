@@ -2,18 +2,41 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ZeroScheme
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
-public import ReasLib.AlgebraicGeometry.ChowGroup.Localization
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection
 public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveLineFamily.Section
-public import ReasLib.AlgebraicGeometry.BivariantClass.FlatPullback
-public import ReasLib.AlgebraicGeometry.BivariantClass.ZeroScheme
-public import ReasLib.AlgebraicGeometry.ChowCohomology
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Over.Composition
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree
+import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.GenericPoints
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Composition
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Sections
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Localization
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Dominant.Integral
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Support
+public import ReasLib.AlgebraicGeometry.Scheme.Topology.MinimalSpecialization
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.ZeroDivisor
+import ReasLib.RingTheory.Localization.TotalQuotient
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleComponent
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Spectral.ConstructibleTopology
+import ReasLib.AlgebraicGeometry.Scheme.Topology.Valuation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Stalk
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.PullbackStalk
+public import ReasLib.RingTheory.LocalRing.TameSymbol.Determinant
 public import ReasLib.AlgebraicGeometry.BivariantClass.Cospan.ProperPushforward
 
 /-!

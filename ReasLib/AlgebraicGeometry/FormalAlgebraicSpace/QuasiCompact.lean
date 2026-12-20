@@ -2,15 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Reduction
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Reduction.AlgebraicSpace
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.EtaleCover
+public import ReasLib.AlgebraicGeometry.Presheaf.Reduction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable.Property
 
 /-!
 # Quasi-compact formal algebraic spaces and morphisms

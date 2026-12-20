@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotCoefficient
@@ -53,10 +59,10 @@ theorem operatorFieldComposition_hn_sup_bound (g : SmoothRiemannianMetric I M) (
   choose G hG hgrid using fun j : ℕ =>
     exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
       (I := I) (M := M) g r p c r j
-  refine ⟨fun n => ∑ j ∈ Finset.range (n + 1), operatorFieldApplicationGdiag (E := E) j * G j, ?_, ?_⟩
+  refine ⟨fun n => ∑ j ∈ Finset.range (n + 1), diagonalGridGrowthFactor (E := E) j * G j, ?_, ?_⟩
   · intro n
     exact Finset.sum_nonneg fun j _ =>
-      mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j) (hG j)
+      mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) j) (hG j)
   intro n Φ W A B hA hB hΦsup hWsup
   set SΦ : ℝ := ∑ j ∈ Finset.range (n + 1),
     ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 with hSΦ_def
@@ -68,7 +74,7 @@ theorem operatorFieldComposition_hn_sup_bound (g : SmoothRiemannianMetric I M) (
   have hterm : ∀ j ∈ Finset.range (n + 1),
       ‖iteratedCovGrad (I := I) g p c j
           (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2 ≤
-        operatorFieldApplicationGdiag (E := E) j * G j * (B ^ 2 * SΦ + A ^ 2 * SW) := by
+        diagonalGridGrowthFactor (E := E) j * G j * (B ^ 2 * SΦ + A ^ 2 * SW) := by
     intro j hj
     have hjn : j + 1 ≤ n + 1 := by
       simp only [Finset.mem_range] at hj; omega
@@ -108,29 +114,29 @@ theorem operatorFieldComposition_hn_sup_bound (g : SmoothRiemannianMetric I M) (
       (I := I) (M := M) g p (c + j)
       (iteratedCovGrad (I := I) g p c j
         (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W))
-      (fun x => operatorFieldApplicationGdiag (E := E) j * grid x)
-      (hgInt'.const_mul (operatorFieldApplicationGdiag (E := E) j))
+      (fun x => diagonalGridGrowthFactor (E := E) j * grid x)
+      (hgInt'.const_mul (diagonalGridGrowthFactor (E := E) j))
       (fun x => by
         simpa only [hgrid_def] using
-          (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
+          (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
             (I := I) (M := M) g j p r c Φ W x))
     calc ‖iteratedCovGrad (I := I) g p c j
             (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2
-        ≤ ∫ x, operatorFieldApplicationGdiag (E := E) j * grid x
+        ≤ ∫ x, diagonalGridGrowthFactor (E := E) j * grid x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) := hkey
-      _ = operatorFieldApplicationGdiag (E := E) j *
+      _ = diagonalGridGrowthFactor (E := E) j *
             ∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
           rw [MeasureTheory.integral_const_mul]
-      _ ≤ operatorFieldApplicationGdiag (E := E) j * (G j * (B ^ 2 * SΦ + A ^ 2 * SW)) :=
-          mul_le_mul_of_nonneg_left hgFinal (operatorFieldApplicationGdiag_nonneg (E := E) j)
-      _ = operatorFieldApplicationGdiag (E := E) j * G j * (B ^ 2 * SΦ + A ^ 2 * SW) := by ring
+      _ ≤ diagonalGridGrowthFactor (E := E) j * (G j * (B ^ 2 * SΦ + A ^ 2 * SW)) :=
+          mul_le_mul_of_nonneg_left hgFinal (diagonalGridGrowthFactor_nonneg (E := E) j)
+      _ = diagonalGridGrowthFactor (E := E) j * G j * (B ^ 2 * SΦ + A ^ 2 * SW) := by ring
   calc (∑ j ∈ Finset.range (n + 1),
           ‖iteratedCovGrad (I := I) g p c j
             (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2)
       ≤ ∑ j ∈ Finset.range (n + 1),
-          operatorFieldApplicationGdiag (E := E) j * G j * (B ^ 2 * SΦ + A ^ 2 * SW) :=
+          diagonalGridGrowthFactor (E := E) j * G j * (B ^ 2 * SΦ + A ^ 2 * SW) :=
         Finset.sum_le_sum hterm
-    _ = (∑ j ∈ Finset.range (n + 1), operatorFieldApplicationGdiag (E := E) j * G j) *
+    _ = (∑ j ∈ Finset.range (n + 1), diagonalGridGrowthFactor (E := E) j * G j) *
           (B ^ 2 * SΦ + A ^ 2 * SW) := by
         rw [Finset.sum_mul]
 

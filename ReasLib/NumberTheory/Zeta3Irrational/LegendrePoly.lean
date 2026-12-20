@@ -1,9 +1,13 @@
+/-
+Source: https://github.com/ahhwuhu/zeta_3_irrational
+-/
+
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.Eval.SMul
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Tactic.Cases
 import Mathlib.RingTheory.Polynomial.ShiftedLegendre
@@ -32,7 +36,7 @@ lemma Finsum_iterate_deriv [CommRing R] (k : ℕ) (h : ℕ → ℕ) :
   induction' k + 1 with n hn
   · simp only [Nat.zero_eq, Finset.range_zero, Finset.sum_empty, iterate_map_zero]
   · rw[Finset.sum_range, Finset.sum_range, Fin.sum_univ_castSucc, Fin.sum_univ_castSucc] at *
-    simp only [Fin.coe_castSucc, Fin.val_last, iterate_map_add, hn, add_right_inj]
+    simp only [Fin.val_castSucc, Fin.val_last, iterate_map_add, hn, add_right_inj]
     rw [nsmul_eq_mul, mul_assoc, ← nsmul_eq_mul, Polynomial.iterate_derivative_smul, nsmul_eq_mul,
       mul_assoc]
     rcases n.even_or_odd with (hn1 | hn2)
@@ -334,7 +338,7 @@ lemma n_derivative' {x z : ℝ} (n : ℕ) (hx : x ∈ Set.Ioo 0 1) (hz : z ∈ S
 
 lemma shiftedLegendre_poly_eval_zero_eq_zero {m : ℕ} (h : m < n) :
     eval 0 ((⇑derivative)^[m] (X ^ n * (1 - X) ^ n) : ℝ[X]) = 0 := by
-  rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finset_sum]
+  rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finsetSum]
   apply Finset.sum_eq_zero
   intro x hx
   simp_all only [Nat.succ_eq_add_one, Finset.mem_range, nsmul_eq_mul, eval_mul, eval_natCast,
@@ -352,7 +356,7 @@ lemma shiftedLegendre_poly_eval_zero_eq_zero {m : ℕ} (h : m < n) :
 
 lemma shiftedLegendre_poly_eval_one_eq_zero {m : ℕ} (h : m < n) :
     eval 1 ((⇑derivative)^[m] (X ^ n * (1 - X) ^ n) : ℝ[X]) = 0 := by
-  rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finset_sum]
+  rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finsetSum]
   apply Finset.sum_eq_zero
   intro x hx
   simp_all only [Nat.succ_eq_add_one, Finset.mem_range, nsmul_eq_mul, eval_mul, eval_natCast,
@@ -372,8 +376,8 @@ lemma shiftedLegendre_poly_eval_one_eq_zero {m : ℕ} (h : m < n) :
 
 lemma shiftedLegendre_continuousOn {n m : ℕ} : ContinuousOn
     (fun x ↦ eval x ((⇑derivative)^[n - m] (X ^ n * (1 - X) ^ n : ℝ[X]))) (Set.uIcc 0 1) := by
-  simp_rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finset_sum]
-  apply continuousOn_finset_sum
+  simp_rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finsetSum]
+  apply continuousOn_finsetSum
   intro i _
   simp_rw [Algebra.smul_def, eval_mul]
   apply ContinuousOn.mul
@@ -435,8 +439,8 @@ lemma integral_shiftedLegendre_mul_smooth_eq_aux {x z : ℝ} (n m : ℕ) (h : m 
     · apply shiftedLegendre_continuousOn
     · apply special_deriv_div_continuousOn hx hz
     · intro x _
-      simp_rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finset_sum]
-      simp only [Nat.succ_eq_add_one, nsmul_eq_mul, eval_mul, eval_natCast, map_sum, eval_finset_sum]
+      simp_rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finsetSum]
+      simp only [Nat.succ_eq_add_one, nsmul_eq_mul, eval_mul, eval_natCast, map_sum, Polynomial.eval_finsetSum]
       apply HasDerivAt.fun_sum
       intro i _
       simp only [derivative_mul, derivative_natCast, zero_mul, zero_add, eval_mul, eval_natCast,
@@ -518,10 +522,10 @@ lemma integral_shiftedLegendre_mul_smooth_eq_aux {x z : ℝ} (n m : ℕ) (h : m 
         · apply DifferentiableAt.const_sub
           apply DifferentiableAt.const_mul differentiableAt_id
       · apply pow_ne_zero _ hh
-    · simp_rw [← Function.iterate_succ_apply', Polynomial.iterate_derivative_mul, Polynomial.eval_finset_sum]
+    · simp_rw [← Function.iterate_succ_apply', Polynomial.iterate_derivative_mul, Polynomial.eval_finsetSum]
       simp only [Nat.succ_eq_add_one, nsmul_eq_mul, eval_mul, eval_natCast]
       apply ContinuousOn.intervalIntegrable_of_Icc (by norm_num)
-      apply continuousOn_finset_sum
+      apply continuousOn_finsetSum
       intro i _
       apply ContinuousOn.mul continuousOn_const
       · apply ContinuousOn.mul

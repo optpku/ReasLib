@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingCenterExpressions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.NonperiodicResidual
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingGateClock
 
@@ -15,7 +20,7 @@ def rampCode (a b : ℚ) : NonperiodicExpr :=
   NonperiodicExpr.composeProfile (ProfileExpr.ramp a b) (.coord 0)
 
 theorem rampCode_val (a b : ℚ) (y : SpaceTime) :
-    (rampCode a b).val y = smoothRamp a b y.1 := by
+    (rampCode a b).val y = Real.smoothStep a b y.1 := by
   rw [rampCode, NonperiodicExpr.val_composeProfile, ProfileExpr.val_ramp]
   rfl
 

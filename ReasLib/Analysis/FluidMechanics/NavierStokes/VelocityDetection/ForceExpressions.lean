@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/ForceExpressions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.MachineTorus
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.ChartExpressions
@@ -296,128 +300,6 @@ namespace VelocityDetection.Effective
 open Set Filter Function
 open scoped Topology BigOperators
 
-theorem flatRound_radius_tendsto_precision (p : Poly) {q : ℕ → ℚ} {x : ℝ}
-    {κ : ℕ → ℕ} (hκ : Tendsto κ atTop atTop)
-    (hq : Tendsto (fun n => (q n:ℝ)) atTop (𝓝 x)) :
-    Tendsto (fun n => ((flatRound p (q n) (κ n)).radius:ℝ)) atTop (𝓝 0) := by
-  rcases lt_trichotomy x 0 with hx | rfl | hx
-  · have he := hq.eventually_lt_const hx
-    apply tendsto_const_nhds.congr'
-    filter_upwards [he] with n hn
-    rw [flatRound_nonpos p (by exact_mod_cast hn.le)]
-    norm_num
-  · apply squeeze_zero (fun n => by exact_mod_cast flatRound_radius_nonneg p (q n) (κ n))
-      (g := fun n => (polyBound (nextPoly p):ℝ)*|(q n:ℝ)|)
-      (fun n => by exact_mod_cast flatRound_small_bound p (q n) (κ n))
-    simpa using hq.abs.const_mul (polyBound (nextPoly p):ℝ)
-  · have hi := hq.inv₀ (ne_of_gt hx)
-    have hi_abs : Tendsto (fun n => |((q n)⁻¹:ℚ)|.cast) atTop (𝓝 |x⁻¹|) := by
-      simpa only [Rat.cast_inv,Rat.cast_abs] using hi.abs
-    have hb := hi_abs.eventually_lt_const (show |x⁻¹| < |x⁻¹|+1 by linarith)
-    have hp := hq.eventually_const_lt hx
-    let C : ℝ := |x⁻¹|+1
-    have hC : 0 ≤ C := by dsimp [C]; positivity
-    have hf : Tendsto (fun n : ℕ => C^(κ n)/((κ n).factorial:ℝ)) atTop (𝓝 0) :=
-      (FloorSemiring.tendsto_pow_div_factorial_atTop C).comp hκ
-    have he : Tendsto (fun n => (expError (-(q n)⁻¹) (κ n):ℝ)) atTop (𝓝 0) := by
-      apply squeeze_zero' (g := fun n : ℕ => C^(κ n)/((κ n).factorial:ℝ)*2)
-        (Filter.Eventually.of_forall (fun n => by exact_mod_cast expError_nonneg (-(q n)⁻¹) (κ n)))
-        (by
-          filter_upwards [hb] with n hn
-          simp only [expError,Rat.cast_mul,Rat.cast_div,Rat.cast_pow,Rat.cast_abs,
-            Rat.cast_inv,Rat.cast_natCast,Rat.cast_ofNat,abs_neg]
-          gcongr
-          simpa only [Rat.cast_abs,Rat.cast_inv] using hn.le)
-        (by simpa using hf.mul_const 2)
-    have hv : Tendsto (fun n => (polyEval p (q n)⁻¹:ℝ)) atTop (𝓝 ((poly p).eval x⁻¹)) := by
-      simpa only [cast_polyEval,Rat.cast_inv,Function.comp_def] using ((poly p).continuous.tendsto x⁻¹).comp hi
-    have he' : Tendsto (fun n => (|polyEval p (q n)⁻¹| *expError (-(q n)⁻¹) (κ n):ℝ)) atTop (𝓝 0) := by
-      simpa only [Rat.cast_mul,Rat.cast_abs,mul_zero] using hv.abs.mul he
-    have hden : Tendsto (fun n : ℕ => (κ n+1:ℝ)) atTop atTop :=
-      tendsto_atTop_add_const_right _ 1 (tendsto_natCast_atTop_atTop.comp hκ)
-    have hr : Tendsto (fun n : ℕ => C/(κ n+1:ℝ)) atTop (𝓝 0) := by
-      simpa only [div_eq_mul_inv,mul_zero,Function.comp_def] using
-        (tendsto_inv_atTop_zero.comp hden).const_mul C
-    have hs := hr.eventually_lt_const (show (0:ℝ)<1/2 by norm_num)
-    apply squeeze_zero' (g := fun n => (|polyEval p (q n)⁻¹| *expError (-(q n)⁻¹) (κ n):ℝ))
-      (Filter.Eventually.of_forall (fun n => by exact_mod_cast flatRound_radius_nonneg p (q n) (κ n)))
-      (by
-        filter_upwards [hp,hb,hs] with n hpn hbn hsn
-        have hrn : |(q n)⁻¹|/(κ n+1) ≤ (1/2:ℚ) := by
-          have hd : (0:ℝ) < (κ n:ℝ)+1 := by positivity
-          have hh : ((|(q n)⁻¹|/(κ n+1):ℚ):ℝ) < ((1/2:ℚ):ℝ) := by
-            simpa only [Rat.cast_div,Rat.cast_add,Rat.cast_natCast,Rat.cast_one,Rat.cast_ofNat]
-              using (div_le_div_of_nonneg_right hbn.le hd.le).trans_lt hsn
-          exact Rat.cast_le.mp hh.le
-        exact_mod_cast flatRound_exp_bound p (by exact_mod_cast hpn) (κ n) hrn)
-      he'
-
-end VelocityDetection.Effective
-end
-
-noncomputable section
-namespace VelocityDetection.Effective.Ball
-open Set Filter Function
-open scoped Topology BigOperators
-
-theorem converges_flat_precision (p : Poly) {a : ℕ → Ball} {x : ℝ} (ha : Converges a x)
-    {κ : ℕ → ℕ} (hκ : Tendsto κ atTop atTop) :
-    Converges (fun k => (a k).flat p (κ k)) (Effective.flat p x) := by
-  have hr := flatRound_radius_tendsto_precision p hκ ha.1
-  have hf : Tendsto (fun k => Effective.flat p ((a k).center:ℝ)) atTop (𝓝 (Effective.flat p x)) :=
-    (contDiff_flat p).continuous.continuousAt.tendsto.comp ha.1
-  have hc : Tendsto (fun k => ((flatRound p (a k).center (κ k)).center:ℝ)) atTop (𝓝 (Effective.flat p x)) := by
-    apply tendsto_of_tendsto_of_dist hf
-    apply squeeze_zero (fun k => dist_nonneg) (fun k => ?_) hr
-    simpa only [Real.dist_eq] using (flatRound_certifies p (a k).center (κ k)).2
-  refine ⟨hc,?_⟩
-  simpa only [flat,Rat.cast_add,Rat.cast_mul,mul_zero,zero_add] using
-    (hr.add (ha.2.const_mul (polyBound (nextPoly p):ℝ)))
-
-end VelocityDetection.Effective.Ball
-end
-
-noncomputable section
-namespace VelocityDetection.Effective.Expr
-open Set Filter Function
-open scoped Topology BigOperators
-variable {n : ℕ}
-
-theorem round_converges_precision (e : Expr n) {a : ℕ → Fin n → Ball} {x : Fin n → ℝ}
-    (ha : ∀ i, Ball.Converges (fun k => a k i) (x i)) (hv : e.Valid x)
-    {κ : ℕ → ℕ} (hκ : Tendsto κ atTop atTop) :
-    Ball.Converges (fun k => e.round (a k) (κ k)) (e.eval x) ∧
-      ∀ᶠ k in atTop, e.safe (a k) (κ k) = true := by
-  induction e with
-  | rat q => exact ⟨Ball.converges_atom q,Eventually.of_forall (fun _ => rfl)⟩
-  | var i => exact ⟨ha i,Eventually.of_forall (fun _ => rfl)⟩
-  | add e f he hf | mul e f he hf =>
-    obtain ⟨hec,hes⟩ := he hv.1
-    obtain ⟨hfc,hfs⟩ := hf hv.2
-    constructor
-    · first | exact Ball.converges_add hec hfc | exact Ball.converges_mul hec hfc
-    · filter_upwards [hes,hfs] with k hk hk'
-      exact Bool.and_eq_true_iff.mpr ⟨hk,hk'⟩
-  | neg e he =>
-    obtain ⟨hc,hs⟩ := he hv
-    exact ⟨Ball.converges_neg hc,hs⟩
-  | flat p e he =>
-    obtain ⟨hc,hs⟩ := he hv
-    exact ⟨Ball.converges_flat_precision p hc hκ,hs⟩
-  | inv e he =>
-    obtain ⟨hc,hs⟩ := he hv.1
-    refine ⟨Ball.converges_inv hc hv.2,?_⟩
-    filter_upwards [hs,Ball.eventually_invSafe hc hv.2] with k hk hk'
-    exact Bool.and_eq_true_iff.mpr ⟨hk,hk'⟩
-
-end VelocityDetection.Effective.Expr
-end
-
-noncomputable section
-namespace VelocityDetection.Effective
-open Set Filter Function
-open scoped Topology BigOperators
-
 structure RationalBox (n : ℕ) where
   lower : Fin n → ℚ
   upper : Fin n → ℚ
@@ -436,7 +318,7 @@ def carrier : Set (Fin n → ℝ) := Icc (fun i => (Q.lower i:ℝ)) (fun i => (Q
 
 theorem compact_carrier : IsCompact Q.carrier := isCompact_Icc
 
-def cell (k : ℕ) (j : Fin n → Fin (k+2)) (i : Fin n) : Ball :=
+def cell (k : ℕ) (j : Fin n → Fin (k+2)) (i : Fin n) : RatBall :=
   ⟨Q.lower i+(Q.upper i-Q.lower i)*((j i:ℕ):ℚ)/(k+1),
     (Q.upper i-Q.lower i)/(k+1)⟩
 
@@ -456,7 +338,7 @@ theorem center_mem (k : ℕ) (j : Fin n → Fin (k+2)) :
     linarith
 
 theorem covers (k : ℕ) {x : Fin n → ℝ} (hx : x ∈ Q.carrier) :
-    ∃ j : Fin n → Fin (k+2), ∀ i, (Q.cell k j i).Certifies (x i) := by
+    ∃ j : Fin n → Fin (k+2), ∀ i, (Q.cell k j i).Contains (x i) := by
   have hlocal (i : Fin n) : ∃ j : Fin (k+2),
       |x i-((Q.lower i+(Q.upper i-Q.lower i)*(j:ℕ)/(k+1):ℚ):ℝ)| ≤
         ((Q.upper i-Q.lower i)/(k+1):ℚ) := by
@@ -496,7 +378,7 @@ theorem covers (k : ℕ) {x : Fin n → ℝ} (hx : x ∈ Q.carrier) :
       nlinarith [mul_lt_mul_of_pos_right hceil hd,
         (div_mul_cancel₀ (((Q.upper i:ℝ)-(Q.lower i:ℝ))*(⌊a⌋₊:ℝ)) hk.ne')]
   choose j hj using hlocal
-  exact ⟨j,fun i => ⟨Q.cell_nonneg k j i,hj i⟩⟩
+  exact ⟨j, hj⟩
 
 theorem radius_tendsto {κ : ℕ → ℕ} (hκ : Tendsto κ atTop atTop)
     (j : ∀ k, Fin n → Fin (κ k+2)) (i) :

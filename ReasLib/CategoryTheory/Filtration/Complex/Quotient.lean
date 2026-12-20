@@ -2,15 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Complex.Functors
+public import ReasLib.CategoryTheory.Filtration.Complex.Definition
+public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Functors
 public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Subquotient
-public import ReasLib.CategoryTheory.Filtration.Quotient.Preadditive
-public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Subquotient.Preadditive
-public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Subquotient.IsIso
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -21,6 +26,8 @@ complexes and exposes the canonical map from the underlying complex to each quot
 -/
 
 @[expose] public section
+
+open Opposite
 
 open CategoryTheory Limits
 
@@ -41,7 +48,7 @@ should use `quotientFunctor p` and its object/map computations instead of rebuil
 @[stacks 0BKI "filtered-complex quotient functor"]
 noncomputable abbrev quotientFunctor (p : ℤ) :
     FilteredComplex A ⥤ CochainComplex A ℤ :=
-  (DecreasingFilteredObject.quotientFunctor (C := A) p).mapHomologicalComplex (ComplexShape.up ℤ)
+  (FilteredObject.quot (C := A) (op p)).mapHomologicalComplex (ComplexShape.up ℤ)
 
 /-- The quotient cochain complex `K / F^p K`, computed degreewise. -/
 @[stacks 0BKI "filtered-complex quotient"]

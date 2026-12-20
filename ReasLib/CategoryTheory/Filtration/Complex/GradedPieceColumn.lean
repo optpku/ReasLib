@@ -2,11 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Complex.Functors
+public import ReasLib.CategoryTheory.Filtration.Complex.Definition
+public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Functors
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Tactic.CrossRefAttribute
 
@@ -21,6 +29,7 @@ sequence realization.
 
 @[expose] public section
 
+open CategoryTheory.HomologicalComplex.Filtered
 open CategoryTheory CategoryTheory.Limits
 
 noncomputable section
@@ -29,15 +38,15 @@ universe v u
 
 namespace CategoryTheory
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasCokernels C]
+variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasCokernels C]
 
 namespace FilteredComplex
 
 /-- The differential of a graded-piece column vanishes outside the reindexed cochain shape. -/
 theorem GradedPiece.Column.shape (K : FilteredComplex C) (p q q' : ℤ)
     (hqq' : ¬ (ComplexShape.up ℤ).Rel q q') :
-    (K.gradedPiece p).d (p + q) (p + q') = 0 := by
-  apply (K.gradedPiece p).shape
+    (gradedPiece K p).d (p + q) (p + q') = 0 := by
+  apply (gradedPiece K p).shape
   intro h
   apply hqq'
   change q + 1 = q'
@@ -45,27 +54,24 @@ theorem GradedPiece.Column.shape (K : FilteredComplex C) (p q q' : ℤ)
   exact add_left_cancel (by simpa only [add_assoc] using h)
 
 /-- Two successive differentials in a reindexed graded-piece column compose to zero. -/
-theorem GradedPiece.Column.d_comp_d (K : FilteredComplex C) (p q q' q'' : ℤ)
-    (hqq' : (ComplexShape.up ℤ).Rel q q')
-    (hq'q'' : (ComplexShape.up ℤ).Rel q' q'') :
-    (K.gradedPiece p).d (p + q) (p + q') ≫
-      (K.gradedPiece p).d (p + q') (p + q'') = 0 := by
-  exact (K.gradedPiece p).d_comp_d _ _ _
+theorem GradedPiece.Column.d_comp_d (K : FilteredComplex C) (p q q' q'' : ℤ) :
+    (gradedPiece K p).d (p + q) (p + q') ≫
+      (gradedPiece K p).d (p + q') (p + q'') = 0 := by
+  exact (gradedPiece K p).d_comp_d _ _ _
 
 /-- The `p`-th graded-piece complex, reindexed so that bidegree `(p,q)` has total degree
 `p + q`. -/
 @[stacks 012M "reindexed graded-piece column"]
 def GradedPiece.Column.complex (K : FilteredComplex C) (p : ℤ) : CochainComplex C ℤ where
-  X q := (K.gradedPiece p).X (p + q)
-  d q q' := (K.gradedPiece p).d (p + q) (p + q')
+  X q := (gradedPiece K p).X (p + q)
+  d q q' := (gradedPiece K p).d (p + q) (p + q')
   shape q q' hqq' := GradedPiece.Column.shape K p q q' hqq'
-  d_comp_d' q q' q'' hqq' hq'q'' :=
-    GradedPiece.Column.d_comp_d K p q q' q'' hqq' hq'q''
+  d_comp_d' q q' q'' _ _ := GradedPiece.Column.d_comp_d K p q q' q''
 
 /-- The componentwise map on a reindexed graded-piece column commutes with its differentials. -/
 @[reassoc, stacks 012M "naturality of the graded-piece column differential"]
 theorem GradedPiece.Column.map_comm {K L : FilteredComplex C}
-    (α : K ⟶ L) (p q q' : ℤ) (hqq' : (ComplexShape.up ℤ).Rel q q') :
+    (α : K ⟶ L) (p q q' : ℤ) :
     (gradedPieceMap α p).f (p + q) ≫ (GradedPiece.Column.complex L p).d q q' =
       (GradedPiece.Column.complex K p).d q q' ≫ (gradedPieceMap α p).f (p + q') := by
   exact (gradedPieceMap α p).comm _ _
@@ -75,7 +81,7 @@ morphism. -/
 noncomputable def GradedPiece.Column.map {K L : FilteredComplex C}
     (α : K ⟶ L) (p : ℤ) : GradedPiece.Column.complex K p ⟶ GradedPiece.Column.complex L p where
   f q := (gradedPieceMap α p).f (p + q)
-  comm' q q' hqq' := GradedPiece.Column.map_comm α p q q' hqq'
+  comm' q q' _ := GradedPiece.Column.map_comm α p q q'
 
 /-- The fixed graded-piece column map of an identity is the identity. -/
 @[simp, stacks 012M "identity map of a graded-piece column"]
@@ -105,7 +111,7 @@ noncomputable def GradedPiece.Column.functor (p : ℤ) :
 total degree `p + q` in the graded-piece complex. -/
 noncomputable def GradedPiece.Column.scIso (K : FilteredComplex C) (p q : ℤ) :
     (GradedPiece.Column.complex K p).sc' (q - 1) q (q + 1) ≅
-      (K.gradedPiece p).sc' (p + (q - 1)) (p + q) (p + (q + 1)) :=
+      (gradedPiece K p).sc' (p + (q - 1)) (p + q) (p + (q + 1)) :=
   Iso.refl _
 
 /-- The reindexed predecessor total degree is related to the central total degree. -/
@@ -143,11 +149,11 @@ private theorem GradedPiece.Column.homologyIsoSc'_hom_naturality
 degree `p + q`. -/
 @[stacks 012M "homology of a reindexed graded-piece column"]
 noncomputable def GradedPiece.Column.homologyIso (K : FilteredComplex C) (p q : ℤ) :
-    (GradedPiece.Column.complex K p).homology q ≅ (K.gradedPiece p).homology (p + q) :=
+    (GradedPiece.Column.complex K p).homology q ≅ (gradedPiece K p).homology (p + q) :=
   (GradedPiece.Column.complex K p).homologyIsoSc' (q - 1) q (q + 1)
       (CochainComplex.prev ℤ q) (CochainComplex.next ℤ q) ≪≫
     ShortComplex.homologyMapIso (GradedPiece.Column.scIso K p q) ≪≫
-    ((K.gradedPiece p).homologyIsoSc' (p + (q - 1)) (p + q) (p + (q + 1))
+    ((gradedPiece K p).homologyIsoSc' (p + (q - 1)) (p + q) (p + (q + 1))
       (ComplexShape.prev_eq' (ComplexShape.up ℤ)
         (GradedPiece.Column.prev_rel p q))
       (ComplexShape.next_eq' (ComplexShape.up ℤ)
@@ -162,17 +168,17 @@ theorem GradedPiece.Column.homologyIso_hom_naturality
       (GradedPiece.Column.homologyIso K p q).hom ≫
         HomologicalComplex.homologyMap (gradedPieceMap α p) (p + q) := by
   let eK : (GradedPiece.Column.complex K p).homology q ≅
-      ((K.gradedPiece p).sc' (p + (q - 1)) (p + q) (p + (q + 1))).homology :=
+      ((gradedPiece K p).sc' (p + (q - 1)) (p + q) (p + (q + 1))).homology :=
     (GradedPiece.Column.complex K p).homologyIsoSc' (q - 1) q (q + 1)
       (CochainComplex.prev ℤ q) (CochainComplex.next ℤ q)
   let eL : (GradedPiece.Column.complex L p).homology q ≅
-      ((L.gradedPiece p).sc' (p + (q - 1)) (p + q) (p + (q + 1))).homology :=
+      ((gradedPiece L p).sc' (p + (q - 1)) (p + q) (p + (q + 1))).homology :=
     (GradedPiece.Column.complex L p).homologyIsoSc' (q - 1) q (q + 1)
       (CochainComplex.prev ℤ q) (CochainComplex.next ℤ q)
-  let eK' := (K.gradedPiece p).homologyIsoSc' (p + (q - 1)) (p + q) (p + (q + 1))
+  let eK' := (gradedPiece K p).homologyIsoSc' (p + (q - 1)) (p + q) (p + (q + 1))
     (ComplexShape.prev_eq' _ (GradedPiece.Column.prev_rel p q))
     (ComplexShape.next_eq' _ (GradedPiece.Column.next_rel p q))
-  let eL' := (L.gradedPiece p).homologyIsoSc' (p + (q - 1)) (p + q) (p + (q + 1))
+  let eL' := (gradedPiece L p).homologyIsoSc' (p + (q - 1)) (p + q) (p + (q + 1))
     (ComplexShape.prev_eq' _ (GradedPiece.Column.prev_rel p q))
     (ComplexShape.next_eq' _ (GradedPiece.Column.next_rel p q))
   let f := (HomologicalComplex.shortComplexFunctor' C (ComplexShape.up ℤ)

@@ -2,14 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite
+public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.LocalGeneration
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalGeneration
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 
 /-!

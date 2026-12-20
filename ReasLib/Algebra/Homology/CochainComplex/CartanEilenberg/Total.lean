@@ -2,13 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Properties
-public import ReasLib.CategoryTheory.Homology.DoubleComplex.TotalComparison.QuasiIso
-public import ReasLib.CategoryTheory.Homology.DoubleComplex.TotalSupport
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Rows.Naturality
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Augmentation
+public import ReasLib.Algebra.Homology.HomologicalComplex.CanonicalRows
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Support
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.TotalComparison
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Total.FiniteSupport
+public import ReasLib.CategoryTheory.ObjectProperty.FiniteCoproductClosure
 
 /-!
 # Total Complex of a Cartan--Eilenberg Resolution

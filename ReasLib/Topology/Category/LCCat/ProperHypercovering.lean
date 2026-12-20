@@ -2,14 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Topology.Maps.Proper.Basic
-public import ReasLib.Topology.Category.LCCat.Limits
+public import Mathlib.Topology.Category.TopCat.Limits.Pullbacks
+public import ReasLib.Topology.Category.LCCat.Objects
+public import ReasLib.Topology.Category.TopCat.Limits.Compact
 public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.Over
-public import ReasLib.CategoryTheory.MorphismProperty.Hypercovering
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Map
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 
 /-!
 # Proper hypercoverings of Hausdorff locally compact spaces

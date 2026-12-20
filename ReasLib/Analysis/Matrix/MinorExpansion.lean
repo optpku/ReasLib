@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.LinearAlgebra.Matrix.FramedCoefficient
 
 set_option autoImplicit false
@@ -110,4 +115,5 @@ lemma exists_principalMinor_eq_exp (hg : l.HasGap h) (g : USign ε) : let X :=
     (mem_blockDiagAlg_iff_commute.1 o).left_comm, ← ofReal_pow,
     A, X, inv_eq_left_inv w ▸ blockDiagAlg.inv_mem o _ rfl, trace_mul_comm k, trace_mul_comm kᴴ,
     trace_mul_comm s, signMatrix_mul_self, ← mul_assoc s s, ← exp_add, mul_sub, sub_mul,
-    ← (show ∀ B : Matrix n n ℂ, (Bᴴ * B).trace = ↑(‖B‖ ^ 2) from fun B ↦ Matrix.trace_star_mul_self_eq_norm_sq), inv_le_one₀] <;> ring_nf
+    ← Matrix.trace_conjTranspose_mul_self_complex, inv_le_one₀]
+  all_goals ring_nf

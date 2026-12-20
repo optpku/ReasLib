@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.GeneralLinear.FirstRow
 public import ReasLib.AlgebraicGeometry.PuncturedAffineSpace.AffinePlane
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Surjective
 
 /-!
 # The general linear scheme of rank two

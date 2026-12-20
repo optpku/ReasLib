@@ -1,5 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -73,8 +78,8 @@ private lemma g_inner_centeredBasis_eq_chartGram
       DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i j := by
   classical
   rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-  rw [chartBasisVecFiber_self (I := I) x i]
-  rw [chartBasisVecFiber_self (I := I) x j]
+  rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x i]
+  rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x j]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] in
 private lemma g_inner_centeredBasis_first_decomp

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedDerivativeLift
 import ReasLib.Geometry.DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedRange
 import ReasLib.Geometry.DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.Perturbation
@@ -215,6 +221,7 @@ private theorem tendsto_of_fixed_graph_estimate
   ContinuousLinearMap.tendsto_of_tendsto_apply_of_norm_le_max
     J D (fun _ : P => D) x₀ x hC hb tendsto_const_nhds hJ hD
 
+set_option maxHeartbeats 600000 in
 theorem tendsto_timeL2_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
     {ι P : Type*} [Fintype ι] {l : Filter P}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ) (T : ℝ)
@@ -289,7 +296,6 @@ theorem tendstoUniformlyOn_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
   rw [dist_eq_norm]
   exact (hbound (W₀ x - W p x)).trans_lt
     ((mul_le_mul_of_nonneg_right (by linarith : C ≤ C + 1) hnonneg).trans_lt hsmall)
-
 
 end AddCircle
 

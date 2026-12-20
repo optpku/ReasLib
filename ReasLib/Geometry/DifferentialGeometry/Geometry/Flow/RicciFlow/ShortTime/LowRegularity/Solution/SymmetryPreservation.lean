@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
 
 noncomputable section
@@ -134,11 +140,12 @@ theorem symmMat_eq_zero
     {i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
       (I := I) (M := M) g 0 2}
     (hij : j.1 ≠ i.1) : symmMat (I := I) (M := M) g i j = 0 := by
+  classical
   have hne : j ≠ i := fun h => hij (by rw [h])
   have hdiag : tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
       (SmoothCcTensor.toL2 (eigenSmooth (I := I) (M := M) g i)) j = 0 := by
     rw [SmoothCcTensor.toL2_apply,
-      tensorL2Coeff_ofCompact_eigenSmooth (I := I) (M := M) g j i, ite_eq_right hne]
+      tensorL2Coeff_eigenvectorSmooth g 0 2 j i, ite_eq_right hne]
   have hswap := tensorL2Coeff_toL2_swap_eigenSmooth_eq_zero_of_fst_ne
     (I := I) (M := M) g i j (fun h => hij h.symm)
   rw [symmMat, toL2_ccTensor02Symm (I := I) (M := M) g, tensorL2Coeff_smul,
@@ -266,9 +273,9 @@ theorem isClosed_symmFixed {σ : ℝ} (hσ : 0 ≤ σ) :
 theorem symmHs_smoothCc_eq_self {σ : ℝ} (hσ : 0 ≤ σ) (X : SmoothCcTensor g 0 2)
     (hX : ccTensor02Symm (I := I) (M := M) g X = X) :
     symmHs (I := I) (M := M) g hσ
-        (smoothCcToTensorHs (I := I) (M := M) g σ X) =
-      smoothCcToTensorHs (I := I) (M := M) g σ X := by
-  have hEq : smoothCcToTensorHs (I := I) (M := M) g σ X =
+        (ccTensorToHs (I := I) (M := M) g 2 σ X) =
+      ccTensorToHs (I := I) (M := M) g 2 σ X := by
+  have hEq : ccTensorToHs (I := I) (M := M) g 2 σ X =
       ccToHsLin (I := I) (M := M) g 2 σ X := by
     apply TensorHs.ext
     funext i
@@ -349,7 +356,7 @@ private lemma homModeCoeff_coeFn {a T : ℝ}
     ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ j) =ᵐ[timeMeasure T]
       fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) j) * t) *
         u₀.coeff j :=
-  coeFn_ofContinuousOn _
+  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.heatMode_ae T j.lambda (u₀.coeff j)
 
 private lemma perModeConvolution_congr {lam lam' T : ℝ} (h : lam = lam')
     (hlam : 0 ≤ lam) (hlam' : 0 ≤ lam') (hT : 0 ≤ T) (f : timeL2 ℝ T) :

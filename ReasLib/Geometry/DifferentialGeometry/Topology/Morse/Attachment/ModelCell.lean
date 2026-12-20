@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Defs
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.NormalForm.Local
 import ReasLib.Geometry.DifferentialGeometry.Topology.Attachment.Union
@@ -6,7 +13,7 @@ import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Topology.Homotopy.Equiv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Complex.ExponentialBounds
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Taylor
+import ReasLib.Analysis.Calculus.Hadamard
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 namespace DifferentialGeometry.Topology.Morse
@@ -24,369 +31,25 @@ namespace Real
 
 open Set Function Polynomial
 
-theorem smoothTransition_deriv_eq {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+@[deprecated_arg hx0 _hx0 (since := "2026-12-15"),
+  deprecated_arg hx1 _hx1 (since := "2026-12-15")]
+theorem smoothTransition_deriv_eq {x : ℝ} (_hx0 : 0 < x) (_hx1 : x < 1) :
     deriv Real.smoothTransition x =
       (expNegInvGlue x * expNegInvGlue (1 - x) * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2)) /
         (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 := by
-  have hE : ∀ x : ℝ, HasDerivAt expNegInvGlue (expNegInvGlue x * x⁻¹ ^ 2) x := by
-    intro y
-    have h := expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul (p := (1 : ℝ[X])) y
-    simpa [pow_two, Polynomial.eval_X, Polynomial.eval_mul, Polynomial.eval_pow,
-      derivative_one, mul_comm, mul_left_comm, mul_assoc] using h
-  have hnum : HasDerivAt (fun y : ℝ => expNegInvGlue y) (expNegInvGlue x * x⁻¹ ^ 2) x := hE x
-  have h2 : HasDerivAt (fun y : ℝ => expNegInvGlue (1 - y)) (-(expNegInvGlue (1 - x) * (1 - x)⁻¹ ^ 2)) x := by
-    have h3 : HasDerivAt (fun y : ℝ => expNegInvGlue y) (expNegInvGlue (1 - x) * (1 - x)⁻¹ ^ 2) (1 - x) := hE (1 - x)
-    have hneg : HasDerivAt (fun y : ℝ => 1 - y) (-1 : ℝ) x := by
-      exact (((hasDerivAt_const (x := x) (c := (1 : ℝ))).sub
-        (hasDerivAt_id x)).congr_deriv (by ring)).congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun _ => rfl)
-    exact (((h3.comp x hneg).congr_deriv (by ring)).congr_of_eventuallyEq
-      (Filter.Eventually.of_forall fun _ => rfl))
-  have hden : HasDerivAt (fun y : ℝ => expNegInvGlue y + expNegInvGlue (1 - y))
-      (expNegInvGlue x * x⁻¹ ^ 2 - expNegInvGlue (1 - x) * (1 - x)⁻¹ ^ 2) x := by
-    exact (hnum.add h2).congr_of_eventuallyEq (Filter.Eventually.of_forall fun _ => rfl)
-  have hden_ne : expNegInvGlue x + expNegInvGlue (1 - x) ≠ 0 := by
-    have hpos1 : 0 < expNegInvGlue x := expNegInvGlue.pos_of_pos hx0
-    have hpos2 : 0 < expNegInvGlue (1 - x) := expNegInvGlue.pos_of_pos (by linarith)
-    nlinarith
-  have hτ' : HasDerivAt (fun y : ℝ => expNegInvGlue y / (expNegInvGlue y + expNegInvGlue (1 - y)))
-      (((expNegInvGlue x * x⁻¹ ^ 2) * (expNegInvGlue x + expNegInvGlue (1 - x)) -
-        expNegInvGlue x * (expNegInvGlue x * x⁻¹ ^ 2 - expNegInvGlue (1 - x) * (1 - x)⁻¹ ^ 2)) /
-        (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2) x := by
-    exact (hnum.div hden hden_ne).congr_of_eventuallyEq
-      (Filter.Eventually.of_forall fun _ => rfl)
-  have hdef : (fun y : ℝ => expNegInvGlue y / (expNegInvGlue y + expNegInvGlue (1 - y))) = Real.smoothTransition := by
-    funext y
-    rfl
-  rw [← hdef]
-  rw [hτ'.deriv]
-  have hnum2 : expNegInvGlue x * x⁻¹ ^ 2 * (expNegInvGlue x + expNegInvGlue (1 - x)) -
-        expNegInvGlue x * (expNegInvGlue x * x⁻¹ ^ 2 - expNegInvGlue (1 - x) * (1 - x)⁻¹ ^ 2) =
-      expNegInvGlue x * expNegInvGlue (1 - x) * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) := by
-    ring
-  rw [hnum2]
+  exact _root_.Real.smoothTransition.deriv_eq x
 
 theorem smoothTransition_deriv_zero_of_nonpos (x : ℝ) (hx : x ≤ 0) :
     deriv Real.smoothTransition x = 0 := by
-  by_cases hx0 : x < 0
-  · have hconst' : Filter.EventuallyEq (nhds x)
-        (fun y : ℝ => Real.smoothTransition y) (fun _ => (0 : ℝ)) := by
-      rw [Filter.EventuallyEq]
-      filter_upwards [Iio_mem_nhds hx0] with y hy
-      exact Real.smoothTransition.zero_of_nonpos (le_of_lt hy)
-    have hd : HasDerivAt Real.smoothTransition 0 x := by
-      exact (hasDerivAt_const (x := x) (c := (0 : ℝ))).congr_of_eventuallyEq hconst'
-    rw [hd.deriv]
-  · have hxeq : x = 0 := le_antisymm hx (le_of_not_gt hx0)
-    subst x
-    have hτw : HasDerivWithinAt Real.smoothTransition 0 (Set.Iic 0) 0 := by
-      have hconst : HasDerivWithinAt (fun _ : ℝ => (0 : ℝ)) 0 (Set.Iic 0) 0 :=
-        hasDerivWithinAt_const (x := (0 : ℝ)) (s := Set.Iic 0) (c := (0 : ℝ))
-      refine hconst.congr_of_eventuallyEq ?_ ?_
-      · filter_upwards [self_mem_nhdsWithin] with y hy
-        exact Real.smoothTransition.zero_of_nonpos hy
-      · simp
-    exact HasDerivWithinAt.deriv_eq_zero hτw (uniqueDiffWithinAt_Iic 0)
+  exact _root_.Real.smoothTransition.deriv_zero_of_nonpos hx
 
 theorem smoothTransition_deriv_zero_of_one_le (x : ℝ) (hx : 1 ≤ x) :
     deriv Real.smoothTransition x = 0 := by
-  by_cases hx0 : 1 < x
-  · have hconst' : Filter.EventuallyEq (nhds x)
-        (fun y : ℝ => Real.smoothTransition y) (fun _ => (1 : ℝ)) := by
-      rw [Filter.EventuallyEq]
-      filter_upwards [Ioi_mem_nhds hx0] with y hy
-      exact Real.smoothTransition.one_of_one_le (le_of_lt hy)
-    have hd : HasDerivAt Real.smoothTransition 0 x := by
-      exact (hasDerivAt_const (x := x) (c := (1 : ℝ))).congr_of_eventuallyEq hconst'
-    rw [hd.deriv]
-  · have hxeq : x = 1 := le_antisymm (by linarith) hx
-    subst x
-    have hτw : HasDerivWithinAt Real.smoothTransition 0 (Set.Ici 1) 1 := by
-      have hconst : HasDerivWithinAt (fun _ : ℝ => (1 : ℝ)) 0 (Set.Ici 1) 1 :=
-        hasDerivWithinAt_const (x := (1 : ℝ)) (s := Set.Ici 1) (c := (1 : ℝ))
-      refine hconst.congr_of_eventuallyEq ?_ ?_
-      · filter_upwards [self_mem_nhdsWithin] with y hy
-        exact Real.smoothTransition.one_of_one_le hy
-      · simp
-    exact HasDerivWithinAt.deriv_eq_zero hτw (uniqueDiffWithinAt_Ici 1)
-
-private theorem smoothTransition_deriv_le_forty_of_le_quarter (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) (hxlo : x ≤ 1 / 4) :
-    deriv Real.smoothTransition x ≤ 40 := by
-  have hExpGlue : ∀ y : ℝ, 0 < y → expNegInvGlue y = Real.exp (-y⁻¹) := by
-    intro y hy
-    rw [expNegInvGlue, ite_eq_right (not_le.mpr hy)]
-  rw [smoothTransition_deriv_eq hx0 hx1]
-  have hA : 0 < expNegInvGlue x := expNegInvGlue.pos_of_pos hx0
-  have hB : 0 < expNegInvGlue (1 - x) := expNegInvGlue.pos_of_pos (by linarith)
-  have hAB : expNegInvGlue x * expNegInvGlue (1 - x) /
-      (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) ≤ 40 := by
-    have hxinv : (4 : ℝ) ≤ x⁻¹ := by
-      rw [← one_div]
-      exact (le_div_iff₀ hx0).2 (by nlinarith only [hxlo])
-    have h1xinv : (1 - x)⁻¹ ≤ 4 / 3 := by
-      rw [← one_div]
-      exact (div_le_iff₀ (by linarith : 0 < 1 - x)).2 (by nlinarith only [hxlo])
-    have h1xsq : (1 - x)⁻¹ ^ 2 ≤ 16 / 9 := by
-      have hle : (1 - x)⁻¹ ≤ 4 / 3 := h1xinv
-      have hnon : 0 ≤ (1 - x)⁻¹ :=
-        inv_nonneg.mpr (le_of_lt (by linarith : 0 < 1 - x))
-      calc
-        (1 - x)⁻¹ ^ 2 ≤ (4 / 3) ^ 2 := by
-          exact sq_le_sq.mpr ((abs_of_nonneg hnon).trans_le (by
-            rw [abs_of_nonneg (by norm_num : 0 ≤ (4 / 3 : ℝ))]
-            exact hle))
-        _ = 16 / 9 := by norm_num
-    have hratio : expNegInvGlue x * expNegInvGlue (1 - x) /
-        (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 ≤
-        expNegInvGlue x / expNegInvGlue (1 - x) := by
-      rw [div_le_div_iff₀ (by positivity : 0 < (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2) hB]
-      rw [mul_assoc]
-      have hB2 : expNegInvGlue (1 - x) ^ 2 ≤
-          (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 := by
-        have hAB2' : expNegInvGlue (1 - x) ^ 2 < (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 := by
-          nlinarith only [sq_nonneg (expNegInvGlue x : ℝ), hA, hB]
-        exact le_of_lt hAB2'
-      exact mul_le_mul_of_nonneg_left (by simpa [pow_two] using hB2) (le_of_lt hA)
-    have hABexp : expNegInvGlue x / expNegInvGlue (1 - x) ≤ Real.exp (4 / 3) * expNegInvGlue x := by
-      have hval : expNegInvGlue x / expNegInvGlue (1 - x) = Real.exp (-x⁻¹ + (1 - x)⁻¹) := by
-        rw [hExpGlue x hx0, hExpGlue (1 - x) (by linarith : 0 < 1 - x), ← Real.exp_sub]
-        have hargs : -x⁻¹ - (-(1 - x)⁻¹) = -x⁻¹ + (1 - x)⁻¹ := by ring
-        rw [hargs]
-      rw [hval]
-      rw [Real.exp_add]
-      rw [hExpGlue x hx0]
-      rw [mul_comm]
-      exact mul_le_mul_of_nonneg_right (Real.exp_le_exp_of_le h1xinv)
-        (Real.exp_pos (-x⁻¹)).le
-    have hterm : expNegInvGlue x / expNegInvGlue (1 - x) * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) ≤
-        Real.exp (4 / 3) * (2 + 16 / 9) := by
-      have hle1 : expNegInvGlue x / expNegInvGlue (1 - x) * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) ≤
-          Real.exp (4 / 3) * expNegInvGlue x * (x⁻¹ ^ 2 + 16 / 9) := by
-        have hsumle : x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2 ≤ x⁻¹ ^ 2 + 16 / 9 := by
-          nlinarith only [h1xsq]
-        have hposb : 0 ≤ Real.exp (4 / 3) * expNegInvGlue x := by positivity
-        exact mul_le_mul hABexp hsumle (by positivity) hposb
-      have hle2 : Real.exp (4 / 3) * expNegInvGlue x * (x⁻¹ ^ 2 + 16 / 9) ≤
-          Real.exp (4 / 3) * (2 + 16 / 9) := by
-        have hE : expNegInvGlue x * (x⁻¹ ^ 2 + 16 / 9) ≤ 2 + 16 / 9 := by
-          have h1 : expNegInvGlue x * x⁻¹ ^ 2 ≤ 2 := by
-            have hquad : 0 ≤ x⁻¹ := by positivity
-            have hval : expNegInvGlue x * x⁻¹ ^ 2 = x⁻¹ ^ 2 / Real.exp x⁻¹ := by
-              rw [hExpGlue x hx0]
-              rw [Real.exp_neg]
-              field_simp
-            rw [hval]
-            rw [div_le_iff₀ (Real.exp_pos x⁻¹)]
-            have hm : x⁻¹ ^ 2 ≤ 2 * Real.exp x⁻¹ := by
-              have hq2 : 1 + x⁻¹ + x⁻¹ ^ 2 / 2 ≤ Real.exp x⁻¹ := Real.quadratic_le_exp_of_nonneg hquad
-              nlinarith only [hquad, hq2]
-            exact hm
-          have h2 : expNegInvGlue x * (16 / 9) ≤ 16 / 9 := by
-            have hle : expNegInvGlue x ≤ 1 := by
-              have hval : expNegInvGlue x = Real.exp (-x⁻¹) := hExpGlue x hx0
-              rw [hval]
-              have hneg : -x⁻¹ ≤ 0 := by nlinarith only [hxinv]
-              have h1' : Real.exp (-x⁻¹) ≤ Real.exp 0 :=
-                Real.exp_le_exp.mpr (by nlinarith only [hxinv])
-              simpa using h1'
-            simpa [mul_comm] using
-              mul_le_of_le_one_right (by norm_num : 0 ≤ (16 / 9 : ℝ)) hle
-          nlinarith only [h1, h2]
-        have hpos : 0 ≤ Real.exp (4 / 3) := by positivity
-        simpa [mul_assoc] using mul_le_mul_of_nonneg_left hE hpos
-      exact le_trans hle1 hle2
-    have hfin : Real.exp (4 / 3) * (2 + 16 / 9) ≤ 40 := by
-      have h1 : Real.exp (4 / 3) < 9 := by
-        have hE1 : Real.exp 1 < 3 := Real.exp_one_lt_three
-        have hE13 : Real.exp (1 / 3) ≤ Real.exp 1 := Real.exp_le_exp_of_le (by norm_num)
-        have hval : Real.exp (4 / 3) = Real.exp 1 * Real.exp (1 / 3) := by
-          rw [← Real.exp_add]
-          ring_nf
-        rw [hval]
-        have hpos13 : 0 ≤ Real.exp (1 / 3) := (Real.exp_pos _).le
-        have hpos1 : 0 ≤ Real.exp 1 := (Real.exp_pos _).le
-        nlinarith only [hE1, hE13, hpos13, hpos1]
-      nlinarith only [h1]
-    have hmain : expNegInvGlue x * expNegInvGlue (1 - x) / (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 *
-        (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) ≤ expNegInvGlue x / expNegInvGlue (1 - x) * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) := by
-      exact mul_le_mul_of_nonneg_right hratio (by positivity)
-    exact le_trans (le_trans hmain hterm) (by nlinarith only [hfin])
-  simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hAB
-
-private theorem smoothTransition_deriv_le_forty_of_ge_three_quarters (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) (hxhi : 3 / 4 ≤ x) :
-    deriv Real.smoothTransition x ≤ 40 := by
-  have hExpGlue : ∀ y : ℝ, 0 < y → expNegInvGlue y = Real.exp (-y⁻¹) := by
-    intro y hy
-    rw [expNegInvGlue, ite_eq_right (not_le.mpr hy)]
-  rw [smoothTransition_deriv_eq hx0 hx1]
-  have hA : 0 < expNegInvGlue x := expNegInvGlue.pos_of_pos hx0
-  have hB : 0 < expNegInvGlue (1 - x) := expNegInvGlue.pos_of_pos (by linarith)
-  have hAB : expNegInvGlue x * expNegInvGlue (1 - x) /
-      (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) ≤ 40 := by
-    have hABsq : (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 ≥
-        expNegInvGlue x ^ 2 := by
-      have hle : expNegInvGlue x + expNegInvGlue (1 - x) ≥ expNegInvGlue x := by linarith
-      have hnon : 0 ≤ expNegInvGlue x := le_of_lt hA
-      have hnon2 : 0 ≤ expNegInvGlue x + expNegInvGlue (1 - x) := by positivity
-      exact sq_le_sq.mpr (by
-        rw [abs_of_nonneg hnon2]
-        rw [abs_of_nonneg hnon]
-        exact hle)
-    have hratio : expNegInvGlue x * expNegInvGlue (1 - x) /
-        (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 ≤
-        expNegInvGlue (1 - x) / expNegInvGlue x := by
-      rw [div_le_div_iff₀ (by positivity : 0 < (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2) hA]
-      nlinarith only [hA, hB, hABsq]
-    have h1x' : (1 - x)⁻¹ ≥ 4 := by
-      rw [← one_div]
-      exact (le_div_iff₀ (by linarith : 0 < 1 - x)).2 (by nlinarith only [hxhi])
-    have hx' : x⁻¹ ≤ 4 / 3 := by
-      rw [← one_div]
-      exact (div_le_iff₀ hx0).2 (by nlinarith only [hxhi])
-    have hxsq : x⁻¹ ^ 2 ≤ 16 / 9 := by
-      have hnon : 0 ≤ x⁻¹ := inv_nonneg.mpr (le_of_lt hx0)
-      calc
-        x⁻¹ ^ 2 ≤ (4 / 3) ^ 2 := by
-          exact sq_le_sq.mpr ((abs_of_nonneg hnon).trans_le (by
-            rw [abs_of_nonneg (by norm_num : 0 ≤ (4 / 3 : ℝ))]
-            exact hx'))
-        _ = 16 / 9 := by norm_num
-    have hABexp : expNegInvGlue (1 - x) / expNegInvGlue x ≤ Real.exp (4 / 3) * expNegInvGlue (1 - x) := by
-      have hval : expNegInvGlue (1 - x) / expNegInvGlue x = Real.exp (-(1 - x)⁻¹ + x⁻¹) := by
-        rw [hExpGlue (1 - x) (by linarith : 0 < 1 - x), hExpGlue x hx0, ← Real.exp_sub]
-        have hargs : -(1 - x)⁻¹ - (-x⁻¹) = -(1 - x)⁻¹ + x⁻¹ := by ring
-        rw [hargs]
-      rw [hval]
-      rw [Real.exp_add]
-      rw [hExpGlue (1 - x) (by linarith : 0 < 1 - x)]
-      rw [mul_comm]
-      exact mul_le_mul_of_nonneg_right (Real.exp_le_exp_of_le hx')
-        (Real.exp_pos (-(1 - x)⁻¹)).le
-    have hterm : expNegInvGlue (1 - x) / expNegInvGlue x * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) ≤
-        Real.exp (4 / 3) * (2 + 16 / 9) := by
-      have hle1 : expNegInvGlue (1 - x) / expNegInvGlue x * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) ≤
-          Real.exp (4 / 3) * expNegInvGlue (1 - x) * (16 / 9 + (1 - x)⁻¹ ^ 2) := by
-        have hsumle : x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2 ≤ 16 / 9 + (1 - x)⁻¹ ^ 2 := by
-          nlinarith only [hxsq]
-        have hposb : 0 ≤ Real.exp (4 / 3) * expNegInvGlue (1 - x) := by positivity
-        exact mul_le_mul hABexp hsumle (by positivity) hposb
-      have hle2 : Real.exp (4 / 3) * expNegInvGlue (1 - x) * (16 / 9 + (1 - x)⁻¹ ^ 2) ≤
-          Real.exp (4 / 3) * (2 + 16 / 9) := by
-        have hE : expNegInvGlue (1 - x) * (16 / 9 + (1 - x)⁻¹ ^ 2) ≤ 2 + 16 / 9 := by
-          have h1 : expNegInvGlue (1 - x) * (1 - x)⁻¹ ^ 2 ≤ 2 := by
-            have hquad : 0 ≤ (1 - x)⁻¹ := by positivity
-            have hval : expNegInvGlue (1 - x) * (1 - x)⁻¹ ^ 2 = (1 - x)⁻¹ ^ 2 / Real.exp (1 - x)⁻¹ := by
-              rw [hExpGlue (1 - x) (by linarith : 0 < 1 - x)]
-              rw [Real.exp_neg]
-              field_simp
-            rw [hval]
-            rw [div_le_iff₀ (Real.exp_pos (1 - x)⁻¹)]
-            have hq2 : 1 + (1 - x)⁻¹ + (1 - x)⁻¹ ^ 2 / 2 ≤ Real.exp (1 - x)⁻¹ :=
-              Real.quadratic_le_exp_of_nonneg hquad
-            nlinarith only [hquad, hq2]
-          have h2 : expNegInvGlue (1 - x) * (16 / 9) ≤ 16 / 9 := by
-            have hle : expNegInvGlue (1 - x) ≤ 1 := by
-              have hval : expNegInvGlue (1 - x) = Real.exp (-(1 - x)⁻¹) :=
-                hExpGlue (1 - x) (by linarith : 0 < 1 - x)
-              rw [hval]
-              have hneg : -(1 - x)⁻¹ ≤ 0 := by nlinarith only [h1x']
-              have h1' : Real.exp (-(1 - x)⁻¹) ≤ Real.exp 0 :=
-                Real.exp_le_exp.mpr (by nlinarith only [h1x'])
-              simpa using h1'
-            simpa [mul_comm] using
-              mul_le_of_le_one_right (by norm_num : 0 ≤ (16 / 9 : ℝ)) hle
-          nlinarith only [h1, h2]
-        have hpos : 0 ≤ Real.exp (4 / 3) := by positivity
-        simpa [mul_assoc] using mul_le_mul_of_nonneg_left hE hpos
-      exact le_trans hle1 hle2
-    have hfin : Real.exp (4 / 3) * (2 + 16 / 9) ≤ 40 := by
-      have h1 : Real.exp (4 / 3) < 9 := by
-        have hE1 : Real.exp 1 < 3 := Real.exp_one_lt_three
-        have hE13 : Real.exp (1 / 3) ≤ Real.exp 1 := Real.exp_le_exp_of_le (by norm_num)
-        have hval : Real.exp (4 / 3) = Real.exp 1 * Real.exp (1 / 3) := by
-          rw [← Real.exp_add]
-          ring_nf
-        rw [hval]
-        have hpos13 : 0 ≤ Real.exp (1 / 3) := (Real.exp_pos _).le
-        have hpos1 : 0 ≤ Real.exp 1 := (Real.exp_pos _).le
-        nlinarith only [hE1, hE13, hpos13, hpos1]
-      nlinarith only [h1]
-    have hmain : expNegInvGlue x * expNegInvGlue (1 - x) / (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 *
-        (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) ≤ expNegInvGlue (1 - x) / expNegInvGlue x * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) := by
-      exact mul_le_mul_of_nonneg_right hratio (by positivity)
-    exact le_trans (le_trans hmain hterm) (by nlinarith only [hfin])
-  simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hAB
-
-private theorem smoothTransition_deriv_le_forty_middle (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) (hxq' : 1 / 4 ≤ x ∧ x ≤ 3 / 4) :
-    deriv Real.smoothTransition x ≤ 40 := by
-  rw [smoothTransition_deriv_eq hx0 hx1]
-  have hA : 0 < expNegInvGlue x := expNegInvGlue.pos_of_pos hx0
-  have hB : 0 < expNegInvGlue (1 - x) := expNegInvGlue.pos_of_pos (by linarith)
-  have hAB : expNegInvGlue x * expNegInvGlue (1 - x) /
-      (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) ≤ 40 := by
-    have hx2 : x⁻¹ ^ 2 ≤ 16 := by
-      have hle : x⁻¹ ≤ 4 := by
-        have hpos : 0 < x := hx0
-        rw [← one_div]
-        exact (div_le_iff₀ hpos).2 (by nlinarith only [hxq'.1])
-      have hnon : 0 ≤ x⁻¹ := inv_nonneg.mpr (le_of_lt hx0)
-      calc
-        x⁻¹ ^ 2 ≤ 4 ^ 2 := by
-          exact sq_le_sq.mpr ((abs_of_nonneg hnon).trans_le (by simpa using hle))
-        _ = 16 := by norm_num
-    have h1x2 : (1 - x)⁻¹ ^ 2 ≤ 16 := by
-      have hle : (1 - x)⁻¹ ≤ 4 := by
-        have hpos : 0 < 1 - x := by linarith
-        rw [← one_div]
-        exact (div_le_iff₀ hpos).2 (by nlinarith only [hxq'.2])
-      have hnon : 0 ≤ (1 - x)⁻¹ :=
-        inv_nonneg.mpr (le_of_lt (by linarith : 0 < 1 - x))
-      calc
-        (1 - x)⁻¹ ^ 2 ≤ 4 ^ 2 := by
-          exact sq_le_sq.mpr ((abs_of_nonneg hnon).trans_le (by simpa using hle))
-        _ = 16 := by norm_num
-    have hsum : x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2 ≤ 32 := by nlinarith
-    have hmid : expNegInvGlue x * expNegInvGlue (1 - x) /
-        (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) ≤ 40 := by
-      have h1 : expNegInvGlue x * expNegInvGlue (1 - x) /
-          (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 ≤ 1 / 4 := by
-        rw [div_le_div_iff₀
-          (pow_pos (add_pos hA hB) 2)
-          (by norm_num : (0 : ℝ) < 4)]
-        have ham' : 4 * expNegInvGlue x * expNegInvGlue (1 - x) ≤
-            (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2 := by
-          have hsub : 0 ≤ (expNegInvGlue x - expNegInvGlue (1 - x)) ^ 2 := sq_nonneg _
-          nlinarith only [hsub]
-        nlinarith only [ham']
-      have hprod : (expNegInvGlue x * expNegInvGlue (1 - x) /
-          (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2) *
-          (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2) ≤ (1 / 4) * 32 := by
-        exact mul_le_mul h1 hsum (add_nonneg (sq_nonneg _) (sq_nonneg _)) (by norm_num)
-      exact le_trans hprod (by norm_num)
-    exact hmid
-  simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hAB
+  exact _root_.Real.smoothTransition.deriv_zero_of_one_le hx
 
 theorem smoothTransition_deriv_le_forty (x : ℝ) : deriv Real.smoothTransition x ≤ 40 := by
-  by_cases hx : x ≤ 0 ∨ 1 ≤ x
-  · rcases hx with hxle | hxge
-    · rw [smoothTransition_deriv_zero_of_nonpos x hxle]
-      norm_num
-    · rw [smoothTransition_deriv_zero_of_one_le x hxge]
-      norm_num
-  · have hx0 : 0 < x := by
-      rw [not_or] at hx
-      exact lt_of_not_ge hx.1
-    have hx1 : x < 1 := by
-      rw [not_or] at hx
-      exact lt_of_not_ge hx.2
-    by_cases hxq : x ≤ 1 / 4 ∨ 3 / 4 ≤ x
-    · rcases hxq with hxlo | hxhi
-      · exact smoothTransition_deriv_le_forty_of_le_quarter x hx0 hx1 hxlo
-      · exact smoothTransition_deriv_le_forty_of_ge_three_quarters x hx0 hx1 hxhi
-    · have hxq' : 1 / 4 ≤ x ∧ x ≤ 3 / 4 := by
-        rw [not_or] at hxq
-        exact ⟨le_of_lt (lt_of_not_ge hxq.1), le_of_lt (lt_of_not_ge hxq.2)⟩
-      exact smoothTransition_deriv_le_forty_middle x hx0 hx1 hxq'
+  exact (_root_.Real.smoothTransition.deriv_le_two x).trans (by norm_num)
+
 end Real
 
 private theorem one_add_sub_one_mul_mem_Icc {U β : ℝ} (hU : 1 ≤ U)
@@ -2030,7 +1693,6 @@ private lemma scalar_aux {x b : ℝ} (hx : 0 < x) (hb : b ≠ 0) (hs : Real.sqrt
     _ = -(b * x)⁻¹ * Real.sqrt x := by
       field_simp [hb, hs, hx.ne']
       try rw [Real.sq_sqrt hx.le]
-      try ring
 
 theorem hasDerivAt_modelFlow_posPart_apply {n k : ℕ} (hk : k ≤ n) (t : ℝ) (y : MorseModel n)
     (j : Fin (n - k)) (hz : posPart hk (modelFlow hk t y) ≠ 0) :
@@ -7124,7 +6786,7 @@ theorem contDiff_modelRoundCapGap {ε r δ θ : ℝ} (hθ : 0 < θ) (hδ : 0 < �
   exact (smoothCap_contDiff ε r δ).sub (contDiff_modelLowerRoundBound hθ hδ hδr hθr)
 
 noncomputable def modelRoundCapFactor (ε r δ θ : ℝ) (t : ℝ) : ℝ :=
-  - DifferentialGeometry.Analysis.Calculus.hadamardFactor (modelRoundCapGap ε r δ θ)
+  - hadamardFactor (modelRoundCapGap ε r δ θ)
       (r ^ 2 + 2 * ε) t
 
 theorem modelRoundCapGap_eq_factor {ε r δ θ : ℝ} (hθ : 0 < θ) (hδ : 0 < δ)
@@ -7142,11 +6804,9 @@ theorem modelRoundCapGap_eq_factor {ε r δ θ : ℝ} (hθ : 0 < θ) (hδ : 0 < 
       modelLowerRoundBound ε r δ θ (r ^ 2 + 2 * ε) = 0
     rw [smoothCap_eq_rSq_of_vertex, modelLowerRoundBound_eq_rSq_of_vertex hθ hr]
     ring
-  have hhad := DifferentialGeometry.Analysis.Calculus.hadamard_factorization
-    (f := modelRoundCapGap ε r δ θ) hD
-    (a := r ^ 2 + 2 * ε) (x := t)
+  have hhad := hD.sub_eq_smul_hadamardFactor (r ^ 2 + 2 * ε) t
   have hhad' : modelRoundCapGap ε r δ θ t =
-      (t - (r ^ 2 + 2 * ε)) * DifferentialGeometry.Analysis.Calculus.hadamardFactor
+      (t - (r ^ 2 + 2 * ε)) * hadamardFactor
         (modelRoundCapGap ε r δ θ) (r ^ 2 + 2 * ε) t := by
     simpa [hgap0] using hhad
   dsimp [modelRoundCapFactor]
@@ -7159,10 +6819,9 @@ theorem contDiff_modelRoundCapFactor {ε r δ θ : ℝ} (hθ : 0 < θ) (hδ : 0 
   have hD : ContDiff ℝ (⊤ : ℕ∞) (modelRoundCapGap ε r δ θ) :=
     contDiff_modelRoundCapGap hθ hδ hδr hθr
   change ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ =>
-    -DifferentialGeometry.Analysis.Calculus.hadamardFactor
+    -hadamardFactor
       (modelRoundCapGap ε r δ θ) (r ^ 2 + 2 * ε) t)
-  exact (DifferentialGeometry.Analysis.Calculus.hadamardFactor_contDiff
-    (modelRoundCapGap ε r δ θ) hD (r ^ 2 + 2 * ε)).neg
+  exact (hD.hadamardFactor (n := ⊤) (by simp) (r ^ 2 + 2 * ε)).neg
 
 noncomputable def modelRoundCapQext (ε r δ θ : ℝ) (a b : ℝ) : ℝ :=
   modelLowerRoundBound ε r δ θ ((2 * ε + r ^ 2 * b) * a) +

@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -11,8 +13,8 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.QuasiSeparated
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.GenericFiber
+public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite
 
 /-!
 # The spectrum of a countable product of binary fields

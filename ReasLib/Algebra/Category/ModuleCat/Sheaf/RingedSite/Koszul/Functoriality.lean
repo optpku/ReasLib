@@ -2,11 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Koszul.Monoid
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.GradedObject.Monoidal.Derivation
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
+public import ReasLib.CategoryTheory.GradedObject.Monoid
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Koszul
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Component
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 import Mathlib.Tactic.CrossRefAttribute
 

@@ -1,6 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductIntegralBounds
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -35,14 +43,14 @@ theorem rfs_csf_projection_upper_control (B : RicciBackground (I := I) (M := M) 
       ∀ γ : ℝ → DifferentialGeometry.Topology.freeLoop M,
         (∀ z t, t ∈ Icc a b → γ t z = c.projection z t) →
         (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) →
+        ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ A₀ →
-        (∀ t ∈ Icc a b, 0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤ AStar) ∧
+        leastSpanningAreaAlong B.family.metric γ a ≤ A₀ →
+        (∀ t ∈ Icc a b, 0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+          leastSpanningAreaAlong B.family.metric γ t ≤ AStar) ∧
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
             C_A * (t - s) := by
   dsimp only
   intro lambda hlambda hlambda_one c hc γ hagree hctr hLcont hlen htot hLa
@@ -84,8 +92,8 @@ theorem rfs_csf_projection_upper_control (B : RicciBackground (I := I) (M := M) 
   have hA0 : 0 ≤ A := by
     rw [hA]
     exact mul_nonneg (Real.exp_pos _).le (add_nonneg hA₀ (mul_nonneg hd0 hT0))
-  have hLnn : ∀ t ∈ Icc a b, 0 ≤ loopFamilyLeastArea B.family.metric γ t :=
-    fun t ht => loopFamilyLeastArea_nonneg B.family.metric γ hγ hctr t ht
+  have hLnn : ∀ t ∈ Icc a b, 0 ≤ leastSpanningAreaAlong B.family.metric γ t :=
+    fun t ht => Geometry.leastSpanningArea_nonneg (B.family.metric t) (γ t)
   have hIntS : ∀ (s : ℝ) (t : ℝ), s ∈ Icc a b → t ∈ Icc s b →
       (∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) ≤
         (t - s) * T := by
@@ -106,7 +114,7 @@ theorem rfs_csf_projection_upper_control (B : RicciBackground (I := I) (M := M) 
       ring
     rw [h2] at h1
     exact h1
-  have htight : ∀ t ∈ Icc a b, loopFamilyLeastArea B.family.metric γ t ≤
+  have htight : ∀ t ∈ Icc a b, leastSpanningAreaAlong B.family.metric γ t ≤
       Real.exp (2 * B.B₀ * d) * (A₀ + d * T) := by
     intro t ht
     have hs := rfs_csf_swept_annulus B hslope γ hγ hLcont a t
@@ -126,27 +134,27 @@ theorem rfs_csf_projection_upper_control (B : RicciBackground (I := I) (M := M) 
       intervalIntegral.integral_nonneg (by linarith [ht.1])
         (fun v _ => CurveMap.sweptDensity_nonneg (c := curveOfLoopFamily γ)
           B.family.metric (Icc a b) v)
-    have hsum : loopFamilyLeastArea B.family.metric γ a +
+    have hsum : leastSpanningAreaAlong B.family.metric γ a +
         (∫ v in a..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) ≤
         A₀ + d * T := add_le_add hLa hId
-    have hnn_sum : 0 ≤ loopFamilyLeastArea B.family.metric γ a +
+    have hnn_sum : 0 ≤ leastSpanningAreaAlong B.family.metric γ a +
         (∫ v in a..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) := by
       linarith [hLnn a ⟨le_rfl, B.lt.le⟩, hInn]
     exact hs.trans (mul_le_mul hexp hsum hnn_sum (Real.exp_pos _).le)
-  have hpart1 : ∀ t ∈ Icc a b, 0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-      loopFamilyLeastArea B.family.metric γ t ≤ A := by
+  have hpart1 : ∀ t ∈ Icc a b, 0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+      leastSpanningAreaAlong B.family.metric γ t ≤ A := by
     intro t ht
     refine ⟨hLnn t ht, ?_⟩
     rw [hA]
     exact htight t ht
   have hpart2 : ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-      loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+      leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
         CA * (t - s) := by
     intro s hs t ht
     have hst : s ≤ t := ht.1
     have hts : 0 ≤ t - s := sub_nonneg.mpr hst
-    have hLsnn : 0 ≤ loopFamilyLeastArea B.family.metric γ s := (hpart1 s hs).1
-    have hLAs : loopFamilyLeastArea B.family.metric γ s ≤ A := (hpart1 s hs).2
+    have hLsnn : 0 ≤ leastSpanningAreaAlong B.family.metric γ s := (hpart1 s hs).1
+    have hLAs : leastSpanningAreaAlong B.family.metric γ s ≤ A := (hpart1 s hs).2
     have hInc := exp_increment_le (2 * B.B₀) (t - s) d hB0' hts
       (by rw [hd]; linarith [ht.2, hs.1])
     have hExpLe : Real.exp (2 * B.B₀ * (t - s)) ≤ Real.exp (2 * B.B₀ * d) := by
@@ -159,20 +167,20 @@ theorem rfs_csf_projection_upper_control (B : RicciBackground (I := I) (M := M) 
           B.family.metric (Icc a b) v)
     have hI := hIntS s t hs ht
     have hswept' := rfs_csf_swept_annulus B hslope γ hγ hLcont s t hs ht
-    have hmain : loopFamilyLeastArea B.family.metric γ t -
-        loopFamilyLeastArea B.family.metric γ s ≤
-        (Real.exp (2 * B.B₀ * (t - s)) - 1) * loopFamilyLeastArea B.family.metric γ s +
+    have hmain : leastSpanningAreaAlong B.family.metric γ t -
+        leastSpanningAreaAlong B.family.metric γ s ≤
+        (Real.exp (2 * B.B₀ * (t - s)) - 1) * leastSpanningAreaAlong B.family.metric γ s +
           Real.exp (2 * B.B₀ * (t - s)) *
             (∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) := by
       have hsplit : Real.exp (2 * B.B₀ * (t - s)) *
-          (loopFamilyLeastArea B.family.metric γ s +
+          (leastSpanningAreaAlong B.family.metric γ s +
             ∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) =
-          Real.exp (2 * B.B₀ * (t - s)) * loopFamilyLeastArea B.family.metric γ s +
+          Real.exp (2 * B.B₀ * (t - s)) * leastSpanningAreaAlong B.family.metric γ s +
             Real.exp (2 * B.B₀ * (t - s)) *
               (∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) :=
         mul_add _ _ _
       linarith [hswept', hsplit]
-    have h1 : (Real.exp (2 * B.B₀ * (t - s)) - 1) * loopFamilyLeastArea B.family.metric γ s ≤
+    have h1 : (Real.exp (2 * B.B₀ * (t - s)) - 1) * leastSpanningAreaAlong B.family.metric γ s ≤
         (2 * B.B₀ * Real.exp (2 * B.B₀ * d) * (t - s)) * A := by
       refine mul_le_mul hInc hLAs hLsnn ?_
       exact mul_nonneg (mul_nonneg hB0' (Real.exp_pos _).le) hts
@@ -180,9 +188,9 @@ theorem rfs_csf_projection_upper_control (B : RicciBackground (I := I) (M := M) 
         (∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) ≤
         Real.exp (2 * B.B₀ * d) * ((t - s) * T) :=
       mul_le_mul hExpLe hI hInn (Real.exp_pos _).le
-    calc loopFamilyLeastArea B.family.metric γ t -
-          loopFamilyLeastArea B.family.metric γ s
-        ≤ (Real.exp (2 * B.B₀ * (t - s)) - 1) * loopFamilyLeastArea B.family.metric γ s +
+    calc leastSpanningAreaAlong B.family.metric γ t -
+          leastSpanningAreaAlong B.family.metric γ s
+        ≤ (Real.exp (2 * B.B₀ * (t - s)) - 1) * leastSpanningAreaAlong B.family.metric γ s +
           Real.exp (2 * B.B₀ * (t - s)) *
             (∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) := hmain
       _ ≤ (2 * B.B₀ * Real.exp (2 * B.B₀ * d) * (t - s)) * A +

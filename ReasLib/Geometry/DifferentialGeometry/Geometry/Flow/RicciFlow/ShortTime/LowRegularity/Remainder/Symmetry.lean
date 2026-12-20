@@ -1,10 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.SymmetryPreservation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Forcing.SmoothIdentification
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Realization.Section
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -55,7 +60,7 @@ theorem ccTensor_ext_bilin (g : SmoothRiemannianMetric I M)
       unitModel (I := I) (M := M) g 2 W x v =
         ccTensorBilin (I := I) g W x (v 0) (v 1) := by
     intro W
-    rw [← unitModel_eq_ccTensorBilin_local (I := I) (M := M) g W x (v 0) (v 1)]
+    rw [← unitModel_eq_ccTensorBilin (I := I) (M := M) g W x (v 0) (v 1)]
     congr 1
     funext k
     fin_cases k <;> rfl
@@ -68,9 +73,9 @@ theorem bilin_ddc_swap (g : SmoothRiemannianMetric I M)
     ccTensorBilin (I := I) g
         (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) b u w =
       ccTensorBilin (I := I) g T b w u := by
-  rw [← unitModel_eq_ccTensorBilin_local (I := I) (M := M) g
+  rw [← unitModel_eq_ccTensorBilin (I := I) (M := M) g
       (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T) b u w,
-    ← unitModel_eq_ccTensorBilin_local (I := I) (M := M) g T b w u,
+    ← unitModel_eq_ccTensorBilin (I := I) (M := M) g T b w u,
     domDomCongrSection_unitModel (I := I) g (Equiv.swap (0 : Fin 2) 1) T b,
     ContinuousMultilinearMap.domDomCongr_apply]
   congr 1
@@ -141,18 +146,18 @@ theorem swap_deTurckRHSTerm (g₀ g_bg : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
     domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
-        (deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ) =
-      deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ := by
+        (deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T hδ_lt hδ) =
+      deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T hδ_lt hδ := by
   refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀ (fun x => ?_)
   rw [domDomCongrSection_unitModel (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
-    (deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ) x]
+    (deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T hδ_lt hδ) x]
   refine ContinuousMultilinearMap.ext (fun v => ?_)
   rw [ContinuousMultilinearMap.domDomCongr_apply]
   have h1 := unitModel_of_deTurckRHSSection_realize (I := I) (M := M) g₀ g_bg T
-    hδ_lt hδ (deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ) rfl x
+    hδ_lt hδ (deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T hδ_lt hδ) rfl x
     (fun i => v ((Equiv.swap (0 : Fin 2) 1) i))
   have h2 := unitModel_of_deTurckRHSSection_realize (I := I) (M := M) g₀ g_bg T
-    hδ_lt hδ (deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ) rfl x v
+    hδ_lt hδ (deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T hδ_lt hδ) rfl x v
   rw [h1, h2]
   simp only [Equiv.swap_apply_left, Equiv.swap_apply_right]
   exact deTurckRicciRHS_symm (I := I) g_bg
@@ -163,7 +168,7 @@ private theorem smoothRem_eq_term_sub (g₀ g_bg : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
     deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ =
-      deTurckRHSTermG0 (I := I) g₀ g_bg T hδ_lt hδ -
+      deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T hδ_lt hδ -
         rawTensorConnLapSmooth (I := I) g₀ 0 2 T :=
   rfl
 
@@ -224,7 +229,7 @@ theorem smoothN_eq_embed (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
     deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ =
-      smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
+      ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ)
         (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ) := by
   ext i
   rfl
@@ -243,7 +248,7 @@ theorem symmHs_smoothN (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
 theorem symmHs_deTurckRemainderOnSmoothCore (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hσ : (0 : ℝ) ≤ ((1 : ℕ) : ℝ))
@@ -259,7 +264,7 @@ theorem symmHs_deTurckRemainderOnSmoothCore (g₀ g_bg : SmoothRiemannianMetric 
 theorem symmHs_deTurckRemainderOnLowerState (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hcont : Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ hreal))
@@ -293,7 +298,7 @@ theorem symmHs_deTurckRemainderOnLowerState (g₀ g_bg : SmoothRiemannianMetric 
 theorem deTurck_remainder_forcing_symmetric_ae (g₀ g_bg : SmoothRiemannianMetric I M) {R δ T : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hcont : Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ hreal))
@@ -312,7 +317,7 @@ theorem deTurck_remainder_forcing_symmetric_ae (g₀ g_bg : SmoothRiemannianMetr
 theorem duhamel_solution_of_deTurck_remainder_symmetric_ae (g₀ g_bg : SmoothRiemannianMetric I M) {R δ T : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hcont : Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ hreal))
@@ -346,7 +351,7 @@ theorem symmHs_congr (g : SmoothRiemannianMetric I M) {a b : ℝ} (hab : a = b)
 theorem duhamel_solution_of_deTurck_remainder_symmetric_h3_ae (g₀ g_bg : SmoothRiemannianMetric I M) {R δ T : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hcont : Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ hreal))

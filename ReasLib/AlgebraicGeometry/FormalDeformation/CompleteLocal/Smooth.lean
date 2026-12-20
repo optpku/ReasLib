@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,9 +14,10 @@ public import ReasLib.Algebra.Algebra.ResidueImage
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Classical
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Instances
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.PowerSeries
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Prorepresentable
-public import ReasLib.AlgebraicGeometry.FormalDeformation.SmoothCategory
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TypesCompletion
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
 public import ReasLib.FieldTheory.GeometricRegularity
 public import ReasLib.RingTheory.Smooth.Adic.Basic
 

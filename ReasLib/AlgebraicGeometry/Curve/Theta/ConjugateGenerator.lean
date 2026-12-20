@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.AlgebraicGeometry.Curve.Theta.ThetaProducts
 import ReasLib.AlgebraicGeometry.Curve.Theta.FrameSections
 
@@ -16,11 +21,11 @@ open Real NeZero Space CMLattice Finset Submodule MvPowerSeries Fintype Set Nota
 
 /-- The real number Ω = `Parameters.bigOmega` attached to the parameters P and the exponent s is
 positive. -/
-lemma bigOmega_pos {P s} : 0 < bigOmega P s := by simp [bigOmega, rootDiscr_pos, pi_pos, exp_pos]
+lemma bigOmega_pos {P s} : 0 < bigOmega P s := by simp [bigOmega, NumberField.rootDiscr_pos, pi_pos, exp_pos]
 
 /-- The scale per of the derivatives is non-zero, for all parameters and every s. -/
 @[simp] lemma jetScale_ne_zero {P s} :
-  jetScale P s ≠ 0 := by simpa [jetScale, periodFactor, ne_of_gt, rootDiscr_pos, ne] using
+  jetScale P s ≠ 0 := by simpa [jetScale, periodFactor, ne_of_gt, NumberField.rootDiscr_pos, ne] using
   (congr($(P.norm_gal_vacuumRoot s 1) / $(P.cmCurve.chowla_selberg.choose_spec.2 1) ≠ 0)).mpr
 
 /-- Some C and, for each s, adeles b_σ serve all standard V of rank n: some c ≠ 0 makes the
@@ -65,7 +70,7 @@ lemma exists_isJetConjugate_generator P : ∃ C : ℕ, ∀ s, ∃ B : _ → 𝔸
       ← prod_const]; gcongr
     grw [← add_one_le_exp, ← hm
       ⟨_, ⟨⟨σ • ⟨_, p.mem_rootSet.2 hp⟩, exists_galConjugate ..⟩, rfl⟩, _, rfl⟩]; bound
-    simp; grw [le_exp_log N, log_le_self, Nat.le_ceil M, ← numInfPlaces, card_infinitePlace_E,
+    simp; grw [le_exp_log N, log_le_self, Nat.le_ceil M, ← NumberField.numInfPlaces, card_infinitePlace_E,
       Nat.totient_le] <;> simp [← exp_add, ← exp_nat_mul]; clear * -; grind
   convert congr($(P.norm_gal_vacuumRoot s σ) * π / $(P.cmCurve.chowla_selberg.choose_spec.2
     σ)) <;> clear * - hA <;> simp [hA, periodFactor, areaScale, bigOmega, div_pow, mul_pow,

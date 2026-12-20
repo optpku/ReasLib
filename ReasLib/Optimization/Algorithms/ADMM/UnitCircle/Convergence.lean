@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -66,21 +68,21 @@ theorem reducedConvergence_of_coercivity : ReducedConvergenceCriterion := by
   have hφ : ∀ b, IsClosedProperConvex (φ b) := by
     intro b
     by_cases hb : b = 0
-    · simpa only [φ, φOld, if_pos hb] using hd.1 .F
-    · simpa only [φ, φOld, if_neg hb] using hd.1 .J
+    · simpa only [φ, φOld, ite_eq_left hb] using hd.1 .F
+    · simpa only [φ, φOld, ite_eq_right hb] using hd.1 .J
   have hz : ∀ b, IsSubgradientAt (φ b) 0 0 := by
     intro b
     by_cases hb : b = 0
-    · simpa only [φ, φOld, if_pos hb] using hd.2 .F
-    · simpa only [φ, φOld, if_neg hb] using hd.2 .J
+    · simpa only [φ, φOld, ite_eq_left hb] using hd.2 .F
+    · simpa only [φ, φOld, ite_eq_right hb] using hd.2 .J
   have hgeneration : ∀ b k, IsSubgradientAt (φ b)
       (Initialized.actualNormal γ η w b k) (Initialized.actualPoint η w b k) := by
     intro b k
     by_cases hb : b = 0
     · simpa only [φ, φOld, η, w, Initialized.actualNormal, Initialized.actualPoint,
-        if_pos hb] using hn .F k
+        ite_eq_left hb] using hn .F k
     · simpa only [φ, φOld, η, w, Initialized.actualNormal, Initialized.actualPoint,
-        if_neg hb] using hn .J k
+        ite_eq_right hb] using hn .J k
   have hstate := Causal.eventually_squareSummable_normalized_states c hγ hκ
     hbalance hcircle η w φ hφ hz hgeneration
   have hr := Initialized.residual_summable_of_discounted_state c hγ hκ
@@ -115,21 +117,21 @@ theorem tiltedValues_tendsto_zero_of_coercivity {m ℓ : ℕ} {γ κ : ℝ}
   have hφ : ∀ b, IsClosedProperConvex (φ b) := by
     intro b
     by_cases hb : b = 0
-    · simpa only [φ, φOld, if_pos hb] using hd.1 .F
-    · simpa only [φ, φOld, if_neg hb] using hd.1 .J
+    · simpa only [φ, φOld, ite_eq_left hb] using hd.1 .F
+    · simpa only [φ, φOld, ite_eq_right hb] using hd.1 .J
   have hz : ∀ b, IsSubgradientAt (φ b) 0 0 := by
     intro b
     by_cases hb : b = 0
-    · simpa only [φ, φOld, if_pos hb] using hd.2 .F
-    · simpa only [φ, φOld, if_neg hb] using hd.2 .J
+    · simpa only [φ, φOld, ite_eq_left hb] using hd.2 .F
+    · simpa only [φ, φOld, ite_eq_right hb] using hd.2 .J
   have hgen : ∀ b k, IsSubgradientAt (φ b)
       (Initialized.actualNormal γ η w b k) (Initialized.actualPoint η w b k) := by
     intro b k
     by_cases hb : b = 0
     · simpa only [φ, φOld, η, w, Initialized.actualNormal, Initialized.actualPoint,
-        if_pos hb] using hn .F k
+        ite_eq_left hb] using hn .F k
     · simpa only [φ, φOld, η, w, Initialized.actualNormal, Initialized.actualPoint,
-        if_neg hb] using hn .J k
+        ite_eq_right hb] using hn .J k
   have hv := Initialized.normalized_erealValue_tendsto_zero c hγ hκ hbalance hcircle
     η w φ hφ hz hgen
   intro b
@@ -142,10 +144,10 @@ theorem tiltedValues_tendsto_zero_of_coercivity {m ℓ : ℕ} {γ κ : ℝ}
   | J =>
     have hOne : (1 : Fin 2) ≠ 0 := by decide
     have hzJ : φ 1 0 = 0 := by
-      simpa only [φ, φOld, if_neg hOne, reducedNormalizedObjectives, neg_zero] using
+      simpa only [φ, φOld, ite_eq_right hOne, reducedNormalizedObjectives, neg_zero] using
         normalizedObjective_zero hstar.2.2
     have hvJ := hv 1
     rw [hzJ] at hvJ
-    simpa only [sub_zero, φ, φOld, Initialized.actualPoint, if_neg hOne, η, w] using hvJ
+    simpa only [sub_zero, φ, φOld, Initialized.actualPoint, ite_eq_right hOne, η, w] using hvJ
 
 end ADMM.UnitCircle

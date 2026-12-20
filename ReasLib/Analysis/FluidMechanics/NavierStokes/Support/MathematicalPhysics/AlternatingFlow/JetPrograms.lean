@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/JetPrograms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.CertifiedBounds
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.TypedPrograms
@@ -9,7 +13,7 @@ section JetProgramsDevelopment
 
 open scoped BigOperators Topology ContDiff
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 variable {A : Type*}
 
@@ -48,7 +52,7 @@ lemma jetApprox_computable [Primcodable A] (b : (A × RationalPoint) × ℕ → 
   have hbase : Computable (fun z : Q => b ((z.1,z.2.2.1),z.2.2.2)) :=
     hb.comp ((ha.pair hq).pair hk)
   have hop : Computable (fun z : Q × ℚ × ℚ => (z.2.1-z.2.2)/tolerance (n z.1)) :=
-    Arithmetic.rat_div.to_comp.comp (Arithmetic.rat_sub.to_comp.comp
+    Primrec.rat_div.to_comp.comp (Primrec.rat_sub.to_comp.comp
       (Computable.fst.comp Computable.snd) (Computable.snd.comp Computable.snd))
       (he.comp Computable.fst)
   obtain ⟨c,hc⟩ := binary_recursive_program (fun z : Q => z.2.1 = [])

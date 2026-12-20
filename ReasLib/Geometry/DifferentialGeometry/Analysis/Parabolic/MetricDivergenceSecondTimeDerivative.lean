@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
 
@@ -178,7 +184,7 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
     apply (Measure.ae_prod_iff_ae_ae (measurableSet_Ioo.prod hΩ₀.measurableSet)).mpr
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
     exact (ae_restrict_mem hΩ₀.measurableSet).mono fun z hz => ⟨ht, hz⟩
-  have hRalign : R = R₀ := Sobolev.lp_eq_of_weak_deriv_integral
+  have hRalign : R = R₀ := MeasureTheory.lp_eq_of_weak_deriv_integral
     (isOpen_Ioo.prod hΩ₀) hmem (by norm_num) (1, 0) hQtime hR₀weak
   have hroot (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c d ×ˢ Ω₀) :
@@ -406,13 +412,13 @@ theorem exists_local_weak_partial_trees_all_orders_of_metric_divergence_second_t
       exists_local_weak_partial_trees_of_second_time_derivative_of_metric_divergence_equation
         hG hab hreg α hΩ hΩc hΩs hΩ₀ hΩ₀Ω hac hdb hcd N U K F hK
         (fun m _ β i => hF m β i) hweak Ft (fun m _ β i => hFtweak m β i) hFt
-    have he : R 0 e = Q 0 e := Sobolev.lp_eq_of_weak_deriv_integral
+    have he : R 0 e = Q 0 e := MeasureTheory.lp_eq_of_weak_deriv_integral
       (isOpen_Ioo.prod hΩ₀) hmem (by norm_num) (1, 0) hR hQtime
     refine ⟨T, hTw, ?_⟩
     simpa only [← he] using hT
   choose T hTw hTtime using hfinite
   let S := T 0 0 e
-  have hroot (N : ℕ) : T N 0 e = S := Sobolev.lp_eq_of_weak_deriv_integral
+  have hroot (N : ℕ) : T N 0 e = S := MeasureTheory.lp_eq_of_weak_deriv_integral
     (isOpen_Ioo.prod hΩ₀) hmem (by norm_num) (1, 0) (hTtime N) (hTtime 0)
   obtain ⟨Rt, hRt, hRtw⟩ := exists_lp_weak_partial_tree_of_finite_orders (by norm_num) hΩ₀ S
     (fun N => ⟨T N, by rw [hroot N], hTw N⟩)

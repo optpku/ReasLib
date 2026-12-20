@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Abelian.Injective.Ext
-public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived
+public import ReasLib.CategoryTheory.Abelian.Injective.Resolution
+public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
+public import Mathlib.Algebra.Homology.Embedding.RestrictionHomology
+public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 
 /-!

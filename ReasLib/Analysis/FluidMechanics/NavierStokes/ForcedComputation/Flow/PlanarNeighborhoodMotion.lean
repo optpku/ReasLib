@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarNeighborhoodMotion.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarBranchBounds
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarDormantMargin
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.NormalizedDormantVelocity
@@ -34,10 +39,10 @@ theorem Pulse.translated_velocity_plateau (v : Fin 2 → ℚ) {p : Pulse} (hp : 
   have ht : translatedPoint v x ∈
       rectanglePlateau (p.translated v).rectangle (p.translated v).collar :=
     (mem_translatedPlateau v p.rectangle p.collar x).mpr hx
-  change smoothPulse p.start p.finish t • (p.translated v).spatial (translatedPoint v x) = _
+  change Real.smoothPulse p.start p.finish t • (p.translated v).spatial (translatedPoint v x) = _
   rw [Pulse.spatial_on_plateau (p.translated_valid v hp) ht]
-  change smoothPulse p.start p.finish t • field (p.primitive.translated v).potential (translatedPoint v x) =
-    smoothPulse p.start p.finish t • p.spatial x
+  change Real.smoothPulse p.start p.finish t • field (p.primitive.translated v).potential (translatedPoint v x) =
+    Real.smoothPulse p.start p.finish t • p.spatial x
   rw [p.primitive.translated_field v x, p.spatial_on_plateau hp hx]
 
 theorem Pulse.translated_hasDerivAt_plateau (v : Fin 2 → ℚ) {p : Pulse} (hp : p.Valid)
@@ -69,8 +74,8 @@ theorem branchCurve_dist_lt_collar (M : Alternating.Machine) (hM : M.WellFormed)
     dist (branchCurve M hM b y k t) (branchCurve M hM b x k t) <
       (routingCollar M hM : ℝ) / 2 := by
   have h := branchPath_dist_lt_collar M hM b hxy k
-    (smoothRamp (start (branchIndices M hM b k)) (finish (branchIndices M hM b k))) t
-    (smoothRamp_range _ _ _)
+    (Real.smoothStep (start (branchIndices M hM b k)) (finish (branchIndices M hM b k))) t
+    (Real.smoothStep.mem_Icc _ _ _)
   change dist (((actions M hM).get (branchIndices M hM b k)).primitive.path _ _ t)
     (((actions M hM).get (branchIndices M hM b k)).primitive.path _ _ t) < _
   rw [branchIndices_get]

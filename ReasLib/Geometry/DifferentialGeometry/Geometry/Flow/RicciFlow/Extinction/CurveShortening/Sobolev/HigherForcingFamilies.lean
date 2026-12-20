@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSpace.Transport
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.LinearTransport
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleDerivativeForcingLift
@@ -38,10 +45,6 @@ open private
   reference_exists_selected_coefficient_family_nat
   DifferentialGeometry.Analysis.Parabolic.reference_exists_selected_coefficient_family_nat from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
-open private
-  compLpL_injective_of_injective
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.compLpL_injective_of_injective from
-  ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.LinearTransport
 open private
   duhamel_parabolic_equation_of_common_baseline
   DifferentialGeometry.Analysis.Parabolic.QuasiLinear.duhamel_parabolic_equation_of_common_baseline from
@@ -297,7 +300,7 @@ private theorem reference_selected_forcing_successor
         ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
     exact congrArg (fun z => z i) huv
   have heqF (x : X) : forceNext x = forceSelected x := by
-    apply compLpL_injective_of_injective JV hJV
+    apply JV.compLpL_injective hJV
     exact (hforceNext x).trans (hSelected x).symm
   have heqV (x : X) : Vnext x = Vselected x := by
     rw [hVforceNext x, heqF x]

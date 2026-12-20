@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,6 @@ public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.PowerSeries.Ideal
 public import ReasLib.AlgebraicGeometry.FormalDeformation.SmallExtension
-public import ReasLib.AlgebraicGeometry.FormalDeformation.EssentialSurjection
 public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Residue
 public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.Cotangent
 

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
@@ -37,13 +43,13 @@ theorem reLowerPairSq_le (g : SmoothRiemannianMetric I M) {s : ℕ}
       (Module.finrank Real E : Real) ^ (s + 4) *
         (normSq0S (I := I) g x (s + 1) (T x) * normSq0S (I := I) g x 3 (K x)) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hprod : normSq0S (I := I) g x (s + 1 + 3)
       (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
         (E := TangentSpace I) (n := (∞ : WithTop ℕ∞)) (s := s + 1) (q := 3) T K x) =
       normSq0S (I := I) g x (s + 1) (T x) * normSq0S (I := I) g x 3 (K x) :=
-    normSq0S_product (I := I) g x basis hinv T K
+    by
+      have h := tensor0SField_product_eq T K x
+      exact (congrArg (normSq0S (I := I) g x _) h).trans (normSq0S_prod g x (T x) (K x))
   have hcongr : normSq0S (I := I) g x (s + 1 + 3)
       (ContinuousMultilinearMap.domDomCongr (reLowerPermutationWithThreeInputs s)
         (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
@@ -51,13 +57,12 @@ theorem reLowerPairSq_le (g : SmoothRiemannianMetric I M) {s : ℕ}
       normSq0S (I := I) g x (s + 1 + 3)
         (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
           (E := TangentSpace I) (n := (∞ : WithTop ℕ∞)) (s := s + 1) (q := 3) T K x) :=
-    normSq0S_domDomCongr (I := I) g x basis hinv (reLowerPermutationWithThreeInputs s) _
+    normSq0S_domDomCongr (I := I) g x (reLowerPermutationWithThreeInputs s) _
   have htr := traceNormSq_le (I := I) (s := s + 2) g x
     (ContinuousMultilinearMap.domDomCongr (reLowerPermutationWithThreeInputs s)
       (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
         (E := TangentSpace I) (n := (∞ : WithTop ℕ∞)) (s := s + 1) (q := 3) T K x))
   rw [hcongr, hprod] at htr
   exact htr
-
 
 end DifferentialGeometry.TensorMetric

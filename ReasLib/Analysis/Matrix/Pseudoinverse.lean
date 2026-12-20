@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -300,7 +301,7 @@ private lemma projected_single_preimage_of_isRectangularDiagonal {m n : ℕ}
         D.toEuclideanLin.range.orthogonalProjectionOnto (EuclideanSpace.single j (1 : ℂ)) = 0 :=
       rangeProjection_single_eq_zero_of_diagonal_zero D hdiag hij hD
     -- In the zero branch, the range projection vanishes, so the least-norm preimage is `0`.
-    simp only [if_pos hD, hproj, map_zero, Submodule.coe_zero]
+    simp only [ite_eq_left hD, hproj, map_zero, Submodule.coe_zero]
   · have hproj :
         D.toEuclideanLin.range.orthogonalProjectionOnto (EuclideanSpace.single j (1 : ℂ)) =
           ⟨EuclideanSpace.single j (1 : ℂ),

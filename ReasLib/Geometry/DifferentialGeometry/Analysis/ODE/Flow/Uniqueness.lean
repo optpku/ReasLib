@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.Connected
 import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 
 open Bundle Filter Manifold Set
@@ -14,34 +21,12 @@ theorem isMIntegralCurveOn_eqOn_of_contMDiff
     (hv : ContMDiff I I.tangent 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
     (hγ : IsMIntegralCurveOn γ v K) (hγ' : IsMIntegralCurveOn γ' v K)
     (h : γ t₀ = γ' t₀) : EqOn γ γ' K := by
-  let s := {t | γ t = γ' t} ∩ K
-  suffices hsub : K ⊆ s from fun t ht ↦ (hsub ht).1
-  apply hconn.subset_of_closure_inter_subset (s := K) (u := s) _
-    ⟨t₀, ht₀, h, ht₀⟩
-  · rw [show s = {t | γ t = γ' t} ∩ K from rfl, inter_comm,
-      ← Subtype.image_preimage_val, inter_comm, ← Subtype.image_preimage_val,
-      image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq]
-    intro t ht
-    rw [mem_preimage, ← closure_subtype] at ht
-    revert ht t
-    apply IsClosed.closure_subset (isClosed_eq _ _)
-    · rw [continuous_iff_continuousAt]
-      rintro ⟨_, ht⟩
-      apply ContinuousAt.comp _ continuousAt_subtype_val
-      rw [Subtype.coe_mk]
-      exact (hγ.continuousWithinAt ht).continuousAt (hK.mem_nhds ht)
-    · rw [continuous_iff_continuousAt]
-      rintro ⟨_, ht⟩
-      apply ContinuousAt.comp _ continuousAt_subtype_val
-      rw [Subtype.coe_mk]
-      exact (hγ'.continuousWithinAt ht).continuousAt (hK.mem_nhds ht)
-  · rw [isOpen_iff_mem_nhds]
-    intro t ht
-    have hmem := hK.mem_nhds ht.2
-    have heq : γ =ᶠ[𝓝 t] γ' := isMIntegralCurveAt_eventuallyEq_of_contMDiffAt
-      (hinterior t ht.2) hv.contMDiffAt (hγ.isMIntegralCurveAt hmem)
-      (hγ'.isMIntegralCurveAt hmem) ht.1
-    exact (heq.and hmem).mono fun _ hx ↦ hx
+  refine hconn.eqOn_of_eventuallyEq (fun _ ht => hγ.continuousWithinAt ht)
+    (fun _ ht => hγ'.continuousWithinAt ht) ht₀ h ?_
+  intro t ht he
+  have hmem := hK.mem_nhds ht
+  exact (isMIntegralCurveAt_eventuallyEq_of_contMDiffAt (hinterior t ht) hv.contMDiffAt
+    (hγ.isMIntegralCurveAt hmem) (hγ'.isMIntegralCurveAt hmem) he).filter_mono nhdsWithin_le_nhds
 
 theorem isMIntegralCurveOn_eqOn_of_contMDiff_boundaryless [BoundarylessManifold I M]
     (hK : IsOpen K) (hconn : IsPreconnected K) (ht₀ : t₀ ∈ K)

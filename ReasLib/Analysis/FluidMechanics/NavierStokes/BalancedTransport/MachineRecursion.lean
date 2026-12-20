@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/MachineRecursion.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.ComputabilityRules
 
@@ -44,14 +48,14 @@ def rawInit (n : ℕ) : RawRun :=
 
 @[fun_prop] lemma computable_int_toNat : Computable Int.toNat := Primrec.int_toNat.to_comp
 
-@[fun_prop] lemma computable_int_ofNat : Computable (Int.ofNat : ℕ → ℤ) := primrec_int_ofNat.to_comp
+@[fun_prop] lemma computable_int_ofNat : Computable (Int.ofNat : ℕ → ℤ) := Primrec.int_natCast.to_comp
 
 @[fun_prop] lemma computable_int_add : Computable (fun p : ℤ × ℤ => p.1 + p.2) := Primrec.int_add.to_comp
 
 lemma primrec_rawBase : Primrec (fun p : ℕ × List ℕ × ℤ => rawBase p.1 p.2.1 p.2.2) := by
   unfold rawBase
   exact Primrec.ite
-    (Primrec.eq.comp (primrec_int_ofNat.comp (Primrec.int_toNat.comp (Primrec.snd.comp Primrec.snd)))
+    (Primrec.eq.comp (Primrec.int_natCast.comp (Primrec.int_toNat.comp (Primrec.snd.comp Primrec.snd)))
       (Primrec.snd.comp Primrec.snd))
     (Primrec.option_getD.comp (Primrec.list_getElem?.comp (Primrec.fst.comp Primrec.snd)
       (Primrec.int_toNat.comp (Primrec.snd.comp Primrec.snd))) Primrec.fst)

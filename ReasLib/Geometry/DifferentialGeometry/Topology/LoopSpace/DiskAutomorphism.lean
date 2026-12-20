@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Reparametrization
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Argument
+import ReasLib.Analysis.Complex.Disc.Automorphism
+import ReasLib.Analysis.Complex.Disc.Automorphism.Argument
 import ReasLib.Geometry.DifferentialGeometry.Topology.Circle.WeaklyMonotone.Defs
 import Mathlib.Topology.Order.IntermediateValue
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivity
+import ReasLib.Analysis.Complex.Disc.Automorphism.Transitivity
 
 noncomputable section
 
@@ -35,7 +41,6 @@ theorem diskAutomorphism_diskBoundary (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖
   change η * Complex.diskMoebius a (AddCircle.toCircle θ) =
     (AddCircle.toCircle (diskAutomorphismBoundary a η ha hη θ) : ℂ)
   rw [diskAutomorphismBoundary_toCircle, Complex.coe_diskAutomorphismCircle_apply]
-
 
 private theorem strictMono_of_continuous_circle_lift
     (δ : loopCircle ≃ₜ loopCircle) (f : ℝ → ℝ) (hf : Continuous f)
@@ -79,7 +84,6 @@ theorem diskBoundaryArgumentLift_coe (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖�
   simp only [Circle.coe_exp, div_one]
   exact Complex.exp_diskBoundaryArgumentLift ha hη t
 
-
 theorem exists_smooth_circleDeg1Lift_diskAutomorphismBoundary
     (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1) :
     ∃ h : CircleDeg1Lift, ContDiff ℝ ∞ h ∧ StrictMono h ∧
@@ -109,8 +113,6 @@ noncomputable section
 
 open Set
 open scoped ComplexConjugate
-
-
 
 namespace DifferentialGeometry.Topology
 

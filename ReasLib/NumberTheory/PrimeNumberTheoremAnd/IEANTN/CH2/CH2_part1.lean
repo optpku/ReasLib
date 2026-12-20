@@ -1,20 +1,25 @@
+/-
+Source: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+-/
+
 import Mathlib.Algebra.Order.Field.Pointwise
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Analysis.Complex.PhragmenLindelof
 import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Meromorphic
-import Mathlib.Data.Int.Star
+import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Data.PNat.Interval
-import Mathlib.Data.Real.Sign
+import Mathlib.Basic.Real.Sign
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.RingTheory.SimpleRing.Principal
 import ReasLib.NumberTheory.PrimeNumberTheoremAnd.IEANTN.PrimaryDefinitions
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.Wiener
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.Wiener.BoundedVariationDecay
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.ResidueCalcOnRectangles
+import ReasLib.Analysis.Tauberian.FiniteHeight
+import ReasLib.Analysis.Fourier.BoundedVariation
+import ReasLib.Analysis.Complex.RectangularContour.Residue
 
 open Real
 
@@ -39,37 +44,6 @@ open Complex hiding log
 
 private lemma pnat_one_le (n : ℕ+) : 1 ≤ (n : ℕ) := n.2
 
-lemma summable_nterm_of_log_weight {a : ℕ → ℂ} {β sig : ℝ}
-    (hsig : 1 < sig) (ha : Summable (fun n : ℕ ↦ ‖a n‖ / (n * Real.log n ^ β))) :
-    Summable (nterm a sig) := by
-  have hs : 0 < sig - 1 := sub_pos.mpr hsig
-  have hlo : (fun x : ℝ => Real.log x ^ β) =o[Filter.atTop] fun x => x ^ (sig - 1) :=
-    isLittleO_log_rpow_rpow_atTop β hs
-  have hlo_nat :
-      (fun n : ℕ => Real.log (n : ℝ) ^ β) =o[Filter.atTop] fun n => (n : ℝ) ^ (sig - 1) :=
-    hlo.comp_tendsto tendsto_natCast_atTop_atTop
-  have hlog_le : ∀ᶠ n : ℕ in Filter.atTop,
-      ‖Real.log (n : ℝ) ^ β‖ ≤ ‖(n : ℝ) ^ (sig - 1)‖ := by
-    simpa using hlo_nat.bound (show (0 : ℝ) < 1 by norm_num)
-  have h_event : ∀ᶠ n : ℕ in Filter.atTop,
-      ‖(if n = 0 then 0 else ‖a n‖ / (n : ℝ) ^ sig)‖ ≤ ‖a n‖ / ((n : ℝ) * Real.log n ^ β) := by
-    filter_upwards [hlog_le, Filter.eventually_ge_atTop (2 : ℕ)] with n hlog hn
-    have hnpos : 0 < (n : ℝ) := by positivity
-    have hlogpos : 0 < Real.log (n : ℝ) := Real.log_pos (by exact_mod_cast hn)
-    have hpowpos : 0 < Real.log (n : ℝ) ^ β := Real.rpow_pos_of_pos hlogpos _
-    have hlog_le' : Real.log (n : ℝ) ^ β ≤ (n : ℝ) ^ (sig - 1) := by
-      rwa [Real.norm_of_nonneg hpowpos.le, Real.norm_of_nonneg (Real.rpow_nonneg hnpos.le _)] at hlog
-    have hpow_split : (n : ℝ) ^ sig = (n : ℝ) * (n : ℝ) ^ (sig - 1) := by
-      conv_lhs => rw [show sig = 1 + (sig - 1) by ring]; rw [Real.rpow_add hnpos, Real.rpow_one]
-    rw [show (if n = 0 then 0 else ‖a n‖ / (n : ℝ) ^ sig) = ‖a n‖ / (n : ℝ) ^ sig from
-        by simp [show n ≠ 0 by omega], Real.norm_of_nonneg (div_nonneg (norm_nonneg _)
-        (Real.rpow_nonneg hnpos.le _)), hpow_split]
-    exact div_le_div_of_nonneg_left (norm_nonneg (a n)) (mul_pos hnpos hpowpos)
-      (mul_le_mul_of_nonneg_left hlog_le' hnpos.le)
-  have hbase : Summable (fun n : ℕ ↦ if n = 0 then 0 else ‖a n‖ / n ^ sig) :=
-    Summable.of_norm_bounded_eventually_nat ha h_event
-  simpa [nterm] using! hbase
-
 lemma fourier_scale_div_noscalar (φ : ℝ → ℂ) (T u : ℝ) (hT : 0 < T) :
     𝓕 (fun t : ℝ ↦ φ (t / T)) u = (T : ℂ) * 𝓕 φ (T * u) := by
   rw [Real.fourier_real_eq, Real.fourier_real_eq]
@@ -87,7 +61,7 @@ lemma fourier_scale_div_noscalar (φ : ℝ → ℂ) (T u : ℝ) (hT : 0 < T) :
   Let $a_n$ be a sequence with $\sum_{n>1} \frac{|a_n|}{n \log^\beta n} < \infty$ for some $\beta > 1$.  Write $G(s)= \sum_n a_n n^{-s} - \frac{1}{s-1}$ for $\mathrm{Re} s > 1$.  Let $\varphi$ be absolutely integrable, supported on $[-1,1]$, and has Fourier decay $\hat \psi(y) = O(1/|y|^\beta)$.  Then for any $x>0$ and $\sigma > 1$
   $$ \frac{1}{2\pi} \sum a_n \frac{x}{n^\sigma} \hat \psi(\frac{T}{2\pi} \log \frac{n}{x} ) = \frac{1}{2\pi T} \int_{-T}^{T} \varphi(\frac{t}{T}) G(\sigma+it) x^{it}\ dt + \int_{-T \log x/2\pi}^\infty e^{-y(\sigma-1)} \hat \varphi(y)\ dy) \frac{x^{2-\sigma}}{T}.$$
   -/)
-  (proof := /-- Use Lemma \ref{first-fourier} and Lemma \ref{second-fourier}, similar to the proof of `limiting\_fourier\_aux`.
+  (proof := /-- Apply the finite-height identity for the L-series with residue one.
   -/)
   (latexEnv := "sublemma")
   (discussion := 879)]
@@ -95,7 +69,7 @@ theorem prop_2_3_1 {a : ℕ → ℂ} {T β : ℝ} (hT : 0 < T) (_hβ : 1 < β)
     (ha : Summable (fun n ↦ ‖a n‖ / (n * log n ^ β)))
     {G : ℂ → ℂ}
     (hG' : Set.EqOn G (fun s ↦ LSeries a s - 1 / (s - 1)) { z | z.re > 1 })
-    {φ : ℝ → ℂ} (hφ_mes : Measurable φ) (hφ_int : Integrable φ)
+    {φ : ℝ → ℂ} (_hφ_mes : Measurable φ) (hφ_int : Integrable φ)
     (hφ_supp : ∀ x, x ∉ Set.Icc (-1) 1 → φ x = 0) -- this hypothesis may be unnecessary
     (_hφ_Fourier : ∃ C : ℝ, ∀ y : ℝ, y ≠ 0 → ‖𝓕 φ y‖ ≤ C / |y| ^ β)
     (x sig : ℝ) (hx : 0 < x) (hsig : 1 < sig) :
@@ -106,112 +80,31 @@ theorem prop_2_3_1 {a : ℕ → ℂ} {T β : ℝ} (hT : 0 < T) (_hβ : 1 < β)
       (x ^ (2 - sig) / (2 * π * T) : ℝ) *
         (∫ u in Set.Ici (-log x), Real.exp (-u * (sig - 1)) *
           𝓕 (fun t : ℝ ↦ φ (t / T)) (u / (2 * π))) := by
-  let phiScaled : ℝ → ℂ := fun t => φ (t / T)
-  have hphiScaled_meas : Measurable phiScaled := by simp only [phiScaled]; fun_prop
-  have hphiScaled_int : Integrable phiScaled :=
-    (MeasureTheory.integrable_comp_mul_right_iff (g := φ) (inv_ne_zero hT.ne')).2 hφ_int |>.congr
-      (by simp [phiScaled, div_eq_mul_inv])
-  have hsummable : ∀ (σ' : ℝ), 1 < σ' → Summable (nterm a σ') :=
-    fun σ' hσ' => summable_nterm_of_log_weight hσ' ha
-  have hfirst := @first_fourier x sig phiScaled a hsummable hphiScaled_int hx hsig
-  have hsecond := @second_fourier phiScaled hphiScaled_meas hphiScaled_int x sig hx hsig
-  have hxpow (t : ℝ) : ‖(x : ℂ) ^ (t * I)‖ = 1 := by
-    rw [Complex.norm_cpow_eq_rpow_re_of_pos hx]; simp
-  let C0 : ℝ := ∑' n : ℕ, nterm a sig n
-  have hC0_nonneg : 0 ≤ C0 := tsum_nonneg fun n => by
-    by_cases hn : n = 0 <;> simp [nterm, hn, div_nonneg, Real.rpow_nonneg]
-  have hLS_bound (t : ℝ) : ‖LSeries a (sig + t * I)‖ ≤ C0 := by
-    have hs_term : Summable (fun n : ℕ => ‖LSeries.term a (sig + t * I) n‖) := by
-      convert hsummable sig hsig with n; simp [norm_term_eq_nterm_re]
-    exact (norm_tsum_le_tsum_norm hs_term).trans (by simp [C0, norm_term_eq_nterm_re])
-  have hLS_aesm : AEStronglyMeasurable (fun t : ℝ ↦ LSeries a (sig + t * I) * phiScaled t * x ^ (t * I)) :=
-    (((continuous_LSeries_aux (hsummable sig hsig)).measurable.mul hphiScaled_meas).mul
-      (continuous_const.cpow (continuous_ofReal.mul continuous_const) (by simp [hx])).measurable).aestronglyMeasurable
-  have hLS_int : Integrable (fun t : ℝ ↦ LSeries a (sig + t * I) * phiScaled t * x ^ (t * I)) :=
-    .mono' (hphiScaled_int.norm.const_mul C0) hLS_aesm (.of_forall fun t => by
-      simp only [norm_mul, mul_assoc, hxpow, mul_one]
-      exact mul_le_mul_of_nonneg_right (hLS_bound t) (norm_nonneg _))
-  have hPole_denom_ne (t : ℝ) : sig + t * I - 1 ≠ 0 := by
-    intro h; have := congrArg Complex.re h; simp at this; linarith
-  have hPole_bound (t : ℝ) : ‖1 / (sig + t * I - 1)‖ ≤ (sig - 1)⁻¹ := by
-    have hσpos : 0 < sig - 1 := sub_pos.mpr hsig
-    simpa [norm_div, one_div] using one_div_le_one_div_of_le hσpos
-      (by simpa [abs_of_pos hσpos] using Complex.abs_re_le_norm (sig + t * I - 1))
-  have hcontX : Continuous (fun t : ℝ => (x : ℂ) ^ (t * I)) :=
-    continuous_const.cpow (continuous_ofReal.mul continuous_const) (by simp [hx])
-  have hPole_aesm :
-      AEStronglyMeasurable (fun t : ℝ ↦ (1 / (sig + t * I - 1)) * phiScaled t * x ^ (t * I)) :=
-    (((by simpa [one_div, Pi.inv_def] using Continuous.inv₀ (by fun_prop) (hPole_denom_ne) :
-      Continuous (fun t : ℝ => (1 / (sig + t * I - 1) : ℂ))).measurable.mul hphiScaled_meas).mul
-        hcontX.measurable).aestronglyMeasurable
-  have hPole_int : Integrable (fun t : ℝ ↦ (1 / (sig + t * I - 1)) * phiScaled t * x ^ (t * I)) :=
-    .mono' (hphiScaled_int.norm.const_mul (sig - 1)⁻¹) hPole_aesm (.of_forall fun t => by
-      simp only [norm_mul, mul_assoc, hxpow, mul_one]
-      exact mul_le_mul_of_nonneg_right (hPole_bound t) (norm_nonneg _))
-  have hG_rewrite :
-      ∫ t : ℝ, phiScaled t * G (sig + t * I) * x ^ (t * I) =
-        (∫ t : ℝ, LSeries a (sig + t * I) * phiScaled t * x ^ (t * I)) -
-          ∫ t : ℝ, (1 / (sig + t * I - 1)) * phiScaled t * x ^ (t * I) := by
-    rw [← integral_sub hLS_int hPole_int]; congr 1; ext t
-    rw [hG' (by simp [hsig] : (sig + t * I).re > 1)]; ring
-  have hIcc_to_univ :
-      ∫ t in Set.Icc (-T) T, φ (t / T) * G (sig + t * I) * x ^ (1 + t * I) =
-        ∫ t : ℝ, φ (t / T) * G (sig + t * I) * x ^ (1 + t * I) := by
-    rw [← integral_indicator measurableSet_Icc]
+  have hseries := LSeriesSummable.of_summable_div_mul_log_rpow ha
+  have hint := LSeries.sub_pole_dilate (A := 1) (G := G) hT hx hseries
+    (by simpa only [Complex.ofReal_one] using hG') hφ_int hφ_supp hsig
+  have hi :
+      (∫ t in Set.Icc (-T) T, φ (t / T) * G (sig + t * I) * x ^ (1 + t * I)) =
+        (x : ℂ) * ∫ t in Set.Icc (-T) T, φ (t / T) * G (sig + t * I) * x ^ (t * I) := by
+    rw [← MeasureTheory.integral_const_mul]
     refine integral_congr_ae (.of_forall fun t => ?_)
-    by_cases ht : t ∈ Set.Icc (-T) T
-    · simp [ht]
-    · simp [ht, hφ_supp _ (show t / T ∉ Set.Icc (-1) 1 from by
-        intro ⟨h1, h2⟩; exact ht ⟨by linarith [(le_div_iff₀ hT).mp h1],
-          by linarith [(div_le_iff₀ hT).mp h2]⟩)]
-  have hG_with_x :
-      (1 / (2 * π * T)) *
-          ∫ t : ℝ, φ (t / T) * G (sig + t * I) * x ^ (1 + t * I) =
-        (x / (2 * π * T) : ℂ) *
-          ((∫ t : ℝ, LSeries a (sig + t * I) * phiScaled t * x ^ (t * I)) -
-            ∫ t : ℝ, (1 / (sig + t * I - 1)) * phiScaled t * x ^ (t * I)) := by
-    have hcpow (t : ℝ) : (x : ℂ) ^ (1 + ↑t * I) = x * x ^ (↑t * I) := by
-      rw [Complex.cpow_add (x := (x : ℂ)) (y := (1 : ℂ)) (z := t * I)
-        (by exact_mod_cast hx.ne')]; simp
-    simp_rw [show ∀ t : ℝ, φ (t / T) * G (sig + t * I) * x ^ (1 + ↑t * I) =
-        (x : ℂ) * (phiScaled t * G (sig + t * I) * x ^ (↑t * I)) from
-      fun t => by rw [hcpow]; simp only [phiScaled]; ring]
-    rw [show (∫ (t : ℝ), (x : ℂ) * (phiScaled t * G (sig + t * I) * x ^ (↑t * I))) =
-        (x : ℂ) * ∫ (t : ℝ), phiScaled t * G (sig + t * I) * x ^ (↑t * I) from
-      MeasureTheory.integral_const_mul _ _]
-    simp_rw [hG_rewrite]; ring
-  have hPole_from_second :
-      (x ^ (2 - sig) / (2 * π * T) : ℝ) * ∫ u in Set.Ici (-log x),
-          Real.exp (-u * (sig - 1)) * 𝓕 phiScaled (u / (2 * π)) =
-        (x / (2 * π * T) : ℂ) *
-          ∫ t : ℝ, (1 / (sig + t * I - 1)) * phiScaled t * x ^ (t * I) := by
-    have hpowx : (x ^ (2 - sig) * x ^ (sig - 1) : ℝ) = x := by
-      rw [← Real.rpow_add hx]; norm_num
-    calc (x ^ (2 - sig) / (2 * π * T) : ℝ) * ∫ u in Set.Ici (-log x),
-            Real.exp (-u * (sig - 1)) * 𝓕 phiScaled (u / (2 * π))
-        _ = ((x ^ (2 - sig) / (2 * π * T) * x ^ (sig - 1) : ℝ) : ℂ) *
-              ∫ t : ℝ, (1 / (sig + t * I - 1)) * phiScaled t * x ^ (t * I) := by
-            rw [hsecond]; push_cast; ring
-        _ = _ := by rw [show (x ^ (2 - sig) / (2 * π * T) * x ^ (sig - 1) : ℝ) = x / (2 * π * T)
-              from by rw [div_mul_eq_mul_div, hpowx]]; simp
-  have hleft_scale :
-      (1 / (2 * π)) * ∑' n : ℕ, (x : ℂ) * LSeries.term a sig n * 𝓕 φ ((T / (2 * π)) * log (n / x)) =
-        (x / (2 * π * T) : ℂ) *
-          ∑' n : ℕ, LSeries.term a sig n * 𝓕 phiScaled ((1 / (2 * π)) * log (n / x)) := by
-    have hS : ∑' n : ℕ, LSeries.term a sig n * 𝓕 phiScaled ((1 / (2 * π)) * log (n / x)) =
-        (T : ℂ) * ∑' n : ℕ, LSeries.term a sig n * 𝓕 φ (T * ((1 / (2 * π)) * log (n / x))) := by
-      rw [← tsum_mul_left]; congr with n
-      simpa [phiScaled, mul_assoc, mul_left_comm, mul_comm] using
-        congrArg (fun z : ℂ => LSeries.term a sig n * z)
-          (fourier_scale_div_noscalar φ T ((1 / (2 * π)) * log (↑n / x)) hT)
-    simp_rw [hS, ← tsum_mul_left]; field_simp [hT.ne']
-  rw [hleft_scale, hfirst]
-  rw [show (x / (2 * π * T) : ℂ) * ∫ t : ℝ, LSeries a (sig + t * I) * phiScaled t * x ^ (t * I) =
-      (x / (2 * π * T) : ℂ) * ((∫ t : ℝ, LSeries a (sig + t * I) * phiScaled t * x ^ (t * I)) -
-        ∫ t : ℝ, (1 / (sig + t * I - 1)) * phiScaled t * x ^ (t * I)) +
-      (x / (2 * π * T) : ℂ) * ∫ t : ℝ, (1 / (sig + t * I - 1)) * phiScaled t * x ^ (t * I) from
-    by rw [mul_sub, sub_add_cancel]]
-  rw [← hG_with_x, ← hIcc_to_univ, ← hPole_from_second]
+    dsimp only
+    rw [Complex.cpow_add (x := (x : ℂ)) (y := (1 : ℂ)) (z := t * I)
+      (by exact_mod_cast hx.ne'), Complex.cpow_one]
+    ring
+  have hxpow : x ^ (2 - sig) = x * x ^ (1 - sig) := by
+    rw [show (2 - sig) = 1 + (1 - sig) by ring, Real.rpow_add hx, Real.rpow_one]
+  rw [hi, ← hint, hxpow]
+  simp_rw [mul_assoc (x : ℂ) (LSeries.term a sig _) _]
+  rw [tsum_mul_left]
+  have scale (A B : ℂ) : (1 / (2 * π)) * (↑x * A) =
+      (1 / (2 * π * T)) * (↑x * (↑T * A - ((1 : ℝ) : ℂ) * ↑(x ^ (1 - sig)) * B)) +
+        ((x * x ^ (1 - sig) / (2 * π * T) : ℝ) : ℂ) * B := by
+    push_cast
+    field_simp [Real.pi_ne_zero, hT.ne']
+    ring
+  exact scale _ _
+
 
 private lemma rpow_neg_integrableAtFilter_atTop {β : ℝ} (hβ : 1 < β) :
     IntegrableAtFilter (fun y : ℝ ↦ |y| ^ (-β)) Filter.atTop volume := by
@@ -696,7 +589,7 @@ theorem S_eq_I (a : ℕ → ℝ) (s x T : ℝ) (hs : s ≠ 1) (hT : 0 < T) (hx :
   have lambda_mul_u {s T : ℝ} (hT : 0 < T) (u : ℝ) :
       2 * π * (s - 1) / T * (T / (2 * π) * u) = (s - 1) * u := by field_simp [pi_ne_zero]
   by_cases hs_lt : s < 1
-  · have hS_def : S a s x = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n / (n ^ s : ℝ) := if_pos hs_lt
+  · have hS_def : S a s x = ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n / (n ^ s : ℝ) := ite_eq_left hs_lt
     have h_tsum_eq : x ^ (-s : ℝ) * ∑' n : ℕ+,
         a n * (x / n) * I' (2 * π * (s - 1) / T) ((T / (2 * π)) * log (n / x)) =
         x ^ (-s : ℝ) * ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, a n * (x / n) * (x / n) ^ (s - 1) := by
@@ -770,7 +663,7 @@ private lemma I'_eq_exp_of_neg {lambda u0 : ℝ} (hlambda : lambda < 0) (hu0 : u
     Set.EqOn (I' lambda) (fun y ↦ Real.exp (-lambda * y)) (Set.Iic u0) := by
   intro y hy
   unfold I'
-  rw [if_pos (mul_nonneg_of_nonpos_of_nonpos hlambda.le (hy.trans hu0))]
+  rw [ite_eq_left (mul_nonneg_of_nonpos_of_nonpos hlambda.le (hy.trans hu0))]
 
 private lemma I'_ae_zero_of_pos {lambda u0 : ℝ} (hlambda : 0 < lambda) (hu0 : u0 ≤ 0) :
     I' lambda =ᵐ[volume.restrict (Set.Iic u0)] 0 := by
@@ -779,7 +672,7 @@ private lemma I'_ae_zero_of_pos {lambda u0 : ℝ} (hlambda : 0 < lambda) (hu0 : 
     rw [show {a : ℝ | ¬a ≠ 0} = {0} by ext a; simp]; exact Real.volume_singleton
   filter_upwards [ae_restrict_mem measurableSet_Iic, h_ae_ne_zero] with y hy hy_ne_zero
   unfold I'
-  rw [if_neg (not_le.mpr (mul_neg_of_pos_of_neg hlambda (lt_of_le_of_ne (hy.trans hu0) hy_ne_zero)))]
+  rw [ite_eq_right (not_le.mpr (mul_neg_of_pos_of_neg hlambda (lt_of_le_of_ne (hy.trans hu0) hy_ne_zero)))]
   simp
 
 private lemma integrableOn_I'_Iic {lambda u0 : ℝ} (hlambda : lambda ≠ 0) (hu0 : u0 ≤ 0) :
@@ -1052,10 +945,10 @@ private lemma summable_I'_residual {a : ℕ → ℝ} (ha_pos : ∀ n, a n ≥ 0)
       · simp
     · exact h_bound
     · have h_summable_nterm : Summable (fun n : ℕ+ ↦ (a n : ℝ) / (n : ℝ) ^ σ) := by
-        convert! (summable_pnat_iff_summable_nat (f := nterm (fun n ↦ ↑(a n)) σ)).mpr ?_ using 1
-        · ext n ; simp only [nterm, PNat.ne_zero, ↓reduceIte, norm_real, norm_eq_abs]
+        convert! (summable_pnat_iff_summable_nat (f := fun n ↦ ‖LSeries.term (fun n ↦ ↑(a n)) σ n‖)).mpr ?_ using 1
+        · ext n ; simp only [LSeries.norm_term_eq, Complex.ofReal_re, PNat.ne_zero, ↓reduceIte, norm_real, norm_eq_abs]
           rw [abs_of_nonneg (ha_pos _)]
-        · exact summable_nterm_of_log_weight hσ_gt ha
+        · exact summable_norm_iff.mpr (LSeriesSummable.of_summable_div_mul_log_rpow ha σ hσ_gt)
       convert! h_summable_nterm.mul_left (x ^ σ) using 1
       ext n
       ring
@@ -1987,12 +1880,10 @@ lemma _root_.Complex.contDiff_normSq {n : ℕ∞} : ContDiff ℝ n (normSq : ℂ
   change ContDiff ℝ n (fun z : ℂ => z.re * z.re + z.im * z.im)
   exact (hre.mul hre).add (him.mul him)
 
-set_option backward.isDefEq.respectTransparency false in -- fixed in mathlib 4.30, can be removed once we upgrade
 @[fun_prop]
 lemma _root_.Complex.contDiff_sinh_real {n : ℕ∞} : ContDiff ℝ n (Complex.sinh : ℂ → ℂ) :=
   Complex.contDiff_sinh.restrict_scalars ℝ
 
-set_option backward.isDefEq.respectTransparency false in -- fixed in mathlib 4.30, can be removed once we upgrade
 @[fun_prop]
 lemma _root_.Complex.contDiff_cosh_real {n : ℕ∞} : ContDiff ℝ n (Complex.cosh : ℂ → ℂ) :=
   Complex.contDiff_cosh.restrict_scalars ℝ
@@ -2234,7 +2125,7 @@ theorem ϕ_c2_right (ν ε : ℝ) (hlam : ν ≠ 0) : ContDiffOn ℝ 2 (ϕ_pm ν
   have hcirc : ContDiffOn ℝ 2 (fun t : ℝ => Phi_circ ν ε (t : ℂ)) (Set.Icc 0 1) := (Phi_circ.contDiff_real ν ε hlam).contDiffOn
   exact (hcirc.add hs).congr fun t ht => by
     simp only [ϕ_pm]
-    rw [if_pos ⟨by linarith [ht.1], ht.2⟩]
+    rw [ite_eq_left ⟨by linarith [ht.1], ht.2⟩]
     rcases eq_or_lt_of_le ht.1 with rfl | hpos
     · simp [Real.sign_zero, Phi_star_zero]
     · simp [Real.sign_of_pos hpos]
@@ -2253,7 +2144,7 @@ lemma varphi_differentiableAt_out (ν ε : ℝ) {x : ℝ} (hx : x ∈ (Set.Icc (
     DifferentiableAt ℝ (ϕ_pm ν ε) x := by
   have h_zero : ϕ_pm ν ε =ᶠ[nhds x] 0 := by
     filter_upwards [isClosed_Icc.isOpen_compl.mem_nhds hx] with y hy
-    unfold ϕ_pm; exact if_neg hy
+    unfold ϕ_pm; exact ite_eq_right hy
   exact Filter.EventuallyEq.differentiableAt_iff h_zero |>.mpr (differentiableAt_const 0)
 
 @[blueprint
@@ -3012,7 +2903,7 @@ private lemma ϕ_pm_mul_E_integrableOn_Icc (ν ε : ℝ) (hlam : ν ≠ 0) (x a 
 private lemma ϕ_pm_eq_on_Icc_neg (ν ε : ℝ) {t : ℝ} (ht : t ∈ Set.Icc (-1 : ℝ) 0) :
     ϕ_pm ν ε t = Phi_circ ν ε t - Phi_star ν ε t := by
   dsimp [ϕ_pm]
-  rw [if_pos ⟨ht.1, by linarith [ht.2]⟩]
+  rw [ite_eq_left ⟨ht.1, by linarith [ht.2]⟩]
   rcases ht.2.lt_or_eq with h | rfl
   · simp [Real.sign_of_neg h, sub_eq_add_neg]
   · simp [Phi_star_zero]
@@ -3021,7 +2912,7 @@ private lemma ϕ_pm_eq_on_Icc_neg (ν ε : ℝ) {t : ℝ} (ht : t ∈ Set.Icc (-
 private lemma ϕ_pm_eq_on_Icc_pos (ν ε : ℝ) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     ϕ_pm ν ε t = Phi_circ ν ε t + Phi_star ν ε t := by
   dsimp [ϕ_pm]
-  rw [if_pos ⟨by linarith [ht.1], ht.2⟩]
+  rw [ite_eq_left ⟨by linarith [ht.1], ht.2⟩]
   rcases ht.1.lt_or_eq with h | rfl
   · simp [Real.sign_of_pos h]
   · simp [Phi_star_zero]
@@ -4015,7 +3906,7 @@ private lemma analyticAt_removable_sing_mul_E (x : ℝ) {f_base : ℂ → ℂ} {
     filter_upwards [nhdsWithin_le_nhds hV_nhds, self_mem_nhdsWithin] with w hwV hw_ne
     have h_eq : (fun z ↦ if z = z_pole then c_base * E (-z_pole * x) else f_base z * E (-z * x)) =ᶠ[nhds w]
                 (fun z ↦ f_base z * E (-z * x)) :=
-      (eventually_ne_nhds hw_ne).mono (fun z hz ↦ by simp [if_neg hz])
+      (eventually_ne_nhds hw_ne).mono (fun z hz ↦ by simp [ite_eq_right hz])
     refine DifferentiableAt.congr_of_eventuallyEq ?_ h_eq
     rcases hV_anal with ⟨b, hb, h_set_eq⟩
     have hw_f_anal : AnalyticAt ℂ f_base w := by
@@ -4027,7 +3918,7 @@ private lemma analyticAt_removable_sing_mul_E (x : ℝ) {f_base : ℂ → ℂ} {
     have h_cont_E : ContinuousAt (fun z ↦ E (-z * x)) z_pole := by unfold E; fun_prop
     refine (h_tendsto.mul (h_cont_E.tendsto.mono_left nhdsWithin_le_nhds)).congr' ?_
     filter_upwards [self_mem_nhdsWithin] with w (hw : w ≠ z_pole)
-    simp [if_neg hw]
+    simp [ite_eq_right hw]
 
 lemma Phi_diff_bounded_near_pole (ν ε : ℝ) (hν : ν > 0) :
     ∃ U ∈ nhds (z₀_pole ν), BddAbove (norm ∘ (fun z ↦ Phi_circ ν ε z - Phi_star ν ε z) '' (U \ {z₀_pole ν})) := by
@@ -4082,14 +3973,14 @@ lemma Phi_fourier_holo_left (ν ε x : ℝ) (hν : ν > 0) :
       have h_anal_z : AnalyticAt ℂ g z := by
         have h_eq : g =ᶠ[nhds z] f := by
           filter_upwards [eventually_ne_nhds hz₀] with w hw
-          dsimp [g]; rw [if_neg hw]
+          dsimp [g]; rw [ite_eq_right hw]
         rw [analyticAt_congr h_eq]
         apply AnalyticAt.mul
         · exact (Phi_circ.analyticAt_of_not_pole ν ε z h_not_pole).sub
             (Phi_star.analyticAt_of_not_pole ν ε z h_not_pole)
         · unfold E; fun_prop
       exact h_anal_z.differentiableAt.differentiableWithinAt
-  · intro z hz; dsimp [g]; rw [if_neg hz]
+  · intro z hz; dsimp [g]; rw [ite_eq_right hz]
 
 lemma Phi_add_bounded_near_pole (ν ε : ℝ) (hν : ν > 0) :
     ∃ U ∈ nhds (z₁_pole ν), BddAbove (norm ∘ (fun z ↦ Phi_circ ν ε z + Phi_star ν ε z) '' (U \ {z₁_pole ν})) := by
@@ -4146,12 +4037,12 @@ lemma Phi_fourier_holo_right (ν ε x : ℝ) (hν : ν > 0) :
       have h_anal_z : AnalyticAt ℂ g z := by
         have h_eq : g =ᶠ[nhds z] f := by
           filter_upwards [eventually_ne_nhds hz₁] with w hw
-          dsimp [g]; rw [if_neg hw]
+          dsimp [g]; rw [ite_eq_right hw]
         rw [analyticAt_congr h_eq]
         exact ((Phi_circ.analyticAt_of_not_pole ν ε z h_not_pole).add
           (Phi_star.analyticAt_of_not_pole ν ε z h_not_pole)).mul (by unfold E; fun_prop)
       exact h_anal_z.differentiableAt.differentiableWithinAt
-  · intro z hz; dsimp [g]; rw [if_neg hz]
+  · intro z hz; dsimp [g]; rw [ite_eq_right hz]
 
 @[blueprint
   "shift-downwards"
@@ -4557,7 +4448,7 @@ theorem first_contour_limit (ν ε : ℝ) (hν : ν > 0) (x : ℝ) (hx : x > 0) 
             convert (h_res z₀ hz₀).congr' ?_
             · exact (by simp [g])
             · filter_upwards [self_mem_nhdsWithin] with z (hz : z ≠ z₀)
-              simp only [g, if_neg hz]
+              simp only [g, ite_eq_right hz]
         have h_g_val : g z₀ = A := by simp [g]
         have h_lim : Filter.Tendsto (fun z ↦ f z - A / (z - z₀)) (nhdsWithin z₀ {z₀}ᶜ) (nhds (deriv g z₀)) := by
           have h_g_deriv : HasDerivAt g (deriv g z₀) z₀ := (AnalyticAt.differentiableAt h_g_an).hasDerivAt
@@ -4566,7 +4457,7 @@ theorem first_contour_limit (ν ε : ℝ) (hν : ν > 0) (x : ℝ) (hx : x > 0) 
           filter_upwards [self_mem_nhdsWithin] with z h_ne
           simp only [slope, smul_eq_mul, vsub_eq_sub, h_g_val]
           have hne : z ≠ z₀ := h_ne
-          simp only [g, if_neg hne]
+          simp only [g, ite_eq_right hne]
           have : z - z₀ ≠ 0 := sub_ne_zero.mpr h_ne
           field_simp
         exact h_lim.isBigO_one ℂ
@@ -5054,7 +4945,7 @@ theorem fourier_real (ν ε : ℝ) (hlam : ν ≠ 0) (x : ℝ) : (𝓕 (ϕ_pm ν
 theorem varphi_integ (ν ε : ℝ) (hlam : ν ≠ 0) : Integrable (ϕ_pm ν ε) := by
   rw [← integrableOn_univ, ← Set.union_compl_self (Set.Icc (-1 : ℝ) 1)]
   refine IntegrableOn.union ((ϕ_continuous ν ε hlam).continuousOn.integrableOn_compact isCompact_Icc) ?_
-  exact (integrable_zero ℝ ℂ volume).integrableOn.congr_fun (fun t ht ↦ (if_neg ht).symm) measurableSet_Icc.compl
+  exact (integrable_zero ℝ ℂ volume).integrableOn.congr_fun (fun t ht ↦ (ite_eq_right ht).symm) measurableSet_Icc.compl
 
 @[blueprint
   "Inu_def"
@@ -5110,7 +5001,7 @@ private lemma integral_B_diff_mul_exp_nonpos {T ε ν u : ℝ} (f : ℝ → ℂ)
 
 lemma Inu_bounds_neg (ν x : ℝ) (hν : ν > 0) (hx : x < 0) :
     (𝓕 (ϕ_pm ν (-1)) x).re ≤ Inu ν x ∧ Inu ν x ≤ (𝓕 (ϕ_pm ν 1) x).re := by
-  have hI : Inu ν x = 0 := if_neg (not_le.mpr hx)
+  have hI : Inu ν x = 0 := ite_eq_right (not_le.mpr hx)
   rw [hI]
   refine ⟨?_, ?_⟩
   · apply le_of_tendsto ((continuous_re.tendsto _).comp (fourier_formula_neg ν (-1) hν x hx))
@@ -5134,7 +5025,7 @@ lemma Inu_bounds_neg (ν x : ℝ) (hν : ν > 0) (hx : x < 0) :
 
 lemma Inu_bounds_pos (ν x : ℝ) (hν : ν > 0) (hx : x > 0) :
     (𝓕 (ϕ_pm ν (-1)) x).re ≤ Inu ν x ∧ Inu ν x ≤ (𝓕 (ϕ_pm ν 1) x).re := by
-  have hI : Inu ν x = Real.exp (-ν * x) := if_pos (le_of_lt hx)
+  have hI : Inu ν x = Real.exp (-ν * x) := ite_eq_left (le_of_lt hx)
   have h_tendsto_plus := (continuous_re.tendsto _).comp (fourier_formula_pos ν 1 hν x hx)
   have h_tendsto_minus := (continuous_re.tendsto _).comp (fourier_formula_pos ν (-1) hν x hx)
   have h_re_eq (ε : ℝ) : (𝓕 (ϕ_pm ν ε) x - Complex.exp (-ν * x)).re = (𝓕 (ϕ_pm ν ε) x).re - Inu ν x := by
@@ -5173,7 +5064,7 @@ lemma Inu_bounds_zero (ν : ℝ) (hν : ν > 0) :
   have hbot : Filter.NeBot (nhdsWithin 0 (Set.Ioi (0 : ℝ))) := nhdsWithin_Ioi_neBot le_rfl
   have h_I_rcts : Filter.Tendsto (fun x : ℝ ↦ Inu ν x) (nhdsWithin 0 (Set.Ioi (0 : ℝ))) (nhds 1) := by
     have h_eq : (fun x : ℝ ↦ Inu ν x) =ᶠ[nhdsWithin 0 (Set.Ioi (0 : ℝ))] (fun x ↦ Real.exp (-ν * x)) :=
-      eventually_nhdsWithin_of_forall fun _ hx ↦ if_pos (le_of_lt hx)
+      eventually_nhdsWithin_of_forall fun _ hx ↦ ite_eq_left (le_of_lt hx)
     have h_tendsto_exp : Filter.Tendsto (fun x ↦ Real.exp (-ν * x)) (nhds 0) (nhds 1) := by
       simpa using Continuous.tendsto (by fun_prop : Continuous fun x ↦ Real.exp (-ν * x)) 0
     exact Filter.Tendsto.congr' h_eq.symm (Filter.Tendsto.mono_left h_tendsto_exp nhdsWithin_le_nhds)
@@ -5231,7 +5122,7 @@ theorem varphi_deriv_integ (ν ε : ℝ) (hlam : ν ≠ 0) : Integrable (deriv (
       intro t ht
       have h_eq : ϕ_pm ν ε =ᶠ[nhds t] (fun _ ↦ (0 : ℂ)) := by
         filter_upwards [isClosed_Icc.isOpen_compl.mem_nhds ht] with x hx
-        unfold ϕ_pm; exact if_neg hx
+        unfold ϕ_pm; exact ite_eq_right hx
       exact (h_eq.deriv_eq.trans (deriv_const _ _)).symm) measurableSet_Icc.compl
 
 private lemma varphi_ftc_aux (ν ε : ℝ) (hlam : ν ≠ 0) {a b x y : ℝ}
@@ -5271,7 +5162,7 @@ lemma varphi_ftc_out (ν ε : ℝ) (hlam : ν ≠ 0) {x y : ℝ}
     have h_eq : f =ᶠ[nhds t] (fun _ ↦ (0 : ℂ)) := by
       filter_upwards [isClosed_Icc.isOpen_compl.mem_nhds (show t ∉ Set.Icc (-1) 1 from by
         intro h; simp only [Set.mem_Icc] at h; rcases ht with ht | ht <;> linarith)] with z hz
-      unfold f ϕ_pm; exact if_neg hz
+      unfold f ϕ_pm; exact ite_eq_right hz
     exact h_eq.deriv_eq.trans (deriv_const _ _)
   rw [hf_const (h.elim (fun h' ↦ Or.inl h'.2) (fun h' ↦ Or.inr h'.2)),
       hf_const (h.elim (fun h' ↦ Or.inl h'.1) (fun h' ↦ Or.inr h'.1)), sub_zero]
@@ -5339,7 +5230,9 @@ lemma varphi_ftc (ν ε : ℝ) (hlam : ν ≠ 0) (a b : ℝ) :
 -/)
   (latexEnv := "lemma")
   (discussion := 1226)]
-theorem varphi_abs (ν ε : ℝ) (hlam : ν ≠ 0) : AbsolutelyContinuous (ϕ_pm ν ε) := by
+theorem varphi_abs (ν ε : ℝ) (hlam : ν ≠ 0) :
+    (∀ᵐ t, DifferentiableAt ℝ (ϕ_pm ν ε) t) ∧
+    ∀ a b : ℝ, ϕ_pm ν ε b - ϕ_pm ν ε a = ∫ t in a..b, deriv (ϕ_pm ν ε) t := by
   constructor
   · rw [ae_iff]
     apply MeasureTheory.measure_mono_null (t := {-1, 0, 1})
@@ -5364,7 +5257,7 @@ lemma ϕ_pm_deriv_zero_outside (ν ε : ℝ) {t : ℝ} (ht : t < -1 ∨ t > 1) :
   have h_eq : ϕ_pm ν ε =ᶠ[nhds t] (fun _ ↦ (0 : ℂ)) := by
     filter_upwards [isClosed_Icc.isOpen_compl.mem_nhds (show t ∉ Set.Icc (-1) 1 from by
       intro h; simp only [Set.mem_Icc] at h; rcases ht with ht | ht <;> linarith)] with x hx
-    unfold ϕ_pm; exact if_neg hx
+    unfold ϕ_pm; exact ite_eq_right hx
   exact h_eq.deriv_eq.trans (deriv_const _ _)
 
 lemma ϕ_pm_deriv_Iic_finite (ν ε : ℝ) :
@@ -5625,7 +5518,8 @@ theorem varphi_fourier_decay (ν ε : ℝ) (hlam : ν ≠ 0) : IsBigO Filter.atT
   let C := (eVariationOn (deriv (ϕ_pm ν ε)) Set.univ).toReal / (2 * π) ^ 2
   have h_bound : ∀ x > 0, ‖𝓕 (ϕ_pm ν ε) x‖ ≤ C * ‖1 / x ^ 2‖ := by
     intro x hx
-    have h_pd := prelim_decay_3 (ϕ_pm ν ε) (varphi_integ ν ε hlam) (varphi_abs ν ε hlam) (varphi_deriv_tv ν ε hlam) x (ne_of_gt hx)
+    have h_pd := (varphi_deriv_tv ν ε hlam).norm_fourier_primitive_le
+      (varphi_integ ν ε hlam) (varphi_abs ν ε hlam).2 x (ne_of_gt hx)
     rw [mul_pow, ← div_div, norm_of_nonneg hx.le] at h_pd
     rw [Real.norm_eq_abs, abs_of_pos (by positivity), one_div]
     exact h_pd
@@ -5654,7 +5548,8 @@ private lemma varphi_hat_integrable (ν ε : ℝ) (hlam : ν ≠ 0) :
     Integrable (𝓕 (ϕ_pm ν ε)) := by
   set f := ϕ_pm ν ε
   have hf : Integrable f := varphi_integ ν ε hlam
-  have h_decay := decay_alt f hf (varphi_abs ν ε hlam) (varphi_deriv_tv ν ε hlam)
+  have h_decay := (varphi_deriv_tv ν ε hlam).norm_fourier_primitive_le_one_add_sq hf
+    (varphi_abs ν ε hlam).2
   let C := (∫ t, ‖f t‖) + (eVariationOn (deriv f) Set.univ).toReal / (2 * π) ^ 2
   apply Integrable.mono' (integrable_inv_one_add_sq.const_mul C)
   · exact VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar

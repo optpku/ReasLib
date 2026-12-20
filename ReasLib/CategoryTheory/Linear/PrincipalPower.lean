@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -12,7 +14,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.Order.SuccPred.PNat
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
-public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler.Epi
+public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
+public import ReasLib.CategoryTheory.Subobject.Image
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

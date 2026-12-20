@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,11 +11,11 @@ module
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement
 public import ReasLib.Algebra.Homology.HomologicalComplex.ObjectProperty
 public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded
 public import ReasLib.Algebra.Homology.HomotopyCategory.Termwise.BoundedAbove
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Above.Basic
+public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced.Preadditive
 public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Subset.Left
 public import ReasLib.CategoryTheory.ObjectProperty.Cover

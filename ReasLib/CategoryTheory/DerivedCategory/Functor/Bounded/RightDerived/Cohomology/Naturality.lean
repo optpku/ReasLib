@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -34,7 +41,8 @@ variable {A : Type u₁} {B : Type u₂}
 
 /-- A natural transformation of additive functors induces a natural transformation between their
 bounded-below right-derived cohomology functors, using the same localization model `Q`. -/
-@[stacks 015H "naturality of bounded-below total right-derived cohomology"]
+@[stacks 015H "naturality of bounded-below total right-derived cohomology",
+  stacks 015X "naturality of derived-functor spectral-sequence abutments"]
 noncomputable abbrev cohomologyNatTrans
     {F G : A ⥤ B} [F.Additive] [G.Additive]
     {E : Type u₃} [Category.{v₃} E]
@@ -49,9 +57,5 @@ noncomputable abbrev cohomologyNatTrans
   Functor.whiskerRight
     (valueNatTrans Q (CategoryTheory.NatTrans.toBoundedBelowDerived τ))
     (DerivedCategory.Plus.homologyFunctor B n)
-
-namespace cohomologyNatTrans
-
-end cohomologyNatTrans
 
 end CategoryTheory.Functor.RightDerived.Bounded

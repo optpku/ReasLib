@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.PositivePart
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.BallExtension
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.BallExtension.SmoothApproximation
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation.WeightedEstimates
 
 /-!
 # De Giorgi Iteration: Cutoff Admissibility
@@ -14,6 +21,7 @@ noncomputable section
 
 open MeasureTheory Metric Filter
 open scoped NNReal
+open scoped ENNReal
 
 namespace DeGiorgi
 
@@ -84,26 +92,34 @@ lemma deGiorgiCutoffTestGeneral_tsupport_subset
     (tsupport_smul_subset_left η (fun x => η x * positivePartSub u k x)).trans hη_sub
   exact h
 
-private noncomputable def positivePartSub_memW1pWitness
+/-- Truncate at any level on an open set of finite measure. -/
+noncomputable def MemW1pWitness.posPartSub
     {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)]
-    (hΩ : IsOpen Ω) {u : E → ℝ}
-    (hw : MemW1pWitness 2 u Ω) (k : ℝ)
-    (happroxShift :
-      ∃ ψ : ℕ → E → ℝ,
-        (∀ n, ContDiff ℝ 1 (ψ n)) ∧
-        (∀ n, HasCompactSupport (ψ n)) ∧
-        Tendsto (fun n => eLpNorm (fun x => ψ n x - (u x - k)) 2 (volume.restrict Ω))
-          atTop (nhds 0) ∧
-        (∀ i : Fin d,
-          Tendsto (fun n => eLpNorm (fun x =>
-            (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-            2 (volume.restrict Ω))
-          atTop (nhds 0))) :
-    MemW1pWitness 2 (positivePartSub u k) Ω := by
-  let hwShift : MemW1pWitness 2 (fun x => u x - k) Ω := hw.subConst hΩ k
-  let h : MemW1pWitness 2 (positivePartSub u k) Ω :=
-    hwShift.posPart hΩ happroxShift
-  exact h
+    (hΩ : IsOpen Ω) {p : ℝ≥0∞} (hp : 1 ≤ p) {u : E → ℝ}
+    (hw : MemW1pWitness p u Ω) (k : ℝ) :
+    MemW1pWitness p (positivePartSub u k) Ω :=
+  (hw.subConst_of_one_le hp hΩ k).positivePart hΩ hp
+
+@[simp] theorem MemW1pWitness.posPartSub_weakGrad
+    {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)]
+    (hΩ : IsOpen Ω) {p : ℝ≥0∞} (hp : 1 ≤ p) {u : E → ℝ}
+    (hw : MemW1pWitness p u Ω) (k : ℝ) :
+    (hw.posPartSub hΩ hp k).weakGrad = fun x => if k < u x then hw.weakGrad x else 0 := by
+  simp only [posPartSub, positivePart_weakGrad, sub_pos]
+  rfl
+
+/-- Truncation on a ball, including empty balls. -/
+noncomputable def MemW1pWitness.posPartSubOnBall
+    {u : E → ℝ} {x₀ : E} {s : ℝ} (hw : MemW1pWitness 2 u (Metric.ball x₀ s)) (k : ℝ) :
+    MemW1pWitness 2 (positivePartSub u k) (Metric.ball x₀ s) := by
+  haveI : IsFiniteMeasure (volume.restrict (Metric.ball x₀ s)) :=
+    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
+  exact hw.posPartSub isOpen_ball (by norm_num) k
+
+@[simp] theorem MemW1pWitness.posPartSubOnBall_weakGrad
+    {u : E → ℝ} {x₀ : E} {s : ℝ} (hw : MemW1pWitness 2 u (Metric.ball x₀ s)) (k : ℝ) :
+    (hw.posPartSubOnBall k).weakGrad = fun x => if k < u x then hw.weakGrad x else 0 := by
+  simp only [posPartSubOnBall, posPartSub_weakGrad]
 
 theorem deGiorgiCutoffTest_memW01p_of_truncWitness
     {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)]
@@ -118,23 +134,15 @@ theorem deGiorgiCutoffTest_memW01p_of_truncWitness
     (hη_comp : HasCompactSupport η)
     (hη_sub : tsupport η ⊆ Ω) :
     MemW01p 2 (deGiorgiCutoffTestGeneral η u k) Ω := by
-  let _ := (inferInstance : (MeasureTheory.IsFiniteMeasure (MeasureTheory.volume.restrict Ω)))
   let hwη :=
     hw_trunc.mulSmoothBounded hΩ hη
       (C₀ := C₀) (C₁ := C₁) hC₀ hC₁ hη_bound hη_grad_bound
   let hwηθ : MemW1pWitness 2 (deGiorgiCutoffTestGeneral η u k) Ω :=
     hwη.mulSmoothBounded hΩ hη
       (C₀ := C₀) (C₁ := C₁) hC₀ hC₁ hη_bound hη_grad_bound
-  have hv_comp : HasCompactSupport (deGiorgiCutoffTestGeneral η u k) :=
-    deGiorgiCutoffTestGeneral_hasCompactSupport hη_comp
-  have hv_sub : tsupport (deGiorgiCutoffTestGeneral η u k) ⊆ Ω :=
-    deGiorgiCutoffTestGeneral_tsupport_subset hη_sub
-  have hwηθ_memW1p_real :
-      MemW1p (ENNReal.ofReal 2) (deGiorgiCutoffTestGeneral η u k) Ω := by
-    simpa using hwηθ.memW1p
-  simpa using
-    (memW01p_of_memW1p_of_tsupport_subset
-      hΩ (by norm_num : (1 : ℝ) < 2) hwηθ_memW1p_real hv_comp hv_sub)
+  exact hwηθ.memW01p_of_hasCompactSupport (by simp) hΩ
+    (deGiorgiCutoffTestGeneral_hasCompactSupport hη_comp)
+    (deGiorgiCutoffTestGeneral_tsupport_subset hη_sub)
 
 /-- General cutoff admissibility theorem, parameterized by a positive-part
 witness theorem. This packages the reusable cutoff argument while keeping the
@@ -158,16 +166,28 @@ theorem deGiorgiCutoffTest_memW01p_of_posPart
         MemW1pWitness 2 v Ω →
           MemW1pWitness 2 (fun x => max (v x) 0) Ω) :
     MemW01p 2 (deGiorgiCutoffTestGeneral η u k) Ω := by
-  let hwShift : MemW1pWitness 2 (fun x => u x - k) Ω := hw.subConst hΩ k
-  have hw_trunc : MemW1pWitness 2 (positivePartSub u k) Ω := by
-    let h : MemW1pWitness 2 (positivePartSub u k) Ω := hpos hwShift
-    exact h
-  exact
-    deGiorgiCutoffTest_memW01p_of_truncWitness
-      hΩ hw_trunc hη hC₀ hC₁ hη_bound hη_grad_bound hη_comp hη_sub
+  exact deGiorgiCutoffTest_memW01p_of_truncWitness hΩ (hpos (hw.subConst hΩ k))
+    hη hC₀ hC₁ hη_bound hη_grad_bound hη_comp hη_sub
 
-/-- Concrete cutoff admissibility theorem using the Chapter 02 positive-part
-witness constructor and an explicit smooth-approximation package for `u - k`. -/
+/-- The cutoff is admissible without prescribing a smooth approximation. -/
+theorem deGiorgiCutoffTest_memW01p
+    {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)]
+    (hΩ : IsOpen Ω)
+    {u η : E → ℝ}
+    (hw : MemW1pWitness 2 u Ω)
+    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    {C₀ C₁ : ℝ}
+    (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁)
+    (hη_bound : ∀ x, |η x| ≤ C₀)
+    (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ C₁)
+    (hη_comp : HasCompactSupport η)
+    (hη_sub : tsupport η ⊆ Ω)
+    (k : ℝ) :
+    MemW01p 2 (deGiorgiCutoffTestGeneral η u k) Ω := by
+  exact deGiorgiCutoffTest_memW01p_of_truncWitness hΩ (hw.posPartSub hΩ (by norm_num) k)
+    hη hC₀ hC₁ hη_bound hη_grad_bound hη_comp hη_sub
+
+@[deprecated_arg happroxShift _happroxShift (since := "2026-12-16")]
 theorem deGiorgiCutoffTest_memW01p_of_posPartApprox
     {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)]
     (hΩ : IsOpen Ω)
@@ -181,23 +201,9 @@ theorem deGiorgiCutoffTest_memW01p_of_posPartApprox
     (hη_comp : HasCompactSupport η)
     (hη_sub : tsupport η ⊆ Ω)
     (k : ℝ)
-    (happroxShift :
-      ∃ ψ : ℕ → E → ℝ,
-        (∀ n, ContDiff ℝ 1 (ψ n)) ∧
-        (∀ n, HasCompactSupport (ψ n)) ∧
-        Tendsto (fun n => eLpNorm (fun x => ψ n x - (u x - k)) 2 (volume.restrict Ω))
-          atTop (nhds 0) ∧
-        (∀ i : Fin d,
-          Tendsto (fun n => eLpNorm (fun x =>
-            (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-            2 (volume.restrict Ω))
-          atTop (nhds 0))) :
+    (_happroxShift : HasW1pApproximation Ω (fun x => u x - k) hw.weakGrad 2) :
     MemW01p 2 (deGiorgiCutoffTestGeneral η u k) Ω := by
-  let hw_trunc : MemW1pWitness 2 (positivePartSub u k) Ω :=
-    positivePartSub_memW1pWitness hΩ hw k happroxShift
-  exact
-    deGiorgiCutoffTest_memW01p_of_truncWitness
-      hΩ hw_trunc hη hC₀ hC₁ hη_bound hη_grad_bound hη_comp hη_sub
+  exact deGiorgiCutoffTest_memW01p hΩ hw hη hC₀ hC₁ hη_bound hη_grad_bound hη_comp hη_sub k
 
 /-- Ball version of generalized cutoff admissibility. This avoids any
 dependence on the legacy `Cutoff` structure. -/
@@ -216,19 +222,29 @@ theorem deGiorgiCutoffTest_memW01p_on_ball_of_ballPosPart
         MemW1pWitness 2 v (Metric.ball x₀ s) →
           MemW1pWitness 2 (fun x => max (v x) 0) (Metric.ball x₀ s)) :
     MemW01p 2 (deGiorgiCutoffTestGeneral η u k) (Metric.ball x₀ s) := by
-  let _ := _hs
-  have : IsFiniteMeasure (volume.restrict (Metric.ball x₀ s)) := by
-    rw [isFiniteMeasure_restrict]
-    exact measure_ball_lt_top.ne
-  have hη_comp : HasCompactSupport η :=
-    hasCompactSupport_of_tsupport_subset_ball hη_sub_ball
-  exact
-    deGiorgiCutoffTest_memW01p_of_posPart
-      isOpen_ball hw hη (by norm_num) hCη hη_bound hη_grad_bound hη_comp
-      hη_sub_ball k hposBall
+  have : IsFiniteMeasure (volume.restrict (Metric.ball x₀ s)) :=
+    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
+  exact deGiorgiCutoffTest_memW01p_of_posPart isOpen_ball hw hη (by norm_num) hCη
+    hη_bound hη_grad_bound (hasCompactSupport_of_tsupport_subset_ball hη_sub_ball)
+    hη_sub_ball k hposBall
 
-/-- Ball version of cutoff admissibility driven by the concrete Chapter 02
-positive-part witness constructor. -/
+theorem deGiorgiCutoffTest_memW01p_on_ball
+    {u η : E → ℝ} {x₀ : E} {s Cη : ℝ}
+    (hw : MemW1pWitness 2 u (Metric.ball x₀ s))
+    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (hη_bound : ∀ x, |η x| ≤ 1)
+    (hCη : 0 ≤ Cη)
+    (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ Cη)
+    (hη_sub_ball : tsupport η ⊆ Metric.ball x₀ s)
+    (k : ℝ) :
+    MemW01p 2 (deGiorgiCutoffTestGeneral η u k) (Metric.ball x₀ s) := by
+  have : IsFiniteMeasure (volume.restrict (Metric.ball x₀ s)) :=
+    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
+  exact deGiorgiCutoffTest_memW01p_of_truncWitness isOpen_ball (hw.posPartSubOnBall k)
+    hη (by norm_num) hCη hη_bound hη_grad_bound
+    (hasCompactSupport_of_tsupport_subset_ball hη_sub_ball) hη_sub_ball
+
+@[deprecated_arg happroxBallShift _happroxBallShift (since := "2026-12-16")]
 theorem deGiorgiCutoffTest_memW01p_on_ball_of_ballPosPartApprox
     {u η : E → ℝ} {x₀ : E} {s Cη : ℝ}
     (_hs : 0 < s)
@@ -239,66 +255,21 @@ theorem deGiorgiCutoffTest_memW01p_on_ball_of_ballPosPartApprox
     (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ Cη)
     (hη_sub_ball : tsupport η ⊆ Metric.ball x₀ s)
     (k : ℝ)
-    (happroxBallShift :
-      ∃ ψ : ℕ → E → ℝ,
-        (∀ n, ContDiff ℝ 1 (ψ n)) ∧
-        (∀ n, HasCompactSupport (ψ n)) ∧
-        Tendsto
-          (fun n =>
-            eLpNorm (fun x => ψ n x - (u x - k)) 2
-              (volume.restrict (Metric.ball x₀ s)))
-          atTop (nhds 0) ∧
-        (∀ i : Fin d,
-          Tendsto
-            (fun n =>
-              eLpNorm
-                (fun x =>
-                  (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-                2 (volume.restrict (Metric.ball x₀ s)))
-            atTop (nhds 0))) :
+    (_happroxBallShift :
+      HasW1pApproximation (Metric.ball x₀ s) (fun x => u x - k) hw.weakGrad 2) :
     MemW01p 2 (deGiorgiCutoffTestGeneral η u k) (Metric.ball x₀ s) := by
-  let _ := _hs
-  have : IsFiniteMeasure (volume.restrict (Metric.ball x₀ s)) := by
-    rw [isFiniteMeasure_restrict]
-    exact measure_ball_lt_top.ne
-  have hη_comp : HasCompactSupport η :=
-    hasCompactSupport_of_tsupport_subset_ball hη_sub_ball
-  exact
-    deGiorgiCutoffTest_memW01p_of_posPartApprox
-      isOpen_ball hw hη (by norm_num) hCη hη_bound hη_grad_bound hη_comp
-      hη_sub_ball k happroxBallShift
+  exact deGiorgiCutoffTest_memW01p_on_ball hw hη hη_bound hCη hη_grad_bound hη_sub_ball k
 
-/-- Concrete truncation witness on a ball, obtained from the Chapter 02
-positive-part constructor applied to `u - k`. -/
+@[deprecated_arg happroxBallShift _happroxBallShift (since := "2026-12-16")]
 noncomputable def positivePartSubMemW1pWitnessOnBall
     {u : E → ℝ} {x₀ : E} {s : ℝ}
     (_hs : 0 < s)
     (hw : MemW1pWitness 2 u (Metric.ball x₀ s))
     (k : ℝ)
-    (happroxBallShift :
-      ∃ ψ : ℕ → E → ℝ,
-        (∀ n, ContDiff ℝ 1 (ψ n)) ∧
-        (∀ n, HasCompactSupport (ψ n)) ∧
-        Tendsto
-          (fun n =>
-            eLpNorm (fun x => ψ n x - (u x - k)) 2
-              (volume.restrict (Metric.ball x₀ s)))
-          atTop (nhds 0) ∧
-        (∀ i : Fin d,
-          Tendsto
-            (fun n =>
-              eLpNorm
-                (fun x =>
-                  (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-                2 (volume.restrict (Metric.ball x₀ s)))
-            atTop (nhds 0))) :
+    (_happroxBallShift :
+      HasW1pApproximation (Metric.ball x₀ s) (fun x => u x - k) hw.weakGrad 2) :
     MemW1pWitness 2 (positivePartSub u k) (Metric.ball x₀ s) := by
-  let _ := _hs
-  have hΩ : IsOpen (Metric.ball x₀ s) := isOpen_ball
-  haveI : IsFiniteMeasure (volume.restrict (Metric.ball x₀ s)) := by
-    rw [isFiniteMeasure_restrict]
-    exact measure_ball_lt_top.ne
-  exact positivePartSub_memW1pWitness hΩ hw k happroxBallShift
+  exact hw.posPartSubOnBall k
 
 end CutoffAdmissibility
 

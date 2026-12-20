@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivativeLift
 
@@ -12,6 +18,7 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
+set_option maxHeartbeats 600000 in
 theorem exists_continuousOn_tensorHsInclusion_eq_of_iteratedParameterDerivative_lift
     {X ι : Type*} [TopologicalSpace X] [Finite ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ)
@@ -172,6 +179,7 @@ private def derivativeStateProjection
       (by exact_mod_cast (show n + 1 + (m + 1) ≤ n + 2 + (m + 1) by omega) :
         ((n + 1 + (m + 1) : ℕ) : ℝ) ≤ ((n + 2 + (m + 1) : ℕ) : ℝ)))
 
+set_option maxHeartbeats 600000 in
 private theorem parameterDerivative_compLpL_eq_of_predecessor_projection
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ)
@@ -299,7 +307,7 @@ private theorem exists_timeL2_tensorHsInclusion_eq_of_derivative_predecessor_lif
     2 (timeMeasure T) W, ?_⟩
   exact derivativeStateProjection_compLpL_eq g n m u W hW
 
-
+set_option maxHeartbeats 600000 in
 theorem exists_timeL2_tensorHsInclusion_eq_of_iteratedParameterDerivative_lift
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ)

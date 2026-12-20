@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -201,7 +202,7 @@ lemma exists_integerHalfEdge_of_unique_intrinsicInterior_integerPoint
     -- still an intrinsic-interior point of the same segment.
     have himage :
         σ x ∈ intrinsicInterior ℝ (σ.toAffineIsometry '' segment ℝ p q) := by
-      rw [AffineIsometry.image_intrinsicInterior (φ := σ.toAffineIsometry)
+      rw [AffineIsometry.intrinsicInterior_image (φ := σ.toAffineIsometry)
         (s := segment ℝ p q)]
       exact ⟨x, hx.1, rfl⟩
     simpa [hσseg] using himage

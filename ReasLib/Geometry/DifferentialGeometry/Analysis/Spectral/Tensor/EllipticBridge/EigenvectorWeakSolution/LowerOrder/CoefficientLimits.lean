@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionGlobal
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.L2Approximation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.PartitionOfUnityBridge
@@ -46,7 +52,7 @@ noncomputable def covPrincipalRotationCoeffLimit
       ∑ Q : TensorCompIdx (E := E) r s,
         ∑ k : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
-            Set.indicator (chartPouKernel (I := I) (M := M) α)
+            Set.indicator (chartCutoffSupport (I := I) (M := M) α)
                 (principalRotationFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
               (partialLpLimit (I := I) (M := M) g r s i α P k :
                 EuclN → ℝ) y
@@ -159,7 +165,7 @@ theorem covPrincipalRotationCoeff_tendsto
         g r s α P₀ a.1 a.2.1 a.2.2.1 a.2.2.2)
   have hflim : ∀ a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s ×
         Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E),
-      MemLp (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
+      MemLp (fun y => Set.indicator (chartCutoffSupport (I := I) (M := M) α)
             (principalRotationFactor (I := I) (M := M)
               g r s α P₀ a.1 a.2.1 a.2.2.1 a.2.2.2) y *
           (partialLpLimit (I := I) (M := M) g r s i α a.1 a.2.2.1 :
@@ -204,7 +210,7 @@ theorem covPrincipalRotationCoeff_tendsto
         fun y => ∑ a : TensorCompIdx (E := E) r s ×
             TensorCompIdx (E := E) r s ×
             Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E),
-          Set.indicator (chartPouKernel (I := I) (M := M) α)
+          Set.indicator (chartCutoffSupport (I := I) (M := M) α)
               (principalRotationFactor (I := I) (M := M)
                 g r s α P₀ a.1 a.2.1 a.2.2.1 a.2.2.2) y *
             (partialLpLimit (I := I) (M := M)
@@ -230,7 +236,7 @@ noncomputable def weightedGradCoeffLimit
       ∑ Q : TensorCompIdx (E := E) r s,
         ∑ k : Fin (Module.finrank ℝ E),
           ∑ p : TensorCompIdx (E := E) r s,
-            Set.indicator (chartPouKernel (I := I) (M := M) α)
+            Set.indicator (chartCutoffSupport (I := I) (M := M) α)
                 (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
               (componentLpLimit (I := I) (M := M) g r s i α p :
                 EuclN → ℝ) y
@@ -353,7 +359,7 @@ theorem weightedGradCoeff_tendsto
         g r s α P₀ l a.1 a.2.1 a.2.2.1 a.2.2.2)
   have hflim : ∀ a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s ×
         Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s,
-      MemLp (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
+      MemLp (fun y => Set.indicator (chartCutoffSupport (I := I) (M := M) α)
             (weightedGradFactor (I := I) (M := M)
               g r s α P₀ l a.1 a.2.1 a.2.2.1 a.2.2.2) y *
           (componentLpLimit (I := I) (M := M) g r s i α a.2.2.2 :
@@ -400,7 +406,7 @@ theorem weightedGradCoeff_tendsto
         fun y => ∑ a : TensorCompIdx (E := E) r s ×
             TensorCompIdx (E := E) r s ×
             Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s,
-          Set.indicator (chartPouKernel (I := I) (M := M) α)
+          Set.indicator (chartCutoffSupport (I := I) (M := M) α)
               (weightedGradFactor (I := I) (M := M)
                 g r s α P₀ l a.1 a.2.1 a.2.2.1 a.2.2.2) y *
             (componentLpLimit (I := I) (M := M)
@@ -425,7 +431,7 @@ noncomputable def weightedGradCoeffDivLimit
         ∑ Q : TensorCompIdx (E := E) r s,
           ∑ k : Fin (Module.finrank ℝ E),
             ∑ p : TensorCompIdx (E := E) r s,
-              Set.indicator (chartPouKernel (I := I) (M := M) α)
+              Set.indicator (chartCutoffSupport (I := I) (M := M) α)
                   (euclidPartial (E := E) l
                     (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p))
                   y *
@@ -435,7 +441,7 @@ noncomputable def weightedGradCoeffDivLimit
           ∑ Q : TensorCompIdx (E := E) r s,
             ∑ k : Fin (Module.finrank ℝ E),
               ∑ p : TensorCompIdx (E := E) r s,
-                Set.indicator (chartPouKernel (I := I) (M := M) α)
+                Set.indicator (chartCutoffSupport (I := I) (M := M) α)
                     (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p)
                     y *
                   (partialLpLimit (I := I) (M := M) g r s i α p l :
@@ -568,7 +574,7 @@ theorem weightedGradCoeffDiv_tendsto
           (eigenvectorSmoothApprox (I := I) (M := M)
             g r s i n).toCcTensor α p.1 p.2 y)
     (flim := fun P Q k p y =>
-      Set.indicator (chartPouKernel (I := I) (M := M) α)
+      Set.indicator (chartCutoffSupport (I := I) (M := M) α)
           (euclidPartial (E := E) l
             (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p)) y *
         (componentLpLimit (I := I) (M := M) g r s i α p :
@@ -601,7 +607,7 @@ theorem weightedGradCoeffDiv_tendsto
             (eigenvectorSmoothApprox (I := I) (M := M)
               g r s i n).toCcTensor α p.1 p.2) y)
     (flim := fun P Q k p y =>
-      Set.indicator (chartPouKernel (I := I) (M := M) α)
+      Set.indicator (chartCutoffSupport (I := I) (M := M) α)
           (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p) y *
         (partialLpLimit (I := I) (M := M) g r s i α p l :
           EuclN → ℝ) y)
@@ -721,7 +727,7 @@ noncomputable def covLowerOrderRotationValueCoeffLimit
         ∑ Q : TensorCompIdx (E := E) r s,
           ∑ k : Fin (Module.finrank ℝ E),
             ∑ l : Fin (Module.finrank ℝ E),
-              Set.indicator (chartPouKernel (I := I) (M := M) α)
+              Set.indicator (chartCutoffSupport (I := I) (M := M) α)
                   (valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
                 (partialLpLimit (I := I) (M := M) g r s i α P k :
                   EuclN → ℝ) y)
@@ -730,7 +736,7 @@ noncomputable def covLowerOrderRotationValueCoeffLimit
             ∑ k : Fin (Module.finrank ℝ E),
               ∑ l : Fin (Module.finrank ℝ E),
                 ∑ p : TensorCompIdx (E := E) r s,
-                  Set.indicator (chartPouKernel (I := I) (M := M) α)
+                  Set.indicator (chartCutoffSupport (I := I) (M := M) α)
                       (valueComponentFactor (I := I) (M := M)
                         g r s α P₀ P Q k l p) y *
                     (componentLpLimit (I := I) (M := M)
@@ -864,7 +870,7 @@ theorem covLowerOrderRotationValueCoeff_tendsto
             (eigenvectorSmoothApprox (I := I) (M := M)
               g r s i n).toCcTensor α P.1 P.2) y)
     (flim := fun P Q k l y =>
-      Set.indicator (chartPouKernel (I := I) (M := M) α)
+      Set.indicator (chartCutoffSupport (I := I) (M := M) α)
           (valuePartialFactor (I := I) (M := M) g r s α P₀ P Q k l) y *
         (partialLpLimit (I := I) (M := M) g r s i α P k :
           EuclN → ℝ) y)
@@ -890,7 +896,7 @@ theorem covLowerOrderRotationValueCoeff_tendsto
           (eigenvectorSmoothApprox (I := I) (M := M)
             g r s i n).toCcTensor α p.1 p.2 y)
     (flim := fun P Q k l p y =>
-      Set.indicator (chartPouKernel (I := I) (M := M) α)
+      Set.indicator (chartCutoffSupport (I := I) (M := M) α)
           (valueComponentFactor (I := I) (M := M) g r s α P₀ P Q k l p) y *
         (componentLpLimit (I := I) (M := M) g r s i α p :
           EuclN → ℝ) y)

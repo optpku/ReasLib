@@ -2,15 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.UniversallyInjective
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Unramified.SourceLocus
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.UniversallyClosed
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Factorization
 
 /-!
 # Unramified-and-universally-injective base locus of a triangle of algebraic spaces

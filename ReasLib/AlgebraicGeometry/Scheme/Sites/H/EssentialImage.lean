@@ -2,16 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Sites.TopologyComparison.MayerVietoris
+public import ReasLib.CategoryTheory.Sites.TopologyComparison.AbsoluteDerived
+public import ReasLib.CategoryTheory.Sites.Derived.Sections.MayerVietoris
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.H.Presentation
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.H.FppfComparison
-public import ReasLib.AlgebraicGeometry.Scheme.AlmostBlowup.Square
-public import ReasLib.AlgebraicGeometry.Scheme.Spec.AlmostBlowup
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.TwoGenerator.AlmostBlowup
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Square
+public import ReasLib.AlgebraicGeometry.Scheme.StrictTransform
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
+public import ReasLib.AlgebraicGeometry.Scheme.Spec.IdealSubobject
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.TwoGenerator
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 
 /-!

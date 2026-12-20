@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointMetricRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
 import Mathlib.Topology.Instances.ENNReal.Lemmas
@@ -77,7 +83,7 @@ theorem metricCovDeriv_contDiffOn_time
   apply tensor0S_contDiffOn_of_components (coordinateFrameAtBasis (I := I) x hx)
   intro slots
   have hh := referenceCovariantMetricComponents_contMDiffOn g J hgram gRef x a
-    (fun q => slots (acEquiv a q))
+    (fun q => slots (finCongr (Nat.add_comm 2 a) q))
   have ht := hh.comp (contMDiffOn_id.prodMk contMDiffOn_const)
     (fun t ht => ⟨ht, self_mem_chartLeviCivitaGoodSet (I := I) x⟩)
   apply ht.contDiffOn.congr
@@ -85,10 +91,10 @@ theorem metricCovDeriv_contDiffOn_time
   rw [component0S_apply, metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov,
     Tensor0SField.domDomCongr_apply]
   change iterCov gRef 2 (metricTensorField (g t)) a x
-    (fun q => coordinateFrameAtBasis (I := I) x hx (slots (acEquiv a q))) = _
+    (fun q => coordinateFrameAtBasis (I := I) x hx (slots (finCongr (Nat.add_comm 2 a) q))) = _
   congr 1
   funext q
-  exact coordinateFrameAt_basis_apply (I := I) x hx (slots (acEquiv a q))
+  exact coordinateFrameAt_basis_apply (I := I) x hx (slots (finCongr (Nat.add_comm 2 a) q))
 
 theorem metricDerivNorm_le_of_closed_evolution
     (g : ℝ → SmoothRiemannianMetric I M) (β ψ : ℝ)

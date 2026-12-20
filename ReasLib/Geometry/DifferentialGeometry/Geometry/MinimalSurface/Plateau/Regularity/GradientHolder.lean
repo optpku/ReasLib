@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.GradientRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ChartEnergy
 import ReasLib.Geometry.DifferentialGeometry.Geometry.HarmonicMap.ChartCoercivity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
@@ -193,17 +200,9 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
       rw [show (9 : ℝ) / 4 = 3 / 4 + 3 / 2 by norm_num, Real.rpow_add hR]
       ring
     exact hp.trans_eq hid
-  have hexcess := integral_weakGrad_sub_average_sq_le_of_harmonic_comparison hR hs hsR hza hh hEuler
-  have hratio : 0 ≤ s / R ∧ s / R ≤ 1 := ⟨div_nonneg hs hR.le, (div_le_one hR).mpr (by linarith)⟩
-  have hpow : (s / R) ^ 4 ≤ 1 := pow_le_one₀ hratio.1 hratio.2
-  have hcoef : 2 + 16384 * (s / R) ^ 4 ≤ 16386 := by linarith
-  have hstep := mul_le_mul_of_nonneg_left hD (by positivity : 0 ≤ 2 + 16384 * (s / R) ^ 4)
-  have hstep' := mul_le_mul_of_nonneg_right hcoef
-    (mul_nonneg (mul_nonneg hCerr hKq) (Real.rpow_nonneg hR.le ((9 : ℝ) / 4)))
-  have hsum := add_le_add_right (hstep.trans hstep')
-    (16384 * (s / R) ^ 4 * ∑ k, ∫ x in Metric.ball b R,
-      ‖(hza k).weakGrad x - ⨍ y in Metric.ball b R, (hza k).weakGrad y‖ ^ 2)
-  have ht := hexcess.trans hsum
+  have ht := integral_weakGrad_sub_average_sq_le_of_harmonic_error_bound
+    (by norm_num : (4 : ℝ) ≤ 16384) hR hs (by linarith : s ≤ R) hza hh hEuler hD
+  rw [show (2 : ℝ) + 16384 = 16386 by norm_num] at ht
   simpa only [A, hza, DeGiorgi.MemW1pWitness.restrict, mul_assoc] using ht
 
 end DifferentialGeometry.Geometry
@@ -283,41 +282,10 @@ theorem exists_chart_gradient_excess_power_bound_of_minimizing_sequence
   obtain ⟨ρ, σ, A, hρ, hσ, hA, hρB, hz, hzgrad, hσρ, hexcess⟩ :=
     exists_chart_gradient_excess_comparison_of_minimizing_sequence
       g hΦ hU hr hΦU hleft u hu hmin hs w hw hrep hL2 hae hweak v hv hvc hvw hvK hx₀
-  let M := ∑ k, ∫ x in Metric.ball x₀ ρ, ‖(hz k).weakGrad x‖ ^ 2
-  have hM : 0 ≤ M := Finset.sum_nonneg fun k _ => integral_nonneg fun x => sq_nonneg _
-  obtain ⟨K, hK, hpower⟩ := exists_uniform_radius_power_bound_of_decay
-    (M := M) (p := 4) (q := (9 : ℝ) / 4) hσ (by norm_num : (0 : ℝ) < 1 / 8)
-    (by norm_num : (0 : ℝ) ≤ 16384) hA hM (by norm_num) (by norm_num)
-  refine ⟨ρ, σ, K, hρ, hσ, hK, hρB, hz, hzgrad, hσρ, ?_⟩
-  intro b hb s hs hsσ
-  have hball : Metric.ball b σ ⊆ Metric.ball x₀ ρ := by
-    apply Set.Subset.trans _ hσρ
-    intro x hx
-    exact Metric.mem_ball.mpr (by
-      linarith [Metric.mem_ball.mp hx, Metric.mem_ball.mp hb, dist_triangle x b x₀])
-  let : IsFiniteMeasure (volume.restrict (Metric.ball b σ)) :=
-    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
-  let Ex := fun a => ∑ k, ∫ x in Metric.ball b a,
-    ‖(hz k).weakGrad x - ⨍ y in Metric.ball b a, (hz k).weakGrad y‖ ^ 2
-  have hLp (k : Fin (Module.finrank ℝ E)) :
-      MemLp (hz k).weakGrad 2 (volume.restrict (Metric.ball b σ)) :=
-    (hz k).weakGrad_memLp.mono_measure (Measure.restrict_mono_set volume hball)
-  have hmono : MonotoneOn Ex (Ioc (0 : ℝ) σ) := by
-    intro a ha d hd had
-    exact Finset.sum_le_sum fun k _ =>
-      monotoneOn_integral_norm_sub_average_sq_ball (hLp k) ha hd had
-  have hEx : 0 ≤ Ex σ := Finset.sum_nonneg fun k _ => integral_nonneg fun x => sq_nonneg _
-  have hExM : Ex σ ≤ M := by
-    apply Finset.sum_le_sum
-    intro k hk
-    have hh := integral_norm_sub_average_sq_le_integral_norm_sub_sq (hLp k) (0 : V)
-    simp only [sub_zero] at hh
-    exact hh.trans (setIntegral_mono_set (hz k).weakGrad_memLp.norm.integrable_sq
-      (Eventually.of_forall fun x => sq_nonneg _) (Eventually.of_forall hball))
-  apply hpower Ex hmono hEx hExM _ s ⟨hs, hsσ⟩
-  intro a ha d hd hda
-  have hh := hexcess b hb a ha.1 ha.2 d hd.le (by linarith)
-  simpa only [Ex, Real.rpow_ofNat] using hh
+  obtain ⟨K, hK, hpower⟩ := exists_gradient_excess_power_bound_of_decay
+    hσ hσρ (by norm_num : (0 : ℝ) ≤ 16384) hA (by norm_num : (0 : ℝ) ≤ 9 / 4)
+    (by norm_num) hz hexcess
+  exact ⟨ρ, σ, K, hρ, hσ, hK, hρB, hz, hzgrad, hσρ, hpower⟩
 
 end DifferentialGeometry.Geometry
 

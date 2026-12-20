@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -28,6 +30,24 @@ namespace MeasureTheory
 universe u
 
 variable {Ω : Type u} [MeasurableSpace Ω]
+
+open Set in
+/-- Measurability can be tested on the pieces of a countable measurable cover. -/
+theorem measurable_of_countable_cover
+    {α β ι : Type*} [MeasurableSpace α] [MeasurableSpace β] [Countable ι]
+    (f : α → β) (pieces : ι → Set α) (hpieces : ∀ i, MeasurableSet (pieces i))
+    (hunion : (⋃ i, pieces i) = univ) (hf : ∀ i, Measurable ((pieces i).domRestrict f)) :
+    Measurable f := by
+  let g : ∀ i, pieces i → β := fun i ↦ (pieces i).domRestrict f
+  have hcompat : ∀ (i j) (x : α) (hi : x ∈ pieces i) (hj : x ∈ pieces j),
+      g i ⟨x, hi⟩ = g j ⟨x, hj⟩ := fun _ _ _ _ _ ↦ rfl
+  have hlift : Measurable (liftCover pieces g hcompat hunion) :=
+    measurable_liftCover pieces hpieces g hf hcompat hunion
+  have heq : liftCover pieces g hcompat hunion = f := by
+    funext x
+    obtain ⟨i, hi⟩ := iUnion_eq_univ_iff.mp hunion x
+    exact liftCover_of_mem hi
+  rwa [heq] at hlift
 
 /-- A countable measurable cover admits a measurable natural-valued index whose singleton fibers
 are exactly the disjointed pieces of the cover. -/

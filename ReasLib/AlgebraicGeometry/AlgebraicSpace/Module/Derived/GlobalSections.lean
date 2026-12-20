@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,9 +10,12 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.ToSpec
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GlobalSections.ToSpec
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Grothendieck
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Basic
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 
 /-!
 # Global sections of modules on algebraic spaces as A-modules

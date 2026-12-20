@@ -2,11 +2,26 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Derived.Generator
+public import Mathlib.CategoryTheory.Shift.Linear
+public import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Biproduct
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.VerdierQuotient
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Limits.Coproduct
+public import ReasLib.CategoryTheory.Limits.EssentiallySurjective
+public import ReasLib.CategoryTheory.Pretriangulated.Generation.Localizing
 public import ReasLib.CategoryTheory.Pretriangulated.CompactObject.CountableGeneration
 public import Mathlib.Tactic.CrossRefAttribute
 

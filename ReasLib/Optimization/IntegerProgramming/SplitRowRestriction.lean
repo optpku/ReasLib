@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -149,7 +150,7 @@ theorem linearIndependent_rows_of_mem_splitBasisFamily
   -- Equality of the extended coefficients recovers equality on every index of `B`.
   funext i
   have hi := congrFun hu_kernel i.1
-  simp only [Pi.add_apply, d, dif_pos i.2] at hi
+  simp only [Pi.add_apply, d, dite_eq_left i.2] at hi
   exact sub_eq_zero.mp (add_left_cancel (hi.trans (add_zero _).symm))
 
 /-- If the multiplier `u` vanishes outside `B`, restricting and canonically reindexing
@@ -281,14 +282,14 @@ theorem split_hull_rowRestrictedPolyhedron_eq_inter_cut
   have hgap : (π0 : ℝ) < u_B ⬝ᵥ b_B ∧ u_B ⬝ᵥ b_B < (π0 : ℝ) + 1 := by
     -- An inactive multiplier would make the split hull the whole row-restricted polyhedron.
     by_contra hnot_gap
-    rw [if_neg hnot_gap] at hsystem
+    rw [ite_eq_right hnot_gap] at hsystem
     apply hproper
     calc
       (rowRestrictedPolyhedron A b B)^(π, π0) = basic_split_cut_system A_B b_B π π0 := hsplit_eq
       _ = primal_feasible_region A_B b_B := hsystem
       _ = rowRestrictedPolyhedron A b B := hPB_eq.symm
   -- The active branch is the desired single halfspace; transport it back to the ambient rows.
-  rw [if_pos hgap] at hsystem
+  rw [ite_eq_left hgap] at hsystem
   calc
     (rowRestrictedPolyhedron A b B)^(π, π0) = basic_split_cut_system A_B b_B π π0 := hsplit_eq
     _ = primal_feasible_region A_B b_B ∩

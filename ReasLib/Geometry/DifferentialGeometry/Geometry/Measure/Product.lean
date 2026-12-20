@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Product
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Product
@@ -194,66 +200,12 @@ private local instance upstreamRiemannianProductModelMeasurable : MeasurableSpac
   borel (E × ℝ)
 private local instance upstreamRiemannianProductModelBorel : BorelSpace (E × ℝ) := ⟨rfl⟩
 
-omit [T2Space M] in
-private theorem riemannianMeasure_lintegral_eq_chartLocalMeasure_of_source
-    (g : SmoothRiemannianMetric I M) (ρ : SmoothPartitionOfUnity M I M Set.univ)
-    (hρ : ρ.IsSubordinate (fun α : M => (chartAt H α).source)) (α : M)
-    {F : M → ENNReal} (hF : Measurable F)
-    (hFs : ∀ x, x ∉ (chartAt H α).source → F x = 0) :
-    (∫⁻ x, F x ∂(riemannianMeasure (I := I) g ρ)) =
-      ∫⁻ x, F x ∂(chartLocalMeasure (I := I) g α) := by
-  classical
-  have hterm (β : M) :
-      (∫⁻ x, ENNReal.ofReal (ρ β x) * F x ∂(chartLocalMeasure (I := I) g β)) =
-        ∫⁻ x, ENNReal.ofReal (ρ β x) * F x ∂(chartLocalMeasure (I := I) g α) := by
-    apply chartLocalMeasure_lintegral_eq_of_support_in_overlap (I := I) g β α
-      (f := fun x => ENNReal.ofReal (ρ β x) * F x)
-      ((measurable_ofReal_pou_weight (I := I) ρ β).mul hF)
-    intro x hx
-    by_cases hxβ : x ∈ (chartAt H β).source
-    · rw [hFs x (fun hxα => hx ⟨hxβ, hxα⟩), mul_zero]
-    · rw [image_eq_zero_of_notMem_tsupport (fun hxs => hxβ (hρ β hxs)),
-        ENNReal.ofReal_zero, zero_mul]
-  rw [riemannianMeasure_lintegral_eq (I := I) g ρ hF]
-  set S : Set M := {β : M | (Function.support (ρ β)).Nonempty} with hSdef
-  have hCS : S.Countable := (countable_nonempty_support_of_pou (I := I) ρ).to_subtype
-  have hzero : ∀ β ∉ S,
-      (∫⁻ x, ENNReal.ofReal (ρ β x) * F x ∂(chartLocalMeasure (I := I) g β)) = 0 := by
-    intro β hβ
-    have hρ0 : ∀ x, ρ β x = 0 := by
-      intro x
-      by_contra hne
-      exact hβ ⟨x, hne⟩
-    simp only [hρ0, ENNReal.ofReal_zero, zero_mul, lintegral_zero]
-  rw [DifferentialGeometry.Integral.Measure.tsum_subtype_eq_of_support_subset (s := S)
-    (f := fun β => ∫⁻ x, ENNReal.ofReal (ρ β x) * F x ∂(chartLocalMeasure (I := I) g β))
-    (fun β hβ => by_contra fun h => hβ (hzero β h))]
-  simp_rw [hterm]
-  have hCSinst : Countable S := hCS.to_subtype
-  rw [← lintegral_tsum (μ := chartLocalMeasure (I := I) g α)
-    (f := fun (β : S) (x : M) => ENNReal.ofReal (ρ β.val x) * F x)
-    (fun β : S => ((measurable_ofReal_pou_weight (I := I) ρ β.val).mul hF).aemeasurable
-      (μ := chartLocalMeasure (I := I) g α))]
-  refine lintegral_congr (fun x => ?_)
-  rw [ENNReal.tsum_mul_right]
-  rw [← DifferentialGeometry.Integral.Measure.tsum_subtype_eq_of_support_subset (s := S)
-    (f := fun β => ENNReal.ofReal (ρ β x)) ?_]
-  · rw [tsum_ofReal_pou_eq_one (I := I) ρ x, one_mul]
-  · intro β hβ
-    simp only [Function.mem_support, ne_eq, ENNReal.ofReal_eq_zero, not_le] at hβ
-    exact ⟨x, ne_of_gt hβ⟩
-
 private theorem riemannianVolumeMeasure_restrict_chartAt_source_eq_chartLocalMeasure_restrict
     (g : SmoothRiemannianMetric I M) (α : M) :
     (riemannianVolumeMeasure (I := I) (M := M) g).restrict (chartAt H α).source =
       (chartLocalMeasure (I := I) g α).restrict (chartAt H α).source := by
-  refine Measure.ext_of_lintegral _ (fun F hF => ?_)
-  rw [← lintegral_indicator (chartAt H α).open_source.measurableSet,
-    ← lintegral_indicator (chartAt H α).open_source.measurableSet]
-  exact riemannianMeasure_lintegral_eq_chartLocalMeasure_of_source (I := I) g
-    (chartAtlasPOU I M) (chartAtlasPOU_isSubordinate I M) α
-    (hF.indicator (chartAt H α).open_source.measurableSet)
-    (fun x hx => Set.indicator_of_notMem (fun hxs => hx hxs) F)
+  rw [riemannianVolumeMeasure_restrict_chartSource g α,
+    Measure.restrict_eq_self_of_ae_mem (ae_chartLocalMeasure_mem_source g α)]
 
 private theorem cast_measure_restrict {X : Type*} {m₁ m₂ : MeasurableSpace X}
     (hm : m₁ = m₂) (μ : @Measure X m₁) (s : Set X) :

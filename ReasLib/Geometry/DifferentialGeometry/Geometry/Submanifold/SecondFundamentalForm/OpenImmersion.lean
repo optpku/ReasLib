@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Batteries.Tactic.OpenPrivate
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.OpenSubtype
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
@@ -54,13 +60,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] in
-private theorem trivToE_self_eq_id (x : M) (v : TangentSpace I x) :
-    trivToE (I := I) x x v = v := by
-  rw [trivToE, TangentBundle.continuousLinearMapAt_trivializationAt (I := I)
-    (x₀ := x) (x := x) (mem_chart_source H x), mfderiv_extChartAt_self]
-  rfl
 
 omit [FiniteDimensional ℝ E] in
 theorem trivToE_mfderiv_eq_fderiv {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -287,7 +286,7 @@ theorem immersionSecondFundamental_chartCoord
         (covDerivAlong (I := I) g (fun t : ℝ => F ((x : EuclideanSpace ℝ (Fin m)) + t • X))
           (fun t => mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F
             ((x : EuclideanSpace ℝ (Fin m)) + t • X) Y) 0) :=
-    (trivToE_self_eq_id (I := I) (F x) _).symm
+    (DifferentialGeometry.Geometry.Connection.trivToE_center (I := I) (F x) _).symm
   have hmap : (tangentSpaceModelContinuousLinearEquiv (I := I) (F x))
       (immersionSecondFundamental U F g h x X Y)
       = (trivToE (I := I) (F x) (F x))

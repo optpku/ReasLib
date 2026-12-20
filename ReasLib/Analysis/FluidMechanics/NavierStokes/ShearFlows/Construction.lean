@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/Construction.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Extension
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Geometry
 
@@ -111,12 +116,12 @@ theorem privateHeight_collars_disjoint {d : Input} (hd : ValidInput d)
         d.privateHeight i - 2 * d.heightRadius := by exact_mod_cast privateHeight_order hd hij
     linarith [hxj.2, hxi.1]
 
-def circleCutoff (L a b c d : ℝ) : ℝ → ℝ := periodize L (closedCutoff a b c d)
+def circleCutoff (L a b c d : ℝ) : ℝ → ℝ := periodize L (Real.smoothWindow a b c d)
 
 theorem circleCutoff_smooth {L a b c d : ℝ} (hL : 0 < L)
     (hab : a < b) (hcd : c < d) : ContDiff ℝ ∞ (circleCutoff L a b c d) :=
-  periodize_smooth hL ((closedCutoff_support hab hcd).trans Ioo_subset_Icc_self)
-    (closedCutoff_smooth _ _ _ _)
+  periodize_smooth hL ((Real.smoothWindow.support_subset hab hcd).trans Ioo_subset_Icc_self)
+    (Real.smoothWindow.contDiff _ _ _ _)
 
 theorem circleCutoff_periodic (L a b c d : ℝ) :
     Function.Periodic (circleCutoff L a b c d) L := periodize_periodic _ _
@@ -124,10 +129,10 @@ theorem circleCutoff_periodic (L a b c d : ℝ) :
 theorem circleCutoff_eq_in_chart {L A B a b c d x : ℝ}
     (hL : 0 < L) (hlen : B - A ≤ L) (hAa : A < a) (hdB : d < B)
     (hab : a < b) (hcd : c < d) (hx : x ∈ Icc A B) :
-    circleCutoff L a b c d x = closedCutoff a b c d x := by
+    circleCutoff L a b c d x = Real.smoothWindow a b c d x := by
   apply periodize_eq_in_chart hL hlen _ hx
   intro x hx
-  have h := closedCutoff_support hab hcd hx
+  have h := Real.smoothWindow.support_subset hab hcd hx
   exact ⟨hAa.trans h.1, h.2.trans hdB⟩
 
 theorem circleCutoff_plateau {L A B a b c d x : ℝ}
@@ -136,7 +141,7 @@ theorem circleCutoff_plateau {L A B a b c d x : ℝ}
     circleCutoff L a b c d x = 1 := by
   rw [circleCutoff_eq_in_chart hL hlen hAa hdB hab hcd
     ⟨(hAa.trans_le (hab.le.trans hx.1)).le, (hx.2.trans (hcd.le.trans hdB.le))⟩]
-  exact closedCutoff_plateau hab hcd hx
+  exact Real.smoothWindow.eq_one hab hcd hx
 
 theorem circleCutoff_zero_in_chart {L A B a b c d x : ℝ}
     (hL : 0 < L) (hlen : B - A ≤ L) (hAa : A < a) (hdB : d < B)
@@ -144,7 +149,7 @@ theorem circleCutoff_zero_in_chart {L A B a b c d x : ℝ}
     circleCutoff L a b c d x = 0 := by
   rw [circleCutoff_eq_in_chart hL hlen hAa hdB hab hcd hx]
   by_contra h
-  exact hout (Ioo_subset_Icc_self (closedCutoff_support hab hcd h))
+  exact hout (Ioo_subset_Icc_self (Real.smoothWindow.support_subset hab hcd h))
 
 def planarMask (L : ℝ) (R : RationalBox 2) (r : ℚ) (X : Plane) : ℝ :=
   letI := neZeroTwo

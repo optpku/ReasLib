@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.LevelBridge
 
 set_option autoImplicit false
@@ -87,7 +92,7 @@ def Filling.classCoordX₀ (c : S.Classes) := middleBaseChange 𝔰 S.piBar * c.
 the number of infinite places; S̄ is the reduction of the Bessel subgroup
 (`Filling.reducedImage`), τ = `Filling.tailScale`. -/
 abbrev Filling.countWeight i := Nat.card (S.reducedImage besselS) * card S.Classes / S.N ^
-  (𝔰.k * numInfPlaces E) * (2 * S.tailScale ^ 2) ^ i
+  (𝔰.k * NumberField.numInfPlaces E) * (2 * S.tailScale ^ 2) ^ i
 
 variable (j) (γ : S.G E)
 

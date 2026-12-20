@@ -2,13 +2,22 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.InvariantSpectrum.FiniteLocallyFree
+public import Mathlib.AlgebraicGeometry.EffectiveEpi
+public import ReasLib.RingTheory.Algebra.TensorProduct.RingHom
+import ReasLib.Algebra.Amitsur.Complex
+public import ReasLib.LinearAlgebra.Determinant.Projective
+public import ReasLib.RingTheory.Flatness.LocallyFree.Finite
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.FiniteLocallyFree
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.InvariantBaseChange
+public import ReasLib.RingTheory.Ideal.LocallyNilpotent
+public import ReasLib.RingTheory.RingHom.ShiftPower
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.SingletonCover
 
 /-!

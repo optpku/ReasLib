@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProduct
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
@@ -362,7 +368,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_commutator
     have hb := hu.integral_spacetime_test_divergence hXcont hacont α hΩ hΩc hΩs hψ hψc
       hΩ₀.measurableSet hsub ht₀ ht₁ hψs
     simpa only [Fintype.sum_prod_type] using hb
-  have hcomm := Sobolev.integral_weak_deriv_weighted_divergence Finset.univ
+  have hcomm := MeasureTheory.integral_weak_deriv_weighted_divergence Finset.univ
     (isOpen_Ioo.prod hΩ₀) (0, EuclideanSpace.single k 1) (1, 0)
     (fun ij : Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN) =>
       (0, EuclideanSpace.single ij.2 1)) hU (hV k)

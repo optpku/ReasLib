@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.PreSquareEvolution
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
 
@@ -18,52 +25,6 @@ variable [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-
-private theorem sum_fin_three_fun {A : Type*} [Fintype A]
-    {B : Type*} [AddCommMonoid B] (F : (Fin 3 -> A) -> B) :
-    (∑ slots : Fin 3 -> A, F slots) =
-      ∑ a, ∑ b, ∑ c, F ![a, b, c] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 2]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [Tensor0SBundle.sum_fin_succ_fun 1]
-  apply Finset.sum_congr rfl
-  intro b _
-  rw [Tensor0SBundle.sum_fin_one_fun]
-  apply Finset.sum_congr rfl
-  intro c _
-  congr 1
-  funext i
-  fin_cases i <;> rfl
-
-private theorem sum_fin_two_fun {A : Type*} [Fintype A]
-    {B : Type*} [AddCommMonoid B] (F : (Fin 2 -> A) -> B) :
-    (∑ slots : Fin 2 -> A, F slots) = ∑ a, ∑ b, F ![a, b] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 1]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [Tensor0SBundle.sum_fin_one_fun]
-  apply Finset.sum_congr rfl
-  intro b _
-  congr 1
-  funext i
-  fin_cases i <;> rfl
-
-private theorem sum_fin_four_fun {A : Type*} [Fintype A]
-    {B : Type*} [AddCommMonoid B] (F : (Fin 4 -> A) -> B) :
-    (∑ slots : Fin 4 -> A, F slots) =
-      ∑ a, ∑ b, ∑ c, ∑ d, F ![a, b, c, d] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 3]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [sum_fin_three_fun]
-  apply Finset.sum_congr rfl
-  intro b _
-  apply Finset.sum_congr rfl
-  intro c _
-  apply Finset.sum_congr rfl
-  intro d _
-  rfl
 
 private theorem hamiltonBlockRawKProduct_eq_inner0S
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -137,8 +98,8 @@ private theorem hamiltonBlockRawKProduct_eq_inner0S
     congr 1 <;> apply congrArg DU <;> funext i <;> fin_cases i <;> rfl
   rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 4 basis hinv]
   simp_rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 4 basis hinv]
-  rw [sum_fin_four_fun]
-  simp_rw [sum_fin_four_fun]
+  rw [Fintype.sum_fin_four]
+  simp_rw [Fintype.sum_fin_four]
   unfold hamiltonBlockRawKProduct
   simp only [component0S_apply, tensor0S_curry_apply_cons]
   simp_rw [happly4, happlyCons4]
@@ -228,8 +189,8 @@ private theorem hamiltonBlockRawPProduct_eq_inner0S
   rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
   rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
   simp_rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
-  rw [sum_fin_three_fun, sum_fin_three_fun]
-  simp_rw [sum_fin_three_fun]
+  rw [Fintype.sum_fin_three, Fintype.sum_fin_three]
+  simp_rw [Fintype.sum_fin_three]
   unfold hamiltonBlockRawPProduct
   simp only [component0S_apply, tensor0S_curry_apply_cons]
   simp_rw [happly3, happlyCons3]
@@ -280,7 +241,7 @@ private theorem hamiltonBlockRawMProduct_eq_inner0S
       rfl
   rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 2 basis hinv]
   rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 2 basis hinv]
-  rw [sum_fin_two_fun, sum_fin_two_fun]
+  rw [Fintype.sum_fin_two, Fintype.sum_fin_two]
   unfold hamiltonBlockRawMProduct
   simp only [component0S_apply]
   simp_rw [happly2]

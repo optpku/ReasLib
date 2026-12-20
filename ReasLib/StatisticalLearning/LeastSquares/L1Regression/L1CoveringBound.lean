@@ -2,6 +2,7 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 import ReasLib.StatisticalLearning.LeastSquares.L1Regression.L1LocalizedBall
 import ReasLib.StatisticalLearning.LeastSquares.Localization
@@ -602,7 +603,7 @@ lemma maurey_exists_good_sample (x : Fin n → EuclideanSpace ℝ (Fin d))
                 use fun _ => s
                 have hPs : 0 < (maureyPMF θ R hθ) s := by
                   simp only [maureyPMF, PMF.ofFintype_apply, s]
-                  simp only [if_true]
+                  simp only [ite_true]
                   have hnorm_pos : 0 < ‖θ j‖ := norm_pos_iff.mpr hj
                   have hdiv_pos : 0 < ‖θ j‖ / R := div_pos hnorm_pos hR
                   exact ENNReal.ofReal_pos.mpr hdiv_pos

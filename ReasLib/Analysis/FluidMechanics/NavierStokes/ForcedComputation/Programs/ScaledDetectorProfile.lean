@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/ScaledDetectorProfile.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorProfileBounds
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.PeriodizeBound
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorBump
@@ -21,15 +26,15 @@ theorem scaledDetectorProfile_smooth (b : ℝ) : ContDiff ℝ ∞ (scaledDetecto
 
 theorem scaledDetectorProfile_eq {b : ℝ} (hb : 0 < b) (x : ℝ) :
     scaledDetectorProfile b x =
-      closedCutoff (1 / 4 - b) (1 / 4 - b / 2) (1 / 4 + b / 2) (1 / 4 + b) x := by
-  have he : baseDetectorProfile.val = closedCutoff (-1) (-1 / 2) (1 / 2) 1 := by
+      Real.smoothWindow (1 / 4 - b) (1 / 4 - b / 2) (1 / 4 + b / 2) (1 / 4 + b) x := by
+  have he : baseDetectorProfile.val = Real.smoothWindow (-1) (-1 / 2) (1 / 2) 1 := by
     simpa only [baseDetectorProfile, Rat.cast_neg, Rat.cast_div, Rat.cast_ofNat, Rat.cast_one] using
       ProfileExpr.val_cutoff (-1) (-1 / 2) (1 / 2) 1
   unfold scaledDetectorProfile
   rw [he]
   have hd₁ : (1 / 4 - b / 2) - (1 / 4 - b) = b / 2 := by ring
   have hd₂ : -(1 / 4 + b / 2) - -(1 / 4 + b) = b / 2 := by ring
-  simp only [closedCutoff, smoothRamp, hd₁, hd₂]
+  simp only [Real.smoothWindow, Real.smoothStep, hd₁, hd₂]
   apply congrArg₂ (· * ·)
   · apply congrArg Real.smoothTransition
     field_simp [hb.ne']

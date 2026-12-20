@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
 
 noncomputable section
@@ -21,7 +27,7 @@ theorem polygonVertex_edist_le_of_lipschitz (g : SmoothRiemannianMetric I Q)
       ENNReal.ofReal ((L : ℝ) / N) := by
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   apply (hL _ _).trans
-  apply le_trans (mul_le_mul' le_rfl (edist_proj_le ((i : ℝ) / N) (((i + 1 : ℤ) : ℝ) / N)))
+  apply le_trans (mul_le_mul' le_rfl (by simpa only [ENNReal.coe_one, one_mul] using DifferentialGeometry.Topology.loopCircle_projection_lipschitz ((i : ℝ) / N) (((i + 1 : ℤ) : ℝ) / N)))
   rw [edist_dist, Real.dist_eq]
   have hd : |(i : ℝ) / N - ((i + 1 : ℤ) : ℝ) / N| = 1 / (N : ℝ) := by
     push_cast
@@ -102,7 +108,7 @@ private theorem flatPolygon_edist_le_of_mem_Ico (g : SmoothRiemannianMetric I Q)
   have hpx : riemannianEDistOf g p (γ (x : Surgery.Topology.Circle)) ≤
       ENNReal.ofReal ((L : ℝ) / N) := by
     apply (hL _ _).trans
-    apply (mul_le_mul' le_rfl (edist_proj_le ((i : ℝ) / N) x)).trans
+    apply (mul_le_mul' le_rfl (by simpa only [ENNReal.coe_one, one_mul] using DifferentialGeometry.Topology.loopCircle_projection_lipschitz ((i : ℝ) / N) x)).trans
     rw [edist_dist, Real.dist_eq]
     have hdist : |(i : ℝ) / N - x| ≤ 1 / (N : ℝ) := by
       rw [abs_of_nonpos (sub_nonpos.mpr hx.1)]
@@ -146,7 +152,6 @@ theorem flatPolygon_edist_le_of_lipschitz (g : SmoothRiemannianMetric I Q)
     · simpa only [mul_comm] using Int.lt_floor_add_one ((N : ℝ) * (x : ℝ))
   rw [← hz]
   exact flatPolygon_edist_le_of_mem_Ico g P γ L hL hN hi hiN hic (hseg i hi hiN)
-
 
 theorem flatPolygon_loopUniformDistance_le (g : SmoothRiemannianMetric I Q)
     (P : FlatteningProfile) (γ c : RegularLoop I Q) (L : ℝ≥0)

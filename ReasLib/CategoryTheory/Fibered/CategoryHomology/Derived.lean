@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Fibered.Presheaf
 public import ReasLib.CategoryTheory.Fibered.InheritedTopology
-public import ReasLib.CategoryTheory.Fibered.Presheaf.Projective
 public import ReasLib.CategoryTheory.Sites.CategoryHomology.Derived
 public import Mathlib.CategoryTheory.Sites.Abelian
 import Mathlib.Tactic.CrossRefAttribute

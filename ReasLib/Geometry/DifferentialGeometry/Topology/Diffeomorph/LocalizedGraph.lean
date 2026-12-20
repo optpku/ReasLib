@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.Analysis.Normed.Group.Real
@@ -554,14 +560,13 @@ theorem exists_diffeomorph_graph_replacement_below
       (∀ p ∈ S, p ∉ W ∩ {q | q.1 ∈ interior Y} →
         (A : (E × ℝ) → E × ℝ) =ᶠ[𝓝 p] id) := by
   classical
-  obtain ⟨g₀, hg₀, _, hg₀eq⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_compactSupport_extension_on_isCompact hY hO hYO hg
+  obtain ⟨g₀, hg₀, _, _, hg₀eq⟩ := hg.exists_compactSupport_extension hY hO hYO
   have hg₀Y : EqOn g₀ g Y := subset_of_mem_nhdsSet hg₀eq
   obtain ⟨χ, hχ, hχcompact, hχone, hχsupport, _⟩ :=
-    DifferentialGeometry.Analysis.exists_bump_compact hC isOpen_interior hCY
+    hC.exists_contMDiff_cutoff (I := 𝓘(ℝ, E)) (n := ⊤) isOpen_interior hCY
   have hχC : ∀ x ∈ C, χ x = 1 := fun x hx => subset_of_mem_nhdsSet hχone hx
   let g₁ := fun x => g₀ x + χ x * (k x - g₀ x)
-  have hg₁ : ContDiff ℝ ∞ g₁ := hg₀.add (hχ.mul (hk.sub hg₀))
+  have hg₁ : ContDiff ℝ ∞ g₁ := hg₀.add (hχ.contDiff.mul (hk.sub hg₀))
   have hg₁Y : EqOn g₁ k Y := by
     intro x hx
     by_cases hxC : x ∈ C

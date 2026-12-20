@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Deviation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.L2JetMoser
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -103,8 +110,8 @@ theorem traceHessianCoeff_metricPerturbationPath_jetL2_perOrder_topOrderSeparate
               (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
                 ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
   obtain ⟨P, hP_nn, hP⟩ :=
-    traceHessianCoeff_metricPerturbationPath_jetL2_perOrder_ballUniform
-      (I := I) (M := M) g₀ a ha_super hR hδ₀
+    metricCoefficient_path_l2_ballUniform g₀ (traceHessianCoeff g₀)
+      (by positivity) (traceHessianCoeff_sub_riemannianFiberNormSq_le g₀) a ha_super hR hδ₀
   refine ⟨0, le_refl 0, P, hP_nn, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs i hi
   have hb := hP T T' hδ_le hδ hδ'_le hδ' hTball hT'ball i hi s hs

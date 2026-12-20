@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,8 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Order.WithBotTop
-public import ReasLib.RingTheory.Depth.Localization
+public import Mathlib.RingTheory.KrullDimension.Module
+public import ReasLib.RingTheory.Depth
 public import ReasLib.RingTheory.Ideal.Localization
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension

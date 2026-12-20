@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeLift
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Curry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CutoffPullbackLp
@@ -208,7 +214,7 @@ theorem ae_dirichletLocalWeakPartialLp_eq_of_chartPullback_mul
     q α hΩ hΩc hΩs (v t) hvt j
     ((LocallyIntegrable.continuous_mul hη.continuous hKt').add
       (LocallyIntegrable.continuous_mul hdη hHt'))
-    (hwt.mul_smooth hΩ hη hHt' hKt')
+    (HasWeakDerivOn.mul_contDiffOn hΩ hwt hη.contDiffOn hHt' hKt')
 
 theorem ae_dirichletLocalWeakPartialLp_eq_of_chartPullback_mul_localWeakPartial
     {Z : Type*} [MeasurableSpace Z] {μ : Measure Z}

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -169,7 +170,7 @@ theorem perturbation_reflection (r : ℝ) :
       rw [pi2CounterexamplePerturbation,
         onePeriodicExtension_eq_on_Ico _ hv0 hv1]
       dsimp [pi2CounterexamplePerturbationOnUnitInterval]
-      rw [if_pos hv_le_left]
+      rw [ite_eq_left hv_le_left]
     have hperiod :=
       perturbation_periodic.int_mul (1 : ℤ) (-9 / 10 - u)
     have hsecond_zero : pi2CounterexamplePerturbation (-9 / 10 - u) = 0 := by

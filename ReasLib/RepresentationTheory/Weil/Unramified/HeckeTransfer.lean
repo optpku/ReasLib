@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Unramified.UniformiserScalar
 import ReasLib.RepresentationTheory.Weil.DualPair.PairSumNegation
 import ReasLib.RepresentationTheory.Weil.Lift.Arrow

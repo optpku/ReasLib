@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.Cyclotomic
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.GeometricArithmetic
+public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.GaloisComparison
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.FiniteEtale.FieldComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LocallyConstantPullback

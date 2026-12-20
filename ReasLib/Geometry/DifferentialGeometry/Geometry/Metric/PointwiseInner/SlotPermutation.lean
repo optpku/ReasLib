@@ -1,10 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 import Mathlib.LinearAlgebra.Multilinear.Basis
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.Fin.Tuple.Basic
-
 
 noncomputable section
 
@@ -14,24 +20,10 @@ open scoped Manifold Topology ContDiff BigOperators Matrix
 namespace DifferentialGeometry
 namespace TensorMetric
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private lemma sum_cons_collapse {n s : ℕ}
-    (F : Fin n → (Fin s → Fin n) → ℝ)
-    (G : (Fin (s + 1) → Fin n) → ℝ)
-    (hF : ∀ p i, F p i = G (Fin.cons p i)) :
-    ∑ p : Fin n, ∑ i : Fin s → Fin n, F p i =
-      ∑ I : Fin (s + 1) → Fin n, G I := by
-  rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (s + 1) => Fin n))
-        (fun pi => F pi.1 pi.2) G
-        (fun pi => by
-          change F pi.1 pi.2 = G ((Fin.consEquiv _) pi)
-          rw [hF]; rfl)]
-  rw [Fintype.sum_prod_type]
 
 theorem tensorInnerPointwise_0s_eq_sum
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
@@ -132,70 +124,8 @@ theorem tensorInnerPointwise_0s_eq_sum
       rw [Finset.sum_congr rfl (fun p _ =>
             Finset.sum_congr rfl (fun q _ => hstep p q))]
       rw [Finset.sum_congr rfl (fun p _ => Finset.sum_comm)]
-      have hcollapse_inner :
-          ∀ (p : Fin n) (i : Fin s → Fin n),
-            ∑ q : Fin n,
-              ∑ j : Fin s → Fin n,
-                (∏ a : Fin (s + 1),
-                    (gramMatrixAt (I := I) (M := M) g x)⁻¹
-                      ((Fin.cons p i : Fin (s + 1) → Fin n) a)
-                      ((Fin.cons q j : Fin (s + 1) → Fin n) a)) *
-                  S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
-                      ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
-                    T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
-                        ((Fin.cons q j : Fin (s + 1) → Fin n) a))
-              = ∑ J : Fin (s + 1) → Fin n,
-                  (∏ a : Fin (s + 1),
-                      (gramMatrixAt (I := I) (M := M) g x)⁻¹
-                        ((Fin.cons p i : Fin (s + 1) → Fin n) a) (J a)) *
-                    S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
-                        ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
-                      T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J a)) := by
-        intro p i
-        refine sum_cons_collapse
-          (fun q j =>
-            (∏ a : Fin (s + 1),
-                (gramMatrixAt (I := I) (M := M) g x)⁻¹
-                  ((Fin.cons p i : Fin (s + 1) → Fin n) a)
-                  ((Fin.cons q j : Fin (s + 1) → Fin n) a)) *
-              S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
-                  ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
-                T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
-                    ((Fin.cons q j : Fin (s + 1) → Fin n) a)))
-          _ ?_
-        intro q j
-        rfl
-      rw [Finset.sum_congr rfl (fun p _ =>
-            Finset.sum_congr rfl (fun i _ => hcollapse_inner p i))]
-      have hcollapse_outer :
-          ∑ p : Fin n,
-            ∑ i : Fin s → Fin n,
-              ∑ J : Fin (s + 1) → Fin n,
-                (∏ a : Fin (s + 1),
-                    (gramMatrixAt (I := I) (M := M) g x)⁻¹
-                      ((Fin.cons p i : Fin (s + 1) → Fin n) a) (J a)) *
-                  S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
-                      ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
-                    T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J a))
-              = ∑ K : Fin (s + 1) → Fin n,
-                  ∑ J : Fin (s + 1) → Fin n,
-                    (∏ a : Fin (s + 1),
-                        (gramMatrixAt (I := I) (M := M) g x)⁻¹ (K a) (J a)) *
-                      S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (K a)) *
-                        T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J a)) := by
-        refine sum_cons_collapse
-          (fun p i =>
-            ∑ J : Fin (s + 1) → Fin n,
-              (∏ a : Fin (s + 1),
-                  (gramMatrixAt (I := I) (M := M) g x)⁻¹
-                    ((Fin.cons p i : Fin (s + 1) → Fin n) a) (J a)) *
-                S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
-                    ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
-                  T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J a)))
-          _ ?_
-        intro p i
-        rfl
-      rw [hcollapse_outer]
+      simp_rw [Fintype.sum_fin_cons]
+      rfl
 
 theorem tensorInnerPointwise_0s_domDomCongr
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)

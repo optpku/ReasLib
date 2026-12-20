@@ -2,11 +2,22 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.Diagonal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeOver.MorphismProperty
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.Functor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.Support
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Stalk
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtaleFiber
+public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
+public import ReasLib.CategoryTheory.Sites.Point.Construction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
 
 /-!
 # Separated functors on schemes over an algebraic space

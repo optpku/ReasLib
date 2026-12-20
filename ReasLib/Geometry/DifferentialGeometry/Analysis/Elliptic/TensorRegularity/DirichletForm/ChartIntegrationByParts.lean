@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 
@@ -33,18 +39,9 @@ private lemma contDiff_of_contDiffOn_zero_off_closed
     (hP : ContDiffOn ℝ ∞ P U)
     (hzero : ∀ y, y ∉ K → P y = 0) :
     ContDiff ℝ ∞ P := by
-  classical
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy : y ∈ U
-  · exact hP.contDiffAt (hU.mem_nhds hy)
-  · have hyK : y ∉ K := fun hyK => hy (hKU hyK)
-    have hKc_open : IsOpen (Kᶜ) := hK.isOpen_compl
-    have hy_nhds : Kᶜ ∈ 𝓝 y := hKc_open.mem_nhds hyK
-    have hP_zero_evt : P =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
-      Filter.eventually_of_mem hy_nhds (fun y' hy' => hzero y' hy')
-    exact (contDiffAt_const : ContDiffAt ℝ ∞ (fun _ => (0 : ℝ)) y).congr_of_eventuallyEq
-      hP_zero_evt
+  apply hP.contDiff_of_tsupport_subset hU
+  refine (closure_minimal ?_ hK).trans hKU
+  exact fun x hx => Classical.byContradiction fun ho => hx (hzero x ho)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma euclidPartial_eq_zero_of_notMem_tsupport
@@ -53,14 +50,8 @@ private lemma euclidPartial_eq_zero_of_notMem_tsupport
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : y ∉ tsupport g) :
     euclidPartial (E := E) l g y = 0 := by
-  classical
-  have hKc_open : IsOpen ((tsupport g)ᶜ) := (isClosed_tsupport g).isOpen_compl
-  have hy_nhds : (tsupport g)ᶜ ∈ 𝓝 y := hKc_open.mem_nhds hy
-  have hg_zero_evt : g =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
-    Filter.eventually_of_mem hy_nhds
-      (fun y' hy' => image_eq_zero_of_notMem_tsupport hy')
-  rw [euclidPartial_def, Filter.EventuallyEq.fderiv_eq hg_zero_evt,
-    fderiv_const_apply, zero_apply]
+  rw [euclidPartial_def, fderiv_of_notMem_tsupport ℝ hy]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma contDiff_of_contDiffOn_chartTarget
@@ -69,38 +60,7 @@ private lemma contDiff_of_contDiffOn_chartTarget
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
     (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContDiff ℝ ∞ g :=
-  contDiff_of_contDiffOn_zero_off_closed (E := E)
-    (chartTargetEuclid_isOpen (I := I) (M := M) α)
-    (isClosed_tsupport g) hg_tsub hg
-    (fun _ hy => image_eq_zero_of_notMem_tsupport hy)
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma euclidPartial_contDiffOn_chartTarget
-    (α : M)
-    {f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
-    (hf : ContDiffOn ℝ ∞ f (chartTargetEuclid (I := I) (M := M) α))
-    (l : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (euclidPartial (E := E) l f)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hU : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hcomp : euclidPartial (E := E) l f =
-      (fun L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ =>
-        L (EuclideanSpace.single l 1)) ∘ (fun y => fderiv ℝ f y) := by
-    funext y; rfl
-  rw [hcomp]
-  intro x hx
-  have hf_at : ContDiffAt ℝ ∞ f x := hf.contDiffAt (hU.mem_nhds hx)
-  have hfd : ContDiffAt ℝ ∞ (fun y => fderiv ℝ f y) x :=
-    hf_at.fderiv_right (m := ∞)
-      (by rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl])
-  have hat : ContDiffAt ℝ ∞
-      ((fun L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ =>
-        L (EuclideanSpace.single l 1)) ∘ (fun y => fderiv ℝ f y)) x :=
-    (ContinuousLinearMap.apply ℝ ℝ
-      (EuclideanSpace.single l 1)).contDiff.contDiffAt.comp x hfd
-  exact hat.contDiffWithinAt
+  hg.contDiff_of_tsupport_subset (chartTargetEuclid_isOpen (I := I) α) hg_tsub
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma contDiff_coeff_mul_test
@@ -127,7 +87,7 @@ private lemma contDiff_coeff_mul_partial_test
   refine contDiff_of_contDiffOn_zero_off_closed (E := E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (isClosed_tsupport g) hg_tsub
-    (hf.mul (euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α hg l)) ?_
+    (hf.mul (euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l hg)) ?_
   intro y hy
   rw [euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hy, mul_zero]
 
@@ -142,7 +102,7 @@ lemma contDiff_partial_coeff_mul_test
   refine contDiff_of_contDiffOn_zero_off_closed (E := E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (isClosed_tsupport g) hg_tsub
-    ((euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α hf l).mul hg) ?_
+    ((euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l hf).mul hg) ?_
   intro y hy
   rw [image_eq_zero_of_notMem_tsupport hy, mul_zero]
 

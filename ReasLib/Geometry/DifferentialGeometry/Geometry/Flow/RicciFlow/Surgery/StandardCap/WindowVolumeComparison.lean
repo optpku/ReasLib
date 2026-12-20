@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowRadius
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowVolume
 
@@ -68,9 +74,9 @@ private theorem image_coordinate_ball_subset_of_metric_upper
     (p : standardCapWindow D) {r : ℝ} (hr : 0 < r) (hmargin : ‖p.val‖ + r < D) :
     Φ '' {x : standardCapWindow D | dist x.val p.val ≤ r / 4} ⊆
       riemannianBallOf h (Φ p) r := by
-  let ge := DifferentialGeometry.Geometry.standardEuclideanMetric ThreeSpace
+  let ge := DifferentialGeometry.euclideanMetric (E := ThreeSpace)
   have hed (x y : ThreeSpace) : riemannianEDistOf ge x y = edist x y :=
-    DifferentialGeometry.Geometry.riemannianEDistOf_standardEuclideanMetric x y
+    DifferentialGeometry.riemannianEDistOf_euclideanMetric x y
   obtain ⟨F, hsource, _, hmap⟩ := exists_window_partialDiffeomorph_of_embedding Φ hΦ hiΦ p
   have hnorm {z : ThreeSpace} (hz : z ∈ riemannianClosedBallOf ge p.val r) : ‖z‖ < D := by
     have hdist : dist z p.val ≤ r := by

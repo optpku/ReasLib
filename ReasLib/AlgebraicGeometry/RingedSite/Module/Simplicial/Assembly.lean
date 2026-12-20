@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Simplicial
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Localization
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 import Mathlib.CategoryTheory.Sites.CoverPreserving
 

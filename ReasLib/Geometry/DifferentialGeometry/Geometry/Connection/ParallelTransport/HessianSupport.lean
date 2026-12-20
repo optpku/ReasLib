@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.Support
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.Curve
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
@@ -169,19 +175,9 @@ theorem IsParallelSet.exists_projection_support_of_fiberInfDist_localMax
     exact hpos.ne' hz
   let _ : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
   let _ : CompleteSpace (V x) := FiniteDimensional.complete ℝ (V x)
-  obtain ⟨p, ⟨hp, hmin⟩, _⟩ :=
-    existsUnique_norm_sub_eq_infDist hne hclosed.isComplete hconvex (σ x)
-  let r := fiberInfDist K (⟨x, σ x⟩ : TotalSpace F V)
-  let ν := r⁻¹ • (σ x - p)
-  change ‖σ x - p‖ = r at hmin
-  change 0 < r at hpos
-  have hnormal : ν ∈ normalCone {v : V x | (⟨x, v⟩ : TotalSpace F V) ∈ K} p :=
-    smul_mem_normalCone (inv_nonneg.mpr hpos.le) ((sub_mem_normalCone_iff hconvex hp).mpr hmin)
-  have hunit : ‖ν‖ = 1 := by
-    rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hpos.le), hmin, inv_mul_cancel₀ hpos.ne']
-  have hcontact : inner ℝ ν (σ x - p) = r := by
-    rw [real_inner_smul_left, real_inner_self_eq_norm_sq, hmin, pow_two,
-      ← mul_assoc, inv_mul_cancel₀ hpos.ne', one_mul]
+  obtain ⟨p, hp, hmin, hunit, hnormal, hcontact⟩ :=
+    exists_unit_normal_of_infDist_eq hne hclosed.isComplete hconvex (z := σ x) hpos rfl
+  let ν := (fiberInfDist K (⟨x, σ x⟩ : TotalSpace F V))⁻¹ • (σ x - p)
   refine ⟨p, hp, hmin, ?_, ?_, ?_⟩
   · exact hK.inner_covariantDerivative_eq_zero_of_fiberInfDist_localMax hcov hmetric hx
       (hσ.mdifferentiableAt (by simp)) p ν hnormal hunit.le hcontact hmax

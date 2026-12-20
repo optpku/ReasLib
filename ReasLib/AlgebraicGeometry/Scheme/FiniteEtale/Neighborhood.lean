@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,7 @@ public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.Order.WithBot
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Neighborhood
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.Colimits
 
 /-!
 # Open neighborhoods for finite étale restriction

@@ -1,4 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Topology.PartitionOfUnity
+import ReasLib.MeasureTheory.Integral.Countable
 import Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
@@ -59,29 +66,6 @@ theorem tsum_mul_ae_eq_of_cross_compatible
   exact hleft.trans ((hx i j hi.ne' hj.ne').symm.trans hright.symm)
 
 end PartitionOfUnity
-
-namespace MeasureTheory
-
-theorem integrable_tsum_of_summable_integral_norm
-    {α ι : Type*} [MeasurableSpace α] [Countable ι] {μ : Measure α}
-    (f : ι → α → ℝ) (hf : ∀ i, Integrable (f i) μ)
-    (hs : Summable (fun i => ∫ x, ‖f i x‖ ∂μ)) :
-    Integrable (fun x => ∑' i, f i x) μ := by
-  let F : ι → Lp ℝ 1 μ := fun i => (hf i).toL1 (f i)
-  have hnorm (i : ι) : ‖F i‖ = ∫ x, ‖f i x‖ ∂μ := by
-    rw [show F i = (hf i).toL1 (f i) from rfl,
-      Integrable.norm_toL1_eq_lintegral_enorm,
-      integral_norm_eq_lintegral_enorm (hf i).aestronglyMeasurable]
-  have hsum : ∑' i, ‖F i‖ₑ ≠ ⊤ :=
-    tsum_enorm_ne_top_iff_summable_norm.mpr (by simpa only [hnorm] using hs)
-  have heq : (fun x => (∑' i, F i) x) =ᵐ[μ] (fun x => ∑' i, f i x) := by
-    filter_upwards [Lp.coeFn_tsum hsum, ae_all_iff.mpr (fun i => (hf i).coeFn_toL1)] with x hx hi
-    rw [hx]
-    exact tsum_congr fun i => hi i
-  exact (memLp_one_iff_integrable.mp (Lp.memLp (∑' i, F i))).congr heq
-
-end MeasureTheory
-
 end
 
 end

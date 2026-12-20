@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,7 +14,9 @@ public import Mathlib.CategoryTheory.Limits.Types.Products
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.CategoryTheory.Sites.Adjunction
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Integer
-public import ReasLib.CategoryTheory.Sites.Simplicial.LowerShriek
+public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.Simplicial.MorphismDiagram
 
 /-!
 # Alternating-face complex of `g_{n!} ℤ` on a morphism diagram of sites

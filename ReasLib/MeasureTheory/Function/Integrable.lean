@@ -1,4 +1,9 @@
 /-
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
+Project credit: https://github.com/optpku/ReasBook
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.

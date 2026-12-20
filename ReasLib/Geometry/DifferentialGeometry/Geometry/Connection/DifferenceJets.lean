@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.LoweredDifference
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
@@ -113,7 +119,7 @@ private theorem lowered_tower_norm_le
   have hzero : ∀ j, compL2 (iterCovComp (I := I) frame chr B (j + 1) x) = 0 := by
     intro j
     rw [compL2_tower_eq G (metricTensorField G) frame hf e.open_baseSet hx hinv (j + 1),
-      ← metricCovDerivNorm_eq_iterCov G G (j + 1) (hf.toBasisAt hx) hinv,
+      ← metricCovDerivNorm_eq_iterCov G G (j + 1),
       covNorm_self_succ]
   have hsum : (∑ c ∈ Finset.range (m + 1), (m.choose c : ℝ) *
       compL2 (iterCovCompU (I := I) frame chr A c x) *
@@ -297,7 +303,7 @@ private theorem actual_tower_bound_at
         a x) ≤ B := by
     intro a ha ham
     rw [compL2_tower_eq G (metricTensorField g) frame hf e.open_baseSet hx hinv a,
-      ← metricCovDerivNorm_eq_iterCov g G a (hf.toBasisAt hx) hinv]
+      ← metricCovDerivNorm_eq_iterCov g G a]
     exact hJet a ha ham
   have hA := component_tower_bound_at e G g basis hx m
     (Real.sqrt (Module.finrank ℝ E : ℝ) / ell) B hInv hcompJet
@@ -306,7 +312,7 @@ private theorem actual_tower_bound_at
     have h := covNorm0_le G G x (C := 1) le_rfl (fun v => by simp)
     rw [one_mul] at h
     have h0 := compL2_tower_eq G (metricTensorField G) frame hf e.open_baseSet hx hinv 0
-    have hn := metricCovDerivNorm_eq_iterCov G G 0 (hf.toBasisAt hx) hinv
+    have hn := metricCovDerivNorm_eq_iterCov G G 0 (x := x)
     rw [← h0] at hn
     exact hn ▸ h
   have hL := lowered_tower_norm_le e G g basis hx hinv m

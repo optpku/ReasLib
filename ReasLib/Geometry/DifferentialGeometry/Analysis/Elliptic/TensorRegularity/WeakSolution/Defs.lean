@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
 open DifferentialGeometry.Geometry.Curvature
 
@@ -142,53 +148,6 @@ private lemma tensorChartComponentRaw_tsupport_subset_chart_source
     hT_support
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
-theorem tensorComponentEuclid_contDiff
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
-    (hT_support : tsupport T.toFun ⊆ (chartAt H α).source) :
-    ContDiff ℝ ∞ (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) := by
-  classical
-  have hraw_support : tsupport
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2) ⊆
-      (chartAt H α).source :=
-    tensorChartComponentRaw_tsupport_subset_chart_source
-      (I := I) (M := M) g r s T α P₀.1 P₀.2 hT_support
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
-  set K : Set EuclN :=
-    toEuclidean '' ((extChartAt I α) ''
-      (tsupport (tensorChartComponentRaw (I := I) (M := M)
-        g r s T α P₀.1 P₀.2))) with hK_def
-  have hK_compact : IsCompact K :=
-    image_toEuclidean_extChartAt_tsupport_compact
-      (I := I) (M := M)
-      (u := tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
-      (α := α) hraw_support
-  have hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
-      (I := I) (M := M)
-      (u := tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
-      (α := α) hraw_support
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · exact ((tensorComponentEuclid_contDiffOn (I := I) (M := M)
-      g r s T α P₀).contDiffWithinAt hy).contDiffAt (hopen.mem_nhds hy)
-  · have hyK : y ∉ K := fun h => hy (hK_target h)
-    have hKc_open : IsOpen Kᶜ := hK_compact.isClosed.isOpen_compl
-    refine (contDiff_const (c := (0 : ℝ))).contDiffAt.congr_of_eventuallyEq ?_
-    filter_upwards [hKc_open.mem_nhds hyK] with z hz
-    by_cases hzT : z ∈ chartTargetEuclid (I := I) (M := M) α
-    · exact chartPushedRaw_eq_zero_off_image_tsupport
-        (I := I) (M := M)
-        (u := tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
-        α hzT hz
-    · exact tensorComponentEuclid_apply_of_notMem
-        (I := I) (M := M) g r s T α P₀ hzT
-
-omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem tensorComponentEuclid_tsupport_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -197,39 +156,20 @@ theorem tensorComponentEuclid_tsupport_subset
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source) :
     tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆
       chartTargetEuclid (I := I) (M := M) α := by
-  classical
-  have hraw_support : tsupport
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2) ⊆
-      (chartAt H α).source :=
-    tensorChartComponentRaw_tsupport_subset_chart_source
-      (I := I) (M := M) g r s T α P₀.1 P₀.2 hT_support
-  set K : Set EuclN :=
-    toEuclidean '' ((extChartAt I α) ''
-      (tsupport (tensorChartComponentRaw (I := I) (M := M)
-        g r s T α P₀.1 P₀.2))) with hK_def
-  have hK_compact : IsCompact K :=
-    image_toEuclidean_extChartAt_tsupport_compact
-      (I := I) (M := M)
-      (u := tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
-      (α := α) hraw_support
-  have hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
-      (I := I) (M := M)
-      (u := tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
-      (α := α) hraw_support
-  have hsupp : Function.support
-      (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K := by
-    intro y hy
-    rw [Function.mem_support] at hy
-    by_contra hyK
-    by_cases hyT : y ∈ chartTargetEuclid (I := I) (M := M) α
-    · exact hy (chartPushedRaw_eq_zero_off_image_tsupport
-        (I := I) (M := M)
-        (u := tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
-        α hyT hyK)
-    · exact hy (tensorComponentEuclid_apply_of_notMem
-        (I := I) (M := M) g r s T α P₀ hyT)
-  exact (closure_minimal hsupp hK_compact.isClosed).trans hK_target
+  exact tsupport_chartPushedRaw_subset_target
+    (tensorChartComponentRaw_tsupport_subset_chart_source g r s T α P₀.1 P₀.2 hT_support)
+
+omit [CompleteSpace E] in
+omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
+theorem tensorComponentEuclid_contDiff
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (T : SmoothCcTensor g r s) (α : M)
+    (P₀ : CompIdx E r s)
+    (hT_support : tsupport T.toFun ⊆ (chartAt H α).source) :
+    ContDiff ℝ ∞ (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) := by
+  exact (tensorComponentEuclid_contDiffOn g r s T α P₀).contDiff_of_tsupport_subset
+    (chartTargetEuclid_isOpen (I := I) α)
+    (tensorComponentEuclid_tsupport_subset g r s T α P₀ hT_support)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -239,39 +179,8 @@ theorem tensorComponentEuclid_hasCompactSupport
     (P₀ : CompIdx E r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source) :
     HasCompactSupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) := by
-  classical
-  have hraw_support : tsupport
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2) ⊆
-      (chartAt H α).source :=
-    tensorChartComponentRaw_tsupport_subset_chart_source
-      (I := I) (M := M) g r s T α P₀.1 P₀.2 hT_support
-  set K : Set EuclN :=
-    toEuclidean '' ((extChartAt I α) ''
-      (tsupport (tensorChartComponentRaw (I := I) (M := M)
-        g r s T α P₀.1 P₀.2))) with hK_def
-  have hK_compact : IsCompact K :=
-    image_toEuclidean_extChartAt_tsupport_compact
-      (I := I) (M := M)
-      (u := tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
-      (α := α) hraw_support
-  have hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    image_toEuclidean_extChartAt_tsupport_subset_chartTargetEuclid
-      (I := I) (M := M)
-      (u := tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
-      (α := α) hraw_support
-  have hsupp : Function.support
-      (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K := by
-    intro y hy
-    rw [Function.mem_support] at hy
-    by_contra hyK
-    by_cases hyT : y ∈ chartTargetEuclid (I := I) (M := M) α
-    · exact hy (chartPushedRaw_eq_zero_off_image_tsupport
-        (I := I) (M := M)
-        (u := tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
-        α hyT hyK)
-    · exact hy (tensorComponentEuclid_apply_of_notMem
-        (I := I) (M := M) g r s T α P₀ hyT)
-  exact HasCompactSupport.of_support_subset_isCompact hK_compact hsupp
+  exact hasCompactSupport_chartPushedRaw
+    (tensorChartComponentRaw_tsupport_subset_chart_source g r s T α P₀.1 P₀.2 hT_support)
 
 omit [CompleteSpace E] in
 omit [T2Space M] [SigmaCompactSpace M] in

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Differentiation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SecondOrder
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.Restriction
@@ -55,7 +61,7 @@ theorem memWkp_add_two_of_bilinFormOfCoeff_eq_integral
         intro v hv0 hv
         simpa only [AU, huU] using
           bilinFormOfCoeff_restrict_eq_integral (d := d)
-            hOmega hU_open hU_sub hu hweak hv0 hv
+            hU_open hU_sub hu hweak hv0 hv
       have hcoeffU : ∀ x ∈ U, ∀ i j : Fin d,
           AU.a x i j = rho * B.a x i j := by
         intro x hx i j

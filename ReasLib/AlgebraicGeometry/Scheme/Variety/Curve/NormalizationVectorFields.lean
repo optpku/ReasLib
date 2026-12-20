@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,11 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.Topology.KrullDimension
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.FiniteType
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.LocalRing.Completion
+public import ReasLib.RingTheory.PowerSeries.Multicross
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.VectorFields
 
 /-!

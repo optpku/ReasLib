@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Reconstruction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 
 noncomputable section
-
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
@@ -37,7 +42,7 @@ theorem tensorInnerPointwise_succ_eq_sum_slot0Curry
               (slot0Curry (I := I) (M := M) g x s e K₀ B a)) := by
   classical
   obtain ⟨n, e, bse, hn, hbse, horth, _hparseval, _hexp, _hrepr⟩ :=
-    exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g 0 s x
   have hn' : n = Module.finrank ℝ E := hn
   refine ⟨n, e, fun k => k.elim0, hn, ?_⟩
   set K₀ : Fin 0 → Fin n := fun k => k.elim0 with hK₀

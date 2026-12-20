@@ -1,4 +1,9 @@
 /-
+Source: https://github.com/ShangtongZhang/rl-theory-in-lean
+See LICENSES/LeanRLTheory.LICENSE for the MIT terms.
+-/
+
+/-
 SPDX-License-Identifier: MIT
 SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
 Authors: Shangtong Zhang
@@ -10,7 +15,6 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 import ReasLib.Probability.Process.Filtration
 import ReasLib.Probability.ReinforcementLearning.Defs
-import ReasLib.Probability.ReinforcementLearning.MeasureTheory.MeasurableSpace.Constructions
 import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
@@ -584,7 +588,7 @@ theorem Skeleton.ae_tendsto
     simp [subsequence]
     rw [fun_sum]
     apply EventuallyEq.trans
-    apply condExp_finset_sum
+    apply MeasureTheory.condExp_finsetSum
     intro i hi
     set G' := fun ω => sk.G (sk.x (sk.anc.t n) ω) (ω (i + 1))
     simp_rw [smul_sub]

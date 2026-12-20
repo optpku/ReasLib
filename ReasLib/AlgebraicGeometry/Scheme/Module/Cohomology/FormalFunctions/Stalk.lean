@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,22 +10,33 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology.Map
-public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.ExactSquare
+public import ReasLib.CategoryTheory.Abelian.Injective.Resolution.ExactMap
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import ReasLib.CategoryTheory.Sites.Cohomology.Map
 public import ReasLib.Topology.Sheaf.Pushforward
-public import ReasLib.Topology.Sheaf.Cohomology.Pushforward
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.Topology.Category.TopCat.OpenNhds
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.HigherDirectImage
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Noetherian
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Exact
-public import ReasLib.Topology.Sheaf.HigherDirectImage.Stalk
+public import ReasLib.Topology.Sheaf.Cohomology.SpecializingPreimage
+public import ReasLib.CategoryTheory.Sites.Cohomology.Presheaf.Comparison
+public import ReasLib.Topology.Sheaves.Stalks.Sheafification
 public import ReasLib.AlgebraicGeometry.Scheme.FiberNeighbourhood
 
 /-!

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,15 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
-public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.StructureSheafSurjectivity
+public import Mathlib.Topology.Sheaves.LocallySurjective
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Generated
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiCompact
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiSeparated
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.TopDegreeBaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
 
 /-!
 # Neighborhoods for contractions of schemes

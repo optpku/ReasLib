@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Dense
 open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Parabolic
     DifferentialGeometry.Analysis.Spectral
@@ -32,27 +38,27 @@ theorem symm_h2_of_state
     (S : SmoothCcTensor g₀ 0 2)
     (hS : ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-      (smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2) S)‖ ≤ R) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1)
+      (ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 2) S)‖ ≤ R) :
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1)
       (ccTensor02Symm (I := I) (M := M) g₀ S)‖ ≤ R := by
   calc
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1)
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1)
         (ccTensor02Symm (I := I) (M := M) g₀ S)‖ ≤
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ :=
-      norm_smoothCcToTensorHs_ccTensor02Symm_le (I := I) (M := M) g₀
+        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ :=
+      norm_ccTensorToHs_ccTensor02Symm_le (I := I) (M := M) g₀
         (((1 : ℕ) : ℝ) + 1) S
     _ = ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-        (smoothCcToTensorHs (I := I) (M := M) g₀
+        (ccTensorToHs (I := I) (M := M) g₀ 2
           (((1 : ℕ) : ℝ) + 2) S)‖ := by
-      rw [tensorHsInclusion_smoothCcToTensorHs]
+      rw [tensorHsInclusion_ccTensorToHs]
     _ ≤ R := hS
 
 theorem deTurckRemainderOnLowerState_on_smoothCore
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2
         (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
@@ -67,7 +73,7 @@ theorem deTurckRemainderOnLowerState_on_smooth
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ P : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2
         (((1 : ℕ) : ℝ) + 1) P‖ ≤ R →
         metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
@@ -75,20 +81,20 @@ theorem deTurckRemainderOnLowerState_on_smooth
     (S : SmoothCcTensor g₀ 0 2)
     (hS : ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-      (smoothCcToTensorHs (I := I) (M := M) g₀
+      (ccTensorToHs (I := I) (M := M) g₀ 2
         (((1 : ℕ) : ℝ) + 2) S)‖ ≤ R) :
     deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ hreal
-        ⟨smoothCcToTensorHs (I := I) (M := M) g₀
+        ⟨ccTensorToHs (I := I) (M := M) g₀ 2
           (((1 : ℕ) : ℝ) + 2) S, hS⟩ =
       deTurckSmoothRemainderTensorHs (I := I) (M := M) g₀ g_bg 1
         (ccTensor02Symm (I := I) (M := M) g₀ S) hδ
         (hreal _ (symm_h2_of_state (I := I) (M := M) g₀ S hS)) := by
   let u : lowerState (I := I) (M := M) g₀ 1 R :=
-    ⟨smoothCcToTensorHs (I := I) (M := M) g₀
+    ⟨ccTensorToHs (I := I) (M := M) g₀ 2
       (((1 : ℕ) : ℝ) + 2) S, hS⟩
   let x : smoothCore (I := I) (M := M) g₀ R := ⟨u, ⟨S, rfl⟩⟩
   have hrep : coreRep g₀ x = S := by
-    apply smoothHs_inj (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2)
+    apply ccToHs_injective g₀ 2 (((1 : ℕ) : ℝ) + 2)
     rw [coreRep_spec]
   have hx := deTurckRemainderOnLowerState_on_smoothCore (I := I) (M := M) g₀ g_bg hR hδ hreal hcore x
   unfold deTurckRemainderOnSmoothCore at hx
@@ -98,7 +104,7 @@ theorem exists_zero_state_deTurck_remainder_spectral_bound
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ P : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2
         (((1 : ℕ) : ℝ) + 1) P‖ ≤ R →
         metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
@@ -114,26 +120,26 @@ theorem exists_zero_state_deTurck_remainder_spectral_bound
   classical
   have hzero_embed :
       (0 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) =
-        smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2)
+        ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 2)
           (0 : SmoothCcTensor g₀ 0 2) := by
     refine TensorHs.ext ?_
     funext i
-    rw [TensorHs.zero_coeff, smoothCcToTensorHs_coeff,
+    rw [TensorHs.zero_coeff, ccTensorToHs_coeff,
       show SmoothCcTensor.toL2 (0 : SmoothCcTensor g₀ 0 2) = 0 from map_zero _,
       tensorL2Coeff_eq_inner, inner_zero_right]
   have hS : ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-      (smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2)
+      (ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 2)
         (0 : SmoothCcTensor g₀ 0 2))‖ ≤ R := by
     rw [← hzero_embed]
     simpa only [map_zero, norm_zero] using hR.le
   have hsub : (⟨0, zero_mem_lowerState (I := I) (M := M) g₀ 1 hR.le⟩ :
         lowerState (I := I) (M := M) g₀ 1 R) =
-      ⟨smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2)
+      ⟨ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 2)
         (0 : SmoothCcTensor g₀ 0 2), hS⟩ := Subtype.ext hzero_embed
   have hN := deTurckRemainderOnLowerState_on_smooth (I := I) (M := M) g₀ g_bg hR hδ hreal hcore
     (0 : SmoothCcTensor g₀ 0 2) hS
-  refine ⟨fun n => ‖smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ)
+  refine ⟨fun n => ‖ccTensorToHs (I := I) (M := M) g₀ 2 (n : ℝ)
       (deTurckSmoothRemainder (I := I) g₀ g_bg
         (ccTensor02Symm (I := I) (M := M) g₀ (0 : SmoothCcTensor g₀ 0 2)) hδ
         (hreal _ (symm_h2_of_state (I := I) (M := M) g₀
@@ -154,7 +160,7 @@ theorem exists_zero_state_deTurck_remainder_spectral_bound
           (ccTensor02Symm (I := I) (M := M) g₀ (0 : SmoothCcTensor g₀ 0 2)) hδ
           (hreal _ (symm_h2_of_state (I := I) (M := M) g₀
             (0 : SmoothCcTensor g₀ 0 2) hS))) =
-      smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ)
+      ccTensorToHs (I := I) (M := M) g₀ 2 (n : ℝ)
         (deTurckSmoothRemainder (I := I) g₀ g_bg
           (ccTensor02Symm (I := I) (M := M) g₀ (0 : SmoothCcTensor g₀ 0 2)) hδ
           (hreal _ (symm_h2_of_state (I := I) (M := M) g₀
@@ -176,7 +182,7 @@ theorem exists_zero_state_deTurck_remainder_spectral_bound
             (hreal _ (symm_h2_of_state (I := I) (M := M) g₀
               (0 : SmoothCcTensor g₀ 0 2) hS)))‖ ^ 2 :=
         cc_partial_le_norm (I := I) (M := M) g₀ 2 (n : ℝ) _ F
-    _ = ‖smoothCcToTensorHs (I := I) (M := M) g₀ (n : ℝ)
+    _ = ‖ccTensorToHs (I := I) (M := M) g₀ 2 (n : ℝ)
           (deTurckSmoothRemainder (I := I) g₀ g_bg
             (ccTensor02Symm (I := I) (M := M) g₀ (0 : SmoothCcTensor g₀ 0 2)) hδ
             (hreal _ (symm_h2_of_state (I := I) (M := M) g₀
@@ -186,7 +192,7 @@ theorem deTurck_remainder_forcing_eq_smooth_remainder_ae
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ T : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ P : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2
         (((1 : ℕ) : ℝ) + 1) P‖ ≤ R →
         metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
@@ -202,12 +208,12 @@ theorem deTurck_remainder_forcing_eq_smooth_remainder_ae
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1 hR.le) field t)))
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (hpin : ∀ᵐ t ∂(timeMeasure T),
-      smoothCcToTensorHs (I := I) (M := M) g₀
+      ccTensorToHs (I := I) (M := M) g₀ 2
         (((1 : ℕ) : ℝ) + 2) (F t) = field t)
     (hball : ∀ t : ℝ,
       ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-        (smoothCcToTensorHs (I := I) (M := M) g₀
+        (ccTensorToHs (I := I) (M := M) g₀ 2
           (((1 : ℕ) : ℝ) + 2) (F t))‖ ≤ R) :
     gforce =ᵐ[timeMeasure T]
       (fun t => deTurckSmoothRemainderTensorHs (I := I) (M := M) g₀ g_bg 1
@@ -215,7 +221,7 @@ theorem deTurck_remainder_forcing_eq_smooth_remainder_ae
         (hreal _ (symm_h2_of_state (I := I) (M := M) g₀ (F t) (hball t)))) := by
   filter_upwards [hforce, hstate, hpin] with t htforce htstate htpin
   let uF : lowerState (I := I) (M := M) g₀ 1 R :=
-    ⟨smoothCcToTensorHs (I := I) (M := M) g₀
+    ⟨ccTensorToHs (I := I) (M := M) g₀ 2
       (((1 : ℕ) : ℝ) + 2) (F t), hball t⟩
   have hlift : aeSetLift
       (zero_mem_lowerState (I := I) (M := M) g₀ 1 hR.le) field t = uF := by

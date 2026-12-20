@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -129,7 +131,7 @@ theorem finiteStoppedFirstAcceptedFiber_eq
     {omega | firstAccepted restart omega = (i : ℕ∞)} =
       priorFiniteStoppedFailureEvent restart i ∩ successEvent restart i := by
   ext omega
-  rw [Set.mem_setOf_eq, firstAccepted_eq_coe_iff]
+  rw [Set.mem_ofPred_eq, firstAccepted_eq_coe_iff]
   simp only [priorFiniteStoppedFailureEvent, Set.mem_inter_iff, Set.mem_iInter,
     Set.mem_compl_iff, Finset.mem_range]
   constructor
@@ -280,7 +282,7 @@ private theorem measurable_finiteAllFirstCoordinatesZeroWeight
     measurable_fst.comp (measurable_pi_apply j)
   unfold finiteAllFirstCoordinatesZeroWeight
   apply measurable_const.indicator
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   exact MeasurableSet.iInter fun j ↦
     (measurableSet_singleton (0 : ℝ≥0∞)).preimage (hcoordinate j)
 
@@ -565,7 +567,7 @@ theorem finiteStoppedResidualMeanSquare_le_of_successRestricted
     rw [Set.disjoint_left]
     intro omega hi hj
     apply hij
-    apply ENat.coe_inj.mp
+    apply ENat.natCast_inj.mp
     exact hi.symm.trans hj
   have haedisjoint : Pairwise fun i j : ℕ ↦
       AEDisjoint P {omega | firstAccepted restart omega = (i : ℕ∞)}
@@ -581,7 +583,7 @@ theorem finiteStoppedResidualMeanSquare_le_of_successRestricted
       P (⋃ i : ℕ, {omega | firstAccepted restart omega = (i : ℕ∞)}) = 1 := by
     calc
       P (⋃ i : ℕ, {omega | firstAccepted restart omega = (i : ℕ∞)}) =
-          P Set.univ := measure_congr (Filter.eventuallyEq_univ.mpr hunionAE)
+          P Set.univ := measure_congr (Filter.eventuallyEqSet_univ.mpr hunionAE)
       _ = 1 := measure_univ
   calc
     finiteStoppedResidualMeanSquare restart =

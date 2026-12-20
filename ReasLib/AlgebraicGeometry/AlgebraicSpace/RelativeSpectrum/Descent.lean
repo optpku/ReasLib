@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Algebra.Chart
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.MapOver
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeSpectrum.Atlas
 public import ReasLib.AlgebraicGeometry.Scheme.EtaleEquivalenceRelation
 

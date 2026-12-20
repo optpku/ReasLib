@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.ContractionNeighborhood
-public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.StructureSheafFlatBaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.BaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
 
 /-!
 # Universal contraction neighborhoods

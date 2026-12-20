@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Expressions.TimeDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
@@ -139,7 +145,6 @@ theorem CurvatureExpression.eval_norm_le {D : RealTimeInterval}
       A.normBound (Module.finrank ℝ E) C := by
   let g := S.base.metric t
   obtain ⟨n, frame, basis, _, horth⟩ := exists_orthoBasisFrameAt S t x
-  have hinv := metricInverseInBasis_identity_of_orthonormal g basis horth
   induction A with
   | curvature k => exact hbound k le_rfl
   | zero s =>
@@ -160,14 +165,14 @@ theorem CurvatureExpression.eval_norm_le {D : RealTimeInterval}
   | @product s q A B ihA ihB =>
       have ha := ihA (fun k hk => hbound k (hk.trans (Nat.le_max_left _ _)))
       have hb := ihB (fun k hk => hbound k (hk.trans (Nat.le_max_right _ _)))
-      have he := normSq0S_product g x basis hinv (A.eval S t) (B.eval S t)
+      have he := normSq0S_prod g x (A.eval S t x) (B.eval S t x)
       change Real.sqrt (normSq0S g x (s + q) (tensor0SFieldProduct ∞ (A.eval S t) (B.eval S t) x)) ≤
         A.normBound _ C * B.normBound _ C
-      rw [he, Real.sqrt_mul (normSq0S_nonneg g x s (A.eval S t x))]
+      rw [tensor0SField_product_eq, he, Real.sqrt_mul (normSq0S_nonneg g x s (A.eval S t x))]
       exact mul_le_mul ha hb (Real.sqrt_nonneg _) (A.normBound_nonneg _ C hC)
   | @perm s s' e A ih =>
       change Real.sqrt (normSq0S g x s' ((A.eval S t x).domDomCongr e)) ≤ A.normBound _ C
-      rw [normSq0S_domDomCongr g x basis hinv e (A.eval S t x)]
+      rw [normSq0S_domDomCongr g x e (A.eval S t x)]
       exact ih hbound
   | @trace s A ih =>
       have hh := Real.sqrt_le_sqrt (trace_normSq_rank_le g (A.eval S t x))

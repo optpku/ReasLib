@@ -7,13 +7,17 @@ projects can import by subject.
 
 ## Lean versions
 
-ReasLib is available for two Lean versions. Use the branch that matches your
-project's Lean toolchain.
+Choose the branch that matches your project's Lean toolchain.
 
-| Lean version | Branch |
-| --- | --- |
-| 4.32.0 | [`main`](https://github.com/optpku/ReasLib/tree/main) (default) |
-| 4.35.0 | [`lean-4.35`](https://github.com/optpku/ReasLib/tree/lean-4.35) |
+| Lean version | ReasLib branch | Pinned mathlib revision |
+| --- | --- | --- |
+| **[4.35.0](lean-toolchain)** | [`lean-4.35`](https://github.com/optpku/ReasLib/tree/lean-4.35) (this branch) | [`56a005855e`](https://github.com/leanprover-community/mathlib4/commit/56a005855ea17e0b0958f73ec801ae140b0a1679) |
+| [4.32.0](https://github.com/optpku/ReasLib/blob/main/lean-toolchain) | [`main`](https://github.com/optpku/ReasLib/tree/main) (default) | [`81a5d257c8`](https://github.com/leanprover-community/mathlib4/commit/81a5d257c8e410db227a6665ed08f64fea08e997) |
+
+The `lean-4.35` branch integrates the [Riemann hypothesis](ReasLib/NumberTheory/LSeries/RiemannHypothesis.lean),
+[Poincaré conjecture](ReasLib/Geometry/DifferentialGeometry/Topology/ThreeManifold/Poincare.lean),
+and [StacksCore](docs/StacksCore.tsv) into the same library.
+The [Lake manifest](lake-manifest.json) pins all dependencies for this branch.
 
 ## Motivation
 
@@ -22,18 +26,57 @@ book or paper. Grouping related results by subject makes them easier to find
 and reuse across projects. For example, a proof about gradient descent can
 import the descent estimates it needs directly from the optimization modules.
 
+## Organization
+
+ReasLib is one theorem library. The source tree under `ReasLib/` is organized by
+mathematical subject, with definitions, theorems, examples, and counterexamples
+kept in the subject where they belong.
+
+- Top-level directories represent mathematical areas such as `Algebra`,
+  `AlgebraicGeometry`, `Analysis`, `Geometry`, `NumberTheory`, `Optimization`,
+  and `Topology`.
+- Each top-level subject has a subject entry point such as
+  `ReasLib.Algebra`, `ReasLib.Analysis`, or `ReasLib.Topology`. The nested
+  modules remain available for more focused imports.
+- Examples remain alongside the concepts they illustrate. A project can import
+  the relevant example module directly when it is useful for exposition or
+  experimentation.
+- Counterexamples remain alongside the statements they qualify. Selected
+  counterexamples are part of the mathematical record and are useful for
+  documenting hypotheses and preventing overgeneralization.
+- Files whose `Tests` name refers to formalized mathematical results remain in
+  their subject directory. Build and regression checks belong under `scripts/`
+  and are kept separate from the theorem modules.
+
+The [root module](ReasLib.lean) imports 31 subject and support entries.
+For example, `import ReasLib.NumberTheory` exposes the number theory library,
+and `import ReasLib.Geometry` exposes the geometry library. Import an
+individual file when working on a smaller set of results.
+
+To update an older import, see the [migration guide](docs/ModuleConsolidation.md).
+For example, run `python3 scripts/resolve_import.py ReasLib.Algebra.Algebra.Pi`
+to print the replacement import. Add `--paths` for source paths.
+
 ## Library at a glance
 
-The counts include the top-level entry point and the modules under `ReasLib/`.
-Declaration counts use keywords in the source after removing comments.
+These counts cover `ReasLib.lean` and `ReasLib/` on `lean-4.35` as of
+2026-12-20. They exclude external dependencies such as mathlib. Declaration
+counts include explicit private declarations and exclude generated helpers
+and anonymous examples.
 
 | Lean source inventory | Count |
 | --- | ---: |
-| Modules | 51,877 |
-| Lean source lines | 9,177,039 |
-| Definitions, abbreviations, structures, classes, and inductive types | 87,009 |
-| Theorems, lemmas, and instances | 257,251 |
-| Total source declarations | 344,260 |
+| Modules | 34,892 |
+| All Lean source lines | 8,309,888 |
+| Source lines excluding blanks and comment-only lines | 6,906,548 |
+| Theorems and lemmas | 236,389 |
+| Lines occupied by theorem and lemma statements and proofs | 5,578,351 |
+| Definitions, abbreviations, opaque declarations, structures, classes, and inductive types | 86,590 |
+| Instances | 16,614 |
+| Total source declarations | 339,593 |
+
+The [subject inventory](docs/LibraryInventory.md) explains the counting method
+and gives a breakdown by mathematical branch.
 
 ## Selected formalizations
 
@@ -42,9 +85,42 @@ the real parts of nontrivial zeros of the Riemann zeta function and
 Dirichlet L-functions, including the case of primitive characters.
 [Lean source](ReasLib/NumberTheory/LSeries/RiemannHypothesis.lean)
 
+Backlund and Kadiri share the [zero-counting lemmas](ReasLib/NumberTheory/LSeries/ZetaZeroCounting.lean).
+The functional equation gives `riemannZeta.N'_zero_eq_N` independently of RH.
+The [critical-line application](ReasLib/NumberTheory/LSeries/CriticalLineApplications.lean)
+then specializes the Dirichlet result to the trivial character modulo one.
+For every height $T$, the count `riemannZeta.N' σ T` in the open strip
+$\sigma < \Re(s) < 1$ equals `riemannZeta.N T` when $\sigma < 1/2$ and
+vanishes when $\sigma \ge 1/2$.
+
 **Poincaré conjecture.** The library includes both the topological and smooth
 versions in dimension three, with proofs drawing on Ricci flow and surgery.
 [Lean source](ReasLib/Geometry/DifferentialGeometry/Topology/ThreeManifold/Poincare.lean)
+
+**Shared analysis.** The [Frobenius norm identities](ReasLib/Analysis/Matrix/FrobeniusTrace.lean)
+used in discrete series estimates also give an isometry for orthogonal
+changes of basis in the Hamilton–Ivey distance estimate. The same
+[dense product lemma](ReasLib/Topology/DenseRange/Pointwise.lean) extends
+identities from smooth test functions in the Dirichlet form construction
+and from rational matrices in strong approximation.
+
+One [Gaussian normalization](ReasLib/Analysis/SpecialFunctions/Gaussian/Product.lean)
+feeds Perelman's shrinker mass calculation, the matrix integrals used in the
+Riemann hypothesis proof, and the planar heat kernel in fluid mechanics.
+The [spectral comparison lemmas](ReasLib/Analysis/Matrix/OrderedSpectrum.lean)
+apply to both real symmetric and complex Hermitian matrices.
+
+**Stacks Project and StacksCore.** The integration covers 445 modules from
+[StacksCore](https://github.com/AxiomMath/Stacks/tree/c496df0d9beea9deaeabcea8492605f9a0a2313b/StacksCore).
+The results live in their mathematical subjects. For example, the
+[filtration definitions](ReasLib/CategoryTheory/Filtration/Basic.lean)
+and [strict morphisms](ReasLib/CategoryTheory/Filtration/Strict.lean)
+belong to category theory. [Stacks tags](ReasLib/Tactic/StacksAttribute.lean)
+link declarations to the mathematical source. Look up a module in the
+[file index](docs/StacksCore.tsv) or run `python3 scripts/resolve_import.py --tag 000C`
+to find a declaration and the file that registers its tag. See the
+[tag index](docs/StacksTags.tsv) and the
+[attribution record](ATTRIBUTION.md#stacks-project-and-stackscore) for source details.
 
 **Sendov’s conjecture.** For a polynomial of degree at least two whose roots
 all lie in the closed unit disk, each root lies within distance one of a
@@ -52,7 +128,7 @@ zero of the derivative. [Lean source](ReasLib/Analysis/Polynomial/Sendov.lean)
 
 **Navier–Stokes equations.** The `lean-4.35` branch includes
 formalizations of universal computation and velocity-field detection in
-forced three-dimensional incompressible flows. [Lean source](https://github.com/optpku/ReasLib/tree/lean-4.35/ReasLib/Analysis/FluidMechanics/NavierStokes)
+forced three-dimensional incompressible flows. [Lean source](ReasLib/Analysis/FluidMechanics/NavierStokes)
 
 ### Optimization and machine learning
 
@@ -65,36 +141,63 @@ forced three-dimensional incompressible flows. [Lean source](https://github.com/
 - **Reinforcement learning.** Almost-sure convergence of linear temporal-difference
   learning with independent or Markov samples. [Lean source](ReasLib/Probability/ReinforcementLearning/Algorithm/LinearTD.lean)
 
+### Examples and counterexamples
+
+These results illustrate where a hypothesis matters. Each link goes to the
+module containing the construction and its proof.
+
+| Subject | Result |
+| --- | --- |
+| Differential calculus | [A function is Gâteaux differentiable at the origin but has no Fréchet derivative there.](ReasLib/Analysis/Calculus/Gateaux/Counterexample.lean) |
+| Integration | [A sequence converges pointwise to zero on the unit interval while its integrals converge to one half.](ReasLib/MeasureTheory/Integral/UniformLimitExamples.lean) |
+| Integer programming | [An irrational constraint matrix can give a nonpolyhedral mixed-integer hull.](ReasLib/Optimization/IntegerProgramming/MixedIntegerHull/Counterexamples.lean) |
+| Probability | [Enlarging the conditioning σ-algebra can destroy conditional independence.](ReasLib/Probability/Independence/ConditionalCounterexample.lean) |
+| Markov chains | [A random walk with resets is null recurrent for a particular choice of transition probabilities.](ReasLib/Probability/RandomWalk/ResetExamples.lean) |
+
 ## Mathematical coverage
 
-![Map of ReasLib by mathematical subject, with a closer look at probability and machine learning](assets/reaslib-library-map.png)
+The eight largest subjects by theorem and lemma count are shown below.
+Each bar gives the subject's share of its column total. The
+[full inventory](docs/LibraryInventory.md#by-subject) lists all 31 entries.
 
-| Area | Representative topics |
+![Geometry contains 51.3% of the theorems and lemmas and 50.9% of the modules. Algebraic geometry contains 1.9% of the theorems and lemmas and 8.9% of the modules.](assets/reaslib-coverage.svg)
+
+Each link opens a subject entry point with its list of imports.
+[Browse all source directories](ReasLib/)
+
+| Entry point | Representative topics |
 | --- | --- |
-| Algebraic geometry | Schemes, algebraic spaces, and algebraic stacks |
-| Category theory | Sites, sheaves, localization, and categorical limits |
-| Algebra | Modules, homological algebra, and derived categories |
-| Ring theory | Localization of rings, graded algebras, and catenarity |
-| Group theory | Free groups, Nielsen transformations, and Schreier's rank formula |
-| Analysis | Real analysis, convexity, and differentiability |
-| Functional analysis | Sequence spaces and duality |
-| Optimization | Integer programming, gradient descent, proximal methods, and quasi-Newton methods |
-| Machine learning | Least-squares regression, Q-learning, and temporal-difference learning |
-| Topology | Compactness, compactification and the Poincaré conjecture |
-| Differential geometry | Riemannian curvature, Ricci flow and surgery |
-| Algebraic topology | Simplicial sets and homotopy |
-| Linear algebra | Matrix rank and spectral estimates |
-| Measure theory | Measurable functions and integration |
-| Probability | Joint distributions, sampling, and probability bounds |
-| Number theory | Heights, Hecke operators, the Riemann zeta function and Dirichlet L-functions |
-| Field theory | Galois theory and integral closures |
-| Representation theory | Group homology and cohomology, discrete series and Weil representations |
-| Combinatorics | Quiver paths, clutters, and Steiner triple systems |
-| Logic | Relations and function iteration |
-| Computability | Register machines and primitive recursion |
-| Information theory | Entropy and prefix codes |
-
-The source tree follows these subject areas. [Browse the Lean modules](ReasLib/)
+| [Algebra](ReasLib/Algebra.lean) | Modules, homological algebra, and derived categories |
+| [Algebraic geometry](ReasLib/AlgebraicGeometry.lean) | Schemes, algebraic spaces, and algebraic stacks |
+| [Category theory](ReasLib/CategoryTheory.lean) | Sites, sheaves, localization, and categorical limits |
+| [Ring theory](ReasLib/RingTheory.lean) | Localization of rings, graded algebras, and catenarity |
+| [Field theory](ReasLib/FieldTheory.lean) | Galois theory and integral closures |
+| [Group theory](ReasLib/GroupTheory.lean) | Free groups, Nielsen transformations, and Schreier's rank formula |
+| [Linear algebra](ReasLib/LinearAlgebra.lean) | Matrix rank and spectral estimates |
+| [Representation theory](ReasLib/RepresentationTheory.lean) | Group homology and cohomology, discrete series, and Weil representations |
+| [Number theory](ReasLib/NumberTheory.lean) | Heights, Hecke operators, the Riemann zeta function, and Dirichlet L-functions |
+| [Topology](ReasLib/Topology.lean) | Compactness, compactification, and covering spaces |
+| [Geometry](ReasLib/Geometry.lean) | Riemannian curvature, Ricci flow, surgery, and the Poincaré conjecture |
+| [Algebraic topology](ReasLib/AlgebraicTopology.lean) | Simplicial sets and homotopy |
+| [Analysis](ReasLib/Analysis.lean) | Real analysis, convexity, and differentiability |
+| [Functional analysis](ReasLib/FunctionalAnalysis.lean) | Sequence spaces and their duals |
+| [Measure theory](ReasLib/MeasureTheory.lean) | Measurable functions and integration |
+| [Dynamics](ReasLib/Dynamics.lean) | Birkhoff sums, equidistribution, and mixing |
+| [Probability](ReasLib/Probability.lean) | Conditional distributions, sampling, and temporal-difference learning |
+| [Statistical learning](ReasLib/StatisticalLearning.lean) | Least-squares regression, covering bounds, and minimax rates |
+| [Optimization](ReasLib/Optimization.lean) | Integer programming, gradient descent, proximal methods, and quasi-Newton methods |
+| [Combinatorics](ReasLib/Combinatorics.lean) | Quiver paths, clutters, and Steiner triple systems |
+| [Computability](ReasLib/Computability.lean) | Register machines and primitive recursion |
+| [Computational complexity](ReasLib/Complexity.lean) | Decision problems and mixed-integer feasibility |
+| [Information theory](ReasLib/InformationTheory.lean) | Entropy, source coding, and rational encodings |
+| [Logic](ReasLib/Logic.lean) | Relations, fixed points, and function iteration |
+| [Model theory](ReasLib/ModelTheory.lean) | Definability and quantifier elimination |
+| [Order theory](ReasLib/Order.lean) | Complete lattices, bounds, and finite suprema |
+| [Sets](ReasLib/Set.lean) | Set families, partitions, and countable unions |
+| [Set theory](ReasLib/SetTheory.lean) | Cardinals and cofinality |
+| [Data types](ReasLib/Data.lean) | Countability and extended nonnegative real numbers |
+| [Lean support](ReasLib/Lean.lean) | References to private declarations by name |
+| [Tactic support](ReasLib/Tactic.lean) | Stacks, EGA, and SGA reference tags |
 
 ## Search ReasLib
 
@@ -190,13 +293,40 @@ to search and verify declarations against a local checkout.
 
 ## Build and import
 
-Each branch pins Lean and its dependencies in [lean-toolchain](lean-toolchain),
+For a new Lean 4.35 checkout, clone the versioned branch.
+
+```sh
+git clone --branch lean-4.35 --single-branch https://github.com/optpku/ReasLib.git
+cd ReasLib
+```
+
+This checkout pins Lean and its dependencies in [lean-toolchain](lean-toolchain),
 [lakefile.lean](lakefile.lean), and [lake-manifest.json](lake-manifest.json).
-From the repository root on your chosen branch, run these commands.
+From the repository root, fetch the Mathlib cache and build the library.
 
 ```sh
 lake exe cache get
 lake build
+```
+
+During development, build a changed module and its dependencies first.
+Lake reuses unchanged build artifacts on subsequent runs.
+
+```sh
+lake build +ReasLib.Analysis.Matrix.OrderedSpectrum
+lake build +ReasLib.CategoryTheory.Filtration.Strict
+lake build +ReasLib.NumberTheory.LSeries.RiemannHypothesis
+lake build +ReasLib.Geometry.DifferentialGeometry.Topology.ThreeManifold.Poincare
+```
+
+On a Slurm cluster with an AMD partition, the
+[build script](scripts/build-amd.sh) submits both stages to compute nodes.
+The full build starts only if the selected modules pass.
+See [cluster builds](CONTRIBUTING.md#slurm-with-an-amd-partition) for logs
+and instructions for a focused build alone.
+
+```sh
+scripts/build-amd.sh --then-full ReasLib.CategoryTheory.Filtration.Strict
 ```
 
 Once ReasLib is a Lake dependency of your project, import an individual module
@@ -247,6 +377,8 @@ to the projects below.
 ### Projects we build on
 
 - Algebraic geometry from Johan de Jong and the contributors to [**The Stacks Project**](https://stacks.math.columbia.edu/)
+- Lean formalizations of algebra and category theory from [**AxiomMath/Stacks**](https://github.com/AxiomMath/Stacks/tree/c496df0d9beea9deaeabcea8492605f9a0a2313b/StacksCore)
+- Poincaré and Ricci flow from [**DifferentialGeometry**](https://github.com/qinz1yang/differential-geometry/tree/788efe97894474c032de6dfb1289d515f613d15a) · [Upstream notices](LICENSES/DifferentialGeometry/NOTICE)
 - Mathematical optimization from [**Optlib**](https://github.com/optsuite/optlib)
 - Matrix decomposition formalizations from [**MatDecompFormal**](https://github.com/wl-ma/MatDecompFormal)
 - Statistical learning theory from [**lean-stat-learning-theory**](https://github.com/YuanheZ/lean-stat-learning-theory)

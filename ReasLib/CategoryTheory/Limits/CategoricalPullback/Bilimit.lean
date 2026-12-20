@@ -2,11 +2,26 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Precomposition.Pseudofunctor.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Bundled.Map.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Bundled.Swap.Construction
+public import ReasLib.CategoryTheory.Bicategory.StrictPseudofunctor.Inverse
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Postcompose
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Pith.Basic
+public import ReasLib.CategoryTheory.Bicategory.Biterminal
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.LeftLegDiagonal.Computations.Construction
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Factorization
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.FullSubbicategory.Basic
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Postcomposition.Pseudofunctor.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Transport.PseudoPullbackCone.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.ProjectionEquivalence.Right
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Pseudolimit
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Symmetric
 import Mathlib.Tactic.CrossRefAttribute
 

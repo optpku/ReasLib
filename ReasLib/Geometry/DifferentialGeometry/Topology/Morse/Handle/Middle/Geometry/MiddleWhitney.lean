@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleLevels
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
 import Mathlib.Algebra.Order.Star.Real
@@ -1620,7 +1626,7 @@ theorem exists_normalFrame_boundary {m ℓ : ℕ} (hℓ : 2 ≤ ℓ) (hℓm : �
         ∃ Z : ℝ → Matrix {j // j ∈ S} {j // j ∈ S} ℝ, Continuous Z ∧ Z 0 = Y₀ ∧ Z 1 = Y₁ ∧
           ∀ t, 0 < (Z t).det := by
       intro Y₀ Y₁ h₀ h₁
-      have hJ := joinedIn_det_pos (A := Y₀.submatrix eS.symm eS.symm)
+      have hJ := Matrix.joinedIn_det_pos (A := Y₀.submatrix eS.symm eS.symm)
         (B := Y₁.submatrix eS.symm eS.symm) (by rwa [Matrix.det_submatrix_equiv_self])
         (by rwa [Matrix.det_submatrix_equiv_self])
       refine ⟨fun t => (hJ.somePath.extend t).submatrix eS eS,

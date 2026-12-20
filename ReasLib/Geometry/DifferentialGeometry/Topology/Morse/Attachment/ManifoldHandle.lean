@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Attachment.ModelHandle
 import ReasLib.Geometry.DifferentialGeometry.Topology.Handle.Attachment.Basic
@@ -8906,46 +8913,14 @@ theorem morseExpandTime {c ε δ : ℝ} (hδ : 0 < δ) {t : ℝ}
   field_simp [hδ.ne']
   ring
 
-noncomputable def morseFarCutoffPos (r ε' : ℝ) (s : ℝ) : ℝ :=
-  Real.smoothTransition ((s - r) / ε')
-
-theorem morseFarCutoffPos_zero {r ε' s : ℝ} (hε' : 0 < ε') (hs : s ≤ r) :
-    morseFarCutoffPos r ε' s = 0 := by
-  dsimp [morseFarCutoffPos]
-  have harg : (s - r) / ε' ≤ 0 := by
-    exact div_nonpos_of_nonpos_of_nonneg (by linarith) (le_of_lt hε')
-  rw [Real.smoothTransition.zero_of_nonpos harg]
-
-theorem morseFarCutoffPos_one {r ε' s : ℝ} (hε' : 0 < ε') (hs : r + ε' ≤ s) :
-    morseFarCutoffPos r ε' s = 1 := by
-  dsimp [morseFarCutoffPos]
-  have harg : 1 ≤ (s - r) / ε' := (one_le_div hε').mpr (by nlinarith)
-  rw [Real.smoothTransition.one_of_one_le harg]
-
-noncomputable def morseFarCutoffNorm (R₀ R₁ : ℝ) (u : ℝ) : ℝ :=
-  Real.smoothTransition ((u - R₀) / (R₁ - R₀))
-
-theorem morseFarCutoffNorm_zero {R₀ R₁ u : ℝ} (hR : R₀ < R₁) (hu : u ≤ R₀) :
-    morseFarCutoffNorm R₀ R₁ u = 0 := by
-  dsimp [morseFarCutoffNorm]
-  have harg : (u - R₀) / (R₁ - R₀) ≤ 0 := by
-    exact div_nonpos_of_nonpos_of_nonneg (by linarith) (by nlinarith)
-  rw [Real.smoothTransition.zero_of_nonpos harg]
-
-theorem morseFarCutoffNorm_one {R₀ R₁ u : ℝ} (hR : R₀ < R₁) (hu : R₁ ≤ u) :
-    morseFarCutoffNorm R₀ R₁ u = 1 := by
-  dsimp [morseFarCutoffNorm]
-  have harg : 1 ≤ (u - R₀) / (R₁ - R₀) := (one_le_div (by nlinarith : 0 < R₁ - R₀)).mpr (by nlinarith)
-  rw [Real.smoothTransition.one_of_one_le harg]
-
 noncomputable def morseFarCutoff {m k : ℕ} (hk : k ≤ m + 1) (c : ℝ) (r ε' R₀ R₁ : ℝ)
     {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ (MorseModel (m + 1)) H} {f : M → ℝ}
     (data : MorseChart (m + 1) k hk c I f) (x : M) : ℝ := by
   classical
   exact if x ∈ data.χ.target then
-    max (morseFarCutoffPos r ε' (‖posPart hk (data.χ.symm x)‖))
-      (morseFarCutoffNorm R₀ R₁ (morseNorm (m + 1) (data.χ.symm x)))
+    max (Real.smoothStep r (r + ε') (‖posPart hk (data.χ.symm x)‖))
+      (Real.smoothStep R₀ R₁ (morseNorm (m + 1) (data.χ.symm x)))
   else 1
 
 theorem morseFarCutoff_mem {m k : ℕ} (hk : k ≤ m + 1) (c : ℝ) (r ε' R₀ R₁ : ℝ)
@@ -8956,14 +8931,8 @@ theorem morseFarCutoff_mem {m k : ℕ} (hk : k ≤ m + 1) (c : ℝ) (r ε' R₀ 
   by_cases hx : x ∈ data.χ.target
   · dsimp [morseFarCutoff]
     rw [ite_eq_left hx]
-    have hp : morseFarCutoffPos r ε' (‖posPart hk (data.χ.symm x)‖) ∈ Set.Icc (0 : ℝ) 1 := by
-      constructor
-      · exact Real.smoothTransition.nonneg _
-      · exact Real.smoothTransition.le_one _
-    have hn : morseFarCutoffNorm R₀ R₁ (morseNorm (m + 1) (data.χ.symm x)) ∈ Set.Icc (0 : ℝ) 1 := by
-      constructor
-      · exact Real.smoothTransition.nonneg _
-      · exact Real.smoothTransition.le_one _
+    have hp := Real.smoothStep.mem_Icc r (r + ε') (‖posPart hk (data.χ.symm x)‖)
+    have hn := Real.smoothStep.mem_Icc R₀ R₁ (morseNorm (m + 1) (data.χ.symm x))
     constructor
     · exact le_max_of_le_left hp.1
     · exact max_le hp.2 hn.2
@@ -8980,8 +8949,8 @@ theorem morseFarCutoff_eq_zero {m k : ℕ} (hk : k ≤ m + 1) (c : ℝ) (r ε' R
     morseFarCutoff hk c r ε' R₀ R₁ data x = 0 := by
   dsimp [morseFarCutoff]
   rw [ite_eq_left hx]
-  have hp := morseFarCutoffPos_zero (r := r) (ε' := ε') (s := ‖posPart hk (data.χ.symm x)‖) hε' hr
-  have hn := morseFarCutoffNorm_zero (R₀ := R₀) (R₁ := R₁) (u := morseNorm (m + 1) (data.χ.symm x)) hR0 hR
+  have hp := Real.smoothStep.eq_zero (lt_add_of_pos_right r hε') hr
+  have hn := Real.smoothStep.eq_zero hR0 hR
   rw [hp, hn]
   simp
 
@@ -8996,8 +8965,8 @@ theorem morseFarCutoff_eq_one {m k : ℕ} (hk : k ≤ m + 1) (c : ℝ) (r ε' R�
   by_cases hx : x ∈ data.χ.target
   · dsimp [morseFarCutoff]
     rw [ite_eq_left hx]
-    have hp := morseFarCutoffPos_one (r := r) (ε' := ε') (s := ‖posPart hk (data.χ.symm x)‖) hε' (hr hx)
-    have hn := morseFarCutoffNorm_one (R₀ := R₀) (R₁ := R₁) (u := morseNorm (m + 1) (data.χ.symm x)) hR0 (hR hx)
+    have hp := Real.smoothStep.eq_one (lt_add_of_pos_right r hε') (hr hx)
+    have hn := Real.smoothStep.eq_one hR0 (hR hx)
     rw [hp, hn]
     simp
   · dsimp [morseFarCutoff]
@@ -10538,8 +10507,8 @@ theorem morseFarCutoffModel_mono {m k : ℕ} (hk : k ≤ m + 1) (c : ℝ) (r ε'
     (hε' : 0 < ε') (hR : R₀ < R₁)
     {y₁ y₂ : MorseModel (m + 1)} (hneg : ‖negPart hk y₂‖ = ‖negPart hk y₁‖)
     (hlev : morseNormalForm hk c y₁ ≤ morseNormalForm hk c y₂) :
-    max (morseFarCutoffPos r ε' (‖posPart hk y₁‖)) (morseFarCutoffNorm R₀ R₁ (morseNorm (m + 1) y₁))
-      ≤ max (morseFarCutoffPos r ε' (‖posPart hk y₂‖)) (morseFarCutoffNorm R₀ R₁ (morseNorm (m + 1) y₂)) := by
+    max (Real.smoothStep r (r + ε') (‖posPart hk y₁‖)) (Real.smoothStep R₀ R₁ (morseNorm (m + 1) y₁))
+      ≤ max (Real.smoothStep r (r + ε') (‖posPart hk y₂‖)) (Real.smoothStep R₀ R₁ (morseNorm (m + 1) y₂)) := by
   have hneg2 : ‖negPart hk y₂‖ ^ 2 = ‖negPart hk y₁‖ ^ 2 := by rw [hneg]
   have hpos2 : ‖posPart hk y₂‖ ^ 2 ≥ ‖posPart hk y₁‖ ^ 2 := by
     have h1 := morseNormalForm_split hk c y₁
@@ -10555,17 +10524,8 @@ theorem morseFarCutoffModel_mono {m k : ℕ} (hk : k ≤ m + 1) (c : ℝ) (r ε'
     nlinarith only [h1, h2, hpos2, hneg2]
   have hnorm : morseNorm (m + 1) y₁ ≤ morseNorm (m + 1) y₂ := by
     exact le_of_sq_le_sq hnorm2 (norm_nonneg _)
-  have hp : morseFarCutoffPos r ε' (‖posPart hk y₁‖) ≤ morseFarCutoffPos r ε' (‖posPart hk y₂‖) := by
-    dsimp [morseFarCutoffPos]
-    exact Real.smoothTransition.monotone
-      (div_le_div_of_nonneg_right (sub_le_sub_right hpos r) (le_of_lt hε'))
-  have hn : morseFarCutoffNorm R₀ R₁ (morseNorm (m + 1) y₁) ≤ morseFarCutoffNorm R₀ R₁ (morseNorm (m + 1) y₂) := by
-    dsimp [morseFarCutoffNorm]
-    exact Real.smoothTransition.monotone
-      (div_le_div_of_nonneg_right (sub_le_sub_right hnorm R₀) (le_of_lt (sub_pos.mpr hR)))
-  exact max_le
-    (le_trans hp (le_max_left _ _))
-    (le_trans hn (le_max_right _ _))
+  exact max_le_max (Real.smoothStep.monotone (lt_add_of_pos_right r hε') hpos)
+    (Real.smoothStep.monotone hR hnorm)
 
 theorem morseFarCutoff_mono_on_orbit {m k : ℕ} (hk : k ≤ m + 1) (c r ε' R₀ R₁ : ℝ)
     {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]

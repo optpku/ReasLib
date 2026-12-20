@@ -1,9 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
@@ -47,16 +51,6 @@ private lemma abs_mul_le_sum_sq
     have h_sum_le : ξ i ^ 2 + ξ j ^ 2 ≤ 2 * ∑ k : Fin N, ξ k ^ 2 := by linarith
     linarith
   exact le_trans h_half_le h_half_total
-
-omit [T2Space M] in
-private lemma chartGramMatrix_eq_inner
-    (g : SmoothRiemannianMetric I M) (α b : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j =
-      g.inner b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) :=
-  DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply g α b i j
 
 private lemma chartGramMatrix_sum_entry_bound_on_pouTsupport
     [SigmaCompactSpace M] [CompactSpace M]
@@ -136,7 +130,7 @@ theorem exists_chartGramMatrix_quadForm_upper_bound_on_pouTsupport
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) with hG_def
     have hG_eq_chart : G_ij = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b i j := by
       rw [hG_def]
-      exact (chartGramMatrix_eq_inner (I := I) g α b i j).symm
+      exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply (I := I) g α b i j).symm
     have h_abs_G : |G_ij| ≤ C₀ := by
       rw [hG_eq_chart]
       exact hC₀_bound b hb i j

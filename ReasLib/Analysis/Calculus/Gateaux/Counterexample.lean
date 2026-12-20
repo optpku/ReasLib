@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -122,7 +124,7 @@ lemma gateauxCounterexampleScalar_path_eq_half
   have hden : (u ^ 6 + (u ^ 3) ^ 2 : ℝ) ≠ 0 := by
     have hpos : 0 < u ^ 6 := by positivity
     nlinarith
-  rw [gateauxNotFrechetCounterexampleScalar, if_neg hvec]
+  rw [gateauxNotFrechetCounterexampleScalar, ite_eq_right hvec]
   simp [gateauxCounterexampleCubicPath]
   field_simp [hden, hu] <;> ring
 

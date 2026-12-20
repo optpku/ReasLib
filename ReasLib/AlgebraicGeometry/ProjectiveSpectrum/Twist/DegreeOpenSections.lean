@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.DegreeOpenFactorization
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Presentation
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GradedSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.InvertiblePower
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 public import ReasLib.RingTheory.GradedAlgebra.Veronese.Basic
 
 /-!

@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.RingTheory.Ideal.Quotient.Principal
 import ReasLib.NumberTheory.ClassFieldTheory.GreenbergWiles.ExtendCharacter
 import ReasLib.NumberTheory.ClassFieldTheory.GaloisCohomology.SylowReduction
 

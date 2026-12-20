@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,8 +11,7 @@ module
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Augmentation
-public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.ChainAlgebra
-public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.Free
+public import Mathlib.RingTheory.DividedPowers.Basic
 
 /-!
 # Tate resolutions

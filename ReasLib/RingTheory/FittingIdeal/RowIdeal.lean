@@ -1,3 +1,8 @@
+/-
+Integration reference: https://github.com/lsernau/grh-lean
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 

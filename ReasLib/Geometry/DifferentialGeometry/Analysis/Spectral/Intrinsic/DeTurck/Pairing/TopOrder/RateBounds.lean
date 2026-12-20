@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Commutation.CovariantDivergence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.AdjointBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.MovingMetricDifferenceEnergy
@@ -19,7 +25,6 @@ open scoped BigOperators Manifold ContDiff RealInnerProductSpace InnerProductSpa
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
-
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
@@ -252,7 +257,7 @@ private theorem edge_lap_smul
     iteratedCovGrad_smul, operatorFieldApplication_smul_right,
     edge_unit_smul (I := I) (M := M) g c
       (operatorFieldApply (I := I) (M := M) g 4 2
-        (cometricDoubleTraceCoefficient (I := I) (M := M) g g)
+        (pureTrace g g 2)
         (iteratedCovGrad (I := I) g 0 2 2 W)) x v]
 
 omit [SigmaCompactSpace M] in
@@ -316,7 +321,7 @@ theorem ricciDeTurckLowOrderAction_pairing_upper_bound
     metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s
   have hdelta_lt : delta < 1 := lt_trans hdelta (by norm_num)
   have hscc : s ∈ Set.Icc (0 : Real) 1 := ⟨le_of_lt hs.1, le_of_lt hs.2⟩
-  have hsSmall : s ∈ metricPerturbationPathDomain (δ := delta) (δ' := 0) :=
+  have hsSmall : s ∈ metricPerturbationPathDomain delta 0 :=
     Icc_subset_metricPerturbationPathDomain hdelta_lt (by norm_num) hscc
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       gm.inner y v w = g.inner y v w +

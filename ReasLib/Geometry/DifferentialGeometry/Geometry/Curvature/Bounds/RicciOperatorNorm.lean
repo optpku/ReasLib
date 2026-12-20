@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bounds.QuadraticForm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
@@ -48,20 +54,9 @@ theorem ricci_unitSphere_le_of_componentBound
   have hricexp : Ric (vec2 (I := I) u u)
       = ∑ i, ∑ j, basis.repr u i * basis.repr u j
           * Ric (vec2 (I := I) (basis i) (basis j)) := by
-    rw [tensor0S_apply_eq_sum (I := I) basis Ric (vec2 (I := I) u u), sum_fin_two_fun]
-    refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-    have hc :
-        component0S (I := I) basis Ric (fun a : Fin 2 => if a = 0 then i else j)
-          = Ric (vec2 (I := I) (basis i) (basis j)) := by
-      rw [component0S_apply]
-      congr 1; funext a; fin_cases a <;> simp [vec2]
-    have hp :
-        (∏ a : Fin 2, basis.coord ((fun a : Fin 2 => if a = 0 then i else j) a)
-            ((vec2 (I := I) u u) a))
-          = basis.repr u i * basis.repr u j := by
-      rw [Fin.prod_univ_two]
-      simp [vec2, Module.Basis.coord_apply]
-    rw [hc, hp]; ring
+    rw [tensor02_apply_eq_coordinate_sum (I := I) basis Ric u u]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    ring
   rw [hricexp]
   calc
     |∑ i, ∑ j, basis.repr u i * basis.repr u j

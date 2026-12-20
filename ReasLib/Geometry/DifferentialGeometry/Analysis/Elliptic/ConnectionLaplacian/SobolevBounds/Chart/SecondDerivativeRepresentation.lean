@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.CovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.SecondDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Operator.Representation
@@ -95,29 +102,6 @@ private lemma lintegral_fintype_sum_two
   rw [lintegral_finsetSum' Finset.univ (fun i _ => h_inner i)]
   refine Finset.sum_congr rfl fun i _ => ?_
   exact lintegral_finsetSum' Finset.univ fun j _ => hf i j
-
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} {_ : MeasurableSpace α} (f : α → ℝ) (μ : Measure α)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-  classical
-  have h_rpow : eLpNorm f 2 μ = (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ≥0∞).toReal ∂μ) ^
-      (1 / (2 : ℝ≥0∞).toReal) :=
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num) hf
-  have h_two_toReal : ((2 : ℝ≥0∞)).toReal = (2 : ℝ) := by norm_num
-  rw [h_rpow, h_two_toReal]
-  set I : ℝ≥0∞ := ∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂μ with hI_def
-  have hI_eq : I = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-    refine lintegral_congr ?_
-    intro x
-    rw [show ‖f x‖ₑ ^ (2 : ℝ) = ‖f x‖ₑ ^ ((2 : ℕ) : ℝ) from by norm_num,
-      ENNReal.rpow_natCast]
-  have h_step1 : (I ^ ((1 : ℝ) / 2)) ^ 2 = (I ^ ((1 : ℝ) / 2)) ^ ((2 : ℕ) : ℝ) := by
-    rw [ENNReal.rpow_natCast]
-  rw [h_step1]
-  rw [← ENNReal.rpow_mul]
-  have h_eq : ((1 : ℝ) / 2) * ((2 : ℕ) : ℝ) = 1 := by norm_num
-  rw [h_eq, ENNReal.rpow_one, hI_eq]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma scalar_fderiv_two_mul_eq
@@ -2150,7 +2134,7 @@ private lemma int_fderiv_tensorChartComp_β_sq_le_wkpNorm_two_sq
         rw [hfd_def]
         exact (h_smooth.continuous_fderiv (by norm_num)).norm
       exact h_fd_cont.measurable.aestronglyMeasurable
-    rw [sq_eLpNorm_two_eq_lintegral_enorm_sq _ _ h_fd_meas]
+    rw [eLpNorm_two_pow_two h_fd_meas]
     refine lintegral_congr_ae (Filter.Eventually.of_forall (fun y => ?_))
     change ‖fd y‖ₑ ^ 2 = ENNReal.ofReal (fd y ^ 2)
     rw [show (fd y ^ 2) = ‖fd y‖ ^ 2 from by rw [Real.norm_eq_abs, sq_abs]]
@@ -2253,7 +2237,7 @@ private lemma int_iteratedFDeriv_two_tensorChartComp_β_sq_le_wkpNorm_two_sq
         rw [hfd_def]
         exact (h_smooth.continuous_iteratedFDeriv (m := 2) (by norm_num)).norm
       exact h_fd_cont.measurable.aestronglyMeasurable
-    rw [sq_eLpNorm_two_eq_lintegral_enorm_sq _ _ h_fd_meas]
+    rw [eLpNorm_two_pow_two h_fd_meas]
     refine lintegral_congr_ae (Filter.Eventually.of_forall (fun y => ?_))
     change ‖fd y‖ₑ ^ 2 = ENNReal.ofReal (fd y ^ 2)
     rw [show (fd y ^ 2) = ‖fd y‖ ^ 2 from by rw [Real.norm_eq_abs, sq_abs]]

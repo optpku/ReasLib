@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -122,7 +123,7 @@ theorem gomoryContinuousFunction_eq_gauge
   have hsublevel :
       {r : ℝ | gomoryContinuousFunction (f : ℝ) r ≤ 1} = shiftedUnitInterval (f : ℝ) := by
     ext r
-    rw [Set.mem_setOf_eq]
+    rw [Set.mem_ofPred_eq]
     rw [gomoryContinuousFunction_def, shiftedUnitInterval, max_le_iff]
     constructor
     · rintro ⟨hright, hleft⟩
@@ -158,7 +159,7 @@ lemma splitLifting_eq_fract
       Int.fract r / (1 - (f : ℝ))
     else ((Int.ceil r : ℝ) - r) / (f : ℝ)) = _
   by_cases hu : Int.fract r ≤ 1 - (f : ℝ)
-  · rw [if_pos hu, if_pos hu]
+  · rw [ite_eq_left hu, ite_eq_left hu]
   · have hf1_real : (f : ℝ) < 1 := by exact_mod_cast hf1
     have hzero_le_gap : 0 ≤ 1 - (f : ℝ) := by linarith
     have hu_ne : Int.fract r ≠ 0 := by
@@ -166,7 +167,7 @@ lemma splitLifting_eq_fract
       rw [hu_zero] at hu
       exact hu hzero_le_gap
     -- In the right branch, the ceiling gap is the complement of the fractional part.
-    rw [if_neg hu, if_neg hu, Int.ceil_sub_self_eq hu_ne]
+    rw [ite_eq_right hu, ite_eq_right hu, Int.ceil_sub_self_eq hu_ne]
 
 /-- For `0 < f < 1`, the floor/ceiling coefficient equals the finite-cut Gomory integer
 coefficient, the minimum of the two normalized fractional gaps. -/
@@ -181,11 +182,11 @@ theorem splitLifting_eq_gomoryIntegerFunction
   have hgap : 0 < 1 - (f : ℝ) := sub_pos.mpr hf1_real
   rw [splitLifting_eq_fract hf1, gomoryIntegerFunction_eq_fract]
   by_cases h : Int.fract r ≤ 1 - (f : ℝ)
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     apply (min_eq_left ?_).symm
     rw [div_le_div_iff₀ hgap hf0_real]
     nlinarith
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     apply (min_eq_right ?_).symm
     rw [div_le_div_iff₀ hf0_real hgap]
     nlinarith [lt_of_not_ge h]
@@ -214,7 +215,7 @@ lemma splitLifting_isLeast_integerTranslate
         rw [Int.cast_neg]
         rfl
       rw [htranslate, gomoryContinuousFunction_def,
-        splitLifting_eq_fract hf1, if_pos hu]
+        splitLifting_eq_fract hf1, ite_eq_left hu]
       apply max_eq_left
       exact (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hu0) hf0_real.le).trans
         (div_nonneg hu0 hgap.le)
@@ -227,7 +228,7 @@ lemma splitLifting_isLeast_integerTranslate
         unfold Int.fract
         ring
       rw [htranslate, gomoryContinuousFunction_def,
-        splitLifting_eq_fract hf1, if_neg hu]
+        splitLifting_eq_fract hf1, ite_eq_right hu]
       have hleft_nonpos : (Int.fract r - 1) / (1 - (f : ℝ)) ≤ 0 :=
         div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hu1.le) hgap.le
       have hright_nonneg : 0 ≤ -(Int.fract r - 1) / (f : ℝ) :=
@@ -245,7 +246,7 @@ lemma splitLifting_isLeast_integerTranslate
       rw [hyfract]
     rw [splitLifting_eq_fract hf1, gomoryContinuousFunction_def]
     by_cases hu : Int.fract r ≤ 1 - (f : ℝ)
-    · rw [if_pos hu]
+    · rw [ite_eq_left hu]
       by_cases hy : 0 ≤ r + (z : ℝ)
       · have hfloor_nonneg : 0 ≤ Int.floor (r + (z : ℝ)) :=
           Int.floor_nonneg.mpr hy
@@ -278,7 +279,7 @@ lemma splitLifting_isLeast_integerTranslate
             exact hcomp_le
           _ ≤ max ((r + (z : ℝ)) / (1 - (f : ℝ)))
               (-(r + (z : ℝ)) / (f : ℝ)) := le_max_right _ _
-    · rw [if_neg hu]
+    · rw [ite_eq_right hu]
       by_cases hy : 0 ≤ r + (z : ℝ)
       · have hfloor_nonneg : 0 ≤ Int.floor (r + (z : ℝ)) :=
           Int.floor_nonneg.mpr hy
@@ -391,7 +392,7 @@ lemma splitLifting_symmetry
       linarith [Int.fract_add_floor r]
     have hmate_left : 1 - (f : ℝ) - Int.fract r ≤ 1 - (f : ℝ) := by
       linarith
-    rw [if_pos hu, hfract_mate, if_pos hmate_left]
+    rw [ite_eq_left hu, hfract_mate, ite_eq_left hmate_left]
     field_simp [hgap.ne']
     ring
   · have hu_strict : 1 - (f : ℝ) < Int.fract r := lt_of_not_ge hu
@@ -405,7 +406,7 @@ lemma splitLifting_symmetry
       linarith [Int.fract_add_floor r]
     have hmate_not_left : ¬2 - (f : ℝ) - Int.fract r ≤ 1 - (f : ℝ) := by
       linarith
-    rw [if_neg hu, hfract_mate, if_neg hmate_not_left]
+    rw [ite_eq_right hu, hfract_mate, ite_eq_right hmate_not_left]
     field_simp [hf0_real.ne']
     ring
 
@@ -450,9 +451,9 @@ theorem splitLifting_isMinimalValid
   · intro r
     rw [splitLifting_eq_fract hf1]
     by_cases hu : Int.fract (r 0) ≤ 1 - (f : ℝ)
-    · rw [if_pos hu]
+    · rw [ite_eq_left hu]
       exact div_nonneg (Int.fract_nonneg _) hgap.le
-    · rw [if_neg hu]
+    · rw [ite_eq_right hu]
       exact div_nonneg (sub_nonneg.mpr (Int.fract_lt_one _).le) hf0_real.le
   · -- The origin is in the first branch and has value zero.
     rw [splitLifting_eq_fract hf1]

@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -417,7 +419,7 @@ private lemma conjugate_liftSnd
       if a = 0 then ERealConvex.fenchelConjugate f b else ⊤ := by
   by_cases ha : a = 0
   · subst a
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     simp only [fenchelConjugate_eq_iSup]
     apply le_antisymm
     · refine iSup_le ?_
@@ -442,7 +444,7 @@ private lemma conjugate_liftSnd
             f (fun i ↦ z (Fin.natAdd n i))))
         (Fin.append (0 : Fin n → ℝ) u)
       simpa [dotProduct_finAppend] using hle
-  · rw [if_neg ha]
+  · rw [ite_eq_right ha]
     simp only [fenchelConjugate_eq_iSup, EReal.eq_top_iff_forall_lt]
     rcases hf_proper.effective_domain_nonempty with ⟨u0, hu0_top⟩
     have hu0_bot : f u0 ≠ (⊥ : EReal) := hf_proper.ne_bot u0
@@ -498,7 +500,7 @@ private lemma conjugate_liftFst
       if a = 0 then ERealConvex.fenchelConjugate f b else ⊤ := by
   by_cases ha : a = 0
   · subst a
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     simp only [fenchelConjugate_eq_iSup]
     apply le_antisymm
     · refine iSup_le ?_
@@ -523,7 +525,7 @@ private lemma conjugate_liftFst
             f (fun i ↦ z (Fin.castAdd n i))))
         (Fin.append u (0 : Fin n → ℝ))
       simpa [dotProduct_finAppend] using hle
-  · rw [if_neg ha]
+  · rw [ite_eq_right ha]
     simp only [fenchelConjugate_eq_iSup, EReal.eq_top_iff_forall_lt]
     rcases hf_proper.effective_domain_nonempty with ⟨u0, hu0_top⟩
     have hu0_bot : f u0 ≠ (⊥ : EReal) := hf_proper.ne_bot u0
@@ -743,7 +745,7 @@ theorem image_convex_and_conjugate
             _ = sInf (Set.range (fun z ↦ b z + a (x - z))) := by
               congr 1
               ext r
-              simp only [Set.mem_setOf_eq, Set.mem_range, eq_comm]
+              simp only [Set.mem_ofPred_eq, Set.mem_range, eq_comm]
             _ = _ := sInf_range
         rw [heq, image]
         dsimp only [a, b, x]
@@ -769,7 +771,7 @@ theorem image_convex_and_conjugate
                 inverseAdjoint F uStar xStar := by
               rw [hdiff0,
                 conjugate_liftFst f hf_proper,
-                if_pos rfl]
+                ite_eq_left rfl]
               simp [liftedF, inverseAdjoint,
                 add_comm]
         · refine le_iInf ?_
@@ -803,11 +805,11 @@ theorem image_convex_and_conjugate
                     (Fin.append (0 : Fin m → ℝ) xStar - z) := by
                 rw [hz, hdiff', hd,
                   conjugate_liftFst f hf_proper,
-                  if_pos rfl]
+                  ite_eq_left rfl]
                 simp [liftedF, inverseAdjoint,
                   hd', add_comm]
           · rw [hdiff, conjugate_liftFst f hf_proper,
-              if_neg hd]
+              ite_eq_right hd]
             simp [hliftedF_conj_ne_bot z]
       have hConjEq :
           ERealConvex.fenchelConjugate (image F f) =
@@ -861,11 +863,11 @@ theorem image_convex_and_conjugate
             cases i using Fin.addCases <;> simp [target]
           have hd : xStar - d = 0 := by
             by_contra hd
-            rw [hdiff, conjugate_liftFst f hf_proper, if_neg hd] at hz
+            rw [hdiff, conjugate_liftFst f hf_proper, ite_eq_right hd] at hz
             exact hDtop (by simpa [hliftedF_conj_ne_bot z] using hz)
           have hd' : d = xStar := (sub_eq_zero.mp hd).symm
           refine ⟨-c, ?_⟩
-          rw [← hDdual, hz, hdiff, hd, conjugate_liftFst f hf_proper, if_pos rfl]
+          rw [← hDdual, hz, hdiff, hd, conjugate_liftFst f hf_proper, ite_eq_left rfl]
           simp [hzPack, hd', liftedF, inverseAdjoint]
 
 /-- For a jointly lower semicontinuous proper convex kernel and a lower semicontinuous

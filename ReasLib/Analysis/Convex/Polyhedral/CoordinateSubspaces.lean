@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -36,7 +38,7 @@ theorem Submodule.isPolyhedralConvexSet {n : ℕ} (L : Submodule ℝ (Fin n → 
   have hL : (L : Set (Fin n → ℝ)) =
       {x | (∀ i : Fin m, x ⬝ᵥ a i = 0) ∧ (∀ j : Fin 0, x ⬝ᵥ (0 : Fin n → ℝ) ≤ 0)} := by
     ext x
-    simp only [Set.mem_setOf_eq, ha]
+    simp only [Set.mem_ofPred_eq, ha]
     change x ∈ L ↔ _
     rw [← Submodule.Quotient.mk_eq_zero, ← Submodule.mkQ_apply, b.ext_elem_iff]
     simp [m]

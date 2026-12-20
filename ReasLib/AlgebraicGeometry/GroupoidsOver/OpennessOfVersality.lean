@@ -2,15 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Comma.Over.Basic
-public import ReasLib.CategoryTheory.Fibered.Groupoids.SliceBaseChange
-public import ReasLib.CategoryTheory.Fibered.InGroupoids.Composition
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt.Smooth
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
 
 /-!
 # Openness of versality

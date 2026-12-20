@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/DetectorInjection.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorBump
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorBlockSum
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.VelocityDetectorScales
@@ -24,7 +29,7 @@ theorem detector_width_small (L n : ℕ) : (width L n : ℝ) ≤ 1 / 16 := by
 
 def detectorSourceTerm (C L n : ℕ) (y : ℝ × Plane) : ℝ :=
   (duration C L n : ℝ)⁻¹ *
-    smoothPulse 0 1 ((y.1 - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ)) *
+    Real.smoothPulse 0 1 ((y.1 - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ)) *
       detectorBump (width L n : ℝ) y.2
 
 def detectorSource (C L : ℕ) (t : ℝ) (x : Plane) : ℝ :=
@@ -33,7 +38,7 @@ def detectorSource (C L : ℕ) (t : ℝ) (x : Plane) : ℝ :=
 theorem detectorSourceTerm_smooth (C L n : ℕ) :
     ContDiff ℝ ∞ (detectorSourceTerm C L n) := by
   have hb : (0 : ℝ) < width L n := by exact_mod_cast width_pos L n
-  exact (contDiff_const.mul ((smoothPulse_smooth 0 1).comp
+  exact (contDiff_const.mul ((Real.smoothPulse.contDiff 0 1).comp
     ((contDiff_fst.sub contDiff_const).div_const _))).mul
       ((detectorBump_smooth hb).comp contDiff_snd)
 
@@ -42,7 +47,7 @@ theorem detectorSourceTerm_before (C L n : ℕ) (y : ℝ × Plane)
   have hd : (0 : ℝ) < duration C L n := by exact_mod_cast duration_pos C L n
   have harg : (y.1 - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ) ≤ 0 := by
     exact div_nonpos_of_nonpos_of_nonneg (by linarith) hd.le
-  simp only [detectorSourceTerm, smoothPulse_before (by norm_num : (0 : ℝ) < 1) harg,
+  simp only [detectorSourceTerm, Real.smoothPulse.eq_zero_of_le (by norm_num : (0 : ℝ) < 1) harg,
     mul_zero, zero_mul]
 
 theorem detectorSourceTerm_nonnegative (C L n : ℕ) (y : ℝ × Plane) :
@@ -50,7 +55,7 @@ theorem detectorSourceTerm_nonnegative (C L n : ℕ) (y : ℝ × Plane) :
   have hd : (0 : ℝ) < duration C L n := by exact_mod_cast duration_pos C L n
   have hb : (0 : ℝ) < width L n := by exact_mod_cast width_pos L n
   exact mul_nonneg (mul_nonneg (inv_nonneg.mpr hd.le)
-    (smoothPulse_nonneg (by norm_num : (0 : ℝ) < 1) _))
+    (Real.smoothPulse.nonneg (by norm_num : (0 : ℝ) < 1) _))
     (detectorBump_range hb (detector_width_small L n) y.2).1
 
 theorem detectorSource_smooth (C L : ℕ) :

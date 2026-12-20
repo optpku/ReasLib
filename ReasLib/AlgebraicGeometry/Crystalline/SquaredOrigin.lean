@@ -2,15 +2,28 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.AlgebraicGeometry.OpenImmersion
-public import ReasLib.RingTheory.DividedPowers.SquaredOrigin.Envelope
+public import ReasLib.RingTheory.DividedPowers.SquaredOrigin.Algebra
+public import ReasLib.RingTheory.DividedPowers.Envelope.Completion
+public import ReasLib.RingTheory.DividedPowers.DeRham.CrystallineOmega
 public import ReasLib.AlgebraicGeometry.DividedPowers.Affine
-public import ReasLib.AlgebraicGeometry.Crystalline.RingedMorphism
+public import ReasLib.AlgebraicGeometry.Crystalline.DividedPowers
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.Algebra.Category.CommRingCat.Colimits
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
+public import ReasLib.Algebra.Category.CommRingCat.ULift
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Small
 public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Geometry
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.GlobalSections
 

@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.AB
 public import ReasLib.Algebra.Module.IdealPower.Predicate
-public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler.ShortExact
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import ReasLib.CategoryTheory.InverseSystem.ShortExact
+public import ReasLib.CategoryTheory.InverseSystem.TailDecomposition
 public import ReasLib.CategoryTheory.Linear.PrincipalPower
 public import ReasLib.RingTheory.Ideal.Principal
 import Mathlib.Tactic.CrossRefAttribute

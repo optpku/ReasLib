@@ -1,9 +1,18 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundary
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Conformal
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 open DifferentialGeometry.Geometry
@@ -50,46 +59,49 @@ theorem inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
   calc Inner.inner ℝ (W - a • T) ν ≤ ‖W - a • T‖ * ‖ν‖ := real_inner_le_norm _ _
     _ = ‖W - a • T‖ := by rw [hνnorm, mul_one]
 
+private theorem euclidean_inner_complex (x v w : ℂ) :
+    (DifferentialGeometry.euclideanMetric (E := ℂ)).inner x v w = Inner.inner ℝ v w := rfl
+
 theorem inner_le_sqrt_inner_sub_smul_self_attained :
-    (euclideanMetric ℂ).inner (0 : ℂ) ((10 : ℂ) + Complex.I) (1 : ℂ) ≤
-      Real.sqrt ((euclideanMetric ℂ).inner (0 : ℂ)
+    (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) ((10 : ℂ) + Complex.I) (1 : ℂ) ≤
+      Real.sqrt ((DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ)
         (((10 : ℂ) + Complex.I) - (1 : ℝ) • Complex.I)
         (((10 : ℂ) + Complex.I) - (1 : ℝ) • Complex.I)) :=
   inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
-    (euclideanMetric ℂ) (0 : ℂ) ((10 : ℂ) + Complex.I) Complex.I (1 : ℂ) (1 : ℝ)
-    (by simp) (by simp)
+    (DifferentialGeometry.euclideanMetric (E := ℂ)) (0 : ℂ) ((10 : ℂ) + Complex.I) Complex.I (1 : ℂ) (1 : ℝ)
+    (by simp [euclidean_inner_complex]) (by simp [euclidean_inner_complex])
 
 theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_eq_zero :
     ¬ (∀ (W T ν : ℂ) (a : ℝ),
-      (euclideanMetric ℂ).inner (0 : ℂ) ν ν = 1 →
-      (euclideanMetric ℂ).inner (0 : ℂ) W ν ≤
-        Real.sqrt ((euclideanMetric ℂ).inner (0 : ℂ) (W - a • T) (W - a • T))) := by
+      (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) ν ν = 1 →
+      (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) W ν ≤
+        Real.sqrt ((DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) (W - a • T) (W - a • T))) := by
   intro h
-  have h1 := h ((10 : ℂ) + Complex.I) (1 : ℂ) (1 : ℂ) (10 : ℝ) (by simp)
-  simp at h1
+  have h1 := h ((10 : ℂ) + Complex.I) (1 : ℂ) (1 : ℂ) (10 : ℝ) (by simp [euclidean_inner_complex])
+  simp [euclidean_inner_complex] at h1
 
 theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_self_eq_one :
     ¬ (∀ (W T ν : ℂ) (a : ℝ),
-      (euclideanMetric ℂ).inner (0 : ℂ) ν T = 0 →
-      (euclideanMetric ℂ).inner (0 : ℂ) W ν ≤
-        Real.sqrt ((euclideanMetric ℂ).inner (0 : ℂ) (W - a • T) (W - a • T))) := by
+      (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) ν T = 0 →
+      (DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) W ν ≤
+        Real.sqrt ((DifferentialGeometry.euclideanMetric (E := ℂ)).inner (0 : ℂ) (W - a • T) (W - a • T))) := by
   intro h
-  have h1 := h Complex.I (1 : ℂ) (2 * Complex.I) (0 : ℝ) (by simp)
-  simp at h1
+  have h1 := h Complex.I (1 : ℂ) (2 * Complex.I) (0 : ℝ) (by simp [euclidean_inner_complex])
+  simp [euclidean_inner_complex] at h1
 
 theorem diskMapPartial_id_self (z v : ℂ) : diskMapPartial (E := ℂ) id z v = v := by
   rw [diskMapPartial, mfderiv_id]
   exact ContinuousLinearMap.id_apply v
 
 theorem euclideanMetric_diskMapConformalCoefficient_id (z : ℂ) :
-    diskMapConformalCoefficient (euclideanMetric ℂ) id z = 1 := by
+    diskMapConformalCoefficient (DifferentialGeometry.euclideanMetric (E := ℂ)) id z = 1 := by
   have h1 : diskMapPartial (E := ℂ) id z (1 : ℂ) = (1 : ℂ) := diskMapPartial_id_self z 1
   rw [diskMapConformalCoefficient, h1]
   change Inner.inner ℝ (1 : ℂ) (1 : ℂ) = 1
   simp
 
 theorem euclideanMetric_diskMapConformalAt_id (z : ℂ) :
-    DiskMapConformalAt (euclideanMetric ℂ) id z := by
+    DiskMapConformalAt (DifferentialGeometry.euclideanMetric (E := ℂ)) id z := by
   have h1 : diskMapPartial (E := ℂ) id z (1 : ℂ) = (1 : ℂ) := diskMapPartial_id_self z 1
   have hI : diskMapPartial (E := ℂ) id z Complex.I = Complex.I :=
     diskMapPartial_id_self z Complex.I
@@ -102,14 +114,14 @@ theorem euclideanMetric_diskMapConformalAt_id (z : ℂ) :
     simp
 
 theorem euclideanMetric_inwardConormal_id_unit {z : ℂ} (hz : ‖z‖ = 1) :
-    (euclideanMetric ℂ).inner z (diskMapInwardConormal (euclideanMetric ℂ) id z)
-      (diskMapInwardConormal (euclideanMetric ℂ) id z) = 1 :=
+    (DifferentialGeometry.euclideanMetric (E := ℂ)).inner z (diskMapInwardConormal (DifferentialGeometry.euclideanMetric (E := ℂ)) id z)
+      (diskMapInwardConormal (DifferentialGeometry.euclideanMetric (E := ℂ)) id z) = 1 :=
   (euclideanMetric_diskMapConformalAt_id z).inwardConormal_unit hz
     (by rw [euclideanMetric_diskMapConformalCoefficient_id]; norm_num)
 
 theorem euclideanMetric_inwardConormal_id_orthogonal (z : ℂ) :
-    (euclideanMetric ℂ).inner z (diskMapPartial id z (Complex.I * z))
-      (diskMapInwardConormal (euclideanMetric ℂ) id z) = 0 :=
+    (DifferentialGeometry.euclideanMetric (E := ℂ)).inner z (diskMapPartial id z (Complex.I * z))
+      (diskMapInwardConormal (DifferentialGeometry.euclideanMetric (E := ℂ)) id z) = 0 :=
   (euclideanMetric_diskMapConformalAt_id z).inwardConormal_orthogonal
 
 end DifferentialGeometry.Geometry
@@ -121,7 +133,7 @@ open CurveShortening
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold (𝓘(ℝ, E)) ∞ Q]
 
-def SmoothDisk.boundaryTangent (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (z : Disk) :
+def SmoothDisk.boundaryTangent (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (z : closedDisk) :
     TangentSpace 𝓘(ℝ, E) (u.map z) :=
   u.differential z ((2 * Real.pi : ℝ) • (Complex.I * (z : ℂ)))
 
@@ -142,7 +154,7 @@ def SmoothDisk.boundaryNormalVelocity (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := 
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
     TangentSpace 𝓘(ℝ, E) (u.map (diskBoundary (x : Surgery.Topology.Circle))) :=
   V (diskBoundary (x : Surgery.Topology.Circle)) -
     u.boundaryCurvatureVelocity g gamma sigma htrace x
@@ -151,7 +163,7 @@ def SmoothDisk.boundaryNormalVelocityError (u : SmoothDisk (I := 𝓘(ℝ, E)) (
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
     TangentSpace 𝓘(ℝ, E) (u.map (diskBoundary (x : Surgery.Topology.Circle))) :=
   let T := u.boundaryTangent (diskBoundary (x : Surgery.Topology.Circle))
   let W := u.boundaryNormalVelocity g gamma sigma htrace V x
@@ -162,7 +174,7 @@ def SmoothDisk.boundaryAreaError (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) : ℝ :=
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z)) : ℝ :=
   ∫ x in (0 : ℝ)..1, Real.sqrt
     (g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
       (u.boundaryNormalVelocityError g gamma sigma htrace V x)
@@ -183,7 +195,7 @@ theorem SmoothDisk.boundaryFluxDensity_sub_boundaryCurvatureDensity
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (gamma : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
     u.boundaryFluxDensity g V x - u.boundaryCurvatureDensity g gamma sigma htrace x =
       g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
         (u.boundaryNormalVelocity g gamma sigma htrace V x)
@@ -200,13 +212,13 @@ theorem SmoothDisk.boundaryFluxDensity_sub_boundaryCurvatureDensity_le
     (gamma : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
     {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U)
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ)
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ)
     (hconf : DiskMapConformalAt g U (circleMap 0 1 (2 * Real.pi * x))) :
     u.boundaryFluxDensity g V x - u.boundaryCurvatureDensity g gamma sigma htrace x ≤
       Real.sqrt (g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
         (u.boundaryNormalVelocityError g gamma sigma htrace V x)
         (u.boundaryNormalVelocityError g gamma sigma htrace V x)) * u.boundarySpeed g x := by
-  set z : Disk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
+  set z : closedDisk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
   have hz : (z : ℂ) = circleMap 0 1 (2 * Real.pi * x) := by
     have h := diskBoundary_angle (2 * Real.pi * x)
     have hθ : 2 * Real.pi * x / (2 * Real.pi) = x := by field_simp
@@ -256,7 +268,7 @@ theorem SmoothDisk.boundaryFlux_sub_integral_boundaryCurvatureDensity_le_areaErr
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
     {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U)
     (hconf : ∀ x ∈ Icc (0 : ℝ) 1, DiskMapConformalAt g U (circleMap 0 1 (2 * Real.pi * x)))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z))
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z))
     (hintFlux : IntervalIntegrable (u.boundaryFluxDensity g V) volume (0 : ℝ) 1)
     (hintCurv : IntervalIntegrable (u.boundaryCurvatureDensity g gamma sigma htrace)
       volume (0 : ℝ) 1)

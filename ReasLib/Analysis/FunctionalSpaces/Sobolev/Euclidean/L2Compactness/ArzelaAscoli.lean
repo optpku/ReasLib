@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/abenenson/rellich-kondrachov
+-/
+
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Compactness
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli

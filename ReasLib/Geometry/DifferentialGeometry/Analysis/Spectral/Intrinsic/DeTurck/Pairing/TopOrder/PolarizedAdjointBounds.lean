@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.AdjointBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Polarization
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
@@ -69,7 +75,7 @@ private lemma edge_app_le (g : SmoothRiemannianMetric I M)
   exact riemannianFiberNormSq_compRS_le_mul
     (I := I) (M := M) g 0 r s x (Phi.toSection x) (W.toSection x)
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma edge_extend2_one (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 5 x
@@ -211,7 +217,7 @@ private lemma edgeRaise_one_mul (g : SmoothRiemannianMetric I M) :
     _ = D * (W1 * P0 + P1) := by simp only [D]; ring
     _ = _ := rfl
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem topOrderBilinearPairingCoefficient_uniform_norm_bound :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (g gm : SmoothRiemannianMetric I M)
@@ -401,7 +407,7 @@ private lemma quadratic_lie_part_bound {A : Type*} [AddCommGroup A] [Module Real
   rw [hNsmul]
   exact (mul_le_mul_of_nonneg_left h012 (sq_nonneg s)).trans (by nlinarith [sq_nonneg s])
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
     ∃ K : Real, 0 ≤ K ∧
       ∀ (g : SmoothRiemannianMetric I M)
@@ -428,7 +434,7 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
   intro g T P V delta hdelta0 hdelta_half hdelta hdeltaZ
     qA qB q epsilon hepsilon s hs x
   have hdelta_lt : delta < 1 := lt_of_le_of_lt hdelta_half (by norm_num)
-  have hsSmall : s ∈ metricPerturbationPathDomain (δ := delta) (δ' := delta) :=
+  have hsSmall : s ∈ metricPerturbationPathDomain delta delta :=
     Icc_subset_metricPerturbationPathDomain hdelta_lt hdelta_lt hs
   let gm : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s
@@ -555,7 +561,7 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
       (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
       (Real.sqrt_nonneg _))
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem topOrderBilinearPairingAdjoint_norm_bound (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
       ∀ (gm : SmoothRiemannianMetric I M)
@@ -659,7 +665,7 @@ theorem topOrderBilinearPairingAdjoint_covariantDerivative_bound (g : SmoothRiem
   have hprod : covGrad (I := I) (M := M) g 0 4
       (fourTensorProductCoefficient (I := I) (M := M) g A V) = U + Q := by
     simpa only [fourTensorProductCoefficient, Phi, U, Q] using
-      covGrad_operatorFieldApplication_eq (I := I) (M := M) g 2 4 Phi A
+      DifferentialGeometry.Analysis.Spectral.covGrad_operatorFieldApply_eq (I := I) (M := M) g 2 4 Phi A
   have hout := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g sigma.symm
     (fourTensorProductCoefficient (I := I) (M := M) g A V) 1 x
@@ -697,8 +703,7 @@ theorem topOrderBilinearPairingAdjoint_covariantDerivative_bound (g : SmoothRiem
       _ = d ^ 2 * F ^ 2 * (P0 * V1) := by ring
   have hQ : riemannianFiberNormSq (I := I) (M := M) g 0 5 x
       (Q.toSection x) ≤ d ^ 2 * D * (P1 * V0 + W1 * P0 * V0) := by
-    refine (riemannianFiberNormSq_comp_slotExtend_le
-      (I := I) (M := M) g 2 4 Phi
+    refine (riemannianFiberNormSq_comp_slotExtendIter_le g 0 2 4 1 Phi
       (covGrad (I := I) (M := M) g 0 2 A) x).trans ?_
     rw [hPhi0]
     calc

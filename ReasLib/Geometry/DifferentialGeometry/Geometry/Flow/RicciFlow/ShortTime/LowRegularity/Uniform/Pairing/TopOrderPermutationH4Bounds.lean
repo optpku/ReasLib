@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegralBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LinearTerms
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.First
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.H1L6
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.FiberLpThreeSixComparison
@@ -246,40 +251,38 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
   have hshift1 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) LT‖ = y := by
     dsimp only [LT, y]
-    rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
     calc
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ)
+      _ = ‖ccTensorToHs (I := I) (M := M) g 2 ((1 : ℕ) : ℝ)
             (oneMinusConnLapSmooth (I := I) g 0 2 T)‖ :=
         congrArg (fun sigma : ℝ =>
-          ‖smoothCcToTensorHs (I := I) (M := M) g sigma
+          ‖ccTensorToHs (I := I) (M := M) g 2 sigma
             (oneMinusConnLapSmooth (I := I) g 0 2 T)‖) (by norm_num)
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g ((1 + 2 : ℕ) : ℝ) T‖ :=
-        (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-          (I := I) (M := M) g 1 T).symm
+      _ = ‖ccTensorToHs (I := I) (M := M) g 2 ((1 + 2 : ℕ) : ℝ) T‖ :=
+        (ccTensorToHs_add_two_mul_norm_eq_oneMinusIter
+          (I := I) (M := M) g 1 1 T).symm
       _ = _ := congrArg (fun sigma : ℝ =>
-        ‖smoothCcToTensorHs (I := I) (M := M) g sigma T‖) (by norm_num)
+        ‖ccTensorToHs (I := I) (M := M) g 2 sigma T‖) (by norm_num)
   have hshift2 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) LT‖ = z := by
     dsimp only [LT, z]
-    rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
     calc
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g ((2 : ℕ) : ℝ)
+      _ = ‖ccTensorToHs (I := I) (M := M) g 2 ((2 : ℕ) : ℝ)
             (oneMinusConnLapSmooth (I := I) g 0 2 T)‖ :=
         congrArg (fun sigma : ℝ =>
-          ‖smoothCcToTensorHs (I := I) (M := M) g sigma
+          ‖ccTensorToHs (I := I) (M := M) g 2 sigma
             (oneMinusConnLapSmooth (I := I) g 0 2 T)‖) (by norm_num)
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g ((2 + 2 : ℕ) : ℝ) T‖ :=
-        (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-          (I := I) (M := M) g 2 T).symm
+      _ = ‖ccTensorToHs (I := I) (M := M) g 2 ((2 + 2 : ℕ) : ℝ) T‖ :=
+        (ccTensorToHs_add_two_mul_norm_eq_oneMinusIter
+          (I := I) (M := M) g 2 1 T).symm
       _ = _ := congrArg (fun sigma : ℝ =>
-        ‖smoothCcToTensorHs (I := I) (M := M) g sigma T‖) (by norm_num)
+        ‖ccTensorToHs (I := I) (M := M) g 2 sigma T‖) (by norm_num)
   have hVnorm : ‖V‖ = z := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 2 T
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (4 : ℝ) T‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ =
       ‖SmoothCcTensor.toL2 V‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
+    simpa only [z] using heven.symm
   have hspec (W : SmoothCcTensor g 0 2) :
       ‖(⟨W⟩ : SmoothCcTensorH1 g 0 2)‖ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) W‖ := by
@@ -304,7 +307,7 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
     change ‖iteratedCovGrad (I := I) g 0 (2 + 2) 1
         (iteratedCovGrad (I := I) g 0 2 2 T)‖ =
       ‖iteratedCovGrad (I := I) g 0 2 (2 + 1) T‖
-    exact iteratedCovGrad_comp_norm (I := I) (M := M) g 2 2 1 T
+    exact Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 2 1 T
   have hD2H1root :
       ‖(⟨D2T⟩ : SmoothCcTensorH1 g 0 4)‖ ≤ ‖D2T‖ + ‖D3T‖ := by
     have hsq : ‖(⟨D2T⟩ : SmoothCcTensorH1 g 0 4)‖ ^ 2 =
@@ -585,12 +588,12 @@ theorem top_order_path_pairing_diagonal_h4_uniform_bound
     hjet 2 (by norm_num)
   obtain ⟨hact2, hact3⟩ := hKcurv.bounds g hEq hjet
   have hVnorm : ‖V‖ = z := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 2 T
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (4 : ℝ) T‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ =
       ‖SmoothCcTensor.toL2 V‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
+    simpa only [z] using heven.symm
   have hD2T : ‖D2T‖ ≤ C3 * y := by
     calc
       _ ≤ ∑ j ∈ Finset.range 4,

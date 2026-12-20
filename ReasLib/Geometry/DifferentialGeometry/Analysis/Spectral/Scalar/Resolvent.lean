@@ -1,8 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.InnerProductSpace.Positive
 
 
 noncomputable section
@@ -40,34 +46,26 @@ noncomputable def resolventL2 (g : SmoothRiemannianMetric I M) :
     resolventL2 (I := I) (M := M) g f =
       H1ComplToLp (I := I) (M := M) g (resolvent (I := I) (M := M) g f) := rfl
 
-private lemma inner_resolventL2_eq_inner_resolvent
-    (g : SmoothRiemannianMetric I M)
-    (f h : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
-    ⟪resolventL2 (I := I) (M := M) g f, h⟫_ℝ =
-      ⟪resolvent (I := I) (M := M) g f,
-        resolvent (I := I) (M := M) g h⟫_ℝ := by
-  rw [resolventL2_apply]
-  have hvar := resolvent_inner_eq_lpFunctional (I := I) (M := M) g h
-    (resolvent (I := I) (M := M) g f)
-  rw [← hvar]
-  exact real_inner_comm _ _
+theorem resolventL2_eq_adjoint_comp (g : SmoothRiemannianMetric I M) :
+    resolventL2 g = (resolvent g).adjoint.comp (resolvent g) := by
+  rw [adjoint_resolvent]
+  rfl
+
+theorem resolventL2_isPositive (g : SmoothRiemannianMetric I M) :
+    (resolventL2 g).IsPositive := by
+  rw [resolventL2_eq_adjoint_comp]
+  exact ContinuousLinearMap.isPositive_adjoint_comp_self _
 
 theorem resolventL2_symm
     (g : SmoothRiemannianMetric I M)
     (f h : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     ⟪resolventL2 (I := I) (M := M) g f, h⟫_ℝ =
       ⟪f, resolventL2 (I := I) (M := M) g h⟫_ℝ := by
-  rw [inner_resolventL2_eq_inner_resolvent (I := I) (M := M) g f h]
-  rw [show ⟪f, resolventL2 (I := I) (M := M) g h⟫_ℝ =
-      ⟪resolventL2 (I := I) (M := M) g h, f⟫_ℝ from real_inner_comm _ _]
-  rw [inner_resolventL2_eq_inner_resolvent (I := I) (M := M) g h f]
-  exact real_inner_comm _ _
+  exact (resolventL2_isPositive g).isSymmetric f h
 
 theorem resolventL2_isSelfAdjoint (g : SmoothRiemannianMetric I M) :
     IsSelfAdjoint (resolventL2 (I := I) (M := M) g) := by
-  rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
-  intro f h
-  exact resolventL2_symm (I := I) (M := M) g f h
+  exact (resolventL2_isPositive g).isSelfAdjoint
 
 end Laplacian
 end Analysis

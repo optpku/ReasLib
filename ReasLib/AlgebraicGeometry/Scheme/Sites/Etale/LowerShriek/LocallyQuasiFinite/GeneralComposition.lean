@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -15,11 +16,13 @@ public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.CategoryTheory.Sites.Limits
-public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Fiber.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.Separated
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Composition
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseImageStalk
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.PresheafPushforward
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Abelian
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.OpenImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.Properties
 
 /-!
 # Composition of locally quasi-finite compact-support direct images

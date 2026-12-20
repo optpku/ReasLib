@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Complex.RadialExtension
 import ReasLib.Geometry.DifferentialGeometry.Tensor.LinearAlgebra.PlanarBilinear
@@ -61,7 +67,7 @@ theorem riemannianDiskEnergy_inverse_reparametrize
   rw [hcomp]
   conv_lhs => rw [← himage]
   rw [integral_image_eq_integral_abs_det_of_lipschitz hΦ measurableSet_closedBall hinj]
-  have hDU := ae_mdifferentiableAt_of_riemannian_lipschitz g
+  have hDU := ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g
     (diskExtension_riemannian_lipschitz g hu)
   have hDΨ := ae_comp_of_lipschitz_leftInverse_on hΨ hinv
     (hΨ.ae_differentiableAt (μ := volume))

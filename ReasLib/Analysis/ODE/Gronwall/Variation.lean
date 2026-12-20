@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/openai/math
+-/
+
+/-
 Adapted from the OpenAI Navier–Stokes formalization under Apache 2.0.
 Source: lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/VariationBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a.
 -/
@@ -100,6 +104,17 @@ theorem exp_sub_one_le_mul_exp (r : ℝ) :
   have h := mul_le_mul_of_nonneg_right (Real.add_one_le_exp (-r)) (Real.exp_pos r).le
   rw [← Real.exp_add, neg_add_cancel, Real.exp_zero] at h
   nlinarith
+
+/-- A perturbation bound starting from zero, including a vanishing coefficient. -/
+theorem gronwallBound_zero_le_mul_exp {K ε : ℝ} (hK : 0 ≤ K) (hε : 0 ≤ ε) (x : ℝ) :
+    gronwallBound 0 K ε x ≤ ε * x * Real.exp (K * x) := by
+  rcases hK.eq_or_lt with rfl | h
+  · simp [gronwallBound]
+  simp only [gronwallBound_of_K_ne_0 h.ne', zero_mul, zero_add]
+  calc
+    _ ≤ ε / K * (K * x * Real.exp (K * x)) :=
+      mul_le_mul_of_nonneg_left (exp_sub_one_le_mul_exp _) (div_nonneg hε h.le)
+    _ = _ := by field_simp
 
 /-- The second variation bound retaining its vanishing time factor. -/
 theorem second_variation_bound_sharp_mul

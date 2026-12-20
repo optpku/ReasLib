@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/openai/math
+-/
+
+/-
 Adapted from the OpenAI Navier–Stokes formalization under Apache 2.0.
 Source: lean/OAI/MathematicalPhysics/NavierStokes/FiniteRankGap.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a.
 -/

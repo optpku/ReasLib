@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound.ChartAlphaReprL2BoundOnPouTsupport
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrict
 open DifferentialGeometry.Geometry.Curvature
@@ -61,28 +68,6 @@ private lemma pouInter_subset_chartSourceβ (α β : M) :
       (chartAt H β).source := by
   intro x hx
   exact (chartAtlasPOU_isSubordinate I M) β hx.2
-
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} [MeasurableSpace α] (μ : Measure α) (f : α → ℝ)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-  classical
-  have h2_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
-  have h2_ne_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) h2_ne_zero h2_ne_top hf]
-  have h2_toReal : ((2 : ℝ≥0∞)).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-  rw [h2_toReal]
-  have h_inner_eq : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
-      ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    refine lintegral_congr_ae ?_
-    filter_upwards with x
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-  rw [h_inner_eq, ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
-
-private lemma ofReal_sq_eq_enorm_sq (r : ℝ) :
-    ENNReal.ofReal (r ^ 2) = (‖r‖ₑ : ℝ≥0∞) ^ 2 := by
-  rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -306,11 +291,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
     have h_comp_meas : AEStronglyMeasurable (fun y => g_β (Φ.toFun y))
         ((volume : Measure EuclN).restrict Ω_αβ) :=
       h_comp_cont.measurable.aestronglyMeasurable
-    rw [sq_eLpNorm_two_eq_lintegral_enorm_sq _ _ h_comp_meas]
-    refine lintegral_congr_ae ?_
-    refine Filter.Eventually.of_forall ?_
-    intro y
-    exact ofReal_sq_eq_enorm_sq (g_β (Φ.toFun y))
+    exact (eLpNorm_two_pow_two_real h_comp_meas).symm
   have h_p_one : (1 : ℝ≥0∞) ≤ 2 := by norm_num
   have h_p_ne_top : (2 : ℝ≥0∞) ≠ ⊤ := by norm_num
   have h_chg :

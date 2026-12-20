@@ -2,15 +2,21 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.PowerQuotient.Module
-public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.IdealSheaf
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
-public import ReasLib.AlgebraicGeometry.Scheme.Module.TensorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.InvertiblePower
 
 /-!
 # Twisting sheaves on a blowup

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.PairingIdentification
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -563,7 +569,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem cutoffHessianV_eq_chartHessianVOnEuclid_on_kernel
     (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g)
     (k l : Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∈ chartImagePOUTsupport (I := I) (M := M) α) :
+    {y : EuclN} (hy : y ∈ chartCutoffSupport (I := I) (M := M) α) :
     cutoffHessianV (I := I) (M := M) g α v k l y =
       chartHessianVOnEuclid (I := I) (M := M) g α v k l y := by
   classical
@@ -576,7 +582,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem cutoffHessianPhiPub_eq_chartHessianPhiOnEuclid_on_kernel
     (g : SmoothRiemannianMetric I M) (α : M) (φ : C^∞⟮I, M; ℝ⟯)
     (i j : Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∈ chartImagePOUTsupport (I := I) (M := M) α) :
+    {y : EuclN} (hy : y ∈ chartCutoffSupport (I := I) (M := M) α) :
     cutoffHessianPhiPub (I := I) (M := M) g α φ i j y =
       chartHessianPhiOnEuclid (I := I) (M := M) g α φ i j y := by
   classical
@@ -589,7 +595,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem cutoffSmoothTensorPairingChart_eq_on_kernel
     (g : SmoothRiemannianMetric I M) (α : M)
     (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    {y : EuclN} (hy : y ∈ chartImagePOUTsupport (I := I) (M := M) α) :
+    {y : EuclN} (hy : y ∈ chartCutoffSupport (I := I) (M := M) α) :
     cutoffSmoothTensorPairingChart (I := I) (M := M) g α φ v y =
       smoothTensorPairingChart (I := I) (M := M) g α φ v y := by
   classical

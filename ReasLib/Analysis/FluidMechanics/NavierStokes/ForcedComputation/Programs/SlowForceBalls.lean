@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/SlowForceBalls.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.ClockNames
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.PhaseBalls
@@ -21,20 +25,20 @@ theorem iteratedDeriv_spatialPhase_eq_mixed {V : Velocity} (hV : ContDiff ℝ �
 
 def initializedVelocityBalls (loader body : Input) (hl : ValidInput loader)
     (hb : ValidInput body) (b : ℕ → RationalSpaceTime) (α : List (Fin 4))
-    (N : ℕ) (j : Fin 3) : QBall :=
+    (N : ℕ) (j : Fin 3) : RatBall :=
   vectorNameBall (initializedVelocityName loader body hl hb α b) N j
 
 def quadraticPhaseBalls (loader body : Input) (hl : ValidInput loader)
     (hb : ValidInput body) (b : ℕ → RationalSpaceTime) (β : List (Fin 3))
-    (k N : ℕ) (j : Fin 3) : QBall :=
+    (k N : ℕ) (j : Fin 3) : RatBall :=
   letI := ShearFlows.neZeroFour
   let α := List.replicate k 0 ++ β.map Fin.succ
   (initializedVelocityBalls loader body hl hb b (α ++ [0]) N j).add
-    ((QBall.exact (-1)).mul (initializedVelocityBalls loader body hl hb b α N j))
+    ((RatBall.point (-1)).mul (initializedVelocityBalls loader body hl hb b α N j))
 
 def viscousPhaseBalls (loader body : Input) (hl : ValidInput loader)
     (hb : ValidInput body) (b : ℕ → RationalSpaceTime) (β : List (Fin 3))
-    (k N : ℕ) (j : Fin 3) : QBall :=
+    (k N : ℕ) (j : Fin 3) : RatBall :=
   letI := ShearFlows.neZeroFour
   letI := ShearFlows.neZeroThree
   let α := List.replicate k 0 ++ β.map Fin.succ
@@ -52,7 +56,7 @@ theorem initializedVelocityBalls_contains {loader body : Input} (hl : ValidInput
 theorem initializedVelocityBalls_converges {loader body : Input} (hl : ValidInput loader)
     (hb : ValidInput body) {b : ℕ → RationalSpaceTime} {y : SpaceTime}
     (hy : IsFastName b y) (α : List (Fin 4)) (j : Fin 3) :
-    QBall.Converges (fun N => initializedVelocityBalls loader body hl hb b α N j)
+    RatBall.Converges (fun N => initializedVelocityBalls loader body hl hb b α N j)
       (mixedDerivative (initializedProgram loader body) α y j) :=
   vectorNameBall_converges (initializedVelocityName_spec hl hb α hy) j
 
@@ -66,9 +70,9 @@ theorem quadraticPhaseBalls_contains {loader body : Input} (hl : ValidInput load
   rw [iteratedDeriv_spatialPhase_eq_mixed (quadraticPhase_smooth hs),
     mixedDerivative_quadraticPhase hs (initializedProgram_zero_advection hl hb)]
   let α : List (Fin 4) := List.replicate k 0 ++ β.map Fin.succ
-  have h := QBall.contains_add
+  have h := RatBall.Contains.add
     (initializedVelocityBalls_contains hl hb hy (α ++ [0]) N j)
-    (QBall.contains_mul (QBall.contains_exact (-1))
+    (RatBall.Contains.mul (RatBall.contains_point (-1))
       (initializedVelocityBalls_contains hl hb hy α N j))
   simpa only [quadraticPhaseBalls, Pi.sub_apply, Rat.cast_neg, Rat.cast_one,
     neg_one_mul, sub_eq_add_neg] using h
@@ -76,7 +80,7 @@ theorem quadraticPhaseBalls_contains {loader body : Input} (hl : ValidInput load
 theorem quadraticPhaseBalls_converges {loader body : Input} (hl : ValidInput loader)
     (hb : ValidInput body) {b : ℕ → RationalSpaceTime} {y : SpaceTime}
     (hy : IsFastName b y) (β : List (Fin 3)) (k : ℕ) (j : Fin 3) :
-    QBall.Converges (fun N => quadraticPhaseBalls loader body hl hb b β k N j)
+    RatBall.Converges (fun N => quadraticPhaseBalls loader body hl hb b β k N j)
       (iteratedDeriv k (fun s => spatialPhase
         (fun z => quadraticPhase (initializedProgram loader body) z.2 z.1) β (s, y.2)) y.1 j) := by
   have hs := initializedProgram_smooth hl hb
@@ -84,7 +88,7 @@ theorem quadraticPhaseBalls_converges {loader body : Input} (hl : ValidInput loa
     mixedDerivative_quadraticPhase hs (initializedProgram_zero_advection hl hb)]
   let α : List (Fin 4) := List.replicate k 0 ++ β.map Fin.succ
   have h := (initializedVelocityBalls_converges hl hb hy (α ++ [0]) j).add
-    ((QBall.converges_exact (-1)).mul (initializedVelocityBalls_converges hl hb hy α j))
+    ((RatBall.converges_point (-1)).mul (initializedVelocityBalls_converges hl hb hy α j))
   simpa only [quadraticPhaseBalls, Pi.sub_apply, Rat.cast_neg, Rat.cast_one,
     neg_one_mul, sub_eq_add_neg] using h
 
@@ -97,7 +101,7 @@ theorem viscousPhaseBalls_contains {loader body : Input} (hl : ValidInput loader
   have hs := initializedProgram_smooth hl hb
   rw [iteratedDeriv_spatialPhase_eq_mixed (viscousPhase_smooth hs), mixedDerivative_viscousPhase hs]
   simp only [Finset.sum_apply, Fin.sum_univ_three]
-  exact QBall.contains_add (QBall.contains_add
+  exact RatBall.Contains.add (RatBall.Contains.add
     (initializedVelocityBalls_contains hl hb hy _ N j)
     (initializedVelocityBalls_contains hl hb hy _ N j))
     (initializedVelocityBalls_contains hl hb hy _ N j)
@@ -105,7 +109,7 @@ theorem viscousPhaseBalls_contains {loader body : Input} (hl : ValidInput loader
 theorem viscousPhaseBalls_converges {loader body : Input} (hl : ValidInput loader)
     (hb : ValidInput body) {b : ℕ → RationalSpaceTime} {y : SpaceTime}
     (hy : IsFastName b y) (β : List (Fin 3)) (k : ℕ) (j : Fin 3) :
-    QBall.Converges (fun N => viscousPhaseBalls loader body hl hb b β k N j)
+    RatBall.Converges (fun N => viscousPhaseBalls loader body hl hb b β k N j)
       (iteratedDeriv k (fun s => spatialPhase
         (fun z => viscousPhase (initializedProgram loader body) z.2 z.1) β (s, y.2)) y.1 j) := by
   have hs := initializedProgram_smooth hl hb

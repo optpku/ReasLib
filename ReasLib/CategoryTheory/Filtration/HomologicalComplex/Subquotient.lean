@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -32,7 +39,7 @@ variable {ι : Type w} {c : ComplexShape ι}
 
 /-- The filtration subquotient `F^p K / F^q K` for comparable stages `p ≤ q`. -/
 @[stacks 0BKI "filtered homological-complex subquotient"]
-abbrev complex (K : HomologicalComplex (DecreasingFilteredObject C) c) {p q : ℤ}
+abbrev complex (K : HomologicalComplex (FilteredObject C ℤᵒᵖ) c) {p q : ℤ}
     (hpq : p ≤ q) : HomologicalComplex C c :=
   cokernel (Stage.comparison K hpq)
 

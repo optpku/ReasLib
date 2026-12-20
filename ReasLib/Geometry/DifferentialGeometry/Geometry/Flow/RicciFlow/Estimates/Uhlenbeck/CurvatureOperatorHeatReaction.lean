@@ -1,8 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Componentwise
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
+import ReasLib.Analysis.Matrix.SymmetricPart
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
 
+
+open scoped Matrix.Norms.Frobenius
 
 set_option autoImplicit false
 
@@ -12,7 +20,6 @@ namespace DifferentialGeometry.PDE.RicciFlow
 
 open Bundle Set
 open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators
@@ -142,9 +149,8 @@ omit [TopologicalSpace M] in
 theorem uhlenbeckCurvatureOperatorMatrix_eq_matrixToEuclidean
     (pulledRm : FourComp M (Fin 3)) (t : Real) (x : M) :
     uhlenbeckCurvatureOperatorMatrix pulledRm t x =
-      matrixToEuclidean (uhlenbeckCurvatureOperatorMatrixAsMatrix pulledRm t x) := by
-  simp [uhlenbeckCurvatureOperatorMatrix, uhlenbeckCurvatureOperatorMatrixAsMatrix,
-    matrixToEuclidean]
+      Matrix.frobeniusEuclidean (uhlenbeckCurvatureOperatorMatrixAsMatrix pulledRm t x) := by
+  rfl
 
 omit [TopologicalSpace M] in
 theorem inner_uhlenbeckCurvatureOperatorMatrix_eq_matrix
@@ -154,10 +160,10 @@ theorem inner_uhlenbeckCurvatureOperatorMatrix_eq_matrix
       ∑ ij : Fin 3 × Fin 3,
         ν ij * uhlenbeckCurvatureOperatorMatrixAsMatrix pulledRm t x ij.1 ij.2 := by
   have hmatrix : uhlenbeckCurvatureOperatorMatrix pulledRm t x =
-      matrixToEuclidean (uhlenbeckCurvatureOperatorMatrixAsMatrix pulledRm t x) := by
+      Matrix.frobeniusEuclidean (uhlenbeckCurvatureOperatorMatrixAsMatrix pulledRm t x) := by
     ext ij
     rfl
-  rw [hmatrix, inner_matrixToEuclidean]
+  rw [hmatrix, Matrix.inner_frobeniusEuclidean]
 
 end DifferentialGeometry.PDE.RicciFlow
 

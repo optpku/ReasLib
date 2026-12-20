@@ -4,21 +4,26 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/CategoryTheory/Abelian/JordanHolder.lean
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Abelian.DiagramLemmas.Four
 public import Mathlib.Order.JordanHolder
+public import Mathlib.Order.OrderIsoNat
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Abelian.FiniteLength
+public import ReasLib.CategoryTheory.Abelian.Subobject
+public import ReasLib.CategoryTheory.Subobject.Cardinal
 public import ReasLib.CategoryTheory.Subobject.Quotient
+import ReasLib.Tactic.StacksAttribute
 
-/-!
-# Jordan-Hölder Theory for Abelian Categories
-
-The subobject lattice of an object in an abelian category carries a canonical
-`JordanHolderLattice` structure.  Covers are ordinary lattice covers and the factor attached to
-`X ≤ Y` is the canonical subquotient `Y / X`.
--/
+/-! # The second isomorphism theorem and finite filtrations by simple quotients -/
 
 @[expose] public section
 
@@ -177,17 +182,91 @@ end Subobject
 
 end CategoryTheory
 
-namespace CompositionSeries
-
-open CategoryTheory
-
-variable {C : Type u} [Category.{v} C] [Abelian C]
-variable {A : C}
-
-end CompositionSeries
+variable {C : Type*} [Category* C] [CategoryTheory.Abelian C]
 
 namespace CategoryTheory
 
-variable {C : Type u} [Category.{v} C] [Abelian C]
+open Limits
+
+/-- The short exact sequence `0 ⟶ A ⟶ B ⟶ B/A ⟶ 0` for subobjects `A ≤ B`. -/
+private lemma shortExact_cokernel_ofLE {X : C} {A B : Subobject X} (h : A ≤ B) :
+    (ShortComplex.mk (Subobject.ofLE A B h) (cokernel.π (Subobject.ofLE A B h))
+      (by simp)).ShortExact :=
+  ShortComplex.ShortExact.mk' (ShortComplex.exact_cokernel _) inferInstance inferInstance
+
+/-- If `A ≤ B` are subobjects of `X` with `A` Artinian and simple quotient, then `B` is
+Artinian. This is 0FCH applied to `0 ⟶ A ⟶ B ⟶ B/A ⟶ 0`. -/
+lemma isArtinianObject_of_le {X : C} {A B : Subobject X} (h : A ≤ B) [IsArtinianObject (A : C)]
+    [Simple (cokernel (Subobject.ofLE A B h))] : IsArtinianObject (B : C) := by
+  have := isArtinianObject_of_simple (cokernel (Subobject.ofLE A B h))
+  exact (shortExact_cokernel_ofLE h).isArtinianObject_X₂
+
+/-- If `A ≤ B` are subobjects of `X` with `A` Noetherian and simple quotient, then `B` is
+Noetherian. This is 0FCI applied to `0 ⟶ A ⟶ B ⟶ B/A ⟶ 0`. -/
+lemma isNoetherianObject_of_le {X : C} {A B : Subobject X} (h : A ≤ B) [IsNoetherianObject (A : C)]
+    [Simple (cokernel (Subobject.ofLE A B h))] : IsNoetherianObject (B : C) := by
+  have := isNoetherianObject_of_simple (cokernel (Subobject.ofLE A B h))
+  exact (shortExact_cokernel_ofLE h).isNoetherianObject_X₂
+
+/-- Induction along a filtration `a 0 = ⊥, …, a n = ⊤`: a property holding for `⊥` and
+passing from `a i` to `a (i + 1)` holds for `⊤`. -/
+private lemma subobject_top_of_filtration {X : C} (P : Subobject X → Prop) (a : ℕ → Subobject X)
+    (n : ℕ) (h0 : a 0 = ⊥) (hn : a n = ⊤) (hbot : P ⊥)
+    (hstep : ∀ i, i < n → P (a i) → P (a (i + 1))) : P ⊤ := by
+  have key : ∀ i, i ≤ n → P (a i) := fun i => by
+    induction i with
+    | zero => exact fun _ => h0 ▸ hbot
+    | succ k ih => exact fun (hk : k < n) => hstep k hk (ih hk.le)
+  exact hn ▸ key n le_rfl
+
+/-- An object carrying a finite filtration with simple subquotients is Artinian. -/
+lemma isArtinianObject_of_filtration {X : C} (a : ℕ → Subobject X) (n : ℕ)
+    (h0 : a 0 = ⊥) (hn : a n = ⊤) (hle : ∀ i, i < n → a i ≤ a (i + 1))
+    (hs : ∀ i (hi : i < n), Simple (cokernel (Subobject.ofLE _ _ (hle i hi)))) :
+    IsArtinianObject X := by
+  have := subobject_top_of_filtration (fun A => IsArtinianObject (A : C)) a n h0 hn
+    (isArtinianObject_of_isZero (IsZero.of_iso (isZero_zero C) Subobject.botCoeIsoZero))
+    fun i hi _ => by
+      have := hs i hi
+      exact isArtinianObject_of_le (hle i hi)
+  exact isArtinianObject_of_mono (inv (⊤ : Subobject X).arrow)
+
+/-- An object carrying a finite filtration with simple subquotients is Noetherian. -/
+lemma isNoetherianObject_of_filtration {X : C} (a : ℕ → Subobject X) (n : ℕ)
+    (h0 : a 0 = ⊥) (hn : a n = ⊤) (hle : ∀ i, i < n → a i ≤ a (i + 1))
+    (hs : ∀ i (hi : i < n), Simple (cokernel (Subobject.ofLE _ _ (hle i hi)))) :
+    IsNoetherianObject X := by
+  have := subobject_top_of_filtration (fun A => IsNoetherianObject (A : C)) a n h0 hn
+    (isNoetherianObject_of_isZero (IsZero.of_iso (isZero_zero C) Subobject.botCoeIsoZero))
+    fun i hi _ => by
+      have := hs i hi
+      exact isNoetherianObject_of_le (hle i hi)
+  exact isNoetherianObject_of_mono (inv (⊤ : Subobject X).arrow)
+
+/-- An Artinian and Noetherian object carries a finite filtration with simple
+subquotients. -/
+lemma exists_filtration_of_isArtinianObject_of_isNoetherianObject (X : C)
+    [IsArtinianObject X] [IsNoetherianObject X] :
+    ∃ (a : ℕ → Subobject X) (n : ℕ) (hle : ∀ i, i < n → a i ≤ a (i + 1)),
+      a 0 = ⊥ ∧ a n = ⊤ ∧
+        ∀ i (hi : i < n), Simple (cokernel (Subobject.ofLE _ _ (hle i hi))) := by
+  obtain ⟨a, h0, n, hn, hcov⟩ :=
+    exists_covBy_seq_of_wellFoundedLT_wellFoundedGT_of_le (bot_le : (⊥ : Subobject X) ≤ ⊤)
+  exact ⟨a, n, fun i hi => (hcov i hi).le, h0, hn,
+    fun i hi => (Subobject.covBy_iff_simple_cokernel_ofLE _).mp (hcov i hi)⟩
+
+/-- **Stacks 0FCJ**: an object of an abelian category is Artinian and Noetherian if and
+only if it admits a finite filtration by subobjects with simple successive quotients. -/
+@[stacks 0FCJ]
+lemma isFiniteLengthObject_iff_exists_filtration (X : C) :
+    IsFiniteLengthObject X ↔
+      ∃ (a : ℕ → Subobject X) (n : ℕ) (hle : ∀ i, i < n → a i ≤ a (i + 1)),
+        a 0 = ⊥ ∧ a n = ⊤ ∧
+          ∀ i (hi : i < n), Simple (cokernel (Subobject.ofLE _ _ (hle i hi))) := by
+  rw [isFiniteLengthObject_iff]
+  refine ⟨fun ⟨_, _⟩ => exists_filtration_of_isArtinianObject_of_isNoetherianObject X,
+    fun ⟨a, n, hle, h0, hn, hs⟩ => ⟨?_, ?_⟩⟩
+  · exact isArtinianObject_of_filtration a n h0 hn hle hs
+  · exact isNoetherianObject_of_filtration a n h0 hn hle hs
 
 end CategoryTheory

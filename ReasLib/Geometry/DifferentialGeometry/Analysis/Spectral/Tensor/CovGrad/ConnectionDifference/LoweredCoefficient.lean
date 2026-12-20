@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RecoveryEndomorphismJetBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.LoweredDifference
 
@@ -11,7 +17,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -73,7 +78,7 @@ private lemma connectionDifferenceLoweredCc_unitModel (g₀ g₁ : SmoothRiemann
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma connectionDifferenceLoweredCc_unitModel_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma connectionDifferenceLoweredCc_unitModel_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (m : Fin 3 → E) :
     unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x m =
       g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
@@ -84,42 +89,25 @@ private lemma connectionDifferenceLoweredCc_unitModel_apply (g₀ g₁ : SmoothR
   rw [Tensor0SSpace.toModel_apply_model_vector]
   rfl
 
+omit [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [SigmaCompactSpace M] in
+lemma connectionDifferenceLoweredCc_unitModel_apply_tangent (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+    (m : Fin 3 → TangentSpace I x) :
+    unitModel (I := I) (M := M) g₀ 3
+        (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
+        (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)) =
+      g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := by
+  simpa only [ContinuousLinearEquiv.symm_apply_apply] using
+    connectionDifferenceLoweredCc_unitModel_apply g₀ g₁ x
+      (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i))
+
 end NormedConnectionDifferenceLowering
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma interior_product_toModel_eval (s : ℕ) (x : M) (v : TangentSpace I x)
-    (D : Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
-    Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) w =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) w) := by
-  have h1 : Tensor0SSpace.toModel
-      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) =
-      Tensor0SBundle.modelInteriorProduct (𝕜 := ℝ) (E := E) s
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
-        (Tensor0SSpace.toModel D) := rfl
-  rw [h1]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_neg_value
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (-v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_neg]
-  rw [← neg_one_smul ℝ (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-        (r := r) (s := s) (x := x) v),
-    tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-  ring
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private lemma connectionDifferenceSection_eq_cometricRaiseSlot0Field (g₀ g₁ : SmoothRiemannianMetric I M) :
+lemma connectionDifferenceSection_eq_cometricRaiseSlot0Field (g₀ g₁ : SmoothRiemannianMetric I M) :
     connectionDifferenceSection (I := I) g₁ g₀ =
       cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
         (domDomCongrSection (I := I) g₀ (finRotate 3) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) := by
@@ -160,7 +148,7 @@ private lemma connectionDifferenceSection_eq_cometricRaiseSlot0Field (g₀ g₁ 
           (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k))) := by
     rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 1 x D om]
     rw [← Tensor0SSpace.toModel_apply_tangent]
-    rw [interior_product_toModel_eval (I := I) (M := M) (1 + 1) x
+    rw [Tensor0SBundle.toModel_interiorProduct_apply (I := I) (M := M) (1 + 1) x
       (inverseMetricSharpFib (I := I) g₀ x om) D
       (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k)), ← hu]
   change Tensor0SSpace.eval
@@ -277,7 +265,7 @@ private lemma flatTermCoeffCc_true_eq_cometricRaiseSlot0Field
           (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k))) := by
     rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 1 x D om]
     rw [← Tensor0SSpace.toModel_apply_tangent]
-    rw [interior_product_toModel_eval (I := I) (M := M) (1 + 1) x
+    rw [Tensor0SBundle.toModel_interiorProduct_apply (I := I) (M := M) (1 + 1) x
       (inverseMetricSharpFib (I := I) g₀ x om) D
       (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k)), ← hu]
   change Tensor0SSpace.eval
@@ -345,7 +333,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_flatTermCoefficient_eq_connectionD
             -((iteratedCovGrad (I := I) g₀ 0 3 i
               (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)).toSection x) from by
           rw [SmoothCcTensor.toSection_neg]; rfl]
-        rw [riemannianFiberNormSq_neg_value]
+        rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_neg]
     _ = riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x
           ((iteratedCovGrad (I := I) g₀ 0 3 i
             (domDomCongrSection (I := I) g₀ (finRotate 3)

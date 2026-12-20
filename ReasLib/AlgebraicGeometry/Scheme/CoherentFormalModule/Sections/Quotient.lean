@@ -2,11 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Sections.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Sections
+public import ReasLib.Algebra.Module.IdealPower.Quotient
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.PullbackSections
+public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
 public import ReasLib.Algebra.Category.ModuleCat.Topology.Limit
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 

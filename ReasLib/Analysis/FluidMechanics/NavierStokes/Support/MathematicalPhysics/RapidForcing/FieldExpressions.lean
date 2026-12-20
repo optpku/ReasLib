@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/FieldExpressions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.RationalProfiles
 
@@ -9,22 +13,20 @@ open scoped BigOperators Topology
 open Set Filter
 namespace RapidForcing.EffectiveProfile
 
-def Expr.approx (e : Expr) (q ε : ℚ) : Part Ball :=
+def Expr.approx (e : Expr) (q ε : ℚ) : Part RatBall :=
   Nat.rfindOpt fun k => if (e.numeric q k).radius ≤ ε then some (e.numeric q k) else none
 
-lemma Expr.approx_spec (e : Expr) (q ε : ℚ) {b : Ball} (hb : b ∈ e.approx q ε) :
-    b.Covers (e.value q) ∧ b.radius ≤ ε := by
+lemma Expr.approx_spec (e : Expr) (q ε : ℚ) {b : RatBall} (hb : b ∈ e.approx q ε) :
+    b.Contains (e.value q) ∧ b.radius ≤ ε := by
   obtain ⟨k, hk⟩ := Nat.rfindOpt_spec hb
   split_ifs at hk with hk'
   · have heq : b = e.numeric q k := (Option.mem_some_iff.mp hk).symm
     subst b
-    exact ⟨(e.numeric_encloses q).1 k, hk'⟩
+    exact ⟨(e.numeric_approximates q).contains k, hk'⟩
   · cases hk
 
 lemma Expr.approx_dom (e : Expr) (q ε : ℚ) (hε : 0 < ε) : (e.approx q ε).Dom := by
-  have hε' : (0 : ℝ) < ε := by exact_mod_cast hε
-  obtain ⟨k, hk⟩ := ((e.numeric_encloses q).2.eventually (Iio_mem_nhds hε')).exists
-  have hk' : (e.numeric q k).radius ≤ ε := by exact_mod_cast hk.le
+  obtain ⟨k, hk'⟩ := (e.numeric_approximates q).exists_radius_le hε
   apply Nat.rfindOpt_dom.mpr
   exact ⟨k, e.numeric q k, by simp [hk']⟩
 
@@ -120,10 +122,10 @@ lemma fderiv_apply_single (a : Formula d) (i : Fin d) (x : Fin d → ℝ) :
   have h := hf.comp_hasDerivAt 0 hline
   simpa using h.unique (a.hasDerivAt_line i x 0)
 
-def evalAt (a : Formula d) (q : Fin d → ℚ) (ε : ℚ) : Part Ball :=
+def evalAt (a : Formula d) (q : Fin d → ℚ) (ε : ℚ) : Part RatBall :=
   match a with
-  | .const r => Part.some (Ball.exact r)
-  | .var i => Part.some (Ball.exact (q i))
+  | .const r => Part.some (RatBall.point r)
+  | .var i => Part.some (RatBall.point (q i))
   | .add a b => do
       let u ← a.evalAt q (ε / 2)
       let v ← b.evalAt q (ε / 2)
@@ -140,15 +142,6 @@ def evalAt (a : Formula d) (q : Fin d → ℚ) (ε : ℚ) : Part Ball :=
       let v ← e.approx u.center (ε / 2)
       pure ⟨v.center, v.radius + e.diff.bound * u.radius⟩
 
-lemma Ball.Covers.center_le {a : Ball} {x : ℝ} (h : a.Covers x) {B : ℚ}
-    (hB : |x| ≤ (B : ℝ)) : |a.center| ≤ B + a.radius := by
-  have he : |(a.center : ℝ)| ≤ (B : ℝ) + a.radius := by
-    calc
-      _ ≤ |(a.center : ℝ) - x| + |x| := by simpa using abs_sub_le (a.center : ℝ) x 0
-      _ ≤ (a.radius : ℝ) + B := add_le_add h hB
-      _ = _ := by ring
-  exact_mod_cast he
-
 lemma numeric_operand_bound (a : Formula d) (q : Fin d → ℚ) :
     |a.value (fun i => q i)| ≤ (a.bound (1 + ∑ i, |q i|) : ℝ) := by
   apply a.abs_value_le
@@ -161,17 +154,17 @@ lemma numeric_operand_bound (a : Formula d) (q : Fin d → ℚ) :
   exact_mod_cast (show |q i| ≤ |1 + (∑ j, |q j|)| by simpa [abs_of_nonneg hp] using h)
 
 lemma evalAt_spec (a : Formula d) (q : Fin d → ℚ) (ε : ℚ) (hε : 0 < ε)
-    {r : Ball} (hr : r ∈ a.evalAt q ε) :
-    r.Covers (a.value (fun i => q i)) ∧ r.radius ≤ ε := by
+    {r : RatBall} (hr : r ∈ a.evalAt q ε) :
+    r.Contains (a.value (fun i => q i)) ∧ r.radius ≤ ε := by
   induction a generalizing ε r with
   | const c =>
-    have he : r = Ball.exact c := Part.mem_some_iff.mp hr
+    have he : r = RatBall.point c := Part.mem_some_iff.mp hr
     subst r
-    exact ⟨Ball.covers_exact c, hε.le⟩
+    exact ⟨RatBall.contains_point c, hε.le⟩
   | var i =>
-    have he : r = Ball.exact (q i) := Part.mem_some_iff.mp hr
+    have he : r = RatBall.point (q i) := Part.mem_some_iff.mp hr
     subst r
-    exact ⟨Ball.covers_exact _, hε.le⟩
+    exact ⟨RatBall.contains_point _, hε.le⟩
   | add a b ha hb =>
     obtain ⟨u, hu, hrest⟩ := Part.mem_bind_iff.mp hr
     obtain ⟨v, hv, hr⟩ := Part.mem_bind_iff.mp hrest
@@ -194,8 +187,8 @@ lemma evalAt_spec (a : Formula d) (q : Fin d → ℚ) (ε : ℚ) (hε : 0 < ε)
     subst r
     obtain ⟨hu, hu'⟩ := ha _ hη hu
     obtain ⟨hv, hv'⟩ := hb _ hη hv
-    have huc := Ball.Covers.center_le hu (a.numeric_operand_bound q)
-    have hvc := Ball.Covers.center_le hv (b.numeric_operand_bound q)
+    have huc := hu.abs_center_le_add (a.numeric_operand_bound q)
+    have hvc := hv.abs_center_le_add (b.numeric_operand_bound q)
     have hu0 := hu.radius_nonneg
     have hv0 := hv.radius_nonneg
     have hη1 : η ≤ 1 := min_le_left _ _
@@ -228,15 +221,17 @@ lemma evalAt_spec (a : Formula d) (q : Fin d → ℚ) (ε : ℚ) (hε : 0 < ε)
     obtain ⟨hu, hu'⟩ := ha _ (div_pos hε hL) hu
     obtain ⟨hv, hv'⟩ := e.approx_spec _ _ hv
     refine ⟨?_, ?_⟩
-    · change |(v.center : ℝ) - e.value (a.value (fun i => q i))| ≤ _
+    · unfold RatBall.Contains
+      rw [abs_sub_comm]
+      change |(v.center : ℝ) - e.value (a.value (fun i => q i))| ≤ _
       have hd : |e.value u.center - e.value (a.value (fun i => q i))| ≤
           (e.diff.bound : ℝ) * |(u.center : ℝ) - a.value (fun i => q i)| :=
         e.lipschitz.dist_le_mul _ _
       have he : |e.value u.center - e.value (a.value (fun i => q i))| ≤
           (e.diff.bound : ℝ) * (u.radius : ℝ) :=
-        hd.trans (mul_le_mul_of_nonneg_left hu
+        hd.trans (mul_le_mul_of_nonneg_left hu.abs_center_sub
           (by exact_mod_cast e.diff.bound_nonneg))
-      exact (abs_sub_le _ _ _).trans (by simpa using add_le_add hv he)
+      exact (abs_sub_le _ _ _).trans (by simpa using add_le_add hv.abs_center_sub he)
     · change v.radius + e.diff.bound * u.radius ≤ ε
       have hmul := (le_div_iff₀ hL).mp hu'
       have hu0 := hu.radius_nonneg

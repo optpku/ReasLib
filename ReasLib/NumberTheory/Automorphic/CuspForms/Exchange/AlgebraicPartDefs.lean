@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.AuxiliaryPair
 import ReasLib.NumberTheory.Automorphic.CuspForms.Trace.GoodIdempotent
 
@@ -115,7 +120,7 @@ noncomputable def LValueData.kernelValue c f g h :=
   schurJet X.auxPair.κ (jetSeries _ c (X.auxPair.pairThetaKernel.ω ((1, g), 1, h) f)) *ᵥ 1
 
 attribute [local simp] Kernel.ω_ω LValueData.kernelValue AuxPair.κ detPow mixedWeight weylRep
-  rep_apply_apply
+  MonoidHom.apply_apply_eq_mul
 
 omit [WeilData E] in
 lemma LValueData.isLiftWeight : IsLiftWeight Unit n X.auxPair.κ

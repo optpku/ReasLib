@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.LocalTheorem
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.ComplexGauge
 
@@ -74,7 +79,7 @@ lemma formConst_mul_lintegral_le [Nonempty I] (hW : Place.IsBessel W 1)
   grw [← mul_one (ENNReal.ofReal _), ← setLIntegral_univ, ← Set.iUnion_eq_univ_iff (f := fun i ↦
     (hF.gauge (g i (99 * 𝔰.ϱ + 98))).positionsOfSize).2 fun x ↦
     (pow_unbounded_of_one_lt _ (by linarith)).imp
-    fun i e ↦ ⟨⟨⟩, fun _ _ ↦ (norm_apply_le_l2_opNorm ..).trans (e.le.trans ((o _ i _).trans_eq
+    fun i e ↦ ⟨⟨⟩, fun _ _ ↦ (Matrix.norm_entry_le_l2_opNorm ..).trans (e.le.trans ((o _ i _).trans_eq
     (pow_mul ..)))⟩, ← iUnion_disjointed, lintegral_iUnion_le, ← tsum_two_zpow_neg_add_one]
   simp [← ENNReal.tsum_mul_left, disjointed]; gcongr 1 with i; grw [lintegral_positions_le _ _ c hW
     hj hq (Θ := .ofReal ε * (hF.haarRatio * card I) ^ 2) ?_ sdiff_le (e := .ofReal

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
@@ -71,9 +77,34 @@ theorem totalNabla0SRealizes_unique {s : ℕ}
   rw [hcons] at e1 e2
   rw [e1, e2]
 
-def shiftEquiv (r : ℕ) : (m : ℕ) → Fin ((r + 1) + m) ≃ Fin (r + (m + 1))
-  | 0 => Equiv.refl _
-  | (m + 1) => frontExtendEquiv (shiftEquiv r m)
+omit [Module.Finite ℝ E] [I.Boundaryless] [IsManifold I 2 M] in
+omit [SigmaCompactSpace M] in
+theorem covStep_finCongr [FiniteDimensional Real E] {s t u : ℕ}
+    (g : SmoothRiemannianMetric I M) (h : s = t) (h' : t + 1 = u)
+    (Z : Tensor0SField (I := I) (M := M) (n := ∞) s) :
+    Tensor0SField.domDomCongr ∞ (finCongr h')
+      (covStep (I := I) g t (Tensor0SField.domDomCongr ∞ (finCongr h) Z)) =
+    Tensor0SField.domDomCongr ∞ (finCongr ((congrArg Nat.succ h).trans h'))
+      (covStep (I := I) g s Z) := by
+  subst t u
+  rfl
+
+omit [Module.Finite ℝ E] [I.Boundaryless] [IsManifold I 2 M] in
+omit [SigmaCompactSpace M] in
+/-- The recursive covariant derivative tower with new slots counted before the
+base slots agrees with `iterCov` after the canonical change of arity. -/
+theorem eq_iterCov_of_covStep [FiniteDimensional Real E] {r : ℕ}
+    (g : SmoothRiemannianMetric I M)
+    (T : Tensor0SField (I := I) (M := M) (n := ∞) r)
+    (F : ∀ m, Tensor0SField (I := I) (M := M) (n := ∞) (m + r))
+    (h0 : F 0 = Tensor0SField.domDomCongr ∞ (finCongr (Nat.add_comm r 0)) T)
+    (hs : ∀ m, F (m + 1) = Tensor0SField.domDomCongr ∞
+      (finCongr (Nat.succ_add m r).symm) (covStep (I := I) g (m + r) (F m))) (m : ℕ) :
+    F m = Tensor0SField.domDomCongr ∞ (finCongr (Nat.add_comm r m))
+      (iterCov (I := I) g r T m) := by
+  induction m with
+  | zero => exact h0
+  | succ m ih => rw [hs, ih, covStep_finCongr, iterCov_succ]
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] in
@@ -92,10 +123,6 @@ theorem iterCov_shift [FiniteDimensional Real E]
   | succ m ih =>
       simp only [shiftEquiv]
       rw [iterCov_succ, ih, covStep_domDomCongr, ← iterCov_succ]
-
-def frontExtendIter {s s' : ℕ} (e : Fin s ≃ Fin s') : (m : ℕ) → Fin (s + m) ≃ Fin (s' + m)
-  | 0 => e
-  | (m + 1) => frontExtendEquiv (frontExtendIter e m)
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] in
@@ -119,12 +146,9 @@ omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem normSq0S_iterCov_domDomCongr [FiniteDimensional Real E]
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gRef : SmoothRiemannianMetric I M) {s s' : ℕ} (e : Fin s ≃ Fin s')
     (Y : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) s) (m : ℕ) (x : M)
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) gRef x basis (identityInvMetric (Idx := Idx))) :
+      (n := (∞ : WithTop ℕ∞)) s) (m : ℕ) (x : M) :
     normSq0S (I := I) gRef x (s' + m)
         (iterCov (I := I) gRef s'
           (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) e Y) m x) =
@@ -133,19 +157,16 @@ theorem normSq0S_iterCov_domDomCongr [FiniteDimensional Real E]
   change normSq0S (I := I) gRef x (s' + m)
       (ContinuousMultilinearMap.domDomCongr (frontExtendIter e m)
         ((iterCov (I := I) gRef s Y m) x)) = _
-  exact normSq0S_domDomCongr (I := I) gRef x basis hinv (frontExtendIter e m)
+  exact normSq0S_domDomCongr (I := I) gRef x (frontExtendIter e m)
     (iterCov (I := I) gRef s Y m x)
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem normSq0S_iterCov_shift [FiniteDimensional Real E]
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (gRef : SmoothRiemannianMetric I M) {r : ℕ}
     (T : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) r) (m : ℕ) (x : M)
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : MetricInverseInBasis (I := I) gRef x basis (identityInvMetric (Idx := Idx))) :
+      (n := (∞ : WithTop ℕ∞)) r) (m : ℕ) (x : M) :
     normSq0S (I := I) gRef x (r + (m + 1)) (iterCov (I := I) gRef r T (m + 1) x) =
       normSq0S (I := I) gRef x ((r + 1) + m)
         (iterCov (I := I) gRef (r + 1) (covStep (I := I) gRef r T) m x) := by
@@ -153,7 +174,7 @@ theorem normSq0S_iterCov_shift [FiniteDimensional Real E]
   change normSq0S (I := I) gRef x (r + (m + 1))
       (ContinuousMultilinearMap.domDomCongr (shiftEquiv r m)
         ((iterCov (I := I) gRef (r + 1) (covStep (I := I) gRef r T) m) x)) = _
-  exact normSq0S_domDomCongr (I := I) gRef x basis hinv (shiftEquiv r m)
+  exact normSq0S_domDomCongr (I := I) gRef x (shiftEquiv r m)
     (iterCov (I := I) gRef (r + 1) (covStep (I := I) gRef r T) m x)
 
 omit [Module.Finite ℝ E] [I.Boundaryless] [IsManifold I 2 M] in
@@ -236,7 +257,7 @@ theorem iterCov_product_sqrtNormSq_le [FiniteDimensional Real E]
           (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x)) ≤
         Real.sqrt (normSq0S (I := I) gRef x s (A x)) *
           Real.sqrt (normSq0S (I := I) gRef x q (B x))
-      rw [normSq0S_product (I := I) gRef x basis hinv A B, Real.sqrt_mul hnn]
+      rw [tensor0SField_product_eq, normSq0S_prod, Real.sqrt_mul hnn]
   | succ m ih =>
       intro s q A B
       have hL : Real.sqrt (normSq0S (I := I) gRef x ((s + q + 1) + m)
@@ -251,10 +272,10 @@ theorem iterCov_product_sqrtNormSq_le [FiniteDimensional Real E]
               (iterCov (I := I) gRef q B (m - c) x)) := by
         rw [normSq0S_iterCov_domDomCongr (I := I) gRef (leibnizLeftEquiv s q)
           (tensor0SFieldProduct (∞ : WithTop ℕ∞)
-            (iterCov (I := I) gRef s A 1) B) m x basis hinv]
+            (iterCov (I := I) gRef s A 1) B) m x]
         refine le_trans (ih (iterCov (I := I) gRef s A 1) B) (le_of_eq ?_)
         refine Finset.sum_congr rfl fun c _ => ?_
-        rw [normSq0S_iterCov_shift (I := I) gRef A c x basis hinv, iterCov_one]
+        rw [normSq0S_iterCov_shift (I := I) gRef A c x, iterCov_one]
       have hR : Real.sqrt (normSq0S (I := I) gRef x ((s + q + 1) + m)
           (iterCov (I := I) gRef (s + q + 1)
             (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (leibnizRightEquiv s q)
@@ -266,10 +287,10 @@ theorem iterCov_product_sqrtNormSq_le [FiniteDimensional Real E]
               (iterCov (I := I) gRef q B (m - c + 1) x)) := by
         rw [normSq0S_iterCov_domDomCongr (I := I) gRef (leibnizRightEquiv s q)
           (tensor0SFieldProduct (∞ : WithTop ℕ∞)
-            A (iterCov (I := I) gRef q B 1)) m x basis hinv]
+            A (iterCov (I := I) gRef q B 1)) m x]
         refine le_trans (ih A (iterCov (I := I) gRef q B 1)) (le_of_eq ?_)
         refine Finset.sum_congr rfl fun c _ => ?_
-        rw [normSq0S_iterCov_shift (I := I) gRef B (m - c) x basis hinv, iterCov_one]
+        rw [normSq0S_iterCov_shift (I := I) gRef B (m - c) x, iterCov_one]
       calc Real.sqrt (normSq0S (I := I) gRef x ((s + q) + (m + 1))
               (iterCov (I := I) gRef (s + q)
                 (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) (m + 1) x))
@@ -279,7 +300,7 @@ theorem iterCov_product_sqrtNormSq_le [FiniteDimensional Real E]
                   (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) 1) m
                       x)) := by
             rw [normSq0S_iterCov_shift (I := I) gRef
-              (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) m x basis hinv,
+              (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B) m x,
               ← iterCov_one]
         _ ≤ Real.sqrt (normSq0S (I := I) gRef x ((s + q + 1) + m)
                 (iterCov (I := I) gRef (s + q + 1)
@@ -374,7 +395,7 @@ theorem iterCov_smulF_le [FiniteDimensional Real E]
     normSq0S_iterCov_domDomCongr (I := I) gRef (finCongr (Nat.zero_add q))
       (tensor0SFieldProduct (∞ : WithTop ℕ∞)
         (Tensor0SField.fromScalarField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-          (∞ : WithTop ℕ∞) φ hφ) B) m x basis hinv]
+          (∞ : WithTop ℕ∞) φ hφ) B) m x]
   exact iterCov_product_sqrtNormSq_le (I := I) gRef x basis hinv m
     (Tensor0SField.fromScalarField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (∞ : WithTop ℕ∞) φ hφ) B

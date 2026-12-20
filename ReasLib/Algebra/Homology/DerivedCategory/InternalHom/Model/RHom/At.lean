@@ -2,11 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.HomComplex.Derived.Over
+public import Mathlib.CategoryTheory.Localization.Prod
+public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Comparison
+public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.Homotopy.Comparison
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
+public import ReasLib.Algebra.Homology.CochainComplex.KInjective.FunctorialResolution
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value.Explicit
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

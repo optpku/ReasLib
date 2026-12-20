@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor
-public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor.Comparison
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Basic
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced.Cochain
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.Tactic.CrossRefAttribute
 

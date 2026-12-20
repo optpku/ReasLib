@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -34,7 +41,8 @@ variable {A : Type u₁} {B : Type u₂}
 
 /-- The degree-`n` cohomology functor of the total bounded-below right-derived value of `F`,
 computed using the localization model `Q`. -/
-@[stacks 015H "bounded-below total right-derived cohomology functor"]
+@[stacks 015H "bounded-below total right-derived cohomology functor",
+  stacks 015X "functorial derived-functor spectral-sequence abutment"]
 noncomputable abbrev cohomologyFunctor
     (F : A ⥤ B) [F.Additive]
     {E : Type u₃} [Category.{v₃} E]
@@ -46,13 +54,10 @@ noncomputable abbrev cohomologyFunctor
   valueFunctor F.toBoundedBelowDerived Q ⋙
     DerivedCategory.Plus.homologyFunctor B n
 
-namespace cohomologyFunctor
-
-end cohomologyFunctor
-
 /-- The degree-`n` cohomology object of the total bounded-below right-derived value of `F` at
 `K`, computed using the localization model `Q`. -/
-@[stacks 015H "bounded-below total right-derived cohomology"]
+@[stacks 015H "bounded-below total right-derived cohomology",
+  stacks 015X "derived-functor spectral-sequence abutment"]
 noncomputable abbrev cohomology
     (F : A ⥤ B) [F.Additive]
     {E : Type u₃} [Category.{v₃} E]
@@ -64,7 +69,8 @@ noncomputable abbrev cohomology
   (cohomologyFunctor F Q n).obj K
 
 /-- The map on bounded-below right-derived cohomology induced by a cochain map. -/
-@[stacks 015H "bounded-below total right-derived cohomology map"]
+@[stacks 015H "bounded-below total right-derived cohomology map",
+  stacks 015X "functorial derived-functor spectral-sequence abutment"]
 noncomputable abbrev cohomologyMap
     (F : A ⥤ B) [F.Additive]
     {E : Type u₃} [Category.{v₃} E]

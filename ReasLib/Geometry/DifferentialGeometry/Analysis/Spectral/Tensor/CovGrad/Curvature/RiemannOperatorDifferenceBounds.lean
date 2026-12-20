@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
@@ -9,9 +15,7 @@ open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metri
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -28,7 +32,7 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -42,51 +46,14 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma gNorm_self_triangle
-    (g : SmoothRiemannianMetric I M) (x : M) (a b : TangentSpace I x) :
-    Real.sqrt (g.inner x (a + b) (a + b)) ≤
-      Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) := by
-  have haa : 0 ≤ g.inner x a a := metric_inner_self_nonneg (I := I) (M := M) g x a
-  have hbb : 0 ≤ g.inner x b b := metric_inner_self_nonneg (I := I) (M := M) g x b
-  have hcs : g.inner x a b ≤ Real.sqrt (g.inner x a a) * Real.sqrt (g.inner x b b) := by
-    refine le_trans (le_abs_self _) ?_
-    exact abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g x a b
-  have hexpand : g.inner x (a + b) (a + b) =
-      g.inner x a a + 2 * g.inner x a b + g.inner x b b := by
-    have h1 : g.inner x (a + b) (a + b) =
-        g.inner x a (a + b) + g.inner x b (a + b) := by
-      rw [map_add (g.inner x), add_apply]
-    have h2 : g.inner x a (a + b) = g.inner x a a + g.inner x a b :=
-      map_add (g.inner x a) a b
-    have h3 : g.inner x b (a + b) = g.inner x b a + g.inner x b b :=
-      map_add (g.inner x b) a b
-    have h4 : g.inner x b a = g.inner x a b := g.symm x b a
-    rw [h1, h2, h3, h4]; ring
-  have hsum_nn : 0 ≤ Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) :=
-    add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  rw [show Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) =
-      Real.sqrt ((Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b)) ^ 2) from
-    (Real.sqrt_sq hsum_nn).symm]
-  refine Real.sqrt_le_sqrt ?_
-  rw [hexpand]
-  have hsq : (Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b)) ^ 2 =
-      g.inner x a a + 2 * (Real.sqrt (g.inner x a a) * Real.sqrt (g.inner x b b)) +
-        g.inner x b b := by
-    rw [add_sq, Real.sq_sqrt haa, Real.sq_sqrt hbb]; ring
-  rw [hsq]
-  linarith [hcs]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 omit [FiniteDimensional ℝ E] in
 private lemma gNorm_self_sub_triangle
     (g : SmoothRiemannianMetric I M) (x : M) (a b : TangentSpace I x) :
     Real.sqrt (g.inner x (a - b) (a - b)) ≤
       Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) := by
-  have h := gNorm_self_triangle (I := I) (M := M) g x a (-b)
+  have h := SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g x a (-b)
   have hnb : g.inner x (-b) (-b) = g.inner x b b := by
     rw [map_neg (g.inner x), neg_apply, map_neg, neg_neg]
   rw [hnb] at h
@@ -321,7 +288,7 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
         (C0 ^ 2 * B ^ 2) * Sv * Sw * Su + (C0 ^ 2 * B ^ 2) * Sv * Sw * Su :=
       le_trans (gNorm_self_sub_triangle (I := I) (M := M) g₀ x Q1 Q2)
         (add_le_add hQ1_bd hQ2_bd)
-    have htri := gNorm_self_triangle (I := I) (M := M) g₀ x (A1 - A2) (Q1 - Q2)
+    have htri := SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g₀ x (A1 - A2) (Q1 - Q2)
     calc Real.sqrt (g₀.inner x ((A1 - A2) + (Q1 - Q2)) ((A1 - A2) + (Q1 - Q2)))
         ≤ Real.sqrt (g₀.inner x (A1 - A2) (A1 - A2)) +
             Real.sqrt (g₀.inner x (Q1 - Q2) (Q1 - Q2)) := htri

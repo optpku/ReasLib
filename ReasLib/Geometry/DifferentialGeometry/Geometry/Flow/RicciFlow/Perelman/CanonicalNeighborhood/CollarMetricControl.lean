@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Sphere.Round.Distance
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
@@ -275,43 +282,8 @@ theorem exists_roundSphere_path_length_bound :
         ContMDiffOn 𝓘(ℝ, ℝ) I2 1 gamma (Icc (0 : ℝ) 1) ∧
         metricPathELength (Geometry.roundMetric (E := ThreeSpace) (n := 2)) gamma 0 1 <
           ENNReal.ofReal B := by
-  let h := Geometry.roundMetric (E := ThreeSpace) (n := 2)
-  let : RiemannianBundle (fun x : Sphere 2 => TangentSpace I2 x) :=
-    ⟨h.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 2))
-      (fun x : Sphere 2 => TangentSpace I2 x) :=
-    ⟨⟨h.inner, h.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank
-      (by simp [ThreeSpace] : 1 < Module.finrank ℝ ThreeSpace)) (0 : ThreeSpace)
-      (by norm_num : (0 : ℝ) ≤ 1))
-  let p : Sphere 2 := Classical.arbitrary _
-  have hfinite (x y : Sphere 2) : Manifold.riemannianEDist I2 x y ≠ ⊤ :=
-    Geometry.Riemannian.Exponential.riemannianEDist_ne_top (I := I2) x y
-  have hcont : Continuous (fun x : Sphere 2 => (Manifold.riemannianEDist I2 p x).toReal) := by
-    have hc : Continuous (fun x : Sphere 2 => Manifold.riemannianEDist I2 p x) :=
-      (Geometry.Riemannian.Exponential.continuous_riemannianEDist_to (I := I2) p).congr
-        (fun _ => Manifold.riemannianEDist_comm)
-    apply continuous_iff_continuousAt.mpr
-    intro x
-    exact (ENNReal.continuousAt_toReal (hfinite p x)).comp hc.continuousAt
-  obtain ⟨B, hB⟩ := (isCompact_univ : IsCompact (univ : Set (Sphere 2))).bddAbove_image hcont.continuousOn
-  have hradial (x : Sphere 2) : Manifold.riemannianEDist I2 p x ≤ ENNReal.ofReal (max B 0) := by
-    rw [← ENNReal.ofReal_toReal (hfinite p x)]
-    exact ENNReal.ofReal_le_ofReal ((hB ⟨x, mem_univ _, rfl⟩).trans (le_max_left B 0))
-  refine ⟨2 * max B 0 + 1, by positivity, ?_⟩
-  intro x y
-  apply exists_lt_of_edistOf_lt h
-  change Manifold.riemannianEDist I2 x y < _
-  calc
-    _ ≤ Manifold.riemannianEDist I2 x p + Manifold.riemannianEDist I2 p y :=
-      Manifold.riemannianEDist_triangle
-    _ = Manifold.riemannianEDist I2 p x + Manifold.riemannianEDist I2 p y := by
-      rw [Manifold.riemannianEDist_comm (I := I2) (x := x) (y := p)]
-    _ ≤ ENNReal.ofReal (max B 0) + ENNReal.ofReal (max B 0) := add_le_add (hradial x) (hradial y)
-    _ = ENNReal.ofReal (2 * max B 0) := by
-      rw [two_mul, ENNReal.ofReal_add (le_max_right _ _) (le_max_right _ _)]
-    _ < _ := (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by linarith)
+  exact ⟨4, by norm_num, Geometry.exists_roundMetric_path_length_lt
+    (n := 2) le_rfl Real.pi_lt_four⟩
 
 omit [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] in
 theorem exists_transverse_shortcuts_uniform_in_manifold :

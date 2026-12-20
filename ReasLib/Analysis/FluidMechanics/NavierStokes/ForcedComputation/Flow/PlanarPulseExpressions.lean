@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarPulseExpressions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarPulse
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.SuspensionExpressions
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.ExpressionCompiler
@@ -28,7 +33,7 @@ theorem quadratic_valid {L a b c d p : ℚ} (hL : 0 < L) (hab : a < b) (hcd : c 
 
 theorem quadratic_body (L a b c d p : ℚ) (x : ℝ) :
     (quadratic L a b c d p).body.val x =
-      (x - p) ^ 2 * closedCutoff a b c d x := by
+      (x - p) ^ 2 * Real.smoothWindow a b c d x := by
   simp only [quadratic, ProfileExpr.val, ProfileExpr.val_potential, Rat.cast_neg]
   ring
 
@@ -39,7 +44,7 @@ theorem intervalPulse_valid {a b : ℚ} (hab : a < b) : (intervalPulse a b).Vali
   refine ⟨by norm_num [intervalPulse], ?_⟩
   dsimp [intervalPulse]
   rw [ProfileExpr.val_diff, ProfileExpr.val_ramp]
-  exact (smoothPulse_support (by exact_mod_cast hab)).trans Set.Ioo_subset_Icc_self
+  exact (Real.smoothPulse.support_subset (by exact_mod_cast hab)).trans Set.Ioo_subset_Icc_self
 
 theorem val_on_unit {p : PeriodicExpr} (hp : p.Valid) (hperiod : p.period = 1)
     (hl : 0 < p.lower) (hu : p.upper < 1) {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
@@ -135,7 +140,7 @@ def Pulse.InUnit (p : Pulse) : Prop :=
     0 < p.rectangle.lower j - 2 * p.collar ∧ p.rectangle.upper j + 2 * p.collar < 1
 
 def Pulse.axisMask (p : Pulse) (j : Fin 2) (x : ℝ) : ℝ :=
-  closedCutoff (p.rectangle.lower j - 2 * p.collar) (p.rectangle.lower j - p.collar)
+  Real.smoothWindow (p.rectangle.lower j - 2 * p.collar) (p.rectangle.lower j - p.collar)
     (p.rectangle.upper j + p.collar) (p.rectangle.upper j + 2 * p.collar) x
 
 theorem Pulse.axisCutoff_on_unit {p : Pulse} (hp : p.Valid) (hu : p.InUnit) (j : Fin 2)
@@ -213,7 +218,7 @@ theorem Pulse.spatialExpression_on_unit {p : Pulse} (hp : p.Valid) (hu : p.InUni
 theorem Pulse.expression_on_unit {p : Pulse} (hp : p.Valid) (hu : p.InUnit)
     (y : SpaceTime) (hx : y.2 0 ∈ Icc (0 : ℝ) 1) (hy : y.2 1 ∈ Icc (0 : ℝ) 1)
     (hz : y.2 2 ∈ Icc (0 : ℝ) 1) :
-    p.expression.val y = smoothPulse p.start p.finish (y.2 2) * p.hamiltonian (horizontal y.2) := by
+    p.expression.val y = Real.smoothPulse p.start p.finish (y.2 2) * p.hamiltonian (horizontal y.2) := by
   have ht := PeriodicExpr.val_on_unit (PeriodicExpr.intervalPulse_valid hp.2) rfl hu.1 hu.2.1 hz
   change (PeriodicExpr.intervalPulse p.start p.finish).val (y.2 2) * p.spatialExpression.val y = _
   rw [ht, p.spatialExpression_on_unit hp hu y hx hy]

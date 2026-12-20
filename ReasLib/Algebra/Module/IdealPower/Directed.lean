@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Data.PNat.Basic
 public import ReasLib.Algebra.Module.IdealPower.Predicate
-public import ReasLib.Algebra.Module.Submodule.DirectedColimit
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
 
 /-!
 # Directed systems of ideal-power annihilator stages

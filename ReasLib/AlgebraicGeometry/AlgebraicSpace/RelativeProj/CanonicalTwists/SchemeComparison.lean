@@ -2,18 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.CanonicalTwists.Psi
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.AffineSectionRing
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Associated.Affine
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.DegreeOpen
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Affine
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.TensorProductBaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.CanonicalTwists.Quasicoherent
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.AffineModel
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.AffineSectionRing.Map
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.CanonicalTwists.Pushforward
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.Quasicoherent
 
 /-!
 # Scheme comparison of canonical relative-Proj twists

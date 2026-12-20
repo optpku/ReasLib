@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -8,7 +13,10 @@ module
 
 public import ReasLib.Optimization.DFP.AbstractSecantStep.Wolfe
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.ExactCycle.Transport
-public import ReasLib.Optimization.DFP.TwoPhaseOrbit.StepDescent
+public import ReasLib.Analysis.Normed.QuadraticBounds
+public import ReasLib.Optimization.DFP.AbstractSecantStep.PhaseBounds
+public import ReasLib.Optimization.DFP.TwoPhaseOrbit.StepDescent.CorrectionRatio
+public import ReasLib.Optimization.DFP.TwoPhaseOrbit.StepDescent.StepRatio
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.RealizedObjective.DecreaseRatio
 public import ReasLib.Optimization.DFP.TwoPhaseControls.LineRatio
 import ReasLib.LinearAlgebra.Matrix.OrthogonalTransport

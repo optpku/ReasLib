@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/DetectorReference.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorTiming
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.ScalarCharacteristics
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.PullbackMass
@@ -15,11 +20,11 @@ open ShearFlows
 open scoped ContDiff
 
 def detectorInjectionFraction (C L n : ℕ) (t : ℝ) : ℝ :=
-  smoothRamp 0 1 ((t - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ))
+  Real.smoothStep 0 1 ((t - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ))
 
 def detectorInjectionRate (C L n : ℕ) (t : ℝ) : ℝ :=
   (duration C L n : ℝ)⁻¹ *
-    smoothPulse 0 1 ((t - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ))
+    Real.smoothPulse 0 1 ((t - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ))
 
 def detectorReference (Ψ : ℝ → ℝ → Plane → Plane) (C L n : ℕ)
     (t : ℝ) (x : Plane) : ℝ :=
@@ -28,32 +33,32 @@ def detectorReference (Ψ : ℝ → ℝ → Plane → Plane) (C L n : ℕ)
 
 theorem detectorInjectionFraction_smooth (C L n : ℕ) :
     ContDiff ℝ ∞ (detectorInjectionFraction C L n) :=
-  (smoothRamp_smooth 0 1).comp ((contDiff_id.sub contDiff_const).div_const _)
+  (Real.smoothStep.contDiff 0 1).comp ((contDiff_id.sub contDiff_const).div_const _)
 
 theorem detectorInjectionFraction_hasDerivAt (C L n : ℕ) (t : ℝ) :
     HasDerivAt (detectorInjectionFraction C L n) (detectorInjectionRate C L n t) t := by
-  change HasDerivAt (fun r => smoothRamp 0 1
+  change HasDerivAt (fun r => Real.smoothStep 0 1
     ((r - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ))) _ t
-  have hr := ((smoothRamp_smooth 0 1).differentiable (by simp)
+  have hr := ((Real.smoothStep.contDiff 0 1).differentiable (by simp)
     ((t - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ))).hasDerivAt
   have ha := ((hasDerivAt_id t).sub_const (2 * ((n : ℝ) + 1))).div_const
     (duration C L n : ℝ)
   convert hr.comp t ha using 1 <;>
-    simp only [detectorInjectionRate, smoothPulse, Function.comp_def, id_eq,
+    simp only [detectorInjectionRate, Real.smoothPulse, Function.comp_def, id_eq,
       div_eq_mul_inv, one_mul, mul_comm]
 
 theorem detectorInjectionFraction_after (C L n : ℕ) {t : ℝ}
     (ht : 2 * ((n : ℝ) + 1) + (duration C L n : ℝ) ≤ t) :
     detectorInjectionFraction C L n t = 1 := by
   have hd : (0 : ℝ) < duration C L n := by exact_mod_cast duration_pos C L n
-  apply smoothRamp_after (by norm_num : (0 : ℝ) < 1)
+  apply Real.smoothStep.eq_one (by norm_num : (0 : ℝ) < 1)
   apply (le_div_iff₀ hd).mpr
   linarith
 
 theorem detectorReference_range (Ψ : ℝ → ℝ → Plane → Plane)
     (C L n : ℕ) (t : ℝ) (x : Plane) :
     detectorReference Ψ C L n t x ∈ Set.Icc (0 : ℝ) 1 := by
-  have hθ := smoothRamp_range 0 1
+  have hθ := Real.smoothStep.mem_Icc 0 1
     ((t - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ))
   have hg := detectorBump_range (by exact_mod_cast width_pos L n)
     (detector_width_small L n) (Ψ (detectorPhase C L n t) (-(detectorPhase C L n t)) x)
@@ -83,7 +88,7 @@ theorem detectorRate_or_phase_zero (C L n : ℕ) (t : ℝ) :
       apply (le_div_iff₀ hd).mpr
       linarith
     simp only [detectorInjectionRate,
-      smoothPulse_after (by norm_num : (0 : ℝ) < 1) ha, mul_zero]
+      Real.smoothPulse.eq_zero_of_ge (by norm_num : (0 : ℝ) < 1) ha, mul_zero]
 
 theorem detectorReference_smooth {Ψ : ℝ → ℝ → Plane → Plane}
     (hback : ContDiff ℝ ∞ (fun y : ℝ × Plane => Ψ y.1 (-y.1) y.2))
@@ -168,7 +173,7 @@ theorem detectorReference_mass {V : ℝ → Plane → Plane}
     rw [pullbackScalar_mass hΨ hV hp hdiv hback (detectorBump_smooth hb)
       (detectorBump_periodic (width L n : ℝ))]
   rw [he]
-  have hθ := smoothRamp_range 0 1
+  have hθ := Real.smoothStep.mem_Icc 0 1
     ((t - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ))
   exact ⟨mul_nonneg hθ.1 hmass.1,
     (mul_le_mul_of_nonneg_right hθ.2 hmass.1).trans (by simpa using hmass.2)⟩

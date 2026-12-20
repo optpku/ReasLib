@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.First
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.Morrey
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantDerivativeBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
@@ -184,7 +190,7 @@ theorem operatorFieldApplication_h2cov_uniform
               simp only [W, iteratedCovGrad_succ,
                 iteratedCovGrad_zero, Nat.add_zero]
       _ = ‖iteratedCovGrad (I := I) g 0 2 (1 + 1) U‖ :=
-        iteratedCovGrad_comp_norm (I := I) (M := M) g 2 1 1 U
+        Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 1 1 U
       _ ≤ Ch * N := by norm_num at hpick ⊢; exact hpick
   have hΦsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 3 2 x
@@ -264,7 +270,7 @@ theorem operatorFieldApplication_h2cov_uniform
             (slotExtend (I := I) (M := M) g 3 2 Φ)
             (covGrad (I := I) (M := M) g 0 3 W) by
       dsimp [Y]
-      exact covGrad_operatorFieldApplication_eq (I := I) (M := M) g 3 2 Φ W]
+      exact DifferentialGeometry.Analysis.Spectral.covGrad_operatorFieldApply_eq (I := I) (M := M) g 3 2 Φ W]
     calc
       _ ≤ ‖operatorFieldApply (I := I) (M := M) g 3 3
               (covGrad (I := I) (M := M) g 3 2 Φ) W‖ +
@@ -357,17 +363,17 @@ theorem operatorFieldApplication_h23_uniform
       ‖iteratedCovGrad (I := I) g 0 3 0 V‖ =
         ‖iteratedCovGrad (I := I) g 0 2 1 U‖ := by
     with_unfolding_all
-      exact iteratedCovGrad_comp_norm (I := I) (M := M) g 2 1 0 U
+      exact Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 1 0 U
   have hV1 :
       ‖iteratedCovGrad (I := I) g 0 3 1 V‖ =
         ‖iteratedCovGrad (I := I) g 0 2 2 U‖ := by
     with_unfolding_all
-      exact iteratedCovGrad_comp_norm (I := I) (M := M) g 2 1 1 U
+      exact Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 1 1 U
   have hV2 :
       ‖iteratedCovGrad (I := I) g 0 3 2 V‖ =
         ‖iteratedCovGrad (I := I) g 0 2 3 U‖ := by
     with_unfolding_all
-      exact iteratedCovGrad_comp_norm (I := I) (M := M) g 2 1 2 U
+      exact Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 1 2 U
   have hVjet :
       (∑ j ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 0 3 j V‖ ^ 2) ≤
@@ -395,7 +401,7 @@ theorem operatorFieldApplication_h23_uniform
               simp only [W, iteratedCovGrad_succ,
                 iteratedCovGrad_zero, Nat.add_zero]
       _ = ‖iteratedCovGrad (I := I) g 0 2 (2 + 1) U‖ :=
-        iteratedCovGrad_comp_norm (I := I) (M := M) g 2 2 1 U
+        Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 2 1 U
       _ ≤ Ch * N := by norm_num at hpick ⊢; exact hpick
   have hΦsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 4 2 x
@@ -484,7 +490,7 @@ theorem operatorFieldApplication_h23_uniform
             (slotExtend (I := I) (M := M) g 4 2 Φ)
             (covGrad (I := I) (M := M) g 0 4 W) by
       dsimp [Y]
-      exact covGrad_operatorFieldApplication_eq (I := I) (M := M) g 4 2 Φ W]
+      exact DifferentialGeometry.Analysis.Spectral.covGrad_operatorFieldApply_eq (I := I) (M := M) g 4 2 Φ W]
     calc
       _ ≤ ‖operatorFieldApply (I := I) (M := M) g 4 3
               (covGrad (I := I) (M := M) g 4 2 Φ) W‖ +

@@ -1,7 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Approximation.Composition.ForwardBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
-
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -36,7 +41,6 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ 
 section Composition
 
 open TopologicalSpace
-
 
 noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
     {P : Type u} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
@@ -334,11 +338,7 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
     have hsub := iterCov_sub (I := I) h' 2 D₂.reverse.pullback
       (Tensor0SBundle.metricTensorField (I := I) h') (r' + 1)
     rw [hδ₀rdef, hsub, iterCov_metric_zero, sub_zero]
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) h' y
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) h' basis hON
-    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) D₂.reverse.pullback h' (r' + 1) basis hinv]
+    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) D₂.reverse.pullback h' (r' + 1)]
     calc tensor02CovDerivNormWith (I := I) (r' + 1) D₂.reverse.pullback h' h' y
         ≤ cov' := D₂.reverse.cov_small (r' + 1) (by omega) hrp y hyΦ'K₂
       _ ≤ q := hq_cov
@@ -348,12 +348,8 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
         ≤ q := by
     intro hNVP y hyVP j hj1 hjp
     obtain ⟨hyK₂, _, _⟩ := hVPimgK₂ y hyVP
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) G₂r y
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) G₂r basis hON
     rw [← tensor02CovDerivNormWith_eq_iterCov (I := I)
-      (Tensor0SBundle.metricTensorField (I := I) h') G₂r j basis hinv]
+      (Tensor0SBundle.metricTensorField (I := I) h') G₂r j]
     rw [hgKrtow hNVP j y hyVP]
     calc tensor02CovDerivNormWith (I := I) j D₂.forward.pullback h h
           ((Φ'.symm : P → N) y)
@@ -364,11 +360,7 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
         (iterCov (I := I) G₂r 2 δ₁r k y)) ≤ e1 := by
     intro hNVP y hyVP k hkp
     obtain ⟨hyK₂, hyU₁image, hyt⟩ := hVPimgK₂ y hyVP
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) G₂r y
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) G₂r basis hON
-    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) δ₁r G₂r k basis hinv]
+    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) δ₁r G₂r k]
     rw [hδ₁rtow hNVP k y hyVP]
     rcases Nat.eq_zero_or_pos k with hk0 | hk1
     · subst hk0
@@ -448,12 +440,12 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
         (P₂r - D₂.reverse.pullback) (a' + 1)
       have hx1 := DFunLike.congr_fun hfe y
       have hx2 := DFunLike.congr_fun hx1
-        (fun q => slots ((acEquiv (a' + 1)).symm q))
+        (fun q => slots ((finCongr (Nat.add_comm 2 (a' + 1))).symm q))
       change _ = (ContinuousMultilinearMap.domDomCongr
-        (acEquiv (a' + 1)) _) _ at hx2
+        (finCongr (Nat.add_comm 2 (a' + 1))) _) _ at hx2
       rw [ContinuousMultilinearMap.domDomCongr_apply] at hx2
-      have hslots : (fun q => slots ((acEquiv (a' + 1)).symm
-          ((acEquiv (a' + 1)) q))) = slots := by
+      have hslots : (fun q => slots ((finCongr (Nat.add_comm 2 (a' + 1))).symm
+          ((finCongr (Nat.add_comm 2 (a' + 1))) q))) = slots := by
         funext q
         rw [Equiv.symm_apply_apply]
       rw [hslots] at hx2
@@ -475,11 +467,7 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
       rw [hsplit, iterCov_sub, iterCov_sub, iterCov_metric_zero, sub_zero]
       simp only [ContMDiffSection.coe_sub, Pi.sub_apply]
       rw [Tensor0SBundle.Tensor0SSpace.eval_sub, hgermzrI slots, sub_zero]
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) h' y
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) h' basis hON
-    rw [tensor02CovDerivNormWith_eq_iterCov (I := I) Pr h' (a' + 1) basis hinv, hdecI]
+    rw [tensor02CovDerivNormWith_eq_iterCov (I := I) Pr h' (a' + 1), hdecI]
     exact hCpr y hyVP (a' + 1) (by omega) hap
   have hc0Pr : ∀ y ∈ (Ψ : M → P) '' K,
       metricTensorErrorNorm (I := I) Pr h' y ≤ c0' + c0 * (1 + q) := by

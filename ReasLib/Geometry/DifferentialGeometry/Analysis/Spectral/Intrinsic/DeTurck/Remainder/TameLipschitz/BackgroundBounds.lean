@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.MoserTameProduct
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.ProductTwoTerm
@@ -35,7 +41,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
@@ -53,32 +58,9 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature (chartRiemannTensor)
-open DifferentialGeometry.Integral.DivergenceTheorem
-  (extChartAt_target_subset_interior_of_boundaryless)
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField
-  pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness
-  linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero
-  exists_linearizedRicci_covariantJet_coeffFields ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply
-  linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz
-  linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff
-  linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff
-  linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth
-  linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff
-  exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand
-  unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm
-  ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection
-  riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
-open DifferentialGeometry.PDE.DeTurck (deTurckVF)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-  (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
-  ricciTensor_realized_sub_eq_integral_linearizedRicci linearizedRicciAt_eq_deriv_chartSum_on_Ioo
-  realizedRicciChartSum
-  hasDerivAt_realizedRicciChartSum metricPerturbationPath)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (symmAbsorbedCoeff symmAbsorbedCoeff_operatorFieldApplication_eq exists_iteratedCovGrad_unitModel_domDomCongrSection
-  symmAbsorbedCoeff_riemannianFiberNormSq_le symmAbsorbedCoeff_jet_le)
+  (unitModel smoothCcTensor_ext_of_unitModel unitTensor unitModel_eq_ccTensorBilin ccTensor02Symm
+   smoothCcTensorBilinForm_ccTensor02Symm)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -89,21 +71,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance instCompleteSpaceE_tame : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
-open DifferentialGeometry.Analysis.Spectral.DeTurck (cometricLmodel)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-  (lieDeTurckChartSlope deriv_metricPerturbationPath_chartLieDeTurckComp_eq_chartSlope)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieCoeffField
-  deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth
-  deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection
-  deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib
-  domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA
-  deTurckLieSecondOrderDivSlotPermAT traceHessianCoeff_toSection)
 
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-  (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem)
 open Analysis.Parabolic.TensorSpectral
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -243,7 +211,7 @@ private theorem eq_metricDifferenceCcTensor_of_inner_add (g₀ g₁ : SmoothRiem
       refine congrArg _ ?_
       funext k
       fin_cases k <;> rfl]
-    rw [unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀
+    rw [unitModel_eq_ccTensorBilin (I := I) (M := M) g₀
       (ccTensor02Symm (I := I) (M := M) g₀ P) x (m 0) (m 1)]
     rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ P x (m 0) (m 1)]
     rw [htie x (m 0) (m 1)]
@@ -414,7 +382,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_bgRDiffDecompositionRemainderField
     fun i => by
       have h1 : (0 : ℝ) ≤ diagonalGridGrowthFactor (E := E) i *
           ∑ i' ∈ Finset.range (i + 1), CB i' * ∑ l ∈ Finset.range (i + 1 - i'), SW l :=
-        mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) i)
+        mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) i)
           (Finset.sum_nonneg fun i' _ => mul_nonneg (hCB_nn i')
             (Finset.sum_nonneg fun l _ => hSW_nn l))
       have h2 := hCS_nn i
@@ -477,7 +445,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_bgRDiffDecompositionRemainderField
       (diagonalGridGrowthFactor (E := E) i *
         ∑ i' ∈ Finset.range (i + 1), CB i' * ∑ l ∈ Finset.range (i + 1 - i'), SW l) * w := by
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
       (I := I) (M := M) g₀ i 2 2 2
       (Analysis.Parabolic.TensorSpectral.ricciOrderZeroBackgroundCurvatureCoeffField
           (I := I) (M := M) g₀ g₁
@@ -493,7 +461,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_bgRDiffDecompositionRemainderField
       refine Finset.sum_congr rfl (fun i' _ => ?_)
       ring
     rw [hrhs]
-    refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) i)
+    refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) i)
     refine Finset.sum_le_sum (fun i' hi' => ?_)
     have hi'le : i' ≤ i := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi')
     have hBGi' : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i') x

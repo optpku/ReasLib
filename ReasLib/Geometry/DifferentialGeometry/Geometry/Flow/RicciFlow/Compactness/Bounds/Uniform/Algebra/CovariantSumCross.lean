@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.FixedDomain
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
@@ -9,8 +15,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ConnectionDiffe
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.Analysis.Matrix.Order
 open DifferentialGeometry.PDE.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -27,98 +31,6 @@ open DifferentialGeometry.Integral.Measure
 namespace DifferentialGeometry
 namespace PDE
 namespace RicciFlow
-
-section MatrixDet
-
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-private lemma eigenvalues_le_of_rayleigh
-    {A : Matrix ι ι ℝ} {a : ℝ} (hA : A.IsHermitian)
-    (hray : ∀ v : EuclideanSpace ℝ ι, ‖v‖ = 1 →
-      RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v)) ≤ a) :
-    ∀ i, hA.eigenvalues i ≤ a := by
-  intro i
-  rw [hA.eigenvalues_eq i]
-  exact hray (hA.eigenvectorBasis i) (hA.eigenvectorBasis.norm_eq_one i)
-
-private lemma det_le_one_of_rayleigh
-    {A : Matrix ι ι ℝ} (hA : A.PosSemidef)
-    (hray : ∀ v : EuclideanSpace ℝ ι, ‖v‖ = 1 →
-      RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v)) ≤ 1) :
-    A.det ≤ 1 := by
-  rw [hA.isHermitian.det_eq_prod_eigenvalues]
-  refine Finset.prod_le_one₀ (fun i _ => ?_) (fun i _ => ?_)
-  · exact_mod_cast hA.eigenvalues_nonneg i
-  · exact_mod_cast eigenvalues_le_of_rayleigh hA.isHermitian hray i
-
-private lemma det_le_one_of_dotProduct
-    {A : Matrix ι ι ℝ} (hA : A.PosSemidef)
-    (hray : ∀ x : ι → ℝ, x ⬝ᵥ (A *ᵥ x) ≤ x ⬝ᵥ x) :
-    A.det ≤ 1 := by
-  refine det_le_one_of_rayleigh hA (fun v hv => ?_)
-  have hnorm : (⇑v : ι → ℝ) ⬝ᵥ ⇑v = 1 := by
-    have h1 := EuclideanSpace.inner_eq_star_dotProduct (𝕜 := ℝ) v v
-    rw [star_trivial] at h1
-    have h2 : (⇑v : ι → ℝ) ⬝ᵥ ⇑v = ‖v‖ ^ 2 := by
-      rw [← h1]; exact real_inner_self_eq_norm_sq v
-    rw [h2, hv, one_pow]
-  simp only [star_trivial, RCLike.re_to_real]
-  exact (hray ⇑v).trans hnorm.le
-
-private lemma det_le_of_posSemidef_le
-    {A B : Matrix ι ι ℝ} (hA : A.PosSemidef) (hB : B.PosDef)
-    (hAB : ∀ x : ι → ℝ, x ⬝ᵥ (A *ᵥ x) ≤ x ⬝ᵥ (B *ᵥ x)) :
-    A.det ≤ B.det := by
-  classical
-  have quad_symm : ∀ (S : Matrix ι ι ℝ), Sᵀ = S → ∀ x z : ι → ℝ,
-      x ⬝ᵥ (S *ᵥ z) = (S *ᵥ x) ⬝ᵥ z := by
-    intro S hS x z
-    rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, hS]
-  set M := CFC.sqrt B with hM_def
-  have hM_nonneg : (0 : Matrix ι ι ℝ) ≤ M := by rw [hM_def]; exact CFC.sqrt_nonneg B
-  have hM_psd : M.PosSemidef := Matrix.nonneg_iff_posSemidef.mp hM_nonneg
-  have hM_herm : Mᴴ = M := hM_psd.isHermitian
-  have hMsymm : Mᵀ = M := by
-    ext i j
-    simpa [Matrix.transpose_apply, star_trivial] using hM_psd.isHermitian.apply i j
-  have hMM : M * M = B := by
-    rw [hM_def]; exact CFC.sqrt_mul_sqrt_self B (Matrix.nonneg_iff_posSemidef.mpr hB.posSemidef)
-  have hdetB_pos : 0 < B.det := hB.det_pos
-  have hdetMM : M.det * M.det = B.det := by rw [← Matrix.det_mul, hMM]
-  have hdetM_ne : M.det ≠ 0 := fun h0 => hdetB_pos.ne' (by rw [← hdetMM, h0, zero_mul])
-  have hdetM_unit : IsUnit M.det := isUnit_iff_ne_zero.mpr hdetM_ne
-  have hMinv_r : M * M⁻¹ = 1 := Matrix.mul_nonsing_inv M hdetM_unit
-  have hMinv_l : M⁻¹ * M = 1 := Matrix.nonsing_inv_mul M hdetM_unit
-  have hMinvsymm : (M⁻¹)ᵀ = M⁻¹ := by rw [Matrix.transpose_nonsing_inv, hMsymm]
-  have hC_psd : (M⁻¹ * A * M⁻¹).PosSemidef := by
-    have h := hA.conjTranspose_mul_mul_same M⁻¹
-    rwa [Matrix.conjTranspose_nonsing_inv, hM_herm] at h
-  have hC_ray : ∀ x : ι → ℝ, x ⬝ᵥ ((M⁻¹ * A * M⁻¹) *ᵥ x) ≤ x ⬝ᵥ x := by
-    intro x
-    have hMw : M *ᵥ (M⁻¹ *ᵥ x) = x := by
-      rw [Matrix.mulVec_mulVec, hMinv_r, Matrix.one_mulVec]
-    have e1 : x ⬝ᵥ ((M⁻¹ * A * M⁻¹) *ᵥ x) = (M⁻¹ *ᵥ x) ⬝ᵥ (A *ᵥ (M⁻¹ *ᵥ x)) := by
-      rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
-      exact quad_symm M⁻¹ hMinvsymm x (A *ᵥ (M⁻¹ *ᵥ x))
-    have e3 : (M⁻¹ *ᵥ x) ⬝ᵥ (B *ᵥ (M⁻¹ *ᵥ x)) = x ⬝ᵥ x := by
-      rw [← hMM, ← Matrix.mulVec_mulVec,
-        quad_symm M hMsymm (M⁻¹ *ᵥ x) (M *ᵥ (M⁻¹ *ᵥ x)), hMw]
-    calc x ⬝ᵥ ((M⁻¹ * A * M⁻¹) *ᵥ x)
-        = (M⁻¹ *ᵥ x) ⬝ᵥ (A *ᵥ (M⁻¹ *ᵥ x)) := e1
-      _ ≤ (M⁻¹ *ᵥ x) ⬝ᵥ (B *ᵥ (M⁻¹ *ᵥ x)) := hAB (M⁻¹ *ᵥ x)
-      _ = x ⬝ᵥ x := e3
-  have hdetC : (M⁻¹ * A * M⁻¹).det ≤ 1 := det_le_one_of_dotProduct hC_psd hC_ray
-  have hACM : M * (M⁻¹ * A * M⁻¹) * M = A := by
-    rw [show M * (M⁻¹ * A * M⁻¹) * M = (M * M⁻¹) * A * (M⁻¹ * M) by simp only [mul_assoc]]
-    rw [hMinv_r, hMinv_l, one_mul, mul_one]
-  have hdetA : A.det = B.det * (M⁻¹ * A * M⁻¹).det := by
-    have hcongr := congrArg Matrix.det hACM
-    rw [Matrix.det_mul, Matrix.det_mul] at hcongr
-    rw [← hcongr, ← hdetMM]; ring
-  rw [hdetA]
-  exact mul_le_of_le_one_right hdetB_pos.le hdetC
-
-end MatrixDet
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -1063,17 +975,9 @@ theorem chartGram_quad_le_of_equiv
     (x₀ x : M) (v : Fin (Module.finrank ℝ E) → ℝ) :
     v ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x) *ᵥ v ≤
       Λ * (v ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x) *ᵥ v) := by
-  have hg₀ : v ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x) *ᵥ v =
-      g₀.inner x (∑ i, v i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
-        (∑ j, v j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x) := by
-    rw [← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g₀ x₀ x v, star_trivial]
-  have hgB : v ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x) *ᵥ v =
-      gBase.inner x (∑ i, v i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)
-        (∑ j, v j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x) := by
-    rw [← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) gBase x₀ x v, star_trivial]
-  rw [hg₀, hgB]
-  exact (hEq.2 x (Set.mem_univ x)
-    (∑ i, v i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)).2
+  simpa only [← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec,
+    star_trivial] using (hEq.2 x (Set.mem_univ x)
+      (∑ i, v i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x)).2
 
 theorem chartDensity_cross_le
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
@@ -1082,33 +986,15 @@ theorem chartDensity_cross_le
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
     chartDensity (I := I) g₀ x₀ x ≤
       Real.sqrt (Λ ^ Module.finrank ℝ E) * chartDensity (I := I) gBase x₀ x := by
-  have hΛpos : 0 < Λ := lt_of_lt_of_le zero_lt_one hEq.1
-  have hA : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x).PosSemidef :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g₀ x₀ hx).posSemidef
-  have hB : (Λ • DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x).PosDef :=
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) gBase x₀ hx).smul hΛpos
-  have hAB : ∀ v : Fin (Module.finrank ℝ E) → ℝ,
-      v ⬝ᵥ (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x) *ᵥ v ≤
-        v ⬝ᵥ (Λ • DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x) *ᵥ v := by
-    intro v
-    rw [Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
-    exact chartGram_quad_le_of_equiv (I := I) gBase g₀ hEq x₀ x v
-  have hdet : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x).det ≤
-      Λ ^ Module.finrank ℝ E * (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x).det := by
-    have h := det_le_of_posSemidef_le hA hB hAB
-    rwa [Matrix.det_smul, Fintype.card_fin] at h
-  change Real.sqrt ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₀ x₀ x).det) ≤
-    Real.sqrt (Λ ^ Module.finrank ℝ E) *
-      Real.sqrt ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) gBase x₀ x).det)
-  rw [← Real.sqrt_mul (pow_nonneg hΛpos.le _)]
-  exact Real.sqrt_le_sqrt hdet
+  exact chartDensity_le gBase g₀ (zero_lt_one.trans_le hEq.1) x₀ hx
+    (fun v => (hEq.2 x (Set.mem_univ x) v).2)
 
 section VolumeMeasure
 
 open MeasureTheory
 open scoped ENNReal
 
-variable [T2Space M] [CompactSpace M]
+variable [T2Space M] [SigmaCompactSpace M]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -1124,60 +1010,10 @@ theorem volumeMeasure_cross_le
       riemannianVolumeMeasure (I := I) (M := M) gBase ≤
         ENNReal.ofReal (Real.sqrt (Λ ^ Module.finrank ℝ E)) •
           riemannianVolumeMeasure (I := I) (M := M) g₀ := by
-  classical
-  have vsum : ∀ (g : SmoothRiemannianMetric I M) (F : M → ℝ≥0∞), Measurable F →
-      ∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), ∫⁻ x,
-          ENNReal.ofReal ((chartAtlasPOU I M α : M → ℝ) x) * F x
-            ∂(chartLocalMeasure (I := I) g α) := by
-    intro g F hF
-    rw [riemannianVolumeMeasure_def,
-      riemannianMeasure_lintegral_eq (I := I) g (chartAtlasPOU I M) hF]
-    refine tsum_eq_sum (fun α hα => ?_)
-    have hz : ∀ x : M, (chartAtlasPOU I M α : M → ℝ) x = 0 :=
-      fun x => chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hα x
-    simp only [hz, ENNReal.ofReal_zero, zero_mul, lintegral_zero]
-  have hbase : ∀ (α : M), ∀ x ∈ tsupport (fun y : M => (chartAtlasPOU I M α : M → ℝ) y),
-      x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    intro α x hx
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    exact (chartAtlasPOU_isSubordinate I M) α hx
-  have lintComp : ∀ (q h : SmoothRiemannianMetric I M),
-      (∀ (α : M), ∀ x ∈ tsupport (fun y : M => (chartAtlasPOU I M α : M → ℝ) y),
-        chartDensity (I := I) h α x ≤
-          Real.sqrt (Λ ^ Module.finrank ℝ E) * chartDensity (I := I) q α x) →
-      ∀ (F : M → ℝ≥0∞), Measurable F →
-        ∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) h) ≤
-          ENNReal.ofReal (Real.sqrt (Λ ^ Module.finrank ℝ E)) *
-            ∫⁻ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) q) := by
-    intro q h hdens F hF
-    rw [vsum h F hF, vsum q F hF, Finset.mul_sum]
-    refine Finset.sum_le_sum (fun α _ => ?_)
-    exact chart_lintegral_le (I := I) (M := M) q h α
-      (Real.sqrt (Λ ^ Module.finrank ℝ E)) (Real.sqrt_nonneg _) (hdens α) hF
-  have hdens_fwd : ∀ (α : M), ∀ x ∈ tsupport (fun y : M => (chartAtlasPOU I M α : M → ℝ) y),
-      chartDensity (I := I) g₀ α x ≤
-        Real.sqrt (Λ ^ Module.finrank ℝ E) * chartDensity (I := I) gBase α x :=
-    fun α _ hx => chartDensity_cross_le (I := I) gBase g₀ hEq α (hbase α _ hx)
-  have hdens_rev : ∀ (α : M), ∀ x ∈ tsupport (fun y : M => (chartAtlasPOU I M α : M → ℝ) y),
-      chartDensity (I := I) gBase α x ≤
-        Real.sqrt (Λ ^ Module.finrank ℝ E) * chartDensity (I := I) g₀ α x :=
-    fun α _ hx =>
-      chartDensity_cross_le (I := I) g₀ gBase
-        (metricUniformEquivalentOn_symm (I := I) hEq) α (hbase α _ hx)
-  refine ⟨?_, ?_⟩
-  · rw [Measure.le_iff]
-    intro s hs
-    have h := lintComp gBase g₀ hdens_fwd (Set.indicator s (1 : M → ℝ≥0∞))
-      (measurable_const.indicator hs)
-    rw [lintegral_indicator_one hs, lintegral_indicator_one hs] at h
-    rwa [Measure.smul_apply, smul_eq_mul]
-  · rw [Measure.le_iff]
-    intro s hs
-    have h := lintComp g₀ gBase hdens_rev (Set.indicator s (1 : M → ℝ≥0∞))
-      (measurable_const.indicator hs)
-    rw [lintegral_indicator_one hs, lintegral_indicator_one hs] at h
-    rwa [Measure.smul_apply, smul_eq_mul]
+  have hp := zero_lt_one.trans_le hEq.1
+  have hrev := metricUniformEquivalentOn_symm (I := I) hEq
+  exact ⟨volumeMeasure_le gBase g₀ hp (fun x v => (hEq.2 x (mem_univ x) v).2),
+    volumeMeasure_le g₀ gBase hp (fun x v => (hrev.2 x (mem_univ x) v).2)⟩
 
 end VolumeMeasure
 

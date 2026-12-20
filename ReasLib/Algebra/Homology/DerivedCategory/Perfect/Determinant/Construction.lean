@@ -2,11 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Determinant
+public import ReasLib.Algebra.Homology.CochainComplex.Determinant.CanonicalElement
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Subcategory
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+public import ReasLib.RingTheory.PicardGroup.Invertible
 public import ReasLib.Algebra.Homology.CochainComplex.TwoTerm
 public import Mathlib.RingTheory.Finiteness.Prod
 

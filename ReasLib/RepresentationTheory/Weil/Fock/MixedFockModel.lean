@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Fock.FockTensor
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ attribute [local simp ←] Complex.ofReal_sub ContinuousLinearMap.integral_comp_
 
 /-- The weighted norm mom_N(v) = ∫ (1 + ‖y‖)^N |v(y)| dy in [0, ∞], with ‖y‖ the sup norm and dy
 Lebesgue measure divided by π^|ι|. -/
-noncomputable def weightedNorm := ∫⁻ y, (1 + ‖y‖ₑ) ^ N * ‖v y‖ₑ ∂realMeasure ι
+noncomputable def weightedNorm := ∫⁻ y, (1 + ‖y‖ₑ) ^ N * ‖v y‖ₑ ∂GaussianFourier.normalizedVolume ι
 
 lemma weightedNorm_zero : weightedNorm 0 v = ‖v‖ₑ := by simpa [weightedNorm] using!
   v.2.1.enorm_toL1.symm
@@ -32,7 +37,7 @@ lemma weightedNorm_zero : weightedNorm 0 v = ‖v‖ₑ := by simpa [weightedNor
 lemma weightedNorm_smul :
   weightedNorm N (c • v') = ‖c‖ₑ * weightedNorm N v' := by simp [weightedNorm, mul_comm]
 
-lemma weightedNorm_eq : weightedNorm N v = ∫⁻ y, .ofReal ((1 + ‖y‖) ^ N * ‖v y‖) ∂realMeasure
+lemma weightedNorm_eq : weightedNorm N v = ∫⁻ y, .ofReal ((1 + ‖y‖) ^ N * ‖v y‖) ∂GaussianFourier.normalizedVolume
   ι := by simp (disch := bound) [weightedNorm, ofReal_add]
 
 lemma weightedNorm_realHeisOp_le y : weightedNorm N (realHeisOp y v) ≤
@@ -77,7 +82,7 @@ lemma isRapidDatum_integral (hF : AEStronglyMeasurable F ν) (h : ∀ N, ∫⁻ 
 divided by π^|ι|. -/
 lemma lintegral_weightedNorm_smul_le {κ} [Fintype κ] {η} {F : _ → @fockSpace κ _ η} {N N' C} (h :
   ∀ y, weightedNorm N' (F y) ≤ C *
-  (1 + ‖y‖ₑ) ^ N) : ∫⁻ y, weightedNorm N' (v y • F y) ∂realMeasure ι ≤ C * weightedNorm N v := by
+  (1 + ‖y‖ₑ) ^ N) : ∫⁻ y, weightedNorm N' (v y • F y) ∂GaussianFourier.normalizedVolume ι ≤ C * weightedNorm N v := by
   grw [(weightedNorm_smul ..).le, h, weightedNorm, ← lintegral_const_mul]
   ac_nf; fun_prop
 
@@ -86,7 +91,7 @@ exp(N²) · t^N. -/
 lemma pow_mul_realVac_le {s t} {u : ι → ℂ} (h : s ≤ (‖u‖ + 1) * t) (hs : 0 ≤ s := by positivity)
     (ht : 0 ≤ t := by positivity) : s ^ N * ‖realVac u‖ ≤ .exp (N ^ 2) * t ^ N := by
   grw [h, add_one_le_exp, mul_comm, mul_pow]
-  simp [realVac]; gcongr; nlinarith [norm_sq_le_re_star_dot u]
+  simp [realVac]; gcongr; nlinarith [show ‖u‖ ^ 2 ≤ (star u ⬝ᵥ u).re from EuclideanSpace.norm_sq_le_re_star_dot u]
 
 /-- If all weighted norms of v in 𝓕 are finite, there is one sequence of polynomials P_n such
 that mom_N(v − v_{P_n}) tends to 0 for every N. -/
@@ -94,15 +99,17 @@ lemma exists_tendsto_weightedNorm (hv : IsRapidDatum v) : ∃ P :
     ℕ → _, ∀ N, Tendsto (fun n ↦ weightedNorm N (v - polyVector ε (P n))) atTop (nhds 0) := by
   obtain ⟨⟩ := isVacuum_realVac
   refine ⟨_, fun N ↦ tendsto_nhds_bot_mono' (tendsto_lintegral_norm_of_dominated_convergence ?_
-    (((integrable_toReal_of_lintegral_ne_top ?_ (hv ((realMeasure ι).integrablePower +
-    N))).const_mul _).mul_prod (realMeasure ι).integrable_pow_neg_integrablePower).2 (fun _ ↦
+    (((integrable_toReal_of_lintegral_ne_top ?_ (hv ((GaussianFourier.normalizedVolume ι).integrablePower +
+    N))).const_mul _).mul_prod (GaussianFourier.normalizedVolume ι).integrable_pow_neg_integrablePower).2 (fun _ ↦
     .of_forall fun (y, w) ↦ by
     grw [norm_smul_of_nonneg, norm_mul, norm_sum_le]; simp [toReal_add]
     grw [sum_le_exp_of_nonneg, dotProduct, norm_sum_le, ← pow_mul_realVac_le (s := 1 + ‖w‖)
       (u := fun i ↦ ‖y i‖ - ‖w i‖) _ (by
       have := norm_le_insert (‖y ·‖) (‖w ·‖); simp_all [Pi.norm_def]; nlinarith)]
-    simp [realVac, field, pow_add, star_dot_self_eq_sum, sub_sq, mul_assoc,
-      -Complex.ofReal_sum]; repeat bound) (.of_forall fun p ↦ ((NormedSpace.expSeries_div_hasSum_exp
+    have hq (x : ι → ℂ) : star x ⬝ᵥ x = ((∑ i, ‖x i‖ ^ 2 : ℝ) : ℂ) :=
+      EuclideanSpace.star_dot_self_eq_sum x
+    simp [realVac, field, pow_add, hq, sub_sq, mul_assoc, -Complex.ofReal_sum]
+    repeat bound) (.of_forall fun p ↦ ((NormedSpace.expSeries_div_hasSum_exp
     (star (holCoord ε p.1) ⬝ᵥ holCoord ε p.2)).tendsto_sum_nat.const_mul
     (-v p.1 * realVac p.2 * realVac p.1)).const_smul ((1 + ‖p.2‖) ^ N))) fun n ↦ by
     trans weightedNorm N ((1 - ∑ k ∈ Finset.range n, ∑ p : Fin k →
@@ -154,7 +161,7 @@ lemma MixedModel.exists_weightedNorm_slice_le (h : MixedModel ε' ε p) N M : �
     intro y
     rw [mul_assoc, ← mul_le_iff_le_inv, ← e y, slice_realHeisOp, e]
     all_goals simp (disch := bound) [ofReal_add, realVac, neg_div, weightedNorm_smul, slice_vac,
-      ↓star_dot_self_eq_norm_sq, sq, ← @ofReal_norm ℂ, ← mul_assoc] at *
+      ↓EuclideanSpace.star_dot_self_eq_norm_sq, sq, ← @ofReal_norm ℂ, ← mul_assoc] at *
     grw [← half_le_self (mul_self_nonneg _), g, one_add_enorm_mulVec_le, mul_pow, ← mul_assoc,
       weightedNorm_realHeisOp_le, mul_left_comm, mul_right_comm, one_add_enorm_mulVec_le, mul_pow,
       mul_mul_mul_comm, pow_add], by simp [isRapidDatum_vacVector N, mul_eq_top]⟩⟩

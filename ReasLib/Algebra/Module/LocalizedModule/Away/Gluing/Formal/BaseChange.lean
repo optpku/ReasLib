@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.BaseChange.Square
-public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.Formal.OfModule
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.BaseChange
+public import ReasLib.RingTheory.Localization.Away.Map
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.OfModule
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

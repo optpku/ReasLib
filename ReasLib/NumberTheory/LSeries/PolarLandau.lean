@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Meromorphic.LogDeriv
 import ReasLib.NumberTheory.NumberField.QuadFieldSplitting
 
 set_option autoImplicit false
@@ -65,16 +71,18 @@ lemma LSeriesHasSum_mul_vonMangoldt (hs : 1 < s.re) :
   logDeriv_apply, LSeries_twist_vonMangoldt_eq] <;> grind [LFunction_ne_zero_of_one_le_re, one_re,
   deriv_LFunctionTrivChar₁_apply_of_ne_one, LFunction_eq_LSeries, deriv_LFunction_eq_deriv_LSeries]⟩
 
-lemma tendsto_sub_mul_logDeriv_entireL : (analyticOrderNatAt (entireL χ) s = 0 ↔ entireL χ s ≠ 0) ∧
-  Tendsto (fun z ↦ (z - s) * logDeriv (entireL χ) z) (𝓝[≠] s) (𝓝 (analyticOrderNatAt (entireL χ)
-  s + 0)) := have ⟨g, a, b, e⟩ := (analyticAt_entireL ..).analyticOrderAt_ne_top.1 (entireL_ne_zero
-    χ le_rfl congr($((analyticOrderAt_eq_top_iff_eq_zero s (by fun_prop)).1 ·) 1))
-  ⟨by simp [e.eq_of_nhds, b], .congr' (mem_inf_principal.2 (by
-    filter_upwards [e.deriv, e, a.continuousAt.eventually_ne b, a.eventually_analyticAt]
-    cases analyticOrderNatAt (entireL χ) s <;> simp +contextual (disch := fun_prop) [logDeriv,
-      field]
-    grind)) (.const_add _ (.trans_eq (tendsto_inf_left (.mul (.sub_const le_rfl s)
-  (a.deriv.div a b).continuousAt)) (by simp)))⟩
+/-- The same order and residue formula applies to primitive and imprimitive
+characters, including the regularized trivial character. -/
+lemma tendsto_sub_mul_logDeriv_entireL :
+    (analyticOrderNatAt (entireL χ) s = 0 ↔ entireL χ s ≠ 0) ∧
+    Tendsto (fun z ↦ (z - s) * logDeriv (entireL χ) z) (𝓝[≠] s)
+      (𝓝 (analyticOrderNatAt (entireL χ) s + 0)) := by
+  have ha := analyticAt_entireL χ s
+  have hf : analyticOrderAt (entireL χ) s ≠ ⊤ := fun h ↦
+    entireL_ne_zero χ le_rfl congr($((analyticOrderAt_eq_top_iff_eq_zero s (by fun_prop)).1 h) 1)
+  refine ⟨?_, by simpa only [add_zero] using ha.tendsto_sub_mul_logDeriv hf⟩
+  rw [← ha.analyticOrderAt_eq_zero, ← Nat.cast_analyticOrderNatAt hf]
+  simp
 
 /-- Removable singularity: if s ↦ (s − a)Ψ(s), with value 0 at a, is analytic on the disc of
 radius ε about z, a ≠ z, and a, σ lie in that disc, then the Taylor series of Ψ at z

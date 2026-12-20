@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 
 noncomputable section
@@ -33,12 +39,7 @@ private theorem tensorSobolevWeight_mul_one_add_lambda_sq
     tensorSobolevWeight (I := I) (M := M) i τ *
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 =
       tensorSobolevWeight (I := I) (M := M) i (τ + 2) := by
-  have hbase_pos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
-    lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-  rw [tensorSobolevWeight, tensorSobolevWeight,
-    ← Real.rpow_natCast (1 + TensorEigenIdx.lambda (I := I) (M := M) i) 2,
-    ← Real.rpow_add hbase_pos]
-  norm_num
+  exact (tensorSobolevWeight_add_two i τ).symm
 
 def tensorHsAddTwoOfOneAddLambdaMul (τ : ℝ)
     (u z : TensorHs (I := I) (M := M) g r s τ)

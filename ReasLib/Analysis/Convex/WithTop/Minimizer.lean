@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -114,7 +116,7 @@ theorem IsConvex.isMinOn_univ_of_isLocalMin {X : Type*} [NormedAddCommGroup X] [
     {f : X → WithTop ℝ} (hf : IsConvex f) {x : X} (hx : x ∈ withTopEffectiveDomain f)
     (hloc : IsLocalMin f x) : IsMinOn f Set.univ x := by
   have hreal : IsLocalMinOn (withTopRealPart f) (withTopEffectiveDomain f) x := by
-    filter_upwards [self_mem_nhdsWithin, hloc.on (withTopEffectiveDomain f)] with z hz hzle
+    filter_upwards [self_mem_nhdsWithin, hloc.isLocalMinOn (withTopEffectiveDomain f)] with z hz hzle
     have h := (withTopRealPart_le_iff hx).2
       (show f x ≤ ((withTopRealPart f z : ℝ) : WithTop ℝ) by rwa [coe_withTopRealPart hz])
     exact h

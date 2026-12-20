@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,13 +10,24 @@ module
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.Data.List.TFAE
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.TorIndependence
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtaleFiber
+public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
+public import ReasLib.CategoryTheory.Sites.Point.Construction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.TorIndependence
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 
 /-!
 # Étale test diagrams for Tor independence

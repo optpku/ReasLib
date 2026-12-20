@@ -1,7 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.RetractionResidual
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.ChristoffelContraction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantImage
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
+import ReasLib.Analysis.Calculus.Deriv.Periodic
 
 noncomputable section
 open Set
@@ -276,7 +282,7 @@ theorem periodic_mem_range_of_christoffel_parabolic_equation_on_open_set_of_cont
   let K : Set (ℝ × F × F) :=
     (fun p : ℝ × ℝ => (p.2, u p.1 p.2, deriv (fun y => u y p.2) p.1)) ''
       (univ ×ˢ Icc s v)
-  have hK : IsCompact K := isCompact_image_firstJet_of_periodic hper hcont hDu
+  have hK : IsCompact K := Function.Periodic.isCompact_image_firstJet zero_lt_one hper hcont hDu
   have hKU : K ⊆ U := by
     rintro q ⟨⟨x, t⟩, hxt, rfl⟩
     exact hjetU x t hxt.2
@@ -324,7 +330,7 @@ theorem periodic_mem_range_of_christoffel_parabolic_equation_of_continuous_deriv
   let K : Set (ℝ × F × F) :=
     (fun p : ℝ × ℝ => (p.2, u p.1 p.2, deriv (fun y => u y p.2) p.1)) ''
       (univ ×ˢ Icc s v)
-  have hK : IsCompact K := isCompact_image_firstJet_of_periodic hper hcont hDu
+  have hK : IsCompact K := Function.Periodic.isCompact_image_firstJet zero_lt_one hper hcont hDu
   have hKU : K ⊆ J ×ˢ V ×ˢ univ := by
     rintro q ⟨⟨x, t⟩, hxt, rfl⟩
     exact ⟨hwindow hxt.2, himage x t hxt.2, mem_univ _⟩
@@ -385,7 +391,7 @@ theorem periodic_mem_range_of_scaled_christoffel_equation
   let K : Set (ℝ × F × F) :=
     (fun p : ℝ × ℝ => (p.2, u p.1 p.2, deriv (fun y => u y p.2) p.1)) ''
       (univ ×ˢ Icc s v)
-  have hK : IsCompact K := isCompact_image_firstJet_of_periodic hper hcont hDu
+  have hK : IsCompact K := Function.Periodic.isCompact_image_firstJet zero_lt_one hper hcont hDu
   have hKU : K ⊆ J ×ˢ V ×ˢ univ := by
     rintro q ⟨⟨x, t⟩, hxt, rfl⟩
     exact ⟨hwindow hxt.2, himage x t hxt.2, mem_univ _⟩

@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/DetectorProfileBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.EffectiveProfiles
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Extension
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.PeriodicExpressions
@@ -24,12 +29,12 @@ theorem baseDetectorProfile_support (n : ℕ) :
   | zero =>
     apply closure_minimal _ isClosed_Icc
     intro x hx
-    have he : baseDetectorProfile.val = closedCutoff (-1) (-1 / 2) (1 / 2) 1 := by
+    have he : baseDetectorProfile.val = Real.smoothWindow (-1) (-1 / 2) (1 / 2) 1 := by
       simpa only [baseDetectorProfile, Rat.cast_neg, Rat.cast_div, Rat.cast_ofNat, Rat.cast_one] using
         ProfileExpr.val_cutoff (-1) (-1 / 2) (1 / 2) 1
     change baseDetectorProfile.val x ≠ 0 at hx
     rw [he] at hx
-    exact Ioo_subset_Icc_self (closedCutoff_support (by norm_num : (-1 : ℝ) < -1 / 2)
+    exact Ioo_subset_Icc_self (Real.smoothWindow.support_subset (by norm_num : (-1 : ℝ) < -1 / 2)
       (by norm_num : (1 / 2 : ℝ) < 1) hx)
   | succ n ih =>
     rw [iteratedDeriv_succ]

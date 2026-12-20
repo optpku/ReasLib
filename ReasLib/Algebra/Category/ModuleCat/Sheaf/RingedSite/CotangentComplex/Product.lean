@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,9 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentCompl
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Biproduct
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Naturality
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 
 /-!
 # Product comparison of sheaf cotangent complexes

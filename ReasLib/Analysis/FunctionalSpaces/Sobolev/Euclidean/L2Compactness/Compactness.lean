@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/abenenson/rellich-kondrachov
+-/
+
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Smoothing
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite

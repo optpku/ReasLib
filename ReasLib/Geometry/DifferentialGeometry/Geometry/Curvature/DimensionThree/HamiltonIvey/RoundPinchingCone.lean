@@ -1,20 +1,27 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 import Mathlib.Analysis.Matrix.PosDef
 
+
+open scoped Matrix.Norms.Frobenius
 
 set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-open Filter Set DifferentialGeometry.Analysis.Convex
-open DifferentialGeometry.Analysis.InnerProductSpace
+open Filter Set
 open scoped Matrix BigOperators _root_.Topology
 
 
 def roundTracePinchingCone (c : ℝ) : Set (Matrix (Fin 3) (Fin 3) ℝ) :=
-  {A | A.IsHermitian ∧ 0 ≤ minimumRayleighQuotient3 A ∧
-    c * A.trace ≤ minimumRayleighQuotient3 A}
+  {A | A.IsHermitian ∧ 0 ≤ Matrix.rayleighInf A ∧
+    c * A.trace ≤ Matrix.rayleighInf A}
 
 
 theorem isClosed_roundTracePinchingCone (c : ℝ) :
@@ -29,14 +36,14 @@ theorem isClosed_roundTracePinchingCone (c : ℝ) :
   have htrace : Continuous (fun A : Matrix (Fin 3) (Fin 3) ℝ => c * A.trace) := by
     unfold Matrix.trace
     fun_prop
-  exact hHerm.inter ((isClosed_le continuous_const continuous_minimumRayleighQuotient3).inter
-    (isClosed_le htrace continuous_minimumRayleighQuotient3))
+  exact hHerm.inter ((isClosed_le continuous_const Matrix.continuous_rayleighInf).inter
+    (isClosed_le htrace Matrix.continuous_rayleighInf))
 
 
 theorem convex_roundTracePinchingCone (c : ℝ) :
     Convex ℝ (roundTracePinchingCone c) := by
   intro A hA B hB a b ha hb hab
-  have hm := concave_minimumRayleighQuotient3.2 (mem_univ A) (mem_univ B) ha hb hab
+  have hm := Matrix.concaveOn_rayleighInf.2 (mem_univ A) (mem_univ B) ha hb hab
   have htr : (a • A + b • B).trace = a * A.trace + b * B.trace := by
     simp only [Matrix.trace_add, Matrix.trace_smul, smul_eq_mul]
   refine ⟨(hA.1.smul (k := a) (by rfl)).add (hB.1.smul (k := b) (by rfl)), ?_, ?_⟩
@@ -44,10 +51,10 @@ theorem convex_roundTracePinchingCone (c : ℝ) :
   · rw [htr]
     calc
       c * (a * A.trace + b * B.trace) = a * (c * A.trace) + b * (c * B.trace) := by ring
-      _ ≤ a * minimumRayleighQuotient3 A + b * minimumRayleighQuotient3 B :=
+      _ ≤ a * Matrix.rayleighInf A + b * Matrix.rayleighInf B :=
         add_le_add (mul_le_mul_of_nonneg_left hA.2.2 ha)
           (mul_le_mul_of_nonneg_left hB.2.2 hb)
-      _ ≤ minimumRayleighQuotient3 (a • A + b • B) := hm
+      _ ≤ Matrix.rayleighInf (a • A + b • B) := hm
 
 
 theorem roundTracePinchingCone_orthogonal_conj {c : ℝ}
@@ -56,32 +63,17 @@ theorem roundTracePinchingCone_orthogonal_conj {c : ℝ}
     O.transpose * A * O ∈ roundTracePinchingCone c := by
   have hB : (O.transpose * A * O).IsHermitian := by
     simpa using Matrix.isHermitian_conjTranspose_mul_mul O hA.1
-  have htrace : (O.transpose * A * O).trace = A.trace := by
-    have h := Matrix.trace_mul_cycle O.transpose A O
-    rw [hO] at h
-    simpa only [Matrix.one_mul] using h
-  have hmin : minimumRayleighQuotient3 (O.transpose * A * O) =
-      minimumRayleighQuotient3 A := by
-    rw [minimumRayleighQuotient3_eq_min_eigenvalue hB,
-      minimumRayleighQuotient3_eq_min_eigenvalue hA.1,
-      eigenvalues₀_eq_of_charpoly_eq_real hB hA.1 (charpoly_orthogonal_conj hO)]
-  exact ⟨hB, hmin ▸ hA.2.1, by rw [htrace, hmin]; exact hA.2.2⟩
+  refine ⟨hB, ?_⟩
+  rw [Matrix.trace_conj_of_mul_eq_one hO,
+    hB.rayleighInf_eq_of_charpoly_eq hA.1 (Matrix.charpoly_conj_of_mul_eq_one hO)]
+  exact hA.2
 
 
 theorem diagonal_mem_roundTracePinchingCone_iff (c : ℝ) (d : Fin 3 → ℝ) :
     Matrix.diagonal d ∈ roundTracePinchingCone c ↔
       (∀ i, 0 ≤ d i) ∧ ∀ i, c * (∑ j, d j) ≤ d i := by
-  constructor
-  · intro h
-    refine ⟨fun i => h.2.1.trans (minimumRayleighQuotient3_diagonal_le d i), ?_⟩
-    intro i
-    have hmin := h.2.2.trans (minimumRayleighQuotient3_diagonal_le d i)
-    simpa only [Matrix.trace_diagonal] using hmin
-  · rintro ⟨hpos, hpinch⟩
-    exact ⟨Matrix.isHermitian_diagonal d,
-      minimumRayleighQuotient3_diagonal_ge d hpos,
-      by simpa only [Matrix.trace_diagonal] using
-        minimumRayleighQuotient3_diagonal_ge d hpinch⟩
+  simp only [roundTracePinchingCone, Set.mem_ofPred_eq, Matrix.trace_diagonal,
+    Matrix.le_rayleighInf_diagonal_iff, and_iff_right (Matrix.isHermitian_diagonal d)]
 
 
 theorem round_pinching_boundary_reaction
@@ -220,17 +212,20 @@ theorem roundTracePinchingCone_reaction_small_time
     (A : Matrix (Fin 3) (Fin 3) ℝ) (hA : A ∈ roundTracePinchingCone c) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ t ∈ Icc 0 ε,
       A + t • hamiltonIveyMatrixReaction A ∈ roundTracePinchingCone c := by
-  obtain ⟨O, hO, hdiag⟩ := hermitian_orthogonal_diagonalization hA.1
-  rw [diagonal_eigenvalues_tuple] at hdiag
+  obtain ⟨O, hO, hdiag⟩ := Matrix.IsHermitian.exists_orthogonal_diagonalization hA.1
   let D : Matrix (Fin 3) (Fin 3) ℝ :=
     Matrix.diagonal ![hA.1.eigenvalues₀ 0, hA.1.eigenvalues₀ 1, hA.1.eigenvalues₀ 2]
-  have hdiagD : O.transpose * A * O = D := hdiag
+  have hdiagD : O.transpose * A * O = D := by
+    rw [hdiag]
+    congr 1
+    funext i
+    fin_cases i <;> rfl
   have hD : D ∈ roundTracePinchingCone c := by
     rw [← hdiagD]
     exact roundTracePinchingCone_orthogonal_conj hO hA
   obtain ⟨ε, hε, hstep⟩ := diagonal_roundTracePinchingCone_reaction_small_time hc hc'
     (hA.1.eigenvalues₀ 0) (hA.1.eigenvalues₀ 1) (hA.1.eigenvalues₀ 2) hD
-  have hO' : O.transpose * O = 1 := matrixTransposeMul_orthogonal O hO
+  have hO' : O.transpose * O = 1 := mul_eq_one_comm.mp hO
   have hfactor : A = O * D * O.transpose := by
     calc
       A = O * (O.transpose * A * O) * O.transpose := by
@@ -252,22 +247,21 @@ theorem roundTracePinchingCone_reaction_small_time
 
 
 def roundTracePinchingConeEuclidean (c : ℝ) : Set (EuclideanSpace ℝ (Fin 3 × Fin 3)) :=
-  euclideanToMatrix ⁻¹' roundTracePinchingCone c
+  Matrix.frobeniusEuclidean.symm ⁻¹' roundTracePinchingCone c
 
 
 theorem isClosed_roundTracePinchingConeEuclidean (c : ℝ) :
     IsClosed (roundTracePinchingConeEuclidean c) := by
-  have hf : Continuous (euclideanToMatrix :
+  have hf : Continuous (Matrix.frobeniusEuclidean.symm :
       EuclideanSpace ℝ (Fin 3 × Fin 3) → Matrix (Fin 3) (Fin 3) ℝ) := by
-    unfold euclideanToMatrix
-    fun_prop
+    exact Matrix.frobeniusEuclidean.symm.continuous
   exact (isClosed_roundTracePinchingCone c).preimage hf
 
 
 theorem convex_roundTracePinchingConeEuclidean (c : ℝ) :
     Convex ℝ (roundTracePinchingConeEuclidean c) := by
   exact (convex_roundTracePinchingCone c).linear_preimage
-    (matrixEuclideanLinearEquiv (m := Fin 3) (n := Fin 3)).symm.toLinearMap
+    (Matrix.frobeniusEuclidean (m := Fin 3) (n := Fin 3)).symm.toLinearMap
 
 
 theorem roundTracePinchingConeEuclidean_reaction_mem_posTangentCone
@@ -275,12 +269,12 @@ theorem roundTracePinchingConeEuclidean_reaction_mem_posTangentCone
     (A : EuclideanSpace ℝ (Fin 3 × Fin 3)) (hA : A ∈ roundTracePinchingConeEuclidean c) :
     hamiltonIveyMatrixReactionEuclidean A ∈ posTangentConeAt (roundTracePinchingConeEuclidean c) A := by
   obtain ⟨ε, hε, hstep⟩ := roundTracePinchingCone_reaction_small_time hc hc'
-    (euclideanToMatrix A) hA
+    (Matrix.frobeniusEuclidean.symm A) hA
   have hstepE (t : ℝ) (ht : t ∈ Icc 0 ε) :
       A + t • hamiltonIveyMatrixReactionEuclidean A ∈ roundTracePinchingConeEuclidean c := by
-    change euclideanToMatrix (A + t • hamiltonIveyMatrixReactionEuclidean A) ∈ roundTracePinchingCone c
-    rw [euclideanToMatrix_add, euclideanToMatrix_smul, hamiltonIveyMatrixReactionEuclidean,
-      euclideanToMatrix_matrixToEuclidean]
+    change Matrix.frobeniusEuclidean.symm (A + t • hamiltonIveyMatrixReactionEuclidean A) ∈ roundTracePinchingCone c
+    rw [map_add, map_smul, hamiltonIveyMatrixReactionEuclidean,
+      LinearIsometryEquiv.symm_apply_apply]
     exact hstep t ht
   have hev : ∀ᶠ t : ℝ in 𝓝[>] 0, A + t • hamiltonIveyMatrixReactionEuclidean A ∈
       roundTracePinchingConeEuclidean c := by
@@ -295,10 +289,9 @@ theorem roundTracePinchingCone_third_eq_scalar
     {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A ∈ roundTracePinchingCone (1 / 3)) :
     A = (A.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
   have hshift : (-(A.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℝ) + A).PosSemidef := by
-    apply (posSemidef_shift_iff_min_eigenvalue hA.1 _).mpr
-    rw [← minimumRayleighQuotient3_eq_min_eigenvalue hA.1]
+    apply (Matrix.IsHermitian.posSemidef_shift_iff hA.1 _).mpr
     have hp := hA.2.2
-    change (1 / 3 : ℝ) * A.trace ≤ minimumRayleighQuotient3 A at hp
+    change (1 / 3 : ℝ) * A.trace ≤ Matrix.rayleighInf A at hp
     linarith
   have htrace : (-(A.trace / 3) • (1 : Matrix (Fin 3) (Fin 3) ℝ) + A).trace = 0 := by
     simp only [Matrix.trace_add, Matrix.trace_smul, Matrix.trace_one,

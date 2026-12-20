@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,7 +11,8 @@ module
 public import Mathlib.Data.List.TFAE
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.SupportDim
+public import Mathlib.RingTheory.KrullDimension.Module
+public import ReasLib.RingTheory.Ideal.HilbertSamuel.Degree
 public import ReasLib.RingTheory.RegularLocalRing.Parameters
 
 @[expose] public section

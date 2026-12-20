@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Functor.Derived.PointwiseLeftDerived
-public import ReasLib.AlgebraicGeometry.RingedSite.Simplicial.Operators
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.LowerShriek
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.Simplicial.MorphismDiagram
+public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Comparison
 
 /-!

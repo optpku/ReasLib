@@ -1,4 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.CuspKernel.SchurOrthogonality
+import ReasLib.MeasureTheory.Integral.Bochner.Positive
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -16,7 +22,7 @@ attribute [-simp] _root_.mul_apply
 variable {n} [Fintype n] {ε A X} {l : @HCParam n ε} [NormedAddCommGroup X] [NormedSpace ℂ X]
   (π : USign ε →* X →L[ℂ] X) (f : USign ε → ℂ)
 attribute [local simp] dsKernel mul_assoc maxCompactU.coe_inv weightMinors_pos div_eq_inv_mul
-  conj_weightMinors integral_smul integral_add ne_of_gt strongIntegral_apply casimir RingHom.map_mul
+  conj_weightMinors integral_smul integral_add ne_of_gt ContinuousLinearMap.strongIntegral_apply casimir RingHom.map_mul
 
 @[fun_prop] lemma continuous_dsKernel : Continuous l.dsKernel := by fun_prop [dsKernel]
 
@@ -27,7 +33,7 @@ lemma conj_dsKernel_neg {h} (hg : l.HasGap h) x : conj ((-l).dsKernel x) =
 
 /-- For a representation π of U(diag ε) by bounded operators and a function f, the operator π(f)
 with π(f)x = ∫ f(g)π(g)x dg, when such a bounded operator exists. -/
-noncomputable def integratedRep := strongIntegral volume fun g ↦ f g • π g
+noncomputable def integratedRep := ContinuousLinearMap.strongIntegral volume fun g ↦ f g • π g
 
 variable {π f} [Nonempty n] {M Y W} [AddCommGroup M] [Module ℂ M] {B ι v c} {ρ : GlModule n M}
   (hg : l.HasLargeGap A) (hu : IsUnitaryRep A π B) (hd : IsDerivedAction π ι ρ) [MeasurableSpace W]
@@ -37,8 +43,8 @@ variable {π f} [Nonempty n] {M Y W} [AddCommGroup M] [Module ℂ M] {B ι v c} 
 attribute [local fun_prop] IsUnitaryRep.continuous
 
 lemma re_integral_pos [NeZero ν] {f} (i : Integrable f ν) (h : ∀ w, 0 < re (f w)) :
-    0 < (integral ν f).re := (integral_re i).subst ((integral_pos_iff_support_of_nonneg (h · |>.le)
-  i.re).2 (by simp_all [Function.support, neZero_iff]))
+    0 < (integral ν f).re :=
+  (integral_re i).subst (i.re.integral_pos_of_forall h)
 
 include hu hd in
 omit [Nonempty n] in
@@ -123,7 +129,7 @@ include hv in lemma re_integratedRep_dsKernel_pos (hp : ∀ z, z.1.1.PosDef →
     0 < B (ι v) (π z (ι v))) : 0 < (B (ι v) (integratedRep π l.dsKernel (ι v))).re := by
   have hR w g := hv.integral_conj_weightMinors_smul hu hd hg.isKDominant_lowestKType (B w ∘L π g)
   have hL w := congr(conj $(by simpa [hu.form_apply_eq_form_inv_apply] using hR w 1))
-  simp [← integral_conj, hu.3, rep_apply_apply, -map_mul] at *
+  simp [← integral_conj, hu.3, MonoidHom.apply_apply_eq_mul, -map_mul] at *
   refine (integral_skew_product (fun q ↦ ((measurePreserving_mul_right _ q.2).mul_left _ q.1⁻¹).2)
     (((B (ι v)).integrable_comp (integrable_smul_rep hu hg.integrable_norm_pow_smul_dsKernel
     (ι v))).comp_snd ((haarK ε).prod (haarK ε)))).elim (re_integral_pos · (fun g ↦
@@ -137,7 +143,7 @@ include hv in lemma re_integratedRep_dsKernel_pos (hp : ∀ z, z.1.1.PosDef →
   rw [← integral_mul_left_eq_self _ (κ * u, u), integral_prod_symm _ integrable_of_compactSpace]
   simp [← maxCompactU.coe_inv, mul_left_comm (weightMinors _ (Units.val _)),
     mul_left_comm _ (ofReal _), hL]
-  simp [*, -map_mul, rep_apply_apply, ← mul_assoc]
+  simp [*, -map_mul, MonoidHom.apply_apply_eq_mul, ← mul_assoc]
   exact integrable_of_compactSpace (by fun_prop (disch := simp [P, ← mul_assoc]))
 
 include hv hc hl
@@ -191,7 +197,7 @@ lemma integratedRep_fix_of_isKHighest (hr : ∀ g, ∫ y, f y * l.dsKernel (y⁻
   by_contra k; rcases coeff_eq_dsCoeff_of_isKHighest hg hu hd hv hc hl, hr 1,
     hu.4 _ (sub_ne_zero.2 k)
   simp_all [by simpa using dsCoeff_inv hg, map_integratedRep hu, hu.form_apply_eq_form_inv_apply _
-    (π _ _), rep_apply_apply, -map_mul, ← hu.3 _ ((_ : X →L[ℂ] X) _), mul_left_comm (f _)]
+    (π _ _), MonoidHom.apply_apply_eq_mul, -map_mul, ← hu.3 _ ((_ : X →L[ℂ] X) _), mul_left_comm (f _)]
 
 /-- Rigidity: let ρ differentiate π (`IsUnitaryRep`) along ι, l = 2λ have gap 500n³ + A, v be
 K-highest of weight Λ, and ι(Ωv) = c·ιv for the full Casimir Ω. If c ≥ c(λ) and ιv ≠ 0, then

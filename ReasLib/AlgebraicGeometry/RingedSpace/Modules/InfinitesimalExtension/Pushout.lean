@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -15,9 +16,12 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.CategoryTheory.Sites.SheafOfTypes
 public import Mathlib.CategoryTheory.Sites.Spaces
 public import Mathlib.Topology.Sheaves.Functors
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.UnderlyingSheaf
-public import ReasLib.AlgebraicGeometry.RingedSpace.Modules.InfinitesimalExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
+public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening
 
 /-!
 # Pushouts of infinitesimal extensions along morphisms of first-order thickenings
@@ -35,7 +39,6 @@ open CategoryTheory.ConcreteCategory CategoryTheory.Presheaf CategoryTheory.Pres
 open Opposite TopologicalSpace
 open AlgebraicGeometry.RingedSpace
 open AlgebraicGeometry.RingedSpace.Hom
-open AlgebraicGeometry.RingedSpace.Modules
 open SheafOfModules.RingedSite
 open scoped AlgebraicGeometry
 

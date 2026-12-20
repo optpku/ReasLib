@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -15,7 +16,12 @@ public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import Mathlib.RingTheory.Noetherian.Basic
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Additive
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
-public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Model
+public import ReasLib.Algebra.Homology.CochainComplex.KFlat
+public import ReasLib.Algebra.Category.ModuleCat.TensorProduct
+public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise.FiniteProjective
+public import ReasLib.CategoryTheory.Iso.Explicit
+import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
 public import ReasLib.Algebra.Homology.Embedding.Functor
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.BaseChange
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Derived

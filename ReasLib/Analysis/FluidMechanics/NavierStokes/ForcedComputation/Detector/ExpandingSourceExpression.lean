@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingSourceExpression.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.NonperiodicResidual
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.PlaneUnitImpulse
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarDerivativeBounds
@@ -15,10 +20,10 @@ def pulseCode (e : NonperiodicExpr) : NonperiodicExpr :=
   NonperiodicExpr.composeProfile (ProfileExpr.ramp 0 1).diff e
 
 theorem pulseCode_val (e : NonperiodicExpr) (y : SpaceTime) :
-    (pulseCode e).val y = smoothPulse 0 1 (e.val y) := by
+    (pulseCode e).val y = Real.smoothPulse 0 1 (e.val y) := by
   rw [pulseCode, NonperiodicExpr.val_composeProfile, ProfileExpr.val_diff,
     ProfileExpr.val_ramp]
-  simp only [Rat.cast_zero, Rat.cast_one, smoothPulse]
+  simp only [Rat.cast_zero, Rat.cast_one, Real.smoothPulse]
 
 def impulseAxisCode (c : ℚ) (j : Fin 2) : NonperiodicExpr :=
   pulseCode (.add (.sub (.coord j.castSucc.succ) (.const c)) (.const (1 / 2)))
@@ -29,7 +34,7 @@ theorem impulseAxisCode_val (c : ℚ) (j : Fin 2) (y : SpaceTime) :
     simp only [timeSpaceCoord, Fin.cases_succ]
     rfl
   rw [impulseAxisCode, pulseCode_val]
-  change smoothPulse 0 1 (_ + _) = _
+  change Real.smoothPulse 0 1 (_ + _) = _
   simp only [NonperiodicExpr.val, NonperiodicExpr.sub, impulseProfile,
     Rat.cast_neg, Rat.cast_one, Rat.cast_div, Rat.cast_ofNat, hc]
   congr 1

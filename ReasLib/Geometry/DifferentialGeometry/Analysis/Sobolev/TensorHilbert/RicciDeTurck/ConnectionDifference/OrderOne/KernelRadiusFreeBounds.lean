@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.RadiusFree
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.RadiusFreeDifference
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.L2JetBound
@@ -34,30 +40,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma l1IteratedCovGradSmul (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma l1RiemannianFiberNormSqNeg (g : SmoothRiemannianMetric I M) {r s : ℕ} (l : ℕ) (x : M)
-    (X : SmoothCcTensor g r s) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + l) x
-        ((iteratedCovGrad (I := I) g r s l (-X)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + l) x
-        ((iteratedCovGrad (I := I) g r s l X).toSection x) := by
-  have hneg : (-X) = (-1 : ℝ) • X := by rw [neg_smul, one_smul]
-  rw [hneg, l1IteratedCovGradSmul, SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
-    Pi.smul_apply, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
-  norm_num
-
 theorem pureAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kp : ℕ → ℝ, (∀ l, 0 ≤ Kp l) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -68,11 +50,11 @@ theorem pureAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ�
         (l : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 4 2 l
-              (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)).toSection x) ≤
+              (pureTrace g₀ g₁ 2)).toSection x) ≤
           Kp l * Combinatorics.antidiagonalTupleGridWindow
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (l + 1) := by
   classical
-  set Φ : SmoothCcTensor g₀ 4 2 := cometricDoubleTraceField (I := I) g₀ 2 with hΦ_def
+  set Φ : SmoothCcTensor g₀ 4 2 := pureTrace g₀ g₀ 2 with hΦ_def
   obtain ⟨C_base, hC_base_nn, hC_base⟩ :=
     exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
       (I := I) (M := M) g₀ hδ₀
@@ -146,9 +128,9 @@ theorem pureAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ�
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (q + 0 + 1) := by rw [hKW_def]; ring
   have hB := operatorFieldComposition_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ (p := 4) (a := 4) (b := 2) 0 0 Φ W P
     hSΦ_nn hKW_nn hΦw hWw l x
-  have hid : cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁ =
+  have hid : pureTrace g₀ g₁ 2 =
       Φ + ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2 Φ W := by
-    have h := cometricDoubleTraceCoefficient_eq_doubleTrace_add_ccOperatorFieldComp (I := I) g₀ g₁
+    have h := (pureTrace_split g₀ g₁ 2).trans (add_comm _ _)
     simpa only [Φ, W] using h
   rw [hid, iteratedCovGrad_add]
   rw [show ((iteratedCovGrad (I := I) g₀ 4 2 l Φ +
@@ -206,7 +188,7 @@ omit [I.Boundaryless] in
 theorem dltcEqPure (g₀ g₁ : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 4)) :
     deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ =
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-        (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁) σ := by
+        (pureTrace g₀ g₁ 2) σ := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
@@ -234,7 +216,7 @@ theorem dltcAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ�
   intro g₁ P htie δ hδ_le hδ0 hδ σ l x
   rw [dltcEqPure (I := I) (M := M) g₀ g₁ σ,
     riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
-      (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁) σ l x]
+      (pureTrace g₀ g₁ 2) σ l x]
   exact hp g₁ P htie hδ_le hδ0 hδ l x
 
 theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_antidiagonalTupleGridWindow_bound (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -350,8 +332,8 @@ theorem kappaAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M
   have hsign : deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg =
       -metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg := by
     rw [metricConnectionDifferenceLoweredCoefficient_eq_neg_kappa (I := I) (M := M) g₀ g₁ g_bg, neg_neg]
-  rw [hraise, hsign,
-    l1RiemannianFiberNormSqNeg (I := I) (M := M) g₀ l x (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg)]
+  rw [hraise, hsign, iteratedCovGrad_neg, SmoothCcTensor.toSection_neg,
+    ContMDiffSection.coe_neg, Pi.neg_apply, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_neg]
   have h := hmcd g₁ P htie hδ_le hδ0 hδ hsup l x
   have hbase : (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
       ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) =
@@ -426,7 +408,7 @@ theorem fixCdAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M
       ∀ (P : SmoothCcTensor g₀ 0 2) (n : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
             ((iteratedCovGrad (I := I) g₀ 1 2 n
-              (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg)).toSection x) ≤
+              (deTurckLieFirstOrderBackgroundConnectionDifference g₀ g₀ g_bg)).toSection x) ≤
           Kfx n * Combinatorics.antidiagonalTupleGridWindow
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + 2) := by
   classical
@@ -434,7 +416,7 @@ theorem fixCdAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M
     exists_bound_riemannianFiberNormSq_smoothCcTensor
       (I := I) (M := M) g₀ 1 (2 + n)
         (iteratedCovGrad (I := I) g₀ 1 2 n
-          (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg))
+          (deTurckLieFirstOrderBackgroundConnectionDifference g₀ g₀ g_bg))
   refine ⟨Kfx, hKfx_nn, ?_⟩
   intro P n x
   have hb : ∀ j, 0 ≤ covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x j :=
@@ -483,7 +465,7 @@ theorem bgCcAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     exact h
   have hfx' : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
       ((iteratedCovGrad (I := I) g₀ 1 2 n
-        (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg)).toSection x) ≤ Kfx n * W := by
+        (deTurckLieFirstOrderBackgroundConnectionDifference g₀ g₀ g_bg)).toSection x) ≤ Kfx n * W := by
     simpa only [W] using hfx P n x
   rw [lieFirstOrder_connectionDifferenceBackground_decomp (I := I) (M := M) g₀ g₁ g_bg,
     iteratedCovGrad_add, SmoothCcTensor.toSection_add, ContMDiffSection.coe_add,
@@ -496,7 +478,7 @@ theorem bgCcAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
             (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) +
         2 * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
           ((iteratedCovGrad (I := I) g₀ 1 2 n
-            (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg)).toSection x)
+            (deTurckLieFirstOrderBackgroundConnectionDifference g₀ g₀ g_bg)).toSection x)
         ≤ 2 * (Kcd n * W) + 2 * (Kfx n * W) := by linarith
     _ = (2 * Kcd n + 2 * Kfx n) * W := by ring
 
@@ -524,7 +506,7 @@ theorem pieceAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ
         ∀ (σ' : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3)) (n : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 (2 + n) x
             ((iteratedCovGrad (I := I) g₀ 3 2 n
-              (lieFirstOrderPiece (I := I) (M := M) g₀ g₁ σ' ρ Ψ)).toSection x) ≤
+              (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ σ' ρ Ψ)).toSection x) ≤
           Kpc n * Combinatorics.antidiagonalTupleGridWindow
             (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + 2) := by
   classical
@@ -574,7 +556,7 @@ theorem pieceAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ
     hKp_nn (fun l => mul_nonneg hfr_nn (mul_nonneg hfr_nn (hKψ_nn l))) hΦw hWw n x
   have hidx : n + 0 + 1 + 1 = n + 2 := by omega
   rw [hidx] at hfold
-  have hdef : lieFirstOrderPiece (I := I) (M := M) g₀ g₁ σ' ρ Ψ =
+  have hdef : deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ σ' ρ Ψ =
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 2
         (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 2 (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ')
           (slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2 Ψ)))
@@ -611,7 +593,7 @@ theorem lieA1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannian
     simp only [hKΨ_def]
     linarith
   obtain ⟨Kpc, hKpc_nn, hpc⟩ := pieceAntidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀ KΨ hKΨ_nn
-  refine ⟨fun n => 1138 * Kpc n, fun n => by have := hKpc_nn n; linarith, ?_⟩
+  refine ⟨fun n => 196 * Kpc n, fun n => mul_nonneg (by norm_num) (hKpc_nn n), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hsup n x
   set bW : ℝ := Combinatorics.antidiagonalTupleGridWindow
     (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + 2) with hbW_def
@@ -671,113 +653,32 @@ theorem lieA1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannian
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 (2 + n) x
       ((iteratedCovGrad (I := I) g₀ 3 2 n X).toSection x) with hF_def
   have hFnn : ∀ X, 0 ≤ F X := fun X => riemannianFiberNormSq_nonneg _ _ _ _ _
-  have hFadd : ∀ X Y : SmoothCcTensor g₀ 3 2, F (X + Y) ≤ 2 * F X + 2 * F Y := by
-    intro X Y
-    simp only [hF_def]
-    rw [iteratedCovGrad_add (I := I) g₀ 3 2 n X Y, SmoothCcTensor.toSection_add,
-      ContMDiffSection.coe_add, Pi.add_apply]
-    exact riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 3 (2 + n) x _ _
-  have hFneg : ∀ X : SmoothCcTensor g₀ 3 2, F (-X) = F X := by
-    intro X
-    simp only [hF_def]
-    exact l1RiemannianFiberNormSqNeg (I := I) (M := M) g₀ n x X
-  have hFsub : ∀ X Y : SmoothCcTensor g₀ 3 2, F (X - Y) ≤ 2 * F X + 2 * F Y := by
-    intro X Y
-    have h := hFadd X (-Y)
-    rw [hFneg Y] at h
-    rwa [sub_eq_add_neg]
   have hpiece : ∀ (σ' : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3))
       (Ψ : SmoothCcTensor g₀ 1 2),
       (∀ (l : ℕ) (y : M), riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + l) y
           ((iteratedCovGrad (I := I) g₀ 1 2 l Ψ).toSection y) ≤
         KΨ l * Combinatorics.antidiagonalTupleGridWindow
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) (l + 2)) →
-      F (lieFirstOrderPiece (I := I) (M := M) g₀ g₁ σ' ρ Ψ) ≤ Kpc n * bW := by
+      F (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ σ' ρ Ψ) ≤ Kpc n * bW := by
     intro σ' ρ Ψ hΨ
     exact hpc g₁ P htie hδ_le hδ0 hδ Ψ hΨ σ' ρ n x
-  set A : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
-      (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) with hA_def
-  set B1 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-      (connectionDifferenceSection (I := I) g₁ g₀) with hB1_def
-  set B2 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-      (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg) with hB2_def
-  set B3 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
-      (connectionDifferenceSection (I := I) g₁ g₀) with hB3_def
-  set B4 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
-      (connectionDifferenceSection (I := I) g₁ g₀) with hB4_def
-  set B5 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
-      (connectionDifferenceSection (I := I) g₁ g₀) with hB5_def
-  set B6 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF (Equiv.refl (Fin 3))
-      (connectionDifferenceSection (I := I) g₁ g₀) with hB6_def
-  set C1 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
-      (connectionDifferenceSection (I := I) g₁ g₀) with hC1_def
-  set C2 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
-      (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg) with hC2_def
-  set C3 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
-      (connectionDifferenceSection (I := I) g₁ g₀) with hC3_def
-  set C4 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
-      (connectionDifferenceSection (I := I) g₁ g₀) with hC4_def
-  set C5 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
-      (connectionDifferenceSection (I := I) g₁ g₀) with hC5_def
-  set C6 : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))
-      (connectionDifferenceSection (I := I) g₁ g₀) with hC6_def
-  set D : SmoothCcTensor g₀ 3 2 :=
-    lieFirstOrderPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0
-      (connectionDifferenceSection (I := I) g₁ g₀) with hD_def
-  have hAb : F A ≤ Kpc n * bW := hpiece _ _ _ hΨbg
-  have hB1b : F B1 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have hB2b : F B2 ≤ Kpc n * bW := hpiece _ _ _ hΨpsi
-  have hB3b : F B3 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have hB4b : F B4 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have hB5b : F B5 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have hB6b : F B6 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have hC1b : F C1 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have hC2b : F C2 ≤ Kpc n * bW := hpiece _ _ _ hΨpsi
-  have hC3b : F C3 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have hC4b : F C4 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have hC5b : F C5 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have hC6b : F C6 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have hDb : F D ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have e1 := hFadd B1 B2
-  have e2 := hFsub (B1 + B2) B3
-  have e3 := hFsub (B1 + B2 - B3) B4
-  have e4 := hFsub (B1 + B2 - B3 - B4) B5
-  have e5 := hFsub (B1 + B2 - B3 - B4 - B5) B6
-  have f1 := hFadd C1 C2
-  have f2 := hFsub (C1 + C2) C3
-  have f3 := hFsub (C1 + C2 - C3) C4
-  have f4 := hFsub (C1 + C2 - C3 - C4) C5
-  have f5 := hFsub (C1 + C2 - C3 - C4 - C5) C6
-  have g1 := hFadd A (B1 + B2 - B3 - B4 - B5 - B6)
-  have g2 := hFadd (A + (B1 + B2 - B3 - B4 - B5 - B6))
-    (C1 + C2 - C3 - C4 - C5 - C6)
-  have g3 := hFadd (A + (B1 + B2 - B3 - B4 - B5 - B6) +
-    (C1 + C2 - C3 - C4 - C5 - C6)) D
-  have hsum : F (A + (B1 + B2 - B3 - B4 - B5 - B6) +
-      (C1 + C2 - C3 - C4 - C5 - C6) + D) ≤ 1138 * (Kpc n * bW) := by
-    linarith [hAb, hB1b, hB2b, hB3b, hB4b, hB5b, hB6b,
-      hC1b, hC2b, hC3b, hC4b, hC5b, hC6b, hDb]
-  have hexp : deTurckLieFirstOrderCoeff (I := I) (M := M) g₀ g₁ g_bg =
-      A + (B1 + B2 - B3 - B4 - B5 - B6) + (C1 + C2 - C3 - C4 - C5 - C6) + D :=
-    deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum (I := I) (M := M) g₀ g₁ g_bg
-  change F (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀ g₁ g_bg) ≤ _
-  rw [hexp]
-  refine hsum.trans ?_
-  rw [hbW_def]
-  exact le_of_eq (by ring)
+  have h := deTurckLieFirstOrderCoeff_le g₀ g₁ g_bg (fun X => Real.sqrt (F X))
+    (fun X Y => by
+      unfold F
+      rw [iteratedCovGrad_add, SmoothCcTensor.toSection_add]
+      exact DifferentialGeometry.TensorMetric.sqrt_riemannianFiberNormSq_add_le g₀ 3 (2 + n) x _ _)
+    (fun X Y => by
+      unfold F
+      rw [iteratedCovGrad_sub, SmoothCcTensor.toSection_sub]
+      exact DifferentialGeometry.TensorMetric.sqrt_riemannianFiberNormSq_sub_le g₀ 3 (2 + n) x _ _)
+    (fun σ ρ => Real.sqrt_le_sqrt (hpiece σ ρ _ hΨcd))
+    (fun σ => Real.sqrt_le_sqrt (hpiece σ (Equiv.refl _) _ hΨpsi))
+    (Real.sqrt_le_sqrt (hpiece lieFirstOrderSigmaC lieFirstOrderRhoSlot0 _ hΨbg))
+  have hsq := pow_le_pow_left₀ (Real.sqrt_nonneg _) h 2
+  rw [Real.sq_sqrt (hFnn _)] at hsq
+  refine hsq.trans_eq ?_
+  rw [show ∀ r : ℝ, (11 * r + 2 * r + r) ^ 2 = 196 * r ^ 2 by intro r; ring,
+    Real.sq_sqrt (mul_nonneg (hKpc_nn n) hbW_nn), ← mul_assoc]
 
 theorem lieA1AntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ₀ : ℝ} :
@@ -837,7 +738,7 @@ theorem low1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannianM
       ((iteratedCovGrad (I := I) g₀ 3 2 n ((-2 : ℝ) • R)).toSection x) =
       4 * riemannianFiberNormSq (I := I) (M := M) g₀ 3 (2 + n) x
         ((iteratedCovGrad (I := I) g₀ 3 2 n R).toSection x) := by
-    rw [l1IteratedCovGradSmul, SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
+    rw [iteratedCovGrad_smul, SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
       Pi.smul_apply, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
     norm_num
   rw [iteratedCovGrad_add (I := I) g₀ 3 2 n ((-2 : ℝ) • R) L,

@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -53,13 +55,13 @@ theorem gauge_Icc_eq_piecewise {a b : ℝ} (ha : a < 0) (hb : 0 < b) :
   by_cases hr : 0 ≤ r
   · have hscale : 0 ≤ r / b := div_nonneg hr hb.le
     have hr_eq : (r / b) • b = r := div_mul_cancel₀ r hb.ne'
-    rw [if_pos hr]
+    rw [ite_eq_left hr]
     calc
       gauge (Set.Icc a b) r = gauge (Set.Icc a b) ((r / b) • b) := congrArg _ hr_eq.symm
       _ = r / b := by rw [gauge_smul_of_nonneg hscale b, hright, smul_eq_mul, mul_one]
   · have hscale : 0 ≤ r / a := div_nonneg_of_nonpos (le_of_not_ge hr) ha.le
     have hr_eq : (r / a) • a = r := div_mul_cancel₀ r ha.ne
-    rw [if_neg hr]
+    rw [ite_eq_right hr]
     calc
       gauge (Set.Icc a b) r = gauge (Set.Icc a b) ((r / a) • a) := congrArg _ hr_eq.symm
       _ = r / a := by rw [gauge_smul_of_nonneg hscale a, hleft, smul_eq_mul, mul_one]

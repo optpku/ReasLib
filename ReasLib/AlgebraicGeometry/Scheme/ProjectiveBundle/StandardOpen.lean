@@ -2,14 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.QuotientChart
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.OpenRestriction
-public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Presentation
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.DegreeOne
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricPower
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.Multiplication
+public import ReasLib.CategoryTheory.Monoidal.InvertibleQuotient.IsoClass
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Lift
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.DegreeOneQuotient
 
 /-!
 # Standard-open coordinates for symmetric projective bundles

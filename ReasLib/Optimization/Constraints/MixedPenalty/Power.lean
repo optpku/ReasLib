@@ -1,3 +1,8 @@
+/-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -71,7 +76,7 @@ theorem MixedConstraintProblem.objective_isMinOn_violationSublevel
     have hviol : ‖problem.constraintViolation x‖ ≤ ‖problem.constraintViolation xσ‖ := hx
     exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (norm_nonneg _) hviol hα) hσ
   simpa only [problem.powerPenaltyObjective_apply, add_sub_cancel_right] using
-    (hxσ.on_subset (Set.subset_univ _)).sub hmax
+    (hxσ.of_subset (Set.subset_univ _)).sub hmax
 
 /-- For positive weight `σ`, the power penalty objective at exponent two equals the
 objective function of the bundled Courant quadratic penalty. -/

@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/SheetFlows/JetProfiles.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.Clocks
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.JetCalculus
@@ -16,7 +21,7 @@ namespace JetExpr
 def transition : JetExpr := .mul (.flat 1) .reciprocal
 
 @[simp] theorem transition_eval (x : ℝ) : transition.eval x = Real.smoothTransition x := by
-  simp [transition, eval, flatJet, transitionReciprocal, Real.smoothTransition, div_eq_mul_inv]
+  simp [transition, eval, flatJet, expNegInvGlue.denom, Real.smoothTransition, div_eq_mul_inv]
 
 def cutoff (h d : ℚ) : JetExpr :=
   .mul (.affine (2/d) (2*(h+d)/d) transition)
@@ -50,14 +55,14 @@ def clockPulse (a b : ℚ) : JetExpr := (clock a b).diff
   simp [shiftedD, eval, sub_eq_add_neg]
 
 @[simp] theorem clock_eval (a b : ℚ) (x : ℝ) :
-    (clock a b).eval x = pulseClock a b x := by
-  simp only [clock, eval, transition_eval, pulseClock, Rat.cast_div, Rat.cast_one,
+    (clock a b).eval x = Real.smoothStep a b x := by
+  simp only [clock, eval, transition_eval, Real.smoothStep, Rat.cast_div, Rat.cast_one,
     Rat.cast_neg, Rat.cast_sub]
   congr 1
   ring
 
 @[simp] theorem clockPulse_eval (a b : ℚ) (x : ℝ) :
-    (clockPulse a b).eval x = localPulse a b x := by
+    (clockPulse a b).eval x = Real.smoothPulse a b x := by
   rw [clockPulse, ((clock a b).diff_correct x).deriv.symm]
   congr 1
   ext t

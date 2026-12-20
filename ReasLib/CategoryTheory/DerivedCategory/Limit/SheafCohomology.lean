@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -14,10 +16,10 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory
-public import ReasLib.CategoryTheory.DerivedCategory.Limit.RightDerived
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
-public import ReasLib.CategoryTheory.Sites.Cohomology.Derived
+public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Integer
+public import ReasLib.CategoryTheory.Sites.Cohomology.Presheaf.Derived
 
 /-!
 # Sheaf Cohomology of the Chaotic Natural-Number Site
@@ -39,7 +41,9 @@ namespace CategoryTheory.DerivedLimit.NaturalNumbersSite
 
 namespace GlobalSections
 
+#guard_msgs(drop info) in
 #synth IsGrothendieckAbelian (Sheaf (⊥ : GrothendieckTopology ℕ) AddCommGrpCat)
+#guard_msgs(drop info) in
 #synth HasExt (Sheaf (⊥ : GrothendieckTopology ℕ) AddCommGrpCat)
 
 /-- Remark 15.87.8 (1) (091A): on the chaotic site of `ℕ`, global sections of the sheaf

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Realization.SmoothSectionsLocal
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
@@ -160,21 +166,7 @@ theorem metricDerivNorm_le_of_iterCovComp_le_of_equiv
         exact h
     rw [hg0]
     exact hequiv v
-  obtain ⟨b, hbON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-      (I := 𝓘(Real, E)) g z
-  have hbinv : Tensor0SBundle.MetricInverseInBasis
-      (I := 𝓘(Real, E)) g z b
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace 𝓘(Real, E) z)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := 𝓘(Real, E)) g b hbON
-    with_unfolding_all
-      change Tensor0SBundle.MetricInverseInBasis
-        (I := modelWithCornersSelf Real E) g z b
-          (fun i j => if i = j then 1 else 0)
-    exact h
-  rw [metricDerivNorm_eq_iterCov (I := 𝓘(Real, E)) G g g a b hbinv]
+  rw [metricDerivNorm_eq_iterCov (I := 𝓘(Real, E)) G g g a]
   apply Tensor0SBundle.sqrt_normSq0S_le_of_metric_equiv_of_component_bound
     (I := 𝓘(Real, E)) g0 g z (2 + a) e hinv0
       (C := C) (B := B) hC hequiv' _ hB
@@ -223,7 +215,6 @@ theorem metricDerivNorm_le_of_iterCovComp_le_of_equiv
               Tensor0SBundle.metricTensorField (I := 𝓘(Real, E)) g) frame)
           a z slots| := congrArg abs ht'.symm
     _ ≤ B := by simpa only [e, frame, hframe] using hcomp slots
-
 
 omit [NeZero (Module.finrank Real E)] in
 theorem metricDerivNorm_le_of_iterCovComp_le

@@ -2,15 +2,23 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.Completeness
 public import ReasLib.Algebra.Module.IdealPower.Quotient
-public import ReasLib.CategoryTheory.DerivedCategory.HomotopyLimit.Cohomology
-public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.Cech
-public import ReasLib.Algebra.Homology.LocalCohomology.MittagLeffler
+public import ReasLib.CategoryTheory.InverseSystem.Milnor.Derived.Canonical
+public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
+public import ReasLib.Algebra.Homology.DerivedCategory.Completeness.Cech
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.IdealPower.Torsion
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
+public import ReasLib.RingTheory.Ideal.FiniteGeneration.Family
+public import Mathlib.Algebra.Homology.LocalCohomology
+public import Mathlib.Algebra.Category.ModuleCat.Subobject
+public import ReasLib.CategoryTheory.InverseSystem.Sequential.FGModuleCat
 
 /-!
 # Local cohomology of adic quotients

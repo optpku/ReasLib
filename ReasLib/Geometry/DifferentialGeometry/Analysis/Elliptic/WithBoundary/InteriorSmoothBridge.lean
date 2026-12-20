@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.DenseRange.Pointwise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorVariational
 
 open DifferentialGeometry.Geometry.Operator
@@ -256,21 +263,10 @@ theorem smoothToH1ComplInterior_bilin_eq_lpFunctional
     (u : InteriorSmoothScalar g) (w : H1ComplInterior g) :
     H1ComplInteriorBilin g (smoothToH1ComplInterior g u) w =
       lpFunctionalCLMInterior g u.oneSubLapClassicalLp w := by
-  let L : H1ComplInterior g → ℝ := fun w =>
-    H1ComplInteriorBilin g (smoothToH1ComplInterior g u) w
-  let R : H1ComplInterior g → ℝ := fun w =>
-    lpFunctionalCLMInterior g u.oneSubLapClassicalLp w
-  change L w = R w
-  have hL_cont : Continuous L :=
+  exact (denseRange_smoothToH1ComplInterior g).eq
+    (interiorSmoothScalar_bilin_eq_lpFunctional_smooth u)
     (H1ComplInteriorBilin g (smoothToH1ComplInterior g u)).continuous
-  have hR_cont : Continuous R :=
-    (lpFunctionalCLMInterior g u.oneSubLapClassicalLp).continuous
-  have hLR_smooth :
-      L ∘ (smoothToH1ComplInterior g) = R ∘ (smoothToH1ComplInterior g) := by
-    funext v
-    exact interiorSmoothScalar_bilin_eq_lpFunctional_smooth u v
-  exact congrFun
-    ((denseRange_smoothToH1ComplInterior g).equalizer hL_cont hR_cont hLR_smooth) w
+    (lpFunctionalCLMInterior g u.oneSubLapClassicalLp).continuous w
 
 theorem smoothToH1ComplInterior_eq_resolventInterior_oneSubLap
     {g : SmoothRiemannianMetric (I_half n) M}

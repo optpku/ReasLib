@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.ModelWithCorners
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.EuclideanModel
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Product
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CompletenessPullback
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductFactor
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Complete
@@ -252,7 +258,7 @@ private theorem closed_past_product_morse
     isSolutionOn_sliceFst_of_prod_euclidean P hP hclosed, ?_, ?_, hclosed⟩
   · intro t ht
     exact RiemannianMetricComplete.sliceFst _ 0
-      (Geometry.Metric.riemannianMetricComplete_pullbackMetricCross (hg t ht) Phi)
+      (DifferentialGeometry.RiemannianMetricComplete.pullbackCross _ Phi (hg t ht))
   · intro t ht y
     have hp := SolutionOn.pullback_scalar S Phi t (y, 0)
     change metricScalarAt (P.family.metric t) (y, 0) = _ at hp
@@ -310,7 +316,7 @@ theorem exists_positive_surface_global_product_on_closed_past_of_curvatureOperat
     S.pullback Psi.symm
   have hU : IsSolutionOn U := hS.pullback S Psi.symm
   have hcomp (t : ℝ) (ht : t ≤ T) : RiemannianMetricComplete (U.family.metric t) :=
-    Geometry.Metric.riemannianMetricComplete_pullbackMetricCross (hg t ht) Psi.symm
+    DifferentialGeometry.RiemannianMetricComplete.pullbackCross _ Psi.symm (hg t ht)
   have hr (t : ℝ) (ht : t ≤ T) (x : M) :
       Module.finrank ℝ (curvatureOperatorImageAt (U.family.metric t) x
         (metricAlgebraicCurvatureTensorAt (U.family.metric t) x)) = 1 := by
@@ -339,7 +345,7 @@ theorem exists_positive_surface_global_product_on_closed_past_of_curvatureOperat
   refine ⟨N, htop, inferInstance, inferInstance, ht2, hσ, G',
     B.trans (Phi.trans Psi.symm), hconn, hsimply, hG.pullback G A, ?_, ?_, ?_⟩
   · intro t ht
-    exact Geometry.Metric.riemannianMetricComplete_pullbackMetricCross (hc t ht) A
+    exact DifferentialGeometry.RiemannianMetricComplete.pullbackCross _ A (hc t ht)
   · intro t ht y
     change 0 < (G.pullback A).scalar t y
     rw [SolutionOn.pullback_scalar]

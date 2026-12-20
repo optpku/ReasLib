@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSpace.Multiplier
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Pairing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension
@@ -6,24 +13,6 @@ noncomputable section
 open MeasureTheory
 open scoped ENNReal
 
-namespace MeasureTheory
-variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
-
-private def lpMulCLM (c : Lp ℝ ∞ μ) : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ :=
-  LinearMap.mkContinuous
-    { toFun := fun f => c • f
-      map_add' := fun f g => Lp.add_smul c f g
-      map_smul' := fun r f => (Lp.smul_comm r c f).symm }
-    ‖c‖ (fun f => Lp.norm_smul_le c f)
-
-private theorem lpMulCLM_coeFn (c : Lp ℝ ∞ μ) (f : Lp ℝ 2 μ) :
-    (lpMulCLM c f : α → ℝ) =ᵐ[μ] fun x => c x * f x := by
-  change (c • f : Lp ℝ 2 μ) =ᵐ[μ] fun x => c x * f x
-  exact Lp.coeFn_lpSMul c f
-
-end MeasureTheory
-
-noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
 open scoped ContDiff ENNReal Manifold NNReal Topology
@@ -175,23 +164,23 @@ private theorem exists_chart_weak_partial_dual_map
     ((hc.continuous_fderiv (by simp)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
       (hcc.fderiv_apply ℝ (EuclideanSpace.single k 1)) _
   let L₀ : Lp ℝ 2 (volume.restrict Ω) →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
-    (innerSL ℝ).bilinearComp (MeasureTheory.lpMulCLM (hdcm.toLp _)) R
+    (innerSL ℝ).bilinearComp (MeasureTheory.Lp.smulL (hdcm.toLp _)) R
   let L₁ : Lp ℝ 2 (volume.restrict Ω) →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
-    (innerSL ℝ).bilinearComp (MeasureTheory.lpMulCLM (hcm.toLp c)) D
+    (innerSL ℝ).bilinearComp (MeasureTheory.Lp.smulL (hcm.toLp c)) D
   have hL₀ (f : Lp ℝ 2 (volume.restrict Ω)) (v : H1ComplDirichlet q) :
       L₀ f v = ∫ z in Ω, f z * fderiv ℝ c z (EuclideanSpace.single k 1) * R v z := by
-    change inner ℝ (MeasureTheory.lpMulCLM (hdcm.toLp _) f) (R v) = _
+    change inner ℝ (MeasureTheory.Lp.smulL (hdcm.toLp _) f) (R v) = _
     rw [L2.inner_def]
     apply integral_congr_ae
-    filter_upwards [MeasureTheory.lpMulCLM_coeFn (hdcm.toLp _) f, hdcm.coeFn_toLp] with z hz hcz
+    filter_upwards [MeasureTheory.Lp.coeFn_smulL (hdcm.toLp _) f, hdcm.coeFn_toLp] with z hz hcz
     simp only [Real.inner_apply, hz, hcz]
     ring
   have hL₁ (f : Lp ℝ 2 (volume.restrict Ω)) (v : H1ComplDirichlet q) :
       L₁ f v = ∫ z in Ω, f z * c z * D v z := by
-    change inner ℝ (MeasureTheory.lpMulCLM (hcm.toLp c) f) (D v) = _
+    change inner ℝ (MeasureTheory.Lp.smulL (hcm.toLp c) f) (D v) = _
     rw [L2.inner_def]
     apply integral_congr_ae
-    filter_upwards [MeasureTheory.lpMulCLM_coeFn (hcm.toLp c) f, hcm.coeFn_toLp] with z hz hcz
+    filter_upwards [MeasureTheory.Lp.coeFn_smulL (hcm.toLp c) f, hcm.coeFn_toLp] with z hz hcz
     simp only [Real.inner_apply, hz, hcz]
     ring
   have hL (f : Lp ℝ 2 (volume.restrict Ω)) (v : H1ComplDirichlet q) :
@@ -236,7 +225,7 @@ theorem inner_eq_integral_chartPullback_mul
     (fun x hx => by simp only [Pi.mul_apply, hzero x hx, zero_mul, mul_zero])]
   apply integral_congr_ae
   filter_upwards with x
-  dsimp only [MetricExtension.densityOnEuclid, Pi.mul_apply]
+  dsimp only [MetricExtension.densityOnEuclid, chartDensityOnEuclidean, chartInverseEuclidean, Pi.mul_apply]
   ring
 
 

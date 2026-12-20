@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Fiber
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Sheafification
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseImageStalk
 public import ReasLib.CategoryTheory.Sites.Point.MorphismOfSites
 public import ReasLib.CategoryTheory.Sites.Topos.ContinuousLeftAdjoint

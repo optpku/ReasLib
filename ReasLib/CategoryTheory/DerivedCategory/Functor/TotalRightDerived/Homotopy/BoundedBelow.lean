@@ -2,15 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Inclusion
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Canonical
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Cohomology
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Cohomology
-public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Total
 
 /-!
 # Bounded-below values of unbounded total right-derived functors

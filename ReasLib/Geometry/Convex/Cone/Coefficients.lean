@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -146,7 +147,7 @@ lemma isCompact_coefficientFiber
       fun_prop
     have heq : IsClosed {c : ι → ℝ | x = ∑ i, c i • v i} := by
       exact isClosed_eq continuous_const hsum_continuous
-    simpa [coefficientFiber, Set.setOf_and] using hnonneg.inter heq
+    simpa [coefficientFiber, Set.ofPred_and] using hnonneg.inter heq
   -- A closed subset of the compact coordinate box is compact.
   exact IsCompact.of_isClosed_subset isCompact_Icc hclosed hsubset
 

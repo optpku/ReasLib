@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
@@ -510,8 +517,7 @@ private noncomputable def comp_smooth_bounded_witness
               _ ≤ M * ‖hu.weakGrad x i‖ := by gcongr; exact hM (u x)
       isWeakGrad := by
         intro i
-        simpa [HasWeakPartialDeriv, HasWeakPartialDeriv'] using
-          sobolev_chain_rule (d := d) hΩ
+        exact sobolev_chain_rule (d := d) hΩ
             (hwd := hu.isWeakGrad i) (hu := hu.memW1p)
             (hg_Lp := hu.weakGrad_component_memLp i)
             (Φ := Φ) hΦ hΦ0 hΦ'_bdd }

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.SmoothRepresentative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.WeightedIntegrability
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Defs
@@ -51,17 +57,17 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private lemma chartTargetEuclid_sdiff_chartPouKernel_isOpen' (α : M) :
+private lemma chartTargetEuclid_sdiff_chartCutoffSupport_isOpen' (α : M) :
     IsOpen (chartTargetEuclid (I := I) (M := M) α \
-      chartPouKernel (I := I) (M := M) α) :=
+      chartCutoffSupport (I := I) (M := M) α) :=
   (DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid_isOpen
     (I := I) (M := M) α).sdiff
-    (chartPouKernel_isCompact (I := I) (M := M) α).isClosed
+    (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed
 
 omit [CompactSpace M] [I.Boundaryless] in
-private lemma chartTargetEuclid_sdiff_chartPouKernel_subset' (α : M) :
+private lemma chartTargetEuclid_sdiff_chartCutoffSupport_subset' (α : M) :
     chartTargetEuclid (I := I) (M := M) α \
-        chartPouKernel (I := I) (M := M) α ⊆
+        chartCutoffSupport (I := I) (M := M) α ⊆
       chartTargetEuclid (I := I) (M := M) α :=
   Set.sdiff_subset
 
@@ -74,35 +80,35 @@ private lemma superCriticalChartComponent_ae_zero_off_kernel
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
       =ᵐ[(volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartPouKernel (I := I) (M := M) α)] (fun _ : EuclN => (0 : ℝ)) := by
+          chartCutoffSupport (I := I) (M := M) α)] (fun _ : EuclN => (0 : ℝ)) := by
   classical
   have h_ae :
       ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
-        y ∉ chartPouKernel (I := I) (M := M) α →
+        y ∉ chartCutoffSupport (I := I) (M := M) α →
           ((tensorL2ChartComponent (I := I) (M := M) g r s w α P₀ :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 :=
-    tensorL2ChartComponent_ae_zero_off_chartPouKernel
+    tensorL2ChartComponent_ae_zero_off_chartCutoffSupport
       (I := I) (M := M) g r s w α P₀
   have hV_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α \
-      chartPouKernel (I := I) (M := M) α) :=
-    (chartTargetEuclid_sdiff_chartPouKernel_isOpen' (I := I) (M := M) α).measurableSet
+      chartCutoffSupport (I := I) (M := M) α) :=
+    (chartTargetEuclid_sdiff_chartCutoffSupport_isOpen' (I := I) (M := M) α).measurableSet
   have h_ae_V :
       ∀ᵐ y ∂((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartPouKernel (I := I) (M := M) α)),
-        y ∉ chartPouKernel (I := I) (M := M) α →
+          chartCutoffSupport (I := I) (M := M) α)),
+        y ∉ chartCutoffSupport (I := I) (M := M) α →
           ((tensorL2ChartComponent (I := I) (M := M) g r s w α P₀ :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 := by
     refine ae_mono ?_ h_ae
     show (volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartPouKernel (I := I) (M := M) α) ≤
+          chartCutoffSupport (I := I) (M := M) α) ≤
       chartLebesgueMeasure (I := I) (M := M) α
     rw [show chartLebesgueMeasure (I := I) (M := M) α =
         (volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α) from rfl]
     exact Measure.restrict_mono_set _
-      (chartTargetEuclid_sdiff_chartPouKernel_subset' (I := I) (M := M) α)
+      (chartTargetEuclid_sdiff_chartCutoffSupport_subset' (I := I) (M := M) α)
   rw [Filter.EventuallyEq, ae_restrict_iff' hV_meas]
   filter_upwards [(ae_restrict_iff' hV_meas).mp h_ae_V] with y hy
   intro hy_V
@@ -132,13 +138,13 @@ theorem exists_smooth_supercritical_chart_component_representative
   set u : EuclN → ℝ :=
     (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s w α P₀ :
       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) with hu_def
-  set K : Set EuclN := chartPouKernel (I := I) (M := M) α with hK_def
+  set K : Set EuclN := chartCutoffSupport (I := I) (M := M) α with hK_def
   have hΩ_open : IsOpen Ω :=
     DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid_isOpen
       (I := I) (M := M) α
-  have hK_compact : IsCompact K := chartPouKernel_isCompact (I := I) (M := M) α
+  have hK_compact : IsCompact K := chartCutoffSupport_isCompact (I := I) (M := M) α
   have hK_subset_Ω : K ⊆ Ω :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
+    chartCutoffSupport_subset_target (I := I) (M := M) α
   have hu_memWkp : ∀ k : ℕ,
       MemWkp (d := Module.finrank ℝ E) k 2 u Ω := by
     intro k
@@ -543,19 +549,19 @@ private def chartKernelCutoffPushed (γ : M) : EuclN → ℝ :=
     (fun x => ((chartKernelCutoff (I := I) (M := M) γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
 
 omit [I.Boundaryless] in
-private lemma chartKernelCutoffPushed_eq_one_on_chartPouKernel
+private lemma chartKernelCutoffPushed_eq_one_on_chartCutoffSupport
     (γ : M) {y : EuclN}
-    (hy : y ∈ chartPouKernel (I := I) (M := M) γ) :
+    (hy : y ∈ chartCutoffSupport (I := I) (M := M) γ) :
     chartKernelCutoffPushed (I := I) (M := M) γ y = 1 := by
   classical
-  rw [chartPouKernel] at hy
+  rw [chartCutoffSupport] at hy
   obtain ⟨v, ⟨ww, hw_support, hwv⟩, hvy⟩ := hy
   have hw_sourceγ : ww ∈ (chartAt H γ).source :=
     (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) γ hw_support
   have hw_extsrc : ww ∈ (extChartAt I γ).source := by
     rw [extChartAt_source (I := I)]; exact hw_sourceγ
   have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) γ :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) γ
+    chartCutoffSupport_subset_target (I := I) (M := M) γ
       ⟨v, ⟨ww, hw_support, hwv⟩, hvy⟩
   have hsymm : (extChartAt I γ).symm ((toEuclidean (E := E)).symm y) = ww := by
     rw [← hvy, ← hwv, (toEuclidean (E := E)).symm_apply_apply,
@@ -594,44 +600,44 @@ private lemma wChartComp_ae_eq_chartKernelCutoffPushed_mul (w : TensorL2 r s g)
       (fun y => chartKernelCutoffPushed (I := I) (M := M) γ y *
         wChartComp (I := I) (M := M) g r s w γ Q y) := by
   classical
-  have hK_meas : MeasurableSet (chartPouKernel (I := I) (M := M) γ) :=
-    chartPouKernel_measurableSet (I := I) (M := M) γ
+  have hK_meas : MeasurableSet (chartCutoffSupport (I := I) (M := M) γ) :=
+    chartCutoffSupport_measurableSet (I := I) (M := M) γ
   have h_on_K : ∀ᵐ y ∂((volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) γ)),
-      y ∈ chartPouKernel (I := I) (M := M) γ →
+      y ∈ chartCutoffSupport (I := I) (M := M) γ →
         wChartComp (I := I) (M := M) g r s w γ Q y =
           chartKernelCutoffPushed (I := I) (M := M) γ y *
             wChartComp (I := I) (M := M) g r s w γ Q y := by
     refine Filter.Eventually.of_forall (fun y hy => ?_)
-    rw [chartKernelCutoffPushed_eq_one_on_chartPouKernel (I := I) (M := M) γ hy,
+    rw [chartKernelCutoffPushed_eq_one_on_chartCutoffSupport (I := I) (M := M) γ hy,
       one_mul]
   have h_off_raw :
       wChartComp (I := I) (M := M) g r s w γ Q
         =ᵐ[(volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) γ \
-              chartPouKernel (I := I) (M := M) γ)]
+              chartCutoffSupport (I := I) (M := M) γ)]
         (fun _ : EuclN => (0 : ℝ)) :=
     superCriticalChartComponent_ae_zero_off_kernel (I := I) (M := M) g r s w γ Q
   have h_off_restrict :
       wChartComp (I := I) (M := M) g r s w γ Q
         =ᵐ[((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) γ)).restrict
-            (chartPouKernel (I := I) (M := M) γ)ᶜ]
+            (chartCutoffSupport (I := I) (M := M) γ)ᶜ]
         (fun _ : EuclN => (0 : ℝ)) := by
     have h_restrict_eq :
         ((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) γ)).restrict
-          (chartPouKernel (I := I) (M := M) γ)ᶜ =
+          (chartCutoffSupport (I := I) (M := M) γ)ᶜ =
         (volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) γ \
-            chartPouKernel (I := I) (M := M) γ) := by
+            chartCutoffSupport (I := I) (M := M) γ) := by
       rw [Measure.restrict_restrict hK_meas.compl, Set.inter_comm,
         ← Set.sdiff_eq]
     rw [h_restrict_eq]
     exact h_off_raw
   have h_off_K : ∀ᵐ y ∂((volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) γ)),
-      y ∉ chartPouKernel (I := I) (M := M) γ →
+      y ∉ chartCutoffSupport (I := I) (M := M) γ →
         wChartComp (I := I) (M := M) g r s w γ Q y =
           chartKernelCutoffPushed (I := I) (M := M) γ y *
             wChartComp (I := I) (M := M) g r s w γ Q y := by
@@ -640,7 +646,7 @@ private lemma wChartComp_ae_eq_chartKernelCutoffPushed_mul (w : TensorL2 r s g)
     have hy_zero : wChartComp (I := I) (M := M) g r s w γ Q y = 0 := hy hy_off
     rw [hy_zero, mul_zero]
   filter_upwards [h_on_K, h_off_K] with y hy_on hy_off
-  by_cases hy_mem : y ∈ chartPouKernel (I := I) (M := M) γ
+  by_cases hy_mem : y ∈ chartCutoffSupport (I := I) (M := M) γ
   · exact hy_on hy_mem
   · exact hy_off hy_mem
 

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,11 @@ module
 public import Mathlib.CategoryTheory.Sites.Grothendieck
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Quasicoherent
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.GlobalSections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sites.FpqcPrecoverage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Relocalization
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fppf.Comparison

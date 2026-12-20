@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Topology.Opens.Instances
-public import ReasLib.Topology.Sheaf.ExtensionByInitial
+public import ReasLib.Topology.Sheaf.ExtensionByInitial.Basic
+public import ReasLib.Topology.Sheaf.Pushforward
+public import ReasLib.Topology.Sheaves.Pullback.Forget
+public import ReasLib.Topology.Sheaves.Stalks.Pullback
 public import ReasLib.Topology.Sheaf.Notation
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.Tactic.CrossRefAttribute

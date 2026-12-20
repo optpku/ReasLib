@@ -1,8 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernelBoundary
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
-
-
+import ReasLib.Analysis.Complex.Disc.LogKernel
+import ReasLib.Analysis.Calculus.ParametricIntegral
 
 noncomputable section
 
@@ -11,14 +15,11 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-
-
-
 theorem contDiffOn_weighted_diskNeumannLogKernel_radial {κ : ℂ → ℝ}
     (hκ : ContDiff ℝ ∞ κ) {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
     (hs : ∀ w ∈ tsupport κ, ‖w‖ ≤ ρ) {z : ℂ} (hz : ‖z‖ = 1) :
     ContDiffOn ℝ ∞
-      (fun q : ℝ × ℂ => κ q.2 * diskNeumannLogKernel q.2 (q.1 • z))
+      (fun q : ℝ × ℂ => κ q.2 * Complex.Disc.neumannLogKernel 1 q.2 (q.1 • z))
       (Ioo ρ R ×ˢ univ) := by
   intro q hq
   by_cases hw : q.2 ∈ tsupport κ
@@ -42,19 +43,17 @@ theorem contDiffOn_weighted_diskNeumannLogKernel_radial {κ : ℂ → ℝ}
       rw [hrnorm]
       exact (mul_le_mul_of_nonneg_right (hs q.2 hw) hrpos.le).trans_lt
         ((mul_lt_mul_of_pos_left hq.1.2 hρ).trans hρR)
-    have ho : IsOpen {p : ℂ × ℂ | ‖p.1‖ * ‖p.2‖ < 1} :=
-      isOpen_lt (continuous_fst.norm.mul continuous_snd.norm) continuous_const
-    have hi := (contDiffOn_diskImageLogKernel (q.2, q.1 • z) hp).contDiffAt
-      (ho.mem_nhds hp)
+    have hi := Complex.Disc.contDiffAt_imageLogKernel one_pos
+      (a := q.2) (z := q.1 • z) (by simpa using hp)
     have hparam : ContDiffAt ℝ ∞ (fun p : ℝ × ℂ => (p.2, p.1 • z)) q :=
       contDiffAt_snd.prodMk (contDiffAt_fst.smul_const z)
     have himage_comp := hi.comp q hparam
     have himage : ContDiffAt ℝ ∞
-        (fun p : ℝ × ℂ => diskImageLogKernel p.2 (p.1 • z)) q := by
+        (fun p : ℝ × ℂ => Complex.Disc.imageLogKernel 1 p.2 (p.1 • z)) q := by
       simpa only [Function.comp_apply] using! himage_comp
     exact ((hκ.contDiffAt.comp q contDiffAt_snd).mul
       (hfirst.add himage)).contDiffWithinAt
-  · have he : (fun p : ℝ × ℂ => κ p.2 * diskNeumannLogKernel p.2 (p.1 • z)) =ᶠ[𝓝 q] 0 := by
+  · have he : (fun p : ℝ × ℂ => κ p.2 * Complex.Disc.neumannLogKernel 1 p.2 (p.1 • z)) =ᶠ[𝓝 q] 0 := by
       have hn : ∀ᶠ p : ℝ × ℂ in 𝓝 q, p.2 ∉ tsupport κ :=
         ((isClosed_tsupport κ).isOpen_compl.preimage continuous_snd).mem_nhds hw
       filter_upwards [hn] with p hp
@@ -64,38 +63,34 @@ theorem contDiffOn_weighted_diskNeumannLogKernel_radial {κ : ℂ → ℝ}
       simp only [hk, zero_mul, Pi.zero_apply]
     exact (contDiffAt_const.congr_of_eventuallyEq he).contDiffWithinAt
 
-
-
 theorem diskRegularizerPotential_eq_kernel_integral {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
     {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
     (hs : ∀ w ∈ tsupport κ, ‖w‖ ≤ ρ) {z : ℂ}
     (hz : z ∈ Metric.ball (0 : ℂ) R) :
     diskRegularizerPotential κ z =
-      -(1 / (2 * Real.pi)) * ∫ w : ℂ, κ w * diskNeumannLogKernel w z := by
+      -(1 / (2 * Real.pi)) * ∫ w : ℂ, κ w * Complex.Disc.neumannLogKernel 1 w z := by
   have hsing : Integrable (fun w : ℂ => κ w * Real.log ‖z - w‖) :=
     (hc.convolutionExists_left (ContinuousLinearMap.mul ℝ ℝ) hκ.continuous
       locallyIntegrable_log_norm_complex z).integrable
   have hjoint := contDiffOn_weighted_diskImageLogKernel hκ hρ hρR hs
-  have himage_cont : Continuous (fun w : ℂ => κ w * diskImageLogKernel w z) := by
+  have himage_cont : Continuous (fun w : ℂ => κ w * Complex.Disc.imageLogKernel 1 w z) := by
     rw [← continuousOn_univ]
     exact hjoint.continuousOn.comp
       (continuous_const.prodMk continuous_id).continuousOn
       (fun w _ => ⟨hz, mem_univ w⟩)
-  have himage_support : HasCompactSupport (fun w : ℂ => κ w * diskImageLogKernel w z) := by
+  have himage_support : HasCompactSupport (fun w : ℂ => κ w * Complex.Disc.imageLogKernel 1 w z) := by
     refine hc.mono ?_
     intro w
     contrapose!
     intro hw
     simp [hw]
-  have himage : Integrable (fun w : ℂ => κ w * diskImageLogKernel w z) :=
+  have himage : Integrable (fun w : ℂ => κ w * Complex.Disc.imageLogKernel 1 w z) :=
     himage_cont.integrable_of_hasCompactSupport himage_support
   rw [diskRegularizerPotential, logarithmicPotential, diskImagePotential]
-  simp_rw [diskNeumannLogKernel, mul_add]
+  simp_rw [Complex.Disc.neumannLogKernel, mul_add]
   rw [integral_add hsing himage]
   ring
-
-
 
 theorem hasDerivAt_diskRegularizerPotential_radial {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
@@ -104,8 +99,8 @@ theorem hasDerivAt_diskRegularizerPotential_radial {κ : ℂ → ℝ}
       (-(1 / (2 * Real.pi)) * ∫ w : ℂ, κ w) 1 := by
   obtain ⟨ρ, R, hρ, hρ1, hR, hρR, hsρ⟩ := exists_disk_support_radii hc hs
   have hjoint := contDiffOn_weighted_diskNeumannLogKernel_radial hκ hρ hρR hsρ hz
-  have hint := hasDerivAt_planeIntegral_of_compact_support
-    (f := fun r w => κ w * diskNeumannLogKernel w (r • z))
+  have hint := hasDerivAt_integral_of_contDiffOn_of_compact_support (ν := volume)
+    (f := fun r w => κ w * Complex.Disc.neumannLogKernel 1 w (r • z))
     isOpen_Ioo hc
     (fun _ w _ hw => by
       have hk : κ w = 0 := by
@@ -115,7 +110,7 @@ theorem hasDerivAt_diskRegularizerPotential_radial {κ : ℂ → ℝ}
     (hjoint.of_le (by norm_num))
     (show (1 : ℝ) ∈ Ioo ρ R from ⟨hρ1, hR⟩)
   have hderiv : (∫ w : ℂ,
-      deriv (fun r : ℝ => κ w * diskNeumannLogKernel w (r • z)) 1) =
+      deriv (fun r : ℝ => κ w * Complex.Disc.neumannLogKernel 1 w (r • z)) 1) =
       ∫ w : ℂ, κ w := by
     apply integral_congr_ae
     exact Eventually.of_forall fun w => by
@@ -123,7 +118,7 @@ theorem hasDerivAt_diskRegularizerPotential_radial {κ : ℂ → ℝ}
       · have hw1 : ‖w‖ < 1 := by
           simpa only [mem_ball_zero_iff] using hs hw
         simpa using (HasDerivAt.const_mul (κ w)
-          (hasDerivAt_diskNeumannLogKernel_radial hw1 hz)).deriv
+          (Complex.Disc.hasDerivAt_neumannLogKernel_radial hw1 hz)).deriv
       · have hk : κ w = 0 := by
           by_contra hne
           exact hw (subset_closure hne)
@@ -137,8 +132,6 @@ theorem hasDerivAt_diskRegularizerPotential_radial {κ : ℂ → ℝ}
     rw [mem_ball_zero_iff, norm_smul, hz, mul_one, Real.norm_eq_abs, abs_of_pos hrpos]
     exact hr.2
   exact diskRegularizerPotential_eq_kernel_integral hc hκ hρ hρR hsρ hrball
-
-
 
 theorem hasDerivAt_diskRegularizerPotential_radial_eq_neg_one {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)

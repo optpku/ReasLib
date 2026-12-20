@@ -1,4 +1,10 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.IntervalExtension
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -16,21 +22,6 @@ def integratingFactor (rho : ℝ → ℝ) (s t : ℝ) : ℝ :=
 def affineComparisonSolution (rho : ℝ → ℝ) (k s t z : ℝ) : ℝ :=
   (integratingFactor rho s t)⁻¹ * (z - k * ∫ v in s..t, integratingFactor rho s v)
 
-private theorem intervalIntegrable_of_continuousOn_Icc {rho : ℝ → ℝ} {a b s t : ℝ}
-    (hc : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
-    IntervalIntegrable rho volume s t :=
-  (hc.mono (uIcc_subset_Icc hs ht)).intervalIntegrable
-
-private theorem hasDerivWithinAt_intervalIntegral_of_continuousOn_Icc
-    {rho : ℝ → ℝ} {a b s t : ℝ}
-    (hc : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
-    HasDerivWithinAt (fun v => ∫ w in s..v, rho w) (rho t) (Icc a b) t := by
-  let : Fact (t ∈ Icc a b) := ⟨ht⟩
-  have hm : StronglyMeasurableAtFilter rho (𝓝[Icc a b] t) volume :=
-    ⟨Icc a b, self_mem_nhdsWithin, hc.aestronglyMeasurable measurableSet_Icc⟩
-  exact intervalIntegral.integral_hasDerivWithinAt_right
-    (intervalIntegrable_of_continuousOn_Icc hc hs ht) hm (hc t ht)
-
 theorem integratingFactor_continuousOn {rho : ℝ → ℝ} {a b s : ℝ}
     (hi : IntervalIntegrable rho volume a b) (hs : s ∈ uIcc a b) :
     ContinuousOn (integratingFactor rho s) (uIcc a b) := by
@@ -44,7 +35,7 @@ theorem hasDerivWithinAt_integratingFactor {rho : ℝ → ℝ} {a b s t : ℝ}
   change HasDerivWithinAt (fun v => Real.exp (∫ w in s..v, rho w))
     (rho t * Real.exp (∫ w in s..t, rho w)) (Icc a b) t
   simpa only [mul_comm] using
-    (hasDerivWithinAt_intervalIntegral_of_continuousOn_Icc hc hs ht).exp
+    (hc.hasDerivWithinAt_intervalIntegral_Icc hs ht).exp
 
 theorem integratingFactor_pos (rho : ℝ → ℝ) (s t : ℝ) :
     0 < integratingFactor rho s t := Real.exp_pos _
@@ -104,7 +95,7 @@ theorem hasDerivWithinAt_affineComparisonSolution {rho : ℝ → ℝ} {a b s t :
   have hF := ((hasDerivWithinAt_integratingFactor hc hs ht).inv
     (integratingFactor_pos rho s t).ne').mul
     ((hasDerivWithinAt_const t (Icc a b) z).sub
-      ((hasDerivWithinAt_intervalIntegral_of_continuousOn_Icc hFc hs ht).const_mul k))
+      ((hFc.hasDerivWithinAt_intervalIntegral_Icc hs ht).const_mul k))
   convert! hF using 1
   simp only [affineComparisonSolution, Pi.inv_apply, Pi.sub_apply]
   field_simp [(integratingFactor_pos rho s t).ne']

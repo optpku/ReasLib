@@ -1,3 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Calculus.Deriv.LinearMap
+import ReasLib.MeasureTheory.Constructions.Pi
 import ReasLib.Analysis.Complex.HolomorphicIntegral
 import ReasLib.RepresentationTheory.Weil.Fock.FockAction
 
@@ -41,7 +48,7 @@ lemma differentiableAt_superposition ε {E} [NormedAddCommGroup E] [NormedSpace 
   P (f : E → ℂ × _ → _) {a} (hf : ∀ x, Differentiable ℂ (f · x)) (cf : Continuous f.uncurry)
   (h0 : ∀ y, f a y = (holCoord ε y.2, -(star y.2 ⬝ᵥ y.2) / 2)) (h : ∀ z (r : ℝ) y, f z (r • y) =
   (r • (f z y).1, r ^ 2 • (f z y).2)) : DifferentiableAt ℂ (fun z ↦ ∫ x, (MvPolynomial.eval (f z (1,
-  x)).1 P * exp (f z (1, x)).2) • realHeisOp x (vacVector : fockSpace ε) ∂realMeasure ι) a := by
+  x)).1 P * exp (f z (1, x)).2) • realHeisOp x (vacVector : fockSpace ε) ∂GaussianFourier.normalizedVolume ι) a := by
   obtain ⟨_, k, A, hk⟩ := P.continuous_eval, exists_norm_eval_le_exp P
   exact (eventually_differentiableAt_integral (((integrable_exp_mul_realVac (2 * k)).comp_smul
     one_half_pos.ne').const_mul (|A| * .exp 1 * _)) (by fun_prop) (((isCompact_closedBall 0
@@ -50,7 +57,7 @@ lemma differentiableAt_superposition ε {E} [NormedAddCommGroup E] [NormedSpace 
   specialize H ((1 ⊔ ‖x‖)⁻¹ • (1, x))
   grw [norm_smul, mul_comm, norm_mul, hk]
   simp [↓h, *, norm_smul, sq, field, realVac, mul_assoc, ← Real.exp_add] at *
-  gcongr 2; grind [sq_nonneg, sq, norm_sq_le_re_star_dot]⟩)).self_of_nhds
+  gcongr 2; have hq : ‖x‖ ^ 2 ≤ (star x ⬝ᵥ x).re := EuclideanSpace.norm_sq_le_re_star_dot x; grind [sq_nonneg, sq]⟩)).self_of_nhds
 
 /-- If v_P = P(ζ)exp(−|x|²/2) lies in the Fock space, then for v in ℂ^ι so does v_Q, Q = ∑_i
 (conj(ζ_i(v)) X_i − ζ_i(v) ∂_i)P, and v_Q is the derivative at t = 0 of t ↦ ϱ(tv)v_P, t
@@ -158,10 +165,10 @@ attribute [local simp ←] exp_sum sum_div integral_fintype_prod_eq_prod volume_
 vectors to their external product in the Fock space of ε. -/
 def realBoxProd : fockSpace ε₁ →L[ℂ] fockSpace ε₂ →L[ℂ] fockSpace ε := (realCoordSum he).tmul
 
-@[local simp] lemma pi_realMeasure : .pi (fun _ ↦ realMeasure ι) =
-  (realMeasure _).map (MeasurableEquiv.curry T ..) :=
-  Measure.pi_eq (by simp [realMeasure, pow_mul', -inv_pow, Measure.map_smul,
-    measurePreserving_curry.2, (MeasurableEquiv.measurable _).aemeasurable])
+@[local simp] lemma pi_realMeasure : .pi (fun _ ↦ GaussianFourier.normalizedVolume ι) =
+  (GaussianFourier.normalizedVolume _).map (MeasurableEquiv.curry T ..) :=
+  Measure.pi_eq (by simp [GaussianFourier.normalizedVolume, pow_mul', -inv_pow, Measure.map_smul,
+    MeasureTheory.measurePreserving_curry.2, (MeasurableEquiv.measurable _).aemeasurable])
 
 /-- The continuous multilinear map sending a T-indexed family of Fock vectors v_τ to the product
 function x ↦ ∏ v_τ(x_τ) in the Fock space on T × ι. -/

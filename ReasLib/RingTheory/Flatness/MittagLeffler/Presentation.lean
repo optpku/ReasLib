@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -13,7 +15,8 @@ public import ReasLib.LinearAlgebra.TensorProduct.Domination
 public import ReasLib.RingTheory.Flatness.MittagLeffler.KernelFactorization.ULift
 public import ReasLib.RingTheory.Flatness.MittagLeffler.TailFactorization
 import ReasLib.LinearAlgebra.TensorProduct.Domination.FinitePresentation
-import ReasLib.LinearAlgebra.TensorProduct.Domination.Pushout
+import ReasLib.Algebra.Category.ModuleCat.PushoutQuotient
+import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact.Criteria
 import Mathlib.CategoryTheory.Presentable.Directed
 
 @[expose] public section

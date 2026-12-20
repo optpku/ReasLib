@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 open DifferentialGeometry.Analysis.Spectral DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -22,7 +28,7 @@ theorem realize_at_delta
     (g : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : 0 < δ) :
     ∃ R : ℝ, 0 < R ∧
       ∀ T : SmoothCcTensor g 0 2,
-        ‖smoothCcToTensorHs (I := I) (M := M) g
+        ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
           metricCauchySchwarzBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g T) δ := by
@@ -30,11 +36,8 @@ theorem realize_at_delta
   refine ⟨δ / C, div_pos hδ hC, ?_⟩
   intro T hT
   rw [Nat.cast_one, show (1 : ℝ) + 1 = 2 by norm_num] at hT
-  have htwo : ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T =
-      smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) T :=
-    TensorHs.ext (funext (fun _ ↦ rfl))
   have hT' : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ δ / C := by
-    simpa only [htwo] using hT
+    exact hT
   have hdelta : C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ δ := by
     calc
       C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
@@ -52,7 +55,7 @@ theorem exists_h2_metric_perturbation_radius
     ∃ p : ℝ × ℝ, 0 < p.1 ∧
       p.2 ≤ deTurckRemainderContractionThreshold (Module.finrank ℝ E) ∧
       ∀ (T : SmoothCcTensor g 0 2),
-        ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) T‖ ≤ p.1 →
+        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ p.1 →
         metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) p.2 := by
   obtain ⟨C, hC, hOp⟩ := hs2_op_bound (I := I) (M := M) hDim g
@@ -60,11 +63,8 @@ theorem exists_h2_metric_perturbation_radius
   have hθ : 0 < θ := de_turck_remainder_contraction_threshold_pos (Module.finrank ℝ E)
   refine ⟨(θ / C, θ), div_pos hθ hC, le_rfl, ?_⟩
   intro T hT
-  have htwo : ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T =
-      smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) T :=
-    TensorHs.ext (funext (fun _ ↦ rfl))
   have hT' : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ θ / C := by
-    simpa only [htwo] using hT
+    exact hT
   have hdelta : C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ θ := by
     calc
       C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
@@ -82,7 +82,7 @@ theorem exists_h3_metric_perturbation_radius
     ∃ p : ℝ × ℝ, 0 < p.1 ∧
       p.2 ≤ deTurckRemainderContractionThreshold (Module.finrank ℝ E) ∧
       ∀ (T : SmoothCcTensor g 0 2),
-        ‖smoothCcToTensorHs (I := I) (M := M) g (3 : ℝ) T‖ ≤ p.1 →
+        ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ≤ p.1 →
         metricCauchySchwarzBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) p.2 := by
   obtain ⟨C, hC, hOp⟩ := hs2_op_bound (I := I) (M := M) hDim g
@@ -90,18 +90,12 @@ theorem exists_h3_metric_perturbation_radius
   have hθ : 0 < θ := de_turck_remainder_contraction_threshold_pos (Module.finrank ℝ E)
   refine ⟨(θ / C, θ), div_pos hθ hC, le_rfl, ?_⟩
   intro T hT
-  have htwo : ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T =
-      smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) T :=
-    TensorHs.ext (funext (fun _ ↦ rfl))
-  have hthree : ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T =
-      smoothCcToTensorHs (I := I) (M := M) g (3 : ℝ) T :=
-    TensorHs.ext (funext (fun _ ↦ rfl))
   have hmono :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤
         ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ :=
     ccToHs_norm_mono (I := I) (M := M) g 2 (by norm_num) T
   have hT' : ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ≤ θ / C := by
-    simpa only [hthree] using hT
+    exact hT
   have hdelta :
       C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ θ := by
     calc

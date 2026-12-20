@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/NamedForce.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.FormulaNames
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.ForceSyntax
@@ -91,10 +95,10 @@ lemma evaluateForce_spec (M : Machine) (w : M.Input) {visc input : Program}
   have hn := coordinateName_spec hν hp
   have hε' : 0 < ε / 3 := by positivity
   let a := fun i => (forceFormula M w (timeWindow q) i).mixed l α
-  have spec (i : Fin 3) (b : Ball) (hb : b ∈ (a i).evalName (coordinateName visc input) (ε / 3)) :
+  have spec (i : Fin 3) (b : RatBall) (hb : b ∈ (a i).evalName (coordinateName visc input) (ε / 3)) :
       |(b.center : ℝ) - (a i).value (pack ν t x)| ≤ (ε : ℝ) / 3 := by
     obtain ⟨hb, he⟩ := (a i).evalName_spec hn _ hε' hb
-    exact hb.trans (by exact_mod_cast he)
+    exact hb.abs_center_sub.trans (by exact_mod_cast he)
   rw [mixed_forceFormula_correct M w (timeWindow q) l α ν t ht (timeWindow_spec hp hq)]
   have hcoord (i : Fin 3) : |(rationalVector (b₀.center, b₁.center, b₂.center) -
       vectorField a ν t x) i| ≤ (ε : ℝ) / 3 := by

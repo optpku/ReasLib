@@ -1,6 +1,10 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/ProfileJets.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.Solenoidal
-import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Glue
 
 namespace OAI
 
@@ -17,58 +21,13 @@ namespace ProfileJets
 open scoped ContDiff
 open Polynomial
 
-def rhoTerm (k : ℕ) (x : ℝ) : ℝ := x⁻¹ ^ k * expNegInvGlue x
-
-theorem rhoTerm_contDiff (k : ℕ) : ContDiff ℝ ∞ (rhoTerm k) :=
-  expNegInvGlue.contDiff_invPowMul k
-
-theorem rhoTerm_hasDerivAt (k : ℕ) (x : ℝ) :
-    HasDerivAt (rhoTerm k) (rhoTerm (k + 2) x - (k : ℝ) * rhoTerm (k + 1) x) x :=
-  expNegInvGlue.hasDerivAt_invPowMul k x
-
-theorem rhoTerm_bound (k : ℕ) (x : ℝ) : |rhoTerm k x| ≤ (Nat.factorial k : ℝ) :=
-  expNegInvGlue.abs_invPowMul_le k x
-
-theorem denominator_lower (x : ℝ) :
-    (1 : ℝ) / 9 ≤ expNegInvGlue x + expNegInvGlue (1 - x) :=
-  expNegInvGlue.one_div_nine_le_denom x
-
-def denomInv (k : ℕ) (x : ℝ) : ℝ :=
-  (expNegInvGlue x + expNegInvGlue (1 - x))⁻¹ ^ k
-
-theorem denomInv_contDiff (k : ℕ) : ContDiff ℝ ∞ (denomInv k) :=
-  (expNegInvGlue.contDiff.add (expNegInvGlue.contDiff.comp
-    (contDiff_const.sub contDiff_id))).inv (fun x => (Real.smoothTransition.pos_denom x).ne') |>.pow k
-
-theorem denomInv_bound (k : ℕ) (x : ℝ) : |denomInv k x| ≤ (9 : ℝ)^k :=
-  expNegInvGlue.abs_inv_denom_pow_le k x
-
-theorem denomInv_hasDerivAt (k : ℕ) (x : ℝ) :
-    HasDerivAt (denomInv k)
-      (-(k : ℝ) * denomInv (k + 1) x * (rhoTerm 2 x - rhoTerm 2 (1-x))) x := by
-  have hr (y : ℝ) : HasDerivAt expNegInvGlue (rhoTerm 2 y) y := by
-    have he : rhoTerm 0 = expNegInvGlue := by funext z; simp [rhoTerm]
-    simpa only [he, Nat.reduceAdd, Nat.cast_zero, zero_mul, sub_zero] using rhoTerm_hasDerivAt 0 y
-  have hd := ((hr x).add ((hr (1-x)).comp x ((hasDerivAt_id x).const_sub 1))).inv
-    (Real.smoothTransition.pos_denom x).ne'
-  have hh := hd.pow k
-  change HasDerivAt (denomInv k) _ x at hh
-  convert hh using 1
-  rcases k with _ | k
-  · simp
-  · dsimp only [denomInv]
-    simp only [Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one, Pi.inv_apply, Pi.add_apply, Function.comp_apply, div_eq_mul_inv]
-    rw [← inv_pow]
-    simp only [pow_succ]
-    ring
-
 abbrev Factor := Bool × ℤ × ℤ × ℕ
 abbrev Term := ℤ × List Factor
 abbrev Expr := List Term
 
 def evalFactor (f : Factor) (x : ℝ) : ℝ :=
-  if f.1 then denomInv f.2.2.2 ((f.2.1 : ℝ) * x + f.2.2.1)
-  else rhoTerm f.2.2.2 ((f.2.1 : ℝ) * x + f.2.2.1)
+  if f.1 then expNegInvGlue.invDenomPow f.2.2.2 ((f.2.1 : ℝ) * x + f.2.2.1)
+  else expNegInvGlue.invPowMul f.2.2.2 ((f.2.1 : ℝ) * x + f.2.2.1)
 
 def evalProduct (l : List Factor) (x : ℝ) : ℝ := (l.map (fun f => evalFactor f x)).prod
 
@@ -87,8 +46,8 @@ def bound (e : Expr) : ℕ := (e.map termBound).sum
 theorem evalFactor_bound (f : Factor) (x : ℝ) : |evalFactor f x| ≤ factorBound f := by
   rcases f with ⟨i, a, c, k⟩
   cases i
-  · exact rhoTerm_bound k _
-  · simpa [factorBound, evalFactor] using denomInv_bound k ((a : ℝ) * x + c)
+  · exact expNegInvGlue.abs_invPowMul_le k _
+  · simpa [factorBound, evalFactor] using expNegInvGlue.abs_inv_denom_pow_le k ((a : ℝ) * x + c)
 
 theorem evalProduct_bound (l : List Factor) (x : ℝ) : |evalProduct l x| ≤ productBound l := by
   induction l with
@@ -160,12 +119,12 @@ theorem diffFactor_correct (f : Factor) (x : ℝ) :
     by
       convert HasDerivAt.add_const (c : ℝ) (HasDerivAt.const_mul (a : ℝ) (hasDerivAt_id x)) using 1 <;> first | rfl | simp
   cases i
-  · have hh := (rhoTerm_hasDerivAt k ((a : ℝ)*x+c)).comp x ha
+  · have hh := (expNegInvGlue.hasDerivAt_invPowMul k ((a : ℝ)*x+c)).comp x ha
     convert hh using 1 <;> try rfl
     simp only [diffFactor, Bool.false_eq_true, ↓reduceIte, eval_cons, eval_nil, evalTerm,
         evalProduct_cons, evalProduct_nil, evalFactor, Int.cast_neg, Int.cast_mul, Int.cast_natCast]
     ring
-  · have hh := (denomInv_hasDerivAt k ((a : ℝ)*x+c)).comp x ha
+  · have hh := (expNegInvGlue.hasDerivAt_invDenomPow k ((a : ℝ)*x+c)).comp x ha
     convert hh using 1 <;> try rfl
     simp only [diffFactor, ↓reduceIte, eval_cons, eval_nil, evalTerm,
         evalProduct_cons, evalProduct_nil, evalFactor, Bool.false_eq_true,
@@ -212,12 +171,12 @@ def bumpExpr : Expr := [(1, [(false, 8, 3, 0), (true, 8, 3, 1),
 
 theorem eval_clockExpr : eval clockExpr = Profiles.clock := by
   funext x
-  simp [clockExpr, eval, evalTerm, evalProduct, evalFactor, rhoTerm, denomInv,
+  simp [clockExpr, eval, evalTerm, evalProduct, evalFactor, expNegInvGlue.invPowMul, expNegInvGlue.invDenomPow, expNegInvGlue.denom,
     Profiles.clock, Real.smoothTransition, div_eq_mul_inv, sub_eq_add_neg]
 
 theorem eval_bumpExpr : eval bumpExpr = Profiles.bump := by
   funext x
-  norm_num [bumpExpr, eval, evalTerm, evalProduct, evalFactor, rhoTerm, denomInv,
+  norm_num [bumpExpr, eval, evalTerm, evalProduct, evalFactor, expNegInvGlue.invPowMul, expNegInvGlue.invDenomPow, expNegInvGlue.denom,
     Profiles.bump, Real.smoothTransition, div_eq_mul_inv, sub_eq_add_neg]
   ring_nf
 

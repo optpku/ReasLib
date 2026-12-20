@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Shimura.ComplexTheta.PeriodVanishing
 import ReasLib.NumberTheory.Automorphic.CuspForms.Rows.MonomialCoefficientVector
 
@@ -92,7 +97,7 @@ lemma stdClassSum_period_eq_zero (ε : N ⊕ l ≃ n) {κ Y e'} hY (C : _ →ₗ
   have e y h : F (D (h₁, y, h)) = pairTheta _ _ O.a b⁻¹ v (g, h₁) * conj (f h) := by
     simp (disch := simp [blockEmb]) only [F, φ, pairTheta, D, ← inv_mul_cancel b,
       theta_boxProd_target, mul_assoc, modDatum, pairWeil_boxProd_target (g₁ := (1, h₁)) (g₂ := (y,
-      h)) .., ← Finset.mul_sum, ← rep_apply_apply, pairWeil_integrated_right,
+      h)) .., ← Finset.mul_sum, ← MonoidHom.apply_apply_eq_mul, pairWeil_integrated_right,
       (by simp : (g, y, h) = (g, ↑h) * (1, y, 1)), realPairWeil_fockLetters]
     erw [hf, ← gramForm_conjWeylRep (D (1, y, h)).1⁻¹, hC _ y⁻¹ _ (by tauto),
       pi_eq_sum_univ' (conjWeylRep κ _ _ _), toLin'_apply, ← star_inj]

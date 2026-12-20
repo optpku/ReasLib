@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.JetBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
 
@@ -257,8 +263,8 @@ theorem kappaDiff_h2
           ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
         (∑ i ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀ -
-              lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2) ≤
+            (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀ -
+              metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB)‖ ^ 2) ≤
           (B R) ^ 2 := by
   classical
   obtain ⟨BP, hBP, hp⟩ := pbLow_h2 (I := I) (M := M) hDim g₀ gB
@@ -280,11 +286,11 @@ theorem kappaDiff_h2
     change SF ≤ AF ^ 2
     rw [show AF ^ 2 = SF by simp only [AF, Real.sq_sqrt hSF]]
   have hp' := hp P R hR hP
-  rw [lieCorrectionZeroKappa_self_sub_eq_connectionDifferenceLowered_sub_pbLow
+  rw [metricConnectionDifferenceLoweredCoefficient_self_sub
     (I := I) (M := M) g₀ g₁ gB P htie]
   have hle := jet_sub (I := I) (M := M) g₀ 0 3 3
     (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gB)
-    (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB) AF (BP R) hfix hp'
+    (bilinearConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ P g₀ gB) AF (BP R) hfix hp'
   change _ ≤ (B R) ^ 2
   rw [show (B R) ^ 2 = Q R by
     simp only [B, Real.sq_sqrt (hQ R)]]
@@ -311,29 +317,30 @@ private theorem normSq_scaled
   · exact (integrable_riemannianFiberNormSq_toSection
       (I := I) (M := M) g r₂ s₂ Y).const_mul c
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem slotIns_h1
     (g₀ : SmoothRiemannianMetric I M)
     (N : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
     (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 2 i
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 N)‖ ^ 2) ≤
+        (slotInsertEndoCc (I := I) (M := M) g₀ 1 N)‖ ^ 2) ≤
       (Module.finrank ℝ E : ℝ) *
         ∑ i ∈ Finset.range 2,
           ‖iteratedCovGrad (I := I) g₀ 1 1 i
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 N)‖ ^ 2 := by
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0 N)‖ ^ 2 := by
   have hfr : 0 ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
   calc
     _ ≤ ∑ i ∈ Finset.range 2, (Module.finrank ℝ E : ℝ) *
         ‖iteratedCovGrad (I := I) g₀ 1 1 i
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 N)‖ ^ 2 := by
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0 N)‖ ^ 2 := by
       apply Finset.sum_le_sum
       intro i _
       refine normSq_scaled (I := I) (M := M) g₀ 2 (2 + i) 1 (1 + i)
         (iteratedCovGrad (I := I) g₀ 2 2 i
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 N))
+          (slotInsertEndoCc (I := I) (M := M) g₀ 1 N))
         (iteratedCovGrad (I := I) g₀ 1 1 i
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 N))
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0 N))
         (Module.finrank ℝ E : ℝ) hfr ?_
       intro x
       have h := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
@@ -391,12 +398,12 @@ theorem insert_h1
     (hBD R hR), ?_⟩
   intro g₁ P htie δ hδ_le hδ_nonneg hbound R hR hP
   let T : SmoothCcTensor g₀ 3 1 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 1 (Equiv.refl _)
+    reindexedPureTrace g₀ g₁ 1 (Equiv.refl _)
   let Ti : SmoothCcTensor g₀ 3 1 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 1 lieCorrectionZeroIVPerm
+    reindexedPureTrace g₀ g₁ 1 lieCorrectionZeroIVPerm
   let KD : SmoothCcTensor g₀ 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀ -
-      lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB
+    metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀ -
+      metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB
   let VD : SmoothCcTensor g₀ 0 1 :=
     lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ g₀ -
       lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB
@@ -411,7 +418,7 @@ theorem insert_h1
   let ND := lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ gB -
     lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g₀
   let S : SmoothCcTensor g₀ 2 2 :=
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 ND
+    slotInsertEndoCc (I := I) (M := M) g₀ 1 ND
   let SS : SmoothCcTensor g₀ 2 2 :=
     reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
       (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2
@@ -429,7 +436,7 @@ theorem insert_h1
       ‖iteratedCovGrad (I := I) g₀ 0 3 i KD‖ ^ 2) ≤ (BK R) ^ 2 := by
     simpa only [KD] using hk g₁ P htie R hR hP
   have hT_pure : T =
-      lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1 := by
+      pureTrace g₀ g₁ 1 := by
     rfl
   have hVD : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 1 i VD‖ ^ 2) ≤ (BV R) ^ 2 := by
@@ -441,7 +448,7 @@ theorem insert_h1
   have hVDs : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 2 3 i VDs‖ ^ 2) ≤
         (sf 2 * BV R) ^ 2 := by
-    simpa only [VDs] using slotIter_h2b (I := I) (M := M)
+    simpa only [VDs] using covariantJetNormSq_slotExtendIter_le_sq (m := 2) (I := I) (M := M)
       g₀ 0 1 2 VD (BV R) hVD
   have hID : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 2 1 i ID‖ ^ 2) ≤ (BI R) ^ 2 := by
@@ -464,7 +471,7 @@ theorem insert_h1
         (hBI R hR) (hBC R hR) hID hCsec
   have hN0 : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 1 1 i
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 ND)‖ ^ 2) ≤
+        (slotInsertEndoCc (I := I) (M := M) g₀ 0 ND)‖ ^ 2) ≤
         (BD R) ^ 2 := by
     rw [lieCorrectionZeroNEndoSec_sub_insert_eq_lieCorrectionZeroCdVField_sub
       (I := I) (M := M) g₀ g₁ gB]
@@ -476,7 +483,7 @@ theorem insert_h1
       _ ≤ (Module.finrank ℝ E : ℝ) *
           ∑ i ∈ Finset.range 2,
             ‖iteratedCovGrad (I := I) g₀ 1 1 i
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 ND)‖ ^ 2 := by
+              (slotInsertEndoCc (I := I) (M := M) g₀ 0 ND)‖ ^ 2 := by
         simpa only [S] using slotIns_h1 (I := I) (M := M) g₀ ND
       _ ≤ (Module.finrank ℝ E : ℝ) * (BD R) ^ 2 :=
         mul_le_mul_of_nonneg_left hN0 (Nat.cast_nonneg _)

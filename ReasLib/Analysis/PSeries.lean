@@ -1,4 +1,9 @@
 /-
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang, Yifan Bai, Wanli Ma, ReasBook
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -6,7 +11,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
-public import Mathlib.Analysis.PSeries
+public import ReasLib.Analysis.PSeries.Shift
 public import ReasLib.Analysis.SpecialFunctions.Pow
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 public import Mathlib.Analysis.SumIntegralComparisons
@@ -51,11 +56,7 @@ open Bornology
 theorem one_div_nat_sq_partialSums_isBounded :
     IsBounded
       (Set.range (fun m : ℕ ↦ ∑ n ∈ Finset.range m, 1 / ((n + 1 : ℕ) : ℝ) ^ (2 : ℕ))) := by
-  have hsummable : Summable (fun n : ℕ ↦ 1 / (n : ℝ) ^ (2 : ℕ)) :=
-    Real.summable_one_div_nat_pow.mpr (by decide)
-  have hshifted : Summable (fun n : ℕ ↦ 1 / ((n + 1 : ℕ) : ℝ) ^ (2 : ℕ)) :=
-    (summable_nat_add_iff 1).2 hsummable
-  simpa using hshifted.hasSum.tendsto_sum_nat.cauchySeq.isBounded_range
+  simpa using (Real.summable_one_div_nat_add_one_pow (p := 2) (by decide)).hasSum.tendsto_sum_nat.cauchySeq.isBounded_range
 
 /-- The harmonic sums over the first `n + 1` reciprocal successors are monotone and have no upper bound. -/
 theorem Real.harmonic_partial_sums_unbounded :
@@ -366,40 +367,6 @@ section
 
 open Finset
 
-/-- Each summand of the inverse-square series starting at `k + 1` is nonnegative. -/
-private lemma shifted_inv_sq_nonneg (k n : ℕ) :
-    0 ≤ (((n + (k + 1) : ℕ) : ℝ) ^ 2)⁻¹ := by
-  positivity
-
-/-- The first `n` inverse-square terms starting at `k + 1` sum to the inverse-square
-sum over the open interval `(k, k + n + 1)` in `ℕ`. -/
-private lemma sum_range_shifted_inv_sq_eq_sum_Ioo_inv_sq (k n : ℕ) :
-    (∑ i ∈ range n, (((i + (k + 1) : ℕ) : ℝ) ^ 2)⁻¹) =
-      ∑ i ∈ Ioo k (k + n + 1), (((i : ℝ) ^ 2)⁻¹) := by
-  -- Rewrite the shifted range as an interval translated by `k + 1`.
-  rw [Finset.range_eq_Ico]
-  rw [Finset.sum_Ico_add' (fun i : ℕ ↦ (((i : ℝ) ^ 2)⁻¹)) 0 n (k + 1)]
-  rw [Nat.zero_add, Nat.add_assoc]
-  -- The translated interval is exactly `Ioo k (k + n + 1)`.
-  congr 1
-  ext i
-  simp only [mem_Ico, mem_Ioo]
-  omega
-
-/-- The inverse-square series starting at `k + 1` is bounded by
-`2 / (k + 1)`. -/
-private lemma tsum_shifted_inv_sq_le_two_div (k : ℕ) :
-    (∑' n : ℕ, (((n + (k + 1) : ℕ) : ℝ) ^ 2)⁻¹) ≤ 2 / ((k + 1 : ℕ) : ℝ) := by
-  -- Compare every partial sum with the standard interval estimate from mathlib.
-  refine Real.tsum_le_of_sum_range_le (shifted_inv_sq_nonneg k) ?_
-  intro n
-  calc
-    ∑ i ∈ range n, (((i + (k + 1) : ℕ) : ℝ) ^ 2)⁻¹
-      = ∑ i ∈ Ioo k (k + n + 1), (((i : ℝ) ^ 2)⁻¹) :=
-        sum_range_shifted_inv_sq_eq_sum_Ioo_inv_sq k n
-    _ ≤ 2 / ((k + 1 : ℕ) : ℝ) := by
-      simpa using (sum_Ioo_inv_sq_le k (k + n + 1) : _)
-
 /-- For real `x`, the inverse-square series starting at `⌊x⌋₊ + 1`,
 multiplied by `2 * x`, is at most `4`. -/
 private lemma two_mul_tsum_nat_add_floor_add_one_inv_sq_le_four (x : ℝ) :
@@ -415,7 +382,7 @@ private lemma two_mul_tsum_nat_add_floor_add_one_inv_sq_le_four (x : ℝ) :
   have hxk : x ≤ ((k + 1 : ℕ) : ℝ) := by
     exact (Nat.lt_succ_floor x).le
   have htail_nonneg : 0 ≤ tail := by
-    exact tsum_nonneg (shifted_inv_sq_nonneg k)
+    exact tsum_nonneg (fun _ ↦ by positivity)
   have hmul : tail * ((k + 1 : ℕ) : ℝ) ≤ 2 := by
     exact (le_div_iff₀ hk_pos).mp htail
   -- Monotonicity transfers the bound from `k + 1` down to `x`.
@@ -583,8 +550,7 @@ theorem tail_rpow_isEquivalent_self {ε : ℕ → ℝ} {C p q : ℝ}
         (fun _ : ℕ ↦ C ^ p * (p / (q - p))) ~[atTop]
           (fun _ : ℕ ↦ C ^ p * (p / (q - p))) := IsEquivalent.refl
     have hmul := hconst.mul hpow
-    convert hmul using 1 <;> (try funext j) <;>
-      simp only [Pi.mul_apply, Pi.pow_apply]
+    convert hmul using 1
   have hcoeff : ∀ j : ℕ,
       C ^ q * (p / (q - p)) * (j : ℝ) ^ (1 - q / p) =
         C ^ p * (p / (q - p)) *

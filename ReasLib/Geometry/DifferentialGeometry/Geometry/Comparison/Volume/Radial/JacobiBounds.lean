@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
 
 
@@ -31,15 +37,6 @@ variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 private noncomputable def coeffModelCLM :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] E :=
   (toEuclidean (E := E)).symm.toContinuousLinearMap
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma metric_inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  by_cases hv : v = 0
-  · simp [hv]
-  · exact (g.pos x v hv).le
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma coeffModelCLM_eq_sum
@@ -956,7 +953,7 @@ theorem radialJacobi_sq_ge_at
       0 ≤ g.inner (expMap (I := I) g p (show TangentSpace I p from x))
         (radialJacobiField (I := I) g p x w 1)
         (radialJacobiField (I := I) g p x w 1) := by
-    exact metric_inner_self_nonneg (I := I) g _ _
+    exact DifferentialGeometry.metric_inner_self_nonneg (I := I) g _ _
   exact hsq.trans_eq (Real.sq_sqrt hJ_nonneg)
 
 omit [T2Space M] [SigmaCompactSpace M] in
@@ -1026,7 +1023,7 @@ theorem radialJacobi_sq_ge
       0 ≤ g.inner (expMap (I := I) g p (show TangentSpace I p from x))
         (radialJacobiField (I := I) g p x w 1)
         (radialJacobiField (I := I) g p x w 1) := by
-    exact metric_inner_self_nonneg (I := I) g _ _
+    exact DifferentialGeometry.metric_inner_self_nonneg (I := I) g _ _
   exact hsq.trans_eq (Real.sq_sqrt hJ_nonneg)
 
 

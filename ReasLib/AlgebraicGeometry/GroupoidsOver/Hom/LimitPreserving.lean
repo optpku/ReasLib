@@ -2,14 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.LimitPreserving
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Restriction
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.LimitPreservingOnObjects
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 /-!

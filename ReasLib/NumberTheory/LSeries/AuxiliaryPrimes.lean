@@ -1,5 +1,11 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.LSeries.DirichletTheta
 import ReasLib.NumberTheory.LSeries.PolarLandau
+import ReasLib.Analysis.Complex.CauchyEstimate
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -61,8 +67,10 @@ lemma eventually_mul_norm_deriv_entireL_lt A {M : ℕ} [NeZero M] (e : 4 ∣ M) 
     LFunctionTrivChar_eq_mul_riemannZeta] <;>
     simpa [*, Nat.primeFactors_pow] using g.LFunction_changeLevel dvd_rfl)
   have ⟨h, n, h1⟩ : χ ^ 2 ≠ 1 ∧ χ ≠ 1 ∧ dist (1 + η : ℂ) 1 ≤ η := by simp; grind [one_pow]
-  have hd (z : ℂ) (b : dist z 1 ≤ η) := norm_deriv_le_of_forall_mem_sphere_norm_le h0
-    (differentiable_LFunction n).diffContOnCl fun w a ↦ hC n (by grw [dist_triangle, a.le, b, j])
+  have hd (z : ℂ) (b : dist z 1 ≤ η) :=
+    (differentiable_LFunction n).differentiableOn.norm_deriv_le_of_closedBall_subset h0
+      (Metric.closedBall_subset_closedBall' (by linarith : r + dist z 1 ≤ r + r))
+      (fun _ hw => hC n hw)
   apply ((H h1 1 (by simp)).2.trans_le (norm_LFunction_product_ge_one χ hη 0)).not_ge
   simp [entireL, hη.ne', abs_of_pos, rpow_add, rpow_mul hη.le, *, -neg_mul] at h7 ⊢
   nth_grw 1 [norm_le_insert' (χ.LFunction _), h7, hd, (convex_closedBall

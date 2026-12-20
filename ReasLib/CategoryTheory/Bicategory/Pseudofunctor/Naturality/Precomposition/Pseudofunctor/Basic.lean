@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.StrongTrans.Category
 
-public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Precomposition.Hom
+public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
+public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 
 /-!
 # The precomposition pseudofunctor

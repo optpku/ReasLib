@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,8 +11,12 @@ public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pushforward
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Standard
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ringed
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.StructureSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
 
 /-!
 # Small-étale restriction of modules on a groupoid fibration

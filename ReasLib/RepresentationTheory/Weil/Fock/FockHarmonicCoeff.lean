@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Normed.Operator.Representation
 import ReasLib.RepresentationTheory.GLn.SchurModule.Nabla
 import ReasLib.RepresentationTheory.DiscreteSeries.CuspKernel.CircleMean
 import ReasLib.RepresentationTheory.DiscreteSeries.Theta.OscillatorDefs
@@ -99,7 +105,7 @@ lemma harmonic_induction {r : Rel ι ι} (S : Submodule ℂ (MvPolynomial ι ℂ
   rintro n -; induction' n with n i generalizing P; aesop
   rw_mod_cast [← S.smul_mem_iff (NeZero.natCast_ne n.succ ℂ),
     ← (homogeneousComponent_mem ..).sum_X_mul_pderiv]
-  convert sum_mem fun j _ ↦ h j _ (i (P.pderiv j) (by grind [_root_.pderiv_comm])) _ <;>
+  convert sum_mem fun j _ ↦ h j _ (i (P.pderiv j) (by grind [MvPolynomial.pderiv_comm])) _ <;>
     simp_all [MvPolynomial.ext_iff])
 
 attribute [local instance] Prop.linearOrder in
@@ -127,8 +133,8 @@ lemma fockMatrixCoeff_eq_realInner {κ} {d : ι → κ} (hd : ∀ i j, d i ≠ d
   ∀ Q ∈ K, ∀ P ∈ K, fockMatrixCoeff u Q P = (principalMinor u (ε · = -1))⁻¹ * realInner
     (polyVector ε (linSubst (complexLinearPart u)⁻¹ Q)) P := by
   refine harmonic_induction ⟨⟨⟨{Q | _}, ?_⟩, ?_⟩, ?_⟩ (harmonic_induction ⟨⟨⟨{P | _}, ?_⟩, ?_⟩, ?_⟩
-    ?_ fun _ _ _ h ↦ star_inj.1 (by simpa [conj_modelInner, -polyVector_one, rep_apply_apply] using
+    ?_ fun _ _ _ h ↦ star_inj.1 (by simpa [conj_modelInner, -polyVector_one, MonoidHom.apply_apply_eq_mul] using
     (modelInner_weilRep (realAction ε) u ..).trans (fockMatrixCoeff_X_mul u⁻¹ (by
     simp [↓U.coe_inv IsHermInvolution.mul_self, signMatrix]; tauto) 1 h))) ?_ <;> simp_all
     [fockMatrixCoeff_X_mul u hd, ↓← conjTranspose_nonsing_inv] <;> clear * - <;>
-    grind [_root_.pderiv_comm]
+    grind [MvPolynomial.pderiv_comm]

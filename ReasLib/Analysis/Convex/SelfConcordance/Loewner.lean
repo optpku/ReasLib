@@ -2,9 +2,12 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
+
+import ReasLib.Analysis.InnerProductSpace.Positive
 
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
 public import ReasLib.Analysis.Calculus.LineDeriv.Iterated
@@ -155,81 +158,25 @@ private lemma third_derivative_operator_isSymmetric
     _ = _ := (fderiv_hessian_apply_inner hcontAt (d := d) (w := w) (v := v)).symm.trans
       (real_inner_comm _ _)
 
-/-- The Hessian bilinear form at `x`, written in the operator-first
-convention used by the positive-operator API. -/
-private def hessianBilinAt (f : E → ℝ) (x : E) : LinearMap.BilinForm ℝ E :=
-  ((innerSL ℝ).comp (hessian f x)).toBilinForm
-
-/-- Evaluating `hessianBilinAt` pairs the Hessian image of the first
-argument with the second argument. -/
-private lemma hessianBilinAt_apply (f : E → ℝ) (x u v : E) :
-    hessianBilinAt f x u v = inner ℝ (hessian f x u) v :=
-  rfl
-
 /-- A zero Hessian local norm is equivalent to vanishing under the
 Hessian operator itself. -/
 private lemma hessian_localRadical_iff_hessian_eq_zero
     {f : E → ℝ} {x u : E} (hxPos : (hessian f x).IsPositive) :
     ‖u‖[f; x] = 0 ↔ hessian f x u = 0 := by
-  let B : LinearMap.BilinForm ℝ E := hessianBilinAt f x
-  have hB_nonneg : ∀ a : E, 0 ≤ (B a) a := by
-    intro a
-    simpa only [B, hessianBilinAt_apply] using hxPos.inner_nonneg_left a
-  have hB_symm : LinearMap.IsSymm B := by
-    rw [← LinearMap.BilinForm.isSymm_iff]
-    refine ⟨fun a b ↦ ?_⟩
-    change inner ℝ (hessian f x a) b = inner ℝ (hessian f x b) a
-    exact (hxPos.isSymmetric a b).trans (real_inner_comm _ _)
-  constructor
-  · intro hu
-    have hu_quad_nonneg : 0 ≤ inner ℝ u (hessian f x u) := hxPos.inner_nonneg_right u
-    have hu_sq :
-        ‖u‖[f; x] ^ (2 : ℕ) = inner ℝ u (hessian f x u) :=
-      sq_hessianLocalNorm_eq_inner_of_nonneg (f := f) (x := x) (u := u) hu_quad_nonneg
-    have hu_quad : (B u) u = 0 := by
-      have hu_sq_zero : ‖u‖[f; x] ^ (2 : ℕ) = 0 := by simp [hu]
-      have hu_inner_zero : inner ℝ u (hessian f x u) = 0 := by
-        nlinarith [hu_sq, hu_sq_zero]
-      rw [show (B u) u = inner ℝ (hessian f x u) u from hessianBilinAt_apply f x u u,
-        real_inner_comm]
-      exact hu_inner_zero
-    have hu_ker : u ∈ LinearMap.ker B :=
-      (LinearMap.BilinForm.apply_apply_same_eq_zero_iff B hB_nonneg hB_symm).1 hu_quad
-    have hu_ker' : B u = 0 := by simpa [LinearMap.mem_ker] using hu_ker
-    have hself_zero : inner ℝ (hessian f x u) (hessian f x u) = 0 := by
-      simpa [B, hessianBilinAt_apply] using
-        congrArg (fun L : E →ₗ[ℝ] ℝ => L (hessian f x u)) hu_ker'
-    exact inner_self_eq_zero.mp hself_zero
-  · intro hu
-    have hu_sq :
-        ‖u‖[f; x] ^ (2 : ℕ) = 0 := by
-      rw [sq_hessianLocalNorm_eq_inner_of_nonneg (f := f) (x := x) (u := u)
-        (hxPos.inner_nonneg_right u)]
-      simp [hu]
-    have hu_nonneg : 0 ≤ ‖u‖[f; x] := hessianLocalNorm_nonneg f x u
-    nlinarith
+  rw [← sq_eq_zero_iff, sq_hessianLocalNorm_eq_inner_of_nonneg (hxPos.inner_nonneg_right u),
+    real_inner_comm]
+  exact hxPos.toLinearMap.re_inner_map_self_eq_zero_iff
 
 /-- A zero Hessian local norm is equivalent to annihilating every
 Hessian bilinear pairing at the base point. -/
 private lemma hessian_localRadical_iff_annihilates_hessian
     {f : E → ℝ} {x u : E} (hxPos : (hessian f x).IsPositive) :
     ‖u‖[f; x] = 0 ↔ ∀ z : E, inner ℝ u (hessian f x z) = 0 := by
-  constructor
-  · intro hu z
-    have hHu : hessian f x u = 0 :=
-      (hessian_localRadical_iff_hessian_eq_zero (f := f) (x := x) (u := u) hxPos).1 hu
-    have hsym : inner ℝ (hessian f x u) z = inner ℝ u (hessian f x z) := by
-      exact hxPos.isSymmetric u z
-    simpa [hHu] using hsym.symm
-  · intro hu
-    have huu : inner ℝ u (hessian f x u) = 0 := hu u
-    have hu_sq :
-        ‖u‖[f; x] ^ (2 : ℕ) = 0 := by
-      rw [sq_hessianLocalNorm_eq_inner_of_nonneg (f := f) (x := x) (u := u)
-        (hxPos.inner_nonneg_right u)]
-      simp [huu]
-    have hu_nonneg : 0 ≤ ‖u‖[f; x] := hessianLocalNorm_nonneg f x u
-    nlinarith
+  rw [hessian_localRadical_iff_hessian_eq_zero hxPos]
+  have he (z : E) : inner ℝ u (hessian f x z) = inner ℝ (hessian f x u) z :=
+    (hxPos.isSymmetric u z).symm
+  simp_rw [he]
+  exact ⟨fun hu z => by rw [hu, inner_zero_left], fun h => inner_self_eq_zero.mp (h _)⟩
 
 /-- Adding a Hessian-radical direction only rescales the local norm by
 the scalar on the transverse direction. -/
@@ -2155,29 +2102,6 @@ private lemma segment_scalarized_hessian_hasDerivAt
       HasFDerivAt (fun w : E ↦ inner ℝ v w) ((innerSL ℝ) v) (hessian f (z t) v) := by
     simpa using ((innerSL ℝ) v).hasFDerivAt
   exact hinnerF.comp_hasDerivAt t happly
-
-/-- The Hessian pairing obeys the local-norm Cauchy-Schwarz
-inequality after rewriting the positive quadratic form through `‖·‖[f; z]`. -/
-private lemma hessianPairing_sq_le_localNorm
-    {f : E → ℝ} {z d v : E} (hzPos : (hessian f z).IsPositive) :
-    (inner ℝ d (hessian f z v)) ^ (2 : ℕ) ≤
-      ‖d‖[f; z] ^ (2 : ℕ) * ‖v‖[f; z] ^ (2 : ℕ) := by
-  let B : LinearMap.BilinForm ℝ E := hessianBilinAt f z
-  have hB_nonneg : ∀ a : E, 0 ≤ B a a := by
-    intro a
-    exact hzPos.inner_nonneg_left a
-  have hB_symm : LinearMap.IsSymm B := by
-    rw [← LinearMap.BilinForm.isSymm_iff]
-    refine ⟨fun a b ↦ ?_⟩
-    exact (hzPos.isSymmetric a b).trans (real_inner_comm _ _)
-  have hsq := B.apply_sq_le_of_symm hB_nonneg hB_symm d v
-  change inner ℝ (hessian f z d) v ^ 2 ≤
-    inner ℝ (hessian f z d) d * inner ℝ (hessian f z v) v at hsq
-  have hsym (a b : E) : inner ℝ (hessian f z a) b = inner ℝ a (hessian f z b) :=
-    hzPos.isSymmetric a b
-  rw [hsym d v, hsym d d, hsym v v] at hsq
-  simpa only [sq_hessianLocalNorm_eq_inner_of_nonneg (hzPos.inner_nonneg_right d),
-    sq_hessianLocalNorm_eq_inner_of_nonneg (hzPos.inner_nonneg_right v)] using hsq
 
 /-- Evaluating the pointwise scalar pairing inequality produces the
 scalar differential inequality for the Hessian quadratic form along the segment. -/

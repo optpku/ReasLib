@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,7 @@ public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.InverseSystem.Positive.Cone
 public import ReasLib.CategoryTheory.InverseSystem.Positive.ModuleCat.Limits
-public import ReasLib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.AdicCompletion.Completeness
 public import ReasLib.RingTheory.AdicCompletion.QuotientSystem.Limits
 
 /-!

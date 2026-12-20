@@ -2,13 +2,15 @@
 Copyright (c) 2026 Chenyi Li. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.MetricSpace.Lipschitz
-public import ReasLib.Analysis.Convex.Subdifferential.Bounded
+public import ReasLib.Analysis.Convex.SubdifferentialBounded
+public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Defs
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Real
 

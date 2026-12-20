@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.LinearAlgebra.Matrix.BlockTriangular
+import ReasLib.LinearAlgebra.Matrix.MulVec
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Jacobi.Basic
 
@@ -67,34 +75,10 @@ theorem curveGram_rect
     (h : ∀ j, V' j t = ∑ i, C i j • V i t) :
     curveGram (I := I) g γ V' t =
       Cᵀ * curveGram (I := I) g γ V t * C := by
-  ext i j
-  have hexp :
-      g.inner (γ t) (V' i t) (V' j t) =
-        ∑ k, ∑ l, C k i * C l j * g.inner (γ t) (V k t) (V l t) := by
-    rw [h i, h j]
-    have hL :
-        g.inner (γ t) (∑ k, C k i • V k t) =
-          ∑ k, C k i • g.inner (γ t) (V k t) := by
-      rw [map_sum]
-      exact Finset.sum_congr rfl fun k _ =>
-        ContinuousLinearMap.map_smul _ _ _
-    rw [hL, _root_.sum_apply]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [_root_.smul_apply]
-    have hR :
-        g.inner (γ t) (V k t) (∑ l, C l j • V l t) =
-          ∑ l, C l j * g.inner (γ t) (V k t) (V l t) := by
-      rw [map_sum]
-      exact Finset.sum_congr rfl fun l _ => by
-        rw [map_smul, smul_eq_mul]
-    rw [hR, smul_eq_mul, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun l _ => by ring
-  simp only [curveGram, Matrix.of_apply, Matrix.mul_apply,
-    Matrix.transpose_apply]
-  rw [hexp, Finset.sum_comm]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Finset.sum_mul]
-  exact Finset.sum_congr rfl fun l _ => by ring
+  unfold curveGram
+  simp_rw [h]
+  exact Matrix.of_bilinear_sum_smul (g.inner (γ t)).toLinearMap₁₂
+    (fun i => V i t) (fun i => V i t) C C
 
 omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
@@ -116,27 +100,9 @@ theorem curveGram_dotVec
     (V : ι → ∀ t, TangentSpace I (γ t)) (t : ℝ) (c : ι → ℝ) :
     star c ⬝ᵥ (curveGram (I := I) g γ V t).mulVec c =
       g.inner (γ t) (∑ i, c i • V i t) (∑ j, c j • V j t) := by
-  have hexpand :
-      g.inner (γ t) (∑ i, c i • V i t) (∑ j, c j • V j t) =
-        ∑ i, ∑ j, c i * c j * g.inner (γ t) (V i t) (V j t) := by
-    have hleft :
-        g.inner (γ t) (∑ i, c i • V i t) =
-          ∑ i, c i • g.inner (γ t) (V i t) := by
-      rw [map_sum]
-      exact Finset.sum_congr rfl fun i _ => ContinuousLinearMap.map_smul _ _ _
-    rw [hleft, _root_.sum_apply]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [_root_.smul_apply, map_sum, smul_eq_mul, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [ContinuousLinearMap.map_smul, smul_eq_mul]
-    ring
-  rw [hexpand]
-  simp only [dotProduct, Matrix.mulVec, curveGram, Matrix.of_apply,
-    Pi.star_apply, star_trivial]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  ring
+  rw [star_trivial]
+  exact Matrix.dotProduct_mulVec_of_bilinear (g.inner (γ t)).toLinearMap₁₂
+    (fun i => V i t) (fun i => V i t) c c
 
 omit [FiniteDimensional ℝ E]
   [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
@@ -365,28 +331,7 @@ theorem curveGram_det_option
     (curveGram (I := I) g γ V t).det =
       g.inner (γ t) (V none t) (V none t) *
         (curveGram (I := I) g γ (fun i => V (some i)) t).det := by
-  let e : Option ι ≃ ι ⊕ PUnit.{1} := Equiv.optionEquivSumPUnit ι
-  let T := curveGram (I := I) g γ (fun i => V (some i)) t
-  let D : Matrix PUnit.{1} PUnit.{1} ℝ :=
-    Matrix.of fun _ _ => g.inner (γ t) (V none t) (V none t)
-  have hblock : Matrix.reindex e e (curveGram (I := I) g γ V t) =
-      Matrix.fromBlocks T 0 0 D := by
-    ext a b
-    rcases a with i | a
-    · rcases b with j | b
-      · rfl
-      · cases b
-        change g.inner (γ t) (V (some i) t) (V none t) = 0
-        rw [g.symm]
-        exact hperp i
-    · cases a
-      rcases b with j | b
-      · exact hperp j
-      · cases b
-        rfl
-  rw [← Matrix.det_reindex_self e, hblock, Matrix.det_fromBlocks_zero₂₁,
-    Matrix.det_unique D]
-  exact mul_comm _ _
+  exact Matrix.det_option_of_none (curveGram (I := I) g γ V t) hperp
 
 theorem curveDensity_option
     {ι : Type*} [Fintype ι] [DecidableEq ι]

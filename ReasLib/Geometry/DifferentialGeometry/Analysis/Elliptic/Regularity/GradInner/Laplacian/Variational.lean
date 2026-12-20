@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Rhs.Pairings
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.LaplacianDomain
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.Chart
@@ -114,31 +120,6 @@ theorem gradInnerLaplacianRhs_explicit
   rw [gradInnerLapU_eq_sub]
   abel
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem gradInnerCLM_mem_image_laplacianDomain_smooth
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    gradInnerCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g v) ∈
-      Set.image (H1ComplToLp (I := I) (M := M) g)
-        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) :=
-  gradInnerCLM_smoothToH1Compl_mem_image_laplacianDomain
-    (I := I) (M := M) g φ v
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem gradInnerCLM_mem_image_laplacianDomain_of_preimage
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    {u_h : H1Compl (I := I) (M := M) g}
-    {w_lift : H1Compl (I := I) (M := M) g}
-    (hw_lift_dom : w_lift ∈ laplacianDomain (I := I) (M := M) g)
-    (hw_lift_eq : H1ComplToLp (I := I) (M := M) g w_lift =
-      gradInnerCLM (I := I) (M := M) g φ u_h) :
-    gradInnerCLM (I := I) (M := M) g φ u_h ∈
-      Set.image (H1ComplToLp (I := I) (M := M) g)
-        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) :=
-  ⟨w_lift, hw_lift_dom, hw_lift_eq⟩
-
 theorem gradInnerLaplacianRhs_norm_le
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -210,114 +191,35 @@ lemma ricciPairingCLM_smoothToH1Compl_eq_smoothToLp
   rw [ricciPairingCLM_smoothToH1Compl]
   rfl
 
-noncomputable def smoothGradInnerPreimage
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    H1Compl (I := I) (M := M) g :=
-  smoothToH1Compl (I := I) (M := M) g
-    (gradInnerSmoothBundle (I := I) (M := M) g φ v)
-
-omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem smoothGradInnerPreimage_mem_laplacianDomain
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    smoothGradInnerPreimage (I := I) (M := M) g φ v ∈
-      laplacianDomain (I := I) (M := M) g := by
-  unfold smoothGradInnerPreimage
-  exact smoothToH1Compl_mem_laplacianDomain
-    (I := I) (M := M)
-    (gradInnerSmoothBundle (I := I) (M := M) g φ v)
+/-- Smooth multiplication preserves the square domain whenever the first-order
+commutator has an L² resolvent representation. -/
+theorem smoothMulH1Compl_mem_pow_two_of_resolvent
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) {u : H1Compl g}
+    (hu : u ∈ laplacianDomainPow g 2)
+    {f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
+    (h : gradInnerCLM g φ u = resolventL2 g f) :
+    smoothMulH1Compl g φ u ∈ laplacianDomainPow g 2 := by
+  rw [smoothMulH1Compl_mem_pow_two_iff_gradInnerCLM_mem_image g φ hu]
+  exact ⟨resolvent g f, (laplacianDomain_mem_iff g).mpr ⟨f, rfl⟩, h.symm⟩
 
-omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem H1ComplToLp_smoothGradInnerPreimage
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    H1ComplToLp (I := I) (M := M) g
-        (smoothGradInnerPreimage (I := I) (M := M) g φ v) =
-      gradInnerCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g v) := by
-  unfold smoothGradInnerPreimage
-  rw [H1ComplToLp_smoothToH1Compl]
-  rw [gradInnerCLM_smoothToH1Compl_eq_smoothToLp]
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem gradInnerCLM_eq_H1ComplToLp_smoothGradInnerPreimage
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    gradInnerCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g v) =
-      H1ComplToLp (I := I) (M := M) g
-        (smoothGradInnerPreimage (I := I) (M := M) g φ v) := by
-  rw [H1ComplToLp_smoothGradInnerPreimage]
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem exists_laplacianDomain_preimage_gradInnerCLM_smoothToH1Compl
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    ∃ w_lift : H1Compl (I := I) (M := M) g,
-      w_lift ∈ laplacianDomain (I := I) (M := M) g ∧
-      H1ComplToLp (I := I) (M := M) g w_lift =
-        gradInnerCLM (I := I) (M := M) g φ
-          (smoothToH1Compl (I := I) (M := M) g v) := by
-  refine ⟨smoothGradInnerPreimage (I := I) (M := M) g φ v, ?_, ?_⟩
-  · exact smoothGradInnerPreimage_mem_laplacianDomain (I := I) (M := M) g φ v
-  · exact H1ComplToLp_smoothGradInnerPreimage (I := I) (M := M) g φ v
-
-theorem gradInnerCLM_eq_H1ComplToLp_resolvent_of_variational
+/-- The smooth test identity passes to any converging family. Only the limit
+of the classical right hand sides is needed. -/
+theorem gradInnerCLM_eq_resolventL2_of_tendsto
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
-    (hvar_id :
-      gradInnerCLM (I := I) (M := M) g φ u_h =
-        H1ComplToLp (I := I) (M := M) g
-          (resolvent (I := I) (M := M) g
-            (gradInnerLaplacianRhs
-              (I := I) (M := M) g φ hu_h))) :
-    gradInnerCLM (I := I) (M := M) g φ u_h ∈
-      Set.image (H1ComplToLp (I := I) (M := M) g)
-        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) := by
-  classical
-  refine ⟨resolvent (I := I) (M := M) g
-    (gradInnerLaplacianRhs (I := I) (M := M) g φ hu_h),
-    ?_, hvar_id.symm⟩
-  exact (laplacianDomain_mem_iff (I := I) (M := M) g).mpr
-    ⟨gradInnerLaplacianRhs (I := I) (M := M) g φ hu_h, rfl⟩
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem smoothGradInnerPreimage_eq_resolvent
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    smoothGradInnerPreimage (I := I) (M := M) g φ v =
-      resolvent (I := I) (M := M) g
-        (smoothToLp (I := I) (M := M) g
-          (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical) := by
-  unfold smoothGradInnerPreimage
-  exact smoothToH1Compl_eq_resolvent_oneSubLap (I := I) (M := M)
-    (gradInnerSmoothBundle (I := I) (M := M) g φ v)
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem gradInnerCLM_smoothToH1Compl_eq_H1ComplToLp_resolvent
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    gradInnerCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g v) =
-      H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
-          (smoothToLp (I := I) (M := M) g
-            (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical)) := by
-  rw [gradInnerCLM_eq_H1ComplToLp_smoothGradInnerPreimage]
-  rw [smoothGradInnerPreimage_eq_resolvent]
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem gradInnerCLM_smoothToH1Compl_eq_resolventL2
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    gradInnerCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g v) =
-      resolventL2 (I := I) (M := M) g
-        (smoothToLp (I := I) (M := M) g
-          (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical) := by
-  rw [gradInnerCLM_smoothToH1Compl_eq_H1ComplToLp_resolvent]
-  rfl
+    {ι : Type*} {L : Filter ι} [L.NeBot] {u : H1Compl g}
+    {f : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
+    (v : ι → SmoothScalar g)
+    (hu : Tendsto (fun i => smoothToH1Compl g (v i)) L (𝓝 u))
+    (hf : Tendsto (fun i => smoothToLp g
+      (gradInnerSmoothBundle g φ (v i)).oneSubLapClassical) L (𝓝 f)) :
+    gradInnerCLM g φ u = resolventL2 g f := by
+  have h := ((gradInnerCLM g φ).continuous.tendsto _).comp hu
+  have h' := ((resolventL2 g).continuous.tendsto _).comp hf
+  simp only [Function.comp_def, gradInnerCLM_smoothToH1Compl_eq_smoothToLp,
+    resolventL2_smoothToLp_oneSubLap] at h h'
+  exact tendsto_nhds_unique h h'
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -391,23 +293,6 @@ theorem ricciTensor_polar
     ring
   rw [hp1, hp2, h_sym]
   ring
-
-theorem gradInnerCLM_smoothToH1Compl_eq_resolvent_of_rhs_identification
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_identify :
-      gradInnerLaplacianRhs (I := I) (M := M) g φ
-          (smoothToH1Compl_mem_laplacianDomainPow_two (I := I) (M := M) g v) =
-        smoothToLp (I := I) (M := M) g
-          (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical) :
-    gradInnerCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g v) =
-      H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
-          (gradInnerLaplacianRhs (I := I) (M := M) g φ
-            (smoothToH1Compl_mem_laplacianDomainPow_two
-              (I := I) (M := M) g v))) := by
-  rw [gradInnerCLM_smoothToH1Compl_eq_H1ComplToLp_resolvent]
-  rw [h_identify]
 
 end GradInnerLaplacianVariational
 end Laplacian

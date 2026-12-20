@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Continuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
@@ -186,7 +192,7 @@ theorem sum_integral_pullback_gradient_eq_two_mul_riemannianDiskEnergy
   congr 1
   apply integral_congr_ae
   filter_upwards [ae_restrict_of_ae (s := Metric.closedBall (0 : ℂ) 1)
-    (ae_mdifferentiableAt_of_riemannian_lipschitz g (diskExtension_riemannian_lipschitz g hu))]
+    (ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g (diskExtension_riemannian_lipschitz g hu))]
     with z hz
   have hp (a : ℂ) := pullbackMetricCoefficients_comp_fderiv_of_leftInverse g
     (hΦ.mdifferentiableAt one_ne_zero)

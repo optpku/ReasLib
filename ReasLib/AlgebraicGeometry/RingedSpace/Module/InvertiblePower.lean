@@ -2,11 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
 public import ReasLib.CategoryTheory.Monoidal.InvertiblePower
 public import Mathlib.Tactic.CrossRefAttribute
 

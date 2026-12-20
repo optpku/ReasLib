@@ -1,8 +1,13 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Duhamel
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.ClosedManifold
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
-import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 noncomputable section
 
@@ -139,78 +144,16 @@ theorem heatSemigroup_mass_invariant
         ∂(riemannianVolumeMeasure I M g)) =
       ∫ x, ((u₀ : heatMassSpace g) : M → ℝ) x
         ∂(riemannianVolumeMeasure I M g) := by
-  classical
-  set μ := riemannianVolumeMeasure I M g with hμ
-  let : IsFiniteMeasure μ := by
-    rw [hμ]
-    exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  let L : heatMassSpace g →L[ℝ] ℝ :=
-    innerSL (𝕜 := ℝ) (E := heatMassSpace g)
-      (heatMassOne (I := I) (M := M) g)
-  rcases eq_or_lt_of_le ht with ht0 | htpos
-  · subst t
-    simp [heatSemigroup_zero]
-  · have hcont : ContinuousOn (fun s : ℝ => heatMass (I := I) (M := M) g u₀ s)
-        (Icc 0 t) := by
-      have hcontIci := heatSemigroup_continuous_on_nonneg (I := I) (M := M) g u₀
-      have hcomp : ContinuousOn (fun s : ℝ =>
-          L (heatSemigroup (I := I) (M := M) g s u₀)) (Ici 0) :=
-        L.continuous.comp_continuousOn hcontIci
-      exact hcomp.mono (by intro p hp; exact hp.1)
-    have hconst_on : ∀ ε ∈ Ioo 0 t,
-        heatMass (I := I) (M := M) g u₀ ε = heatMass (I := I) (M := M) g u₀ t := by
-      intro ε hε
-      have hderiv : ∀ x ∈ Ico ε t,
-          HasDerivWithinAt (fun s : ℝ => heatMass (I := I) (M := M) g u₀ s) 0 (Ici x) x := by
-        intro x hx
-        exact (heatMass_deriv_zero (I := I) (M := M) g u₀
-          (lt_of_lt_of_le hε.1 hx.1)).hasDerivWithinAt
-      have hconst_ε := constant_of_has_deriv_right_zero
-        (f := fun s : ℝ => heatMass (I := I) (M := M) g u₀ s)
-        (hcont.mono (Set.Icc_subset_Icc (le_of_lt hε.1) le_rfl)) hderiv t
-        ⟨le_of_lt hε.2, le_rfl⟩
-      exact hconst_ε.symm
-    have h_ev : (fun ε : ℝ => heatMass (I := I) (M := M) g u₀ ε) =ᶠ[𝓝[>] (0 : ℝ)]
-        fun _ : ℝ => heatMass (I := I) (M := M) g u₀ t := by
-      rw [Filter.eventuallyEq_iff_exists_mem]
-      refine ⟨{x : ℝ | 0 < x} ∩ Set.Iio t, ?_, ?_⟩
-      · exact inter_mem self_mem_nhdsWithin
-          (nhdsWithin_le_nhds (isOpen_Iio.mem_nhds htpos))
-      intro ε hε
-      exact hconst_on ε hε
-    have h_tend : Tendsto (fun ε : ℝ => heatMass (I := I) (M := M) g u₀ ε)
-        (𝓝[>] (0 : ℝ)) (𝓝 (heatMass (I := I) (M := M) g u₀ t)) := by
-      exact Filter.Tendsto.congr' h_ev.symm
-        (tendsto_const_nhds (x := heatMass (I := I) (M := M) g u₀ t))
-    have h_tend0 : Tendsto (fun ε : ℝ => heatMass (I := I) (M := M) g u₀ ε)
-        (𝓝[>] (0 : ℝ)) (𝓝 (heatMass (I := I) (M := M) g u₀ 0)) := by
-      have hcontLp0 := heatSemigroup_continuous_at_zero (I := I) (M := M) g u₀
-      have hL : Tendsto (fun s : ℝ =>
-          L (heatSemigroup (I := I) (M := M) g s u₀)) (𝓝[≥] (0 : ℝ)) (𝓝 (L u₀)) :=
-        (L.continuous.continuousAt (x := u₀)).tendsto.comp hcontLp0
-      have hmono : 𝓝[>] (0 : ℝ) ≤ 𝓝[≥] (0 : ℝ) := by
-        exact nhdsWithin_mono (x := (0 : ℝ))
-          (s := {x : ℝ | 0 < x}) (t := {x : ℝ | 0 ≤ x})
-          (by intro x hx; dsimp at hx ⊢; exact le_of_lt hx)
-      have hL' : Tendsto (fun s : ℝ =>
-          L (heatSemigroup (I := I) (M := M) g s u₀)) (𝓝[>] (0 : ℝ)) (𝓝 (L u₀)) :=
-        hL.mono_left hmono
-      change Tendsto (fun s : ℝ => heatMass (I := I) (M := M) g u₀ s) _ _ at hL'
-      convert hL' using 1
-      rw [heatMass, heatSemigroup_zero]
-      rw [ContinuousLinearMap.id_apply]
-      simp only [L, innerSL_apply_apply]
-    have hconst := tendsto_nhds_unique h_tend h_tend0
-    calc
-      (∫ x, ((heatSemigroup (I := I) (M := M) g t u₀ : heatMassSpace g) : M → ℝ) x
-          ∂(riemannianVolumeMeasure I M g)) =
-          heatMass (I := I) (M := M) g u₀ t :=
-        (heatMass_eq_integral (I := I) (M := M) g u₀ t).symm
-      _ = heatMass (I := I) (M := M) g u₀ 0 := hconst
-      _ = ∫ x, ((u₀ : heatMassSpace g) : M → ℝ) x
-          ∂(riemannianVolumeMeasure I M g) := by
-        rw [heatMass_eq_integral (I := I) (M := M) g u₀ 0]
-        simp [heatSemigroup_zero]
+  rcases ht.eq_or_lt with rfl | ht
+  · simp
+  have hc : ContinuousOn (heatMass g u₀) (Icc 0 t) :=
+    (continuousOn_const.inner ((heatSemigroup g).continuousOn_apply u₀)).mono Icc_subset_Ici_self
+  obtain ⟨_, _, he⟩ := exists_hasDerivAt_eq_slope (heatMass g u₀) (fun _ => 0) ht hc
+    (fun x hx => heatMass_deriv_zero g u₀ hx.1)
+  have heq := sub_eq_zero.mp ((div_eq_zero_iff.mp he.symm).resolve_right
+    (sub_ne_zero.mpr ht.ne'))
+  rw [← heatMass_eq_integral, heq, heatMass_eq_integral]
+  simp
 
 end HeatEquation
 end Analysis

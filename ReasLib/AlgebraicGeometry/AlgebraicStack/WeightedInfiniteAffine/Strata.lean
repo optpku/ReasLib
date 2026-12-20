@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,13 +12,14 @@ public import Mathlib.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import ReasLib.AlgebraicGeometry.GroupScheme
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Action
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Stabilizer
+public import ReasLib.AlgebraicGeometry.Scheme.Over.CartesianMonoidal
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Stabilizer
 public import ReasLib.AlgebraicGeometry.RootsOfUnity.GroupScheme
-public import ReasLib.CategoryTheory.Fibered.Groupoids.GerbeMorphism
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.SmallFunctoriality
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Reduced
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
+import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic
+import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sites.FpqcPrecoverage
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.WeightedInfiniteAffine.Action
 
 /-!
@@ -33,9 +35,8 @@ corresponding invariant locus, and records the gerbe, partition, and coarseness 
 set_option backward.privateInPublic true
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme Limits
-open AlgebraicGeometry.AlgebraicStack AlgebraicGeometry.Groupoids.Hom
+open AlgebraicGeometry.AlgebraicStack
 open AlgebraicGeometry.GroupoidAlgebraicSpace
-open FiberedCategoryOver.Groupoids.Hom
 open CartesianMonoidalCategory MonoidalCategory
 open scoped AlgebraicGeometry Bicategory CategoryTheory.MonObj MonoidalLeftAction
 

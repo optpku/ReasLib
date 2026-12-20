@@ -1,6 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 
 /-!
 # Chapter 02: Sobolev Approximation Layer
@@ -21,80 +31,23 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private lemma exists_smooth_cutoff
-    {K Ω : Set E}
-    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) :
-    ∃ η : E → ℝ,
-      ContDiff ℝ (⊤ : ℕ∞) η ∧
-      HasCompactSupport η ∧
-      Set.range η ⊆ Set.Icc (0 : ℝ) 1 ∧
-      (∀ x ∈ K, η x = 1) ∧
-      tsupport η ⊆ Ω := by
-  obtain ⟨δ, hδ_pos, hδΩ⟩ := hK.exists_cthickening_subset_open hΩ hKΩ
-  rcases exists_contMDiff_support_eq_eq_one_iff
-      (I := modelWithCornersSelf ℝ E) (s := Metric.thickening δ K) (t := K)
-      isOpen_thickening hK.isClosed (self_subset_thickening hδ_pos K) with
-    ⟨η, hη_smooth, hη_range, hη_support, hη_one_iff⟩
-  refine ⟨η, contMDiff_iff_contDiff.mp hη_smooth, ?_, hη_range, ?_, ?_⟩
-  · apply HasCompactSupport.intro' (K := Metric.cthickening δ K)
-    · exact hK.cthickening (r := δ)
-    · simpa using (isClosed_cthickening : IsClosed (Metric.cthickening δ K))
-    · intro x hx
-      have hxt : x ∉ tsupport η := by
-        intro hxt
-        have hx_closure : x ∈ closure (Metric.thickening δ K) := by
-          rw [tsupport, hη_support] at hxt
-          exact hxt
-        exact hx ((Metric.closure_thickening_subset_cthickening δ K) hx_closure)
-      exact image_eq_zero_of_notMem_tsupport hxt
-  · intro x hx
-    exact (hη_one_iff x).1 hx
-  · rw [tsupport, hη_support]
-    exact Metric.closure_thickening_subset_cthickening δ K |>.trans hδΩ
-
-private lemma memW01p_of_global_approx_supported
-    {Ω : Set E} {p : ℝ≥0∞} {u : E → ℝ}
-    (hw : MemW1pWitness p u Ω)
-    (φ : ℕ → E → ℝ)
-    (hφ_smooth : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n))
-    (hφ_compact : ∀ n, HasCompactSupport (φ n))
-    (hφ_sub : ∀ n, tsupport (φ n) ⊆ Ω)
-    (hφ_fun :
-      Tendsto (fun n => eLpNorm (fun x => φ n x - u x) p (volume.restrict Ω))
-        atTop (nhds 0))
-    (hφ_grad :
-      ∀ i : Fin d, Tendsto (fun n => eLpNorm
-        (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-        p (volume.restrict Ω)) atTop (nhds 0)) :
-    MemW01p p u Ω := by
-  let _ := (inferInstance : NeZero d)
-  exact ⟨hw.memW1p, hw, φ, hφ_smooth, hφ_compact, hφ_sub, hφ_fun, hφ_grad⟩
-
-omit [NeZero d] in
 theorem zero_outside_of_tsupport_subset
     {Ω : Set E} {f : E → ℝ}
     (hsub : tsupport f ⊆ Ω) {x : E} (hx : x ∉ Ω) :
     f x = 0 := by
-  by_cases hfx : f x = 0
-  · exact hfx
-  · exfalso
-    exact hx (hsub (subset_tsupport f (mem_support.mpr hfx)))
+  exact image_eq_zero_of_notMem_tsupport (fun h => hx (hsub h))
 
+omit [NeZero d] in
+@[deprecated_arg hf _hf (since := "2026-12-15")]
 theorem fderiv_apply_zero_outside_of_tsupport_subset
     {Ω : Set E} {f : E → ℝ}
-    (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (_hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (hsub : tsupport f ⊆ Ω) {x : E} (hx : x ∉ Ω) (i : Fin d) :
     (fderiv ℝ f x) (EuclideanSpace.single i 1) = 0 := by
-  let _ := (inferInstance : NeZero d)
-  let _ := hf
-  apply zero_outside_of_tsupport_subset
-    (Ω := Ω)
-    (f := fun y => (fderiv ℝ f y) (EuclideanSpace.single i 1))
-  · exact (tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single i (1 : ℝ))).trans hsub
-  · exact hx
+  rw [fderiv_of_notMem_tsupport ℝ (fun h => hx (hsub h))]
+  rfl
 
-/-- Zero-extension of a compactly supported local `W^{1,p}` witness to all of
-`ℝ^d`, using the `MemW01p` approximation sequence on the source open set. -/
+/-- Extension of a zero-boundary Sobolev witness to the whole space. -/
 noncomputable def zeroExtendMemW1pWitnessP
     {Ω : Set E} (hΩ : IsOpen Ω)
     {p : ℝ} (hp : 1 < p)
@@ -102,172 +55,8 @@ noncomputable def zeroExtendMemW1pWitnessP
     (hv : MemW01p (ENNReal.ofReal p) v Ω)
     (hw : MemW1pWitness (ENNReal.ofReal p) v Ω) :
     MemW1pWitness (ENNReal.ofReal p) (Ω.indicator v) Set.univ := by
-  classical
-  have hΩ_meas : MeasurableSet Ω := hΩ.measurableSet
-  let hw₀ : MemW1pWitness (ENNReal.ofReal p) v Ω := Classical.choose hv.2
-  let hExφ := Classical.choose_spec hv.2
-  let φ : ℕ → E → ℝ := Classical.choose hExφ
-  have hφspec := Classical.choose_spec hExφ
-  have hφ_smooth : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n) := hφspec.1
-  have hφ_compact : ∀ n, HasCompactSupport (φ n) := hφspec.2.1
-  have hφ_sub : ∀ n, tsupport (φ n) ⊆ Ω := hφspec.2.2.1
-  have hφ_fun :
-      Tendsto
-        (fun n => eLpNorm (fun x => φ n x - v x) (ENNReal.ofReal p) (volume.restrict Ω))
-        atTop (nhds 0) := hφspec.2.2.2.1
-  have hφ_grad :
-      ∀ i : Fin d,
-        Tendsto
-          (fun n =>
-            eLpNorm
-              (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw₀.weakGrad x i)
-              (ENNReal.ofReal p) (volume.restrict Ω))
-          atTop (nhds 0) := hφspec.2.2.2.2
-  let G : E → E := fun x =>
-    WithLp.toLp 2 fun i => Ω.indicator (fun y => hw.weakGrad y i) x
-  refine
-    { memLp := ?_
-      weakGrad := G
-      weakGrad_component_memLp := ?_
-      isWeakGrad := ?_ }
-  · simpa using
-      (MeasureTheory.memLp_indicator_iff_restrict
-        (μ := volume) (s := Ω) (f := v) (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet).2 hw.memLp
-  · intro i
-    simpa [G, PiLp.toLp_apply] using
-      (MeasureTheory.memLp_indicator_iff_restrict
-        (μ := volume) (s := Ω) (f := fun y => hw.weakGrad y i) (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet).2
-        (hw.weakGrad_component_memLp i)
-  · intro i
-    have hp_le : 1 ≤ p := le_of_lt hp
-    have hcompΩ :
-        (fun x => hw₀.weakGrad x i) =ᵐ[volume.restrict Ω] (fun x => hw.weakGrad x i) := by
-      exact HasWeakPartialDeriv.ae_eq hΩ (hw₀.isWeakGrad i) (hw.isWeakGrad i)
-        ((hw₀.weakGrad_component_memLp i).locallyIntegrable (by
-          simpa using (ENNReal.ofReal_le_ofReal hp_le : ENNReal.ofReal (1 : ℝ) ≤ ENNReal.ofReal p)))
-        ((hw.weakGrad_component_memLp i).locallyIntegrable (by
-          simpa using (ENNReal.ofReal_le_ofReal hp_le : ENNReal.ofReal (1 : ℝ) ≤ ENNReal.ofReal p)))
-    refine HasWeakPartialDeriv.of_eLpNormApprox_p
-      (d := d) (Ω := Set.univ) (p := p) (hΩ := isOpen_univ) (hp := hp)
-      (i := i) (f := Ω.indicator v) (g := fun x => G x i)
-      (ψ := φ)
-      (gψ := fun n x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1))
-      ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · rw [Measure.restrict_univ]
-      simpa using
-        (MeasureTheory.memLp_indicator_iff_restrict
-          (μ := volume) (s := Ω) (f := v) (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet).2 hw.memLp
-    · rw [Measure.restrict_univ]
-      simpa [G, PiLp.toLp_apply] using
-        (MeasureTheory.memLp_indicator_iff_restrict
-          (μ := volume) (s := Ω) (f := fun y => hw.weakGrad y i) (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet).2
-          (hw.weakGrad_component_memLp i)
-    · intro n
-      simpa using
-        HasWeakPartialDeriv.of_contDiff (Ω := Set.univ) (i := i) (f := φ n)
-          isOpen_univ ((hφ_smooth n).of_le (by norm_cast))
-    · intro n
-      have hφ_memLp :
-          MemLp (φ n) (ENNReal.ofReal p) (volume.restrict Ω) :=
-        ((hφ_smooth n).continuous.memLp_of_hasCompactSupport (hφ_compact n)).restrict Ω
-      have hEq :
-          (fun x => φ n x - Ω.indicator v x) =
-            Ω.indicator (fun x => φ n x - v x) := by
-        ext x
-        by_cases hx : x ∈ Ω
-        · simp [hx]
-        · have hφx : φ n x = 0 := zero_outside_of_tsupport_subset (Ω := Ω) (hφ_sub n) hx
-          simp [hx, hφx]
-      rw [Measure.restrict_univ, hEq,
-        MeasureTheory.memLp_indicator_iff_restrict (μ := volume) (s := Ω)
-          (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet]
-      exact hφ_memLp.sub hw.memLp
-    · have hEq :
-          (fun n => eLpNorm (fun x => φ n x - Ω.indicator v x) (ENNReal.ofReal p) volume) =
-            fun n => eLpNorm (fun x => φ n x - v x) (ENNReal.ofReal p) (volume.restrict Ω) := by
-        funext n
-        have hFn :
-            (fun x => φ n x - Ω.indicator v x) =
-              Ω.indicator (fun x => φ n x - v x) := by
-          ext x
-          by_cases hx : x ∈ Ω
-          · simp [hx]
-          · have hφx : φ n x = 0 := zero_outside_of_tsupport_subset (Ω := Ω) (hφ_sub n) hx
-            simp [hx, hφx]
-        rw [hFn, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-          (μ := volume) (s := Ω) (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet]
-      rw [Measure.restrict_univ, hEq]
-      simpa using hφ_fun
-    · intro n
-      let ei : E := EuclideanSpace.single i (1 : ℝ)
-      have hderiv_smooth :
-          ContDiff ℝ (⊤ : ℕ∞) (fun x => (fderiv ℝ (φ n) x) ei) :=
-        (hφ_smooth n).fderiv_right (m := (⊤ : ℕ∞)) (by norm_cast)
-          |>.clm_apply contDiff_const
-      have hderiv_memLp :
-          MemLp (fun x => (fderiv ℝ (φ n) x) ei) (ENNReal.ofReal p) (volume.restrict Ω) :=
-        (hderiv_smooth.continuous.memLp_of_hasCompactSupport
-          ((hφ_compact n).fderiv_apply (𝕜 := ℝ) _)).restrict Ω
-      have hEq :
-          (fun x => (fderiv ℝ (φ n) x) ei - G x i) =
-            Ω.indicator (fun x => (fderiv ℝ (φ n) x) ei - hw.weakGrad x i) := by
-        ext x
-        by_cases hx : x ∈ Ω
-        · simp [G, hx]
-        · have hdx :
-              (fderiv ℝ (φ n) x) ei = 0 := by
-            simpa [ei] using
-              fderiv_apply_zero_outside_of_tsupport_subset (Ω := Ω) (hf := hφ_smooth n)
-                (hsub := hφ_sub n) hx i
-          simp [G, hx, hdx]
-      rw [Measure.restrict_univ, hEq,
-        MeasureTheory.memLp_indicator_iff_restrict (μ := volume) (s := Ω)
-          (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet]
-      exact hderiv_memLp.sub (hw.weakGrad_component_memLp i)
-    · have hEq :
-          (fun n =>
-            eLpNorm
-              (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - G x i)
-              (ENNReal.ofReal p) volume) =
-            fun n =>
-              eLpNorm
-                (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-                (ENNReal.ofReal p) (volume.restrict Ω) := by
-        funext n
-        have hFn :
-            (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - G x i) =
-              Ω.indicator
-                (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i) := by
-          ext x
-          by_cases hx : x ∈ Ω
-          · simp [G, hx]
-          · have hdx :
-                (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) = 0 := by
-              exact fderiv_apply_zero_outside_of_tsupport_subset (Ω := Ω) (hf := hφ_smooth n)
-                (hsub := hφ_sub n) hx i
-            simp [G, hx, hdx]
-        rw [hFn, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict
-          (μ := volume) (s := Ω) (p := ENNReal.ofReal p) hΩ_meas.nullMeasurableSet]
-      rw [Measure.restrict_univ, hEq]
-      have hEqSeq :
-          (fun n =>
-            eLpNorm
-              (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-              (ENNReal.ofReal p) (volume.restrict Ω)) =
-            (fun n =>
-              eLpNorm
-                (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw₀.weakGrad x i)
-                (ENNReal.ofReal p) (volume.restrict Ω)) := by
-        funext n
-        have hDiffAe :
-            (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-              =ᵐ[volume.restrict Ω]
-            (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw₀.weakGrad x i) := by
-          filter_upwards [hcompΩ] with x hx
-          simp [hx]
-        exact eLpNorm_congr_ae hDiffAe
-      rw [hEqSeq]
-      simpa using hφ_grad i
+  let _ : Fact (1 ≤ ENNReal.ofReal p) := ⟨by simpa using ENNReal.ofReal_le_ofReal hp.le⟩
+  exact hv.zeroExtend hΩ hw Set.univ
 
 omit [NeZero d] in
 private lemma tsupport_convolution_subset_cthickening
@@ -912,44 +701,24 @@ private theorem tendsto_eLpNorm_normedConvolution_sub
           ← ENNReal.ofReal_add (by positivity : 0 ≤ εr / 3 + εr / 3) (by positivity : 0 ≤ εr / 3)]
         simp [hsum, εr, hε_top]
 
+omit [NeZero d] in
 /-- Weak gradients of the same `W^{1,p}` function agree a.e. on the source open
 set. -/
 theorem MemW1pWitness.ae_eq_p
     {Ω : Set E} (hΩ : IsOpen Ω) {p : ℝ} (hp : 1 ≤ p) {f : E → ℝ}
     (hw₁ hw₂ : MemW1pWitness (ENNReal.ofReal p) f Ω) :
     hw₁.weakGrad =ᵐ[volume.restrict Ω] hw₂.weakGrad := by
-  let _ := (inferInstance : NeZero d)
-  have hp_enn : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
-    simpa using (ENNReal.ofReal_le_ofReal hp : ENNReal.ofReal (1 : ℝ) ≤ ENNReal.ofReal p)
-  have hcomp :
-      ∀ i : Fin d,
-        (fun x => hw₁.weakGrad x i) =ᵐ[volume.restrict Ω] (fun x => hw₂.weakGrad x i) := by
-    intro i
-    exact HasWeakPartialDeriv.ae_eq hΩ (hw₁.isWeakGrad i) (hw₂.isWeakGrad i)
-      ((hw₁.weakGrad_component_memLp i).locallyIntegrable hp_enn)
-      ((hw₂.weakGrad_component_memLp i).locallyIntegrable hp_enn)
-  filter_upwards [ae_all_iff.2 hcomp] with x hx
-  ext i
-  exact hx i
+  have h : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    simpa using ENNReal.ofReal_le_ofReal hp
+  exact hw₁.weakGrad_ae_eq_of_one_le hΩ h h hw₂
 
+omit [NeZero d] in
 /-- Two `W^{1,2}` witnesses on an open set have a.e.-equal gradients. -/
 theorem MemW1pWitness.ae_eq
     {Ω : Set E} (hΩ : IsOpen Ω) {f : E → ℝ}
     (hw₁ hw₂ : MemW1pWitness 2 f Ω) :
     hw₁.weakGrad =ᵐ[volume.restrict Ω] hw₂.weakGrad := by
-  let _ := (inferInstance : NeZero d)
-  have hp2 : (1 : ENNReal) ≤ 2 := by
-    norm_num
-  have hcomp :
-      ∀ i : Fin d,
-        (fun x => hw₁.weakGrad x i) =ᵐ[volume.restrict Ω] (fun x => hw₂.weakGrad x i) := by
-    intro i
-    exact HasWeakPartialDeriv.ae_eq hΩ (hw₁.isWeakGrad i) (hw₂.isWeakGrad i)
-      ((hw₁.weakGrad_component_memLp i).locallyIntegrable hp2)
-      ((hw₂.weakGrad_component_memLp i).locallyIntegrable hp2)
-  filter_upwards [ae_all_iff.2 hcomp] with x hx
-  ext i
-  exact hx i
+  exact hw₁.weakGrad_ae_eq_of_one_le hΩ (by norm_num) (by norm_num) hw₂
 
 omit [NeZero d] in
 private theorem convolution_fderiv_eq_convolution_weakPartial_univ
@@ -1039,8 +808,8 @@ private theorem convolution_fderiv_eq_convolution_weakPartial_univ
 
 /-- Global smooth compactly supported approximation of a compactly supported
 `W^{1,p}` function on `ℝ^d`, in the finite-`p` regime. -/
-theorem exists_smooth_compactSupport_W1p_approx_univ
-    {p : ℝ} (hp : 1 < p)
+theorem exists_smooth_compactSupport_W1p_approx_univ_of_one_le
+    {p : ℝ} (hp : 1 ≤ p)
     {u : E → ℝ}
     (hw : MemW1pWitness (ENNReal.ofReal p) u Set.univ)
     (hu_compact : HasCompactSupport u) :
@@ -1061,9 +830,8 @@ theorem exists_smooth_compactSupport_W1p_approx_univ
               (ENNReal.ofReal p) volume)
           atTop (nhds 0)) := by
   let _ := (inferInstance : NeZero d)
-  have hp_le : 1 ≤ p := le_of_lt hp
   have hp_enn : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
-    simpa using (ENNReal.ofReal_le_ofReal hp_le : ENNReal.ofReal (1 : ℝ) ≤ ENNReal.ofReal p)
+    simpa using (ENNReal.ofReal_le_ofReal hp : ENNReal.ofReal (1 : ℝ) ≤ ENNReal.ofReal p)
   have hu_memLp : MemLp u (ENNReal.ofReal p) volume := by
     simpa [Measure.restrict_univ] using hw.memLp
   let φ : ℕ → E → ℝ := fun n =>
@@ -1090,7 +858,7 @@ theorem exists_smooth_compactSupport_W1p_approx_univ
     exact tsupport_normed_convolution_subset_cthickening
       (d := d) (shrinkingBump (d := d) n) hu_compact
   · simpa [φ] using
-      tendsto_eLpNorm_normedConvolution_sub (d := d) hp_le hu_memLp
+      tendsto_eLpNorm_normedConvolution_sub (d := d) hp hu_memLp
   · intro i
     have hGi_memLp : MemLp (fun y => hw.weakGrad y i) (ENNReal.ofReal p) volume := by
       simpa [Measure.restrict_univ] using hw.weakGrad_component_memLp i
@@ -1187,71 +955,137 @@ theorem exists_smooth_compactSupport_W1p_approx_univ
                             ((shrinkingBump (d := d) n).contDiff_normed :
                               ContDiff ℝ (⊤ : ℕ∞) ((shrinkingBump (d := d) n).normed volume)))
                         ((shrinkingBump (d := d) n).hasCompactSupport_normed) x)
-    exact hEq ▸ tendsto_eLpNorm_normedConvolution_sub (d := d) hp_le hGi_memLp
+    exact hEq ▸ tendsto_eLpNorm_normedConvolution_sub (d := d) hp hGi_memLp
 
-omit [NeZero d] in
-private lemma fderiv_apply_eq_zero_of_eq_one_on_cthickening
-    {K : Set E} {δ : ℝ} (hδ : 0 < δ)
-    {η : E → ℝ}
-    (hη_one : ∀ x ∈ Metric.cthickening δ K, η x = 1)
-    {x : E} (hx : x ∈ K) (i : Fin d) :
-    (fderiv ℝ η x) (EuclideanSpace.single i 1) = 0 := by
-  have hη_eq : η =ᶠ[𝓝 x] fun _ => (1 : ℝ) := by
-    refine Filter.mem_of_superset (Metric.ball_mem_nhds x (by linarith : 0 < δ / 2)) ?_
-    intro y hy
-    rw [Metric.mem_ball] at hy
-    have hy_closed : y ∈ Metric.closedBall x (δ / 2) := by
-      rw [Metric.mem_closedBall]
-      exact le_of_lt hy
-    have hy_cthick_half : y ∈ Metric.cthickening (δ / 2) K :=
-      Metric.closedBall_subset_cthickening hx (δ / 2) hy_closed
-    have hy_cthick : y ∈ Metric.cthickening δ K :=
-      Metric.cthickening_mono (by linarith : δ / 2 ≤ δ) K hy_cthick_half
-    exact hη_one y hy_cthick
-  rw [Filter.EventuallyEq.fderiv_eq hη_eq]
-  simp
-
-omit [NeZero d] in
-private theorem tsupport_mul_smooth_bounded_p_weakGrad_component_subset
-    {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω : Set E} (hΩ : IsOpen Ω)
-    {u η : E → ℝ} (hw : MemW1pWitness p u Ω)
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
-    {C₀ C₁ : ℝ}
-    (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁)
-    (hη_bound : ∀ x, |η x| ≤ C₀)
-    (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ C₁)
-    (i : Fin d) :
-    tsupport
-        (fun x =>
-          (MemW1pWitness.mulSmoothBoundedP
-            (d := d) (p := p) hp hΩ hw hη hC₀ hC₁ hη_bound hη_grad_bound).weakGrad x i) ⊆
-      tsupport η := by
-  have hfirst :
-      tsupport (fun x => η x * hw.weakGrad x i) ⊆ tsupport η :=
-    tsupport_mul_subset_left
-  have hsecond :
-      tsupport (fun x => (fderiv ℝ η x) (EuclideanSpace.single i 1) * u x) ⊆ tsupport η :=
-    (tsupport_mul_subset_left :
-      tsupport (fun x => (fderiv ℝ η x) (EuclideanSpace.single i 1) * u x) ⊆
-        tsupport (fun x => (fderiv ℝ η x) (EuclideanSpace.single i 1))).trans <|
-      (tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single i 1)).trans subset_rfl
-  simpa [MemW1pWitness.mulSmoothBoundedP, PiLp.toLp_apply, smul_eq_mul] using
-    (tsupport_add
-      (fun x => η x * hw.weakGrad x i)
-      (fun x => (fderiv ℝ η x) (EuclideanSpace.single i 1) * u x)).trans
-      (union_subset hfirst hsecond)
-
--- Global smooth approximation for a local witness whose function and weak
--- gradient are already supported in a compact set inside the open domain.
-theorem exists_smooth_W1p_approx_of_supportedWitness
-    {Ω K : Set E} (hΩ : IsOpen Ω)
+theorem exists_smooth_compactSupport_W1p_approx_univ
     {p : ℝ} (hp : 1 < p)
+    {u : E → ℝ}
+    (hw : MemW1pWitness (ENNReal.ofReal p) u Set.univ)
+    (hu_compact : HasCompactSupport u) :
+    ∃ φ : ℕ → E → ℝ,
+      (∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n)) ∧
+      (∀ n, HasCompactSupport (φ n)) ∧
+      (∀ n,
+        tsupport (φ n) ⊆
+          Metric.cthickening (shrinkingBump (d := d) n).rOut (tsupport u)) ∧
+      Tendsto
+        (fun n => eLpNorm (fun x => φ n x - u x) (ENNReal.ofReal p) volume)
+        atTop (nhds 0) ∧
+      (∀ i : Fin d,
+        Tendsto
+          (fun n =>
+            eLpNorm
+              (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
+              (ENNReal.ofReal p) volume)
+          atTop (nhds 0)) := by
+  exact exists_smooth_compactSupport_W1p_approx_univ_of_one_le hp.le hw hu_compact
+
+omit [NeZero d] in
+/-- Extend a weak partial by zero if the support lies in the open set.
+Only its intersection with the support of each test function needs a cutoff. -/
+theorem HasWeakPartialDeriv.extendOfSupport {Ω : Set E} (hΩ : IsOpen Ω)
+    {u g : E → ℝ} {i : Fin d} (hw : HasWeakPartialDeriv i g u Ω)
+    (hg : LocallyIntegrable g (volume.restrict Ω))
+    (hs : tsupport u ⊆ Ω) :
+    HasWeakPartialDeriv i (Ω.indicator g) u Set.univ := by
+  intro φ hφ hcφ _
+  obtain ⟨χ, hχ, hcχ, h1, hsχ, _⟩ :=
+    (hcφ.isCompact.inter_left (isClosed_tsupport u)).exists_contMDiff_cutoff
+      (I := modelWithCornersSelf ℝ E) (n := (⊤ : ℕ∞)) hΩ (inter_subset_left.trans hs)
+  have hz := hw.ae_zero_off hΩ (isClosed_tsupport u) hg
+    (Eventually.of_forall fun _ => image_eq_zero_of_notMem_tsupport)
+  let ψ := χ * φ
+  have he {x : E} (hx : x ∈ tsupport u) : ψ =ᶠ[𝓝 x] φ := by
+    by_cases hxφ : x ∈ tsupport φ
+    · simpa only [one_mul] using (h1.filter_mono (nhds_le_nhdsSet ⟨hx, hxφ⟩)).mul
+        (EventuallyEq.rfl : φ =ᶠ[𝓝 x] φ)
+    · filter_upwards [(isClosed_tsupport φ).isOpen_compl.mem_nhds hxφ] with y hy
+      simp [ψ, image_eq_zero_of_notMem_tsupport (f := φ) hy]
+  have h := hw ψ ((contMDiff_iff_contDiff.mp hχ).mul hφ) hcχ.mul_right
+    (tsupport_mul_subset_left.trans hsχ)
+  have hoff : ∀ x ∉ Ω, u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) = 0 :=
+    fun x hx => by rw [zero_outside_of_tsupport_subset hs hx, zero_mul]
+  rw [Measure.restrict_univ, ← setIntegral_eq_integral_of_forall_compl_eq_zero hoff]
+  simp_rw [← Set.indicator_mul_left]
+  rw [integral_indicator hΩ.measurableSet]
+  refine Eq.trans ?_ (h.trans (congrArg Neg.neg (integral_congr_ae ?_)))
+  · refine integral_congr_ae (Eventually.of_forall fun x => ?_)
+    dsimp only
+    by_cases hx : x ∈ tsupport u
+    · rw [(he hx).fderiv_eq]
+    · rw [image_eq_zero_of_notMem_tsupport hx, zero_mul, zero_mul]
+  · filter_upwards [hz] with x hx
+    by_cases hx' : x ∈ tsupport u
+    · rw [(he hx').eq_of_nhds]
+    · rw [hx hx', zero_mul, zero_mul]
+
+/-- Extend a witness using only the support of its function.
+This is independent of how its gradient was chosen on a null set. -/
+noncomputable def MemW1pWitness.extendOfSupport
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {Omega : Set E} (hOmega : IsOpen Omega)
+    {u : E → ℝ} (hu : MemW1pWitness p u Omega)
+    (hu_sub : tsupport u ⊆ Omega) :
+    MemW1pWitness p u Set.univ where
+  memLp := by
+    rw [Measure.restrict_univ]
+    exact hu.memLp.of_restrict_of_ae_zero_off hOmega.measurableSet.nullMeasurableSet
+      (Eventually.of_forall fun _ hx => zero_outside_of_tsupport_subset hu_sub hx)
+  weakGrad := Omega.indicator hu.weakGrad
+  weakGrad_component_memLp i :=
+    ((memLp_indicator_iff_restrict hOmega.measurableSet.nullMeasurableSet).mpr hu.weakGrad_memLp
+      |>.eval_piLp i).restrict _
+  isWeakGrad i := by
+    have he : (fun x => (Omega.indicator hu.weakGrad x) i) = Omega.indicator (fun x => hu.weakGrad x i) := by
+      funext x
+      by_cases hx : x ∈ Omega <;> simp [hx]
+    rw [he]
+    exact (hu.isWeakGrad i).extendOfSupport hOmega
+      ((hu.weakGrad_component_memLp i).locallyIntegrable hp) hu_sub
+
+omit [NeZero d] in
+@[simp] theorem MemW1pWitness.extendOfSupport_weakGrad
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {Omega : Set E} (hOmega : IsOpen Omega)
+    {u : E → ℝ} (hu : MemW1pWitness p u Omega)
+    (hu_sub : tsupport u ⊆ Omega) :
+    (hu.extendOfSupport hp hOmega hu_sub).weakGrad =
+      Omega.indicator hu.weakGrad := rfl
+
+omit [NeZero d] in
+/-- Localize a witness without changing either the function or its chosen
+weak gradient on the specified compact set. This also works for p = ∞. -/
+theorem MemW1pWitness.exists_compactly_supported_localization
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
+    {u : E → ℝ} (hw : MemW1pWitness p u Ω)
+    {K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
+    ∃ (v : E → ℝ) (w : MemW1pWitness p v Ω),
+      HasCompactSupport v ∧ tsupport v ⊆ Ω ∧ EqOn v u K ∧ EqOn w.weakGrad hw.weakGrad K := by
+  obtain ⟨χ, hχ, hc, h1, hs, hr⟩ := hK.exists_contMDiff_cutoff
+    (I := modelWithCornersSelf ℝ E) (n := (⊤ : ℕ∞)) hΩ hKΩ
+  have hd := contMDiff_iff_contDiff.mp hχ
+  obtain ⟨B, hb⟩ := (hc.fderiv (𝕜 := ℝ)).exists_bound_of_continuous
+    (hd.continuous_fderiv (by simp))
+  have hχb (x : E) : |χ x| ≤ 1 := by
+    obtain ⟨hl, hr'⟩ := hr (mem_range_self x)
+    exact (abs_of_nonneg hl).trans_le hr'
+  let w := hw.mulSmoothBoundedP hp hΩ hd zero_le_one ((norm_nonneg _).trans (hb 0)) hχb hb
+  refine ⟨_, w, hc.mul_right, (tsupport_smul_subset_left χ u).trans hs, ?_, ?_⟩
+  · intro x hx
+    have he : χ x = 1 := (h1.filter_mono (nhds_le_nhdsSet hx)).eq_of_nhds
+    exact (congrArg (· * u x) he).trans (one_mul _)
+  · intro x hx
+    have he : χ =ᶠ[𝓝 x] fun _ => 1 := h1.filter_mono (nhds_le_nhdsSet hx)
+    ext i
+    simp [w, MemW1pWitness.mulSmoothBoundedP, he.eq_of_nhds, he.fderiv_eq]
+
+/-- Approximation on any open set, including the endpoint p = 1.
+No support hypothesis on the representative of the weak gradient is needed. -/
+theorem exists_smooth_W1p_approx_of_supportedWitness_of_one_le
+    {Ω K : Set E} (hΩ : IsOpen Ω)
+    {p : ℝ} (hp : 1 ≤ p)
     {u : E → ℝ}
     (hw : MemW1pWitness (ENNReal.ofReal p) u Ω)
     (hK_compact : IsCompact K) (hKΩ : K ⊆ Ω)
-    (hu_sub : tsupport u ⊆ K)
-    (hgrad_sub : ∀ i : Fin d, tsupport (fun x => hw.weakGrad x i) ⊆ K) :
+    (hu_sub : tsupport u ⊆ K) :
     ∃ φ : ℕ → E → ℝ,
       (∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n)) ∧
       (∀ n, HasCompactSupport (φ n)) ∧
@@ -1266,195 +1100,104 @@ theorem exists_smooth_W1p_approx_of_supportedWitness
               (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
               (ENNReal.ofReal p) (volume.restrict Ω))
           atTop (nhds 0)) := by
-  have hp_le : 1 ≤ p := le_of_lt hp
-  have hK_compact_u : HasCompactSupport u := by
-    apply HasCompactSupport.intro' (K := K) hK_compact hK_compact.isClosed
-    intro x hx
-    exact zero_outside_of_tsupport_subset (Ω := K) hu_sub hx
-  obtain ⟨δ, hδ_pos, hδΩ⟩ := hK_compact.exists_cthickening_subset_open hΩ hKΩ
-  let K' : Set E := Metric.cthickening δ K
-  have hK'_compact : IsCompact K' := hK_compact.cthickening (r := δ)
-  have hK'_Ω : K' ⊆ Ω := hδΩ
-  obtain ⟨χ, hχ_smooth, hχ_compact, _hχ_range, hχ_one, hχ_sub⟩ :=
-    exists_smooth_cutoff (d := d) hK'_compact hΩ hK'_Ω
-  have hu_memLp_univ : MemLp u (ENNReal.ofReal p) volume := by
-    have hu_eq_ind : Ω.indicator u = u := by
-      ext x
-      by_cases hx : x ∈ Ω
-      · simp [hx]
-      · simp [hx, zero_outside_of_tsupport_subset (Ω := Ω) (hu_sub.trans hKΩ) hx]
-    rw [← hu_eq_ind]
-    exact (MeasureTheory.memLp_indicator_iff_restrict
-      (μ := volume) (s := Ω) (f := u) (p := ENNReal.ofReal p) hΩ.measurableSet.nullMeasurableSet).2 hw.memLp
-  have hgrad_memLp_univ :
-      ∀ i : Fin d, MemLp (fun x => hw.weakGrad x i) (ENNReal.ofReal p) volume := by
-    intro i
-    have hgi_eq_ind : Ω.indicator (fun x => hw.weakGrad x i) = fun x => hw.weakGrad x i := by
-      ext x
-      by_cases hx : x ∈ Ω
-      · simp [hx]
-      · simp [hx, zero_outside_of_tsupport_subset (Ω := Ω) (hgrad_sub i |>.trans hKΩ) hx]
-    rw [← hgi_eq_ind]
-    exact (MeasureTheory.memLp_indicator_iff_restrict
-      (μ := volume) (s := Ω) (f := fun x => hw.weakGrad x i) (p := ENNReal.ofReal p)
-      hΩ.measurableSet.nullMeasurableSet).2 (hw.weakGrad_component_memLp i)
-  let hwUniv : MemW1pWitness (ENNReal.ofReal p) u Set.univ := by
-    refine
-      { memLp := by simpa [Measure.restrict_univ] using hu_memLp_univ
-        weakGrad := hw.weakGrad
-        weakGrad_component_memLp := by
-          intro i
-          simpa [Measure.restrict_univ] using hgrad_memLp_univ i
-        isWeakGrad := ?_ }
-    · intro i φ hφ_smooth hφ_compact _hφ_sub
-      let ψ : E → ℝ := fun x => χ x * φ x
-      have hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ := hχ_smooth.mul hφ_smooth
-      have hψ_compact : HasCompactSupport ψ := by
-        rw [show ψ = χ * φ by rfl]
-        exact hχ_compact.mul_right
-      have hψ_sub : tsupport ψ ⊆ Ω := (tsupport_smul_subset_left χ φ).trans hχ_sub
-      have key := hw.isWeakGrad i ψ hψ_smooth hψ_compact hψ_sub
-      let ei : E := EuclideanSpace.single i 1
-      have hχ_deriv_zero :
-          ∀ x ∈ K, (fderiv ℝ χ x) ei = 0 := by
-        intro x hx
-        exact fderiv_apply_eq_zero_of_eq_one_on_cthickening
-          (d := d) hδ_pos hχ_one hx i
-      have hleft_pt :
-          ∀ x,
-            u x * (fderiv ℝ ψ x) ei =
-              u x * (fderiv ℝ φ x) ei := by
-        intro x
-        by_cases hx : x ∈ K
-        · have hχx : χ x = 1 := hχ_one x (Metric.self_subset_cthickening K hx)
-          have hdχx : (fderiv ℝ χ x) ei = 0 := hχ_deriv_zero x hx
-          have hχ_diff : Differentiable ℝ χ := hχ_smooth.differentiable (by simp)
-          have hφ_diff : Differentiable ℝ φ := hφ_smooth.differentiable (by simp)
-          rw [fderiv_fun_mul hχ_diff.differentiableAt hφ_diff.differentiableAt]
-          simp [ei, add_apply, smul_apply,
-            smul_eq_mul, hχx, hdχx]
-        · have hux : u x = 0 := zero_outside_of_tsupport_subset (Ω := K) hu_sub hx
-          simp [hux]
-      have hright_pt :
-          ∀ x,
-            hw.weakGrad x i * ψ x =
-              hw.weakGrad x i * φ x := by
-        intro x
-        by_cases hx : x ∈ K
-        · have hχx : χ x = 1 := hχ_one x (Metric.self_subset_cthickening K hx)
-          simp [ψ, hχx]
-        · have hgx : hw.weakGrad x i = 0 :=
-            zero_outside_of_tsupport_subset (Ω := K) (hgrad_sub i) hx
-          simp [ψ, hgx]
-      have hψ_deriv_sub : tsupport (fun x => (fderiv ℝ ψ x) ei) ⊆ Ω :=
-        (tsupport_fderiv_apply_subset ℝ ei).trans hψ_sub
-      have hleft_zero : ∀ x, x ∉ Ω → u x * (fderiv ℝ ψ x) ei = 0 := by
-        intro x hx
-        have hderivx : (fderiv ℝ ψ x) ei = 0 :=
-          image_eq_zero_of_notMem_tsupport
-            (f := fun y => (fderiv ℝ ψ y) ei) (fun h => hx (hψ_deriv_sub h))
-        simp [hderivx]
-      have hright_zero : ∀ x, x ∉ Ω → hw.weakGrad x i * ψ x = 0 := by
-        intro x hx
-        have hψx : ψ x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hx (hψ_sub h))
-        simp [hψx]
-      have key_global :
-          ∫ x, u x * (fderiv ℝ ψ x) ei ∂volume =
-            -∫ x, hw.weakGrad x i * ψ x ∂volume := by
-        rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hleft_zero,
-          ← setIntegral_eq_integral_of_forall_compl_eq_zero hright_zero]
-        simpa [Measure.restrict_univ] using key
-      have hleft_global :
-          ∫ x, u x * (fderiv ℝ ψ x) ei ∂volume =
-            ∫ x, u x * (fderiv ℝ φ x) ei ∂volume := by
-        refine integral_congr_ae ?_
-        filter_upwards with x
-        exact hleft_pt x
-      have hright_global :
-          ∫ x, hw.weakGrad x i * ψ x ∂volume =
-            ∫ x, hw.weakGrad x i * φ x ∂volume := by
-        refine integral_congr_ae ?_
-        filter_upwards with x
-        exact hright_pt x
-      rw [hleft_global, hright_global] at key_global
-      simpa [Measure.restrict_univ] using key_global
-  rcases exists_smooth_compactSupport_W1p_approx_univ (d := d) hp hwUniv hK_compact_u with
-    ⟨φ, hφ_smooth, hφ_compact, hφ_sup, hφ_fun, hφ_grad⟩
-  have hsmall_lt :
-      ∀ᶠ n in atTop, (shrinkingBump (d := d) n).rOut < δ := by
-    exact (tendsto_order.1 (tendsto_shrinkingBump_rOut (d := d))).2 _ hδ_pos
-  have hsmall :
-      ∀ᶠ n in atTop, (shrinkingBump (d := d) n).rOut ≤ δ := by
-    exact hsmall_lt.mono fun _ hn => hn.le
-  rcases Filter.eventually_atTop.1 hsmall with ⟨N, hN⟩
-  let ψ : ℕ → E → ℝ := fun n => φ (n + N)
-  refine ⟨ψ, ?_, ?_, ?_, ?_, ?_⟩
-  · intro n
-    exact hφ_smooth (n + N)
-  · intro n
-    exact hφ_compact (n + N)
-  · intro n
-    have hle : (shrinkingBump (d := d) (n + N)).rOut ≤ δ := hN (n + N) (Nat.le_add_left _ _)
-    exact (hφ_sup (n + N)).trans <|
-      (Metric.cthickening_subset_of_subset (shrinkingBump (d := d) (n + N)).rOut hu_sub).trans <|
-        (Metric.cthickening_mono hle K).trans hδΩ
-  · have hψ_fun_global :
-        Tendsto
-          (fun n => eLpNorm (fun x => ψ n x - u x) (ENNReal.ofReal p) volume)
-          atTop (nhds 0) := by
-      change Tendsto
-        ((fun n => eLpNorm (fun x => φ n x - u x) (ENNReal.ofReal p) volume) ∘
-          fun n => n + N) atTop (nhds 0)
-      exact hφ_fun.comp (tendsto_add_atTop_nat N)
-    have hψ_fun_nonneg :
-        ∀ n,
-          (0 : ℝ≥0∞) ≤ eLpNorm (fun x => ψ n x - u x) (ENNReal.ofReal p) (volume.restrict Ω) :=
-      fun _ => bot_le
-    have hψ_fun_bound :
-        ∀ n,
-          eLpNorm (fun x => ψ n x - u x) (ENNReal.ofReal p) (volume.restrict Ω) ≤
-            eLpNorm (fun x => ψ n x - u x) (ENNReal.ofReal p) volume :=
-      fun n =>
-        eLpNorm_mono_measure (f := fun x => ψ n x - u x) Measure.restrict_le_self
-    exact tendsto_of_tendsto_of_tendsto_of_le_of_le
-      tendsto_const_nhds hψ_fun_global hψ_fun_nonneg hψ_fun_bound
-  · intro i
-    have hψ_grad_global :
+  have hq : 1 ≤ ENNReal.ofReal p := by simpa using ENNReal.ofReal_le_ofReal hp
+  let _ : Fact (1 ≤ ENNReal.ofReal p) := ⟨hq⟩
+  have hc : HasCompactSupport u := hK_compact.of_isClosed_subset (isClosed_tsupport u) hu_sub
+  let w := hw.extendOfSupport hq hΩ (hu_sub.trans hKΩ)
+  obtain ⟨φ, hs, hcomp, ht, hv, hg⟩ :=
+    exists_smooth_compactSupport_W1p_approx_univ_of_one_le hp w hc
+  obtain ⟨δ, hδ, hδΩ⟩ := hK_compact.exists_cthickening_subset_open hΩ hKΩ
+  obtain ⟨N, hN⟩ := eventually_atTop.1
+    ((tendsto_shrinkingBump_rOut (d := d)).eventually (gt_mem_nhds hδ))
+  obtain ⟨h, h'⟩ := w.tendstoInLp_of_approximation hs hcomp
+    (by simpa using hv) (fun i => by simpa using hg i)
+  rw [Measure.restrict_univ] at h h'
+  have hsub : volume.restrict Ω ≤ volume := Measure.restrict_le_self
+  have he : w.weakGrad =ᵐ[volume.restrict Ω] hw.weakGrad := by
+    filter_upwards [ae_restrict_mem hΩ.measurableSet] with x hx
+    exact Set.indicator_of_mem hx _
+  have hmono : StrictMono (fun n : ℕ => n + N) := fun _ _ h => Nat.add_lt_add_right h N
+  refine ⟨fun n => φ (n + N), fun n => hs _, fun n => hcomp _, fun n => ?_,
+    ((h.mono_measure hsub).subsequence hmono).tendsto_eLpNorm, fun i => ?_⟩
+  · exact (ht _).trans ((cthickening_subset_of_subset _ hu_sub).trans
+      ((cthickening_mono (hN _ (Nat.le_add_left N n)).le K).trans hδΩ))
+  · have hg' := ((h'.mono_measure hsub).congr (fun _ => EventuallyEq.rfl) he).eval_piLp i
+    simpa only [Pi.sub_apply, gradient_apply_eq_fderiv_single, Function.comp_apply] using!
+      (hg'.subsequence hmono).tendsto_eLpNorm
+
+@[deprecated_arg hgrad_sub _hgrad_sub (since := "2026-12-15")]
+theorem exists_smooth_W1p_approx_of_supportedWitness
+    {Ω K : Set E} (hΩ : IsOpen Ω)
+    {p : ℝ} (hp : 1 < p)
+    {u : E → ℝ}
+    (hw : MemW1pWitness (ENNReal.ofReal p) u Ω)
+    (hK_compact : IsCompact K) (hKΩ : K ⊆ Ω)
+    (hu_sub : tsupport u ⊆ K)
+    (_hgrad_sub : ∀ i : Fin d, tsupport (fun x => hw.weakGrad x i) ⊆ K) :
+    ∃ φ : ℕ → E → ℝ,
+      (∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n)) ∧
+      (∀ n, HasCompactSupport (φ n)) ∧
+      (∀ n, tsupport (φ n) ⊆ Ω) ∧
+      Tendsto
+        (fun n => eLpNorm (fun x => φ n x - u x) (ENNReal.ofReal p) (volume.restrict Ω))
+        atTop (nhds 0) ∧
+      (∀ i : Fin d,
         Tendsto
           (fun n =>
             eLpNorm
-              (fun x => (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-              (ENNReal.ofReal p) volume)
-          atTop (nhds 0) := by
-      change Tendsto
-        ((fun n => eLpNorm
-          (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-          (ENNReal.ofReal p) volume) ∘ fun n => n + N) atTop (nhds 0)
-      exact (hφ_grad i).comp (tendsto_add_atTop_nat N)
-    have hψ_grad_nonneg :
-        ∀ n,
-          (0 : ℝ≥0∞) ≤
-            eLpNorm
-              (fun x => (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-              (ENNReal.ofReal p) (volume.restrict Ω) :=
-      fun _ => bot_le
-    have hψ_grad_bound :
-        ∀ n,
-          eLpNorm
-              (fun x => (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-              (ENNReal.ofReal p) (volume.restrict Ω) ≤
-            eLpNorm
-              (fun x => (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-              (ENNReal.ofReal p) volume :=
-      fun n =>
-        eLpNorm_mono_measure
-          (f := fun x => (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-          Measure.restrict_le_self
-    exact tendsto_of_tendsto_of_tendsto_of_le_of_le
-      tendsto_const_nhds hψ_grad_global hψ_grad_nonneg hψ_grad_bound
+              (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
+              (ENNReal.ofReal p) (volume.restrict Ω))
+          atTop (nhds 0)) := by
+  exact exists_smooth_W1p_approx_of_supportedWitness_of_one_le hΩ hp.le hw hK_compact hKΩ hu_sub
 
-/-- Localization by compact support: a finite-`p` Sobolev function whose
+
+/-- Smooth approximation of a Sobolev witness on a relatively compact part of
+its domain. The approximants have compact support in the original domain. -/
+theorem MemW1pWitness.exists_smooth_approx_on_compact
+    {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (hp' : p ≠ ∞) {Ω K S : Set E}
+    (hΩ : IsOpen Ω) {u : E → ℝ} (hw : MemW1pWitness p u Ω)
+    (hK : IsCompact K) (hKΩ : K ⊆ Ω) (hS : S ⊆ K) :
+    ∃ φ : ℕ → E → ℝ, (∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n)) ∧
+      (∀ n, HasCompactSupport (φ n)) ∧ (∀ n, tsupport (φ n) ⊆ Ω) ∧
+      TendstoInLp p (volume.restrict S) φ u ∧
+      TendstoInLp p (volume.restrict S) (fun n => gradient (φ n)) hw.weakGrad := by
+  obtain ⟨q, hq, rfl⟩ : ∃ q : ℝ, 1 ≤ q ∧ p = ENNReal.ofReal q :=
+    ⟨p.toReal, by simpa using ENNReal.toReal_mono hp' hp.out, (ENNReal.ofReal_toReal hp').symm⟩
+  obtain ⟨v, w, hc, hs, he, he'⟩ := hw.exists_compactly_supported_localization hp.out hΩ hK hKΩ
+  obtain ⟨φ, hφ, hcomp, hsub, hv, hg⟩ := exists_smooth_W1p_approx_of_supportedWitness_of_one_le
+    hΩ hq w hc.isCompact hs Subset.rfl
+  obtain ⟨hu, hgrad⟩ := w.tendstoInLp_of_approximation hφ hcomp hv hg
+  have hμ : volume.restrict S ≤ volume.restrict Ω := Measure.restrict_mono (hS.trans hKΩ) le_rfl
+  have hmem : ∀ᵐ x ∂volume.restrict S, x ∈ K :=
+    ae_mono (Measure.restrict_mono hS le_rfl) (ae_restrict_mem hK.measurableSet)
+  refine ⟨φ, hφ, hcomp, hsub, (hu.mono_measure hμ).congr (fun _ => EventuallyEq.rfl) ?_,
+    (hgrad.mono_measure hμ).congr (fun _ => EventuallyEq.rfl) ?_⟩
+  · exact hmem.mono fun _ hx => he hx
+  · exact hmem.mono fun _ hx => he' hx
+
+/-- Localization by compact support. A finite-`p` Sobolev function whose
 support is compactly contained in an open set belongs to `W₀^{1,p}`. -/
+theorem memW01p_of_memW1p_of_tsupport_subset_of_one_le
+    {Ω : Set E} (hΩ : IsOpen Ω)
+    {p : ℝ} (hp : 1 ≤ p) {u : E → ℝ}
+    (hu : MemW1p (ENNReal.ofReal p) u Ω)
+    (hu_compact : HasCompactSupport u)
+    (hu_sub : tsupport u ⊆ Ω) :
+    MemW01p (ENNReal.ofReal p) u Ω := by
+  obtain ⟨φ, hφ⟩ := exists_smooth_W1p_approx_of_supportedWitness_of_one_le
+    hΩ hp hu.someWitness hu_compact.isCompact hu_sub Subset.rfl
+  exact ⟨hu, hu.someWitness, φ, hφ⟩
+
+/-- A compactly supported Sobolev witness yields zero boundary data
+for any finite exponent from one onwards. -/
+theorem MemW1pWitness.memW01p_of_hasCompactSupport {p : ℝ≥0∞} [hp : Fact (1 ≤ p)]
+    (hp' : p ≠ ∞) {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
+    (hw : MemW1pWitness p u Ω) (hc : HasCompactSupport u) (hs : tsupport u ⊆ Ω) :
+    MemW01p p u Ω := by
+  obtain ⟨q, hq, rfl⟩ : ∃ q : ℝ, 1 ≤ q ∧ p = ENNReal.ofReal q :=
+    ⟨p.toReal, by simpa using ENNReal.toReal_mono hp' hp.out, (ENNReal.ofReal_toReal hp').symm⟩
+  exact memW01p_of_memW1p_of_tsupport_subset_of_one_le hΩ hq hw.memW1p hc hs
+
 theorem memW01p_of_memW1p_of_tsupport_subset
     {Ω : Set E} (hΩ : IsOpen Ω)
     {p : ℝ} (hp : 1 < p) {u : E → ℝ}
@@ -1462,63 +1205,56 @@ theorem memW01p_of_memW1p_of_tsupport_subset
     (hu_compact : HasCompactSupport u)
     (hu_sub : tsupport u ⊆ Ω) :
     MemW01p (ENNReal.ofReal p) u Ω := by
-  have hp_enn : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
-    simpa using (ENNReal.ofReal_le_ofReal (le_of_lt hp) : ENNReal.ofReal (1 : ℝ) ≤ ENNReal.ofReal p)
-  rcases hu with ⟨hu_memLp, hu_grad⟩
-  choose g hg_memLp hg_weak using hu_grad
-  let G : E → E := fun x => WithLp.toLp 2 fun i => g i x
-  let hw : MemW1pWitness (ENNReal.ofReal p) u Ω :=
-    { memLp := hu_memLp
-      weakGrad := G
-      weakGrad_component_memLp := hg_memLp
-      isWeakGrad := hg_weak }
-  obtain ⟨δ, hδ_pos, hδΩ⟩ := hu_compact.isCompact.exists_cthickening_subset_open hΩ hu_sub
-  let K : Set E := Metric.cthickening δ (tsupport u)
-  have hK_compact : IsCompact K := hu_compact.isCompact.cthickening (r := δ)
-  have hKΩ : K ⊆ Ω := hδΩ
-  obtain ⟨η, hη_smooth, hη_compact, hη_range, hη_one, hη_sub⟩ :=
-    exists_smooth_cutoff (d := d) hK_compact hΩ hKΩ
-  have hη_bound : ∀ x, |η x| ≤ 1 := by
-    intro x
-    rcases hη_range ⟨x, rfl⟩ with ⟨hx0, hx1⟩
-    rw [abs_of_nonneg hx0]
-    exact hx1
-  have hη_fderiv_compact : HasCompactSupport (fderiv ℝ η) := hη_compact.fderiv (𝕜 := ℝ)
-  obtain ⟨Cη, hCη⟩ := hη_fderiv_compact.isCompact.exists_bound_of_continuousOn
-    ((hη_smooth.continuous_fderiv (by simp)).continuousOn)
-  let C₁ : ℝ := max Cη 0
-  have hC₁_nonneg : 0 ≤ C₁ := le_max_right _ _
-  have hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ C₁ := by
-    intro x
-    by_cases hx : x ∈ tsupport (fderiv ℝ η)
-    · exact (hCη x hx).trans (le_max_left _ _)
-    · have hzero : fderiv ℝ η x = 0 := image_eq_zero_of_notMem_tsupport hx
-      simp [C₁, hzero]
-  let v : E → ℝ := fun x => η x * u x
-  let hwCut :=
-    MemW1pWitness.mulSmoothBoundedP
-      (d := d) (p := ENNReal.ofReal p) hp_enn hΩ hw hη_smooth
-      zero_le_one hC₁_nonneg hη_bound hη_grad_bound
-  have hv_eq_u : v = u := by
-    funext x
-    by_cases hx : x ∈ tsupport u
-    · have hηx : η x = 1 := hη_one x (Metric.self_subset_cthickening (tsupport u) hx)
-      simp [v, hηx]
-    · have hux : u x = 0 := image_eq_zero_of_notMem_tsupport hx
-      simp [v, hux]
-  have hv_sub : tsupport v ⊆ tsupport η := tsupport_smul_subset_left η u
-  have hgrad_sub :
-      ∀ i : Fin d, tsupport (fun x => hwCut.weakGrad x i) ⊆ tsupport η := by
-    intro i
-    exact tsupport_mul_smooth_bounded_p_weakGrad_component_subset
-      (d := d) (p := ENNReal.ofReal p) hp_enn hΩ hw hη_smooth zero_le_one hC₁_nonneg hη_bound
-      hη_grad_bound i
-  rcases exists_smooth_W1p_approx_of_supportedWitness
-      (d := d) (Ω := Ω) (K := tsupport η) hΩ hp hwCut
-      hη_compact.isCompact hη_sub hv_sub hgrad_sub with
-    ⟨φ, hφ_smooth, hφ_compact, hφ_sub, hφ_fun, hφ_grad⟩
-  simpa [v, hv_eq_u] using
-    memW01p_of_global_approx_supported hwCut φ hφ_smooth hφ_compact hφ_sub hφ_fun hφ_grad
+  exact memW01p_of_memW1p_of_tsupport_subset_of_one_le hΩ hp.le hu hu_compact hu_sub
+
+/-- The Sobolev inequality on every open set for zero boundary data.
+The constant only depends on the dimension and exponent. -/
+theorem MemW01p.sobolev {Ω : Set E} (hΩ : IsOpen Ω)
+    {p : ℝ} (hp : 1 ≤ p) (hpd : p < (d : ℝ)) {u : E → ℝ}
+    (hu : MemW01p (ENNReal.ofReal p) u Ω) (hw : MemW1pWitness (ENNReal.ofReal p) u Ω) :
+    eLpNorm u (ENNReal.ofReal ((d : ℝ) * p / ((d : ℝ) - p))) (volume.restrict Ω) ≤
+      ENNReal.ofReal (CGns d p) * eLpNorm hw.weakGrad (ENNReal.ofReal p) (volume.restrict Ω) := by
+  have : Fact (1 ≤ ENNReal.ofReal p) :=
+    ⟨by rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hp⟩
+  obtain ⟨φ, hs, hc, -, h, k⟩ := hu.exists_tendstoInLp_indicator hΩ hw
+  have ht := sobolev_of_tendstoInLp hp hpd (fun n => (hs n).of_le (by simp)) hc h k
+  simpa only [eLpNorm_indicator_eq_eLpNorm_restrict hΩ.measurableSet.nullMeasurableSet] using ht
+
+/-- The exponent-two estimate directly in the notation for H¹₀. -/
+theorem MemW01p.sobolev_two {Ω : Set E} (hΩ : IsOpen Ω) (hd : 2 < (d : ℝ))
+    {u : E → ℝ} (hu : MemW01p 2 u Ω) (hw : MemW1pWitness 2 u Ω) :
+    eLpNorm u (ENNReal.ofReal ((d : ℝ) * 2 / ((d : ℝ) - 2))) (volume.restrict Ω) ≤
+      ENNReal.ofReal (CGns d 2) *
+        eLpNorm (fun x => ‖hw.weakGrad x‖) 2 (volume.restrict Ω) := by
+  rw [eLpNorm_norm _ hw.weakGrad_memLp.aestronglyMeasurable]
+  have h : MemW01p (ENNReal.ofReal 2) u Ω := by simpa using hu
+  simpa only [MemW1pWitness.castExponent_weakGrad, ENNReal.ofReal_ofNat] using
+    h.sobolev hΩ (by norm_num) hd (hw.castExponent (by simp))
+
+/-- Restrict the Sobolev estimate to any set. This is the form used for
+level sets in the iteration, with the critical exponent already simplified. -/
+theorem MemW01p.integral_sq_le_on_set {Ω : Set E} (hΩ : IsOpen Ω) (hd : 2 < (d : ℝ))
+    {u : E → ℝ} (hu : MemW01p 2 u Ω) (hw : MemW1pWitness 2 u Ω) {S : Set E}
+    (hS : volume.restrict Ω S ≠ ∞) :
+    (∫ x in S, |u x| ^ 2 ∂volume.restrict Ω) ≤
+      (CGns d 2) ^ 2 * (∫ x in Ω, ‖hw.weakGrad x‖ ^ 2) *
+        ((volume.restrict Ω).real S) ^ (2 / (d : ℝ)) := by
+  have h := hu.sobolev_two hΩ hd hw
+  rw [eLpNorm_norm _ hw.weakGrad_memLp.aestronglyMeasurable] at h
+  let q := (d : ℝ) * 2 / ((d : ℝ) - 2)
+  have hq : 2 ≤ q := by
+    refine (le_div_iff₀ (by linarith : 0 < (d : ℝ) - 2)).mpr ?_
+    linarith
+  have hp : 2 ≤ ENNReal.ofReal q := by simpa using ENNReal.ofReal_le_ofReal hq
+  have he : 1 - 2 / (ENNReal.ofReal q).toReal = 2 / (d : ℝ) := by
+    rw [ENNReal.toReal_ofReal (by linarith : 0 ≤ q)]
+    have hd₀ : (0 : ℝ) < d := by linarith
+    have hd₂ : (0 : ℝ) < d - 2 := by linarith
+    dsimp [q]
+    field_simp
+    ring
+  simpa only [Real.norm_eq_abs, he] using
+    hw.weakGrad_memLp.integral_norm_sq_restrict_le_of_eLpNorm_le hp (C_gns_nonneg d 2) h hS
 
 /-- Whole-space Sobolev inequality specialized to the `MemW₀^{1,p}` data
 already stored in the `MemW₀^{1,p}` witness predicate. -/
@@ -1530,28 +1266,12 @@ theorem sobolev_of_memW01p_univ
       eLpNorm u (ENNReal.ofReal ((d : ℝ) * p / ((d : ℝ) - p))) volume ≤
         ENNReal.ofReal (CGns d p) *
           eLpNorm (fun x => ‖hw.weakGrad x‖) (ENNReal.ofReal p) volume := by
-  rcases hu with ⟨_, hw, φ, hφ_smooth, hφ_cpt, _hφ_sub, hφ_fun, hφ_grad⟩
-  refine ⟨hw, ?_⟩
-  have hu_aesm : AEStronglyMeasurable u volume := by
-    simpa using hw.memLp.aestronglyMeasurable
-  have hG_comp_aesm : ∀ i : Fin d,
-      AEStronglyMeasurable (fun x => hw.weakGrad x i) volume := by
-    intro i
-    simpa using (hw.weakGrad_component_memLp i).aestronglyMeasurable
-  have hφ_fun_univ :
-      Tendsto (fun n => eLpNorm (fun x => φ n x - u x) (ENNReal.ofReal p) volume)
-        atTop (nhds 0) := by
-    simpa using hφ_fun
-  have hφ_grad_univ : ∀ i : Fin d, Tendsto
-      (fun n => eLpNorm
-        (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
-        (ENNReal.ofReal p) volume)
-      atTop (nhds 0) := by
-    intro i
-    simpa using hφ_grad i
-  simpa [eLpNorm_norm] using
-    sobolev_of_approx hp hpd hu_aesm hG_comp_aesm φ
-      hφ_smooth hφ_cpt hφ_fun_univ hφ_grad_univ
-
+  let w := hu.memW1p.someWitness
+  refine ⟨w, ?_⟩
+  have h := hu.sobolev isOpen_univ hp hpd w
+  have hm := w.weakGrad_memLp.aestronglyMeasurable
+  rw [Measure.restrict_univ] at h hm
+  rw [eLpNorm_norm _ hm]
+  exact h
 
 end DeGiorgi

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.DenseRange.Pointwise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.DenseExtension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
 
@@ -239,16 +246,11 @@ theorem dirichletMassCompl_self_apply
     dirichletMassCompl q hCg hequiv Cv hCv0 hCvtop hvol u v =
       inner ℝ (H1ComplDirichletToLp q u) (H1ComplDirichletToLp q v) := by
   let mass := dirichletMassCompl q hCg hequiv Cv hCv0 hCvtop hvol
-  have hsmooth (u₀ : SmoothScalarDirichlet q) :
-      (fun v => mass (smoothToH1ComplDirichlet q u₀) v) =
-        fun v => inner ℝ (H1ComplDirichletToLp q
-          (smoothToH1ComplDirichlet q u₀))
-          (H1ComplDirichletToLp q v) := by
-    apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)
-      (mass (smoothToH1ComplDirichlet q u₀)).continuous
-      (continuous_const.inner (H1ComplDirichletToLp q).continuous)
-    funext v₀
-    simp only [Function.comp_apply]
+  have hd := denseRange_smoothToH1ComplDirichlet q
+  refine hd.eq₂ hd (f := fun x y => mass x y)
+    (g := fun x y => inner ℝ (H1ComplDirichletToLp q x) (H1ComplDirichletToLp q y))
+    ?_ ((mass.continuous.comp continuous_fst).clm_apply continuous_snd) ?_ u v
+  · intro u₀ v₀
     dsimp only [mass]
     rw [H1ComplDirichletToLp_smoothToH1ComplDirichlet,
       H1ComplDirichletToLp_smoothToH1ComplDirichlet,
@@ -262,15 +264,8 @@ theorem dirichletMassCompl_self_apply
       DifferentialGeometry.Analysis.Laplacian.WithBoundary.smoothToLpInterior_apply q v₀,
       hu, hv]
     simp only [RCLike.inner_apply, conj_trivial, mul_comm]
-  have hall : (fun u => mass u v) =
-      fun u => inner ℝ (H1ComplDirichletToLp q u)
-        (H1ComplDirichletToLp q v) := by
-    apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)
-      (mass.flip v).continuous
-      ((H1ComplDirichletToLp q).continuous.inner continuous_const)
-    funext u₀
-    exact congrFun (hsmooth u₀) v
-  exact congrFun hall u
+  · exact ((H1ComplDirichletToLp q).continuous.comp continuous_fst).inner
+      ((H1ComplDirichletToLp q).continuous.comp continuous_snd)
 
 theorem dirichletMassCompl_self_riesz_eq_resolventDirichlet
     {q : SmoothRiemannianMetric (I_half n) M}
@@ -480,16 +475,11 @@ theorem dirichletWeakFormCompl_self_zero_apply
     dirichletWeakFormCompl q 0 0 B hX hCg hequiv Cv hCv0 hCvtop hvol u v =
       ⟪H1ComplDirichletToLp q u, H1ComplDirichletToLp q v⟫_ℝ - ⟪u, v⟫_ℝ := by
   let F := dirichletWeakFormCompl q 0 0 B hX hCg hequiv Cv hCv0 hCvtop hvol
-  have hsmooth (u₀ : SmoothScalarDirichlet q) :
-      (fun v => F (smoothToH1ComplDirichlet q u₀) v) =
-        fun v => ⟪H1ComplDirichletToLp q (smoothToH1ComplDirichlet q u₀),
-          H1ComplDirichletToLp q v⟫_ℝ - ⟪smoothToH1ComplDirichlet q u₀, v⟫_ℝ := by
-    apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)
-      (F (smoothToH1ComplDirichlet q u₀)).continuous
-      ((continuous_const.inner (H1ComplDirichletToLp q).continuous).sub
-        (continuous_const.inner continuous_id))
-    funext v₀
-    simp only [Function.comp_apply, Pi.sub_apply, id_eq]
+  have hd := denseRange_smoothToH1ComplDirichlet q
+  refine hd.eq₂ hd (f := fun x y => F x y)
+    (g := fun x y => ⟪H1ComplDirichletToLp q x, H1ComplDirichletToLp q y⟫_ℝ - ⟪x, y⟫_ℝ)
+    ?_ ((F.continuous.comp continuous_fst).clm_apply continuous_snd) ?_ u v
+  · intro u₀ v₀
     dsimp only [F]
     rw [dirichletWeakFormCompl_apply_smooth,
       H1ComplDirichletToLp_smoothToH1ComplDirichlet,
@@ -503,15 +493,9 @@ theorem dirichletWeakFormCompl_self_zero_apply
     rw [hi]
     simp [dirichletWeakForm, dirichletDrift, dirichletMass, dirichletEnergy,
       interiorSmoothScalarH1Inner]
-  have hall : (fun u => F u v) = fun u =>
-      ⟪H1ComplDirichletToLp q u, H1ComplDirichletToLp q v⟫_ℝ - ⟪u, v⟫_ℝ := by
-    apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet q)
-      (F.flip v).continuous
-      (((H1ComplDirichletToLp q).continuous.inner continuous_const).sub
-        (continuous_id.inner continuous_const))
-    funext u₀
-    exact congrFun (hsmooth u₀) v
-  exact congrFun hall u
+  · exact (((H1ComplDirichletToLp q).continuous.comp continuous_fst).inner
+      ((H1ComplDirichletToLp q).continuous.comp continuous_snd)).sub
+      (continuous_fst.inner continuous_snd)
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet
 

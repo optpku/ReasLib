@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,10 @@ public import Mathlib.Algebra.Homology.Single
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import ReasLib.Algebra.Category.ModuleCat.TensorProduct
 public import ReasLib.Algebra.Homology.CochainDGAlgebra.DegreeZero
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule
+public import ReasLib.Algebra.Homology.CochainDGAlgebra.TensorProduct
+public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Composition
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Opposite
 
 /-!
 # Ordinary Bimodules as Differential Graded Bimodules

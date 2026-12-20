@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -72,7 +73,7 @@ theorem Set.isPolyhedral_iff_exists_matrix (S : Set (EuclideanSpace ℝ (Fin n))
   · rintro ⟨m, A, b, rfl⟩
     refine ⟨m, fun i ↦ WithLp.toLp 2 (fun j ↦ -A j i), fun i ↦ -b i, ?_⟩
     ext x
-    rw [mem_linearlyConstrainedPolyhedron_iff, Set.mem_setOf_eq]
+    rw [mem_linearlyConstrainedPolyhedron_iff, Set.mem_ofPred_eq]
     apply forall_congr'
     intro i
     rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial]

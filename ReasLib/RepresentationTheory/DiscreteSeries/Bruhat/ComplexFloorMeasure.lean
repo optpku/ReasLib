@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.Bruhat.ComplexPlace
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ lemma lintegral_freeGaussian_ascConv {l} (hl : l ≤ 𝔰.ϱ) : ∫⁻ ν : 𝔰
   erw [lintegral_mconv_symm, Place.heisenbergMeasure, dite_eq_left, ← volume.map_id, map_prod_map,
     lintegral_map, lintegral_map, lintegral_congr fun x ↦
     lintegral_congr_of_ae_imp ae_ascConv_mem_unipotentBelow fun ν h ↦ ?_, lintegral_lintegral_mul,
-    lintegral_gaussian_eq_one, ih (by lia), one_mul]; any_goals fun_prop
+    (IsGaussianVolume.complexSq.pi.prod_volume IsGaussianVolume.realSq).lintegral_enorm_exp_neg_pi, ih (by lia), one_mul]; any_goals fun_prop
   push_cast [freeGaussian, ← mulVec_mulVec, heisenbergElem_mulVec]
   rw [← add_sum_erase (a := ⟨a, hl⟩), mul_add, exp_add, enorm_mul, ← sum_subtype_eq_sum_filter]
   congr! <;> try rw [unipotentBelow_mulVec_apply h]
@@ -47,7 +52,7 @@ lemma ascConv_heisenbergMeasure_eq_besselHaar : ascConv Place.heisenbergMeasure 
   rw [eq_comm, lintegral_lintegral_swap, lintegral_congr_of_ae_imp ae_ascConv_mem_unipotentBelow
     (lintegral_mul_left_eq_self _ ⟨·, unipotentBelow_le_besselU ·⟩ |>.symm.trans (by aesop)),
     lintegral_lintegral_swap, lintegral_congr fun y ↦ ?_, lintegral_mul_const,
-    measurePreserving_freeEntries_besselHaar.lintegral_comp, lintegral_gaussian_eq_one, one_mul]
+    measurePreserving_freeEntries_besselHaar.lintegral_comp, (IsGaussianVolume.complexSq.pi.prod_volume IsGaussianVolume.realSq.pi).lintegral_enorm_exp_neg_pi, one_mul]
   all_goals first | fun_prop | simp (disch := first | fun_prop | simp [unipotentBelow_eq_besselU]) [
     lintegral_mul_const, ← lintegral_mconv_dirac, ← lintegral_dirac_mconv, lintegral_map,
     ascConv_heisenbergMeasure_invariant, lintegral_freeGaussian_ascConv]

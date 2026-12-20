@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from the scalar and periodic mild Navier–Stokes proofs in openai/math,
 revision adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 module

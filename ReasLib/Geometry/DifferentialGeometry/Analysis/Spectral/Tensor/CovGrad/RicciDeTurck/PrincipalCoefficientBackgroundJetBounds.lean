@@ -1,6 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+open DifferentialGeometry.Analysis.Spectral (pureTrace)
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Elliptic
@@ -35,15 +42,15 @@ theorem exists_cometricDoubleTraceCoefficient_self_fibre_jetL2_bound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) :
     ∃ Λ Γ : ℝ, 0 ≤ Λ ∧ 0 ≤ Γ ∧
       (∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
-          ((cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀).toSection x) ≤ Λ ^ 2) ∧
+          ((pureTrace g₀ g₀ 2).toSection x) ≤ Λ ^ 2) ∧
       (∑ i ∈ Finset.range (a + 1),
           ‖iteratedCovGrad (I := I) g₀ 4 2 i
-            (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2) ≤ Γ ^ 2 := by
+            (pureTrace g₀ g₀ 2)‖ ^ 2) ≤ Γ ^ 2 := by
   obtain ⟨K, hK_nn, hK⟩ := exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M)
-    g₀ 4 2 (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀)
+    g₀ 4 2 (pureTrace g₀ g₀ 2)
   refine ⟨Real.sqrt K, Real.sqrt (∑ i ∈ Finset.range (a + 1),
       ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2),
+        (pureTrace g₀ g₀ 2)‖ ^ 2),
     Real.sqrt_nonneg _, Real.sqrt_nonneg _, ?_, ?_⟩
   · intro x
     rw [Real.sq_sqrt hK_nn]

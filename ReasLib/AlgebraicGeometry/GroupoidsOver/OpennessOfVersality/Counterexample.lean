@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,15 +11,19 @@ public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.OpennessOfVersality.Counterexample.Basic
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.LimitPreserving
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.LimitPreservingOnObjects
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Approximation
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.OpennessOfVersality
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Deformation
-public import ReasLib.AlgebraicGeometry.FormalDeformation.RimSchlessinger.Schlessinger
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Schlessinger.FiberIsoClass
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace.Tensor
-public import ReasLib.AlgebraicGeometry.FormalDeformation.InfinitesimalAutomorphisms.Module
-public import ReasLib.CategoryTheory.Fibered.Stack.InGroupoids
+public import ReasLib.AlgebraicGeometry.Scheme.Artinian.Local
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.CategoryTheory.Cofibered.Fiber
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroFunctor
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Pushforward
+public import ReasLib.CategoryTheory.Fibered.InfinitesimalAutomorphisms
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
 
 /-!
 # Failure of openness of versality for an annihilator covering condition

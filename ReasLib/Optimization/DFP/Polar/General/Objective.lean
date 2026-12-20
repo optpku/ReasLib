@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, ReasLib, ReasBook
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 module
 
@@ -804,7 +806,7 @@ theorem existsSourceObjectiveData (p : Parameters) (hβ : 0 < p.beta)
   have hcluster (j0 : ℕ) (hj0 : J0 ≤ j0) :
       {x | MapClusterPt x atTop (p.withStartIndex j0).point} = Metric.sphere 0 1 := by
     ext x
-    simpa only [Set.mem_setOf_eq, Metric.mem_sphere, dist_zero_right] using
+    simpa only [Set.mem_ofPred_eq, Metric.mem_sphere, dist_zero_right] using
       (hgeometry j0 hj0).cluster x
   obtain ⟨κ, hκ, H, hH, Cobj, hCobj, J, hJ, hsource⟩ :=
     existsSourceObjectiveData_of_uniformGeometry p hβ hβone hεpos hε hM.le hB hK hc hU hs hV

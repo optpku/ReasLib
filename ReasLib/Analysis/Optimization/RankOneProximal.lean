@@ -2,12 +2,17 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Hyperplane
-public import ReasLib.Analysis.Optimization.ScalarProximal
+public import ReasLib.Optimization.Proximal.Scalar.AbsoluteValue
+public import ReasLib.Optimization.Proximal.Scalar.Cubic
+public import ReasLib.Optimization.Proximal.Scalar.Linear
+public import ReasLib.Optimization.Proximal.Scalar.LogBarrier
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Linarith

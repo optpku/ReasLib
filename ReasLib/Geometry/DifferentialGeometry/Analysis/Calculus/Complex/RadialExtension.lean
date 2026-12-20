@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homeomorph.Radial.Disk
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -16,13 +22,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Topology
 
-private theorem radialDirection_eq_exp_arg {z : ℂ} (hz : z ≠ 0) :
-    (radialDirection z : ℂ) = Complex.exp ((Complex.arg z : ℂ) * Complex.I) := by
-  have he := radialDirection_reconstruct z
-  rw [Complex.real_smul] at he
-  have hn : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr hz
-  exact mul_left_cancel₀ hn (he.trans (Complex.norm_mul_exp_arg_mul_I z).symm)
-
 theorem radialExtension_geometricCircleHomeomorph_eq_exp_log
     (δ : loopCircle ≃ₜ loopCircle) {f : ℝ → ℝ}
     (hδ : ∀ s : ℝ, δ (s : loopCircle) = (f s : loopCircle))
@@ -33,7 +32,7 @@ theorem radialExtension_geometricCircleHomeomorph_eq_exp_log
   have hz0 := hz
   have hdir : radialDirection z = AddCircle.toCircle ((Complex.arg z / (2 * Real.pi) : ℝ) : loopCircle) := by
     apply Subtype.ext
-    rw [radialDirection_eq_exp_arg hz0]
+    rw [radialDirection_eq_exp_arg]
     simp only [AddCircle.toCircle_apply_mk, Circle.coe_exp, div_one]
     congr 1
     push_cast

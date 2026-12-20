@@ -2,12 +2,21 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module.Restriction
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Associated
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.SmallEtaleComparison
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.CategoryTheory.Sites.Pushforward.SmallSectionsRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.CategoryTheory.Fibered.Presheaf.Sheaf
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.SmallEtale
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.CommRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Sheafification.Sites
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AtlasCharts
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous

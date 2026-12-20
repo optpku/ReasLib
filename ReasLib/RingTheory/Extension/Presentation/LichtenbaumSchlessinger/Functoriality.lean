@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -16,7 +17,7 @@ public import Mathlib.LinearAlgebra.Finsupp.Defs
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.CategoryTheory.CommSq
-public import ReasLib.RingTheory.CotangentComplex.Functoriality
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Functoriality
 public import ReasLib.RingTheory.Extension.Presentation.LichtenbaumSchlessinger
 public import ReasLib.RingTheory.CotangentComplex.NaiveComparison.Explicit
 

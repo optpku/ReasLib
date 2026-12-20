@@ -1,14 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
 import Mathlib.Topology.MetricSpace.Lipschitz
-
-
-
-
-
-
-
-
-
 
 noncomputable section
 
@@ -19,7 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {s : Set E} (hne : s.Nonempty) (hs : IsComplete s) (hc : Convex ℝ s)
 
-
 def convexProjection (x : E) : s :=
   ⟨(exists_norm_eq_iInf_of_complete_convex hne hs hc x).choose,
     (exists_norm_eq_iInf_of_complete_convex hne hs hc x).choose_spec.1⟩
@@ -29,10 +26,38 @@ theorem convexProjection_variational (x : E) (y : s) :
   (norm_eq_iInf_iff_real_inner_le_zero hc (convexProjection hne hs hc x).property).mp
     (exists_norm_eq_iInf_of_complete_convex hne hs hc x).choose_spec.2 y y.property
 
+/-- The variational inequality characterizes the nearest point. -/
+theorem convexProjection_eq_of_variational (x : E) (p : s)
+    (hp : ∀ y : s, ⟪x - (p : E), (y : E) - p⟫_ℝ ≤ 0) :
+    convexProjection hne hs hc x = p := by
+  let q := convexProjection hne hs hc x
+  have hq : ⟪x - (q : E), (p : E) - q⟫_ℝ ≤ 0 :=
+    convexProjection_variational hne hs hc x p
+  rw [← neg_sub (q : E) (p : E), inner_neg_right, neg_nonpos] at hq
+  apply Subtype.ext
+  apply sub_eq_zero.mp
+  apply real_inner_self_nonpos.mp
+  change ⟪(q : E) - p, (q : E) - p⟫_ℝ ≤ 0
+  calc
+    _ = ⟪(x - (p : E)) - (x - (q : E)), (q : E) - p⟫_ℝ := by
+      rw [sub_sub_sub_cancel_left]
+    _ ≤ 0 := by rw [inner_sub_left]; exact sub_nonpos.mpr ((hp q).trans hq)
+
+/-- Orthogonal changes of coordinates commute with nearest-point projection. -/
+theorem convexProjection_map {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {t : Set F} (hne' : t.Nonempty) (ht : IsComplete t) (htc : Convex ℝ t)
+    (e : E ≃ₗᵢ[ℝ] F) (he : ∀ y, e y ∈ t ↔ y ∈ s) (x : E) :
+    convexProjection hne' ht htc (e x) =
+      ⟨e (convexProjection hne hs hc x), (he _).mpr (Subtype.property _)⟩ := by
+  apply convexProjection_eq_of_variational
+  rintro ⟨y, hy⟩
+  obtain ⟨z, rfl⟩ := e.surjective y
+  simp only [← map_sub, e.inner_map_map]
+  exact convexProjection_variational hne hs hc x ⟨z, (he z).mp hy⟩
+
 @[simp] theorem convexProjection_of_mem (x : s) : convexProjection hne hs hc x = x := by
   apply Subtype.ext
   exact (sub_eq_zero.mp (real_inner_self_nonpos.mp (convexProjection_variational hne hs hc x x))).symm
-
 
 theorem convexProjection_lipschitz : LipschitzWith 1 (convexProjection hne hs hc) := by
   apply LipschitzWith.of_dist_le_mul

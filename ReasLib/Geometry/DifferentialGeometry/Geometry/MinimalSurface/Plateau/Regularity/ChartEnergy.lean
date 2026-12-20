@@ -1,7 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.HarmonicComparison
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.EnergyDecay
 
 noncomputable section
 open Manifold Set Filter MeasureTheory
@@ -74,48 +78,18 @@ theorem exists_chart_weak_energy_decay_of_exponent_lt_two
           ∀ n : ℕ,
             (∑ k, ∫ x in Metric.ball b (θ ^ n * R), ‖(hz k).weakGrad x‖ ^ 2) ≤
               (θ ^ q) ^ n * ∑ k, ∫ x in Metric.ball b R, ‖(hz k).weakGrad x‖ ^ 2 := by
-  obtain ⟨θ, hθ, hθ4, hθsmall⟩ := Real.exists_pos_lt_mul_rpow_lt_mul_rpow
-    (A := (512 : ℝ)) (p := (2 : ℝ)) (q := q) hq2
-    (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num : (0 : ℝ) < 1 / 4)
-  have hθ1 : θ < 1 := by linarith
-  have hθq : 0 < θ ^ q := Real.rpow_pos_of_pos hθ q
-  let δ := min 1 (θ ^ q / 4)
-  have hδ : 0 < δ := lt_min zero_lt_one (by positivity)
-  have hδ1 : δ ≤ 1 := min_le_left _ _
-  have hδq : 2 * δ ≤ θ ^ q / 2 := by
-    have hh := min_le_right (1 : ℝ) (θ ^ q / 4)
-    dsimp only [δ]
-    linarith
-  have hcontract : 256 * (1 + δ) * θ ^ 2 + 2 * δ ≤ θ ^ q := by
-    rw [Real.rpow_two] at hθsmall
-    have hh := mul_le_mul_of_nonneg_right hδ1 (sq_nonneg θ)
-    nlinarith
+  obtain ⟨θ, δ, hθ, hθ4, hδ, hcontract⟩ := exists_harmonic_error_contraction hq2
   obtain ⟨ρ, hρ, hρB, hzc, hz, hzgrad, happ⟩ :=
     exists_chart_harmonic_replacement_small_gradient_error_of_minimizing_sequence
       g hΦ hU hr hΦU hleft u hu hmin hs w hw hrep hL2 hae hweak v hv hvc hvw hvK hx₀ hδ
   refine ⟨ρ, θ, hρ, hθ, hθ4, hρB, hzc, hz, hzgrad, ?_⟩
   intro b R hR hbR hball n
-  let En := fun s => ∑ k, ∫ x in Metric.ball b s, ‖(hz k).weakGrad x‖ ^ 2
-  have hstep (s : ℝ) (hs : 0 < s) (hsR : s ≤ R) : En (θ * s) ≤ θ ^ q * En s := by
-    have hsB : Metric.ball b s ⊆ Metric.ball x₀ ρ :=
-      (Metric.ball_subset_ball hsR).trans hball
-    obtain ⟨h, hh, _, hEuler, herr⟩ := happ b s hs (by linarith) hsB
-    let hzs (k : Fin (Module.finrank ℝ E)) :=
-      DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball hsB (hz k)
-    have hsmall : θ * s ≤ s / 4 := by nlinarith
-    have hdec := integral_weakGrad_sq_le_of_harmonic_comparison_error hs (mul_nonneg hθ.le hs.le)
-      hsmall hzs hh hEuler herr
-    have hrati : θ * s / s = θ := by field_simp
-    rw [hrati] at hdec
-    have hE : 0 ≤ En s := Finset.sum_nonneg fun k _ => integral_nonneg fun x => sq_nonneg _
-    exact hdec.trans (mul_le_mul_of_nonneg_right hcontract hE)
-  have hnpos (k : ℕ) : 0 < θ ^ k * R := mul_pos (pow_pos hθ k) hR
-  have hnle (k : ℕ) : θ ^ k * R ≤ R := mul_le_of_le_one_left hR.le (pow_le_one₀ hθ.le hθ1.le)
-  have hh := le_geom (u := fun k => En (θ ^ k * R)) hθq.le n (fun k _ => by
-    have ht := hstep (θ ^ k * R) (hnpos k) (hnle k)
-    have heq : θ ^ (k + 1) * R = θ * (θ ^ k * R) := by rw [pow_succ]; ring
-    rwa [heq])
-  simpa only [pow_zero, one_mul] using hh
+  let hzb (k : Fin (Module.finrank ℝ E)) := (hz k).restrict Metric.isOpen_ball hball
+  refine weak_energy_geometric_decay hR hθ (by linarith) hcontract hzb ?_ n
+  intro s hs hsR
+  obtain ⟨h, hh, _, hEuler, herr⟩ :=
+    happ b s hs (by linarith) ((Metric.ball_subset_ball hsR).trans hball)
+  exact ⟨h, hh, hEuler, herr⟩
 
 end DifferentialGeometry.Geometry
 

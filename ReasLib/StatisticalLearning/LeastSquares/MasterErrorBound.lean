@@ -2,6 +2,7 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 import ReasLib.StatisticalLearning.LeastSquares.BasicInequality
 import ReasLib.StatisticalLearning.LeastSquares.Localization
@@ -656,7 +657,7 @@ theorem bad_event_probability_bound (hn : 0 < n) {σ δ_star u : ℝ}
   -- First, bound bad event by Z(u) ≥ 2u²
   have h_subset : badEvent n σ H u x ⊆ {w | 2 * u^2 ≤ Z_supremum n σ H u x w} := by
     intro w hw
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     obtain ⟨g, hg_mem, hg_bound⟩ := hw
     -- g ∈ outer region means ‖g‖_n ≥ u
     have hg_norm : u ≤ empiricalNorm n (fun i => g (x i)) := hg_mem.2
@@ -838,7 +839,7 @@ theorem bad_event_probability_bound (hn : 0 < n) {σ δ_star u : ℝ}
         apply ENNReal.toReal_mono (measure_ne_top _ _)
         apply measure_mono
         intro w hw
-        simp only [Set.mem_setOf_eq] at hw ⊢
+        simp only [Set.mem_ofPred_eq] at hw ⊢
         have h_exp := Z_expectation_bound hn hσ hδ hu hδu H hH x hCI hint_u hint_δ hbdd
         have h_exp' : ∫ y, Z_supremum n σ H u x y ∂(stdGaussianPi n) ≤ u * δ_star := h_exp
         have h_exp'' : u * δ_star ≤ u^2 := by nlinarith
@@ -864,7 +865,7 @@ lemma goodEvent_implies_process_bound {n : ℕ} {σ t δ_star : ℝ}
     (hw : w ∈ goodEvent n σ H t δ_star x)
     (g : X → ℝ) (hg : g ∈ empiricalOuterRegion n H (Real.sqrt (t * δ_star)) x) :
     |σ / n * ∑ i, w i * g (x i)| < 2 * empiricalNorm n (fun i => g (x i)) * Real.sqrt (t * δ_star) := by
-  simp only [goodEvent, Set.mem_compl_iff, badEvent, Set.mem_setOf_eq] at hw
+  simp only [goodEvent, Set.mem_compl_iff, badEvent, Set.mem_ofPred_eq] at hw
   push Not at hw
   exact hw g hg
 
@@ -933,7 +934,7 @@ theorem master_error_bound (hn : 0 < n)
   have h_good_implies : goodEvent n M.σ H t δ_star M.x ⊆
       {w | (empiricalNorm n (fun i => f_hat w (M.x i) - M.f_star (M.x i)))^2 ≤ 16 * t * δ_star} := by
     intro w hw
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     -- Set Δ = f_hat - f_star
     set Δ := fun i => f_hat w (M.x i) - M.f_star (M.x i) with hΔ_def
     set norm_Δ := empiricalNorm n Δ with hnorm_def

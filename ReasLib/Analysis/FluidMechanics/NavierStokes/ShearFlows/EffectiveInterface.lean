@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/EffectiveInterface.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.ExpressionCompiler
 
@@ -96,7 +100,7 @@ theorem ready_exists {c : VelocityExpr} (hc : c.Valid) (α : List (Fin 4))
   have he : (0 : ℝ) < ε := by exact_mod_cast hε
   have hh (k : Fin 3) : ∀ᶠ n in atTop,
       (((c k).diffWord α).enclose q n).radius ≤ ε := by
-    have ht := (FieldExpr.enclose_converges (FieldExpr.valid_diffWord (hc k) α) q).2
+    have ht := (FieldExpr.enclose_approximates (FieldExpr.valid_diffWord (hc k) α) q).radius
     filter_upwards [ht.eventually_lt_const he] with n hn
     exact_mod_cast hn.le
   exact ((Filter.eventually_all).2 hh).exists
@@ -113,7 +117,7 @@ theorem evaluateRational_spec {c : VelocityExpr} (hc : c.Valid) (α : List (Fin 
   rw [← val_diffWord hc]
   apply (pi_norm_le_iff_of_nonneg (Rat.cast_nonneg.mpr hε.le)).2
   intro k
-  have hb := FieldExpr.enclose_contains (FieldExpr.valid_diffWord (hc k) α) q
+  have hb := (FieldExpr.enclose_approximates (FieldExpr.valid_diffWord (hc k) α) q).contains
     (Nat.find (ready_exists hc α q hε))
   have hn := Nat.find_spec (ready_exists hc α q hε) k
   exact hb.trans (by exact_mod_cast hn)

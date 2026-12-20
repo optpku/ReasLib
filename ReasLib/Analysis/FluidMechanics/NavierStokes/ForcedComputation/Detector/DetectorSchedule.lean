@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/DetectorSchedule.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorTiming
 
 namespace OAI
@@ -15,7 +20,7 @@ theorem detectorSourceTerm_before_closed (C L n : ℕ) (y : ℝ × Plane)
   have hd : (0 : ℝ) < duration C L n := by exact_mod_cast duration_pos C L n
   have hh : (y.1 - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ) ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (by linarith) hd.le
-  simp only [detectorSourceTerm, smoothPulse_before (by norm_num : (0 : ℝ) < 1) hh,
+  simp only [detectorSourceTerm, Real.smoothPulse.eq_zero_of_le (by norm_num : (0 : ℝ) < 1) hh,
     mul_zero, zero_mul]
 
 theorem detectorDriftTerm_before_closed (V : ℝ → Plane → Plane) (C L n : ℕ)

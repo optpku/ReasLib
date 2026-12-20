@@ -1,7 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import ReasLib.Analysis.SpecialFunctions.Exponential
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -41,73 +46,6 @@ lemma tensorSmoothingConst_pos (μ : ℝ) : 0 < tensorSmoothingConst μ :=
 
 lemma tensorSmoothingConst_nonneg (μ : ℝ) : 0 ≤ tensorSmoothingConst μ :=
   (tensorSmoothingConst_pos μ).le
-
-private lemma mul_exp_neg_le_exp_neg_one (z : ℝ) :
-    z * Real.exp (-z) ≤ Real.exp (-1) := by
-  have h1 : z ≤ Real.exp (z - 1) := by
-    have h := Real.add_one_le_exp (z - 1)
-    linarith
-  have hexp_pos : 0 < Real.exp (-z) := Real.exp_pos _
-  have h_mul : z * Real.exp (-z) ≤ Real.exp (z - 1) * Real.exp (-z) :=
-    mul_le_mul_of_nonneg_right h1 hexp_pos.le
-  rw [← Real.exp_add] at h_mul
-  have h_sum : z - 1 + -z = -1 := by ring
-  rwa [h_sum] at h_mul
-
-private lemma rpow_mul_exp_neg_le (μ : ℝ) (hμ : 0 ≤ μ) {c y : ℝ}
-    (hc : 0 < c) (hy : 0 < y) :
-    y ^ μ * Real.exp (-(c * y)) ≤ (μ / c) ^ μ * Real.exp (-μ) := by
-  rcases eq_or_lt_of_le hμ with hμ0 | hμ_pos
-  · subst hμ0
-    rw [Real.rpow_zero, Real.rpow_zero, one_mul, one_mul, neg_zero,
-      Real.exp_zero]
-    rw [Real.exp_le_one_iff]
-    have : 0 ≤ c * y := mul_nonneg hc.le hy.le
-    linarith
-  · set z : ℝ := c * y / μ with hz_def
-    have hz_nn : 0 ≤ z := by
-      rw [hz_def]
-      exact div_nonneg (mul_nonneg hc.le hy.le) hμ_pos.le
-    have hμ_ne : μ ≠ 0 := hμ_pos.ne'
-    have hc_ne : c ≠ 0 := hc.ne'
-    have hy_eq : y = (μ / c) * z := by
-      rw [hz_def]; field_simp
-    have hcy_eq : c * y = μ * z := by
-      rw [hz_def]; field_simp
-    have hzz : z * Real.exp (-z) ≤ Real.exp (-1) :=
-      mul_exp_neg_le_exp_neg_one z
-    have hzz_nn : 0 ≤ z * Real.exp (-z) :=
-      mul_nonneg hz_nn (Real.exp_pos _).le
-    have h_pow : (z * Real.exp (-z)) ^ μ ≤ (Real.exp (-1)) ^ μ :=
-      Real.rpow_le_rpow hzz_nn hzz hμ
-    have hμc_nn : 0 ≤ μ / c := div_nonneg hμ_pos.le hc.le
-    have h_exp_mz : Real.exp (-(μ * z)) = Real.exp (-z) ^ μ := by
-      rw [← Real.exp_mul]
-      congr 1
-      ring
-    have h_exp_m1 : (Real.exp (-1)) ^ μ = Real.exp (-μ) := by
-      rw [← Real.exp_mul]
-      congr 1
-      ring
-    have h_step1 :
-        y ^ μ * Real.exp (-(c * y)) =
-          ((μ / c) * z) ^ μ * Real.exp (-(μ * z)) := by
-      have hy_pow : y ^ μ = ((μ / c) * z) ^ μ := by rw [hy_eq]
-      have hy_exp : Real.exp (-(c * y)) = Real.exp (-(μ * z)) := by
-        rw [hcy_eq]
-      rw [hy_pow, hy_exp]
-    calc
-      y ^ μ * Real.exp (-(c * y))
-          = ((μ / c) * z) ^ μ * Real.exp (-(μ * z)) := h_step1
-      _ = (μ / c) ^ μ * z ^ μ * Real.exp (-(μ * z)) := by
-            rw [Real.mul_rpow hμc_nn hz_nn]
-      _ = (μ / c) ^ μ * (z ^ μ * Real.exp (-z) ^ μ) := by
-            rw [h_exp_mz]; ring
-      _ = (μ / c) ^ μ * (z * Real.exp (-z)) ^ μ := by
-            rw [← Real.mul_rpow hz_nn (Real.exp_pos _).le]
-      _ ≤ (μ / c) ^ μ * (Real.exp (-1)) ^ μ :=
-            mul_le_mul_of_nonneg_left h_pow (Real.rpow_nonneg hμc_nn μ)
-      _ = (μ / c) ^ μ * Real.exp (-μ) := by rw [h_exp_m1]
 
 theorem tensorSmoothingScalarBound {μ : ℝ} (hμ : 0 ≤ μ) {t : ℝ}
     (ht : 0 < t) (ht1 : t ≤ 1) {lam : ℝ} (hlam : 0 ≤ lam) :
@@ -159,7 +97,7 @@ theorem tensorSmoothingScalarBound {μ : ℝ} (hμ : 0 ≤ μ) {t : ℝ}
     have h_core :
         (1 + lam) ^ μ * Real.exp (-(2 * t * (1 + lam))) ≤
           (μ / (2 * t)) ^ μ * Real.exp (-μ) :=
-      rpow_mul_exp_neg_le μ hμ h2t_pos hbase_pos
+      Real.rpow_mul_exp_neg_le hμ h2t_pos hbase_pos.le
     have h_exp2t : Real.exp (2 * t) ≤ Real.exp 2 := by
       apply Real.exp_le_exp.mpr
       linarith

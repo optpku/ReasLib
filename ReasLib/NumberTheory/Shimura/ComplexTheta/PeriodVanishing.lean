@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.SiegelWeil.SingularForms.SingularForms
 import ReasLib.RepresentationTheory.Weil.DualPair.FourierCoefficient
 
@@ -65,7 +70,7 @@ lemma period_eq_zero {E n n₁ n₂} [Field E] [CMType E] [WeilData E] [Fintype 
   have ⟨φ, f, z⟩ := CompletelyRegularSpace.exists_BCNN (((isCompact_univ.prod isCompact_Kf).diff
     ((Complex.isOpen_re_gt 0).preimage (cB.div_const (B 1)))).image ce).isClosed (x := e 1) ?_
   have H φ := (h 0).1.bdd_mul (by fun_prop) (.of_forall (norm_coe_le_norm φ <| e <| t ·))
-  have L := strongIntegral_apply _ (fun g ↦ .smulRight (evalCLM (M := ℂ) ℂ (e (t g))) _) H
+  have L := ContinuousLinearMap.strongIntegral_apply _ (fun g ↦ .smulRight (evalCLM (M := ℂ) ℂ (e (t g))) _) H
   have z₁ := ContinuousLinearMap.ext_on (g := 0) (stone_weierstrass_span ⟨⟨{φ | ∃ u, ∀ g,
     φ (e g) = e g u}, fun ⟨u, _⟩ ⟨v, _⟩ ↦ ⟨u + v, by simp [*, e, map_add_eq_mul]⟩⟩, 0, by simp [e]⟩
     (fun φ ⟨u, h⟩ ↦ ⟨-u, by simp [e, *, map_neg_eq_inv]⟩) fun x y c ↦ by ext u; exact (c (.mk (· u))

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yunxi Duan, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -194,14 +195,14 @@ theorem closedPerspective_eq_coordinate_negConjugateHypograph
       else ⊤) = SupportFunction.coordinate (negConjugateHypograph f) := by
   funext v
   by_cases hpos : 0 < v 0
-  · rw [if_pos hpos, coordinate_negConjugateHypograph_eq_rightScalarMultiple f hf_closed
+  · rw [ite_eq_left hpos, coordinate_negConjugateHypograph_eq_rightScalarMultiple f hf_closed
       hf_proper v hpos]
-  · rw [if_neg hpos]
+  · rw [ite_eq_right hpos]
     by_cases hzero : v 0 = 0
-    · rw [if_pos hzero, coordinate_negConjugateHypograph_zero f v hzero,
+    · rw [ite_eq_left hzero, coordinate_negConjugateHypograph_zero f v hzero,
         effectiveDomain_univ_eq_effective_domain, support_domain_conjugate_eq_recession f
           hf_proper hf_closed]
-    · rw [if_neg hzero, coordinate_negConjugateHypograph_neg f hf_proper v
+    · rw [ite_eq_right hzero, coordinate_negConjugateHypograph_neg f hf_proper v
         (lt_of_le_of_ne (le_of_not_gt hpos) hzero)]
 
 open ERealFunction
@@ -217,7 +218,7 @@ private theorem closedPerspective_eq_support_cons {n : ℕ} (f : (Fin n → ℝ)
     (if 0 < lam then rightScalarMultiple f lam x
       else if lam = 0 then recessionFunctionEReal f x else ⊤)
   by_cases hpos : 0 < lam
-  · rw [if_pos hpos, rightScalarMultiple_pos hp.1 hpos,
+  · rw [ite_eq_left hpos, rightScalarMultiple_pos hp.1 hpos,
       closedPerspectiveOfEReal_apply_of_pos _ hpos]
   · simp [closedPerspectiveOfEReal, hpos]
 
@@ -272,7 +273,7 @@ theorem isClosed_closedPerspective_epigraph {n : ℕ} {f : (Fin n → ℝ) → E
       ⋂ v : negConjugateHypograph f,
         {q : (ℝ × (Fin n → ℝ)) × ℝ | v.val 0 * q.1.1 + dotProduct (Fin.tail v.val) q.1.2 ≤ q.2} := by
     ext q
-    simp only [Set.mem_iInter, Set.mem_setOf_eq,
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq,
       mem_closedPerspective_epigraph_iff_halfspaces hf_closed hp, Subtype.forall]
   rw [heq]
   apply isClosed_iInter

@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.SpecialFunctions.Gaussian.Mellin
 import ReasLib.NumberTheory.ClassFieldTheory.Places.UnramifiedCharacters
 import ReasLib.NumberTheory.ComplexMultiplication.LocalHeight.IsogenyIntegrality
 

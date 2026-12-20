@@ -2,13 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.SmallInvariant
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Algebraic
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Moduli
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Smooth
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Saturation
+import ReasLib.CategoryTheory.Zigzag.Groupoid
 
 /-!
 # Categorical moduli spaces versus categorical quotients

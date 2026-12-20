@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.AlgebraicGeometry.Curve.Theta.KatzDivisibility
 import ReasLib.NumberTheory.Automorphic.Hecke.Columns.SizeEstimates
 import ReasLib.NumberTheory.Automorphic.CuspForms.Rows.MemberKernels

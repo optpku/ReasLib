@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.LocalFormula
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.ChartInvariance
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
@@ -51,6 +57,37 @@ theorem divergence_g_with_boundary_eq_divergence_g_of_isInteriorPoint
   rw [divergence_g_def]
   exact localDivergenceWithin_eq_localDivergence_of_isInteriorPoint
     (I := I) g x X (mem_chart_source H x) hx_int
+
+/-- The two coordinate formulas agree everywhere on a manifold without boundary. -/
+theorem divergence_g_with_boundary_eq_divergence_g [I.Boundaryless]
+    (g : SmoothRiemannianMetric I M)
+    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
+    divergenceGWithBoundary g X = divergenceG g X := by
+  funext x
+  exact divergence_g_with_boundary_eq_divergence_g_of_isInteriorPoint g X
+    (by rw [I.interior_eq_univ]; exact Set.mem_univ x)
+
+/-- Divergence depends only on the germ of a vector field, also at the boundary. -/
+theorem divergence_g_with_boundary_congr
+    (g : SmoothRiemannianMetric I M) {X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯}
+    {x : M} (he : (X : ∀ z, TangentSpace I z) =ᶠ[𝓝 x] (Y : ∀ z, TangentSpace I z)) :
+    divergenceGWithBoundary g X x = divergenceGWithBoundary g Y x := by
+  have hx := mem_chart_source H x
+  have hs : x ∈ (extChartAt I x).source := by simp
+  have hy := (extChartAt I x).map_source hs
+  have ht := (continuousOn_extChartAt_symm (I := I) x _ hy).tendsto
+  rw [(extChartAt I x).left_inv hs] at ht
+  let F := fun (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (y : E) =>
+    chartDensityOnE g x y • ((trivializationAt E (TangentSpace I) x)
+      ⟨(extChartAt I x).symm y, Z ((extChartAt I x).symm y)⟩).2
+  have hF : F X =ᶠ[𝓝[(extChartAt I x).target] (extChartAt I x x)] F Y := by
+    filter_upwards [ht.eventually he] with y hy'
+    dsimp only [F]
+    rw [show X ((extChartAt I x).symm y) = Y ((extChartAt I x).symm y) from hy']
+  rw [divergence_g_with_boundary_def, divergence_g_with_boundary_def,
+    localDivergenceWithin_eq_trace_fderivWithin g x X hx,
+    localDivergenceWithin_eq_trace_fderivWithin g x Y hx,
+    hF.fderivWithin_eq (hF.eq_of_nhdsWithin hy)]
 
 theorem divergence_g_with_boundary_contMDiff [T2Space M]
     (g : SmoothRiemannianMetric I M)

@@ -2,31 +2,31 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import Mathlib.Algebra.Homology.HomologySequence
-public import ReasLib.CategoryTheory.Homology.ExactCouple.Derived
-public import ReasLib.CategoryTheory.Homology.ShortComplex.Cycles
-public import ReasLib.CategoryTheory.Homology.SpectralSequence.PageFiltration
-public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.CategoryTheory.Homology.ExactCouple.PageFiltration
 
-/-!
-# Bockstein Exact Couples
+/-! # The Bockstein exact couple
 
-This module owns the exact couple and zero-based spectral sequence attached to a monomorphism of
-one-object homological complexes.  It is independent of the textbook chapter in which the
-construction first occurs.
+The homology sequence of a short exact sequence given by a monomorphism and its
+cokernel yields an exact couple. Its first differential is the connecting morphism
+followed by the quotient map on homology.
 -/
 
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open HomologicalComplex.HomologySequence
-open scoped CategoryTheory SpectralSequence
-open CategoryTheory.ExactCouple.Derived
 
 noncomputable section
 
@@ -35,56 +35,54 @@ universe u v
 namespace CategoryTheory
 namespace HomologicalComplex.Bockstein
 
-open ExactCouple
-
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable {A : HomologicalComplex C (ComplexShape.refl PUnit.{1})}
+variable {A : HomologicalComplex C (ComplexShape.refl Unit)}
 variable (α : A ⟶ A)
 
 /-- The quotient short complex `A ⟶ A ⟶ cokernel α` underlying a Bockstein exact couple. -/
 @[stacks 011Z "quotient short complex"]
 noncomputable abbrev quotientShortComplex :
-    ShortComplex (HomologicalComplex C (ComplexShape.refl PUnit.{1})) :=
+    ShortComplex (HomologicalComplex C (ComplexShape.refl Unit)) :=
   ShortComplex.mk α (cokernel.π α) (cokernel.condition α)
 
 /-- The connecting morphism in homology for the quotient short exact sequence. -/
 @[stacks 011Z "Bockstein connecting morphism"]
 noncomputable def connecting (h : (quotientShortComplex α).ShortExact) :
-    HomologicalComplex.homology (cokernel α) PUnit.unit ⟶
-      HomologicalComplex.homology A PUnit.unit :=
-  h.δ PUnit.unit PUnit.unit rfl
+    HomologicalComplex.homology (cokernel α) () ⟶
+      HomologicalComplex.homology A () :=
+  h.δ () () rfl
 
-namespace ExactCouple
+/-- The Bockstein exact couple of a monomorphism of differential objects. -/
+@[stacks 011Z "Bockstein exact couple"]
+noncomputable def exactCouple (h : (quotientShortComplex α).ShortExact) : ExactCouple C where
+  A := A.homology ()
+  E := (cokernel α).homology ()
+  α := End.of (HomologicalComplex.homologyMap α ())
+  f := connecting α h
+  g := HomologicalComplex.homologyMap (cokernel.π α) ()
+  α_g := by
+    change HomologicalComplex.homologyMap α () ≫ HomologicalComplex.homologyMap _ () = _
+    rw [← HomologicalComplex.homologyMap_comp, cokernel.condition, HomologicalComplex.homologyMap_zero]
+  g_f := h.comp_δ () () rfl
+  f_α := h.δ_comp () () rfl
+  exact_α := h.homology_exact₂ ()
+  exact_g := h.homology_exact₃ () () rfl
+  exact_f := h.homology_exact₁ () () rfl
 
-end ExactCouple
-
-namespace Page
-
-end Page
-
-section
-
-variable (h : (quotientShortComplex α).ShortExact) (K : Construction C)
+/-- The first page of the Bockstein spectral sequence is the homology of the quotient. -/
+noncomputable def pageOneIso (h : (quotientShortComplex α).ShortExact) :
+    (exactCouple α h).spectralSequence.X 1 ≅ (cokernel α).homology () :=
+  (exactCouple α h).spectralSequenceXOneIso
 
 namespace ZeroPage
 
 /-- The cycle subobject of the quotient differential object on the zeroth page. -/
 @[stacks 011Z "zero-page cycles"]
 noncomputable abbrev cycles :
-    Subobject ((cokernel α).X PUnit.unit) :=
-  kernelSubobject ((cokernel α).dFrom PUnit.unit)
+    Subobject ((cokernel α).X ()) :=
+  kernelSubobject ((cokernel α).dFrom ())
 
 end ZeroPage
-
-namespace Cycle
-
-end Cycle
-
-namespace Boundary
-
-end Boundary
-
-end
 
 end HomologicalComplex.Bockstein
 end CategoryTheory

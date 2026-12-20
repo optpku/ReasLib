@@ -1,5 +1,12 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.LinearAlgebra.Matrix.ValuationNormalForms
+import ReasLib.NumberTheory.NumberField.Different
 import ReasLib.LinearAlgebra.Matrix.ExtendColumns
-import ReasLib.Analysis.Normed.ZpowSum
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

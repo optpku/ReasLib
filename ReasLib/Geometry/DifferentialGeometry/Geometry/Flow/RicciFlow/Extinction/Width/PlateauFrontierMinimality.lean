@@ -1,8 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ConformalDiskFromMorrey
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.InteriorConstDiskWitness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonDensity
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
@@ -18,19 +26,19 @@ def HasConformalMinimizingSmoothInteriorDisk
   ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
     u.IsConformal g ∧ u.IsHarmonic g ∧
       IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
-      IntegrableOn (diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
+      IntegrableOn (Geometry.riemannianDiskAreaDensity g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
       ∀ v : SmoothDisk (I := I) (Q := Q),
         (∀ theta, v.map (diskBoundary theta) = γ theta) →
-          diskArea g u.map ≤ diskArea g v.map
+          Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map
 
 def HasMinimizingConformalInteriorDisk
     (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q) : Prop :=
   ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
     u.IsConformal g ∧ u.IsHarmonic g ∧
       IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
-      IntegrableOn (diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
-      ∀ v : DiskCompetitor g γ.toContinuousLoop,
-        diskArea g u.map ≤ diskArea g v.1.map
+      IntegrableOn (Geometry.riemannianDiskAreaDensity g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
+      ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop,
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.1.map
 
 variable [boundarylessI : I.Boundaryless] [t2Q : T2Space Q] [compactQ : CompactSpace Q]
 
@@ -38,20 +46,20 @@ omit [FiniteDimensional ℝ E] boundarylessI t2Q compactQ in
 theorem diskCompetitor_minimization_of_lipschitzDisk_minimization
     (g : SmoothRiemannianMetric I Q) {u : InteriorSmoothDisk (I := I) (Q := Q)}
     {γ : RegularLoop I Q}
-    (h : ∀ w : LipschitzDisk g, (∀ theta, w.map (diskBoundary theta) = γ theta) →
-      diskArea g u.map ≤ diskArea g w.map) :
-    ∀ v : DiskCompetitor g γ.toContinuousLoop,
-      diskArea g u.map ≤ diskArea g v.1.map :=
+    (h : ∀ w : Geometry.LipschitzDisk g, (∀ theta, w.map (diskBoundary theta) = γ theta) →
+      Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map) :
+    ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop,
+      Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.1.map :=
   fun v => h v.1 v.2
 
 omit [FiniteDimensional ℝ E] boundarylessI t2Q compactQ in
 theorem lipschitzDisk_minimization_of_diskCompetitor_minimization
     (g : SmoothRiemannianMetric I Q) {u : InteriorSmoothDisk (I := I) (Q := Q)}
     {γ : RegularLoop I Q}
-    (h : ∀ v : DiskCompetitor g γ.toContinuousLoop,
-      diskArea g u.map ≤ diskArea g v.1.map) :
-    ∀ w : LipschitzDisk g, (∀ theta, w.map (diskBoundary theta) = γ theta) →
-      diskArea g u.map ≤ diskArea g w.map :=
+    (h : ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop,
+      Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.1.map) :
+    ∀ w : Geometry.LipschitzDisk g, (∀ theta, w.map (diskBoundary theta) = γ theta) →
+      Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map :=
   fun w hw => h ⟨w, hw⟩
 
 omit [FiniteDimensional ℝ E] boundarylessI t2Q compactQ in
@@ -62,17 +70,17 @@ theorem smoothDisk_minimization_vacuous_of_no_smoothDisk_trace
       ¬ (∀ theta, w.map (diskBoundary theta) = γ theta)) :
     ∀ w : SmoothDisk (I := I) (Q := Q),
       (∀ theta, w.map (diskBoundary theta) = γ theta) →
-        diskArea g u.map ≤ diskArea g w.map :=
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map :=
   fun w hw => absurd hw (h w)
 
 theorem smoothDisk_minimization_of_lipschitzDisk_minimization
     (g : SmoothRiemannianMetric I Q) {u : InteriorSmoothDisk (I := I) (Q := Q)}
     {γ : RegularLoop I Q}
-    (h : ∀ w : LipschitzDisk g, (∀ theta, w.map (diskBoundary theta) = γ theta) →
-      diskArea g u.map ≤ diskArea g w.map) :
+    (h : ∀ w : Geometry.LipschitzDisk g, (∀ theta, w.map (diskBoundary theta) = γ theta) →
+      Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map) :
     ∀ w : SmoothDisk (I := I) (Q := Q),
       (∀ theta, w.map (diskBoundary theta) = γ theta) →
-        diskArea g u.map ≤ diskArea g w.map := by
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map := by
   intro w hw
   obtain ⟨v, hv⟩ := w.exists_lipschitz g
   have hle := h v (by rw [hv]; exact hw)
@@ -156,7 +164,7 @@ theorem conformal_disk_producer_of_minimizingConformalInteriorDisk
       (∀ θ, u.map (diskBoundary θ) = γ (σ.map θ)) ∧ u.IsConformal g ∧ u.IsHarmonic g ∧
       ∀ v : SmoothDisk (I := I) (Q := Q),
         (∀ θ, v.map (diskBoundary θ) = γ θ) →
-          diskArea g u.map ≤ diskArea g v.map :=
+          Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map :=
   conformal_disk_producer_of_hasConformalMinimizingInteriorDisk g hdim γ hγ hemb himm
     (hasConformalMinimizingInteriorDisk_of_minimizingConformalInteriorDisk g γ h)
 
@@ -171,7 +179,7 @@ theorem conformal_disk_producer_of_smoothInteriorDisk_and_density
       (∀ θ, u.map (diskBoundary θ) = γ (σ.map θ)) ∧ u.IsConformal g ∧ u.IsHarmonic g ∧
       ∀ v : SmoothDisk (I := I) (Q := Q),
         (∀ θ, v.map (diskBoundary θ) = γ θ) →
-          diskArea g u.map ≤ diskArea g v.map :=
+          Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map :=
   conformal_disk_producer_of_minimizingConformalInteriorDisk g hdim γ hγ hemb himm
     (minimizingConformalInteriorDisk_of_hasConformalMinimizingSmoothInteriorDisk
       g γ hdensity h)
@@ -179,7 +187,7 @@ theorem conformal_disk_producer_of_smoothInteriorDisk_and_density
 theorem hasMinimizingConformalInteriorDisk_constLoops_of_analytic
     (g : SmoothRiemannianMetric I Q) (q : Q)
     (hharm : (interiorSmoothDiskConst (I := I) (Q := Q) q).IsHarmonic g)
-    (hfinite : IntegrableOn (diskJacobian g (fun _ : Disk => q)) (Metric.closedBall (0 : ℂ) 1)) :
+    (hfinite : IntegrableOn (Geometry.riemannianDiskAreaDensity g (fun _ : closedDisk => q)) (Metric.closedBall (0 : ℂ) 1)) :
     HasMinimizingConformalInteriorDisk (I := I) (Q := Q) g
       (regularLoopConst (I := I) (Q := Q) q) :=
   hasMinimizingConformalInteriorDisk_of_hasConformalMinimizingInteriorDisk
@@ -189,7 +197,7 @@ theorem hasMinimizingConformalInteriorDisk_constLoops_of_analytic
 theorem hasConformalMinimizingSmoothInteriorDisk_constLoops_of_analytic
     (g : SmoothRiemannianMetric I Q) (q : Q)
     (hharm : (interiorSmoothDiskConst (I := I) (Q := Q) q).IsHarmonic g)
-    (hfinite : IntegrableOn (diskJacobian g (fun _ : Disk => q)) (Metric.closedBall (0 : ℂ) 1)) :
+    (hfinite : IntegrableOn (Geometry.riemannianDiskAreaDensity g (fun _ : closedDisk => q)) (Metric.closedBall (0 : ℂ) 1)) :
     HasConformalMinimizingSmoothInteriorDisk (I := I) (Q := Q) g
       (regularLoopConst (I := I) (Q := Q) q) :=
   hasConformalMinimizingSmoothInteriorDisk_of_minimizingConformalInteriorDisk

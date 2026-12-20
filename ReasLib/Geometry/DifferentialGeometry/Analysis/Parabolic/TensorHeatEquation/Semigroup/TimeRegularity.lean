@@ -1,7 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
 
 noncomputable section
 
@@ -129,10 +135,10 @@ theorem tensorHsInclusion_tensorHeatSemigroupHsExt
     tensorHsInclusion_coeff_apply]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
+theorem tensorHeatSemigroupHsExt_eq_heatSemigroup
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {σ t : ℝ} (ht : 0 ≤ t) :
     tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ t =
-      abstractSpectralSemigroup
+      HilbertBasis.heatSemigroup
         (tensorHsHilbertBasis (I := I) (M := M)
           (g := g) (r := r) (s := s) σ)
         (fun i => tensor_lambda_nonneg (I := I) (M := M) i) t := by
@@ -142,7 +148,7 @@ theorem tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
   funext i
   set b := tensorHsHilbertBasis (I := I) (M := M)
     (g := g) (r := r) (s := s) σ with hb
-  have habs := abstractSpectralSemigroup_repr_apply b
+  have habs := HilbertBasis.heatSemigroup_repr_apply b
     (fun i => tensor_lambda_nonneg (I := I) (M := M) i) ht T i
   rw [hb, tensorHsHilbertBasis_repr_apply_apply,
     tensorHsHilbertBasis_repr_apply_apply] at habs
@@ -152,7 +158,6 @@ theorem tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
       (tensorSobolevWeight_pos (I := I) (M := M) i σ)).ne'
   apply mul_left_cancel₀ hsqrt_ne
   rw [tensorHeatSemigroupHsExt_coeff (I := I) (M := M) ht]
-  rw [heatCoeff_def] at habs
   calc
     Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
           (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
@@ -161,7 +166,7 @@ theorem tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
           (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
             T.coeff i) := by ring
     _ = Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-          (abstractSpectralSemigroup b
+          (HilbertBasis.heatSemigroup b
             (fun i => tensor_lambda_nonneg (I := I) (M := M) i) t T).coeff i :=
       habs.symm
 
@@ -174,11 +179,11 @@ theorem tensorHeatSemigroupHsExt_continuousOn
       (Set.Ici 0) := by
   set b := tensorHsHilbertBasis (I := I) (M := M)
     (g := g) (r := r) (s := s) σ
-  refine (abstractSpectralSemigroup_continuousOn b
+  refine (HilbertBasis.heatSemigroup_continuousOn b
     (fun i => tensor_lambda_nonneg (I := I) (M := M) i) T).congr ?_
   intro t ht
   exact congrArg (fun A => A T)
-    (tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
+    (tensorHeatSemigroupHsExt_eq_heatSemigroup
       (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ) ht)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -193,27 +198,26 @@ theorem hasDerivAt_tensorHeatSemigroupHsExt_eq_tensorScaleLaplacian
           (g := g) (r := r) (s := s) ht (a := σ) (b := σ + 2) T)) t := by
   set b := tensorHsHilbertBasis (I := I) (M := M)
     (g := g) (r := r) (s := s) σ with hb
-  have habs := abstractSpectralSemigroup_hasDerivAt b
+  have habs := HilbertBasis.hasDerivAt_heatSemigroup_apply b
     (fun i => tensor_lambda_nonneg (I := I) (M := M) i) ht T
   have heq : (fun u : ℝ =>
       tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ u T) =ᶠ[𝓝 t]
-      (fun u : ℝ => abstractSpectralSemigroup b
+      (fun u : ℝ => HilbertBasis.heatSemigroup b
         (fun i => tensor_lambda_nonneg (I := I) (M := M) i) u T) := by
     filter_upwards [Ioi_mem_nhds ht] with u hu
     exact congrArg (fun A => A T)
-      (tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
+      (tensorHeatSemigroupHsExt_eq_heatSemigroup
         (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ) hu.le)
   have hderiv := habs.congr_of_eventuallyEq heq
   apply hderiv.congr_deriv
   apply b.repr.injective
   apply lp.ext
   funext i
-  rw [abstractSpectralSemigroupDeriv_repr_apply b
+  rw [HilbertBasis.heatDerivative_repr_apply b
       (fun i => tensor_lambda_nonneg (I := I) (M := M) i) ht,
     hb, tensorHsHilbertBasis_repr_apply_apply,
     tensorHsHilbertBasis_repr_apply_apply,
-    tensorScaleLaplacian_coeff, tensorHeatSemigroupHs_coeff,
-    heatDerivCoeff_def]
+    tensorScaleLaplacian_coeff, tensorHeatSemigroupHs_coeff]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in

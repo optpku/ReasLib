@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.KernelTopOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.BackgroundBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.CurvatureContraction
@@ -24,32 +30,10 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Curvature (chartRiemannTensor)
-open DifferentialGeometry.Integral.DivergenceTheorem
-  (extChartAt_target_subset_interior_of_boundaryless)
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (covGrad unitModel smoothCcTensor_ext_of_unitModel unitTensor pathIntegralCoeffField
-  pathIntegralCoeffField_operatorFieldApplication_eq pathIntegralCoeffField_toSection linearizedRicciCovariantJetJointSmoothness
-  linearizedRicciCovariantJetJointContinuity linearizedRicciCovariantJetJointSmoothness_zero
-  exists_linearizedRicci_covariantJet_coeffFields ricciTensor_realize_sub_eq_covariantJet_operatorFieldApply
-  linearizedRicciOrderZeroField linearizedRicciFirstOrderField linearizedRicciSecondOrderFieldLichnerowicz
-  linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField linearizedRicciFirstOrderBaseCoeff
-  linearizedRicciFirstOrderCorrectionField ricciDeTurckPrincipalCoefficient traceHessianCoeff
-  linearizedRicci_orderZeroField_jointSmooth linearizedRicci_firstOrderField_jointSmooth
-  linearizedRicci_secondOrderFieldLichnerowicz_jointSmooth ricciFirstOrderKoszulCoeff
-  exists_firstOrderKoszul_metricPerturbationPath_riemannianFiberNormSq_ballUniform continuousBilinearMap_basis_expand
-  unitModel_basis_expand_two unitModel_eq_ccTensorBilin_local operatorFieldApplication_zero_left_local ccTensor02Symm
-  ccTensor02Symm_sub smoothCcTensorBilinForm_ccTensor02Symm iteratedCovGrad_ccTensor02Symm_eq domDomCongrSection
-  riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection)
-open DifferentialGeometry.PDE.DeTurck (deTurckVF)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-  (metricPerturbationPathDomain metricPerturbationPathDomain_isOpen Icc_subset_metricPerturbationPathDomain linearizedRicciAt
-  ricciTensor_realized_sub_eq_integral_linearizedRicci linearizedRicciAt_eq_deriv_chartSum_on_Ioo
-  realizedRicciChartSum
-  hasDerivAt_realizedRicciChartSum metricPerturbationPath)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (symmAbsorbedCoeff symmAbsorbedCoeff_operatorFieldApplication_eq exists_iteratedCovGrad_unitModel_domDomCongrSection
-  symmAbsorbedCoeff_riemannianFiberNormSq_le symmAbsorbedCoeff_jet_le)
+  (linearizedRicciOrderZeroBaseCoeff linearizedRicciOrderZeroCorrectionField ccTensor02Symm
+   smoothCcTensorBilinForm_ccTensor02Symm)
+open DifferentialGeometry.PDE.DeTurck.RicciLinearization (metricPerturbationPathDomain metricPerturbationPath)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -60,22 +44,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance instCompleteSpaceE_tame : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
-open DifferentialGeometry.Analysis.Spectral.DeTurck (cometricLmodel)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-  (lieDeTurckChartSlope deriv_metricPerturbationPath_chartLieDeTurckComp_eq_chartSlope)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (deTurckLieSecondOrderPrincipalCoeff deTurckLieFirstOrderCoeff deTurckLieCoeffField
-  deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth
-  deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (reindexCoefficientInputSlots reindexCoefficientInputSlotsFiber reindexCoefficientInputSlotsFiber_apply reindexCoefficientInputSlots_toSection
-  deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib traceHessianFib
-  domDomCongrFibPerm_apply domDomCongrFib_apply traceHessianSlotPerm deTurckLieSecondOrderDivSlotPermA
-  deTurckLieSecondOrderDivSlotPermAT traceHessianCoeff_toSection)
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-  (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem)
+open DifferentialGeometry.PDE.DeTurck.RicciLinearization (convexPerturbation)
 open Analysis.Parabolic.TensorSpectral
-
 
 private theorem linearizedRicci_order_zero_curvature_pointwise_tame_bound
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (hδ₀half : δ₀ ≤ 1 / 2) :
@@ -129,10 +99,10 @@ private theorem linearizedRicci_order_zero_curvature_pointwise_tame_bound
       omega
     obtain ⟨KC, hKC_nn, hKC⟩ :=
       linearizedRicciConnectionDifferenceOrder0CoeffField_pointwise_tame_bound
-      (I := I) (M := M) g₀ hδ₀ hδ₀half
+      (I := I) (M := M) g₀ hδ₀
     obtain ⟨KR, hKR_nn, hKR⟩ :=
       riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContr_symmSecondCovGrad_topAmplitude_le
-      (I := I) (M := M) g₀ hδ₀ hδ₀half
+      (I := I) (M := M) g₀ hδ₀
     obtain ⟨KA, hKA_nn, hKA⟩ :=
       exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffField_window
         (I := I) (M := M) g₀ hδ₀
@@ -550,72 +520,12 @@ theorem linearizedRicciOrderZeroCorrectionField_path_tame_bound_of_high_order
       (I := I) (M := M) g₀ a ha_super hR hδ₀ hδ₀half
   refine ⟨K, hK_nn, ε, hε_nn, hε_cap, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i hi s hs
-  have hs0 : (0 : ℝ) ≤ s := hs.1
-  have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
-  have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
-  have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
-  have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s))
-      ((1 - s) * δ' + s * δ) :=
-    convexPerturbation_gFibreOpBound (I := I) (M := M) g₀ T T' hδ hδ' hs0 hs1
-  have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
-    have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
-    have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    linarith [e1, e2, e3]
-  have htie : ∀ (y : M) (v w : TangentSpace I y),
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
-        g₀.inner y v w +
-          ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s) y v w :=
-    fun y v w =>
-      metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ'
-        (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt hs) y v w
-  have hnorm_le : ∀ j : ℕ,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤
-        (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-          + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-    intro j
-    have heq : iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)
-        = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-          + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
-      rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul, iteratedCovGrad_smul]
-    rw [heq]
-    calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-            + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-        ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-      _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-            abs_of_nonneg h1ms, abs_of_nonneg hs0]
-  have hPball : ∀ j : ℕ, j ≤ a + 2 →
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤ R := by
-    intro j hj
-    calc ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖
-        ≤ (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := hnorm_le j
-      _ ≤ (1 - s) * R + s * R :=
-          add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
-            (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-      _ = R := by ring
-  have hwin_ineq : ∀ j : ℕ,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2 := by
-    intro j
-    have hnorm := hnorm_le j
-    have hy_nn : 0 ≤ (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-        + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
-      add_nonneg (mul_nonneg h1ms (norm_nonneg _)) (mul_nonneg hs0 (norm_nonneg _))
-    nlinarith [mul_le_mul hnorm hnorm (norm_nonneg
-        (iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s))) hy_nn,
-      mul_nonneg (mul_nonneg hs0 h1ms)
-        (sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ -
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)),
-      mul_nonneg h1ms (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖),
-      mul_nonneg hs0 (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)]
+  obtain ⟨htie, hδP_le, hδP, hPball⟩ :=
+    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_bounds
+      hδ₀ hδ_le hδ'_le hδ hδ' hTball hT'ball hs
+  have hwin_ineq :=
+    DifferentialGeometry.PDE.DeTurck.RicciLinearization.iteratedCovGrad_convexPerturbation_norm_sq_le
+      g₀ T T' hs
   rw
     [Analysis.Parabolic.TensorSpectral.correctionTerm0Combination_eq_order0_add_halfRiemann
     (I := I) (M := M) g₀ T T' hδ hδ' s]
@@ -679,13 +589,7 @@ theorem linearizedRicciOrderZeroCorrectionField_allOrder_tameEnvelope_interface
   refine ⟨fun i => Kle i + Kgt i, fun i => add_nonneg (hKle_nn i) (hKgt_nn i),
     ε, hε_nn, hε_cap, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i s hs
-  have hid :=
-    (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.exists_orderZero_firstOrder_correctionFields
-      (I := I) g₀ T T' hδ hδ').choose_spec.choose_spec.2.2.2.2.1
-  rw [show linearizedRicciOrderZeroCorrectionField (I := I) g₀ T T' hδ hδ' s =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0Coeff
-          (I := I) g₀ T T' hδ hδ' s
-        - linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s from hid s]
+  rw [linearizedRicciOrderZeroCorrectionField]
   have hwin_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
       (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
@@ -733,8 +637,8 @@ theorem exists_riemannPalatini_curvatureDecomposition_with_bounds
           (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
         (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
         ∃ (C0ra : ℝ → SmoothCcTensor g₀ 2 2) (C2ra : ℝ → SmoothCcTensor g₀ 4 2),
-          linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2 C0ra (δ := δ) (δ' := δ) ∧
-          linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 4 C2ra (δ := δ) (δ' := δ) ∧
+          JointlySmoothCcTensorFamily g₀ 2 2 (metricPerturbationPathDomain δ δ) C0ra ∧
+          JointlySmoothCcTensorFamily g₀ 4 2 (metricPerturbationPathDomain δ δ) C2ra ∧
           (∀ s ∈ Set.Icc (0 : ℝ) 1,
             operatorFieldApply (I := I) (M := M) g₀ 2 2
                 (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
@@ -791,7 +695,7 @@ theorem exists_riemannPalatini_curvatureDecomposition_with_bounds
         DifferentialGeometry.Analysis.Parabolic.TensorSpectral.riemannPalatiniDecompositionC2Family
           (I := I) (M := M) g₀ T hδ hδZ qA qB s,
       hjC0,
-      linearizedRicciCovariantJetJointSmoothness_smul (I := I) (M := M) g₀ 4 (2 : ℝ) _
+      JointlySmoothCcTensorFamily.smul g₀ (2 : ℝ)
         (Analysis.Parabolic.TensorSpectral.riemannPalatiniDecompositionC2Family_covariantJetJointSmoothness
           (I := I) (M := M) g₀ T hδ hδZ qA qB),
       hidRA, ?_, ?_,

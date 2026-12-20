@@ -2,16 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.IndQuasiAffine.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.OpenImmersion.Lift
-public import ReasLib.AlgebraicGeometry.Scheme.QuasiAffine.Characterization
 public import ReasLib.AlgebraicGeometry.Scheme.Topology.Spectral
 public import ReasLib.Topology.CompactOpen.Intersection
-public import ReasLib.Topology.Spectral.CompactOpenIntersection
+public import Mathlib.Topology.NhdsKer
+public import Mathlib.Topology.Spectral.ConstructibleTopology
+public import ReasLib.Topology.CompactOpen.Difference
+public import ReasLib.Topology.Category.TopCat.StableSubset
 
 /-!
 # Compact-open stages of ind-quasi-affine schemes

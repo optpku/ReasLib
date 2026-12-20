@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.MeasureTheory.Haar.HaarModulus
 import ReasLib.RepresentationTheory.Weil.Construction.OrthogonalSum
 import ReasLib.RepresentationTheory.Weil.Fock.FockVacuum
@@ -30,12 +35,12 @@ noncomputable def realCoordSum {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι
 
 /-- The linear action of U(ε) on ℂ^ι, preserving β and the measure, with multiplier Δ(g) =
 conj(det d), d the negative–negative block of g, and trivial cocycle for the Gaussian. -/
-noncomputable def realAction ε : (realHeis ε).MultiplierAction (realMeasure ι) realVac (USign ε) :=
-  ⟨by simp [↓form_mulVec_mulVec], (⟨by fun_prop, by simp [map_mulVec_haar ·.1.det_ne_zero]⟩),
+noncomputable def realAction ε : (realHeis ε).MultiplierAction (GaussianFourier.normalizedVolume ι) realVac (USign ε) :=
+  ⟨by simp [↓form_mulVec_mulVec], (⟨by fun_prop, by simp [MeasureTheory.Measure.map_mulVec_haar ·.1.det_ne_zero]⟩),
   realMultiplier, by fun_prop [realMultiplier], by simp, by simp [↓principalMinor_coe_inv],
   fun g h ↦ by
   set k := g * h; let T x := posProj ε + (1 - posProj ε) * x; let J := h.1.1.fromBlocks 0 0 k.1.1
-  have := (integral_gauss (A :=
+  have := (GaussianFourier.integral_cexp_neg_dotProduct_mulVec (A :=
     ofReal 2⁻¹ • (Jᴴ * J + fromBlocks 1 (1 + signMatrix ε) (1 - signMatrix ε) 1)) ?P 0).symm
   rw [(realCoordSum (e := .refl _) (ε ⊕ᵥ ε).comp_id).integral_eq_integral_prod,
     ← mul_eq_one_iff_inv_eq₀ (IsAccretive.det_ne_zero

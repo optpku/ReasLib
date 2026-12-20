@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.Haar.CompactDualMeasure
 
 set_option autoImplicit false
@@ -11,22 +16,36 @@ This file: Splitting a skew matrix into one column and block; Jacobian of column
 
 
 open Haar Matrix MeasureTheory Complex Fintype Module LinearMap Norms.L2Operator MatMul
-variable {n} [Fintype n] (k₀ : n)
+variable {n : Type} [Fintype n] (k₀ : n)
 set_option synthInstance.maxSize 999
 
 omit [Fintype n] in
 @[scoped simp] lemma Haar.val_ne_and_ne_val (i : Subtype (· ≠ k₀)) : i ≠ k₀ ∧ k₀ ≠ i := by lia
 
+private theorem exists_skewColumn :
+    ∃ e : ((ℝ × (Subtype (· ≠ k₀) → ℂ)) × Matrix (Subtype (· ≠ k₀)) (Subtype (· ≠ k₀)) ℝ)
+        ≃ₗ[ℝ] Matrix n n ℝ,
+      MeasurePreserving e ∧ ∀ y, e.symm y =
+        ((y k₀ k₀, fun i => skewOfReal y i.1 k₀), y.toBlock (· ≠ k₀) (· ≠ k₀)) := by
+  obtain ⟨e, he, h⟩ :=
+    ((IsGaussianVolume.realSq.prod_volume IsGaussianVolume.complexSq.pi).prod_volume
+    IsGaussianVolume.realSq.matrix).exists_measurePreserving_equiv
+    ⟨⟨fun y ↦ ((y k₀ k₀, (skewOfReal y ·.1 k₀ : Subtype (· ≠ k₀) → ℂ)),
+      y.toBlock (· ≠ k₀) (· ≠ k₀)), by aesop⟩, by aesop⟩ (by
+      intro y
+      simp [add_assoc, skewOfReal, div_pow, sum_eq_add_sum_subtype_ne _ k₀,
+        ← Finset.sum_add_distrib, RCLike.norm_sq_eq_def]
+      exact Finset.sum_congr rfl fun _ _ => by ring)
+    (by simp [finrank_matrix]; zify [@card_pos _ _ ⟨k₀⟩]; lia)
+  exact ⟨e, he, fun y => congrFun h y⟩
+
 /-- A volume-preserving real linear homeomorphism onto real n×n matrices, inverse to y ↦
 ((y_{k₀k₀}, column k₀ of `skewOfReal` y without its diagonal entry), block of y off k₀). -/
-noncomputable def skewColumnEquiv := (HasGaussianIntegral.exists_measurePreserving_equiv ⟨⟨fun y ↦
-  ((y k₀ k₀, (skewOfReal y ·.1 k₀ : Subtype (· ≠ k₀) → ℂ)),
-  y.toBlock (· ≠ k₀) (· ≠ k₀)), by aesop⟩, by aesop⟩ (by simp [add_assoc, skewOfReal,
-  div_pow, sum_eq_add_sum_subtype_ne _ k₀, ← Finset.sum_add_distrib, RCLike.norm_sq_eq_def]; grind)
-  (by simp [finrank_matrix]; zify [@card_pos _ _ ⟨k₀⟩]; lia)).choose.toContinuousLinearEquiv
+noncomputable def skewColumnEquiv := (exists_skewColumn k₀).choose.toContinuousLinearEquiv
 
 @[simp] lemma skewColumnEquiv_spec : MeasurePreserving (skewColumnEquiv k₀) ∧ ∀ y, (skewColumnEquiv
-  k₀).symm y = ((y k₀ k₀, (skewOfReal y ·.1 k₀)), y.toBlock _ _) := by simp [skewColumnEquiv]; grind
+  k₀).symm y = ((y k₀ k₀, (skewOfReal y ·.1 k₀)), y.toBlock _ _) :=
+  (exists_skewColumn k₀).choose_spec
 
 @[simp] lemma skewOfReal_skewColumnEquiv : ∀ p, letI S := skewOfReal (skewColumnEquiv k₀ p)
   S k₀ k₀ = p.1.1 * I ∧ ∀ i, S i.1 k₀ = p.1.2 i ∧ S k₀ i = -star (p.1.2 i) ∧ ∀ j, S i j.1 =

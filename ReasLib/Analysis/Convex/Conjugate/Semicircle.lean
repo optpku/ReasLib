@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -39,8 +40,8 @@ theorem semicircleObjective_apply (a : ℝ) (x xStar : Fin 1 → ℝ) :
   by_cases hx : |x 0| ≤ a
   · have hdot : x ⬝ᵥ xStar = x 0 * xStar 0 := by
       simp only [dotProduct, Fin.sum_univ_one]
-    rw [if_pos hx, if_pos hx, hdot, ← EReal.coe_sub, sub_neg_eq_add]
-  · rw [if_neg hx, if_neg hx, EReal.sub_top]
+    rw [ite_eq_left hx, ite_eq_left hx, hdot, ← EReal.coe_sub, sub_neg_eq_add]
+  · rw [ite_eq_right hx, ite_eq_right hx, EReal.sub_top]
 
 /-- The Fenchel conjugate of the negative semicircle of radius `a ≥ 0`, extended
 by top outside its closed interval, is `a * √(1 + s²)` at every dual slope `s`. -/
@@ -63,7 +64,7 @@ theorem fenchelConjugate_negSemicircle (a : ℝ) (ha : 0 ≤ a) :
     let x : Fin 1 → ℝ := fun _ => x0
     have hx : |x 0| ≤ a := hx0
     apply le_iSup_of_le x
-    rw [semicircleObjective_apply, if_pos hx]
+    rw [semicircleObjective_apply, ite_eq_left hx]
     change _ ≤ ((x0 * xStar 0 + Real.sqrt (a ^ 2 - x0 ^ 2) : ℝ) : EReal)
     rw [hvalue]
 

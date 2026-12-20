@@ -2,13 +2,27 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import ReasLib.Algebra.Module.Reflexive.Counterexample
-public import ReasLib.AlgebraicGeometry.Scheme.Module.RankOneReflexive.Tensor
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteKernel
+public import Mathlib.CategoryTheory.Monoidal.Skeleton
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Approximation
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Torsion
+public import ReasLib.AlgebraicGeometry.Scheme.Normal
+public import ReasLib.RingTheory.Flatness.LocallyFree
 
 /-!
 # A rank-one reflexive sheaf with noninvertible duality behavior

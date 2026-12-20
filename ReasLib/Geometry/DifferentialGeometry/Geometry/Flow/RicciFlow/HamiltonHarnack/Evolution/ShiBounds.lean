@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.CompactSlab
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ActualEvolution
 
@@ -8,6 +14,8 @@ noncomputable section
 universe u uE uH
 
 namespace DifferentialGeometry.PDE.RicciFlow
+
+open HamiltonHarnack
 
 open Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -249,145 +257,6 @@ theorem exists_hamiltonPerturbedBlock_slab_control
   exact ⟨K, B, C, hK, hB, hC, rfl, hCphi, hCpsiW, hCpsiU, hShi⟩
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem hamilton_bianchi_trace_at_orthonormal
-    {D : RealTimeInterval} {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : ∀ i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
-        if i = j then (1 : Real) else 0) :
-    SecondBianchiAt (I := I) (nablaRm04Field (I := I) S t x) ∧
-      NablaRmSymmAt (I := I) (nablaRm04Field (I := I) S t x) ∧
-        NablaRicTraceAt (I := I) basis
-          (fun i j => if i = j then (1 : Real) else 0)
-          (nablaRm04Field (I := I) S t x)
-          (metricNablaRic (I := I) (M := M) (S.base.metric t) x) := by
-  have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-    (I := I) (S.base.metric t) basis horth
-  simpa [nablaRm04Field, SolutionOn.family, SolutionFamily.connection,
-    SolutionFamily.rm04, metricNablaRic, metricCov, metricRm04, metricRicci,
-    DifferentialGeometry.Geometry.Curvature.metricCov,
-    DifferentialGeometry.Geometry.Curvature.metricRm04,
-    DifferentialGeometry.Geometry.Curvature.metricRicci] using
-    (DifferentialGeometry.Geometry.Connection.levi_civita_bianchi_trace_identities
-      (I := I) (M := M) (S.base.metric t) basis
-        (fun i j => if i = j then (1 : Real) else 0) hinv)
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem hamilton_nabla_rm_components_pair_symm
-    {D : RealTimeInterval} {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : ∀ i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
-        if i = j then (1 : Real) else 0) :
-    ∀ e, Rm04PairSymm (fun a b c d =>
-      nablaRm04Field (I := I) S t x
-        (vec5 (I := I) (basis e) (basis a) (basis b) (basis c) (basis d))) := by
-  have hSymm := (hamilton_bianchi_trace_at_orthonormal
-    (I := I) S t x basis horth).2.1
-  intro e
-  refine ⟨?_, ?_, ?_⟩
-  · intro a b c d
-    simpa only [vec5] using
-      hSymm.2.1 (basis e) (basis b) (basis a) (basis c) (basis d)
-  · intro a b c d
-    simpa only [vec5] using
-      hSymm.1 (basis e) (basis a) (basis b) (basis c) (basis d)
-  · intro a b c d
-    simpa only [vec5] using
-      hSymm.2.2 (basis e) (basis a) (basis b) (basis c) (basis d)
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem hamilton_rm_components_symm
-    {D : RealTimeInterval} {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (t : RealTimeInterval.RegularTime D) (x : M)
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x)) :
-    Rm04Symm (fun a b c d => S.base.rm04 (t : Real) x
-      (vec4 (I := I) (basis a) (basis b) (basis c) (basis d))) := by
-  have hRm13 := fun tau : RealTimeInterval.RegularTime D =>
-    rm13OfSolution (I := I) S (tau : Real)
-  have hLower := fun
-      (tau : RealTimeInterval.RegularTime D) (y : M) =>
-    solution_rm04LowersRm13At (I := I) S (tau : Real) y
-  have hInput := rm04InputSkew_regular
-    (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hOutput := rm04OutputSkew_regular
-    (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hPair := rm04PairSymm_regular
-    (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  have hFirst := rm04FirstBianchi_regular
-    (I := I) S S.base.rm13 S.base.rm04 hRm13 hLower t x
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro i j k l
-    simpa only [vec4] using
-      hInput (basis j) (basis i) (basis k) (basis l)
-  · intro i j k l
-    simpa only [vec4] using
-      hOutput (basis i) (basis j) (basis k) (basis l)
-  · intro i j k l
-    simpa only [vec4] using
-      hPair (basis i) (basis j) (basis k) (basis l)
-  · intro i j k l
-    simpa only [vec4] using
-      hFirst (basis i) (basis j) (basis k) (basis l)
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem hamilton_curvature_ricci_trace_components
-    {D : RealTimeInterval} {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D)
-    (t : RealTimeInterval.RegularTime D) (x : M)
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : ∀ i j,
-      (S.base.metric (t : Real)).inner x (basis i) (basis j) =
-        if i = j then (1 : Real) else 0) :
-    curvatureRicciTraceComponents
-      (fun a b c d => S.base.rm04 (t : Real) x
-        (vec4 (I := I) (basis a) (basis b) (basis c) (basis d)))
-      (fun a b => metricRicci (I := I) (M := M)
-        (S.base.metric (t : Real)) x
-          (vec2 (I := I) (basis a) (basis b))) := by
-  intro i j
-  symm
-  simpa only [SolutionOn.ricci, SolutionFamily.ricci] using
-    (ricci_diag_eq_sum_rm04_diag_of_orthonormal
-      (I := I) (S.base.metric (t : Real)) basis
-      (S.ricci (t : Real)) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real))
-      (ricciTraceOfSolution (I := I) S (t : Real))
-      (solution_rm04LowersRm13At (I := I) S (t : Real) x) horth i j)
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem hamilton_contracted_curvature_derivative_components
-    {D : RealTimeInterval} {n : Nat}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
-    (basis : Module.Basis (Fin n) Real (TangentSpace I x))
-    (horth : ∀ i j,
-      (S.base.metric t).inner x (basis i) (basis j) =
-        if i = j then (1 : Real) else 0) :
-    contractedCurvatureDerivativeComponents
-      (fun e a b c d => nablaRm04Field (I := I) S t x
-        (vec5 (I := I) (basis e) (basis a) (basis b) (basis c) (basis d)))
-      (fun a b c => metricNablaRic (I := I) (M := M)
-        (S.base.metric t) x
-          (vec3 (I := I) (basis a) (basis b) (basis c))) := by
-  intro p q r
-  have hcore := hamilton_bianchi_trace_at_orthonormal
-    (I := I) S t x basis horth
-  have hDiv := curvature_divergence_eq_hamiltonP (I := I) basis
-    (fun i j => if i = j then (1 : Real) else 0)
-    (nablaRm04Field (I := I) S t x)
-    (metricNablaRic (I := I) (M := M) (S.base.metric t) x)
-    hcore.1 hcore.2.1 hcore.2.2 (basis r) (basis q) (basis p)
-  simp only [ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
-    Finset.mem_univ, ite_true, hamiltonP_apply] at hDiv
-  rw [metricNablaRic_last_two_symm (I := I) (M := M)
-      (S.base.metric t) x (basis q) (basis r) (basis p),
-    metricNablaRic_last_two_symm (I := I) (M := M)
-      (S.base.metric t) x (basis r) (basis q) (basis p)] at hDiv
-  simpa only [vec3, vec5] using hDiv
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_hamiltonPerturbedBlock_reaction_lower_bound
     (K S0 : Real) :
     ∃ C : Real, 0 ≤ C ∧
@@ -565,12 +434,10 @@ theorem exists_hamiltonPerturbedBlock_reaction_lower_bound
     simp only [nablaRic, hamiltonPComponent, hamiltonPField_apply,
       hamiltonPAt_apply]
   have hRm : Rm04Symm R := by
-    simpa only [R] using
-      hamilton_rm_components_symm (I := I) S ⟨clock.time, ht⟩ x basis
+    exact hamilton_rm_components_symm_of_solution (I := I) S ⟨clock.time, ht⟩ x basis
   have hNablaRm : ∀ e, Rm04PairSymm (nablaR e) := by
     intro e
-    simpa only [nablaR] using
-      hamilton_nabla_rm_components_pair_symm
+    exact hamilton_nabla_rm_components_pair_symm_of_solution
         (I := I) S clock.time x basis horth e
   have hRic : ∀ a b, Ric a b = Ric b a := by
     intro a b
@@ -583,12 +450,10 @@ theorem exists_hamiltonPerturbedBlock_reaction_lower_bound
       metricNablaRic_last_two_symm (I := I) (M := M)
         (S.base.metric clock.time) x (basis a) (basis b) (basis c)
   have hTrace : curvatureRicciTraceComponents R Ric := by
-    simpa only [R, Ric] using
-      hamilton_curvature_ricci_trace_components
+    exact hamilton_curvature_ricci_trace_components_of_solution
         (I := I) S ⟨clock.time, ht⟩ x basis horth
   have hContract : contractedCurvatureDerivativeComponents nablaR nablaRic := by
-    simpa only [nablaR, nablaRic] using
-      hamilton_contracted_curvature_derivative_components
+    exact hamilton_contracted_curvature_derivative_components_of_solution
         (I := I) S clock.time x basis horth
   have hNablaPSkew : ∀ e a b c, nablaP e a b c = -nablaP e b a c := by
     intro e a b c

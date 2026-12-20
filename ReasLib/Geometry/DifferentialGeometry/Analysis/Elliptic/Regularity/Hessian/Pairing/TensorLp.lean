@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.WeakHessian
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.LaplacianDomain
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.TensorChartSmooth
@@ -80,14 +86,14 @@ private lemma chosenChartFirstWeakPartial_ae_zero_off_support
     chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α j
       =ᵐ[(volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+          chartCutoffSupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
   set V : Set EuclN := chartTargetEuclid (I := I) (M := M) α \
-    chartImagePOUTsupport (I := I) (M := M) α with hV_def
+    chartCutoffSupport (I := I) (M := M) α with hV_def
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hK_closed : IsClosed (chartImagePOUTsupport (I := I) (M := M) α) :=
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+  have hK_closed : IsClosed (chartCutoffSupport (I := I) (M := M) α) :=
+    (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed
   have hΩ_open : IsOpen Ω :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
   have hV_open : IsOpen V := hΩ_open.sdiff hK_closed
@@ -102,7 +108,7 @@ private lemma chosenChartFirstWeakPartial_ae_zero_off_support
     refine (ae_restrict_iff' hV_open.measurableSet).mpr ?_
     refine Filter.Eventually.of_forall ?_
     intro y hy
-    exact chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M) α _
+    exact chartPushed_eq_zero_off_chartCutoffSupport (I := I) (M := M) α _
       hy.1 hy.2
   have h_partial_V_ae_zero : DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
       (d := Module.finrank ℝ E) 2 j
@@ -120,7 +126,7 @@ private lemma chosenChartFirstWeakPartial_ae_zero_off_support
         (I := I) (M := M) (chartAtlasPOU I M) α
         ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
       (chartTargetEuclid (I := I) (M := M) α) := by
-    exact chartPushed_memWkp_two_of_laplacianDomain
+    exact laplacianDomain_memWkpChart_two
       (I := I) (M := M) g hu_h α
   have h_memW1p_Ω : DeGiorgi.MemW1p 2
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
@@ -215,7 +221,7 @@ private lemma chartChristoffelCorrectionWeak_ae_zero_off_support
     chartChristoffelCorrectionWeak (I := I) (M := M) (u_h := u_h) g α k l
       =ᵐ[(volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+          chartCutoffSupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
   unfold chartChristoffelCorrectionWeak
@@ -225,7 +231,7 @@ private lemma chartChristoffelCorrectionWeak_ae_zero_off_support
             chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α m y)
         =ᵐ[(volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α \
-            chartImagePOUTsupport (I := I) (M := M) α)]
+            chartCutoffSupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
     intro m
     have h_partial_ae := chosenChartFirstWeakPartial_ae_zero_off_support
@@ -234,7 +240,7 @@ private lemma chartChristoffelCorrectionWeak_ae_zero_off_support
     rw [hy, mul_zero]
   have h_sum_ae : ∀ᵐ y ∂((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)),
+          chartCutoffSupport (I := I) (M := M) α)),
       ∀ m : Fin (Module.finrank ℝ E),
         chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y) *
           chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α m y = 0 := by
@@ -254,7 +260,7 @@ private lemma chosenChartSecondWeakPartial_ae_zero_off_support
     chosenChartSecondWeakPartial (I := I) (M := M) (u_h := u_h) g α k l
       =ᵐ[(volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+          chartCutoffSupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) :=
   laplacianDomainHessianChart_ae_zero_off_support
     (I := I) (M := M) g α hu_h k l
@@ -267,7 +273,7 @@ private lemma chartTensorWeakHessianRaw_ae_zero_off_support
     chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l
       =ᵐ[(volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)]
+          chartCutoffSupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
   unfold chartTensorWeakHessianRaw
@@ -288,12 +294,12 @@ private lemma chartTensorWeakHessianRaw_memLp_chartTarget
         (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set K : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α with hK_def
+  set K : Set EuclN := chartCutoffSupport (I := I) (M := M) α with hK_def
   set V : Set EuclN := Ω \ K with hV_def
   have hK_compact : IsCompact K :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
+    chartCutoffSupport_isCompact (I := I) (M := M) α
   have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have hK_sub_Ω : K ⊆ Ω := chartImagePOUTsupport_subset_target (I := I) (M := M) α
+  have hK_sub_Ω : K ⊆ Ω := chartCutoffSupport_subset_target (I := I) (M := M) α
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
   have hV_meas : MeasurableSet V := hΩ_meas.diff hK_meas
@@ -342,12 +348,12 @@ private lemma chartTensorPairingLocal_ae_eq_cutoff
                 chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l y) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set K : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α with hK_def
+  set K : Set EuclN := chartCutoffSupport (I := I) (M := M) α with hK_def
   set V : Set EuclN := Ω \ K with hV_def
   have hΩ_meas : MeasurableSet Ω :=
     (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
   have hK_compact : IsCompact K :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
+    chartCutoffSupport_isCompact (I := I) (M := M) α
   have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
   have hV_meas : MeasurableSet V := hΩ_meas.diff hK_meas
   have h_pt_K : ∀ y ∈ K, ∀ i j k l : Fin (Module.finrank ℝ E),

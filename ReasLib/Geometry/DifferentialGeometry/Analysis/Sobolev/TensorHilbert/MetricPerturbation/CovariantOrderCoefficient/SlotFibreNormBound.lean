@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.InverseMetricDifferenceCoefficient
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.HebeyToHilbertSobolev
@@ -8,8 +14,10 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNo
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
 
+open DifferentialGeometry.TensorMetric (riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+
 open DifferentialGeometry.TensorMetric
-  (coframeS coframeS_apply exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
+  (coframeS coframeS_apply exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent
     riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Spectral
@@ -33,8 +41,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.PDE.RicciFlow
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.TensorRSNabla
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-  (metricCauchySchwarzBound ccTensorBilinSymm)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -315,9 +321,9 @@ theorem riemannianFiberNormSq_bilinearSlotInsertCLM_le
       ((Module.finrank ℝ E : ℝ)) ^ (s + 1 + 1) * B := by
   classical
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ (s + 1) (s + 1 + 1) x
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ (s + 1) (s + 1 + 1) x
     (show TensorRSSpace (s + 1) (s + 1 + 1) I x from
       TensorRSSpace.ofCLM (bilinearSlotInsertCLM (I := I) (M := M) s x Term)) e bse hnE hbse horth]
   rw [Finset.sum_comm]
@@ -360,7 +366,7 @@ private lemma riemannianFiberNormSq_termSlotFib_eq_sum_normSq_frame
       (n : ℝ) ^ s * ∑ p : Fin n × Fin n,
         g₀.inner x (Term (e p.1) (e p.2)) (Term (e p.1) (e p.2)) := by
   classical
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ (s + 1) (s + 1 + 1) x
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ (s + 1) (s + 1 + 1) x
     (show TensorRSSpace (s + 1) (s + 1 + 1) I x from
       TensorRSSpace.ofCLM (bilinearSlotInsertCLM (I := I) (M := M) s x Term)) e bse hn hbse horth]
   rw [Finset.sum_comm]
@@ -419,7 +425,7 @@ theorem riemannianFiberNormSq_termSlotFib_spectator_eq
             TensorRSSpace.ofCLM (bilinearSlotInsertCLM (I := I) (M := M) 0 x Term)) := by
   classical
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   rw [riemannianFiberNormSq_termSlotFib_eq_sum_normSq_frame (I := I) g₀ x s Term e bse hnE hbse horth hpars]
   rw [riemannianFiberNormSq_termSlotFib_eq_sum_normSq_frame (I := I) g₀ x 0 Term e bse hnE hbse horth hpars]

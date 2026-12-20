@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,7 +11,7 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.Exact
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
 /-!
 # Ideal subobjects on affine spectra

@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,7 +11,6 @@ module
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Additive
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Basic
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Colimit.Point
 public import ReasLib.CategoryTheory.Functor.Derived.Model
 import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 import Mathlib.Tactic.CrossRefAttribute

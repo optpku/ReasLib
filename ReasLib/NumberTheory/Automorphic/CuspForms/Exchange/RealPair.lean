@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.MixedModel.RapidSections
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.LowRankIdentity
 
@@ -25,7 +30,7 @@ lemma exists_rapid_with_realSlice {t'} (V' : Space E a t') (τ : _ → ℝ) (c :
   ∃ κ Λ, IsRapidDatum Λ ∧ realSlice D.symm V' 0 Λ = v ∧ ∀ x,
   (isAdapted_homSource D V').mixedModel.slice x Λ = (τ x • (κ : ℂ)) • realWeil 1 v := by
   peel 1 (ofReal_ne_zero.2 (c.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
-    (μ := realMeasure _) k h o).ne').isUnit.dvd
+    (μ := GaussianFourier.normalizedVolume _) k h o).ne').isUnit.dvd
   refine (exists_section _ (c.smul_const _) k.smul_right contDiff_const hv).imp fun _ ↦
     .imp_right fun l ↦ ⟨eq_of_integrated_zeroTerm_eq (isAdapted_homSource D.symm V') fun f ↦ ?_, l⟩
   erw [← zeroTerm_integrated, symm_homSource_zeroTerm_eq_integral,
@@ -128,7 +133,7 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
     simp [-val_map_apply]]
   by_cases o : σ y = 0; simp [τ, o]
   simp +zetaDelta [𝔠.hasWeight.baseChange_apply_inf, ideleAbs_eq_prod_of_v_eq_one, ← conj_mul',
-    ← hu o, rep_apply_apply, ← norm_prod, thetaIntegral,
+    ← hu o, MonoidHom.apply_apply_eq_mul, ← norm_prod, thetaIntegral,
     ← map_mul, pow_mul, hj, pow_add, ← thetaLarge_eq_apply_one_of_even_rank D₁ 𝔠 hn r₁ ‹_›, congrFun
     ‹_ = _›, prod_pow, comp_def, -norm_pow, thetaOnRealData_boxProd_eq_mul, _root_.zpow_mul,
     div_pow, ↓← ec o, mul_pow, pow_right_comm _ 2, Pi.mul_def, mul_assoc, ← map_inv,

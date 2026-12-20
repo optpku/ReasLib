@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Yijie Wang, Yuhao Jiang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -65,11 +66,11 @@ lemma Set.neg_rayRecessionCone_inter_eq_of_dual_le_one
   · rintro ⟨hyneg, hypos⟩
     have hypos' : ∀ φ ∈ Cpolar, φ y ≤ 0 := by
       have : y ∈ {y : E | ∀ φ ∈ Cpolar, φ y ≤ 0} := by simpa [hrec] using hypos
-      simpa [Set.mem_setOf_eq] using this
+      simpa [Set.mem_ofPred_eq] using this
     have hyneg' : ∀ φ ∈ Cpolar, φ (-y) ≤ 0 := by
       have hyneg' : (-y) ∈ Set.rayRecessionCone ℝ C := by simpa using hyneg
       have : (-y) ∈ {y : E | ∀ φ ∈ Cpolar, φ y ≤ 0} := by simpa [hrec] using hyneg'
-      simpa [Set.mem_setOf_eq] using this
+      simpa [Set.mem_ofPred_eq] using this
     -- Combine `φ y ≤ 0` and `φ (-y) ≤ 0` to get `φ y = 0`.
     show ∀ φ ∈ Cpolar, φ y = 0
     intro φ hφ
@@ -89,11 +90,11 @@ lemma Set.neg_rayRecessionCone_inter_eq_of_dual_le_one
       simp [map_neg, this]
     have hypos : y ∈ Set.rayRecessionCone ℝ C := by
       have : y ∈ {y : E | ∀ φ ∈ Cpolar, φ y ≤ 0} := by
-        simpa [Set.mem_setOf_eq] using hypos'
+        simpa [Set.mem_ofPred_eq] using hypos'
       simpa [hrec] using this
     have hyneg : (-y) ∈ Set.rayRecessionCone ℝ C := by
       have : (-y) ∈ {y : E | ∀ φ ∈ Cpolar, φ y ≤ 0} := by
-        simpa [Set.mem_setOf_eq] using hyneg'
+        simpa [Set.mem_ofPred_eq] using hyneg'
       simpa [hrec] using this
     exact ⟨by simpa using hyneg, hypos⟩
 
@@ -117,7 +118,7 @@ lemma Submodule.dualCoannihilator_span_eq_span_lineality
       simpa [Submodule.coe_dualCoannihilator_span] using hx'
     have hxlin : x ∈ (-Set.rayRecessionCone ℝ C) ∩ Set.rayRecessionCone ℝ C := by
       have : x ∈ {y : E | ∀ φ ∈ Cpolar, φ y = 0} := by
-        simpa [Set.mem_setOf_eq] using hx0
+        simpa [Set.mem_ofPred_eq] using hx0
       simpa [hlin] using this
     exact Submodule.subset_span hxlin
   · intro hx
@@ -128,7 +129,7 @@ lemma Submodule.dualCoannihilator_span_eq_span_lineality
       intro z hz
       have hz0 : ∀ φ ∈ Cpolar, φ z = 0 := by
         have : z ∈ {y : E | ∀ φ ∈ Cpolar, φ y = 0} := by simpa [hlin] using hz
-        simpa [Set.mem_setOf_eq] using this
+        simpa [Set.mem_ofPred_eq] using this
       -- Turn `∀ φ ∈ Cpolar, φ z = 0` into membership in the coannihilator.
       simpa [Submodule.coe_dualCoannihilator_span] using hz0
     exact (Submodule.span_le.2 hsub) hx
@@ -168,12 +169,12 @@ lemma Set.neg_rayRecessionCone_polar_inter_eq
   · rintro ⟨hneg, hpos⟩
     have hpos' : ∀ x ∈ C, ψ x ≤ 0 := by
       have : ψ ∈ {ψ : Module.Dual ℝ E | ∀ x ∈ C, ψ x ≤ 0} := by simpa [hrec] using hpos
-      simpa [Set.mem_setOf_eq] using this
+      simpa [Set.mem_ofPred_eq] using this
     have hneg' : ∀ x ∈ C, (-ψ) x ≤ 0 := by
       have hneg_mem : (-ψ) ∈ Set.rayRecessionCone ℝ Cpolar := by simpa using hneg
       have : (-ψ) ∈ {ψ : Module.Dual ℝ E | ∀ x ∈ C, ψ x ≤ 0} := by simpa [hrec] using hneg_mem
-      simpa [Set.mem_setOf_eq] using this
-    refine Set.mem_setOf.2 ?_
+      simpa [Set.mem_ofPred_eq] using this
+    refine Set.mem_ofPred.2 ?_
     intro x hxC
     have hle : ψ x ≤ 0 := hpos' x hxC
     have hge : 0 ≤ ψ x := by
@@ -191,11 +192,11 @@ lemma Set.neg_rayRecessionCone_polar_inter_eq
       simp [this]
     have hpos : ψ ∈ Set.rayRecessionCone ℝ Cpolar := by
       have : ψ ∈ {ψ : Module.Dual ℝ E | ∀ x ∈ C, ψ x ≤ 0} := by
-        simpa [Set.mem_setOf_eq] using hpos'
+        simpa [Set.mem_ofPred_eq] using hpos'
       simpa [hrec] using this
     have hneg_mem : (-ψ) ∈ Set.rayRecessionCone ℝ Cpolar := by
       have : (-ψ) ∈ {ψ : Module.Dual ℝ E | ∀ x ∈ C, ψ x ≤ 0} := by
-        simpa [Set.mem_setOf_eq] using hneg'
+        simpa [Set.mem_ofPred_eq] using hneg'
       simpa [hrec] using this
     exact ⟨by simpa using hneg_mem, hpos⟩
 
@@ -216,27 +217,27 @@ lemma Submodule.dualAnnihilator_span_eq_span_polar_lineality
   · intro ψ hψ
     have hker : C ⊆ LinearMap.ker ψ := by
       change ψ ∈ ((Submodule.span ℝ C).dualAnnihilator : Set (Module.Dual ℝ E)) at hψ
-      simpa only [Submodule.coe_dualAnnihilator_span, Set.mem_setOf_eq] using hψ
+      simpa only [Submodule.coe_dualAnnihilator_span, Set.mem_ofPred_eq] using hψ
     have hψ0 : ∀ x ∈ C, ψ x = 0 := by
       intro x hxC
       have : x ∈ LinearMap.ker ψ := hker hxC
       simpa [LinearMap.mem_ker] using this
     have hmem : ψ ∈ (-Set.rayRecessionCone ℝ Cpolar) ∩ Set.rayRecessionCone ℝ Cpolar := by
       have : ψ ∈ {ψ : Module.Dual ℝ E | ∀ x ∈ C, ψ x = 0} := by
-        simpa [Set.mem_setOf_eq] using hψ0
+        simpa [Set.mem_ofPred_eq] using hψ0
       simpa [hlin] using this
     exact Submodule.subset_span hmem
   · refine Submodule.span_le.2 ?_
     intro ψ hψ
     have hψ0 : ∀ x ∈ C, ψ x = 0 := by
       have : ψ ∈ {ψ : Module.Dual ℝ E | ∀ x ∈ C, ψ x = 0} := by simpa [hlin] using hψ
-      simpa [Set.mem_setOf_eq] using this
+      simpa [Set.mem_ofPred_eq] using this
     have hker : C ⊆ LinearMap.ker ψ := by
       intro x hxC
       have hx0 : ψ x = 0 := hψ0 x hxC
       simp [LinearMap.mem_ker, hx0]
     change ψ ∈ ((Submodule.span ℝ C).dualAnnihilator : Set (Module.Dual ℝ E))
-    simpa only [Submodule.coe_dualAnnihilator_span, Set.mem_setOf_eq] using hker
+    simpa only [Submodule.coe_dualAnnihilator_span, Set.mem_ofPred_eq] using hker
 
 /-- Orthogonality relation (dual direction): the span of the lineality subspace of `polar C`
 is the dual annihilator of `span C`. -/

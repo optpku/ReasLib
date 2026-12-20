@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Matrix
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -155,8 +160,8 @@ private lemma chartGramMatrix_alpha_eq_PGPt
       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) =
       DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x k l := by
     rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-    rw [chartBasisVecFiber_self (I := I) x k]
-    rw [chartBasisVecFiber_self (I := I) x l]
+    rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x k]
+    rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x l]
   rw [h_inner]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]

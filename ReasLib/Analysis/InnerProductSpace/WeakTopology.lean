@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, fixed-point-iterations-in-lean, Yantao Li
+Source: https://github.com/TTony2019/fixed-point-iterations-in-lean
 -/
 
 module

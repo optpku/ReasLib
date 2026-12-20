@@ -2,13 +2,15 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import ReasLib.Analysis.InnerProductSpace.Cocoercive
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import ReasLib.Analysis.Normed.FiniteSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -35,36 +37,6 @@ open ContinuousLinearMap
 open scoped BigOperators InnerProductSpace
 
 noncomputable section
-
-section
-
-variable {ι : Type v} {H : Type u}
-variable [Fintype ι] [NormedAddCommGroup H]
-
-/-- For positive weights summing to one, the squared norm of a finite sum is bounded by
-the inverse-weighted sum of the squared norms. -/
--- Proof step: first bound `‖∑ zᵢ‖` by `∑ ‖zᵢ‖`, then apply the scalar weighted
--- Cauchy-Schwarz inequality to the nonnegative family `‖zᵢ‖`.
-private lemma norm_sum_sq_le_weighted_sum_inv
-    (α : ι → ℝ) (z : ι → H) (hαpos : ∀ i, 0 < α i) (hαsum : ∑ i, α i = 1) :
-    ‖∑ i, z i‖ ^ (2 : ℕ) ≤ ∑ i, (1 / α i) * ‖z i‖ ^ (2 : ℕ) := by
-  have hnorm :
-      ‖∑ i, z i‖ ≤ ∑ i, ‖z i‖ := by
-    exact norm_sum_le Finset.univ z
-  have hsq_norm :
-      ‖∑ i, z i‖ ^ (2 : ℕ) ≤ (∑ i, ‖z i‖) ^ (2 : ℕ) := by
-    exact pow_le_pow_left₀ (norm_nonneg _) hnorm 2
-  have hscalar :
-      (∑ i, ‖z i‖) ^ (2 : ℕ) / ∑ i, α i ≤ ∑ i, ‖z i‖ ^ (2 : ℕ) / α i := by
-    exact Finset.sq_sum_div_le_sum_sq_div Finset.univ (fun i ↦ ‖z i‖)
-      (g := α) (fun i _ ↦ hαpos i)
-  have hweighted :
-      (∑ i, ‖z i‖) ^ (2 : ℕ) ≤ ∑ i, ‖z i‖ ^ (2 : ℕ) / α i := by
-    simpa [hαsum] using hscalar
-  exact hsq_norm.trans <| by
-    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hweighted
-
-end
 
 section
 
@@ -223,14 +195,15 @@ theorem CocoerciveOn.adjointCompSum
     intro i
     have hLi_pos : 0 < ‖L i‖ := norm_pos_iff.mpr (hL i)
     dsimp [α]
-    field_simp [hβ_pos.ne', hLi_pos.ne', (hβi i).ne'] <;> ring
+    field_simp [hβ_pos.ne', hLi_pos.ne', (hβi i).ne']
   have hweighted :
       β * ‖ContinuousLinearMap.adjointCompSum L T x -
         ContinuousLinearMap.adjointCompSum L T y‖ ^ (2 : ℕ) ≤
         ∑ i, (βi i / ‖L i‖ ^ (2 : ℕ)) * ‖z i‖ ^ (2 : ℕ) := by
     have hnorm :
-        ‖∑ i, z i‖ ^ (2 : ℕ) ≤ ∑ i, (1 / α i) * ‖z i‖ ^ (2 : ℕ) :=
-      norm_sum_sq_le_weighted_sum_inv α z hαpos hαsum
+        ‖∑ i, z i‖ ^ (2 : ℕ) ≤ ∑ i, (1 / α i) * ‖z i‖ ^ (2 : ℕ) := by
+      simpa only [hαsum, one_mul, div_eq_mul_inv, mul_comm] using
+        Finset.univ.norm_sum_sq_le_sum_mul_sum_div z α (fun i _ => hαpos i)
     have hβ_nonneg : 0 ≤ β := le_of_lt hβ_pos
     calc
       β * ‖ContinuousLinearMap.adjointCompSum L T x -

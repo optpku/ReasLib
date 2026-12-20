@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,7 +14,6 @@ public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived
-public import ReasLib.RingTheory.CotangentComplex.Functoriality
 public import ReasLib.AlgebraicGeometry.Scheme.Module.CotangentComplex.OverRing
 public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.NaiveDifferentials
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentComplex.Homology

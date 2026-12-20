@@ -2,14 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AffineOver.Pretopology
 public import Mathlib.CategoryTheory.Sites.Finite
-public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fppf.Refinement
-public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fppf.Stability
 
 /-!
 # The big affine fppf site

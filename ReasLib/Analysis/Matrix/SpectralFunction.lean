@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -42,11 +44,11 @@ class IsSpectralFunction {n : ℕ}
     extends IsProperExtendedRealFunction g where
   associatedFunction_exists :
     ∃ f : (Fin n → ℝ) → EReal, IsProperExtendedRealFunction f ∧
-      ∀ X : {A : Matrix (Fin n) (Fin n) ℝ // Matrix.IsSymm A}, g X = f (symmetricEigenvalues X)
+      ∀ X : {A : Matrix (Fin n) (Fin n) ℝ // Matrix.IsSymm A}, g X = f X.property.isHermitian_of_real.eigenvalues
 
 -- Proof sketch: unpack `Function.IsSpectralFunction`; it consists exactly of properness of `g`
 -- together with the existence of a proper function on `ℝ^n` whose composition with
--- `symmetricEigenvalues` recovers `g`.
+-- `Matrix.IsHermitian.eigenvalues` recovers `g`.
 /-- A function on real symmetric matrices is spectral exactly when it is proper and equals a proper
 profile on `ℝ^n` composed with the Hermitian eigenvalue-coordinate map. -/
 theorem isSpectralFunction_iff_exists_associatedFunction {n : ℕ}
@@ -54,7 +56,7 @@ theorem isSpectralFunction_iff_exists_associatedFunction {n : ℕ}
     IsSpectralFunction g ↔
       IsProperExtendedRealFunction g ∧
         ∃ f : (Fin n → ℝ) → EReal, IsProperExtendedRealFunction f ∧
-          ∀ X : {A : Matrix (Fin n) (Fin n) ℝ // Matrix.IsSymm A}, g X = f (symmetricEigenvalues X) := by
+          ∀ X : {A : Matrix (Fin n) (Fin n) ℝ // Matrix.IsSymm A}, g X = f X.property.isHermitian_of_real.eigenvalues := by
   constructor
   · intro hg
     -- Read the properness field and the associated eigenvalue factorization directly from the
@@ -93,7 +95,7 @@ instance instIsSpectralFunctionOfNatEReal {n : ℕ} :
       · -- The zero vector witnesses a finite associated-function value.
         refine ⟨0, ?_⟩
         simp [effective_domain]
-    · -- Composing the constant zero profile with `symmetricEigenvalues` is still the zero function.
+    · -- Composing the constant zero profile with `Matrix.IsHermitian.eigenvalues` is still the zero function.
       intro X
       simp
 

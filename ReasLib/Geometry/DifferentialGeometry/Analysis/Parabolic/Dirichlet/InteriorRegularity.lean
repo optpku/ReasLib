@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Distribution.WeakDerivative.Divergence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalDivergence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEnergy
@@ -780,7 +786,7 @@ theorem IsWeakEvolutionSolution.exists_lp_symmetric_weak_second_deriv
     (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t))
   have hk := DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub
     (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t))
-  exact DifferentialGeometry.Analysis.Sobolev.ae_eq_of_weak_second_deriv_comm hΩ₀
+  exact MeasureTheory.ae_eq_of_weak_second_deriv_comm hΩ₀
     (ae_restrict_mem hΩ₀.measurableSet) (EuclideanSpace.single i 1) (EuclideanSpace.single k 1)
     hi hk hik hki (hikLp.locallyIntegrable (by norm_num))
       (hkiLp.locallyIntegrable (by norm_num))

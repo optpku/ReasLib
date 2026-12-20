@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,10 +12,14 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.OpenImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiSeparated.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Admissible
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.FourierMukai.Naturality
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
 
 /-!
 # Changing a factor of a Fourier–Mukai fiber product

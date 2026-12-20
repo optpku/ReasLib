@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,8 +13,9 @@ public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.StrongRimSchlessinger
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.InfinitesimalAutomorphisms
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Lifts
 
 /-!
 # Lifts to trivial square-zero extensions

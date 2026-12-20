@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.KoszulCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
@@ -765,7 +771,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 noncomputable def symmAbsorbedPrincipalCoeffPure (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 4 2 :=
   symmAbsorbedCoeff (I := I) (M := M) g₀ 2
-    (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)
+    (pureTrace g₀ g₁ 2)
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (0 : Fin 2) 1) S 2))
 
@@ -779,10 +785,10 @@ theorem symmAbsorbedPrincipalCoeffPure_operatorFieldApplication_eq (g₀ g₁ : 
           (iteratedCovGrad (I := I) g₀ 0 2 2 S)) x v =
       unitModel (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)
+          (pureTrace g₀ g₁ 2)
           (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ S))) x v := by
   exact symmAbsorbedCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ 2 S
-    (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)
+    (pureTrace g₀ g₁ 2)
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (0 : Fin 2) 1) S 2))
     (Classical.choose_spec (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀

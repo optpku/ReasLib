@@ -1,5 +1,10 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/BoxTransport/Computation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Glue
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.BoxTransport.Definitions
 import ReasLib.Computability.PrimrecNat
 
@@ -297,86 +302,6 @@ theorem qExp_error (q : QCode) (N : ℕ) :
   push_cast
   exact (real_exp_taylor_bound _ _ h.1).trans h.2
 
-end BoxTransport.Routing.Computation
-
-open scoped BigOperators ContDiff
-namespace BoxTransport.Routing.Computation
-
-noncomputable def flatTerm (m : ℕ) (x : ℝ) : ℝ := x⁻¹ ^ m * expNegInvGlue x
-
-@[simp] theorem flatTerm_zero_index : flatTerm 0 = expNegInvGlue := by
-  funext x
-  simp [flatTerm]
-
-theorem flatTerm_zero {m : ℕ} {x : ℝ} (hx : x ≤ 0) : flatTerm m x = 0 := by
-  simp [flatTerm, expNegInvGlue.zero_of_nonpos hx]
-
-theorem contDiff_flatTerm (m : ℕ) : ContDiff ℝ ∞ (flatTerm m) := by
-  convert! (expNegInvGlue.contDiff_polynomial_eval_inv_mul (n := ⊤) (Polynomial.X ^ m)) using 1
-  ext x
-  simp only [flatTerm, Polynomial.eval_pow, Polynomial.eval_X]
-
-theorem hasDerivAt_flatTerm (m : ℕ) (x : ℝ) :
-    HasDerivAt (flatTerm m) (flatTerm (m + 2) x - m * flatTerm (m + 1) x) x := by
-  convert expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul (Polynomial.X ^ m) x using 1
-  · ext y
-    simp [flatTerm]
-  · cases m with
-    | zero => simp [flatTerm]
-    | succ m =>
-      rw [Polynomial.derivative_X_pow]
-      simp only [flatTerm, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X,
-        Polynomial.eval_sub, Polynomial.eval_C, Nat.succ_sub_one, Nat.cast_succ]
-      simp only [pow_succ]
-      ring
-
-theorem flatTerm_nonneg (m : ℕ) (x : ℝ) : 0 ≤ flatTerm m x := by
-  by_cases hx : x ≤ 0
-  · rw [flatTerm_zero hx]
-  · unfold flatTerm
-    have : 0 ≤ x⁻¹ := inv_nonneg.mpr (le_of_not_ge hx)
-    exact mul_nonneg (pow_nonneg this _) (expNegInvGlue.nonneg x)
-
-theorem flatTerm_bound (m : ℕ) (x : ℝ) : |flatTerm m x| ≤ (m.factorial : ℝ) := by
-  rw [abs_of_nonneg (flatTerm_nonneg m x)]
-  by_cases hx : x ≤ 0
-  · rw [flatTerm_zero hx]
-    positivity
-  have hv : 0 ≤ x⁻¹ := le_of_lt (inv_pos.mpr (lt_of_not_ge hx))
-  have hterm : x⁻¹ ^ m / (m.factorial : ℝ) ≤ Real.exp x⁻¹ := by
-    apply le_trans _ (Real.sum_le_exp_of_nonneg hv (m + 1))
-    exact Finset.single_le_sum (f := fun i : ℕ => x⁻¹ ^ i / (i.factorial : ℝ))
-      (fun i _ => by positivity) (Finset.mem_range.mpr (Nat.lt_succ_self m))
-  have hm : (0 : ℝ) < m.factorial := by exact_mod_cast Nat.factorial_pos m
-  have hmul := mul_le_mul_of_nonneg_right ((div_le_iff₀ hm).mp hterm)
-    (Real.exp_pos (-x⁻¹)).le
-  have he : Real.exp x⁻¹ * Real.exp (-x⁻¹) = 1 := by rw [← Real.exp_add]; simp
-  unfold flatTerm expNegInvGlue
-  rw [ite_eq_right hx]
-  nlinarith [he]
-
-def flatLipschitzBound (m : ℕ) : ℕ := (m + 2).factorial + m * (m + 1).factorial
-
-theorem flatTerm_lipschitz (m : ℕ) : LipschitzWith (flatLipschitzBound m) (flatTerm m) := by
-  apply lipschitzWith_of_nnnorm_deriv_le ((contDiff_flatTerm m).differentiable (by simp))
-  intro x
-  rw [(hasDerivAt_flatTerm m x).deriv]
-  apply NNReal.coe_le_coe.mp
-  simp only [coe_nnnorm, Real.norm_eq_abs, flatLipschitzBound,
-    Nat.cast_add, Nat.cast_mul]
-  calc
-    |flatTerm (m + 2) x - (m : ℝ) * flatTerm (m + 1) x| ≤
-        |flatTerm (m + 2) x| + |(m : ℝ) * flatTerm (m + 1) x| := abs_sub _ _
-    _ ≤ (m + 2).factorial + (m : ℝ) * (m + 1).factorial := by
-      simp only [abs_mul, Nat.abs_cast]
-      
-      gcongr <;> exact flatTerm_bound _ _
-
-end BoxTransport.Routing.Computation
-
-open scoped BigOperators ContDiff
-namespace BoxTransport.Routing.Computation
-
 theorem computable_ite {α β} [Primcodable α] [Primcodable β]
     {p : α → Prop} [DecidablePred p] {f g : α → β}
     (hp : ComputablePred p) (hf : Computable f) (hg : Computable g) :
@@ -412,10 +337,10 @@ theorem computable_qFlat : Computable qFlat := by
         (Primrec.succ.comp (primrec_qBound.comp hw)))).to_comp)
 
 theorem qFlat_error (m : ℕ) (q : QCode) (N : ℕ) :
-    |flatTerm m (Qval q) - (Qval (qFlat (m, q, N)) : ℝ)| ≤ ((N : ℝ) + 1)⁻¹ := by
+    |expNegInvGlue.invPowMul m (Qval q) - (Qval (qFlat (m, q, N)) : ℝ)| ≤ ((N : ℝ) + 1)⁻¹ := by
   by_cases hq : qLe q qZero
   · rw [qFlat, ite_eq_left hq, Qval_zero, Rat.cast_zero, sub_zero,
-      flatTerm_zero (by exact_mod_cast (show Qval q ≤ 0 from by simpa using (qLe_iff q qZero).1 hq)), abs_zero]
+      expNegInvGlue.invPowMul_eq_zero_of_nonpos (by exact_mod_cast (show Qval q ≤ 0 from by simpa using (qLe_iff q qZero).1 hq)), abs_zero]
     positivity
   have hp : (0 : ℝ) < Qval q := by
     exact_mod_cast lt_of_not_ge (by simpa only [qLe_iff, Qval_zero] using hq)
@@ -427,11 +352,11 @@ theorem qFlat_error (m : ℕ) (q : QCode) (N : ℕ) :
   have he := qExp_error (qNeg (qInv q)) ((N + 1) * (B + 1))
   rw [hx] at he
   rw [qFlat, ite_eq_right hq]
-  change |flatTerm m (Qval q) - (Qval (qMul w
+  change |expNegInvGlue.invPowMul m (Qval q) - (Qval (qMul w
     (qExp (qNeg (qInv q), (N + 1) * (B + 1)))) : ℝ)| ≤ _
   rw [Qval_mul, Rat.cast_mul]
-  have ht : flatTerm m (Qval q) = (Qval w : ℝ) * Real.exp (-(Qval q : ℝ)⁻¹) := by
-    simp only [flatTerm, expNegInvGlue, not_le.mpr hp, ↓reduceIte, hw]
+  have ht : expNegInvGlue.invPowMul m (Qval q) = (Qval w : ℝ) * Real.exp (-(Qval q : ℝ)⁻¹) := by
+    simp only [expNegInvGlue.invPowMul, expNegInvGlue, not_le.mpr hp, ↓reduceIte, hw]
   rw [ht, ← mul_sub, abs_mul]
   apply le_trans (mul_le_mul hB he (abs_nonneg _) (Nat.cast_nonneg B))
   push_cast

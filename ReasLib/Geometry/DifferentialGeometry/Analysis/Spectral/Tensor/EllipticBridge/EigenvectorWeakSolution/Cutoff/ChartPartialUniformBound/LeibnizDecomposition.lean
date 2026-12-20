@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.UniformBound
 open DifferentialGeometry.Geometry.Connection
@@ -105,25 +111,6 @@ def cutoffLowerOrderTerm
       covDerivLowerOrderTerm (I := I) (M := M) g r s S α k Idx Jdx y
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma chartPushedRaw_cutoff_mul_raw_eq_cutoffComponent
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {y : EuclN}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    chartPushedRaw (I := I) (M := M) α
-          (⇑(chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯)) y *
-        tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
-      cutoffComponentEuclid (I := I) (M := M) g r s S α Idx Jdx y := by
-  classical
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α
-      (⇑(chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯)) hy,
-    cutoffComponentEuclid_apply_of_mem (I := I) (M := M) g r s S α Idx Jdx hy]
-  rfl
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma cutoffLowerOrderTerm_eq_linearCombination
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
@@ -137,17 +124,9 @@ lemma cutoffLowerOrderTerm_eq_linearCombination
             (Fin s → Fin (Module.finrank ℝ E)),
         covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 y *
           cutoffComponentEuclid (I := I) (M := M) g r s S α p.1 p.2 y := by
-  classical
-  unfold cutoffLowerOrderTerm
-  rw [covDerivComponent_lowerOrder_eq_linearCombination
-    (I := I) (M := M) g r s S α m Idx Jdx y, Finset.mul_sum]
-  refine Finset.sum_congr rfl (fun p _ => ?_)
-  rw [← mul_assoc, mul_comm (chartPushedRaw (I := I) (M := M) α
-        (⇑(chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯)) y)
-      (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 y),
-    mul_assoc,
-    chartPushedRaw_cutoff_mul_raw_eq_cutoffComponent (I := I) (M := M)
-      g r s S α p.1 p.2 hy]
+  exact localized_lowerOrderTerm_eq_sum g r s S α m Idx Jdx (chartKernelCutoff (I := I) α)
+    (fun p => cutoffComponentEuclid g r s S α p.1 p.2) hy
+    (fun p => cutoffComponentEuclid_eq_cutoff_mul_rawPushed g r s S α p.1 p.2 hy)
 
 end TensorSpectral
 end Parabolic

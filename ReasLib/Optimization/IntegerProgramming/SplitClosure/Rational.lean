@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -944,8 +945,8 @@ private lemma existsFiniteRationalMinimalMixedCutCoefficients
             (a i : ℝ) / N}
   have hpwo : Encoded.IsPWO := Set.isPWO_of_wellQuasiOrderedLE Encoded
   have hminimalFinite : {a | Minimal (fun x ↦ x ∈ Encoded) a}.Finite :=
-    (setOf_minimal_antichain (fun x ↦ x ∈ Encoded)).finite_of_partiallyWellOrderedOn
-      (hpwo.mono (setOf_minimal_subset _))
+    (setOfPred_minimal_antichain (fun x ↦ x ∈ Encoded)).finite_of_partiallyWellOrderedOn
+      (hpwo.mono (setOfPred_minimal_subset _))
   obtain ⟨t, a, _, haRange⟩ := hminimalFinite.fin_param
   have haEncoded : ∀ k, a k ∈ Encoded := by
     intro k

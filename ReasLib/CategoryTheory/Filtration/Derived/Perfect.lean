@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -25,33 +32,33 @@ noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 open ComplexShape
-open scoped DecreasingFilteredObject.Finite ZeroObject
+open scoped ZeroObject
 
 universe u
 
-namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived.Quotient
+namespace CategoryTheory.FilteredObject.FiniteDerived.Quotient
 
 variable {Λ : Type u} [Ring Λ]
 variable [CategoryWithHomology (GradedObject ℤ (ModuleCat.{u} Λ))]
 
 /-- The image of a cochain complex of finite filtered modules in `DF(ModuleCat Λ)`. -/
 noncomputable abbrev ofCochainComplex
-    (L : CochainComplex (Filᶠ(ModuleCat.{u} Λ)) ℤ) :
+    (L : CochainComplex (FilteredObject.Finite (ModuleCat.{u} Λ) ℤᵒᵖ) ℤ) :
     Category (ModuleCat.{u} Λ) :=
   (functor (ModuleCat.{u} Λ)).obj
-    ((HomotopyCategory.quotient (Filᶠ(ModuleCat.{u} Λ)) (up ℤ)).obj L)
+    ((HomotopyCategory.quotient (FilteredObject.Finite (ModuleCat.{u} Λ) ℤᵒᵖ) (up ℤ)).obj L)
 
-end CategoryTheory.DecreasingFilteredObject.FiniteDerived.Quotient
+end CategoryTheory.FilteredObject.FiniteDerived.Quotient
 
-namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived
+namespace CategoryTheory.FilteredObject.FiniteDerived
 
 variable {Λ : Type u} [Ring Λ]
 variable [CategoryWithHomology (GradedObject ℤ (ModuleCat.{u} Λ))]
 
 /-- An object of `DF(ModuleCat Λ)` is perfect if it is isomorphic to the image of a
-bounded cochain complex of filtered finite projective objects of `Filᶠ(ModuleCat Λ)`. -/
+bounded cochain complex of filtered finite projective objects of `FilteredObject.Finite (ModuleCat Λ) ℤᵒᵖ`. -/
 def IsPerfect (K : Quotient.Category (ModuleCat.{u} Λ)) : Prop :=
-  ∃ (L : CochainComplex (Filᶠ(ModuleCat.{u} Λ)) ℤ)
+  ∃ (L : CochainComplex (FilteredObject.Finite (ModuleCat.{u} Λ) ℤᵒᵖ) ℤ)
     (_ : K ≅ Quotient.ofCochainComplex L),
     CochainComplex.IsBoundedFilteredFiniteProjective L
 
@@ -61,7 +68,7 @@ variable [HasDerivedCategory (GradedObject ℤ (ModuleCat.{u} Λ))]
 
 end IsPerfect
 
-end CategoryTheory.DecreasingFilteredObject.FiniteDerived
+end CategoryTheory.FilteredObject.FiniteDerived
 
 namespace CategoryTheory.HomotopyCategory.FilteredPerfect
 

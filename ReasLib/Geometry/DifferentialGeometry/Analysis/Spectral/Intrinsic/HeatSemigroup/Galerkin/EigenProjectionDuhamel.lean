@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection.TimeL2EigenProjection
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
 
@@ -120,7 +126,7 @@ private lemma homModeCoeFn {a T : ℝ}
     ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) =ᵐ[timeMeasure T]
       fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
         u₀.coeff i :=
-  coeFn_ofContinuousOn _
+  heatMode_ae T (TensorEigenIdx.lambda i) (u₀.coeff i)
 
 open scoped Classical in
 omit [BoundarylessManifold I M] in

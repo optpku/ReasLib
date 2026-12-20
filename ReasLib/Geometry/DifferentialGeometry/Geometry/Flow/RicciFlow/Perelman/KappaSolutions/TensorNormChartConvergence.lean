@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CovariantTensorConvergence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvaturePolynomialConvergence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PullbackTowerBounds
 import Mathlib.Topology.UniformSpace.UniformApproximation
-
 
 set_option autoImplicit false
 noncomputable section
@@ -95,7 +100,6 @@ theorem tensor_norm_tendsto_zero_of_smooth_chart_convergence {r : ℕ}
     exact (tendstoUniformlyOn_of_cPConvergence ((hA slots) K hK hKW 0)).tendsto_comp
       continuousWithinAt_const hzn
 
-
 theorem tensor02_covariant_norm_tendsto_zero_of_smooth_chart_convergence
     (g : ℕ → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M)
     (A : ℕ → Tensor0SField (I := I) (M := M) (n := ∞) 2) (p : M)
@@ -128,14 +132,8 @@ theorem tensor02_covariant_norm_tendsto_zero_of_smooth_chart_convergence
     (fun slots => mapCInf_apply hW hi hic contDiffOn_const slots) hK hKW z hzK hz₀ hz
   have heq (n : ℕ) (x : M) : tensor02CovDerivNormWith (I := I) a (A n) (g n) (g n) x =
       Real.sqrt (normSq0S (I := I) (g n) x (2 + a) (iterCov (I := I) (g n) 2 (A n) a x)) := by
-    obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (g n) x
-    have hinv : MetricInverseInBasis (I := I) (g n) x basis
-        (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-      have hh := metricInverseInBasis_of_orthonormal (I := I) (g n) basis hON
-      intro i j
-      simpa [identityInvMetric, diagonalInvMetric] using hh i j
     rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_eq_iterCov,
-      Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr (g n) x basis hinv]
+      Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr (g n) x]
   simpa only [heq] using hv
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

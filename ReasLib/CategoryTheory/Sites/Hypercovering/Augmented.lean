@@ -2,14 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Limits.FormalCoproduct.FiniteLimits
-public import ReasLib.CategoryTheory.MorphismProperty.Hypercovering
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Map
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Singleton
-public import ReasLib.CategoryTheory.Sites.Hypercovering.Constructors
+public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct.Covering
 public import ReasLib.CategoryTheory.Sites.MorphismProperty.Covering
 import Mathlib.Tactic.CrossRefAttribute
 

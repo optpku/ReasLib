@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingScalarDetector.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingScalarRetention
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingRetainedObservation
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingRunPrefixes
@@ -26,7 +31,7 @@ theorem expanding_scalar_detection (hE : PlaneScalarExistence)
       GlobalPlaneScalarSolution ν (expandingDrift I.1 hI.1 blank m σ D K) (unitImpulse p) w ∧
       (∀ t, 0 ≤ t → ∀ x, 0 ≤ w t x) ∧
       (∀ t, 0 ≤ t → Integrable (w t)) ∧
-      (∀ t, 0 ≤ t → (∫ x, w t x) = smoothRamp 0 1 t) ∧
+      (∀ t, 0 ≤ t → (∫ x, w t x) = Real.smoothStep 0 1 t) ∧
       ((∃ t : ℝ, 0 ≤ t ∧ 1 / 2 < ∫ x in upperHalfPlane, w t x) ↔ Alternating.Halts I) := by
   dsimp only
   let m := initialWordLength I

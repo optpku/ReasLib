@@ -1,6 +1,10 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/EffectiveProfiles.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Profiles
-import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 
 namespace OAI
 
@@ -11,57 +15,6 @@ open scoped BigOperators ContDiff Topology
 open Set MeasureTheory Filter
 open scoped BigOperators ContDiff Topology
 namespace ShearFlows
-
-def gluePower (k : ℕ) (x : ℝ) : ℝ := x⁻¹ ^ k * expNegInvGlue x
-
-theorem gluePower_smooth (k : ℕ) : ContDiff ℝ ∞ (gluePower k) :=
-  expNegInvGlue.contDiff_invPowMul k
-
-theorem gluePower_deriv (k : ℕ) (x : ℝ) :
-    HasDerivAt (gluePower k)
-      (gluePower (k+2) x - (k : ℝ) * gluePower (k+1) x) x :=
-  expNegInvGlue.hasDerivAt_invPowMul k x
-
-theorem gluePower_bound (k : ℕ) (x : ℝ) : |gluePower k x| ≤ (k.factorial : ℝ) :=
-  expNegInvGlue.abs_invPowMul_le k x
-
-def transitionDen (x : ℝ) : ℝ := expNegInvGlue x + expNegInvGlue (1-x)
-
-theorem transitionDen_ge (x : ℝ) : (1 / 9 : ℝ) ≤ transitionDen x :=
-  expNegInvGlue.one_div_nine_le_denom x
-
-def denomPower (k : ℕ) (x : ℝ) : ℝ := (transitionDen x)⁻¹ ^ k
-
-theorem transitionDen_pos (x : ℝ) : 0 < transitionDen x :=
-  (by norm_num : (0 : ℝ) < 1/9).trans_le (transitionDen_ge x)
-
-theorem denomPower_smooth (k : ℕ) : ContDiff ℝ ∞ (denomPower k) := by
-  exact ((expNegInvGlue.contDiff.add
-    (expNegInvGlue.contDiff.comp (contDiff_const.sub contDiff_id))).inv
-      (fun x => (transitionDen_pos x).ne')).pow k
-
-theorem transitionDen_deriv (x : ℝ) :
-    HasDerivAt transitionDen (gluePower 2 x - gluePower 2 (1-x)) x := by
-  have h0 (y : ℝ) : HasDerivAt expNegInvGlue (gluePower 2 y) y := by
-    convert! gluePower_deriv 0 y using 1
-    · funext x; simp [gluePower]
-    · simp
-  convert! (h0 x).add ((h0 (1-x)).comp x ((hasDerivAt_id x).const_sub 1)) using 1
-  simp [sub_eq_add_neg]
-
-theorem denomPower_deriv (k : ℕ) (x : ℝ) :
-    HasDerivAt (denomPower k)
-      (-(k : ℝ) * (gluePower 2 x - gluePower 2 (1-x)) * denomPower (k+1) x) x := by
-  have h := ((transitionDen_deriv x).inv (transitionDen_pos x).ne').pow k
-  convert! h using 1
-  dsimp [denomPower]
-  cases k with
-  | zero => simp
-  | succ k => simp only [Nat.succ_sub_one, Nat.cast_add, Nat.cast_one, pow_succ, div_eq_mul_inv, inv_pow]
-              ring
-
-theorem denomPower_bound (k : ℕ) (x : ℝ) : |denomPower k x| ≤ (9 : ℝ)^k :=
-  expNegInvGlue.abs_inv_denom_pow_le k x
 
 inductive ProfileExpr
   | const (r : ℚ)
@@ -77,8 +30,8 @@ namespace ProfileExpr
 def val : ProfileExpr → ℝ → ℝ
   | .const r, _ => r
   | .coord, x => x
-  | .glue k a b, x => gluePower k ((a : ℝ)*x+b)
-  | .denom k a b, x => denomPower k ((a : ℝ)*x+b)
+  | .glue k a b, x => expNegInvGlue.invPowMul k ((a : ℝ)*x+b)
+  | .denom k a b, x => expNegInvGlue.invDenomPow k ((a : ℝ)*x+b)
   | .add f g, x => f.val x + g.val x
   | .mul f g, x => f.val x * g.val x
 
@@ -98,8 +51,8 @@ theorem smooth (e : ProfileExpr) : ContDiff ℝ ∞ e.val := by
   induction e with
   | const r => exact contDiff_const
   | coord => exact contDiff_id
-  | glue k a b => exact (gluePower_smooth k).comp ((contDiff_const.mul contDiff_id).add contDiff_const)
-  | denom k a b => exact (denomPower_smooth k).comp ((contDiff_const.mul contDiff_id).add contDiff_const)
+  | glue k a b => exact (expNegInvGlue.contDiff_invPowMul k).comp ((contDiff_const.mul contDiff_id).add contDiff_const)
+  | denom k a b => exact (expNegInvGlue.contDiff_invDenomPow k).comp ((contDiff_const.mul contDiff_id).add contDiff_const)
   | add f g hf hg => exact hf.add hg
   | mul f g hf hg => exact hf.mul hg
 
@@ -108,12 +61,12 @@ theorem hasDerivAt (e : ProfileExpr) (x : ℝ) : HasDerivAt e.val (e.diff.val x)
   | const r => simpa [diff, val] using hasDerivAt_const x (r : ℝ)
   | coord => convert! hasDerivAt_id x using 1; simp [diff, val]
   | glue k a b =>
-    convert! (gluePower_deriv k ((a : ℝ)*x+b)).comp x
+    convert! (expNegInvGlue.hasDerivAt_invPowMul k ((a : ℝ)*x+b)).comp x
       (((hasDerivAt_id x).const_mul (a : ℝ)).add_const (b : ℝ)) using 1
     simp [diff, val, sub]
     ring
   | denom k a b =>
-    convert! (denomPower_deriv k ((a : ℝ)*x+b)).comp x
+    convert! (expNegInvGlue.hasDerivAt_invDenomPow k ((a : ℝ)*x+b)).comp x
       (((hasDerivAt_id x).const_mul (a : ℝ)).add_const (b : ℝ)) using 1
     simp only [diff, val, sub, Rat.cast_mul, Rat.cast_neg, Rat.cast_natCast, Rat.cast_sub, Rat.cast_one]
     rw [show -(a : ℝ) * x + (1 - b) = 1 - ((a : ℝ)*x+b) by ring]
@@ -150,8 +103,8 @@ theorem val_bound (e : ProfileExpr) {M : ℚ} {x : ℝ} (hx : |x| ≤ |(M : ℝ)
   induction e with
   | const r => simp [val, bound]
   | coord => simpa [val, bound] using hx
-  | glue k a b => simpa [val, bound] using gluePower_bound k ((a : ℝ)*x+b)
-  | denom k a b => simpa [val, bound] using denomPower_bound k ((a : ℝ)*x+b)
+  | glue k a b => simpa [val, bound] using expNegInvGlue.abs_invPowMul_le k ((a : ℝ)*x+b)
+  | denom k a b => simpa [val, bound] using expNegInvGlue.abs_inv_denom_pow_le k ((a : ℝ)*x+b)
   | add f g hf hg => simpa [val, bound] using (abs_add_le (f.val x) (g.val x)).trans (add_le_add hf hg)
   | mul f g hf hg =>
     have h := mul_le_mul hf hg (abs_nonneg (g.val x))
@@ -167,26 +120,26 @@ def potential (a b c d p : ℚ) : ProfileExpr :=
 
 theorem val_transition (a b : ℚ) (x : ℝ) :
     (transition a b).val x = Real.smoothTransition ((a : ℝ)*x+b) := by
-  simp [transition, val, gluePower, denomPower, transitionDen, Real.smoothTransition, div_eq_mul_inv]
+  simp [transition, val, expNegInvGlue.invPowMul, expNegInvGlue.invDenomPow, expNegInvGlue.denom, Real.smoothTransition, div_eq_mul_inv]
 
-theorem val_ramp (a b : ℚ) : (ramp a b).val = smoothRamp a b := by
+theorem val_ramp (a b : ℚ) : (ramp a b).val = Real.smoothStep a b := by
   funext x
   rw [ramp, val_transition]
-  dsimp [smoothRamp]
+  dsimp [Real.smoothStep]
   congr 1
   push_cast
   ring
 
-theorem val_cutoff (a b c d : ℚ) : (cutoff a b c d).val = closedCutoff a b c d := by
+theorem val_cutoff (a b c d : ℚ) : (cutoff a b c d).val = Real.smoothWindow a b c d := by
   funext x
-  simp only [cutoff, val, val_ramp, val_transition, closedCutoff, smoothRamp]
+  simp only [cutoff, val, val_ramp, val_transition, Real.smoothWindow, Real.smoothStep]
   congr 2
   push_cast
   simp only [sub_neg_eq_add, neg_add_eq_sub]
   ring
 
 theorem val_potential (a b c d p : ℚ) :
-    (potential a b c d p).val = fun x => (x-(p : ℝ)) * closedCutoff a b c d x := by
+    (potential a b c d p).val = fun x => (x-(p : ℝ)) * Real.smoothWindow a b c d x := by
   simp only [potential, val, sub, val_cutoff]
   funext x
   push_cast

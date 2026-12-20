@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 
@@ -280,7 +286,7 @@ private lemma domDomCongr_compMkPiAlgebra_eq (g : SmoothRiemannianMetric I M) (r
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma fiberNormSqComponent_reindexCoefficientInputSlotsFiber (g : SmoothRiemannianMetric I M)
+lemma fiberNormSqComponent_reindexCoefficientInputSlotsFiber (g : SmoothRiemannianMetric I M)
     (r s : ℕ) (x : M)
     (A : Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x) (σ' : Equiv.Perm (Fin r))
     {n : ℕ} (e : Fin n → TangentSpace I x) (K : Fin r → Fin n) (J : Fin s → Fin n) :
@@ -304,8 +310,8 @@ lemma riemannianFiberNormSq_reindexCoefficientInputSlotsFiber (g : SmoothRiemann
       riemannianFiberNormSq (I := I) (M := M) g r s x
         (show TensorRSSpace r s I x from A) := by
   classical
-  obtain ⟨n, e, _hn, _horth, _hpars, hsum⟩ :=
-    exists_orthonormal_frame_riemannianFiberNormSq (I := I) (M := M) g r s x
+  obtain ⟨n, e, _, _hn, _, _horth, _hpars, _, hsum⟩ :=
+    DifferentialGeometry.TensorMetric.exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g r s x
   rw [hsum (show TensorRSSpace r s I x from reindexCoefficientInputSlotsFiber (I := I) r s σ' x A),
     hsum (show TensorRSSpace r s I x from A)]
   refine Fintype.sum_equiv (Equiv.arrowCongr σ' (Equiv.refl (Fin n)))
@@ -356,16 +362,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma iteratedCovGrad_smul_aux (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih =>
-    rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
@@ -436,8 +432,8 @@ theorem symmAbsorbedCoeff_jet_le (g₀ : SmoothRiemannianMetric I M) (i n : ℕ)
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ (2 + i) 2 R σ') with hY
   have hsymm : iteratedCovGrad (I := I) g₀ (2 + i) 2 k
       (symmAbsorbedCoeff (I := I) (M := M) g₀ i R σ') = (1 / 2 : ℝ) • X + (1 / 2 : ℝ) • Y := by
-    rw [hX, hY, symmAbsorbedCoeff, iteratedCovGrad_add, iteratedCovGrad_smul_aux,
-      iteratedCovGrad_smul_aux]
+    rw [hX, hY, symmAbsorbedCoeff, iteratedCovGrad_add, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
   have hY_norm : ‖Y‖ = ‖X‖ := by
     rw [hY, iteratedCovGrad_reindexCoefficientInputSlots, ← hX]
     exact norm_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ (2 + i) (2 + k) X σ'

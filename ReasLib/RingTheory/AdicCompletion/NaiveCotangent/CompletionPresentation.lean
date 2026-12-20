@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Noetherian.Defs
-public import ReasLib.RingTheory.AdicCompletion.TopologicallyFiniteType.Noetherian
+public import ReasLib.RingTheory.AdicCompletion.TopologicallyFiniteType
+public import ReasLib.RingTheory.AdicCompletion.Noetherian
 public import ReasLib.RingTheory.AdicCompletion.Polynomial.Evaluation
 public import ReasLib.RingTheory.AdicCompletion.NaiveCotangent
 

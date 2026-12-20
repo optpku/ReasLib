@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -117,12 +118,12 @@ private lemma positiveIndicator_graph_eq :
     have hm : z ∈ positiveGraphDomain := hz
     rw [extendedIndicator_of_mem hm]
     change (if 0 < z (Fin.castAdd 1 0) then (0 : EReal) else ⊤) = _
-    rw [if_pos hz]
+    rw [ite_eq_left hz]
   · -- Off the half-space, both descriptions return `⊤`.
     have hm : z ∉ positiveGraphDomain := hz
     rw [extendedIndicator_of_not_mem hm]
     change (if 0 < z (Fin.castAdd 1 0) then (0 : EReal) else ⊤) = _
-    rw [if_neg hz]
+    rw [ite_eq_right hz]
 
 private lemma positiveIndicator_properConvex :
     ProperConvexBifunction positiveIndicator := by

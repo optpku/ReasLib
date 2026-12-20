@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,9 +10,9 @@ module
 public import ReasLib.Algebra.Homology.ChainGradedAlgebra.Quotient
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Augmentation
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Nonnegative
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.OfPredifferential
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Predifferential
 public import ReasLib.LinearAlgebra.QuotientByIdeal.Scalar
-public import ReasLib.RingTheory.Algebra.Quotient.BaseIdeal
+public import ReasLib.LinearAlgebra.QuotientByIdeal.Mapped
 
 /-!
 # Quotients of augmented chain differential graded algebras

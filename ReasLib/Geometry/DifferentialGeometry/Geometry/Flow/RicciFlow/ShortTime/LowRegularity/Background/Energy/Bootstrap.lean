@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.DirectJets
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.AllOrderMassBounds
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.HigherOrder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.UniformBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Solution.AllOrderMassBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.Remainder
@@ -25,7 +31,7 @@ open DifferentialGeometry.Analysis.Parabolic (lowerState zero_mem_lowerState)
 open DifferentialGeometry.Analysis.Spectral
   (deTurckSmoothRemainder gFibreOpBound_ccTensor02Symm
     maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
-    smoothCcToTensorHs tensorResolventL2_isCompactOperator)
+    ccTensorToHs tensorResolventL2_isCompactOperator)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -44,7 +50,6 @@ noncomputable def deTurckRemainderSectionBackground (g g_bg : SmoothRiemannianMe
   deTurckSmoothRemainder (I := I) g g_bg
     (ccTensor02Symm (I := I) (M := M) g S) hδ_lt
     (gFibreOpBound_ccTensor02Symm (I := I) (M := M) g S hδ)
-
 
 structure BackgroundSmoothRicciDeTurckSolution (g g_bg : SmoothRiemannianMetric I M)
     (K : LowRegularityBoundParameters) (T : ℝ) where
@@ -74,7 +79,7 @@ structure BackgroundSmoothRicciDeTurckSolution (g g_bg : SmoothRiemannianMetric 
         tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
           (show (0 : ℝ) ≤ (2 : ℝ) by norm_num) (timeH1.toFun carrier t) →
-      ‖smoothCcToTensorHs (I := I) (M := M) g ((2 : ℝ) + 2) S‖ ≤ radius
+      ‖ccTensorToHs (I := I) (M := M) g 2 ((2 : ℝ) + 2) S‖ ≤ radius
   force_coeff : ∀ (F : ℝ → SmoothCcTensor g 0 2) {δ : ℝ}
       (hδ_lt : δ < 1)
       (hδ : ∀ t : ℝ, gFibreOpBound (I := I) (M := M) g
@@ -85,7 +90,7 @@ structure BackgroundSmoothRicciDeTurckSolution (g g_bg : SmoothRiemannianMetric 
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
             (show (0 : ℝ) ≤ (2 : ℝ) by norm_num) (timeH1.toFun carrier t))
       (_hball : ∀ t ∈ Set.Ico (0 : ℝ) T,
-        ‖smoothCcToTensorHs (I := I) (M := M) g ((2 : ℝ) + 2) (F t)‖ ≤ radius),
+        ‖ccTensorToHs (I := I) (M := M) g 2 ((2 : ℝ) + 2) (F t)‖ ≤ radius),
     ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ i,
       modePath i t = tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
@@ -115,7 +120,7 @@ theorem exists_background_smooth_ricciDeTurck_solution_of_all_order_mode_bounds
   have hR : 0 < R :=
     lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos
   let hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) K.threshold :=
     lowRegularityMetricRealization (I := I) (M := M) g K.realize_pos.le hK.metric_realization
@@ -179,7 +184,7 @@ theorem exists_jointly_smooth_ricciDeTurck_metric_solution_of_spectral_solution 
   have hC : ∀ S : SmoothCcTensor g 0 2,
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g S)
-        (C * ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) S‖) := by
+        (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖) := by
     exact hCraw
   have hstate : ∀ t ∈ Set.Icc (0 : ℝ) T,
       ‖timeH1.toFun P.carrier t‖ ≤ 1 / (2 * C) := by

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,16 +10,29 @@ module
 public import Mathlib.FieldTheory.Perfect
 public import Mathlib.FieldTheory.Separable
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.IdealSheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.ResidueField
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Regularity
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.ClosedPoints
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Closure
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Normal
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Regular
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Regular
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Dimension.LocallyAlgebraic
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.RegularLocus
+public import ReasLib.AlgebraicGeometry.Scheme.Topology.RegularLocus
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
-public import ReasLib.RingTheory.Normal.RegularLocal
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
 
 /-!
 # Closed points of curves

@@ -2,17 +2,27 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
-public import ReasLib.Topology.Sheaf.Cohomology.Pushforward
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Grothendieck
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+public import ReasLib.CategoryTheory.Sites.Cohomology.Map
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
+public import ReasLib.Topology.Sheaves.Abelian
+public import ReasLib.Topology.Sheaves.Pullback.FreeAbelianYoneda
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 public import ReasLib.Topology.Sheaves.Pullback.Composition
-public import ReasLib.Topology.Spectral.CompactOpenIntersection
+public import Mathlib.Topology.NhdsKer
+public import Mathlib.Topology.Spectral.ConstructibleTopology
+public import ReasLib.Topology.CompactOpen.Difference
+public import Mathlib.Topology.Spectral.Basic
+public import ReasLib.Topology.Category.TopCat.StableSubset
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
@@ -11,6 +17,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import ReasLib.Geometry.DifferentialGeometry.Topology.LoopSpace.Isotopy.CompactAmbient
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
@@ -284,7 +292,6 @@ private theorem le_of_dini_off_finset : ∀ (n : ℕ) (a b : ℝ) (C : ℝ → �
           (fun hxE' => hxE (Finset.mem_filter.mpr ⟨hxE', hx⟩)))
       linarith
 
-
 private theorem exists_integral_ratio_bounds {rho : ℝ → ℝ} {a b t : ℝ}
     (hrho : ContinuousOn rho (Icc a b)) (ht : t ∈ Ico a b) {η : ℝ} (hη : 0 < η) :
     ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
@@ -424,7 +431,6 @@ private theorem exists_exp_integral_slope_bound {rho : ℝ → ℝ} {a b t : ℝ
     _ ≤ η / 2 + η / 2 := add_le_add hfirst hsecond
     _ = η := by ring
 
-
 private theorem exists_exp_integral_product_slope_bound {rho F : ℝ → ℝ} {a b t : ℝ}
     (hrho : ContinuousOn rho (Icc a b)) (hF : ContinuousOn F (Icc a b))
     (ht : t ∈ Ico a b) {ε : ℝ} (hε : 0 < ε) :
@@ -486,7 +492,6 @@ private theorem exists_exp_integral_product_slope_bound {rho F : ℝ → ℝ} {a
   have hthis := mul_le_mul_of_nonneg_left hb' (le_of_lt (inv_pos.mpr hh0))
   have hcalc : h⁻¹ * (ε * h) = ε := by field_simp
   linarith [hthis, hcalc.le, hcalc.ge]
-
 
 private theorem neg_mul_le_abs_mul (x y : ℝ) : -x * y ≤ |x| * |y| := by
   calc -x * y = -(x * y) := by ring
@@ -594,7 +599,6 @@ private theorem exists_slope_le_of_exp_integral_comparison {A rho F : ℝ → �
   have h1 := hsplit.le
   linarith [h1, hle, hPle, htail, hnum1, hnum2]
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -676,20 +680,8 @@ theorem areaError_eq_zero (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I
 
 end CurveMap
 
-
-def loopFamilyLeastArea (g : ℝ → SmoothRiemannianMetric I M)
-    (γ : ℝ → DifferentialGeometry.Topology.freeLoop M) (t : ℝ) : ℝ :=
-  sInf (Width.competitorAreas (g t) (γ t))
-
 variable [hBoundary : I.Boundaryless] [hT2 : T2Space M]
     [hCompact : CompactSpace M] [hNonempty : Nonempty M]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty in
-theorem loopFamilyLeastArea_eq (g : ℝ → SmoothRiemannianMetric I M)
-    (γ : ℝ → DifferentialGeometry.Topology.freeLoop M) (t : ℝ) (hctr : ContinuousMap.Nullhomotopic (γ t))
-    (hlip : Width.IsLipschitzLoop (g t) (γ t)) :
-    loopFamilyLeastArea g γ t = Width.leastArea (g t) (γ t) hctr hlip := rfl
-
 
 def regularLoopSlice (γ : ℝ → DifferentialGeometry.Topology.freeLoop M) {J : Set ℝ}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) J) (t : ℝ) (ht : t ∈ J) :
@@ -697,21 +689,12 @@ def regularLoopSlice (γ : ℝ → DifferentialGeometry.Topology.freeLoop M) {J 
   toContinuousLoop := γ t
   contMDiff_lift := ((curveOfLoopFamily γ).smooth_slice hγ ht).of_le (by simp)
 
-omit [CompleteSpace E] hNonempty in
-theorem loopFamilyLeastArea_nonneg (g : ℝ → SmoothRiemannianMetric I M)
-    (γ : ℝ → DifferentialGeometry.Topology.freeLoop M) {J : Set ℝ}
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) J)
-    (hctr : ∀ t ∈ J, ContinuousMap.Nullhomotopic (γ t)) (t : ℝ) (ht : t ∈ J) :
-    0 ≤ loopFamilyLeastArea g γ t :=
-  Width.leastArea_nonneg (g t) (γ t) (hctr t ht)
-    ((regularLoopSlice γ hγ t ht).isLipschitz (g t))
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty in
 theorem loopFamilyLeastArea_eq_regularLeastAreaSlice
     (g : ℝ → SmoothRiemannianMetric I M) (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
     {J : Set ℝ} (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) J)
     (hctr : ∀ t ∈ J, ContinuousMap.Nullhomotopic (γ t)) (t : ℝ) (ht : t ∈ J) :
-    loopFamilyLeastArea g γ t =
+    leastSpanningAreaAlong g γ t =
       Width.regularLeastArea (g t) ⟨regularLoopSlice γ hγ t ht, hctr t ht⟩ := rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty in
@@ -733,10 +716,8 @@ variable {D : RealTimeInterval} {a b : ℝ}
 
 include hBoundary hT2 hCompact hNonempty
 
-
 def scalarMinimum (G : SolutionFamily (I := I) (M := M)) (t : ℝ) : ℝ :=
   sInf (Set.range (G.scalar t))
-
 
 def areaIntegratingFactor (G : SolutionFamily (I := I) (M := M)) (s v : ℝ) : ℝ :=
   Real.exp ((1 / 2 : ℝ) * ∫ w in s..v, scalarMinimum G w)
@@ -779,10 +760,10 @@ theorem continuousOn_loopFamilyLeastArea_of_continuousRegularFamily
     (Γ : ℝ → Width.ContractibleRegularLoop (I := I) (Q := M))
     (hΓ : ContinuousOn Γ (Icc a b))
     (hagree : ∀ t ∈ Icc a b, (Γ t).1.toContinuousLoop = γ t) :
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) :=
+    ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) :=
   (Width.continuousOn_regularLeastArea_family (I := I) (Q := M) D B.family.metric B.smooth
     B.regular Γ hΓ).congr fun t ht => by
-      simp only [Width.regularLeastArea, Width.leastArea, loopFamilyLeastArea,
+      simp only [Width.regularLeastArea, leastSpanningAreaAlong,
         hagree t ht]
 
 theorem rfs_csf_boundary_isotopy (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
@@ -829,21 +810,21 @@ theorem rfs_csf_area_error (B : RicciBackground (I := I) (M := M) D a b)
         mul_one, sub_self]
     simp [CurveMap.areaError, CurveMap.integral, CurveMap.normSq, hW]
 
-
 omit [CompleteSpace E] hBoundary hT2 hCompact hNonempty [SigmaCompactSpace M] in
-theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval}
+theorem CurveMap.continuousOn_normalVelocityError_density {D : RealTimeInterval}
     (g : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJreg : J ⊆ D.regular)
     (hJuniq : UniqueDiffOn ℝ J) (c : CurveMap M) (hc : c.SmoothOn (I := I) J)
     (hi : c.ImmersedOn (I := I) J)
-    (hκ : CurveMap.Field.SmoothOn (I := I) (c.curvatureVector g) J)
-    (hab : a < b) (hJab : Icc a b ⊆ J) :
-    ContinuousOn (fun t => c.areaError g J t) (Icc a b) := by
+    (hκ : CurveMap.Field.SmoothOn (I := I) (c.curvatureVector g) J) :
+    ContinuousOn (fun p : ℝ × ℝ =>
+      Real.sqrt (c.normSq g (c.normalVelocityError g J) p.1 p.2) * c.speed g p.1 p.2)
+      (univ ×ˢ J) := by
   have hv : CurveMap.Field.SmoothOn (I := I) (c.velocity (I := I) J) J :=
     CurveMap.Field.smoothOn_velocity c hc hJuniq
   have hW : CurveMap.Field.SmoothOn (I := I)
       (fun x t => c.velocity (I := I) J x t - c.curvatureVector g x t) J :=
-    CurveMap.Field.smoothOn_sub hc _ _ hv hκ
+    CurveMap.Field.smoothOn_sub _ _ hv hκ
   have hT : CurveMap.Field.SmoothOn (I := I) (c.unitTangent g) J :=
     CurveMap.Field.smoothOn_unitTangent g hG hJreg c hc hi
   have hinner : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => (g p.2).inner (c.lift p.1 p.2)
@@ -854,12 +835,12 @@ theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval
       (fun x t => ((g t).inner (c.lift x t)
         (c.velocity (I := I) J x t - c.curvatureVector g x t)
         (c.unitTangent g x t)) • c.unitTangent g x t) J :=
-    CurveMap.Field.smoothOn_const_smul c hc
+    CurveMap.Field.smoothOn_smul c
       (fun x t => (g t).inner (c.lift x t)
         (c.velocity (I := I) J x t - c.curvatureVector g x t)
         (c.unitTangent g x t)) hinner (c.unitTangent g) hT
   have hNVE : CurveMap.Field.SmoothOn (I := I) (c.normalVelocityError g J) J :=
-    (CurveMap.Field.smoothOn_sub hc _ _ hW hsmul).congr fun p hp => by
+    (CurveMap.Field.smoothOn_sub _ _ hW hsmul).congr fun p hp => by
       simp only [CurveMap.normalVelocityError]
   have hnorm : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ =>
       c.normSq g (c.normalVelocityError g J) p.1 p.2) (univ ×ˢ J) :=
@@ -870,9 +851,18 @@ theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval
     hnorm.continuousOn.sqrt
   have hspeed : ContinuousOn (fun p : ℝ × ℝ => c.speed g p.1 p.2) (univ ×ˢ J) :=
     (CurveMap.Field.smoothOn_speed g hG hJreg c hc hi).continuousOn
-  have hint : ContinuousOn (fun p : ℝ × ℝ =>
-      Real.sqrt (c.normSq g (c.normalVelocityError g J) p.1 p.2) * c.speed g p.1 p.2)
-      (univ ×ˢ J) := hsqrt.mul hspeed
+  exact hsqrt.mul hspeed
+
+omit [CompleteSpace E] hBoundary hT2 hCompact hNonempty [SigmaCompactSpace M] in
+theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval}
+    (g : ℝ → SmoothRiemannianMetric I M)
+    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJreg : J ⊆ D.regular)
+    (hJuniq : UniqueDiffOn ℝ J) (c : CurveMap M) (hc : c.SmoothOn (I := I) J)
+    (hi : c.ImmersedOn (I := I) J)
+    (hκ : CurveMap.Field.SmoothOn (I := I) (c.curvatureVector g) J)
+    (hab : a < b) (hJab : Icc a b ⊆ J) :
+    ContinuousOn (fun t => c.areaError g J t) (Icc a b) := by
+  have hint := CurveMap.continuousOn_normalVelocityError_density g hG hJreg hJuniq c hc hi hκ
   have hrect : ContinuousOn (fun p : ℝ × ℝ =>
       Real.sqrt (c.normSq g (c.normalVelocityError g J) p.1 p.2) * c.speed g p.1 p.2)
       (Icc (0 : ℝ) 1 ×ˢ Icc a b) :=
@@ -880,23 +870,22 @@ theorem continuousOn_areaError_of_smoothOn_curvatureVector {D : RealTimeInterval
   simpa only [CurveMap.areaError, CurveMap.integral] using
     continuousOn_intervalIntegral_of_continuousOn_rectangle hab.le hrect
 
-
 omit hBoundary hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_slope_le_of_window_comparison (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
-    (hA : ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b))
+    (hA : ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b))
     (hF : ContinuousOn (fun t => (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t)
       (Icc a b))
     (hwindow : ∀ s ∈ Icc a b, ∀ u ∈ Icc s b,
       Real.exp (∫ w in s..u, scalarMinimum B.family w / 2) *
-          loopFamilyLeastArea B.family.metric γ u ≤
-        loopFamilyLeastArea B.family.metric γ s +
+          leastSpanningAreaAlong B.family.metric γ u ≤
+        leastSpanningAreaAlong B.family.metric γ s +
           ∫ v in s..u, Real.exp (∫ w in s..v, scalarMinimum B.family w / 2) *
             (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) :
     ∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric γ (t + h) -
-          loopFamilyLeastArea B.family.metric γ t) / h ≤
-        -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+      (leastSpanningAreaAlong B.family.metric γ (t + h) -
+          leastSpanningAreaAlong B.family.metric γ t) / h ≤
+        -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by
   intro t ht ε hε
   have hrho : ContinuousOn (fun w => scalarMinimum B.family w / 2) (Icc a b) :=
@@ -904,12 +893,11 @@ theorem rfs_csf_slope_le_of_window_comparison (B : RicciBackground (I := I) (M :
   obtain ⟨δ, hδpos, hδ⟩ := exists_slope_le_of_exp_integral_comparison hA hrho
     (continuousOn_const.add hF) hwindow ht hε
   refine ⟨δ, hδpos, fun h hh hb => ?_⟩
-  have h2 : -(scalarMinimum B.family t / 2) * loopFamilyLeastArea B.family.metric γ t +
+  have h2 : -(scalarMinimum B.family t / 2) * leastSpanningAreaAlong B.family.metric γ t +
       (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t) + ε
-      = -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+      = -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
         (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by ring
   exact (hδ h hh hb).trans_eq h2
-
 
 omit hBoundary hT2 hCompact hNonempty in
 theorem rfs_csf_area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s ≤ t)
@@ -1120,29 +1108,29 @@ theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_slope
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
-    (hA : ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b))
+    (hA : ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b))
     (hslope : ∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric γ (t + h) -
-          loopFamilyLeastArea B.family.metric γ t) / h ≤
-        -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+      (leastSpanningAreaAlong B.family.metric γ (t + h) -
+          leastSpanningAreaAlong B.family.metric γ t) / h ≤
+        -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) :
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+    ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
       (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-        areaIntegratingFactor B.family s t * loopFamilyLeastArea B.family.metric γ t ≤
-          loopFamilyLeastArea B.family.metric γ s +
+        areaIntegratingFactor B.family s t * leastSpanningAreaAlong B.family.metric γ t ≤
+          leastSpanningAreaAlong B.family.metric γ s +
             ∫ v in s..t, areaIntegratingFactor B.family s v *
               (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ∧
       (∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-        (loopFamilyLeastArea B.family.metric γ (t + h) -
-            loopFamilyLeastArea B.family.metric γ t) / h ≤
-          -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+        (leastSpanningAreaAlong B.family.metric γ (t + h) -
+            leastSpanningAreaAlong B.family.metric γ t) / h ≤
+          -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
             (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) := by
   have hF := continuousOn_loopFamily_areaError (I := I) (M := M) B γ hγ hi
   refine ⟨hA, ?_, hslope⟩
   intro s hs t ht
   have hst : s ≤ t := ht.1
   have hAsub : Icc s t ⊆ Icc a b := Icc_subset_Icc hs.1 ht.2
-  have hA' : ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc s t) :=
+  have hA' : ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc s t) :=
     hA.mono hAsub
   have hrho : ContinuousOn (fun v => scalarMinimum B.family v / 2) (Icc s t) :=
     ((RicciBackground.continuousOn_scalarMinimum B).div_const 2).mono hAsub
@@ -1151,22 +1139,22 @@ theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_slope
     (continuousOn_const.add hF).mono hAsub
   have hDini : ∀ v ∈ Ico s t, v ∉ (∅ : Finset ℝ) → ∀ ε > 0, ∃ δ > 0,
       ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ t →
-        (loopFamilyLeastArea B.family.metric γ (v + h) -
-            loopFamilyLeastArea B.family.metric γ v) / h ≤
-          -(scalarMinimum B.family v / 2) * loopFamilyLeastArea B.family.metric γ v +
+        (leastSpanningAreaAlong B.family.metric γ (v + h) -
+            leastSpanningAreaAlong B.family.metric γ v) / h ≤
+          -(scalarMinimum B.family v / 2) * leastSpanningAreaAlong B.family.metric γ v +
             (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) + ε := by
     intro v hv _ ε hε
     obtain ⟨δ, hδpos, hδ⟩ := hslope v ⟨le_trans hs.1 hv.1, lt_of_lt_of_le hv.2 ht.2⟩ ε hε
     refine ⟨δ, hδpos, fun h hh hb => ?_⟩
     have h1 := hδ h hh (le_trans hb ht.2)
     have h2 : -2 * Real.pi - scalarMinimum B.family v *
-          loopFamilyLeastArea B.family.metric γ v / 2 +
+          leastSpanningAreaAlong B.family.metric γ v / 2 +
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v + ε =
-        -(scalarMinimum B.family v / 2) * loopFamilyLeastArea B.family.metric γ v +
+        -(scalarMinimum B.family v / 2) * leastSpanningAreaAlong B.family.metric γ v +
           (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) + ε := by
       ring
     linarith [h1, h2.le, h2.ge]
-  have hmain := rfs_csf_area_comparison_ode (A := loopFamilyLeastArea B.family.metric γ)
+  have hmain := rfs_csf_area_comparison_ode (A := leastSpanningAreaAlong B.family.metric γ)
     (rho := fun v => scalarMinimum B.family v / 2)
     (F := fun v => -2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)
     s t hst hA' hrho hF' (∅ : Finset ℝ) hDini
@@ -1176,30 +1164,29 @@ theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_slope
   rw [hrho'] at hmain
   simpa only [areaIntegratingFactor, intervalIntegral.integral_const_mul] using hmain
 
-
 omit hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_window
     (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
-    (hA : ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b))
+    (hA : ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b))
     (hwindow : ∀ s ∈ Icc a b, ∀ u ∈ Icc s b,
       Real.exp (∫ w in s..u, scalarMinimum B.family w / 2) *
-          loopFamilyLeastArea B.family.metric γ u ≤
-        loopFamilyLeastArea B.family.metric γ s +
+          leastSpanningAreaAlong B.family.metric γ u ≤
+        leastSpanningAreaAlong B.family.metric γ s +
           ∫ v in s..u, Real.exp (∫ w in s..v, scalarMinimum B.family w / 2) *
             (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) :
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+    ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
       (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-        areaIntegratingFactor B.family s t * loopFamilyLeastArea B.family.metric γ t ≤
-          loopFamilyLeastArea B.family.metric γ s +
+        areaIntegratingFactor B.family s t * leastSpanningAreaAlong B.family.metric γ t ≤
+          leastSpanningAreaAlong B.family.metric γ s +
             ∫ v in s..t, areaIntegratingFactor B.family s v *
               (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ∧
       (∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-        (loopFamilyLeastArea B.family.metric γ (t + h) -
-            loopFamilyLeastArea B.family.metric γ t) / h ≤
-          -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+        (leastSpanningAreaAlong B.family.metric γ (t + h) -
+            leastSpanningAreaAlong B.family.metric γ t) / h ≤
+          -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
             (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) := by
   have hF := continuousOn_loopFamily_areaError (I := I) (M := M) B γ hγ hi
   have hrho' : (fun w => scalarMinimum B.family w / 2) =
@@ -1212,8 +1199,5 @@ theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_window
     simpa only [areaIntegratingFactor, intervalIntegral.integral_const_mul] using h
   · intro s hs u hu
     exact hwindow s hs u hu
-
-
-
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening

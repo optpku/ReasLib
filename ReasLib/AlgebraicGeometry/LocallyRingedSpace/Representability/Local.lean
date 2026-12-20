@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,7 +11,8 @@ module
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Representability.OpenCover
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Representability.OnSchemes
 public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.ZariskiTopology
-public import ReasLib.AlgebraicGeometry.Scheme.BigZariski.Representability
+public import Mathlib.AlgebraicGeometry.Sites.Representability
+public import ReasLib.AlgebraicGeometry.Scheme.BigZariski.Subfunctor
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

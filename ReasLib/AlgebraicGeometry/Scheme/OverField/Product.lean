@@ -2,17 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.Operations
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.Pullback
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.ResidueField
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Dimension.LocallyAlgebraic
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Product
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Product
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Variety
 
 /-!
 # Dimension of varieties and products over a field

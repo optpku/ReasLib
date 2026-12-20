@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Weighted
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
@@ -35,26 +43,19 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-def chartTargetEuclid (α : M) : Set EuclN :=
-  toEuclidean '' (extChartAt I α).target
+abbrev chartTargetEuclid (α : M) : Set EuclN :=
+  DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) α
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma chartTargetEuclid_isOpen [I.Boundaryless] (α : M) :
     IsOpen (chartTargetEuclid (I := I) (M := M) α) := by
-  unfold chartTargetEuclid
-  have hOpenE : IsOpen ((extChartAt I α).target) :=
-    isOpen_extChartAt_target (I := I) α
-  exact toEuclidean.toHomeomorph.isOpenMap _ hOpenE
+  exact DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen (I := I) α
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma toEuclidean_symm_mem_target {α : M} {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-  rcases hy with ⟨z, hz_target, hz_eq⟩
-  have hyz : (toEuclidean (E := E)).symm y = z := by
-    rw [← hz_eq]; simp
-  rw [hyz]
-  exact hz_target
+  exact mapsTo_toEuclidean_symm_chartTargetEuclid (I := I) α hy
 
 def gramOnEuclid (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) (y : EuclN) : ℝ :=
@@ -66,9 +67,8 @@ def invGramOnEuclid (g : SmoothRiemannianMetric I M) (α : M)
   chartInvGramMatrix (I := I) g α
     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) i j
 
-def densityOnEuclid (g : SmoothRiemannianMetric I M) (α : M) (y : EuclN) : ℝ :=
-  chartDensity (I := I) g α
-    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
+abbrev densityOnEuclid (g : SmoothRiemannianMetric I M) (α : M) (y : EuclN) : ℝ :=
+  chartDensityOnEuclidean g α y
 
 def weightedInvGramOnEuclid (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) (y : EuclN) : ℝ :=
@@ -79,34 +79,14 @@ lemma contMDiffOn_chart_symm (α : M) :
     ContMDiffOn 𝓘(ℝ, EuclN) I ∞
       (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α) := by
-  have h_inner_contDiff : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : EuclN => (toEuclidean (E := E)).symm y) :=
-    (toEuclidean (E := E)).symm.contDiff
-  have h_inner : ContMDiff 𝓘(ℝ, EuclN) 𝓘(ℝ, E) ∞
-      (fun y : EuclN => (toEuclidean (E := E)).symm y) :=
-    (contMDiff_iff_contDiff (n := (⊤ : ℕ∞))).mpr h_inner_contDiff
-  have h_outer : ContMDiffOn 𝓘(ℝ, E) I ∞
-      (extChartAt I α).symm (extChartAt I α).target :=
-    contMDiffOn_extChartAt_symm (I := I) α
-  have h_maps : MapsTo (fun y : EuclN => (toEuclidean (E := E)).symm y)
-      (chartTargetEuclid (I := I) (M := M) α) (extChartAt I α).target := by
-    intro y hy
-    exact toEuclidean_symm_mem_target (I := I) hy
-  exact h_outer.comp h_inner.contMDiffOn h_maps
+  exact contMDiffOn_chartInverseEuclidean (I := I) α
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma mapsTo_chart_symm_baseSet (α : M) :
     MapsTo (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
       (chartTargetEuclid (I := I) (M := M) α)
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  intro y hy
-  change (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈ (chartAt H α).source
-  have h_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
-    toEuclidean_symm_mem_target (I := I) hy
-  have h_source : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
-      (extChartAt I α).source :=
-    (extChartAt I α).map_target h_target
-  rwa [extChartAt_source_eq_chartAt_source (I := I)] at h_source
+  exact mapsTo_chartInverseEuclidean (I := I) α
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma gramOnEuclid_contDiffOn
@@ -155,20 +135,7 @@ lemma densityOnEuclid_contDiffOn
     (g : SmoothRiemannianMetric I M) (α : M) :
     ContDiffOn ℝ ∞ (densityOnEuclid (I := I) g α)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  have h_chart : ContMDiffOn 𝓘(ℝ, EuclN) I ∞
-      (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    contMDiffOn_chart_symm (I := I) α
-  have h_dens : ContMDiffOn I 𝓘(ℝ) ∞
-      (chartDensity g α)
-      (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartDensity_contMDiffOn (I := I) g α
-  have h_maps := mapsTo_chart_symm_baseSet (I := I) (M := M) α
-  have h_comp : ContMDiffOn 𝓘(ℝ, EuclN) 𝓘(ℝ) ∞
-      (densityOnEuclid (I := I) g α)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    h_dens.comp h_chart h_maps
-  exact (contMDiffOn_iff_contDiffOn).mp h_comp
+  exact chartDensityOnEuclidean_contDiffOn g α
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma weightedInvGramOnEuclid_contDiffOn
@@ -220,15 +187,7 @@ lemma densityOnEuclid_pos
     (g : SmoothRiemannianMetric I M) (α : M)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     0 < densityOnEuclid (I := I) g α y := by
-  set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
-  have h_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
-    toEuclidean_symm_mem_target (I := I) hy
-  have h_source : x ∈ (extChartAt I α).source :=
-    (extChartAt I α).map_target h_target
-  have h_base : x ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    change x ∈ (chartAt H α).source
-    rwa [extChartAt_source_eq_chartAt_source (I := I)] at h_source
-  exact chartDensity_pos (I := I) g α h_base
+  exact chartDensityOnEuclidean_pos g α hy
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma one_div_densityOnEuclid_contDiffOn

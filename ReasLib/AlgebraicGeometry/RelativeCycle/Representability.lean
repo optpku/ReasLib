@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,8 @@ module
 public import Mathlib.CategoryTheory.Yoneda
 public import Mathlib.CategoryTheory.Sites.InducedTopology
 public import ReasLib.AlgebraicGeometry.RelativeCycle.Functor
-public import ReasLib.AlgebraicGeometry.RelativeCycle.Reduction
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Normal.Nagata.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.H.Presentation

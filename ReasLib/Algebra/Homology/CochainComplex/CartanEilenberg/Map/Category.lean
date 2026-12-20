@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Map.Definition
-public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Existence
 
 /-!
 # The category of Cartan--Eilenberg resolutions

@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/SheetFlows/Clocks.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.DirectForce
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.Profiles
@@ -15,61 +20,7 @@ namespace Solenoidal
 open Filter
 open scoped Topology
 
-def pulseClock (a b t : ℝ) : ℝ := Real.smoothTransition ((t - a) / (b - a))
-
-def localPulse (a b : ℝ) : ℝ → ℝ := deriv (pulseClock a b)
-
-def periodicPulse (a b : ℝ) : ℝ → ℝ := periodize 1 (localPulse a b)
-
-theorem pulseClock_contDiff (a b : ℝ) :
-    ContDiff ℝ (⊤ : ℕ∞) (pulseClock a b) := by
-  unfold pulseClock
-  fun_prop
-
-theorem pulseClock_zero {a b t : ℝ} (hab : a < b) (ht : t ≤ a) :
-    pulseClock a b t = 0 :=
-  Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg
-    (sub_nonpos.mpr ht) (sub_pos.mpr hab).le)
-
-theorem pulseClock_one {a b t : ℝ} (hab : a < b) (ht : b ≤ t) :
-    pulseClock a b t = 1 :=
-  Real.smoothTransition.one_of_one_le ((le_div_iff₀ (sub_pos.mpr hab)).mpr
-    (by linarith))
-
-theorem pulseClock_monotone {a b : ℝ} (hab : a < b) :
-    Monotone (pulseClock a b) := by
-  intro s t hst
-  apply Real.smoothTransition.monotone
-  exact div_le_div_of_nonneg_right (sub_le_sub_right hst a) (sub_pos.mpr hab).le
-
-theorem localPulse_contDiff (a b : ℝ) :
-    ContDiff ℝ (⊤ : ℕ∞) (localPulse a b) :=
-  (contDiff_infty_iff_deriv.mp (pulseClock_contDiff a b)).2
-
-theorem localPulse_nonneg {a b : ℝ} (hab : a < b) (t : ℝ) :
-    0 ≤ localPulse a b t := (pulseClock_monotone hab).deriv_nonneg
-
-theorem localPulse_zero_left {a b t : ℝ} (hab : a < b) (ht : t ≤ a) :
-    localPulse a b t = 0 := by
-  have hd := ((pulseClock_contDiff a b).differentiable (by simp) t).hasDerivAt
-  have hz : HasDerivWithinAt (pulseClock a b) 0 (Set.Iic t) t := by
-    apply (hasDerivWithinAt_const t (Set.Iic t) (0 : ℝ)).congr
-    · intro s hs
-      exact pulseClock_zero hab (hs.trans ht)
-    · exact pulseClock_zero hab ht
-  exact (hd.hasDerivWithinAt.derivWithin (uniqueDiffWithinAt_Iic t)).symm.trans
-    (hz.derivWithin (uniqueDiffWithinAt_Iic t))
-
-theorem localPulse_zero_right {a b t : ℝ} (hab : a < b) (ht : b ≤ t) :
-    localPulse a b t = 0 := by
-  have hd := ((pulseClock_contDiff a b).differentiable (by simp) t).hasDerivAt
-  have hz : HasDerivWithinAt (pulseClock a b) 0 (Set.Ici t) t := by
-    apply (hasDerivWithinAt_const t (Set.Ici t) (1 : ℝ)).congr
-    · intro s hs
-      exact pulseClock_one hab (ht.trans hs)
-    · exact pulseClock_one hab ht
-  exact (hd.hasDerivWithinAt.derivWithin (uniqueDiffWithinAt_Ici t)).symm.trans
-    (hz.derivWithin (uniqueDiffWithinAt_Ici t))
+def periodicPulse (a b : ℝ) : ℝ → ℝ := periodize 1 (Real.smoothPulse a b)
 
 theorem periodicPulse_periodic (a b : ℝ) :
     Function.Periodic (periodicPulse a b) 1 := periodize_periodic _ _
@@ -79,26 +30,26 @@ theorem periodicPulse_contDiff {a b : ℝ} (hab : a < b) :
   apply periodize_contDiff (a := a) (b := b) (by norm_num)
   · intro t ht
     rcases ht with ht | ht
-    · exact localPulse_zero_left hab ht.le
-    · exact localPulse_zero_right hab ht.le
-  · exact localPulse_contDiff a b
+    · exact Real.smoothPulse.eq_zero_of_le hab ht.le
+    · exact Real.smoothPulse.eq_zero_of_ge hab ht.le
+  · exact Real.smoothPulse.contDiff a b
 
 theorem periodicPulse_nonneg {a b : ℝ} (hab : a < b) (t : ℝ) :
     0 ≤ periodicPulse a b t :=
-  tsum_nonneg (fun k => localPulse_nonneg hab (t - 1 * k))
+  tsum_nonneg (fun k => Real.smoothPulse.nonneg hab (t - 1 * k))
 
 theorem periodicPulse_on_chart {a b t : ℝ} (hab : a < b)
     (ha : 0 ≤ a) (hb : b ≤ 1) (ht : t ∈ Set.Icc 0 1) :
-    periodicPulse a b t = localPulse a b t := by
+    periodicPulse a b t = Real.smoothPulse a b t := by
   apply periodize_on_chart (by norm_num) _ _ ht
   intro s hs
   rcases hs with hs | hs
-  · exact localPulse_zero_left hab (hs.trans ha)
-  · exact localPulse_zero_right hab (hb.trans hs)
+  · exact Real.smoothPulse.eq_zero_of_le hab (hs.trans ha)
+  · exact Real.smoothPulse.eq_zero_of_ge hab (hb.trans hs)
 
 theorem periodicPulse_on_fraction {a b : ℝ} (hab : a < b)
     (ha : 0 ≤ a) (hb : b ≤ 1) (t : ℝ) :
-    periodicPulse a b t = localPulse a b (Int.fract t) := by
+    periodicPulse a b t = Real.smoothPulse a b (Int.fract t) := by
   have hp := ((periodicPulse_periodic a b).int_mul ⌊t⌋).sub_eq t
   simp only [mul_one] at hp
   rw [← hp]
@@ -109,16 +60,12 @@ theorem periodicPulse_integral_one {a b : ℝ} (hab : a < b)
     (ha : 0 ≤ a) (hb : b ≤ 1) :
     (∫ t in (0 : ℝ)..1, periodicPulse a b t) = 1 := by
   have he : (∫ t in (0 : ℝ)..1, periodicPulse a b t) =
-      ∫ t in (0 : ℝ)..1, localPulse a b t := by
+      ∫ t in (0 : ℝ)..1, Real.smoothPulse a b t := by
     apply intervalIntegral.integral_congr
     intro t ht
     exact periodicPulse_on_chart hab ha hb (by simpa using ht)
   rw [he]
-  change (∫ t in (0 : ℝ)..1, deriv (pulseClock a b) t) = 1
-  rw [intervalIntegral.integral_deriv_eq_sub
-    (fun _ _ => (pulseClock_contDiff a b).differentiable (by simp) _)
-    ((localPulse_contDiff a b).continuous.intervalIntegrable _ _),
-    pulseClock_one hab hb, pulseClock_zero hab ha, sub_zero]
+  exact Real.smoothPulse.integral_eq_one hab ha hb
 
 def slotLeft (m : ℕ) (i : Fin m) : ℝ := 1/4 + (i : ℝ) / (2 * m)
 
@@ -171,8 +118,8 @@ theorem scheduledPulse_active {m : ℕ} (i : Fin m) {t : ℝ}
   change periodicPulse _ _ t ≠ 0 at ht
   rw [periodicPulse_on_fraction hab (by linarith) (by linarith)] at ht
   constructor
-  · exact lt_of_not_ge (fun h => ht (localPulse_zero_left hab h))
-  · exact lt_of_not_ge (fun h => ht (localPulse_zero_right hab h))
+  · exact lt_of_not_ge (fun h => ht (Real.smoothPulse.eq_zero_of_le hab h))
+  · exact lt_of_not_ge (fun h => ht (Real.smoothPulse.eq_zero_of_ge hab h))
 
 theorem scheduledPulse_disjoint {m : ℕ} {i j : Fin m} (hij : i ≠ j) (t : ℝ) :
     scheduledPulse m i t = 0 ∨ scheduledPulse m j t = 0 := by
@@ -188,18 +135,18 @@ theorem scheduledPulse_integer_collar {m : ℕ} (i : Fin m)
     (n : ℤ) {t : ℝ} (ht : |t - (n : ℝ)| < 1/4) :
     scheduledPulse m i t = 0 := by
   rcases slot_bounds i with ⟨ha, hab, hb⟩
-  change (∑' k : ℤ, localPulse _ _ (t - 1 * k)) = 0
-  suffices h : ∀ k : ℤ, localPulse (slotLeft m i) (slotRight m i) (t - 1 * k) = 0 by
+  change (∑' k : ℤ, Real.smoothPulse _ _ (t - 1 * k)) = 0
+  suffices h : ∀ k : ℤ, Real.smoothPulse (slotLeft m i) (slotRight m i) (t - 1 * k) = 0 by
     simp only [h, tsum_zero]
   intro k
   rcases abs_lt.mp ht with ⟨ht₀, ht₁⟩
   by_cases hk : n ≤ k
   · have hk' : (n : ℝ) ≤ k := by exact_mod_cast hk
-    apply localPulse_zero_left hab
+    apply Real.smoothPulse.eq_zero_of_le hab
     simp only [one_mul]
     linarith
   · have hk' : (k : ℝ) + 1 ≤ n := by exact_mod_cast (show k + 1 ≤ n by omega)
-    apply localPulse_zero_right hab
+    apply Real.smoothPulse.eq_zero_of_ge hab
     simp only [one_mul]
     linarith
 

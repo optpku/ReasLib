@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.H1H2Composition
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Grid.Regularity
 
@@ -78,12 +84,12 @@ theorem operatorFieldComposition_h3_sup_uniform_bound
               A ^ 2 * ∑ j ∈ Finset.range 4,
                 ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) := by
   classical
-  let D : ℝ := ∑ i ∈ Finset.range 4, operatorFieldApplicationGdiag (E := E) i
+  let D : ℝ := ∑ i ∈ Finset.range 4, diagonalGridGrowthFactor (E := E) i
   let Cg : ℝ := gridRSClassC (E := E) (I := I) (M := M) gBase Λ 3
   let C : ℝ := D * Cg
   have hD : 0 ≤ D := by
     dsimp only [D]
-    exact Finset.sum_nonneg (fun i _ => operatorFieldApplicationGdiag_nonneg (E := E) i)
+    exact Finset.sum_nonneg (fun i _ => diagonalGridGrowthFactor_nonneg (E := E) i)
   have hCg : 0 ≤ Cg := by
     simpa only [Cg] using
       gridRSClassC_nonneg (E := E) (I := I) (M := M) gBase Λ 3
@@ -126,18 +132,18 @@ theorem operatorFieldComposition_h3_sup_uniform_bound
   have hterm : ∀ i ∈ Finset.range 4,
       ‖iteratedCovGrad (I := I) g p c i
           (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2 ≤
-        operatorFieldApplicationGdiag (E := E) i *
+        diagonalGridGrowthFactor (E := E) i *
           ∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
     intro i hi
     have hpoint : ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g p (c + i) x
             ((iteratedCovGrad (I := I) g p c i
               (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)).toSection x) ≤
-          operatorFieldApplicationGdiag (E := E) i * grid x := by
+          diagonalGridGrowthFactor (E := E) i * grid x := by
       intro x
-      refine (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
+      refine (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
         (I := I) (M := M) g i p r c Φ W x).trans ?_
-      apply mul_le_mul_of_nonneg_left _ (operatorFieldApplicationGdiag_nonneg (E := E) i)
+      apply mul_le_mul_of_nonneg_left _ (diagonalGridGrowthFactor_nonneg (E := E) i)
       simpa only [grid] using
         (triGrid4_le
           (fun n => riemannianFiberNormSq (I := I) (M := M) g r (c + n) x
@@ -153,19 +159,19 @@ theorem operatorFieldComposition_h3_sup_uniform_bound
       (I := I) (M := M) g p (c + i)
       (iteratedCovGrad (I := I) g p c i
         (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W))
-      (fun x => operatorFieldApplicationGdiag (E := E) i * grid x)
-      (hgridInt'.const_mul (operatorFieldApplicationGdiag (E := E) i)) hpoint
+      (fun x => diagonalGridGrowthFactor (E := E) i * grid x)
+      (hgridInt'.const_mul (diagonalGridGrowthFactor (E := E) i)) hpoint
     calc
-      _ ≤ ∫ x, operatorFieldApplicationGdiag (E := E) i * grid x
+      _ ≤ ∫ x, diagonalGridGrowthFactor (E := E) i * grid x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := hkey
-      _ = operatorFieldApplicationGdiag (E := E) i *
+      _ = diagonalGridGrowthFactor (E := E) i *
           ∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
         rw [MeasureTheory.integral_const_mul]
   calc
     (∑ i ∈ Finset.range 4,
         ‖iteratedCovGrad (I := I) g p c i
           (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
-        ∑ i ∈ Finset.range 4, operatorFieldApplicationGdiag (E := E) i *
+        ∑ i ∈ Finset.range 4, diagonalGridGrowthFactor (E := E) i *
           ∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
       Finset.sum_le_sum hterm
     _ = D * ∫ x, grid x

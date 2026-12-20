@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.ChartTestDecoupling
 open DifferentialGeometry.Geometry.Connection
 
@@ -136,6 +142,34 @@ theorem tensorChartComponentRaw_covGrad
     g r s S α (Jdx 0) hb_good]
   exact covDerivComponent_eq_euclidPartial_add_lowerOrder (I := I) (M := M)
     g r s S α (Jdx 0) Idx (Matrix.vecTail Jdx) hy
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+/-- The derivative slot of a covariant gradient is the first covariant
+index. In a chart this identifies the principal term with an ordinary
+component of the tensor of rank one higher. -/
+theorem tensorChartComponentProjection_covDeriv_eq_covGrad
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (α : M)
+    (m : Fin (Module.finrank ℝ E))
+    (Idx : Fin r → Fin (Module.finrank ℝ E))
+    (Jdx : Fin s → Fin (Module.finrank ℝ E))
+    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
+    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    tensorChartComponentProjection (E := E) r s Idx Jdx
+        ((trivializationAt (TensorRSModel r s ℝ E)
+            (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ
+          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
+          (chartTensorRSCovariantDerivative (I := I) r s g α S.toSection
+            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m)
+            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))) =
+      tensorChartComponentRaw g r (s + 1) (covGrad g r s S) α Idx (Fin.cons m Jdx)
+        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
+  rw [covDerivComponent_eq_euclidPartial_add_lowerOrder g r s S α m Idx Jdx hy,
+    tensorChartComponentRaw_covGrad g r s S α Idx (Fin.cons m Jdx) hy, Fin.cons_zero]
+  have ht : Matrix.vecTail (Fin.cons m Jdx : Fin (s + 1) → Fin (Module.finrank ℝ E)) = Jdx := by
+    ext k
+    rw [Matrix.vecTail, Function.comp_apply, Fin.cons_succ]
+  rw [ht]
 
 end TensorSpectral
 end Parabolic

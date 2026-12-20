@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.Tactic

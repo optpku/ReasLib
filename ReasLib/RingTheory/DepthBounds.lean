@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Algebra.BigOperators.LargeSplit
 import ReasLib.RingTheory.JetChainRule
 
 set_option autoImplicit false
@@ -16,14 +22,6 @@ open Finset _root_.Nat Fin Finsupp IsUltrametricDist MvPowerSeries
 
 variable {p : ℕ} [Fact p.Prime] {I X R : Type} [CommRing R] {H H' : MvPowerSeries X
   ℂ_[p]} {D D' : X →₀ ℕ} {N k k' r r'} {a : ℂ_[p]} (c : X → _) (g : PowerSeries ℂ_[p]) (w : X → ℕ)
-
-lemma HasLargeSplit.mono : HasLargeSplit N k D r → r' ≤ r →
-  HasLargeSplit N k D r' := by grind [HasLargeSplit]
-
-lemma HasLargeSplit.mul : HasLargeSplit N k D r → HasLargeSplit N k' D' r' →
-  (_ : 0 ≤ r' := by bound) → HasLargeSplit N (k + k') (D + D') (r
-  * r') := fun ⟨α, _⟩ ⟨β, _⟩ _ ↦ ⟨append α β, by
-  rw [sum_univ_add, prod_univ_add]; simp_all; gcongr <;> simp_all⟩
 
 /-- k copies carry H: every exponent α is a sum of k exponents on which the product of N is at
 least |coeff_α H|. -/

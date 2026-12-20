@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarTiming.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Profiles
 
 namespace OAI
@@ -32,47 +37,47 @@ theorem ordered {n : ℕ} {i j : Fin n} (hij : i < j) : finish i < start j := by
   unfold start finish
   exact (div_lt_div_iff_of_pos_right hn).mpr (by linarith)
 
-def clock {n : ℕ} (k : Fin n) : ℝ → ℝ := smoothRamp (start k) (finish k)
+def clock {n : ℕ} (k : Fin n) : ℝ → ℝ := Real.smoothStep (start k) (finish k)
 
-def pulse {n : ℕ} (k : Fin n) : ℝ → ℝ := smoothPulse (start k) (finish k)
+def pulse {n : ℕ} (k : Fin n) : ℝ → ℝ := Real.smoothPulse (start k) (finish k)
 
-theorem clock_smooth {n : ℕ} (k : Fin n) : ContDiff ℝ ∞ (clock k) := smoothRamp_smooth _ _
+theorem clock_smooth {n : ℕ} (k : Fin n) : ContDiff ℝ ∞ (clock k) := Real.smoothStep.contDiff _ _
 
-theorem pulse_smooth {n : ℕ} (k : Fin n) : ContDiff ℝ ∞ (pulse k) := smoothPulse_smooth _ _
+theorem pulse_smooth {n : ℕ} (k : Fin n) : ContDiff ℝ ∞ (pulse k) := Real.smoothPulse.contDiff _ _
 
 theorem clock_derivative {n : ℕ} (k : Fin n) (t : ℝ) : HasDerivAt (clock k) (pulse k t) t :=
   ((clock_smooth k).differentiable (by simp) t).hasDerivAt
 
 theorem clock_range {n : ℕ} (k : Fin n) (t : ℝ) : clock k t ∈ Icc (0 : ℝ) 1 :=
-  smoothRamp_range _ _ _
+  Real.smoothStep.mem_Icc _ _ _
 
 theorem clock_at_zero {n : ℕ} (k : Fin n) : clock k 0 = 0 :=
-  smoothRamp_before (by exact_mod_cast (intervals k).2.1)
+  Real.smoothStep.eq_zero (by exact_mod_cast (intervals k).2.1)
     (by exact_mod_cast (intervals k).1.le)
 
 theorem clock_at_one {n : ℕ} (k : Fin n) : clock k 1 = 1 :=
-  smoothRamp_after (by exact_mod_cast (intervals k).2.1)
+  Real.smoothStep.eq_one (by exact_mod_cast (intervals k).2.1)
     (by exact_mod_cast (intervals k).2.2.le)
 
 theorem pulse_active {n : ℕ} {k : Fin n} {t : ℝ} (ht : pulse k t ≠ 0) :
     (start k : ℝ) < t ∧ t < finish k := by
   have ho : (start k : ℝ) < finish k := by exact_mod_cast (intervals k).2.1
-  exact ⟨lt_of_not_ge (fun h => ht (smoothPulse_before ho h)),
-    lt_of_not_ge (fun h => ht (smoothPulse_after ho h))⟩
+  exact ⟨lt_of_not_ge (fun h => ht (Real.smoothPulse.eq_zero_of_le ho h)),
+    lt_of_not_ge (fun h => ht (Real.smoothPulse.eq_zero_of_ge ho h))⟩
 
 theorem active_previous {n : ℕ} {i j : Fin n} {t : ℝ}
     (hij : i < j) (ht : pulse j t ≠ 0) : clock i t = 1 ∧ pulse i t = 0 := by
   have ho : (start i : ℝ) < finish i := by exact_mod_cast (intervals i).2.1
   have hg : (finish i : ℝ) < start j := by exact_mod_cast ordered hij
   have hi : (finish i : ℝ) ≤ t := (hg.trans (pulse_active ht).1).le
-  exact ⟨smoothRamp_after ho hi, smoothPulse_after ho hi⟩
+  exact ⟨Real.smoothStep.eq_one ho hi, Real.smoothPulse.eq_zero_of_ge ho hi⟩
 
 theorem active_future {n : ℕ} {i j : Fin n} {t : ℝ}
     (hij : i < j) (ht : pulse i t ≠ 0) : clock j t = 0 ∧ pulse j t = 0 := by
   have ho : (start j : ℝ) < finish j := by exact_mod_cast (intervals j).2.1
   have hg : (finish i : ℝ) < start j := by exact_mod_cast ordered hij
   have hj : t ≤ (start j : ℝ) := ((pulse_active ht).2.trans hg).le
-  exact ⟨smoothRamp_before ho hj, smoothPulse_before ho hj⟩
+  exact ⟨Real.smoothStep.eq_zero ho hj, Real.smoothPulse.eq_zero_of_le ho hj⟩
 
 theorem pulse_unique {n : ℕ} {i j : Fin n} {t : ℝ}
     (hi : pulse i t ≠ 0) (hj : pulse j t ≠ 0) : i = j := by

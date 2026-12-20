@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Restriction
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 
 /-!
 # Ratio opens for twisting sheaves on projective spectra

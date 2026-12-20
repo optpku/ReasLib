@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/NonperiodicBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.NonperiodicExpressions
 
@@ -20,8 +24,8 @@ theorem SmoothAtom.bound_nonneg (a : SmoothAtom) : 0 ≤ a.bound := by
 theorem SmoothAtom.val_bound (a : SmoothAtom) (x : ℝ) :
     |a.profile.val x| ≤ (a.bound : ℝ) := by
   cases a with
-  | glue k => simpa [profile, ProfileExpr.val, bound] using gluePower_bound k x
-  | denom k => simpa [profile, ProfileExpr.val, bound] using denomPower_bound k x
+  | glue k => simpa [profile, ProfileExpr.val, bound] using expNegInvGlue.abs_invPowMul_le k x
+  | denom k => simpa [profile, ProfileExpr.val, bound] using expNegInvGlue.abs_inv_denom_pow_le k x
 
 namespace NonperiodicExpr
 

@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Measure.Haar.Packing
 import ReasLib.MeasureTheory.Haar.SubgroupIntegral
 
 set_option autoImplicit false
@@ -103,41 +109,37 @@ lemma integral_rpow_neg_le_of_layers {K} (A : ℝ) {e d : ℕ} {S} {_ : Measurab
   ((K * R ^ e) ^ d) * V) c (hV : V ≠ ⊤) (m : Measurable u := by fun_prop) (hK : 0 ≤ K := by bound)
   (hA : e * d < A := by norm_cast; lia) (hc : A ≤ c * (A - e * d) := by norm_cast; lia) :
   Integrable (u · ^ (-A)) ν ∧ ∫ s, u s ^ (-A) ∂ν ≤ K ^ d * c * V.toReal := by
-  have : 0 ≤ c := by nlinarith
-  suffices : lintegral .. ≤ .ofReal c * ∫⁻ _, .ofReal (1 ^ (A - e * d)) ∂(.ofReal K ^ d * V) •
-    .dirac ()
-  grw [Integrable, integral_eq_lintegral_of_nonneg_ae, hasFiniteIntegral_iff_ofReal, this]
-  case' this => simp_rw [rpow_neg_eq_inv_rpow]
-                repeat rw [lintegral_rpow_eq_lintegral_meas_le_mul]
-                nth_grw 1 [hc, ENNReal.ofReal_mul, mul_assoc, setLIntegral_mono' _ fun t o ↦ ?_]
-  all_goals simp [*, EventuallyLE, (h _).trans', m.aemeasurable, hA.trans_le', mul_nonneg, field,
-    rpow_nonneg, (m.pow_const (-A)).aestronglyMeasurable] <;> try finiteness
-  by_cases t ≤ 1 <;> simp_all [le_inv_comm₀ o.out, (h _).trans_lt', ← one_le_inv₀, mt (h _).trans]
-  grw [H] <;> simp (disch := bound) [*, rpow_sub, rpow_mul, mul_pow, division_def]
-  ac_nf
+  obtain ⟨hi, hle⟩ := integral_rpow_neg_le_of_sublevel h m.aemeasurable
+    (by positivity) hA (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hV
+      (a := ENNReal.ofReal (K ^ d))) (by
+      intro R hR
+      refine (H R hR).trans_eq ?_
+      rw [Real.rpow_mul_natCast (by linarith : 0 ≤ R), Real.rpow_natCast,
+        mul_pow, ENNReal.ofReal_mul (pow_nonneg hK _)]
+      exact mul_right_comm _ _ _)
+  rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg hK _), mul_right_comm] at hle
+  exact ⟨hi, hle.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_left ((div_le_iff₀ (sub_pos.mpr hA)).mpr hc)
+      (pow_nonneg hK _)) ENNReal.toReal_nonneg)⟩
 
 /-- Packing bound: in a finite-dimensional real normed space V, if the points f(i), i in S, have
 pairwise distances at least m > 0 and norms at most R, with R ≥ 0, then S has at most (1 +
 2R/m)^{dim V} elements. -/
 lemma encard_le_of_separated (hm : 0 < m) (hR : 0 ≤ R) {S} (hf : Set.Pairwise S (m ≤ ‖f · - f ·‖))
     (hs : ∀ i ∈ S, ‖f i‖ ≤ R) : S.encard ≤ ENNReal.ofReal ((1 + 2 * R / m) ^ finrank ℝ V) := by
-  borelize V
-  grw [← ENNReal.mul_le_mul_iff_left, ← addHaar.addHaar_ball_mul_of_pos 0 _ (m / 2),
-    ← Set.iUnion_subset fun i ↦ ball_subset (ε₁ := m / 2) _,
-    ← tsum_meas_le_meas_iUnion_of_disjoint _ (by measurability) (hf.subtype.mono _)]
-  any_goals simp [addHaar_ball_center, field]
-  repeat grind [measure_ball_pos, measure_ball_ne_top, ball_disjoint_ball, dist_eq_norm]
+  exact Metric.encard_le_of_separated_closedBall (c := 0) (f := f) hm hR
+    (by simpa only [dist_eq_norm] using hf) (by simpa using hs)
 
 /-- Let points f_i of a real normed space of dimension d have mutual distances at least m > 0,
 with ‖f_i‖ ≤ R u_i, u_i ≥ 1, R ≥ 0. If A > d and A ≤ c(A − d), then ∑ u_i^(−A) converges and
 is ≤ (1 + 2R/m)^d c. -/
 lemma tsum_le_of_separated {c : ℝ} (hm : 0 < m) (hR : 0 ≤ R) (hf : Pairwise (m ≤ ‖f · - f ·‖)) {u :
     I → _} (h1 : ∀ i, 1 ≤ u i) (hu : ∀ i, ‖f i‖ ≤ R * u i) (hA : finrank ℝ V < A) (hc : A ≤ c * (A -
-    finrank ℝ V)) : Summable (u · ^ (-A)) ∧ ∑' i, u i ^ (-A) ≤ (1 + 2 * R / m) ^ finrank ℝ V * c :=
-    .elim (by simp [count, integral_sum_measure ‹_›, integrable_count_iff.1 · |>.of_norm]; tauto)
-    (integral_rpow_neg_le_of_layers A (e := 1) (ν := @count I ⊤) (V := 1) h1 (by
-    simp_intro .. [count_apply]; grw [encard_le_of_separated hm _ (by tauto) (by grw [hu]; bound)]
-    gcongr; grind; bound) c nofun)
+    finrank ℝ V)) : Summable (u · ^ (-A)) ∧ ∑' i, u i ^ (-A) ≤ (1 + 2 * R / m) ^ finrank ℝ V * c := by
+  obtain ⟨hi, hle⟩ := Metric.tsum_rpow_neg_le_of_separated (f := f) (c := 0) hm hR
+    (by simpa only [dist_eq_norm] using hf) h1 (by simpa using hu) hA
+  exact ⟨hi, hle.trans (mul_le_mul_of_nonneg_left
+    ((div_le_iff₀ (sub_pos.mpr hA)).mpr hc) (by positivity))⟩
 
 include hm in
 /-- Let points f_i of a real normed space of finite dimension d have norms and mutual distances

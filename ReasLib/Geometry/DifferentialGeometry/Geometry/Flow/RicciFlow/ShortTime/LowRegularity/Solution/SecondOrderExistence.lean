@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Forcing.HighRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.LowerScaleAffine
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.StaticForcing
@@ -23,7 +29,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic (lowerState zero_mem_lowerState)
 open DifferentialGeometry.Analysis.Spectral
-  (ccTensorToHs ccToHsLin ccToHsLin_apply ccToHsLin_dense smoothCcToTensorHs
+  (ccTensorToHs ccToHsLin ccToHsLin_apply ccToHsLin_dense
     tensorResolventL2_isCompactOperator)
 
 variable
@@ -66,7 +72,7 @@ def HasCompatibleSecondOrderSolution
         TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)))
     (R : ℝ) (hR : 0 < R)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ),
@@ -155,7 +161,7 @@ theorem hasCompatibleSecondOrderSolution_of_bounds
     (hR : 0 < R) (hρ : 0 < ρ) (hRρ : R ≤ ρ)
     (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
@@ -435,22 +441,12 @@ private theorem duhamel_congr (g : SmoothRiemannianMetric I M) {a b : ℝ}
   cases h
   rw [congrLp_self, congrLp_self]
 
-private theorem a2Lo_congr (hDim : Module.finrank ℝ E = 3)
+private theorem a2Lo_congr
     (g : SmoothRiemannianMetric I M) {A B : LowerScaleActionCoefficients g}
     (h : A.secondOrderCoefficient = B.secondOrderCoefficient) :
     A.secondOrderActionThirdToFirstOrder (I := I) (M := M) = B.secondOrderActionThirdToFirstOrder (I := I) (M := M) := by
-  have ha2 : ∀ W : SmoothCcTensor g 0 2,
-      A.secondOrderAction (I := I) (M := M) W = B.secondOrderAction (I := I) (M := M) W := by
-    intro W
-    rw [LowerScaleActionCoefficients.secondOrderAction, LowerScaleActionCoefficients.secondOrderAction, h]
-  refine ContinuousLinearMap.ext fun v => ?_
-  refine (ccToHsLin_dense (I := I) (M := M) g 2
-    (by norm_num : (0 : ℝ) ≤ (3 : ℝ))).induction_on v
-      (isClosed_eq (A.secondOrderActionThirdToFirstOrder (I := I) (M := M)).continuous
-        (B.secondOrderActionThirdToFirstOrder (I := I) (M := M)).continuous) ?_
-  intro W
-  rw [ccToHsLin_apply, secondOrderActionThirdToFirstOrder_ccTensorToHs (I := I) (M := M) hDim g A W,
-    secondOrderActionThirdToFirstOrder_ccTensorToHs (I := I) (M := M) hDim g B W, ha2 W]
+  rw [LowerScaleActionCoefficients.secondOrderActionThirdToFirstOrder,
+    LowerScaleActionCoefficients.secondOrderActionThirdToFirstOrder, h]
 
 theorem exists_compatible_second_order_solution_with_contraction
     (hDim : Module.finrank ℝ E = 3)
@@ -492,8 +488,7 @@ theorem exists_compatible_second_order_solution_with_contraction
     intro S hS
     refine hrealPr S ?_
     rw [norm_smoothCc_congr (I := I) (M := M) g
-      (show ((1 : ℕ) : ℝ) + 1 = (2 : ℝ) by norm_num) S,
-      smoothCcToTensorHs_eq_ccToHs]
+      (show ((1 : ℕ) : ℝ) + 1 = (2 : ℝ) by norm_num) S]
     exact hS.trans (min_le_right _ _)
   obtain ⟨ρL, CL, hρL, hρL_le, hlip⟩ :=
     radialSecondOrderAction_lipschitz (I := I) (M := M) hDim g hcap hδ0 hδ_le hrealcap
@@ -517,7 +512,7 @@ theorem exists_compatible_second_order_solution_with_contraction
         (combinedLowerScaleActionCoefficients (I := I) (M := M) g hρ.le hδ0 hδ_le hreal' S).secondOrderActionThirdToFirstOrder
           (I := I) (M := M) := by
     intro S
-    refine (hcoreLo S).trans (a2Lo_congr (I := I) (M := M) hDim g ?_)
+    refine (hcoreLo S).trans (a2Lo_congr g ?_)
     rfl
   obtain ⟨Z, L, hZ, hL, FHi, FLo, hFHi, hFLo, -, hFLoCore,
       hFHiBd, hFLoBd, hFComm⟩ :=

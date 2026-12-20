@@ -2,15 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Crystalline.Topology.BaseOpens
-public import ReasLib.AlgebraicGeometry.Crystalline.RingedMorphism.Relative
+public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Preserves
+public import ReasLib.AlgebraicGeometry.Crystalline.Cohomology.BaseSections
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Composition
+public import ReasLib.AlgebraicGeometry.Crystalline.Functoriality
+public import ReasLib.AlgebraicGeometry.Crystalline.DividedPowers
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Small
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.SmallToBig
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Arbitrary
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Big
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Pullback
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.Sheafification
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.SheafEquivalence

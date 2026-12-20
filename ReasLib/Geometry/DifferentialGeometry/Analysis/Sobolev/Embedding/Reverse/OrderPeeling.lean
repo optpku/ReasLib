@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -347,15 +353,15 @@ lemma exists_lowerOrderCoeff_uniform_boundR
         (Jdx' : Fin s → Fin (Module.finrank ℝ E))
         (p : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin s → Fin (Module.finrank ℝ E))),
-        ∀ l ≤ N, ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ l ≤ N, ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
             (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx' p.2) y‖ ≤ C := by
   classical
-  have hK_compact : IsCompact (chartImagePOUTsupport (I := I) (M := M) α) :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
-  have hK_sub : chartImagePOUTsupport (I := I) (M := M) α ⊆
+  have hK_compact : IsCompact (chartCutoffSupport (I := I) (M := M) α) :=
+    chartCutoffSupport_isCompact (I := I) (M := M) α
+  have hK_sub : chartCutoffSupport (I := I) (M := M) α ⊆
       chartTargetEuclid (I := I) (M := M) α :=
-    chartImagePOUTsupport_subset_target (I := I) (M := M) α
+    chartCutoffSupport_subset_target (I := I) (M := M) α
   have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_per : ∀ (w : Fin (Module.finrank ℝ E) ×
@@ -363,7 +369,7 @@ lemma exists_lowerOrderCoeff_uniform_boundR
       (Fin s → Fin (Module.finrank ℝ E)) ×
       ((Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)))),
-      ∃ Cw : ℝ, 0 ≤ Cw ∧ ∀ l ≤ N, ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+      ∃ Cw : ℝ, 0 ≤ Cw ∧ ∀ l ≤ N, ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
         ‖iteratedFDeriv ℝ l
           (covDerivLowerOrderCoeff (I := I) (M := M) g r s α w.1 w.2.1
             w.2.2.2.1 w.2.2.1 w.2.2.2.2) y‖ ≤ Cw :=
@@ -559,7 +565,7 @@ lemma exists_christoffel_bound_valence_range
         (Jdx' : Fin (s + p) → Fin (Module.finrank ℝ E))
         (q : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin (s + p) → Fin (Module.finrank ℝ E))),
-        ∀ l ≤ N, ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ l ≤ N, ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
             (covDerivLowerOrderCoeff (I := I) (M := M) g r (s + p) α m Idx q.1 Jdx' q.2)
             y‖ ≤ Γ := by
@@ -570,7 +576,7 @@ lemma exists_christoffel_bound_valence_range
         (Jdx' : Fin (s + p) → Fin (Module.finrank ℝ E))
         (q : (Fin r → Fin (Module.finrank ℝ E)) ×
             (Fin (s + p) → Fin (Module.finrank ℝ E))),
-        ∀ l ≤ N, ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ l ≤ N, ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
             (covDerivLowerOrderCoeff (I := I) (M := M) g r (s + p) α m Idx q.1 Jdx' q.2)
             y‖ ≤ Γ :=
@@ -801,7 +807,7 @@ lemma iteratedFDeriv_rawPullR_le_zeroContent_sum
         (l : ℕ), l ≤ j → ∀ (p : ℕ), p + l ≤ P →
         ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
           (Jdx : Fin (s + p) → Fin (Module.finrank ℝ E)),
-          ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+          ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
             ‖iteratedFDeriv ℝ l
                 (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
                   (iteratedCovGrad g r s p T) α Idx Jdx) y‖ ≤
@@ -812,7 +818,7 @@ lemma iteratedFDeriv_rawPullR_le_zeroContent_sum
   obtain ⟨Γ, hΓ_nn, hΓ⟩ :=
     exists_christoffel_bound_valence_range (I := I) (M := M) g r s α P P
   change christoffelOrderBoundOn (I := I) (M := M)
-    (chartImagePOUTsupport (I := I) (M := M) α) g r s α P Γ at hΓ
+    (chartCutoffSupport (I := I) (M := M) α) g r s α P Γ at hΓ
   set n : ℕ := Module.finrank ℝ E with hn_def
   intro j
   induction j with
@@ -837,7 +843,7 @@ lemma iteratedFDeriv_rawPullR_le_zeroContent_sum
       intro hjP
       obtain ⟨Cj, hCj_nn, hCj⟩ := ih (by omega)
       change rawPullOrderBoundOn (I := I) (M := M)
-        (chartImagePOUTsupport (I := I) (M := M) α) g r s α P j Cj at hCj
+        (chartCutoffSupport (I := I) (M := M) α) g r s α P j Cj at hCj
       set Np : ℝ := (n : ℝ) ^ (r + (s + P)) with hNp_def
       set Cstep : ℝ := (n : ℝ) ^ j *
         (Cj + (Np : ℝ) * ((2 : ℝ) ^ j) * Γ * Cj) with hCstep_def
@@ -851,7 +857,7 @@ lemma iteratedFDeriv_rawPullR_le_zeroContent_sum
         exact Finset.sum_nonneg (fun i _ => zeroContentR_nonneg (I := I) (M := M) _ _ _ _ _ _)
       · subst hlj
         have hy_mem : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-          chartImagePOUTsupport_subset_target (I := I) (M := M) α hy
+          chartCutoffSupport_subset_target (I := I) (M := M) α hy
         set RHSsum : ℝ := ∑ i ∈ Finset.range ((j + 1) + 1),
           tensorComponentAbsSum (I := I) (M := M) g r (s + (p + i))
             (iteratedCovGrad g r s (p + i) T) α y with hRHSsum_def
@@ -867,8 +873,8 @@ lemma iteratedFDeriv_rawPullR_le_zeroContent_sum
           intro m
           simpa only [hCm_def, hNp_def, hn_def, hRHSsum_def] using
             iteratedFDeriv_euclidPartial_le_of_order_bounds (I := I) (M := M)
-              g r s α P (chartImagePOUTsupport (I := I) (M := M) α)
-              (chartImagePOUTsupport_subset_target (I := I) (M := M) α)
+              g r s α P (chartCutoffSupport (I := I) (M := M) α)
+              (chartCutoffSupport_subset_target (I := I) (M := M) α)
               Γ hΓ_nn hΓ j Cj hCj_nn hCj T p (by omega)
               Idx Jdx y hy m
         have h_peel := iteratedFDeriv_succ_norm_le_sum_euclidPartial (E := E)
@@ -954,7 +960,7 @@ private lemma zeroContentR_sq_le_card_mul_hsZeroContentR
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma pouPull_eq_zero_off_kernelR (α : M) (y : EuclN)
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hy_off : y ∉ chartImagePOUTsupport (I := I) (M := M) α) :
+    (hy_off : y ∉ chartCutoffSupport (I := I) (M := M) α) :
     (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) = 0 := by
   classical
@@ -1012,7 +1018,7 @@ private lemma reverse_pointwise_integrand_le
       (iteratedCovGrad g r s (0 + i) T) α y with hZ_def
   have hZ_nn : 0 ≤ Z := Finset.sum_nonneg (fun i _ =>
     hsZeroContentR_nonneg (I := I) (M := M) _ _ _ _ _ _)
-  by_cases hyK : y ∈ chartImagePOUTsupport (I := I) (M := M) α
+  by_cases hyK : y ∈ chartCutoffSupport (I := I) (M := M) α
   · have hblock : ∀ (IJ : (Fin r → Fin n) × (Fin s → Fin n)) (j : ℕ),
         j ∈ Finset.range (2 * k + 1) →
         (∑ bIdx : Fin j → Fin n,

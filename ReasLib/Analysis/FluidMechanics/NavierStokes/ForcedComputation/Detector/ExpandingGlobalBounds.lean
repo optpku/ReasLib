@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingGlobalBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingWireRates
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingNormalizedCenter
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingSeriesBounds
@@ -29,7 +34,7 @@ private theorem finite_jet_sum_bound {ι : Type*} [Fintype ι]
 private theorem stage_gate_jet_bound (M : Alternating.Machine) (hM : M.WellFormed)
     (blank : Recorder.Symbol (State M) (Alphabet M)) (m : ℕ)
     {σ : ℝ} (hσ : 0 < σ) (k : ℕ) {C A : ℝ} (hC1 : 1 ≤ C)
-    (hC : ∀ i ≤ k+1, ∀ t, |iteratedDeriv i (smoothRamp 0 1) t| ≤ C)
+    (hC : ∀ i ≤ k+1, ∀ t, |iteratedDeriv i (Real.smoothStep 0 1) t| ≤ C)
     (hA : 0 ≤ A)
     (hkernel : ∀ j : Fin 2, ∀ i ≤ k, ∀ x, ‖iteratedFDeriv ℝ i (gateKernel j) x‖ ≤ A)
     (n : ℕ) (w : StageWire M hM blank (m+n)) (y : ℝ × Plane) :
@@ -102,7 +107,7 @@ theorem expandingDrift_all_jets_bounded (M : Alternating.Machine) (hM : M.WellFo
   let K := workFactor M blank m
   have hD : 1 ≤ D := workGrowth_ge_one M blank
   have hK : 0 ≤ K := workFactor_nonneg M blank m
-  obtain ⟨C, hC1, hC⟩ := unitRamp_jet_bound (k+1)
+  obtain ⟨C, hC1, hC⟩ := Real.smoothStep.exists_bound_iteratedDeriv_unit (k+1)
   obtain ⟨A, hA, hkernel⟩ := gateKernel_jet_bound k
   let V := 4 * (6 : ℝ)^(k+1) * C
   have hV : 0 ≤ V := by dsimp [V]; positivity

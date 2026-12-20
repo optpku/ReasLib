@@ -1,5 +1,10 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Average
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.L2
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 
@@ -14,27 +19,7 @@ theorem integral_norm_sub_average_sq_le_integral_norm_sub_sq
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
     {f : X → F} (hf : MemLp f 2 μ) (c : F) :
     (∫ x, ‖f x - ⨍ y, f y ∂μ‖ ^ 2 ∂μ) ≤ ∫ x, ‖f x - c‖ ^ 2 ∂μ := by
-  let m := ⨍ y, f y ∂μ
-  have hres : Integrable (fun x => f x - m) μ :=
-    (hf.integrable (by norm_num)).sub (integrable_const m)
-  have hresSq : Integrable (fun x => ‖f x - m‖ ^ 2) μ :=
-    (hf.sub (memLp_const m)).norm.integrable_sq
-  have hcross : Integrable (fun x => inner ℝ (f x - m) (m - c)) μ :=
-    hres.inner_const (m - c)
-  have hcrosszero : (∫ x, inner ℝ (f x - m) (m - c) ∂μ) = 0 := by
-    have hh := integral_inner (𝕜 := ℝ) hres (m - c)
-    simp only [real_inner_comm] at hh
-    rw [hh, integral_sub_average μ f, inner_zero_right]
-  have hpoint (x : X) : ‖f x - c‖ ^ 2 =
-      ‖f x - m‖ ^ 2 + 2 * inner ℝ (f x - m) (m - c) + ‖m - c‖ ^ 2 := by
-    have heq : f x - c = (f x - m) + (m - c) := by abel
-    rw [heq, norm_add_sq_real]
-  simp_rw [hpoint]
-  have hsum : Integrable (fun x => ‖f x - m‖ ^ 2 +
-      2 * inner ℝ (f x - m) (m - c)) μ := hresSq.add (hcross.const_mul 2)
-  rw [integral_add hsum (integrable_const _),
-    integral_add hresSq (hcross.const_mul 2), integral_const_mul, hcrosszero, mul_zero, add_zero]
-  exact le_add_of_nonneg_right (integral_nonneg fun _ => sq_nonneg _)
+  exact hf.integral_norm_sub_average_sq_le c
 
 theorem integral_norm_sub_const_sq_le_two_difference_add
     {X F : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
@@ -42,18 +27,7 @@ theorem integral_norm_sub_const_sq_le_two_difference_add
     (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (c : F) :
     (∫ x, ‖f x - c‖ ^ 2 ∂μ) ≤
       2 * (∫ x, ‖f x - g x‖ ^ 2 ∂μ) + 2 * ∫ x, ‖g x - c‖ ^ 2 ∂μ := by
-  have hdiff : Integrable (fun x => ‖f x - g x‖ ^ 2) μ := (hf.sub hg).norm.integrable_sq
-  have hgc : Integrable (fun x => ‖g x - c‖ ^ 2) μ := (hg.sub (memLp_const c)).norm.integrable_sq
-  rw [← integral_const_mul, ← integral_const_mul,
-    ← integral_add (hdiff.const_mul 2) (hgc.const_mul 2)]
-  apply integral_mono_ae (hf.sub (memLp_const c)).norm.integrable_sq
-    ((hdiff.const_mul 2).add (hgc.const_mul 2))
-  filter_upwards with x
-  have hn : ‖f x - c‖ ≤ ‖f x - g x‖ + ‖g x - c‖ := by
-    simpa only [sub_add_sub_cancel] using norm_add_le (f x - g x) (g x - c)
-  change ‖f x - c‖ ^ 2 ≤ 2 * ‖f x - g x‖ ^ 2 + 2 * ‖g x - c‖ ^ 2
-  nlinarith [sq_nonneg (‖f x - g x‖ - ‖g x - c‖), norm_nonneg (f x - c),
-    norm_nonneg (f x - g x), norm_nonneg (g x - c)]
+  exact hf.integral_norm_sub_sq_le_two_difference_add hg c
 
 end DifferentialGeometry.Analysis
 

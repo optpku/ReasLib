@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.LeastAreaAnnulus
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
 
@@ -110,7 +116,7 @@ theorem leastSpanningArea_eq_restrictOpen_of_isClosed [CompactSpace M] [T3Space 
     (hU : IsClosed (U : Set M)) [ConnectedSpace ↥U] [CompactSpace ↥U]
     (γ : freeLoop M) (hγ : γ.Nullhomotopic) (hsub : ∀ θ, γ θ ∈ U) {L : ℝ≥0}
     (hLip : ∀ s t : loopCircle, riemannianEDistOf g (γ s) (γ t) ≤ (L : ℝ≥0∞) * edist s t) :
-    leastSpanningArea g ⟨⟨γ, hγ⟩, L, hLip⟩ =
+    leastSpanningArea g γ =
       leastSpanningArea (g.restrictOpen U)
         (lipschitzContractibleLoopInOpen g U hU γ hγ hsub hLip) := by
   set γU := lipschitzContractibleLoopInOpen g U hU γ hγ hsub hLip with hγU
@@ -127,13 +133,13 @@ theorem leastSpanningArea_eq_restrictOpen_of_isClosed [CompactSpace M] [T3Space 
         spanningDiskCompetitors g γ := by
       have h := spanningDiskCompetitor_open_inclusion g U hv
       rwa [hloop] at h
-    have hle := leastSpanningArea_le_competitor g ⟨⟨γ, hγ⟩, L, hLip⟩ hvM
+    have hle := leastSpanningArea_le_competitor g γ hvM
     have harea : riemannianDiskArea g
         ⇑((⟨Subtype.val, continuous_subtype_val⟩ : C(↥U, M)).comp v) =
         riemannianDiskArea (g.restrictOpen U) v := by
       rw [riemannianDiskArea_restrictOpen g U v]
       congr 1
-    change leastSpanningArea g ⟨⟨γ, hγ⟩, L, hLip⟩ ≤ riemannianDiskArea (g.restrictOpen U) v
+    change leastSpanningArea g γ ≤ riemannianDiskArea (g.restrictOpen U) v
     rw [← harea]
     exact hle
   · refine le_csInf ((spanningDiskCompetitors_nonempty_of_compact g hLip hγ).image _) ?_
@@ -226,14 +232,5 @@ theorem exists_leastSpanningArea_annulus_bound_of_image_subset
   have h := hann γ₀U γ₁U hnearU
   rw [hA₀, hA₁, ← hlen₀, ← hlen₁, ← hL₀, ← hL₁, ← riemannianLoopDistance_restrictOpen g hU]
   exact h
-
-omit [T2Space M] in
-theorem leastSpanningArea_nonneg_of_nullhomotopic [CompactSpace M] [T3Space M]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : lipschitzContractibleLoop g) :
-    0 ≤ leastSpanningArea g γ := by
-  obtain ⟨L, hL⟩ := γ.property
-  refine le_csInf ((spanningDiskCompetitors_nonempty_of_compact g hL γ.val.property).image _) ?_
-  rintro _ ⟨u, _, rfl⟩
-  exact riemannianDiskArea_nonneg g u
 
 end DifferentialGeometry.Geometry

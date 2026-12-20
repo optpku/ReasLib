@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/abenenson/rellich-kondrachov
+-/
+
 import Mathlib.Geometry.Manifold.Algebra.Monoid
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import ReasLib.Analysis.Calculus.ContDiff.Support
@@ -235,8 +239,7 @@ lemma localize_mem_C1c {f : M → ℝ} (hf : ContMDiff I Iℝ 1 f) (i : d.ι) :
   have hTsupport : tsupport (localize (d := d) f i) ⊆ (chart (d := d) i).target :=
     tsupport_localize_subset_target (d := d) (f := f) i
   have hDiff : ContDiff ℝ 1 (localize (d := d) f i) :=
-    RellichKondrachov.Analysis.Calculus.ContDiff.contDiff_of_contDiffOn_of_tsupport_subset
-      (𝕜 := ℝ) (E := E) (F := ℝ) hOpen hDiffOn hTsupport
+    hDiffOn.contDiff_of_tsupport_subset hOpen hTsupport
   have hCs : HasCompactSupport (localize (d := d) f i) :=
     hasCompactSupport_localize (d := d) (f := f) i
   exact ⟨hDiff, hCs⟩

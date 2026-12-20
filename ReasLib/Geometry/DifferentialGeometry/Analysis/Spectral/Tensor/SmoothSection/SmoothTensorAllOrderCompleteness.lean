@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorChartFrameSection
@@ -67,7 +73,7 @@ theorem exists_zeroContentR_le_fiberNorm_on_pouKernel
       Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r s
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (S : SmoothCcTensor g r s) {y : EuclN},
-        y ∈ chartPouKernel (I := I) (M := M) α →
+        y ∈ chartCutoffSupport (I := I) (M := M) α →
         tensorComponentAbsSum (I := I) (M := M) g r s S α y ≤
           C * ‖S.toSection
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ := by
@@ -158,14 +164,14 @@ private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
       (chartPushedRaw_chartAtlasPOU_contDiffOn
         (I := I) (M := M) α)
       (chartTargetEuclid_isOpen (I := I) (M := M) α)
-      (chartImagePOUTsupport_isCompact (I := I) (M := M) α)
-      (chartImagePOUTsupport_subset_target (I := I) (M := M) α) j
+      (chartCutoffSupport_isCompact (I := I) (M := M) α)
+      (chartCutoffSupport_subset_target (I := I) (M := M) α) j
   obtain ⟨Cpeel, hCpeel_nn, hCpeel⟩ :=
     iteratedFDeriv_rawPullR_le_zeroContent_sum (I := I) (M := M) g r s α j j (le_refl j)
   have h_fib : ∀ i : ℕ,
       ∃ Ci : ℝ, 0 ≤ Ci ∧
       ∀ (T : SmoothCcTensor g r (s + i)) {z : EuclN},
-        z ∈ chartPouKernel (I := I) (M := M) α →
+        z ∈ chartCutoffSupport (I := I) (M := M) α →
         tensorComponentAbsSum (I := I) (M := M) g r (s + i) T α z ≤
           Ci * (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
               Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
@@ -188,9 +194,9 @@ private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
     let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r (s + i) I b) :=
       Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r (s + i)
     exact norm_nonneg _
-  by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
+  by_cases hyK : y ∈ chartCutoffSupport (I := I) (M := M) α
   · have hyT : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-      chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α hyK
+      chartCutoffSupport_subset_target (I := I) (M := M) α hyK
     set ρ : EuclN → ℝ :=
       chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hρ_def
     set raw : EuclN → ℝ :=
@@ -327,10 +333,10 @@ private theorem exists_iteratedFDeriv_chartComponent_le_fiberNorm_sum
     rw [← Finset.sum_mul, ← Finset.sum_mul, hsum_choose]; ring
   · have h_evZero : tensorChartComponent (I := I) (M := M) g r s D α P.1 P.2 =ᶠ[nhds y]
         (fun _ => (0 : ℝ)) := by
-      have hKclosed : IsClosed (chartPouKernel (I := I) (M := M) α) :=
-        (chartPouKernel_isCompact (I := I) (M := M) α).isClosed
+      have hKclosed : IsClosed (chartCutoffSupport (I := I) (M := M) α) :=
+        (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed
       filter_upwards [hKclosed.isOpen_compl.mem_nhds hyK] with z hz
-      exact tensorChartComponent_eq_zero_off_chartPouKernel
+      exact tensorChartComponent_eq_zero_off_chartCutoffSupport
         (I := I) (M := M) g r s D α P.1 P.2 hz
     rw [(Filter.EventuallyEq.iteratedFDeriv ℝ h_evZero j).self_of_nhds,
       iteratedFDeriv_fun_zero]
@@ -482,12 +488,12 @@ theorem exists_chartComponent_limit_smooth_compactSupport
         m (hsmooth P) (hcauchy0 P) (fun j _ => hcauchy P j)).1
     exact hcontDiff.contDiffOn
   · intro P
-    have hsupp_subset : Function.support (u P) ⊆ chartPouKernel (I := I) (M := M) α := by
+    have hsupp_subset : Function.support (u P) ⊆ chartCutoffSupport (I := I) (M := M) α := by
       intro z hz
       by_contra hzk
       have hzero : ∀ n, gseq P n z = 0 := by
         intro n
-        have hsub := tensorChartComponent_tsupport_subset_chartPouKernel
+        have hsub := tensorChartComponent_tsupport_subset_chartCutoffSupport
           (I := I) (M := M) g r s (F n) α P.1 P.2
         exact image_eq_zero_of_notMem_tsupport (fun hmem => hzk (hsub hmem))
       have htends : Filter.Tendsto (fun n => gseq P n z) Filter.atTop (𝓝 (u P z)) :=
@@ -496,13 +502,13 @@ theorem exists_chartComponent_limit_smooth_compactSupport
       have hlim0 : u P z = 0 :=
         tendsto_nhds_unique htends (by simpa only [hzero] using tendsto_const_nhds)
       exact hz hlim0
-    have htsupp_subset : tsupport (u P) ⊆ chartPouKernel (I := I) (M := M) α :=
+    have htsupp_subset : tsupport (u P) ⊆ chartCutoffSupport (I := I) (M := M) α :=
       closure_minimal hsupp_subset
-        (chartPouKernel_isCompact (I := I) (M := M) α).isClosed
+        (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed
     refine ⟨?_, htsupp_subset.trans
-      (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)⟩
+      (chartCutoffSupport_subset_target (I := I) (M := M) α)⟩
     exact HasCompactSupport.of_support_subset_isCompact
-      (chartPouKernel_isCompact (I := I) (M := M) α) hsupp_subset
+      (chartCutoffSupport_isCompact (I := I) (M := M) α) hsupp_subset
   · intro P y
     exact cauchyLimitFun_tendsto (d := Module.finrank ℝ E) (hcauchy0 P) y
 
@@ -661,10 +667,10 @@ private lemma chartComponent_toLp_tendsto
   have : IsFiniteMeasureOnCompacts (chartLebesgueMeasure (I := I) (M := M) α) := by
     rw [chartLebesgueMeasure]; infer_instance
   set μ : Measure EuclN := chartLebesgueMeasure (I := I) (M := M) α with hμ_def
-  set K : Set EuclN := chartPouKernel (I := I) (M := M) α ∪
+  set K : Set EuclN := chartCutoffSupport (I := I) (M := M) α ∪
     tsupport (chartLimitComp (I := I) (M := M) g r s F hF_cauchy α P) with hK_def
   have hK_compact : IsCompact K :=
-    (chartPouKernel_isCompact (I := I) (M := M) α).union
+    (chartCutoffSupport_isCompact (I := I) (M := M) α).union
       (chartLimitComp_hasCompactSupport (I := I) (M := M) g r s F hF_cauchy α P)
   have hμK_lt : μ K < ⊤ := by
     rw [hμ_def, chartLebesgueMeasure]
@@ -688,7 +694,7 @@ private lemma chartComponent_toLp_tendsto
     simp only [Pi.sub_apply]
     rw [hK_def, Set.mem_union, not_or] at hzK
     rw [image_eq_zero_of_notMem_tsupport (fun hmem => hzK.1
-        (tensorChartComponent_tsupport_subset_chartPouKernel
+        (tensorChartComponent_tsupport_subset_chartCutoffSupport
           (I := I) (M := M) g r s (F n) α P.1 P.2 hmem)),
       image_eq_zero_of_notMem_tsupport hzK.2, sub_zero]
   have heLp_le : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n, N ≤ n →
@@ -963,18 +969,18 @@ private def chartKernelCutoffPushed' (α : M) : EuclN → ℝ :=
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma chartKernelCutoffPushed_eq_one_on_chartPouKernel'
-    (α : M) {y : EuclN} (hy : y ∈ chartPouKernel (I := I) (M := M) α) :
+private lemma chartKernelCutoffPushed_eq_one_on_chartCutoffSupport'
+    (α : M) {y : EuclN} (hy : y ∈ chartCutoffSupport (I := I) (M := M) α) :
     chartKernelCutoffPushed' (I := I) (M := M) α y = 1 := by
   classical
-  rw [chartPouKernel] at hy
+  rw [chartCutoffSupport] at hy
   obtain ⟨v, ⟨w, hw_support, hwv⟩, hvy⟩ := hy
   have hw_sourceα : w ∈ (chartAt H α).source :=
     (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α hw_support
   have hw_extsrc : w ∈ (extChartAt I α).source := by
     rw [extChartAt_source (I := I)]; exact hw_sourceα
   have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
+    chartCutoffSupport_subset_target (I := I) (M := M) α
       ⟨v, ⟨w, hw_support, hwv⟩, hvy⟩
   have hsymm : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) = w := by
     rw [← hvy, ← hwv, (toEuclidean (E := E)).symm_apply_apply,
@@ -1006,11 +1012,11 @@ private lemma tensorL2ChartComponentU_ae_eq_chartKernelCutoffPushed_mul
         ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) := by
   classical
-  have h_off := tensorL2ChartComponent_ae_zero_off_chartPouKernel
+  have h_off := tensorL2ChartComponent_ae_zero_off_chartCutoffSupport
     (I := I) (M := M) g r s u α Q
   filter_upwards [h_off] with y hy
-  by_cases hk : y ∈ chartPouKernel (I := I) (M := M) α
-  · rw [chartKernelCutoffPushed_eq_one_on_chartPouKernel' (I := I) (M := M) α hk,
+  by_cases hk : y ∈ chartCutoffSupport (I := I) (M := M) α
+  · rw [chartKernelCutoffPushed_eq_one_on_chartCutoffSupport' (I := I) (M := M) α hk,
       one_mul]
   · rw [hy hk, mul_zero]
 

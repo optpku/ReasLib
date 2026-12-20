@@ -4,119 +4,50 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/RingTheory/Artinian/Module.lean
+-/
+
 module
 
-public import Lean.Elab.Recall
-public import Mathlib.RingTheory.SimpleModule.Basic
-public import Mathlib.Algebra.Lie.OfAssociative
-public import Mathlib.RingTheory.FiniteLength
-public import Mathlib.RingTheory.PicardGroup
-public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.RingTheory.Artinian.Module
+
+/-! # Simple modules over Artinian rings and finite algebras
+-/
 
 @[expose] public section
 
-/-! # Existence of simple submodules
+universe u
 
-This file establishes the existence of simple submodules over Artinian rings and
-finite-dimensional algebras, together with the finite-dimensionality of simple modules.
-
-@stack 0746
--/
-
-universe u v w
-
-namespace IsArtinianRing
-
-section
-
-variable {A : Type v} [Ring A] [IsArtinianRing A]
-variable {M : Type w} [AddCommGroup M] [Module A M]
-
-/-- Every nonzero module over an Artinian ring contains a simple submodule. -/
-theorem exists_simpleSubmodule [Nontrivial M] :
-    ∃ N : Submodule A M, IsSimpleModule A N := by
+/-- A nonzero module over an Artinian ring contains a simple submodule. -/
+@[stacks 0746 "(2)"]
+theorem IsArtinianRing.exists_simpleSubmodule (A M : Type*) [Ring A] [Nontrivial M] [AddCommGroup M]
+    [Module A M] [IsArtinianRing A] : ∃ (p : Submodule A M), IsSimpleModule A p := by
   obtain ⟨m, hm⟩ := exists_ne (0 : M)
-  let N : Submodule A M := A ∙ m
-  have hN_ne : N ≠ ⊥ := by
-    intro hN
-    exact hm <| by
-      simpa [N, hN] using (Submodule.mem_span_singleton_self m : m ∈ A ∙ m)
-  letI : Nontrivial N := Submodule.nontrivial_iff_ne_bot.mpr hN_ne
-  letI : IsArtinian A N := isArtinian_of_fg_of_artinian N (Submodule.fg_span_singleton m)
-  let s : Set (Submodule A N) := {S | S ≠ ⊥}
-  have hs : s.Nonempty := ⟨⊤, by simp [s]⟩
-  obtain ⟨S, hS, hmin⟩ := IsArtinian.set_has_minimal s hs
-  have hsimple : IsSimpleModule A S := by
-    rw [isSimpleModule_iff_isAtom]
-    refine (isAtom_iff_le_of_ge).2 ⟨hS, ?_⟩
-    intro P hP hPS
-    by_contra hSP
-    have hPS_ne : P ≠ S := by
-      intro hEq
-      subst hEq
-      exact hSP le_rfl
-    exact (hmin P (by simpa [s] using hP) (lt_of_le_of_ne hPS hPS_ne)).elim
-  refine ⟨S.map N.subtype, ?_⟩
-  letI : IsSimpleModule A S := hsimple
-  exact IsSimpleModule.congr (S.equivMapOfInjective _ N.subtype_injective).symm
+  have : Nontrivial (Submodule.span A {m}) :=
+    ⟨⟨⟨m, Submodule.mem_span_singleton_self m⟩, ⟨0, by simp [hm]⟩⟩⟩
+  obtain ⟨a, ha⟩ := IsAtomic.exists_atom (Submodule A (Submodule.span A {m}))
+  have : IsSimpleModule A a := isSimpleModule_iff_isAtom.mpr ha
+  exact ⟨a.map (Submodule.span A {m}).subtype,
+    IsSimpleModule.congr (a.equivMapOfInjective _ (Submodule.injective_subtype _)).symm⟩
 
-end
+/-- The regular module of a nontrivial Artinian ring contains a simple module
+in the universe of the ring. -/
+@[stacks 0746 "(1)"]
+theorem IsArtinianRing.exists_simpleModule (A : Type u) [Ring A] [Nontrivial A] [IsArtinianRing A] :
+    ∃ (M : Type u) (_ : AddCommGroup M) (_ : Module A M), IsSimpleModule A M := by
+  obtain ⟨p, hp⟩ := IsArtinianRing.exists_simpleSubmodule A A
+  exact ⟨p, inferInstance, inferInstance, hp⟩
 
-end IsArtinianRing
-
-namespace FiniteDimensional
-
-section
-
-variable {k : Type u} [Field k]
-variable {A : Type v} [Ring A] [Algebra k A] [FiniteDimensional k A]
-variable {M : Type w} [AddCommGroup M] [Module A M]
-
-/-- Every nonzero `A`-module contains a simple `A`-submodule when `A` is finite
-over `k`. -/
-@[stacks 0746]
-theorem exists_simpleSubmodule
-    (k : Type u) [Field k] {A : Type v} [Ring A] [Algebra k A] [FiniteDimensional k A]
-    {M : Type w} [AddCommGroup M] [Module A M] [Nontrivial M] :
-    ∃ N : Submodule A M, IsSimpleModule A N := by
-  letI : IsArtinianRing A := IsArtinianRing.of_finite k A
-  exact IsArtinianRing.exists_simpleSubmodule
-
-/-- If the finite `k`-algebra `A` is nonzero, then the regular left
-`A`-module contains a simple submodule. -/
-@[stacks 0746]
-theorem exists_simpleSubmodule_regular
-    (k : Type u) [Field k] {A : Type v} [Ring A] [Algebra k A] [FiniteDimensional k A]
-    [Nontrivial A] :
-    ∃ N : Submodule A A, IsSimpleModule A N := by
-  have h : ∃ N : Submodule A A, IsSimpleModule A N := exists_simpleSubmodule k
-  exact h
-
-end
-
-end FiniteDimensional
-
-namespace IsSimpleModule
-
-section
-
-variable {k : Type u} [Field k]
-variable {A : Type v} [Ring A] [Algebra k A] [FiniteDimensional k A]
-variable {M : Type w} [AddCommGroup M] [Module A M]
-
-/-- A simple module over a finite `k`-algebra is finite dimensional over `k`. -/
-@[stacks 0746]
-theorem finiteDimensional [Module k M] [IsScalarTower k A M]
-    [IsSimpleModule A M] : FiniteDimensional k M := by
-  letI : Nontrivial M := IsSimpleModule.nontrivial A M
+/-- A simple module over a finite algebra is finite over its base semiring. -/
+@[stacks 0746 "(3)"]
+theorem Module.Finite.of_isSimpleModule (k A M : Type*) [CommSemiring k] [Ring A] [Algebra k A]
+    [Module.Finite k A] [AddCommGroup M] [Module A M] [Module k M] [IsScalarTower k A M]
+    [IsSimpleModule A M] : Module.Finite k M := by
+  have : Nontrivial M := IsSimpleModule.nontrivial A M
   obtain ⟨m, hm⟩ := exists_ne (0 : M)
-  letI : Module.Finite A M :=
-    Module.Finite.of_surjective (LinearMap.toSpanSingleton A M m)
-      (IsSimpleModule.toSpanSingleton_surjective A hm)
-  exact Module.Finite.trans A M
-
-end
-
-end IsSimpleModule
-
-end
+  exact ⟨Submodule.FG.restrictScalars (IsSimpleModule.span_singleton_eq_top A hm ▸
+    Submodule.fg_span_singleton m)⟩

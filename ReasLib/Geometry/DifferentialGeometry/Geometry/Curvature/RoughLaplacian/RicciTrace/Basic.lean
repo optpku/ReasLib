@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.DifferentiatedCurvature
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
@@ -299,13 +305,10 @@ theorem exists_ricTraceSection_fiberNormSq_bound
           ((covGrad (I := I) (M := M) g 0 s S).toSection x) := by
     intro s
     obtain ⟨C, hC_nn, hC⟩ :=
-      exists_uniform_riemannianFiberNormSq_operatorFieldApplication_le (I := I) (M := M) g (s + 1) (s + 1)
+      exists_uniform_riemannianFiberNormSq_operatorFieldComposition_le g 0 (s + 1) (s + 1)
         (ricSlotOpField (I := I) (M := M) g s)
     refine ⟨C, hC_nn, fun S x => ?_⟩
-    have h := hC (covGrad (I := I) (M := M) g 0 s S) x
-    rwa [show (operatorFieldApply (I := I) (M := M) g (s + 1) (s + 1)
-          (ricSlotOpField (I := I) (M := M) g s) (covGrad (I := I) (M := M) g 0 s S)) =
-        ricTraceSection (I := I) (M := M) g s S from rfl] at h
+    exact hC (covGrad (I := I) (M := M) g 0 s S) x
   choose C hC_nn hC using hC
   refine ⟨fun s => Real.sqrt (C s), fun s => Real.sqrt_nonneg _, fun s S x => ?_⟩
   have hKsq : Real.sqrt (C s) ^ 2 = C s := Real.sq_sqrt (hC_nn s)

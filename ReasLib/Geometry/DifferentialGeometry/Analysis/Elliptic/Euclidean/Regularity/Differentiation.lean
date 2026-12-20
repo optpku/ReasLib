@@ -1,7 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.CoefficientDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Commutation
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
 
 noncomputable section
@@ -42,91 +46,46 @@ theorem hasWeakDiv_matMulE_chosenWeakPartialOrZero
     HasWeakDiv (fun x => -(chosenWeakPartialOrZero 2 l f Omega x +
       rho * coefficientDerivativeSource 2 a u Omega l x))
       (fun x => matMulE (A.a x) (hw.weakGrad x)) Omega := by
-  let F : E → E := fun x => matMulE (A.a x) (hu.weakGrad x)
-  let D : E → E := fun x => matMulE (A.a x) (hw.weakGrad x)
-  let C : E → E := coefficientDerivativeField 2 a u Omega l
-  let G : E → E := fun x => D x + rho • C x
-  let df : E → ℝ := chosenWeakPartialOrZero 2 l f Omega
-  let g : E → ℝ := coefficientDerivativeSource 2 a u Omega l
-  let w : Fin d → E → ℝ := fun j => chosenWeakPartialOrZero 2 j u Omega
-  let z : Fin d → E → ℝ := fun j => chosenWeakPartialOrZero 2 l (w j) Omega
-  have hF : MemLp F 2 (volume.restrict Omega) := A.memLp_matMulE hu.weakGrad_memLp
-  have hD : MemLp D 2 (volume.restrict Omega) := A.memLp_matMulE hw.weakGrad_memLp
-  have hdf : MemLp df 2 (volume.restrict Omega) := chosenWeakPartialOrZero_memLp_of_mem hf l
-  have hw_mem : ∀ j, MemW1p 2 (w j) Omega :=
-    fun j => MemWkp.one_iff_memW1p.mp (hu2.chosenWeakPartial_mem j)
-  have hw_loc : ∀ j, LocallyIntegrable (w j) (volume.restrict Omega) :=
-    fun j => (chosenWeakPartialOrZero_memLp_of_mem hu2.memW1p j).locallyIntegrable (by norm_num)
-  have hz_loc : ∀ j, LocallyIntegrable (z j) (volume.restrict Omega) :=
-    fun j => (chosenWeakPartialOrZero_memLp_of_mem (hw_mem j) l).locallyIntegrable (by norm_num)
-  have hC_loc : ∀ i : Fin d, LocallyIntegrable (fun x => C x i) (volume.restrict Omega) :=
-    locallyIntegrable_coefficientDerivativeField_apply (by norm_num)
-      (fun i j => (ha i j).of_le (by norm_cast)) hu2.memW1p l
-  have hG_loc : ∀ i : Fin d, LocallyIntegrable (fun x => G x i) (volume.restrict Omega) :=
-    fun i => ((hD.continuousLinearMap_comp
-      (EuclideanSpace.proj i : E →L[ℝ] ℝ)).locallyIntegrable (by norm_num)).add
-      ((hC_loc i).continuous_mul continuous_const)
-  have hg_loc : LocallyIntegrable g (volume.restrict Omega) :=
-    locallyIntegrable_coefficientDerivativeSource (by norm_num)
-      (fun i j => (ha i j).of_le (by norm_cast)) hu2 l
-  have hgrad_u := ae_all_iff.mpr
-    (fun i => weakGrad_apply_ae_eq_chosen (by norm_num) hOmega hu i)
-  have hgrad_w := ae_all_iff.mpr
-    (fun i => weakGrad_apply_ae_eq_chosen (by norm_num) hOmega hw i)
-  have hcomm := ae_all_iff.mpr
-    (fun j => chosenWeakPartialOrZero_comm (by norm_num) hOmega hu2 j l)
-  have hda : ∀ i j x,
-      (fderiv ℝ (fun y => rho * a y i j) x) (EuclideanSpace.single l 1) =
-        rho * (fderiv ℝ (fun y => a y i j) x) (EuclideanSpace.single l 1) := by
-    intro i j x
-    rw [fderiv_const_mul ((ha i j).differentiable (by simp) x) rho]
-    rfl
-  have hparts : ∀ i : Fin d,
-      HasWeakPartialDeriv l (fun x => G x i) (fun x => F x i) Omega := by
-    intro i
-    have hsmooth : ∀ j, ContDiff ℝ (⊤ : ℕ∞) (fun x => rho * a x i j) :=
-      fun j => contDiff_const.mul (ha i j)
-    have hprod : ∀ j, HasWeakPartialDeriv l
-        (fun x => (rho * a x i j) * z j x +
-          (fderiv ℝ (fun y => rho * a y i j) x) (EuclideanSpace.single l 1) * w j x)
-        (fun x => (rho * a x i j) * w j x) Omega := fun j =>
-      (chosenWeakPartialOrZero_isWeakPartial_of_mem (hw_mem j) l).mul_smooth hOmega
-        (hsmooth j) (hw_loc j) (hz_loc j)
-    have hsum := HasWeakPartialDeriv.finset_sum Finset.univ
-      (fun j _ => (hw_loc j).continuous_mul (hsmooth j).continuous)
-      (fun j _ => ((hz_loc j).continuous_mul (hsmooth j).continuous).add
-        ((hw_loc j).continuous_mul (contDiff_partial_eta (hsmooth j) l).continuous))
-      (fun j _ => hprod j)
-    apply hsum.congr_ae
-    · filter_upwards [hgrad_u, ae_restrict_mem hOmega.measurableSet] with x hx hxO
-      simp only [F, matMulE_apply, Matrix.mulVec, dotProduct, hcoeff x hxO, hx, w]
-    · filter_upwards [hgrad_w, hcomm, ae_restrict_mem hOmega.measurableSet] with x hx hm hxO
-      simp only [G, D, C, Pi.add_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, matMulE_apply,
-        Matrix.mulVec, dotProduct, coefficientDerivativeField,
-        hcoeff x hxO, hx, z, w, hm, hda, Finset.sum_add_distrib, Finset.mul_sum, mul_assoc]
-  have hdivF : HasWeakDiv (fun x => -f x) F Omega :=
-    (bilinFormOfCoeff_eq_integral_iff_hasWeakDiv hOmega hu hf.1).mp hweak
-  have hpartial : HasWeakPartialDeriv l (fun x => -df x) (fun x => -f x) Omega := by
-    simpa only [neg_one_mul, smul_eq_mul] using
-      (chosenWeakPartialOrZero_isWeakPartial_of_mem hf l).const_smul (-1)
-  have hdivG := hdivF.comm hpartial hparts
-    (fun i => (hF.continuousLinearMap_comp
-      (EuclideanSpace.proj i : E →L[ℝ] ℝ)).locallyIntegrable (by norm_num)) hG_loc
-  have hdivC : HasWeakDiv g C Omega :=
-    hasWeakDiv_coefficientDerivativeField (by norm_num) hOmega ha hu2 l
-  have hdivD : HasWeakDiv (fun x => -(df x + rho * g x)) D Omega := by
-    have hsum := hdivG.add (hdivC.const_smul (-rho))
-      hG_loc (fun i => (hC_loc i).continuous_mul continuous_const)
-      (hdf.neg.locallyIntegrable (by norm_num))
-      (hg_loc.continuous_mul continuous_const)
-    apply hsum.congr_ae
-    · filter_upwards with x
-      dsimp only [Pi.add_apply]
-      ring
-    · filter_upwards with x
-      dsimp only [Pi.add_apply, G]
-      rw [neg_smul, add_neg_cancel_right]
-  exact hdivD
+  intro ψ hψ hc hs
+  let B (j i : Fin d) (x : E) := a x i j
+  let w := fun j => chosenWeakPartialOrZero 2 j u Omega
+  let z := fun j => chosenWeakPartialOrZero 2 l (w j) Omega
+  have hp : (1 : ℝ≥0∞) ≤ 2 := by norm_num
+  have hpair (G : E → E) (Y : Fin d → E → ℝ)
+      (he : ∀ᵐ x ∂volume.restrict Omega, ∀ j, G x j = Y j x) (φ : E → ℝ) :
+      (∫ x in Omega, ∑ i, matMulE (A.a x) (G x) i * fderiv ℝ φ x (EuclideanSpace.single i 1)) =
+        rho * ∫ x in Omega, fluxPairing B Y φ x := by
+    rw [← integral_const_mul]
+    apply integral_congr_ae
+    filter_upwards [ae_restrict_mem hOmega.measurableSet, he] with x hx hY
+    simp only [matMulE_apply, Matrix.mulVec, dotProduct, fluxPairing, Finset.sum_mul,
+      Finset.mul_sum, hcoeff x hx, hY, mul_assoc, B]
+    exact Finset.sum_comm
+  have heU : ∀ᵐ x ∂volume.restrict Omega, ∀ j, hu.weakGrad x j = w j x :=
+    ae_all_iff.mpr fun i => weakGrad_apply_ae_eq_chosen hp hOmega hu i
+  have heW : ∀ᵐ x ∂volume.restrict Omega, ∀ j, hw.weakGrad x j = z j x :=
+    ae_all_iff.mpr fun i => (weakGrad_apply_ae_eq_chosen hp hOmega hw i).trans
+      (chosenWeakPartialOrZero_comm_ae hp hOmega hu2 l i)
+  let φ := fun x => fderiv ℝ ψ x (EuclideanSpace.single l 1)
+  have hd : ContDiff ℝ (⊤ : ℕ∞) φ := (hψ.fderiv_right (by simp)).clm_apply contDiff_const
+  have hb := ((bilinFormOfCoeff_eq_integral_iff_hasWeakDiv hOmega hu hf.1).mp hweak)
+    φ hd (hc.fderiv_apply ℝ _) ((tsupport_fderiv_apply_subset ℝ _).trans hs)
+  obtain ⟨hI,hmain⟩ := integral_fluxPairing_fderiv hp hOmega (A := B) (v := w)
+    (fun j i => (ha i j).contDiffOn) (fun j => (hu2.chosenWeakPartial_mem j).memW1p) l hψ hc hs
+  dsimp only [φ] at hb
+  rw [hpair _ _ heU, hmain] at hb
+  simp only [neg_mul, integral_neg, neg_neg] at hb
+  rw [chosenWeakPartialOrZero_isWeakPartial_of_mem hf l ψ hψ hc hs] at hb
+  have hdf : Integrable (fun x => chosenWeakPartialOrZero 2 l f Omega x * ψ x)
+      (volume.restrict Omega) := by
+    simpa only [one_mul] using
+      ((chosenWeakPartialOrZero_memLp_of_mem hf l).locallyIntegrable hp).mul_test
+        (a := fun _ => 1) continuousOn_const hψ.continuous hc hs
+  rw [hpair _ _ heW]
+  simp only [neg_mul, integral_neg, neg_neg, add_mul, mul_assoc, coefficientDerivativeSource]
+  erw [integral_add hdf (hI.const_mul rho), integral_const_mul]
+  dsimp only [B, z, w] at hb ⊢
+  linarith
 
 theorem bilinFormOfCoeff_chosenWeakPartialOrZero_eq_integral_of_isSmoothTestOn
     {Omega : Set E} (hOmega : IsOpen Omega)

@@ -1,7 +1,9 @@
 ReasLib
 
 This project includes mathematical formalizations derived from optpku/ReasBook,
-source revision f9674e6420188b5921fdbff7917aaf0e10cfa8a0 (Lean 4.30.0).
+source revision f9674e6420188b5921fdbff7917aaf0e10cfa8a0. That source revision
+was written for Lean 4.30.0. The unified ReasLib checkout is maintained and
+validated with Lean 4.35.0, as pinned in `lean-toolchain`.
 Upstream repository: https://github.com/optpku/ReasBook
 The upstream Apache-2.0 license is retained in LICENSES/ReasBook.LICENSE.
 Existing source attribution and notices remain applicable.
@@ -18,3 +20,15 @@ Optlib-derived modules retain their source attribution. See
 LICENSES/Optlib.NOTICE for the complete Optlib notice.
 
 GRH compact edition, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+DifferentialGeometry, Copyright 2026 The DifferentialGeometry contributors.
+Adapted from https://github.com/qinz1yang/differential-geometry at
+788efe97894474c032de6dfb1289d515f613d15a. See LICENSES/DifferentialGeometry/NOTICE.
+Adapted from AxiomMath/Stacks, StacksCore, revision c496df0d9beea9deaeabcea8492605f9a0a2313b. See LICENSES/Stacks.LICENSE.
+
+Navier–Stokes formalizations and supporting results include material from
+https://github.com/openai/math at adc7f1241b42e322a6451854ab7e4b4c146bf78a
+under Apache License 2.0.
+
+The MIT notices for fixed-point theorems and reinforcement learning theory
+are in LICENSES/FixedPointTheorems.LICENSE and LICENSES/LeanRLTheory.LICENSE,
+respectively.

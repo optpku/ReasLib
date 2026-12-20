@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Convex.Lipschitz.Piecewise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
 import Mathlib.Analysis.Complex.Circle
@@ -21,37 +28,10 @@ theorem lipschitzOnWith_piecewise_closedBall
     (hu : LipschitzOnWith Ku u S) (hq : LipschitzOnWith Kq q S)
     (hglue : EqOn q u (S ∩ sphere c r)) :
     LipschitzOnWith (max Kq Ku) (fun z => if dist z c ≤ r then q z else u z) S := by
-  let f : E → F := fun z => if dist z c ≤ r then q z else u z
-  have hfinner (z : E) (hz : dist z c ≤ r) : f z = q z := ite_eq_left hz
-  have hfouter (z : E) (hzS : z ∈ S) (hz : r ≤ dist z c) : f z = u z := by
-    by_cases hi : dist z c ≤ r
-    · rw [hfinner z hi]
-      exact hglue ⟨hzS, le_antisymm hi hz⟩
-    · exact ite_eq_right hi
-  have htranslated : LipschitzOnWith (max Kq Ku) (fun z => f (c + z))
-      ((fun z => c + z) ⁻¹' S) := by
-    apply lipschitzOnWith_of_radial_pieces (r := r) (hS.translate_preimage_right c)
-    · intro z hz w hw
-      change edist (f (c + z)) (f (c + w)) ≤ _
-      rw [hfinner (c + z)
-          (by simpa only [dist_eq_norm, add_sub_cancel_left] using (show ‖z‖ ≤ r from hz.2)),
-        hfinner (c + w)
-          (by simpa only [dist_eq_norm, add_sub_cancel_left] using (show ‖w‖ ≤ r from hw.2))]
-      have h := (hq.weaken (le_max_left Kq Ku)) hz.1 hw.1
-      simpa only [edist_dist, dist_add_left] using h
-    · intro z hz w hw
-      change edist (f (c + z)) (f (c + w)) ≤ _
-      rw [hfouter (c + z) hz.1
-          (by simpa only [dist_eq_norm, add_sub_cancel_left] using (show r ≤ ‖z‖ from hz.2)),
-        hfouter (c + w) hw.1
-          (by simpa only [dist_eq_norm, add_sub_cancel_left] using (show r ≤ ‖w‖ from hw.2))]
-      have h := (hu.weaken (le_max_right Kq Ku)) hz.1 hw.1
-      simpa only [edist_dist, dist_add_left] using h
-  intro z hz w hw
-  have h := htranslated (x := z - c)
-    (by simpa only [mem_preimage, add_sub_cancel] using hz) (y := w - c)
-    (by simpa only [mem_preimage, add_sub_cancel] using hw)
-  simpa only [add_sub_cancel, edist_dist, dist_eq_norm, sub_sub_sub_cancel_right, f] using h
+  classical
+  have h := LipschitzOnWith.piecewise_closedBall hS (hq.mono inter_subset_left)
+    (hu.mono inter_subset_left) hglue
+  simpa only [Set.piecewise, Metric.mem_closedBall] using! h
 
 end DifferentialGeometry.Analysis
 

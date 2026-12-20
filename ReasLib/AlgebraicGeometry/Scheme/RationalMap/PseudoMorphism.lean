@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Birational.RationalMap
-public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
+import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Reduced
 
 /-!
 # Pseudo-partial maps of schemes

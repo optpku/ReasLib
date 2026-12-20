@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.PolarAnnulus
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
@@ -66,7 +72,7 @@ private theorem radial_displacement_sq_le
     apply MemLp.of_bound (hnormc.integrableOn_Icc.aestronglyMeasurable) R
     filter_upwards [ae_restrict_mem measurableSet_Icc] with ρ hρ
     exact hR _ (mem_image_of_mem _ hρ)
-  have hcs := integral_sq_le_measure_mul_integral_sq hm
+  have hcs := hm.integral_sq_le_measure_mul_integral_sq
   have hmeasure : (volume.restrict (Icc a b)).real univ = b - a := by
     simp [Measure.real, ENNReal.toReal_ofReal (sub_nonneg.mpr hab)]
   rw [hmeasure] at hcs

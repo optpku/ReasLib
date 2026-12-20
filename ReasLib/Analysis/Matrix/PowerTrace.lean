@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,6 +14,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Normed.Operator.Mul
+import ReasLib.Analysis.Matrix.OrderedSpectrum
 import ReasLib.Analysis.Matrix.TraceExp
 import ReasLib.Analysis.Matrix.PosSemidefPowerTrace
 import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
@@ -450,8 +452,7 @@ private theorem abs_psd_eigenvalues_eq_ambient_abs_eigenvalues
   have hcoe_pow :
       (((abs_psd_pow X (1 : ℝ≥0) : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : Matrix (Fin n) (Fin n) ℝ)) =
         (((CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)) ^ (1 : ℝ≥0)) : Matrix (Fin n) (Fin n) ℝ) := by
-    simpa [abs_psd_pow, abs_psd, RealSymmetricMatrixSpace.coe_abs] using
-      (PositiveSemidefiniteCone.coe_pow (abs_psd X) (1 : ℝ≥0))
+    simp [abs_psd_pow, abs_psd, RealSymmetricMatrixSpace.coe_abs]
   have hcoe : (((abs_psd_pow X (1 : ℝ≥0) : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : Matrix (Fin n) (Fin n) ℝ)) = CFC.abs (X : Matrix (Fin n) (Fin n) ℝ) := by
     calc
       (((abs_psd_pow X (1 : ℝ≥0) : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : Matrix (Fin n) (Fin n) ℝ))
@@ -467,8 +468,7 @@ private theorem abs_psd_pow_coe_eq_ambient_abs_nnrpow
     (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) (p : ℝ≥0) :
     (((abs_psd_pow X p : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : Matrix (Fin n) (Fin n) ℝ)) = (((CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)) ^ p) : Matrix (Fin n) (Fin n) ℝ) := by
   -- Unfold the cone packaging once so later spectral rewrites can stay on the ambient matrix side.
-  simpa [abs_psd_pow, abs_psd, RealSymmetricMatrixSpace.coe_abs] using
-    (PositiveSemidefiniteCone.coe_pow (abs_psd X) p)
+  simp [abs_psd_pow, abs_psd, RealSymmetricMatrixSpace.coe_abs]
 
 /-- A real symmetric matrix and its matrix absolute value have squares with the same ordered eigenvalues. -/
 private theorem square_eigenvalues_eq_abs_psd_square_eigenvalues
@@ -563,7 +563,7 @@ private theorem conjugatedAbsNatPower_eq_diagonalAbsPow
     calc
       (((abs_psd_pow X (m : ℝ≥0) : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : Matrix (Fin n) (Fin n) ℝ))
           = ((CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)) ^ (m : ℝ≥0)) := by
-              simpa using abs_psd_pow_coe_eq_ambient_abs_nnrpow X (m : ℝ≥0)
+              simp
       _ = ((CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)) ^ (m : ℝ)) := by
             rw [CFC.nnrpow_eq_rpow (show 0 < (m : ℝ≥0) by exact_mod_cast hm)]
             change (CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)) ^ ((m : ℕ) : ℝ) = (CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)) ^ (m : ℝ)
@@ -889,7 +889,7 @@ private theorem absPsdPowOrderedEigenvalues_eq_ambientAbsEigenvaluesPow
     calc
       (((abs_psd_pow X (1 : ℝ≥0) : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : Matrix (Fin n) (Fin n) ℝ))
           = ((CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)) ^ (1 : ℝ≥0)) := by
-              simpa using abs_psd_pow_coe_eq_ambient_abs_nnrpow X (1 : ℝ≥0)
+              simp
       _ = CFC.abs (X : Matrix (Fin n) (Fin n) ℝ) := by
             simpa using (CFC.nnrpow_one (CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)))
   have hAeq_cfc :
@@ -899,7 +899,7 @@ private theorem absPsdPowOrderedEigenvalues_eq_ambientAbsEigenvaluesPow
         -- Convert the cone power back to the ambient matrix power of `CFC.abs X`.
         calc
           (((A : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : Matrix (Fin n) (Fin n) ℝ)) = ((CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)) ^ (m : ℝ≥0)) := by
-            simpa [A] using abs_psd_pow_coe_eq_ambient_abs_nnrpow X (m : ℝ≥0)
+            simp [A]
           _ = ((CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)) ^ (m : ℝ)) := by
             rw [CFC.nnrpow_eq_rpow (show 0 < (m : ℝ≥0) by exact_mod_cast hm)]
             change (CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)) ^ ((m : ℕ) : ℝ) = (CFC.abs (X : Matrix (Fin n) (Fin n) ℝ)) ^ (m : ℝ)
@@ -932,53 +932,8 @@ private theorem absPsdPowOrderedEigenvalues_eq_ambientAbsEigenvaluesPow
             symm
             simpa [d₀] using
               (Equiv.prod_comp e (fun i : Fin n ↦ Polynomial.X - Polynomial.C (d i ^ m)))
-  have hprod_ne :
-      ∏ i : Fin (Fintype.card (Fin n)), (Polynomial.X - Polynomial.C (d₀ i ^ m)) ≠ 0 := by
-    exact Finset.prod_ne_zero_iff.mpr (fun i _ ↦ Polynomial.X_sub_C_ne_zero (d₀ i ^ m))
-  have hroots :
-      (((A : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : Matrix (Fin n) (Fin n) ℝ)).charpoly.roots =
-        Multiset.map (RCLike.ofReal ∘ fun i : Fin (Fintype.card (Fin n)) ↦ d₀ i ^ m)
-          Finset.univ.val := by
-    -- Rewrite the characteristic polynomial roots directly to the powered ordered list before
-    -- invoking the canonical sorted-root normal form.
-    rw [hchar, Polynomial.roots_prod _ Finset.univ hprod_ne]
-    simp_rw [Polynomial.roots_X_sub_C]
-    simpa [Function.comp_def] using
-      (Multiset.bind_singleton
-        (s := Finset.univ.val)
-        (f := fun i : Fin (Fintype.card (Fin n)) ↦ RCLike.ofReal (d₀ i ^ m)))
-  have hsort :
-      ((((A : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : Matrix (Fin n) (Fin n) ℝ)).charpoly.roots.map RCLike.re).sort (· ≥ ·) =
-        List.ofFn (fun i : Fin (Fintype.card (Fin n)) ↦ d₀ i ^ m) := by
-    -- The diagonal target list is already ordered, so sorting the explicit root multiset returns
-    -- the same `List.ofFn`.
-    rw [hroots]
-    let l : List ℝ := List.ofFn (fun i : Fin (Fintype.card (Fin n)) ↦ d₀ i ^ m)
-    have hl_multiset :
-        (Multiset.map (RCLike.ofReal ∘ fun i : Fin (Fintype.card (Fin n)) ↦ d₀ i ^ m)
-          Finset.univ.val).map (RCLike.re : ℝ → ℝ) = (l : Multiset ℝ) := by
-      -- Expand the root multiset to the underlying multiset of the explicit ordered list.
-      simp [l, Fin.univ_val_map, Multiset.map_coe, List.map_ofFn, Function.comp_def]
-    have hl_sorted : l.SortedGE := by
-      -- Record the powered list as a genuinely sorted list before converting to the pairwise
-      -- predicate expected by `mergeSort`.
-      simpa [l] using hd₀pow_antitone.sortedGE_ofFn
-    have hl_pairwise :
-        l.Pairwise (fun a b : ℝ ↦ decide (b ≤ a) = true) := by
-      -- Express the antitone powered list in the exact decidable relation expected by
-      -- `List.mergeSort_of_pairwise`.
-      simpa [decide_eq_true_eq] using hl_sorted.pairwise
-    rw [hl_multiset]
-    simpa [l, Multiset.coe_sort] using List.mergeSort_of_pairwise hl_pairwise
-  -- Compare the canonical sorted-root description of `eigenvalues₀` with the explicit powered
-  -- absolute-eigenvalue list.
-  rw [← List.ofFn_inj]
-  calc
-    List.ofFn ((mem_iff_isSymm.mp A.property).isHermitian_of_real).eigenvalues₀
-        = ((((A : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) : Matrix (Fin n) (Fin n) ℝ)).charpoly.roots.map RCLike.re).sort (· ≥ ·) := by
-            symm
-            exact ((mem_iff_isSymm.mp A.property).isHermitian_of_real).sort_roots_charpoly_eq_eigenvalues₀
-    _ = List.ofFn (fun i : Fin (Fintype.card (Fin n)) ↦ d₀ i ^ m) := hsort
+  exact ((mem_iff_isSymm.mp A.property).isHermitian_of_real).eigenvalues₀_eq_of_charpoly_prod
+    rfl hd₀pow_antitone hchar
 
 /-- For a positive natural exponent, the eigenvalues of the absolute-value cone power
 are the entrywise powers of the ambient absolute eigenvalues. -/

@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.CompactLift.RallisFormula
 import ReasLib.RepresentationTheory.Weil.Seesaw.GradingsOfY
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.FitTwists
@@ -183,7 +188,7 @@ lemma LValueData.auxPair_lifts_trivialLift : X.auxPair.Lifts X.trivialLift 1 := 
     X.auxPair.auxDatum.1) (projOn_name_vacElem _ (by aesop)) (stdClassSum X.chosenLevel
     fun g ↦ by use ⟨(X.kernelValue 1 · g), ?_⟩ <;> simp [kernelValue, funext_iff]) 1 (rightRegular
     ..) fun g _ ↦ by ext1; simpa [trivialLift, kernelValue,
-    rep_apply_apply] using! congr($(X.trivialLift_eq_stdClassSum_translate g) _).symm
+    MonoidHom.apply_apply_eq_mul] using! congr($(X.trivialLift_eq_stdClassSum_translate g) _).symm
   rw [show (_ : _ →ₗ[ℂ] _) _ = ↑X.trivialLift by ext1; simp [trivialLift]; rfl] at this
   simpa [IsSphericalWith, (isSphericalWith_trivialHecke _ _).2, heckePolyEval, smul_smul,
     sum_range_succ]

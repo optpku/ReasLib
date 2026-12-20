@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,10 @@ public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Additive
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Tensor
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Colimit.InverseImage
+public import ReasLib.AlgebraicTopology.SimplicialObject.Evaluation
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived.Composition.ExactFirst
+public import ReasLib.CategoryTheory.Limits.ChangeOfIndex
+public import ReasLib.CategoryTheory.Sites.Presheaf.InverseImage
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 public import ReasLib.AlgebraicGeometry.RingedSite.Cotangent.PolynomialSite
 

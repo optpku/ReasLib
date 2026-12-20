@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.State.TensorSobolevLower
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
@@ -149,7 +155,7 @@ noncomputable def harmonicMapFlowDiff
     (q h : SmoothRiemannianMetric I M) (S : SmoothCcTensor q 0 1) :
     SmoothCcTensor q 0 2 :=
   operatorFieldApply (I := I) (M := M) q 2 2
-    (endoSlotZeroCcTensor (I := I) (M := M) q 1
+    (slotInsertEndoCc (I := I) (M := M) q 1
       (metricComparisonDifferenceEndomorphismField (I := I) q h))
     (covGrad (I := I) (M := M) q 0 1 S)
 
@@ -237,18 +243,18 @@ private theorem harmonicMapFlowSlot_add
     (q : SmoothRiemannianMetric I M) (s : ℕ)
     (A B : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    endoSlotZeroCcTensor (I := I) (M := M) q s (A + B) =
-      endoSlotZeroCcTensor (I := I) (M := M) q s A +
-        endoSlotZeroCcTensor (I := I) (M := M) q s B := by
+    slotInsertEndoCc (I := I) (M := M) q s (A + B) =
+      slotInsertEndoCc (I := I) (M := M) q s A +
+        slotInsertEndoCc (I := I) (M := M) q s B := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
   apply ContinuousLinearMap.ext
   intro D
-  rw [show ((endoSlotZeroCcTensor (I := I) (M := M) q s A +
-      endoSlotZeroCcTensor (I := I) (M := M) q s B).toSection x) =
-      (endoSlotZeroCcTensor (I := I) (M := M) q s A).toSection x +
-        (endoSlotZeroCcTensor (I := I) (M := M) q s B).toSection x from by
+  rw [show ((slotInsertEndoCc (I := I) (M := M) q s A +
+      slotInsertEndoCc (I := I) (M := M) q s B).toSection x) =
+      (slotInsertEndoCc (I := I) (M := M) q s A).toSection x +
+        (slotInsertEndoCc (I := I) (M := M) q s B).toSection x from by
           rw [SmoothCcTensor.toSection_add]
           rfl]
   rw [add_apply]
@@ -264,7 +270,7 @@ omit [I.Boundaryless] in
 private theorem harmonicMapFlowSlot_self_app
     (q : SmoothRiemannianMetric I M) (W : SmoothCcTensor q 0 2) :
     operatorFieldApply (I := I) (M := M) q 2 2
-        (endoSlotZeroCcTensor (I := I) (M := M) q 1
+        (slotInsertEndoCc (I := I) (M := M) q 1
           (metricComparisonEndomorphismField (I := I) (M := M) q q)) W =
       W := by
   apply SmoothCcTensor.ext
@@ -289,7 +295,7 @@ theorem harmonicMapFlowFlux_eq_operatorFieldApply
     (q h : SmoothRiemannianMetric I M) (S : SmoothCcTensor q 0 1) :
     harmonicMapFlowFlux (I := I) (M := M) q h S =
       operatorFieldApply (I := I) (M := M) q 2 2
-        (endoSlotZeroCcTensor (I := I) (M := M) q 1
+        (slotInsertEndoCc (I := I) (M := M) q 1
           (metricComparisonEndomorphismField (I := I) (M := M) q h))
         (covGrad (I := I) (M := M) q 0 1 S) := by
   rw [harmonicMapFlowFlux, harmonicMapFlowDiff, harmonicMapFlowRaised_split (I := I) (M := M) q h,
@@ -582,7 +588,7 @@ theorem harmonicMapFlowWeakForm_eq
       ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
           ((covGrad (I := I) (M := M) q 0 1 S +
             operatorFieldApply (I := I) (M := M) q 2 2
-              (endoSlotZeroCcTensor (I := I) (M := M) q 1
+              (slotInsertEndoCc (I := I) (M := M) q 1
                 (metricComparisonDifferenceEndomorphismField (I := I) q h))
               (covGrad (I := I) (M := M) q 0 1 S)).toFun x)
           ((covGrad (I := I) (M := M) q 0 1 T).toFun x)
@@ -594,7 +600,7 @@ theorem harmonicMapFlowWeakForm_eq_operatorFieldApply
     harmonicMapFlowWeakForm (I := I) (M := M) q h S T =
       ∫ x, tensorInnerPointwise (I := I) (M := M) q 0 2 x
           ((operatorFieldApply (I := I) (M := M) q 2 2
-            (endoSlotZeroCcTensor (I := I) (M := M) q 1
+            (slotInsertEndoCc (I := I) (M := M) q 1
               (metricComparisonEndomorphismField (I := I) (M := M) q h))
             (covGrad (I := I) (M := M) q 0 1 S)).toFun x)
           ((covGrad (I := I) (M := M) q 0 1 T).toFun x)

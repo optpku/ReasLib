@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.MarkedTupleGrid
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.ProductBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Interpolation.GagliardoNirenbergTwoAnchor
@@ -54,7 +60,7 @@ private lemma mkW1 (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 
     (1 : ℝ) ≤ Combinatorics.markGrid (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) 0 i :=
   Combinatorics.one_le_markGrid0 _ (covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P x) i
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem markedGridWindow_operatorFieldComposition_bound (g₀ : SmoothRiemannianMetric I M) {p a b : ℕ} (u v : ℕ)
     (Φ : SmoothCcTensor g₀ a b) (W : SmoothCcTensor g₀ p a)
     (P : SmoothCcTensor g₀ 0 2) {KΦ KW : ℕ → ℝ}
@@ -78,10 +84,10 @@ theorem markedGridWindow_operatorFieldComposition_bound (g₀ : SmoothRiemannian
   have hbP : ∀ j, 0 ≤ bP j := covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P x
   have hmkn : 0 ≤ Combinatorics.markGrid bP (u + v) n :=
     Combinatorics.markGrid_nn bP hbP _ _
-  refine le_trans (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
+  refine le_trans (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
     (I := I) (M := M) g₀ n p a b Φ W x) ?_
   rw [operatorFieldCompositionGridConstant, mul_assoc]
-  refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) n)
+  refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) n)
   have hterm : ∀ i' ∈ Finset.range (n + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ a (b + i') x
           ((iteratedCovGrad (I := I) g₀ a b i' Φ).toSection x) *
@@ -284,7 +290,7 @@ theorem hasMarkedGridWindow_of_antidiagonalTupleGrid_bound (g₀ : SmoothRiemann
     _ = (K i * Combinatorics.antidiagonalTupleGridCount (i + 1)) *
           Combinatorics.markGrid b 1 i := by ring
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hasMarkedGridWindow_operatorFieldComp (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {p a b : ℕ} (Φ : SmoothCcTensor g₀ a b) (W : SmoothCcTensor g₀ p a)
     {u v : ℕ} {KΦ KW : ℕ → ℝ} (hKΦ : ∀ i, 0 ≤ KΦ i) (hKW : ∀ l, 0 ≤ KW l)
@@ -347,7 +353,7 @@ theorem hasMarkedGridWindow_smul (g₀ : SmoothRiemannianMetric I M) (P : Smooth
         ((iteratedCovGrad (I := I) g₀ r c i (t • X)).toSection x) =
       t ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ r (c + i) x
         ((iteratedCovGrad (I := I) g₀ r c i X).toSection x) := by
-    rw [DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
       (I := I) (M := M) g₀ r c i t X,
       SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
       DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ r (c + i) x t _]
@@ -387,7 +393,7 @@ theorem hasMarkedGridWindow_reindex (g₀ : SmoothRiemannianMetric I M) (P : Smo
   rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ r c X ρ i x]
   exact hX i x
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hasMarkedGridWindow_domainReindex (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {r c u : ℕ} {X : SmoothCcTensor g₀ r c} {K : ℕ → ℝ} (σ : Equiv.Perm (Fin c))
     (hX : HasMarkedGridWindow (I := I) (M := M) g₀ P X u K) :
@@ -409,7 +415,7 @@ theorem hasMarkedGridWindow_covariantDomainReindex (g₀ : SmoothRiemannianMetri
   rw [riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀ σ X i x]
   exact hX i x
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hasMarkedGridWindow_slotExtend (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {r c u : ℕ} {X : SmoothCcTensor g₀ r c} {K : ℕ → ℝ}
     (hX : HasMarkedGridWindow (I := I) (M := M) g₀ P X u K) :
@@ -421,7 +427,7 @@ theorem hasMarkedGridWindow_slotExtend (g₀ : SmoothRiemannianMetric I M) (P : 
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (hX i x) hfr
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hasMarkedGridWindow_slotExtendIter (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     {r c u : ℕ} {X : SmoothCcTensor g₀ r c} {K : ℕ → ℝ} (w : ℕ)
     (hX : HasMarkedGridWindow (I := I) (M := M) g₀ P X u K) :

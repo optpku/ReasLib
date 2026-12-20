@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.HessianSupport
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.VectorBundle.Lipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.VectorBundle.Continuity
@@ -108,21 +114,12 @@ theorem hamilton_weak_maximum_principle_of_supporting_normal
   have hqt' : q₀.1 ∈ Ico a b := ⟨hqt.le, hqb⟩
   have hr : 0 < fiberInfDist K (⟨q₀.2, u q₀.1 q₀.2⟩ : TotalSpace F V) :=
     (mul_pos_iff_of_pos_left (Real.exp_pos _)).mp hdpos
-  have hout₀ : u q₀.1 q₀.2 ∉ {v : V q₀.2 | (⟨q₀.2, v⟩ : TotalSpace F V) ∈ K} := by
-    intro h
-    have hz := Metric.infDist_zero_of_mem h
-    exact hr.ne' hz
-  obtain ⟨p, hp, hmin, hunit, hnormal, hsupport⟩ :=
-    exists_unit_mem_normalCone_of_notMem (hne q₀.2) (hclosed q₀.2).isComplete
-      (hconvex q₀.2) hout₀
-  let ν := ‖u q₀.1 q₀.2 - p‖⁻¹ • (u q₀.1 q₀.2 - p)
-  have htouch : inner ℝ ν (u q₀.1 q₀.2 - p) =
-      fiberInfDist K (⟨q₀.2, u q₀.1 q₀.2⟩ : TotalSpace F V) := by
-    have hpos : 0 < ‖u q₀.1 q₀.2 - p‖ := hmin.symm ▸ hr
-    dsimp only [ν]
-    rw [real_inner_smul_left, real_inner_self_eq_norm_sq, pow_two,
-      ← mul_assoc, inv_mul_cancel₀ hpos.ne', one_mul]
-    exact hmin
+  obtain ⟨p, hp, hmin, hunit, hnormal, htouch⟩ :=
+    exists_unit_normal_of_infDist_eq (hne q₀.2) (hclosed q₀.2).isComplete
+      (hconvex q₀.2) (z := u q₀.1 q₀.2) hr rfl
+  let ν := (fiberInfDist K (⟨q₀.2, u q₀.1 q₀.2⟩ : TotalSpace F V))⁻¹ • (u q₀.1 q₀.2 - p)
+  change inner ℝ ν (u q₀.1 q₀.2 - p) = fiberInfDist K (⟨q₀.2, u q₀.1 q₀.2⟩ : TotalSpace F V) at htouch
+  have hsupport := inner_sub_le_infDist_of_mem_normalCone hnormal hunit.le
   have hspatial : IsLocalMax (fun y =>
       fiberInfDist K (⟨y, u q₀.1 y⟩ : TotalSpace F V)) q₀.2 := by
     apply Filter.Eventually.of_forall
@@ -142,7 +139,7 @@ theorem hamilton_weak_maximum_principle_of_supporting_normal
   have hpbound : ‖p‖ ≤ R := by
     have hdist : ‖u q₀.1 q₀.2 - p‖ ≤ ‖u q₀.1 q₀.2 - u a q₀.2‖ := by
       rw [hmin]
-      simpa only [dist_eq_norm] using Metric.infDist_le_dist_of_mem (x := u q₀.1 q₀.2)
+      simpa only [dist_eq_norm, fiberInfDist] using Metric.infDist_le_dist_of_mem (x := u q₀.1 q₀.2)
         (show u a q₀.2 ∈ {v : V q₀.2 | (⟨q₀.2, v⟩ : TotalSpace F V) ∈ K} from hinitial q₀.2)
     have hu₀ := hbound q₀.1 hq₀.1 q₀.2
     have hua := hbound a ⟨le_rfl, haτ.le⟩ q₀.2
@@ -164,8 +161,6 @@ theorem hamilton_weak_maximum_principle_of_supporting_normal
       (reaction q₀.1 q₀.2 (u q₀.1 q₀.2) - reaction q₀.1 q₀.2 p)
     rw [hunit, one_mul, inner_sub_right] at hinner
     rw [hmin] at hreactdist
-    change inner ℝ ν (reaction q₀.1 q₀.2 (u q₀.1 q₀.2)) ≤
-      L * Metric.infDist (u q₀.1 q₀.2) {v : V q₀.2 | (⟨q₀.2, v⟩ : TotalSpace F V) ∈ K}
     linarith
   let B := rawBundleConnLap (g q₀.1) (cov q₀.1) (u q₀.1) q₀.2 +
     (cov q₀.1) (u q₀.1) q₀.2 (X q₀.1 q₀.2) + reaction q₀.1 q₀.2 (u q₀.1 q₀.2)

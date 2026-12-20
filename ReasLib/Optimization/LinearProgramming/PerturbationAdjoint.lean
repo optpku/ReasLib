@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -51,7 +53,7 @@ private theorem perturbationIntegrand_at_slack (c q : κ → ℝ) (b p v : ι �
       (((p ⬝ᵥ b + p ⬝ᵥ v + (c - Aᵀ *ᵥ p - q) ⬝ᵥ x : ℝ)) : EReal) := by
   have hfeas : b - A *ᵥ x ≤ b - A *ᵥ x + v :=
     fun i ↦ le_add_of_nonneg_right (hv i)
-  rw [perturbationBifunction, if_pos ⟨hx, hfeas⟩, ← EReal.coe_sub, ← EReal.coe_add]
+  rw [perturbationBifunction, ite_eq_left ⟨hx, hfeas⟩, ← EReal.coe_sub, ← EReal.coe_add]
   congr 1
   rw [dotProduct_add, dotProduct_sub, Matrix.dotProduct_mulVec, ← Matrix.vecMul_transpose,
     transpose_transpose, sub_dotProduct, sub_dotProduct]
@@ -71,7 +73,7 @@ theorem adjoint_perturbationBifunction (c : κ → ℝ) (b : ι → ℝ) (A : Ma
   rw [Bifunction.adjoint]
   simp only [dotProductEquiv_apply_apply]
   by_cases hdual : 0 ≤ p ∧ q ≤ c - Aᵀ *ᵥ p
-  · rw [if_pos hdual]
+  · rw [ite_eq_left hdual]
     refine le_antisymm ?_ (le_iInf ?_)
     · simpa [perturbationBifunction] using
         (iInf_le (fun z : (ι → ℝ) × (κ → ℝ) ↦
@@ -88,9 +90,9 @@ theorem adjoint_perturbationBifunction (c : κ → ℝ) (b : ι → ℝ) (A : Ma
         exact_mod_cast (show p ⬝ᵥ b ≤ p ⬝ᵥ b + p ⬝ᵥ v + (c - Aᵀ *ᵥ p - q) ⬝ᵥ x from by
           linarith [dotProduct_nonneg_of_nonneg hdual.1 hv,
             dotProduct_nonneg_of_nonneg hcost hfeas.1])
-      · rw [perturbationBifunction, if_neg hfeas]
+      · rw [perturbationBifunction, ite_eq_right hfeas]
         simp
-  · rw [if_neg hdual, EReal.eq_bot_iff_forall_lt]
+  · rw [ite_eq_right hdual, EReal.eq_bot_iff_forall_lt]
     intro r
     have hlt (x : κ → ℝ) (v : ι → ℝ) (hx : 0 ≤ x) (hv : 0 ≤ v)
         (hr : p ⬝ᵥ b + p ⬝ᵥ v + (c - Aᵀ *ᵥ p - q) ⬝ᵥ x < r) :

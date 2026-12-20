@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -19,7 +20,8 @@ public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 public import ReasLib.RingTheory.Completion.LocalRing
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Basic
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Types
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AffinePresentation
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AffineTypes
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.PowerStages
 
 /-!

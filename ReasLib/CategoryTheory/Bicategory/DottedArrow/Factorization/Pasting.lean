@@ -2,14 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Groupoid
-public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor
-public import ReasLib.CategoryTheory.Functor.MappingPath.InGroupoids
+public import Mathlib.CategoryTheory.Bicategory.LocallyGroupoid
+public import ReasLib.CategoryTheory.Bicategory.DottedArrow.Factorization.RightFactor.Pasting.Basic
+public import Mathlib.CategoryTheory.IsoCat
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
 
 /-!
 # Squares for factoring a dotted-arrow problem

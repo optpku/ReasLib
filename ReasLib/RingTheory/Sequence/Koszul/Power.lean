@@ -2,14 +2,22 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Functor.OfSequence
-public import ReasLib.Algebra.Homology.CochainDGAlgebra.Embedding.DownNat
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
+public import ReasLib.Algebra.Homology.CochainDGAlgebra.Monoid
+public import ReasLib.Algebra.Homology.Embedding.Monoidal
+public import Mathlib.CategoryTheory.Monoidal.CommMon_
 public import ReasLib.RingTheory.Sequence.Koszul.Family
-public import ReasLib.RingTheory.Sequence.Koszul.Functoriality
+public import ReasLib.CategoryTheory.Monoidal.Bimod.ChangeOfScalars
+public import ReasLib.RingTheory.Sequence.Koszul.Map
+public import ReasLib.CategoryTheory.GradedObject.Monoid
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

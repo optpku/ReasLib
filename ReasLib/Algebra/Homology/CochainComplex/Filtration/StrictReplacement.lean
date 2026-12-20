@@ -2,13 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Map
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Map.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Horseshoe
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.ForgetBound
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Comparison
+public import ReasLib.CategoryTheory.ObjectProperty.Cover
 public import ReasLib.CategoryTheory.Filtration.Strict
-public import ReasLib.CategoryTheory.Filtration.ZeroMorphisms
 public import ReasLib.CategoryTheory.GradedObject.Preadditive
 public import Mathlib.Tactic.CrossRefAttribute
 
@@ -38,7 +49,7 @@ variable {B : Type w} [Category.{v} B] [HasZeroMorphisms B]
 `filtered`, and which is a quasi-isomorphism after applying the chosen `graded` functor. -/
 @[stacks 05TW "strict graded replacement datum"]
 structure IsStrict
-    (filtered : B ⥤ DecreasingFilteredObject A) (graded : B ⥤ GradedObject ℤ A)
+    (filtered : B ⥤ FilteredObject A ℤᵒᵖ) (graded : B ⥤ GradedObject ℤ A)
     [graded.PreservesZeroMorphisms]
     (P : ObjectProperty B) (a : ℤ) {K : CochainComplex B ℤ}
     (I : Plus.TermsIn P) (α : K ⟶ I) : Prop extends
@@ -46,7 +57,7 @@ structure IsStrict
   /-- The comparison is a quasi-isomorphism after applying the chosen graded functor. -/
   quasiIso : QuasiIso ((graded.mapHomologicalComplex (ComplexShape.up ℤ)).map α)
   /-- Every component becomes a strict filtered morphism. -/
-  term_strict (n : ℤ) : DecreasingFilteredObject.Hom.Strict (filtered.map (α.f n))
+  term_strict (n : ℤ) : FilteredObject.IsStrict (filtered.map (α.f n))
 
 end FilteredReplacement
 

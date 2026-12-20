@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormIntegration
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.CometricEvolution
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Regularity.Gradient
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Divergence

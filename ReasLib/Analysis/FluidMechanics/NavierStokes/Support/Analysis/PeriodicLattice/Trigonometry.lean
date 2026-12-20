@@ -1,5 +1,11 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/Trigonometry.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.ElementaryFunctions
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -13,7 +19,6 @@ noncomputable section
 
 namespace CertifiedReal
 open Encodable Filter Topology Finset
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 def phaseCoeff (sinFlag : Bool) (i : ℕ) : ℤ :=
   if sinFlag then (if i % 4 = 1 then 1 else if i % 4 = 3 then -1 else 0)
@@ -128,7 +133,6 @@ end
 end CertifiedReal
 namespace CertifiedReal
 open Encodable Filter Topology
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 section
 variable {A : Type*} [Primcodable A]
@@ -264,7 +268,7 @@ theorem difference_computable
       (Computable.fst.comp (Computable.snd.comp Computable.snd))
   have hf : Computable (fun p : ((A × List I × B) × ℕ) × Task B =>
       p.2.2.2 * q ((p.1.1.1,p.2.1),p.2.2.1)) :=
-    RecursiveArithmetic.rat_mul.to_comp.comp (g := fun p : ((A × List I × B) × ℕ) × Task B =>
+    Primrec.rat_mul_pair.to_comp.comp (g := fun p : ((A × List I × B) × ℕ) × Task B =>
       (p.2.2.2, q ((p.1.1.1,p.2.1),p.2.2.1)))
       ((Computable.snd.comp (Computable.snd.comp Computable.snd)).pair (hq.comp harg))
   apply (computable_list_map hl hf.to₂).of_eq

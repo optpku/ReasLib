@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Commutation.CovariantDivergence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Naturality
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
@@ -342,17 +348,17 @@ theorem unitModel_operatorFieldApplication_slotInsertEndoCc_cons
     (rest : Fin s' → E) :
     unitModel (I := I) (M := M) g (s' + 1)
         (operatorFieldApply (I := I) (M := M) g (s' + 1) (s' + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g s' Λ) U) x
+          (slotInsertEndoCc (I := I) (M := M) g s' Λ) U) x
         (Fin.cons a rest) =
       unitModel (I := I) (M := M) g (s' + 1) U x
         (Fin.cons (tangentLinearMapToModel (I := I) (Λ x) a) rest) := by
   rw [unitModel, operatorFieldApplication_toSection]
   rw [show ((show Tensor0SSpace (s' + 1) I x →L[ℝ] Tensor0SSpace (s' + 1) I x from
-        (endoSlotZeroCcTensor (I := I) (M := M) g s' Λ).toSection x).comp
+        (slotInsertEndoCc (I := I) (M := M) g s' Λ).toSection x).comp
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s' + 1) I x from
           U.toSection x)) (unitTensor (I := I) (M := M) x) =
       (show Tensor0SSpace (s' + 1) I x →L[ℝ] Tensor0SSpace (s' + 1) I x from
-        (endoSlotZeroCcTensor (I := I) (M := M) g s' Λ).toSection x)
+        (slotInsertEndoCc (I := I) (M := M) g s' Λ).toSection x)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s' + 1) I x from
           U.toSection x) (unitTensor (I := I) (M := M) x)) from rfl]
   rw [slotInsertEndoCc_toSection (I := I) (M := M) g s' Λ x]
@@ -373,26 +379,26 @@ theorem unitModel_operatorFieldApplication_slotExtend_slotInsertEndoCc_cons
     unitModel (I := I) (M := M) g (s' + 2)
         (operatorFieldApply (I := I) (M := M) g (s' + 2) (s' + 2)
           (slotExtend (I := I) (M := M) g (s' + 1) (s' + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g s' Λ)) U) x
+            (slotInsertEndoCc (I := I) (M := M) g s' Λ)) U) x
         (Fin.cons a (Fin.cons b m)) =
       unitModel (I := I) (M := M) g (s' + 2) U x
         (Fin.cons a (Fin.cons (tangentLinearMapToModel (I := I) (Λ x) b) m)) := by
   rw [unitModel, operatorFieldApplication_toSection]
   rw [show ((show Tensor0SSpace (s' + 2) I x →L[ℝ] Tensor0SSpace (s' + 2) I x from
         (slotExtend (I := I) (M := M) g (s' + 1) (s' + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g s' Λ)).toSection x).comp
+          (slotInsertEndoCc (I := I) (M := M) g s' Λ)).toSection x).comp
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s' + 2) I x from
           U.toSection x)) (unitTensor (I := I) (M := M) x) =
       (show Tensor0SSpace (s' + 2) I x →L[ℝ] Tensor0SSpace (s' + 2) I x from
         (slotExtend (I := I) (M := M) g (s' + 1) (s' + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g s' Λ)).toSection x)
+          (slotInsertEndoCc (I := I) (M := M) g s' Λ)).toSection x)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s' + 2) I x from
           U.toSection x) (unitTensor (I := I) (M := M) x)) from rfl]
   rw [slotExtend_toSection]
   rw [slotExtendFib_apply_eval (I := I) (M := M) (s' + 1) (s' + 1) x _ _
     a (Fin.cons b m)]
   rw [show (show Tensor0SSpace (s' + 1) I x →L[ℝ] Tensor0SSpace (s' + 1) I x from
-      (endoSlotZeroCcTensor (I := I) (M := M) g s' Λ).toSection x) =
+      (slotInsertEndoCc (I := I) (M := M) g s' Λ).toSection x) =
       slotInsertEndomorphism (I := I) (M := M) (s' + 1) 0 x (Λ x) from
     slotInsertEndoCc_toSection (I := I) (M := M) g s' Λ x]
   rw [slotInsertEndomorphism_apply_eval (I := I) (M := M) (s' + 1) 0 x (Λ x)]
@@ -425,11 +431,11 @@ theorem operatorFieldApplication_slotExtend_slotInsert_homTensorRSFieldApply_swa
     (U : SmoothCcTensor g 0 (s' + 2)) :
     operatorFieldApply (I := I) (M := M) g (s' + 2) (s' + 2)
         (slotExtend (I := I) (M := M) g (s' + 1) (s' + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g s' Λ))
+          (slotInsertEndoCc (I := I) (M := M) g s' Λ))
         (homTensorRSFieldApply (I := I) (M := M) g 0 (s' + 2) (s' + 2) F U) =
       homTensorRSFieldApply (I := I) (M := M) g 0 (s' + 2) (s' + 2) F
         (operatorFieldApply (I := I) (M := M) g (s' + 2) (s' + 2)
-          (endoSlotZeroCcTensor (I := I) (M := M) g (s' + 1) Λ) U) := by
+          (slotInsertEndoCc (I := I) (M := M) g (s' + 1) Λ) U) := by
   refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g (fun x => ?_)
   refine ContinuousMultilinearMap.ext (fun w => ?_)
   rw [show w = Fin.cons (w 0) (Matrix.vecTail w) from (Fin.cons_self_tail w).symm]
@@ -453,7 +459,7 @@ theorem operatorFieldApplication_slotExtend_slotInsert_homTensorRSFieldApply_swa
         (Matrix.vecTail (Matrix.vecTail w))]]
   rw [unitModel_homTensorRSFieldApply_swap_eq_domDomCongr (I := I) (M := M) g s' F hF
     (operatorFieldApply (I := I) (M := M) g (s' + 2) (s' + 2)
-      (endoSlotZeroCcTensor (I := I) (M := M) g (s' + 1) Λ) U) x,
+      (slotInsertEndoCc (I := I) (M := M) g (s' + 1) Λ) U) x,
     ContinuousMultilinearMap.domDomCongr_apply,
     cons_cons_comp_swap01 (w 0) (Matrix.vecTail w 0)
       (Matrix.vecTail (Matrix.vecTail w))]

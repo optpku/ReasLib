@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.POUFDerivBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.PartitionOfUnityDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartFormLowerOrder
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBoundChartPushedPartialDeriv
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.Pushforward
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.HigherOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
@@ -32,28 +38,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ 
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} [MeasurableSpace α] (μ : Measure α) (f : α → ℝ)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-  classical
-  have h2_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
-  have h2_ne_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) h2_ne_zero h2_ne_top hf]
-  have h2_toReal : ((2 : ℝ≥0∞)).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-  rw [h2_toReal]
-  have h_inner_eq : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
-      ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    refine lintegral_congr_ae ?_
-    filter_upwards with x
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-  rw [h_inner_eq, ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
-
-private lemma ofReal_sq_eq_enorm_sq (r : ℝ) :
-    ENNReal.ofReal (r ^ 2) = (‖r‖ₑ : ℝ≥0∞) ^ 2 := by
-  rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 lemma tensorChartComponent_ae_eq_chartPushed_componentRaw
@@ -973,7 +957,7 @@ lemma iteratedWeakSobolevNorm_tensorChartComp_le_rawClassical
     exact tensorChartComponent_hasCompactSupport (I := I) (M := M) g r s T α Idx Jdx
   have hf_sub : tsupport f ⊆ Ω := by
     rw [hf_def, tensorChartComp_def, tensorChartComponent_def]
-    exact DifferentialGeometry.Analysis.Laplacian.SmoothFChartResidualBilinearBound.tsupport_chartPushedRaw_subset_chartTargetEuclid
+    exact DifferentialGeometry.Analysis.Sobolev.Chart.tsupport_chartPushedRaw_subset_target
       (I := I) (M := M)
       (tensorChartComponentPou_support_subset_chart_source (I := I) (M := M) g r s T α Idx Jdx)
   have hts_f_η : tsupport f ⊆ tsupport η := by

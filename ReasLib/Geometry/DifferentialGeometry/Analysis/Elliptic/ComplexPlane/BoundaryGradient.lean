@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryGrowth
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
@@ -53,6 +59,17 @@ private theorem exists_bound_fderiv_of_linear_boundary_growth
   exact hD.trans hCK
 
 
+/-- The real dimension of the complex plane gives the factor two when
+passing from the Hilbert–Schmidt square to the squared operator norm. -/
+theorem norm_laplacian_le_two_mul_of_hilbertSchmidt
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {f : ℂ → F} {z : ℂ} {β : ℝ} (hβ : 0 ≤ β)
+    (hΔ : ‖Laplacian.laplacian f z‖ ≤ β * (fderiv ℝ f z).hilbertSchmidtInner (fderiv ℝ f z)) :
+    ‖Laplacian.laplacian f z‖ ≤ 2 * β * ‖fderiv ℝ f z‖ ^ 2 := by
+  have h := (fderiv ℝ f z).hilbertSchmidtInner_self_le_finrank_mul_norm_sq
+  simpa [Complex.finrank_real_complex, mul_assoc, mul_left_comm, mul_comm] using
+    hΔ.trans (mul_le_mul_of_nonneg_left h hβ)
+
 theorem exists_bound_fderiv_near_zero_of_norm_laplacian_le
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
     {f : ℂ → F} {R β : ℝ} (hR : 0 < R) (hβ : 0 ≤ β)
@@ -95,12 +112,8 @@ theorem exists_bound_fderiv_near_zero_of_norm_laplacian_le
     (fun z hz hi => hzero z (hz.trans hρR.le) hi)
   have hquad : ∀ z : ℂ, ‖z‖ < ρ / 2 → 0 < z.im →
       ‖Laplacian.laplacian f z‖ ≤ (2 * β) * ‖fderiv ℝ f z‖ ^ 2 := by
-    intro z hz hi
-    have hzR : ‖z‖ < R := hz.trans (by linarith)
-    have hh := (fderiv ℝ f z).hilbertSchmidtInner_self_le_finrank_mul_norm_sq
-    norm_num only [Complex.finrank_real_complex, Nat.cast_ofNat] at hh
-    have hm := mul_le_mul_of_nonneg_left hh hβ
-    exact (hΔ z hzR hi).trans (by nlinarith only [hm])
+    exact fun z hz hi => norm_laplacian_le_two_mul_of_hilbertSchmidt hβ
+      (hΔ z (hz.trans (by linarith)) hi)
   obtain ⟨r, hr, hrρ, C, hC, hboundD⟩ := exists_bound_fderiv_of_linear_boundary_growth
     (R := ρ / 2) (β := 2 * β) (K := K) (by positivity) (by positivity) hK
     (fun z hz hi => hd z (hz.trans (by linarith)) hi)

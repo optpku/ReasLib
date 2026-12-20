@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,6 @@ public import ReasLib.AlgebraicGeometry.Scheme.OverSpec
 public import ReasLib.CategoryTheory.Endofunctor.ComonadResolution.Generators
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
 public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.AffineRealization
-public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.Fibered
 
 /-!
 # Standard polynomial affine spaces in the fibre of `C_{X/Λ}`

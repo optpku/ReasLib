@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification.LipschitzApproximation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Support
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.CompactSupport
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzW1
 import Mathlib.Analysis.SpecificLimits.Basic
 
 
@@ -38,7 +44,7 @@ theorem exists_nonneg_smooth_compactSupport_approx_of_locallyLipschitz
           (∀ x, 0 ≤ v n x) ∧ Integrable (v n) volume ∧ Integrable (fderiv ℝ (v n)) volume) ∧
         Tendsto (fun n => ∫ x, ‖v n x - u x‖) atTop (𝓝 0) ∧
         Tendsto (fun n => ∫ x, ‖fderiv ℝ (v n) x - fderiv ℝ u x‖) atTop (𝓝 0) := by
-  obtain ⟨C, hC⟩ := Euclidean.exists_lipschitzWith_of_locallyLipschitz_hasCompactSupport hu huc
+  obtain ⟨C, hC⟩ := hu.exists_lipschitzWith_of_hasCompactSupport huc
   obtain ⟨δ, hδ, K, hK, hKΩ, huK, hmollK⟩ :=
     exists_isCompact_tsupport_mollifyEps_subset huc hΩ hsupport
   let ε : ℕ → ℝ := fun n => δ / ((n : ℝ) + 1)

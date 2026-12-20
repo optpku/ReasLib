@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -128,7 +129,7 @@ private lemma coordinateLiftProjectHull_subset_coordinateStrip
       (convex_Ici (0 : ℝ)).linear_preimage πj
     have hUpper : Convex ℝ (πj ⁻¹' Set.Iic (1 : ℝ)) :=
       (convex_Iic (1 : ℝ)).linear_preimage πj
-    simpa [πj, LinearMap.proj_apply, Set.preimage, Set.setOf_and] using hLower.inter hUpper
+    simpa [πj, LinearMap.proj_apply, Set.preimage, Set.ofPred_and] using hLower.inter hUpper
 
 /-- If `i ∈ L`, then every point of the corresponding binary-prefix
 hull has `i`th coordinate in `[0, 1]`. -/

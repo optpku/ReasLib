@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.FirstTermBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.SecondTermBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.FrozenSlot
@@ -984,15 +991,6 @@ section ReactionBound
 
 variable {n : ℕ}
 
-private theorem sum_pi_fin_succ {Idx : Type*} [Fintype Idx] {k : ℕ}
-    (f : (Fin (k + 1) → Idx) → Real) :
-    (∑ idx : Fin (k + 1) → Idx, f idx) =
-      ∑ a : Idx, ∑ rest : Fin k → Idx, f (Fin.cons a rest) := by
-  classical
-  rw [← (Fin.consEquiv (fun _ : Fin (k + 1) => Idx)).sum_comp f]
-  rw [Fintype.sum_prod_type]
-  rfl
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem compNormSqMulti_eq_compNormSq4_basis
@@ -1002,32 +1000,15 @@ theorem compNormSqMulti_eq_compNormSq4_basis
     compNormSqMulti (fun idx : Fin 4 → Fin n => T (fun p => basis (idx p))) =
       compNormSq4 (fun i j k l : Fin n =>
         T (vec4 (I := I) (basis i) (basis j) (basis k) (basis l))) := by
-  classical
-  set A : (Fin 4 → Fin n) → Real := fun idx => T (fun p => basis (idx p)) with hA
   unfold compNormSqMulti compNormSq4
-  rw [sum_pi_fin_succ (fun idx => (A idx) ^ 2)]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons i idx)) ^ 2)]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons i (Fin.cons j idx))) ^ 2)]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons i (Fin.cons j (Fin.cons k idx)))) ^ 2)]
-  refine Finset.sum_congr rfl fun l _ => ?_
-  rw [Finset.sum_eq_single (default : Fin 0 → Fin n)]
-  · have htuple :
-        (Fin.cons i (Fin.cons j (Fin.cons k
-          (Fin.cons l (default : Fin 0 → Fin n)))) : Fin 4 → Fin n) =
-          ![i, j, k, l] := by
-      funext p; fin_cases p <;> rfl
-    change (A (Fin.cons i (Fin.cons j (Fin.cons k (Fin.cons l (default : Fin 0 → Fin n)))))) ^ 2 = _
-    rw [htuple, hA]
-    dsimp only
-    have hvec : (fun p : Fin 4 => basis ((![i, j, k, l] : Fin 4 → Fin n) p)) =
-        vec4 (I := I) (basis i) (basis j) (basis k) (basis l) := by
-      funext p; fin_cases p <;> rfl
-    rw [hvec]
-  · intro y _ hy; exact absurd (Subsingleton.elim y default) hy
-  · intro h; exact absurd (Finset.mem_univ _) h
+  rw [Fintype.sum_fin_four]
+  refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ =>
+    Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))))
+  congr 2
+  dsimp only
+  congr 1
+  funext p
+  fin_cases p <;> rfl
 
 omit [I.Boundaryless] in
 omit [Module.Finite ℝ E] in

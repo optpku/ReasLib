@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import Mathlib.Data.Fintype.BigOperators
 

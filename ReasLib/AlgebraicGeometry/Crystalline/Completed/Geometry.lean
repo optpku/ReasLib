@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,7 @@ module
 public import ReasLib.AlgebraicGeometry.DividedPowers.Affine
 public import ReasLib.AlgebraicGeometry.Crystalline.Object
 public import ReasLib.RingTheory.DividedPowers.CrystallineCompletion
-public import ReasLib.RingTheory.DividedPowers.LocallyNilpotent
-public import ReasLib.AlgebraicGeometry.Crystalline.Site
+public import ReasLib.RingTheory.Ideal.LocallyNilpotent
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
 public import Mathlib.Algebra.Category.ModuleCat.Limits
 public import Mathlib.Algebra.Module.TransferInstance

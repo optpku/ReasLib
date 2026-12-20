@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ParametricSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.PathIntegralFibreNorm
 
 open DifferentialGeometry.TensorMetric
@@ -7,6 +14,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
+
 set_option backward.isDefEq.respectTransparency false
 
 open MeasureTheory Set Filter Bundle DifferentialGeometry.Tensor0SBundle
@@ -30,10 +38,7 @@ theorem riemannianFiberNormSq_pathIntegralCoeffField_le_weighted_sq
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (x : M) (w : ℝ → ℝ)
     (hw_cont : ContinuousOn w (Set.Icc (0 : ℝ) 1))
     (hcont : ContinuousOn (fun t : ℝ => TensorRSSpace.toModel ((Φ t).toSection x))

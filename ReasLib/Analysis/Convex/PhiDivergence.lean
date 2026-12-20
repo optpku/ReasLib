@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -102,7 +103,7 @@ theorem coordinatePhiDivergence_eq_sign_split (N : ℕ)
   by_cases hneg : negativeScaleIndices y = ∅
   · -- With no negative coordinates, each summand is either the recession term or the positive
     -- perspective term, so split the finite sum according to the zero coordinates.
-    rw [if_pos hneg, coordinatePhiDivergence_apply]
+    rw [ite_eq_left hneg, coordinatePhiDivergence_apply]
     simp only [closedPerspective_coe]
     rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun i : Fin N ↦ y i = 0)
       (fun i ↦ closedPerspectiveEReal φ hdom (y i, x i))]
@@ -159,7 +160,7 @@ theorem coordinatePhiDivergence_eq_sign_split (N : ℕ)
       congrArg₂ (· + ·) hzero_sum hpositive_sum
   · -- A single negative coordinate already forces one scalar summand to be `⊤`, so the whole
     -- finite sum is `⊤`.
-    rw [if_neg hneg, coordinatePhiDivergence_apply]
+    rw [ite_eq_right hneg, coordinatePhiDivergence_apply]
     simp only [closedPerspective_coe]
     rcases Finset.nonempty_iff_ne_empty.mpr hneg with ⟨i, hi⟩
     have hy_neg : y i < 0 := by
@@ -224,7 +225,7 @@ theorem coordinatePhiDivergence_eq_of_supercoercive
   -- Split by scale so that only the recession terms at zero scales need to be reduced.
   rw [coordinatePhiDivergence_eq_sign_split N φ hφ.2.nonempty x y]
   by_cases hneg : negativeScaleIndices y = ∅
-  · rw [if_pos hneg]
+  · rw [ite_eq_left hneg]
     by_cases hall : ∀ i ∈ zeroScaleIndices y, x i = 0
     · -- If every zero coordinate of `y` also has `x i = 0`, all recession terms vanish.
       have hzero_sum :
@@ -236,7 +237,7 @@ theorem coordinatePhiDivergence_eq_of_supercoercive
         rw [recession_value_eq_if_eq_zero_of_supercoercive φ hφ hsuper]
         simp [hall i hi]
       -- After the zero slice disappears, the reduced formula is exactly the positive slice.
-      rw [if_pos ⟨hneg, hall⟩, hzero_sum, zero_add]
+      rw [ite_eq_left ⟨hneg, hall⟩, hzero_sum, zero_add]
     · -- If one zero coordinate carries a nonzero `x`-coordinate, the zero slice already equals
       -- `⊤`, so the whole divergence is `⊤`.
       have hex :
@@ -274,7 +275,7 @@ theorem coordinatePhiDivergence_eq_of_supercoercive
         intro h
         exact hall h.2
       -- The reduced branch is impossible here, and the explicit formula stays at `⊤`.
-      rw [if_neg hreduced_false, hzero_sum_top]
+      rw [ite_eq_right hreduced_false, hzero_sum_top]
       simpa using EReal.top_add_of_ne_bot hpositive_ne_bot
   · -- A negative scale forces the value to be `⊤` by the sign-split formula.
     have hreduced_false :
@@ -282,7 +283,7 @@ theorem coordinatePhiDivergence_eq_of_supercoercive
           ∀ i ∈ zeroScaleIndices y, x i = 0) := by
       intro h
       exact hneg h.1
-    rw [if_neg hneg, if_neg hreduced_false]
+    rw [ite_eq_right hneg, ite_eq_right hreduced_false]
 
 /-- For a scalar generator in `Γ₀(ℝ)`, the finite-dimensional `φ`-divergence obtained by
 summing its scalar closed perspective coordinatewise belongs to `Γ₀` on the product

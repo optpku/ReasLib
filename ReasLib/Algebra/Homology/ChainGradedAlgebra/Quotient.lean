@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.ChainGradedAlgebra.Predifferential
+public import ReasLib.Algebra.Homology.ChainGradedAlgebra.Derivation
 public import ReasLib.LinearAlgebra.BilinearMap
 public import ReasLib.LinearAlgebra.QuotientByIdeal.QuotientRing
 public import ReasLib.LinearAlgebra.QuotientByIdeal.Scalar

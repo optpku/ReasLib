@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,7 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.CategoryTheory.Sites.EpiMono
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
-public import ReasLib.CategoryTheory.Adjunction.EpiMono
+public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

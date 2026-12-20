@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.Theta.FischerDecomposition
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ lemma polarisation_eq_of_isCompactPrimitive {P} (hl : l.Injective) (h :
     u b p⟫_ℂ
   have G s a b (q : ε a = ε b) : ⟪T.polarisation P b a (-s), T.polarisation P a b s⟫_ℂ = N a b := by
     fin_cases s <;> [skip; erw [sum_inner]] <;> simp +zetaDelta [-sum_add_distrib, polarisation,
-      ↓sum_product, q, _root_.pderiv_comm] <;> congr! <;> grind [inner_zero_left, neg_units_ne_self]
+      ↓sum_product, q, MvPolynomial.pderiv_comm] <;> congr! <;> grind [inner_zero_left, neg_units_ne_self]
   simp +contextual [oscRows_E_eq_polarisation_sub] at h
   replace hP a := (sum_eq_zero_iff_of_nonneg (s := {b | ε b = ε a}) (f := N a) (by
     unfold polarisation at *; grind [G 1, G (-1), neg_neg, sum_nonneg,

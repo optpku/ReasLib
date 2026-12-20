@@ -2,12 +2,14 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Convex
-import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+import ReasLib.Analysis.InnerProductSpace.ProjectionInequalities
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Abel
@@ -39,39 +41,14 @@ universe u
 
 variable {𝓗 : Type u} [NormedAddCommGroup 𝓗] [InnerProductSpace ℝ 𝓗]
 
-/-- Two best approximations to a point from a convex subset of a real inner product space coincide. -/
-private theorem eq_of_isBestApproximation_of_convex {C : Set 𝓗} (hC_convex : Convex ℝ C)
-    {x p q : 𝓗} (hp : IsBestApproximation x C p) (hq : IsBestApproximation x C q) : p = q := by
-  by_contra hpq
-  have hnorm : ‖x - p‖ = ‖x - q‖ := by
-    simpa only [dist_eq_norm] using hp.2.trans hq.2.symm
-  have hne : x - p ≠ x - q := by
-    intro heq
-    apply hpq
-    simpa only [sub_sub_cancel] using congrArg (fun z : 𝓗 => x - z) heq
-  have hmid : x - midpoint ℝ p q = (1 / 2 : ℝ) • ((x - p) + (x - q)) := by
-    change x -ᵥ midpoint ℝ p q = (1 / 2 : ℝ) • ((x -ᵥ p) + (x -ᵥ q))
-    rw [vsub_midpoint, ← smul_add, invOf_eq_inv, one_div]
-  have hcloser : dist x (midpoint ℝ p q) < dist x p := by
-    rw [dist_eq_norm, dist_eq_norm, hmid]
-    exact (norm_midpoint_lt_iff hnorm).mpr hne
-  have hlower : Metric.infDist x C ≤ dist x (midpoint ℝ p q) :=
-    Metric.infDist_le_dist_of_mem (hC_convex.midpoint_mem hp.1 hq.1)
-  exact (not_lt_of_ge hlower) (hcloser.trans_eq hp.2)
-
 /-- Every nonempty closed convex subset of a complete real inner product space is Chebyshev:
 each point has a unique best approximation in the set. -/
 public theorem isChebyshev_of_nonempty_isClosed_convex [CompleteSpace 𝓗] {C : Set 𝓗}
     (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) :
-    IsChebyshev C := by
-  intro x
-  obtain ⟨p, hpC, hpmin⟩ :=
-    exists_norm_eq_iInf_of_complete_convex hC_nonempty hC_closed.isComplete hC_convex x
-  have hp : IsBestApproximation x C p := by
-    refine ⟨hpC, ?_⟩
-    rw [Metric.infDist_eq_iInf]
-    simpa only [dist_eq_norm] using hpmin
-  exact ⟨p, hp, fun q hq => eq_of_isBestApproximation_of_convex hC_convex hq hp⟩
+    IsChebyshev C :=
+  fun x ↦ by
+    simpa only [IsBestApproximation, dist_eq_norm] using
+      InnerProductSpace.existsUnique_nearestPoint hC_nonempty hC_closed.isComplete hC_convex x
 
 open scoped InnerProductSpace
 
@@ -83,9 +60,8 @@ public theorem isBestApproximation_iff_mem_and_inner_sub_right_nonpos {C : Set �
   rw [isBestApproximation_iff_mem_and_dist_eq_infDist]
   apply and_congr_right
   intro hp
-  simp only [Metric.infDist_eq_iInf, dist_eq_norm]
-  simpa only [real_inner_comm (x - p)] using
-    (norm_eq_iInf_iff_real_inner_le_zero (u := x) hC_convex hp)
+  simpa only [dist_eq_norm, real_inner_comm (x - p)] using
+    (InnerProductSpace.norm_sub_eq_infDist_iff_inner_nonpos (x := x) hC_convex hp)
 
 /-- For a convex Chebyshev set `C` in a real inner product space, `p` is the projection of `x`
 exactly when `p ∈ C` and the variational inequality `⟪y - p, x - p⟫_ℝ ≤ 0` holds for every `y ∈ C`. -/

@@ -2,17 +2,61 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Triangulated
+public import Mathlib.Algebra.Homology.DerivedCategory.Fractions
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Resolution
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Perfect.LocallyFree
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Module.ResolutionProperty
+import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KFlatResolution
+import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat
+import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
+import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntMonoidal
+import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Basic
+import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.RingedSpace
+import Mathlib.AlgebraicGeometry.Modules.Tilde
+import ReasLib.CategoryTheory.ObjectProperty.Representatives
+import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.CardinalGeneration
+import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction
+import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+import Mathlib.AlgebraicGeometry.Noetherian
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
+import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Equivalence
+import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
+import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Basic
+import Mathlib.AlgebraicGeometry.Morphisms.Proper
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiCompact
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiSeparated
+import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.TopDegreeBaseChange
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
+import ReasLib.CategoryTheory.Abelian.Functor.CohomologicalDimension
+import ReasLib.CategoryTheory.Triangulated.TStructure.Functor.Amplitude
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Presheaf
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Limit.StageComparison
+import ReasLib.CategoryTheory.DerivedCategory.Truncation.Lower.Tower.Cone
+import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.RepresentedHom
+import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Shift
+import Mathlib.Order.WithBotTop
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Diagonal
+import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.StructureSheaf
+import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Derived
+import ReasLib.CategoryTheory.Sites.GlobalSections.Terminal
+import ReasLib.CategoryTheory.Limits.ChangeOfIndex
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 public import ReasLib.CategoryTheory.ObjectProperty.Localization.Comparison
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated
+public import ReasLib.CategoryTheory.MorphismProperty.Localization.Preadditive
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Shift
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.Localization.Lift
 
 /-!

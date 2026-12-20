@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.ConvexTangentParallel
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.AlongGeodesic
 
@@ -881,7 +887,7 @@ theorem hasSliceDefiningFamilies_of_totallyConvex
     intro i
     exact (μ i).contMDiff.comp_contMDiffOn c.contMDiffOn
   have hgerm : ∀ i : Fin m, ∃ Fi : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ Fi ∧ Fi =ᶠ[𝓝 x] f i :=
-    fun i => DifferentialGeometry.exists_contMDiff_eventuallyEq_of_contMDiffOn (I := I) c.open_source hxc (hfOn i)
+    fun i => (hfOn i).exists_contMDiff_eventuallyEq c.open_source hxc
   choose F hFsm hFeq using hgerm
   have hVex : ∀ i : Fin m, ∃ V : Set M, IsOpen V ∧ x ∈ V ∧ ∀ z ∈ V, F i z = f i z := by
     intro i

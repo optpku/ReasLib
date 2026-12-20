@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/BranchClockGeometry.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.NormalizedBranchTrace
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarClockMargins
 
@@ -181,7 +186,7 @@ theorem normalizedCurve_segment (I : Alternating.MachineInput) (hI : Alternating
     (b : Branch (finiteMachine (freshMachine I.1) (freshInput_valid hI).1))
     (x : Plane) (k : Fin 8) (t : ℝ) :
     normalizedCurve I hI b x k t = normalizedAnchors I hI b x k.castSucc +
-      smoothRamp (compiledPulse (freshMachine I.1) (freshInput_valid hI).1
+      Real.smoothStep (compiledPulse (freshMachine I.1) (freshInput_valid hI).1
         (branchIndices (freshMachine I.1) (freshInput_valid hI).1 b k)).start
         (compiledPulse (freshMachine I.1) (freshInput_valid hI).1
         (branchIndices (freshMachine I.1) (freshInput_valid hI).1 b k)).finish t •
@@ -199,7 +204,7 @@ theorem normalizedCurve_clock (I : Alternating.MachineInput) (hI : Alternating.V
     (k : Fin 8) (t : ℝ) : normalizedCurve I hI b x k t ∈ clockRectangle.carrier := by
   have h₀ := normalizedAnchors_clock I hI b hx k.castSucc
   have h₁ := normalizedAnchors_clock I hI b hx k.succ
-  have hθ := smoothRamp_range
+  have hθ := Real.smoothStep.mem_Icc
     (compiledPulse (freshMachine I.1) (freshInput_valid hI).1
       (branchIndices (freshMachine I.1) (freshInput_valid hI).1 b k)).start
     (compiledPulse (freshMachine I.1) (freshInput_valid hI).1
@@ -218,7 +223,7 @@ theorem normalizedCurve_safe (I : Alternating.MachineInput) (hI : Alternating.Va
     (k : Fin 8) (t : ℝ) : 3 / 16 ≤ normalizedCurve I hI b x k t 1 := by
   have h₀ := normalizedAnchors_safe I hI b hn hx k.castSucc
   have h₁ := normalizedAnchors_safe I hI b hn hx k.succ
-  have hθ := smoothRamp_range
+  have hθ := Real.smoothStep.mem_Icc
     (compiledPulse (freshMachine I.1) (freshInput_valid hI).1
       (branchIndices (freshMachine I.1) (freshInput_valid hI).1 b k)).start
     (compiledPulse (freshMachine I.1) (freshInput_valid hI).1

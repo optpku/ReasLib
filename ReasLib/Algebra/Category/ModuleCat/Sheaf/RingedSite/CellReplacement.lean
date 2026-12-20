@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,7 @@ public import ReasLib.Algebra.Category.ModuleCat.Presheaf.CellReplacement
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Exact
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
 public import ReasLib.Algebra.Homology.CochainComplex.KFlat
 
 /-!

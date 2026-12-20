@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Fock.OscillatorPair
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ lemma norm_realInner_realHeisOp_le {ι : Type} [Fintype ι] [Nonempty ι] {ε P 
     (‖σ.1.1‖ / ‖toLp 2 y‖) ^ 2) ^ n / (c ^ 2) ^ card ι / 2)) (.of_forall ?_)]
   simp [mul_comm _ 2, ↓integral_mul_const, ↓integral_add' i j, ↓p.hasLaw.integral_comp i.1, mul_pow,
     pow_mul, ← two_mul, ↓Measure.integral_comp_inv_smul _ (‖v ·‖ ^ 2), div_pow, pow_add, field]
-  simp_intro x [fun x ↦ (by simp (disch := positivity) [*, realVac, star_dot_self_eq_norm_sq, sq, c,
+  simp_intro x [fun x ↦ (by simp (disch := positivity) [*, realVac, EuclideanSpace.star_dot_self_eq_norm_sq, sq, c,
     ← exp_nat_mul, mul_assoc, ← exp_add, field, star_trivial] : ‖v (c⁻¹ • x)‖ = ‖v x‖ * exp
     (‖toLp 2 x‖ ^ 2 / (n + A) / 2) ^ n / |c| ^ d), ↓modelInner_heisOp_vacElem,
     ← conj_modelInner]; grw [← two_mul_le_add_sq]

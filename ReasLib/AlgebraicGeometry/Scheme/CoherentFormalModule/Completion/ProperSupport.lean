@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,9 @@ module
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.RingTheory.AdicCompletion.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
+public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Basic
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Support.Proper

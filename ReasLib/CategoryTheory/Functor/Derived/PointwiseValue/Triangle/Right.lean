@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Triangle.Construction
-public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Shift.Right
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Shift.Right
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Shift.Left
+public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Right
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Shift
 public import ReasLib.CategoryTheory.ObjectProperty.Triangle
 
 @[expose] public section

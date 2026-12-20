@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Parseval
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParsevalFrameField
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
@@ -21,7 +27,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_add_left
   tensorInnerPointwise_add_right tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right
   fiberNormSqComponent tensorInnerPointwise_eq_sum_componentS_mul tensor00Scalar
-  exists_tangent_orthonormalBasisS_with_norm_sum slot0Curry fiberNormSqComponent_slot0Curry
+  exists_tangent_orthonormalBasisRS_with_norm_sum slot0Curry fiberNormSqComponent_slot0Curry
   tensor0SToTensorRS slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -156,7 +162,7 @@ theorem tensorInnerPointwise_succ_eq_parseval_sum_slot0
                 (unitZeroSec (I := I) (M := M) x))) (V a x)))) := by
   classical
   obtain ⟨n, e, bse, hn, hbse, horth, _hsq, _hexp, _hriemannianFiberNormSq⟩ :=
-    exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g 0 s x
   have hn' : n = Module.finrank ℝ E := hn
   subst hn'
   set K₀ : Fin 0 → Fin (Module.finrank ℝ E) := fun j => j.elim0

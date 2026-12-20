@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,9 +12,10 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
 public import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay.DimensionFunction
 public import ReasLib.AlgebraicGeometry.Scheme.Normal
 import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Dimension
-import ReasLib.AlgebraicGeometry.Scheme.Normal.Components.LocallyNoetherian
+import ReasLib.AlgebraicGeometry.Scheme.Normal.Components
 import ReasLib.Topology.IrreducibleComponents
-import ReasLib.Topology.Specialization.Dimension.Catenary
+import ReasLib.Topology.IrreducibleCloseds.Soberification.Basic
+import ReasLib.Topology.Noetherian.Basic
 
 /-!
 # Generic relative-dimension strata

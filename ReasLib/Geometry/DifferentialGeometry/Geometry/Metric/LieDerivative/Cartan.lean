@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 open DifferentialGeometry.Geometry.Curvature
@@ -43,31 +49,6 @@ theorem metric_compat_coord_identity
     (mem_chartLeviCivitaGoodSet_iff.mp hx).2.2
   exact
     partialDeriv_chartGramOnE_eq_chartChristoffel_sum (I := I) g α i j k hint
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
-    [BoundarylessManifold I M] in
-private lemma cartan_trivToE_self_apply (x : M) (v : TangentSpace I x) :
-    trivToE (I := I) x x v = v := by
-  classical
-  have h := TangentBundle.continuousLinearMapAt_trivializationAt (𝕜 := ℝ) (I := I)
-    (x₀ := x) (x := x) (mem_chart_source H x)
-  have h2 : (trivToE (I := I) x x : TangentSpace I x →L[ℝ] E) =
-      ContinuousLinearMap.id ℝ (TangentSpace I x) := by
-    rw [show (trivToE (I := I) x x : TangentSpace I x →L[ℝ] E) =
-          (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x from rfl]
-    rw [h]; exact mfderiv_extChartAt_self (I := I) (x := x)
-  rw [show trivToE (I := I) x x v = (trivToE (I := I) x x : TangentSpace I x →L[ℝ] E) v
-        from rfl, h2]; rfl
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
-    [BoundarylessManifold I M] in
-private lemma cartan_trivFromE_self_apply (x : M) (w : E) :
-    trivFromE (I := I) x x w = w := by
-  classical
-  have hbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt' x
-  have h := trivToE_trivFromE (I := I) x hbase w
-  rwa [cartan_trivToE_self_apply (I := I) x (trivFromE (I := I) x x w)] at h
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 private lemma chartCoeffOnE_self_eq_basis_comp_pullback_eventuallyEq
@@ -147,10 +128,10 @@ theorem chart_christoffel_expansion_of_nabla_on_vf
     LeviCivita_chart_apply (I := I) g x hx_good hW_at v
   rw [hLC_apply]
   rw [chartLeviCivita_apply (I := I) g x (W : ∀ x : M, TangentSpace I x) hx_good v]
-  rw [cartan_trivFromE_self_apply (I := I) x _]
+  rw [trivFromE_center (I := I) x _]
   rw [map_add, Finsupp.add_apply]
   congr 1
-  · rw [cartan_trivToE_self_apply (I := I) x v]
+  · rw [trivToE_center (I := I) x v]
     set u : E := v with hu_def
     set F : E → E := chartESectionRepr (I := I) x (W : ∀ x : M, TangentSpace I x) ∘
         (extChartAt I x).symm with hF_def
@@ -193,7 +174,7 @@ theorem chart_christoffel_expansion_of_nabla_on_vf
     rw [hev.fderiv_eq]
   · rw [christoffelCorrection_apply (I := I) g x x
           (chartESectionRepr (I := I) x (W : ∀ x : M, TangentSpace I x) x) v]
-    rw [cartan_trivToE_self_apply (I := I) x v]
+    rw [trivToE_center (I := I) x v]
     rw [show ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
           (∑ i' : Fin (Module.finrank ℝ E),
             ∑ j' : Fin (Module.finrank ℝ E),
@@ -482,8 +463,8 @@ theorem cartan_formula_for_lie_deriv_metric
     rw [show DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x u = trivToE (I := I) x x u from
       congrFun ((trivializationAt E (TangentSpace I) x).coe_continuousLinearEquivAt_eq
         (R := ℝ) (FiberBundle.mem_baseSet_trivializationAt' x)) u]
-  rw [hrepr v, hrepr w, cartan_trivToE_self_apply (I := I) x v,
-    cartan_trivToE_self_apply (I := I) x w]
+  rw [hrepr v, hrepr w, trivToE_center (I := I) x v,
+    trivToE_center (I := I) x w]
   have hLDM_eq : ∀ (i j : Fin (Module.finrank ℝ E)),
       lieDerivMetricMatrix (I := I) g W i j x =
         chartLieDerivMetricMatrix (I := I) g W x i j x := fun i j => rfl
@@ -702,7 +683,7 @@ theorem cartan_formula_for_lie_deriv_metric
       ((LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x w)
   rw [hRHS1, hRHS2]
   have htrivId : ∀ u : TangentSpace I x, trivToE (I := I) x x u = u :=
-    fun u => cartan_trivToE_self_apply (I := I) x u
+    fun u => trivToE_center (I := I) x u
   have hgram : ∀ a b : Fin (Module.finrank ℝ E),
       chartGramOnE (I := I) g x a b (extChartAt I x x) =
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x a b := by

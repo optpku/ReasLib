@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricEllipticCoeff
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.CrossTermIBP
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionHeadline
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
@@ -26,7 +32,6 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 open DifferentialGeometry.Analysis.Laplacian.ChartLocalLaplacian
 open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
-open DifferentialGeometry.Analysis.Laplacian.DifferentiatedCrossTermIBP
 open DifferentialGeometry.Tensor.Coordinates
   (chartModelBasis chartModelBasis_apply partialDeriv)
 
@@ -327,13 +332,11 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
   have hK_compact : IsCompact K := hpsi.2.1
   have hK_chart : K ⊆ chartTargetEuclid (I := I) (M := M) alpha :=
     hpsi.2.2.trans hOmega_chart
-  choose delta b hdelta _hdelta_chart hb_smooth hb_eq using
+  choose delta b hdelta _hdelta_chart hb_smooth _hb_compact _hb_support hb_eq using
     fun i j : Fin (Module.finrank ℝ E) =>
-      exists_smooth_global_extension
-        (I := I) (M := M)
-        (φ := weightedInvGramOnEuclid (I := I) g alpha i j) alpha
-        (weightedInvGramOnEuclid_contDiffOn (I := I) g alpha i j)
-        hK_compact hK_chart
+      Sobolev.Euclidean.exists_smooth_extension_on_cthickening hK_compact
+        (chartTargetEuclid_isOpen (I := I) alpha) hK_chart
+        (weightedInvGramOnEuclid_contDiffOn g alpha i j)
   let q : Fin (Module.finrank ℝ E) → EuclN → ℝ := fun i y =>
     ∑ j : Fin (Module.finrank ℝ E),
       b i j y * euclidPartial (E := E) j psi y
@@ -366,7 +369,7 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
     · unfold q laplacianChartTestFlux
       refine Finset.sum_congr rfl ?_
       intro j _
-      rw [hb_eq i j y (Metric.self_subset_cthickening K hy)]
+      rw [hb_eq i j (Metric.self_subset_cthickening K hy)]
     · have hpartial : ∀ j : Fin (Module.finrank ℝ E),
           euclidPartial (E := E) j psi y = 0 := by
         intro j
@@ -384,7 +387,7 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
         filter_upwards
           [Metric.isOpen_thickening.mem_nhds
             (Metric.self_subset_thickening (hdelta i j) K hy)] with z hz
-        exact hb_eq i j z
+        exact hb_eq i j
           (Metric.thickening_subset_cthickening (delta i j) K hz)
       filter_upwards [hall] with z hz
       unfold q laplacianChartTestFlux

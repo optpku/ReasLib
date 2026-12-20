@@ -2,12 +2,25 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.GlobalSections.Obstruction
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.FiniteProjectiveModel
+public import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective
+public import ReasLib.Algebra.Homology.CochainComplex.ScalarExtensionHomology
+public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
 
 /-! # Dual obstruction complexes for global sections -/

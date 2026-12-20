@@ -1,4 +1,11 @@
-import ReasLib.Analysis.Matrix.OstrowskiTaussky
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Integral.Bochner.StrongOperator
+import ReasLib.Topology.Compactness.Parameter
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -14,18 +21,18 @@ variable {E F K} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional �
   [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace K] [CompactSpace K] {f : E → K → ℂ}
   {_ : MeasurableSpace K} [BorelSpace K] (μ : Measure K) [IsFiniteMeasure μ]
 
-lemma strongIntegral_eval (f : C(K, ℂ)) : strongIntegral μ (evalCLM ℂ) f = ∫ k, f k ∂μ :=
-  strongIntegral_apply _ _ (·.memLp μ ℂ |>.integrable le_rfl) f
-
-/-- f : E → K → ℂ agrees near a with a map from E to the Banach space C(K, ℂ) that is analytic
-at a. -/
-def IsAnalyticFamily (f : E → K → ℂ) a := ∃ g : _ → C(K, ℂ), AnalyticAt ℂ g a ∧ ∀ᶠ x in nhds a,
-  g x = f x
+/-- A family analytic in the compact-open topology near a parameter. -/
+def IsAnalyticFamily (f : E → K → F) (a : E) : Prop :=
+  ∃ g : E → C(K, F), AnalyticAt ℂ g a ∧ ∀ᶠ x in nhds a, ⇑(g x) = f x
 
 omit [FiniteDimensional ℂ E] in
-lemma IsAnalyticFamily.analyticAt_integral : IsAnalyticFamily f p → AnalyticAt ℂ (∫ k,
-  f · k ∂μ) p := fun ⟨_, a, b⟩ ↦ (((strongIntegral μ (evalCLM ℂ)).analyticAt _).comp a).congr
-  (b.mono (by grind [strongIntegral_eval]))
+/-- Integrals of analytic families are analytic, also for Banach-valued kernels. -/
+lemma IsAnalyticFamily.analyticAt_integral [CompleteSpace F] {f : E → K → F}
+    (hf : IsAnalyticFamily f p) : AnalyticAt ℂ (fun x => ∫ k, f x k ∂μ) p := by
+  obtain ⟨g, hg, he⟩ := hf
+  apply (((ContinuousLinearMap.strongIntegral μ (evalCLM ℂ)).analyticAt _).comp hg).congr
+  exact he.mono fun x hx => by
+    rw [Function.comp_apply, strongIntegral_eval, hx]
 
 variable [R1Space K]
 
@@ -44,7 +51,7 @@ lemma isAnalyticFamily_of_differentiable (hf : ∀ᶠ x in nhds p, ∀ k, Contin
     simp [u]; grind [dist_eq_norm])
   refine (i (f := fun x q ↦ u (e p).1 q * .I * f (e.symm (q.2, x)) q.1 / (2 * π * .I)) (.mono
     (ball_mem_nhds _ o) fun x h k ↦ (s (max_le k.2.2.le h.le) _).imp (by fun_prop) (by fun_prop))
-    (by simp)).elim fun H ⟨a, g⟩ ↦ ⟨_, ((contractSndCLM (strongIntegral ((volume.restrict (.Icc 0
+    (by simp)).elim fun H ⟨a, g⟩ ↦ ⟨_, ((contractSndCLM (ContinuousLinearMap.strongIntegral ((volume.restrict (.Icc 0
     (2 * π))).map (⟨_, circleMap_mem_sphere _ o.le ·⟩)) (evalCLM ℂ))).analyticAt _).comp (((((
     analyticOnNhd_inverse _ (U (by simpa))).comp (by fun_prop)).comp analyticAt_fst).mul (a.comp
     analyticAt_snd)).comp (e.analyticAt _)), .mono (e.continuousAt (prod_mem_nhds (ball_mem_nhds _
@@ -57,7 +64,7 @@ lemma isAnalyticFamily_of_differentiable (hf : ∀ᶠ x in nhds p, ∀ k, Contin
 
 /-- If ι: K → F is continuous, K compact and R1, and Θ is analytic at (p, ι k) for every k,
 then x ↦ Θ(x, ι ·) is analytic at p as a map to C(K, ℂ). -/
-lemma IsAnalyticFamily.of_analyticAt {ι : K → F} (c : Continuous ι) Θ (h : ∀ k,
+lemma IsAnalyticFamily.of_analyticAt {ι : K → F} (c : Continuous ι) (Θ : E × F → ℂ) (h : ∀ k,
   AnalyticAt ℂ Θ (p, ι k)) : IsAnalyticFamily (Θ ⟨·, ι ·⟩) p :=
   isAnalyticFamily_of_differentiable ((isCompact_univ.eventually_forall_mem (·, ι ·) _
   fun k _ ↦ (h k).eventually_analyticAt).mono (by simp; refine fun _ _ _ ↦ ⟨?_, ?_⟩ <;> fun_prop))

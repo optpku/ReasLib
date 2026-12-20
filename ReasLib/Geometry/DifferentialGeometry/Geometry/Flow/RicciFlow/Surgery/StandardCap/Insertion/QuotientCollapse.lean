@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Insertion.Metric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedCollapse
 
@@ -59,7 +65,7 @@ theorem positiveSideInsertionMetric_edist (d : normalizedDatum g x₀ δ k)
         (radialCapAttachmentDiffeomorph transitionEnd_pos (inv_pos.mpr d.precision_pos) p)
         (radialCapAttachmentDiffeomorph transitionEnd_pos (inv_pos.mpr d.precision_pos) q) := by
   rw [positiveSideInsertionMetric_eq_pullback_collapseMetric]
-  exact edistOf_pullbackMetricCross _ _ p q
+  exact DifferentialGeometry.riemannianEDistOf_pullbackMetricCross _ _ p q
 
 def positiveSideQuotientCollapseMap (d : normalizedDatum g x₀ δ k) {A : ℝ}
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) :

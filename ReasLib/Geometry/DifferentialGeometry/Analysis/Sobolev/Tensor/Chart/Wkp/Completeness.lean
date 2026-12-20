@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Compatibility
 open DifferentialGeometry.Geometry.Curvature
 
@@ -145,9 +151,9 @@ theorem secComp_support
     (r s : ℕ) (S : RSTensorSection I M r s) (α : M)
     (P : TensorCompIdx (E := E) r s) :
     tsupport (secChartComp (I := I) (M := M) r s S α P.1 P.2) ⊆
-      chartImagePOUTsupport (I := I) (M := M) α := by
+      chartCutoffSupport (I := I) (M := M) α := by
   refine closure_minimal ?_
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
+    (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed
   intro y hy
   by_contra hyK
   have hzero : secChartComp (I := I) (M := M) r s S α P.1 P.2 y = 0 := by
@@ -198,9 +204,9 @@ theorem secCompErr_support
     (n : ℕ) (β : M) (Q : TensorCompIdx (E := E) r s) :
     tsupport
         (secCompErr (I := I) (M := M) r s k hp u h_cauchy n β Q) ⊆
-      chartImagePOUTsupport (I := I) (M := M) β := by
+      chartCutoffSupport (I := I) (M := M) β := by
   refine closure_minimal ?_
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) β).isClosed
+    (chartCutoffSupport_isCompact (I := I) (M := M) β).isClosed
   intro y hy
   by_contra hyK
   have hleft : secChartComp (I := I) (M := M) r s (u n).1 β Q.1 Q.2 y = 0 :=

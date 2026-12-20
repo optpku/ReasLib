@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Domain
-public import ReasLib.CategoryTheory.Localization.Lifting.Computation
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Equivalence.Invariance
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

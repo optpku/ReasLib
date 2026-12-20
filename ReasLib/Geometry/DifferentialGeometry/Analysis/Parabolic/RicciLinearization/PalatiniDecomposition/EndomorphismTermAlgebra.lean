@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.PointwiseBounds
@@ -17,9 +23,7 @@ open DifferentialGeometry.PDE.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
@@ -48,7 +52,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivativeCoeffField
@@ -58,7 +61,6 @@ theorem covariantDerivativeTermField_eq_deTurckLieConnectionDifferenceDerivative
   apply SmoothCcTensor.ext
   refine ContMDiffSection.ext (fun x => ?_)
   rfl
-
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -71,36 +73,6 @@ theorem endomorphismTermField_eq_deTurckLieCovariantDerivativeInsertionCoeffFiel
   refine ContMDiffSection.ext (fun x => ?_)
   rfl
 
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem covariantJetJointSmoothness_add_local (g₀ : SmoothRiemannianMetric I M) {r : ℕ}
-    (A B : ℝ → SmoothCcTensor g₀ r 2) {δ δ' : ℝ}
-    (hA : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ r A (δ := δ) (δ' := δ'))
-    (hB : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ r B (δ := δ) (δ' := δ')) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ r
-      (fun s => A s + B s) (δ := δ) (δ' := δ') :=
-  _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.linearizedRicciCovariantJetJointSmoothness_add g₀ r A B hA hB
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem covariantJetJointSmoothness_sub_local (g₀ : SmoothRiemannianMetric I M) {r : ℕ}
-    (A B : ℝ → SmoothCcTensor g₀ r 2) {δ δ' : ℝ}
-    (hA : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ r A (δ := δ) (δ' := δ'))
-    (hB : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ r B (δ := δ) (δ' := δ')) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ r
-      (fun s => A s - B s) (δ := δ) (δ' := δ') := by
-  have hsub := jointTotalSpaceRS_sub_local (I := I) (M := M) (r := r) (s := 2)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (fun p : M × ℝ => (A p.2).toSection p.1)
-    (fun p : M × ℝ => (B p.2).toSection p.1)
-    hA hB
-  refine hsub.congr (fun p _ => ?_)
-  refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel r 2 ℝ E)
-    (E := fun z : M => Tensor0SBundle.TensorRSSpace r 2 I z) p.1 t) ?_
-  rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
-
-
 omit [SigmaCompactSpace M] in
 theorem covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmoothness
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) {δ : ℝ}
@@ -108,14 +80,13 @@ theorem covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmo
     (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ)
     (g_bg : SmoothRiemannianMetric I M) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
+    JointlySmoothCcTensorFamily g₀ 2 2 (metricPerturbationPathDomain δ δ)
       (fun s => deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg) (δ := δ) (δ' := δ) := by
+        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg) := by
   have h := deTurckLieConnectionDifferenceDerivativeBiContrFib_metricPerturbationPath_jointContMDiffOn (I := I) (M := M)
     g₀ T 0 hδ hδZ g_bg
   refine h.congr (fun p _ => ?_)
   rfl
-
 
 omit [SigmaCompactSpace M] in
 theorem endomorphismTermField_metricPerturbationPath_covariantJetJointSmoothness
@@ -124,19 +95,14 @@ theorem endomorphismTermField_metricPerturbationPath_covariantJetJointSmoothness
     (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ)
     (g_bg : SmoothRiemannianMetric I M) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 2
+    JointlySmoothCcTensorFamily g₀ 2 2 (metricPerturbationPathDomain δ δ)
       (fun s => deTurckLieEndoTermField (I := I) (M := M) g₀
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg) (δ := δ) (δ' := δ) := by
+        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg) := by
   have hC := deTurckLieCoeffField_metricPerturbationPath_jointContMDiff (I := I)
     g₀ T 0 hδ hδZ g_bg
   have hA := covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M)
     g₀ T hδ hδZ g_bg
-  have hsub := jointTotalSpaceRS_sub_local (I := I) (M := M) (r := 2) (s := 2)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
-    (fun p : M × ℝ => (deTurckLieCoeffField (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg).toSection p.1)
-    (fun p : M × ℝ => (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg).toSection p.1)
+  have hsub := ContMDiffOn.sub_bundle (b := Prod.fst)
     hC hA
   refine hsub.congr (fun p _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 2 2 ℝ E)
@@ -157,16 +123,6 @@ theorem endomorphismTermField_metricPerturbationPath_covariantJetJointSmoothness
     exact (deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg).symm
   rw [hsplit, SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
-
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem iteratedCovGrad_smul_real (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) =
-      c • iteratedCovGrad (I := I) g r s j w :=
-  _root_.DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul g r s j c w
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -252,11 +208,11 @@ def palatiniXiFix (g₀ g_bg : SmoothRiemannianMetric I M) : SmoothCcTensor g₀
   metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₀ - metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g_bg
 
 private def palatiniOmegaAtConnectionMetric (g₀ g₁ gc : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 1 :=
-  ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+  ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 (pureTrace g₀ g₁ 1)
     (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ - metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gc)
 
 def palatiniOmega (g₀ g₁ g_bg : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 1 :=
-  ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
+  ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 (pureTrace g₀ g₁ 1)
     (palatiniXiFix (I := I) (M := M) g₀ g_bg)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -268,22 +224,6 @@ private lemma palatiniOmega_eq_sub (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
   congr 1
   rw [palatiniXiFix]
   abel
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma palatiniUnitModel_sub (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : SmoothCcTensor g₀ 0 s) (x : M) :
-    unitModel (I := I) (M := M) g₀ s (A - B) x =
-      unitModel (I := I) (M := M) g₀ s A x - unitModel (I := I) (M := M) g₀ s B x :=
-  _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub g₀ s A B x
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma palatiniUnitModel_add (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : SmoothCcTensor g₀ 0 s) (x : M) :
-    unitModel (I := I) (M := M) g₀ s (A + B) x =
-      unitModel (I := I) (M := M) g₀ s A x + unitModel (I := I) (M := M) g₀ s B x :=
-  _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add g₀ s A B x
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -327,7 +267,7 @@ private lemma unitModel_metricLoweredConnectionDifferenceCoefficient_sub_apply (
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
-  rw [palatiniUnitModel_sub, sub_apply,
+  rw [unitModel_sub, sub_apply,
     palatiniConnectionDifferenceLoweredCc_unitModel_apply, palatiniConnectionDifferenceLoweredCc_unitModel_apply]
   rw [show g₀.inner x
         (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
@@ -460,7 +400,7 @@ private lemma palatiniOmega_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianMe
     unitModel (I := I) (M := M) g₀ 1 (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg) x
         (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x z) =
       g₀.inner x (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) z := by
-  rw [palatiniOmega_eq_sub, palatiniUnitModel_sub, sub_apply,
+  rw [palatiniOmega_eq_sub, unitModel_sub, sub_apply,
     palatiniOmegaAtConnectionMetric_unitModel_apply, palatiniOmegaAtConnectionMetric_unitModel_apply, palatiniVFSec_apply]
   rw [map_sub, sub_apply]
 
@@ -679,10 +619,6 @@ private lemma palatiniAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
   rw [hYx]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-alias palatiniInterior_product_toModel_eval := _root_.DifferentialGeometry.PDE.RicciFlow.interior_product_toModel_eval
-
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
   (g0FlatCLM cotangentToDual_g0FlatCLM inverseMetricSharpFib_g0FlatCLM) in
 omit [I.Boundaryless] in
@@ -708,7 +644,7 @@ private lemma palatiniAlphaB_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
   rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 1 x D
     (g0FlatCLM (I := I) g₀ x (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x))]
   rw [inverseMetricSharpFib_g0FlatCLM (I := I) g₀ x (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x)]
-  have hinterior := palatiniInterior_product_toModel_eval (I := I) (M := M) (1 + 1) x
+  have hinterior := DifferentialGeometry.PDE.RicciFlow.interior_product_toModel_eval (I := I) (M := M) (1 + 1) x
     (palatiniVFSec (I := I) (M := M) g₁ g_bg g₀ x) D ![u, w]
   change Tensor0SSpace.toModel
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) (1 + 1) x
@@ -873,7 +809,7 @@ private lemma palatiniCotangentToDual_cometricRaise_bdAlpha
             (unitTensor (I := I) (M := M) x)))
         (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x w) from by
     rw [Tensor0SSpace.toModel_apply_tangent, Tensor0SSpace.eval_eq]]
-  rw [palatiniInterior_product_toModel_eval (I := I) (M := M) (0 + 1) x
+  rw [DifferentialGeometry.PDE.RicciFlow.interior_product_toModel_eval (I := I) (M := M) (0 + 1) x
     (inverseMetricSharpFib (I := I) g₀ x om)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 2) I x from
         (palatiniAlpha (I := I) (M := M) g₀ g₁ g_bg).toSection x)
@@ -958,7 +894,7 @@ theorem palatiniWEndoInsert_sub_eq_cometricRaise
     rw [map_sub]
     rfl]
   rw [palatiniWEndo_sub_eq (I := I) (M := M) g₀ g₁ g_bg x w]
-  rw [palatiniAlpha, palatiniUnitModel_add, add_apply,
+  rw [palatiniAlpha, unitModel_add, add_apply,
     palatiniAlphaA_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x
       (inverseMetricSharpFib (I := I) g₀ x om) w,
     palatiniAlphaB_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x

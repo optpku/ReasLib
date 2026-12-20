@@ -2,15 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import ReasLib.LinearAlgebra.BilinearForm.AdjointCoker
+public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import ReasLib.LinearAlgebra.BilinearForm.IntegralLattice
-public import ReasLib.LinearAlgebra.Matrix.NegativeSemidefinite
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import ReasLib.LinearAlgebra.Matrix.MulVecOrder
 
 /-!
 # Torsion subgroups as modules over residue rings

@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Fock.RealData
 import ReasLib.RepresentationTheory.Weil.Construction.DataProduct
 
@@ -30,7 +35,7 @@ lemma Space.eq_zero_of_realVec (h : ∀ y, f (realVec y) = 0) : f = 0 :=
     simp_all [mulVec_eq_sum, Pi.add_def, realVec, snd_sum])))
 
 lemma Space.entireTheta_eq_integral (hs : s = 1) (h : V.projReal f = f) y : entireTheta f y = ∫ w,
-  (∑ p, y p * conj (w p)).exp * (realVac w * f (realVec w)) ∂realMeasure _ := by
+  (∑ p, y p * conj (w p)).exp * (realVac w * f (realVec w)) ∂GaussianFourier.normalizedVolume _ := by
   rw [entireTheta, ← θ_ϱ, ← h, ← integrated_realHeisOp, theta_integrated,
     ← MeasureTheory.integral_div]
   simp_all [beta_mul_realVac, holCoord_eq, dotProduct]; grind [realVac, exp_ne_zero]

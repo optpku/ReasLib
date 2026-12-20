@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Normed.FiniteSum
 import ReasLib.NumberTheory.LSeries.AuxiliaryPrimes
 
 attribute [local instance] instFactPrimeValNat
@@ -73,7 +79,8 @@ lemma three_lines_bound_of_LFunction_eq_zero : ∃ C,
       (P _)), integral_const_mul, integral_exp_neg_Ioi_zero, mellin, ← setIntegral_sdiff _
       (I.mono' (by fun_prop [gaussianTheta, gaussianMonomial]) (ae_restrict_of_forall_mem _ (P n))),
       norm_setIntegral_le_of_norm_le_const _ fun t j ↦ by grw [P n t j.1, ← j.1.out]]
-    all_goals simp [hT.le, field] <;> nlinarith
+    all_goals simp [hT.le, field]
+    all_goals nlinarith
   simp (disch := positivity) [← log_le_log_iff, a, field]
   nlinarith [log_nonneg T1]
 
@@ -86,7 +93,7 @@ lemma norm_sum_jacobiSym_le {m} (hm : m ≠ 0) (h : ¬IsSquare m) (h' : ¬IsSqua
     mul_comm _ p ▸ ⟨@quadTwist _ ψ _ ⟨hp⟩, by simp_all [quadTwist_apply, mul_right', to_jacobiSym]⟩
   grw [← @polya_vinogradov m ⟨hm⟩ (ψ m) (fun e ↦ ?_) X]
   · obtain k | k := (ψ m).even_or_odd <;> simp [← E, hm, k.eval_neg]
-  obtain ⟨a, c, rfl, ha⟩ := m.sq_mul_squarefree
+  obtain ⟨c, a, rfl, ha⟩ := exists_sq_mul_squarefree m
   obtain ⟨_ | _ | k, rfl⟩ | ⟨p, hp, ⟨b, rfl⟩, o⟩ := a.eq_two_pow_or_exists_odd_prime_and_dvd
   exacts [h ⟨c, by ring⟩, h' ⟨2 * c, by ring⟩, by grind [squarefree_pow_iff],
     @quadTwist_ne_one b (ψ b) p ⟨hp⟩ (by grind) (by grind [Nat.squarefree_mul_iff])
@@ -132,7 +139,8 @@ lemma sum_sq_gaussianTheta_jacobiSym_le (hη : 0 < η) : ∃ C, ∀ T > (0 : ℝ
     rify at e; simp; grind]; (simp at k; grw +useKAbstract [hc, hc, hB, hB,
     norm_sum_jacobiSym_le _ k.1
     k.2, show 1 + _ = (rexp 1 * (n * m)).log by simp, log_le_rpow_div (ε := η / 2), ← sum_nonneg])]
-  all_goals simp (disch := positivity) [← log_le_log_iff, mul_nonneg] <;>
+  all_goals simp (disch := positivity) [← log_le_log_iff, mul_nonneg]
+  all_goals
     linarith [T.log_inv, log_le_log (by bound) h]
 
 /-- For j ≤ 1, η > 0, T > 0, X ≤ T² and |c| ≤ 1: ∑_{1 ≤ v ≤ X} ∫_{1/T}^∞ |∑_{n ≥ 1} c(n) (−v/n)
@@ -144,7 +152,7 @@ lemma sum_thetaTailIntegral_le (hη : 0 < η) : ∃ C, ∀ T > (0 : ℝ), ∀ X 
     setIntegral_mono_of_nonneg _ (fun t ht ↦ ?_) ((integrableOn_Ioi_rpow_of_lt (a := -1 + -η)
     ..).const_mul (√C * T ^ 2)), integral_const_mul, integral_Ioi_rpow_of_lt]
   any_goals have := (inv_pos.2 hT).trans ht; nth_grw 1 [filter_subset, ← sum_div,
-    le_sqrt_of_sq_le sq_sum_le_card_mul_sum_sq, show #_ ≤ T ^ 2 by simpa, H T hT t ht.le]
+    Finset.sum_norm_le_sqrt_card_mul_sum_norm_sq, show #_ ≤ T ^ 2 by simpa, H T hT t ht.le]
   all_goals simp (disch := positivity) [inv_rpow, rpow_sub, rpow_neg, two_mul, rpow_add, field, *]
   intros; positivity
 

@@ -2,14 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.RingedSite
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Hom
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Morphism
 public import ReasLib.CategoryTheory.Sites.Pushforward.SmallSectionsRing
 
 /-!

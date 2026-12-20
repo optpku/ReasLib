@@ -1,3 +1,8 @@
+/-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -194,7 +199,7 @@ lemma dualObjective_eq_of_weightedGradient_eq_zero
       ((weightedObjective f0 f uStar x : ℝ) : EReal) := by
   have hmin := (weightedGradient_eq_zero_iff_isMinOn
     f0 f hf0_diff hf_diff hsetup uStar x hnonneg).mp hgradZero
-  rw [dualObjective, if_pos hnonneg]
+  rw [dualObjective, ite_eq_left hnonneg]
   apply IsGLB.sInf_eq
   apply IsLeast.isGLB
   refine ⟨⟨x, rfl⟩, ?_⟩
@@ -209,7 +214,7 @@ private theorem not_dualFeasible_of_not_nonneg
   -- The negative branch of the dual objective collapses to `-∞`.
   have hbotlt : (⊥ : EReal) < (⊥ : EReal) := by
     rw [DualFeasible,
-      dualObjective, if_neg hnotNonneg] at hfeasible
+      dualObjective, ite_eq_right hnotNonneg] at hfeasible
     exact hfeasible
   exact lt_irrefl (⊥ : EReal) hbotlt
 

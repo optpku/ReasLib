@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
@@ -104,8 +110,8 @@ theorem metricRm04StandardAt_centeredChartBasis_eq_jet
   refine Finset.sum_congr rfl (fun l' _ => ?_)
   rw [smul_eq_mul,
     DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
-    ← DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) α l,
-    ← DifferentialGeometry.Geometry.Connection.chartBasisVecFiber_self (I := I) α l']
+    ← DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) α l,
+    ← DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) α l']
   ring
 
 private theorem abs_fin_sum_le (n : ℕ) {f : Fin n → ℝ} {C : ℝ} (h : ∀ i, |f i| ≤ C) :

@@ -2,11 +2,23 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldScalarStalk
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHomCoefficient
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldModuleDescent
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommPointwiseCompletedAction
+public import ReasLib.RepresentationTheory.CompletedGroupRing.Continuous
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricSections
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Cochain
+public import ReasLib.Algebra.Homology.Embedding.Functor
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompletedTensorDerived
+public import ReasLib.FieldTheory.Finite.ProfiniteGalois
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommLocalHom
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LinearHomStalk
 
 /-!

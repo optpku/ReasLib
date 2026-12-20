@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,13 @@ public import Mathlib.RingTheory.KrullDimension.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.KrullDimension
 public import ReasLib.RingTheory.Ideal.Quotient.PrimeSpectrum
-public import ReasLib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+public import Mathlib.RingTheory.KrullDimension.LocalRing
+public import Mathlib.RingTheory.DedekindDomain.Basic
+public import ReasLib.RingTheory.LocalRing.ResidueField.Transcendence
+public import ReasLib.Topology.KrullDimension.Equidimensional
+public import ReasLib.Topology.KrullDimension.Local
 
 /-!
 # The ideal of a coordinate hyperplane and axis

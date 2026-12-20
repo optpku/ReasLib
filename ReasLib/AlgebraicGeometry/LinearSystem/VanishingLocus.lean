@@ -2,14 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist.Coordinate
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NonvanishingLocus
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Sections.Tensor
-public import ReasLib.AlgebraicGeometry.Scheme.Module.ExternalTensor
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Coordinate
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
 public import ReasLib.AlgebraicGeometry.Scheme.Module.ZeroScheme
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Sections
 

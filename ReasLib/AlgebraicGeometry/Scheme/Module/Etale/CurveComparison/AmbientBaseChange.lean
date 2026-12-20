@@ -2,11 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.AmbientAssociatedSheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteLocallyConstant.StalkComparison
+public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.DerivedInvariants
+public import ReasLib.CategoryTheory.Homology.CohomologicalDeltaFunctor.Effaceable
 public import ReasLib.CategoryTheory.Sites.Point.MorphismOfSites
 public import Mathlib.CategoryTheory.Sites.Point.Category
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LocallyConstantPullback

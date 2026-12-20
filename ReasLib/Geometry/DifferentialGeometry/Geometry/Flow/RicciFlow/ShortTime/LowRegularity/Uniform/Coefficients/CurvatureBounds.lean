@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.SelfBound
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Deviation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Symmetry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.FaithfulH1Embedding
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
@@ -54,7 +60,7 @@ theorem phiCurv_jet_uniform
     operatorFieldComposition_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 2 4 2
   let V : ℝ := volCompareC (E := E) Λ *
     ((riemannianVolumeMeasure (I := I) (M := M) gBase) Set.univ).toReal
-  let Ks : ℝ := ∑ i ∈ Finset.range 3, phiSelfC (E := E) i
+  let Ks := 16 * (Module.finrank ℝ E : ℝ) ^ 3
   let Kg : ℝ := ∑ i ∈ Finset.range 2, Cg i
   let As : ℝ := Real.sqrt (Ks * V)
   let Ag : ℝ := Real.sqrt (Kg * V)
@@ -62,9 +68,7 @@ theorem phiCurv_jet_uniform
   have hV : 0 ≤ V := by
     dsimp only [V, volCompareC]
     positivity
-  have hKs : 0 ≤ Ks := by
-    dsimp only [Ks]
-    exact Finset.sum_nonneg fun i _ ↦ phiSelfC_nonneg (E := E) i
+  have hKs : 0 ≤ Ks := by unfold Ks; positivity
   have hKg : 0 ≤ Kg := by
     dsimp only [Kg]
     exact Finset.sum_nonneg fun i _ ↦ hCg i
@@ -80,31 +84,17 @@ theorem phiCurv_jet_uniform
     simpa only [V] using hvol
   let Φ : SmoothCcTensor g 4 2 :=
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g -
-      cometricDoubleTraceCoefficient (I := I) (M := M) g g
+      pureTrace g g 2
   let G : SmoothCcTensor g 2 4 := gradSwapCurvCoeff (I := I) g
   let Y : SmoothCcTensor g 2 2 :=
     ccOperatorFieldComp (I := I) (M := M) g 2 4 2 Φ G
-  have hΦnorm : ∀ i : ℕ, i < 3 →
-      ‖iteratedCovGrad (I := I) g 4 2 i Φ‖ ^ 2 ≤
-        phiSelfC (E := E) i * V := by
-    intro i hi
-    refine (norm_le_of_pointwise_fiberNormSq_bound_rs
-      (I := I) (M := M) g 4 (2 + i)
-      (iteratedCovGrad (I := I) g 4 2 i Φ)
-      (phiSelfC (E := E) i) ?_).trans ?_
-    · intro x
-      simpa only [Φ] using phiSelf_grid (I := I) (M := M) g i x
-    · exact mul_le_mul_of_nonneg_left hvolV (phiSelfC_nonneg (E := E) i)
-  have hΦ :
-      (∑ i ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 4 2 i Φ‖ ^ 2) ≤ As ^ 2 := by
-    calc
-      _ ≤ ∑ i ∈ Finset.range 3, phiSelfC (E := E) i * V :=
-        Finset.sum_le_sum fun i hi ↦ hΦnorm i (Finset.mem_range.mp hi)
-      _ = Ks * V := by simp only [Ks, Finset.sum_mul]
-      _ = As ^ 2 := by
-        dsimp only [As]
-        exact (Real.sq_sqrt (mul_nonneg hKs hV)).symm
+  have hΦ : covariantJetNormSq g 2 Φ ≤ As ^ 2 := by
+    rw [show As ^ 2 = _ from Real.sq_sqrt (mul_nonneg hKs hV)]
+    unfold Φ
+    rw [deTurckMetricPrincipalDefectTotal_eq_correction_add_trace, add_sub_cancel_right]
+    refine (covariantJetNormSq_principalSymbolCorrection_le g _ 2).trans ?_
+    rw [covariantJetNormSq_pureTrace_self, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_left hvolV hKs
   have hGnorm : ∀ i : ℕ, i < 2 →
       ‖iteratedCovGrad (I := I) g 2 4 i G‖ ^ 2 ≤ Cg i * V := by
     intro i hi
@@ -208,33 +198,31 @@ theorem curv_pair_abs_uniform
   have hshift1 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) LT‖ = y := by
     dsimp only [LT, y]
-    rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
     calc
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ)
+      _ = ‖ccTensorToHs (I := I) (M := M) g 2 ((1 : ℕ) : ℝ)
             (oneMinusConnLapSmooth (I := I) g 0 2 T)‖ :=
-        congrArg (fun σ : ℝ => ‖smoothCcToTensorHs (I := I) (M := M) g σ
+        congrArg (fun σ : ℝ => ‖ccTensorToHs (I := I) (M := M) g 2 σ
           (oneMinusConnLapSmooth (I := I) g 0 2 T)‖) (by norm_num)
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g ((1 + 2 : ℕ) : ℝ) T‖ :=
-        (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-          (I := I) (M := M) g 1 T).symm
+      _ = ‖ccTensorToHs (I := I) (M := M) g 2 ((1 + 2 : ℕ) : ℝ) T‖ :=
+        (ccTensorToHs_add_two_mul_norm_eq_oneMinusIter
+          (I := I) (M := M) g 1 1 T).symm
       _ = _ :=
         congrArg (fun σ : ℝ =>
-          ‖smoothCcToTensorHs (I := I) (M := M) g σ T‖) (by norm_num)
+          ‖ccTensorToHs (I := I) (M := M) g 2 σ T‖) (by norm_num)
   have hshift2 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) LT‖ = z := by
     dsimp only [LT, z]
-    rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
     calc
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g ((2 : ℕ) : ℝ)
+      _ = ‖ccTensorToHs (I := I) (M := M) g 2 ((2 : ℕ) : ℝ)
             (oneMinusConnLapSmooth (I := I) g 0 2 T)‖ :=
-        congrArg (fun σ : ℝ => ‖smoothCcToTensorHs (I := I) (M := M) g σ
+        congrArg (fun σ : ℝ => ‖ccTensorToHs (I := I) (M := M) g 2 σ
           (oneMinusConnLapSmooth (I := I) g 0 2 T)‖) (by norm_num)
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g ((2 + 2 : ℕ) : ℝ) T‖ :=
-        (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-          (I := I) (M := M) g 2 T).symm
+      _ = ‖ccTensorToHs (I := I) (M := M) g 2 ((2 + 2 : ℕ) : ℝ) T‖ :=
+        (ccTensorToHs_add_two_mul_norm_eq_oneMinusIter
+          (I := I) (M := M) g 2 1 T).symm
       _ = _ :=
         congrArg (fun σ : ℝ =>
-          ‖smoothCcToTensorHs (I := I) (M := M) g σ T‖) (by norm_num)
+          ‖ccTensorToHs (I := I) (M := M) g 2 σ T‖) (by norm_num)
   have hY :
       ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) Y‖ ≤ C * z := by
     calc

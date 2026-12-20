@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.EichlerFlag
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.WeightPlancherel
 import ReasLib.NumberTheory.Adelic.Adeles.FinitePlaceDensity
@@ -54,7 +59,7 @@ lemma HyperbolicBasis.eventually_mass_near_quadric_le [IsHermUnit (latMiddleGram
     (star_mul_star π.1 π)), ← lintegral_indicator_const_le, ← lintegral_mono fun Γ ↦ ?_,
     ← (F.isDisintegration_floorVolume 𝔰.top (map_inclMatrix_eq_floorVolume (inr ∘
     inl))).lintegral_eq fun p ↦ S.indicator 1 (p.1 + N) * Φ p.2, lintegral_map,
-    lintegral_eq_mul_lintegral_map ((P.map_mulVec_volume _ ((middleBaseChange 𝔰
+    lintegral_eq_mul_of_eq_inv_smul ((P.map_mulVec_volume _ ((middleBaseChange 𝔰
     π).fromCols (fromRows 0 (-(π * star π)⁻¹.1 • 1))) _).trans _), lintegral_map,
     ENNReal.mul_inv_cancel_left, ← measurePreserving_sumElim.lintegral_comp, volume_eq_prod,
     lintegral_prod_symm, ← (volume_preserving_funUnique ..).symm.lintegral_comp] <;> try fun_prop

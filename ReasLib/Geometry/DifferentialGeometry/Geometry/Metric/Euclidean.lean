@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Completeness.Basic
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 
@@ -25,6 +31,14 @@ omit [FiniteDimensional Real E] in
     (x : E) (v w : TangentSpace 𝓘(Real, E) x) :
     euclideanMetric.inner x v w = inner Real v w := by
   rfl
+
+omit [FiniteDimensional Real E] in
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem riemannianEDistOf_euclideanMetric (x y : E) :
+    riemannianEDistOf (euclideanMetric (E := E)) x y = edist x y := by
+  change Manifold.riemannianEDist 𝓘(Real, E) x y = edist x y
+  exact (IsRiemannianManifold.out x y).symm
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

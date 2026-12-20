@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianCoordinates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeightedSpatialLp
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
@@ -233,7 +239,7 @@ theorem integrable_chartGaussianResidual_of_locallyLipschitzOn
   have hgrad := chartGradientBilin_fderiv_toEuclidean (g z.1) α
     (fun y => f (z.1, y)) (fun y : V => φ (z.1, y)) z.2
   simpa only [R, T, Function.comp_def, ContinuousLinearEquiv.prodCongr_apply,
-    ContinuousLinearEquiv.refl_apply, densityOnEuclid,
+    ContinuousLinearEquiv.refl_apply, densityOnEuclid, chartDensityOnEuclidean, chartInverseEuclidean,
     ContinuousLinearEquiv.symm_apply_apply, ht, hs] using
       (congrArg (fun r => chartDensity (g z.1) α ((extChartAt I α).symm z.2) * u z *
         (fderiv ℝ φ (z.1, (toEuclidean (E := E)) z.2) (1, 0) + r)) hgrad).symm

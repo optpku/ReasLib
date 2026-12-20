@@ -1,7 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.LeastAreaComposition
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
-
-
 
 noncomputable section
 
@@ -12,24 +15,20 @@ open scoped Topology ContDiff Manifold ENNReal NNReal
 namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
-
-theorem metric_upper_lipschitz (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem metric_upper_lipschitz (g h : SmoothRiemannianMetric I M)
     {c : ℝ} (hc : 0 < c)
-    (hgh : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ c * g.inner x v v)
+    (hgh : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ c * g.inner x v v)
     (x y : M) : riemannianEDistOf h x y ≤
       ENNReal.ofNNReal ⟨Real.sqrt c, Real.sqrt_nonneg c⟩ * riemannianEDistOf g x y := by
   simpa only [ENNReal.ofReal_eq_coe_nnreal (Real.sqrt_nonneg c)] using!
     edistOf_le_of_quad g h hc hgh x y
 
-variable [FiniteDimensional ℝ E] [CompactSpace M] [T3Space M]
-
-omit [FiniteDimensional ℝ E] [CompactSpace M] [T3Space M] in
 theorem spanningDiskCompetitors_subset_of_metric_upper
-    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {c : ℝ} (hc : 0 < c)
-    (hgh : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ c * g.inner x v v)
+    (g h : SmoothRiemannianMetric I M) {c : ℝ} (hc : 0 < c)
+    (hgh : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ c * g.inner x v v)
     (γ : freeLoop M) : spanningDiskCompetitors g γ ⊆ spanningDiskCompetitors h γ := by
   rintro u ⟨ht, C, hC⟩
   let B : ℝ≥0 := ⟨Real.sqrt c, Real.sqrt_nonneg c⟩
@@ -37,130 +36,69 @@ theorem spanningDiskCompetitors_subset_of_metric_upper
   simpa only [Function.comp_def, id_eq] using!
     riemannian_lipschitz_comp g h (f := id) (L := B) hC (metric_upper_lipschitz g h hc hgh)
 
-omit [FiniteDimensional ℝ E] [CompactSpace M] [T3Space M] in
 theorem metric_lower_inverse_upper
-    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {c : ℝ} (hc : 0 < c)
-    (hgh : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), c * g.inner x v v ≤ h.inner x v v)
-    (x : M) (v : TangentSpace 𝓘(ℝ, E) x) : g.inner x v v ≤ c⁻¹ * h.inner x v v := by
+    (g h : SmoothRiemannianMetric I M) {c : ℝ} (hc : 0 < c)
+    (hgh : ∀ (x : M) (v : TangentSpace I x), c * g.inner x v v ≤ h.inner x v v)
+    (x : M) (v : TangentSpace I x) : g.inner x v v ≤ c⁻¹ * h.inner x v v := by
   rw [← div_eq_inv_mul]
   exact (le_div_iff₀ hc).mpr (by simpa only [mul_comm] using hgh x v)
 
-omit [FiniteDimensional ℝ E] [CompactSpace M] [T3Space M] in
 theorem spanningDiskCompetitors_eq_of_metric_bounds
-    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
-    (hlo : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), a ^ 2 * g.inner x v v ≤ h.inner x v v)
-    (hhi : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ b ^ 2 * g.inner x v v)
+    (g h : SmoothRiemannianMetric I M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (hlo : ∀ (x : M) (v : TangentSpace I x), a * g.inner x v v ≤ h.inner x v v)
+    (hhi : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ b * g.inner x v v)
     (γ : freeLoop M) : spanningDiskCompetitors g γ = spanningDiskCompetitors h γ :=
-  Subset.antisymm (spanningDiskCompetitors_subset_of_metric_upper g h (sq_pos_of_pos hb) hhi γ)
-    (spanningDiskCompetitors_subset_of_metric_upper h g (inv_pos.mpr (sq_pos_of_pos ha))
-      (metric_lower_inverse_upper g h (sq_pos_of_pos ha) hlo) γ)
+  Subset.antisymm (spanningDiskCompetitors_subset_of_metric_upper g h hb hhi γ)
+    (spanningDiskCompetitors_subset_of_metric_upper h g (inv_pos.mpr ha)
+      (metric_lower_inverse_upper g h ha hlo) γ)
 
-variable [Nonempty M] [PreconnectedSpace M]
+variable [FiniteDimensional ℝ E] [I.Boundaryless] [T3Space M]
 
+theorem leastSpanningArea_metric_upper (g h : SmoothRiemannianMetric I M)
+    {c : ℝ} (hc : 0 < c)
+    (hgh : ∀ x (v : TangentSpace I x), h.inner x v v ≤ c * g.inner x v v)
+    {γ : freeLoop M} (hne : (spanningDiskAreas g γ).Nonempty) :
+    leastSpanningArea h γ ≤ c * leastSpanningArea g γ := by
+  have hb := leastSpanningArea_postcompose_le g h (ContinuousMap.id M)
+    (metric_upper_lipschitz g h hc hgh) hne
+  change leastSpanningArea h γ ≤ (Real.sqrt c) ^ 2 * leastSpanningArea g γ at hb
+  rwa [Real.sq_sqrt hc.le] at hb
 
+/-- Two-sided bounds preserve the entire class of fillings. Hence this comparison
+also applies to a loop without a filling. -/
+theorem leastSpanningArea_metric_bounds (g h : SmoothRiemannianMetric I M)
+    {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
+    (hlo : ∀ x (v : TangentSpace I x), a * g.inner x v v ≤ h.inner x v v)
+    (hhi : ∀ x (v : TangentSpace I x), h.inner x v v ≤ b * g.inner x v v)
+    (γ : freeLoop M) :
+    a * leastSpanningArea g γ ≤ leastSpanningArea h γ ∧
+      leastSpanningArea h γ ≤ b * leastSpanningArea g γ := by
+  have heq := spanningDiskCompetitors_eq_of_metric_bounds g h ha hb hlo hhi γ
+  rcases (spanningDiskCompetitors g γ).eq_empty_or_nonempty with h₀ | hne
+  · simp [leastSpanningArea, spanningDiskAreas, ← heq, h₀]
+  refine ⟨?_, leastSpanningArea_metric_upper g h hb hhi (hne.image _)⟩
+  rw [heq] at hne
+  have hl := leastSpanningArea_metric_upper h g (inv_pos.mpr ha)
+    (metric_lower_inverse_upper g h ha hlo) (hne.image _)
+  exact (le_inv_mul_iff₀ ha).mp hl
 
-omit [FiniteDimensional ℝ E] [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M] in
-/-- The spanning area depends on the loop trace; the Lipschitz and contraction certificates
-only specify the domain of the area functional. -/
-private theorem leastSpanningArea_eq_of_trace_eq
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (γ δ : lipschitzContractibleLoop g) (htrace : γ.val.val = δ.val.val) :
-    leastSpanningArea g γ = leastSpanningArea g δ := by
-  unfold leastSpanningArea spanningDiskAreas
-  rw [htrace]
-
-theorem leastSpanningArea_metric_upper
-    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {c : ℝ} (hc : 0 < c)
-    (hgh : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ c * g.inner x v v)
-    (γ : lipschitzContractibleLoop g) (δ : lipschitzContractibleLoop h)
-    (htrace : γ.val = δ.val) : leastSpanningArea h δ ≤ c * leastSpanningArea g γ := by
-  let L : ℝ≥0 := ⟨Real.sqrt c, Real.sqrt_nonneg c⟩
-  have hL : ∀ x y, riemannianEDistOf h (id x) (id y) ≤
-      (L : ℝ≥0∞) * riemannianEDistOf g x y :=
-    metric_upper_lipschitz g h hc hgh
-  let δ' := postcomposeLipschitzContractibleLoop g h id hL γ
-  have hδ : δ'.val.val = δ.val.val := by
-    apply ContinuousMap.ext
-    intro θ
-    change γ.val.val θ = δ.val.val θ
-    exact congrArg (fun loop : contractibleLoop M => loop.val θ) htrace
-  calc
-    leastSpanningArea h δ = leastSpanningArea h δ' :=
-      leastSpanningArea_eq_of_trace_eq h δ δ' hδ.symm
-    _ ≤ (L : ℝ) ^ 2 * leastSpanningArea g γ :=
-      leastSpanningArea_postcompose_le g h id hL γ
-    _ = c * leastSpanningArea g γ := by
-      change (Real.sqrt c) ^ 2 * leastSpanningArea g γ = _
-      rw [Real.sq_sqrt hc.le]
-
-
-
-theorem leastSpanningArea_metric_bounds
-    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
-    (hlo : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), a ^ 2 * g.inner x v v ≤ h.inner x v v)
-    (hhi : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ b ^ 2 * g.inner x v v)
-    (γ : lipschitzContractibleLoop g) (δ : lipschitzContractibleLoop h)
-    (htrace : γ.val = δ.val) :
-    a ^ 2 * leastSpanningArea g γ ≤ leastSpanningArea h δ ∧
-      leastSpanningArea h δ ≤ b ^ 2 * leastSpanningArea g γ := by
-  refine ⟨?_, leastSpanningArea_metric_upper g h (sq_pos_of_pos hb) hhi γ δ htrace⟩
-  have hl := leastSpanningArea_metric_upper h g (inv_pos.mpr (sq_pos_of_pos ha))
-    (metric_lower_inverse_upper g h (sq_pos_of_pos ha) hlo) δ γ htrace.symm
-  rw [← div_eq_inv_mul] at hl
-  simpa only [mul_comm] using (le_div_iff₀ (sq_pos_of_pos ha)).mp hl
-
-
-theorem leastSpanningArea_scale (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (c : ℝ) (hc : 0 < c) (γ : lipschitzContractibleLoop g)
-    (δ : lipschitzContractibleLoop (scaleMetric c hc g)) (htrace : γ.val = δ.val) :
-    leastSpanningArea (scaleMetric c hc g) δ = c * leastSpanningArea g γ := by
-  obtain ⟨hl, hu⟩ := leastSpanningArea_metric_bounds g (scaleMetric c hc g)
-    (Real.sqrt_pos.mpr hc) (Real.sqrt_pos.mpr hc)
-    (fun x v => by simp only [Real.sq_sqrt hc.le, scaleMetric_inner, le_refl])
-    (fun x v => by simp only [Real.sq_sqrt hc.le, scaleMetric_inner, le_refl]) γ δ htrace
-  rw [Real.sq_sqrt hc.le] at hl hu
+theorem leastSpanningArea_scale (g : SmoothRiemannianMetric I M)
+    (c : ℝ) (hc : 0 < c) (γ : freeLoop M) :
+    leastSpanningArea (scaleMetric c hc g) γ = c * leastSpanningArea g γ := by
+  obtain ⟨hl, hu⟩ := leastSpanningArea_metric_bounds g (scaleMetric c hc g) hc hc
+    (fun x v ↦ by simp only [scaleMetric_inner, le_refl])
+    (fun x v ↦ by simp only [scaleMetric_inner, le_refl]) γ
   exact le_antisymm hu hl
 
-
-
-theorem regularLeastArea_metric_upper
-    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {c : ℝ} (hc : 0 < c)
-    (hgh : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ c * g.inner x v v)
-    (γ : regularContractibleLoop E M) : regularLeastArea h γ ≤ c * regularLeastArea g γ := by
-  have hb := leastSpanningArea_postcompose_le g h id (metric_upper_lipschitz g h hc hgh)
-    (regularContractibleToLipschitz g γ)
-  have heq : postcomposeLipschitzContractibleLoop g h id (metric_upper_lipschitz g h hc hgh)
-      (regularContractibleToLipschitz g γ) = regularContractibleToLipschitz h γ := by
-    apply Subtype.ext
-    apply Subtype.ext
-    rfl
-  rw [heq] at hb
-  change regularLeastArea h γ ≤ (Real.sqrt c) ^ 2 * regularLeastArea g γ at hb
-  simpa only [Real.sq_sqrt hc.le] using hb
-
-
-theorem regularLeastArea_metric_bounds
-    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
-    (hlo : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), a ^ 2 * g.inner x v v ≤ h.inner x v v)
-    (hhi : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ b ^ 2 * g.inner x v v)
-    (γ : regularContractibleLoop E M) :
-    a ^ 2 * regularLeastArea g γ ≤ regularLeastArea h γ ∧
-      regularLeastArea h γ ≤ b ^ 2 * regularLeastArea g γ := by
-  refine ⟨?_, regularLeastArea_metric_upper g h (sq_pos_of_pos hb) hhi γ⟩
-  have hl := regularLeastArea_metric_upper h g (inv_pos.mpr (sq_pos_of_pos ha))
-    (metric_lower_inverse_upper g h (sq_pos_of_pos ha) hlo) γ
-  rw [← div_eq_inv_mul] at hl
-  simpa only [mul_comm] using (le_div_iff₀ (sq_pos_of_pos ha)).mp hl
-
-
-theorem regularLeastArea_scale (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (c : ℝ) (hc : 0 < c) (γ : regularContractibleLoop E M) :
-    regularLeastArea (scaleMetric c hc g) γ = c * regularLeastArea g γ := by
-  obtain ⟨hl, hu⟩ := regularLeastArea_metric_bounds g (scaleMetric c hc g)
-    (Real.sqrt_pos.mpr hc) (Real.sqrt_pos.mpr hc)
-    (fun x v => by simp only [Real.sq_sqrt hc.le, scaleMetric_inner, le_refl])
-    (fun x v => by simp only [Real.sq_sqrt hc.le, scaleMetric_inner, le_refl]) γ
-  rw [Real.sq_sqrt hc.le] at hl hu
-  exact le_antisymm hu hl
+theorem leastSpanningArea_metric_relative_error
+    (g h : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
+    (hlo : ∀ x (v : TangentSpace I x), (1 - δ) * g.inner x v v ≤ h.inner x v v)
+    (hhi : ∀ x (v : TangentSpace I x), h.inner x v v ≤ (1 + δ) * g.inner x v v)
+    (γ : freeLoop M) :
+    |leastSpanningArea h γ - leastSpanningArea g γ| ≤ δ * leastSpanningArea g γ := by
+  obtain ⟨hl, hu⟩ := leastSpanningArea_metric_bounds g h (sub_pos.mpr hδ1)
+    (by positivity : 0 < 1 + δ) hlo hhi γ
+  rw [abs_le]
+  constructor <;> linarith
 
 end DifferentialGeometry.Geometry

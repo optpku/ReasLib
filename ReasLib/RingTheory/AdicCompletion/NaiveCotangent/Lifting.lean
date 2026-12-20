@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,6 @@ module
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.RingTheory.AdicCompletion.NaiveCotangent.Obstruction
-public import ReasLib.RingTheory.AdicCompletion.Polynomial.LinearApproximation
 public import ReasLib.RingTheory.AdicCompletion.TopologicallyFiniteType
 
 /-!

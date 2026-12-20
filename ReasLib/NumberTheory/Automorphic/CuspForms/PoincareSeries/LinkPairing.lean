@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.BoxPartition
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ lemma HasLevel.abs_norm_bordered_det (h :
       let p := (framePair γ).submatrix id (.map (fun () ↦ 𝔰.top) fun () ↦ 𝔰.top); let P :=
           ((m.submatrix id f).fromCols
           (s.fromCols p)); let M := Pᴴ * S.ratGram * P + fromBlocks 0 0 0 ((S.N : E) • 1)
-          genIndex (finAdeleMat M).det = (S.N ^ (2 * numInfPlaces E) * S.minorNorm j γ) ^ 2 := by
+          genIndex (finAdeleMat M).det = (S.N ^ (2 * NumberField.numInfPlaces E) * S.minorNorm j γ) ^ 2 := by
   intro r _ _ _ _ P M; let A :=
     (paddedLeading j (S.frameProducts γ⁻¹)).updateRow 𝔰.top (S.frameProducts γ⁻¹ 𝔰.top)
   erw [← RingHom.map_det, ← (?_ : |↑(Algebra.norm ℚ A.det)| = _ * _)]
@@ -199,7 +204,7 @@ lemma minorNorm_sq_le_linkDiscSq_mul {r i w} (y : Matrix _ (Fin r) E) v (hp : i 
   y ≤ link γ) (hi : HasLeftInv (zFormPair (S.ratMiddle E) * y)) (hl : HasIntegralLifts c γ w) (o :
   finAdeleMat (zFormPair (S.ratMiddle E)) * w = finAdeleMat (zFormPair (S.ratMiddle E) * y) * v.1) :
   r ≤ 1 + (j - 𝔰.ϱ) ∧ ite (𝔰.ϱ < j ∧ i = 0) x 1 ^ 2 * S.minorNorm j γ ^ 2 ≤
-  S.linkDiscSq y v * (S.termDiscNorm γ ⊔ S.N ^ numInfPlaces E * S.minorNorm j γ) ^ 2 := by
+  S.linkDiscSq y v * (S.termDiscNorm γ ⊔ S.N ^ NumberField.numInfPlaces E * S.minorNorm j γ) ^ 2 := by
   obtain ⟨⟨⟨_, K⟩, rfl, rfl⟩, ⟨n, I, e, q, -⟩, D, ⟨ρ, hρ⟩, C, ⟨a, u, f, l⟩, a', u', ⟨t⟩, -⟩ :=
     h, hl.exists_isIntMatrix c', hc.minorNorm_pos, not_forall.1 (minors_eq_zero_iff.1 ·
     (mulVec_injective_iff.1 hi.mulVec_injective)), hc.2,
@@ -288,7 +293,7 @@ G = `Filling.classGauge` j c c'); x' = x if j > ϱ and i = 0, else 1. -/
 lemma pairInvariant_mul_le (h' : γ' ∈ S.termsOver c s c') (hd : S.HasLevel j γ') : ∃ i, 𝔰.k ≤
   finrank E (commonLink γ γ') + i + (j - 𝔰.ϱ) ∧ (i = 0 → link γ = link γ') ∧
   S.pairInvariant c c' γ γ' * S.pairInvariant c c' γ' γ * (if 𝔰.ϱ < j ∧ i = 0 then x else 1) ^ 2 ≤
-  (2 / S.g) ^ (2 * i * numInfPlaces E) * (S.classGauge j c c' γ * S.classGauge j c c' γ') := by
+  (2 / S.g) ^ (2 * i * NumberField.numInfPlaces E) * (S.classGauge j c c' γ * S.classGauge j c c' γ') := by
   obtain ⟨⟨-, _, _, _, _, y, v, z, rfl, r, _, e, e₆, -, e₇, ⟨_, _, _, w, a, i, k⟩, h₉⟩, -, _, _, _,
     _, y', v', _, rfl, -, _, _, y₂, h₇, -, ⟨_, _, _, u, b, l, k'⟩, h₉'⟩ :=
     exists_link_split_le_classGauge hs h hc hq γ',

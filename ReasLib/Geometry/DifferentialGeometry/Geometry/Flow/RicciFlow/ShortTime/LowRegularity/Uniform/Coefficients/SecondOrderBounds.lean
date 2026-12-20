@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.SecondOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.MixedConnectionExpansion
@@ -54,7 +60,7 @@ theorem trace_h2_uniform
             ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
           (∑ i ∈ Finset.range 3,
             ‖iteratedCovGrad (I := I) g₀ (p + 2) p i
-              (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ)‖ ^ 2) ≤
+              (reindexedPureTrace g₀ g₁ p σ)‖ ^ 2) ≤
             (B R) ^ 2 := by
   classical
   obtain ⟨C, hC, hpt⟩ := trace_grid_uniform (I := I) (M := M) p hδ₀
@@ -63,37 +69,10 @@ theorem trace_h2_uniform
   refine ⟨B, hB_nn, ?_⟩
   intro g₀ hEq hjet1 hjet2 g₁ P htie δ hδ_le hδ_nonneg hbound σ R hR hP
   refine hB g₀ hEq hjet1 hjet2 P
-    (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ) R hR hP ?_
+    (reindexedPureTrace g₀ g₁ p σ) R hR hP ?_
   intro i hi x
   simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
     hpt g₀ g₁ P htie hδ_le hδ_nonneg hbound σ i x
-
-theorem trace2_h2_uniform
-    (hDim : Module.finrank ℝ E = 3)
-    (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 0 ≤ Λ)
-    {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
-    ∃ B : ℝ → ℝ,
-      (∀ R : ℝ, 0 ≤ R → 0 ≤ B R) ∧
-      ∀ g₀ : SmoothRiemannianMetric I M,
-        MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ →
-        MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ →
-        MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ →
-        ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2),
-          (∀ (y : M) (v w : TangentSpace I y),
-            g₁.inner y v w = g₀.inner y v w +
-              ccTensorBilinSymm (I := I) g₀ P y v w) →
-          ∀ {δ : ℝ}, δ ≤ δ₀ → 0 ≤ δ →
-          gFibreOpBound (I := I) (M := M) g₀
-              (ccTensorBilinSymm (I := I) g₀ P) δ →
-          ∀ (σ : Equiv.Perm (Fin 4)) (R : ℝ), 0 ≤ R →
-          (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
-          (∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 4 2 i
-              (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 σ)‖ ^ 2) ≤
-            (B R) ^ 2 := by
-  simpa only [Nat.reduceAdd] using
-    trace_h2_uniform (I := I) (M := M) 2 hDim gBase hΛ hδ₀
 
 theorem sharp_h2_uniform
     (hDim : Module.finrank ℝ E = 3)

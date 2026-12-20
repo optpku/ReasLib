@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RelativeCycle
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily.Hilbert
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Specialization
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily.ClosedSubscheme
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.HilbertClosedSubscheme
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
 /-!

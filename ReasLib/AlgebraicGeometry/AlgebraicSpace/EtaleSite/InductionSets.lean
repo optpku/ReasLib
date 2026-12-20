@@ -2,13 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Induction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Closed.InverseImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.EtaleNeighborhood
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.AbsoluteAffineDiagonal
 
 /-!
 # Collections for qcqs induction on the spaces-étale site

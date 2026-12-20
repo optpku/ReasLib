@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.ConnectionDifference
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
@@ -62,15 +68,15 @@ theorem exists_iterCov_rm04Section_connection_bound_on_opens (j : ℕ) :
   have hperm (e : Fin 4 ≃ Fin 4) (T : Tensor0SField (I := 𝓘(ℝ, E)) (M := U) ∞ 4) :
       N (Tensor0SField.domDomCongr ∞ e T) = N T := by
     dsimp only [N]
-    rw [normSq0S_iterCov_domDomCongr G e T j x b hi]
+    rw [normSq0S_iterCov_domDomCongr G e T j x]
   have h₁ : N T₁ = N D := hperm e₁ D
   have h₂ : N T₂ = N D := hperm e₂ D
   have h₃ : N T₃ = N Q := hperm e₃ Q
   have hD : N D = Real.sqrt (normSq0S G x (3 + (j + 1)) (iterCov G 3 L (j + 1) x)) := by
     dsimp only [N, D]
-    rw [← normSq0S_iterCov_shift G L j x b hi]
+    rw [← normSq0S_iterCov_shift G L j x]
   have hQ := htrace U G (Tensor0SField.domDomCongr ∞ e₄ P) x
-  rw [normSq0S_iterCov_domDomCongr G e₄ P j x b hi] at hQ
+  rw [normSq0S_iterCov_domDomCongr G e₄ P j x] at hQ
   have hP := iterCov_product_sqrtNormSq_le G x b hi j L L
   have hQ' := hQ.trans (mul_le_mul_of_nonneg_left hP hC.le)
   have ha := jet_sub_le U G ((metricRm04 G + T₁ - T₂) + Q) T₃ j x

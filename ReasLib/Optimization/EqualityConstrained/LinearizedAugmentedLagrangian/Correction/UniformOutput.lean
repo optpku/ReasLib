@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -284,7 +289,7 @@ theorem UniformOutput.residualMeanSquare_eq_expect
       simpa only [s] using hk
     have hpZero : p k = 0 := by
       simp only [p, LALM.StochasticRun.UniformOutput.indexLaw,
-        PMF.uniformOnFinset_apply, if_neg hk']
+        PMF.uniformOnFinset_apply, ite_eq_right hk']
     have hsingleton : p.toMeasure {k} = p k :=
       PMF.toMeasure_apply_singleton p k (MeasurableSet.singleton k)
     exact hkMeasure (hsingleton.trans hpZero)
@@ -337,8 +342,8 @@ theorem UniformOutput.residualMeanSquare_eq_expect
       p k = if k ∈ s then (s.card : ℝ≥0∞)⁻¹ else 0 := by
     change (PMF.uniformOnFinset s _) k = _
     by_cases hk : k ∈ s
-    · simp only [PMF.uniformOnFinset_apply, if_pos hk]
-    · simp only [PMF.uniformOnFinset_apply, if_neg hk]
+    · simp only [PMF.uniformOnFinset_apply, ite_eq_left hk]
+    · simp only [PMF.uniformOnFinset_apply, ite_eq_right hk]
   have hsectionEq (k : ℕ) (hk : k ∈ s) :
       (∫⁻ ω, residualSquare k ω ∂ℙ) =
         KKT.Stochastic.residualMeanSquare ℙ f c
@@ -372,12 +377,12 @@ theorem UniformOutput.residualMeanSquare_eq_expect
               (s.card : ℝ≥0∞)⁻¹ := by
       apply Finset.sum_congr rfl
       intro k hk
-      rw [if_pos hk]
+      rw [ite_eq_left hk]
     rw [hsum, ← Finset.sum_mul, hsumResidual]
     simp only [ENNReal.div_eq_inv_mul, mul_comm]
     dsimp only [s]
   · intro k hk
-    rw [if_neg hk, mul_zero]
+    rw [ite_eq_right hk, mul_zero]
 
 /-- The corrected point selected at an independent
 uniform successor index is almost-everywhere measurable. -/

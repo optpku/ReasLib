@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.GalerkinSobolevThreeFourBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.SmallPerturbationBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Solution.FourthOrderDissipationLimit
@@ -23,7 +29,7 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral
-  (eigenIdxFinset finiteEigenComboHs galerkinEnergy smoothCcToTensorHs)
+  (eigenIdxFinset finiteEigenComboHs galerkinEnergy ccTensorToHs)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -128,7 +134,7 @@ theorem exists_uniform_background_lowRegularity_solution_with_galerkin_energy_fo
     (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg
       K.outer_pos K.realize_pos).le
   let hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) K.threshold :=
@@ -143,7 +149,7 @@ theorem exists_uniform_background_lowRegularity_solution_with_galerkin_energy_fo
             (((1 : ℕ) : ℝ) + 2))‖ ≤ R →
       2 * |∑ i ∈ F,
           tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
-            (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase hR
+            (c i * (galerkinActionVector (I := I) (M := M) g gBase hR
               K.threshold_lt hreal F c).coeff i)| ≤
         (∑ i ∈ F,
           tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) +
@@ -162,7 +168,7 @@ theorem exists_uniform_background_lowRegularity_solution_with_galerkin_energy_fo
             (((1 : ℕ) : ℝ) + 2))‖ ≤ R →
       2 * |∑ i ∈ F,
           tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
-            (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase hR
+            (c i * (galerkinActionVector (I := I) (M := M) g gBase hR
               K.threshold_lt hreal F c).coeff i)| ≤
         (∑ i ∈ F,
           tensorSobolevWeight (I := I) (M := M) i (5 : ℝ) * (c i) ^ 2) +
@@ -199,12 +205,12 @@ theorem exists_uniform_background_lowRegularity_solution_with_galerkin_energy_fo
               (((1 : ℕ) : ℝ) + 2))‖ ≤ R := by
           exact hc
         have haction :
-            galerkinActionVectorBackground (I := I) (M := M) g gBase
+            galerkinActionVector (I := I) (M := M) g gBase
                 (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg
                   K.outer_pos K.realize_pos).le K.threshold_lt
                 (lowRegularityMetricRealization (I := I) (M := M) g
                   K.realize_pos.le hK.metric_realization) F c =
-              galerkinActionVectorBackground (I := I) (M := M) g gBase hR
+              galerkinActionVector (I := I) (M := M) g gBase hR
                 K.threshold_lt hreal F c := by
           rfl
         rw [haction]
@@ -222,12 +228,12 @@ theorem exists_uniform_background_lowRegularity_solution_with_galerkin_energy_fo
               (((1 : ℕ) : ℝ) + 2))‖ ≤ R := by
           exact hc
         have haction :
-            galerkinActionVectorBackground (I := I) (M := M) g gBase
+            galerkinActionVector (I := I) (M := M) g gBase
                 (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg
                   K.outer_pos K.realize_pos).le K.threshold_lt
                 (lowRegularityMetricRealization (I := I) (M := M) g
                   K.realize_pos.le hK.metric_realization) F c =
-              galerkinActionVectorBackground (I := I) (M := M) g gBase hR
+              galerkinActionVector (I := I) (M := M) g gBase hR
                 K.threshold_lt hreal F c := by
           rfl
         rw [haction]

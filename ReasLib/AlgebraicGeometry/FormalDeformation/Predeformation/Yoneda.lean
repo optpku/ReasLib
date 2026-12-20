@@ -2,13 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Map
-public import ReasLib.CategoryTheory.Fibered.YonedaEvaluation.Groupoids
+public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Scheme
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Slice
+public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.SliceSection
+public import ReasLib.CategoryTheory.Fibered.Cleavage.ReindexIso.Identity
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
 
 /-!
 # Yoneda-induced predeformation morphisms
@@ -22,7 +33,6 @@ categories.
 
 open CategoryTheory AlgebraicGeometry Functor
 open FiberedCategoryOver.Groupoids (toFunctor  )
-open FiberedCategoryOver.Groupoids.YonedaSlice
 
 noncomputable section
 

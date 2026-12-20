@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -714,14 +716,14 @@ lemma middleReducedObjective_eq_guardedPrimalDifference
       rcases hxG with ⟨y, hy⟩
       refine ⟨y, lt_top_iff_ne_top.mpr ?_⟩
       exact EReal.add_ne_top (EReal.coe_ne_top _) hy
-    rw [ERealConvex.guardedPrimalDifference, if_pos hx]
+    rw [ERealConvex.guardedPrimalDifference, ite_eq_left hx]
     simpa [f, g, sub_eq_add_neg] using
       middleReducedObjective_eq_marginalDifference
         (F := F) (G := G) (yStar := yStar) (uStar := uStar) (x := x) hPrimalFinite hDualFinite
   · have hx' :
         x ∉ effectiveDomain (Set.univ : Set (Fin n → ℝ)) f ∨ x ∉ (effectiveDomain (Set.univ : Set (Fin n → ℝ)) (fun z => -(g z))) := by
       exact not_and_or.mp hx
-    rw [ERealConvex.guardedPrimalDifference, if_neg hx]
+    rw [ERealConvex.guardedPrimalDifference, ite_eq_right hx]
     rcases hx' with hxF | hxG
     · have hAllTopF : ∀ u : Fin m → ℝ, F.toFun u x = (⊤ : EReal) := by
         intro u

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Space
 open DifferentialGeometry.Geometry.Curvature
 
@@ -40,45 +46,7 @@ theorem homModeCoeff_eq_initial_add_integral
     (fun t => (homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) t) =ᵐ[timeMeasure T]
       fun t => u₀.coeff i + ∫ s in (0 : ℝ)..t,
         (homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) s := by
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-  set c := u₀.coeff i with hc_def
-  have hmode : ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) =ᵐ[timeMeasure T]
-      fun t => Real.exp (-lam * t) * c :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  have hderiv : ⇑(homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) =ᵐ[timeMeasure T]
-      fun t => -lam * (Real.exp (-lam * t) * c) :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  filter_upwards [hmode, ae_restrict_mem (μ := volume) measurableSet_Icc] with t ht htmem
-  rw [ht]
-  have hint_congr : (∫ s in (0 : ℝ)..t,
-        (homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) s) =
-      ∫ s in (0 : ℝ)..t, -lam * (Real.exp (-lam * s) * c) := by
-    refine intervalIntegral.integral_congr_ae ?_
-    have hsub : Set.uIoc (0 : ℝ) t ⊆ Set.Icc (0 : ℝ) T :=
-      (Set.uIoc_subset_uIcc).trans (uIcc_subset_Icc ⟨le_rfl, htmem.1.trans htmem.2⟩ htmem)
-    have hae := ae_restrict_of_ae_restrict_of_subset (μ := volume) hsub hderiv
-    rw [ae_restrict_iff' measurableSet_uIoc] at hae
-    filter_upwards [hae] with s hs using hs
-  rw [hint_congr]
-  have hF : ∀ s : ℝ, HasDerivAt (fun s => Real.exp (-lam * s) * c)
-      (Real.exp (-lam * s) * (-lam) * c) s := by
-    intro s
-    have hlin : HasDerivAt (fun s : ℝ => -lam * s) (-lam) s := by
-      simpa using (hasDerivAt_id s).const_mul (-lam)
-    have hexp : HasDerivAt (fun s => Real.exp (-lam * s))
-        (Real.exp (-lam * s) * (-lam)) s := hlin.exp
-    exact hexp.mul_const c
-  have hderivFun : (fun s : ℝ => -lam * (Real.exp (-lam * s) * c)) =
-      fun s : ℝ => Real.exp (-lam * s) * (-lam) * c := by
-    funext s
-    ring
-  rw [hderivFun]
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s _ => hF s)
-    (by
-      apply Continuous.intervalIntegrable
-      fun_prop)]
-  simp only [mul_zero, Real.exp_zero, one_mul]
-  ring
+  exact heatMode_eq_initial_add_integral T i.lambda (u₀.coeff i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem solutionModeCoeff_eq_integral (hT : 0 ≤ T)

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MatrixHarnack
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceHarnackAlgebra
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MIdentities
@@ -195,7 +201,7 @@ theorem hamilton_trace_harnack
         simpa [g] using hamiltonMAt_metricTrace_eq (I := I) S hS clock ht x
   let dScalar := differential1FormFun (I := I) scalarFun x
   have hdExpand := tensor0S_apply_eq_sum (I := I) basis dScalar (fun _ : Fin 1 => V)
-  rw [sum_fin_one_fun] at hdExpand
+  rw [Fintype.sum_fun_unique] at hdExpand
   have hdSum :
       (∑ a, dR a * v a) =
         g.inner x (gradientAt (I := I) (flowG (I := I) S) clock.time
@@ -234,26 +240,11 @@ theorem hamilton_trace_harnack
     have h := hRicTrace a b
     simpa [hamiltonRicciContraction, R, Ric, g, identityInvMetric,
       diagonalInvMetric, SolutionFamily.rm04, SolutionFamily.rm04At] using h.symm
-  have hRicExpand := tensor0S_apply_eq_sum (I := I) basis Ric (vec2 V V)
-  rw [sum_fin_two_fun] at hRicExpand
   have hRicSum :
       (∑ a, ∑ b, hamiltonRicciContraction R a b * v a * v b) =
         Ric (vec2 V V) := by
-    rw [hRicExpand]
-    apply Finset.sum_congr rfl
-    intro a _
-    apply Finset.sum_congr rfl
-    intro b _
-    rw [hRicCoord]
-    simp only [Fin.isValue, component0S_apply, Module.Basis.coord_apply,
-      Fin.prod_univ_two, ↓reduceIte, one_ne_zero]
-    have hslots : (fun q : Fin 2 => basis (if q = 0 then a else b)) =
-        vec2 (basis a) (basis b) := by
-      funext q
-      fin_cases q <;> rfl
-    rw [hslots]
-    simp only [v, vec2, ↓reduceIte, one_ne_zero]
-    rw [mul_assoc]
+    simpa only [hRicCoord, v] using
+      (tensor02_apply_eq_coordinate_sum (I := I) basis Ric V V).symm
   rw [hMsum, hdSum, hRicSum] at hAlgebra
   dsimp only [g, Ric] at hAlgebra
   linarith

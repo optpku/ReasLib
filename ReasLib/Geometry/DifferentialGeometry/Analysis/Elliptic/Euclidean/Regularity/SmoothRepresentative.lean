@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
@@ -40,11 +48,7 @@ theorem IsSolution.hasWeakDiv_smooth_representative
     (hu : IsSolution A u) (hv : ContDiffOn ℝ 1 v Ω) (huv : u =ᵐ[volume.restrict Ω] v) :
     HasWeakDiv 0 (fun x => matMulE (A.a x) (smoothGradField v x)) Ω := by
   let hw := hu.1.1.someWitness
-  let hwv : MemW1pWitness 2 v Ω :=
-    { memLp := hw.memLp.ae_eq huv
-      weakGrad := hw.weakGrad
-      weakGrad_component_memLp := hw.weakGrad_component_memLp
-      isWeakGrad := fun i => (hw.isWeakGrad i).congr_ae huv EventuallyEq.rfl }
+  let hwv := hw.congr huv
   have hgrad := hwv.weakGrad_ae_eq_smoothGradField (by norm_num) hΩ hv
   have hdiv := (bilinFormOfCoeff_eq_integral_iff_hasWeakDiv hΩ hw
     (MemLp.zero : MemLp (0 : V → ℝ) 2 (volume.restrict Ω))).mp

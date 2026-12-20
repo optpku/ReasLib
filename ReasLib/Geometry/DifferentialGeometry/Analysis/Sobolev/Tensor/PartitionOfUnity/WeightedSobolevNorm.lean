@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
 open DifferentialGeometry.Geometry.Curvature
@@ -648,11 +654,11 @@ theorem tensorPouSobolevHsNorm_chartComponent_integral_lt_top
           Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) < ⊤ := by
   classical
   set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    chartImagePOUTsupport (I := I) (M := M) α with hK_def
+    chartCutoffSupport (I := I) (M := M) α with hK_def
   have hK_compact : IsCompact K :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
+    chartCutoffSupport_isCompact (I := I) (M := M) α
   have hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    chartImagePOUTsupport_subset_target (I := I) (M := M) α
+    chartCutoffSupport_subset_target (I := I) (M := M) α
   set f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ≥0∞ :=
     fun y =>
       ENNReal.ofReal
@@ -672,7 +678,7 @@ theorem tensorPouSobolevHsNorm_chartComponent_integral_lt_top
         chartPushed (I := I) (M := M)
           (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
           α (fun _ : M => (1 : ℝ)) y = 0 :=
-      chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M)
+      chartPushed_eq_zero_off_chartCutoffSupport (I := I) (M := M)
         α (fun _ => 1) hy_target hy_off
     have hpush_unfold :
         chartPushed (I := I) (M := M)

@@ -2,14 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.NonvanishingOpen
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NonvanishingOpen
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

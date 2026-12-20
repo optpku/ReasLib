@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.AffineDilation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
@@ -5,7 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDeri
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.PositivePart
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.BallExtension.RoughInput
 
 section
 
@@ -177,11 +182,8 @@ theorem memW01p_pos_part_of_nonpos_outside_closedBall
     simpa only [ENNReal.ofReal_ofNat] using memW01p_of_memW1p_of_tsupport_subset
       Metric.isOpen_ball (by norm_num : (1 : ℝ) < 2) hh hpc
       (hps.trans (Metric.closedBall_subset_ball (by linarith : R < R + 2)))
-  have hglobal : MemW01p 2 (Ω.indicator (fun x => max (F x) 0)) univ := by
-    have hh : MemW01p (ENNReal.ofReal 2) (fun x => max (F x) 0) Ω := by
-      simpa only [ENNReal.ofReal_ofNat] using hp0
-    simpa only [ENNReal.ofReal_ofNat] using zeroExtend_memW01p_p Metric.isOpen_ball
-      (by norm_num : (1 : ℝ) < 2) hh
+  have hglobal : MemW01p 2 (Ω.indicator (fun x => max (F x) 0)) univ :=
+    hp0.indicator Metric.isOpen_ball.measurableSet (Set.subset_univ _)
   have hbound := memW01p_ball_of_global_memW1pWitness_of_zero_outside_closedBall
     hglobal.memW1p.someWitness c hR (fun x hx => by
       by_cases hxm : x ∈ Ω

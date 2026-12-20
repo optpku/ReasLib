@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalSecondDerivativeFormula
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion.SecondCovDerivChartProjEuclidGlobal
@@ -5,7 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplaci
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.ChristoffelTraceCorrection
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.Multilinear.HilbertSchmidt
+import ReasLib.Analysis.InnerProductSpace.Multilinear
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
@@ -137,10 +143,10 @@ private lemma rawConnLapPull_iteratedFDeriv_norm_sq_le_rhsContent
   have hbasisSum_nn : ∀ q' l', 0 ≤ basisSum q' l' :=
     fun q' l' => Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have h_op : ‖iteratedFDeriv ℝ l (rawConnLapPull (I := I) (M := M) g r s T α q.1 q.2) y‖ ^ 2 ≤
-      basisSum q l :=
-    ContinuousMultilinearMap.opNorm_sq_le_sum_sq_basisEval
-      (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ)
-      (iteratedFDeriv ℝ l (rawConnLapPull (I := I) (M := M) g r s T α q.1 q.2) y)
+      basisSum q l := by
+    simpa only [Real.norm_eq_abs] using
+      (iteratedFDeriv ℝ l (rawConnLapPull (I := I) (M := M) g r s T α q.1 q.2) y).opNorm_sq_le_sum_norm_sq_basis (ι := fun _ => Fin (Module.finrank ℝ E))
+        (fun _ => EuclideanSpace.basisFun _ ℝ)
   refine le_trans h_op ?_
   have h_unfold : rawConnLapRhsHsContent (I := I) (M := M) g r s k T α y =
       ∑ q' : (Fin r → Fin (Module.finrank ℝ E)) ×
@@ -930,7 +936,7 @@ private lemma exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsCon
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ∃ Bα : ℝ, 0 ≤ Bα ∧
       ∀ (T : Integral.L2.SmoothCcTensor g r s) (j : ℕ), j ≤ 2 * k →
-        ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ j
               (rawConnLapPull (I := I) (M := M) g r s
                 (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx) y‖ ^ 2 ≤
@@ -939,10 +945,10 @@ private lemma exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsCon
   obtain ⟨C_2, C_1, C_0, hC2cd, hC1cd, hC0cd, hform⟩ :=
     rawTensorConnLap_chartα_raw_eq_T₀_linear_formula_on_goodSet (I := I) (M := M) g r s α Idx Jdx
   let n : ℕ := Module.finrank ℝ E
-  set K : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α with hK_def
-  have hK_compact : IsCompact K := chartImagePOUTsupport_isCompact (I := I) (M := M) α
+  set K : Set EuclN := chartCutoffSupport (I := I) (M := M) α with hK_def
+  have hK_compact : IsCompact K := chartCutoffSupport_isCompact (I := I) (M := M) α
   have hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    chartImagePOUTsupport_subset_target (I := I) (M := M) α
+    chartCutoffSupport_subset_target (I := I) (M := M) α
   have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
   obtain ⟨B2, hB2_nn, hB2⟩ : ∃ C : ℝ, 0 ≤ C ∧
@@ -1285,7 +1291,7 @@ theorem exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsContent
       ∀ (T : Integral.L2.SmoothCcTensor g r s) (α : M)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)) (j : ℕ), j ≤ 2 * k →
-        ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ j
               (rawConnLapPull (I := I) (M := M) g r s
                 (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx) y‖ ^ 2 ≤
@@ -1294,7 +1300,7 @@ theorem exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsContent
   have hperα : ∀ w : M × (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin s → Fin (Module.finrank ℝ E)), ∃ Bα : ℝ, 0 ≤ Bα ∧
       ∀ (T : Integral.L2.SmoothCcTensor g r s) (j : ℕ), j ≤ 2 * k →
-        ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) w.1,
+        ∀ y ∈ chartCutoffSupport (I := I) (M := M) w.1,
           ‖iteratedFDeriv ℝ j
               (rawConnLapPull (I := I) (M := M) g r s
                 (rawTensorConnLapSmooth (I := I) g r s T) w.1 w.2.1 w.2.2) y‖ ^ 2 ≤
@@ -1344,8 +1350,8 @@ theorem exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsContent
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) = ∅ := by
       rw [tsupport, Function.support]
       simp only [hρ0, ne_eq, not_true_eq_false, Set.ofPred_false, closure_empty]
-    have hyK' : y ∈ chartImagePOUTsupport (I := I) (M := M) α := hyK
-    rw [chartImagePOUTsupport] at hyK'
+    have hyK' : y ∈ chartCutoffSupport (I := I) (M := M) α := hyK
+    rw [chartCutoffSupport] at hyK'
     obtain ⟨z, ⟨x, hx_support, _⟩, _⟩ := hyK'
     rw [h_tsupp_empty] at hx_support
     exact hx_support
@@ -1353,7 +1359,7 @@ theorem exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsContent
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private lemma rawConnLapPouPull_eq_zero_off_kernel (α : M) (y : EuclN)
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hy_off : y ∉ chartImagePOUTsupport (I := I) (M := M) α) :
+    (hy_off : y ∉ chartCutoffSupport (I := I) (M := M) α) :
     (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) = 0 := by
   classical
@@ -1635,7 +1641,7 @@ private lemma rawConnLap_pointwise_integrand_le
     (α : M) (B : ℝ) (hB_nn : 0 ≤ B)
     (hB : ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)) (j : ℕ), j ≤ 2 * k →
-        ∀ z ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ z ∈ chartCutoffSupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ j
               (rawConnLapPull (I := I) (M := M) g r s
                 (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx) z‖ ^ 2 ≤
@@ -1677,7 +1683,7 @@ private lemma rawConnLap_pointwise_integrand_le
               (fun i => EuclideanSpace.basisFun
                 (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2 with hLHSsum_def
   change ρ * LHSsum ≤ Ccomb * (ρ * R)
-  by_cases hyK : y ∈ chartImagePOUTsupport (I := I) (M := M) α
+  by_cases hyK : y ∈ chartCutoffSupport (I := I) (M := M) α
   · have h_perIJorder : ∀ (IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
           (Fin s → Fin (Module.finrank ℝ E))) (j : ℕ), j ≤ 2 * k →
         (∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
@@ -1774,7 +1780,7 @@ private lemma rawConnLap_per_alpha_inner_bound
     (hB : ∀ (T' : Integral.L2.SmoothCcTensor g r s) (α' : M)
         (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)) (j : ℕ), j ≤ 2 * k →
-        ∀ z ∈ chartImagePOUTsupport (I := I) (M := M) α',
+        ∀ z ∈ chartCutoffSupport (I := I) (M := M) α',
           ‖iteratedFDeriv ℝ j
               (rawConnLapPull (I := I) (M := M) g r s
                 (rawTensorConnLapSmooth (I := I) g r s T') α' Idx Jdx) z‖ ^ 2 ≤

@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Bundle.Hom
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.VectorBundle.OrthonormalFrame
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
+import ReasLib.Analysis.InnerProductSpace.HilbertSchmidt
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.VectorBundle.Pullback.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.MetricFiberData.Hom
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.MetricFiberData.Topology

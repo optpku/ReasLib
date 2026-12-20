@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionSpace
 
 noncomputable section
@@ -230,47 +236,7 @@ private theorem homogeneousModeCoeff_eq_init_add_integral
       =ᵐ[timeMeasure T] fun t => u₀.coeff i +
         ∫ s in (0 : ℝ)..t,
           homogeneousDerivModeCoeff (a := a) (T := T) u₀ i s := by
-  set lam := dirichletLaplacianEigenvalue i with hlam_def
-  set c := u₀.coeff i with hc_def
-  have hmode : homogeneousModeCoeff (a := a) (T := T) u₀ i
-      =ᵐ[timeMeasure T] fun t => Real.exp (-lam * t) * c :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  have hderiv : homogeneousDerivModeCoeff (a := a) (T := T) u₀ i
-      =ᵐ[timeMeasure T] fun t =>
-        -lam * (Real.exp (-lam * t) * c) :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  filter_upwards [hmode,
-    ae_restrict_mem (μ := volume) measurableSet_Icc] with t ht htmem
-  rw [ht]
-  have hint_congr :
-      (∫ s in (0 : ℝ)..t,
-          homogeneousDerivModeCoeff (a := a) (T := T) u₀ i s) =
-        ∫ s in (0 : ℝ)..t,
-          -lam * (Real.exp (-lam * s) * c) := by
-    refine intervalIntegral.integral_congr_ae ?_
-    have hsub : Set.uIoc (0 : ℝ) t ⊆ Set.Icc (0 : ℝ) T :=
-      (Set.uIoc_subset_uIcc).trans
-        (uIcc_subset_Icc ⟨le_rfl, htmem.1.trans htmem.2⟩ htmem)
-    have hae := ae_restrict_of_ae_restrict_of_subset
-      (μ := volume) hsub hderiv
-    rw [ae_restrict_iff' measurableSet_uIoc] at hae
-    filter_upwards [hae] with s hs using hs
-  rw [hint_congr]
-  have hF : ∀ s : ℝ, HasDerivAt (fun s => Real.exp (-lam * s) * c)
-      (Real.exp (-lam * s) * (-lam) * c) s := by
-    intro s
-    have hlin : HasDerivAt (fun s : ℝ => -lam * s) (-lam) s := by
-      simpa using (hasDerivAt_id s).const_mul (-lam)
-    exact hlin.exp.mul_const c
-  have hderivFun : (fun s : ℝ => -lam * (Real.exp (-lam * s) * c)) =
-      fun s => Real.exp (-lam * s) * (-lam) * c := by
-    funext s
-    ring
-  rw [hderivFun,
-    intervalIntegral.integral_eq_sub_of_hasDerivAt
-      (fun s _ => hF s) (by apply Continuous.intervalIntegrable; fun_prop)]
-  simp only [mul_zero, Real.exp_zero, one_mul]
-  ring
+  exact Parabolic.MaximalRegularity.heatMode_eq_initial_add_integral T (dirichletLaplacianEigenvalue i) (u₀.coeff i)
 
 private theorem maximalRegularityHomogeneousDerivField_coeff_ae
     (hT : 0 ≤ T)

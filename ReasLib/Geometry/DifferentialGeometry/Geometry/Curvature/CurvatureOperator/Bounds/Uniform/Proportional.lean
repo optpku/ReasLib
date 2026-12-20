@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Tensor.FiberNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.FrameEnergy
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
@@ -9,9 +15,7 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -33,16 +37,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma metric_inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv0 | hv0
-  · rw [hv0]; simp
-  · exact (g.pos x v hv0).le
-
 omit [SigmaCompactSpace M] in
 theorem exists_continuous_riemannianFiberNormSq_riemannOp_tensorCov_proportional
     (g : SmoothRiemannianMetric I M) (t : ℕ) :
@@ -57,10 +51,12 @@ theorem exists_continuous_riemannianFiberNormSq_riemannOp_tensorCov_proportional
     exists_continuous_riemannOp_tensorCovS_frameEnergy_bound (I := I) (M := M) g t
   refine ⟨Ccurv, hCcurv_cont, hCcurv_nonneg, ?_⟩
   intro x v w T
-  obtain ⟨n, e, horth, hrepr, hvw⟩ :=
-    riemannianFiberNormSq_riemannOp_tensorCovS_vw_factor_le (I := I) (M := M) g t x v w T
-  have hvv_nonneg : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) (M := M) g x v
-  have hww_nonneg : 0 ≤ g.inner x w w := metric_inner_self_nonneg (I := I) (M := M) g x w
+  obtain ⟨n, e, _, _, _, horth, hpars, hexpand, hrepr⟩ :=
+    TensorMetric.exists_tangent_orthonormalBasisRS_with_norm_sum g 0 t x
+  have hvw := riemannianFiberNormSq_riemannOp_tensorCovRS_vw_factor_le
+    g x 0 t e hpars hexpand v w T
+  have hvv_nonneg : 0 ≤ g.inner x v v := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x v
+  have hww_nonneg : 0 ≤ g.inner x w w := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x w
   have hvw_nonneg : 0 ≤ g.inner x v v * g.inner x w w := mul_nonneg hvv_nonneg hww_nonneg
   have henergy :
       (∑ i : Fin n, ∑ j : Fin n,
@@ -107,8 +103,8 @@ theorem riemannianFiberNormSq_riemannOp_covGrad_uniform_proportional_bound
         riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
           ((covGrad (I := I) (M := M) g 0 s S).toSection x) :=
     mul_nonneg
-      (mul_nonneg (metric_inner_self_nonneg (I := I) (M := M) g x v)
-        (metric_inner_self_nonneg (I := I) (M := M) g x w))
+      (mul_nonneg (DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x v)
+        (DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x w))
       (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (s + 1) x _)
   calc
     riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x

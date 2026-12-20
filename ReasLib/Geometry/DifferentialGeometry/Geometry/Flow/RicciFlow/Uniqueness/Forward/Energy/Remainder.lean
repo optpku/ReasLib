@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringDifferenceNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Algebra.TensorDecomposition
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Bounds
@@ -371,11 +377,11 @@ theorem lowerTriSq_le (g : SmoothRiemannianMetric I M)
   have hcongr :
       normSq0S (I := I) g x 6 V =
         normSq0S (I := I) g x 6 (Tensor0SSpace.product P Q) :=
-    normSq0S_domDomCongr (I := I) g x basis hinv lowerTriPerm _
+    normSq0S_domDomCongr (I := I) g x lowerTriPerm _
   have hprod :
       normSq0S (I := I) g x 6 (Tensor0SSpace.product P Q) =
         normSq0S (I := I) g x 4 P * normSq0S (I := I) g x 2 Q :=
-    normSq0S_prod (I := I) g x basis hinv P Q
+    normSq0S_prod (I := I) g x P Q
   rw [hcongr, hprod] at htr
   simpa [P, mul_comm] using htr
 
@@ -602,10 +608,6 @@ theorem traceProdSq_le (g : SmoothRiemannianMetric I M) {a b r : ℕ}
       (Module.finrank Real E : Real) ^ (r + 2) *
         (normSq0S (I := I) g x a (A x) * normSq0S (I := I) g x b (B x)) := by
   classical
-  obtain ⟨basis, hON⟩ := rem_onFrame (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
   let W : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (r + 2) :=
     MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
@@ -627,7 +629,7 @@ theorem traceProdSq_le (g : SmoothRiemannianMetric I M) {a b r : ℕ}
           (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
             (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
             (s := a) (q := b) A B x)) = _
-    exact normSq0S_domDomCongr (I := I) g x basis hinv σ
+    exact normSq0S_domDomCongr (I := I) g x σ
       (MultilinearSection.product (𝕜 := Real) (F := E) (IB := I)
         (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
         (s := a) (q := b) A B x)
@@ -637,7 +639,9 @@ theorem traceProdSq_le (g : SmoothRiemannianMetric I M) {a b r : ℕ}
             (E := TangentSpace I) (n := (∞ : WithTop ℕ∞))
             (s := a) (q := b) A B x) =
         normSq0S (I := I) g x a (A x) * normSq0S (I := I) g x b (B x) :=
-    normSq0S_product (I := I) g x basis hinv A B
+    by
+      have h := tensor0SField_product_eq A B x
+      exact (congrArg (normSq0S (I := I) g x _) h).trans (normSq0S_prod g x (A x) (B x))
   rw [hcongr, hprod] at htr
   exact htr
 

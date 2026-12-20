@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Models.Windowed.Bounds.ShiTerminal
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TimeDerivatives.TerminalMixedDerivatives
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomialBounds
@@ -40,22 +46,14 @@ theorem exists_windowedModelWitness_normalized_mixedCurvatureNorm_bound
         mixedCurvatureNorm
           (parabolicSolution S t (S.scalar t x) W.scalar_pos W.time_mem) p q 0 x ≤ C := by
   classical
-  obtain ⟨P, hP⟩ := exists_mixed_curvature_jet_polynomials.{u, 0, 0} 3 p q
-  refine ⟨1 + curvatureJetPolynomialNormBound P (windowedShiConstant K), ?_, ?_⟩
+  refine ⟨1 + curvatureJetPolynomialNormBound (mixedJetPolynomial 3 p q) (windowedShiConstant K), ?_, ?_⟩
   · exact add_pos_of_pos_of_nonneg zero_lt_one (Real.sqrt_nonneg _)
   intro M _ _ _ _ _ D S hS eps kappa x t W heps hregular ht hmodel
   let F := parabolicSolution S t (S.scalar t x) W.scalar_pos W.time_mem
   have hF : IsSolutionOn F :=
     parabolicSolution_isSolutionOn S hS t _ W.scalar_pos W.time_mem
-  let : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
-  let : IsManifold I3 2 M := IsManifold.of_le (n := ∞) (by decide)
   have hzero : (0 : ℝ) ∈ (parabolicInterval D t (S.scalar t x) W.time_mem).regular := by
     simpa only [parabolicInterval_regular, Set.mem_ofPred_eq, parabolicTime_zero] using ht
-  have hdim : Module.finrank ℝ (TangentSpace I3 x) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace]
-  obtain ⟨basis, hON⟩ := exists_orthonormalBasisAt (I := I3) (F.base.metric 0) x hdim
-  obtain ⟨_, hcomp⟩ := hP F hF 0 hzero x basis
   have hjet (j : ℕ) : curvDerivNorm (I := I3) j (F.base.metric 0) x ≤
       windowedShiConstant K j := by
     have hsq := W.normalized_terminal_curvature_derivative_bound
@@ -64,10 +62,10 @@ theorem exists_windowedModelWitness_normalized_mixedCurvatureNorm_bound
       mul_nonneg (shiLocalUniformBound_nonneg _ _ _ _) (sourceCurvatureBound_pos 3 hK).le
     have hb := Real.sqrt_le_iff.mpr ⟨hC, hsq⟩
     exact (congrArg Real.sqrt (curvNormSq_eq (I := I3) F j 0 x)).le.trans hb
-  have hb := norm_le_curvatureJetPolynomialNormBound F 0 basis hON P
-    (mixedCurvatureTensor F p q 0 x) hcomp (windowedShiConstant K) (fun j _ => hjet j)
+  have hb := (mixedCurvatureNorm_le_of_curvDerivNorm F hF
+    (show Module.finrank ℝ ThreeSpace = 3 from finrank_euclideanSpace_fin)
+    (Or.inl hzero) p q x (windowedShiConstant K) (fun j _ => hjet j)).2
   exact hb.trans (le_add_of_nonneg_left zero_le_one)
-
 
 theorem exists_windowedModelWitness_mixedCurvatureNorm_bound
     (K : ℝ) (hK : 0 ≤ K) (p q : ℕ) :

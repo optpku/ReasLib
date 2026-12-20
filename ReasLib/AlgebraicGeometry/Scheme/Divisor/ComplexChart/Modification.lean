@@ -2,13 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.BigOperators.Finprod
-public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.Pullback
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import ReasLib.Algebra.Homology.CochainComplex.BerthelotOgus.Eta.Int.DeterminantalIdeal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 import Mathlib.Data.Int.Interval
 

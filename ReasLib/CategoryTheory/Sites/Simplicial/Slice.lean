@@ -2,13 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
-public import ReasLib.CategoryTheory.Sites.Over.Precoverage
 public import ReasLib.CategoryTheory.Sites.Over.Adjunction
 public import ReasLib.CategoryTheory.Sites.Precoverage.Continuous
 public import ReasLib.CategoryTheory.Sites.Grothendieck.Fiberwise

@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/ForceNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.VelocityNames
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.MixedPrograms
@@ -8,7 +12,7 @@ section ForceNamesDevelopment
 
 open scoped BigOperators Topology ContDiff
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 variable {A : Type*} [Primcodable A]
 
@@ -59,7 +63,7 @@ lemma Certified.named_laplacian {f : A → Velocity}
 
 lemma Named.computableReal_const {r : ℝ} (hr : ComputableReal r) : Named (fun _ : A => r) := by
   obtain ⟨a,ha,h⟩ := hr
-  have ha' : Computable a := (Arithmetic.rat_mk.to_comp.comp
+  have ha' : Computable a := (Primrec.rat_mk.to_comp.comp
     (Computable.fst.comp ha) (Computable.snd.comp ha)).of_eq (fun n => by
       simp [Rat.mkRat_eq_div, Rat.num_div_den])
   refine ⟨fun z => a z.2, ha'.comp Computable.snd, fun _ n => ?_⟩

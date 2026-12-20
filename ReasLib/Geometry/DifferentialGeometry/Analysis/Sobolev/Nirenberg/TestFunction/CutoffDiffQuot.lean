@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.DifferenceQuotient.WeakDerivative
 
 noncomputable section
@@ -54,7 +60,7 @@ theorem hasWeakPartialDeriv_cutoff_sq_mul_diffQuot
         ((volume : Measure E).restrict Set.univ) := by
     rw [Measure.restrict_univ] at hg_j_localInt ⊢
     exact locallyIntegrable_diffQuot (d := d) k h hg_j_localInt
-  exact DeGiorgi.HasWeakPartialDeriv.mul_smooth (Ω := Set.univ) isOpen_univ
-    h_wp_dq (hη.pow 2) h_dq_u_localInt h_dq_g_localInt
+  exact HasWeakDerivOn.mul_contDiffOn (Ω := Set.univ) isOpen_univ
+    h_wp_dq (hη.pow 2).contDiffOn h_dq_u_localInt h_dq_g_localInt
 
 end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction

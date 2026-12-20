@@ -2,11 +2,11 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation.Standard.MorphismProperty
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.Parasitic
 public import ReasLib.CategoryTheory.Sites.Cech.Cofinal

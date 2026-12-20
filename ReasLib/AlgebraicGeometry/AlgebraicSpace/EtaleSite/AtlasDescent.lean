@@ -2,17 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Sites.Descent.DescentData
 public import Mathlib.CategoryTheory.Sites.Over
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.BaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Localization
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesPullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesTopos
-public import ReasLib.CategoryTheory.Sites.Descent.TypeSheaf
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import Mathlib.CategoryTheory.Sites.PseudofunctorSheafOver
 
 /-!
 # The kernel pair of an atlas

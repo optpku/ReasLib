@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.GaloisRepresentation.Patching.OnePrime
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.RibetFirstOrder
 import ReasLib.NumberTheory.GaloisRepresentation.LocalGlobal.TypeFrobenius
@@ -69,7 +74,7 @@ Each coefficient of the characteristic polynomial of N_x(g), as a function of th
 lies in the Hecke algebra of level L. -/
 lemma BaseLevel.charpoly_mem_heckeAlgebra g i :
   (N ·.1 g |>.1.charpoly.coeff i) ∈ D.heckeAlgebra L := by
-  simp_rw [hN, charpoly_smul_coeff]
+  simp_rw [hN, Matrix.charpoly_smul_coeff]
   refine mul_mem (pow_mem (algebraMap_mem _ (a g)) _) (isClosed_heckeAlgebra.mem_of_tendsto
     (tendsto_pi_nhds.2 (·.2.elim fun _ ⟨m, h⟩ ↦ (Isotypic.attached_galRep m.1
     h).tendsto_charpoly_coeff ..)) (Filter.mem_inf_of_left (eventually_mostFrobenii

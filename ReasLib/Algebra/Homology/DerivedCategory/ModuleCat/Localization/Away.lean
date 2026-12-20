@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Localization.Away
-public import ReasLib.Algebra.Homology.DerivedCategory.Linear
+public import Mathlib.Algebra.Module.LocalizedModule.Away
+public import Mathlib.RingTheory.Regular.IsSMulRegular
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+public import Mathlib.Algebra.Homology.ShortComplex.Linear
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.Tactic.CrossRefAttribute

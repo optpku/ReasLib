@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,7 +16,7 @@ import ReasLib.Analysis.Normed.Lp.Dual
 import ReasLib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Analysis.Normed.Group.Bounded
 import ReasLib.Data.EReal.Supremum
-import Mathlib.Data.Real.Pointwise
+import Mathlib.Basic.Real.Pointwise
 import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
 import Mathlib.Topology.Instances.Matrix
 public import ReasLib.Analysis.AffineSpace.Hyperplane

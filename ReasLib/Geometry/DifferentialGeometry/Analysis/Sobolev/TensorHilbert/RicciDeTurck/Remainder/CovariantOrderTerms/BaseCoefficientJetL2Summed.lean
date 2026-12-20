@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.L2JetMoser
 open DifferentialGeometry.Analysis.Sobolev
 
@@ -131,9 +137,9 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_summed_to
                 ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2))) +
         2 * (Ktop * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T‖ ^ 2 +
               ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T'‖ ^ 2)) := by
-    intro i hi
+    intro i _
     obtain ⟨Hd, _hpt, hL2h, hres⟩ :=
-      hbound T T' hδ_le hδ hδ'_le hδ' hTball hT'ball i hi s hs
+      hbound T T' hδ_le hδ hδ'_le hδ' hTball hT'ball i s hs
     have hsplit := norm_sq_le_two_sub
       (iteratedCovGrad (I := I) g₀ 2 2 i
         (linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s)) Hd

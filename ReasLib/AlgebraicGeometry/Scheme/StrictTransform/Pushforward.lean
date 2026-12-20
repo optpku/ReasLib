@@ -2,14 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.StrictTransform
-public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.AffineBaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Module.SectionsWithSupport.Pushforward
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 
 /-!
 # Pushforward of strict transforms

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.CenteredTopOrderCommutator
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.MixedDerivativeH5Bounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.CurvatureCommutatorH5Bounds
@@ -21,8 +27,9 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
 open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApply ccTensorToHs deTurckMetricPrincipalDefectTotal metricPerturbationPathFromZero metricComparisonEndomorphism_pairing_balance oneMinusConnLapSmooth
-    metricPrincipalDefectCurvCoeff slotExtend)
+  (operatorFieldApply ccTensorToHs deTurckMetricPrincipalDefectTotal metricPerturbationPathFromZero
+    metricComparisonEndomorphism_pairing_balance oneMinusConnLapSmooth metricPrincipalDefectCurvCoeff
+    slotExtend)
 open DifferentialGeometry.Geometry.Curvature (pointwiseTensorCurv)
 
 variable
@@ -299,8 +306,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
       (covGrad (I := I) (M := M) g 0 2 T)
   let V := oneMinusConnLapSmooth (I := I) g 0 2
     (oneMinusConnLapSmooth (I := I) g 0 2 LT)
-  let Tr := DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
-    (I := I) g 2
+  let Tr := DifferentialGeometry.Analysis.Spectral.pureTrace g g 2
   let P20 := operatorFieldApply (I := I) (M := M) g 4 2 Tr
       (operatorFieldApply (I := I) (M := M) g 4 4
         (covGrad (I := I) (M := M) g 4 3

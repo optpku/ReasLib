@@ -2,17 +2,31 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Hom.Computations
-public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Bilimit.Lift
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Diagonal.Construction
-public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.Bilimit
-public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.Functoriality.Map.Projections
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Monomorphism
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Basic
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Cospan.Basic.Modification
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Comparison
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Projection
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.TwoCell
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
 
 /-!
 # The diagonal square of a monomorphism of algebraic stacks

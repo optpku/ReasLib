@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Path.Length

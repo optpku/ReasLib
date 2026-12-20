@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.InnerProductSpace.WeightedL2
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -97,114 +104,31 @@ instance : Zero (DirichletHs g σ) where
       (fun _ => 0) := rfl
 
 instance : Add (DirichletHs g σ) where
-  add S T :=
-    { coeff := fun i => S.coeff i + T.coeff i
-      weighted_summable := by
-        have hS := S.weighted_summable
-        have hT := T.weighted_summable
-        have h_dom : Summable
-            (fun i : DirichletLaplacianEigenIndex g =>
-              2 * (dirichletSobolevWeight i σ *
-                  (S.coeff i) ^ 2) +
-                2 * (dirichletSobolevWeight i σ *
-                  (T.coeff i) ^ 2)) :=
-          (hS.mul_left 2).add (hT.mul_left 2)
-        refine Summable.of_nonneg_of_le ?_ ?_ h_dom
-        · intro i
-          have hw : 0 ≤ dirichletSobolevWeight i σ :=
-            dirichletSobolevWeight_nonneg i σ
-          positivity
-        · intro i
-          have hw : 0 ≤ dirichletSobolevWeight i σ :=
-            dirichletSobolevWeight_nonneg i σ
-          have h_sq : (S.coeff i + T.coeff i) ^ 2 ≤
-              2 * (S.coeff i) ^ 2 + 2 * (T.coeff i) ^ 2 := by
-            nlinarith [sq_nonneg (S.coeff i - T.coeff i)]
-          calc
-            dirichletSobolevWeight i σ *
-                  (S.coeff i + T.coeff i) ^ 2
-                ≤ dirichletSobolevWeight i σ *
-                  (2 * (S.coeff i) ^ 2 + 2 * (T.coeff i) ^ 2) :=
-                  mul_le_mul_of_nonneg_left h_sq hw
-            _ = 2 * (dirichletSobolevWeight i σ *
-                    (S.coeff i) ^ 2) +
-                  2 * (dirichletSobolevWeight i σ *
-                    (T.coeff i) ^ 2) := by ring }
+  add S T := ⟨fun i => S.coeff i + T.coeff i,
+    Summable.weighted_add_sq (fun i => dirichletSobolevWeight_nonneg i σ)
+      S.weighted_summable T.weighted_summable⟩
 
 @[simp] lemma add_coeff
     (S T : DirichletHs g σ) :
     (S + T).coeff = (fun i => S.coeff i + T.coeff i) := rfl
 
 instance : Neg (DirichletHs g σ) where
-  neg S :=
-    { coeff := fun i => -S.coeff i
-      weighted_summable := by
-        have hS := S.weighted_summable
-        have h_eq :
-            (fun i : DirichletLaplacianEigenIndex g =>
-              dirichletSobolevWeight i σ *
-                (-S.coeff i) ^ 2) =
-            (fun i => dirichletSobolevWeight i σ *
-                (S.coeff i) ^ 2) := by
-          funext i; ring
-        rwa [h_eq] }
+  neg S := ⟨fun i => -S.coeff i, by simpa only [neg_sq] using S.weighted_summable⟩
 
 @[simp] lemma neg_coeff (S : DirichletHs g σ) :
     (-S).coeff = (fun i => -S.coeff i) := rfl
 
 instance : Sub (DirichletHs g σ) where
-  sub S T :=
-    { coeff := fun i => S.coeff i - T.coeff i
-      weighted_summable := by
-        have hS := S.weighted_summable
-        have hT := T.weighted_summable
-        have h_dom : Summable
-            (fun i : DirichletLaplacianEigenIndex g =>
-              2 * (dirichletSobolevWeight i σ *
-                  (S.coeff i) ^ 2) +
-                2 * (dirichletSobolevWeight i σ *
-                  (T.coeff i) ^ 2)) :=
-          (hS.mul_left 2).add (hT.mul_left 2)
-        refine Summable.of_nonneg_of_le ?_ ?_ h_dom
-        · intro i
-          have hw : 0 ≤ dirichletSobolevWeight i σ :=
-            dirichletSobolevWeight_nonneg i σ
-          positivity
-        · intro i
-          have hw : 0 ≤ dirichletSobolevWeight i σ :=
-            dirichletSobolevWeight_nonneg i σ
-          have h_sq : (S.coeff i - T.coeff i) ^ 2 ≤
-              2 * (S.coeff i) ^ 2 + 2 * (T.coeff i) ^ 2 := by
-            nlinarith [sq_nonneg (S.coeff i + T.coeff i)]
-          calc
-            dirichletSobolevWeight i σ *
-                  (S.coeff i - T.coeff i) ^ 2
-                ≤ dirichletSobolevWeight i σ *
-                  (2 * (S.coeff i) ^ 2 + 2 * (T.coeff i) ^ 2) :=
-                  mul_le_mul_of_nonneg_left h_sq hw
-            _ = 2 * (dirichletSobolevWeight i σ *
-                    (S.coeff i) ^ 2) +
-                  2 * (dirichletSobolevWeight i σ *
-                    (T.coeff i) ^ 2) := by ring }
+  sub S T := ⟨fun i => S.coeff i - T.coeff i,
+    Summable.weighted_sub_sq (fun i => dirichletSobolevWeight_nonneg i σ)
+      S.weighted_summable T.weighted_summable⟩
 
 @[simp] lemma sub_coeff
     (S T : DirichletHs g σ) :
     (S - T).coeff = (fun i => S.coeff i - T.coeff i) := rfl
 
 instance : SMul ℝ (DirichletHs g σ) where
-  smul c S :=
-    { coeff := fun i => c * S.coeff i
-      weighted_summable := by
-        have hS := S.weighted_summable
-        have h_eq :
-            (fun i : DirichletLaplacianEigenIndex g =>
-              dirichletSobolevWeight i σ *
-                (c * S.coeff i) ^ 2) =
-            (fun i => c ^ 2 * (dirichletSobolevWeight i σ *
-                (S.coeff i) ^ 2)) := by
-          funext i; ring
-        rw [h_eq]
-        exact hS.mul_left _ }
+  smul c S := ⟨fun i => c * S.coeff i, Summable.weighted_const_mul_sq c S.weighted_summable⟩
 
 @[simp] lemma smul_coeff (c : ℝ)
     (S : DirichletHs g σ) :
@@ -233,44 +157,8 @@ lemma weightedProd_summable
     Summable (fun i : DirichletLaplacianEigenIndex g =>
       dirichletSobolevWeight i σ *
         (S.coeff i * T.coeff i)) := by
-  have hS := S.weighted_summable
-  have hT := T.weighted_summable
-  have h_dom : Summable
-      (fun i : DirichletLaplacianEigenIndex g =>
-        (1 / 2) * (dirichletSobolevWeight i σ *
-            (S.coeff i) ^ 2) +
-          (1 / 2) * (dirichletSobolevWeight i σ *
-            (T.coeff i) ^ 2)) :=
-    (hS.mul_left _).add (hT.mul_left _)
-  refine Summable.of_norm_bounded h_dom ?_
-  intro i
-  have hw : 0 ≤ dirichletSobolevWeight i σ :=
-    dirichletSobolevWeight_nonneg i σ
-  have h_amgm :
-      |dirichletSobolevWeight i σ *
-          (S.coeff i * T.coeff i)| ≤
-        (1 / 2) * (dirichletSobolevWeight i σ *
-            (S.coeff i) ^ 2) +
-          (1 / 2) * (dirichletSobolevWeight i σ *
-            (T.coeff i) ^ 2) := by
-    rw [abs_mul, abs_of_nonneg hw]
-    have h_prod : |S.coeff i * T.coeff i| ≤
-        (1 / 2) * (S.coeff i) ^ 2 + (1 / 2) * (T.coeff i) ^ 2 := by
-      rw [abs_mul]
-      nlinarith [sq_nonneg (|S.coeff i| - |T.coeff i|),
-        abs_nonneg (S.coeff i), abs_nonneg (T.coeff i),
-        sq_abs (S.coeff i), sq_abs (T.coeff i)]
-    calc
-      dirichletSobolevWeight i σ *
-            |S.coeff i * T.coeff i|
-          ≤ dirichletSobolevWeight i σ *
-            ((1 / 2) * (S.coeff i) ^ 2 + (1 / 2) * (T.coeff i) ^ 2) :=
-            mul_le_mul_of_nonneg_left h_prod hw
-      _ = (1 / 2) * (dirichletSobolevWeight i σ *
-              (S.coeff i) ^ 2) +
-            (1 / 2) * (dirichletSobolevWeight i σ *
-              (T.coeff i) ^ 2) := by ring
-  simpa using h_amgm
+  exact Summable.weighted_mul_of_sq (fun i => dirichletSobolevWeight_nonneg i σ)
+    S.weighted_summable T.weighted_summable
 
 def innerFun (S T : DirichletHs g σ) : ℝ :=
   ∑' i, dirichletSobolevWeight i σ *
@@ -280,75 +168,21 @@ lemma innerFun_self (T : DirichletHs g σ) :
     innerFun T T =
       ∑' i, dirichletSobolevWeight i σ *
         (T.coeff i) ^ 2 := by
-  unfold innerFun
-  refine tsum_congr (fun i => ?_)
-  rw [sq]
+  simp only [innerFun, sq]
+
+/-- Spectral coordinates with the Sobolev weight at order σ. -/
+def coordinates : WeightedL2Coordinates (DirichletHs g σ)
+    (DirichletLaplacianEigenIndex g) where
+  weight i := dirichletSobolevWeight i σ
+  pos i := dirichletSobolevWeight_pos i σ
+  coeff := { toFun := coeff, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
+  injective := fun _ _ h => ext h
+  summable x := x.weighted_summable
 
 @[reducible] def innerCore :
     InnerProductSpace.Core ℝ
-      (DirichletHs g σ) where
-  inner S T := innerFun S T
-  conj_inner_symm S T := by
-    simp only [conj_trivial]
-    unfold innerFun
-    refine tsum_congr (fun i => ?_)
-    ring
-  re_inner_nonneg T := by
-    simp only [RCLike.re_to_real]
-    rw [show (innerFun T T) =
-      ∑' i, dirichletSobolevWeight i σ *
-        (T.coeff i) ^ 2 from innerFun_self T]
-    refine tsum_nonneg (fun i => ?_)
-    have hw : 0 ≤ dirichletSobolevWeight i σ :=
-      dirichletSobolevWeight_nonneg i σ
-    positivity
-  add_left S T U := by
-    change innerFun (S + T) U =
-      innerFun S U + innerFun T U
-    unfold innerFun
-    rw [← Summable.tsum_add
-      (weightedProd_summable S U)
-      (weightedProd_summable T U)]
-    refine tsum_congr (fun i => ?_)
-    simp only [add_coeff]
-    ring
-  smul_left S T c := by
-    simp only [conj_trivial]
-    change innerFun (c • S) T =
-      c * innerFun S T
-    unfold innerFun
-    rw [← tsum_mul_left]
-    refine tsum_congr (fun i => ?_)
-    simp only [smul_coeff]
-    ring
-  definite T hT := by
-    rw [show (innerFun T T) =
-      ∑' i, dirichletSobolevWeight i σ *
-        (T.coeff i) ^ 2 from innerFun_self T] at hT
-    have h_nonneg : ∀ i : DirichletLaplacianEigenIndex g,
-        0 ≤ dirichletSobolevWeight i σ * (T.coeff i) ^ 2 := by
-      intro i
-      have hw : 0 ≤ dirichletSobolevWeight i σ :=
-        dirichletSobolevWeight_nonneg i σ
-      positivity
-    have h_zero : ∀ i : DirichletLaplacianEigenIndex g,
-        dirichletSobolevWeight i σ * (T.coeff i) ^ 2 = 0 := by
-      intro i
-      have h_le := Summable.le_tsum T.weighted_summable i
-        (fun j _ => h_nonneg j)
-      rw [hT] at h_le
-      exact le_antisymm h_le (h_nonneg i)
-    ext i
-    have hwi : dirichletSobolevWeight i σ * (T.coeff i) ^ 2
-        = 0 := h_zero i
-    have hw_ne : dirichletSobolevWeight i σ ≠ 0 :=
-      (dirichletSobolevWeight_pos i σ).ne'
-    have h_sq : (T.coeff i) ^ 2 = 0 := by
-      rcases mul_eq_zero.mp hwi with h | h
-      · exact absurd h hw_ne
-      · exact h
-    have : T.coeff i = 0 := by nlinarith [h_sq]
-    simpa using this
+      (DirichletHs g σ) :=
+  (coordinates (g := g) (σ := σ)).innerCore
 
 instance instNormedAddCommGroup :
     NormedAddCommGroup (DirichletHs g σ) :=
@@ -396,26 +230,7 @@ lemma rescale_memℓp (T : DirichletHs g σ) :
     Memℓp (fun i : DirichletLaplacianEigenIndex g =>
       Real.sqrt (dirichletSobolevWeight i σ) *
         T.coeff i) 2 := by
-  apply memℓp_gen
-  have h_eq :
-      (fun i : DirichletLaplacianEigenIndex g =>
-        ‖Real.sqrt (dirichletSobolevWeight i σ) *
-            T.coeff i‖ ^ (2 : ℝ≥0∞).toReal) =
-      (fun i => dirichletSobolevWeight i σ *
-          (T.coeff i) ^ 2) := by
-    funext i
-    have hpr : ‖Real.sqrt (dirichletSobolevWeight i σ) *
-          T.coeff i‖ ^ (2 : ℝ≥0∞).toReal =
-        ‖Real.sqrt (dirichletSobolevWeight i σ) *
-          T.coeff i‖ ^ (2 : ℕ) := by
-      rw [show (2 : ℝ≥0∞).toReal = ((2 : ℕ) : ℝ) by norm_num,
-        Real.rpow_natCast]
-    have hsq : Real.sqrt (dirichletSobolevWeight i σ) ^ 2 =
-        dirichletSobolevWeight i σ :=
-      sq_sqrt_dirichletSobolevWeight i σ
-    rw [hpr, Real.norm_eq_abs, sq_abs, mul_pow, hsq]
-  rw [h_eq]
-  exact T.weighted_summable
+  exact (memℓp_two_sqrt_mul_iff (fun i => dirichletSobolevWeight_nonneg i σ)).mpr T.weighted_summable
 
 def rescaleToL2 (T : DirichletHs g σ) :
     lp (fun _ : DirichletLaplacianEigenIndex g => ℝ) 2 :=
@@ -435,35 +250,7 @@ lemma rescaleFromL2_weighted_summable
       dirichletSobolevWeight i σ *
         ((Real.sqrt (dirichletSobolevWeight i σ))⁻¹ *
           (f : _ → ℝ) i) ^ 2) := by
-  have hf : Summable (fun i : DirichletLaplacianEigenIndex g =>
-      ((f : _ → ℝ) i) ^ 2) := by
-    have hmem := lp.memℓp f
-    have h := hmem.summable (by norm_num : (0 : ℝ) < (2 : ℝ≥0∞).toReal)
-    have hpr : (2 : ℝ≥0∞).toReal = 2 := by norm_num
-    have h_eq :
-        (fun i : DirichletLaplacianEigenIndex g =>
-          ‖(f : _ → ℝ) i‖ ^ (2 : ℝ≥0∞).toReal) =
-        (fun i => ((f : _ → ℝ) i) ^ 2) := by
-      funext i
-      rw [hpr, Real.norm_eq_abs, ← sq_abs]
-      norm_num
-    rwa [h_eq] at h
-  have h_eq :
-      (fun i : DirichletLaplacianEigenIndex g =>
-        dirichletSobolevWeight i σ *
-          ((Real.sqrt (dirichletSobolevWeight i σ))⁻¹ *
-            (f : _ → ℝ) i) ^ 2) =
-      (fun i => ((f : _ → ℝ) i) ^ 2) := by
-    funext i
-    have hw_pos : 0 < dirichletSobolevWeight i σ :=
-      dirichletSobolevWeight_pos i σ
-    have hsq : Real.sqrt (dirichletSobolevWeight i σ) ^ 2 =
-        dirichletSobolevWeight i σ :=
-      sq_sqrt_dirichletSobolevWeight i σ
-    rw [mul_pow, inv_pow, hsq]
-    rw [← mul_assoc, mul_inv_cancel₀ hw_pos.ne', one_mul]
-  rw [h_eq]
-  exact hf
+  exact lp.summable_weighted_inv_sqrt_mul_sq f (fun i => dirichletSobolevWeight_pos i σ)
 
 def rescaleFromL2
     (f : lp (fun _ : DirichletLaplacianEigenIndex g => ℝ) 2) :
@@ -481,71 +268,10 @@ def rescaleFromL2
 
 def rescaleEquivL2 :
     DirichletHs g σ ≃ₗᵢ[ℝ]
-      lp (fun _ : DirichletLaplacianEigenIndex g => ℝ) 2 where
-  toFun := rescaleToL2
-  invFun := rescaleFromL2
-  map_add' S T := by
-    apply lp.ext
-    funext i
-    simp only [rescaleToL2, lp.coeFn_add, Pi.add_apply, add_coeff]
-    ring
-  map_smul' c T := by
-    apply lp.ext
-    funext i
-    simp only [rescaleToL2, lp.coeFn_smul, Pi.smul_apply, smul_coeff,
-      smul_eq_mul, RingHom.id_apply]
-    ring
-  left_inv T := by
-    ext i
-    simp only [rescaleFromL2_coeff, rescaleToL2_apply]
-    have hsqrt_pos :
-        0 < Real.sqrt (dirichletSobolevWeight i σ) :=
-      Real.sqrt_pos.mpr (dirichletSobolevWeight_pos i σ)
-    rw [← mul_assoc, inv_mul_cancel₀ hsqrt_pos.ne', one_mul]
-  right_inv f := by
-    apply lp.ext
-    funext i
-    simp only [rescaleToL2_apply, rescaleFromL2_coeff]
-    have hsqrt_pos :
-        0 < Real.sqrt (dirichletSobolevWeight i σ) :=
-      Real.sqrt_pos.mpr (dirichletSobolevWeight_pos i σ)
-    rw [← mul_assoc, mul_inv_cancel₀ hsqrt_pos.ne', one_mul]
-  norm_map' T := by
-    have hpr : (2 : ℝ≥0∞).toReal = 2 := by norm_num
-    have h_lp_sq :
-        ‖rescaleToL2 T‖ ^ 2 =
-          ∑' i, dirichletSobolevWeight i σ *
-            (T.coeff i) ^ 2 := by
-      have h := lp.norm_rpow_eq_tsum
-        (p := 2)
-        (E := fun _ : DirichletLaplacianEigenIndex g => ℝ)
-        (by norm_num) (rescaleToL2 T)
-      rw [hpr] at h
-      have h_lhs : ‖rescaleToL2 T‖ ^ (2 : ℝ) =
-          ‖rescaleToL2 T‖ ^ 2 := by norm_cast
-      rw [h_lhs] at h
-      rw [h]
-      refine tsum_congr (fun i => ?_)
-      have hsq :
-          Real.sqrt (dirichletSobolevWeight i σ) ^ 2 =
-            dirichletSobolevWeight i σ :=
-        sq_sqrt_dirichletSobolevWeight i σ
-      have hcast :
-          ‖(rescaleToL2 T : _ → ℝ) i‖ ^ (2 : ℝ) =
-            ‖(rescaleToL2 T : _ → ℝ) i‖ ^ (2 : ℕ) := by
-        rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-      rw [hcast, rescaleToL2_apply, Real.norm_eq_abs, sq_abs, mul_pow, hsq]
-    have h_norm_sq : ‖T‖ ^ 2 =
-        ∑' i, dirichletSobolevWeight i σ *
-          (T.coeff i) ^ 2 :=
-      norm_sq_eq_tsum T
-    have h_eq_sq :
-        ‖rescaleToL2 T‖ ^ 2 = ‖T‖ ^ 2 := by
-      rw [h_lp_sq, h_norm_sq]
-    have h1 : 0 ≤ ‖rescaleToL2 T‖ := norm_nonneg _
-    have h2 : 0 ≤ ‖T‖ := norm_nonneg T
-    have := congrArg Real.sqrt h_eq_sq
-    rwa [Real.sqrt_sq h1, Real.sqrt_sq h2] at this
+      lp (fun _ : DirichletLaplacianEigenIndex g => ℝ) 2 :=
+  (coordinates (g := g) (σ := σ)).rescaleEquiv
+    (fun T => norm_sq_eq_tsum T)
+    (rescaleFromL2) (fun _ _ => rfl)
 
 @[simp] lemma rescaleEquivL2_apply
     (T : DirichletHs g σ) :

@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.MixedModel.MixedModelIntegrable
 
 set_option autoImplicit false
@@ -65,7 +70,7 @@ lemma exists_zeroTerm_omega_eq_smul : ∃ c : ℂ, ∀ f, D.zeroTerm (V.ω g f) 
     D.isMixedLaw_comp_rho (V₀.ω g₀⁻¹ ∘L D.zeroTerm ∘L V.ω g) (by aesop) (by simp [*, ← mat_mul,
     ← D.lCoord.mul_assoc, D.lCoord_mul_mat hk]), D.exists_isAdapted_and_frame_eq 1
   obtain ⟨⟨c', ⟨⟩⟩, c, hc⟩ := h.mixedTerm_omega_vacElem, h.exists_omega_vacElem_of_isMixedLaw r
-  exact ⟨_, by simpa [rep_apply_apply] using (congr(V₀.ω g₀ <| $(V.ext_of_vacElem k (T' := (c /
+  exact ⟨_, by simpa [MonoidHom.apply_apply_eq_mul] using (congr(V₀.ω g₀ <| $(V.ext_of_vacElem k (T' := (c /
     c') • _) fun _ ↦ (V.ω_ϱ .. ▸ r 0 .. :).trans (by simp [↓hc, *, smul_smul]; field_simp)) ·))⟩
 
 /-- If g is the Levi element of a splitting attached to a in GL_p(𝔸) and g₀ in the group of V₀,

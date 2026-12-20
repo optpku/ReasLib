@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Thickening.FittingMap
 public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.MapObstruction
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Pullback.CellModel
+public import Mathlib.Algebra.Homology.BifunctorShift
+public import ReasLib.CategoryTheory.MorphismProperty.IsPreservedBy
+public import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat.TermwiseFlat
+public import ReasLib.CategoryTheory.Functor.Derived.Deformation
 public import ReasLib.AlgebraicGeometry.RingedSite.Topos.NaiveCotangent.InverseImage
 public import Mathlib.CategoryTheory.Adjunction.Additive
 public import Mathlib.Algebra.Homology.Embedding.TruncGE

@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.AlgebraicTopology.CosimplicialObject.Homotopy.DeltaOne.Functoriality
+public import ReasLib.AlgebraicTopology.CosimplicialObject.Homotopy.DeltaOne.Componentwise
 public import ReasLib.CategoryTheory.HomRel.Functor
 public import Mathlib.CategoryTheory.Quotient
 public import Mathlib.Tactic.CrossRefAttribute

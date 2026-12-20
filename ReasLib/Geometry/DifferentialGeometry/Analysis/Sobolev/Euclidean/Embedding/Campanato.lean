@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Oscillation.Campanato
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
@@ -9,7 +15,108 @@ open scoped Topology ENNReal
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
+section
+
+variable {d : ℕ}
+local notation "V" => EuclideanSpace ℝ (Fin d)
+
+private theorem isCampanatoOn_of_energy_comparison
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {Ω : Set V} {u : V → F} (hu : MemLp u 2 (volume.restrict Ω))
+    {x₀ : V} {R α C : ℝ} (hball : Metric.ball x₀ R ⊆ Ω)
+    {e : DeGiorgi.CampanatoBall x₀ R → ℝ}
+    (henergy : ∀ b, e b ≤ C * b.radius ^ ((d : ℝ) - 2 + 2 * α))
+    (hcomp : ∀ b : DeGiorgi.CampanatoBall x₀ R,
+      (∫ x in Metric.ball b.center b.radius,
+        ‖u x - ⨍ y in Metric.ball b.center b.radius, u y‖ ^ 2) ≤
+          DeGiorgi.CPoincVal d * b.radius ^ 2 * e b) :
+    IsCampanatoOn volume u x₀ R 2 α (DeGiorgi.CPoincVal d * C) := by
+  refine IsCampanatoOn.of_integral_sq hu hball ?_
+  intro x r hr hrR hs
+  let b : DeGiorgi.CampanatoBall x₀ R := ⟨(x, r), hr, hrR, hs⟩
+  have hp : 0 ≤ DeGiorgi.CPoincVal d := zero_le_one.trans (DeGiorgi.one_le_CPoincVal d)
+  refine (hcomp b).trans ((mul_le_mul_of_nonneg_left (henergy b)
+    (mul_nonneg hp (sq_nonneg _))).trans_eq ?_)
+  change DeGiorgi.CPoincVal d * r ^ 2 * (C * r ^ ((d : ℝ) - 2 + 2 * α)) = _
+  rw [finrank_euclideanSpace_fin, show (d : ℝ) + 2 * α = 2 + ((d : ℝ) - 2 + 2 * α) by ring,
+    Real.rpow_add hr 2, Real.rpow_two]
+  ring
+
+theorem isCampanatoOn_of_weak_gradient_energy
+    {Ω : Set V} {u : V → ℝ} (hu : DeGiorgi.MemW1pWitness 2 u Ω)
+    {x₀ : V} {R α C : ℝ} (hball : Metric.ball x₀ R ⊆ Ω)
+    (henergy : ∀ b : DeGiorgi.CampanatoBall x₀ R,
+      (∫ x in Metric.ball b.center b.radius, ‖hu.weakGrad x‖ ^ 2) ≤
+        C * b.radius ^ ((d : ℝ) - 2 + 2 * α)) :
+    IsCampanatoOn volume u x₀ R 2 α (DeGiorgi.CPoincVal d * C) := by
+  refine isCampanatoOn_of_energy_comparison hu.memLp hball henergy fun b => ?_
+  simp only [Real.norm_eq_abs, sq_abs]
+  exact integral_sub_average_sq_le_CPoincVal_mul_radius_sq_mul_weakGrad b.radius_pos
+    (hu.restrict Metric.isOpen_ball (b.subset_ball.trans hball))
+
+/-- A single estimate for all target coordinates, without a factor depending
+on the number of components. -/
+theorem isCampanatoOn_of_vector_gradient_energy
+    {ι : Type*} [Fintype ι] {Ω : Set V} {u : V → EuclideanSpace ℝ ι}
+    (hu : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => u x i) Ω)
+    {x₀ : V} {R α C : ℝ} (hball : Metric.ball x₀ R ⊆ Ω)
+    (henergy : ∀ b : DeGiorgi.CampanatoBall x₀ R,
+      (∑ i, ∫ x in Metric.ball b.center b.radius, ‖(hu i).weakGrad x‖ ^ 2) ≤
+        C * b.radius ^ ((d : ℝ) - 2 + 2 * α)) :
+    IsCampanatoOn volume u x₀ R 2 α (DeGiorgi.CPoincVal d * C) := by
+  have hm : MemLp u 2 (volume.restrict Ω) := MemLp.of_eval_piLp fun i => (hu i).memLp
+  exact isCampanatoOn_of_energy_comparison hm hball henergy fun b =>
+    integral_norm_sub_average_sq_le_CPoincVal_mul_radius_sq_mul_weakGrad b.radius_pos
+      fun i => (hu i).restrict Metric.isOpen_ball (b.subset_ball.trans hball)
+
+end
+
 local notation "E" => EuclideanSpace ℝ (Fin 2)
+
+theorem campanato_bound_of_isCampanatoOn
+    {u : E → ℝ} {x₀ : E} {R α C : ℝ} (h : IsCampanatoOn volume u x₀ R 2 α C)
+    (hC : 0 ≤ C) : DeGiorgi.HasCampanatoBound u x₀ R α (Real.sqrt (C / Real.pi)) := by
+  intro b
+  have hm := (h b.radius_pos b.radius_le b.subset_ball).1
+  let _ : IsFiniteMeasure (volume.restrict (Metric.ball b.center b.radius)) :=
+    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
+  refine ⟨hm.integrable (by norm_num), ?_⟩
+  have hvol : volume.real (Metric.ball (0 : E) 1) = Real.pi := by
+    simp [Measure.real, EuclideanSpace.volume_ball_fin_two, Real.pi_pos.le]
+  have hmean := h.meanOscillation_le (by norm_num) hC b.radius_pos b.radius_le b.subset_ball
+  unfold DeGiorgi.campanatoBallValue
+  rw [Real.inv_rpow b.radius_pos.le, inv_mul_le_iff₀ (Real.rpow_pos_of_pos b.radius_pos _),
+    mul_comm, Real.sqrt_eq_rpow, one_div]
+  simpa only [hvol, Real.norm_eq_abs] using hmean
+
+theorem campanato_bound_of_mean_square_decay
+    {Ω : Set E} {u : E → ℝ} (hu : MemLp u 2 (volume.restrict Ω))
+    {x₀ : E} {R α C : ℝ} (hball : Metric.ball x₀ R ⊆ Ω) (hC : 0 ≤ C)
+    (henergy : ∀ b : DeGiorgi.CampanatoBall x₀ R,
+      (∫ x in Metric.ball b.center b.radius,
+        (u x - ⨍ y in Metric.ball b.center b.radius, u y) ^ 2) ≤
+        C * b.radius ^ (2 + 2 * α)) :
+    DeGiorgi.HasCampanatoBound u x₀ R α (Real.sqrt (C / Real.pi)) := by
+  refine campanato_bound_of_isCampanatoOn (IsCampanatoOn.of_integral_sq hu hball ?_) hC
+  intro x r hr hrR hs
+  let b : DeGiorgi.CampanatoBall x₀ R := ⟨(x, r), hr, hrR, hs⟩
+  simpa only [finrank_euclideanSpace_fin, Nat.cast_ofNat, Real.norm_eq_abs, sq_abs]
+    using! henergy b
+
+theorem campanato_bound_of_weak_gradient_energy_sharp
+    {Ω : Set E} {u : E → ℝ} (hu : DeGiorgi.MemW1pWitness 2 u Ω)
+    {x₀ : E} {R α C : ℝ} (hball : Metric.ball x₀ R ⊆ Ω) (hC : 0 ≤ C)
+    (henergy : ∀ b : DeGiorgi.CampanatoBall x₀ R,
+      (∫ x in Metric.ball b.center b.radius, ‖hu.weakGrad x‖ ^ 2) ≤
+        C * b.radius ^ (2 * α)) :
+    DeGiorgi.HasCampanatoBound u x₀ R α
+      (2 * Real.sqrt (C / Real.pi)) := by
+  have h := isCampanatoOn_of_weak_gradient_energy (C := C) (α := α) hu hball
+    (by simpa using henergy)
+  rw [DeGiorgi.CPoincVal_two] at h
+  have he := campanato_bound_of_isCampanatoOn h (by positivity)
+  rwa [mul_div_assoc, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4),
+    show Real.sqrt 4 = 2 by norm_num] at he
 
 theorem exists_campanato_bound_of_weak_gradient_energy
     {Ω : Set E} {u : E → ℝ} (hu : DeGiorgi.MemW1pWitness 2 u Ω)
@@ -18,101 +125,8 @@ theorem exists_campanato_bound_of_weak_gradient_energy
       (∫ x in Metric.ball b.center b.radius, ‖hu.weakGrad x‖ ^ 2) ≤
         C * b.radius ^ (2 * α)) :
     ∃ Ccamp : ℝ, 0 ≤ Ccamp ∧ DeGiorgi.HasCampanatoBound u x₀ R α Ccamp := by
-  have hp : 0 ≤ DeGiorgi.CPoincVal 2 :=
-    (DeGiorgi.C_poinc_val_pos (by norm_num : 0 < (2 : ℕ))).le
-  refine ⟨DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi),
-    mul_nonneg hp (Real.sqrt_nonneg _), ?_⟩
-  intro b
-  let r : ℝ := b.radius
-  let B : Set E := Metric.ball b.center r
-  let μ : Measure E := volume.restrict B
-  have hr : 0 < r := b.radius_pos
-  have hBΩ : B ⊆ Ω := b.subset_ball.trans hball
-  let huB : DeGiorgi.MemW1pWitness 2 u B := hu.restrict Metric.isOpen_ball hBΩ
-  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
-  have huLp : MemLp u 2 μ := huB.memLp
-  have huInt : IntegrableOn u B := huLp.integrable (by norm_num)
-  refine ⟨huInt, ?_⟩
-  let m : ℝ := ⨍ y in B, u y
-  let J : ℝ := ∫ x in B, |u x - m|
-  let Q : ℝ := ∫ x in B, (u x - m) ^ 2
-  let t : ℝ := r ^ α
-  have ht : 0 < t := Real.rpow_pos_of_pos hr α
-  have hosc : MemLp (fun x => u x - m) 2 μ := huLp.sub (memLp_const m)
-  have hsq : IntegrableOn (fun x => (u x - m) ^ 2) B := hosc.integrable_sq
-  have hIone : (∫ x in B, (1 : ℝ)) = volume.real B := by simp
-  have hcs : J ^ 2 ≤ volume.real B * Q := by
-    have hh := DeGiorgi.weighted_power_mean_setIntegral
-      (μ := volume) (s := B) (show MeasurableSet B from Metric.isOpen_ball.measurableSet)
-      (p := (2 : ℝ)) (by norm_num)
-      (f := fun x => |u x - m|) (w := fun _ => (1 : ℝ))
-      (fun x => abs_nonneg _) (fun _ => zero_le_one)
-      (by simpa only [Real.norm_eq_abs] using hosc.norm.aemeasurable)
-      (show IntegrableOn (fun _ : E => (1 : ℝ)) B from integrable_const 1)
-      (by simpa only [Real.rpow_two, mul_one, sq_abs] using hsq)
-    simp only [mul_one, Real.rpow_two, sq_abs,
-      show (2 : ℝ) - 1 = 1 by norm_num, Real.rpow_one, hIone] at hh
-    exact hh
-  have hvolume : volume.real B = Real.pi * r ^ 2 := by
-    simp only [B, Measure.real, EuclideanSpace.volume_ball_fin_two,
-      ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal hr.le,
-      ENNReal.toReal_ofReal Real.pi_pos.le]
-    ring
-  have hrpow : r ^ (2 * α) = t ^ 2 := by
-    dsimp only [t]
-    rw [mul_comm (2 : ℝ) α, Real.rpow_mul hr.le, Real.rpow_two]
-  have hvar := integral_sub_average_sq_le_radius_sq_mul_weakGrad hr huB
-  change Q ≤ (DeGiorgi.CPoincVal 2) ^ 2 * r ^ 2 *
-    ∫ x in B, ‖hu.weakGrad x‖ ^ 2 at hvar
-  have hE : (∫ x in B, ‖hu.weakGrad x‖ ^ 2) ≤ C * t ^ 2 := by
-    have h := henergy b
-    change (∫ x in B, ‖hu.weakGrad x‖ ^ 2) ≤ C * r ^ (2 * α) at h
-    rwa [hrpow] at h
-  have hQ : Q ≤ (DeGiorgi.CPoincVal 2) ^ 2 * r ^ 2 * C * t ^ 2 := by
-    calc
-      Q ≤ (DeGiorgi.CPoincVal 2) ^ 2 * r ^ 2 *
-          ∫ x in B, ‖hu.weakGrad x‖ ^ 2 := hvar
-      _ ≤ (DeGiorgi.CPoincVal 2) ^ 2 * r ^ 2 * (C * t ^ 2) :=
-        mul_le_mul_of_nonneg_left hE (mul_nonneg (sq_nonneg _) (sq_nonneg _))
-      _ = _ := by ring
-  have hJnonneg : 0 ≤ J := integral_nonneg fun x => abs_nonneg _
-  have hJsq : J ^ 2 ≤
-      (DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi) * t * (Real.pi * r ^ 2)) ^ 2 := by
-    calc
-      J ^ 2 ≤ (Real.pi * r ^ 2) * Q := by simpa only [hvolume] using hcs
-      _ ≤ (Real.pi * r ^ 2) *
-          ((DeGiorgi.CPoincVal 2) ^ 2 * r ^ 2 * C * t ^ 2) :=
-        mul_le_mul_of_nonneg_left hQ (mul_nonneg Real.pi_pos.le (sq_nonneg _))
-      _ = _ := by
-        simp only [mul_pow, Real.sq_sqrt (div_nonneg hC Real.pi_pos.le)]
-        field_simp [Real.pi_pos.ne']
-  have hJ : J ≤ DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi) * t *
-      (Real.pi * r ^ 2) :=
-    (sq_le_sq₀ hJnonneg (by positivity)).mp hJsq
-  change r⁻¹ ^ α * (⨍ x in B, |u x - m|) ≤
-    DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi)
-  rw [setAverage_eq, hvolume, smul_eq_mul]
-  change r⁻¹ ^ α * ((Real.pi * r ^ 2)⁻¹ * J) ≤ _
-  calc
-    _ ≤ r⁻¹ ^ α * ((Real.pi * r ^ 2)⁻¹ *
-        (DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi) * t * (Real.pi * r ^ 2))) := by
-      exact mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left hJ (by positivity))
-        (Real.rpow_nonneg (inv_nonneg.mpr hr.le) α)
-    _ = DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi) := by
-      rw [Real.inv_rpow hr.le α]
-      dsimp only [t]
-      field_simp [hr.ne', Real.pi_pos.ne', (Real.rpow_pos_of_pos hr α).ne']
-
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
-
-end
-
-noncomputable section
-open Set Filter MeasureTheory
-open scoped Topology ENNReal
-
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+  exact ⟨_, mul_nonneg (by norm_num) (Real.sqrt_nonneg _),
+    campanato_bound_of_weak_gradient_energy_sharp hu hball hC henergy⟩
 
 variable {ι : Type*} [Fintype ι]
 local notation "V" => EuclideanSpace ℝ (Fin 2)

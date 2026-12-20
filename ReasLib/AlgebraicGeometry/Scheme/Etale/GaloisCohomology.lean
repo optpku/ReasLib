@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -16,7 +17,6 @@ public import Mathlib.CategoryTheory.Sites.Whiskering
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain.ExactFirst
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.StalkGaloisModule
-public import ReasLib.AlgebraicGeometry.Scheme.Etale.GaloisInvariants
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.DerivedInvariants
 public import ReasLib.RepresentationTheory.Homological.ContCohomology.DiscreteCochains
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.GlobalSections

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalCapChart
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCollapse
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Insertion.Profile
@@ -176,7 +182,7 @@ def toStaticCapWitness (hD : 0 < D) :
     refine ⟨U, hU, L, ?_⟩
     intro y hy z hz
     change riemannianEDistOf liftedMetric (e (w.collapse y)) (e (w.collapse z)) ≤ _
-    rw [DifferentialGeometry.Geometry.Metric.edistOf_pullbackMetricCross]
+    rw [DifferentialGeometry.riemannianEDistOf_pullbackMetricCross]
     simp only [Diffeomorph.symm_apply_apply]
     exact hL y hy z hz
   · intro γ a b _ hγ _
@@ -186,7 +192,7 @@ def toStaticCapWitness (hD : 0 < D) :
         DifferentialGeometry.Geometry.riemannianCurveVariation g (fun t => d.oriented.map (γ t).1) a b
     unfold DifferentialGeometry.Geometry.riemannianCurveVariation
     simp only [liftedMetric, Function.comp_apply,
-      DifferentialGeometry.Geometry.Metric.edistOf_pullbackMetricCross,
+      DifferentialGeometry.riemannianEDistOf_pullbackMetricCross,
       Diffeomorph.symm_apply_apply]
     exact h
 

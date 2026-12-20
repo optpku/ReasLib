@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,9 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CohenMacaulay
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
-public import ReasLib.RingTheory.CohenMacaulay.Fiber.BaseChange
+public import ReasLib.RingTheory.Algebra.TensorProduct.PrimeSpectrum
+public import ReasLib.RingTheory.CohenMacaulay.Fiber.Locus
+public import ReasLib.RingTheory.RingHom.Fiber.BaseChange
 
 /-!
 # The Cohen--Macaulay locus of a scheme morphism

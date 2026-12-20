@@ -2,11 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.BaseChange.Comparison.At
+public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Model.RHom.At
+public import ReasLib.CategoryTheory.Monoidal.Closed.PullbackComparison.Natural
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
 public import ReasLib.CategoryTheory.Monoidal.Functor.TensorComparison
 import Mathlib.Tactic.CrossRefAttribute

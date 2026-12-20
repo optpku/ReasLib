@@ -2,14 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ElementaryDistinguishedSquare
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.OpenImmersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Closed.InverseImage
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Glueing
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.LowerShriek

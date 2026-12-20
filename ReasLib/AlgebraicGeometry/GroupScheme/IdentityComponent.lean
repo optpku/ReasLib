@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupScheme.Connected
-public import ReasLib.AlgebraicGeometry.GroupScheme.GeometricallyIrreducible
+public import ReasLib.AlgebraicGeometry.Group.ResidueField
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
+public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import ReasLib.AlgebraicGeometry.GroupScheme.QuasiCompact
 public import ReasLib.AlgebraicGeometry.GroupScheme.Subgroup.Factorization
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.ConnectedComponent

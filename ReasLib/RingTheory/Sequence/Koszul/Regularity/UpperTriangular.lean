@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,8 +11,10 @@ module
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
-public import ReasLib.RingTheory.MvPolynomial.LinearForm
-public import ReasLib.RingTheory.Sequence.Koszul.Regularity
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Cech.Torsion
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import ReasLib.RingTheory.Sequence.Koszul.Family
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

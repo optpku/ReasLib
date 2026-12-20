@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,16 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.HigherDirectImage
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent.OpenImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Union
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
+public import ReasLib.AlgebraicGeometry.Scheme.Normal.Nagata.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Support
+public import ReasLib.RingTheory.AdicCompletion.Noetherian
+public import ReasLib.RingTheory.FormalFiber.PRing
+public import ReasLib.RingTheory.FormalFiber.Serre
 
 /-!
 # Infinitesimal fibres over a local ring

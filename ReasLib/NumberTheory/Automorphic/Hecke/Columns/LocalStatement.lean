@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.Hecke.Columns.SizeEstimates
 import ReasLib.NumberTheory.Automorphic.Hecke.Columns.MarkedPrimeType
 
@@ -101,7 +106,7 @@ lemma Data.IsGoodDatum.exists_hecke_transfer (hΛ : D.IsMarked Λ) l (hl : l ∈
       @id (‖ιₚ x‖ ≤ 1) x.2,
     ← log_nonpos_iff (by bound)]
   simp (disch := positivity) [log_mul, log_div, (D.ceilLogM p).cast_choose_two ℝ, deltaP]
-  grw [← D.n_mono hj, f, numInfPlaces, ← orderOf_le_card_univ, o,
+  grw [← D.n_mono hj, f, NumberField.numInfPlaces, ← orderOf_le_card_univ, o,
     ← sub_nonneg]; simp; ring_nf; bound
 
 /-- For good Ψ, p prime to the modulus of ϑ, marked Λ, x in the support of Ψ, and g_l in

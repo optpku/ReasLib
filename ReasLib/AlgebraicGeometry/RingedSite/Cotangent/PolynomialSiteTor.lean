@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
-public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.LeftDerived
+public import Mathlib.CategoryTheory.Abelian.LeftDerived
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Additive
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Projective
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Tensor
 public import ReasLib.AlgebraicGeometry.RingedSite.Cotangent.PolynomialSiteVanishing
 

@@ -1,4 +1,11 @@
-import ReasLib.Analysis.Calculus.PartialDerivComm
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Measure.Haar.RelativeIndex
+import ReasLib.RepresentationTheory.Hecke.Level
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

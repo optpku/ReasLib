@@ -4,28 +4,41 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/Counterexamples/LocalHom.lean
+-/
+
 module
 
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
-/-!
-# Local maps into prime localizations
-
-This leaf packages the standard maximal-ideal criterion for a map from a local
-ring into a localization at a prime.  Mathlib supplies the two primitive facts:
-`IsLocalRing.local_hom_TFAE` and `Localization.AtPrime.under_maximalIdeal`.
-The criterion below is their map-level prime-localization specialization.
--/
+/-! # When localization at a prime is a local homomorphism -/
 
 @[expose] public section
 
-universe u v
+open IsLocalRing
 
-namespace Localization.AtPrime
+namespace IsLocalization.AtPrime
 
-variable {A : Type u} {S : Type v}
-variable [CommRing A] [IsLocalRing A] [CommRing S]
+/-- Localization of a local ring at a prime is a local homomorphism exactly at
+its maximal ideal. This applies to any model of the localization. -/
+@[stacks 0H70]
+theorem isLocalHom_iff {R : Type*} [CommRing R] [IsLocalRing R] (p : Ideal R) [p.IsPrime]
+    (S : Type*) [CommRing S] [Algebra R S] [IsLocalization.AtPrime S p] [IsLocalRing S] :
+    IsLocalHom (algebraMap R S) ↔ p = maximalIdeal R := by
+  refine ((local_hom_TFAE (algebraMap R S)).out 1 5).trans ?_
+  change (maximalIdeal S).under R = maximalIdeal R ↔ _
+  rw [IsLocalization.AtPrime.under_maximalIdeal S p]
 
-end Localization.AtPrime
+/-- For a local domain the map to its fraction field is local exactly when the
+domain is a field. -/
+theorem isLocalHom_bot_iff {R : Type*} [CommRing R] [IsDomain R] [IsLocalRing R] :
+    IsLocalHom (algebraMap R (Localization.AtPrime (⊥ : Ideal R))) ↔ IsField R := by
+  rw [isLocalHom_iff (⊥ : Ideal R), eq_comm, isField_iff_maximalIdeal_eq]
+
+end IsLocalization.AtPrime

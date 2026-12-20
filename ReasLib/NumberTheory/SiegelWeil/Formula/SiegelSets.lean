@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Unramified.HeckeTransfer
 import ReasLib.NumberTheory.SiegelWeil.Formula.ZeroTermHeight
 
@@ -34,7 +39,7 @@ lemma eq_zero_of_le_tsum_zeroTerm {E n m p} [Field E] [CMType E] {s t} [WeilData
       f) (by simpa [D.card_eq]) ((hasWeight_upsilonU1_pow (card n / 2)).charUnramifiedAt rfl rfl)
       (HasWeight.one.charUnramifiedAt rfl rfl) hw hf (.pi fun g ↦
       (ℓ ∘L splitWeil S T (g, 1)).1) (finRightRep ..) 1 fun x h ↦
-      funext fun g ↦ .trans (by simp [splitWeil, rep_apply_apply]) (hℓ h _)
+      funext fun g ↦ .trans (by simp [splitWeil, MonoidHom.apply_apply_eq_mul]) (hℓ h _)
     simpa [(isSphericalWith_trivialHecke ..).2, ↓heckePolyOp_eq_sum hw h, frobValue,
       AutChar.spaceChar, ← pow_mul, atUnif, finPart,
       D.card_eq, mul_sum, ← mul_assoc, -Prod.forall, -map_inv] using (congr(‖$(H (-1)) ·‖))
@@ -59,9 +64,9 @@ lemma eq_zero_of_le_tsum_zeroTerm {E n m p} [Field E] [CMType E] {s t} [WeilData
         (hk ▸ one_lt_pow₀ h hm.ne_bot)) ⟨0, by simpa using card_pos.trans_eq D.card_eq⟩)
       <;> intros <;> positivity
   simp [↓fun u ↦ (by rewrite [← Prod.mk_one_mul_mk_one, pairWeil_apply, G.onHom.map_mul,
-    ← rep_apply_apply, ← projOn_vacElem (S := {w}), ← name_boxIndicator, show G.onHom (_, 1) =
+    ← MonoidHom.apply_apply_eq_mul, ← projOn_vacElem (S := {w}), ← name_boxIndicator, show G.onHom (_, 1) =
     _ from onHom_fin .., ω_name_on, map_smul, map_smul, map_smul, ← mul_inv_cancel_left _ (G.onHom
-    (g, _)), ← rep_apply_apply] <;> (try erw [RingHom.map_mul, ← Circle.coe_inv_eq_conj, (omega_name
+    (g, _)), ← MonoidHom.apply_apply_eq_mul] <;> (try erw [RingHom.map_mul, ← Circle.coe_inv_eq_conj, (omega_name
     ..).2, (θ _).comp_apply, sourceTerm_zero, ← mixedTerm_zero, ← mulVec_zero (1 : GL _ _).1⁻¹ᴴ,
     ← finVec_zero, (exists_isAdapted_and_frame_eq ..).choose_spec.1.omega_name_of_isMixedLaw
     isMixedLaw_mixedTerm _ _ _ ((IsSchwartzBruhat.comp_mulVec _).comp_mulVec _),
@@ -175,11 +180,11 @@ lemma exists_summable_zeroTerm_bound (hm : 2 * card p < card m) :
     ext <;> simp [l.symm, ← map_inv, add_sub_add_comm, mul_add, twoAtInfinity, field]⟩,
     (· ⟨_, inv_mem_inv.2 (epsilon_spec ⟨_, E₁ L⟩), _, E₁ L, by simp⟩)⟩) fun L l M m ↦
     by simp +contextual [Q, radicalElt, ← Matrix.map_add, l.trans m.symm, ← (k L).congr (k M)])
-  refine ⟨_, summable_toReal (f := fun L ↦ R / ((2 ^ numInfPlaces E) ^ ∑ i, t L i) ^ card m)
+  refine ⟨_, summable_toReal (f := fun L ↦ R / ((2 ^ NumberField.numInfPlaces E) ^ ∑ i, t L i) ^ card m)
     (ne_of_lt ?_), fun x L ↦ (_ ∘L _).opNorm_le_bound toReal_nonneg ?_⟩
   grw [← tsum_fiberwise _ t, tsum_congr fun z ↦ by rw [tsum_congr (by rw [·.2]), tsum_set_const],
     hB, tsum_congr (g := (C * F * R * ∏ i, (.ofReal (2 ^ (2 * card p) / 2 ^ card m)
-    ^ numInfPlaces E) ^ · i)) fun t ↦ by simp [toNat_add, division_def,
+    ^ NumberField.numInfPlaces E) ^ · i)) fun t ↦ by simp [toNat_add, division_def,
              prod_pow_eq_pow_sum, ← mul_sum, ENNReal.inv_pow]; ring, ENNReal.tsum_mul_left,
     tsum_prod_le_prod_tsum]
   simp [mul_lt_top_iff, hC.lt_top, div_lt_one, pow_lt_one_iff, pow_lt_pow_right₀, *]

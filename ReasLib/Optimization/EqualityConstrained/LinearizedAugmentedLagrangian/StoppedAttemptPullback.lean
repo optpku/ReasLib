@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -93,7 +95,7 @@ theorem pullSample_iIndepFun
       (fun ki : ℕ × ℕ ↦ pullSample attempt phi ki.1 ki.2) P' := by
   have hMeasurable : AEMeasurable
       (fun (omega : Ω) (ki : ℕ × ℕ) ↦ attempt.sample ki.1 ki.2 omega) P := by
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     intro ki
     exact (attempt.measurable_sample ki.1 ki.2).aemeasurable
   have hPull := attempt.independent_sample.comp_measurePreserving hphi hMeasurable
@@ -123,7 +125,7 @@ theorem pullState_indep_pullSample
     (attempt.measurable_state k.castSucc).aemeasurable
   have hBatch : AEMeasurable
       (fun (omega : Ω) (i : ℕ) ↦ attempt.sample k i omega) P := by
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     intro i
     exact (attempt.measurable_sample k i).aemeasurable
   have hPull := (attempt.independent_state_sample k).comp_measurePreserving hphi hState hBatch

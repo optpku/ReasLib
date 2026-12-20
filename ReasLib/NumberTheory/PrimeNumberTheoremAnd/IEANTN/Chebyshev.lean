@@ -1,13 +1,17 @@
+/-
+Source: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+-/
+
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Data.Rat.Cast.OfScientific
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.NumberTheory.Chebyshev
+import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.Tactic.NormNum.BigOperators
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.IEANTN.LogTables
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.IEANTN.SecondaryDefinitions
-import LeanCert.CertifiedBounds.Chebyshev
-import LeanCert.Tactic.IntervalAuto
+import ReasLib.NumberTheory.ExplicitBounds
+import Architect
+import ReasLib.NumberTheory.Chebyshev.LcmBounds
 
 blueprint_comment /--
 \section{Chebyshev's estimates}\label{chebyshev-estimates-sec}
@@ -18,7 +22,7 @@ namespace Chebyshev
 
 open Real Finsupp Finset
 open ArithmeticFunction hiding log
-open LogTables
+open ExplicitBounds
 
 attribute [local fun_prop] DifferentiableAt.differentiableWithinAt
 
@@ -114,7 +118,7 @@ theorem T.ge (x : ℝ) (hx : 1 ≤ x) : T x ≥ x * log x - x + 1 - log x := by
 theorem T.eq_sum_Lambda (x : ℝ) : T x = ∑ n ∈ Icc 1 ⌊x⌋₊, Λ n * ⌊x / n⌋₊ := by
   unfold T
   simp_rw [← log_apply, ← vonMangoldt_mul_zeta]
-  rw [← Ioc_eq_Icc, sum_Ioc_mul_zeta_eq_sum]
+  rw [(show Finset.Icc 1 ⌊x⌋₊ = Ioc 0 ⌊x⌋₊ from Icc_succ_left_eq_Ioc 0 _), sum_Ioc_mul_zeta_eq_sum]
   simp [Nat.floor_div_natCast]
 
 @[blueprint
@@ -288,7 +292,7 @@ noncomputable def U (x : ℝ) : ℝ := ν.sum (fun m w ↦ w * T (x/m))
   (discussion := 837)]
 theorem psi_ge_weighted (x : ℝ) (hx : x > 0) : ψ x ≥ U x := by
   unfold U psi
-  rw [T.weighted_eq_sum, ← Ioc_eq_Icc]
+  rw [T.weighted_eq_sum, (show Finset.Icc 1 ⌊x⌋₊ = Ioc 0 ⌊x⌋₊ from Icc_succ_left_eq_Ioc 0 _)]
   gcongr with i
   have := E_nu_bound (x / i) (div_nonneg hx.le (by simp))
   grw [this.2, mul_one]
@@ -302,7 +306,7 @@ theorem psi_ge_weighted (x : ℝ) (hx : x > 0) : ψ x ≥ U x := by
   (discussion := 838)]
 theorem psi_diff_le_weighted (x : ℝ) (hx : x > 0) : ψ x - ψ (x / 6) ≤ U x := by
   unfold U psi
-  rw [T.weighted_eq_sum, ← Ioc_eq_Icc]
+  rw [T.weighted_eq_sum, (show Finset.Icc 1 ⌊x⌋₊ = Ioc 0 ⌊x⌋₊ from Icc_succ_left_eq_Ioc 0 _)]
   have subset : Ioc 0 ⌊x / 6⌋₊ ⊆ Ioc 0 ⌊x⌋₊ := by
     apply Ioc_subset_Ioc_right
     gcongr
@@ -338,7 +342,8 @@ lemma a_simpl : a = (7/15) * Real.log 2 + (3/10) * Real.log 3 + (1/6) * Real.log
   (discussion := 839)]
 theorem a_bound : a ∈ Set.Icc 0.92129 0.92130 := by
   norm_num [Chebyshev.a_simpl]
-  constructor <;> nlinarith [log_2_gt, log_2_lt, log_3_gt, log_3_lt, log_5_gt, log_5_lt]
+  constructor <;> linarith [log_two_gt_d9, log_two_lt_d9, log_three_gt_d9,
+    log_three_lt_d9, log_five_gt_d9, log_five_lt_d9]
 
 noncomputable def e (x : ℝ) : ℝ :=
   (T x - (x * log x - x + 1))
@@ -437,7 +442,7 @@ theorem U_bound (x : ℝ) (hx : 30 ≤ x) : |U x - a * x| ≤ 5 * log x - 5 := b
     have hsum_eq : ν.sum (fun m w ↦ |w| * log (m : ℝ)) = log 2 + log 3 + log 5 + log 30 := by
       rw [expand_sum _ (by intros; simp)]
       simp [log_one]
-    linarith [log_2_gt, log_3_gt, log_5_gt, log_30_gt]
+    linarith [log_two_gt_d9, log_three_gt_d9, log_five_gt_d9, log_30_gt]
   grw [hgeq6]; rw [habs]; linarith
 
 @[blueprint
@@ -462,40 +467,12 @@ theorem psi_diff_upper (x : ℝ) (hx : 30 ≤ x) : ψ x - ψ (x / 6) ≤ a * x +
   have h2 := abs_sub_le_iff.mp (U_bound x hx)
   linarith [psi_diff_le_weighted x (by linarith), h2.2]
 
--- Proof splits into many cases
-@[blueprint
+attribute [blueprint
   "psi-num"
   (title := "Numerical bound for $\\psi(x)$ for very small $x$")
-  (statement := /-- For $0 < x \leq 30$, we have $\psi(x) \leq 1.015 x$. -/)
-  (proof := /-- Numerical check (the maximum occurs at $x=19$).  One only needs to check the case when $x$ is a prime power.-/)
-  (latexEnv := "sublemma")]
-theorem psi_num (x : ℝ) (hx : x > 0) (hx2 : x ≤ 30) : ψ x ≤ 1.015 * x := by
-  suffices ∀ n ∈ Icc (0 : ℕ) 30, ψ n ≤ 1.015 * n by
-    rw [psi_eq_psi_coe_floor]
-    grw [this]
-    · gcongr
-      exact Nat.floor_le hx.le
-    · simp only [mem_Icc, zero_le, true_and]
-      exact Nat.floor_le_of_le hx2
-  unfold psi
-  have primes : Λ 2 = log 2 ∧ Λ 3 = log 3 ∧ Λ 5 = log 5 ∧ Λ 7 = log 7 ∧ Λ 11 = log 11 ∧ Λ 13 = log 13 ∧ Λ 17 = log 17 ∧ Λ 19 = log 19 ∧ Λ 23 = log 23 ∧ Λ 29 = log 29 := by
-    split_ands <;> exact vonMangoldt_apply_prime (by decide)
-  have lam_pow : (Λ (2 ^ 2) = log 2) ∧ Λ (2 ^ 3) = log 2 ∧ Λ (2 ^ 4) = log 2 ∧ Λ (3 ^ 2) = log 3 ∧ Λ (3 ^ 3) = log 3 ∧ Λ (5 ^ 2) = log 5:= by
-    split_ands <;> rw [vonMangoldt_apply_pow (by norm_num)] <;> (try rw [primes.1]) <;> simp_all
-  have comps : Λ 6 = 0 ∧ Λ 10 = 0 ∧ Λ 12 = 0 ∧ Λ 14 = 0 ∧ Λ 15 = 0 ∧ Λ 18 = 0 ∧ Λ 20 = 0 ∧ Λ 21 = 0 ∧ Λ 22 = 0 ∧ Λ 24 = 0 ∧ Λ 26 = 0 ∧ Λ 28 = 0 ∧ Λ 30 = 0 := by
-    split_ands <;> rw [vonMangoldt_eq_zero_iff, isPrimePow_nat_iff_bounded_log] <;> decide
-  intro n hn
-  fin_cases hn
-  · simp
-  · simp; norm_num
-  all_goals
-    simp_all only [gt_iff_lt, Nat.reducePow, zero_add, Nat.reduceAdd, Nat.cast_ofNat,
-      Nat.floor_ofNat, zero_le, sum_Ioc_succ_top, Nat.Ioc_succ_singleton, sum_singleton,
-      vonMangoldt_apply_one, add_zero]
-    try grw [log_2_lt]; try grw [log_3_lt]; try grw [log_5_lt]; try grw [log_7_lt]
-    try grw [log_11_lt]; try grw [log_13_lt]; try grw [log_17_lt]; try grw [log_19_lt]
-    try grw [log_23_lt]; try grw [log_29_lt]
-    norm_num
+  (statement := /-- For $0 \leq x \leq 30$, we have $\psi(x) \leq 1.0143 x$. -/)
+  (proof := /-- Bound an integer power of the least common multiple of the first $n$ integers at every prefix. Take logarithms and use the floor of $x$. -/)
+  (latexEnv := "sublemma")] Chebyshev.psi_le_small
 
 @[blueprint
   "psi-upper"
@@ -559,9 +536,9 @@ theorem psi_upper (x : ℝ) (hx : 30 ≤ x) : ψ x ≤ 6 * a * x / 5 + (log (x/5
       gcongr
       · norm_num
       · exact Nat.sub_one_lt_floor _|>.le
-  grw [psi_num _ (by simp; linarith) this]
+  grw [Chebyshev.psi_le_small (by positivity) this]
   calc
-  _ = 6 * a * x / 5 - x * (1 / 6) ^ n * (a * 1 / (5 / 6) - 1.015) + n * (5 * log x - 5) := by
+  _ = 6 * a * x / 5 - x * (1 / 6) ^ n * (a * 1 / (5 / 6) - 1.0143) + n * (5 * log x - 5) := by
     ring_nf
     congr
     norm_num
@@ -577,37 +554,12 @@ theorem psi_upper (x : ℝ) (hx : 30 ≤ x) : ψ x ≤ 6 * a * x / 5 + (log (x/5
       exact le_log_iff_exp_le (by linarith)|>.mpr (by linarith [exp_one_lt_three])
     · exact Nat.floor_le (by bound)
 
-set_option linter.style.nativeDecide false in
-open LeanCert.CertifiedBounds.Chebyshev in
-/-- The incremental checker verifies ψ(N) ≤ 1.11 N for all N = 1, …, 11723.
-    Note: the sparse checkpoint ladder indicated in the blueprint is not needed;
-    brute-force enumeration via `native_decide` suffices. -/
-private theorem allChecks_11723 : checkAllPsiLeMulWith 11723 (111 / 100) 20 = true :=
-  by native_decide
-
-@[blueprint
+attribute [blueprint
   "psi-num-2"
   (title := "Numerical bound for $\\psi(x)$ for medium $x$")
-  (statement := /-- For $0 < x \leq 11723$, we have $\psi(x) \leq 1.11 x$. -/)
-  (proof := /-- Verified by brute-force: an $O(N)$ incremental checker confirms $\psi(N) \leq 1.11 N$ for every integer $N = 1, \ldots, 11723$ via \texttt{native\_decide}. The sparse checkpoint ladder originally described here is not needed. The real-variable case follows by monotonicity of $\psi$. -/)
-  (latexEnv := "sublemma")]
-theorem psi_num_2 (x : ℝ) (hx : x > 0) (hx2 : x ≤ 11723) : ψ x ≤ 1.11 * x := by
-  open LeanCert.CertifiedBounds.Chebyshev in
-  rw [psi_eq_psi_coe_floor x]
-  have hnn : (0 : ℝ) ≤ x := le_of_lt hx
-  have hfloor_le : ⌊x⌋₊ ≤ 11723 := Nat.floor_le_of_le hx2
-  rcases Nat.eq_zero_or_pos ⌊x⌋₊ with hf | hf
-  · simp only [hf, Nat.cast_zero]
-    rw [psi_eq_zero_of_lt_two (by norm_num : (0:ℝ) < 2)]
-    linarith
-  · have hcheck := checkAllPsiLeMulWith_implies_checkPsiLeMulWith
-      11723 (111 / 100) 20 allChecks_11723 ⌊x⌋₊ hf hfloor_le
-    have h1 := psi_le_of_checkPsiLeMulWith ⌊x⌋₊ 20 (111 / 100) hcheck
-    have hcast : ((111 / 100 : ℚ) : ℝ) = 111 / 100 := by norm_num
-    rw [hcast] at h1
-    calc ψ (⌊x⌋₊ : ℝ) ≤ 111 / 100 * ⌊x⌋₊ := h1
-      _ ≤ 111 / 100 * x := by gcongr; exact Nat.floor_le hnn
-      _ = 1.11 * x := by norm_num
+  (statement := /-- For $0 \leq x \leq 11723$, we have $\psi(x) \leq 1.04 x$. -/)
+  (proof := /-- Bound an integer power of the least common multiple of the first $n$ integers at every prefix. Take logarithms and use the floor of $x$. -/)
+  (latexEnv := "sublemma")] Chebyshev.psi_le_medium
 
 lemma hlog_y (y : ℝ) (hy : 11723 < y) : log y ≤ log 11723 + (y / 11723 - 1) := by
   calc log y = log (11723 * (y / 11723)) := by rw [mul_div_cancel₀ _ (by positivity)]
@@ -624,7 +576,7 @@ lemma hlog_y (y : ℝ) (hy : 11723 < y) : log y ≤ log 11723 + (y / 11723 - 1) 
 theorem psi_upper_clean (x : ℝ) (hx : x > 0) : ψ x ≤ 1.11 * x := by
   have hlog_large : ∀ y : ℝ, 11723 < y → 5 * log y - 5 ≤ (37 / 10000 : ℝ) * y := by
     intro y hy
-    have hlog_11723 : log (11723 : ℝ) ≤ 937 / 100 := LogTables.log_11723_lt
+    have hlog_11723 : log (11723 : ℝ) ≤ 937 / 100 := ExplicitBounds.log_11723_lt
     calc 5 * log y - 5
         ≤ 5 * (937 / 100 + (y / 11723 - 1)) - 5 := by linarith [hlog_y y hy]
       _ = 5 / 11723 * y + 3685 / 100 := by ring
@@ -637,7 +589,8 @@ theorem psi_upper_clean (x : ℝ) (hx : x > 0) : ψ x ≤ 1.11 * x := by
     · subst hn0; simp [psi_eq_zero_of_lt_two (by norm_num : (0 : ℝ) < 2)]
     · have hn : 0 < n := Nat.pos_of_ne_zero hn0
       by_cases! hsmall : (n : ℝ) ≤ 11723
-      · exact psi_num_2 n (by exact_mod_cast hn) hsmall
+      · exact (Chebyshev.psi_le_medium (Nat.cast_nonneg n) hsmall).trans
+          (mul_le_mul_of_nonneg_right (by norm_num) (Nat.cast_nonneg n))
       · let m : ℕ := ⌊(n : ℝ) / 6⌋₊
         have hm_lt_n : m < n := by
           exact_mod_cast show (m : ℝ) < n from

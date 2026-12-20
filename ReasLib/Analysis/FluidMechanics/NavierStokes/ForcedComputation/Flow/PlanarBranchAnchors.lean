@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarBranchAnchors.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarBranchStages
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarBranchOrder
 
@@ -181,7 +186,7 @@ theorem branch_curve_mem_rectangle (M : Alternating.Machine) (hM : M.WellFormed)
         (branchAnchors M hM b x k.castSucc) t ∈
       (compiledPulse M hM (branchIndices M hM b k)).rectangle.carrier := by
   have hm := branchAnchors_mem_rectangle M hM b hx k
-  have hθ := smoothRamp_range
+  have hθ := Real.smoothStep.mem_Icc
     ((compiledPulse M hM (branchIndices M hM b k)).start : ℝ)
     ((compiledPulse M hM (branchIndices M hM b k)).finish : ℝ) t
   change (((actions M hM).get (branchIndices M hM b k)).primitive).path _ _ t ∈

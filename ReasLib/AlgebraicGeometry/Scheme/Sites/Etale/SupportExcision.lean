@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import Mathlib.Algebra.Group.Equiv.Defs
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Restrict
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SectionsSupportedIn
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianSupport
 
 /-!
 # Excision for supported étale sections

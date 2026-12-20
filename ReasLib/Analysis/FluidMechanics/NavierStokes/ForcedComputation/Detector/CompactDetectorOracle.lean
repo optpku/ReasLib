@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/CompactDetectorOracle.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.CompactDetectorExpressions
 
@@ -54,31 +58,17 @@ theorem lipschitz (hF : ∀ j, ContDiff ℝ ∞ (F j)) (α : List (Fin 4))
     (fun z _ => o.fderiv_bound α j z) convex_univ (Set.mem_univ y) (Set.mem_univ x)
   simpa only [Real.norm_eq_abs] using h
 
-def Ready (α : List (Fin 4)) (j : Fin 2) (q : RationalSpaceTime) (ε : ℚ) (n : ℕ) : Prop :=
-  (o.enclose α j q n).radius ≤ ε
-
-instance readyDecidable (α : List (Fin 4)) (j : Fin 2) (q : RationalSpaceTime)
-    (ε : ℚ) (n : ℕ) : Decidable (o.Ready α j q ε n) :=
-  inferInstanceAs (Decidable ((o.enclose α j q n).radius ≤ ε))
-
-theorem ready_exists (α : List (Fin 4)) (j : Fin 2) (q : RationalSpaceTime)
-    {ε : ℚ} (hε : 0 < ε) : ∃ n, o.Ready α j q ε n := by
-  have hε' : (0 : ℝ) < ε := by exact_mod_cast hε
-  obtain ⟨n, hn⟩ := ((o.enclose_converges α j q).2.eventually_lt_const hε').exists
-  exact ⟨n, by exact_mod_cast hn.le⟩
-
 def evaluate (α : List (Fin 4)) (j : Fin 2) (q : RationalSpaceTime)
     (ε : ℚ) (hε : 0 < ε) : ℚ :=
-  (o.enclose α j q (Nat.find (o.ready_exists α j q hε))).center
+  (o.enclose_approximates α j q).evaluate ε hε
 
 theorem evaluate_spec (α : List (Fin 4)) (j : Fin 2) (q : RationalSpaceTime)
     (ε : ℚ) (hε : 0 < ε) :
-    |componentJet F α j (rationalPoint q) - (o.evaluate α j q ε hε : ℝ)| ≤ (ε : ℝ) := by
-  exact (o.enclose_contains α j q (Nat.find (o.ready_exists α j q hε))).trans
-    (by exact_mod_cast Nat.find_spec (o.ready_exists α j q hε))
+    |componentJet F α j (rationalPoint q) - (o.evaluate α j q ε hε : ℝ)| ≤ (ε : ℝ) :=
+  (o.enclose_approximates α j q).evaluate_spec ε hε
 
 def clockBall (p : ProfileExpr) (α : List (Fin 4)) (j : Fin 2)
-    (y : RationalSpaceTime) (n : ℕ) : QBall :=
+    (y : RationalSpaceTime) (n : ℕ) : RatBall :=
   let b := p.enclose y.1 n
   ⟨o.evaluate α j (b.center, y.2) (ClockedExpr.dyadic n) (ClockedExpr.dyadic_pos n),
     ClockedExpr.dyadic n + o.modulus α j * b.radius⟩
@@ -91,10 +81,10 @@ theorem clockBall_contains (hF : ∀ j, ContDiff ℝ ∞ (F j))
   have hd : ‖clockedPoint p (rationalPoint y) - rationalPoint z‖ ≤ (b.radius : ℝ) := by
     apply norm_prod_le_iff.mpr
     constructor
-    · exact p.enclose_contains y.1 n
+    · exact (p.enclose_approximates y.1).contains n
     · change ‖(fun k => (y.2 k : ℝ)) - (fun k => (y.2 k : ℝ))‖ ≤ (b.radius : ℝ)
       rw [sub_self, norm_zero]
-      exact_mod_cast QBall.radius_nonneg (p.enclose_contains y.1 n)
+      exact_mod_cast RatBall.Contains.radius_nonneg ((p.enclose_approximates y.1).contains n)
   have h₁ := (o.lipschitz hF α j (clockedPoint p (rationalPoint y)) (rationalPoint z)).trans
     (mul_le_mul_of_nonneg_left hd (Rat.cast_nonneg.mpr (o.modulus_nonneg α j)))
   have h₂ := o.evaluate_spec α j z (ClockedExpr.dyadic n) (ClockedExpr.dyadic_pos n)
@@ -110,12 +100,12 @@ theorem clockBall_contains (hF : ∀ j, ContDiff ℝ ∞ (F j))
       push_cast
       ring
 
-theorem clockBall_converges (hF : ∀ j, ContDiff ℝ ∞ (F j))
+theorem clockBall_approximates (hF : ∀ j, ContDiff ℝ ∞ (F j))
     (p : ProfileExpr) (α : List (Fin 4)) (j : Fin 2) (y : RationalSpaceTime) :
-    QBall.Converges (o.clockBall p α j y) (componentJet F α j (clockedPoint p (rationalPoint y))) := by
-  apply QBall.converges_of_contains (o.clockBall_contains hF p α j y)
+    RatBall.Approximates (o.clockBall p α j y) (componentJet F α j (clockedPoint p (rationalPoint y))) := by
+  refine ⟨o.clockBall_contains hF p α j y, ?_⟩
   have h := ClockedExpr.dyadic_tendsto.add
-    ((p.enclose_converges y.1).2.const_mul (o.modulus α j : ℝ))
+    ((p.enclose_approximates y.1).radius.const_mul (o.modulus α j : ℝ))
   simpa only [clockBall, Rat.cast_add, Rat.cast_mul, mul_zero, add_zero] using h
 
 end PlanarJetOracle
@@ -123,27 +113,18 @@ end PlanarJetOracle
 namespace DetectorExpr
 
 def enclose {F : PlanarComponents} (o : PlanarJetOracle F) :
-    (e : DetectorExpr) → e.Valid → RationalSpaceTime → ℕ → QBall
+    (e : DetectorExpr) → e.Valid → RationalSpaceTime → ℕ → RatBall
   | .known e, he, y, n => e.enclose he y n
   | .input p α j, _, y, n => o.clockBall p α j y n
   | .add e f, he, y, n => (e.enclose o he.1 y n).add (f.enclose o he.2 y n)
   | .mul e f, he, y, n => (e.enclose o he.1 y n).mul (f.enclose o he.2 y n)
 
-theorem enclose_contains {F : PlanarComponents} (o : PlanarJetOracle F)
+theorem enclose_approximates {F : PlanarComponents} (o : PlanarJetOracle F)
     (hF : ∀ j, ContDiff ℝ ∞ (F j)) {e : DetectorExpr} (he : e.Valid)
-    (y : RationalSpaceTime) (n : ℕ) : (e.enclose o he y n).Contains (e.val F (rationalPoint y)) := by
+    (y : RationalSpaceTime) : RatBall.Approximates (e.enclose o he y) (e.val F (rationalPoint y)) := by
   induction e with
-  | known e => exact e.enclose_contains he y n
-  | input p α j => exact o.clockBall_contains hF p α j y n
-  | add e f ihe ihf => exact QBall.contains_add (ihe he.1) (ihf he.2)
-  | mul e f ihe ihf => exact QBall.contains_mul (ihe he.1) (ihf he.2)
-
-theorem enclose_converges {F : PlanarComponents} (o : PlanarJetOracle F)
-    (hF : ∀ j, ContDiff ℝ ∞ (F j)) {e : DetectorExpr} (he : e.Valid)
-    (y : RationalSpaceTime) : QBall.Converges (e.enclose o he y) (e.val F (rationalPoint y)) := by
-  induction e with
-  | known e => exact e.enclose_converges he y
-  | input p α j => exact o.clockBall_converges hF p α j y
+  | known e => exact e.enclose_approximates he y
+  | input p α j => exact o.clockBall_approximates hF p α j y
   | add e f ihe ihf => exact (ihe he.1).add (ihf he.2)
   | mul e f ihe ihf => exact (ihe he.1).mul (ihf he.2)
 

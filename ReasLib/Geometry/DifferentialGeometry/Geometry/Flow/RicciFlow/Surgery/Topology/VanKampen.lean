@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+/-
 Copyright (c) 2026 Sebastian Kumar. All rights reserved.
 Authors: Sebastian Kumar
 Released under Apache 2.0 license as described in the file LICENSE.

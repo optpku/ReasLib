@@ -1,16 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.MeasurableDifferential
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.Riemannian
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-
-
-
-
-
-
-
-
-
 
 noncomputable section
 
@@ -22,7 +20,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 def riemannianAreaDensity (g : SmoothRiemannianMetric I M) (u : ℂ → M) (z : ℂ) : ℝ :=
   tangentTwoJacobian g (mfderiv 𝓘(ℝ, ℂ) I u z (1 : ℂ))
@@ -56,8 +53,6 @@ theorem riemannianAreaDensity_congr (g : SmoothRiemannianMetric I M)
   rw [h.mfderiv_eq, h.eq_of_nhds]
   rfl
 
-
-
 theorem tangentTwoJacobian_mono (g h : SmoothRiemannianMetric I M) {x : M}
     (hgh : ∀ v : TangentSpace I x, g.inner x v v ≤ h.inner x v v)
     (v w : TangentSpace I x) : tangentTwoJacobian g v w ≤ tangentTwoJacobian h v w := by
@@ -89,67 +84,27 @@ theorem riemannianAreaDensity_metric_lower (g h : SmoothRiemannianMetric I M)
   intro x v
   simpa only [scaleMetric_inner] using hgh x v
 
-section Chart
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem continuousOn_tangentTwoJacobian {X : Type*} [TopologicalSpace X]
+    (g : SmoothRiemannianMetric I M) {b : X → M}
+    {v w : ∀ x, TangentSpace I (b x)} {s : Set X}
+    (hv : ContinuousOn (fun x => TotalSpace.mk' E (b x) (v x)) s)
+    (hw : ContinuousOn (fun x => TotalSpace.mk' E (b x) (w x)) s) :
+    ContinuousOn (fun x => tangentTwoJacobian g (v x) (w x)) s := by
+  let cg := g.toContinuousRiemannianMetric
+  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨cg.toRiemannianMetric⟩
+  exact (((hv.inner_bundle hv).mul (hw.inner_bundle hw)).sub
+    ((hv.inner_bundle hw).pow 2)).sqrt
 
-variable {N : Type*} [TopologicalSpace N] [ChartedSpace E N]
-  [IsManifold 𝓘(ℝ, E) ∞ N]
-
-
-
-def chartAreaDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) N) (p : N)
-    (ξ : E) (A : ℂ →L[ℝ] E) : ℝ :=
-  tangentTwoJacobian g
-    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm ξ (A 1))
-    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E p).symm ξ (A Complex.I))
-
-omit [NormedSpace ℝ E] [IsManifold 𝓘(ℝ, E) ∞ N] in
-theorem chart_reconstruction_eventuallyEq {u : ℂ → N} {z : ℂ} (p : N)
-    (hu : ContinuousAt u z) (hp : u z ∈ (chartAt E p).source) :
-    ((chartAt E p).symm ∘ ((chartAt E p) ∘ u)) =ᶠ[𝓝 z] u := by
-  filter_upwards [hu ((chartAt E p).open_source.mem_nhds hp)] with w hw
-  exact (chartAt E p).left_inv hw
-
-
-
-theorem mdifferentiableAt_iff_differentiableAt_chart {u : ℂ → N} {z : ℂ}
-    (p : N) (hu : ContinuousAt u z) (hp : u z ∈ (chartAt E p).source) :
-    MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u z ↔
-      DifferentiableAt ℝ ((chartAt E p) ∘ u) z := by
-  have hc := mdifferentiableAt_atlas (I := 𝓘(ℝ, E)) (ChartedSpace.chart_mem_atlas p) hp
-  have hi := mdifferentiableAt_atlas_symm (I := 𝓘(ℝ, E))
-    (ChartedSpace.chart_mem_atlas p) ((chartAt E p).map_source hp)
-  constructor
-  · intro h
-    exact mdifferentiableAt_iff_differentiableAt.mp (hc.comp z h)
-  · intro h
-    have hh := hi.comp z (mdifferentiableAt_iff_differentiableAt.mpr h)
-    exact hh.congr_of_eventuallyEq (chart_reconstruction_eventuallyEq p hu hp).symm
-
-set_option backward.isDefEq.respectTransparency false in
-
-
-theorem riemannianAreaDensity_eq_chart (g : SmoothRiemannianMetric 𝓘(ℝ, E) N)
-    {u : ℂ → N} {z : ℂ} (p : N) (hu : ContinuousAt u z)
-    (hp : u z ∈ (chartAt E p).source) :
-    riemannianAreaDensity g u z =
-      chartAreaDensity g p ((chartAt E p) (u z))
-        (fderiv ℝ ((chartAt E p) ∘ u) z) := by
-  by_cases hd : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u z
-  · have hc := (mdifferentiableAt_iff_differentiableAt_chart p hu hp).mp hd
-    have hi := mdifferentiableAt_atlas_symm (I := 𝓘(ℝ, E))
-      (ChartedSpace.chart_mem_atlas p) ((chartAt E p).map_source hp)
-    have heq := chart_reconstruction_eventuallyEq p hu hp
-    rw [← riemannianAreaDensity_congr g heq]
-    unfold riemannianAreaDensity chartAreaDensity
-    rw [mfderiv_comp z hi (mdifferentiableAt_iff_differentiableAt.mpr hc),
-      mfderiv_eq_fderiv]
-    rfl
-  · rw [riemannianAreaDensity_eq_zero_of_not_mdifferentiableAt g hd]
-    have hc : ¬ DifferentiableAt ℝ ((chartAt E p) ∘ u) z :=
-      fun h => hd ((mdifferentiableAt_iff_differentiableAt_chart p hu hp).mpr h)
-    simp [chartAreaDensity, fderiv_zero_of_not_differentiableAt hc, tangentTwoJacobian]
-
-end Chart
+theorem measurable_riemannianAreaDensity [FiniteDimensional ℝ E] [I.Boundaryless]
+    (g : SmoothRiemannianMetric I M) {u : ℂ → M} (hu : Continuous u) :
+    Measurable (riemannianAreaDensity g u) := by
+  have hm (v w : ℂ) : Measurable (fun z ↦ g.inner (u z)
+      (mfderiv 𝓘(ℝ, ℂ) I u z v) (mfderiv 𝓘(ℝ, ℂ) I u z w)) :=
+    (measurable_inner_mfderiv g hu).comp (measurable_id.prodMk
+      (show Measurable (fun _ : ℂ ↦ (v, w)) from measurable_const))
+  exact (((hm 1 1).mul (hm Complex.I Complex.I)).sub ((hm 1 Complex.I).pow_const 2)).sqrt
 
 theorem riemannianAreaDensity_le_mfderiv_speeds
     (g : SmoothRiemannianMetric I M) (u : ℂ → M) (z : ℂ) :

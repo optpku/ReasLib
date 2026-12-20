@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -48,23 +50,10 @@ local notation "Mₙ" => Matrix (Fin n) (Fin n) ℝ
 -- Local declaration justification (source-local notation): retain the symmetric-matrix subtype shorthand.
 local notation "𝕊" => symmetricMatrices n
 -- Local declaration justification (source-local notation): retain the established ordered-spectrum shorthand.
-local notation "symmetricEigenvalues" => symmetric_eigenvalue_function
+local notation "symmetricEigenvalues" => symmetricMatrices.orderedEigenvalues
 -- Local declaration justification (source-local notation): expose the established decreasing-rearrangement notation locally.
 local postfix:max "↓" => Function.descendingRearrangement
 
-
-/-- The ordered eigenvalue map on real symmetric `n × n` matrices. -/
-public noncomputable def symmetricMatrixEigenvalues (X : Mₙ) (hX : X.IsSymm) : Fin n → ℝ :=
-  hX.isHermitian_of_real.eigenvalues
-
--- Proof sketch: unfold `symmetricMatrixEigenvalues`; evaluation at `i` is definitionally the
--- `i`-th ordered Hermitian eigenvalue of the symmetric matrix `X`.
-/-- Evaluating `symmetricMatrixEigenvalues X hX` returns the corresponding ordered Hermitian
-eigenvalue of the symmetric matrix `X`. -/
-@[simp] public theorem symmetricMatrixEigenvalues_apply (X : Mₙ) (hX : X.IsSymm) (i : Fin n) :
-    symmetricMatrixEigenvalues X hX i = hX.isHermitian_of_real.eigenvalues i := by
-  -- This is the defining equation of `symmetricMatrixEigenvalues`.
-  rfl
 
 /-- The orthogonal conjugate of the diagonal matrix with diagonal `x`. -/
 public noncomputable def orthogonalDiagonalMap (U : Matrix.orthogonalGroup (Fin n) ℝ) :
@@ -90,15 +79,15 @@ public noncomputable def orthogonalDiagonalMapEuclidean (U : Matrix.orthogonalGr
 /-- The ambient spectral lift of a vector-side profile `f`, extended by `⊤` away from the
 symmetric matrices. -/
 public noncomputable def symmetricSpectralLift (f : (Fin n → ℝ) → EReal) : Mₙ → EReal :=
-  fun X ↦ if hX : X.IsSymm then f (symmetricMatrixEigenvalues X hX) else ⊤
+  fun X ↦ if hX : X.IsSymm then f (hX.isHermitian_of_real.eigenvalues) else ⊤
 
 -- Proof sketch: unfold `symmetricSpectralLift`; when `X` is symmetric, the `if`-branch selected
--- by `hX` is exactly `f (symmetricMatrixEigenvalues X hX)`.
+-- by `hX` is exactly `f (hX.isHermitian_of_real.eigenvalues)`.
 /-- On a symmetric matrix `X`, `symmetricSpectralLift f X` is `f` applied to the ordered
 eigenvalue vector of `X`. -/
 public theorem symmetricSpectralLift_apply_of_isSymm
     (f : (Fin n → ℝ) → EReal) (X : Mₙ) (hX : X.IsSymm) :
-    symmetricSpectralLift f X = f (symmetricMatrixEigenvalues X hX) := by
+    symmetricSpectralLift f X = f (hX.isHermitian_of_real.eigenvalues) := by
   -- The symmetric branch of the defining `if` is selected by `hX`.
   simp [symmetricSpectralLift, hX]
 
@@ -119,19 +108,6 @@ public theorem orthogonal_conjugate_isSymm
   simpa [Matrix.IsSymm, Matrix.transpose_mul, mul_assoc] using
     congrArg (fun A : Mₙ ↦ (U : Mₙ)ᵀ * A * (U : Mₙ)) hX
 
-/-- The ambient Hermitian eigenvalue map on real symmetric matrices agrees with the subtype ordered eigenvalue function up to a fixed permutation of the index set. -/
-public lemma symmetricMatrixEigenvalues_eq_symmetric_eigenvalue_function_comp_perm :
-    ∃ σ : Equiv.Perm (Fin n), ∀ X : Mₙ, ∀ hX : X.IsSymm,
-      symmetricMatrixEigenvalues X hX =
-        symmetricEigenvalues ⟨X, by
-          simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using hX⟩ ∘ σ := by
-  obtain ⟨σ, hσ⟩ := exists_eigenvalue_reindex_perm (n := n)
-  refine ⟨σ, ?_⟩
-  intro X hX
-  -- Theorem 7.2 already proves the fixed-permutation bridge on the subtype owner.
-  simpa [symmetricMatrixEigenvalues] using hσ ⟨X, by
-    simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using hX⟩
-
 /-- The Frobenius norm is invariant under orthogonal conjugation. -/
 public lemma frobenius_norm_orthogonal_conjugate_eq
     (U : Matrix.orthogonalGroup (Fin n) ℝ) (A : Mₙ) :
@@ -141,28 +117,14 @@ public lemma frobenius_norm_orthogonal_conjugate_eq
   congr 1
   have hUUt : (U : Mₙ) * (U : Mₙ)ᵀ = 1 :=
     (Matrix.mem_orthogonalGroup_iff (A := (U : Mₙ)) (R := ℝ)).1 U.2
-  calc
-    Matrix.trace ((((U : Mₙ)ᵀ * A * (U : Mₙ))ᵀ) * ((U : Mₙ)ᵀ * A * (U : Mₙ)))
-      = Matrix.trace (((U : Mₙ)ᵀ * Aᵀ) * ((U : Mₙ) * (U : Mₙ)ᵀ) * A * (U : Mₙ)) := by
-          simp [Matrix.transpose_mul, mul_assoc]
-    _ = Matrix.trace (((U : Mₙ)ᵀ * Aᵀ) * A * (U : Mₙ)) := by
-          rw [hUUt]
-          simp [mul_assoc]
-    _ = Matrix.trace ((U : Mₙ)ᵀ * (Aᵀ * A) * (U : Mₙ)) := by
-          simp [mul_assoc]
-    _ = Matrix.trace ((U : Mₙ) * (U : Mₙ)ᵀ * (Aᵀ * A)) := by
-          exact Matrix.trace_mul_cycle ((U : Mₙ)ᵀ) (Aᵀ * A) (U : Mₙ)
-    _ = Matrix.trace (Aᵀ * A) := by
-          rw [hUUt]
-          simp
+  have h : ((U : Mₙ)ᵀ)ᵀ * (U : Mₙ)ᵀ = 1 := by simpa using hUUt
+  simpa using Matrix.trace_transpose_mul_of_orthogonal h h A A
 
 /-- For a permutation-symmetric profile, evaluating the symmetric spectral profile on a diagonal matrix recovers the original vector profile. -/
 public lemma symmetric_spectral_diagonal_pullback_eq
     (f : (Fin n → ℝ) → EReal) (hf_perm : IsPermutationSymmetricFunction f)
     (x : Fin n → ℝ) :
     (f ∘ symmetricEigenvalues) ⟨Matrix.diagonal x, diagonal_mem_symmetricMatrices x⟩ = f x := by
-  -- Route correction: use the Chapter 7 ordered-eigenvalue owner directly and then remove the
-  -- fixed permutation mismatch by permutation symmetry of `f`.
   have hf_desc :
       ∀ z : Fin n → ℝ, f z = f (descendingRearrangement z) :=
     by simpa [Function.descendingRearrangement] using
@@ -176,50 +138,14 @@ public lemma symmetric_spectral_diagonal_pullback_eq
         ((permutationOrthogonalMatrix σ : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ) *
           Matrix.diagonal (descendingRearrangement x) *
           (((permutationOrthogonalMatrix σ : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ)ᵀ) := by
-    have hdiagx : Matrix.diagonal x = Matrix.diagonal (descendingRearrangement x ∘ σ) := by
-      ext i j
-      by_cases hij : i = j
-      · subst hij
-        simp [hσ]
-      · simp [Matrix.diagonal, hij]
-    calc
-      Matrix.diagonal x = Matrix.diagonal (descendingRearrangement x ∘ σ) := hdiagx
-      _ = ((permutationOrthogonalMatrix σ : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ) *
-            Matrix.diagonal (descendingRearrangement x) *
-            (((permutationOrthogonalMatrix σ : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ)ᵀ) :=
-          diagonal_comp_perm_eq_orthogonal_conjugate σ (descendingRearrangement x)
+    exact (congrArg Matrix.diagonal (show x = descendingRearrangement x ∘ σ from funext hσ)).trans
+      (diagonal_comp_perm_eq_orthogonal_conjugate σ (descendingRearrangement x))
   let X : 𝕊 := ⟨Matrix.diagonal x, diagonal_mem_symmetricMatrices x⟩
   let Y : 𝕊 := ⟨Matrix.diagonal (descendingRearrangement x), diagonal_mem_symmetricMatrices (descendingRearrangement x)⟩
   have hchar : ((X : Mₙ)).charpoly = ((Y : Mₙ)).charpoly := by
-    -- Orthogonal conjugation preserves the characteristic polynomial, hence the ordered spectrum.
-    dsimp [X, Y]
-    calc
-      Matrix.charpoly (Matrix.diagonal x) =
-          Matrix.charpoly
-            (((permutationOrthogonalMatrix σ : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ) *
-              Matrix.diagonal (descendingRearrangement x) *
-              (((permutationOrthogonalMatrix σ : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ)ᵀ)) := by
-            exact congrArg Matrix.charpoly hdiag
-      _ = Matrix.charpoly (Matrix.diagonal (descendingRearrangement x)) := by
-            have hperm :
-                (((permutationOrthogonalMatrix σ : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ)ᵀ) *
-                    ((permutationOrthogonalMatrix σ : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ) = 1 :=
-              (Matrix.mem_orthogonalGroup_iff' (Fin n) ℝ).1
-                (permutationOrthogonalMatrix σ).2
-            exact orthogonal_conjugate_diagonal_charpoly_eq
-              (descendingRearrangement x : Fin n → ℝ)
-              (((permutationOrthogonalMatrix σ : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ)ᵀ)
-              hperm
-  have heq : symmetricEigenvalues X = symmetricEigenvalues Y := by
-    -- The ordered Hermitian eigenvalue vector is determined by the characteristic polynomial.
-    ext i
-    rw [symmetric_eigenvalue_function_apply, symmetric_eigenvalue_function_apply]
-    have heig0 :
-        X.property.isHermitian.eigenvalues₀ = Y.property.isHermitian.eigenvalues₀ := by
-      simp_rw [← List.ofFn_inj,
-        ← X.property.isHermitian.sort_roots_charpoly_eq_eigenvalues₀,
-        ← Y.property.isHermitian.sort_roots_charpoly_eq_eigenvalues₀, hchar]
-    simpa using congrFun heig0 (Fin.cast (Fintype.card_fin n).symm i)
+    exact (congrArg Matrix.charpoly hdiag).trans (Matrix.charpoly_conj_of_mul_eq_one
+      ((Matrix.mem_orthogonalGroup_iff' (Fin n) ℝ).mp (permutationOrthogonalMatrix σ).2))
+  have heq := symmetricMatrices.orderedEigenvalues_eq_of_charpoly_eq X Y hchar
   have hY :
       symmetricEigenvalues Y = descendingRearrangement x := by
     -- The already sorted diagonal matrix exposes its eigenvalues on the diagonal.
@@ -492,13 +418,13 @@ public lemma symmetricSpectralLift_diagonal_eq
   have hdiag : (Matrix.diagonal x).IsSymm := by
     simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using diagonal_mem_symmetricMatrices x
   rw [symmetricSpectralLift_apply_of_isSymm f _ hdiag]
-  obtain ⟨σ, hσ⟩ := symmetricMatrixEigenvalues_eq_symmetric_eigenvalue_function_comp_perm (n := n)
+  let σ := Matrix.eigenvaluePermutation n
   let Xs : 𝕊 := ⟨Matrix.diagonal x, by
     simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using hdiag⟩
   calc
-    f (symmetricMatrixEigenvalues (Matrix.diagonal x) hdiag)
+    f (hdiag.isHermitian_of_real.eigenvalues)
         = f (symmetricEigenvalues Xs ∘ σ) := by
-            rw [hσ (Matrix.diagonal x) hdiag]
+            exact congrArg f hdiag.isHermitian_of_real.eigenvalues_eq_ordered_comp_perm
     _ = f (symmetricEigenvalues Xs) := by
           simpa [permutationOrthogonalMatrix_smul] using
             hf_perm.map_smul (permutationOrthogonalMatrix σ) (Set.mem_range_self σ)
@@ -514,10 +440,10 @@ public lemma symmetricSpectralLift_apply_subtype_eq
       f (symmetricEigenvalues ⟨X, by simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using hX⟩) := by
   let Xs : 𝕊 := ⟨X, by simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using hX⟩
   rw [symmetricSpectralLift_apply_of_isSymm f X hX]
-  obtain ⟨σ, hσ⟩ := symmetricMatrixEigenvalues_eq_symmetric_eigenvalue_function_comp_perm (n := n)
+  let σ := Matrix.eigenvaluePermutation n
   calc
-    f (symmetricMatrixEigenvalues X hX) = f (symmetricEigenvalues Xs ∘ σ) := by
-      rw [hσ X hX]
+    f (hX.isHermitian_of_real.eigenvalues) = f (symmetricEigenvalues Xs ∘ σ) := by
+      exact congrArg f hX.isHermitian_of_real.eigenvalues_eq_ordered_comp_perm
     _ = f (symmetricEigenvalues Xs) := by
           simpa [permutationOrthogonalMatrix_smul] using
             hf_perm.map_smul (permutationOrthogonalMatrix σ) (Set.mem_range_self σ)
@@ -613,24 +539,6 @@ by
       rw [htop]
       simp
 
-/-- Orthogonal conjugation preserves the characteristic polynomial of a square matrix. -/
-private lemma orthogonal_conjugate_charpoly
-    (U : Matrix.orthogonalGroup (Fin n) ℝ) (A : Mₙ) :
-    Matrix.charpoly ((U : Mₙ)ᵀ * A * (U : Mₙ)) = Matrix.charpoly A := by
-  -- Cycle the orthogonal factors past the characteristic polynomial and collapse them to `1`.
-  have hUUt : (U : Mₙ) * (U : Mₙ)ᵀ = 1 :=
-    (Matrix.mem_orthogonalGroup_iff (A := (U : Mₙ)) (R := ℝ)).1 U.2
-  calc
-    Matrix.charpoly ((U : Mₙ)ᵀ * A * (U : Mₙ))
-        = Matrix.charpoly (((U : Mₙ)ᵀ * A) * (U : Mₙ)) := by
-            simp [mul_assoc]
-    _ = Matrix.charpoly ((U : Mₙ) * ((U : Mₙ)ᵀ * A)) := by
-          rw [Matrix.charpoly_mul_comm]
-    _ = Matrix.charpoly (((U : Mₙ) * (U : Mₙ)ᵀ) * A) := by
-          simp [mul_assoc]
-    _ = Matrix.charpoly A := by
-          simpa [hUUt]
-
 /-- A matrix is symmetric exactly when its orthogonal conjugate is symmetric. -/
 public lemma orthogonal_conjugate_isSymm_iff
     (U : Matrix.orthogonalGroup (Fin n) ℝ) (A : Mₙ) :
@@ -655,23 +563,15 @@ public lemma orthogonal_conjugate_isSymm_iff
   · -- The forward direction is the standard orthogonal-conjugation invariance of symmetry.
     exact orthogonal_conjugate_isSymm U
 
-/-- The ordered eigenvalue vector of a real symmetric matrix is invariant under orthogonal conjugation. -/
-public lemma symmetricMatrixEigenvalues_orthogonal_conjugate_eq
+/-- The Hermitian spectrum is invariant under orthogonal conjugation. -/
+public lemma eigenvalues_orthogonal_conjugate_eq
     (U : Matrix.orthogonalGroup (Fin n) ℝ) {A : Mₙ} (hA : A.IsSymm) :
-    symmetricMatrixEigenvalues ((U : Mₙ)ᵀ * A * (U : Mₙ))
-        ((orthogonal_conjugate_isSymm_iff U A).2 hA) =
-      symmetricMatrixEigenvalues A hA := by
-  let B : Mₙ := (U : Mₙ)ᵀ * A * (U : Mₙ)
-  have hchar : Matrix.charpoly B = Matrix.charpoly A := by
-    simpa [B] using orthogonal_conjugate_charpoly U A
-  have hEq :
-      ((orthogonal_conjugate_isSymm_iff U A).2 hA).isHermitian_of_real.eigenvalues =
-        hA.isHermitian_of_real.eigenvalues := by
-    exact
-      ((Matrix.IsHermitian.eigenvalues_eq_eigenvalues_iff
-        (hA := ((orthogonal_conjugate_isSymm_iff U A).2 hA).isHermitian_of_real)
-        (hB := hA.isHermitian_of_real))).2 hchar
-  simpa [symmetricMatrixEigenvalues, B] using hEq
+    ((orthogonal_conjugate_isSymm_iff U A).2 hA).isHermitian_of_real.eigenvalues =
+      hA.isHermitian_of_real.eigenvalues :=
+  (Matrix.IsHermitian.eigenvalues_eq_eigenvalues_iff
+    (hA := ((orthogonal_conjugate_isSymm_iff U A).2 hA).isHermitian_of_real)
+    (hB := hA.isHermitian_of_real)).mpr
+    (Matrix.charpoly_conj_of_mul_eq_one ((Matrix.mem_orthogonalGroup_iff (Fin n) ℝ).mp U.2))
 
 /-- The ambient spectral lift is invariant under orthogonal conjugation. -/
 public lemma symmetricSpectralLift_orthogonal_conjugate_eq
@@ -681,7 +581,7 @@ public lemma symmetricSpectralLift_orthogonal_conjugate_eq
   by_cases hA : A.IsSymm
   · rw [symmetricSpectralLift_apply_of_isSymm f _ ((orthogonal_conjugate_isSymm_iff U A).2 hA),
       symmetricSpectralLift_apply_of_isSymm f _ hA,
-      symmetricMatrixEigenvalues_orthogonal_conjugate_eq U hA]
+      eigenvalues_orthogonal_conjugate_eq U hA]
   · have hconj : ¬ ((U : Mₙ)ᵀ * A * (U : Mₙ)).IsSymm := by
       intro h
       exact hA ((orthogonal_conjugate_isSymm_iff U A).1 h)
@@ -943,20 +843,20 @@ public lemma diagonal_basis_prox_is_diagonal
 -- orthogonal change of variables determined by `U`. The extension by `⊤` forces minimizers to stay
 -- symmetric, the spectral term reduces to the vector profile on the diagonal basis, and the
 -- Frobenius norm is orthogonally invariant. The remaining minimization problem is the vector-side
--- proximal problem at `symmetricMatrixEigenvalues X hX`.
+-- proximal problem at `hX.isHermitian_of_real.eigenvalues`.
 /-- The proximal set of the ambient spectral lift at an orthogonally diagonalized symmetric matrix is the image of the Euclidean proximal set under orthogonal diagonal reconstruction. -/
 public theorem prox_symmetricSpectralLift_eq_image_orthogonalDiagonalMap
     (f : (Fin n → ℝ) → EReal) (hf_perm : IsPermutationSymmetricFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
     (X : Mₙ) (hX : X.IsSymm) (U : Matrix.orthogonalGroup (Fin n) ℝ)
-    (hdiag : X = orthogonalDiagonalMap U (symmetricMatrixEigenvalues X hX)) :
+    (hdiag : X = orthogonalDiagonalMap U (hX.isHermitian_of_real.eigenvalues)) :
     prox[symmetricSpectralLift f] X =
       orthogonalDiagonalMapEuclidean U ''
         prox[fun y : EuclideanSpace ℝ (Fin n) ↦ f y.ofLp]
-          (WithLp.toLp (p := (2 : ENNReal)) (symmetricMatrixEigenvalues X hX)) :=
+          (WithLp.toLp (p := (2 : ENNReal)) (hX.isHermitian_of_real.eigenvalues)) :=
 by
   let Xs : 𝕊 := ⟨X, by simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using hX⟩
-  let eig : Fin n → ℝ := symmetricMatrixEigenvalues X hX
+  let eig : Fin n → ℝ := hX.isHermitian_of_real.eigenvalues
   let eigLp : EuclideanSpace ℝ (Fin n) := WithLp.toLp (p := (2 : ENNReal)) eig
   have hclosedconv :=
     symmetric_spectral_function_closed_convex_on_subtype f hf_perm hf_closed hf_convex
@@ -1028,10 +928,10 @@ public theorem prox_symmetricSpectralLift_eq_singleton_orthogonalDiagonalMap
     {f : (Fin n → ℝ) → EReal} (hf_perm : IsPermutationSymmetricFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
     {X : Mₙ} (hX : X.IsSymm) {U : Matrix.orthogonalGroup (Fin n) ℝ}
-    (hdiag : X = orthogonalDiagonalMap U (symmetricMatrixEigenvalues X hX))
+    (hdiag : X = orthogonalDiagonalMap U (hX.isHermitian_of_real.eigenvalues))
     {x : EuclideanSpace ℝ (Fin n)}
     (hprox : prox[fun y : EuclideanSpace ℝ (Fin n) ↦ f y.ofLp]
-        (WithLp.toLp (p := (2 : ENNReal)) (symmetricMatrixEigenvalues X hX)) = {x}) :
+        (WithLp.toLp (p := (2 : ENNReal)) (hX.isHermitian_of_real.eigenvalues)) = {x}) :
     prox[symmetricSpectralLift f] X = {orthogonalDiagonalMapEuclidean U x} := by
   -- Rewrite the spectral proximal set via the main image formula and collapse the singleton.
   rw [prox_symmetricSpectralLift_eq_image_orthogonalDiagonalMap f hf_perm hf_closed hf_convex

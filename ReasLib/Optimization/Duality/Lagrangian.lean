@@ -1,3 +1,7 @@
+/-
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 
 /-
 Copyright (c) 2026 Wanli Ma. All rights reserved.
@@ -16,7 +20,6 @@ public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 public import ReasLib.Optimization.Constraints.FeasibleSet
 public import Mathlib.Tactic.Linarith
-public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
 
 /-!
 # Lagrangian duality for inequality constraints

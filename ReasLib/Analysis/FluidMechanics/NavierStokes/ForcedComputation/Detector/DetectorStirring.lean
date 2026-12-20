@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/DetectorStirring.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorInjection
 
 namespace OAI
@@ -13,12 +18,12 @@ open scoped ContDiff
 
 def detectorPhase (C L n : ℕ) (t : ℝ) : ℝ :=
   letI := ShearFlows.twoAtLeastTwo
-  ((n : ℝ) + 1) * smoothRamp 0 1
+  ((n : ℝ) + 1) * Real.smoothStep 0 1
     ((t - 2 * ((n : ℝ) + 1) - (duration C L n : ℝ)) / (duration C L n : ℝ))
 
 def detectorSpeed (C L n : ℕ) (t : ℝ) : ℝ :=
   letI := ShearFlows.twoAtLeastTwo
-  (((n : ℝ) + 1) / (duration C L n : ℝ)) * smoothPulse 0 1
+  (((n : ℝ) + 1) / (duration C L n : ℝ)) * Real.smoothPulse 0 1
     ((t - 2 * ((n : ℝ) + 1) - (duration C L n : ℝ)) / (duration C L n : ℝ))
 
 def detectorDriftTerm (V : ℝ → Plane → Plane) (C L n : ℕ) (y : ℝ × Plane) : Plane :=
@@ -28,11 +33,11 @@ def detectorDrift (V : ℝ → Plane → Plane) (C L : ℕ) (t : ℝ) (x : Plane
   detectorBlockSum (detectorDriftTerm V C L) (t, x)
 
 theorem detectorPhase_smooth (C L n : ℕ) : ContDiff ℝ ∞ (detectorPhase C L n) :=
-  contDiff_const.mul ((smoothRamp_smooth 0 1).comp
+  contDiff_const.mul ((Real.smoothStep.contDiff 0 1).comp
     (((contDiff_id.sub contDiff_const).sub contDiff_const).div_const _))
 
 theorem detectorSpeed_smooth (C L n : ℕ) : ContDiff ℝ ∞ (detectorSpeed C L n) :=
-  contDiff_const.mul ((smoothPulse_smooth 0 1).comp
+  contDiff_const.mul ((Real.smoothPulse.contDiff 0 1).comp
     (((contDiff_id.sub contDiff_const).sub contDiff_const).div_const _))
 
 theorem detectorSpeed_before (C L n : ℕ) {t : ℝ}
@@ -42,7 +47,7 @@ theorem detectorSpeed_before (C L n : ℕ) {t : ℝ}
   have harg : (t - 2 * ((n : ℝ) + 1) - (duration C L n : ℝ)) /
       (duration C L n : ℝ) ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (by linarith) hd.le
-  simp only [detectorSpeed, smoothPulse_before (by norm_num : (0 : ℝ) < 1) harg,
+  simp only [detectorSpeed, Real.smoothPulse.eq_zero_of_le (by norm_num : (0 : ℝ) < 1) harg,
     mul_zero]
 
 theorem detectorSpeed_after (C L n : ℕ) {t : ℝ}
@@ -53,7 +58,7 @@ theorem detectorSpeed_after (C L n : ℕ) {t : ℝ}
       (duration C L n : ℝ) := by
     apply (le_div_iff₀ hd).mpr
     linarith
-  simp only [detectorSpeed, smoothPulse_after (by norm_num : (0 : ℝ) < 1) harg,
+  simp only [detectorSpeed, Real.smoothPulse.eq_zero_of_ge (by norm_num : (0 : ℝ) < 1) harg,
     mul_zero]
 
 theorem detectorDriftTerm_smooth {V : ℝ → Plane → Plane}

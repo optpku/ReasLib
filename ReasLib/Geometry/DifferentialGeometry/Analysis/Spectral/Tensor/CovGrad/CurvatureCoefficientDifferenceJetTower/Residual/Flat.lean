@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.JetBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.Cells
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.FlatSupremum
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.FlatGagliardoNirenberg
@@ -6,7 +13,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.BoundedFactorGridI
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
 noncomputable section
-
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -48,7 +54,6 @@ open CurvatureCoefficientDifferenceJetTower
 
 section TopOrderSeparatedResidualIntegrator
 
-
 theorem boundedFactorGrid_cappedTopLayer_integral_flat
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :
@@ -75,8 +80,7 @@ theorem boundedFactorGrid_cappedTopLayer_integral_flat
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
   obtain ⟨Cemb, hCemb_nn, hCemb⟩ :=
-    DifferentialGeometry.Analysis.Spectral.deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
-      (I := I) (M := M) g₀ a ha_super
+    DifferentialGeometry.Analysis.Sobolev.exists_sum_fiberNormSq_iteratedCovGrad_le_l2Jet_sq g₀ 0 2 2 (a + 1) (by omega)
   set Lam : ℝ := Cemb * Real.sqrt ((a + 1 + 1 : ℕ) : ℝ) * R with hLam
   have hLam_nn : 0 ≤ Lam := by rw [hLam]; positivity
   set Cgn : ℕ → ℝ := fun k =>

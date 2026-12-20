@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,13 +11,11 @@ public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import Mathlib.RingTheory.DedekindDomain.Basic
-public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward
-public import ReasLib.AlgebraicGeometry.ChowGroup.Total
-public import ReasLib.AlgebraicGeometry.ChowGroup.Relative
-public import ReasLib.AlgebraicGeometry.CycleGroup.Point
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
 public import ReasLib.AlgebraicGeometry.Scheme.LocalRingProperty.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Product
 
 /-!
 # Exterior products over locally Dedekind schemes

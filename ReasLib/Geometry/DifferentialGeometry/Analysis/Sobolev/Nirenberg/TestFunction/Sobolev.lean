@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
@@ -131,7 +137,7 @@ theorem memWkp_nirenbergTestFunction_of_memWkp_local
     hu.smul_smooth_bounded 1 (by norm_num) hΩ hχ (fun j hj x _ => hC x j hj)
   have hvs : tsupport (fun x => χ x * u x) ⊆ Ω :=
     (tsupport_smul_subset_left χ u).trans hχs
-  have hvu := hv.extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hvs hχc.mul_right
+  have hvu := hv.extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hvs
   have heq : nirenbergTestFunction k h η u =
       nirenbergTestFunction k h η (fun x => χ x * u x) := by
     apply nirenbergTestFunction_congr_of_eqOn_cthickening

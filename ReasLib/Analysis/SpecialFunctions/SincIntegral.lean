@@ -2,11 +2,13 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.MeasureTheory.Integral.Improper
+import ReasLib.Analysis.SpecialFunctions.SineIntegrability
 public import ReasLib.MeasureTheory.Integral.Abel
 public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 public import Mathlib.MeasureTheory.Measure.IntegralCharFun
@@ -582,346 +584,49 @@ private lemma Real.weighted_sinc_primitive_eval
     _ = Real.arctan α := hDamped
     _ = Real.arctan ((n : ℝ) + 1) := by simp [α]
 
-/-- The improper integral of the Real.sinc function over the real
-line converges and equals `π`, but the integral of its absolute value diverges,
-so the convergence is not absolute. -/
+/-- The one-sided Dirichlet integral. The tail estimate gives convergence.
+The Abel average then identifies the limit. -/
+theorem Real.tendsto_integral_sinc :
+    Tendsto (fun t : ℝ ↦ ∫ x in (0 : ℝ)..t, Real.sinc x) atTop (nhds (π / 2)) := by
+  let F (t : ℝ) := ∫ x in (0 : ℝ)..t, Real.sinc x
+  obtain ⟨L, hL⟩ := Real.exists_tendsto_integral_sinc
+  have hd (x : ℝ) : HasDerivAt F (Real.sinc x) x :=
+    intervalIntegral.integral_hasDerivAt_right (Real.continuous_sinc.intervalIntegrable 0 x)
+      (Real.continuous_sinc.stronglyMeasurableAtFilter _ _) (Real.continuous_sinc.continuousAt)
+  have hc : Continuous F := continuous_iff_continuousAt.mpr fun x ↦ (hd x).continuousAt
+  have h₁ : Tendsto (fun n : ℕ ↦ Real.arctan ((n : ℝ) + 1)) atTop (nhds L) :=
+    (MeasureTheory.tendsto_integral_exp_mul_dilate F L hc hL).congr'
+      (Eventually.of_forall (Real.weighted_sinc_primitive_eval F (by simp [F]) hd hL))
+  have h₂ := (tendsto_nhds_of_tendsto_nhdsWithin tendsto_arctan_atTop).comp
+    (Filter.tendsto_atTop_add_const_right atTop 1 (tendsto_natCast_atTop_atTop (R := ℝ)))
+  rwa [← tendsto_nhds_unique h₁ h₂]
+
+open MeasureTheory in
+/-- The improper integral of sinc equals π, but convergence is not absolute. -/
 theorem ImproperIntegral.sinc_conditional :
     ImproperIntegral.RealLine Real.sinc Real.pi ∧
       ¬ ∃ l : ℝ, ImproperIntegral.RealLine (fun x : ℝ => |Real.sinc x|) l := by
-  refine ⟨?hconv, ?hnotAbs⟩
-  · -- Classical Dirichlet-integral fact:
-    -- `∫_{-∞}^{∞} Real.sinc = π`, decomposed via
-    -- `F(t) := ∫_0^t Real.sinc`.
-    have hsinc_eq_real : (Real.sinc : ℝ → ℝ) = Real.sinc := rfl
-    let F : ℝ → ℝ := fun t => ∫ x in (0 : ℝ)..t, Real.sinc x
-    have hInt : ∀ a b : ℝ, MeasureTheory.IntegrableOn Real.sinc (Set.Icc a b) := by
-      intro a b
-      by_cases hab : a ≤ b
-      · have hIntab : IntervalIntegrable Real.sinc MeasureTheory.volume a b := by
-          simpa [hsinc_eq_real] using Real.continuous_sinc.intervalIntegrable a b
-        exact (intervalIntegrable_iff_integrableOn_Icc_of_le (μ := MeasureTheory.volume) hab).1 hIntab
-      · have hIcc : Set.Icc a b = (∅ : Set ℝ) := Icc_eq_empty hab
-        simpa [hIcc] using (MeasureTheory.integrableOn_empty : MeasureTheory.IntegrableOn Real.sinc (∅ : Set ℝ))
-    have hF_neg : ∀ t : ℝ, F (-t) = -F t := by
-      intro t
-      have hsymm :
-          (∫ x in (0 : ℝ)..t, Real.sinc x) = ∫ x in (-t)..0, Real.sinc x := by
-        simpa [hsinc_eq_real] using
-          (intervalIntegral.integral_comp_neg (f := Real.sinc) (a := (0 : ℝ)) (b := t))
-      calc
-        F (-t) = ∫ x in (0 : ℝ)..(-t), Real.sinc x := rfl
-        _ = -∫ x in (-t)..0, Real.sinc x := by rw [intervalIntegral.integral_symm]
-        _ = -∫ x in (0 : ℝ)..t, Real.sinc x := by rw [← hsymm]
-        _ = -F t := rfl
-    have htop_base : Tendsto F atTop (nhds (Real.pi / 2)) := by
-      have htop_exists : ∃ L : ℝ, Tendsto F atTop (nhds L) := by
-        simpa [F] using Real.exists_tendsto_integral_sinc
-      have htop_value :
-          ∀ L : ℝ, Tendsto F atTop (nhds L) → L = Real.pi / 2 := by
-        intro L hL
-        -- Dirichlet integral value identification:
-        -- `lim_{t→∞} ∫_0^t Real.sinc = π/2`.
-        have hF0 : F 0 = 0 := by
-          simp [F]
-        have hFderiv : ∀ x : ℝ, HasDerivAt F (Real.sinc x) x := by
-          intro x
-          have hInt : IntervalIntegrable Real.sinc MeasureTheory.volume (0 : ℝ) x := by
-            simpa using Real.continuous_sinc.intervalIntegrable (0 : ℝ) x
-          simpa [F, hsinc_eq_real] using
-            (intervalIntegral.integral_hasDerivAt_right (f := Real.sinc) hInt
-              (Real.continuous_sinc.stronglyMeasurableAtFilter
-                (μ := MeasureTheory.volume) (l := nhds x))
-              (Real.continuous_sinc.continuousAt))
-        have hFcont : Continuous F := by
-          refine continuous_iff_continuousAt.2 ?_
-          intro x
-          exact (hFderiv x).continuousAt
-        have hSeqL :
-            Tendsto (fun n : ℕ => ∫ x in Set.Ioi (0 : ℝ), Real.exp (-x) * F (((n : ℝ) + 1) * x))
-              atTop (nhds L) :=
-          MeasureTheory.tendsto_integral_exp_mul_dilate F L hFcont hL
-        have hSeqEq :
-            ∀ n : ℕ,
-              (∫ x in Set.Ioi (0 : ℝ), Real.exp (-x) * F (((n : ℝ) + 1) * x))
-                = Real.arctan ((n : ℝ) + 1) := by
-          intro n
-          exact Real.weighted_sinc_primitive_eval F hF0 hFderiv hL n
-        have hArctanL :
-            Tendsto (fun n : ℕ => Real.arctan ((n : ℝ) + 1)) atTop (nhds L) := by
-          have hEqFun :
-              (fun n : ℕ => ∫ x in Set.Ioi (0 : ℝ), Real.exp (-x) * F (((n : ℝ) + 1) * x))
-                = (fun n : ℕ => Real.arctan ((n : ℝ) + 1)) := by
-            funext n
-            exact hSeqEq n
-          exact hSeqL.congr' (Filter.EventuallyEq.of_eq hEqFun)
-        have hShift : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop := by
-          exact Filter.tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
-        have hArctanPi :
-            Tendsto (fun n : ℕ => Real.arctan ((n : ℝ) + 1)) atTop (nhds (Real.pi / 2)) := by
-          exact (tendsto_nhds_of_tendsto_nhdsWithin tendsto_arctan_atTop).comp hShift
-        exact tendsto_nhds_unique hArctanL hArctanPi
-      rcases htop_exists with ⟨L, hL⟩
-      have hLval : L = Real.pi / 2 := htop_value L hL
-      simpa [hLval] using hL
-    have hbot_base : Tendsto F atBot (nhds (-(Real.pi / 2))) := by
-      have hcomp : Tendsto (fun t : ℝ => F (-t)) atBot (nhds (Real.pi / 2)) :=
-        htop_base.comp tendsto_neg_atBot_atTop
-      have hneg : Tendsto (fun t : ℝ => -F t) atBot (nhds (Real.pi / 2)) := by
-        have hEq : (fun t : ℝ => F (-t)) = fun t => -F t := by
-          funext t
-          simpa using hF_neg t
-        exact hcomp.congr' (Filter.EventuallyEq.of_eq hEq)
-      simpa using hneg.neg
-    have hprod :
-        Tendsto (fun p : ℝ × ℝ => ∫ x in p.1..p.2, Real.sinc x)
-          (Filter.atBot ×ˢ Filter.atTop) (nhds (Real.pi : ℝ)) := by
-      have htemp :=
-        ImproperIntegral.tendsto_intervalIntegral_atBot_atTop_of_base (f := Real.sinc) hInt
-          (hbot := by simpa [F] using hbot_base)
-          (htop := by simpa [F] using htop_base)
-      have hpi : (Real.pi / 2) - (-(Real.pi / 2)) = (Real.pi : ℝ) := by ring
-      simpa [hpi] using htemp
-    exact ⟨hInt, hprod⟩
-  · intro hAbs
-    rcases hAbs with ⟨l, hAbsInt, hAbsTendsto⟩
-    have hsinc_eq_real : (Real.sinc : ℝ → ℝ) = Real.sinc := rfl
-    have habs_periodic : Function.Periodic (fun x : ℝ => |Real.sin x|) Real.pi := by
-      intro x
-      simp [Real.sin_add_pi]
-    have habs_int_pi : (∫ x in (0 : ℝ)..Real.pi, |Real.sin x|) = (2 : ℝ) := by
-      have hEq : EqOn (fun x : ℝ => |Real.sin x|) Real.sin (Set.uIcc (0 : ℝ) Real.pi) := by
-        intro x hx
-        have hx' : x ∈ Set.Icc (0 : ℝ) Real.pi := by
-          simpa [Set.uIcc_of_le Real.pi_pos.le] using hx
-        exact abs_of_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi hx'.1 hx'.2)
-      calc
-        ∫ x in (0 : ℝ)..Real.pi, |Real.sin x| = ∫ x in (0 : ℝ)..Real.pi, Real.sin x := by
-          exact intervalIntegral.integral_congr hEq
-        _ = Real.cos (0 : ℝ) - Real.cos Real.pi := by simpa using (integral_sin (a := (0 : ℝ)) (b := Real.pi))
-        _ = (2 : ℝ) := by norm_num [Real.cos_zero, Real.cos_pi]
-    have hblock_abs_sin : ∀ n : ℕ,
-        (∫ x in ((n : ℝ) * Real.pi)..(((n : ℝ) + 1) * Real.pi), |Real.sin x|) = (2 : ℝ) := by
-      intro n
-      have hperiod :
-          ∫ x in ((n : ℝ) * Real.pi)..((n : ℝ) * Real.pi + Real.pi), |Real.sin x|
-            = ∫ x in (0 : ℝ)..((0 : ℝ) + Real.pi), |Real.sin x| := by
-        simpa using habs_periodic.intervalIntegral_add_eq ((n : ℝ) * Real.pi) (0 : ℝ)
-      have hright :
-          ((n : ℝ) * Real.pi) + Real.pi = (((n : ℝ) + 1) * Real.pi) := by ring
-      calc
-        ∫ x in ((n : ℝ) * Real.pi)..(((n : ℝ) + 1) * Real.pi), |Real.sin x|
-            = ∫ x in ((n : ℝ) * Real.pi)..((n : ℝ) * Real.pi + Real.pi), |Real.sin x| := by
-              simp [hright]
-        _ = ∫ x in (0 : ℝ)..((0 : ℝ) + Real.pi), |Real.sin x| := hperiod
-        _ = (2 : ℝ) := by simpa [habs_int_pi]
-    have hblock_lower_pos :
-        ∀ n : ℕ, 1 ≤ n →
-          (2 : ℝ) / (((n : ℝ) + 1) * Real.pi)
-            ≤ ∫ x in ((n : ℝ) * Real.pi)..(((n : ℝ) + 1) * Real.pi), |Real.sinc x| := by
-      intro n hn
-      have hpi_pos : 0 < Real.pi := Real.pi_pos
-      have hMpos : 0 < (((n : ℝ) + 1) * Real.pi) := by
-        positivity
-      have hpoint :
-          ∀ x ∈ Set.Icc ((n : ℝ) * Real.pi) (((n : ℝ) + 1) * Real.pi),
-            |Real.sin x| / (((n : ℝ) + 1) * Real.pi) ≤ |Real.sinc x| := by
-        intro x hx
-        have hx_pos : 0 < x := by
-          have hnp : (0 : ℝ) < (n : ℝ) * Real.pi := by
-            have hn' : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
-            have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
-            positivity
-          exact lt_of_lt_of_le hnp hx.1
-        have hx_le : x ≤ (((n : ℝ) + 1) * Real.pi) := hx.2
-        have hinv : ((((n : ℝ) + 1) * Real.pi) : ℝ)⁻¹ ≤ x⁻¹ := by
-          exact (inv_le_inv₀ hMpos hx_pos).2 hx_le
-        have hmul :
-            |Real.sin x| * ((((n : ℝ) + 1) * Real.pi) : ℝ)⁻¹ ≤ |Real.sin x| * x⁻¹ :=
-          mul_le_mul_of_nonneg_left hinv (abs_nonneg (Real.sin x))
-        have hsinc :
-            |Real.sinc x| = |Real.sin x| * x⁻¹ := by
-          have hxne : x ≠ 0 := ne_of_gt hx_pos
-          simp [hsinc_eq_real, Real.sinc_of_ne_zero hxne, abs_of_pos hx_pos, div_eq_mul_inv]
-        simpa [div_eq_mul_inv, hsinc] using hmul
-      have hIntLeft :
-          IntervalIntegrable (fun x : ℝ => |Real.sin x| / (((n : ℝ) + 1) * Real.pi))
-            MeasureTheory.volume (((n : ℝ) * Real.pi)) ((((n : ℝ) + 1) * Real.pi)) := by
-        refine Continuous.intervalIntegrable ?_ _ _
-        continuity
-      have hIntRight :
-          IntervalIntegrable (fun x : ℝ => |Real.sinc x|) MeasureTheory.volume (((n : ℝ) * Real.pi))
-            ((((n : ℝ) + 1) * Real.pi)) := by
-        simpa [hsinc_eq_real] using (Real.continuous_sinc.abs.intervalIntegrable
-          (((n : ℝ) * Real.pi)) ((((n : ℝ) + 1) * Real.pi)))
-      have hmono :
-          (∫ x in ((n : ℝ) * Real.pi)..(((n : ℝ) + 1) * Real.pi),
-              |Real.sin x| / (((n : ℝ) + 1) * Real.pi))
-            ≤ ∫ x in ((n : ℝ) * Real.pi)..(((n : ℝ) + 1) * Real.pi), |Real.sinc x| := by
-        have hab : ((n : ℝ) * Real.pi) ≤ (((n : ℝ) + 1) * Real.pi) := by
-          nlinarith [Real.pi_pos.le]
-        exact intervalIntegral.integral_mono_on (μ := MeasureTheory.volume) hab hIntLeft hIntRight
-          (by intro x hx; exact hpoint x hx)
-      have hconst :
-          (∫ x in ((n : ℝ) * Real.pi)..(((n : ℝ) + 1) * Real.pi),
-              |Real.sin x| / (((n : ℝ) + 1) * Real.pi))
-            = (∫ x in ((n : ℝ) * Real.pi)..(((n : ℝ) + 1) * Real.pi), |Real.sin x|)
-                / (((n : ℝ) + 1) * Real.pi) := by
-        have hfun :
-            (fun x : ℝ => |Real.sin x| / (((n : ℝ) + 1) * Real.pi))
-              = (fun x : ℝ => |Real.sin x| * ((((n : ℝ) + 1) * Real.pi)⁻¹)) := by
-          funext x
-          simp [div_eq_mul_inv]
-        rw [hfun, intervalIntegral.integral_mul_const]
-        simp [div_eq_mul_inv]
-      calc
-        (2 : ℝ) / (((n : ℝ) + 1) * Real.pi)
-            = (∫ x in ((n : ℝ) * Real.pi)..(((n : ℝ) + 1) * Real.pi), |Real.sin x|)
-                / (((n : ℝ) + 1) * Real.pi) := by simp [hblock_abs_sin n]
-        _ = (∫ x in ((n : ℝ) * Real.pi)..(((n : ℝ) + 1) * Real.pi),
-              |Real.sin x| / (((n : ℝ) + 1) * Real.pi)) := by
-              rw [hconst]
-        _ ≤ ∫ x in ((n : ℝ) * Real.pi)..(((n : ℝ) + 1) * Real.pi), |Real.sinc x| := hmono
-    have hpath :
-        Tendsto (fun a : ℝ => (-a, a)) atTop (Filter.atBot ×ˢ Filter.atTop) :=
-      tendsto_neg_atTop_atBot.prodMk tendsto_id
-    have hsymm_to_l :
-        Tendsto (fun a : ℝ => ∫ x in (-a)..a, |Real.sinc x|) atTop (nhds l) := by
-      have hcomp := hAbsTendsto.comp hpath
-      simpa only [Function.comp_def] using hcomp
-    have hseq_to_l :
-        Tendsto (fun n : ℕ => ∫ x in (-(((n : ℝ) + 1) * Real.pi))..(((n : ℝ) + 1) * Real.pi),
-          |Real.sinc x|) atTop (nhds l) := by
-      have hnat_toTop : Tendsto (fun n : ℕ => ((n : ℝ) + 1) * Real.pi) atTop atTop := by
-        have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop := by
-          exact (Filter.tendsto_atTop_add_const_right atTop (1 : ℝ) tendsto_id).comp tendsto_natCast_atTop_atTop
-        exact (Filter.tendsto_mul_const_atTop_of_pos Real.pi_pos).2 hnat
-      exact hsymm_to_l.comp hnat_toTop
-    have hharm :
-        Tendsto (fun n : ℕ =>
-            Finset.sum (Finset.range n) (fun i => (1 : ℝ) / ((i : ℝ) + 1))) atTop atTop := by
-      simpa using tendsto_sum_range_one_div_nat_succ_atTop
-    have hseq_lower :
-        ∀ n : ℕ,
-          Finset.sum (Finset.range n)
-            (fun i => (2 : ℝ) / (Real.pi + (Real.pi + Real.pi * (i : ℝ))))
-            ≤ ∫ x in (-(((n : ℝ) + 1) * Real.pi))..(((n : ℝ) + 1) * Real.pi), |Real.sinc x| := by
-      intro n
-      let f : ℝ → ℝ := fun x => |Real.sinc x|
-      let A : ℝ := ((n : ℝ) + 1) * Real.pi
-      have hInt : ∀ a b : ℝ, IntervalIntegrable f MeasureTheory.volume a b := by
-        intro a b
-        exact intervalIntegral.intervalIntegrable_of_integrableOn_Icc_all (f := f) hAbsInt a b
-      have hsplit :=
-        (intervalIntegral.integral_add_adjacent_intervals (hInt (-A) Real.pi) (hInt Real.pi A)).symm
-      have hleft_nonneg : 0 ≤ ∫ x in (-A)..Real.pi, f x := by
-        have hA_nonneg : 0 ≤ A := by
-          have hpi : 0 ≤ Real.pi := Real.pi_pos.le
-          positivity
-        have hle : -A ≤ Real.pi := by
-          have hneg : -A ≤ (0 : ℝ) := by linarith
-          exact le_trans hneg Real.pi_pos.le
-        exact intervalIntegral.integral_nonneg hle (by
-          intro x hx
-          exact abs_nonneg (Real.sinc x))
-      have htail_le : ∫ x in Real.pi..A, f x ≤ ∫ x in (-A)..A, f x := by
-        linarith [hleft_nonneg, hsplit]
-      let a : ℕ → ℝ := fun k => ((k : ℝ) + 1) * Real.pi
-      have hsum_eq :
-          Finset.sum (Finset.range n) (fun k => ∫ x in a k..a (k + 1), f x)
-            = ∫ x in a 0..a n, f x := by
-        exact intervalIntegral.sum_integral_adjacent_intervals (μ := MeasureTheory.volume) (f := f)
-          (by
-            intro k hk
-            exact hInt (a k) (a (k + 1)))
-      have hsum_blocks :
-          Finset.sum (Finset.range n)
-            (fun k => ∫ x in (Real.pi + Real.pi * (k : ℝ))..(Real.pi + (Real.pi + Real.pi * (k : ℝ))), f x)
-            = ∫ x in Real.pi..A, f x := by
-        simpa [a, A, Nat.cast_add, Nat.cast_one, add_assoc, add_comm, add_left_comm, mul_add,
-          mul_assoc, mul_comm, mul_left_comm] using hsum_eq
-      have hsum_le_blocks :
-          Finset.sum (Finset.range n)
-            (fun i => (2 : ℝ) / (Real.pi + (Real.pi + Real.pi * (i : ℝ))))
-            ≤ Finset.sum (Finset.range n)
-                (fun k => ∫ x in (Real.pi + Real.pi * (k : ℝ))..(Real.pi + (Real.pi + Real.pi * (k : ℝ))), f x) := by
-        refine Finset.sum_le_sum ?_
-        intro k hk
-        have hk1 : 1 ≤ k + 1 := Nat.succ_le_succ (Nat.zero_le k)
-        simpa [f, Nat.cast_add, Nat.cast_one, add_assoc, add_comm, add_left_comm, mul_add,
-          mul_assoc, mul_comm, mul_left_comm] using hblock_lower_pos (n := k + 1) hk1
-      calc
-        Finset.sum (Finset.range n)
-          (fun i => (2 : ℝ) / (Real.pi + (Real.pi + Real.pi * (i : ℝ))))
-            ≤ Finset.sum (Finset.range n)
-                (fun k => ∫ x in (Real.pi + Real.pi * (k : ℝ))..(Real.pi + (Real.pi + Real.pi * (k : ℝ))), f x) :=
-          hsum_le_blocks
-        _ = ∫ x in Real.pi..A, f x := hsum_blocks
-        _ ≤ ∫ x in (-A)..A, f x := htail_le
-        _ = ∫ x in (-(((n : ℝ) + 1) * Real.pi))..(((n : ℝ) + 1) * Real.pi), |Real.sinc x| := by
-          simp [f, A]
-    have hseq_atTop :
-        Tendsto (fun n : ℕ => ∫ x in (-(((n : ℝ) + 1) * Real.pi))..(((n : ℝ) + 1) * Real.pi),
-          |Real.sinc x|) atTop atTop := by
-      have hshift_harm :
-          Tendsto (fun n : ℕ =>
-              Finset.sum (Finset.range n) (fun i => (1 : ℝ) / ((i : ℝ) + 2))) atTop atTop := by
-        have hplus :
-            Tendsto (fun n : ℕ =>
-                Finset.sum (Finset.range (n + 1)) (fun i => (1 : ℝ) / ((i : ℝ) + 1))) atTop atTop :=
-          hharm.comp (tendsto_add_atTop_nat 1)
-        have hEq :
-            (fun n : ℕ =>
-                Finset.sum (Finset.range (n + 1)) (fun i => (1 : ℝ) / ((i : ℝ) + 1)))
-              = (fun n : ℕ =>
-                  Finset.sum (Finset.range n) (fun i => (1 : ℝ) / ((i : ℝ) + 2)) + 1) := by
-          funext n
-          calc
-            Finset.sum (Finset.range (n + 1)) (fun i => (1 : ℝ) / ((i : ℝ) + 1))
-                = Finset.sum (Finset.range n)
-                    (fun i => (1 : ℝ) / ((((i + 1 : ℕ) : ℝ) + 1))) + (1 : ℝ) := by
-                    simpa using (Finset.sum_range_succ' (f := fun i => (1 : ℝ) / ((i : ℝ) + 1)) n)
-            _ = Finset.sum (Finset.range n) (fun i => (1 : ℝ) / ((i : ℝ) + 2)) + 1 := by
-                    congr 1
-                    refine Finset.sum_congr rfl ?_
-                    intro i hi
-                    norm_num [Nat.cast_add, Nat.cast_one, add_assoc, add_comm, add_left_comm]
-        have hplus' :
-            Tendsto
-              (fun n : ℕ => Finset.sum (Finset.range n) (fun i => (1 : ℝ) / ((i : ℝ) + 2)) + 1)
-              atTop atTop := by
-          exact hplus.congr' (Filter.EventuallyEq.of_eq hEq)
-        simpa [sub_eq_add_neg, add_assoc, add_comm, add_left_comm] using
-          (tendsto_atTop_add_const_right atTop (-1 : ℝ) hplus')
-      have hscaled :
-          Tendsto (fun n : ℕ =>
-              (2 / Real.pi) * (Finset.sum (Finset.range n) (fun i => (1 : ℝ) / ((i : ℝ) + 2)))
-            ) atTop atTop := by
-        have hpos : 0 < (2 / Real.pi : ℝ) := by positivity
-        exact (Filter.tendsto_const_mul_atTop_of_pos hpos).2 hshift_harm
-      have hterm :
-          (fun n : ℕ =>
-              Finset.sum (Finset.range n)
-                (fun i => (2 : ℝ) / (Real.pi + (Real.pi + Real.pi * (i : ℝ)))))
-            =
-            (fun n : ℕ =>
-              (2 / Real.pi) * (Finset.sum (Finset.range n) (fun i => (1 : ℝ) / ((i : ℝ) + 2)))) := by
-        funext n
-        calc
-          Finset.sum (Finset.range n)
-              (fun i => (2 : ℝ) / (Real.pi + (Real.pi + Real.pi * (i : ℝ))))
-              = Finset.sum (Finset.range n)
-                  (fun i => (2 / Real.pi) * ((1 : ℝ) / ((i : ℝ) + 2))) := by
-                refine Finset.sum_congr rfl ?_
-                intro i hi
-                field_simp [Real.pi_ne_zero]
-                ring
-          _ = (2 / Real.pi) * (Finset.sum (Finset.range n) (fun i => (1 : ℝ) / ((i : ℝ) + 2))) := by
-                simp [Finset.mul_sum]
-      have hlower_tendsto :
-          Tendsto (fun n : ℕ =>
-              Finset.sum (Finset.range n)
-                (fun i => (2 : ℝ) / (Real.pi + (Real.pi + Real.pi * (i : ℝ)))))
-            atTop atTop := by
-        exact hscaled.congr' (Filter.EventuallyEq.of_eq hterm.symm)
-      exact Filter.tendsto_atTop_mono hseq_lower hlower_tendsto
-    exact not_tendsto_nhds_of_tendsto_atTop hseq_atTop l hseq_to_l
+  have hc (a b : ℝ) : IntegrableOn Real.sinc (Icc a b) :=
+    Real.continuous_sinc.integrableOn_Icc
+  constructor
+  · have ht := Real.tendsto_integral_sinc
+    have hb : Tendsto (fun t : ℝ ↦ ∫ x in (0 : ℝ)..t, Real.sinc x) atBot (nhds (-(π / 2))) := by
+      refine (ht.neg.comp tendsto_neg_atBot_atTop).congr' (Eventually.of_forall fun t ↦ ?_)
+      simpa [Function.comp_apply, intervalIntegral.integral_symm (a := -t) (b := 0)] using
+        (intervalIntegral.integral_comp_neg (f := Real.sinc) (a := (0 : ℝ)) (b := t)).symm
+    refine ⟨hc, ?_⟩
+    convert ImproperIntegral.tendsto_intervalIntegral_atBot_atTop_of_base hc hb ht using 2
+    ring
+  rintro ⟨L, _, hl⟩
+  have hi : Integrable Real.sinc := integrable_of_intervalIntegral_norm_tendsto L
+    (fun p : ℝ × ℝ ↦ (hc p.1 p.2).mono_set Ioc_subset_Icc_self) tendsto_fst tendsto_snd
+    (by simpa [Real.norm_eq_abs] using hl)
+  apply not_integrableOn_abs_sin_div_one_add_Ici
+  refine hi.integrableOn.norm.mono' (Real.continuousOn_abs_sin_div_one_add_Ici.aestronglyMeasurable
+    measurableSet_Ici) ?_
+  filter_upwards [ae_restrict_mem (measurableSet_Ici (a := (0 : ℝ)))] with x hx
+  rcases (show 0 ≤ x from hx).eq_or_lt with rfl | hx
+  · simp
+  rw [Real.norm_eq_abs, abs_abs, Real.norm_eq_abs, Real.sinc_of_ne_zero hx.ne', abs_div, abs_div,
+    abs_of_pos hx, abs_of_pos (by linarith : 0 < 1 + x)]
+  exact div_le_div_of_nonneg_left (abs_nonneg _) hx (by linarith)

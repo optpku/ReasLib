@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.NumberTheory.Totient.LogBound
 import ReasLib.RepresentationTheory.CharacterTheory.CentralConvolution
 
 set_option autoImplicit false
@@ -105,7 +111,7 @@ lemma bad_share_le {n ι} [Fintype n] [Fintype ι] {k : ι → _}
     grw [hL, div_right_comm, div_self_le_one, (by simp [field] : m ≤ 1 / ↑(q ^ r)), nsmul_eq_mul,
       filter_not, cast_card_sdiff (by simp), sub_mul]
     gcongr; simp_all [monicsOfDegree, ofEquiv_card, field]; field
-    grw [(by lia : q ^ r ≤ (q ^ r - 1) * 2), cast_mul, le_totient_mul_log, ←
+    grw [(by lia : q ^ r ≤ (q ^ r - 1) * 2), cast_mul, Nat.le_totient_mul_log, ←
       (@hasEnoughRootsOfUnity (k w) _ _ ⟨by simp [Ne.pos, hn.ne_zero, ← hq
       w]⟩).1.choose_spec.card_primitiveRoots, sub_le] <;> simp [field, ← cast_mul, *]
     apply card_le_mul_card_image_of_maps_to (f := minpoly _) <;>

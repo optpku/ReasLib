@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartForm
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -129,44 +135,8 @@ theorem chartPushedRaw_tensorChartComponentRaw_contDiffOn
       (chartPushedRaw I α
         (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx))
       (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hraw_source : ContMDiffOn I 𝓘(ℝ) ∞
-      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
-      ((chartAt H α).source) :=
-    tensorChartComponentRaw_contMDiffOn_chart_source (I := I) (M := M)
-      g r s S α Idx Jdx
-  have hraw_extsrc : ContMDiffOn I 𝓘(ℝ) ∞
-      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
-      ((extChartAt I α).source) := by
-    rw [extChartAt_source]; exact hraw_source
-  have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I α).symm
-      (extChartAt I α).target := contMDiffOn_extChartAt_symm (I := I) α
-  have hmaps : Set.MapsTo (extChartAt I α).symm (extChartAt I α).target
-      (extChartAt I α).source := fun y hy => (extChartAt I α).map_target hy
-  have hcomp_E : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      ((tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) ∘
-        (extChartAt I α).symm)
-      (extChartAt I α).target :=
-    hraw_extsrc.comp hsymm hmaps
-  have hcontDiff_E : ContDiffOn ℝ ∞
-      ((tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) ∘
-        (extChartAt I α).symm)
-      (extChartAt I α).target :=
-    hcomp_E.contDiffOn
-  have hcomp_eucl : ContDiffOn ℝ ∞
-      (((tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) ∘
-          (extChartAt I α).symm) ∘
-        (toEuclidean.symm :
-          EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → E))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    refine hcontDiff_E.comp ?_ ?_
-    · exact (toEuclidean (E := E)).symm.contDiff.contDiffOn
-    · intro y hy
-      rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-      exact hy
-  refine hcomp_eucl.congr (fun z hz => ?_)
-  exact chartPushedRaw_apply_of_mem (I := I) (M := M) α
-    (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) hz
+  exact contDiffOn_chartPushedRaw α
+    (tensorChartComponentRaw_contMDiffOn_chart_source g r s S α Idx Jdx)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
@@ -181,35 +151,8 @@ theorem euclidPartial_chartPushedRaw_contDiffOn
         (chartPushedRaw I α
           (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)))
       (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  set u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-    chartPushedRaw I α
-      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) with hu_def
-  have hu : ContDiffOn ℝ ∞ u (chartTargetEuclid (I := I) (M := M) α) :=
-    chartPushedRaw_tensorChartComponentRaw_contDiffOn (I := I) (M := M)
-      g r s S α Idx Jdx
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hfderiv : ContDiffOn ℝ ∞ (fun z => fderiv ℝ u z)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    have hsucc : ContDiffOn ℝ ((∞ : WithTop ℕ∞) + 1) u
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl]; exact hu
-    have hfw : ContDiffOn ℝ ∞ (fderivWithin ℝ u
-        (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      ((contDiffOn_succ_iff_fderivWithin hopen.uniqueDiffOn).mp hsucc).2.2
-    refine hfw.congr (fun z hz => ?_)
-    exact (fderivWithin_of_isOpen (f := u) (𝕜 := ℝ) hopen hz).symm
-  have hcomp : ContDiffOn ℝ ∞
-      ((fun L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ =>
-          L (EuclideanSpace.single k 1)) ∘ (fun z => fderiv ℝ u z))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (ContinuousLinearMap.apply ℝ ℝ
-      (EuclideanSpace.single k 1)).contDiff.comp_contDiffOn hfderiv
-  refine hcomp.congr (fun z _ => ?_)
-  rw [hu_def]
-  rfl
+  exact euclidPartial_contDiffOn_chartTarget (I := I) α k
+    (chartPushedRaw_tensorChartComponentRaw_contDiffOn g r s S α Idx Jdx)
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

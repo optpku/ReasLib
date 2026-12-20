@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,17 +11,23 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.Boundary
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Flat
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.ChangeOfRings.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.StructureSheaf
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.ObstructionTheory
-public import ReasLib.Topology.Sheaf.Cohomology.Pushforward
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+public import ReasLib.CategoryTheory.Sites.Cohomology.Map
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
+public import ReasLib.Topology.Sheaves.Abelian
+public import ReasLib.Topology.Sheaves.Pullback.FreeAbelianYoneda
 public import ReasLib.RingTheory.RingHom.SquareZero
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.GlobalSections.Functor
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.GlobalSections.BaseChange
 
 /-!
 # Obstructions to lifting global sections

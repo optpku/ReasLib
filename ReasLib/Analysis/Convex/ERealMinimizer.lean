@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -81,7 +83,7 @@ theorem convex_unconstrainedSolutions {n : ℕ} {f : (Fin n → ℝ) → EReal}
     (hf : ConvexFunction f) : Convex ℝ (unconstrained_problem_solutions f) := by
   have hset : unconstrained_problem_solutions f = {x | f x ≤ sInf (Set.range f)} := by
     ext x
-    rw [mem_unconstrained_problem_solutions_iff_forall_le, Set.mem_setOf_eq]
+    rw [mem_unconstrained_problem_solutions_iff_forall_le, Set.mem_ofPred_eq]
     constructor
     · intro hx
       exact le_sInf (by rintro _ ⟨y, rfl⟩; exact hx y)

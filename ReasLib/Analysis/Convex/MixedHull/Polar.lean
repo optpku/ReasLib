@@ -1,3 +1,7 @@
+/-
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 public import Mathlib.Data.Matrix.Mul
@@ -38,7 +42,7 @@ theorem coordinateCone_polar_eq_iInter
     {xStar : Fin m → ℝ | ∀ x ∈ cone m T, dotProduct x xStar ≤ 0} =
       ⋂ t ∈ T, {xStar : Fin m → ℝ | dotProduct xStar t ≤ 0} := by
   ext y
-  simp only [Set.mem_setOf_eq, Set.mem_iInter]
+  simp only [Set.mem_ofPred_eq, Set.mem_iInter]
   have hpolar :
       dotProductLinear m y ∈ polar_cone (ConvexCone.hull ℝ T : Set (Fin m → ℝ)) ↔
         dotProductLinear m y ∈ polar_cone T := by
@@ -68,7 +72,7 @@ theorem mixedConvexHull_polar_eq_iInter
       (⋂ s ∈ S₀, {xStar : Fin n → ℝ | dotProduct xStar s ≤ 0}) ∩
         (⋂ d ∈ S₁, {xStar : Fin n → ℝ | dotProduct xStar d ≤ 0}) := by
   ext y
-  simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter]
+  simp only [Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter]
   have hrepr := mixedConvexHull_eq_conv_add_ray_eq_conv_add_cone S₀ S₁
   have hsum := hrepr.1.trans hrepr.2
   have hpoint : S₀ ⊆ mixedConvexHull S₀ S₁ := by
@@ -101,7 +105,7 @@ theorem mixedConvexHull_polar_eq_iInter
       convexHull_min hpointSublevel (convex_dotProduct_le n y 0) hs
     have hdle : d ⬝ᵥ y ≤ 0 := by
       have hy : y ∈ ⋂ z ∈ S₁, {w : Fin n → ℝ | w ⬝ᵥ z ≤ 0} := by
-        simpa only [Set.mem_iInter, Set.mem_setOf_eq] using hdirs
+        simpa only [Set.mem_iInter, Set.mem_ofPred_eq] using hdirs
       rw [← coordinateCone_polar_eq_iInter] at hy
       exact hy d hd
     rw [add_dotProduct]

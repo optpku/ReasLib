@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -157,7 +159,7 @@ theorem Bifunction.lowerExtension_secondSection_convex_lsc
         exact ⟨hu, hxStar⟩
       exact hK_cont.comp hPairContOn hMapsTo
     have hContSubtype : Continuous gD := by
-      rw [continuousOn_iff_continuous_restrict] at hSectionContOn
+      rw [continuousOn_iff_continuous_domRestrict] at hSectionContOn
       exact continuous_coe_real_ereal.comp hSectionContOn
     have hClosedSubtype :
         IsClosed {xStar : D | gD xStar ≤ (α : EReal)} := by
@@ -412,7 +414,7 @@ theorem Bifunction.lowerExtension_firstClosure_eq_on_dual
         exact ⟨hu, hxStar⟩
       exact hK_cont.comp hPairContOn hMapsTo
     have hContSubtype : Continuous gC := by
-      rw [continuousOn_iff_continuous_restrict] at hSectionContOn
+      rw [continuousOn_iff_continuous_domRestrict] at hSectionContOn
       exact continuous_coe_real_ereal.comp hSectionContOn
     have hClosedSubtype :
         IsClosed {u : C | a ≤ gC u} := by

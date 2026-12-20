@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Basic
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 
@@ -65,6 +71,79 @@ theorem riemannianEDistOf_toReal_triangle
   have hreal := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hxy, hyz⟩)
     (riemannianEDistOf_triangle g x y z)
   rwa [ENNReal.toReal_add hxy hyz] at hreal
+
+def metricPathELength (g : SmoothRiemannianMetric I M)
+    (γ : Real → M) (a b : Real) : ℝ≥0∞ :=
+  letI : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
+  Manifold.pathELength I γ a b
+
+theorem metricPathELength_eq (g : SmoothRiemannianMetric I M)
+    (γ : Real → M) (a b : Real) :
+    metricPathELength (I := I) g γ a b =
+      ∫⁻ t in Set.Ioo a b, ENNReal.ofReal (Real.sqrt
+        (g.inner (γ t) (mfderiv% γ t 1) (mfderiv% γ t 1))) := by
+  let _ : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
+  change Manifold.pathELength I γ a b = _
+  rw [Manifold.pathELength_eq_lintegral_mfderiv_Ioo]
+  refine lintegral_congr fun t => ?_
+  rw [← ofReal_norm, norm_eq_sqrt_real_inner]
+  congr 2
+
+theorem metricPathELength_congr (g g' : SmoothRiemannianMetric I M)
+    {γ : Real → M} {a b : Real}
+    (h : ∀ t ∈ Set.Ioo a b, g'.inner (γ t) = g.inner (γ t)) :
+    metricPathELength (I := I) g' γ a b = metricPathELength (I := I) g γ a b := by
+  rw [metricPathELength_eq, metricPathELength_eq]
+  refine setLIntegral_congr_fun measurableSet_Ioo fun t ht => ?_
+  rw [h t ht]
+
+theorem metricPathELength_mono (g : SmoothRiemannianMetric I M)
+    (γ : Real → M) {a b a' b' : Real} (ha : a' ≤ a) (hb : b ≤ b') :
+    metricPathELength (I := I) g γ a b ≤ metricPathELength (I := I) g γ a' b' := by
+  let _ : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.pathELength_mono ha hb
+
+theorem edistOf_le_metricPathELength (g : SmoothRiemannianMetric I M)
+    {γ : Real → M} {a b : Real} (hab : a ≤ b)
+    (hγ : ContMDiffOn 𝓘(Real, Real) I 1 γ (Set.Icc a b)) :
+    riemannianEDistOf (I := I) g (γ a) (γ b) ≤
+      metricPathELength (I := I) g γ a b := by
+  let _ : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
+  change Manifold.riemannianEDist I (γ a) (γ b) ≤ Manifold.pathELength I γ a b
+  exact Manifold.riemannianEDist_le_pathELength hγ rfl rfl hab
+
+theorem exists_lt_of_edistOf_lt (g : SmoothRiemannianMetric I M)
+    {x y : M} {r : ℝ≥0∞} (hr : riemannianEDistOf (I := I) g x y < r) :
+    ∃ γ : Real → M, γ 0 = x ∧ γ 1 = y ∧
+      ContMDiffOn 𝓘(Real, Real) I 1 γ (Set.Icc 0 1) ∧
+      metricPathELength (I := I) g γ 0 1 < r := by
+  let _ : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
+  exact Manifold.exists_lt_of_riemannianEDist_lt hr
+
+/-- A lower bound on the intrinsic distance can be checked on arbitrary
+C¹ paths on the unit interval, even when there is no connecting path. -/
+theorem le_edistOf_iff (g : SmoothRiemannianMetric I M) {x y : M} {r : ℝ≥0∞} :
+    r ≤ riemannianEDistOf g x y ↔
+    ∀ γ : ℝ → M, γ 0 = x → γ 1 = y → ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) →
+      r ≤ metricPathELength g γ 0 1 := by
+  constructor
+  · rintro h γ rfl rfl hγ
+    exact h.trans (edistOf_le_metricPathELength g zero_le_one hγ)
+  · intro h
+    by_contra! hlt
+    obtain ⟨γ, hx, hy, hγ, hlen⟩ := exists_lt_of_edistOf_lt g hlt
+    exact hlen.not_ge (h γ hx hy hγ)
+
+/-- Compare lengths before taking the infimum over paths. -/
+theorem le_mul_edistOf (g : SmoothRiemannianMetric I M) {x y : M} {r K : ℝ≥0∞}
+    (hK : K ≠ 0) (hfin : K ≠ ⊤)
+    (h : ∀ γ : ℝ → M, γ 0 = x → γ 1 = y → ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) →
+      r ≤ K * metricPathELength g γ 0 1) :
+    r ≤ K * riemannianEDistOf g x y := by
+  rw [mul_comm, ← ENNReal.div_le_iff_le_mul (Or.inl hK) (Or.inl hfin), le_edistOf_iff]
+  intro γ hx hy hγ
+  rw [ENNReal.div_le_iff_le_mul (Or.inl hK) (Or.inl hfin), mul_comm]
+  exact h γ hx hy hγ
 
 end DifferentialGeometry
 

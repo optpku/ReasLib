@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Tensor.TraceDerivativeBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Algebra.ContractionLeibniz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
@@ -137,7 +143,7 @@ theorem exists_iterCov_metricRm04_relowering_bound_on_opens (k : ℕ) :
   rw [← he G g] at ht
   obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis G x
   have hi := metricInverseInBasis_identity_of_orthonormal G b hb
-  rw [normSq0S_iterCov_domDomCongr G e P k x b hi] at ht
+  rw [normSq0S_iterCov_domDomCongr G e P k x] at ht
   exact ht.trans (mul_le_mul_of_nonneg_left
     (iterCov_product_sqrtNormSq_le G x b hi k S (metricTensorField g)) hC.le)
 end Euclidean

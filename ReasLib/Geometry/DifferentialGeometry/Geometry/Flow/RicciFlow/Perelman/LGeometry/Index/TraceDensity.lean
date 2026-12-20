@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.LaplacianBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.RicciEndomorphism
 
@@ -99,8 +105,7 @@ private theorem sum_ricciSharp_sq
     rw [hbasis i, hbasis j]
     exact hON i j
   have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hONbasis
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x 2 basis hinv]
-  rw [sum_fin_two_fun]
+  rw [normSq0S_two_identity_eq_sum (I := I) g x basis hinv]
   apply Finset.sum_congr rfl
   intro i _
   rw [g_inner_eq_orthonormal_parseval_sum (I := I) g x
@@ -109,8 +114,8 @@ private theorem sum_ricciSharp_sq
   intro j _
   rw [inner_ricciSharp (I := I) g x (e i) (e j),
     inner_ricciSharp_right (I := I) g x (e i) (e j)]
-  simp only [component0S_apply, hbasis, metricRicci_apply]
-  have hslots : (fun a : Fin 2 => e (if a = 0 then i else j)) =
+  simp only [hbasis, metricRicci_apply, Matrix.vec_pair_eq_ite]
+  have hslots : (fun a : Fin 2 => if a = 0 then e i else e j) =
       vec2 (e i) (e j) := by
     funext a
     fin_cases a <;> rfl

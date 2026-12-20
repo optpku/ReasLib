@@ -2,6 +2,7 @@
 Copyright (c) 2026 ReasLib contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li
+Project repository: https://github.com/optpku/ReasLib
 -/
 module
 public import ReasLib.Optimization.Algorithms.ADMM.PotentialDescent

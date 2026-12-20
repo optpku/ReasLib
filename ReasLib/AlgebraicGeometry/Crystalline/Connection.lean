@@ -2,14 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.DividedPower.ExteriorCalculus
-public import ReasLib.AlgebraicGeometry.Crystalline.FirstOrder
-public import ReasLib.AlgebraicGeometry.Crystalline.SecondOrder
-public import ReasLib.AlgebraicGeometry.Crystalline.Module.Tensor
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.DividedPower.DeRham
+public import ReasLib.AlgebraicGeometry.Scheme.DeRham.FormComparison
+public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.SquareZeroExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TrivSqZeroExt
+public import ReasLib.RingTheory.DividedPowers.FirstOrder
+public import ReasLib.RingTheory.DividedPowers.BilinearExtension
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
 

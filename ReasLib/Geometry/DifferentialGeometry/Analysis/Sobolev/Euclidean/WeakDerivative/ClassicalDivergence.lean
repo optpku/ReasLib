@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
 import Mathlib.MeasureTheory.Measure.OpenPos
 
@@ -45,34 +51,22 @@ theorem hasWeakDiv_of_contDiffOn
   rw [Finset.sum_neg_distrib, ← integral_finsetSum _ (fun i _ => hD i)]
   simp only [Finset.sum_mul]
 
+theorem HasWeakDiv.ae_eq_of_locallyIntegrableOn
+    {Ω : Set E} (hΩ : IsOpen Ω) {f g : E → ℝ} {F : E → E}
+    (hf : HasWeakDiv f F Ω) (hg : HasWeakDiv g F Ω)
+    (hfi : LocallyIntegrableOn f Ω volume) (hgi : LocallyIntegrableOn g Ω volume) :
+    f =ᵐ[volume.restrict Ω] g := by
+  apply hΩ.ae_eq_restrict_of_setIntegral_contDiff_mul_eq hfi hgi
+  intro φ hd hc hs
+  exact neg_injective ((hf φ hd hc hs).symm.trans (hg φ hd hc hs))
+
 theorem HasWeakDiv.eqOn_of_continuousOn
     {Ω : Set E} (hΩ : IsOpen Ω) {f g : E → ℝ} {F : E → E}
     (hf : HasWeakDiv f F Ω) (hg : HasWeakDiv g F Ω)
     (hfc : ContinuousOn f Ω) (hgc : ContinuousOn g Ω) : EqOn f g Ω := by
-  have hzero : ∀ᵐ x ∂volume, x ∈ Ω → (f - g) x = 0 := by
-    apply hΩ.ae_eq_zero_of_integral_contDiff_smul_eq_zero
-      ((hfc.sub hgc).locallyIntegrableOn hΩ.measurableSet)
-    intro φ hφ hφc hφs
-    have he : (∫ x in Ω, f x * φ x) = ∫ x in Ω, g x * φ x := by
-      have h₁ := hf φ hφ hφc hφs
-      have h₂ := hg φ hφ hφc hφs
-      linarith only [h₁, h₂]
-    have hfi := integrable_mul_test hΩ hfc hφ.continuous hφc hφs
-    have hgi := integrable_mul_test hΩ hgc hφ.continuous hφc hφs
-    rw [← setIntegral_eq_integral_of_forall_compl_eq_zero
-      (fun x hx => show φ x • (f - g) x = 0 by
-        rw [image_eq_zero_of_notMem_tsupport (fun h => hx (hφs h)), zero_smul])]
-    simp_rw [Pi.sub_apply, smul_eq_mul, mul_sub]
-    rw [integral_sub]
-    · simp only [mul_comm, he, sub_self]
-    · simpa only [mul_comm] using hfi.restrict (s := Ω)
-    · simpa only [mul_comm] using hgi.restrict (s := Ω)
-  have heq : f =ᵐ[volume.restrict Ω] g := by
-    change ∀ᵐ x ∂volume.restrict Ω, f x = g x
-    rw [ae_restrict_iff' hΩ.measurableSet]
-    filter_upwards [hzero] with x hx hxm
-    exact sub_eq_zero.mp (hx hxm)
-  exact Measure.eqOn_open_of_ae_eq heq hΩ hfc hgc
+  exact volume.eqOn_open_of_ae_eq (hf.ae_eq_of_locallyIntegrableOn hΩ hg
+    (hfc.locallyIntegrableOn hΩ.measurableSet) (hgc.locallyIntegrableOn hΩ.measurableSet))
+    hΩ hfc hgc
 
 theorem HasWeakDiv.eqOn_sum_fderiv
     {Ω : Set E} (hΩ : IsOpen Ω) {f : E → ℝ} {F : E → E}

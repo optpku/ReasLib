@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarPulse.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarCutoff
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarParking
 
@@ -90,7 +95,7 @@ def Pulse.hamiltonian (p : Pulse) (x : Plane) : ℝ :=
 def Pulse.spatial (p : Pulse) : Plane → Plane := field p.hamiltonian
 
 def Pulse.velocity (p : Pulse) (t : ℝ) (x : Plane) : Plane :=
-  smoothPulse p.start p.finish t • p.spatial x
+  Real.smoothPulse p.start p.finish t • p.spatial x
 
 theorem Pulse.hamiltonian_smooth (p : Pulse) : ContDiff ℝ ∞ p.hamiltonian :=
   (rectangleCutoff_smooth p.rectangle p.collar).mul p.primitive.potential_smooth
@@ -150,16 +155,16 @@ theorem Pulse.velocity_zero_of_gap {p : Pulse} (hp : p.Valid) {S : RationalBox 2
 
 theorem Pulse.velocity_smooth (p : Pulse) :
     ContDiff ℝ ∞ (fun y : ℝ × Plane => p.velocity y.1 y.2) :=
-  ((smoothPulse_smooth p.start p.finish).comp contDiff_fst).smul
+  ((Real.smoothPulse.contDiff p.start p.finish).comp contDiff_fst).smul
     (p.spatial_smooth.comp contDiff_snd)
 
 theorem Pulse.velocity_hamiltonian (p : Pulse) (t : ℝ) (x : Plane) :
-    p.velocity t x = field (fun y => smoothPulse p.start p.finish t * p.hamiltonian y) x :=
+    p.velocity t x = field (fun y => Real.smoothPulse p.start p.finish t * p.hamiltonian y) x :=
   (field_const_mul p.hamiltonian_smooth _ _).symm
 
 theorem Pulse.velocity_divergence (p : Pulse) (t : ℝ) (x : Plane) :
     divergence (p.velocity t) x = 0 := by
-  have he : p.velocity t = field (fun y => smoothPulse p.start p.finish t * p.hamiltonian y) := by
+  have he : p.velocity t = field (fun y => Real.smoothPulse p.start p.finish t * p.hamiltonian y) := by
     funext y
     exact p.velocity_hamiltonian t y
   rw [he]
@@ -172,7 +177,7 @@ theorem Pulse.velocity_integral {p : Pulse} (hp : p.Valid) (t : ℝ) :
     ((p.hamiltonian_compactSupport hp).mul_left)
 
 def processorHamiltonian {n : ℕ} (p : Fin n → Pulse) (t : ℝ) (x : Plane) : ℝ :=
-  ∑ i : Fin n, smoothPulse (p i).start (p i).finish t * (p i).hamiltonian x
+  ∑ i : Fin n, Real.smoothPulse (p i).start (p i).finish t * (p i).hamiltonian x
 
 def processorVelocity {n : ℕ} (p : Fin n → Pulse) (t : ℝ) : Plane → Plane :=
   field (processorHamiltonian p t)
@@ -197,7 +202,7 @@ theorem processorHamiltonian_compactSupport {n : ℕ} {p : Fin n → Pulse}
 theorem processorVelocity_eq_sum {n : ℕ} (p : Fin n → Pulse) (t : ℝ) (x : Plane) :
     processorVelocity p t x = ∑ i : Fin n, (p i).velocity t x := by
   change field (fun y => ∑ i : Fin n,
-    smoothPulse (p i).start (p i).finish t * (p i).hamiltonian y) x = _
+    Real.smoothPulse (p i).start (p i).finish t * (p i).hamiltonian y) x = _
   rw [field_sum _ _ (fun i _ => contDiff_const.mul (p i).hamiltonian_smooth)]
   apply Finset.sum_congr rfl
   intro i _
@@ -232,18 +237,18 @@ def translationPulse (R : RationalBox 2) (p : Fin 2 → ℚ) (δ a b : ℚ) : Pu
 theorem translationPulse_realizes {R : RationalBox 2} {p : Fin 2 → ℚ} {δ a b : ℚ}
     (hδ : 0 < δ) {x : Plane} (hx : x ∈ R.carrier) (t : ℝ) :
     HasDerivAt
-      (translationPath (smoothRamp a b) ((fun j => (p j : ℝ)) - R.center) x)
+      (translationPath (Real.smoothStep a b) ((fun j => (p j : ℝ)) - R.center) x)
       ((translationPulse R p δ a b).velocity t
-        (translationPath (smoothRamp a b) ((fun j => (p j : ℝ)) - R.center) x t)) t := by
-  have hcurve := PlanarRouting.translationPath_mem_tube hx p (smoothRamp_range a b t)
+        (translationPath (Real.smoothStep a b) ((fun j => (p j : ℝ)) - R.center) x t)) t := by
+  have hcurve := PlanarRouting.translationPath_mem_tube hx p (Real.smoothStep.mem_Icc a b t)
   have hcut := rectangleCutoff_one_near hδ hcurve
-  have hθ : HasDerivAt (smoothRamp a b) (smoothPulse a b t) t :=
-    ((smoothRamp_smooth a b).differentiable (by simp) t).hasDerivAt
+  have hθ : HasDerivAt (Real.smoothStep a b) (Real.smoothPulse a b t) t :=
+    ((Real.smoothStep.contDiff a b).differentiable (by simp) t).hasDerivAt
   have hp : (fun j => ((p j - PlanarRouting.centerQ R j : ℚ) : ℝ)) =
       (fun j => (p j : ℝ)) - R.center := by
     funext j
     simp
-  change HasDerivAt _ (smoothPulse a b t •
+  change HasDerivAt _ (Real.smoothPulse a b t •
     field (fun y => rectangleCutoff (PlanarRouting.translationTube R p) δ y *
       translationPotential (fun j => ((p j - PlanarRouting.centerQ R j : ℚ) : ℝ)) y) _) t
   rw [hp]

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceRegularity
 
 noncomputable section
@@ -74,7 +80,7 @@ private theorem exists_lp_differentiated_forcing
         (∑ ij : Fin d × Fin d, ∫ p, A ij.1 ij.2 p * H ij.1 p *
           fderiv ℝ ψ p (0, EuclideanSpace.single ij.2 1) ∂ν) - ∫ p, F p * ψ p ∂ν := by
     simpa only [Fintype.sum_prod_type] using hbase
-  have hs := Sobolev.exists_lp_weak_deriv_weighted_divergence Finset.univ hP
+  have hs := MeasureTheory.exists_lp_weak_deriv_weighted_divergence Finset.univ hP
     (by norm_num : (1 : ℝ≥0∞) ≤ 2) (0, EuclideanSpace.single l 1) (1, 0)
     (fun ij : Fin d × Fin d => (0, EuclideanSpace.single ij.2 1))
     hV ((Lp.memLp (H l)).locallyIntegrable (by norm_num)) (Lp.memLp R) (Lp.memLp (DF l))
@@ -241,7 +247,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
       tsupport φ ⊆ Ioo t₀ t₁ ×ˢ Ω₀ →
       (∫ p, V k p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, DR k p * φ p ∂ν := by
     intro φ hφ hφc hφs
-    have hc := Sobolev.integral_weak_deriv_fderiv_comm
+    have hc := MeasureTheory.integral_weak_deriv_fderiv_comm
       (0, EuclideanSpace.single k 1) (1, 0) (hspace k) hR hφ hφc hφs
     exact hc.trans (integral_fderiv_prod_eq_neg_of_hasWeakPartialDeriv
       ((Lp.memLp R).locallyIntegrable (by norm_num))
@@ -255,7 +261,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
     filter_upwards [hH k i, hH k l, hK k i l, hK k l i,
       (Lp.memLp (K k i l)).prodMk_left (by norm_num),
       (Lp.memLp (K k l i)).prodMk_left (by norm_num)] with t hi hl hil hli hilLp hliLp
-    exact Sobolev.ae_eq_of_weak_second_deriv_comm hΩ₀ (ae_restrict_mem hΩ₀.measurableSet)
+    exact MeasureTheory.ae_eq_of_weak_second_deriv_comm hΩ₀ (ae_restrict_mem hΩ₀.measurableSet)
       (EuclideanSpace.single i 1) (EuclideanSpace.single l 1) hi hl hil hli
       (hilLp.locallyIntegrable (by norm_num)) (hliLp.locallyIntegrable (by norm_num))
   have hρall : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ Ω) :=

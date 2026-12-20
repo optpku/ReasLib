@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
@@ -132,10 +139,8 @@ theorem exists_coordinate_affine_variation_memW1p
   obtain ⟨ε, hε, hεU⟩ := hK.exists_cthickening_subset_open hU hKU
   let L := Metric.cthickening ε K
   have hL : IsCompact L := hK.cthickening
-  obtain ⟨T, hT, hTc, hTeq⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_compactSupport_extension_on_isCompact hL hU hεU hβ
-  obtain ⟨C, hC⟩ := (hT.continuous_fderiv (by simp)).bounded_above_of_compact_support
-    (hTc.fderiv (𝕜 := ℝ))
+  obtain ⟨T, hT, _, hTeq, C, _, hC⟩ :=
+    hβ.exists_extension_fderiv_le hL hU hεU (by simp)
   obtain ⟨B, hB⟩ := hφ.continuous.bounded_above_of_compact_support hφs
   let D := max B 0 + 1
   have hD : 0 < D := by dsimp only [D]; positivity

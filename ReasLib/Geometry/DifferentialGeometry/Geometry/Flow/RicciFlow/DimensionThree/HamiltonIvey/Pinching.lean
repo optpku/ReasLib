@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
@@ -249,7 +255,7 @@ theorem curvatureOperatorMatrixAt_initial_mem_hamiltonIveyConvexMatrixRegion
   have htrace := curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt
     (I := I) x basis A
   refine ⟨hM, ?_⟩
-  · rw [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hM]
+  · rw [Matrix.IsHermitian.rayleighInf_eq_last (n := 2) hM]
     rw [hM_canonical]
     dsimp [M]
     rw [htrace]
@@ -1036,7 +1042,7 @@ theorem scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPr
       ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
         (I := I) (S.base.metric t) x⟩
     rcases hmem with ⟨hM, hbar⟩
-    rw [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hM] at hbar
+    rw [Matrix.IsHermitian.rayleighInf_eq_last (n := 2) hM] at hbar
     have htrace := curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt
       (I := I) x basis A
     have hscalar := scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt
@@ -1048,12 +1054,7 @@ theorem scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPr
       have hbar_trace : hamiltonIveyConvexBarrier K (t - t0)
           (pinchHeight3 (orderedSectionalCurvaturesAt (I := I) x basis A 2)) ≤
           (curvatureOperatorMatrixAt (I := I) x basis A).trace := by
-        have heigen : hM.eigenvalues₀ 2 =
-            orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
-          unfold orderedSectionalCurvaturesAt A
-          rfl
-        rw [heigen] at hbar
-        simpa only [A, pinchHeight3] using hbar
+        exact hbar
       have hbar_sum : hamiltonIveyConvexBarrier K (t - t0)
           (pinchHeight3 (orderedSectionalCurvaturesAt (I := I) x basis A 2)) ≤
           ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i := by
@@ -1076,7 +1077,7 @@ theorem scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPr
       ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
         (I := I) (S.base.metric t) x⟩
     rcases hmem with ⟨hM, hbar⟩
-    rw [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hM] at hbar
+    rw [Matrix.IsHermitian.rayleighInf_eq_last (n := 2) hM] at hbar
     have htrace := curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt
       (I := I) x basis A
     have hscalar := scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt
@@ -1087,12 +1088,7 @@ theorem scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPr
       have hbar_ordered : hamiltonIveyConvexBarrier K (t - t0)
           (pinchHeight3 (orderedSectionalCurvaturesAt (I := I) x basis A 2)) ≤
           (curvatureOperatorMatrixAt (I := I) x basis A).trace := by
-        have heigen : hM.eigenvalues₀ 2 =
-            orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
-          unfold orderedSectionalCurvaturesAt A
-          rfl
-        rw [heigen] at hbar
-        simpa only [A, pinchHeight3] using hbar
+        exact hbar
       have hbar_trace : hamiltonIveyConvexBarrier K (t - t0)
           (pinchHeight3 (orderedSectionalCurvaturesAt (I := I) x basis A 2)) ≤
           ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i := by
@@ -1149,7 +1145,7 @@ theorem hamilton_ivey_asymptotic_pinching_of_curvatureOperatorRegionPropagationO
     ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
       (I := I) (S.base.metric t) x⟩
   rcases hmem with ⟨hM, hbar⟩
-  rw [DifferentialGeometry.Analysis.Convex.minimumRayleighQuotient3_eq_min_eigenvalue hM] at hbar
+  rw [Matrix.IsHermitian.rayleighInf_eq_last (n := 2) hM] at hbar
   have htrace := curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt
     (I := I) x basis A
   have hscalar := scalar_eq_two_mul_sum_orderedSectionalCurvaturesAt
@@ -1157,12 +1153,7 @@ theorem hamilton_ivey_asymptotic_pinching_of_curvatureOperatorRegionPropagationO
   have hbar_ordered : hamiltonIveyConvexBarrier K (t - t0)
       (pinchHeight3 (orderedSectionalCurvaturesAt (I := I) x basis A 2)) ≤
       (curvatureOperatorMatrixAt (I := I) x basis A).trace := by
-    have heigen : hM.eigenvalues₀ 2 =
-        orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
-      unfold orderedSectionalCurvaturesAt A
-      rfl
-    rw [heigen] at hbar
-    simpa only [A, pinchHeight3] using hbar
+    exact hbar
   have hbar_trace : hamiltonIveyConvexBarrier K (t - t0)
       (pinchHeight3 (orderedSectionalCurvaturesAt (I := I) x basis A 2)) ≤
       ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i := by

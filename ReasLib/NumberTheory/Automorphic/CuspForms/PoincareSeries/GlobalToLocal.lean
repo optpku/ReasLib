@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.GlobalSieve
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.TopFloor
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.AmplitudeSums
@@ -246,7 +251,7 @@ lemma IsFillingLevel.psi_simpleRootSum_eq_unipotentChar (h : S.IsIntegralOff T x
   [hF.g_eq, hF.psi_eq, simpleRootSum, toPlaces, U.map])
   (S.charOnPlaces_evalPlaces T (mul_mem hT.1 (sum_mem fun _ _ ↦ h.isIntMatrix _ _)) :)
 
-lemma IsFillingLevel.md_g : P.md F.g = (S.g ^ numInfPlaces E : ℝ≥0∞)⁻¹ ^ 2 := by
+lemma IsFillingLevel.md_g : P.md F.g = (S.g ^ NumberField.numInfPlaces E : ℝ≥0∞)⁻¹ ^ 2 := by
   simpa [hF.g_eq, gIdele_val, ↓rpow_inv_rpow, ← ofReal_norm] using congr($(P.md_evalPlaces_rpow_half
     ⟨((mem_Ô_iff T).1 S.gIdele_mem).2, hT.1⟩) ^ (2 : ℝ))
 

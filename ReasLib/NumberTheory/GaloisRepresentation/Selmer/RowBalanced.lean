@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.ValueFamilies
 import ReasLib.RepresentationTheory.Weil.Lift.ExponentTheorems
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.CrystallineRank
@@ -167,7 +172,7 @@ lemma IsRow.eventually_isBalanced {t J R w} (r : IsRow D t J R) (hG : D.IsChosen
         p).mono fun _ ↦ (hu.eq_one ∘ ·)) (γ v) (by simp [*])) le_rfl) ?_
     simp_rw [← sum_mul, finrank_crysCocycles_eq_add_neg_jumps (localChart ..).inducesPlace.2
       (K _).isPotCrys (L _), ← Nat.cast_sum, sum_add_distrib]
-    simp [NumberField.Embeddings.card, finrank_eq_two_mul_card_infinitePlace, ← two_mul, mul_assoc,
+    simp [NumberField.Embeddings.card, NumberField.finrank_eq_two_mul_card_infinitePlace, ← two_mul, mul_assoc,
       star_involutive.bijective.sum_comp (J · |>.countP (· < 0))] at h2
     grw [sum_complexEmbOf_le, h2, length_ker_le_addVal_det, ← add_assoc, add_assoc]
     gcongr; simp [Finset.disjoint_right]; ring; rfl⟩

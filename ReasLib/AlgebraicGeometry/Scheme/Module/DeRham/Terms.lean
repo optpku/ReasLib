@@ -2,17 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.DegreeZero
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.DegreeOne
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationMonoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
 
 /-!
 # Relative de Rham forms over an affine base

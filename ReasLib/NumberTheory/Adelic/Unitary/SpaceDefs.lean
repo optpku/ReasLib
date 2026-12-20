@@ -1,3 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Topology.Algebra.OpenSubgroup
+import ReasLib.RepresentationTheory.Hecke.Level
 import ReasLib.MeasureTheory.Haar.SubgroupIntegral
 import ReasLib.NumberTheory.Adelic.Adeles.AdditiveCharDefs
 import ReasLib.LinearAlgebra.Matrix.ValuedMatrix

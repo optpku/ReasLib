@@ -1,9 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.Application
 
-open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_add_le
-  riemannianFiberNormSq_nonneg riemannianFiberNormSq_sum_le_card_mul)
+open DifferentialGeometry.TensorMetric
+  (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg
+    riemannianFiberNormSq_sum_le_card_mul)
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -53,14 +60,13 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
         (l : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + l) x
             ((iteratedCovGrad (I := I) g₀ 3 1 l
-              (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x) ≤
+              (pureTrace g₀ g₁ 1)).toSection x) ≤
           Kw l * Combinatorics.boundedFactorGridWindow
             (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
               ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) l (l + 1) := by
   classical
   set Φ : SmoothCcTensor g₀ 3 1 :=
-    DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField
-      (I := I) g₀ 1 with hΦ_def
+    pureTrace g₀ g₀ 1 with hΦ_def
   have hSΦ_ex : ∀ i : ℕ, ∃ K : ℝ, 0 ≤ K ∧ ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i) x
         ((iteratedCovGrad (I := I) g₀ 3 1 i Φ).toSection x) ≤ K :=
@@ -78,11 +84,11 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
     have h1 : 0 ≤ SΦ l := hSΦ_nn l
     have h2 : 0 ≤ ∑ i' ∈ Finset.range (l + 1), SΦ i' := Finset.sum_nonneg (fun i' _ => hSΦ_nn i')
     have h3 : 0 ≤ ∑ q ∈ Finset.range (l + 1), C q := Finset.sum_nonneg (fun q _ => hC_nn q)
-    have h4 : 0 ≤ diagonalGridGrowthFactor (E := E) l := operatorFieldApplicationGdiag_nonneg (E := E) l
+    have h4 : 0 ≤ diagonalGridGrowthFactor (E := E) l := diagonalGridGrowthFactor_nonneg (E := E) l
     positivity
   · intro g₁ P δ hδ_le hδ0 hδ htie l x
     set W : SmoothCcTensor g₀ 3 3 :=
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
+      slotInsertEndoCc (I := I) (M := M) g₀ 2 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
       with hW_def
     set bP : ℕ → ℝ := fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
       ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x) with hbP_def
@@ -110,15 +116,15 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
             ((iteratedCovGrad (I := I) g₀ 3 3 q W).toSection x)
           ≤ fr ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + q) x
               ((iteratedCovGrad (I := I) g₀ 1 1 q
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+                (slotInsertEndoCc (I := I) (M := M) g₀ 0
                   (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) := h1
         _ ≤ fr ^ 2 * (C q * Combinatorics.boundedFactorGrid bP l q) :=
             mul_le_mul_of_nonneg_left h2 (sq_nonneg fr)
         _ = fr ^ 2 * C q * Combinatorics.boundedFactorGrid bP l q := by ring
-    have hid : cometricDoubleTraceCastG0 (I := I) g₀ g₁ = Φ + ccOperatorFieldComp (I := I) (M := M)
+    have hid : pureTrace g₀ g₁ 1 = Φ + ccOperatorFieldComp (I := I) (M := M)
       g₀ 3 3 1 Φ W := by
       rw [hΦ_def, hW_def]
-      exact cometricCastG0_eq_doubleTrace_add_ccOperatorFieldComp (I := I) g₀ g₁
+      exact (pureTrace_split g₀ g₁ 1).trans (add_comm _ _)
     rw [hid, iteratedCovGrad_add (I := I) g₀ 3 1 l Φ
       (ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W)]
     rw [show ((iteratedCovGrad (I := I) g₀ 3 1 l Φ +
@@ -137,10 +143,10 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
         (diagonalGridGrowthFactor (E := E) l * (∑ i' ∈ Finset.range (l + 1), SΦ i') *
           (fr ^ 2 * ∑ q ∈ Finset.range (l + 1), C q)) * BFGW := by
       refine le_trans
-        (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+        (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
         (I := I) (M := M) g₀ l 3 3 1 Φ W x) ?_
       rw [mul_assoc, mul_assoc]
-      refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) l)
+      refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) l)
       have hqsum : ∀ i', (∑ q ∈ Finset.range (l + 1 - i'),
             riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + q) x
               ((iteratedCovGrad (I := I) g₀ 3 3 q W).toSection x)) ≤
@@ -188,7 +194,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
       have h2 : 0 ≤ ∑ i' ∈ Finset.range (l + 1), SΦ i' :=
         Finset.sum_nonneg (fun i' _ => hSΦ_nn i')
       have h3 : 0 ≤ ∑ q ∈ Finset.range (l + 1), C q := Finset.sum_nonneg (fun q _ => hC_nn q)
-      have h4 : 0 ≤ diagonalGridGrowthFactor (E := E) l := operatorFieldApplicationGdiag_nonneg (E := E) l
+      have h4 : 0 ≤ diagonalGridGrowthFactor (E := E) l := diagonalGridGrowthFactor_nonneg (E := E) l
       positivity
     have hSΦl_le : SΦ l ≤ SΦ l * BFGW := le_mul_of_one_le_right (hSΦ_nn l) hBFGW_one
     calc 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + l) x
@@ -208,7 +214,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
             2 * (diagonalGridGrowthFactor (E := E) l * (∑ i' ∈ Finset.range (l + 1), SΦ i') *
               (fr ^ 2 * ∑ q ∈ Finset.range (l + 1), C q))) * BFGW := by ring
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_operatorFieldComposition_coeffLower_le (g : SmoothRiemannianMetric I M)
     (p a b : ℕ) (Φ : SmoothCcTensor g a b) (W : SmoothCcTensor g p a) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g p (b + i) x
@@ -259,7 +265,7 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
                 (ricciFirstOrderKoszulCoeff (I := I) (M := M) g₀ g₁) -
               ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
                 (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-                (cometricDoubleTraceCastG0 (I := I) g₀ g₁)‖ ^ 2 ≤
+                (pureTrace g₀ g₁ 1)‖ ^ 2 ≤
             Kc i * (1 + ∑ j ∈ Finset.range (i + 1),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) +
               Kleak * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P‖ ^ 2 := by
@@ -271,11 +277,11 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
   obtain ⟨Kflat, hKflat_nn, hKflat⟩ :=
     boundedFactorGridWindow_integral_ballUniform_flat_allOrders (I := I) (M := M) g₀ a ha_super hR
   refine ⟨fun i => (i : ℝ) * diagonalGridGrowthFactor (E := E) i *
-      (∑ k ∈ Finset.range i, 10 * Kw (k + 1)) * Kflat (i - 1), ?_, 0, le_refl 0, ?_⟩
+      (∑ k ∈ Finset.range i, Kw (k + 1)) * Kflat (i - 1), ?_, 0, le_refl 0, ?_⟩
   · intro i
-    have h1 : 0 ≤ ∑ k ∈ Finset.range i, 10 * Kw (k + 1) :=
-      Finset.sum_nonneg (fun k _ => by have := hKw_nn (k + 1); linarith)
-    have h2 : 0 ≤ diagonalGridGrowthFactor (E := E) i := operatorFieldApplicationGdiag_nonneg (E := E) i
+    have h1 : 0 ≤ ∑ k ∈ Finset.range i, Kw (k + 1) :=
+      Finset.sum_nonneg (fun k _ => hKw_nn (k + 1))
+    have h2 : 0 ≤ diagonalGridGrowthFactor (E := E) i := diagonalGridGrowthFactor_nonneg (E := E) i
     have h3 : 0 ≤ Kflat (i - 1) := hKflat_nn (i - 1)
     positivity
   · intro g₁ P δ hδ_le hδ htie hPball i
@@ -283,33 +289,33 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
       (ricciFirstOrderKoszulCoeff (I := I) (M := M) g₀ g₁) -
           ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
             (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-            (cometricDoubleTraceCastG0 (I := I) g₀ g₁) =
+            (pureTrace g₀ g₁ 1) =
           ∑ k ∈ Finset.range i,
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + (k + 1)) (2 + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i (k + 1))
               (iteratedCovGrad (I := I) g₀ 3 1 (k + 1)
-                (cometricDoubleTraceCastG0 (I := I) g₀ g₁)) := by
+                (pureTrace g₀ g₁ 1)) := by
       have hsum : iteratedCovGrad (I := I) g₀ 3 2 i
             (ricciFirstOrderKoszulCoeff (I := I) (M := M) g₀ g₁) =
           (∑ k ∈ Finset.range i,
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + (k + 1)) (2 + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i (k + 1))
-              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (cometricDoubleTraceCastG0 (I := I) g₀ g₁)))
+              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (pureTrace g₀ g₁ 1)))
                 +
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
               (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-              (cometricDoubleTraceCastG0 (I := I) g₀ g₁) := by
+              (pureTrace g₀ g₁ 1) := by
         rw [ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCastG0 (I := I) g₀
           g₁,
           iteratedCovGrad_operatorFieldComposition_eq (I := I) (M := M) g₀ 3 1 2 (raisedKoszul (I := I) g₀ g₁)
-            (cometricDoubleTraceCastG0 (I := I) g₀ g₁) i,
+            (pureTrace g₀ g₁ 1) i,
           Finset.sum_range_succ' (fun k =>
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + k) (2 + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i k)
-              (iteratedCovGrad (I := I) g₀ 3 1 k (cometricDoubleTraceCastG0 (I := I) g₀ g₁))) i]
+              (iteratedCovGrad (I := I) g₀ 3 1 k (pureTrace g₀ g₁ 1))) i]
         congr 1
-        rw [operatorFieldApplicationLeibnizPsi_zero_right_eq (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i,
-          iteratedCovGrad_zero (I := I) g₀ 3 1 (cometricDoubleTraceCastG0 (I := I) g₀ g₁)]
+        rw [operatorFieldApplicationLeibnizPsi_zero_right (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i,
+          iteratedCovGrad_zero (I := I) g₀ 3 1 (pureTrace g₀ g₁ 1)]
       rw [hsum]; abel
     rw [hdiff]
     by_cases hMne : Nonempty M
@@ -334,13 +340,13 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
           exact mul_neg_of_neg_of_pos h1 hsqrt_pos
         linarith [le_trans habs_nn hbound]
       set C : ℝ := (i : ℝ) * diagonalGridGrowthFactor (E := E) i *
-        (∑ k ∈ Finset.range i, 10 * Kw (k + 1))
+        (∑ k ∈ Finset.range i, Kw (k + 1))
         with hC_def
       have hC_nn : 0 ≤ C := by
         rw [hC_def]
-        have h1 : 0 ≤ ∑ k ∈ Finset.range i, 10 * Kw (k + 1) :=
-          Finset.sum_nonneg (fun k _ => by have := hKw_nn (k + 1); linarith)
-        have h2 : 0 ≤ diagonalGridGrowthFactor (E := E) i := operatorFieldApplicationGdiag_nonneg (E := E) i
+        have h1 : 0 ≤ ∑ k ∈ Finset.range i, Kw (k + 1) :=
+          Finset.sum_nonneg (fun k _ => hKw_nn (k + 1))
+        have h2 : 0 ≤ diagonalGridGrowthFactor (E := E) i := diagonalGridGrowthFactor_nonneg (E := E) i
         positivity
       have hpt : ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 3 (2 + i) x
@@ -348,7 +354,7 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
                 ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + (k + 1)) (2 + i)
                   (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i (k + 1))
                   (iteratedCovGrad (I := I) g₀ 3 1 (k + 1)
-                    (cometricDoubleTraceCastG0 (I := I) g₀ g₁))).toSection x) ≤
+                    (pureTrace g₀ g₁ 1))).toSection x) ≤
             C * Combinatorics.boundedFactorGridWindow
               (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) i (i + 2) := by
@@ -359,20 +365,20 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
           fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _
         refine le_trans (riemannianFiberNormSq_operatorFieldComposition_coeffLower_le (I := I) (M := M) g₀ 3
           1 2
-          (raisedKoszul (I := I) g₀ g₁) (cometricDoubleTraceCastG0 (I := I) g₀ g₁) i x) ?_
+          (raisedKoszul (I := I) g₀ g₁) (pureTrace g₀ g₁ 1) i x) ?_
         have hsumcell : (∑ k ∈ Finset.range i,
               riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + (i - (k + 1))) x
                   ((iteratedCovGrad (I := I) g₀ 1 2 (i - (k + 1))
                     (raisedKoszul (I := I) g₀ g₁)).toSection x) *
                 riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + (k + 1)) x
                   ((iteratedCovGrad (I := I) g₀ 3 1 (k + 1)
-                    (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x)) ≤
-            (∑ k ∈ Finset.range i, 10 * Kw (k + 1)) *
+                    (pureTrace g₀ g₁ 1)).toSection x)) ≤
+            (∑ k ∈ Finset.range i, Kw (k + 1)) *
               Combinatorics.boundedFactorGridWindow bP i (i + 2) := by
           rw [Finset.sum_mul]
           refine Finset.sum_le_sum (fun k hk => ?_)
           have hk1 : k + 1 ≤ i := by simp only [Finset.mem_range] at hk; omega
-          have hRK := riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise_le (I := I) (M := M) g₀ g₁ P htie
+          have hRK := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_le (I := I) (M := M) g₀ g₁ P htie
             (i - (k + 1)) x
           rw [show (i - (k + 1)) + 1 = i - k from by omega] at hRK
           have hCG := hKwbound g₁ P hδ_le hδ0 hδ htie (k + 1) x
@@ -394,15 +400,15 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
                     (raisedKoszul (I := I) g₀ g₁)).toSection x) *
                 riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + (k + 1)) x
                   ((iteratedCovGrad (I := I) g₀ 3 1 (k + 1)
-                    (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x)
-              ≤ (10 * bP (i - k)) *
+                    (pureTrace g₀ g₁ 1)).toSection x)
+              ≤ bP (i - k) *
                   (Kw (k + 1) * Combinatorics.boundedFactorGridWindow bP (k + 1) (k + 2)) := by
                 refine mul_le_mul hRK hCG
                   (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 3 (1 + (k + 1)) x _) ?_
                 have := hbP_nn (i - k); positivity
-            _ = 10 * Kw (k + 1) *
+            _ = Kw (k + 1) *
                   (bP (i - k) * Combinatorics.boundedFactorGridWindow bP (k + 1) (k + 2)) := by ring
-            _ ≤ 10 * Kw (k + 1) * Combinatorics.boundedFactorGridWindow bP i (i + 2) := by
+            _ ≤ Kw (k + 1) * Combinatorics.boundedFactorGridWindow bP i (i + 2) := by
                 refine mul_le_mul_of_nonneg_left hcomb ?_
                 have := hKw_nn (k + 1); positivity
         calc (i : ℝ) * diagonalGridGrowthFactor (E := E) i *
@@ -412,20 +418,20 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
                       (raisedKoszul (I := I) g₀ g₁)).toSection x) *
                   riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + (k + 1)) x
                     ((iteratedCovGrad (I := I) g₀ 3 1 (k + 1)
-                      (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x)
+                      (pureTrace g₀ g₁ 1)).toSection x)
             ≤ (i : ℝ) * diagonalGridGrowthFactor (E := E) i *
-                ((∑ k ∈ Finset.range i, 10 * Kw (k + 1)) *
+                ((∑ k ∈ Finset.range i, Kw (k + 1)) *
                   Combinatorics.boundedFactorGridWindow bP i (i + 2)) := by
               refine mul_le_mul_of_nonneg_left hsumcell ?_
-              have h2 : 0 ≤ diagonalGridGrowthFactor (E := E) i := operatorFieldApplicationGdiag_nonneg (E := E) i
+              have h2 : 0 ≤ diagonalGridGrowthFactor (E := E) i := diagonalGridGrowthFactor_nonneg (E := E) i
               positivity
           _ = C * Combinatorics.boundedFactorGridWindow bP i (i + 2) := by rw [hC_def]; ring
       rcases i with _ | j
       · simp only [Finset.range_zero, Finset.sum_empty, norm_zero, ne_eq, OfNat.ofNat_ne_zero,
           not_false_eq_true, zero_pow]
-        have h1 : 0 ≤ ∑ k ∈ Finset.range 0, 10 * Kw (k + 1) :=
-          Finset.sum_nonneg (fun k _ => by have := hKw_nn (k + 1); linarith)
-        have h2 : 0 ≤ diagonalGridGrowthFactor (E := E) 0 := operatorFieldApplicationGdiag_nonneg (E := E) 0
+        have h1 : 0 ≤ ∑ k ∈ Finset.range 0, Kw (k + 1) :=
+          Finset.sum_nonneg (fun k _ => hKw_nn (k + 1))
+        have h2 : 0 ≤ diagonalGridGrowthFactor (E := E) 0 := diagonalGridGrowthFactor_nonneg (E := E) 0
         have h3 : 0 ≤ Kflat (0 - 1) := hKflat_nn (0 - 1)
         have hsumnn : 0 ≤ ∑ j ∈ Finset.range 1, ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
           Finset.sum_nonneg (fun j _ => sq_nonneg _)
@@ -442,7 +448,7 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + (k + 1)) (2 + (j + 1))
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) (j + 1)
                 (k + 1))
-              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (cometricDoubleTraceCastG0 (I := I) g₀ g₁)))
+              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (pureTrace g₀ g₁ 1)))
           _ hint hpt
         refine le_trans hkey ?_
         rw [MeasureTheory.integral_const_mul]
@@ -462,14 +468,14 @@ theorem ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_all
       have hz : ‖∑ k ∈ Finset.range i,
             ccOperatorFieldComp (I := I) (M := M) g₀ 3 (1 + (k + 1)) (2 + i)
               (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) i (k + 1))
-              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (cometricDoubleTraceCastG0 (I := I) g₀ g₁))‖
+              (iteratedCovGrad (I := I) g₀ 3 1 (k + 1) (pureTrace g₀ g₁ 1))‖
                 = 0 := by
         rw [SmoothCcTensor.norm_def, tensorL2Norm_def, tensorL2Inner,
           MeasureTheory.integral_of_isEmpty, Real.sqrt_zero]
       rw [hz, zero_pow (by norm_num : (2 : ℕ) ≠ 0)]
-      have h1 : 0 ≤ ∑ k ∈ Finset.range i, 10 * Kw (k + 1) :=
-        Finset.sum_nonneg (fun k _ => by have := hKw_nn (k + 1); linarith)
-      have h2 : 0 ≤ diagonalGridGrowthFactor (E := E) i := operatorFieldApplicationGdiag_nonneg (E := E) i
+      have h1 : 0 ≤ ∑ k ∈ Finset.range i, Kw (k + 1) :=
+        Finset.sum_nonneg (fun k _ => hKw_nn (k + 1))
+      have h2 : 0 ≤ diagonalGridGrowthFactor (E := E) i := diagonalGridGrowthFactor_nonneg (E := E) i
       have h3 : 0 ≤ Kflat (i - 1) := hKflat_nn (i - 1)
       have hsumnn : 0 ≤ ∑ j ∈ Finset.range (i + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
         Finset.sum_nonneg (fun j _ => sq_nonneg _)
@@ -502,52 +508,52 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_all_orders_with
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
   obtain ⟨ΛB, _, hΛB_nn, _, hBfeed⟩ :=
-    cometricDoubleTraceField_order0sup_jetL2_ballUniform
+    pureTrace_order0sup_jetL2_ballUniform 1
       (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Kc, hKc_nn, Kleak, hKleak_nn, hleaf⟩ :=
     ricciFirstOrderKoszulCoeff_topOrderSeparatedResidual_jetL2_flat_leak_allOrders
       (I := I) (M := M) g₀ a ha_super hR hδ₀
-  refine ⟨10 * ΛB ^ 2, by positivity, Kc, hKc_nn, Kleak, hKleak_nn, ?_⟩
+  refine ⟨ΛB ^ 2, by positivity, Kc, hKc_nn, Kleak, hKleak_nn, ?_⟩
   intro g₁ P δ hδ_le hδ htie hPball i
   obtain ⟨hBsup, _⟩ := hBfeed g₁ P hδ_le hδ htie hPball
   have hheadpt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 (2 + i) x
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
             (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-            (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x) ≤
-        10 * ΛB ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
+            (pureTrace g₀ g₁ 1)).toSection x) ≤
+        ΛB ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x) := by
     intro x
     rw [operatorFieldComposition_toSection (I := I) (M := M) g₀ 3 1 (2 + i)
       (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-      (cometricDoubleTraceCastG0 (I := I) g₀ g₁) x]
+      (pureTrace g₀ g₁ 1) x]
     refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 3 1
       (2 + i) x _ _) ?_
     have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i) x
         ((iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁)).toSection x) ≤
-        10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
+        riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x) :=
-      riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise_le (I := I) (M := M) g₀ g₁ P htie i x
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_le (I := I) (M := M) g₀ g₁ P htie i x
     have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
-        ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x) ≤ ΛB ^ 2 := hBsup x
+        ((pureTrace g₀ g₁ 1).toSection x) ≤ ΛB ^ 2 := hBsup x
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i) x
           ((iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁)).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
-          ((cometricDoubleTraceCastG0 (I := I) g₀ g₁).toSection x)
-        ≤ (10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
+          ((pureTrace g₀ g₁ 1).toSection x)
+        ≤ (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x)) * ΛB ^ 2 := by
           refine mul_le_mul h1 h2
             (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 3 1 x _) ?_
           have := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x)
           positivity
-      _ = 10 * ΛB ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
+      _ = ΛB ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x) := by ring
   refine ⟨ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
       (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-      (cometricDoubleTraceCastG0 (I := I) g₀ g₁), hheadpt, ?_, ?_⟩
+      (pureTrace g₀ g₁ 1), hheadpt, ?_, ?_⟩
   · have hF_int : MeasureTheory.Integrable
-        (fun x => 10 * ΛB ^ 2 *
+        (fun x => ΛB ^ 2 *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P).toSection x))
         (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
@@ -557,7 +563,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_all_orders_with
       g₀ 3 (2 + i)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 (2 + i)
         (iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁))
-        (cometricDoubleTraceCastG0 (I := I) g₀ g₁))
+        (pureTrace g₀ g₁ 1))
       _ hF_int hheadpt
     refine le_trans key ?_
     rw [MeasureTheory.integral_const_mul]

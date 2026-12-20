@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,24 @@ public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.PowerStages
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CompletionAlongSubspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Ideal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeTheoreticImage.BaseChange
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafificationCoefficients
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Basic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Completion
 
 /-!
 # Affine Spf morphisms from algebra maps

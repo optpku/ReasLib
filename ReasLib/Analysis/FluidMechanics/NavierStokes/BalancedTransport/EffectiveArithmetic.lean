@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/EffectiveArithmetic.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
 import ReasLib.Computability.Primrec.Int
@@ -9,9 +13,6 @@ namespace OAI
 noncomputable section
 namespace BalancedTransport.Effectivity
 open Encodable
-
-lemma primrec_int_ofNat : Primrec (Int.ofNat : ℕ → ℤ) :=
-  Primrec.int_natCast
 
 lemma computable_find {α : Type*} [Primcodable α] {p : α → ℕ → Prop}
     [DecidableRel p] (hp : Computable₂ (fun a n => decide (p a n)))
@@ -117,10 +118,10 @@ lemma computable_rat_of_parts {α : Type*} [Primcodable α]
   have hn' : Computable (fun k => (Denumerable.ofNat ℚ k).num) :=
     computable_rat_num.comp (Computable.ofNat ℚ)
   have hd' : Computable (fun k => ((Denumerable.ofNat ℚ k).den : ℤ)) :=
-    primrec_int_ofNat.to_comp.comp (computable_rat_den.comp (Computable.ofNat ℚ))
+    Primrec.int_natCast.to_comp.comp (computable_rat_den.comp (Computable.ofNat ℚ))
   have hl : Computable (fun ak : α × ℕ => (Denumerable.ofNat ℚ ak.2).num * (d ak.1 : ℤ)) :=
     Primrec.int_mul.to_comp.comp (hn'.comp Computable.snd)
-      ((primrec_int_ofNat.to_comp.comp hd).comp Computable.fst)
+      ((Primrec.int_natCast.to_comp.comp hd).comp Computable.fst)
   have hr : Computable (fun ak : α × ℕ => n ak.1 * ((Denumerable.ofNat ℚ ak.2).den : ℤ)) :=
     Primrec.int_mul.to_comp.comp (hn.comp Computable.fst) (hd'.comp Computable.snd)
   have hp : Computable₂ (fun a k => decide (p a k)) :=
@@ -138,10 +139,10 @@ lemma computable_rat_of_parts {α : Type*} [Primcodable α]
 lemma computable_rat_add : Computable₂ ((· + ·) : ℚ → ℚ → ℚ) := by
   have ha : Computable (fun p : ℚ × ℚ => p.1.num * (p.2.den : ℤ)) :=
     Primrec.int_mul.to_comp.comp (computable_rat_num.comp Computable.fst)
-      ((primrec_int_ofNat.to_comp.comp computable_rat_den).comp Computable.snd)
+      ((Primrec.int_natCast.to_comp.comp computable_rat_den).comp Computable.snd)
   have hb : Computable (fun p : ℚ × ℚ => p.2.num * (p.1.den : ℤ)) :=
     Primrec.int_mul.to_comp.comp (computable_rat_num.comp Computable.snd)
-      ((primrec_int_ofNat.to_comp.comp computable_rat_den).comp Computable.fst)
+      ((Primrec.int_natCast.to_comp.comp computable_rat_den).comp Computable.fst)
   have hn : Computable (fun p : ℚ × ℚ => p.1.num * (p.2.den : ℤ) + p.2.num * (p.1.den : ℤ)) :=
     Primrec.int_add.to_comp.comp ha hb
   have hd : Computable (fun p : ℚ × ℚ => p.1.den * p.2.den) :=

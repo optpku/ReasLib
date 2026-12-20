@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.HomologicalComplex.Flat.Isomorphism
-public import ReasLib.Algebra.Homology.HomologicalComplex.KFlat.Isomorphism
+public import ReasLib.Algebra.Homology.HomologicalComplex.Flat
+public import ReasLib.Algebra.Homology.HomologicalComplex.KFlat
 public import Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms
 import Mathlib.Tactic.CrossRefAttribute
 

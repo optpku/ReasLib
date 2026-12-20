@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.PointwiseBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.RadiusFreeDifference
 
@@ -173,7 +179,7 @@ theorem exists_lieCorrectionZeroVectorBundle_antidiagonalTupleGridWindow_bound (
       (fun j => mul_nonneg (hKC_nn j) (antidiagonalTupleGridWindowShiftConstant_nonneg hΛ0 _)) hKPass_nn
       (fun j y => by simpa using hC' j y) (fun l y => by simpa using hPass l y) i x
   rw [lieCorrectionZeroVectorBundle_eq_ccOperatorFieldComp (I := I) (M := M) g₀ g₁,
-    DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+    DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
       (I := I) (M := M) g₀ 2 2 i (2 : ℝ) _,
     SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
     DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + i) x (2 : ℝ) _]

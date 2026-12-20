@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.RicciEndomorphism
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
@@ -31,15 +37,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma metric_inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv0 | hv0
-  · rw [hv0]; simp
-  · exact (g.pos x v hv0).le
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -809,7 +806,7 @@ private lemma nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u
     exact h
   have hcg_inv_nn : (0 : ℝ) ≤ cg⁻¹ := le_of_lt (inv_pos.mpr hcg)
   have hn_nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
-  have hguu_nn : 0 ≤ g.inner x u u := metric_inner_self_nonneg (I := I) g x u
+  have hguu_nn : 0 ≤ g.inner x u u := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x u
   have hSa_sq : Sa ^ 2 ≤ (Module.finrank ℝ E : ℝ) * cg⁻¹ := by
     have h1 : Sa ^ 2 ≤ (Module.finrank ℝ E : ℝ) * (cg⁻¹ * g.inner x (Ba x) (Ba x)) := by
       refine le_trans (hCheb (Ba x)) ?_
@@ -957,7 +954,7 @@ theorem exists_continuous_nablaCurvSec_frameSum_gNorm_envelope
       (smoothOrthoFrame_smooth (I := I) g x a)) hBon hBaon u
   have hKα_le : Kα α ≤ ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M), Kα β :=
     Finset.single_le_sum (fun β _ => hKα_nonneg β) hα_mem
-  have hguu_nonneg : 0 ≤ g.inner x u u := metric_inner_self_nonneg (I := I) g x u
+  have hguu_nonneg : 0 ≤ g.inner x u u := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x u
   calc g.inner x
         (∑ i : Fin (Module.finrank ℝ E), nablaBaseSlotCurv (I := I) g
           (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
@@ -1002,7 +999,7 @@ theorem exists_uniform_nablaCurvSec_LeviCivita_gNorm_bound
   intro x a u
   have hKw_le : Kw x ≤ max C₀ 0 :=
     le_trans (hC₀ ⟨x, Set.mem_univ _, rfl⟩) (le_max_left _ _)
-  have huu_nonneg : 0 ≤ g.inner x u u := metric_inner_self_nonneg (I := I) (M := M) g x u
+  have huu_nonneg : 0 ≤ g.inner x u u := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x u
   calc
     g.inner x
         (nablaBaseSlotCurvFrameSumCLM (I := I) g

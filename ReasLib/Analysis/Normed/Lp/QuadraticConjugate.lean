@@ -2,13 +2,14 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.Normed.Group.Constructions
 public import Mathlib.Analysis.Normed.Group.Real
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.Real.Sign
 import ReasLib.Algebra.Order.Ring.Abs
 import ReasLib.Algebra.Order.Ring.Quadratic
 import ReasLib.Analysis.Normed.Lp.Dual

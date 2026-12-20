@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,9 +10,18 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 public import Mathlib.RingTheory.Localization.Basic
-public import ReasLib.Algebra.Module.Graded.NatToInt.GradedAlgebra
+public import ReasLib.Algebra.Module.Graded.NatToInt
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Action
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Dimension
+public import Mathlib.AlgebraicGeometry.Fiber
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.StalkMap
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SourceLocus
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.OverField
+public import ReasLib.AlgebraicGeometry.Scheme.Over.CartesianMonoidal
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Stabilizer
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Dimension.LocallyAlgebraic
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction
 public import ReasLib.AlgebraicGeometry.Scheme.OverSpec
 public import ReasLib.AlgebraicGeometry.Scheme.Spec.GradedAction

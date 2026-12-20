@@ -2,14 +2,30 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Differentials.Stalk
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Ideal.Stalk.Generator
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Module.IdealPower.Torsion
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.Ring.Sheaf.LocallyRinged
+public import Mathlib.CategoryTheory.Sites.Point.Conservative
+public import ReasLib.Algebra.Category.Ring.Sheaf.Point
+public import Mathlib.RingTheory.Regular.IsSMulRegular
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalSectionMul.Unit
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Stalk.Tensor
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 
 /-!
 # Stalkwise differential spans for logarithmic poles

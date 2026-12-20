@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,10 @@ module
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import ReasLib.AlgebraicGeometry.GroupScheme.MulBy
-public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Degree
-public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Surjective
+public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Dimension
+public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety.Cube
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
+public import ReasLib.AlgebraicGeometry.GroupScheme.RationalPoints
 public import ReasLib.AlgebraicGeometry.GroupScheme.Torsion
 public import ReasLib.AlgebraicGeometry.GroupScheme.Torsion.Additive
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PointsOver

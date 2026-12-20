@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.DeTurckLieFirstOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
@@ -48,7 +54,7 @@ private theorem amix_jet_two
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
-  rw [DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real,
+  rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
     norm_smul, Real.norm_eq_abs]
   norm_num
   ring
@@ -142,7 +148,7 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
   let sf : ℕ → ℝ := fun w =>
     Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
   let Qb : ℝ → ℝ → ℝ := fun R A =>
-    Cq * Bt3 R * (sf 2 * (4 * (R + A)))
+    Cq * Bt3 R * (sf 2 * (R + A))
   let Nb : ℝ → ℝ → ℝ := fun R A =>
     Cn * (sf 3 * BK R) * Qb R A
   let Mb : ℝ → ℝ → ℝ := fun R A =>
@@ -153,7 +159,7 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
     4 * Co * Bt2 R *
       (Cm * Bt4 R *
         (Cn * (sf 3 * BK R) *
-          (Cq * Bt3 R * (sf 2 * 4))))
+          (Cq * Bt3 R * sf 2)))
   let B0 : ℝ → ℝ := fun R => F R * R
   let B1 : ℝ → ℝ := F
   have hsf : ∀ w : ℕ, 0 ≤ sf w :=
@@ -162,7 +168,7 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
     intro R hR A hA
     exact mul_nonneg (mul_nonneg hCq (hBt3 R hR))
       (mul_nonneg (hsf 2)
-        (mul_nonneg (by norm_num) (add_nonneg hR hA)))
+        (add_nonneg hR hA))
   have hNb : ∀ R : ℝ, 0 ≤ R → ∀ A : ℝ, 0 ≤ A → 0 ≤ Nb R A := by
     intro R hR A hA
     exact mul_nonneg
@@ -187,7 +193,7 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
           (mul_nonneg hCn (mul_nonneg (hsf 3) (hBK R hR)))
           (mul_nonneg
             (mul_nonneg hCq (hBt3 R hR))
-            (mul_nonneg (hsf 2) (by norm_num)))))
+            (hsf 2))))
   refine ⟨B0, B1,
     fun R hR => by
       dsimp only [B0]
@@ -212,18 +218,18 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
       _ ≤ R ^ 2 + A ^ 2 := add_le_add hP2 htop2
       _ ≤ (R + A) ^ 2 := by nlinarith [mul_nonneg hR hA]
   let T2a : SmoothCcTensor g₀ 4 2 :=
-    reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
+    reindexedPureTrace g₀ g₁ 2 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
   let T2b : SmoothCcTensor g₀ 4 2 :=
-    reindexedPureTrace (I := I) (M := M) g₀ g₁ 2
+    reindexedPureTrace g₀ g₁ 2
       (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
   let T3 : SmoothCcTensor g₀ 5 3 :=
-    reindexedPureTrace (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
+    reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
   let T4 : SmoothCcTensor g₀ 6 4 :=
-    reindexedPureTrace (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
+    reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
   let K0 : SmoothCcTensor g₀ 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀
+    metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀
   let KB : SmoothCcTensor g₀ 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gBase
+    metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gBase
   let K0s : SmoothCcTensor g₀ 2 5 :=
     slotExtendIter (I := I) (M := M) g₀ 0 3 2 K0
   let Q : SmoothCcTensor g₀ 2 3 :=
@@ -269,10 +275,9 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
   have hK0 :
       (∑ i ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g₀ 0 3 i K0‖ ^ 2) ≤
-        (4 * (R + A)) ^ 2 := by
+        (R + A) ^ 2 := by
     simpa only [K0] using
-      kappaSelf_h2 (I := I) (M := M) g₀ g₁ P htie
-        (R + A) hP3
+      (covariantJetNormSq_metricConnectionDifferenceLoweredCoefficient_self_le g₀ g₁ 2 P htie).trans hP3
   have hKB :
       (∑ i ∈ Finset.range 2,
         ‖iteratedCovGrad (I := I) g₀ 0 3 i KB‖ ^ 2) ≤
@@ -282,27 +287,27 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
   have hK0s :
       (∑ i ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g₀ 2 5 i K0s‖ ^ 2) ≤
-        (sf 2 * (4 * (R + A))) ^ 2 := by
+        (sf 2 * (R + A)) ^ 2 := by
     simpa only [K0s, sf] using
-      slotIter_h2b (I := I) (M := M) g₀ 0 3 2 K0
-        (4 * (R + A)) hK0
+      covariantJetNormSq_slotExtendIter_le_sq (m := 2) (I := I) (M := M) g₀ 0 3 2 K0
+        (R + A) hK0
   have hQ :
       (∑ i ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g₀ 2 3 i Q‖ ^ 2) ≤
         (Qb R A) ^ 2 := by
     simpa only [Q, Qb] using
       hqprod g₀ hEq hjet1 hjet2 T3 K0s
-        (Bt3 R) (sf 2 * (4 * (R + A)))
+        (Bt3 R) (sf 2 * (R + A))
         (hBt3 R hR)
         (mul_nonneg (hsf 2)
-          (mul_nonneg (by norm_num) hRA))
+          hRA)
         hT3 hK0s
   have hKBs :
       (∑ i ∈ Finset.range 2,
         ‖iteratedCovGrad (I := I) g₀ 3 6 i KBs‖ ^ 2) ≤
         (sf 3 * BK R) ^ 2 := by
     simpa only [KBs, sf] using
-      slotIter_h1b (I := I) (M := M) g₀ 0 3 3 KB (BK R) hKB
+      covariantJetNormSq_slotExtendIter_le_sq (m := 1) (I := I) (M := M) g₀ 0 3 3 KB (BK R) hKB
   have hN :
       (∑ i ∈ Finset.range 2,
         ‖iteratedCovGrad (I := I) g₀ 2 6 i N‖ ^ 2) ≤

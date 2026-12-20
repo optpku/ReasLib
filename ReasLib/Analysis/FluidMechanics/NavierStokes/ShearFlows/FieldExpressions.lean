@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/FieldExpressions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.PeriodicExpressions
 
@@ -103,27 +107,19 @@ theorem valid_diffWord {e : FieldExpr} (he : e.Valid) (α : List (Fin 4)) :
   | nil => exact he
   | cons j α h => exact valid_diff h j
 
-def enclose : FieldExpr → (ℚ × (Fin 3 → ℚ)) → ℕ → QBall
-  | .const q, _, _ => .exact q
+def enclose : FieldExpr → (ℚ × (Fin 3 → ℚ)) → ℕ → RatBall
+  | .const q, _, _ => .point q
   | .atom j p, q, n => p.enclose (rationalCoord j q) n
   | .add f g, q, n => (f.enclose q n).add (g.enclose q n)
   | .mul f g, q, n => (f.enclose q n).mul (g.enclose q n)
 
-theorem enclose_contains {e : FieldExpr} (he : e.Valid) (q : ℚ × (Fin 3 → ℚ)) (n : ℕ) :
-    (e.enclose q n).Contains (e.val (rationalPoint q)) := by
+theorem enclose_approximates {e : FieldExpr} (he : e.Valid) (q : ℚ × (Fin 3 → ℚ)) :
+    RatBall.Approximates (e.enclose q) (e.val (rationalPoint q)) := by
   induction e with
-  | const r => exact QBall.contains_exact r
-  | atom j p => simpa [enclose,val,timeSpaceCoord_rational] using p.enclose_contains he (rationalCoord j q) n
-  | add f g hf hg => exact QBall.contains_add (hf he.1) (hg he.2)
-  | mul f g hf hg => exact QBall.contains_mul (hf he.1) (hg he.2)
-
-theorem enclose_converges {e : FieldExpr} (he : e.Valid) (q : ℚ × (Fin 3 → ℚ)) :
-    QBall.Converges (e.enclose q) (e.val (rationalPoint q)) := by
-  induction e with
-  | const r => exact QBall.converges_exact r
-  | atom j p => simpa [enclose,val,timeSpaceCoord_rational] using p.enclose_converges he (rationalCoord j q)
-  | add f g hf hg => exact QBall.Converges.add (hf he.1) (hg he.2)
-  | mul f g hf hg => exact QBall.Converges.mul (hf he.1) (hg he.2)
+  | const r => exact RatBall.approximates_point r
+  | atom j p => simpa [enclose,val,timeSpaceCoord_rational] using p.enclose_approximates he (rationalCoord j q)
+  | add f g hf hg => exact RatBall.Approximates.add (hf he.1) (hg he.2)
+  | mul f g hf hg => exact RatBall.Approximates.mul (hf he.1) (hg he.2)
 
 def bound : FieldExpr → ℚ
   | .const q => |q|

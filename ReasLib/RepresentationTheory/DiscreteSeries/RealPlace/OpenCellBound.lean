@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.StableCells
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.SobolevCell
 
@@ -31,7 +36,7 @@ lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ
     gramDiscReal Z ∧ ρ ≤ M by
     simp [field]
     grw [gramDiscReal_eq (mem_openCell_iff.2 hγ).1, cornerDefect, sub_le_self, norm_det_le_norm_pow,
-      l2_opNorm_le_of_apply hZ, Fintype.card_fin, m, m]; ring; repeat bound
+      Matrix.l2_opNorm_le_card_mul_of_apply hZ, Fintype.card_fin, m, m]; ring; repeat bound
   clear_value M
   grw [r] at hZ h8 h1; have l Z a b :=
     mem_openCell_and_bounds_of_near (Z := Z) a h8 b le_rfl (mem_ball_self (by bound))
@@ -45,7 +50,7 @@ lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ
     X.tail.isBesselFunction .full
   have V := lintegral_mul_le_of_frameMatrix_le (R.stronglyMeasurable.enorm.pow_const 2)
     (by fun_prop) (by simp +contextual
-    [R.enorm_besselS_mul]) hβ1 (by simp_intro y h s _ g ..; simpa using! ((norm_apply_le_l2_opNorm
+    [R.enorm_besselS_mul]) hβ1 (by simp_intro y h s _ g ..; simpa using! ((Matrix.norm_entry_le_l2_opNorm
     ..).trans (norm_mul_le_of_le (hs _ g) ((U.norm_inv _).trans_le (hs _ h))))) (by bound)
   grw [X.tail.lintegral_sq_full_eq, (by bound : 2 ≤ M)] at V
   have T (x : _ × besselU0) := mul_mem
@@ -100,5 +105,5 @@ lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ
   norm_num [frameVector, PiLp.norm_eq_of_L2, mul_pow, ← sum_mul, forall_fin_succ',
     ← conjTranspose_nonsing_inv, ← mul_assoc, -sum_sum_type] at h b ⊢
   grw [b.1, b.2, h.1]
-  repeat grw [norm_apply_le_l2_opNorm]
+  repeat grw [Matrix.norm_entry_le_l2_opNorm]
   grw [N, z']; simp [field]; nlinarith

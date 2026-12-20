@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -36,6 +38,7 @@ namespace CategoryTheory.DerivedCategory.IdealPower.Tor
 
 variable {A : Type u} [CommRing A]
 
+#guard_msgs(drop info) in
 #synth HasProjectiveResolutions (ModuleCat.{u} A)
 
 /-- The map on `Tor_p` induced by the inclusion of an adic stage is eventually zero. -/

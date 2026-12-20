@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/PeriodicExpressions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.RationalEvaluation
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Extension
@@ -86,9 +90,8 @@ theorem hasDerivAt {p : PeriodicExpr} (hp : p.Valid) (x : ℝ) :
 def translates (p : PeriodicExpr) (q : ℚ) : Finset ℤ :=
   Finset.Icc ⌊(q-p.upper)/p.period⌋ ⌈(q-p.lower)/p.period⌉
 
-def enclose (p : PeriodicExpr) (q : ℚ) (n : ℕ) : QBall :=
-  ⟨∑ k ∈ p.translates q, (p.body.enclose (q-p.period*k) n).center,
-   ∑ k ∈ p.translates q, (p.body.enclose (q-p.period*k) n).radius⟩
+def enclose (p : PeriodicExpr) (q : ℚ) (n : ℕ) : RatBall :=
+  RatBall.sum (p.translates q) fun k => p.body.enclose (q-p.period*k) n
 
 theorem val_eq_sum {p : PeriodicExpr} (hp : p.Valid) (q : ℚ) :
     p.val q = ∑ k ∈ p.translates q, p.body.val (q-p.period*(k : ℝ)) := by
@@ -97,24 +100,14 @@ theorem val_eq_sum {p : PeriodicExpr} (hp : p.Valid) (q : ℚ) :
   convert! h using 1
   simp [translates, ← Rat.cast_sub, ← Rat.cast_div, Rat.floor_cast, Rat.ceil_cast]
 
-theorem enclose_contains {p : PeriodicExpr} (hp : p.Valid) (q : ℚ) (n : ℕ) :
-    (p.enclose q n).Contains (p.val q) := by
-  dsimp [QBall.Contains,enclose]
-  push_cast
-  rw [val_eq_sum hp, ← Finset.sum_sub_distrib]
-  apply (Finset.abs_sum_le_sum_abs _ _).trans
-  apply Finset.sum_le_sum
+theorem enclose_approximates {p : PeriodicExpr} (hp : p.Valid) (q : ℚ) :
+    RatBall.Approximates (p.enclose q) (p.val q) := by
+  rw [val_eq_sum hp]
+  unfold enclose
+  refine RatBall.Approximates.sum (b := fun k : ℤ => p.body.enclose (q-p.period*k)) ?_
   intro k _
-  simpa [QBall.Contains] using p.body.enclose_contains (q-p.period*k) n
-
-theorem enclose_converges {p : PeriodicExpr} (hp : p.Valid) (q : ℚ) :
-    QBall.Converges (p.enclose q) (p.val q) := by
-  constructor
-  · rw [val_eq_sum hp]
-    convert! tendsto_finsetSum (p.translates q) (fun k _ => (p.body.enclose_converges (q-p.period*k)).1) using 1 <;>
-      simp [enclose]
-  · convert! tendsto_finsetSum (p.translates q) (fun k _ => (p.body.enclose_converges (q-p.period*k)).2) using 1 <;>
-      simp [enclose]
+  simpa only [Rat.cast_sub, Rat.cast_mul, Rat.cast_intCast] using
+    p.body.enclose_approximates (q-p.period*k)
 
 def bound (p : PeriodicExpr) : ℚ :=
   (Finset.Icc ⌊(-p.upper)/p.period⌋ ⌈(p.period-p.lower)/p.period⌉).card *

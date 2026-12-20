@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentFormula
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartFormLowerOrder
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
@@ -29,37 +35,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma euclidPartial_contDiffOn_chartTarget'
-    (α : M) (n : Fin (Module.finrank ℝ E))
-    {u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
-    (hu : ContDiffOn ℝ ∞ u (chartTargetEuclid (I := I) (M := M) α)) :
-    ContDiffOn ℝ ∞ (euclidPartial (E := E) n u)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hfderiv : ContDiffOn ℝ ∞ (fun z => fderiv ℝ u z)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    have hsucc : ContDiffOn ℝ ((∞ : WithTop ℕ∞) + 1) u
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl]; exact hu
-    have hfw : ContDiffOn ℝ ∞ (fderivWithin ℝ u
-        (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      ((contDiffOn_succ_iff_fderivWithin hopen.uniqueDiffOn).mp hsucc).2.2
-    refine hfw.congr (fun z hz => ?_)
-    exact (fderivWithin_of_isOpen (f := u) (𝕜 := ℝ) hopen hz).symm
-  have hcomp : ContDiffOn ℝ ∞
-      ((fun L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ =>
-          L (EuclideanSpace.single n 1)) ∘ (fun z => fderiv ℝ u z))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (ContinuousLinearMap.apply ℝ ℝ
-      (EuclideanSpace.single n 1)).contDiff.comp_contDiffOn hfderiv
-  refine hcomp.congr (fun z _ => ?_)
-  rfl
 
 noncomputable def covDerivComponentEuclid
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -211,7 +186,7 @@ lemma euclidPartial_rawComponentEuclid_contDiffOn
       (euclidPartial (E := E) n
         (rawComponentEuclid (I := I) (M := M) g r s α S Idx Jdx))
       (chartTargetEuclid (I := I) (M := M) α) :=
-  euclidPartial_contDiffOn_chartTarget' (I := I) (M := M) α n
+  euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α n
     (rawComponentEuclid_contDiffOn (I := I) (M := M) g r s α S Idx Jdx)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
@@ -345,7 +320,7 @@ theorem secondCovDerivLO_valueCoeff_contDiffOn
     ContDiffOn ℝ ∞
       (secondCovDerivLOValueCoeff (I := I) (M := M) g r s α m n Idx Idx' Jdx Jdx')
       (chartTargetEuclid (I := I) (M := M) α) :=
-  euclidPartial_contDiffOn_chartTarget' (I := I) (M := M) α n
+  euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α n
     (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m Idx Idx' Jdx Jdx')
 
 omit [CompleteSpace E] in

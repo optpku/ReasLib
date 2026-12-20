@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -11,13 +18,13 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.AffineSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DerivedSections
 public import ReasLib.AlgebraicGeometry.Scheme.Sheaf.AffineBasis
 public import ReasLib.RingTheory.Kaehler.DeRham.Connection
-public import ReasLib.RingTheory.Kaehler.DeRham.Exterior
-public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.Calculus
+public import ReasLib.RingTheory.Kaehler.DeRham
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
 public import ReasLib.LinearAlgebra.ExteriorPower.FormWedge
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Quasicoherent
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Properties
-public import ReasLib.CategoryTheory.Sites.ModuleSheafGrothendieck
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.Topology.Sheaves.Functors
 

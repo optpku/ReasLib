@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.CutoffAdmissibility
 
@@ -31,144 +38,37 @@ lemma deGiorgiCutoffTestGeneral_nonneg
   have hpp : 0 ≤ positivePartSub u k x := positivePartSub_nonneg
   exact mul_nonneg (hη_nonneg x) (mul_nonneg (hη_nonneg x) hpp)
 
-noncomputable def deGiorgiFderivVec
-    (η : E → ℝ) (x : E) : E :=
-  (InnerProductSpace.toDual ℝ E).symm (fderiv ℝ η x)
+noncomputable def deGiorgiFderivVec (η : E → ℝ) : E → E := gradient η
 
 omit [NeZero d] in
 lemma deGiorgiFderivVec_apply
     {η : E → ℝ} {x : E} (i : Fin d) :
     deGiorgiFderivVec η x i = (fderiv ℝ η x) (EuclideanSpace.single i 1) := by
-  calc
-    deGiorgiFderivVec η x i = inner ℝ (deGiorgiFderivVec η x)
-      (EuclideanSpace.single i (1 : ℝ)) := by
-      simpa using
-        (EuclideanSpace.inner_single_right (i := i) (a := (1 : ℝ)) (deGiorgiFderivVec η x)).symm
-    _ = ((InnerProductSpace.toDual ℝ E) (deGiorgiFderivVec η x))
-      (EuclideanSpace.single i (1 : ℝ)) := by
-      rw [InnerProductSpace.toDual_apply_apply]
-    _ = (fderiv ℝ η x) (EuclideanSpace.single i 1) := by
-      simp [deGiorgiFderivVec]
+  exact gradient_apply_eq_fderiv_single η x i
 
 omit [NeZero d] in
 private lemma fderiv_apply_eq_inner_fderivVec
     {η : E → ℝ} {x ξ : E} :
     (fderiv ℝ η x) ξ = inner ℝ (deGiorgiFderivVec η x) ξ := by
-  dsimp [deGiorgiFderivVec]
-  symm
-  exact InnerProductSpace.toDual_symm_apply
+  exact inner_gradient_left.symm
 
 omit [NeZero d] in
 lemma deGiorgi_norm_fderivVec_eq_norm_fderiv
     {η : E → ℝ} {x : E} :
     ‖deGiorgiFderivVec η x‖ = ‖fderiv ℝ η x‖ := by
-  dsimp [deGiorgiFderivVec]
-  exact ((InnerProductSpace.toDual ℝ E).symm.norm_map (fderiv ℝ η x))
+  exact norm_gradient_eq_norm_fderiv η x
 
-private noncomputable def MemW1pWitness.sub
-    {Ω : Set E} {u v : E → ℝ}
-    (hu : MemW1pWitness 2 u Ω)
-    (hv : MemW1pWitness 2 v Ω) :
-    MemW1pWitness 2 (fun x => u x - v x) Ω where
-  memLp := hu.memLp.sub hv.memLp
-  weakGrad := fun x => hu.weakGrad x - hv.weakGrad x
-  weakGrad_component_memLp := by
-    intro i
-    let h : MemLp (fun x => hu.weakGrad x i - hv.weakGrad x i) 2
-        (volume.restrict Ω) :=
-      (hu.weakGrad_component_memLp i).sub (hv.weakGrad_component_memLp i)
-    exact h
-  isWeakGrad := by
-    intro i φ hφ hφ_supp hφ_sub
-    let ei : E := EuclideanSpace.single i (1 : ℝ)
-    have hu_eq := hu.isWeakGrad i φ hφ hφ_supp hφ_sub
-    have hv_eq := hv.isWeakGrad i φ hφ hφ_supp hφ_sub
-    have hderiv_cont : Continuous (fun x => (fderiv ℝ φ x) ei) :=
-      (hφ.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply
-        continuous_const
-    have hderiv_supp : HasCompactSupport (fun x => (fderiv ℝ φ x) ei) :=
-      hφ_supp.fderiv_apply (𝕜 := ℝ) ei
-    have hu_int : Integrable (fun x => u x * (fderiv ℝ φ x) ei) (volume.restrict Ω) := by
-      have hu_loc : LocallyIntegrable u (volume.restrict Ω) :=
-        hu.memLp.locallyIntegrable (by norm_num)
-      simpa [smul_eq_mul] using
-        hu_loc.integrable_smul_right_of_hasCompactSupport hderiv_cont hderiv_supp
-    have hv_int : Integrable (fun x => v x * (fderiv ℝ φ x) ei) (volume.restrict Ω) := by
-      have hv_loc : LocallyIntegrable v (volume.restrict Ω) :=
-        hv.memLp.locallyIntegrable (by norm_num)
-      simpa [smul_eq_mul] using
-        hv_loc.integrable_smul_right_of_hasCompactSupport hderiv_cont hderiv_supp
-    have hgu_int : Integrable (fun x => (hu.weakGrad x).ofLp i * φ x) (volume.restrict Ω) := by
-      have hgu_loc : LocallyIntegrable (fun x => (hu.weakGrad x).ofLp i) (volume.restrict Ω) :=
-        (hu.weakGrad_component_memLp i).locallyIntegrable (by norm_num)
-      simpa [smul_eq_mul] using
-        hgu_loc.integrable_smul_right_of_hasCompactSupport hφ.continuous hφ_supp
-    have hgv_int : Integrable (fun x => (hv.weakGrad x).ofLp i * φ x) (volume.restrict Ω) := by
-      have hgv_loc : LocallyIntegrable (fun x => (hv.weakGrad x).ofLp i) (volume.restrict Ω) :=
-        (hv.weakGrad_component_memLp i).locallyIntegrable (by norm_num)
-      simpa [smul_eq_mul] using
-        hgv_loc.integrable_smul_right_of_hasCompactSupport hφ.continuous hφ_supp
-    have hfun :
-        (fun x => (u x - v x) * (fderiv ℝ φ x) ei) =
-          (fun x => u x * (fderiv ℝ φ x) ei - v x * (fderiv ℝ φ x) ei) := by
-      ext x
-      ring
-    have hgrad :
-        (fun x => (((hu.weakGrad x - hv.weakGrad x)).ofLp i) * φ x) =
-          (fun x => (hu.weakGrad x).ofLp i * φ x - (hv.weakGrad x).ofLp i * φ x) := by
-      ext x
-      simp [PiLp.sub_apply]
-      ring
-    rw [hfun, integral_sub hu_int hv_int, hu_eq, hv_eq, hgrad, integral_sub hgu_int hgv_int]
-    ring
-
-omit [NeZero d] in
-@[simp] private lemma MemW1pWitness.sub_const_weakGrad
-    {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)]
-    (hΩ : IsOpen Ω)
-    {u : E → ℝ} (hu : MemW1pWitness 2 u Ω)
-    (c : ℝ) (x : E) :
-    (hu.subConst hΩ c).weakGrad x = hu.weakGrad x := rfl
-
-omit [NeZero d] in
-@[simp] private lemma MemW1pWitness.sub_weakGrad
-    {Ω : Set E} {u v : E → ℝ}
-    (hu : MemW1pWitness 2 u Ω)
-    (hv : MemW1pWitness 2 v Ω)
-    (x : E) :
-    (hu.sub hv).weakGrad x = hu.weakGrad x - hv.weakGrad x := rfl
-
-private theorem aestronglyMeasurable_matMulE
+theorem EllipticCoeff.aestronglyMeasurable_matMulE
     {Ω : Set E}
     (A : EllipticCoeff d Ω)
     {G : E → E}
     (hG : AEStronglyMeasurable G (volume.restrict Ω)) :
     AEStronglyMeasurable (fun x => matMulE (A.a x) (G x)) (volume.restrict Ω) := by
-  have hG_ofLp_cont : Continuous (fun y : E => (WithLp.ofLp y : Fin d → ℝ)) := by
-    simpa using (PiLp.continuous_ofLp 2 (fun _ : Fin d => ℝ))
-  have hG_ofLp :
-      AEStronglyMeasurable (fun x => (G x).ofLp) (volume.restrict Ω) :=
-    hG_ofLp_cont.comp_aestronglyMeasurable hG
-  have hmulVec :
-      AEMeasurable (fun x => Matrix.mulVec (A.a x) (G x).ofLp) (volume.restrict Ω) := by
-    refine AEMeasurable.of_eval ?_
-    intro i
-    have hmeas_sum :
-        AEMeasurable
-          (∑ j : Fin d, fun x => A.a x i j * (G x).ofLp j)
-          (volume.restrict Ω) := by
-      refine Finset.aemeasurable_sum (s := (Finset.univ : Finset (Fin d)))
-        (f := fun j x => A.a x i j * (G x).ofLp j) ?_
-      intro j _
-      have hGj : AEMeasurable (fun x => (G x).ofLp j) (volume.restrict Ω) := by
-        simpa using
-          (Continuous.comp_aestronglyMeasurable (continuous_apply j) hG_ofLp).aemeasurable
-      exact (A.measurable_apply i j).aemeasurable.mul hGj
-    convert hmeas_sum using 1
-    ext x
-    simp [Matrix.mulVec, dotProduct]
-  exact (PiLp.continuous_toLp 2 (fun _ : Fin d => ℝ)).comp_aestronglyMeasurable
-    hmulVec.aestronglyMeasurable
+  refine AEStronglyMeasurable.of_eval_piLp (fun i => ?_)
+  simp only [matMulE_apply, Matrix.mulVec, dotProduct]
+  exact Finset.aestronglyMeasurable_fun_sum _ fun j _ =>
+    (A.measurable_apply i j).aestronglyMeasurable.mul
+      ((PiLp.continuous_apply 2 (fun _ : Fin d => ℝ) j).comp_aestronglyMeasurable hG)
 
 noncomputable def deGiorgiCutoffTestWitnessWeighted
     {Ω : Set E}
@@ -206,54 +106,16 @@ lemma deGiorgiCutoffTestWitnessWeighted_grad
     deGiorgiFderivVec_apply]
   ring
 
-private lemma truncGrad_eq_on_superlevel
-    {Ω : Set E}
-    [IsFiniteMeasure (volume.restrict Ω)]
-    (hΩ : IsOpen Ω)
-    {u : E → ℝ} {k : ℝ}
-    (hu : MemW1pWitness 2 u Ω)
-    (hw_trunc : MemW1pWitness 2 (positivePartSub u k) Ω) :
-    ∀ᵐ x ∂(volume.restrict Ω), k < u x → hu.weakGrad x = hw_trunc.weakGrad x := by
-  let w : E → ℝ := positivePartSub u k
-  let hw_shift : MemW1pWitness 2 (fun x => u x - k) Ω := hu.subConst hΩ k
-  let hw_diff : MemW1pWitness 2 (fun x => u x - k - w x) Ω := hw_shift.sub hw_trunc
-  have hcomp :
-      ∀ i : Fin d, ∀ᵐ x ∂(volume.restrict Ω), k < u x → hu.weakGrad x i = hw_trunc.weakGrad x
-        i := by
-    intro i
-    have hz := hw_diff.weakGrad_ae_eq_zero_on_zeroSet hΩ i
-    filter_upwards [hz] with x hx hku
-    have hfun : (u x - k - w x) = 0 := by
-      have huxk : 0 ≤ u x - k := le_of_lt (sub_pos.mpr hku)
-      simp [w, positivePartSub, max_eq_left huxk]
-    have hgrad0 : hw_diff.weakGrad x i = 0 := hx hfun
-    have hgrad0' :
-        (hu.weakGrad x).ofLp i - (hw_trunc.weakGrad x).ofLp i = 0 := by
-      simpa [hw_diff, hw_shift, w, MemW1pWitness.sub, MemW1pWitness.subConst] using hgrad0
-    exact sub_eq_zero.mp hgrad0'
-  filter_upwards [ae_all_iff.2 hcomp] with x hx hku
-  ext i
-  exact hx i hku
-
-private lemma truncGrad_zero_on_sublevel
-    {Ω : Set E}
-    (hΩ : IsOpen Ω)
-    {u : E → ℝ} {k : ℝ}
-    (hw_trunc : MemW1pWitness 2 (positivePartSub u k) Ω) :
-    ∀ᵐ x ∂(volume.restrict Ω), u x ≤ k → hw_trunc.weakGrad x = 0 := by
-  let w : E → ℝ := positivePartSub u k
-  have hcomp :
-      ∀ i : Fin d, ∀ᵐ x ∂(volume.restrict Ω), u x ≤ k → hw_trunc.weakGrad x i = 0 := by
-    intro i
-    have hz := hw_trunc.weakGrad_ae_eq_zero_on_zeroSet hΩ i
-    filter_upwards [hz] with x hx huk
-    have hwx : w x = 0 := by
-      have huxk : u x - k ≤ 0 := by linarith
-      simp [w, positivePartSub, max_eq_right huxk]
-    exact hx hwx
-  filter_upwards [ae_all_iff.2 hcomp] with x hx huk
-  ext i
-  exact hx i huk
+open scoped ENNReal in
+/-- Gradient formula for any choice of truncation witness, including the
+threshold itself. -/
+theorem MemW1pWitness.weakGrad_ae_eq_posPartSub
+    {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)] (hΩ : IsOpen Ω)
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {u : E → ℝ} {k : ℝ}
+    (hu : MemW1pWitness p u Ω) (hw : MemW1pWitness p (positivePartSub u k) Ω) :
+    hw.weakGrad =ᵐ[volume.restrict Ω] fun x => if k < u x then hu.weakGrad x else 0 := by
+  rw [← hu.posPartSub_weakGrad hΩ hp k]
+  exact hw.weakGrad_ae_eq_of_one_le hΩ hp hp _
 
 private lemma weighted_caccioppoli_pointwise_core
     {Λ η ζ Q M v : ℝ}
@@ -500,7 +362,7 @@ theorem caccioppoli_weighted_of_subsolution
           hw_trunc.memLp.aestronglyMeasurable).mul
           ((hη.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠
                                        0)).norm.aestronglyMeasurable)).mul
-          ((aestronglyMeasurable_matMulE A
+          ((A.aestronglyMeasurable_matMulE
             hw_trunc.weakGrad_memLp.aestronglyMeasurable).norm)).const_mul
           (2 : ℝ)
     · filter_upwards [hcross_upper_pt] with x hx
@@ -520,16 +382,14 @@ theorem caccioppoli_weighted_of_subsolution
       simpa [Real.norm_eq_abs, abs_of_nonneg hcross_nonneg, abs_of_nonneg hrhs_nonneg] using hx
   have hcore_eq_ae :
       coreIntegrand =ᵐ[μ] bilinFormIntegrandOfCoeff A hu hwφ := by
-    have hsuper := truncGrad_eq_on_superlevel hΩ hu hw_trunc
-    have hsublevel := truncGrad_zero_on_sublevel hΩ hw_trunc
-    filter_upwards [hsuper, hsublevel] with x hsuperx hsublevelx
+    filter_upwards [hu.weakGrad_ae_eq_posPartSub hΩ (by norm_num) hw_trunc] with x hx
     by_cases hku : k < u x
-    · have hgrad_eq : hu.weakGrad x = hw_trunc.weakGrad x := hsuperx hku
+    · have hgrad_eq : hu.weakGrad x = hw_trunc.weakGrad x := by simpa [hku] using hx.symm
       simp [coreIntegrand, leftTerm, crossInner, Equad, hwφ, bilinFormIntegrandOfCoeff,
         deGiorgiCutoffTestWitnessWeighted_grad, hgrad_eq, inner_add_right,
         inner_smul_right, real_inner_comm, mul_assoc, mul_comm]
     · have huk : u x ≤ k := not_lt.mp hku
-      have htrunc_zero : hw_trunc.weakGrad x = 0 := hsublevelx huk
+      have htrunc_zero : hw_trunc.weakGrad x = 0 := by simpa [hku] using hx
       have hw_zero : positivePartSub u k x = 0 := by
         simp [positivePartSub, max_eq_right (sub_nonpos.mpr huk)]
       simp [coreIntegrand, leftTerm, crossInner, Equad, hwφ, bilinFormIntegrandOfCoeff,
@@ -687,8 +547,25 @@ theorem caccioppoli_weighted_on_ball_of_ballPosPart
   exact caccioppoli_weighted_of_subsolution isOpen_ball A hsub hu hw_trunc hη hη_nonneg
     (by norm_num) hCη hη_bound hη_grad_bound hη_admissible
 
-/-- Ball-specialized weighted Caccioppoli inequality with the truncation witness
-constructed from the concrete Chapter 02 positive-part API. -/
+/-- Weighted Caccioppoli for the canonical truncation on a ball. -/
+theorem caccioppoli_weighted_on_ball
+    {u η : E → ℝ} {x₀ : E} {s Cη k : ℝ}
+    (A : EllipticCoeff d (Metric.ball x₀ s))
+    (hs : 0 < s)
+    (hsub : IsSubsolution A u)
+    (hu : MemW1pWitness 2 u (Metric.ball x₀ s))
+    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (hη_nonneg : ∀ x, 0 ≤ η x)
+    (hη_bound : ∀ x, |η x| ≤ 1)
+    (hCη : 0 ≤ Cη)
+    (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ Cη)
+    (hη_sub_ball : tsupport η ⊆ Metric.ball x₀ s) :
+    ∫ x in Metric.ball x₀ s, η x ^ 2 * ‖(hu.posPartSubOnBall k).weakGrad x‖ ^ 2 ∂volume ≤
+      4 * ellipticityRatio A *
+        ∫ x in Metric.ball x₀ s, ‖fderiv ℝ η x‖ ^ 2 * |positivePartSub u k x| ^ 2 ∂volume := by
+  exact caccioppoli_weighted_on_ball_of_ballPosPart A hs hsub hu (hu.posPartSubOnBall k)
+    hη hη_nonneg hη_bound hCη hη_grad_bound hη_sub_ball
+
 theorem caccioppoli_weighted_on_ball_of_posPartApprox
     {u η : E → ℝ} {x₀ : E} {s Cη k : ℝ}
     (A : EllipticCoeff d (Metric.ball x₀ s))
@@ -696,22 +573,7 @@ theorem caccioppoli_weighted_on_ball_of_posPartApprox
     (hsub : IsSubsolution A u)
     (hu : MemW1pWitness 2 u (Metric.ball x₀ s))
     (happroxBallShift :
-      ∃ ψ : ℕ → E → ℝ,
-        (∀ n, ContDiff ℝ 1 (ψ n)) ∧
-        (∀ n, HasCompactSupport (ψ n)) ∧
-        Tendsto
-          (fun n =>
-            eLpNorm (fun x => ψ n x - (u x - k)) 2
-              (volume.restrict (Metric.ball x₀ s)))
-          atTop (nhds 0) ∧
-        (∀ i : Fin d,
-          Tendsto
-            (fun n =>
-              eLpNorm
-                (fun x =>
-                  (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hu.weakGrad x i)
-                2 (volume.restrict (Metric.ball x₀ s)))
-            atTop (nhds 0)))
+      HasW1pApproximation (Metric.ball x₀ s) (fun x => u x - k) hu.weakGrad 2)
     (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hη_nonneg : ∀ x, 0 ≤ η x)
     (hη_bound : ∀ x, |η x| ≤ 1)
@@ -722,21 +584,8 @@ theorem caccioppoli_weighted_on_ball_of_posPartApprox
         hs hu k happroxBallShift).weakGrad x‖ ^ 2 ∂volume ≤
       4 * ellipticityRatio A *
         ∫ x in Metric.ball x₀ s, ‖fderiv ℝ η x‖ ^ 2 * |positivePartSub u k x| ^ 2 ∂volume := by
-  have : IsFiniteMeasure (volume.restrict (Metric.ball x₀ s)) := by
-    rw [isFiniteMeasure_restrict]
-    exact measure_ball_lt_top.ne
-  let hw_trunc : MemW1pWitness 2 (positivePartSub u k) (Metric.ball x₀ s) :=
-    positivePartSubMemW1pWitnessOnBall hs hu k happroxBallShift
-  have hη_admissible :
-      MemW01p 2 (deGiorgiCutoffTestGeneral η u k) (Metric.ball x₀ s) :=
-    deGiorgiCutoffTest_memW01p_on_ball_of_ballPosPartApprox
-      hs hu hη hη_bound hCη hη_grad_bound hη_sub_ball k happroxBallShift
-  change
-    ∫ x in Metric.ball x₀ s, η x ^ 2 * ‖hw_trunc.weakGrad x‖ ^ 2 ∂volume ≤
-      4 * ellipticityRatio A *
-        ∫ x in Metric.ball x₀ s, ‖fderiv ℝ η x‖ ^ 2 * |positivePartSub u k x| ^ 2 ∂volume
-  exact caccioppoli_weighted_of_subsolution isOpen_ball A hsub hu hw_trunc hη hη_nonneg
-    (by norm_num) hCη hη_bound hη_grad_bound hη_admissible
+  exact caccioppoli_weighted_on_ball (k := k) A hs hsub hu
+    hη hη_nonneg hη_bound hCη hη_grad_bound hη_sub_ball
 
 /-- Localized De Giorgi energy estimate on concentric balls. This packages the
 weighted Caccioppoli inequality together with the localization step. -/
@@ -862,8 +711,29 @@ theorem deGiorgi_energy_estimate_on_concentricBalls_of_ballPosPart
             rw [integral_const_mul]
             ring
 
-/-- Localized De Giorgi energy estimate using the concrete Chapter 02
-positive-part witness constructor on the outer ball. -/
+/-- Localized energy estimate for the canonical truncation. -/
+theorem deGiorgi_energy_estimate_on_concentricBalls
+    {u η : E → ℝ} {x₀ : E} {r s Cη k : ℝ}
+    (A : EllipticCoeff d (Metric.ball x₀ s))
+    (hr : 0 < r) (hrs : r < s)
+    (hsub : IsSubsolution A u)
+    (hu : MemW1pWitness 2 u (Metric.ball x₀ s))
+    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (hη_nonneg : ∀ x, 0 ≤ η x)
+    (hη_eq_one : ∀ x ∈ Metric.ball x₀ r, η x = 1)
+    (hη_bound : ∀ x, |η x| ≤ 1)
+    (hCη : 0 ≤ Cη)
+    (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ Cη)
+    (hη_sub_ball : tsupport η ⊆ Metric.ball x₀ s) :
+    ∫ x in Metric.ball x₀ r,
+        ‖(hu.posPartSubOnBall k).weakGrad x‖ ^ 2
+          ∂volume ≤
+      4 * ellipticityRatio A * Cη ^ 2 *
+        ∫ x in Metric.ball x₀ s, |positivePartSub u k x| ^ 2 ∂volume := by
+  exact deGiorgi_energy_estimate_on_concentricBalls_of_ballPosPart
+    A hr hrs hsub hu (hu.posPartSubOnBall k) hη hη_nonneg hη_eq_one hη_bound hCη
+    hη_grad_bound hη_sub_ball
+
 theorem deGiorgi_energy_estimate_on_concentricBalls_of_posPartApprox
     {u η : E → ℝ} {x₀ : E} {r s Cη k : ℝ}
     (A : EllipticCoeff d (Metric.ball x₀ s))
@@ -871,22 +741,7 @@ theorem deGiorgi_energy_estimate_on_concentricBalls_of_posPartApprox
     (hsub : IsSubsolution A u)
     (hu : MemW1pWitness 2 u (Metric.ball x₀ s))
     (happroxBallShift :
-      ∃ ψ : ℕ → E → ℝ,
-        (∀ n, ContDiff ℝ 1 (ψ n)) ∧
-        (∀ n, HasCompactSupport (ψ n)) ∧
-        Tendsto
-          (fun n =>
-            eLpNorm (fun x => ψ n x - (u x - k)) 2
-              (volume.restrict (Metric.ball x₀ s)))
-          atTop (nhds 0) ∧
-        (∀ i : Fin d,
-          Tendsto
-            (fun n =>
-              eLpNorm
-                (fun x =>
-                  (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hu.weakGrad x i)
-                2 (volume.restrict (Metric.ball x₀ s)))
-            atTop (nhds 0)))
+      HasW1pApproximation (Metric.ball x₀ s) (fun x => u x - k) hu.weakGrad 2)
     (hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hη_nonneg : ∀ x, 0 ≤ η x)
     (hη_eq_one : ∀ x ∈ Metric.ball x₀ r, η x = 1)
@@ -899,16 +754,8 @@ theorem deGiorgi_energy_estimate_on_concentricBalls_of_posPartApprox
           ∂volume ≤
       4 * ellipticityRatio A * Cη ^ 2 *
         ∫ x in Metric.ball x₀ s, |positivePartSub u k x| ^ 2 ∂volume := by
-  let hw_trunc : MemW1pWitness 2 (positivePartSub u k) (Metric.ball x₀ s) :=
-    positivePartSubMemW1pWitnessOnBall hs hu k happroxBallShift
-  change
-    ∫ x in Metric.ball x₀ r, ‖hw_trunc.weakGrad x‖ ^ 2 ∂volume ≤
-      4 * ellipticityRatio A * Cη ^ 2 *
-        ∫ x in Metric.ball x₀ s, |positivePartSub u k x| ^ 2 ∂volume
-  exact
-    deGiorgi_energy_estimate_on_concentricBalls_of_ballPosPart
-      A hr hrs hsub hu hw_trunc hη hη_nonneg hη_eq_one hη_bound hCη
-      hη_grad_bound hη_sub_ball
+  exact deGiorgi_energy_estimate_on_concentricBalls (k := k)
+    A hr hrs hsub hu hη hη_nonneg hη_eq_one hη_bound hCη hη_grad_bound hη_sub_ball
 
 end WeightedPDE
 

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -108,7 +109,7 @@ theorem spindle_apply
   fin_cases i
   · ext r
     simp only [spindle, spindle00,
-      Set.mem_setOf_eq]
+      Set.mem_ofPred_eq]
     let s : (Fin 2 → ℝ) := boundaryPoint 0 - center - r
     change cutGauge r + cutGauge s = 1 ↔ _
     rw [cutGauge_apply, cutGauge_apply]
@@ -139,7 +140,7 @@ theorem spindle_apply
       rw [hrActive, hsActive, hlinear]
   · ext r
     simp only [spindle, spindle10,
-      Set.mem_setOf_eq]
+      Set.mem_ofPred_eq]
     let s : (Fin 2 → ℝ) := boundaryPoint 1 - center - r
     change cutGauge r + cutGauge s = 1 ↔ _
     rw [cutGauge_apply, cutGauge_apply]
@@ -170,7 +171,7 @@ theorem spindle_apply
       rw [hrActive, hsActive, hlinear]
   · ext r
     simp only [spindle, spindle01,
-      Set.mem_setOf_eq]
+      Set.mem_ofPred_eq]
     let s : (Fin 2 → ℝ) := boundaryPoint 2 - center - r
     change cutGauge r + cutGauge s = 1 ↔ _
     rw [cutGauge_apply, cutGauge_apply]
@@ -208,7 +209,7 @@ theorem spindle_apply
       rw [hrActive, hsActive, hlinear]
   · ext r
     simp only [spindle, spindle11,
-      Set.mem_setOf_eq]
+      Set.mem_ofPred_eq]
     let s : (Fin 2 → ℝ) := boundaryPoint 3 - center - r
     change cutGauge r + cutGauge s = 1 ↔ _
     rw [cutGauge_apply, cutGauge_apply]
@@ -341,7 +342,7 @@ theorem liftingRegion_covers
       rw [mem_liftingRegion_iff]
       refine ⟨3, ?_⟩
       rw [spindle_apply]
-      simp only [spindle11, Set.mem_setOf_eq]
+      simp only [spindle11, Set.mem_ofPred_eq]
       norm_num [a, b, m, n, Matrix.vecHead, Matrix.vecTail]
       refine ⟨?_, ?_, ?_, ?_⟩
       · linarith
@@ -364,7 +365,7 @@ theorem liftingRegion_covers
         rw [mem_liftingRegion_iff]
         refine ⟨3, ?_⟩
         rw [spindle_apply]
-        simp only [spindle11, Set.mem_setOf_eq]
+        simp only [spindle11, Set.mem_ofPred_eq]
         norm_num [a, b, m, n, Matrix.vecHead, Matrix.vecTail]
         refine ⟨?_, ?_, ?_, ?_⟩
         · linarith
@@ -485,7 +486,7 @@ theorem minimalLifting_agreementSet_eq_liftingRegion
     (hπ : IsMinimalLiftingOf center π cutGauge) :
     {r : (Fin 2 → ℝ) | π r = cutGauge r} = liftingRegion := by
   ext r
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · intro hπr
     apply mem_liftingRegion_iff_le_translates.mpr

@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -140,7 +145,7 @@ lemma linearizedQuadraticStep_isMinOn_of_exists {E : Type*} [SeminormedAddCommGr
         ((fderiv ℝ f x).toLinearMap) (y - x) + (L / 2) * ‖y - x‖ ^ 2)
       Q (linearizedQuadraticStep Q f L x : E) := by
   classical
-  simpa only [linearizedQuadraticStep, dif_pos h] using (Classical.choose_spec h)
+  simpa only [linearizedQuadraticStep, dite_eq_left h] using (Classical.choose_spec h)
 
 /-- The constrained quadratic step minimizes the model on a closed feasible set when `L > 0`. -/
 lemma linearizedQuadraticStep_isMinOn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

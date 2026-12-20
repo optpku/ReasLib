@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -9,8 +16,9 @@ module
 public import Mathlib.RingTheory.Jacobson.Artinian
 public import Mathlib.RingTheory.Spectrum.Prime.Jacobson
 public import Mathlib.Topology.Connected.Separation
-public import ReasLib.RingTheory.Ideal.AssociatedPrime.Finiteness
-public import ReasLib.RingTheory.KrullDimension.FiniteType
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
+public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section
@@ -48,10 +56,10 @@ theorem zeroDimensionalTFAE :
         FiniteDimensional k S,
         IsArtinianRing S,
         DiscreteTopology (PrimeSpectrum S) ] := by
-  letI : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
+  have : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
   have hFiniteType : (algebraMap k S).FiniteType := by
     rwa [RingHom.finiteType_algebraMap]
-  letI : IsJacobsonRing S := hFiniteType.isJacobsonRing
+  have : IsJacobsonRing S := hFiniteType.isJacobsonRing
   have hclosedPoints_of_finiteMax [Finite (MaximalSpectrum S)] :
       (closedPoints (PrimeSpectrum S)).Finite := by
     let f : MaximalSpectrum S → closedPoints (PrimeSpectrum S) := fun x ↦
@@ -66,17 +74,17 @@ theorem zeroDimensionalTFAE :
     simpa using Module.finite_iff_isArtinianRing k S
   tfae_have 6 → 3 := by
     intro hArt
-    letI : IsArtinianRing S := hArt
+    have : IsArtinianRing S := hArt
     infer_instance
   tfae_have 3 → 7 := by
     intro hfin
-    letI : Finite (MaximalSpectrum S) := hfin
+    have : Finite (MaximalSpectrum S) := hfin
     exact JacobsonSpace.discreteTopology hclosedPoints_of_finiteMax
   tfae_have 6 ↔ 7 := by
     constructor
     · intro hArt
-      letI : IsArtinianRing S := hArt
-      letI : Finite (MaximalSpectrum S) := inferInstance
+      have : IsArtinianRing S := hArt
+      have : Finite (MaximalSpectrum S) := inferInstance
       exact JacobsonSpace.discreteTopology hclosedPoints_of_finiteMax
     · intro hdisc
       exact
@@ -88,14 +96,14 @@ theorem zeroDimensionalTFAE :
     exact (PrimeSpectrum.discreteTopology_iff_finite_and_krullDimLE_zero.mp hdisc).1
   tfae_have 2 → 4 := by
     intro hfin
-    letI : Finite (PrimeSpectrum S) := hfin
+    have : Finite (PrimeSpectrum S) := hfin
     let hclosed : (closedPoints (PrimeSpectrum S)).Finite := Set.toFinite _
-    letI : DiscreteTopology (PrimeSpectrum S) := JacobsonSpace.discreteTopology hclosed
+    have : DiscreteTopology (PrimeSpectrum S) := JacobsonSpace.discreteTopology hclosed
     infer_instance
   tfae_have 4 → 1 := by
     intro hT2
-    letI : T2Space (PrimeSpectrum S) := hT2
-    letI : T1Space (PrimeSpectrum S) := T2Space.t1Space
+    have : T2Space (PrimeSpectrum S) := hT2
+    have : T1Space (PrimeSpectrum S) := T2Space.t1Space
     refine Ring.KrullDimLE.mk₀ fun I hI ↦ ?_
     exact
       (PrimeSpectrum.isClosed_singleton_iff_isMaximal ⟨I, hI⟩).mp
@@ -125,9 +133,9 @@ theorem infiniteMaximalSpectrum_of_pos_ringKrullDim (hdim : 0 < ringKrullDim S) 
     Infinite (MaximalSpectrum S) := by
   rw [infiniteMaximalSpectrum_iff_not_krullDimLE_zero (k := k) (S := S)]
   intro hdim_zero
-  letI : Nontrivial S := by
+  have : Nontrivial S := by
     by_contra hS
-    letI : Subsingleton S := not_nontrivial_iff_subsingleton.mp hS
+    have : Subsingleton S := not_nontrivial_iff_subsingleton.mp hS
     simp [ringKrullDim_eq_bot_of_subsingleton] at hdim
   exact not_lt_of_ge
     (ringKrullDimZero_iff_ringKrullDim_eq_zero.mp hdim_zero).le hdim

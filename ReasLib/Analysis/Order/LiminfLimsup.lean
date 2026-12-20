@@ -1,4 +1,9 @@
 /-
+Source: https://github.com/TTony2019/fixed-point-iterations-in-lean
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Copyright (c) 2025 Yifan Bai, Yantao Li. All rights reserved.

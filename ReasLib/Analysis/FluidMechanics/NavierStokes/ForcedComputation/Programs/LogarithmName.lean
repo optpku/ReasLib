@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/LogarithmName.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.ForceEvaluation
 
@@ -19,10 +23,10 @@ def logSearchData (n : ℕ) : ℚ × ℚ × ℕ :=
 def logReady (a : ℕ → ℚ) (ε : ℚ) (n : ℕ) : Prop :=
   let d := logSearchData n
   d.1 < d.2.1 ∧ d.2.1 - d.1 < 2 * ε ∧
-    (expBall d.1 d.2.2).center + (expBall d.1 d.2.2).radius <
+    (RatBall.exp d.1 d.2.2).center + (RatBall.exp d.1 d.2.2).radius <
       a d.2.2 - (2 : ℚ) ^ (-(d.2.2 : ℤ)) ∧
     a d.2.2 + (2 : ℚ) ^ (-(d.2.2 : ℤ)) <
-      (expBall d.2.1 d.2.2).center - (expBall d.2.1 d.2.2).radius
+      (RatBall.exp d.2.1 d.2.2).center - (RatBall.exp d.2.1 d.2.2).radius
 
 instance (a : ℕ → ℚ) (ε : ℚ) (n : ℕ) : Decidable (logReady a ε n) :=
   inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _))
@@ -49,10 +53,10 @@ theorem logReady_exists {x : ℝ} (hx : 0 < x) {a : ℕ → ℚ}
   obtain ⟨u, hu₁, hu₂⟩ := exists_rat_btwn (show Real.log x < Real.log x + ε by linarith)
   have hlx : Real.exp l < x := (Real.exp_lt_exp.mpr hl₂).trans_eq (Real.exp_log hx)
   have hux : x < Real.exp u := (Real.exp_log hx).symm.trans_lt (Real.exp_lt_exp.mpr hu₁)
-  have hleft := ((expBall_converges l).1.add (expBall_converges l).2).eventually_lt
+  have hleft := ((RatBall.exp_approximates l).center.add (RatBall.exp_approximates l).radius).eventually_lt
     ((fastRealName_tendsto ha).sub errorTolerance_tendsto) (by simpa using hlx)
   have hright := ((fastRealName_tendsto ha).add errorTolerance_tendsto).eventually_lt
-    ((expBall_converges u).1.sub (expBall_converges u).2) (by simpa using hux)
+    ((RatBall.exp_approximates u).center.sub (RatBall.exp_approximates u).radius) (by simpa using hux)
   obtain ⟨k, hkL, hkU⟩ := (hleft.and hright).exists
   refine ⟨Encodable.encode (l, u, k), ?_⟩
   have hd : logSearchData (Encodable.encode (l, u, k)) = (l, u, k) := by
@@ -63,12 +67,12 @@ theorem logReady_exists {x : ℝ} (hx : 0 < x) {a : ℕ → ℚ}
   · exact_mod_cast (show (u : ℝ) - l < 2 * (ε : ℝ) by linarith)
   · have he : (((2 : ℚ) ^ (-(k : ℤ))) : ℝ) = errorTolerance k := by
       simp [errorTolerance, zpow_neg, zpow_natCast]
-    exact_mod_cast (show (expBall l k).center + (expBall l k).radius <
+    exact_mod_cast (show (RatBall.exp l k).center + (RatBall.exp l k).radius <
         (a k : ℝ) - ((2 : ℚ) ^ (-(k : ℤ)) : ℝ) by simpa only [he] using hkL)
   · have he : (((2 : ℚ) ^ (-(k : ℤ))) : ℝ) = errorTolerance k := by
       simp [errorTolerance, zpow_neg, zpow_natCast]
     exact_mod_cast (show (a k : ℝ) + ((2 : ℚ) ^ (-(k : ℤ)) : ℝ) <
-        (expBall u k).center - (expBall u k).radius by simpa only [he] using hkU)
+        (RatBall.exp u k).center - (RatBall.exp u k).radius by simpa only [he] using hkU)
 
 end
 
@@ -88,12 +92,12 @@ theorem logApprox_spec {x : ℝ} (a : ℕ → ℚ) (hx : 0 < x) (ha : IsFastReal
   obtain ⟨hlu, hwidth, hl, hu⟩ := Nat.find_spec (logReady_exists hx ha hε)
   change d.1 < d.2.1 at hlu
   change d.2.1 - d.1 < 2 * ε at hwidth
-  change (expBall d.1 d.2.2).center + (expBall d.1 d.2.2).radius <
+  change (RatBall.exp d.1 d.2.2).center + (RatBall.exp d.1 d.2.2).radius <
     a d.2.2 - (2 : ℚ) ^ (-(d.2.2 : ℤ)) at hl
   change a d.2.2 + (2 : ℚ) ^ (-(d.2.2 : ℤ)) <
-    (expBall d.2.1 d.2.2).center - (expBall d.2.1 d.2.2).radius at hu
-  have hlow := expBall_contains d.1 d.2.2
-  have hhigh := expBall_contains d.2.1 d.2.2
+    (RatBall.exp d.2.1 d.2.2).center - (RatBall.exp d.2.1 d.2.2).radius at hu
+  have hlow := (RatBall.exp_approximates d.1).contains d.2.2
+  have hhigh := (RatBall.exp_approximates d.2.1).contains d.2.2
   have hname := ha d.2.2
   have htol : (2 : ℝ) ^ (-(d.2.2 : ℤ)) = errorTolerance d.2.2 := by
     simp [errorTolerance, zpow_neg, zpow_natCast]
@@ -102,10 +106,10 @@ theorem logApprox_spec {x : ℝ} (a : ℕ → ℚ) (hx : 0 < x) (ha : IsFastReal
   push_cast at hlR huR
   rw [htol] at hlR huR
   have heL : Real.exp (d.1 : ℝ) < x := by
-    dsimp only [QBall.Contains] at hlow
+    dsimp only [RatBall.Contains] at hlow
     linarith [(abs_le.mp hlow).2, (abs_le.mp hname).1]
   have heU : x < Real.exp (d.2.1 : ℝ) := by
-    dsimp only [QBall.Contains] at hhigh
+    dsimp only [RatBall.Contains] at hhigh
     linarith [(abs_le.mp hhigh).1, (abs_le.mp hname).2]
   have hlLog : (d.1 : ℝ) < Real.log x := (Real.lt_log_iff_exp_lt hx).mpr heL
   have huLog : Real.log x < (d.2.1 : ℝ) := (Real.log_lt_iff_lt_exp hx).mpr heU

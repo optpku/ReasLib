@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.CurvatureOperator
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
@@ -532,6 +538,241 @@ noncomputable def CurvatureJetTerm.eval
         (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2))
         (fun i => (slots i).eval g hEnorm p u a b q)
 
+def CurvatureJetTerm.curvOrderAtMost (N : Nat) : CurvatureJetTerm → Prop
+  | .zero => True
+  | .atom _ => True
+  | .add x y => x.curvOrderAtMost N ∧ y.curvOrderAtMost N
+  | .scale _ x => x.curvOrderAtMost N
+  | .curv k slots => k ≤ N ∧ ∀ i, (slots i).curvOrderAtMost N
+
+theorem CurvatureJetTerm.curvOrderAtMost.mono {N N' : Nat} (hNN : N ≤ N') :
+    ∀ {t : CurvatureJetTerm}, t.curvOrderAtMost N → t.curvOrderAtMost N' := by
+  intro t
+  induction t with
+  | zero => intro _; trivial
+  | atom a => intro _; trivial
+  | add x y ihx ihy => intro h; exact ⟨ihx h.1, ihy h.2⟩
+  | scale c x ih => intro h; exact ih h
+  | curv k slots ih => intro h; exact ⟨h.1.trans hNN, fun i => ih i (h.2 i)⟩
+
+theorem CurvatureJetTerm.curvOrderAtMost_finSum {N : Nat} :
+    ∀ {n : Nat} (terms : Fin n → CurvatureJetTerm),
+      (∀ i, (terms i).curvOrderAtMost N) →
+        (CurvatureJetTerm.finSum terms).curvOrderAtMost N := by
+  intro n
+  induction n with
+  | zero => intro terms _; trivial
+  | succ n ih =>
+      intro terms h
+      simp only [CurvatureJetTerm.finSum]
+      exact ⟨h 0, ih (fun i => terms i.succ) (fun i => h i.succ)⟩
+
+theorem CurvatureJetTerm.curvOrderAtMost_launchDeriv {N : Nat} :
+    ∀ {t : CurvatureJetTerm}, t.curvOrderAtMost N →
+      t.launchDeriv.curvOrderAtMost (N + 1) := by
+  intro t
+  induction t with
+  | zero => intro _; trivial
+  | atom a =>
+      intro _
+      cases a with
+      | pathT => trivial
+      | pathDt => trivial
+      | aJet n => trivial
+      | bJet n => trivial
+      | aTime n =>
+          simp only [CurvatureJetTerm.launchDeriv, CurvatureJetTerm.curvOrderAtMost]
+          constructor
+          · trivial
+          · constructor
+            · omega
+            · intro i
+              fin_cases i <;> trivial
+      | bTime n =>
+          simp only [CurvatureJetTerm.launchDeriv, CurvatureJetTerm.curvOrderAtMost]
+          constructor
+          · trivial
+          · constructor
+            · omega
+            · intro i
+              fin_cases i <;> trivial
+  | add x y ihx ihy => intro h; exact ⟨ihx h.1, ihy h.2⟩
+  | scale c x ih => intro h; exact ih h
+  | curv k slots ih =>
+      intro h
+      have hk : k ≤ N := h.1
+      have hslots : ∀ i, (slots i).curvOrderAtMost N := h.2
+      have hupd : ∀ (i : Fin (k + 3)), ∀ j : Fin (k + 3),
+          CurvatureJetTerm.curvOrderAtMost (N + 1)
+            (Function.update slots i ((slots i).launchDeriv) j) := by
+        intro i j
+        by_cases hji : j = i
+        · rw [hji, Function.update_self]
+          exact ih i (hslots i)
+        · rw [Function.update_of_ne hji]
+          exact (hslots j).mono (Nat.le_succ N)
+      simp only [CurvatureJetTerm.launchDeriv, CurvatureJetTerm.curvOrderAtMost]
+      constructor
+      · constructor
+        · omega
+        · intro i
+          exact Fin.cases trivial (fun j => (hslots j).mono (Nat.le_succ N)) i
+      · apply CurvatureJetTerm.curvOrderAtMost_finSum
+        intro i
+        exact ⟨by omega, hupd i⟩
+
+theorem intrinsicJacobiCorrectionTerm.curvOrderAtMost (m : Nat) :
+    (intrinsicJacobiCorrectionTerm m).curvOrderAtMost 1 := by
+  simp only [intrinsicJacobiCorrectionTerm, CurvatureJetTerm.curvOrderAtMost]
+  repeat' first | exact le_rfl | constructor | (intro i; fin_cases i <;> trivial)
+
+theorem intrinsicJacobiResidualTerm.curvOrderAtMost (n : Nat) :
+    (intrinsicJacobiResidualTerm n).curvOrderAtMost n := by
+  induction n with
+  | zero => trivial
+  | succ n ih =>
+      simp only [intrinsicJacobiResidualTerm, CurvatureJetTerm.curvOrderAtMost]
+      constructor
+      · exact CurvatureJetTerm.curvOrderAtMost_launchDeriv ih
+      · exact (intrinsicJacobiCorrectionTerm.curvOrderAtMost n).mono (by omega)
+
+
+/-- A finite jet expression only uses finitely many curvature derivatives. -/
+theorem CurvatureJetTerm.exists_curvOrderAtMost (term : CurvatureJetTerm) :
+    ∃ N, term.curvOrderAtMost N := by
+  induction term with
+  | zero | atom => exact ⟨0, trivial⟩
+  | add _ _ hx hy =>
+    obtain ⟨m, hm⟩ := hx
+    obtain ⟨n, hn⟩ := hy
+    exact ⟨max m n, hm.mono (le_max_left ..), hn.mono (le_max_right ..)⟩
+  | scale _ _ ih => exact ih
+  | curv k slots ih =>
+    choose n hn using ih
+    exact ⟨max k (Finset.univ.sup n), le_max_left .., fun i =>
+      (hn i).mono ((Finset.le_sup (f := n) (Finset.mem_univ i)).trans (le_max_right ..))⟩
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [CompleteSpace E] in
+theorem CurvatureJetTerm.eval_le_at_of_curvOrderAtMost
+    [PseudoEMetricSpace M]
+    [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (p : M) (u a b : E)
+    (N : Nat) (C : Nat -> Real) (hC : forall k, 0 <= C k)
+    (B : IntrinsicJacobiJetAtom -> Real) (P : IntrinsicJacobiJetAtom -> Prop)
+    (q : Real × Real)
+    (hcurv : let x := intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)
+      ∀ k ≤ N, ∀ v : Fin (k + 3) → TangentSpace I x,
+        Real.sqrt (g.inner x (curvOpN (I := I) g k x v) (curvOpN (I := I) g k x v)) ≤
+          C k * ∏ i, Real.sqrt (g.inner x (v i) (v i)))
+    (hatom : forall (atom : IntrinsicJacobiJetAtom), P atom ->
+        Real.sqrt
+            (g.inner
+              (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2))
+              (atom.eval (I := I) g hEnorm p u a b q)
+              (atom.eval (I := I) g hEnorm p u a b q)) <=
+          B atom) :
+    forall term : CurvatureJetTerm, term.curvOrderAtMost N ->
+        term.allAtoms P ->
+        Real.sqrt
+            (g.inner
+              (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2))
+              (term.eval (I := I) g hEnorm p u a b q)
+              (term.eval (I := I) g hEnorm p u a b q)) <=
+          term.majorant C B := by
+  intro term
+  induction term with
+  | zero =>
+      intro _ hterm
+      simp only [CurvatureJetTerm.eval, CurvatureJetTerm.majorant, map_zero,
+        Real.sqrt_zero]
+      exact le_rfl
+  | atom atom =>
+      intro _ hterm
+      exact hatom atom hterm
+  | add y z ihy ihz =>
+      intro htN hterm
+      let x :=
+        intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)
+      calc
+        Real.sqrt
+            (g.inner x
+              ((y + z).eval (I := I) g hEnorm p u a b q)
+              ((y + z).eval (I := I) g hEnorm p u a b q)) <=
+            Real.sqrt
+                (g.inner x
+                  (y.eval (I := I) g hEnorm p u a b q)
+                  (y.eval (I := I) g hEnorm p u a b q)) +
+              Real.sqrt
+                (g.inner x
+                  (z.eval (I := I) g hEnorm p u a b q)
+                  (z.eval (I := I) g hEnorm p u a b q)) := by
+          simpa only [CurvatureJetTerm.eval] using
+            Geometry.Riemannian.sqrt_inner_add_le (I := I) g x
+              (y.eval (I := I) g hEnorm p u a b q)
+              (z.eval (I := I) g hEnorm p u a b q)
+        _ <= y.majorant C B + z.majorant C B :=
+          add_le_add (ihy htN.1 hterm.1) (ihz htN.2 hterm.2)
+        _ = (y + z).majorant C B := rfl
+  | scale c y ih =>
+      intro htN hterm
+      let x :=
+        intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)
+      calc
+        Real.sqrt
+            (g.inner x
+              ((c • y).eval (I := I) g hEnorm p u a b q)
+              ((c • y).eval (I := I) g hEnorm p u a b q)) =
+            |c| * Real.sqrt
+              (g.inner x
+                (y.eval (I := I) g hEnorm p u a b q)
+                (y.eval (I := I) g hEnorm p u a b q)) := by
+          rw [CurvatureJetTerm.eval.eq_def]
+          exact Geometry.Riemannian.sqrt_inner_smul (I := I) g x c
+            (y.eval (I := I) g hEnorm p u a b q)
+        _ <= |c| * y.majorant C B :=
+          mul_le_mul_of_nonneg_left (ih htN hterm) (abs_nonneg c)
+        _ = (c • y).majorant C B := rfl
+  | curv k slots ih =>
+      intro htN hterm
+      simp only [CurvatureJetTerm.curvOrderAtMost] at htN
+      let x :=
+        intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)
+      have hprod :
+          (∏ i : Fin (k + 3),
+              Real.sqrt
+                (g.inner x
+                  ((slots i).eval (I := I) g hEnorm p u a b q)
+                  ((slots i).eval (I := I) g hEnorm p u a b q))) <=
+            ∏ i : Fin (k + 3), (slots i).majorant C B := by
+        apply Finset.prod_le_prod₀
+        · intro i hi
+          exact Real.sqrt_nonneg _
+        · intro i hi
+          exact ih i (htN.2 i) (hterm i)
+      calc
+        Real.sqrt
+            (g.inner x
+              ((CurvatureJetTerm.curv k slots).eval
+                (I := I) g hEnorm p u a b q)
+              ((CurvatureJetTerm.curv k slots).eval
+                (I := I) g hEnorm p u a b q)) <=
+            C k * ∏ i : Fin (k + 3),
+              Real.sqrt
+                (g.inner x
+                  ((slots i).eval (I := I) g hEnorm p u a b q)
+                  ((slots i).eval (I := I) g hEnorm p u a b q)) := by
+          simpa only [CurvatureJetTerm.eval] using
+            hcurv k htN.1
+              (fun i => (slots i).eval (I := I) g hEnorm p u a b q)
+        _ <= C k * ∏ i : Fin (k + 3), (slots i).majorant C B :=
+          mul_le_mul_of_nonneg_left hprod (hC k)
+        _ = (CurvatureJetTerm.curv k slots).majorant C B := rfl
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
@@ -565,93 +806,10 @@ theorem CurvatureJetTerm.eval_le_at
               (term.eval (I := I) g hEnorm p u a b q)
               (term.eval (I := I) g hEnorm p u a b q)) <=
           term.majorant C B := by
-  intro term
-  induction term with
-  | zero =>
-      intro hterm
-      simp only [CurvatureJetTerm.eval, CurvatureJetTerm.majorant, map_zero,
-        Real.sqrt_zero]
-      exact le_rfl
-  | atom atom =>
-      intro hterm
-      exact hatom atom hterm
-  | add y z ihy ihz =>
-      intro hterm
-      let x :=
-        intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)
-      calc
-        Real.sqrt
-            (g.inner x
-              ((y + z).eval (I := I) g hEnorm p u a b q)
-              ((y + z).eval (I := I) g hEnorm p u a b q)) <=
-            Real.sqrt
-                (g.inner x
-                  (y.eval (I := I) g hEnorm p u a b q)
-                  (y.eval (I := I) g hEnorm p u a b q)) +
-              Real.sqrt
-                (g.inner x
-                  (z.eval (I := I) g hEnorm p u a b q)
-                  (z.eval (I := I) g hEnorm p u a b q)) := by
-          simpa only [CurvatureJetTerm.eval] using
-            Geometry.Riemannian.sqrt_inner_add_le (I := I) g x
-              (y.eval (I := I) g hEnorm p u a b q)
-              (z.eval (I := I) g hEnorm p u a b q)
-        _ <= y.majorant C B + z.majorant C B :=
-          add_le_add (ihy hterm.1) (ihz hterm.2)
-        _ = (y + z).majorant C B := rfl
-  | scale c y ih =>
-      intro hterm
-      let x :=
-        intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)
-      calc
-        Real.sqrt
-            (g.inner x
-              ((c • y).eval (I := I) g hEnorm p u a b q)
-              ((c • y).eval (I := I) g hEnorm p u a b q)) =
-            |c| * Real.sqrt
-              (g.inner x
-                (y.eval (I := I) g hEnorm p u a b q)
-                (y.eval (I := I) g hEnorm p u a b q)) := by
-          rw [CurvatureJetTerm.eval.eq_def]
-          exact Geometry.Riemannian.sqrt_inner_smul (I := I) g x c
-            (y.eval (I := I) g hEnorm p u a b q)
-        _ <= |c| * y.majorant C B :=
-          mul_le_mul_of_nonneg_left (ih hterm) (abs_nonneg c)
-        _ = (c • y).majorant C B := rfl
-  | curv k slots ih =>
-      intro hterm
-      let x :=
-        intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)
-      have hprod :
-          (∏ i : Fin (k + 3),
-              Real.sqrt
-                (g.inner x
-                  ((slots i).eval (I := I) g hEnorm p u a b q)
-                  ((slots i).eval (I := I) g hEnorm p u a b q))) <=
-            ∏ i : Fin (k + 3), (slots i).majorant C B := by
-        apply Finset.prod_le_prod₀
-        · intro i hi
-          exact Real.sqrt_nonneg _
-        · intro i hi
-          exact ih i (hterm i)
-      calc
-        Real.sqrt
-            (g.inner x
-              ((CurvatureJetTerm.curv k slots).eval
-                (I := I) g hEnorm p u a b q)
-              ((CurvatureJetTerm.curv k slots).eval
-                (I := I) g hEnorm p u a b q)) <=
-            C k * ∏ i : Fin (k + 3),
-              Real.sqrt
-                (g.inner x
-                  ((slots i).eval (I := I) g hEnorm p u a b q)
-                  ((slots i).eval (I := I) g hEnorm p u a b q)) := by
-          simpa only [CurvatureJetTerm.eval] using
-            hcurv k x
-              (fun i => (slots i).eval (I := I) g hEnorm p u a b q)
-        _ <= C k * ∏ i : Fin (k + 3), (slots i).majorant C B :=
-          mul_le_mul_of_nonneg_left hprod (hC k)
-        _ = (CurvatureJetTerm.curv k slots).majorant C B := rfl
+  intro t ht
+  obtain ⟨N, hn⟩ := t.exists_curvOrderAtMost
+  exact t.eval_le_at_of_curvOrderAtMost g hEnorm p u a b N C hC B P q
+    (fun k _ => hcurv k _) hatom hn ht
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

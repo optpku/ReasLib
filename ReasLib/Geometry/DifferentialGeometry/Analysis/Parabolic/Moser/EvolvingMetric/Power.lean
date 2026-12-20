@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Sobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Moser.Core.Power
 
@@ -613,7 +620,7 @@ theorem evolving_rpow_moser_step_homogeneous_le
           (gradientFun (I := I) (g s) cutoff x)
           (gradientFun (I := I) (g s) cutoff x) ≤
         K * outer x ^ 2)
-    (hderiv_le : ∀ s ∈ Icc a t₁, timeCutoffDeriv a t₀ s ≤ D)
+    (hderiv_le : ∀ s ∈ Icc a t₁, Real.smoothPulse a t₀ s ≤ D)
     (htrace : ∀ s ∈ Icc a t₁, ∀ x : M,
       traceTimeDerivMetric (I := I) g s x ≤ B)
     (houterMass_le :
@@ -634,9 +641,9 @@ theorem evolving_rpow_moser_step_homogeneous_le
       (fun p : ℝ × M => zeroSource p.1 p.2) := contMDiff_const
   have hrhs_le : ∀ s ∈ Icc t₀ t₁,
       (∫ r in a..s,
-        timeCutoffDeriv a t₀ r * evolvingLocalizedL2Mass
+        Real.smoothPulse a t₀ r * evolvingLocalizedL2Mass
             (I := I) (M := M) g cutoff (fun z x => u z x ^ q) r +
-          timeCutoff a t₀ r *
+          Real.smoothStep a t₀ r *
             (4 * evolvingCutoffGradientError
                 (I := I) (M := M) g cutoff (fun z x => u z x ^ q) r +
               evolvingLocalizedForcing
@@ -681,11 +688,11 @@ theorem evolving_rpow_moser_step_homogeneous_le
       (mul_nonneg
         (add_nonneg (add_nonneg hD (mul_nonneg (by norm_num) hK))
           (mul_nonneg (by norm_num) hB)) hL)
-      hK (contDiff_timeCutoffDeriv a t₀).continuous.continuousOn
-      (fun s _ => hasDerivAt_timeCutoff a t₀ s)
-      (fun s _ => (timeCutoff_mem_Icc a t₀ s).1)
-      (timeCutoff_eq_zero a hat₀)
-      (fun s hs => timeCutoff_eq_one_of_le hat₀ hs.1)
+      hK (Real.smoothPulse.contDiff a t₀).continuous.continuousOn
+      (fun s _ => Real.smoothStep.hasDerivAt a t₀ s)
+      (fun s _ => (Real.smoothStep.mem_Icc a t₀ s).1)
+      (Real.smoothStep.eq_zero hat₀ le_rfl)
+      (fun s hs => Real.smoothStep.eq_one hat₀ hs.1)
       (fun s hs => hSobolev s ⟨hat₀.le.trans hs.1, hs.2⟩)
   · intro s hs x
     simpa only [zeroSource, add_zero] using hpde s hs x

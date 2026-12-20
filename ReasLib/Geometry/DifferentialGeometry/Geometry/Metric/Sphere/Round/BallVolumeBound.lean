@@ -1,8 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Matrix.OrderedSpectrum
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import Mathlib.Analysis.InnerProductSpace.GramMatrix
+import ReasLib.Analysis.InnerProductSpace.Gram
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 set_option autoImplicit false
@@ -14,112 +21,6 @@ open DifferentialGeometry.Integral.Measure (paramDensity paramGramMatrix paramGr
 open scoped Manifold ContDiff RealInnerProductSpace ENNReal Topology Matrix
 
 namespace DifferentialGeometry.Geometry
-
-section MatrixDet
-
-open Matrix
-open scoped MatrixOrder
-
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-private lemma eigenvalues_le_of_rayleigh
-    {A : Matrix ι ι Real} {a : Real} (hA : A.IsHermitian)
-    (hray : ∀ v : EuclideanSpace Real ι, ‖v‖ = 1 →
-      RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v)) ≤ a) :
-    ∀ i, hA.eigenvalues i ≤ a := by
-  intro i
-  rw [hA.eigenvalues_eq i]
-  exact hray (hA.eigenvectorBasis i) (hA.eigenvectorBasis.norm_eq_one i)
-
-private lemma det_le_one_of_rayleigh
-    {A : Matrix ι ι Real} (hA : A.PosSemidef)
-    (hray : ∀ v : EuclideanSpace Real ι, ‖v‖ = 1 →
-      RCLike.re (dotProduct (star ⇑v) (Matrix.mulVec A ⇑v)) ≤ 1) :
-    A.det ≤ 1 := by
-  rw [hA.isHermitian.det_eq_prod_eigenvalues]
-  refine Finset.prod_le_one₀ (fun i _ ↦ ?_) (fun i _ ↦ ?_)
-  · exact_mod_cast hA.eigenvalues_nonneg i
-  · exact_mod_cast eigenvalues_le_of_rayleigh hA.isHermitian hray i
-
-private lemma det_le_one_of_dotProduct
-    {A : Matrix ι ι Real} (hA : A.PosSemidef)
-    (hray : ∀ x : ι → Real, x ⬝ᵥ (A *ᵥ x) ≤ x ⬝ᵥ x) :
-    A.det ≤ 1 := by
-  refine det_le_one_of_rayleigh hA (fun v hv ↦ ?_)
-  have hnorm : (⇑v : ι → Real) ⬝ᵥ ⇑v = 1 := by
-    have h1 := EuclideanSpace.inner_eq_star_dotProduct (𝕜 := Real) v v
-    rw [star_trivial] at h1
-    have h2 : (⇑v : ι → Real) ⬝ᵥ ⇑v = ‖v‖ ^ 2 := by
-      rw [← h1]
-      exact real_inner_self_eq_norm_sq v
-    rw [h2, hv, one_pow]
-  simp only [star_trivial, RCLike.re_to_real]
-  exact (hray ⇑v).trans hnorm.le
-
-private lemma det_le_of_quad_le
-    {A B : Matrix ι ι Real} (hA : A.PosSemidef) (hB : B.PosDef)
-    (hAB : ∀ x : ι → Real, x ⬝ᵥ (A *ᵥ x) ≤ x ⬝ᵥ (B *ᵥ x)) :
-    A.det ≤ B.det := by
-  classical
-  have quad_symm : ∀ (S : Matrix ι ι Real), Sᵀ = S → ∀ x z : ι → Real,
-      x ⬝ᵥ (S *ᵥ z) = (S *ᵥ x) ⬝ᵥ z := by
-    intro S hS x z
-    rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, hS]
-  set P := CFC.sqrt B with hP_def
-  have hP_nonneg : (0 : Matrix ι ι Real) ≤ P := by
-    rw [hP_def]
-    exact CFC.sqrt_nonneg B
-  have hP_psd : P.PosSemidef := Matrix.nonneg_iff_posSemidef.mp hP_nonneg
-  have hP_herm : Pᴴ = P := hP_psd.isHermitian
-  have hPsymm : Pᵀ = P := by
-    ext i j
-    simpa [Matrix.transpose_apply, star_trivial] using hP_psd.isHermitian.apply i j
-  have hPP : P * P = B := by
-    rw [hP_def]
-    exact CFC.sqrt_mul_sqrt_self B (Matrix.nonneg_iff_posSemidef.mpr hB.posSemidef)
-  have hdetB_pos : 0 < B.det := hB.det_pos
-  have hdetPP : P.det * P.det = B.det := by rw [← Matrix.det_mul, hPP]
-  have hdetP_ne : P.det ≠ 0 := fun h0 ↦
-    hdetB_pos.ne' (by rw [← hdetPP, h0, zero_mul])
-  have hdetP_unit : IsUnit P.det := isUnit_iff_ne_zero.mpr hdetP_ne
-  have hPinv_r : P * P⁻¹ = 1 := Matrix.mul_nonsing_inv P hdetP_unit
-  have hPinv_l : P⁻¹ * P = 1 := Matrix.nonsing_inv_mul P hdetP_unit
-  have hPinvsymm : (P⁻¹)ᵀ = P⁻¹ := by rw [Matrix.transpose_nonsing_inv, hPsymm]
-  have hC_psd : (P⁻¹ * A * P⁻¹).PosSemidef := by
-    have h := hA.conjTranspose_mul_mul_same P⁻¹
-    rwa [Matrix.conjTranspose_nonsing_inv, hP_herm] at h
-  have hC_ray : ∀ x : ι → Real,
-      x ⬝ᵥ ((P⁻¹ * A * P⁻¹) *ᵥ x) ≤ x ⬝ᵥ x := by
-    intro x
-    have hPw : P *ᵥ (P⁻¹ *ᵥ x) = x := by
-      rw [Matrix.mulVec_mulVec, hPinv_r, Matrix.one_mulVec]
-    have e1 : x ⬝ᵥ ((P⁻¹ * A * P⁻¹) *ᵥ x) =
-        (P⁻¹ *ᵥ x) ⬝ᵥ (A *ᵥ (P⁻¹ *ᵥ x)) := by
-      rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
-      exact quad_symm P⁻¹ hPinvsymm x (A *ᵥ (P⁻¹ *ᵥ x))
-    have e3 : (P⁻¹ *ᵥ x) ⬝ᵥ (B *ᵥ (P⁻¹ *ᵥ x)) = x ⬝ᵥ x := by
-      rw [← hPP, ← Matrix.mulVec_mulVec,
-        quad_symm P hPsymm (P⁻¹ *ᵥ x) (P *ᵥ (P⁻¹ *ᵥ x)), hPw]
-    calc
-      x ⬝ᵥ ((P⁻¹ * A * P⁻¹) *ᵥ x) =
-          (P⁻¹ *ᵥ x) ⬝ᵥ (A *ᵥ (P⁻¹ *ᵥ x)) := e1
-      _ ≤ (P⁻¹ *ᵥ x) ⬝ᵥ (B *ᵥ (P⁻¹ *ᵥ x)) := hAB (P⁻¹ *ᵥ x)
-      _ = x ⬝ᵥ x := e3
-  have hdetC : (P⁻¹ * A * P⁻¹).det ≤ 1 :=
-    det_le_one_of_dotProduct hC_psd hC_ray
-  have hACM : P * (P⁻¹ * A * P⁻¹) * P = A := by
-    rw [show P * (P⁻¹ * A * P⁻¹) * P =
-      (P * P⁻¹) * A * (P⁻¹ * P) by simp only [mul_assoc]]
-    rw [hPinv_r, hPinv_l, one_mul, mul_one]
-  have hdetA : A.det = B.det * (P⁻¹ * A * P⁻¹).det := by
-    have hcongr := congrArg Matrix.det hACM
-    rw [Matrix.det_mul, Matrix.det_mul] at hcongr
-    rw [← hcongr, ← hdetPP]
-    ring
-  rw [hdetA]
-  exact mul_le_of_le_one_right hdetB_pos.le hdetC
-
-end MatrixDet
 
 variable {n : ℕ}
 
@@ -309,27 +210,8 @@ private theorem sqrt_det_gram_le_paramDensity_graphParam {v : EuclideanSpace ℝ
   apply Real.sqrt_le_sqrt
   set b := Tensor.Coordinates.chartModelBasis (EuclideanSpace ℝ (Fin n))
   set L := fderiv ℝ (graphMap R) y
-  have hL : ∀ u, ‖u‖ ≤ ‖L u‖ := norm_le_norm_fderiv_graphMap R hy
-  have hinj : LinearMap.ker (L : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin (n + 1))) =
-      ⊥ := by
-    refine LinearMap.ker_eq_bot'.mpr fun u hu => ?_
-    have hu' : L u = 0 := hu
-    have := hL u
-    rw [hu', norm_zero] at this
-    exact norm_le_zero_iff.mp this
-  have hli : LinearIndependent ℝ (fun i => L (b i)) :=
-    b.linearIndependent.map' (L : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin (n + 1)))
-      hinj
-  refine det_le_of_quad_le (Matrix.posSemidef_gram ℝ b)
-    (Matrix.posDef_gram_of_linearIndependent hli) fun x => ?_
-  have h1 := Matrix.star_dotProduct_gram_mulVec (𝕜 := ℝ) b x x
-  have h2 := Matrix.star_dotProduct_gram_mulVec (𝕜 := ℝ) (fun i => L (b i)) x x
-  simp only [star_trivial] at h1 h2
-  rw [h1, h2]
-  have hsum : ∑ i, x i • L (b i) = L (∑ i, x i • b i) := by
-    simp only [map_sum, map_smul]
-  rw [hsum, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
-  exact pow_le_pow_left₀ (norm_nonneg _) (hL _) 2
+  exact (Matrix.posSemidef_gram ℝ b).det_le_of_sub_posSemidef
+    (Matrix.posSemidef_gram_map_sub_gram b L.toLinearMap (norm_le_norm_fderiv_graphMap R hy))
 
 private theorem graphParam_injOn {v : EuclideanSpace ℝ (Fin (n + 1))} (hv : ‖v‖ = 1)
     (R : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) :

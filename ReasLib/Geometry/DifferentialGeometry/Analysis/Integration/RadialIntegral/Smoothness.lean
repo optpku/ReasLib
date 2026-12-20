@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.RadialIntegral.Basic
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+import ReasLib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 universe u v
@@ -8,76 +14,44 @@ noncomputable section
 
 open MeasureTheory Set
 
-attribute [local instance] MeasureTheory.Measure.Subtype.measureSpace
-
 namespace DifferentialGeometry.Integral
-
-local instance : IsFiniteMeasure (volume : Measure (Icc (0 : ℝ) 1)) where
-  measure_univ_lt_top := by
-    rw [MeasureTheory.Measure.Subtype.volume_univ measurableSet_Icc.nullMeasurableSet]
-    exact isCompact_Icc.measure_lt_top
-
-private theorem radialIntegral_eq_integral_subtype
-    {E F : Type*} [AddCommMonoid E] [Module ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (k : ℕ) (f : E → F) (x : E) :
-    radialIntegral k f x = ∫ s : Icc (0 : ℝ) 1, (s : ℝ) ^ k • f ((s : ℝ) • x) := by
-  rw [integral_subtype measurableSet_Icc (fun s : ℝ => s ^ k • f (s • x)),
-    integral_Icc_eq_integral_Ioc]
-  exact intervalIntegral.integral_of_le zero_le_one
 
 section NormedDomain
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
+private theorem continuousOn_radialIntegrand (k : ℕ) {f : E → F} {U : Set E}
+    (hstar : StarConvex ℝ 0 U) (hf : ContinuousOn f U) :
+    ContinuousOn (fun p : E × ℝ => p.2 ^ k • f (p.2 • p.1)) (U ×ˢ uIcc (0 : ℝ) 1) := by
+  rw [uIcc_of_le zero_le_one]
+  exact (continuousOn_snd.pow k).smul
+    (hf.comp (continuousOn_snd.smul continuousOn_fst)
+      (fun _ hp => hstar.smul_mem hp.1 hp.2.1 hp.2.2))
+
 theorem continuousOn_radialIntegral (k : ℕ) {f : E → F} {U : Set E}
     (hstar : StarConvex ℝ 0 U) (hf : ContinuousOn f U) :
     ContinuousOn (radialIntegral k f) U := by
-  have hF : ContinuousOn
-      (fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ k • f ((p.2 : ℝ) • p.1))
-      (U ×ˢ univ) := by
-    apply (by fun_prop : ContinuousOn (fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ k)
-      (U ×ˢ univ)).smul
-    exact hf.comp (by fun_prop) (fun p hp => hstar.smul_mem hp.1 p.2.property.1 p.2.property.2)
-  simpa only [← radialIntegral_eq_integral_subtype] using
-    (continuousOn_integral_of_compact_support (μ := (volume : Measure (Icc (0 : ℝ) 1)))
-      (isCompact_univ : IsCompact (univ : Set (Icc (0 : ℝ) 1)))
-      (f := fun v (s : Icc (0 : ℝ) 1) => (s : ℝ) ^ k • f ((s : ℝ) • v)) hF
-      (fun p s _ hs => (hs (mem_univ s)).elim))
+  exact intervalIntegral.continuousOn (a := 0) (b := 1) (f := fun v s => s ^ k • f (s • v))
+    (continuousOn_radialIntegrand k hstar hf)
 
 theorem hasFDerivAt_radialIntegral (k : ℕ) {f : E → F} {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hf : ContDiffOn ℝ 1 f U)
     {x : E} (hx : x ∈ U) :
     HasFDerivAt (radialIntegral k f) (radialIntegral (k + 1) (fderiv ℝ f) x) x := by
-  let A := fun v : E => fun s : Icc (0 : ℝ) 1 => (s : ℝ) ^ k • f ((s : ℝ) • v)
-  let A' := fun v : E => fun s : Icc (0 : ℝ) 1 =>
-    (s : ℝ) ^ (k + 1) • fderiv ℝ f ((s : ℝ) • v)
-  have hA : ContinuousOn (fun p : E × Icc (0 : ℝ) 1 => A p.1 p.2) (U ×ˢ univ) := by
-    apply (by fun_prop : ContinuousOn (fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ k)
-      (U ×ˢ univ)).smul
-    exact hf.continuousOn.comp (by fun_prop)
-      (fun p hp => hstar.smul_mem hp.1 p.2.property.1 p.2.property.2)
-  have hA' : ContinuousOn (fun p : E × Icc (0 : ℝ) 1 => A' p.1 p.2) (U ×ˢ univ) := by
-    apply (by fun_prop : ContinuousOn (fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ (k + 1))
-      (U ×ˢ univ)).smul
-    exact (hf.continuousOn_fderiv_of_isOpen hU le_rfl).comp (by fun_prop)
-      (fun p hp => hstar.smul_mem hp.1 p.2.property.1 p.2.property.2)
-  have hdiff (v : E) (hv : v ∈ U) (s : Icc (0 : ℝ) 1) :
-      HasFDerivAt (fun z => A z s) (A' v s) v := by
-    have hfv := ((hf.differentiableOn one_ne_zero) _
-      (hstar.smul_mem hv s.property.1 s.property.2)).differentiableAt
-        (hU.mem_nhds (hstar.smul_mem hv s.property.1 s.property.2))
-    have hd := (hfv.hasFDerivAt.comp v ((hasFDerivAt_id v).const_smul (s : ℝ))).const_smul
-      ((s : ℝ) ^ k)
-    change HasFDerivAt (fun z => (s : ℝ) ^ k • f ((s : ℝ) • z))
-      ((s : ℝ) ^ k • (fderiv ℝ f ((s : ℝ) • v)).comp
-        ((s : ℝ) • ContinuousLinearMap.id ℝ E)) v at hd
-    convert hd using 1
-    ext w
-    simp only [A', smul_apply, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply, map_smul, smul_smul, pow_succ]
-  have h := Measure.hasFDerivAt_integral_compactOn volume hU A A' hA hA' hdiff x hx
-  simpa only [A, A', ← radialIntegral_eq_integral_subtype] using h
+  apply intervalIntegral.hasFDerivAt_of_continuousOn (a := 0) (b := 1)
+    (f := fun v s => s ^ k • f (s • v)) (D := fun v s => s ^ (k + 1) • fderiv ℝ f (s • v)) hU
+    (continuousOn_radialIntegrand k hstar hf.continuousOn)
+    (continuousOn_radialIntegrand (k + 1) hstar (hf.continuousOn_fderiv_of_isOpen hU le_rfl)) _ hx
+  intro v hv s hs
+  rw [uIcc_of_le zero_le_one] at hs
+  have hm := hstar.smul_mem hv hs.1 hs.2
+  have hfv := (hf.differentiableOn one_ne_zero _ hm).differentiableAt (hU.mem_nhds hm)
+  have hd := (hfv.hasFDerivAt.comp v ((hasFDerivAt_id v).const_smul s)).const_smul (s ^ k)
+  convert hd using 1 <;> try rfl
+  ext w
+  simp only [smul_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, map_smul,
+    smul_smul, pow_succ]
 
 theorem fderiv_radialIntegral (k : ℕ) {f : E → F} {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hf : ContDiffOn ℝ 1 f U)
@@ -106,12 +80,8 @@ theorem contDiffOn_radialIntegral_joint
   have hint : ContDiffOn ℝ n
       (fun z : (P × E) × ℝ => z.2 ^ k • f z.1.1 (z.2 • z.1.2)) Ω := by
     exact (contDiffOn_snd.pow k).smul (hf.comp hA.contDiffOn (fun _ hz => hz))
-  apply (DifferentialGeometry.Integral.Measure.contDiffOn_integral_subtype_of_isCompact n isCompact_Icc volume
-    (hS.prod hU) hΩ hsub hint).congr
-  intro z _
-  rw [radialIntegral, integral_subtype measurableSet_Icc
-    (fun s : ℝ => s ^ k • f z.1 (s • z.2)), integral_Icc_eq_integral_Ioc]
-  exact intervalIntegral.integral_of_le zero_le_one
+  exact intervalIntegral.contDiffOn (a := 0) (b := 1) hint (hS.prod hU) hΩ
+    (by rw [uIcc_of_le zero_le_one]; exact hsub)
 
 theorem contDiffOn_radialIntegral
     {E : Type u} {F : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E]

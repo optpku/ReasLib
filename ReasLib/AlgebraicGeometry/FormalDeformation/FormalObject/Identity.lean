@@ -2,17 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Category.ULift
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import ReasLib.AlgebraicGeometry.FormalDeformation.SmoothCategory
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalObject.Versal
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Schlessinger.FiberIsoClass
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace.Tensor
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.CategoryTheory.Cofibered.Fiber
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroFunctor
 
 /-!
 # Identity categories and their formal truncation objects

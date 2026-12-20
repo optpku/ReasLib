@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,9 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 public import Mathlib.CategoryTheory.Equivalence
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import ReasLib.CategoryTheory.Sites.Topos.Composition
-public import ReasLib.CategoryTheory.Sites.Simplicial.Cartesian
+public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
+public import ReasLib.CategoryTheory.Sites.Simplicial.DerivedMorphism
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 
 /-!
 # Face-descent data for cartesian sheaves on a simplicial site

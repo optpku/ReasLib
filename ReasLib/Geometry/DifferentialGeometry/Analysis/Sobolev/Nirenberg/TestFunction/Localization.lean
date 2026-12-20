@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Localization
@@ -169,45 +175,12 @@ noncomputable def MemW1pWitness.nirenbergTestFunction
   have hv_cpt : HasCompactSupport (fun x => chi x * u x) := hchi_cpt.mul_right
   have hv_sub : tsupport (fun x => chi x * u x) ⊆ Omega :=
     (tsupport_smul_subset_left chi u).trans hchi_sub
-  have hv0 : MemW01p (ENNReal.ofReal (2 : ℝ))
-      (fun x => chi x * u x) Omega := by
-    have hvW : MemW1p (ENNReal.ofReal (2 : ℝ))
-        (fun x => chi x * u x) Omega := by
-      simpa [huv] using huv.memW1p
-    exact memW01p_of_memW1p_of_tsupport_subset
-      (d := d) hOmega (p := (2 : ℝ)) (by norm_num) hvW hv_cpt hv_sub
-  let huv_real : MemW1pWitness (ENNReal.ofReal (2 : ℝ))
-      (fun x => chi x * u x) Omega :=
-    { memLp := by simpa using huv.memLp
-      weakGrad := huv.weakGrad
-      weakGrad_component_memLp := by
-        intro i
-        simpa using huv.weakGrad_component_memLp i
-      isWeakGrad := huv.isWeakGrad }
-  let huvExtRaw : MemW1pWitness (ENNReal.ofReal (2 : ℝ))
-      (Omega.indicator (fun x => chi x * u x)) Set.univ :=
-    zeroExtendMemW1pWitnessP (d := d) hOmega
-      (p := 2) (by norm_num : (1 : ℝ) < 2) hv0 huv_real
+  have hv0 : MemW01p 2 (fun x => chi x * u x) Omega :=
+    huv.memW01p_of_hasCompactSupport (by norm_num) hOmega hv_cpt hv_sub
   have hindicator : Omega.indicator (fun x => chi x * u x) =
-      (fun x => chi x * u x) := by
-    funext x
-    by_cases hx : x ∈ Omega
-    · simp [hx]
-    · have hchix : chi x = 0 := by
-        apply zero_outside_of_tsupport_subset hchi_sub hx
-      simp [hx, hchix]
-  let huvExtRaw2 : MemW1pWitness 2
-      (Omega.indicator (fun x => chi x * u x)) Set.univ :=
-    { memLp := by simpa using huvExtRaw.memLp
-      weakGrad := huvExtRaw.weakGrad
-      weakGrad_component_memLp := by
-        intro i
-        simpa using huvExtRaw.weakGrad_component_memLp i
-      isWeakGrad := huvExtRaw.isWeakGrad }
-  let huvExt : MemW1pWitness 2
-      (fun x => chi x * u x) Set.univ :=
-    MemW1pWitness.ofAeEq
-      (Filter.Eventually.of_forall fun x => congrFun hindicator x) huvExtRaw2
+      (fun x => chi x * u x) := Set.indicator_eq_self.mpr ((subset_tsupport _).trans hv_sub)
+  let huvExt := (hv0.zeroExtend hOmega huv Set.univ).congr
+    (Eventually.of_forall fun x => congrFun hindicator x)
   let hwExt := nirenbergTestWitnessUniv (d := d) huvExt heta heta_cpt k h
   have hchi_one_K : ∀ x ∈ K, chi x = 1 := by
     intro x hx
@@ -241,11 +214,8 @@ noncomputable def MemW1pWitness.nirenbergTestFunction
     have hfd_x : (fderiv ℝ chi x) (EuclideanSpace.single i 1) = 0 := by
       exact fderiv_cutoff_zero (K := K) (delta := delta) hdelta
         (chi := chi) hchi_one hx i
-    simp [huvExt, huvExtRaw2, huvExtRaw, huv_real, huv,
-      MemW1pWitness.ofAeEq,
-      zeroExtendMemW1pWitnessP,
-      MemW1pWitness.mulSmoothBoundedP,
-      PiLp.toLp_apply, hxOmega, hchi_x, hfd_x]
+    change (Omega.indicator huv.weakGrad x) i = _
+    simp [huv, MemW1pWitness.mulSmoothBoundedP, hxOmega, hchi_x, hfd_x]
   have hinner_grad : ∀ i : Fin d,
       (fun y =>
         (eta y) ^ 2 * diffQuot k h (fun x => huvExt.weakGrad x i) y +

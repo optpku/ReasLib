@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Tower
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
 
@@ -35,25 +41,6 @@ def HasCurvDerivBound
 
 namespace HasCurvDerivBound
 
-private theorem sqrt_le_of_sq_le_mul {q A : Real}
-    (hq : 0 <= q) (hA : 0 <= A) (h : q ^ 2 <= A * q) :
-    q <= A := by
-  rcases hq.eq_or_lt with hq0 | hqpos
-  · rw [← hq0]
-    exact hA
-  · exact le_of_mul_le_mul_right (by simpa [pow_two] using h) hqpos
-
-omit [FiniteDimensional ℝ E] in
-private theorem inner_self_nonneg
-    {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M)
-    (x : M) (v : TangentSpace I x) :
-    0 <= g.inner x v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · rw [hv]
-    simp
-  · exact le_of_lt (g.pos x v hv)
-
 theorem apply_le
     (X : PointedRiemannianManifold.{u, uE, uH} (I := I))
     {k : Nat} {C : Real}
@@ -70,19 +57,10 @@ theorem apply_le
   let : TopologicalSpace X.M := X.topology
   let : ChartedSpace H X.M := X.charted
   let : IsManifold I ∞ X.M := X.smooth
-  let : SigmaCompactSpace X.M := X.sigmaCompact
   let : T2Space X.M := X.t2
   intro x v
-  calc
-    |curvCovDeriv (I := I) (M := X.M) X.metric k x v| <=
-        curvDerivNorm (I := I) (M := X.M) k X.metric x *
-          ∏ a : Fin (k + 4),
-            Real.sqrt (X.metric.inner x (v a) (v a)) :=
-      curv_apply_le (I := I) X.metric k x v
-    _ <= C * ∏ a : Fin (k + 4),
-          Real.sqrt (X.metric.inner x (v a) (v a)) :=
-      mul_le_mul_of_nonneg_right (hX x)
-        (Finset.prod_nonneg fun _ _ => Real.sqrt_nonneg _)
+  exact (curv_apply_le X.metric k x v).trans
+    (mul_le_mul_of_nonneg_right (hX x) (Finset.prod_nonneg fun _ _ => Real.sqrt_nonneg _))
 
 section PointwiseCurvature
 
@@ -110,47 +88,9 @@ theorem riemann_op_le
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : IsManifold I ∞ P.M := P.smooth
-  let : SigmaCompactSpace P.M := P.sigmaCompact
   let : T2Space P.M := P.t2
-  intro x X Y Z
-  let R :=
-    DifferentialGeometry.Geometry.Curvature.riemannOp
-      (DifferentialGeometry.Geometry.Connection.LeviCivita
-        (I := I) P.metric) x X Y Z
-  let q := Real.sqrt (P.metric.inner x R R)
-  let A :=
-    C * Real.sqrt (P.metric.inner x X X) *
-      Real.sqrt (P.metric.inner x Y Y) *
-      Real.sqrt (P.metric.inner x Z Z)
-  have hC : 0 <= C := by
-    exact (Real.sqrt_nonneg
-      (curvDerivNormSq (I := I) (M := P.M) 0 P.metric x)).trans (hP x)
-  have hA : 0 <= A := by
-    dsimp [A]
-    positivity
-  have hRR : 0 <= P.metric.inner x R R :=
-    inner_self_nonneg (I := I) P.metric x R
-  have hbound := apply_le (I := I) P hP x
-    (DifferentialGeometry.Geometry.Curvature.vec4 (I := I) X Y Z R)
-  rw [curvZero_apply] at hbound
-  have hprod :
-      (∏ a : Fin 4,
-          Real.sqrt (P.metric.inner x
-            (DifferentialGeometry.Geometry.Curvature.vec4
-              (I := I) X Y Z R a)
-            (DifferentialGeometry.Geometry.Curvature.vec4
-              (I := I) X Y Z R a))) =
-        Real.sqrt (P.metric.inner x X X) *
-          Real.sqrt (P.metric.inner x Y Y) *
-          Real.sqrt (P.metric.inner x Z Z) * q := by
-    simp [DifferentialGeometry.Geometry.Curvature.vec4,
-      Fin.prod_univ_succ, q, mul_assoc]
-  rw [hprod, abs_of_nonneg hRR] at hbound
-  have hquad : q ^ 2 <= A * q := by
-    rw [show q ^ 2 = P.metric.inner x R R from by
-      exact Real.sq_sqrt hRR]
-    simpa [A, mul_assoc] using hbound
-  exact sqrt_le_of_sq_le_mul (Real.sqrt_nonneg _) hA hquad
+  intro x
+  exact riemannOp_apply_le_of_curvDerivNorm_le P.metric x (hP x)
 
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem nabla_riemann_op_le
@@ -173,48 +113,9 @@ theorem nabla_riemann_op_le
   let : TopologicalSpace P.M := P.topology
   let : ChartedSpace H P.M := P.charted
   let : IsManifold I ∞ P.M := P.smooth
-  let : SigmaCompactSpace P.M := P.sigmaCompact
   let : T2Space P.M := P.t2
-  intro x D X Y Z
-  let R :=
-    DifferentialGeometry.Geometry.Curvature.nablaRiemannOp
-      (I := I) P.metric x D X Y Z
-  let q := Real.sqrt (P.metric.inner x R R)
-  let A :=
-    C * Real.sqrt (P.metric.inner x D D) *
-      Real.sqrt (P.metric.inner x X X) *
-      Real.sqrt (P.metric.inner x Y Y) *
-      Real.sqrt (P.metric.inner x Z Z)
-  have hC : 0 <= C := by
-    exact (Real.sqrt_nonneg
-      (curvDerivNormSq (I := I) (M := P.M) 1 P.metric x)).trans (hP x)
-  have hA : 0 <= A := by
-    dsimp [A]
-    positivity
-  have hRR : 0 <= P.metric.inner x R R :=
-    inner_self_nonneg (I := I) P.metric x R
-  have hbound := apply_le (I := I) P hP x
-    (DifferentialGeometry.Geometry.Curvature.vec5 (I := I) D X Y Z R)
-  rw [curvOne_apply] at hbound
-  have hprod :
-      (∏ a : Fin 5,
-          Real.sqrt (P.metric.inner x
-            (DifferentialGeometry.Geometry.Curvature.vec5
-              (I := I) D X Y Z R a)
-            (DifferentialGeometry.Geometry.Curvature.vec5
-              (I := I) D X Y Z R a))) =
-        Real.sqrt (P.metric.inner x D D) *
-          Real.sqrt (P.metric.inner x X X) *
-          Real.sqrt (P.metric.inner x Y Y) *
-          Real.sqrt (P.metric.inner x Z Z) * q := by
-    simp [DifferentialGeometry.Geometry.Curvature.vec5,
-      Fin.prod_univ_succ, q, mul_assoc]
-  rw [hprod, abs_of_nonneg hRR] at hbound
-  have hquad : q ^ 2 <= A * q := by
-    rw [show q ^ 2 = P.metric.inner x R R from by
-      exact Real.sq_sqrt hRR]
-    simpa [A, mul_assoc] using hbound
-  exact sqrt_le_of_sq_le_mul (Real.sqrt_nonneg _) hA hquad
+  intro x
+  exact nablaRiemannOp_apply_le_of_curvDerivNorm_le P.metric x (hP x)
 
 end PointwiseCurvature
 

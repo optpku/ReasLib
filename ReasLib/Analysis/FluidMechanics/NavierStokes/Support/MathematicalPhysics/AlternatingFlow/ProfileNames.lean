@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/ProfileNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.ExpNames
 
@@ -9,10 +13,10 @@ open scoped BigOperators Topology ContDiff
 open Filter
 
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 lemma rat_max : Primrec₂ (fun x y : ℚ => max x y) :=
-  (Primrec.ite Arithmetic.rat_le Primrec.snd Primrec.fst).of_eq (by intro z; simp [max_def])
+  (Primrec.ite Primrec.rat_le Primrec.snd Primrec.fst).of_eq (by intro z; simp [max_def])
 
 lemma Named.inv_of_lower {A : Type*} [Primcodable A] {f : A → ℝ}
     (hf : Named f) (b : A → ℚ) (hb : Computable b) (hpos : ∀ x, 0 < b x)
@@ -22,9 +26,9 @@ lemma Named.inv_of_lower {A : Type*} [Primcodable A] {f : A → ℝ}
   have hc : Computable c := rat_max.to_comp.comp (hb.comp Computable.fst) ha
   apply Named.of_certificate _ (fun z => (c z)⁻¹)
     (fun z => (b z.1)⁻¹ ^ 2 * tolerance z.2)
-    (Arithmetic.rat_inv.to_comp.comp hc)
-    (Arithmetic.rat_mul.to_comp.comp
-      (Arithmetic.rat_pow.to_comp.comp (Arithmetic.rat_inv.to_comp.comp (hb.comp Computable.fst))
+    (Primrec.rat_inv.to_comp.comp hc)
+    (Primrec.rat_mul.to_comp.comp
+      (Primrec.rat_pow.to_comp.comp (Primrec.rat_inv.to_comp.comp (hb.comp Computable.fst))
         (Computable.const 2)) (tolerance_primrec.to_comp.comp Computable.snd))
   · intro x n
     have hb₀ : (0 : ℝ) < b x := by exact_mod_cast hpos x
@@ -64,7 +68,7 @@ lemma Named.sum_range {A : Type*} [Primcodable A] {f : A × ℕ → ℝ}
   apply Named.of_certificate _ (fun z => ∑ i ∈ Finset.range (N z.1), a ((z.1,i),z.2))
     (fun z => (N z.1 : ℚ) * tolerance z.2)
     ((rat_sum_range hs).comp Computable.id (hN.comp Computable.fst))
-    (Arithmetic.rat_mul.to_comp.comp (Arithmetic.rat_natCast.to_comp.comp (hN.comp Computable.fst))
+    (Primrec.rat_mul.to_comp.comp (Primrec.rat_nat.to_comp.comp (hN.comp Computable.fst))
       (tolerance_primrec.to_comp.comp Computable.snd))
   · intro x n; push_cast; rw [← Finset.sum_sub_distrib]
     apply (Finset.abs_sum_le_sum_abs _ _).trans
@@ -75,16 +79,16 @@ lemma Named.sum_range {A : Type*} [Primcodable A] {f : A × ℕ → ℝ}
     simpa only [inv_pow, mul_zero] using tolerance_tendsto.const_mul (N x : ℝ)
 
 lemma rho_named : Named (fun q : ℚ => expNegInvGlue (q : ℝ)) := by
-  have hn := exp_named.comp (Arithmetic.rat_neg.comp Arithmetic.rat_inv |>.to_comp)
+  have hn := exp_named.comp (Primrec.rat_neg.comp Primrec.rat_inv |>.to_comp)
   exact (Named.ite (fun q : ℚ => q ≤ 0)
-    (Arithmetic.rat_le.decide.to_comp.comp Computable.id (Computable.const 0))
+    (Primrec.rat_le.decide.to_comp.comp Computable.id (Computable.const 0))
     (Named.const 0) hn).congr (by intro q; simp [expNegInvGlue])
 
 lemma transition_named : Named (fun q : ℚ => Real.smoothTransition (q : ℝ)) := by
-  have h₂ := rho_named.comp (Arithmetic.rat_sub.to_comp.comp (Computable.const 1) Computable.id)
+  have h₂ := rho_named.comp (Primrec.rat_sub.to_comp.comp (Computable.const 1) Computable.id)
   have hd := rho_named.add h₂
   have hi := hd.inv_of_lower (fun _ => 1/9) (Computable.const _) (by intro; norm_num)
-    (by intro q; simpa [Function.comp_def] using Quantitative.transition_denom_lower (q : ℝ))
+    (by intro q; simpa [Function.comp_def] using expNegInvGlue.one_div_nine_le_denom (q : ℝ))
   exact (rho_named.mul hi).congr (by intro q; simp [Real.smoothTransition, div_eq_mul_inv])
 
 lemma jet_one_lipschitz {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (B : ℕ)
@@ -100,10 +104,10 @@ lemma jet_one_lipschitz {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (B : ℕ)
 lemma Named.transition {A : Type*} [Primcodable A] {f : A → ℝ} (hf : Named f) :
     Named (fun a => Real.smoothTransition (f a)) := by
   apply Named.apply_lipschitz (fun _ => Real.smoothTransition)
-    (fun _ => (Quantitative.transitionBound 1 : ℚ)) (Computable.const _) (fun _ => by positivity)
+    (fun _ => (Real.smoothTransition.derivBound 1 : ℚ)) (Computable.const _) (fun _ => by positivity)
     (fun _ x y => ?_) (transition_named.comp Computable.snd) hf
   simpa only [Rat.cast_natCast] using jet_one_lipschitz Real.smoothTransition.contDiff
-    (Quantitative.transitionBound 1) (Quantitative.transition_jet_bound 1) x y
+    (Real.smoothTransition.derivBound 1) (Real.smoothTransition.norm_iteratedFDeriv_le 1) x y
 
 end AlternatingNS.Effective
 

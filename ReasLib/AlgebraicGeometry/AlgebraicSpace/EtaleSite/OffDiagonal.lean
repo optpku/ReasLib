@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Sites.Abelian
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FibrePower.OffDiagonal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FibrePower
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.ClosedImmersion.Complement
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FreeQuotient
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.GlobalSections
 public import ReasLib.RepresentationTheory.PermutationSign
 

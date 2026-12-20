@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivativeLift
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleDifferentiation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Inclusion
@@ -12,6 +18,7 @@ open DifferentialGeometry.Analysis.Spectral
 variable {ι : Type*} [Fintype ι]
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
+set_option maxHeartbeats 600000 in
 theorem exists_continuousOn_representative_of_parameterDerivative_forcing_lift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
     {T : ℝ} (hT : 0 < T)
@@ -85,7 +92,7 @@ theorem exists_continuousOn_representative_of_parameterDerivative_forcing_lift
     simpa only [K, ContinuousLinearMap.piLpMap_apply,
       ← tensorHsInclusion_trans_apply] using hi
 
-
+set_option maxHeartbeats 600000 in
 theorem exists_timeL2_tensorHsInclusion_eq_of_parameterSecondDerivative_forcing_lift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)
@@ -134,6 +141,7 @@ theorem exists_timeL2_tensorHsInclusion_eq_of_parameterSecondDerivative_forcing_
   simpa only [Dh, J, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.piLpMap_apply, AddCircle.parameterSecondDerivativeHsPi_apply] using hi
 
+set_option maxHeartbeats 600000 in
 theorem exists_continuousOn_representative_of_parameterSecondDerivative_forcing_lift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)

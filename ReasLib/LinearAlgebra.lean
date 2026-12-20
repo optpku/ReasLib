@@ -2,50 +2,259 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
-module
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+-/
 
-public import ReasLib.LinearAlgebra.Dimension.FractionRing
-public import ReasLib.LinearAlgebra.Exact.DivisionRing
-public import ReasLib.LinearAlgebra.ExteriorPower.Forms
-public import ReasLib.LinearAlgebra.ExteriorPower.LeftTensor
-public import ReasLib.LinearAlgebra.ExteriorPower.RestrictScalars
-public import ReasLib.LinearAlgebra.ExteriorPower.RestrictScalars.Presentation
-public import ReasLib.LinearAlgebra.Matrix.MinorIdeal
-public import ReasLib.LinearAlgebra.Matrix.SmithNormalForm
-public import ReasLib.LinearAlgebra.Matrix.UnimodularRow
-public import ReasLib.LinearAlgebra.LinearMap.CoefficientIdeal
-public import ReasLib.LinearAlgebra.LinearMap.Pullback
-public import ReasLib.LinearAlgebra.PiTensorProduct.RestrictScalars
-public import ReasLib.LinearAlgebra.Quotient.Pair
-public import ReasLib.LinearAlgebra.QuotientByIdeal
-public import ReasLib.LinearAlgebra.QuotientByIdeal.Exact
-public import ReasLib.LinearAlgebra.QuotientByIdeal.Finsupp
-public import ReasLib.LinearAlgebra.QuotientByIdeal.Projective
-public import ReasLib.LinearAlgebra.QuotientByIdeal.Projective.Patching
-public import ReasLib.LinearAlgebra.QuotientByIdeal.Reduction
-public import ReasLib.LinearAlgebra.QuotientByIdeal.Span
-public import ReasLib.LinearAlgebra.ProductRange
-public import ReasLib.LinearAlgebra.ProductRange.SplittingLocus
-public import ReasLib.LinearAlgebra.RestrictScalars
-public import ReasLib.LinearAlgebra.TensorPower.Symmetric.Free
-public import ReasLib.LinearAlgebra.TensorPower.Symmetric.LeftTensor
-public import ReasLib.LinearAlgebra.TensorPower.Symmetric.Map
-public import ReasLib.LinearAlgebra.TensorPower.Symmetric.Reindex
-public import ReasLib.LinearAlgebra.TensorPower.Symmetric.UFin
-public import ReasLib.LinearAlgebra.TensorProduct.PushoutQuotient
-public import ReasLib.LinearAlgebra.TensorProduct.Quotient
-public import ReasLib.LinearAlgebra.TensorProduct.Surjective
-public import ReasLib.LinearAlgebra.Trace.RestrictScalars
-public import ReasLib.LinearAlgebra.UniversallyInjective
-public import ReasLib.LinearAlgebra.UniversallyInjective.BaseChange
-public import ReasLib.LinearAlgebra.UniversallyInjective.FaithfullyFlat
-public import ReasLib.LinearAlgebra.UniversallyInjective.Localization
-public import ReasLib.LinearAlgebra.UniversallyInjective.Localization.AtPrime
-public import ReasLib.LinearAlgebra.UniversallyInjective.Localization.Relative
-public import ReasLib.LinearAlgebra.UniversallyInjective.Operations
-public import ReasLib.LinearAlgebra.UniversallyInjective.Quotient
+import ReasLib.Algebra.Category.ModuleCat.CharacterModule.TensorHom
+import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Basic
+import ReasLib.Algebra.Category.ModuleCat.PushoutQuotient
+import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective.Trace
+import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact.Criteria
+import ReasLib.Algebra.Module.LocalizedModule.Equiv
+import ReasLib.Algebra.Module.Submodule.Intersection
+import ReasLib.Algebra.Module.TensorProduct.Diagonal
+import ReasLib.Analysis.Matrix.Diag
+import ReasLib.Analysis.Matrix.QuadraticAffine
+import ReasLib.Analysis.Matrix.Symmetric
+import ReasLib.LinearAlgebra.AffineIndependent
+import ReasLib.LinearAlgebra.AffineMap
+import ReasLib.LinearAlgebra.AffineSolutionSet
+import ReasLib.LinearAlgebra.AffineSubspace.Direction
+import ReasLib.LinearAlgebra.AffineSubspace.Order
+import ReasLib.LinearAlgebra.Basis.SumCoords
+import ReasLib.LinearAlgebra.BilinearMap
+import ReasLib.LinearAlgebra.Charpoly.Weights
+import ReasLib.LinearAlgebra.CoordinateProjection
+import ReasLib.LinearAlgebra.Determinant.EulerFactor
+import ReasLib.LinearAlgebra.Determinant.Product
+import ReasLib.LinearAlgebra.Determinant.ProjectiveProperties
+import ReasLib.LinearAlgebra.Dimension.FractionRing
+import ReasLib.LinearAlgebra.Dimension.FreeRank
+import ReasLib.LinearAlgebra.Dimension.GenericRank
+import ReasLib.LinearAlgebra.Dimension.SpanRank
+import ReasLib.LinearAlgebra.Dimension.SubsingletonEquiv
+import ReasLib.LinearAlgebra.Dual.Basis
+import ReasLib.LinearAlgebra.Dual.Dimension
+import ReasLib.LinearAlgebra.Dual.Kernel
+import ReasLib.LinearAlgebra.ElementaryVector
+import ReasLib.LinearAlgebra.EuclideanSpace.OrthogonalSum
+import ReasLib.LinearAlgebra.Exact.DivisionRing
+import ReasLib.LinearAlgebra.ExteriorAlgebra.Determinant.Prod
+import ReasLib.LinearAlgebra.ExteriorAlgebra.Determinant.ScalarChange
+import ReasLib.LinearAlgebra.ExteriorAlgebra.Determinant.Split
+import ReasLib.LinearAlgebra.ExteriorPower.AdicCompletion
+import ReasLib.LinearAlgebra.ExteriorPower.LeftTensor
+import ReasLib.LinearAlgebra.ExteriorPower.SemilinearForms
+import ReasLib.LinearAlgebra.ExteriorPower.Wedge
+import ReasLib.LinearAlgebra.FinAppend
+import ReasLib.LinearAlgebra.FiniteCoordinate
+import ReasLib.LinearAlgebra.FiniteDimensional.Submodule
+import ReasLib.LinearAlgebra.Hyperplane
+import ReasLib.LinearAlgebra.Inverse
+import ReasLib.LinearAlgebra.LinearEquiv.SetImage
+import ReasLib.LinearAlgebra.LinearIndependent
+import ReasLib.LinearAlgebra.LinearIndependent.PowerSum
+import ReasLib.LinearAlgebra.LinearMap
+import ReasLib.LinearAlgebra.LinearMap.CompUpTo
+import ReasLib.LinearAlgebra.LinearMap.EssentialSurjection
+import ReasLib.LinearAlgebra.LinearMap.Exact
+import ReasLib.LinearAlgebra.LinearMap.Factorisation.FiniteProjective
+import ReasLib.LinearAlgebra.LinearMap.Frobenius
+import ReasLib.LinearAlgebra.LinearMap.Ladder
+import ReasLib.LinearAlgebra.LinearMap.Projector
+import ReasLib.LinearAlgebra.LinearMap.TwoTerm.Quotient
+import ReasLib.LinearAlgebra.Matrix.Adjugate.FinThree
+import ReasLib.LinearAlgebra.Matrix.Adjugate.Rank
+import ReasLib.LinearAlgebra.Matrix.AdjugateRows
+import ReasLib.LinearAlgebra.Matrix.AffineCorrection
+import ReasLib.LinearAlgebra.Matrix.BlockCharpoly
+import ReasLib.LinearAlgebra.Matrix.BlockIdentity
+import ReasLib.LinearAlgebra.Matrix.BlockMatrices
+import ReasLib.LinearAlgebra.Matrix.Bordered
+import ReasLib.LinearAlgebra.Matrix.BunchParlett
+import ReasLib.LinearAlgebra.Matrix.Camion
+import ReasLib.LinearAlgebra.Matrix.Charpoly.Amitsur
+import ReasLib.LinearAlgebra.Matrix.Cholesky
+import ReasLib.LinearAlgebra.Matrix.CholeskyDowndate
+import ReasLib.LinearAlgebra.Matrix.CirculantEmbedding
+import ReasLib.LinearAlgebra.Matrix.ColumnColoring
+import ReasLib.LinearAlgebra.Matrix.ColumnHermiteExistence
+import ReasLib.LinearAlgebra.Matrix.ColumnLattices
+import ReasLib.LinearAlgebra.Matrix.Composition
+import ReasLib.LinearAlgebra.Matrix.Congruence
+import ReasLib.LinearAlgebra.Matrix.ConnectedCoker
+import ReasLib.LinearAlgebra.Matrix.ConsecutiveOnesUnimodular
+import ReasLib.LinearAlgebra.Matrix.ConstraintSet
+import ReasLib.LinearAlgebra.Matrix.Convolution
+import ReasLib.LinearAlgebra.Matrix.Cramer
+import ReasLib.LinearAlgebra.Matrix.CyclicBlocks
+import ReasLib.LinearAlgebra.Matrix.DesnanotJacobi
+import ReasLib.LinearAlgebra.Matrix.DetModTwo
+import ReasLib.LinearAlgebra.Matrix.DiagonalDominance
+import ReasLib.LinearAlgebra.Matrix.DiagonalDominance.Nonsingular
+import ReasLib.LinearAlgebra.Matrix.DiagonalPullback
+import ReasLib.LinearAlgebra.Matrix.Diffusion
+import ReasLib.LinearAlgebra.Matrix.DirectedIncidenceUnimodular
+import ReasLib.LinearAlgebra.Matrix.DotProduct.Projection
+import ReasLib.LinearAlgebra.Matrix.DoubledGrid
+import ReasLib.LinearAlgebra.Matrix.Dual.Adjoint
+import ReasLib.LinearAlgebra.Matrix.ElementOfMatrix
+import ReasLib.LinearAlgebra.Matrix.ElementaryColumn
+import ReasLib.LinearAlgebra.Matrix.EndOpposite
+import ReasLib.LinearAlgebra.Matrix.EntryRatio
+import ReasLib.LinearAlgebra.Matrix.Euclidean.Adjoint
+import ReasLib.LinearAlgebra.Matrix.ExtendColumns
+import ReasLib.LinearAlgebra.Matrix.FiniteCoordinate
+import ReasLib.LinearAlgebra.Matrix.FramedCoefficient
+import ReasLib.LinearAlgebra.Matrix.Fredholm
+import ReasLib.LinearAlgebra.Matrix.GeneralLinearGroup.Nagao
+import ReasLib.LinearAlgebra.Matrix.GeneralLinearGroup.ScalarKernel
+import ReasLib.LinearAlgebra.Matrix.GramSchmidt
+import ReasLib.LinearAlgebra.Matrix.GramWork
+import ReasLib.LinearAlgebra.Matrix.HadamardBound
+import ReasLib.LinearAlgebra.Matrix.Hamming
+import ReasLib.LinearAlgebra.Matrix.HermitianDeterminant
+import ReasLib.LinearAlgebra.Matrix.HomogeneousSystem
+import ReasLib.LinearAlgebra.Matrix.IntegerRowNormalForm
+import ReasLib.LinearAlgebra.Matrix.IntegralLattice
+import ReasLib.LinearAlgebra.Matrix.Kernel
+import ReasLib.LinearAlgebra.Matrix.Krylov
+import ReasLib.LinearAlgebra.Matrix.LDLRankOneUpdate
+import ReasLib.LinearAlgebra.Matrix.LaminarIncidence
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Bidiagonalization.Spectral
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Cholesky.Existence
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Hessenberg.Elementary
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Hessenberg.Existence
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Jordan.ElementaryFactors
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Jordan.LowDim
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Jordan.SplitSpecialization
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.LU.Existence
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.ModuleStructure.PIDBridge
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.OrthogonalHessenberg.Givens.Real
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.OrthogonalHessenberg.Householder.Real
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.PLU.Existence
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.SVD.Existence
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.SVD.Specs
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Schur.Existence
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Tridiagonalization.Spectral
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.UTV.Existence
+import ReasLib.LinearAlgebra.Matrix.MinorIdeal.LeftInverse
+import ReasLib.LinearAlgebra.Matrix.MinorIdeal.Rank
+import ReasLib.LinearAlgebra.Matrix.ModifiedCholesky
+import ReasLib.LinearAlgebra.Matrix.ModuleMap
+import ReasLib.LinearAlgebra.Matrix.MulVec
+import ReasLib.LinearAlgebra.Matrix.NonnegProjection
+import ReasLib.LinearAlgebra.Matrix.NullSpaceCorrection
+import ReasLib.LinearAlgebra.Matrix.OrientedEigenframe
+import ReasLib.LinearAlgebra.Matrix.OrthogonalDiagonal
+import ReasLib.LinearAlgebra.Matrix.OrthogonalTransport
+import ReasLib.LinearAlgebra.Matrix.PartnerAlgebra
+import ReasLib.LinearAlgebra.Matrix.PentagonGram
+import ReasLib.LinearAlgebra.Matrix.PeriodicComplex
+import ReasLib.LinearAlgebra.Matrix.PeriodicLaplacian
+import ReasLib.LinearAlgebra.Matrix.PosDef.BlockDiagonal
+import ReasLib.LinearAlgebra.Matrix.PosDef.CauchySchwarz
+import ReasLib.LinearAlgebra.Matrix.PosDef.Continuation
+import ReasLib.LinearAlgebra.Matrix.PosDef.Diagonal
+import ReasLib.LinearAlgebra.Matrix.PosDef.Kantorovich
+import ReasLib.LinearAlgebra.Matrix.PosDef.LowerBound
+import ReasLib.LinearAlgebra.Matrix.PosDef.Nonsymmetric
+import ReasLib.LinearAlgebra.Matrix.PosDef.Operator
+import ReasLib.LinearAlgebra.Matrix.PosDef.Sqrt
+import ReasLib.LinearAlgebra.Matrix.PosSemidef.Completion
+import ReasLib.LinearAlgebra.Matrix.PosSemidef.ConvexCombination
+import ReasLib.LinearAlgebra.Matrix.PosSemidef.Coordinate
+import ReasLib.LinearAlgebra.Matrix.PosSemidef.DiagonalDominance
+import ReasLib.LinearAlgebra.Matrix.PosSemidef.LowerBound
+import ReasLib.LinearAlgebra.Matrix.PosSemidef.NonnegativeCombination
+import ReasLib.LinearAlgebra.Matrix.PosSemidef.PrincipalMinors
+import ReasLib.LinearAlgebra.Matrix.PosSemidef.QuadraticForm
+import ReasLib.LinearAlgebra.Matrix.PosSemidef.Trace
+import ReasLib.LinearAlgebra.Matrix.Pseudoinverse
+import ReasLib.LinearAlgebra.Matrix.QuadraticPolarization
+import ReasLib.LinearAlgebra.Matrix.RatCast
+import ReasLib.LinearAlgebra.Matrix.RationalBasis
+import ReasLib.LinearAlgebra.Matrix.RegularSimplexGram
+import ReasLib.LinearAlgebra.Matrix.Representation
+import ReasLib.LinearAlgebra.Matrix.RowColumnSum
+import ReasLib.LinearAlgebra.Matrix.RowOperations
+import ReasLib.LinearAlgebra.Matrix.Sanov
+import ReasLib.LinearAlgebra.Matrix.SignedDeterminant
+import ReasLib.LinearAlgebra.Matrix.Signing
+import ReasLib.LinearAlgebra.Matrix.SmithNormalForm
+import ReasLib.LinearAlgebra.Matrix.SmoothMatrices
+import ReasLib.LinearAlgebra.Matrix.Snoc
+import ReasLib.LinearAlgebra.Matrix.SpecialLinearGroup.AwayAmalgam
+import ReasLib.LinearAlgebra.Matrix.SpecialLinearGroup.ResiduallyFinite
+import ReasLib.LinearAlgebra.Matrix.Stochastic
+import ReasLib.LinearAlgebra.Matrix.Subdeterminant
+import ReasLib.LinearAlgebra.Matrix.Swap
+import ReasLib.LinearAlgebra.Matrix.Unimodular
+import ReasLib.LinearAlgebra.Matrix.UnimodularRow
+import ReasLib.LinearAlgebra.Matrix.UniqueDisjointness
+import ReasLib.LinearAlgebra.Matrix.ValuedMatrix
+import ReasLib.LinearAlgebra.Matrix.VanishingQFoldRank
+import ReasLib.LinearAlgebra.Matrix.VecPermutation
+import ReasLib.LinearAlgebra.Matrix.Woodbury
+import ReasLib.LinearAlgebra.Multilinear.Basis
+import ReasLib.LinearAlgebra.Pi
+import ReasLib.LinearAlgebra.PrimitiveIntegerVector
+import ReasLib.LinearAlgebra.ProductRange.SplittingLocus
+import ReasLib.LinearAlgebra.Projectivization.ProjectiveLinearGroup
+import ReasLib.LinearAlgebra.Quotient.Descent
+import ReasLib.LinearAlgebra.Quotient.Pair
+import ReasLib.LinearAlgebra.Quotient.Representative
+import ReasLib.LinearAlgebra.Quotient.RestrictScalars
+import ReasLib.LinearAlgebra.Quotient.ShortExact
+import ReasLib.LinearAlgebra.Quotient.ULift
+import ReasLib.LinearAlgebra.QuotientByIdeal.Endomorphism
+import ReasLib.LinearAlgebra.QuotientByIdeal.Finsupp
+import ReasLib.LinearAlgebra.QuotientByIdeal.Mapped.Tensor
+import ReasLib.LinearAlgebra.QuotientByIdeal.Pi
+import ReasLib.LinearAlgebra.QuotientByIdeal.Projective
+import ReasLib.LinearAlgebra.QuotientByIdeal.Reduction
+import ReasLib.LinearAlgebra.References
+import ReasLib.LinearAlgebra.Span
+import ReasLib.LinearAlgebra.Span.Filtration
+import ReasLib.LinearAlgebra.SpectralRadius.ContractingNorm
+import ReasLib.LinearAlgebra.Submodule.IndexDvd
+import ReasLib.LinearAlgebra.Submodule.Product
+import ReasLib.LinearAlgebra.TensorPower.Insertion.Exterior
+import ReasLib.LinearAlgebra.TensorPower.Insertion.Symmetric
+import ReasLib.LinearAlgebra.TensorPower.Symmetric.LeftTensor
+import ReasLib.LinearAlgebra.TensorPower.Symmetric.Lift
+import ReasLib.LinearAlgebra.TensorPower.Symmetric.RestrictScalars
+import ReasLib.LinearAlgebra.TensorProduct.Annihilated
+import ReasLib.LinearAlgebra.TensorProduct.Bimodule.Associator
+import ReasLib.LinearAlgebra.TensorProduct.Domination.BaseChange
+import ReasLib.LinearAlgebra.TensorProduct.Domination.FinitePresentation
+import ReasLib.LinearAlgebra.TensorProduct.Domination.Surjective
+import ReasLib.LinearAlgebra.TensorProduct.HomAdjunction
+import ReasLib.LinearAlgebra.TensorProduct.NotLeftExact
+import ReasLib.LinearAlgebra.TensorProduct.Quotient
+import ReasLib.LinearAlgebra.TensorProduct.References
+import ReasLib.LinearAlgebra.TensorProduct.Separating
+import ReasLib.LinearAlgebra.TensorProduct.SubmoduleIntersection
+import ReasLib.LinearAlgebra.TensorProduct.Surjective
+import ReasLib.LinearAlgebra.ThirdOrderTensor.SymmetricInterpolation
+import ReasLib.LinearAlgebra.Trace.RestrictScalars
+import ReasLib.LinearAlgebra.TriangleDeterminant
+import ReasLib.LinearAlgebra.UniversallyInjective.BaseChange
+import ReasLib.LinearAlgebra.UniversallyInjective.FaithfullyFlat
+import ReasLib.LinearAlgebra.UniversallyInjective.Localization
+import ReasLib.LinearAlgebra.UniversallyInjective.Localization.AtPrime
+import ReasLib.LinearAlgebra.UniversallyInjective.Operations
+import ReasLib.LinearAlgebra.UniversallyInjective.Quotient.Matrix
+import ReasLib.RepresentationTheory.Homological.CoinvariantsResolution
+import ReasLib.RingTheory.Depth
+import ReasLib.RingTheory.Ideal.LocallyNilpotent
+import ReasLib.RingTheory.Localization.TensorProduct
 
 /-!
 # Linear algebra

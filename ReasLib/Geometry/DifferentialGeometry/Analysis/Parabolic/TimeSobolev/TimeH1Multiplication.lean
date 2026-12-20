@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Map
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
 import Mathlib.Analysis.Normed.Module.Dual
 
@@ -190,18 +197,7 @@ theorem exists_timeH1_comp_clm
       v.initial = L u.initial ∧
       (∀ t ∈ Icc (0 : ℝ) T, v.toFun t = L (u.toFun t)) ∧
       v.deriv =ᵐ[timeMeasure T] (fun t => L (u.deriv t)) := by
-  let v := timeH1.mk (L u.initial) (L.compLpL 2 (timeMeasure T) u.deriv)
-  have hd : v.deriv =ᵐ[timeMeasure T] (fun t => L (u.deriv t)) := L.coeFn_compLpL u.deriv
-  refine ⟨v, rfl, ?_, hd⟩
-  intro t ht
-  have hsub : uIoc (0 : ℝ) t ⊆ Icc (0 : ℝ) T :=
-    uIoc_subset_uIcc.trans (uIcc_subset_Icc ⟨le_rfl, ht.1.trans ht.2⟩ ht)
-  have hi : (∫ s in (0 : ℝ)..t, v.deriv s) = ∫ s in (0 : ℝ)..t, L (u.deriv s) :=
-    intervalIntegral.integral_congr_ae (ae_imp_of_ae_restrict
-      (hd.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))))
-  rw [timeH1.toFun_apply, hi, L.intervalIntegral_comp_comm
-    (u.intervalIntegrable_deriv ⟨le_rfl, ht.1.trans ht.2⟩ ht), timeH1.toFun_apply, map_add]
-  rfl
+  exact ⟨timeH1.map L u, rfl, fun _ ht => timeH1.toFun_map L u ht, L.coeFn_compLpL _⟩
 
 theorem exists_timeH1_bilin
     {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]

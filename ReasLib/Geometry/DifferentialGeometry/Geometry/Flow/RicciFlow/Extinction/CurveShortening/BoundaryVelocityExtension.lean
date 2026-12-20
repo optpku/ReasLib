@@ -1,7 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.LoopSpace.Isotopy.CompactAmbient
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauFrontierReduction
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
@@ -17,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 theorem SmoothDisk.boundaryFluxDensity_congr (u : SmoothDisk (I := I) (Q := Q))
-    (g : SmoothRiemannianMetric I Q) {V V' : ∀ z : Disk, TangentSpace I (u.map z)}
+    (g : SmoothRiemannianMetric I Q) {V V' : ∀ z : closedDisk, TangentSpace I (u.map z)}
     (h : ∀ x : ℝ, V (diskBoundary (x : Surgery.Topology.Circle)) =
       V' (diskBoundary (x : Surgery.Topology.Circle))) :
     u.boundaryFluxDensity g V = u.boundaryFluxDensity g V' := by
@@ -25,7 +33,7 @@ theorem SmoothDisk.boundaryFluxDensity_congr (u : SmoothDisk (I := I) (Q := Q))
   simp only [SmoothDisk.boundaryFluxDensity, h x]
 
 theorem SmoothDisk.boundaryFlux_congr (u : SmoothDisk (I := I) (Q := Q))
-    (g : SmoothRiemannianMetric I Q) {V V' : ∀ z : Disk, TangentSpace I (u.map z)}
+    (g : SmoothRiemannianMetric I Q) {V V' : ∀ z : closedDisk, TangentSpace I (u.map z)}
     (h : ∀ x : ℝ, V (diskBoundary (x : Surgery.Topology.Circle)) =
       V' (diskBoundary (x : Surgery.Topology.Circle))) :
     u.boundaryFlux g V = u.boundaryFlux g V' := by
@@ -96,53 +104,52 @@ theorem transportedAreaFirstVariation_of_isotopy_smoothOn_nhds
   obtain ⟨-, hFluxT, hDerivT⟩ :=
     SmoothDisk.hasDerivAt_transportedArea_isotopy_flux c W.smooth hreg u hconformal hharmonic
       hTopen hT₀ Phi hPhi hid
-  have hslice (z : Disk) :
+  have hslice (z : closedDisk) :
       MDifferentiableAt 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) t₀ :=
     ((hPhi.contMDiffAt ((isOpen_univ.prod hTopen).mem_nhds ⟨mem_univ _, hT₀⟩)).comp t₀
       (contMDiffAt_const.prodMk contMDiffAt_id)).mdifferentiableAt (by simp)
+  have hIcc : UniqueDiffWithinAt ℝ (Icc a b) t₀ :=
+    uniqueDiffOn_Icc (ht₀.1.trans_lt ht₀.2) t₀ ⟨ht₀.1, ht₀.2.le⟩
   have hvel : u.isotopyVelocity Phi (Icc a b) t₀ hid =
       u.isotopyVelocity Phi T t₀ hid := by
     funext z
     change mfderivWithin 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) (Icc a b) t₀ 1 =
       mfderivWithin 𝓘(ℝ, ℝ) I (fun r : ℝ => Phi r (u.map z)) T t₀ 1
-    exact congrArg (fun L => L 1)
-      (mfderivWithin_Icc_eq_mfderivWithin_of_isOpen ht₀ (hslice z) hTopen hT₀)
-  have hdiff₁ (z : Disk) : DifferentiableAt ℝ (fun t : ℝ =>
+    rw [mfderivWithin_of_mem_nhds (hTopen.mem_nhds hT₀),
+      (hslice z).hasMFDerivAt.hasMFDerivWithinAt.mfderivWithin hIcc.uniqueMDiffWithinAt]
+  have hdiff₁ (z : closedDisk) : DifferentiableAt ℝ (fun t : ℝ =>
       (W.family.metric t).inner (u.map z) (u.differential z (1 : ℂ))
         (u.differential z (1 : ℂ))) t₀ :=
     ((W.smooth.coeff (u.map z) (u.differential z (1 : ℂ))
       (u.differential z (1 : ℂ))).contDiffAt hreg).differentiableAt (by simp)
-  have hdiff₂ (z : Disk) : DifferentiableAt ℝ (fun t : ℝ =>
+  have hdiff₂ (z : closedDisk) : DifferentiableAt ℝ (fun t : ℝ =>
       (W.family.metric t).inner (u.map z) (u.differential z Complex.I)
         (u.differential z Complex.I)) t₀ :=
     ((W.smooth.coeff (u.map z) (u.differential z Complex.I)
       (u.differential z Complex.I)).contDiffAt hreg).differentiableAt (by simp)
   have hdensInt : (∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity W.family.metric T t₀) z) =
+        Geometry.diskExtension (u.metricVariationDensity W.family.metric T t₀) z) =
       ∫ z in Metric.closedBall (0 : ℂ) 1,
-        diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z := by
+        Geometry.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z := by
     refine setIntegral_congr_fun measurableSet_closedBall (fun z hz => ?_)
-    rw [show diskExtension (u.metricVariationDensity W.family.metric T t₀) z =
-        u.metricVariationDensity W.family.metric T t₀ ⟨z, hz⟩ from dite_eq_left hz,
-      show diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z =
-        u.metricVariationDensity W.family.metric (Icc a b) t₀ ⟨z, hz⟩ from dite_eq_left hz]
+    rw [Geometry.diskExtension_of_mem _ hz, Geometry.diskExtension_of_mem _ hz]
     simp only [SmoothDisk.metricVariationDensity]
     split_ifs with hpos
     · rw [derivWithin_of_mem_nhds (hTopen.mem_nhds hT₀),
         derivWithin_of_mem_nhds (hTopen.mem_nhds hT₀),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₁ ⟨z, hz⟩),
-        derivWithin_Icc_eq_deriv_of_mem_Ico ht₀ (hdiff₂ ⟨z, hz⟩)]
+        (hdiff₁ ⟨z, hz⟩).hasDerivAt.hasDerivWithinAt.derivWithin hIcc,
+        (hdiff₂ ⟨z, hz⟩).hasDerivAt.hasDerivWithinAt.derivWithin hIcc]
     · rfl
   refine ⟨?_, ?_⟩
   · rw [hvel]
     exact hFluxT
   · have hb : HasDerivWithinAt (u.transportedArea W.family.metric Phi)
         ((1 / 2 : ℝ) * (∫ z in Metric.closedBall (0 : ℂ) 1,
-          diskExtension (u.metricVariationDensity W.family.metric T t₀) z) -
+          Geometry.diskExtension (u.metricVariationDensity W.family.metric T t₀) z) -
           u.boundaryFlux (W.family.metric t₀) (u.isotopyVelocity Phi T t₀ hid))
         (Icc a b) t₀ := hDerivT.hasDerivWithinAt
     convert hb using 1
-    rw [hdensInt, hvel]
+    rw [SmoothDisk.areaVariation, hdensInt, hvel]
 
 theorem exists_diskBoundaryVelocityExtension_of_loopFamilyVelocityExtension
     [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space Q] [CompactSpace Q] [SigmaCompactSpace Q]

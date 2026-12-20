@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.WithBoundary.Gradient
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.GradientLaplacian.Green
@@ -294,10 +300,8 @@ omit [T2Space M] [CompactSpace M] in
 lemma SmoothRiemannianMetric_inner_self_nonneg
     (g : SmoothRiemannianMetric (I_half n) M) (x : M)
     (v : TangentSpace (I_half n) x) :
-    0 ≤ g.inner x v v := by
-  by_cases hv : v = 0
-  · subst hv; simp [map_zero]
-  · exact (g.pos x v hv).le
+    0 ≤ g.inner x v v :=
+  DifferentialGeometry.metric_inner_self_nonneg g x v
 
 
 lemma InteriorSmoothScalar.integral_inner_grad_self_nonneg

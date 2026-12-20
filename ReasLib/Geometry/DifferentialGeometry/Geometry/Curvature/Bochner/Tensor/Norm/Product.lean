@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Decomposition
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerLeibniz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
@@ -449,7 +455,7 @@ theorem normSq0S_du_le {s : ℕ}
     exists_diagInv_of_equiv (I := I) g g x (C := 1) (by norm_num)
       (by intro v; simp)
   rw [normSq0S_identity_eq_sum_sq (I := I) g x 1 basis hinv]
-  rw [sum_fin_one_fun]
+  rw [Fintype.sum_fun_unique]
   calc
     (∑ i,
         (component0S (I := I) basis (du x) (fun _ : Fin 1 => i)) ^ 2) =

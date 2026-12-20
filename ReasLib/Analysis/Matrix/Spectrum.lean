@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
+-/
+
+/-
 Copyright (c) 2026 Wanli Ma. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -9,19 +13,19 @@ module
 
 public import ReasLib.Order.Rearrangement
 public import ReasLib.Analysis.Matrix.Diag
-public import ReasLib.LinearAlgebra.Matrix.Diag
 public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
 public import ReasLib.Analysis.InnerProductSpace.Symmetric
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Order.Monotone.Monovary
 
 public import ReasLib.Analysis.Matrix.Symmetric
-public import ReasLib.LinearAlgebra.Matrix.Symmetric
-public import Mathlib.Analysis.Matrix.Spectrum
+public import ReasLib.LinearAlgebra.Matrix.Trace
+public import ReasLib.Analysis.Matrix.OrderedSpectrum
 public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 import ReasLib.Analysis.Matrix.EuclideanAction
+import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
 
 /-!
 # Eigenvalues and spectral formulas for matrices
@@ -210,55 +214,33 @@ section
 
 variable {n : ℕ}
 
-/-- The Hermitian eigenvalue coordinates of a real symmetric matrix, obtained by Mathlib's
-finite-equivalence reindexing of its decreasing spectrum. These coordinates need not be in
-decreasing order; `symmetric_eigenvalue_function` supplies the ordered coordinates. -/
-noncomputable def symmetricEigenvalues_7_23 (X : symmetricMatrices n) : Fin n → ℝ :=
-  (X.property.isHermitian).eigenvalues
+/-- Spectrum in the indexing of Mathlib's eigenvector basis. -/
+noncomputable def symmetricMatrices.eigenvalues (X : symmetricMatrices n) : Fin n → ℝ :=
+  X.property.isHermitian.eigenvalues
 
-/-- Evaluating the Hermitian eigenvalue-coordinate map gives the corresponding entry of the
-Hermitian eigenvalue vector of the underlying real symmetric matrix. -/
-theorem symmetricEigenvalues_7_23_apply (X : symmetricMatrices n) (i : Fin n) :
-    symmetricEigenvalues_7_23 X i = (X.property.isHermitian).eigenvalues i := by
-  -- This is the defining evaluation rule for the eigenvalue-coordinate map.
-  rfl
+/-- Eigenvalues in weakly decreasing order. -/
+noncomputable def symmetricMatrices.orderedEigenvalues (X : symmetricMatrices n) : Fin n → ℝ :=
+  X.property.isHermitian.orderedEigenvalues
 
-/-- The Hermitian eigenvalue coordinates of a real matrix equipped with a symmetry proof,
-obtained by viewing it as an element of the symmetric-matrix submodule. The coordinates use
-Mathlib's finite-equivalence reindexing and need not be in decreasing order. -/
-noncomputable def symmetricEigenvalues
-    (X : {A : Matrix (Fin n) (Fin n) ℝ // Matrix.IsSymm A}) : Fin n → ℝ :=
-  symmetricEigenvalues_7_23 ⟨X.val, X.property.isHermitian_of_real.isSelfAdjoint⟩
+@[simp] theorem symmetricMatrices.orderedEigenvalues_apply (X : symmetricMatrices n) (i : Fin n) :
+    symmetricMatrices.orderedEigenvalues X i =
+      X.property.isHermitian.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i) := rfl
 
-/-- Evaluating the eigenvalue-coordinate map on a symmetry subtype returns the corresponding
-Hermitian eigenvalue of the underlying real symmetric matrix. -/
-theorem symmetricEigenvalues_apply
-    (X : {A : Matrix (Fin n) (Fin n) ℝ // Matrix.IsSymm A}) (i : Fin n) :
-    symmetricEigenvalues X i = X.property.isHermitian_of_real.eigenvalues i := by
-  -- The Hermitian proofs agree by proof irrelevance, so this is the defining evaluation rule.
-  rfl
+theorem symmetricMatrices.orderedEigenvalues_antitone (X : symmetricMatrices n) :
+    Antitone (symmetricMatrices.orderedEigenvalues X) :=
+  X.property.isHermitian.orderedEigenvalues_antitone
 
-/-- The eigenvalue function sends a real symmetric matrix to its eigenvalues listed in weakly
-decreasing order. -/
-noncomputable def symmetric_eigenvalue_function (X : symmetricMatrices n) : Fin n → ℝ :=
-  fun i ↦ (X.property.isHermitian).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)
+theorem symmetricMatrices.orderedEigenvalues_eq_of_charpoly_eq (X Y : symmetricMatrices n)
+    (h : X.val.charpoly = Y.val.charpoly) :
+    symmetricMatrices.orderedEigenvalues X = symmetricMatrices.orderedEigenvalues Y := by
+  funext i
+  exact congrFun (X.property.isHermitian.eigenvalues₀_eq_of_charpoly_eq
+    Y.property.isHermitian h) _
 
-/-- The `i`-th coordinate of `symmetric_eigenvalue_function X` is the `i`-th ordered eigenvalue of
-`X`. -/
-@[simp] theorem symmetric_eigenvalue_function_apply (X : symmetricMatrices n) (i : Fin n) :
-    symmetric_eigenvalue_function X i =
-      (X.property.isHermitian).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i) := by
-  -- Unfolding the definition exposes the canonical reindexing of the ordered Hermitian spectrum.
-  rfl
-
-/-- The coordinates of `symmetric_eigenvalue_function X` are weakly decreasing along the natural
-order on `Fin n`. -/
-theorem symmetric_eigenvalue_function_antitone (X : symmetricMatrices n) :
-    Antitone (symmetric_eigenvalue_function X) := by
-  intro i j hij
-  -- Rewrite to the canonical ordered spectrum and then reuse mathlib's antitonicity theorem.
-  rw [symmetric_eigenvalue_function_apply, symmetric_eigenvalue_function_apply]
-  exact (X.property.isHermitian).eigenvalues₀_antitone (by simpa using hij)
+theorem symmetricMatrices.eigenvalues_eq_ordered_comp_perm (X : symmetricMatrices n) :
+    X.property.isHermitian.eigenvalues =
+      symmetricMatrices.orderedEigenvalues X ∘ Matrix.eigenvaluePermutation n :=
+  X.property.isHermitian.eigenvalues_eq_ordered_comp_perm
 
 /-- The Schatten `1`-norm of a real symmetric matrix is the sum of the absolute values of its
 eigenvalues, counted with multiplicity. -/
@@ -320,71 +302,12 @@ largest eigenvalue. -/
 theorem quadraticForm_le_symmetricMaxEigenvalue_of_unit
     (Y : symmetricMatrices n) (u : EuclideanSpace ℝ (Fin n)) (hu_norm : ‖u‖ = 1) :
     dotProduct u ((Y : Matrix (Fin n) (Fin n) ℝ) *ᵥ u) ≤ symmetricMaxEigenvalue Y := by
-  let T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n) :=
-    (Y : Matrix (Fin n) (Fin n) ℝ).toEuclideanLin
-  let hT : T.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr Y.property.isHermitian
-  let b : OrthonormalBasis (Fin (Fintype.card (Fin n))) ℝ (EuclideanSpace ℝ (Fin n)) :=
-    hT.eigenvectorBasis finrank_euclideanSpace
-  let eig : Fin (Fintype.card (Fin n)) → ℝ := hT.eigenvalues finrank_euclideanSpace
-  have hAntitone : Antitone eig := hT.eigenvalues_antitone finrank_euclideanSpace
-  have hExpand :
-      dotProduct u ((Y : Matrix (Fin n) (Fin n) ℝ) *ᵥ u) =
-        ∑ i : Fin (Fintype.card (Fin n)), eig i * (b.repr u i) ^ (2 : ℕ) := by
-    -- Expand the quadratic form in the orthonormal eigenbasis of the symmetric operator.
-    calc
-      dotProduct u ((Y : Matrix (Fin n) (Fin n) ℝ) *ᵥ u) = inner ℝ u (T u) := by
-        calc
-          dotProduct u ((Y : Matrix (Fin n) (Fin n) ℝ) *ᵥ u) =
-              dotProduct ((Y : Matrix (Fin n) (Fin n) ℝ) *ᵥ u) u := by
-            rw [dotProduct_comm]
-          _ = inner ℝ u (T u) := by
-            simpa [T] using (EuclideanSpace.inner_eq_star_dotProduct u (T u)).symm
-      _ = ∑ i : Fin (Fintype.card (Fin n)), (b.repr u i) * (b.repr (T u) i) := by
-        rw [← b.sum_inner_mul_inner u (T u)]
-        apply Finset.sum_congr rfl
-        intro i hi
-        simp [OrthonormalBasis.repr_apply_apply, real_inner_comm]
-      _ = ∑ i : Fin (Fintype.card (Fin n)), (b.repr u i) * (eig i * b.repr u i) := by
-        apply Finset.sum_congr rfl
-        intro i hi
-        rw [show b.repr (T u) i = eig i * b.repr u i by
-          simpa [b, eig] using
-            hT.eigenvectorBasis_apply_self_apply finrank_euclideanSpace u i]
-      _ = ∑ i : Fin (Fintype.card (Fin n)), eig i * (b.repr u i) ^ (2 : ℕ) := by
-        apply Finset.sum_congr rfl
-        intro i hi
-        ring
-  have hCompare :
-      ∑ i : Fin (Fintype.card (Fin n)), eig i * (b.repr u i) ^ (2 : ℕ) ≤
-        ∑ i : Fin (Fintype.card (Fin n)), eig 0 * (b.repr u i) ^ (2 : ℕ) := by
-    refine Finset.sum_le_sum fun i _ ↦ ?_
-    exact mul_le_mul_of_nonneg_right (hAntitone (Fin.zero_le i)) (sq_nonneg _)
-  have hCoefficients :
-      ∑ i : Fin (Fintype.card (Fin n)), (b.repr u i) ^ (2 : ℕ) = 1 := by
-    have hCoeffNorm :
-        ∑ i : Fin (Fintype.card (Fin n)), ‖b.repr u i‖ ^ 2 = ‖u‖ ^ 2 := by
-      simpa [OrthonormalBasis.repr_apply_apply] using b.sum_sq_norm_inner_right u
-    calc
-      ∑ i : Fin (Fintype.card (Fin n)), (b.repr u i) ^ (2 : ℕ) =
-          ∑ i : Fin (Fintype.card (Fin n)), ‖b.repr u i‖ ^ 2 := by
-        apply Finset.sum_congr rfl
-        intro i hi
-        simp [pow_two, Real.norm_eq_abs]
-      _ = ‖u‖ ^ 2 := hCoeffNorm
-      _ = 1 := by
-        nlinarith [hu_norm]
-  have hTop : eig 0 = symmetricMaxEigenvalue Y := by
-    rfl
-  -- Compare each eigenvalue contribution with the top eigenvalue, then use Parseval.
-  calc
-    dotProduct u ((Y : Matrix (Fin n) (Fin n) ℝ) *ᵥ u) =
-        ∑ i : Fin (Fintype.card (Fin n)), eig i * (b.repr u i) ^ (2 : ℕ) := hExpand
-    _ ≤ ∑ i : Fin (Fintype.card (Fin n)), eig 0 * (b.repr u i) ^ (2 : ℕ) := hCompare
-    _ = eig 0 * ∑ i : Fin (Fintype.card (Fin n)), (b.repr u i) ^ (2 : ℕ) := by
-      rw [Finset.mul_sum]
-    _ = eig 0 := by
-      rw [hCoefficients, mul_one]
-    _ = symmetricMaxEigenvalue Y := hTop
+  have h := Y.property.isHermitian
+  have hT := Matrix.isSymmetric_toEuclideanLin_iff.mpr h
+  have hb := hT.re_inner_apply_le_mul_norm_sq finrank_euclideanSpace
+    (c := symmetricMaxEigenvalue Y) (fun i => h.eigenvalues₀_antitone (Fin.zero_le i)) u
+  rw [dotProduct_comm]
+  simpa [EuclideanSpace.inner_eq_star_dotProduct, Matrix.toLpLin_apply, hu_norm] using hb
 
 end
 
@@ -409,27 +332,6 @@ lemma hermitian_eigenvalues_monovary {A B : Matrix (Fin n) (Fin n) ℝ}
     hA.eigenvalues₀_antitone.monovary hB.eigenvalues₀_antitone
   -- Reindexing both lists by the same equivalence preserves monovariance.
   simpa [Matrix.IsHermitian.eigenvalues, e] using! hAB.comp_right e
-
-/-- The Hermitian eigenvalue coordinates differ from the decreasing ordered spectrum by a single
-permutation independent of the matrix. -/
-lemma exists_ordered_hermitian_eigenvalues_reindex_perm :
-    ∃ σ : Equiv.Perm (Fin n), ∀ {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian),
-      hA.eigenvalues = symmetric_eigenvalue_function (⟨A, hA.isSelfAdjoint⟩ : symmetricMatrices n) ∘ σ := by
-  let e : Fin n ≃ Fin (Fintype.card (Fin n)) := (Fintype.equivOfCardEq (Fintype.card_fin _)).symm
-  let c : Fin n ≃ Fin (Fintype.card (Fin n)) :=
-    { toFun := Fin.cast (Fintype.card_fin n).symm
-      invFun := Fin.cast (Fintype.card_fin n)
-      left_inv := by
-        intro i
-        simp
-      right_inv := by
-        intro i
-        simp }
-  refine ⟨e.trans c.symm, ?_⟩
-  intro A hA
-  -- Rewrite both coordinate systems to the same `eigenvalues₀` list.
-  ext i
-  simp [Matrix.IsHermitian.eigenvalues, symmetric_eigenvalue_function, e, c, Function.comp_def]
 
 /-- Commuting matrices induce commuting linear maps on Euclidean space. -/
 lemma matrix_toEuclideanLin_commute_of_commute
@@ -542,7 +444,7 @@ private lemma ordered_y_block_collected_simultaneous_basis
     have happlySubtype : Cμ a.1 (bμ a.1 a.2) = z a • bμ a.1 a.2 := by
       change Cμ a.1 ((hCμ a.1).eigenvectorBasis rfl a.2) =
           ((hCμ a.1).eigenvalues rfl a.2 : ℝ) • ((hCμ a.1).eigenvectorBasis rfl a.2)
-      simpa [bμ, z] using (hCμ a.1).apply_eigenvectorBasis rfl a.2
+      simp
     simpa [hb, Cμ, z] using congrArg Subtype.val happlySubtype
 
 /-- A symmetric conjugate of a real diagonal matrix commuting with another diagonal matrix
@@ -565,7 +467,7 @@ lemma ordered_y_block_common_eigenbasis_fin
   rcases ordered_y_block_collected_simultaneous_basis xOrd yOrd QOrd hComm with
     ⟨bSigma, zSigma, hDbSigma, hCbSigma⟩
   have hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) = n := by
-    simpa using finrank_euclideanSpace (𝕜 := ℝ) (ι := Fin n)
+    simp
   let e := hInt.sigmaOrthonormalBasisIndexEquiv hn hOrth
   let b : OrthonormalBasis (Fin n) ℝ (EuclideanSpace ℝ (Fin n)) := bSigma.reindex e
   let z : Fin n → ℝ := fun i => zSigma (e.symm i)
@@ -587,31 +489,17 @@ lemma ordered_simultaneous_diagonal_multiset_eq
     (hDiag : (QOrdᵀ * diagonal xOrd * QOrd : Matrix (Fin n) (Fin n) ℝ) =
       (S : Matrix (Fin n) (Fin n) ℝ) * diagonal z * ((S : Matrix (Fin n) (Fin n) ℝ)ᵀ)) :
     Multiset.map z Finset.univ.val = Multiset.map xOrd Finset.univ.val := by
-  have hS_right : ((S : Matrix (Fin n) (Fin n) ℝ)ᵀ) * (((S : Matrix (Fin n) (Fin n) ℝ)ᵀ)ᵀ) = 1 := by
-    -- The transpose of an orthogonal matrix still satisfies the cancellation identity needed by
-    -- the characteristic-polynomial comparison.
-    simpa using (Matrix.mem_orthogonalGroup_iff' (A := (S : Matrix (Fin n) (Fin n) ℝ)) (R := ℝ)).1 S.2
   have hCharX :
       (QOrdᵀ * diagonal xOrd * QOrd : Matrix (Fin n) (Fin n) ℝ).charpoly = (diagonal xOrd : Matrix (Fin n) (Fin n) ℝ).charpoly :=
-    orthogonal_conjugate_diagonal_charpoly_eq xOrd QOrd hQOrd_left
+    Matrix.charpoly_conj_of_mul_eq_one hQOrd_left
   have hCharZ :
       ((S : Matrix (Fin n) (Fin n) ℝ) * diagonal z * ((S : Matrix (Fin n) (Fin n) ℝ)ᵀ) : Matrix (Fin n) (Fin n) ℝ).charpoly = (diagonal z : Matrix (Fin n) (Fin n) ℝ).charpoly := by
-    -- The witness matrix `S` contributes only an orthogonal similarity, so the diagonal part keeps
-    -- the same characteristic polynomial.
-    simpa using orthogonal_conjugate_diagonal_charpoly_eq z ((S : Matrix (Fin n) (Fin n) ℝ)ᵀ) hS_right
+    exact Matrix.charpoly_conj_of_mul_eq_one ((Matrix.mem_orthogonalGroup_iff' (Fin n) ℝ).mp S.2)
   have hCharDiag : (diagonal z : Matrix (Fin n) (Fin n) ℝ).charpoly = (diagonal xOrd : Matrix (Fin n) (Fin n) ℝ).charpoly := by
     -- Compare both diagonalizations through the common ordered conjugate.
     rw [← hCharZ, ← hDiag, hCharX]
-  have hRoots :
-      (diagonal z : Matrix (Fin n) (Fin n) ℝ).charpoly.roots = (diagonal xOrd : Matrix (Fin n) (Fin n) ℝ).charpoly.roots := by
-    rw [hCharDiag]
-  -- For diagonal matrices the characteristic-polynomial roots are exactly the diagonal entries,
-  -- counted with multiplicity.
-  rw [Matrix.charpoly_diagonal, Polynomial.roots_prod,
-    Matrix.charpoly_diagonal, Polynomial.roots_prod] at hRoots
-  · simpa using hRoots
-  · simp [Finset.prod_ne_zero_iff, Polynomial.X_sub_C_ne_zero]
-  · simp [Finset.prod_ne_zero_iff, Polynomial.X_sub_C_ne_zero]
+  simpa only [Matrix.charpoly_diagonal, Polynomial.roots_prod_X_sub_C_map] using
+    congrArg Polynomial.roots hCharDiag
 
 /-- A common orthonormal eigenbasis for two real matrices produces a
 single orthogonal matrix that diagonalizes both matrices with the recorded eigenvalue lists. -/
@@ -709,7 +597,7 @@ lemma ordered_common_diagonalizer_column_support_on_y_fiber
         = ((S : Matrix (Fin n) (Fin n) ℝ) * diagonal μ * (S : Matrix (Fin n) (Fin n) ℝ)ᵀ) * (S : Matrix (Fin n) (Fin n) ℝ) := by rw [hDiagD]
       _ = (S : Matrix (Fin n) (Fin n) ℝ) * diagonal μ * (((S : Matrix (Fin n) (Fin n) ℝ)ᵀ) * (S : Matrix (Fin n) (Fin n) ℝ)) := by
             simp [Matrix.mul_assoc]
-      _ = (S : Matrix (Fin n) (Fin n) ℝ) * diagonal μ := by simp [hSright, Matrix.mul_assoc]
+      _ = (S : Matrix (Fin n) (Fin n) ℝ) * diagonal μ := by simp [hSright]
   intro i j hij
   have hijEntry : ((diagonal yOrd : Matrix (Fin n) (Fin n) ℝ) * (S : Matrix (Fin n) (Fin n) ℝ)) i j = ((S : Matrix (Fin n) (Fin n) ℝ) * diagonal μ) i j := by
     simpa using congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => M i j) hMul

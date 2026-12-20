@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.LinearAlgebra.TensorProduct.Separating
 import ReasLib.RepresentationTheory.Weil.Lift.Staircase
 
 set_option autoImplicit false
@@ -497,7 +503,7 @@ lemma translateSum_eq_sum_name (h' : IsSplitLevel S N) v v' :
   · simp [j, ε, translateSum, *, mul_comm (residueOverN _), projOn, finHeisOp, semichar,
       idem_conjClosure_eq_add_star,
       name_schrodingerAct_boxIndicator, ↓disjoint_star (N := N), Pi.smul_def, apply_ite]
-  refine sub_eq_zero.1 (tensor_eq_zero_of_separating (f := .proj) funext _ fun T ↦
+  refine sub_eq_zero.1 (TensorProduct.eq_zero_of_separating (f := .proj) funext _ fun T ↦
     funext fun R ↦ ?_)
   simp
   let p := 1 + ε * (N - 1)

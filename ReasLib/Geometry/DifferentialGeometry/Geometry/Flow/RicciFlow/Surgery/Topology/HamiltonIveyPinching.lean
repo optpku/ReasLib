@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySlices
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Initial
@@ -125,7 +131,6 @@ theorem exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonI
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman
 
-open DifferentialGeometry.Analysis.Convex
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
@@ -148,9 +153,9 @@ private theorem curvatureOperatorMatrixAt_mem_initial_of_fixed_region
   let K := (2 * A)⁻¹
   have hK : 0 < K := by dsimp [K]; positivity
   have hM : M.IsHermitian := curvatureOperatorMatrixAt_isHermitian x B C
-  have hmin : minimumRayleighQuotient3 M =
+  have hmin : Matrix.rayleighInf M =
       leastCurvatureOperatorEigenvalueAt (S.base.metric t) x C := by
-    rw [minimumRayleighQuotient3_eq_min_eigenvalue hM,
+    rw [Matrix.IsHermitian.rayleighInf_eq_last (n := 2) hM,
       leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (S.base.metric t) x B hB C]
     rfl
   have htrace : M.trace = S.scalar t x / 2 := by
@@ -166,19 +171,19 @@ private theorem curvatureOperatorMatrixAt_mem_initial_of_fixed_region
     rw [heq]
     linarith
   · intro hle
-    have hν : minimumRayleighQuotient3 M < 0 := lt_of_le_of_lt hle (neg_neg_of_pos hK)
+    have hν : Matrix.rayleighInf M < 0 := lt_of_le_of_lt hle (neg_neg_of_pos hK)
     have hfix := (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion
       (S.base.metric t) A x).mp hfixed
     rw [← hmin] at hfix
-    have hb : fixedHamiltonIveyBarrier A (-(2 * minimumRayleighQuotient3 M)) ≤ S.scalar t x := by
+    have hb : fixedHamiltonIveyBarrier A (-(2 * Matrix.rayleighInf M)) ≤ S.scalar t x := by
       rcases hfix with hnonneg | hb
       · linarith
       · exact hb
     have heq := two_mul_hamiltonIveyBarrier_eq_fixedHamiltonIveyBarrier
-      (K := K) (t := 0) hK le_rfl (by linarith : 0 < -(2 * minimumRayleighQuotient3 M))
+      (K := K) (t := 0) hK le_rfl (by linarith : 0 < -(2 * Matrix.rayleighInf M))
     have hparam : (2 * K)⁻¹ + 0 = A := by dsimp [K]; field_simp; ring
     rw [hparam] at heq
-    have hhalf : -(2 * minimumRayleighQuotient3 M) / 2 = -minimumRayleighQuotient3 M := by ring
+    have hhalf : -(2 * Matrix.rayleighInf M) / 2 = -Matrix.rayleighInf M := by ring
     rw [hhalf] at heq
     rw [htrace]
     simp only [hamiltonIveyBarrier, mul_zero, add_zero, Real.log_one] at heq

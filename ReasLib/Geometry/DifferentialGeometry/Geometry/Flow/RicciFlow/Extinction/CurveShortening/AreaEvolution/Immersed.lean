@@ -1,7 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Area.Embedded
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ImmersedAreaFrontier
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
@@ -24,22 +32,21 @@ variable {D : RealTimeInterval} {a b : ℝ}
 
 include hBoundary hT2 hCompact hNonempty
 
-
 theorem rfs_csf_immersed_area (B : RicciBackground (I := I) (M := M) D a b)
     (hdim : Module.finrank ℝ E = 3) (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
     (hctr : ∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) :
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+    ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
       (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-        areaIntegratingFactor B.family s t * loopFamilyLeastArea B.family.metric γ t ≤
-          loopFamilyLeastArea B.family.metric γ s +
+        areaIntegratingFactor B.family s t * leastSpanningAreaAlong B.family.metric γ t ≤
+          leastSpanningAreaAlong B.family.metric γ s +
             ∫ v in s..t, areaIntegratingFactor B.family s v *
               (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ∧
       (∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-        (loopFamilyLeastArea B.family.metric γ (t + h) -
-            loopFamilyLeastArea B.family.metric γ t) / h ≤
-          -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+        (leastSpanningAreaAlong B.family.metric γ (t + h) -
+            leastSpanningAreaAlong B.family.metric γ t) / h ≤
+          -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
             (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) := by
   obtain ⟨N, ⟨e⟩⟩ := Width.smoothLoopEmbedding_exists (I := I) (Q := M)
   refine rfs_csf_immersed_area_of_embedded_area_of_generic_curves
@@ -48,6 +55,5 @@ theorem rfs_csf_immersed_area (B : RicciBackground (I := I) (M := M) D a b)
   intro a' b' B' hdim' γ' hγ' hi' hctr' hemb'
   exact rfs_csf_embedded_area (I := I) (M := M)
     B' hdim' γ' hγ' hi' hctr' hemb'
-
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening

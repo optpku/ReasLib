@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Shimura.GoodReduction.ThetaOrthogonality
 import ReasLib.NumberTheory.Shimura.Uniformisation.PeriodLattice
 import ReasLib.RepresentationTheory.Weil.Construction.ConjugateJetDefs

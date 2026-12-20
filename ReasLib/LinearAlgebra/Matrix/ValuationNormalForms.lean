@@ -1,8 +1,36 @@
-import ReasLib.RingTheory.Valuation.ValuationPair
+/-
+Integration reference: https://github.com/lsernau/grh-lean
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+import ReasLib.LinearAlgebra.Matrix.IntegralGroup
 
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
+
+/-! # Smith and Hermite normal forms over a valuation pair
+
+Patch two principal submodules along an idempotent, then reduce matrices using
+integral row and column operations.
+-/
+
+section
+variable {A : _} [CommRing A] (R : Subring A) {n : _} [Fintype n] {e : A} (he : IsIdempotentElem e)
+
+/-- For all a, b in A there is an idempotent e of the subring R such that ea lies in Rb and (1 −
+e)b lies in Ra. -/
+abbrev IsValuationPair := ∀ a b : A, ∃ e : R, e.1 * e = e ∧ R ∙ a ⊔ R ∙ b ≤ R ∙ (a - e * (a - b))
+
+lemma isValuationPair_valuationSubring {F} [Field F] (O : ValuationSubring F) :
+  IsValuationPair O.1 := (by simp; grind [O.mem_or_inv_mem <| · / ·, O.zero_mem, O.one_mem])
+
+lemma IsValuationPair.top : IsValuationPair R →
+  @IsValuationPair R _ ⊤ := by simp_all [Subtype.ext_iff, IsValuationPair]
+
+
+end
+
 open Matrix Submodule Fintype GeneralLinearGroup
 
 /-- Smith normal form: if the subring R of a commutative ring A satisfies `IsValuationPair`, every

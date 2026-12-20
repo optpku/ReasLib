@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -18,6 +19,10 @@ orbit map. `OpenSubgroup.stabilizer` bundles this stabilizer as an open subgroup
 -/
 
 @[expose] public section
+
+/-- The subgroup U of G is an open subset of G. -/
+@[to_additive] protected abbrev Subgroup.IsOpen {G : Type*} [Group G] [TopologicalSpace G]
+  (U : Subgroup G) := @IsOpen G _ U
 
 namespace OpenSubgroup
 

@@ -1,4 +1,10 @@
 /-
+Source: https://github.com/ShangtongZhang/rl-theory-in-lean
+See LICENSES/LeanRLTheory.LICENSE for the MIT terms.
+Integration reference: https://github.com/optpku/ReasBook
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2026 Terence Tao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -15,7 +21,7 @@ public import Mathlib.Analysis.InnerProductSpace.NormPow
 public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Basic.ENNReal.Real
-public import Mathlib.Data.Real.ConjExponents
+public import Mathlib.Basic.Real.ConjExponents
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Tactic.Ring
@@ -27,7 +33,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 import Mathlib.Analysis.Calculus.Deriv.Pow
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.Real.Sign
 import Mathlib.Tactic.GRewrite
 import Mathlib.Tactic.Linarith
 import Mathlib.Analysis.MeanInequalities

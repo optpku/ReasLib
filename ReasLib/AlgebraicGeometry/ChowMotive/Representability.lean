@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.ChowMotive.Duality
-public import ReasLib.AlgebraicGeometry.ChowMotive.ChowGroup
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import Mathlib.Algebra.Category.ModuleCat.Images
 public import Mathlib.CategoryTheory.Linear.Yoneda
 public import Mathlib.CategoryTheory.Yoneda
 

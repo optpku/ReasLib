@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Kernel.Regularity
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+import ReasLib.Analysis.Calculus.ParametricIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Kernel.Approximation
@@ -94,7 +100,6 @@ private theorem hasDerivAt_integral_jointSmoothOn
     {t : ℝ} (ht : t ∈ U) :
     HasDerivAt (fun s => ∫ y, f s y ∂riemannianVolumeMeasure (I := I) (M := M) g)
       (∫ y, deriv (fun s => f s y) t ∂riemannianVolumeMeasure (I := I) (M := M) g) t := by
-  let L := ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)
   have hdf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => deriv (fun s => f s q.2) q.1) (U ×ˢ univ) := by
     intro q hq
@@ -107,25 +112,9 @@ private theorem hasDerivAt_integral_jointSmoothOn
     exact (contMDiffAt_iff_contDiffAt.mp hcomp).differentiableAt (by simp)
   let μ := riemannianVolumeMeasure (I := I) (M := M) g
   let : IsFiniteMeasure μ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
-  let : SecondCountableTopology H := I.secondCountableTopology
-  let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  have hd := hasFDerivAt_integral_compactOn μ hU f
-    (fun s y => L (deriv (fun r => f r y) s)) hf.continuousOn
-    (L.continuous.comp_continuousOn hdf.continuousOn)
-    (fun s hs y => (hslice s hs y).hasDerivAt.hasFDerivAt) t ht
-  have hi : Integrable (fun y => L (deriv (fun r => f r y) t)) μ := by
-    have hcont := (L.continuous.comp_continuousOn hdf.continuousOn).comp_continuous
-      (continuous_const.prodMk continuous_id) (fun y => ⟨ht, mem_univ y⟩)
-    exact hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hcomm := ContinuousLinearMap.integral_comp_comm
-    (ContinuousLinearMap.apply ℝ ℝ (1 : ℝ)) hi
-  apply hd.hasDerivAt.congr_deriv
-  calc
-    _ = ∫ y, L (deriv (fun r => f r y) t) 1 ∂μ := hcomm.symm
-    _ = _ := by
-      apply integral_congr_ae
-      exact Filter.Eventually.of_forall fun y => by
-        simp [L, ContinuousLinearMap.smulRightL_apply_apply]
+  exact hasDerivAt_integral_of_compactSpace (μ := μ) (f := f)
+    (f' := fun s y => deriv (fun r => f r y) s) hU hf.continuousOn hdf.continuousOn
+    (fun s hs y => (hslice s hs y).hasDerivAt) ht
 
 private theorem heatKernel_hasDerivAt_right (g : SmoothRiemannianMetric I M)
     {t : ℝ} (ht : 0 < t) (x y : M) :

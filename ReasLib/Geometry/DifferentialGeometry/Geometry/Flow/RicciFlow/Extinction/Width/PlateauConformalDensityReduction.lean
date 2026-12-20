@@ -1,8 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauFrontierAudit
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauFrontierMinimality
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyFrontier
 
 noncomputable section
+
+open DifferentialGeometry.Topology (diskBoundary)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -21,7 +29,7 @@ theorem hasConformalMinimizingSmoothInteriorDisk_of_conformal_harmonic_minimizin
         u.IsHarmonic g ∧
         ∀ v : SmoothDisk (I := I) (Q := Q),
           (∀ θ, v.map (diskBoundary θ) = γ.toContinuousLoop θ) →
-            diskArea g u.map ≤ diskArea g v.map) :
+            Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map) :
     HasConformalMinimizingSmoothInteriorDisk (I := I) (Q := Q) g γ := by
   obtain ⟨u, σ, htrace, hconf, hharm, hmin⟩ := h
   obtain ⟨v, hv⟩ := u.exists_lipschitz g
@@ -41,7 +49,7 @@ theorem conformal_disk_producer_of_hasConformalMinimizingSmoothInteriorDisk
         u.IsHarmonic g ∧
         ∀ v : SmoothDisk (I := I) (Q := Q),
           (∀ θ, v.map (diskBoundary θ) = γ.toContinuousLoop θ) →
-            diskArea g u.map ≤ diskArea g v.map := by
+            Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map := by
   obtain ⟨u, hconf, hharm, htrace, hfinite, hmin⟩ := h
   obtain ⟨w, hwmap, hwconf, hwharm⟩ :=
     classical_plateau_boundary_regularity g hdim γ hγ hemb himm u hconf hharm htrace hfinite hmin
@@ -65,7 +73,7 @@ theorem exists_conformal_harmonic_minimizing_disk_iff_hasConformalMinimizingSmoo
         u.IsHarmonic g ∧
         ∀ v : SmoothDisk (I := I) (Q := Q),
           (∀ θ, v.map (diskBoundary θ) = γ.toContinuousLoop θ) →
-            diskArea g u.map ≤ diskArea g v.map) ↔
+            Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map) ↔
       HasConformalMinimizingSmoothInteriorDisk (I := I) (Q := Q) g γ :=
   ⟨hasConformalMinimizingSmoothInteriorDisk_of_conformal_harmonic_minimizing_disk g γ,
     conformal_disk_producer_of_hasConformalMinimizingSmoothInteriorDisk g hdim γ hγ hemb himm⟩
@@ -110,7 +118,7 @@ theorem nonempty_plateauSpanningFrontier_of_smoothInteriorDisk_and_plateauDiskDe
             harmonic := hvharm.mpr hwharm
             minimizing := fun c => ?_ }⟩
   obtain ⟨W, hWtr, hlim⟩ := hdensity c
-  have hbound (j : ℕ) : diskArea g v.map ≤ diskArea g (W j).map := by
+  have hbound (j : ℕ) : Geometry.riemannianDiskArea g v.map ≤ Geometry.riemannianDiskArea g (W j).map := by
     rw [hvare, hwmap]
     exact hmin (W j) (hWtr j)
   exact ge_of_tendsto' hlim hbound

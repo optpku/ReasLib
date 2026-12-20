@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,10 +10,11 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.Restrict
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.SpacesHom
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.ToSpec
-public import ReasLib.CategoryTheory.Sites.Topos.InternalModule
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GlobalSections.ToSpec
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
 
 /-! # Comparison of étale module pushforward with scheme pushforward -/
 

@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RingTheory.JetRename
 import ReasLib.NumberTheory.Adelic.CuspForms.AlgebraicForms
 import ReasLib.RepresentationTheory.Weil.DualPair.DatumLevel
@@ -43,7 +48,7 @@ of Hom(V,T), by restriction of `pairWeil` with characters a, b. -/
 @[simps! apply_apply_coe] def pairWeilFinite := MonoidHom.mk (N :=
   Module.End ℂ (V.hom T).finitePart) ⟨fun p ↦
   .restrict (pairWeil V T a b ((1, Prod.fst p), 1, p.2)) fun _ ↦ (finitePart _).smul_mem _ ∘ by
-  rw [onHom_fin]; apply omega_mem_finitePart, by ext; simp⟩ (by intros; ext; simp [rep_apply_apply])
+  rw [onHom_fin]; apply omega_mem_finitePart, by ext; simp⟩ (by intros; ext; simp [MonoidHom.apply_apply_eq_mul])
 
 variable (n n' κ e) in
 /-- An abstract theta kernel: a smooth representation ω of G × G' on data S and a linear map

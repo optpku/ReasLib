@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.Annulus.PolarCoordinates
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
@@ -91,13 +98,8 @@ theorem radialExtension_lipschitz {F : Circle → Circle} {L : ℝ≥0}
 open MeasureTheory in
 theorem measurable_coe_radialDirection :
     Measurable (fun z : ℂ => (radialDirection z : ℂ)) := by
-  classical
-  have heq : (fun z : ℂ => (radialDirection z : ℂ)) =
-      fun z => if z = 0 then 1 else ‖z‖⁻¹ • z := by
-    funext z
-    by_cases hz : z = 0 <;> simp [radialDirection, hz, NormedSpace.normalize]
-  rw [heq]
-  exact Measurable.ite (measurableSet_singleton (0 : ℂ)) measurable_const
-    (measurable_norm.inv.smul measurable_id)
+  simp_rw [radialDirection_eq_exp_arg]
+  exact Complex.measurable_exp.comp
+    ((Complex.measurable_ofReal.comp Complex.measurable_arg).mul_const _)
 
 end DifferentialGeometry.Topology

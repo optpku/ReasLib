@@ -1,8 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.InnerProductSpace.Energy
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 noncomputable section
@@ -12,165 +19,64 @@ open scoped ContDiff Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.Energy
 
-def timeCutoff (a b t : ℝ) : ℝ :=
-  Real.smoothTransition ((t - a) / (b - a))
-
-def timeCutoffDeriv (a b t : ℝ) : ℝ :=
-  deriv Real.smoothTransition ((t - a) / (b - a)) / (b - a)
-
 def backwardTimeCutoff (a b t : ℝ) : ℝ :=
-  1 - timeCutoff a b t
+  1 - Real.smoothStep a b t
 
 def backwardTimeCutoffDeriv (a b t : ℝ) : ℝ :=
-  -timeCutoffDeriv a b t
-
-theorem contDiff_timeCutoff (a b : ℝ) :
-    ContDiff ℝ ∞ (timeCutoff a b) := by
-  have haffine : ContDiff ℝ ∞ (fun t : ℝ => (t - a) / (b - a)) :=
-    (contDiff_id.sub contDiff_const).div_const _
-  exact (Real.smoothTransition.contDiff (n := (⊤ : ℕ∞))).comp haffine
-
-theorem contDiff_timeCutoffDeriv (a b : ℝ) :
-    ContDiff ℝ ∞ (timeCutoffDeriv a b) := by
-  have hsmooth : ContDiff ℝ ∞ (deriv Real.smoothTransition) := by
-    exact (contDiff_infty_iff_deriv.mp
-      (Real.smoothTransition.contDiff (n := (⊤ : ℕ∞)))).2
-  have haffine : ContDiff ℝ ∞ (fun t : ℝ => (t - a) / (b - a)) :=
-    (contDiff_id.sub contDiff_const).div_const _
-  simpa only [timeCutoffDeriv, Function.comp_apply] using!
-    (hsmooth.comp haffine).div_const (b - a)
-
-theorem hasDerivAt_timeCutoff (a b t : ℝ) :
-    HasDerivAt (timeCutoff a b) (timeCutoffDeriv a b t) t := by
-  have hinner : HasDerivAt (fun s : ℝ => (s - a) / (b - a))
-      (1 / (b - a)) t := by
-    simpa using ((hasDerivAt_id t).sub_const a).div_const (b - a)
-  have houter : HasDerivAt Real.smoothTransition
-      (deriv Real.smoothTransition ((t - a) / (b - a)))
-      ((t - a) / (b - a)) :=
-    ((Real.smoothTransition.contDiff (n := (1 : ℕ∞))).differentiable
-      (by norm_num) _).hasDerivAt
-  simpa only [timeCutoff, timeCutoffDeriv, div_eq_mul_inv, one_mul] using!
-    houter.comp t hinner
+  -Real.smoothPulse a b t
 
 theorem contDiff_backwardTimeCutoff (a b : ℝ) :
     ContDiff ℝ ∞ (backwardTimeCutoff a b) :=
-  contDiff_const.sub (contDiff_timeCutoff a b)
+  contDiff_const.sub (Real.smoothStep.contDiff a b)
 
 theorem contDiff_backwardTimeCutoffDeriv (a b : ℝ) :
     ContDiff ℝ ∞ (backwardTimeCutoffDeriv a b) :=
-  (contDiff_timeCutoffDeriv a b).neg
+  (Real.smoothPulse.contDiff a b).neg
 
 theorem hasDerivAt_backwardTimeCutoff (a b t : ℝ) :
     HasDerivAt (backwardTimeCutoff a b) (backwardTimeCutoffDeriv a b t) t := by
   simpa only [backwardTimeCutoff, backwardTimeCutoffDeriv, zero_sub] using!
-    (hasDerivAt_const t 1).sub (hasDerivAt_timeCutoff a b t)
-
-theorem timeCutoff_mem_Icc (a b t : ℝ) :
-    timeCutoff a b t ∈ Icc (0 : ℝ) 1 :=
-  ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
+    (hasDerivAt_const t 1).sub (Real.smoothStep.hasDerivAt a b t)
 
 theorem backwardTimeCutoff_mem_Icc (a b t : ℝ) :
     backwardTimeCutoff a b t ∈ Icc (0 : ℝ) 1 := by
-  have h := timeCutoff_mem_Icc a b t
-  change 0 ≤ 1 - timeCutoff a b t ∧ 1 - timeCutoff a b t ≤ 1
+  have h := Real.smoothStep.mem_Icc a b t
+  change 0 ≤ 1 - Real.smoothStep a b t ∧ 1 - Real.smoothStep a b t ≤ 1
   exact ⟨by linarith [h.2], by linarith [h.1]⟩
-
-theorem timeCutoff_eq_zero_of_le {a b t : ℝ} (hab : a < b) (ht : t ≤ a) :
-    timeCutoff a b t = 0 := by
-  apply Real.smoothTransition.zero_of_nonpos
-  exact div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht) (sub_nonneg.mpr hab.le)
-
-theorem timeCutoff_eq_zero (a : ℝ) {b : ℝ} (hab : a < b) :
-    timeCutoff a b a = 0 :=
-  timeCutoff_eq_zero_of_le hab le_rfl
-
-theorem timeCutoff_eq_one_of_le {a b t : ℝ} (hab : a < b) (ht : b ≤ t) :
-    timeCutoff a b t = 1 := by
-  apply Real.smoothTransition.one_of_one_le
-  rw [one_le_div (sub_pos.mpr hab)]
-  linarith
 
 theorem backwardTimeCutoff_eq_one_of_le
     {a b t : ℝ} (hab : a < b) (ht : t ≤ a) :
     backwardTimeCutoff a b t = 1 := by
-  rw [backwardTimeCutoff, timeCutoff_eq_zero_of_le hab ht, sub_zero]
+  rw [backwardTimeCutoff, Real.smoothStep.eq_zero hab ht, sub_zero]
 
 theorem backwardTimeCutoff_eq_zero_of_le
     {a b t : ℝ} (hab : a < b) (ht : b ≤ t) :
     backwardTimeCutoff a b t = 0 := by
-  rw [backwardTimeCutoff, timeCutoff_eq_one_of_le hab ht, sub_self]
+  rw [backwardTimeCutoff, Real.smoothStep.eq_one hab ht, sub_self]
 
 theorem backwardTimeCutoff_eq_zero (b : ℝ) {a : ℝ} (hab : a < b) :
     backwardTimeCutoff a b b = 0 :=
   backwardTimeCutoff_eq_zero_of_le hab le_rfl
 
-theorem timeCutoffDeriv_nonneg {a b : ℝ} (hab : a < b) (t : ℝ) :
-    0 ≤ timeCutoffDeriv a b t := by
-  exact div_nonneg Real.smoothTransition.monotone.deriv_nonneg (sub_pos.mpr hab).le
-
 theorem backwardTimeCutoffDeriv_nonpos {a b : ℝ} (hab : a < b) (t : ℝ) :
     backwardTimeCutoffDeriv a b t ≤ 0 := by
-  exact neg_nonpos.mpr (timeCutoffDeriv_nonneg hab t)
+  exact neg_nonpos.mpr (Real.smoothPulse.nonneg hab t)
 
 theorem neg_backwardTimeCutoffDeriv_nonneg
     {a b : ℝ} (hab : a < b) (t : ℝ) :
     0 ≤ -backwardTimeCutoffDeriv a b t := by
   exact neg_nonneg.mpr (backwardTimeCutoffDeriv_nonpos hab t)
 
-private theorem exists_smoothTransition_deriv_bound :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ s : ℝ, |deriv Real.smoothTransition s| ≤ C := by
-  have hsmooth : ContDiff ℝ 1 Real.smoothTransition := by
-    simpa using (Real.smoothTransition.contDiff (n := (1 : ℕ∞)))
-  have hcont : Continuous (deriv Real.smoothTransition) :=
-    hsmooth.continuous_deriv_one
-  obtain ⟨sMax, -, hsMax⟩ :=
-    (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_isMaxOn
-      (Set.nonempty_Icc.2 (by norm_num)) hcont.norm.continuousOn
-  refine ⟨|deriv Real.smoothTransition sMax|, abs_nonneg _, ?_⟩
-  intro s
-  by_cases hs0 : s < 0
-  · have hloc : Real.smoothTransition =ᶠ[nhds s] fun _ => (0 : ℝ) := by
-      filter_upwards [Iio_mem_nhds hs0] with y hy
-      exact Real.smoothTransition.zero_of_nonpos hy.le
-    rw [hloc.deriv_eq, deriv_const, abs_zero]
-    exact abs_nonneg _
-  · by_cases hs1 : 1 < s
-    · have hloc : Real.smoothTransition =ᶠ[nhds s] fun _ => (1 : ℝ) := by
-        filter_upwards [Ioi_mem_nhds hs1] with y hy
-        exact Real.smoothTransition.one_of_one_le hy.le
-      rw [hloc.deriv_eq, deriv_const, abs_zero]
-      exact abs_nonneg _
-    · push Not at hs0 hs1
-      simpa [Real.norm_eq_abs] using
-        (Filter.eventually_principal.mp hsMax s (Set.mem_Icc.2 ⟨hs0, hs1⟩))
-
-theorem exists_timeCutoffDeriv_bound :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {a b : ℝ}, a < b → ∀ t : ℝ,
-      timeCutoffDeriv a b t ≤ C / (b - a) := by
-  obtain ⟨C, hC, hbound⟩ := exists_smoothTransition_deriv_bound
-  refine ⟨C, hC, ?_⟩
-  intro a b hab t
-  have hderiv : deriv Real.smoothTransition ((t - a) / (b - a)) ≤ C :=
-    le_trans (le_abs_self _) (hbound _)
-  exact div_le_div_of_nonneg_right hderiv (sub_pos.mpr hab).le
-
-def timeCutoffDerivConstant : ℝ :=
-  Classical.choose exists_timeCutoffDeriv_bound
+def timeCutoffDerivConstant : ℝ := 2
 
 theorem timeCutoffDerivConstant_nonneg :
     0 ≤ timeCutoffDerivConstant :=
-  (Classical.choose_spec exists_timeCutoffDeriv_bound).1
-
-theorem timeCutoffDeriv_le
-    {a b : ℝ} (hab : a < b) (t : ℝ) :
-    timeCutoffDeriv a b t ≤ timeCutoffDerivConstant / (b - a) :=
-  (Classical.choose_spec exists_timeCutoffDeriv_bound).2 hab t
+  by norm_num [timeCutoffDerivConstant]
 
 theorem neg_backwardTimeCutoffDeriv_le
     {a b : ℝ} (hab : a < b) (t : ℝ) :
     -backwardTimeCutoffDeriv a b t ≤ timeCutoffDerivConstant / (b - a) := by
-  simpa only [backwardTimeCutoffDeriv, neg_neg] using timeCutoffDeriv_le hab t
+  simpa only [backwardTimeCutoffDeriv, timeCutoffDerivConstant, neg_neg] using Real.smoothPulse.le_two_div hab t
 
 theorem timeCutoff_mass_error_intervalIntegral_le
     {mass error outerMass : ℝ → ℝ}
@@ -185,22 +91,22 @@ theorem timeCutoff_mass_error_intervalIntegral_le
     (houterMass_nonneg : ∀ s ∈ Icc a t₁, 0 ≤ outerMass s)
     (hmass_le : ∀ s ∈ Icc a t₁, mass s ≤ outerMass s)
     (herror_le : ∀ s ∈ Icc a t₁, error s ≤ K * outerMass s)
-    (hderiv_le : ∀ s ∈ Icc a t₁, timeCutoffDeriv a t₀ s ≤ D)
+    (hderiv_le : ∀ s ∈ Icc a t₁, Real.smoothPulse a t₀ s ≤ D)
     (houterMass_le : (∫ s in a..t₁, outerMass s) ≤ L) :
     (∫ s in a..t,
-      timeCutoffDeriv a t₀ s * mass s +
-        timeCutoff a t₀ s * (4 * error s)) ≤
+      Real.smoothPulse a t₀ s * mass s +
+        Real.smoothStep a t₀ s * (4 * error s)) ≤
       (D + 4 * K) * L := by
   have hat : a ≤ t := hat₀.le.trans ht₀t
   have hat₁ : a ≤ t₁ := hat.trans htt₁
   let lhs : ℝ → ℝ := fun s =>
-    timeCutoffDeriv a t₀ s * mass s + timeCutoff a t₀ s * (4 * error s)
+    Real.smoothPulse a t₀ s * mass s + Real.smoothStep a t₀ s * (4 * error s)
   let rhs : ℝ → ℝ := fun s => (D + 4 * K) * outerMass s
   have hlhs_cont : ContinuousOn lhs (Icc a t) := by
     have hsubset : Icc a t ⊆ Icc a t₁ := fun s hs => ⟨hs.1, hs.2.trans htt₁⟩
-    exact ((contDiff_timeCutoffDeriv a t₀).continuous.continuousOn.mul
+    exact ((Real.smoothPulse.contDiff a t₀).continuous.continuousOn.mul
       (hmass.mono hsubset)).add
-        ((contDiff_timeCutoff a t₀).continuous.continuousOn.mul
+        ((Real.smoothStep.contDiff a t₀).continuous.continuousOn.mul
           (continuousOn_const.mul (herror.mono hsubset)))
   have hrhs_cont : ContinuousOn rhs (Icc a t) := by
     exact continuousOn_const.mul
@@ -214,17 +120,17 @@ theorem timeCutoff_mass_error_intervalIntegral_le
   have hpoint : ∀ s ∈ Icc a t, lhs s ≤ rhs s := by
     intro s hs
     have hs' : s ∈ Icc a t₁ := ⟨hs.1, hs.2.trans htt₁⟩
-    have htime := timeCutoff_mem_Icc a t₀ s
+    have htime := Real.smoothStep.mem_Icc a t₀ s
     have htime_term :
-        timeCutoffDeriv a t₀ s * mass s ≤ D * outerMass s := by
+        Real.smoothPulse a t₀ s * mass s ≤ D * outerMass s := by
       calc
-        timeCutoffDeriv a t₀ s * mass s ≤ D * mass s :=
+        Real.smoothPulse a t₀ s * mass s ≤ D * mass s :=
           mul_le_mul_of_nonneg_right (hderiv_le s hs') (hmass_nonneg s hs')
         _ ≤ D * outerMass s := mul_le_mul_of_nonneg_left (hmass_le s hs') hD
     have herror_term :
-        timeCutoff a t₀ s * (4 * error s) ≤ 4 * K * outerMass s := by
+        Real.smoothStep a t₀ s * (4 * error s) ≤ 4 * K * outerMass s := by
       calc
-        timeCutoff a t₀ s * (4 * error s) ≤ 1 * (4 * error s) :=
+        Real.smoothStep a t₀ s * (4 * error s) ≤ 1 * (4 * error s) :=
           mul_le_mul_of_nonneg_right htime.2
             (mul_nonneg (by norm_num) (herror_nonneg s hs'))
         _ = 4 * error s := one_mul _
@@ -246,8 +152,8 @@ theorem timeCutoff_mass_error_intervalIntegral_le
       houter_int
   have hcoefficient : 0 ≤ D + 4 * K := add_nonneg hD (mul_nonneg (by norm_num) hK)
   calc
-    (∫ s in a..t, timeCutoffDeriv a t₀ s * mass s +
-        timeCutoff a t₀ s * (4 * error s)) = ∫ s in a..t, lhs s := rfl
+    (∫ s in a..t, Real.smoothPulse a t₀ s * mass s +
+        Real.smoothStep a t₀ s * (4 * error s)) = ∫ s in a..t, lhs s := rfl
     _ ≤ ∫ s in a..t, rhs s := hmono
     _ = (D + 4 * K) * ∫ s in a..t, outerMass s := by
       simp only [rhs, intervalIntegral.integral_const_mul]
@@ -353,24 +259,14 @@ theorem weight_mul_sub_eq_intervalIntegral
     (henergy : ∀ t ∈ Icc a b, HasDerivAt energy (denergy t) t) :
     weight b * energy b - weight a * energy a =
       ∫ t in a..b, dweight t * energy t + weight t * denergy t := by
-  have hweight_cont : ContinuousOn weight (Icc a b) :=
+  have hw : ContinuousOn weight (Icc a b) :=
     fun t ht => (hweight t ht).continuousAt.continuousWithinAt
-  have henergy_cont : ContinuousOn energy (Icc a b) :=
+  have he : ContinuousOn energy (Icc a b) :=
     fun t ht => (henergy t ht).continuousAt.continuousWithinAt
-  have hintegrand : ContinuousOn
-      (fun t => dweight t * energy t + weight t * denergy t) (Icc a b) :=
-    (hdweight.mul henergy_cont).add (hweight_cont.mul hdenergy)
-  have hintegrand_int : IntervalIntegrable
-      (fun t => dweight t * energy t + weight t * denergy t) volume a b := by
-    apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hab] using hintegrand
   symm
-  exact intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
-    (f := fun t => weight t * energy t)
-    (f' := fun t => dweight t * energy t + weight t * denergy t)
-    hab (hweight_cont.mul henergy_cont)
-    (fun t ht => (hweight t ⟨le_of_lt ht.1, le_of_lt ht.2⟩).mul
-      (henergy t ⟨le_of_lt ht.1, le_of_lt ht.2⟩)) hintegrand_int
+  exact intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hab (hw.mul he)
+    (fun t ht => (hweight t (Ioo_subset_Icc_self ht)).mul (henergy t (Ioo_subset_Icc_self ht)))
+    (((hdweight.mul he).add (hw.mul hdenergy)).intervalIntegrable_of_Icc hab)
 
 theorem weight_mul_energy_inequality
     {weight dweight energy denergy dissipation source : ℝ → ℝ} {a b : ℝ}
@@ -394,23 +290,11 @@ theorem weight_mul_energy_inequality
   have hderivative : ContinuousOn
       (fun t => dweight t * energy t + weight t * denergy t) (Icc a b) :=
     (hdweight.mul henergy_cont).add (hweight_cont.mul hdenergy)
-  have hleft_int : IntervalIntegrable
-      (fun t => dweight t * energy t + weight t * denergy t) volume a b := by
-    apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hab] using hderivative
-  have hdiss_int : IntervalIntegrable dissipation volume a b := by
-    apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hab] using hdissipation
-  have hsource_int : IntervalIntegrable source volume a b := by
-    apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hab] using hsource
-  have hmono :
-      (∫ t in a..b,
-        (dweight t * energy t + weight t * denergy t) + dissipation t) ≤
-          ∫ t in a..b, source t :=
-    intervalIntegral.integral_mono_on hab (hleft_int.add hdiss_int) hsource_int henergy
-  rw [intervalIntegral.integral_add hleft_int hdiss_int, ← hidentity] at hmono
-  exact hmono
+  rw [hidentity, ← intervalIntegral.integral_add
+    (hderivative.intervalIntegrable_of_Icc hab) (hdissipation.intervalIntegrable_of_Icc hab)]
+  exact intervalIntegral.integral_mono_on hab
+    ((hderivative.add hdissipation).intervalIntegrable_of_Icc hab)
+    (hsource.intervalIntegrable_of_Icc hab) henergy
 
 theorem intervalIntegral_le_const_mul_sup_rpow
     {lhs mass energy : ℝ → ℝ} {C S theta a b : ℝ}
@@ -595,19 +479,7 @@ theorem norm_sq_sub_eq_intervalIntegral_inner_deriv
     (hu : ∀ t ∈ Icc a b, HasDerivAt u (du t) t) :
     ‖u b‖ ^ 2 - ‖u a‖ ^ 2 =
       ∫ t in a..b, 2 * inner ℝ (u t) (du t) := by
-  have hu_cont : ContinuousOn u (Icc a b) :=
-    fun t ht => (hu t ht).continuousAt.continuousWithinAt
-  have hintegrand : ContinuousOn (fun t => 2 * inner ℝ (u t) (du t)) (Icc a b) :=
-    continuousOn_const.mul (hu_cont.inner hdu)
-  have hintegrand_int : IntervalIntegrable (fun t => 2 * inner ℝ (u t) (du t))
-      volume a b := by
-    apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hab] using hintegrand
-  symm
-  exact intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
-    (f := fun t => ‖u t‖ ^ 2) (f' := fun t => 2 * inner ℝ (u t) (du t)) hab
-    (hu_cont.norm.pow 2)
-    (fun t ht => (hu t ⟨le_of_lt ht.1, le_of_lt ht.2⟩).norm_sq) hintegrand_int
+  exact (intervalIntegral.integral_two_mul_inner_deriv hab hdu hu).symm
 
 theorem weight_mul_norm_sq_sub_eq_intervalIntegral
     {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
@@ -620,29 +492,10 @@ theorem weight_mul_norm_sq_sub_eq_intervalIntegral
     weight b * ‖u b‖ ^ 2 - weight a * ‖u a‖ ^ 2 =
       ∫ t in a..b,
         dweight t * ‖u t‖ ^ 2 + weight t * (2 * inner ℝ (u t) (du t)) := by
-  have hweight_cont : ContinuousOn weight (Icc a b) :=
-    fun t ht => (hweight t ht).continuousAt.continuousWithinAt
-  have hu_cont : ContinuousOn u (Icc a b) :=
-    fun t ht => (hu t ht).continuousAt.continuousWithinAt
-  have hintegrand : ContinuousOn
-      (fun t => dweight t * ‖u t‖ ^ 2 + weight t * (2 * inner ℝ (u t) (du t)))
-      (Icc a b) :=
-    (hdweight.mul (hu_cont.norm.pow 2)).add
-      (hweight_cont.mul (continuousOn_const.mul (hu_cont.inner hdu)))
-  have hintegrand_int : IntervalIntegrable
-      (fun t => dweight t * ‖u t‖ ^ 2 + weight t * (2 * inner ℝ (u t) (du t)))
-      volume a b := by
-    apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hab] using hintegrand
-  symm
-  apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
-    (f := fun t => weight t * ‖u t‖ ^ 2)
-    (f' := fun t => dweight t * ‖u t‖ ^ 2 + weight t * (2 * inner ℝ (u t) (du t)))
-    hab _ _ hintegrand_int
-  · exact hweight_cont.mul (hu_cont.norm.pow 2)
-  · intro t ht
-    exact (hweight t ⟨le_of_lt ht.1, le_of_lt ht.2⟩).mul
-      ((hu t ⟨le_of_lt ht.1, le_of_lt ht.2⟩).norm_sq)
+  have hc : ContinuousOn u (Icc a b) := fun t ht => (hu t ht).continuousAt.continuousWithinAt
+  exact weight_mul_sub_eq_intervalIntegral (energy := fun t => ‖u t‖ ^ 2)
+    (denergy := fun t => 2 * inner ℝ (u t) (du t)) hab hdweight hweight
+    (continuousOn_const.mul (hc.inner hdu)) (fun t ht => (hu t ht).norm_sq)
 
 theorem weight_mul_norm_sq_energy_inequality
     {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
@@ -660,35 +513,11 @@ theorem weight_mul_norm_sq_energy_inequality
         dissipation t ≤ source t) :
     weight b * ‖u b‖ ^ 2 - weight a * ‖u a‖ ^ 2 +
         ∫ t in a..b, dissipation t ≤ ∫ t in a..b, source t := by
-  have hidentity := weight_mul_norm_sq_sub_eq_intervalIntegral
-    hab hdweight hweight hdu hu
-  have hweight_cont : ContinuousOn weight (Icc a b) :=
-    fun t ht => (hweight t ht).continuousAt.continuousWithinAt
-  have hu_cont : ContinuousOn u (Icc a b) :=
-    fun t ht => (hu t ht).continuousAt.continuousWithinAt
-  have hderivative : ContinuousOn
-      (fun t => dweight t * ‖u t‖ ^ 2 + weight t * (2 * inner ℝ (u t) (du t)))
-      (Icc a b) :=
-    (hdweight.mul (hu_cont.norm.pow 2)).add
-      (hweight_cont.mul (continuousOn_const.mul (hu_cont.inner hdu)))
-  have hleft_int : IntervalIntegrable
-      (fun t => dweight t * ‖u t‖ ^ 2 + weight t * (2 * inner ℝ (u t) (du t)))
-      volume a b := by
-    apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hab] using hderivative
-  have hdiss_int : IntervalIntegrable dissipation volume a b := by
-    apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hab] using hdissipation
-  have hsource_int : IntervalIntegrable source volume a b := by
-    apply ContinuousOn.intervalIntegrable
-    simpa [uIcc_of_le hab] using hsource
-  have hmono : (∫ t in a..b,
-      (dweight t * ‖u t‖ ^ 2 + weight t * (2 * inner ℝ (u t) (du t))) +
-        dissipation t) ≤ ∫ t in a..b, source t :=
-    intervalIntegral.integral_mono_on hab (hleft_int.add hdiss_int) hsource_int henergy
-  rw [intervalIntegral.integral_add hleft_int hdiss_int, ← hidentity] at hmono
-  exact hmono
-
+  have hc : ContinuousOn u (Icc a b) := fun t ht => (hu t ht).continuousAt.continuousWithinAt
+  exact weight_mul_energy_inequality (energy := fun t => ‖u t‖ ^ 2)
+    (denergy := fun t => 2 * inner ℝ (u t) (du t)) hab hdweight hweight
+    (continuousOn_const.mul (hc.inner hdu)) (fun t ht => (hu t ht).norm_sq)
+    hdissipation hsource henergy
 
 section
 
@@ -700,33 +529,13 @@ theorem exists_smooth_timeCutoff_eq_one_on_Icc {a b T : ℝ}
       ContDiff ℝ (⊤ : ℕ∞) ζ ∧ HasCompactSupport ζ ∧
       (∀ t, 0 ≤ ζ t) ∧ (∀ t, ζ t ≤ 1) ∧ LipschitzWith K ζ ∧
       ζ 0 = 0 ∧ ζ T = 0 ∧ ∀ t ∈ Icc a b, ζ t = 1 := by
-  let ζ : ℝ → ℝ := fun t => timeCutoff 0 a t * backwardTimeCutoff b T t
-  have hζ : ContDiff ℝ (⊤ : ℕ∞) ζ :=
-    (contDiff_timeCutoff 0 a).mul (contDiff_backwardTimeCutoff b T)
-  have hζc : HasCompactSupport ζ := by
-    refine HasCompactSupport.intro' (K := Icc (0 : ℝ) T) isCompact_Icc isClosed_Icc ?_
-    intro t ht
-    change timeCutoff 0 a t * backwardTimeCutoff b T t = 0
-    by_cases ht0 : t < 0
-    · rw [timeCutoff_eq_zero_of_le ha ht0.le, zero_mul]
-    · have htT : T < t := by
-        by_contra hn
-        exact ht ⟨le_of_not_gt ht0, le_of_not_gt hn⟩
-      rw [backwardTimeCutoff_eq_zero_of_le hb htT.le, mul_zero]
-  obtain ⟨K, hK⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hζc hζ (by simp)
-  refine ⟨ζ, K, hζ, hζc, ?_, ?_, hK, ?_, ?_, ?_⟩
-  · intro t
-    exact mul_nonneg (timeCutoff_mem_Icc 0 a t).1 (backwardTimeCutoff_mem_Icc b T t).1
-  · intro t
-    exact (mul_le_of_le_one_left (backwardTimeCutoff_mem_Icc b T t).1
-      (timeCutoff_mem_Icc 0 a t).2).trans (backwardTimeCutoff_mem_Icc b T t).2
-  · change timeCutoff 0 a 0 * backwardTimeCutoff b T 0 = 0
-    rw [timeCutoff_eq_zero 0 ha, zero_mul]
-  · change timeCutoff 0 a T * backwardTimeCutoff b T T = 0
-    rw [backwardTimeCutoff_eq_zero T hb, mul_zero]
-  · intro t ht
-    change timeCutoff 0 a t * backwardTimeCutoff b T t = 1
-    rw [timeCutoff_eq_one_of_le ha ht.1, backwardTimeCutoff_eq_one_of_le hb ht.2, one_mul]
+  have hζ := Real.smoothWindow.contDiff 0 a b T
+  have hs := Real.smoothWindow.hasCompactSupport ha hb
+  obtain ⟨K, hK⟩ := ContDiff.lipschitzWith_of_hasCompactSupport hs hζ (by simp)
+  exact ⟨_, K, hζ, hs, fun t => (Real.smoothWindow.mem_Icc 0 a b T t).1,
+    fun t => (Real.smoothWindow.mem_Icc 0 a b T t).2, hK,
+    Real.smoothWindow.eq_zero_of_le ha le_rfl, Real.smoothWindow.eq_zero_of_ge hb le_rfl,
+    fun _ => Real.smoothWindow.eq_one ha hb⟩
 
 theorem integral_Icc_le_integral_mul_cutoff {a b : ℝ} {μ : Measure ℝ}
     {E ζ : ℝ → ℝ} (hE : Integrable E μ) (hEpos : ∀ t, 0 ≤ E t)

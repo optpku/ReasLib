@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -257,7 +258,7 @@ lemma ceil_sub_eq_floor_or_ceil_by_fract
       · rw [hrewrite]
         linarith
     have hceil : (⌈a - c⌉ : ℝ) = ⌊a⌋ := Int.ceil_eq_on_Ioc' ⌊a⌋ (a - c) hmem
-    rw [if_pos hle]
+    rw [ite_eq_left hle]
     simpa [a] using hceil
   · have hfract_gt : c < Int.fract a := by
       have hnot : ¬ Int.fract a ≤ c := by
@@ -275,7 +276,7 @@ lemma ceil_sub_eq_floor_or_ceil_by_fract
       · have hsub_le : a - c ≤ a := sub_le_self _ hc_nonneg
         exact hsub_le.trans (Int.le_ceil a)
     have hceil : (⌈a - c⌉ : ℝ) = ⌈a⌉ := Int.ceil_eq_on_Ioc' ⌈a⌉ (a - c) hmem
-    rw [if_neg hle]
+    rw [ite_eq_right hle]
     simpa [a] using hceil
 
 /-- Every entry of the extended fractional-part vector, including the adjoined zero, is nonnegative. -/
@@ -415,7 +416,7 @@ lemma mixingVertexCandidate_succ_eq_ceil_sub_of_last_occurrence
   · have hfrac_le :
         mixingFractionalPart b i ≤ extendedMixingFractionalPart b t := by
       simpa using hmono hle
-    rw [if_pos hle, if_pos hfrac_le]
+    rw [ite_eq_left hle, ite_eq_left hfrac_le]
   · have hlt : t < i.succ := lt_of_not_ge hle
     have hfrac_not_le :
         ¬ mixingFractionalPart b i ≤ extendedMixingFractionalPart b t := by
@@ -431,7 +432,7 @@ lemma mixingVertexCandidate_succ_eq_ceil_sub_of_last_occurrence
         le_antisymm hi_le ht_le
       have : i.succ ≤ t := hlast i.succ heq
       exact hle this
-    rw [if_neg hle, if_neg hfrac_not_le]
+    rw [ite_eq_right hle, ite_eq_right hfrac_not_le]
 
 /-- Every point of the mixing hull satisfies the linear relaxation obtained by dropping tail
 integrality from the mixing set. -/
@@ -1000,11 +1001,11 @@ lemma mixingHull_extremePoint_zero_mem_fractional_values
         rw [ceil_sub_eq_floor_or_ceil_by_fract hy0_nonneg hy0_lt_one i,
           ceil_sub_eq_floor_or_ceil_by_fract hx0_nonneg hx0_lt_one i]
         by_cases hif : mixingFractionalPart b i ≤ x 0
-        · rw [if_pos hif, if_pos (hbranch.2 hif)]
+        · rw [ite_eq_left hif, ite_eq_left (hbranch.2 hif)]
         · have hif' : ¬ mixingFractionalPart b i ≤ x 0 - ε := by
             intro hs
             exact hif (hbranch.1 hs)
-          rw [if_neg hif, if_neg hif']
+          rw [ite_eq_right hif, ite_eq_right hif']
       have hle : (b i : ℝ) - y 0 ≤ y i.succ := by
         rw [hyceil]
         exact Int.le_ceil _
@@ -1058,11 +1059,11 @@ lemma mixingHull_extremePoint_zero_mem_fractional_values
         rw [ceil_sub_eq_floor_or_ceil_by_fract hz0_nonneg hx0_add_ε_lt_one i,
           ceil_sub_eq_floor_or_ceil_by_fract hx0_nonneg hx0_lt_one i]
         by_cases hif : mixingFractionalPart b i ≤ x 0
-        · rw [if_pos hif, if_pos (hbranch.2 hif)]
+        · rw [ite_eq_left hif, ite_eq_left (hbranch.2 hif)]
         · have hif' : ¬ mixingFractionalPart b i ≤ x 0 + ε := by
             intro hs
             exact hif (hbranch.1 hs)
-          rw [if_neg hif, if_neg hif']
+          rw [ite_eq_right hif, ite_eq_right hif']
       have hle : (b i : ℝ) - z 0 ≤ z i.succ := by
         rw [hzceil]
         exact Int.le_ceil _
@@ -1251,7 +1252,7 @@ theorem mixingHull_extremePoints_ncard_eq_fractional_values_ncard
               extendedMixingFractionalPart b (lastIndex c) → s ≤ lastIndex c := by
     intro c hc
     dsimp [lastIndex]
-    rw [dif_pos hc]
+    rw [dite_eq_left hc]
     exact
       let hchoose :=
         Classical.choose_spec

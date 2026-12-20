@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.InverseMetricDifferenceCoefficient
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
@@ -12,7 +19,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleP
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.ComparisonEndomorphismCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.SlotInsertion
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.SlotFibreNormBound
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ProductGridRankLeftBound
 
 open DifferentialGeometry.TensorMetric
   (norm_eq_sqrt_tensorInnerPointwise riemannianFiberNormSq
@@ -69,81 +75,9 @@ private local instance tensorRSRiemannianNormedAddCommGroup
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g r s) :
-    tensorL2Norm (I := I) (M := M) g r s S.toFun ^ 2 =
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  have hfun : S.toFun = fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-      (r := r) (s := s) (x := x) (S.toSection x) := rfl
-  rw [hfun]
-  exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g r s _
-
 end NormedL2Identity
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem norm_le_of_pointwise_fiberNormSq_bound_rs
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (C : SmoothCcTensor g r s) (B : ℝ)
-    (hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g r s x (C.toSection x) ≤ B) :
-    ‖C‖ ^ 2 ≤ B * (riemannianVolumeMeasure (I := I) (M := M) g Set.univ).toReal := by
-  classical
-  have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  rw [SmoothCcTensor.norm_def (I := I) (M := M) C,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s C]
-  have hint : MeasureTheory.Integrable
-      (fun x => riemannianFiberNormSq (I := I) (M := M) g r s x (C.toSection x))
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g r s C
-  calc ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (C.toSection x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g)
-      ≤ ∫ _x, B ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-        refine MeasureTheory.integral_mono hint (MeasureTheory.integrable_const B)
-          (fun x => hpt x)
-    _ = B * (riemannianVolumeMeasure (I := I) (M := M) g Set.univ).toReal := by
-        rw [MeasureTheory.integral_const, smul_eq_mul,
-          MeasureTheory.measureReal_def, mul_comm]
-
-section NormedIntegralBound
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (C : SmoothCcTensor g r s) (F : M → ℝ)
-    (hF_int : MeasureTheory.Integrable F (riemannianVolumeMeasure (I := I) (M := M) g))
-    (hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g r s x (C.toSection x) ≤ F x) :
-    ‖C‖ ^ 2 ≤ ∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  classical
-  rw [SmoothCcTensor.norm_def (I := I) (M := M) C,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s C]
-  have hint : MeasureTheory.Integrable
-      (fun x => riemannianFiberNormSq (I := I) (M := M) g r s x (C.toSection x))
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g r s C
-  exact MeasureTheory.integral_mono hint hF_int (fun x => hpt x)
-
-end NormedIntegralBound
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
@@ -194,7 +128,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 theorem inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (g₀ g₁ : SmoothRiemannianMetric I M) :
     inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁ =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) := by
+      slotInsertEndoCc (I := I) (M := M) g₀ 1 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
@@ -342,7 +276,7 @@ theorem riemannianFiberNormSq_covGrad_inverseMetricDifferenceSlotCoefficient_le
   have hG_nn : 0 ≤ G := norm_nonneg _
   rw [inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g₀ g₁, ← hΛ_def]
   rw [covGrad_toSection_apply (I := I) (M := M) g₀ 2 2
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ) x]
+    (slotInsertEndoCc (I := I) (M := M) g₀ 1 Λ) x]
   refine le_trans
     (Analysis.Sobolev.Tensor.riemannianFiberNormSq_covGradBundleEquiv_le_card_mul_rs
     (I := I) (M := M)
@@ -350,7 +284,7 @@ theorem riemannianFiberNormSq_covGrad_inverseMetricDifferenceSlotCoefficient_le
   · intro v hv
     have hΦ :
         tensorRSCovariantDerivative I M 2 2 (LeviCivita (I := I) g₀)
-            (fun y : M => (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ).toSection y) x v =
+            (fun y : M => (slotInsertEndoCc (I := I) (M := M) g₀ 1 Λ).toSection y) x v =
           slotInsertEndomorphism (I := I) (M := M) 2 0 x
             ((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) := by
       simpa [tensorCovDerivAt_def] using
@@ -509,7 +443,7 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_eq_covGrad_slotInsertEndo
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     covGrad (I := I) (M := M) g₀ 2 2 (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁) =
       covGrad (I := I) (M := M) g₀ 2 2
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)) := by
+        (slotInsertEndoCc (I := I) (M := M) g₀ 1 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)) := by
   rw [inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g₀ g₁]
 
 omit [NeZero (Module.finrank ℝ E)] in

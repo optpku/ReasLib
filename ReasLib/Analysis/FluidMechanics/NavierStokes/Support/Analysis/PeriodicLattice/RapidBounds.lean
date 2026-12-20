@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/RapidBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.DerivativeWords
 
@@ -197,10 +201,7 @@ theorem Algebra.timeDeriv {F : ScalarField} (hF : Algebra F) : Algebra (fullTime
 theorem boundedProfile_of_periodic {h : ℝ → ℝ} (hs : ContDiff ℝ ∞ h)
     (hp : Function.Periodic h 1) : BoundedProfile h := by
   refine ⟨hs, fun k => ?_⟩
-  have hpk : Function.Periodic (iteratedDeriv k h) 1 := by
-    induction k with
-    | zero => exact hp
-    | succ k ih => simpa only [iteratedDeriv_succ] using periodic_deriv ih
+  have hpk := hp.iteratedDeriv k
   have hsk : ContDiff ℝ ∞ (iteratedDeriv k h) := by
     rw [iteratedDeriv_eq_iterate]; exact ContDiff.iterate_deriv _ hs
   obtain ⟨C, hC⟩ := (hpk.isBounded_of_continuous (by norm_num) hsk.continuous).exists_norm_le

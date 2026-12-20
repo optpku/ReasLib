@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.Adeles.AdditiveCharDefs
 import ReasLib.NumberTheory.Shimura.Uniformisation.LieExponential
 import ReasLib.MeasureTheory.FundamentalDomain.Estimates

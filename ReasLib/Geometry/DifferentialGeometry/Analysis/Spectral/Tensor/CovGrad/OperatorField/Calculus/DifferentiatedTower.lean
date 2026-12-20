@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.Contraction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
@@ -8,9 +14,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -44,272 +48,240 @@ theorem covGrad_finset_sum {ι : Type*} (g : SmoothRiemannianMetric I M) (r s : 
   · intro a s ha ih
     rw [Finset.sum_insert ha, Finset.sum_insert ha, covGrad_add, ih]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-theorem castCcTensorRank_finset_sum {ι : Type*} {a b : ℕ} (g : SmoothRiemannianMetric I M)
-    (r : ℕ) (h : a = b) (t : Finset ι) (F : ι → SmoothCcTensor g r a) :
-    castCcTensorRank (g := g) r h (∑ i ∈ t, F i) =
-      ∑ i ∈ t, castCcTensorRank (g := g) r h (F i) := by
-  subst h; rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-theorem castCcTensorRank_heq {a b : ℕ} (g : SmoothRiemannianMetric I M) (r : ℕ)
-    (h : a = b) (W : SmoothCcTensor g r a) : HEq (castCcTensorRank (g := g) r h W) W := by
-  subst h; exact HEq.rfl
-
 def castCcTensorSourceRank {a a' : ℕ} (g : SmoothRiemannianMetric I M) (b : ℕ) (h : a = a')
     (W : SmoothCcTensor g a b) : SmoothCcTensor g a' b :=
   h ▸ W
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M]
     [CompleteSpace E] in
-theorem operatorFieldApplication_castCcTensorRank {a a' b b' : ℕ} (g : SmoothRiemannianMetric I M)
+theorem operatorFieldComposition_castCcTensorRank {a a' b b' : ℕ} (g : SmoothRiemannianMetric I M) (r : ℕ)
     (ha : a = a') (hb : b = b')
-    (Φ : SmoothCcTensor g a b) (V : SmoothCcTensor g 0 a) :
-    castCcTensorRank (g := g) 0 hb (operatorFieldApply (I := I) (M := M) (g := g) a b Φ V) =
-      operatorFieldApply (I := I) (M := M) (g := g) a' b'
-        (castCcTensorSourceRank g b' ha (castCcTensorRank (g := g) a hb Φ))
-        (castCcTensorRank (g := g) 0 ha V) := by
+    (Φ : SmoothCcTensor g a b) (V : SmoothCcTensor g r a) :
+    castCcTensorRank g r hb (ccOperatorFieldComp (I := I) (M := M) g r a b Φ V) =
+      ccOperatorFieldComp (I := I) (M := M) g r a' b'
+        (castCcTensorSourceRank g b' ha (castCcTensorRank g a hb Φ))
+        (castCcTensorRank g r ha V) := by
   subst ha; subst hb; rfl
 
-omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem covGrad_heq_congr (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
-    (h : a = b) {Y : SmoothCcTensor g r a} {Z : SmoothCcTensor g r b} (hYZ : HEq Y Z) :
-    HEq (covGrad g r a Y) (covGrad g r b Z) := by
-  subst h; rw [eq_of_heq hYZ]
-
-omit [BoundarylessManifold I M] [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-theorem iteratedCovGrad_covGrad_comm_heq (g : SmoothRiemannianMetric I M) (r s m : ℕ)
-    (X : SmoothCcTensor g r s) :
-    HEq (iteratedCovGrad g r (s + 1) m (covGrad g r s X))
-      (iteratedCovGrad g r s (m + 1) X) := by
-  induction m with
-  | zero => rw [iteratedCovGrad_zero, iteratedCovGrad_succ, iteratedCovGrad_zero]; exact HEq.rfl
-  | succ k ih =>
-      rw [iteratedCovGrad_succ (g := g) (r := r) (s := s + 1) (j := k) (covGrad g r s X)]
-      rw [iteratedCovGrad_succ (g := g) (r := r) (s := s) (j := k + 1) X]
-      exact covGrad_heq_congr g r (by omega : (s + 1) + k = s + (k + 1)) ih
-
-def IsIteratedCovGradNormalForm (g : SmoothRiemannianMetric I M)
-    (op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p))
-    (p r : ℕ) : Prop :=
-  ∃ Ψ : (k : ℕ) → SmoothCcTensor g (r + k) (r + p),
-    ∀ W : SmoothCcTensor g 0 r,
-      op p r W =
+def IsIteratedCovGradNormalForm (g : SmoothRiemannianMetric I M) (r : ℕ)
+    (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))
+    (p rr : ℕ) : Prop :=
+  ∃ Ψ : (k : ℕ) → SmoothCcTensor g (rr + k) (rr + p),
+    ∀ W : SmoothCcTensor g r rr,
+      op p rr W =
         ∑ k ∈ Finset.range (p + 1),
-          operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + p) (Ψ k)
-            (iteratedCovGrad g 0 r k W)
+          ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
+            (iteratedCovGrad g r rr k W)
+
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem covGrad_normalForm_sum (g : SmoothRiemannianMetric I M) (p r : ℕ)
-    (Ψ : (k : ℕ) → SmoothCcTensor g (r + k) (r + p)) (W : SmoothCcTensor g 0 r) :
-    covGrad (I := I) (M := M) g 0 (r + p)
+theorem covGrad_normalForm_sum (g : SmoothRiemannianMetric I M) (r p rr : ℕ)
+    (Ψ : (k : ℕ) → SmoothCcTensor g (rr + k) (rr + p)) (W : SmoothCcTensor g r rr) :
+    covGrad (I := I) (M := M) g r (rr + p)
         (∑ k ∈ Finset.range (p + 1),
-          operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + p) (Ψ k)
-            (iteratedCovGrad g 0 r k W)) =
+          ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
+            (iteratedCovGrad g r rr k W)) =
       ∑ k ∈ Finset.range (p + 1),
-        (operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + (p + 1))
-            (covGrad (I := I) (M := M) g (r + k) (r + p) (Ψ k)) (iteratedCovGrad g 0 r k W) +
-          operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
-            (slotExtend (I := I) (M := M) g (r + k) (r + p) (Ψ k))
-            (iteratedCovGrad g 0 r (k + 1) W)) := by
+        (ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + (p + 1))
+            (covGrad (I := I) (M := M) g (rr + k) (rr + p) (Ψ k)) (iteratedCovGrad g r rr k W) +
+          ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
+            (slotExtend (I := I) (M := M) g (rr + k) (rr + p) (Ψ k))
+            (iteratedCovGrad g r rr (k + 1) W)) := by
   rw [covGrad_finset_sum]
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [covGrad_operatorFieldApply_eq (I := I) (M := M) g (r + k) (r + p) (Ψ k)
-    (iteratedCovGrad g 0 r k W)]
-  rw [show covGrad (I := I) (M := M) g 0 (r + k) (iteratedCovGrad g 0 r k W) =
-      iteratedCovGrad g 0 r (k + 1) W from (iteratedCovGrad_succ g 0 r k W).symm]
+  rw [covGrad_operatorFieldComposition_eq (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k) (iteratedCovGrad g r rr k W)]
+  rw [show covGrad (I := I) (M := M) g r (rr + k) (iteratedCovGrad g r rr k W) =
+      iteratedCovGrad g r rr (k + 1) W from (iteratedCovGrad_succ g r rr k W).symm]
   rfl
+
 
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem operatorFieldApplication_iteratedCovGrad_succ_of_covGrad (g : SmoothRiemannianMetric I M) (p r k : ℕ)
-    (Ψ : SmoothCcTensor g ((r + 1) + k) ((r + 1) + p)) (W : SmoothCcTensor g 0 r) :
-    castCcTensorRank (g := g) 0 (by omega : (r + 1) + p = r + (p + 1))
-        (operatorFieldApply (I := I) (M := M) (g := g) ((r + 1) + k) ((r + 1) + p) Ψ
-          (iteratedCovGrad g 0 (r + 1) k (covGrad g 0 r W))) =
-      operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
-        (castCcTensorSourceRank g (r + (p + 1)) (by omega : (r + 1) + k = r + (k + 1))
-          (castCcTensorRank (g := g) ((r + 1) + k) (by omega : (r + 1) + p = r + (p + 1)) Ψ))
-        (iteratedCovGrad g 0 r (k + 1) W) := by
-  rw [operatorFieldApplication_castCcTensorRank g (by omega : (r + 1) + k = r + (k + 1))
-    (by omega : (r + 1) + p = r + (p + 1)) Ψ (iteratedCovGrad g 0 (r + 1) k (covGrad g 0 r W))]
+theorem castRankCc_operatorFieldComposition_iteratedCovGrad_covGrad (g : SmoothRiemannianMetric I M) (r p rr k : ℕ)
+    (Ψ : SmoothCcTensor g ((rr + 1) + k) ((rr + 1) + p)) (W : SmoothCcTensor g r rr) :
+    castCcTensorRank g r (by omega : (rr + 1) + p = rr + (p + 1))
+        (ccOperatorFieldComp (I := I) (M := M) g r ((rr + 1) + k) ((rr + 1) + p) Ψ
+          (iteratedCovGrad g r (rr + 1) k (covGrad g r rr W))) =
+      ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
+        (castCcTensorSourceRank g (rr + (p + 1)) (by omega : (rr + 1) + k = rr + (k + 1))
+          (castCcTensorRank g ((rr + 1) + k) (by omega : (rr + 1) + p = rr + (p + 1)) Ψ))
+        (iteratedCovGrad g r rr (k + 1) W) := by
+  rw [operatorFieldComposition_castCcTensorRank g r (by omega : (rr + 1) + k = rr + (k + 1))
+    (by omega : (rr + 1) + p = rr + (p + 1)) Ψ (iteratedCovGrad g r (rr + 1) k (covGrad g r rr W))]
   congr 1
   apply eq_of_heq
-  refine HEq.trans ?_ (iteratedCovGrad_covGrad_comm_heq g 0 r k W)
-  exact castCcTensorRank_heq g 0 (by omega : (r + 1) + k = r + (k + 1))
-    (iteratedCovGrad g 0 (r + 1) k (covGrad g 0 r W))
+  refine HEq.trans ?_ (iteratedCovGrad_covGrad_comm_heq g r rr k W)
+  exact castCcTensorRank_heq g r (by omega : (rr + 1) + k = rr + (k + 1))
+    (iteratedCovGrad g r (rr + 1) k (covGrad g r rr W))
+
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem isIteratedCovGradNormalForm_succ (g : SmoothRiemannianMetric I M)
-    (op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p))
-    (covGrad_op : ∀ (p r : ℕ) (W : SmoothCcTensor g 0 r),
-      covGrad g 0 (r + p) (op p r W) =
-        op (p + 1) r W +
-          castCcTensorRank (g := g) 0 (by omega : (r + 1) + p = r + (p + 1))
-            (op p (r + 1) (covGrad g 0 r W)))
-    (p : ℕ) (hp : ∀ r, IsIteratedCovGradNormalForm (I := I) (M := M) g op p r) (r : ℕ) :
-    IsIteratedCovGradNormalForm (I := I) (M := M) g op (p + 1) r := by
+theorem isIteratedCovGradNormalForm_succ (g : SmoothRiemannianMetric I M) (r : ℕ)
+    (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))
+    (covGrad_op : ∀ (p rr : ℕ) (W : SmoothCcTensor g r rr),
+      covGrad g r (rr + p) (op p rr W) =
+        op (p + 1) rr W +
+          castCcTensorRank g r (by omega : (rr + 1) + p = rr + (p + 1))
+            (op p (rr + 1) (covGrad g r rr W)))
+    (p : ℕ) (hp : ∀ rr, IsIteratedCovGradNormalForm (I := I) (M := M) g r op p rr) (rr : ℕ) :
+    IsIteratedCovGradNormalForm (I := I) (M := M) g r op (p + 1) rr := by
   classical
-  obtain ⟨Ψr, hΨr⟩ := hp r
-  obtain ⟨Ψr1, hΨr1⟩ := hp (r + 1)
-  set Tk : (k : ℕ) → SmoothCcTensor g (r + (k + 1)) (r + (p + 1)) := fun k =>
-    slotExtend (I := I) (M := M) g (r + k) (r + p) (Ψr k) -
-      castCcTensorSourceRank g (r + (p + 1)) (by omega : (r + 1) + k = r + (k + 1))
-        (castCcTensorRank (g := g) ((r + 1) + k) (by omega : (r + 1) + p = r + (p + 1)) (Ψr1 k))
+  obtain ⟨Ψr, hΨr⟩ := hp rr
+  obtain ⟨Ψr1, hΨr1⟩ := hp (rr + 1)
+  set Tk : (k : ℕ) → SmoothCcTensor g (rr + (k + 1)) (rr + (p + 1)) := fun k =>
+    slotExtend (I := I) (M := M) g (rr + k) (rr + p) (Ψr k) -
+      castCcTensorSourceRank g (rr + (p + 1)) (by omega : (rr + 1) + k = rr + (k + 1))
+        (castCcTensorRank g ((rr + 1) + k) (by omega : (rr + 1) + p = rr + (p + 1)) (Ψr1 k))
     with hTk_def
   refine ⟨fun j => match j with
-    | 0 => covGrad (I := I) (M := M) g (r + 0) (r + p) (Ψr 0)
+    | 0 => covGrad (I := I) (M := M) g (rr + 0) (rr + p) (Ψr 0)
     | (k + 1) =>
-        (if k + 1 < p + 1 then covGrad (I := I) (M := M) g (r + (k + 1)) (r + p) (Ψr (k + 1)) else
+        (if k + 1 < p + 1 then covGrad (I := I) (M := M) g (rr + (k + 1)) (rr + p) (Ψr (k + 1)) else
           0)
           + Tk k, ?_⟩
   intro W
-  have hrec : op (p + 1) r W =
-      covGrad g 0 (r + p) (op p r W) -
-        castCcTensorRank (g := g) 0 (by omega : (r + 1) + p = r + (p + 1))
-          (op p (r + 1) (covGrad g 0 r W)) := by
-    rw [covGrad_op p r W]; abel
+  have hrec : op (p + 1) rr W =
+      covGrad g r (rr + p) (op p rr W) -
+        castCcTensorRank g r (by omega : (rr + 1) + p = rr + (p + 1))
+          (op p (rr + 1) (covGrad g r rr W)) := by
+    rw [covGrad_op p rr W]; abel
   rw [hrec, hΨr W]
-  rw [covGrad_normalForm_sum (I := I) (M := M) g p r Ψr W]
-  rw [hΨr1 (covGrad g 0 r W), castCcTensorRank_finset_sum]
+  rw [covGrad_normalForm_sum (I := I) (M := M) g r p rr Ψr W]
+  rw [hΨr1 (covGrad g r rr W), castCcTensorRank_finset_sum]
   rw [show (∑ k ∈ Finset.range (p + 1),
-        castCcTensorRank (g := g) 0 (by omega : (r + 1) + p = r + (p + 1))
-          (operatorFieldApply (I := I) (M := M) (g := g) ((r + 1) + k) ((r + 1) + p) (Ψr1 k)
-            (iteratedCovGrad g 0 (r + 1) k (covGrad g 0 r W)))) =
+        castCcTensorRank g r (by omega : (rr + 1) + p = rr + (p + 1))
+          (ccOperatorFieldComp (I := I) (M := M) g r ((rr + 1) + k) ((rr + 1) + p) (Ψr1 k)
+            (iteratedCovGrad g r (rr + 1) k (covGrad g r rr W)))) =
       ∑ k ∈ Finset.range (p + 1),
-        operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
-          (castCcTensorSourceRank g (r + (p + 1)) (by omega : (r + 1) + k = r + (k + 1))
-            (castCcTensorRank (g := g) ((r + 1) + k) (by omega : (r + 1) + p = r + (p + 1))
-              (Ψr1 k)))
-          (iteratedCovGrad g 0 r (k + 1) W) from
+        ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
+          (castCcTensorSourceRank g (rr + (p + 1)) (by omega : (rr + 1) + k = rr + (k + 1))
+            (castCcTensorRank g ((rr + 1) + k) (by omega : (rr + 1) + p = rr + (p + 1)) (Ψr1 k)))
+          (iteratedCovGrad g r rr (k + 1) W) from
     Finset.sum_congr rfl (fun k _ =>
-      operatorFieldApplication_iteratedCovGrad_succ_of_covGrad (I := I) (M := M) g p r k (Ψr1 k) W)]
+      castRankCc_operatorFieldComposition_iteratedCovGrad_covGrad (I := I) (M := M) g r p rr k (Ψr1 k) W)]
   rw [Finset.sum_add_distrib]
   rw [Finset.sum_range_succ' (fun j =>
-    operatorFieldApply (I := I) (M := M) (g := g) (r + j) (r + (p + 1))
+    ccOperatorFieldComp (I := I) (M := M) g r (rr + j) (rr + (p + 1))
       ((match j with
-        | 0 => covGrad (I := I) (M := M) g (r + 0) (r + p) (Ψr 0)
+        | 0 => covGrad (I := I) (M := M) g (rr + 0) (rr + p) (Ψr 0)
         | (k + 1) =>
-            (if k + 1 < p + 1 then covGrad (I := I) (M := M) g (r + (k + 1)) (r + p) (Ψr (k + 1))
+            (if k + 1 < p + 1 then covGrad (I := I) (M := M) g (rr + (k + 1)) (rr + p) (Ψr (k + 1))
               else 0) + Tk k))
-      (iteratedCovGrad g 0 r j W)) (p + 1)]
+      (iteratedCovGrad g r rr j W)) (p + 1)]
   rw [show (∑ k ∈ Finset.range (p + 1),
-        operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
-          ((if k + 1 < p + 1 then covGrad (I := I) (M := M) g (r + (k + 1)) (r + p) (Ψr (k + 1))
+        ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
+          ((if k + 1 < p + 1 then covGrad (I := I) (M := M) g (rr + (k + 1)) (rr + p) (Ψr (k + 1))
             else 0) + Tk k)
-          (iteratedCovGrad g 0 r (k + 1) W)) =
+          (iteratedCovGrad g r rr (k + 1) W)) =
       (∑ k ∈ Finset.range (p + 1),
-        operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
-          (if k + 1 < p + 1 then covGrad (I := I) (M := M) g (r + (k + 1)) (r + p) (Ψr (k + 1))
+        ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
+          (if k + 1 < p + 1 then covGrad (I := I) (M := M) g (rr + (k + 1)) (rr + p) (Ψr (k + 1))
             else 0)
-          (iteratedCovGrad g 0 r (k + 1) W)) +
+          (iteratedCovGrad g r rr (k + 1) W)) +
       (∑ k ∈ Finset.range (p + 1),
-        operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1)) (Tk k)
-          (iteratedCovGrad g 0 r (k + 1) W)) from by
+        ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1)) (Tk k)
+          (iteratedCovGrad g r rr (k + 1) W)) from by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [operatorFieldApplication_add_left]]
+    rw [operatorFieldComposition_add_left]]
   rw [show (∑ k ∈ Finset.range (p + 1),
-        operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1)) (Tk k)
-          (iteratedCovGrad g 0 r (k + 1) W)) =
+        ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1)) (Tk k)
+          (iteratedCovGrad g r rr (k + 1) W)) =
       (∑ k ∈ Finset.range (p + 1),
-        operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
-          (slotExtend (I := I) (M := M) g (r + k) (r + p) (Ψr k))
-          (iteratedCovGrad g 0 r (k + 1) W)) -
+        ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
+          (slotExtend (I := I) (M := M) g (rr + k) (rr + p) (Ψr k))
+          (iteratedCovGrad g r rr (k + 1) W)) -
       (∑ k ∈ Finset.range (p + 1),
-        operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
-          (castCcTensorSourceRank g (r + (p + 1)) (by omega : (r + 1) + k = r + (k + 1))
-            (castCcTensorRank (g := g) ((r + 1) + k) (by omega : (r + 1) + p = r + (p + 1))
-              (Ψr1 k)))
-          (iteratedCovGrad g 0 r (k + 1) W)) from by
+        ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
+          (castCcTensorSourceRank g (rr + (p + 1)) (by omega : (rr + 1) + k = rr + (k + 1))
+            (castCcTensorRank g ((rr + 1) + k) (by omega : (rr + 1) + p = rr + (p + 1)) (Ψr1 k)))
+          (iteratedCovGrad g r rr (k + 1) W)) from by
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [hTk_def, operatorFieldApplication_sub_left]]
+    rw [hTk_def, operatorFieldComposition_sub_left]]
   rw [show (∑ k ∈ Finset.range (p + 1),
-        operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
-          (if k + 1 < p + 1 then covGrad (I := I) (M := M) g (r + (k + 1)) (r + p) (Ψr (k + 1))
+        ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
+          (if k + 1 < p + 1 then covGrad (I := I) (M := M) g (rr + (k + 1)) (rr + p) (Ψr (k + 1))
             else 0)
-          (iteratedCovGrad g 0 r (k + 1) W)) =
+          (iteratedCovGrad g r rr (k + 1) W)) =
       ∑ k ∈ Finset.range p,
-        operatorFieldApply (I := I) (M := M) (g := g) (r + (k + 1)) (r + (p + 1))
-          (covGrad (I := I) (M := M) g (r + (k + 1)) (r + p) (Ψr (k + 1)))
-          (iteratedCovGrad g 0 r (k + 1) W) from by
+        ccOperatorFieldComp (I := I) (M := M) g r (rr + (k + 1)) (rr + (p + 1))
+          (covGrad (I := I) (M := M) g (rr + (k + 1)) (rr + p) (Ψr (k + 1)))
+          (iteratedCovGrad g r rr (k + 1) W) from by
     rw [Finset.sum_range_succ]
-    rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), operatorFieldApplication_zero_left, add_zero]
+    rw [ite_eq_right (by omega : ¬ (p + 1 < p + 1)), operatorFieldComposition_zero_left, add_zero]
     refine Finset.sum_congr rfl (fun k hk => ?_)
     rw [ite_eq_left (by simp only [Finset.mem_range] at hk; omega : k + 1 < p + 1)]]
   rw [Finset.sum_range_succ' (fun k =>
-    operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + (p + 1))
-      (covGrad (I := I) (M := M) g (r + k) (r + p) (Ψr k)) (iteratedCovGrad g 0 r k W)) p]
+    ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + (p + 1))
+      (covGrad (I := I) (M := M) g (rr + k) (rr + p) (Ψr k)) (iteratedCovGrad g r rr k W)) p]
   abel
+
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem normalForm_zero (g : SmoothRiemannianMetric I M)
-    (op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p))
-    (r : ℕ) (Φ₀ : SmoothCcTensor g (r + 0) (r + 0))
-    (hbase : ∀ W : SmoothCcTensor g 0 r, op 0 r W = operatorFieldApply (I := I) (M := M) (g := g)
-      (r + 0) (r + 0) Φ₀ W) :
-    IsIteratedCovGradNormalForm (I := I) (M := M) g op 0 r := by
+theorem normalForm_zero (g : SmoothRiemannianMetric I M) (r : ℕ)
+    (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))
+    (rr : ℕ) (Φ₀ : SmoothCcTensor g (rr + 0) (rr + 0))
+    (hbase : ∀ W : SmoothCcTensor g r rr,
+      op 0 rr W = ccOperatorFieldComp (I := I) (M := M) g r (rr + 0) (rr + 0) Φ₀ W) :
+    IsIteratedCovGradNormalForm (I := I) (M := M) g r op 0 rr := by
   refine ⟨fun k => match k with | 0 => Φ₀ | (_ + 1) => 0, fun W => ?_⟩
   rw [hbase W, Finset.sum_range_one]
   rfl
 
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem normalForm_of_base (g : SmoothRiemannianMetric I M)
-    (op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p))
-    (covGrad_op : ∀ (p r : ℕ) (W : SmoothCcTensor g 0 r),
-      covGrad g 0 (r + p) (op p r W) =
-        op (p + 1) r W +
-          castCcTensorRank (g := g) 0 (by omega : (r + 1) + p = r + (p + 1))
-            (op p (r + 1) (covGrad g 0 r W)))
-    (Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0))
-    (hbase : ∀ (r : ℕ) (W : SmoothCcTensor g 0 r),
-      op 0 r W = operatorFieldApply (I := I) (M := M) (g := g) (r + 0) (r + 0) (Φ₀ r) W)
-    (p : ℕ) : ∀ r : ℕ, IsIteratedCovGradNormalForm (I := I) (M := M) g op p r := by
-  induction p with
-  | zero => exact fun r => normalForm_zero (I := I) (M := M) g op r (Φ₀ r) (hbase r)
-  | succ p ih => exact fun r => isIteratedCovGradNormalForm_succ (I := I) (M := M) g op covGrad_op p
-                                  ih r
 
 omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem exists_jet_bound_of_normalForm (g : SmoothRiemannianMetric I M)
-    (op : ∀ (p r : ℕ), SmoothCcTensor g 0 r → SmoothCcTensor g 0 (r + p))
-    (p r : ℕ) (hNF : IsIteratedCovGradNormalForm (I := I) (M := M) g op p r) :
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem normalForm_of_base (g : SmoothRiemannianMetric I M) (r : ℕ)
+    (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))
+    (covGrad_op : ∀ (p rr : ℕ) (W : SmoothCcTensor g r rr),
+      covGrad g r (rr + p) (op p rr W) =
+        op (p + 1) rr W +
+          castCcTensorRank g r (by omega : (rr + 1) + p = rr + (p + 1))
+            (op p (rr + 1) (covGrad g r rr W)))
+    (Φ₀ : ∀ rr : ℕ, SmoothCcTensor g (rr + 0) (rr + 0))
+    (hbase : ∀ (rr : ℕ) (W : SmoothCcTensor g r rr),
+      op 0 rr W = ccOperatorFieldComp (I := I) (M := M) g r (rr + 0) (rr + 0) (Φ₀ rr) W)
+    (p : ℕ) : ∀ rr : ℕ, IsIteratedCovGradNormalForm (I := I) (M := M) g r op p rr := by
+  induction p with
+  | zero => exact fun rr => normalForm_zero (I := I) (M := M) g r op rr (Φ₀ rr) (hbase rr)
+  | succ p ih => exact fun rr => isIteratedCovGradNormalForm_succ (I := I) (M := M) g r op covGrad_op p ih rr
+
+
+omit [BoundarylessManifold I M] [CompleteSpace E] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem exists_jet_bound_of_normalForm (g : SmoothRiemannianMetric I M) (r : ℕ)
+    (op : ∀ (p rr : ℕ), SmoothCcTensor g r rr → SmoothCcTensor g r (rr + p))
+    (p rr : ℕ) (hNF : IsIteratedCovGradNormalForm (I := I) (M := M) g r op p rr) :
     ∃ kappa : ℝ, 0 ≤ kappa ∧
-      ∀ (W : SmoothCcTensor g 0 r) (x : M),
-        riemannianFiberNormSq (I := I) (M := M) g 0 (r + p) x ((op p r W).toSection x) ≤
+      ∀ (W : SmoothCcTensor g r rr) (x : M),
+        riemannianFiberNormSq (I := I) (M := M) g r (rr + p) x ((op p rr W).toSection x) ≤
           kappa * ∑ q ∈ Finset.range (p + 1),
-            riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
-              ((iteratedCovGrad g 0 r q W).toSection x) := by
+            riemannianFiberNormSq (I := I) (M := M) g r (rr + q) x
+              ((iteratedCovGrad g r rr q W).toSection x) := by
   classical
   obtain ⟨Ψ, hΨ⟩ := hNF
   choose C hC_nn hC using fun k =>
-    exists_uniform_riemannianFiberNormSq_operatorFieldApplication_le (I := I) (M := M) (g := g) (r + k) (r + p) (Ψ k)
+    exists_uniform_riemannianFiberNormSq_operatorFieldComposition_le (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
   refine ⟨(p + 1 : ℝ) * ∑ k ∈ Finset.range (p + 1), C k,
     mul_nonneg (by positivity) (Finset.sum_nonneg fun k _ => hC_nn k), fun W x => ?_⟩
-  set a : ℕ → ℝ := fun k => riemannianFiberNormSq (I := I) (M := M) g 0 (r + k) x
-    ((iteratedCovGrad g 0 r k W).toSection x) with ha_def
+  set a : ℕ → ℝ := fun k => riemannianFiberNormSq (I := I) (M := M) g r (rr + k) x
+    ((iteratedCovGrad g r rr k W).toSection x) with ha_def
   have ha_nn : ∀ k, 0 ≤ a k := fun k =>
-    riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + k) x _
+    riemannianFiberNormSq_nonneg (I := I) (M := M) g r (rr + k) x _
   rw [hΨ W, SmoothCcTensor.toSection_sum_apply]
-  refine le_trans (riemannianFiberNormSq_sum_le_card_mul (I := I) (M := M) g 0 (r + p) x
+  refine le_trans (riemannianFiberNormSq_sum_le_card_mul (I := I) (M := M) g r (rr + p) x
     (Finset.range (p + 1))
-    (fun k => (operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + p) (Ψ k)
-      (iteratedCovGrad g 0 r k W)).toSection x)) ?_
+    (fun k => (ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
+      (iteratedCovGrad g r rr k W)).toSection x)) ?_
   rw [Finset.card_range]
   have hsummand : ∀ k ∈ Finset.range (p + 1),
-      riemannianFiberNormSq (I := I) (M := M) g 0 (r + p) x
-          ((operatorFieldApply (I := I) (M := M) (g := g) (r + k) (r + p) (Ψ k)
-            (iteratedCovGrad g 0 r k W)).toSection x) ≤ C k * a k := fun k _ => hC k _ x
+      riemannianFiberNormSq (I := I) (M := M) g r (rr + p) x
+          ((ccOperatorFieldComp (I := I) (M := M) g r (rr + k) (rr + p) (Ψ k)
+            (iteratedCovGrad g r rr k W)).toSection x) ≤ C k * a k := fun k _ => hC k _ x
   refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hsummand) (by positivity)) ?_
   have hCa_le : (∑ k ∈ Finset.range (p + 1), C k * a k) ≤
       (∑ k ∈ Finset.range (p + 1), C k) * ∑ k ∈ Finset.range (p + 1), a k := by

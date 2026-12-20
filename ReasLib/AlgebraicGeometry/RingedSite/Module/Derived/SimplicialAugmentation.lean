@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,7 +11,9 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.SimplicialLowerShriek
 public import ReasLib.CategoryTheory.Localization.FormalIso
 public import ReasLib.AlgebraicTopology.SimplicialObject.Augmentation
-public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.AlternatingFace
+public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.ExtraDegeneracy
+public import ReasLib.AlgebraicTopology.SimplicialObject.Augmented.LastExtraDegeneracy.Homotopy
+public import ReasLib.AlgebraicTopology.SimplicialObject.DoldKan.UnderlyingHomotopyEquivalence
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

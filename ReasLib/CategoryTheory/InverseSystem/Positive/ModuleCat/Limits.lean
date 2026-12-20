@@ -2,12 +2,12 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Limits
-public import ReasLib.CategoryTheory.InverseSystem.Positive.Limits
 public import ReasLib.CategoryTheory.InverseSystem.Positive.ModuleCat
 public import ReasLib.CategoryTheory.InverseSystem.OrderDual.ModuleCat.Limits
 

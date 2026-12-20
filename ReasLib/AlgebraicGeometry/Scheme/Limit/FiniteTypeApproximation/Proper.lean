@@ -2,14 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation
 public import ReasLib.AlgebraicGeometry.Scheme.Limit.FiniteTypeApproximation.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.Proper
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
 /-!
 # Finite-presentation approximation of proper morphisms

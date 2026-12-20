@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeQuadraticBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ConvexPerturbationC2
@@ -83,22 +89,6 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDer
   rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem connectionDifference_cocycle (gA gB gC : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    PDE.DeTurck.connectionDifference (I := I) gA gB x u v + PDE.DeTurck.connectionDifference (I := I) gB gC x u v =
-      PDE.DeTurck.connectionDifference (I := I) gA gC x u v := by
-  classical
-  have hσ := smoothExtensionTangent_mdiff (I := I) x u x
-  have hu : smoothExtensionTangent (I := I) x u x = u :=
-    smoothExtensionTangent_eq (I := I) x u
-  rw [← hu]
-  rw [PDE.DeTurck.connectionDifference_apply (I := I) gA gB hσ v,
-    PDE.DeTurck.connectionDifference_apply (I := I) gB gC hσ v,
-    PDE.DeTurck.connectionDifference_apply (I := I) gA gC hσ v]
-  abel
-
-omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem deTurckLieCovariantDerivativeA_backgroundSplit
@@ -127,7 +117,7 @@ theorem deTurckLieCovariantDerivativeA_backgroundSplit
     change PDE.DeTurck.connectionDifference (I := I) g₁ g₀ b (P b) (Q b) =
       PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b)
         + PDE.DeTurck.connectionDifference (I := I) g_bg g₀ b (P b) (Q b)
-    exact (connectionDifference_cocycle (I := I) g₁ g_bg g₀ b (P b) (Q b)).symm
+    exact PDE.DeTurck.connectionDifference_cocycle g_bg g₁ g₀ b (P b) (Q b)
   have hadd := (LeviCivita (I := I) g₀).isCovariantDerivativeOnUniv.add
     (σ := fun b : M => PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b (P b) (Q b))
     (σ' := fun b : M => PDE.DeTurck.connectionDifference (I := I) g_bg g₀ b (P b) (Q b)) hσ hσB
@@ -205,9 +195,9 @@ theorem deTurckLieCovariantDerivativeA_backgroundSplit
           ((LeviCivita (I := I) g₀).toFun P x (X x)) (Q x)
         - PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x
             ((LeviCivita (I := I) g₀).toFun P x (X x)) (Q x) := by
-    have h := connectionDifference_cocycle (I := I) g₁ g_bg g₀ x
+    have h := PDE.DeTurck.connectionDifference_cocycle g_bg g₁ g₀ x
       ((LeviCivita (I := I) g₀).toFun P x (X x)) (Q x)
-    rw [← h]
+    rw [h]
     abel
   have hT3c : PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x (P x)
       ((LeviCivita (I := I) g₀).toFun Q x (X x))
@@ -215,9 +205,9 @@ theorem deTurckLieCovariantDerivativeA_backgroundSplit
           ((LeviCivita (I := I) g₀).toFun Q x (X x))
         - PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x (P x)
             ((LeviCivita (I := I) g₀).toFun Q x (X x)) := by
-    have h := connectionDifference_cocycle (I := I) g₁ g_bg g₀ x (P x)
+    have h := PDE.DeTurck.connectionDifference_cocycle g_bg g₁ g₀ x (P x)
       ((LeviCivita (I := I) g₀).toFun Q x (X x))
-    rw [← h]
+    rw [h]
     abel
   have hA : covDerivConnectionDifference (I := I) g₀ g₁ X Q P x
       = (LeviCivita (I := I) g₀).toFun
@@ -280,7 +270,7 @@ theorem deTurckLieConnectionDifferenceDerivativeCovKernel_backgroundSplit (g₀ 
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.PDE.DeTurck.RicciLinearization
   (metricPerturbationPath convexPerturbation metricPerturbationPath_inner_of_mem convexPerturbation_gFibreOpBound_abs
-    abs_convex_smallConstant_lt_one metricPerturbationPathDomain)
+    abs_convex_smallConstant_lt_one )
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_cauchy_schwarz_sq)
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,8 +12,7 @@ public import Mathlib.Algebra.Homology.BifunctorShift
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import ReasLib.Algebra.Homology.HomotopyCategory.Lift
 public import ReasLib.Algebra.Homology.HomotopyCategory.TotalFunctor
-public import ReasLib.Algebra.Homology.HomotopyCategory.TotalFunctor.Triangulated
-public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso
+public import Mathlib.Algebra.Homology.DerivedCategory.Fractions
 public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import Mathlib.Tactic.CrossRefAttribute

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -18,26 +25,9 @@ theorem exists_finite_smoothBumpCovering {K U : Set M}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
     ∃ (ι : Type uM) (_ : Fintype ι) (b : SmoothBumpCovering ι I M K),
       b.IsSubordinate (fun _ => U) := by
-  classical
-  have hb : ∀ x : K, ∃ b : SmoothBumpFunction I x.val, tsupport b ⊆ U := by
-    intro x
-    obtain ⟨b, _, hb⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := I) x.val).mem_iff.mp
-      (hU.mem_nhds (hKU x.property))
-    exact ⟨b, hb⟩
-  choose b hb using hb
-  let O : K → Set M := fun x => interior {y | b x y = 1}
-  have hO : ∀ x, IsOpen (O x) := fun _ => isOpen_interior
-  have hcover : K ⊆ ⋃ x : K, O x := by
-    intro x hx
-    refine mem_iUnion.mpr ⟨⟨x, hx⟩, ?_⟩
-    exact mem_interior_iff_mem_nhds.mpr (b ⟨x,hx⟩).eventuallyEq_one
-  obtain ⟨s, hs⟩ := hK.elim_finite_subcover O hO hcover
-  refine ⟨↥s, inferInstance, ⟨fun i => i.val.val, fun i => b i.val,
-    fun i => i.val.property, locallyFinite_of_finite _, ?_⟩, fun i => hb i.val⟩
-  intro x hx
-  obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (hs hx)
-  refine ⟨⟨i,hi⟩, ?_⟩
-  exact mem_of_superset ((hO i).mem_nhds hxi) interior_subset
+  obtain ⟨t, b, hb⟩ := hK.exists_finite_smoothBumpCovering (I := I) (fun _ => U)
+    fun _ hx => hU.mem_nhds (hKU hx)
+  exact ⟨↥t, inferInstance, b, fun i => (hb i).2⟩
 
 variable {I}
 section LocalizedCharts
@@ -50,7 +40,7 @@ def localizedChartMap (b : SmoothBumpCovering ι I M K) (x : M) : ι → E :=
 
 theorem contMDiff_localizedChartMap (b : SmoothBumpCovering ι I M K) :
     ContMDiff I 𝓘(ℝ, ι → E) ∞ (localizedChartMap b) :=
-  contMDiff_pi_space.mpr fun i => (b i).contMDiff_smul contMDiffOn_extChartAt
+  contMDiff_pi_module_iff.mpr fun i => (b i).contMDiff_smul contMDiffOn_extChartAt
 
 
 theorem proj_mfderiv_localizedChartMap (b : SmoothBumpCovering ι I M K)

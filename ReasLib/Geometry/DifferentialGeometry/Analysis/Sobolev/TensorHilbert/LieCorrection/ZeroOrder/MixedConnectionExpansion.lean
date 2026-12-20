@@ -1,6 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.L2JetBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PairTrace
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Jets
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.Splitting
 
 noncomputable section
@@ -29,194 +34,25 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-def reindexedPureTrace (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ)
-    (σ : Equiv.Perm (Fin (p + 2))) : SmoothCcTensor g₀ (p + 2) p :=
-  reindexCoefficientInputSlots (I := I) (M := M) g₀ (p + 2) p
-    (pureTrace (I := I) (M := M) g₀ g₁ p) σ
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem reindexedPureTrace_toSection (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ)
     (σ : Equiv.Perm (Fin (p + 2))) (x : M) :
     (show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ).toSection x) =
+      (reindexedPureTrace g₀ g₁ p σ).toSection x) =
       lieCorrectionZeroTraceStep (I := I) g₁ p σ x := by
   apply ContinuousLinearMap.ext
   intro D
   rw [show
       ((show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
-        (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ).toSection x) D) =
+        (reindexedPureTrace g₀ g₁ p σ).toSection x) D) =
         reindexCoefficientInputSlotsFiber (I := I) (p + 2) p σ x
           (show Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SSpace p I x from
-            (pureTrace (I := I) (M := M) g₀ g₁ p).toSection x) D from rfl]
+            (pureTrace g₀ g₁ p).toSection x) D from rfl]
   rw [reindexCoefficientInputSlotsFiber_apply (I := I) (p + 2) p σ x _ D,
     pureTrace_toSection (I := I) (M := M) g₀ g₁ p x,
     lieCorrectionZeroTraceStep, ContinuousLinearMap.comp_apply]
   congr 1
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma unitTensor_model (x : M) (m : Fin 0 → E) :
-    Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x) m = 1 := by
-  rw [unitTensor, Tensor0SSpace.toModel_ofModel]
-  rfl
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma curry_zero (x : M) (D : Tensor0SSpace 1 I x) (v₀ : E) :
-    tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x D
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v₀) =
-      (Tensor0SSpace.toModel D (fun _ : Fin 1 => v₀)) •
-        unitTensor (I := I) (M := M) x := by
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro m
-  beta_reduce
-  have h₁ : Tensor0SSpace.toModel
-      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x D
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v₀)) m =
-      Tensor0SSpace.toModel D (Fin.cons v₀ m) :=
-    TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M) (n := 0)
-      (T := D) (v0 := v₀) (vs := m)
-  rw [h₁, Tensor0SSpace.toModel_smul, smul_apply,
-    unitTensor_model (I := I) (M := M) x m, smul_eq_mul, mul_one]
-  congr 1
-  funext k
-  refine Fin.cases ?_ (fun j => j.elim0) k
-  rfl
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma clm_unit_smul (x : M) (s : ℕ)
-    (A : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x) (c : ℝ) :
-    A (c • unitTensor (I := I) (M := M) x) =
-      c • A (unitTensor (I := I) (M := M) x) := A.map_smul c _
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma slotExtendIter_rank_two_by_rank_three_apply (g₀ : SmoothRiemannianMetric I M)
-    (K : SmoothCcTensor g₀ 0 3) (x : M) (D : Tensor0SSpace 2 I x) :
-    (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 5 I x from
-      (slotExtendIter (I := I) (M := M) g₀ 0 3 2 K).toSection x) D =
-    DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 3) x
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from K.toSection x)
-        (unitTensor (I := I) (M := M) x)) D := by
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro m
-  beta_reduce
-  set κ : Tensor0SSpace 3 I x :=
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from K.toSection x)
-      (unitTensor (I := I) (M := M) x) with hκ
-  have hLHS : Tensor0SSpace.toModel
-      ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 5 I x from
-        (slotExtendIter (I := I) (M := M) g₀ 0 3 2 K).toSection x) D) m =
-      Tensor0SSpace.toModel D ![m 0, m 1] *
-        Tensor0SSpace.toModel κ (fun j : Fin 3 => m (Fin.natAdd 2 j)) := by
-    rw [show
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 5 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 2 K).toSection x) D) =
-          slotExtendFib (I := I) (M := M) 1 4 x
-            (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 4 I x from
-              (slotExtendIter (I := I) (M := M) g₀ 0 3 1 K).toSection x) D
-          from rfl]
-    rw [show m = Fin.cons (m 0) (Fin.tail m) from (Fin.cons_self_tail m).symm]
-    rw [DifferentialGeometry.Integral.Connection.slotExtendFib_apply_eval (I := I) (M := M) 1 4 x _ D
-      (m 0) (Fin.tail m)]
-    set D₁ : Tensor0SSpace 1 I x :=
-      tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)) with hD₁
-    rw [show
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 1 K).toSection x) D₁) =
-          slotExtendFib (I := I) (M := M) 0 3 x
-            (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from K.toSection x) D₁
-          from rfl]
-    rw [show (Fin.tail m : Fin 4 → E) =
-        Fin.cons (m 1) (fun j : Fin 3 => m (Fin.natAdd 2 j)) from by
-      funext k
-      fin_cases k <;> rfl]
-    rw [DifferentialGeometry.Integral.Connection.slotExtendFib_apply_eval (I := I) (M := M) 0 3 x _ D₁
-      (m 1) (fun j : Fin 3 => m (Fin.natAdd 2 j))]
-    rw [curry_zero (I := I) (M := M) x D₁ (m 1)]
-    rw [clm_unit_smul (I := I) (M := M) x 3 _ _]
-    rw [← hκ, Tensor0SSpace.toModel_smul,
-      smul_apply, smul_eq_mul]
-    have hD₁val : Tensor0SSpace.toModel D₁ (fun _ : Fin 1 => m 1) =
-        Tensor0SSpace.toModel D ![m 0, m 1] := by
-      rw [hD₁, TensorMultilinear.tensor0S_curry_toModel_apply
-        (I := I) (M := M) (n := 1) (T := D) (v0 := m 0)
-        (vs := fun _ : Fin 1 => m 1)]
-      congr 1
-      funext k
-      fin_cases k <;> rfl
-    rw [hD₁val]
-    first
-      | rfl
-      | (congr 1; first | rfl | (congr 1; funext k; fin_cases k <;> rfl))
-  rw [hLHS, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply (I := I) x κ D,
-    Tensor0SSpace.toModel_ofModel,
-    Bundle.continuousMultilinearMap.modelProduct_apply]
-  congr 1
-  all_goals
-    first
-      | rfl
-      | (congr 1; funext k; fin_cases k <;> rfl)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma slotExtendIter_rank_three_by_rank_three_apply (g₀ : SmoothRiemannianMetric I M)
-    (K : SmoothCcTensor g₀ 0 3) (x : M) (D : Tensor0SSpace 3 I x) :
-    (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 6 I x from
-      (slotExtendIter (I := I) (M := M) g₀ 0 3 3 K).toSection x) D =
-    DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 3) (q := 3) x
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from K.toSection x)
-        (unitTensor (I := I) (M := M) x)) D := by
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro m
-  beta_reduce
-  set κ : Tensor0SSpace 3 I x :=
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from K.toSection x)
-      (unitTensor (I := I) (M := M) x) with hκ
-  have hLHS : Tensor0SSpace.toModel
-      ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (slotExtendIter (I := I) (M := M) g₀ 0 3 3 K).toSection x) D) m =
-      Tensor0SSpace.toModel D ![m 0, m 1, m 2] *
-        Tensor0SSpace.toModel κ (fun j : Fin 3 => m (Fin.natAdd 3 j)) := by
-    rw [show
-        ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 6 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 K).toSection x) D) =
-          slotExtendFib (I := I) (M := M) 2 5 x
-            (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 5 I x from
-              (slotExtendIter (I := I) (M := M) g₀ 0 3 2 K).toSection x) D
-          from rfl]
-    rw [show m = Fin.cons (m 0) (Fin.tail m) from (Fin.cons_self_tail m).symm]
-    rw [DifferentialGeometry.Integral.Connection.slotExtendFib_apply_eval (I := I) (M := M) 2 5 x _ D
-      (m 0) (Fin.tail m)]
-    set D₂ : Tensor0SSpace 2 I x :=
-      tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x D
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)) with hD₂
-    rw [slotExtendIter_rank_two_by_rank_three_apply (I := I) (M := M) g₀ K x D₂, ← hκ,
-      DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply (I := I) x κ D₂,
-      Tensor0SSpace.toModel_ofModel,
-      Bundle.continuousMultilinearMap.modelProduct_apply]
-    have hD₂val : Tensor0SSpace.toModel D₂
-        ((Fin.tail m : Fin 5 → E) ∘ Fin.castAdd 3) =
-        Tensor0SSpace.toModel D ![m 0, m 1, m 2] := by
-      rw [hD₂, TensorMultilinear.tensor0S_curry_toModel_apply
-        (I := I) (M := M) (n := 2) (T := D) (v0 := m 0)
-        (vs := (Fin.tail m : Fin 5 → E) ∘ Fin.castAdd 3)]
-      congr 1
-      funext k
-      fin_cases k <;> rfl
-    rw [hD₂val]
-    first
-      | rfl
-      | (congr 2; funext j; fin_cases j <;> rfl)
-  rw [hLHS, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply (I := I) x κ D,
-    Tensor0SSpace.toModel_ofModel,
-    Bundle.continuousMultilinearMap.modelProduct_apply]
-  congr 1
-  all_goals
-    first
-      | rfl
-      | (congr 1; funext k; fin_cases k <;> rfl)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (g₀ g₁ gB : SmoothRiemannianMetric I M) (x : M) :
@@ -238,14 +74,14 @@ private lemma metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (g�
 def lieCorrectionZeroMixedConnectionHalfExpansion (g₀ g₁ gB : SmoothRiemannianMetric I M)
     (σlast : Equiv.Perm (Fin 4)) : SmoothCcTensor g₀ 2 2 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-    (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 σlast)
+    (reindexedPureTrace g₀ g₁ 2 σlast)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
+      (reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 6
         (slotExtendIter (I := I) (M := M) g₀ 0 3 3
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB))
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 5 3
-          (reindexedPureTrace (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
+          (reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
           (slotExtendIter (I := I) (M := M) g₀ 0 3 2
             (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)))))
 
@@ -317,12 +153,12 @@ private lemma lieCorrectionZeroMixedConnectionHalfExpansion_apply (g₀ g₁ gB 
             (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 3) x
               (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x) D)))) := by
   simp only [lieCorrectionZeroMixedConnectionHalfExpansion, operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply]
-  rw [slotExtendIter_rank_two_by_rank_three_apply (I := I) (M := M) g₀
-    (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀) x D]
+  rw [slotExtendIter_zero_apply g₀ 2 3
+    (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀) x D, cast_eq]
   rw [metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (I := I) (M := M) g₀ g₁ g₀ x]
   rw [show
       (show Tensor0SSpace 5 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (reindexedPureTrace (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour).toSection x)
+        (reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour).toSection x)
           (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 2) (q := 3) x
             (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x) D) =
       lieCorrectionZeroTraceStep (I := I) g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour x
@@ -330,12 +166,12 @@ private lemma lieCorrectionZeroMixedConnectionHalfExpansion_apply (g₀ g₁ gB 
           (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x) D) from
     congrFun (congrArg DFunLike.coe
       (reindexedPureTrace_toSection (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour x)) _]
-  rw [slotExtendIter_rank_three_by_rank_three_apply (I := I) (M := M) g₀
-    (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB) x _]
+  rw [slotExtendIter_zero_apply g₀ 3 3
+    (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB) x _, cast_eq]
   rw [metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (I := I) (M := M) g₀ g₁ gB x]
   rw [show
       (show Tensor0SSpace 6 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (reindexedPureTrace (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne).toSection x)
+        (reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne).toSection x)
           (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 3) (q := 3) x
             (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ gB x)
             (lieCorrectionZeroTraceStep (I := I) g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour x
@@ -409,14 +245,14 @@ def lieCorrectionZeroMixedConnectionBackgroundDifferenceCoefficient (g₀ g₁ g
 def lieCorrectionZeroMixedConnectionBackgroundDifferenceHalfExpansion (g₀ g₁ gB : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) : SmoothCcTensor g₀ 2 2 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-    (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 σ)
+    (reindexedPureTrace g₀ g₁ 2 σ)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
+      (reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 6
         (slotExtendIter (I := I) (M := M) g₀ 0 3 3
           (lieCorrectionZeroMixedConnectionBackgroundDifferenceCoefficient (I := I) (M := M) g₀ g₁ gB))
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 5 3
-          (reindexedPureTrace (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
+          (reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
           (slotExtendIter (I := I) (M := M) g₀ 0 3 2
             (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)))))
 

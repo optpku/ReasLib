@@ -2,26 +2,26 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.ChowGroup.Reindex
-public import ReasLib.AlgebraicGeometry.ChowGroup.Relative
-public import ReasLib.AlgebraicGeometry.ChowGroup.FlatPullback
-public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward
-public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Intersection
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import ReasLib.Topology.IrreducibleCloseds.Soberification.Basic
+public import ReasLib.Topology.Noetherian.Basic
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FunctionField.Units
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.ProperIntersection
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.IntersectionCycle
 public import ReasLib.AlgebraicGeometry.CycleGroup.ExteriorProduct
-public import ReasLib.AlgebraicGeometry.CycleGroup.ExteriorProduct.Intersection
-public import ReasLib.AlgebraicGeometry.CycleGroup.Fundamental
-public import ReasLib.AlgebraicGeometry.CycleGroup.Intersection
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.QuasiCompact
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Graph
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Fundamental
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.ResidueField
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Product
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Product.Proper
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Product
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.ProjectiveProper
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
 
 /-!

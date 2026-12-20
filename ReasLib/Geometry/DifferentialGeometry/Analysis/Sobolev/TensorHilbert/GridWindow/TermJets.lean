@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Marked
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.SelfLowCap
 
@@ -89,133 +95,47 @@ theorem exists_ricciConnectionDifferenceQuadraticTerm_markWindow (g₀ : SmoothR
   classical
   obtain ⟨Kcd, hKcd_nn, hcd⟩ := connectionDifferenceMark (I := I) (M := M) g₀ hδ₀
   obtain ⟨Kft, hKft_nn, hft⟩ := fourTrAntidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
-  choose S4 hS4_nn hS4 using
-    (fun (ρ : Equiv.Perm (Fin 4)) (i : ℕ) =>
-      exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 4 (4 + i)
-        (iteratedCovGrad (I := I) g₀ 4 4 i (permCoeff (I := I) (M := M) g₀ ρ)))
-  choose S3 hS3_nn hS3 using
-    (fun (ρ : Equiv.Perm (Fin 3)) (i : ℕ) =>
-      exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 3 (3 + i)
-        (iteratedCovGrad (I := I) g₀ 3 3 i (permCoeff (I := I) (M := M) g₀ ρ)))
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : (0 : ℝ) ≤ fr := Nat.cast_nonneg _
-  set SP4 : ℕ → ℝ := fun i => ∑ ρ : Equiv.Perm (Fin 4), S4 ρ i with hSP4_def
-  set SP3 : ℕ → ℝ := fun i => ∑ ρ : Equiv.Perm (Fin 3), S3 ρ i with hSP3_def
-  have hSP4_nn : ∀ i, 0 ≤ SP4 i := fun i => Finset.sum_nonneg (fun ρ _ => hS4_nn ρ i)
-  have hSP3_nn : ∀ i, 0 ≤ SP3 i := fun i => Finset.sum_nonneg (fun ρ _ => hS3_nn ρ i)
   set KInn : ℕ → ℝ := fun i => fr * Kcd i with hKInn_def
   have hKInn_nn : ∀ i, 0 ≤ KInn i := fun i => mul_nonneg hfr_nn (hKcd_nn i)
   set KIns : ℕ → ℝ := fun i => fr * (fr * Kcd i) with hKIns_def
   have hKIns_nn : ∀ i, 0 ≤ KIns i := fun i =>
     mul_nonneg hfr_nn (mul_nonneg hfr_nn (hKcd_nn i))
-  set KIC : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 SP3 KInn with hKIC_def
-  have hKIC_nn : ∀ i, 0 ≤ KIC i := fun i =>
-    operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hSP3_nn hKInn_nn i
-  set KMA : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 KIns KIC with hKMA_def
-  have hKMA_nn : ∀ i, 0 ≤ KMA i := fun i =>
-    operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hKIns_nn hKIC_nn i
-  set KMB : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 KIns KInn with hKMB_def
-  have hKMB_nn : ∀ i, 0 ≤ KMB i := fun i =>
-    operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hKIns_nn hKInn_nn i
-  set KA : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 SP4 KMA with hKA_def
-  have hKA_nn : ∀ i, 0 ≤ KA i := fun i =>
-    operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hSP4_nn hKMA_nn i
-  set KB : ℕ → ℝ := operatorFieldCompositionGridConstant (E := E) 0 0 SP4 KMB with hKB_def
-  have hKB_nn : ∀ i, 0 ≤ KB i := fun i =>
-    operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hSP4_nn hKMB_nn i
-  set KQ : ℕ → ℝ := fun i => KA i + KB i with hKQ_def
-  have hKQ_nn : ∀ i, 0 ≤ KQ i := fun i => by
-    have := hKA_nn i; have := hKB_nn i; simp only [hKQ_def]; linarith
-  have hK94_nn : ∀ i, 0 ≤ 94 * KQ i := fun i => by have := hKQ_nn i; linarith
-  refine ⟨operatorFieldCompositionGridConstant (E := E) 0 0 Kft (fun i => 94 * KQ i),
-    fun i => operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hKft_nn hK94_nn i, ?_⟩
+  let KQ := operatorFieldCompositionGridConstant (E := E) 0 0 KIns KInn
+  have hK36_nn : ∀ i, 0 ≤ 36 * KQ i := fun i =>
+    mul_nonneg (by norm_num) (operatorFieldCompositionGridConstant_nonneg
+      (u := 0) (v := 0) hKIns_nn hKInn_nn i)
+  refine ⟨operatorFieldCompositionGridConstant (E := E) 0 0 Kft (fun i => 36 * KQ i),
+    fun i => operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hKft_nn hK36_nn i, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ
   have hcdP := hcd g₁ P htie hδ_le hδ0 hδ
-  have hP4 : ∀ ρ : Equiv.Perm (Fin 4),
-      HasMarkedGridWindow (I := I) (M := M) g₀ P (permCoeff (I := I) (M := M) g₀ ρ) 0 SP4 := by
-    intro ρ
-    refine hasMarkedGridWindow_mono (I := I) (M := M) g₀ P (fun i => ?_)
-      (hasMarkedGridWindow_of_pointwise_bound (I := I) (M := M) g₀ P _ (fun i => hS4_nn ρ i) (fun i x => hS4 ρ i x))
-    exact Finset.single_le_sum (f := fun r => S4 r i)
-      (fun r _ => hS4_nn r i) (Finset.mem_univ ρ)
-  have hP3 : ∀ ρ : Equiv.Perm (Fin 3),
-      HasMarkedGridWindow (I := I) (M := M) g₀ P (permCoeff (I := I) (M := M) g₀ ρ) 0 SP3 := by
-    intro ρ
-    refine hasMarkedGridWindow_mono (I := I) (M := M) g₀ P (fun i => ?_)
-      (hasMarkedGridWindow_of_pointwise_bound (I := I) (M := M) g₀ P _ (fun i => hS3_nn ρ i) (fun i x => hS3 ρ i x))
-    exact Finset.single_le_sum (f := fun r => S3 r i)
-      (fun r _ => hS3_nn r i) (Finset.mem_univ ρ)
   have hInn : HasMarkedGridWindow (I := I) (M := M) g₀ P
       (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁) 1 KInn := by
     refine hasMarkedGridWindow_congr (I := I) (M := M) g₀ P
       (connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend (I := I) (M := M) g₀ g₁) ?_
-    exact hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerCoreInPerm10
+    exact hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P perm210
       (hasMarkedGridWindow_slotExtend (I := I) (M := M) g₀ P hcdP)
   have hIns : HasMarkedGridWindow (I := I) (M := M) g₀ P
       (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁) 1 KIns := by
     refine hasMarkedGridWindow_congr (I := I) (M := M) g₀ P
       (connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two (I := I) (M := M) g₀ g₁) ?_
-    exact hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P coreInPerm201
+    exact hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P connectionDifferenceContrInsertionReindexPerm
       (hasMarkedGridWindow_slotExtend (I := I) (M := M) g₀ P (hasMarkedGridWindow_slotExtend (I := I) (M := M) g₀ P hcdP))
-  have hShapeA : ∀ (ρ : Equiv.Perm (Fin 4)) (ρ' : Equiv.Perm (Fin 3)),
-      HasMarkedGridWindow (I := I) (M := M) g₀ P
-        (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ρ ρ') 2 KA := by
-    intro ρ ρ'
-    have hinner : HasMarkedGridWindow (I := I) (M := M) g₀ P
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3 (permCoeff (I := I) (M := M) g₀ ρ')
-          (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁)) 1 KIC := by
-      simpa using hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hSP3_nn hKInn_nn (hP3 ρ') hInn
-    have hmid : HasMarkedGridWindow (I := I) (M := M) g₀ P
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-          (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3 (permCoeff (I := I) (M := M) g₀ ρ')
-            (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁))) 2 KMA := by
-      simpa using hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKIns_nn hKIC_nn hIns hinner
-    simpa only [doublyPermutedConnectionDifferenceQuadraticCoefficient, hKA_def] using
-      hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _
-        hSP4_nn hKMA_nn (hP4 ρ) hmid
-  have hShapeB : ∀ ρ : Equiv.Perm (Fin 4),
-      HasMarkedGridWindow (I := I) (M := M) g₀ P (permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ρ) 2 KB := by
-    intro ρ
-    have hmid : HasMarkedGridWindow (I := I) (M := M) g₀ P
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-          (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
-          (connectionDifferenceContrInsertionInnerField (I := I) g₀ g₁)) 2 KMB := by
-      simpa using hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKIns_nn hKInn_nn hIns hInn
-    simpa only [permutedConnectionDifferenceQuadraticCoefficient, hKB_def] using
-      hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _
-        hSP4_nn hKMB_nn (hP4 ρ) hmid
-  have hA' : ∀ (ρ : Equiv.Perm (Fin 4)) (ρ' : Equiv.Perm (Fin 3)),
-      HasMarkedGridWindow (I := I) (M := M) g₀ P (doublyPermutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ρ ρ') 2 KQ :=
-    fun ρ ρ' => hasMarkedGridWindow_mono (I := I) (M := M) g₀ P
-      (fun i => by have := hKB_nn i; simp only [hKQ_def]; linarith) (hShapeA ρ ρ')
-  have hB' : ∀ ρ : Equiv.Perm (Fin 4),
-      HasMarkedGridWindow (I := I) (M := M) g₀ P (permutedConnectionDifferenceQuadraticCoefficient (I := I) (M := M) g₀ g₁ ρ) 2 KQ :=
-    fun ρ => hasMarkedGridWindow_mono (I := I) (M := M) g₀ P
-      (fun i => by have := hKA_nn i; simp only [hKQ_def]; linarith) (hShapeB ρ)
-  have hKer : HasMarkedGridWindow (I := I) (M := M) g₀ P
-      (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g₀ g₁) 2 (fun i => 94 * KQ i) := by
-    refine hasMarkedGridWindow_congr (I := I) (M := M) g₀ P
-      (ricciConnectionDifferenceQuadraticKernel_eq_sum (I := I) (M := M) g₀ g₁) ?_
-    refine hasMarkedGridWindow_mono (I := I) (M := M) g₀ P ?_
-      (hasMarkedGridWindow_add (I := I) (M := M) g₀ P
-        (hasMarkedGridWindow_add (I := I) (M := M) g₀ P
-          (hasMarkedGridWindow_add (I := I) (M := M) g₀ P
-            (hasMarkedGridWindow_add (I := I) (M := M) g₀ P
-              (hasMarkedGridWindow_add (I := I) (M := M) g₀ P (hA' _ _)
-                (hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hA' _ _)))
-              (hA' _ _))
-            (hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hB' _)))
-          (hB' _))
-        (hasMarkedGridWindow_reindex (I := I) (M := M) g₀ P innerCoreInPerm10 (hA' _ _)))
-    intro i
-    exact le_of_eq (by ring)
+  have hKer : HasMarkedGridWindow g₀ P (ricciConnectionDifferenceQuadraticKernel g₀ g₁) 2
+      (fun i => 36 * KQ i) := by
+    intro i x
+    rw [mul_assoc]
+    apply riemannianFiberNormSq_iteratedCovGrad_ricciConnectionDifferenceQuadraticKernel_le
+    intro W hW
+    exact hasMarkedGridWindow_operatorFieldComp g₀ P _ W hKIns_nn hKInn_nn hIns
+      (fun j y => (hW j y).trans_le (hInn j y)) i x
   have hFT : HasMarkedGridWindow (I := I) (M := M) g₀ P
       (ricciCometricFourTraceCastG0 (I := I) g₀ g₁) 0 Kft :=
     hasMarkedGridWindow_of_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ P _ (fun n y => hft g₁ P htie hδ_le hδ0 hδ n y)
   simpa only [ricciConnectionDifferenceQuadraticTerm] using
     hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _
-      hKft_nn hK94_nn hFT hKer
+      hKft_nn hK36_nn hFT hKer
 
 theorem exists_ricciConnectionDifferenceQuadraticTerm_covariantJetNormSq_bound (hDim : Module.finrank ℝ E = 3)
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

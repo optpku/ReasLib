@@ -2,13 +2,27 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-import ReasLib.RingTheory.Ideal.AssociatedPrime.Embedded.Localization
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Coherent
-public import ReasLib.AlgebraicGeometry.Scheme.Module.EmbeddedPoints
+import Mathlib.Algebra.Module.LocalizedModule.Exact
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Embedded
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Support
 
 /-!

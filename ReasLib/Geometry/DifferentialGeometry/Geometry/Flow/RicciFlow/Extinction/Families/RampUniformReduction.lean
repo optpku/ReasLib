@@ -1,9 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Area.ProjectionBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.DeformationReduction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -40,7 +48,7 @@ theorem rfs_rampArea_continuity (B : RicciBackground (I := I) (M := Q) D a b) :
         ∀ γ : ℝ → DifferentialGeometry.Topology.freeLoop Q,
           (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
           (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
-          ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) := by
+          ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) := by
   intro _L _Theta _hL _hTheta lambda _hlambda _hlambda_one c hc γ hagree hctr
   exact continuousOn_loopFamilyLeastArea_of_contractible B γ
     (curveOfLoopFamily_smoothOn_of_product_solution B lambda c hc γ hagree) hctr
@@ -57,14 +65,14 @@ theorem rfs_rampArea_control_of_rampData
         ∀ γ : ℝ → DifferentialGeometry.Topology.freeLoop Q,
           (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
           (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
-          loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-          ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
-          (∀ t ∈ Icc a b, 0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-            loopFamilyLeastArea B.family.metric γ t ≤
+          leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
+          ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
+          (∀ t ∈ Icc a b, 0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+            leastSpanningAreaAlong B.family.metric γ t ≤
               Real.exp (2 * B.B₀ * (b - a)) *
                 (Ainit + (b - a) * ((Theta + L) * Real.exp ((B.C + B.B₀) * (b - a))))) ∧
           (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-            loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+            leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
               Real.exp (2 * B.B₀ * (b - a)) *
                 (2 * B.B₀ * (Real.exp (2 * B.B₀ * (b - a)) *
                     (Ainit + (b - a) * ((Theta + L) * Real.exp ((B.C + B.B₀) * (b - a))))) +
@@ -93,16 +101,16 @@ theorem rfs_ramp_uniform_bounds_of_rampUniformBoundsData
         (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+        leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
+        ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
         (∀ t ∈ Icc a b,
           c.length B.family.metric lambda t ≤ Lbar ∧
           c.totalCurvature B.family.metric lambda t ≤ Thetabar ∧
-          0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
+          0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+          leastSpanningAreaAlong B.family.metric γ t ≤ Abar) ∧
         (∫ t in a..b, c.energy B.family.metric lambda t) ≤ Lbar ∧
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
             Cup * (t - s) := by
   dsimp only
   intro lambda hlambda hlambda_one c hsol _ _ γ hγ hctr hlen0 hcurv0 hAinit0

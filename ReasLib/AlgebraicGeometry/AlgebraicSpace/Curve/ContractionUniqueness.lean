@@ -2,13 +2,31 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.Family
+public import ReasLib.RingTheory.KrullDimension.Fiber
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Fiber
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.EtaleLocalAt
+public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.ResidueFieldTrdeg
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.LocallyQuasiFinite
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Spaces.FpFlatProper
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback.OverMap
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.Hom
+public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
 
 /-!
@@ -24,7 +42,6 @@ open neighbourhood of the point.
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits
 open AlgebraicGeometry.AlgebraicSpace
-open AlgebraicGeometry.AlgebraicSpace.Spaces.Curves
 
 noncomputable section
 

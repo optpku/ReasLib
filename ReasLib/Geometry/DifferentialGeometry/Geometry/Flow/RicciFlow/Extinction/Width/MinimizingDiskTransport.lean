@@ -1,8 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskTransport
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.InteriorDiskTransport
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ConformalDiskFromMorrey
 
 noncomputable section
+
+open DifferentialGeometry.Topology (diskBoundary)
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 
@@ -29,23 +38,23 @@ theorem hasConformalMinimizingInteriorDisk_of_diffeomorph
       exact Φ.symm_apply_apply (gamma z)
     rw [heq] at ht
     exact ht
-  · exact hfinite.congr_fun_ae (diskJacobian_pullbackMetricCross_ae g Φ u.map)
+  · rwa [Geometry.riemannianDiskAreaDensity_pullbackMetricCross] at hfinite
   · intro w hw
     obtain ⟨w', _, _, harea⟩ :=
       exists_spanning_disk_of_postcomposeDiffeomorph g Φ gamma.toContinuousLoop w hw
-    calc diskArea g v.map = diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) u.map :=
-        (diskArea_pullbackMetricCross g Φ.symm u.map).symm
-      _ ≤ diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) w'.1.map := hminL w'.1 w'.2
-      _ = diskArea g w.map := harea
+    calc Geometry.riemannianDiskArea g v.map = Geometry.riemannianDiskArea (Diffeomorph.pullbackMetricCross g Φ.symm) u.map :=
+        (Geometry.riemannianDiskArea_pullbackMetricCross g Φ.symm u.map).symm
+      _ ≤ Geometry.riemannianDiskArea (Diffeomorph.pullbackMetricCross g Φ.symm) w'.1.map := hminL w'.1 w'.2
+      _ = Geometry.riemannianDiskArea g w.map := harea
   · intro w hw
     let w' := SmoothDisk.compDiffeomorph Φ w
     have htr : ∀ theta, w'.map (diskBoundary theta) = (gamma.postcomposeDiffeomorph Φ) theta :=
       fun theta => congrArg Φ (hw theta)
-    calc diskArea g v.map = diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) u.map :=
-        (diskArea_pullbackMetricCross g Φ.symm u.map).symm
-      _ ≤ diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) w'.map := hminS w' htr
-      _ = diskArea g w.map := by
-        rw [diskArea_pullbackMetricCross]
+    calc Geometry.riemannianDiskArea g v.map = Geometry.riemannianDiskArea (Diffeomorph.pullbackMetricCross g Φ.symm) u.map :=
+        (Geometry.riemannianDiskArea_pullbackMetricCross g Φ.symm u.map).symm
+      _ ≤ Geometry.riemannianDiskArea (Diffeomorph.pullbackMetricCross g Φ.symm) w'.map := hminS w' htr
+      _ = Geometry.riemannianDiskArea g w.map := by
+        rw [Geometry.riemannianDiskArea_pullbackMetricCross]
         congr 1
         funext z
         exact Φ.symm_apply_apply (w.map z)

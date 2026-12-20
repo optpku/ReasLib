@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Module
-public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Pushforward
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
+public import ReasLib.AlgebraicGeometry.RingedSpace.Definition
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 
 /-!

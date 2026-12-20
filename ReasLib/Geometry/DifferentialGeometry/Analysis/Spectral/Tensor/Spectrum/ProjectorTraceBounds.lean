@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.SmoothRepresentativeRealization
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ContinuousRealization
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
@@ -335,17 +341,11 @@ private theorem integral_riemannianFiberNormSq_eigenSmooth_eq_one
         ((eigenSmooth (I := I) (M := M) g i).toSection x)
       ∂riemannianVolumeMeasure I M g = 1 := by
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have hkey := tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
-    (I := I) (M := M) g 2 (eigenSmooth (I := I) (M := M) g i)
-  have hnorm : tensorL2Norm (I := I) (M := M) g 0 2
-      (eigenSmooth (I := I) (M := M) g i).toFun =
-      ‖eigenSmooth (I := I) (M := M) g i‖ :=
-    DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
-      (I := I) (M := M) g (eigenSmooth (I := I) (M := M) g i)
+  have hkey := Analysis.Sobolev.norm_sq_eq_integral_riemannianFiberNormSq (eigenSmooth g i)
   have hnorm_l2 : ‖eigenSmooth (I := I) (M := M) g i‖ =
       ‖(eigenSmooth (I := I) (M := M) g i : TensorL2 0 2 g)‖ := by
     rw [← SmoothCcTensor.toL2_apply, SmoothCcTensor.norm_toL2]
-  rw [← hkey, hnorm, hnorm_l2, eigenSmooth_toL2_norm_eq_one (I := I) (M := M) g i,
+  rw [← hkey, hnorm_l2, eigenSmooth_toL2_norm_eq_one (I := I) (M := M) g i,
     one_pow]
 
 theorem eigenProjector_card_le_mercer (g : SmoothRiemannianMetric I M) :

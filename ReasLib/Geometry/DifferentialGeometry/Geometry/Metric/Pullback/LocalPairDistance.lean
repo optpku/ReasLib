@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DistancePullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.OpenEmbedding
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Restriction.Distance
@@ -32,7 +38,7 @@ theorem riemannianEDistOf_localPullMetric_eq_of_ball_subset
     intro y v w
     rw [localPullMetric_inner, pullbackMetricOfInjectiveLocalDiffeomorph_inner]
   rw [hmetric, pullbackMetricOfInjectiveLocalDiffeomorph,
-    edistOf_pullbackMetricCross]
+    DifferentialGeometry.riemannianEDistOf_pullbackMetricCross]
   have hp : riemannianEDistOf g (f p) (f p) < (R / 3 : ℝ≥0) := by
     rw [riemannianEDistOf_self]
     exact_mod_cast (div_pos hR (by norm_num : (0 : ℝ≥0) < 3))

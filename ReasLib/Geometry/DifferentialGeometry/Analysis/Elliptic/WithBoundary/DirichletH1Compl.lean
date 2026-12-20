@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.InnerProductSpace.Adjoint
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothBridge
 
 noncomputable section
@@ -81,6 +88,16 @@ theorem resolventDirichlet_inner_eq_lpFunctional
     ⟪resolventDirichlet g f, v⟫_ℝ = ⟪H1ComplDirichletToLp g v, f⟫_ℝ :=
   resolventInterior_inner_eq_lpFunctional g f v
 
+theorem adjoint_resolventDirichlet (g : SmoothRiemannianMetric (I_half n) M) :
+    (resolventDirichlet g).adjoint = H1ComplDirichletToLp g := by
+  symm
+  refine (ContinuousLinearMap.eq_adjoint_iff _ _).mpr fun v f => ?_
+  rw [← resolventDirichlet_inner_eq_lpFunctional, real_inner_comm]
+
+theorem adjoint_H1ComplDirichletToLp (g : SmoothRiemannianMetric (I_half n) M) :
+    (H1ComplDirichletToLp g).adjoint = resolventDirichlet g := by
+  rw [← adjoint_resolventDirichlet, ContinuousLinearMap.adjoint_adjoint]
+
 theorem smoothToH1ComplDirichlet_eq_resolventDirichlet_oneSubLap
     {g : SmoothRiemannianMetric (I_half n) M}
     (u : SmoothScalarDirichlet g) :
@@ -98,13 +115,8 @@ theorem denseRange_resolventDirichlet
 theorem H1ComplDirichletToLp_injective
     (g : SmoothRiemannianMetric (I_half n) M) :
     Function.Injective (H1ComplDirichletToLp g) := by
-  rw [injective_iff_map_eq_zero]
-  intro v hv
-  apply (denseRange_resolventDirichlet g).eq_zero_of_inner_right ℝ
-  intro f
-  have h := resolventDirichlet_inner_eq_lpFunctional g f v
-  rw [hv, inner_zero_left] at h
-  exact h
+  rw [← adjoint_resolventDirichlet, ← ContinuousLinearMap.denseRange_iff_adjoint_injective]
+  exact denseRange_resolventDirichlet g
 
 end Dirichlet
 end WithBoundary

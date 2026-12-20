@@ -1,7 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk)
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 
@@ -17,11 +26,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [IsManifold I ∞ Q] in
 theorem InteriorSmoothDisk.contMDiffAt_extension
-    (u : InteriorSmoothDisk (I := I) (Q := Q)) (z : Disk)
+    (u : InteriorSmoothDisk (I := I) (Q := Q)) (z : closedDisk)
     (hz : (z : ℂ) ∈ Metric.ball (0 : ℂ) 1) :
-    ContMDiffAt 𝓘(ℝ, ℂ) I ∞ (diskExtension u.map) (z : ℂ) := by
+    ContMDiffAt 𝓘(ℝ, ℂ) I ∞ (Geometry.diskExtension u.map) (z : ℂ) := by
   obtain ⟨U⟩ := u.smooth z hz
-  have heq : U.map =ᶠ[𝓝 (z : ℂ)] diskExtension u.map := by
+  have heq : U.map =ᶠ[𝓝 (z : ℂ)] Geometry.diskExtension u.map := by
     filter_upwards [U.isOpen_domain.mem_nhds U.mem_domain, Metric.isOpen_ball.mem_nhds hz] with w hw hb
     exact U.agrees ⟨hw, Metric.ball_subset_closedBall hb⟩
   exact (U.smooth.contMDiffAt (U.isOpen_domain.mem_nhds U.mem_domain)).congr_of_eventuallyEq heq.symm
@@ -29,20 +38,17 @@ theorem InteriorSmoothDisk.contMDiffAt_extension
 omit [IsManifold I ∞ Q] [IsManifold J ∞ A] in
 theorem InteriorSmoothDisk.differential_comp_diffeomorph
     (Φ : Q ≃ₘ⟮I, J⟯ A) (u : InteriorSmoothDisk (I := I) (Q := Q))
-    (z : Disk) (hz : (z : ℂ) ∈ Metric.ball (0 : ℂ) 1) (X : ℂ) :
+    (z : closedDisk) (hz : (z : ℂ) ∈ Metric.ball (0 : ℂ) 1) (X : ℂ) :
     (InteriorSmoothDisk.compDiffeomorph Φ u).differential z X =
       mfderiv I J (Φ : Q → A) (u.map z) (u.differential z X) := by
-  have hext : diskExtension (InteriorSmoothDisk.compDiffeomorph Φ u).map =
-      fun w => Φ (diskExtension u.map w) := by
-    funext w
-    by_cases hw : w ∈ Metric.closedBall (0 : ℂ) 1 <;>
-      simp only [diskExtension, hw, ↓reduceDIte, InteriorSmoothDisk.compDiffeomorph, ContinuousMap.coe_mk]
+  have hext : Geometry.diskExtension (InteriorSmoothDisk.compDiffeomorph Φ u).map =
+      fun w => Φ (Geometry.diskExtension u.map w) := rfl
   have hcomp := mfderiv_comp_mfderivWithin_of_eq (s := Metric.closedBall (0 : ℂ) 1)
-    (f := diskExtension u.map) (g := (Φ : Q → A)) (y := u.map z)
+    (f := Geometry.diskExtension u.map) (g := (Φ : Q → A)) (y := u.map z)
     (Φ.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
     ((u.contMDiffAt_extension z hz).mdifferentiableAt (by simp)).mdifferentiableWithinAt
-    (disk_uniqueDiffWithinAt z).uniqueMDiffWithinAt (diskExtension_coe u.map z)
-  change mfderivWithin 𝓘(ℝ, ℂ) J (diskExtension (InteriorSmoothDisk.compDiffeomorph Φ u).map)
+    (disk_uniqueDiffWithinAt z).uniqueMDiffWithinAt (Geometry.diskExtension_coe u.map z)
+  change mfderivWithin 𝓘(ℝ, ℂ) J (Geometry.diskExtension (InteriorSmoothDisk.compDiffeomorph Φ u).map)
     (Metric.closedBall (0 : ℂ) 1) (z : ℂ) X = _
   rw [hext]
   simp only [Function.comp_def] at hcomp
@@ -92,32 +98,14 @@ theorem InteriorSmoothDisk.isHarmonic_comp_diffeomorph_symm [I.Boundaryless]
       intro w hw
       have hF : F.map w = Φ.symm (u.map ⟨w, hw.2⟩) :=
         (F.agrees hw).trans
-          (diskExtension_coe (InteriorSmoothDisk.compDiffeomorph Φ.symm u).map ⟨w, hw.2⟩)
-      change Φ (F.map w) = diskExtension u.map w
+          (Geometry.diskExtension_coe (InteriorSmoothDisk.compDiffeomorph Φ.symm u).map ⟨w, hw.2⟩)
+      change Φ (F.map w) = Geometry.diskExtension u.map w
       rw [hF, Φ.apply_symm_apply]
-      exact (diskExtension_coe u.map ⟨w, hw.2⟩).symm }
+      exact (Geometry.diskExtension_coe u.map ⟨w, hw.2⟩).symm }
   have hzero : diskLocalTension (Diffeomorph.pullbackMetricCross g Φ.symm)
       (fun w => Φ (F.map w)) z = 0 := h z hz G
   have hnat := diskLocalTension_natCrossAt (g := g) (Φ := Φ)
     (F := F.map) (F.smooth.contMDiffAt (F.isOpen_domain.mem_nhds F.mem_domain))
   exact (mfderiv_eq_zero_iff_of_diffeomorph Φ (diskLocalTension g F.map z)).mp (hnat.symm.trans hzero)
-
-omit [T2Space Q] in
-theorem diskJacobian_pullbackMetricCross_ae
-    (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (u : Disk → A) :
-    diskJacobian (Diffeomorph.pullbackMetricCross g Φ.symm) u
-      =ᵐ[volume.restrict (Metric.closedBall (0 : ℂ) 1)]
-        diskJacobian g (fun z => Φ.symm (u z)) := by
-  filter_upwards [Geometry.ae_disk_interior] with z hz
-  have hmem : Metric.closedBall (0 : ℂ) 1 ∈ 𝓝 z :=
-    mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall
-  rw [diskJacobian, diskJacobian,
-    parametricJacobian_eq_riemannianAreaDensity_of_mem_nhds _ _ hmem,
-    parametricJacobian_eq_riemannianAreaDensity_of_mem_nhds _ _ hmem,
-    riemannianAreaDensity_pullbackMetricCross]
-  congr 1
-  funext w
-  by_cases hw : w ∈ Metric.closedBall (0 : ℂ) 1 <;>
-    simp only [diskExtension, hw, ↓reduceDIte]
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Width

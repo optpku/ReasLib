@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.PadicHodge.Characters.LocalCharacters
 import ReasLib.NumberTheory.ClassFieldTheory.Grunwald.Grunwald
 import ReasLib.NumberTheory.GaloisRepresentation.BaseChange.BaseChangeEigenchar

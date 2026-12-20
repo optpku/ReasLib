@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
@@ -6,7 +13,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.TensorR
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Data.Fin.Tuple.Basic
-
 
 noncomputable section
 
@@ -410,130 +416,8 @@ theorem tensorInnerPointwise_0s_eq_diag_sum_orthoFrame
             · intro m; simp
           rw [hS, hT]
         rw [Finset.sum_congr rfl (fun a _ => hstep a)]
-        rw [← Fintype.sum_equiv
-          (Fin.consEquiv (fun _ : Fin (s + 1) => Fin (Module.finrank ℝ E)))
-          (fun p => S (fun k => frameModel
-              ((Fin.cons p.1 p.2 : Fin (s + 1) → Fin (Module.finrank ℝ E)) k)) *
-            T (fun k => frameModel
-              ((Fin.cons p.1 p.2 : Fin (s + 1) → Fin (Module.finrank ℝ E)) k)))
-          (fun φ => S (fun k => frameModel (φ k)) * T (fun k => frameModel (φ k)))
-          (fun p => rfl)]
-        rw [Fintype.sum_prod_type]
+        rw [Fintype.sum_fin_cons]
   simpa only [hframeModel_apply, tangentModel] using hmodel
-
-omit [CompleteSpace E] in
-private lemma lower_toModel_append_eq_fiberNormSqComponent
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (T : TensorRSSpace r s I x)
-    (n : ℕ) (e : Fin n → TangentSpace I x)
-    (K : Fin r → Fin n) (J : Fin s → Fin n) :
-    lowerAllUpperIndices (I := I) (M := M) g r s x
-        (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-          (r := r) (s := s) (x := x) T)
-        (Fin.append
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (K k)))
-          (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J j))))
-      = fiberNormSqComponent (I := I) (M := M) g x r s T n e K J := by
-  rw [lowerAllUpperIndices_apply]
-  simp only [Fin.append_left, Fin.append_right]
-  unfold fiberNormSqComponent separableFormAt
-  rfl
-
-omit [CompleteSpace E] in
-private lemma riemannianFiberNormSq_frame_witness
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) :
-    ∃ (n : ℕ) (e : Fin n → TangentSpace I x)
-      (bse : Module.Basis (Fin n) ℝ (TangentSpace I x)),
-      n = Module.finrank ℝ (TangentSpace I x) ∧
-      (∀ i : Fin n, bse i = e i) ∧
-      (∀ a b : Fin n, g.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0) ∧
-      ∀ T : TensorRSSpace r s I x,
-        riemannianFiberNormSq (I := I) (M := M) g r s x T =
-          ∑ K : Fin r → Fin n, ∑ J : Fin s → Fin n,
-            fiberNormSqComponent (I := I) (M := M) g x r s T n e K J ^ 2 := by
-  classical
-  let cd : InnerProductSpace.Core ℝ (TangentSpace I x) := g.toRiemannianMetric.toCore x
-  have hc : ContinuousAt (fun v : TangentSpace I x => cd.inner v v) 0 :=
-    g.toRiemannianMetric.continuousAt x
-  have hbnd : Bornology.IsVonNBounded ℝ {v : TangentSpace I x |
-      RCLike.re (cd.inner v v) < 1} :=
-    g.toRiemannianMetric.isVonNBounded x
-  let nag : NormedAddCommGroup (TangentSpace I x) :=
-    cd.toNormedAddCommGroupOfTopology hc hbnd
-  let ips : InnerProductSpace ℝ (TangentSpace I x) :=
-    InnerProductSpace.ofCoreOfTopology cd hc hbnd
-  set n : ℕ := Module.finrank ℝ (TangentSpace I x) with hn_def
-  set eob : OrthonormalBasis (Fin n) ℝ (TangentSpace I x) := stdOrthonormalBasis ℝ _
-    with heob_def
-  have hinner_eq : ∀ u v : TangentSpace I x, (inner ℝ u v : ℝ) = g.inner x u v :=
-    fun u v => rfl
-  refine ⟨n, fun i => eob i, eob.toBasis, rfl, ?_, ?_, ?_⟩
-  · intro i
-    rw [OrthonormalBasis.coe_toBasis]
-  · intro a b
-    have horth : Orthonormal ℝ (fun i : Fin n => eob i) := eob.orthonormal
-    have hite := (orthonormal_iff_ite (𝕜 := ℝ) (E := TangentSpace I x)).mp horth a b
-    rw [← hinner_eq (eob a) (eob b)]
-    exact hite
-  · intro T
-    rw [show riemannianFiberNormSq (I := I) (M := M) g r s x T =
-        ∑ K : Fin r → Fin n, ∑ J : Fin s → Fin n,
-          fiberNormSqSummand (I := I) (M := M) g x r s T n (fun i => eob i) K J from rfl]
-    refine Finset.sum_congr rfl (fun K _ => Finset.sum_congr rfl (fun J _ => ?_))
-    rfl
-
-omit [CompleteSpace E] in
-theorem riemannianFiberNormSq_eq_tensorInnerPointwise
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (T : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x T =
-      tensorInnerPointwise (I := I) (M := M) g r s x
-        (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-          (r := r) (s := s) (x := x) T)
-        (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-          (r := r) (s := s) (x := x) T) := by
-  classical
-  obtain ⟨n, e, bse, hn, hbse, horth, hrepr⟩ :=
-    riemannianFiberNormSq_frame_witness (I := I) (M := M) g r s x
-  have hn' : n = Module.finrank ℝ E := hn
-  subst hn'
-  have hbse_orth : ∀ a b, g.inner x (bse a) (bse b) = if a = b then (1 : ℝ) else 0 := by
-    intro a b; rw [hbse a, hbse b]; exact horth a b
-  rw [hrepr T]
-  set Tm := TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-    (r := r) (s := s) (x := x) T with hTm_def
-  rw [show tensorInnerPointwise (I := I) (M := M) g r s x Tm Tm =
-      covariantTensorInnerPointwise (I := I) (M := M) (r + s) g x
-        (lowerAllUpperIndices (I := I) (M := M) g r s x Tm)
-        (lowerAllUpperIndices (I := I) (M := M) g r s x Tm) from rfl]
-  rw [tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) g x (r + s)
-    bse hbse_orth _ _]
-  rw [← Fintype.sum_equiv (Fin.appendEquiv r s)
-    (fun p : (Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E)) =>
-      fiberNormSqComponent (I := I) (M := M) g x r s T (Module.finrank ℝ E) e p.1 p.2 ^ 2)
-    (fun φ : Fin (r + s) → Fin (Module.finrank ℝ E) =>
-      (lowerAllUpperIndices (I := I) (M := M) g r s x Tm)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (bse (φ k))) *
-        (lowerAllUpperIndices (I := I) (M := M) g r s x Tm)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (bse (φ k))))
-    ?_]
-  · rw [Fintype.sum_prod_type]
-  · intro p
-    have hbse_e : ∀ i : Fin (Module.finrank ℝ E), bse i = e i := hbse
-    have happend :
-        (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (bse ((Fin.appendEquiv r s) p k))) =
-          Fin.append
-            (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (p.1 k)))
-            (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (p.2 j))) := by
-      funext k
-      simp only [hbse_e, Fin.appendEquiv_apply]
-      induction k using Fin.addCases with
-      | left i => simp only [Fin.append_left]
-      | right i => simp only [Fin.append_right]
-    rw [happend, hTm_def, pow_two]
-    congr 1 <;>
-      exact (lower_toModel_append_eq_fiberNormSqComponent (I := I) (M := M) g r s x T
-        (Module.finrank ℝ E) e p.1 p.2).symm
 
 omit [CompleteSpace E] in
 theorem tensorInnerPointwise_eq_sum_componentS_mul
@@ -565,37 +449,26 @@ theorem tensorInnerPointwise_eq_sum_componentS_mul
         (lowerAllUpperIndices (I := I) (M := M) g r s x Bm) from rfl]
   rw [tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) g x (r + s)
     bse hbse_orth _ _]
-  rw [← Fintype.sum_equiv (Fin.appendEquiv r s)
-    (fun p : (Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E)) =>
-      fiberNormSqComponent (I := I) (M := M) g x r s A (Module.finrank ℝ E) e p.1 p.2 *
-        fiberNormSqComponent (I := I) (M := M) g x r s B (Module.finrank ℝ E) e p.1 p.2)
-    (fun φ : Fin (r + s) → Fin (Module.finrank ℝ E) =>
-      (lowerAllUpperIndices (I := I) (M := M) g r s x Am)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (bse (φ k))) *
-        (lowerAllUpperIndices (I := I) (M := M) g r s x Bm)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (bse (φ k))))
-    ?_]
-  · rw [Fintype.sum_prod_type]
-  · intro p
-    have hbse_e : ∀ i : Fin (Module.finrank ℝ E), bse i = e i := hbse
-    have happend :
-        (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (bse ((Fin.appendEquiv r s) p k))) =
-          Fin.append
-            (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (p.1 k)))
-            (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (p.2 j))) := by
-      funext k
-      simp only [hbse_e, Fin.appendEquiv_apply]
-      induction k using Fin.addCases with
-      | left i => simp only [Fin.append_left]
-      | right i => simp only [Fin.append_right]
-    rw [happend, hAm_def, hBm_def]
-    congr 1
-    · exact (lower_toModel_append_eq_fiberNormSqComponent (I := I) (M := M) g r s x A
-        (Module.finrank ℝ E) e p.1 p.2).symm
-    · exact (lower_toModel_append_eq_fiberNormSqComponent (I := I) (M := M) g r s x B
-        (Module.finrank ℝ E) e p.1 p.2).symm
+  rw [Fintype.sum_fin_append]
+  refine Finset.sum_congr rfl fun K _ => Finset.sum_congr rfl fun J _ => ?_
+  simp only [lowerAllUpperIndices_apply, Fin.append_left, Fin.append_right, hbse]
+  rfl
+
+omit [CompleteSpace E] in
+theorem riemannianFiberNormSq_eq_tensorInnerPointwise
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (T : TensorRSSpace r s I x) :
+    riemannianFiberNormSq (I := I) (M := M) g r s x T =
+      tensorInnerPointwise (I := I) (M := M) g r s x
+        (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
+          (r := r) (s := s) (x := x) T)
+        (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
+          (r := r) (s := s) (x := x) T) := by
+  classical
+  obtain ⟨n, e, bse, hn, hbse, horth, _, _, hrepr⟩ :=
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g r s x
+  rw [hrepr T, tensorInnerPointwise_eq_sum_componentS_mul (I := I) (M := M)
+    g r s x e bse hn hbse horth T T]
+  simp only [fiberNormSqSummand_eq_component_sq, pow_two]
 
 end TensorMetric
 end DifferentialGeometry

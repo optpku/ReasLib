@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartRicciDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.LinearizedChristoffel
@@ -13,9 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory intervalIntegral
 open scoped Manifold Topology ContDiff BigOperators Matrix Interval
@@ -59,11 +63,11 @@ theorem correctionField_metricPerturbationPath_chartRiemannTensor_jointContMDiff
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => chartRiemannTensor (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α i j k l (extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
   have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' α
   have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
       (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     refine ContMDiffOn.prodMk contMDiffOn_snd ?_
     exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_fst (fun p hp => hp.1)
   intro p hp
@@ -80,7 +84,7 @@ theorem correctionField_metricPerturbationPath_chartRiemannTensor_jointContMDiff
     hentry.contMDiffAt
   have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ × E)) ∞
       (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) p := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') p := by
     have hm := hmove p ⟨hx, hs⟩
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
     exact hm
@@ -100,11 +104,11 @@ theorem correctionField_metricPerturbationPath_chartChristoffel_jointContMDiffOn
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => chartChristoffel (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α i j k (extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
   have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' α
   have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
       (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     refine ContMDiffOn.prodMk contMDiffOn_snd ?_
     exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_fst (fun p hp => hp.1)
   intro p hp
@@ -121,7 +125,7 @@ theorem correctionField_metricPerturbationPath_chartChristoffel_jointContMDiffOn
     hentry.contMDiffAt
   have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ × E)) ∞
       (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) p := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') p := by
     have hm := hmove p ⟨hx, hs⟩
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
     exact hm
@@ -141,11 +145,11 @@ private lemma correctionField_metricPerturbationPath_chartGramMatrix_jointContMD
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 i j)
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
   have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' α
   have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
       (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     refine ContMDiffOn.prodMk contMDiffOn_snd ?_
     exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_fst (fun p hp => hp.1)
   intro p hp
@@ -161,7 +165,7 @@ private lemma correctionField_metricPerturbationPath_chartGramMatrix_jointContMD
     hentry.contMDiffAt
   have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ × E)) ∞
       (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) p := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') p := by
     have hm := hmove p ⟨hx, hs⟩
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
     exact hm
@@ -435,14 +439,14 @@ private lemma correctionField_riemannChartLoweredScalar_metricPerturbationPath_j
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p.1)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k p.1))
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
   classical
   have hRm : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => ∑ m : Fin (Module.finrank ℝ E),
         chartRiemannTensor (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α k i j m
             (extChartAt I α p.1) *
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 m l)
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     refine contMDiffOn_finsetSum (fun m _ => ?_)
     have hriem := correctionField_metricPerturbationPath_chartRiemannTensor_jointContMDiffOn
       (I := I) g₀ T T' hδ hδ' α k i j m
@@ -476,26 +480,26 @@ private lemma correctionField_riemannBiContrFibAppY_chartCoord_jointContMDiffOn
         (riemannBiContrFib (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1 (Y p.1))
         ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ 0) p.1,
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ 1) p.1])
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
   classical
   have hYbasis : ∀ n l : Fin (Module.finrank ℝ E),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
         (fun p : M × ℝ => Tensor0SSpace.eval (Y p.1)
           ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n p.1, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l p.1])
-        ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+        ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     intro n l p₀ hp₀
     have hYon : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
         (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E)) ∞
         (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
           (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) p.1 (Y p.1))
-        ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
+        ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') :=
       (Y.contMDiff.comp_contMDiffOn contMDiffOn_fst).mono (Set.subset_univ _)
     have hYmdiff := hYon p₀ hp₀
     have hvbasis : ∀ i : Fin 2, ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E)) ∞
         (fun p : M × ℝ => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) p.1
           (![fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n b,
               fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b] i p.1))
-        ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) p₀ := by
+        ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') p₀ := by
       intro i
       fin_cases i
       · exact (chartBasisVec_jointContMDiffOn (I := I) α n p₀
@@ -505,7 +509,7 @@ private lemma correctionField_riemannBiContrFibAppY_chartCoord_jointContMDiffOn
           ⟨hp₀.1, Set.mem_univ _⟩).mono
           (fun q hq => ⟨hq.1, Set.mem_univ _⟩)
     have happly := TensorMultilinear.contMDiffWithinAt_section_apply_prod (I := I) 2
-      (s := (chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) (p₀ := p₀)
+      (s := (chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') (p₀ := p₀)
       (fun b : M => Y b) hYmdiff
       (![fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n b,
           fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b]) hvbasis
@@ -527,7 +531,7 @@ private lemma correctionField_riemannBiContrFibAppY_chartCoord_jointContMDiffOn
             Tensor0SSpace.eval (Y p.1)
               ![DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n p.1,
                 DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l p.1])))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     refine (contMDiffOn_const (c := (2 : ℝ))).mul ?_
     refine contMDiffOn_finsetSum (fun m _ => contMDiffOn_finsetSum (fun n _ => ?_))
     refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free (I := I) g₀ T T' hδ hδ' α m n).mul
@@ -563,11 +567,11 @@ private lemma correctionField_riemannBiContrFibAppY_metricPerturbationPath_joint
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) p.1
         (riemannBiContrFib (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1 (Y p.1)))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') := by
   classical
   set gfam : ℝ → SmoothRiemannianMetric I M := fun s => metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
     with hgfam
-  set S := metricPerturbationPathDomain (δ := δ) (δ' := δ') with hS
+  set S := metricPerturbationPathDomain δ δ' with hS
   intro p₀ hp₀
   set α := p₀.1 with hα
   set e := trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
@@ -628,7 +632,7 @@ private lemma correctionField_riemannBiContrFibAppY_metricPerturbationPath_joint
       (fun p : M × ℝ => fun σ : Fin 2 → Fin (Module.finrank ℝ E) =>
         Bcmm.repr (e ⟨p.1, riemannBiContrFib (I := I) (gfam p.2) p.1 (Y p.1)⟩).2 σ)
       ((Set.univ : Set M) ×ˢ S) p₀ :=
-    contMDiffWithinAt_pi_space.mpr (fun σ => hcoordEach σ)
+    contMDiffWithinAt_pi_module_iff.mpr (fun σ => hcoordEach σ)
   have hfinal : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E) ∞
       (fun p : M × ℝ => (e ⟨p.1,
         riemannBiContrFib (I := I) (gfam p.2) p.1 (Y p.1)⟩).2)
@@ -709,7 +713,7 @@ private lemma correctionField_raisedKoszulFibAppOm_chartCoord_jointContMDiffOn
         raisedKoszulVec (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ 0) p.1)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ 1) p.1)))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
   classical
   have hcomb : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => ∑ r : Fin (Module.finrank ℝ E),
@@ -721,7 +725,7 @@ private lemma correctionField_raisedKoszulFibAppOm_chartCoord_jointContMDiffOn
                 chartChristoffel (I := I) g₀ α (σ 1) (σ 0) q (extChartAt I α p.1)) *
                 DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 q l)) *
           Tensor0SSpace.eval (om p.1) (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α r p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     refine contMDiffOn_finsetSum (fun r _ => ?_)
     refine ContMDiffOn.mul ?_ (omAppChartBasisVec_jointContMDiffOn (I := I) om α r)
     refine contMDiffOn_finsetSum (fun l _ => ?_)
@@ -767,11 +771,11 @@ private lemma correctionField_raisedKoszulFibAppOm_metricPerturbationPath_jointC
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) p.1
         ((show Tensor0SBundle.Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I p.1 from
             raisedKoszulFib (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1) (om p.1)))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') := by
   classical
   set gfam : ℝ → SmoothRiemannianMetric I M := fun s => metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
     with hgfam
-  set S := metricPerturbationPathDomain (δ := δ) (δ' := δ') with hS
+  set S := metricPerturbationPathDomain δ δ' with hS
   intro p₀ hp₀
   set α := p₀.1 with hα
   set e := trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
@@ -851,7 +855,7 @@ private lemma correctionField_raisedKoszulFibAppOm_metricPerturbationPath_jointC
             Tensor0SBundle.Tensor0SSpace 2 I p.1 from
           raisedKoszulFib (I := I) g₀ (gfam p.2) p.1) (om p.1)⟩).2 σ)
       ((Set.univ : Set M) ×ˢ S) p₀ :=
-    contMDiffWithinAt_pi_space.mpr (fun σ => hcoordEach σ)
+    contMDiffWithinAt_pi_module_iff.mpr (fun σ => hcoordEach σ)
   have hfinal : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E) ∞
       (fun p : M × ℝ => (e ⟨p.1, (show Tensor0SBundle.Tensor0SSpace 1 I p.1 →L[ℝ]
           Tensor0SBundle.Tensor0SSpace 2 I p.1 from
@@ -905,12 +909,8 @@ theorem correctionFieldChristoffelCoeff0_metricPerturbationPath_jointSmooth (g�
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ') :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 2 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 2 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 2 2 I z) p.1
-        ((correctionFieldChristoffelCoeff0 (I := I) g₀
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)).toSection p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+    JointlySmoothCcTensorFamily g₀ 2 2 (metricPerturbationPathDomain δ δ')
+      (fun τ => correctionFieldChristoffelCoeff0 g₀ (metricPerturbationPath g₀ T T' hδ hδ' τ)) := by
   have hCLM := contMDiffOn_clm_section_of_apply (I := I) (M := M)
     (F₁ := Tensor0SBundle.Tensor0SModel 2 ℝ E)
       (V₁ := fun x : M => Tensor0SBundle.Tensor0SSpace 2 I x)
@@ -918,7 +918,7 @@ theorem correctionFieldChristoffelCoeff0_metricPerturbationPath_jointSmooth (g�
       (V₂ := fun x : M => Tensor0SBundle.Tensor0SSpace 2 I x)
     (φ := fun p : M × ℝ =>
       correctionFieldChristoffelCoeff0Fib (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    (S := metricPerturbationPathDomain δ δ')
     (fun Y => correctionField_riemannBiContrFibAppY_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
       Y)
   refine hCLM.congr (fun p _ => ?_)
@@ -940,7 +940,7 @@ theorem correctionField_raisedKoszulFib_metricPerturbationPath_jointContMDiffOn 
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 1 2 I z) p.1
         ((show Tensor0SBundle.Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I p.1 from
           raisedKoszulFib (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1)))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') := by
   apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
     (F₁ := Tensor0SBundle.Tensor0SModel 1 ℝ E)
       (V₁ := fun x : M => Tensor0SBundle.Tensor0SSpace 1 I x)
@@ -949,7 +949,7 @@ theorem correctionField_raisedKoszulFib_metricPerturbationPath_jointContMDiffOn 
     (φ := fun p : M × ℝ =>
       (show Tensor0SBundle.Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I p.1 from
         raisedKoszulFib (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1))
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    (S := metricPerturbationPathDomain δ δ')
   intro om
   exact correctionField_raisedKoszulFibAppOm_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' om
 
@@ -1029,12 +1029,8 @@ theorem correctionFieldChristoffelCoeff1_metricPerturbationPath_jointSmooth (g�
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ') :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 3 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 3 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 3 2 I z) p.1
-        ((correctionFieldChristoffelCoeff1 (I := I) g₀
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)).toSection p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+    JointlySmoothCcTensorFamily g₀ 3 2 (metricPerturbationPathDomain δ δ')
+      (fun τ => correctionFieldChristoffelCoeff1 g₀ (metricPerturbationPath g₀ T T' hδ hδ' τ)) := by
   have hCLM := contMDiffOn_clm_section_of_apply (I := I) (M := M)
     (F₁ := Tensor0SBundle.Tensor0SModel 3 ℝ E)
       (V₁ := fun x : M => Tensor0SBundle.Tensor0SSpace 3 I x)
@@ -1043,7 +1039,7 @@ theorem correctionFieldChristoffelCoeff1_metricPerturbationPath_jointSmooth (g�
     (φ := fun p : M × ℝ =>
       (show Tensor0SBundle.Tensor0SSpace 3 I p.1 →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I p.1 from
         correctionFieldChristoffelCoeff1Fib (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1))
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    (S := metricPerturbationPathDomain δ δ')
     (fun Y => by
       have hZ := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 1) g₀ T T' hδ
         hδ'

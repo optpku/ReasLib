@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.InitialRampBounds
 
 noncomputable section
@@ -62,6 +68,7 @@ theorem initialRamp_length_le (g : SmoothRiemannianMetric I Q)
   change (∫ x in (0 : ℝ)..1, (initialRamp γ).speed (fun _ => g) lambda x t) ≤ _
   convert hle using 1
   rw [loopLength, ← restrict_Ioc_eq_restrict_Icc, ← intervalIntegral.integral_of_le zero_le_one]
+  rfl
 
 theorem initialRamp_length_le_add_one (g : SmoothRiemannianMetric I Q)
     (γ : RegularLoop I Q) {lambda : ℝ} (hlambda : 0 ≤ lambda) (hlambda_one : lambda ≤ 1)

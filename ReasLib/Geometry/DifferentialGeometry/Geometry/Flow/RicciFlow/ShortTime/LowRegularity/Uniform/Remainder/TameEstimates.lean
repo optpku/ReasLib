@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.FirstOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.TameEstimates
 
@@ -34,14 +40,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem smoothHs_eq_ccHs'
-    (g : SmoothRiemannianMetric I M) (sigma : ℝ)
-    (T : SmoothCcTensor g 0 2) :
-    smoothCcToTensorHs (I := I) (M := M) g sigma T =
-      ccTensorToHs (I := I) (M := M) g 2 sigma T := by
-  ext i
-  rw [smoothCcToTensorHs_coeff, ccTensorToHs_coeff]
-
 theorem smoothN_h1_uniform
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -64,48 +62,36 @@ theorem smoothN_h1_uniform
           (hδ' : gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g T') δ₀)
           (R : ℝ), 0 ≤ R → R ≤ ρ →
-          ‖smoothCcToTensorHs (I := I) (M := M) g
+          ‖ccTensorToHs (I := I) (M := M) g 2
             (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
-          ‖smoothCcToTensorHs (I := I) (M := M) g
+          ‖ccTensorToHs (I := I) (M := M) g 2
             (((1 : ℕ) : ℝ) + 1) T'‖ ≤ R →
           ‖deTurckSmoothN (I := I) (M := M) g gBase 1 T hδ₀_lt hδ -
               deTurckSmoothN (I := I) (M := M) g gBase 1 T' hδ₀_lt hδ'‖ ≤
             Ctop * R *
-                ‖smoothCcToTensorHs (I := I) (M := M) g
+                ‖ccTensorToHs (I := I) (M := M) g 2
                   (((1 : ℕ) : ℝ) + 2) (T - T')‖ +
               B0 R *
-                ‖smoothCcToTensorHs (I := I) (M := M) g
+                ‖ccTensorToHs (I := I) (M := M) g 2
                   (((1 : ℕ) : ℝ) + 1) (T - T')‖ +
               B1 R *
-                  (‖smoothCcToTensorHs (I := I) (M := M) g
+                  (‖ccTensorToHs (I := I) (M := M) g 2
                       (((1 : ℕ) : ℝ) + 2) T‖ +
-                    ‖smoothCcToTensorHs (I := I) (M := M) g
+                    ‖ccTensorToHs (I := I) (M := M) g 2
                       (((1 : ℕ) : ℝ) + 2) T'‖) *
-                ‖smoothCcToTensorHs (I := I) (M := M) g
+                ‖ccTensorToHs (I := I) (M := M) g 2
                   (((1 : ℕ) : ℝ) + 1) (T - T')‖ := by
   obtain ⟨ρ, Ctop, B0, B1, hρ, hCtop, hB0, hB1, hrem⟩ :=
     rem_h1_uniform (I := I) (M := M) hDim gBase hΛ hδ₀_nonneg hδ₀_lt
   refine ⟨ρ, Ctop, B0, B1, hρ, hCtop, hB0, hB1, ?_⟩
   intro g hEq hjet T T' hTsymm hT'symm hδ hδ' R hR hRρ hT2 hT2'
-  have hT2c :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R := by
-    rw [← smoothHs_eq_ccHs']
-    convert hT2 using 1
-    rw [Nat.cast_one]
-    rw [show (1 : ℝ) + 1 = 2 by norm_num]
-  have hT2c' :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ R := by
-    rw [← smoothHs_eq_ccHs']
-    convert hT2' using 1
-    rw [Nat.cast_one]
-    rw [show (1 : ℝ) + 1 = 2 by norm_num]
+  rw [show ((1 : ℕ) : ℝ) + 1 = 2 by norm_num] at hT2 hT2'
   have hraw := hrem g hEq hjet T T' hTsymm hT'symm hδ hδ'
-    R hR hRρ hT2c hT2c'
-  rw [deTurckSmoothN_sub_eq_smoothCcToTensorHs_remainderSub
+    R hR hRρ hT2 hT2'
+  rw [deTurckSmoothN_sub_eq_ccTensorToHs_remainderSub
     (I := I) (M := M) g gBase 1 T T' hδ₀_lt hδ hδ₀_lt hδ']
   rw [deTurckSmoothRemainderDiff_eq_termDiff_sub_connLapDiff
     (I := I) g gBase T T' hδ₀_lt hδ hδ₀_lt hδ']
-  simp only [smoothHs_eq_ccHs']
   convert hraw using 1
   rw [Nat.cast_one]
   rw [show (1 : ℝ) + 1 = 2 by norm_num,
@@ -125,7 +111,7 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
         ∀ {R : ℝ} (_hR : 0 ≤ R) (_hRρ : R ≤ ρ)
           (hreal : ∀ T : SmoothCcTensor g 0 2,
-            ‖smoothCcToTensorHs (I := I) (M := M) g
+            ‖ccTensorToHs (I := I) (M := M) g 2
               (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
               gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g T) δ₀)
@@ -158,10 +144,10 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
   let S : SmoothCcTensor g 0 2 := ccTensor02Symm (I := I) (M := M) g X
   let S' : SmoothCcTensor g 0 2 := ccTensor02Symm (I := I) (M := M) g Y
   have hS2 :
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R := by
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R := by
     simpa only [S, X] using coreSymm_h2 (I := I) (M := M) g x
   have hS2' :
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S'‖ ≤ R := by
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) S'‖ ≤ R := by
     simpa only [S', Y] using coreSymm_h2 (I := I) (M := M) g y
   have hδS := hreal S hS2
   have hδS' := hreal S' hS2'
@@ -172,68 +158,68 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
       (I := I) (M := M) g Y z v w)
     hδS hδS' R hR hRρ hS2 hS2'
   have hS3 :
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2) S‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 2) S‖ ≤
         ‖(x.1.1 : TensorHs (I := I) (M := M) g 0 2
           (((1 : ℕ) : ℝ) + 2))‖ := by
     calc
-      _ ≤ ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2) X‖ := by
+      _ ≤ ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 2) X‖ := by
         simpa only [S] using
-          norm_smoothCcToTensorHs_ccTensor02Symm_le (I := I) (M := M) g
+          norm_ccTensorToHs_ccTensor02Symm_le (I := I) (M := M) g
             (((1 : ℕ) : ℝ) + 2) X
       _ = _ := by
         simp only [X]
         rw [coreRep_spec]
   have hS3' :
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2) S'‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 2) S'‖ ≤
         ‖(y.1.1 : TensorHs (I := I) (M := M) g 0 2
           (((1 : ℕ) : ℝ) + 2))‖ := by
     calc
-      _ ≤ ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2) Y‖ := by
+      _ ≤ ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 2) Y‖ := by
         simpa only [S'] using
-          norm_smoothCcToTensorHs_ccTensor02Symm_le (I := I) (M := M) g
+          norm_ccTensorToHs_ccTensor02Symm_le (I := I) (M := M) g
             (((1 : ℕ) : ℝ) + 2) Y
       _ = _ := by
         simp only [Y]
         rw [coreRep_spec]
   have hdiff3 :
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2) (S - S')‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 2) (S - S')‖ ≤
         ‖(x.1.1 : TensorHs (I := I) (M := M) g 0 2
           (((1 : ℕ) : ℝ) + 2)) - y.1.1‖ := by
     calc
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2)
+      _ = ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 2)
           (ccTensor02Symm (I := I) (M := M) g (X - Y))‖ := by
         simp only [S, S']
         rw [← ccTensor02Symm_sub]
-      _ ≤ ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2)
+      _ ≤ ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 2)
           (X - Y)‖ :=
-        norm_smoothCcToTensorHs_ccTensor02Symm_le (I := I) (M := M) g
+        norm_ccTensorToHs_ccTensor02Symm_le (I := I) (M := M) g
           (((1 : ℕ) : ℝ) + 2) (X - Y)
       _ = _ := by
-        rw [smoothCcToTensorHs_sub]
+        rw [ccTensorToHs_sub]
         simp only [X, Y]
         rw [coreRep_spec, coreRep_spec]
   have hdiff2 :
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) (S - S')‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) (S - S')‖ ≤
         ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
           ((x.1.1 : TensorHs (I := I) (M := M) g 0 2
             (((1 : ℕ) : ℝ) + 2)) - y.1.1)‖ := by
     calc
-      _ = ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1)
+      _ = ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1)
           (ccTensor02Symm (I := I) (M := M) g (X - Y))‖ := by
         simp only [S, S']
         rw [← ccTensor02Symm_sub]
-      _ ≤ ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1)
+      _ ≤ ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1)
           (X - Y)‖ :=
-        norm_smoothCcToTensorHs_ccTensor02Symm_le (I := I) (M := M) g
+        norm_ccTensorToHs_ccTensor02Symm_le (I := I) (M := M) g
           (((1 : ℕ) : ℝ) + 1) (X - Y)
       _ = ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-          (smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2)
+          (ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 2)
             (X - Y))‖ := by
-        rw [tensorHsInclusion_smoothCcToTensorHs]
+        rw [tensorHsInclusion_ccTensorToHs]
       _ = _ := by
-        rw [smoothCcToTensorHs_sub]
+        rw [ccTensorToHs_sub]
         simp only [X, Y]
         rw [coreRep_spec, coreRep_spec]
   have hcoreX :
@@ -253,10 +239,10 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
     (add_nonneg (norm_nonneg _) (norm_nonneg _))
   have hmixed :
       B1 R *
-          (‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2) S‖ +
-            ‖smoothCcToTensorHs (I := I) (M := M) g
+          (‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 2) S‖ +
+            ‖ccTensorToHs (I := I) (M := M) g 2
               (((1 : ℕ) : ℝ) + 2) S'‖) *
-        ‖smoothCcToTensorHs (I := I) (M := M) g
+        ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) (S - S')‖ ≤
       B1 R *
           (‖(x.1.1 : TensorHs (I := I) (M := M) g 0 2
@@ -269,11 +255,11 @@ theorem deTurckRemainderOnSmoothCore_tame_uniform_bound
             (((1 : ℕ) : ℝ) + 2)) - y.1.1)‖ := by
     calc
       _ = B1 R *
-          ((‖smoothCcToTensorHs (I := I) (M := M) g
+          ((‖ccTensorToHs (I := I) (M := M) g 2
                 (((1 : ℕ) : ℝ) + 2) S‖ +
-              ‖smoothCcToTensorHs (I := I) (M := M) g
+              ‖ccTensorToHs (I := I) (M := M) g 2
                 (((1 : ℕ) : ℝ) + 2) S'‖) *
-            ‖smoothCcToTensorHs (I := I) (M := M) g
+            ‖ccTensorToHs (I := I) (M := M) g 2
               (((1 : ℕ) : ℝ) + 1) (S - S')‖) := by ring
       _ ≤ B1 R *
           ((‖(x.1.1 : TensorHs (I := I) (M := M) g 0 2

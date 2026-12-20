@@ -2,6 +2,7 @@
 Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
+Source: https://github.com/qinz1yang/differential-geometry
 -/
 import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Topology.Connected.LocallyPathConnected

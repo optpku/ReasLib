@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,8 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCategory
 public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
-public import ReasLib.CategoryTheory.Functor.Derived.Composition
+public import ReasLib.CategoryTheory.Functor.Derived.Composition.Left
+public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Order.Int.ConditionallyCompleteOrder
 public import Mathlib.Tactic.CrossRefAttribute

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.KroneckerQuadraticForm
@@ -254,7 +261,7 @@ theorem normSq0S_curry_sum
       normSq0S (I := I) g x (s + 1) A := by
   classical
   rw [normSq0S_identity_eq_sum_sq (I := I) g x (s + 1) basis hinv A]
-  rw [sum_fin_succ_fun s]
+  rw [Fintype.sum_fin_cons]
   apply Finset.sum_congr rfl
   intro i _
   rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv]
@@ -313,6 +320,24 @@ theorem sqrt_normSq0S_le_card_of_component_bound
     _ = Real.sqrt (Fintype.card (Fin s -> Idx) : Real) * B := by
       rw [Real.sqrt_sq_eq_abs, abs_of_nonneg hBnn]
 
+theorem normSq0S_one_identity_eq_sum
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (hinv : MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
+    (A : Tensor0SSpace 1 I x) :
+    normSq0S (I := I) g x 1 A = ∑ a, (A ![basis a]) ^ 2 := by
+  rw [normSq0S_identity_eq_sum_sq (I := I) g x 1 basis hinv A, Fintype.sum_fun_unique]
+  simp only [component0S_apply, Matrix.vec_single_eq_const]
+
+theorem normSq0S_two_identity_eq_sum
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (hinv : MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)))
+    (A : Tensor0SSpace 2 I x) :
+    normSq0S (I := I) g x 2 A = ∑ a, ∑ b, (A ![basis a, basis b]) ^ 2 := by
+  rw [normSq0S_identity_eq_sum_sq (I := I) g x 2 basis hinv A, Fintype.sum_fin_two]
+  simp only [component0S_apply, Matrix.vec_pair_eq_ite, apply_ite]
+
 theorem normSq0S_three_identity_eq_sum
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -324,10 +349,7 @@ theorem normSq0S_three_identity_eq_sum
         (component0S (I := I) basis A
           (Fin.cons d (fun q : Fin 2 => if q = 0 then a else b))) ^ 2 := by
   rw [normSq0S_identity_eq_sum_sq (I := I) g x 3 basis hinv A]
-  rw [sum_fin_succ_fun (s := 2)]
-  apply Finset.sum_congr rfl
-  intro d _
-  rw [sum_fin_two_fun]
+  simp_rw [Fintype.sum_fin_cons (n := 2), Fintype.sum_fin_two, Matrix.vec_pair_eq_ite]
 
 omit [FiniteDimensional ℝ E] in
 theorem coordInner0S_diagonal_le_pow_identity

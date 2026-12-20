@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalSecondDerivativeFormula
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.SecondCovDerivExpansion.SecondCovDerivChartProjEuclidGlobal
@@ -5,7 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplaci
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.ChristoffelTraceCorrection
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.Multilinear.HilbertSchmidt
+import ReasLib.Analysis.InnerProductSpace.Multilinear
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset

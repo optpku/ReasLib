@@ -1,13 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
-
-
-
-
-
-
-
-
 
 noncomputable section
 
@@ -20,7 +18,7 @@ open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space (TangentBundle I M)]
@@ -31,6 +29,13 @@ theorem eventually_riemannianEDistOf_eq_normal_norm
     ∀ᶠ q in 𝓝 p, riemannianEDistOf g p q =
       ENNReal.ofReal (Real.sqrt (g.inner p
         (normalChartAt g p q) (normalChartAt g p q))) := by
+  by_cases hd : Module.finrank ℝ E = 0
+  · let : Subsingleton E := Module.finrank_zero_iff.mp hd
+    have hs : Subsingleton H := I.injective.subsingleton
+    filter_upwards [(chartAt H p).open_source.mem_nhds (mem_chart_source H p)] with q hq
+    obtain rfl : q = p := (chartAt H p).injOn hq (mem_chart_source H p) (Subsingleton.elim _ _)
+    rw [riemannianEDistOf_self, normalChartAt_centre, map_zero, Real.sqrt_zero, ENNReal.ofReal_zero]
+  let : NeZero (Module.finrank ℝ E) := ⟨hd⟩
   let ψ := normalChartAt (I := I) g p
   have hψ : ContinuousAt ψ p := ψ.contMDiffOn_toFun.continuousOn.continuousAt
     (ψ.open_source.mem_nhds (normalChartAt_source g p))
@@ -48,7 +53,7 @@ theorem eventually_riemannianEDistOf_eq_normal_norm
     (edist_exp_eq_radius_of_metric g p hsmall)
 
 set_option backward.isDefEq.respectTransparency false in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+omit [FiniteDimensional ℝ E] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 theorem sqrt_metric_smul (g : SmoothRiemannianMetric I M) (p : M)
     (c : ℝ) (v : E) :
@@ -62,7 +67,6 @@ theorem sqrt_metric_smul (g : SmoothRiemannianMetric I M) (p : M)
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] in
 theorem hasFDerivAt_normal_coordinates (g : SmoothRiemannianMetric I M)
     {u : V → M} {x : V} (hu : MDifferentiableAt 𝓘(ℝ, V) I u x) :
     HasFDerivAt (normalChartAt g (u x) ∘ u) (mfderiv 𝓘(ℝ, V) I u x) x := by
@@ -73,7 +77,6 @@ theorem hasFDerivAt_normal_coordinates (g : SmoothRiemannianMetric I M)
   convert! hh.hasFDerivAt using 1
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem tendsto_riemannianEDistOf_ray (g : SmoothRiemannianMetric I M)
     {u : V → M} {x : V} (hu : MDifferentiableAt 𝓘(ℝ, V) I u x) (w : V) :
@@ -100,13 +103,12 @@ theorem tendsto_riemannianEDistOf_ray (g : SmoothRiemannianMetric I M)
 section Comparison
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-  [FiniteDimensional ℝ E'] [NeZero (Module.finrank ℝ E')]
+  [FiniteDimensional ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [J.Boundaryless] [T2Space (TangentBundle J N)]
 
 set_option backward.isDefEq.respectTransparency false in
-
 
 theorem metric_differential_le_of_edist_le
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
@@ -155,7 +157,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space (TangentBundle I M)] [NormedAddCommGroup V] [NormedSpace ℝ V]

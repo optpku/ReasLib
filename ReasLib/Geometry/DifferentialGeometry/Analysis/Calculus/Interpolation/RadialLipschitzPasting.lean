@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Convex.Lipschitz.Piecewise
 import Mathlib.Analysis.Normed.Affine.Convex
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.MetricSpace.Lipschitz
@@ -31,32 +38,13 @@ theorem exists_sphere_point_on_segment {x y : V} {r : ℝ}
 
 theorem edist_add_edist_of_mem_segment {x y z : V} (h : z ∈ segment ℝ x y) :
     edist x z + edist z y = edist x y := by
-  rw [edist_dist, edist_dist, edist_dist, ← ENNReal.ofReal_add (dist_nonneg) (dist_nonneg),
-    dist_add_dist_of_mem_segment h]
-
+  exact _root_.edist_add_edist_of_mem_segment h
 
 theorem lipschitzOnWith_of_radial_pieces {f : V → Q} {S : Set V} {r : ℝ} {K : ℝ≥0}
     (hS : Convex ℝ S)
     (hin : LipschitzOnWith K f (S ∩ {z | ‖z‖ ≤ r}))
     (hout : LipschitzOnWith K f (S ∩ {z | r ≤ ‖z‖})) : LipschitzOnWith K f S := by
-  have hcross (x : V) (hxS : x ∈ S) (hx : ‖x‖ ≤ r)
-      (y : V) (hyS : y ∈ S) (hy : r ≤ ‖y‖) :
-      edist (f x) (f y) ≤ (K : ℝ≥0∞) * edist x y := by
-    obtain ⟨z, hz, hzr⟩ := exists_sphere_point_on_segment hx hy
-    have hzS := hS.segment_subset hxS hyS hz
-    calc
-      _ ≤ edist (f x) (f z) + edist (f z) (f y) := edist_triangle _ _ _
-      _ ≤ (K : ℝ≥0∞) * edist x z + (K : ℝ≥0∞) * edist z y := add_le_add
-        (hin ⟨hxS, hx⟩ ⟨hzS, hzr.le⟩)
-        (hout ⟨hzS, hzr.ge⟩ ⟨hyS, hy⟩)
-      _ = _ := by rw [← mul_add, edist_add_edist_of_mem_segment hz]
-  intro x hx y hy
-  by_cases hxr : ‖x‖ ≤ r
-  · by_cases hyr : ‖y‖ ≤ r
-    · exact hin ⟨hx, hxr⟩ ⟨hy, hyr⟩
-    · exact hcross x hx hxr y hy (le_of_not_ge hyr)
-  · by_cases hyr : ‖y‖ ≤ r
-    · simpa only [edist_comm] using hcross y hy hyr x hx (le_of_not_ge hxr)
-    · exact hout ⟨hx, le_of_not_ge hxr⟩ ⟨hy, le_of_not_ge hyr⟩
+  exact LipschitzOnWith.of_isClosed_cover hS (isClosed_le continuous_norm continuous_const)
+    (isClosed_le continuous_const continuous_norm) (fun x _ => le_total ‖x‖ r) hin hout
 
 end DifferentialGeometry.Analysis

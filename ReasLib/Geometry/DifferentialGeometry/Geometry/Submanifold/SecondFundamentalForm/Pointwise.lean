@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Batteries.Tactic.Alias
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
@@ -33,29 +39,6 @@ variable {EN HN N E H M : Type*}
   [NeZero (Module.finrank ℝ E)]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
-    [FiniteDimensional ℝ E] [IN.Boundaryless] [I.Boundaryless] in
-private theorem trivToE_self_eq_tangentSpaceModel
-    (x : M) :
-    (trivToE (I := I) x x : TangentSpace I x →L[ℝ] E) =
-      (tangentSpaceModelContinuousLinearEquiv (I := I) x).toContinuousLinearMap := by
-  classical
-  have h := TangentBundle.continuousLinearMapAt_trivializationAt
-    (𝕜 := ℝ) (I := I) (x₀ := x) (x := x) (mem_chart_source H x)
-  rw [show (trivToE (I := I) x x : TangentSpace I x →L[ℝ] E) =
-      (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x from rfl]
-  rw [h]
-  exact mfderiv_extChartAt_self (I := I) (x := x)
-
-omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
-    [FiniteDimensional ℝ E] [IN.Boundaryless] [I.Boundaryless] in
-private theorem trivToE_self_apply_tangentSpaceModel
-    (x : M) (v : TangentSpace I x) :
-    trivToE (I := I) x x v =
-      tangentSpaceModelContinuousLinearEquiv (I := I) x v := by
-  rw [trivToE_self_eq_tangentSpaceModel (I := I) x]
-  rfl
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in

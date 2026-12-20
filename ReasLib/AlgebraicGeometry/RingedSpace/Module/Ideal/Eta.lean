@@ -2,15 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Torsion
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Ideal.Action.HomologicalComplex
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.InvertiblePower.Comparison
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorUnit
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Homology.HomologicalComplex.ObjectProperty
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.InvertiblePower
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

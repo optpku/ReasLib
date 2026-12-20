@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Hs.Inclusion
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Constants
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.Defs
@@ -567,70 +573,8 @@ private theorem scalarL2Coeff_heatSemigroup
           (I := I) (M := M) g t u) i =
       Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
         scalarL2Coeff (I := I) (M := M) u i := by
-  classical
-  set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g with hb
-  have h_coeff_as_inner :
-      ∀ v : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g),
-        scalarL2Coeff (I := I) (M := M) v i = ⟪b i, v⟫_ℝ := by
-    intro v
-    unfold scalarL2Coeff
-    exact HilbertBasis.repr_apply_apply _ _ _
-  rw [h_coeff_as_inner, h_coeff_as_inner]
-  rw [DifferentialGeometry.Analysis.HeatEquation.heatSemigroup_apply_of_nonneg
-        (I := I) (M := M) g ht u]
-  have h_summable :=
-    DifferentialGeometry.Analysis.HeatEquation.summable_heatTerm
-      (I := I) (M := M) g ht u
-  have h_hsum := h_summable.hasSum
-  have h_inner_hsum := h_hsum.mapL (innerSL ℝ (b i))
-  have h_orthonormal : Orthonormal ℝ b := b.orthonormal
-  have h_inner_eq : ∀ j : EigenIdx (I := I) (M := M) g,
-      ⟪b i, b j⟫_ℝ = if j = i then (1 : ℝ) else 0 := by
-    intro j
-    rw [show ⟪b i, b j⟫_ℝ = ⟪b j, b i⟫_ℝ from real_inner_comm _ _]
-    exact (orthonormal_iff_ite (𝕜 := ℝ) (v := b)).mp h_orthonormal j i
-  have h_summand_eq : ∀ j : EigenIdx (I := I) (M := M) g,
-      (innerSL ℝ (b i))
-          (Real.exp (-(EigenIdx.lambda (I := I) (M := M) j) * t) •
-            ⟪b j, u⟫_ℝ • b j) =
-        if j = i then
-          Real.exp (-(EigenIdx.lambda (I := I) (M := M) j) * t) *
-            ⟪b j, u⟫_ℝ
-        else 0 := by
-    intro j
-    change ⟪b i,
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) j) * t) •
-          ⟪b j, u⟫_ℝ • b j⟫_ℝ = _
-    rw [real_inner_smul_right, real_inner_smul_right, h_inner_eq]
-    by_cases hji : j = i
-    · subst hji; simp
-    · simp [hji]
-  have h_inner_hsum' : HasSum (fun j =>
-      if j = i then
-        Real.exp (-(EigenIdx.lambda (I := I) (M := M) j) * t) *
-          ⟪b j, u⟫_ℝ
-      else 0)
-      ((innerSL ℝ (b i))
-        (∑' j, Real.exp
-            (-(EigenIdx.lambda (I := I) (M := M) j) * t) •
-          ⟪b j, u⟫_ℝ • b j)) :=
-    HasSum.congr_fun h_inner_hsum fun j => (h_summand_eq j).symm
-  have h_tsum_ite :
-      ∑' j : EigenIdx (I := I) (M := M) g,
-        (if j = i then
-          Real.exp (-(EigenIdx.lambda (I := I) (M := M) j) * t) *
-            ⟪b j, u⟫_ℝ
-        else 0) =
-      Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) *
-        ⟪b i, u⟫_ℝ := by
-    rw [tsum_ite_eq i]
-  have h_eq := h_inner_hsum'.tsum_eq
-  rw [h_tsum_ite] at h_eq
-  change (innerSL ℝ (b i))
-      (∑' j, Real.exp
-            (-(EigenIdx.lambda (I := I) (M := M) j) * t) •
-          ⟪b j, u⟫_ℝ • b j) = _
-  exact h_eq.symm
+  exact (resolventHilbertEigenbasisSigma g).heatSemigroup_repr_apply
+    (fun j => EigenIdx.lambda_nonneg j) ht u i
 
 theorem heatSemigroupHs_zeroEquivL2_apply
     {g : SmoothRiemannianMetric I M}

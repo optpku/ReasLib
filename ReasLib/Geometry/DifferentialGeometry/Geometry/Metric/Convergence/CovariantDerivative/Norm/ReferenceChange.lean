@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Tensor.Scaling
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
@@ -72,9 +78,7 @@ private theorem metric_deriv_norm_eq_iterCov
       Real.sqrt (normSq0S R x (2 + q)
         (iterCov R 2 (metricTensorField A - metricTensorField B) q x)) := by
   classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis R x
-  exact metricDerivNorm_eq_iterCov A B R q b
-    (metricInverseInBasis_identity_of_orthonormal R b hb)
+  exact metricDerivNorm_eq_iterCov A B R q
 
 theorem exists_uniform_metric_deriv_norm_reference_bound
     (p : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B) :
@@ -210,9 +214,7 @@ private theorem norm_iterCov_metric_eq_metricDerivNorm
     Real.sqrt (normSq0S g x (2 + j) (iterCov g 2 (metricTensorField h) j x)) =
       metricDerivNorm j h g g x := by
   classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  rw [metricDerivNorm_eq_iterCov h g g j b
-    (metricInverseInBasis_identity_of_orthonormal g b hb)]
+  rw [metricDerivNorm_eq_iterCov h g g j]
   obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
   rw [iterCov_sub, iterCov_metric_zero, sub_zero]
 
@@ -323,7 +325,6 @@ theorem exists_uniform_reference_bounds_of_scaled_metric_jets
     rw [← DifferentialGeometry.Geometry.Tensor.iterCov_scaleMetric g Q hQ]
     exact iterCov_metricTensorField_bound_of_metric_jets hU h (scaleMetric Q hQ g) p
       hjets x hx j hj1 hjp
-
 
 end DifferentialGeometry.CheegerGromovCompactness
 

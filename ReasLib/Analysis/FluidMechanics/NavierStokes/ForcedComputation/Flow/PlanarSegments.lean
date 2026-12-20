@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarSegments.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarTranslation
 
 namespace OAI
@@ -52,27 +57,27 @@ theorem Primitive.path_end (p : Primitive) (x : Plane) {θ : ℝ → ℝ} {t : �
     horizontalPath, verticalPath, hθ]
 
 def Pulse.curve (p : Pulse) (x : Plane) : ℝ → Plane :=
-  p.primitive.path (smoothRamp p.start p.finish) x
+  p.primitive.path (Real.smoothStep p.start p.finish) x
 
 theorem Pulse.curve_smooth (p : Pulse) (x : Plane) : ContDiff ℝ ∞ (p.curve x) :=
-  p.primitive.path_smooth x (smoothRamp_smooth _ _)
+  p.primitive.path_smooth x (Real.smoothStep.contDiff _ _)
 
 theorem Pulse.curve_ode {p : Pulse} (hp : p.Valid) (x : Plane) (t : ℝ)
     (hx : p.curve x t ∈ p.rectangle.carrier) :
     HasDerivAt (p.curve x) (p.velocity t (p.curve x t)) t := by
   rw [Pulse.velocity, p.spatial_on_rectangle hp hx]
   exact p.primitive.path_hasDerivAt x
-    (((smoothRamp_smooth p.start p.finish).differentiable (by simp) t).hasDerivAt)
+    (((Real.smoothStep.contDiff p.start p.finish).differentiable (by simp) t).hasDerivAt)
 
 theorem Pulse.curve_before {p : Pulse} (hp : p.Valid) (x : Plane) {t : ℝ}
     (ht : t ≤ (p.start : ℝ)) : p.curve x t = x := by
   apply p.primitive.path_start
-  exact smoothRamp_before (by exact_mod_cast hp.2) ht
+  exact Real.smoothStep.eq_zero (by exact_mod_cast hp.2) ht
 
 theorem Pulse.curve_after {p : Pulse} (hp : p.Valid) (x : Plane) {t : ℝ}
     (ht : (p.finish : ℝ) ≤ t) : p.curve x t = p.primitive.endpoint x := by
   apply p.primitive.path_end
-  exact smoothRamp_after (by exact_mod_cast hp.2) ht
+  exact Real.smoothStep.eq_one (by exact_mod_cast hp.2) ht
 
 end ForcedComputation.PlanarHamiltonian
 

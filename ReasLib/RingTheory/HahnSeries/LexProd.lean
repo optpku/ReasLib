@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,10 @@ public import Mathlib.Order.Prod.Lex.Basic
 public import Mathlib.RingTheory.HahnSeries.Summable
 public import Mathlib.RingTheory.HahnSeries.Valuation
 public import Mathlib.RingTheory.Valuation.ValuationRing
-public import ReasLib.RingTheory.KrullDimension.Prime.FiniteSpectrum
+public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+public import Mathlib.RingTheory.Ideal.Height
+public import Mathlib.RingTheory.KrullDimension.LocalRing
+public import Mathlib.RingTheory.DedekindDomain.Basic
 
 /-!
 # Rank-two lexicographic Hahn valuation integers

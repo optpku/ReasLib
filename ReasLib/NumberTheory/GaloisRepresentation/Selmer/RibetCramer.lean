@@ -1,4 +1,10 @@
-import ReasLib.Analysis.Calculus.PartialDerivComm
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.LinearAlgebra.Matrix.Charpoly.Amitsur
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -31,7 +37,7 @@ consequence). -/
 lemma amitsur_charpoly_mem_matrix (ρ : Λ →ₐ[R] Matrix σ σ L) (c : ∀ w k, (ρ w).charpoly.coeff k ∈
     (algebraMap R L).range) (P : Matrix N N Λ) k :
     (comp N N σ σ L (P.map ρ)).charpoly.coeff k ∈ (algebraMap R L).range :=
-  let φ := (blockFlattenAlgEquiv N).toAlgHom.comp ρ.mapMatrix; amitsur_charpoly_mem_of_span φ
+  let φ := (blockFlattenAlgEquiv N).toAlgHom.comp ρ.mapMatrix; Matrix.amitsur_charpoly_mem_of_span φ
     (top_unique fun P _ ↦ P.matrix_eq_sum_single ▸ sum_mem fun q _ ↦ subset_span fun k ↦ by
     erw [show φ _ = (φ 1).submatrix id (q, ·) * (φ P).submatrix (q, ·) id by
       ext ⟨⟩; simp [φ, one_apply, Matrix.sum_apply, Matrix.single, ite_and, -map_sum]
@@ -50,17 +56,17 @@ lemma exists_ribet_element_cramer [Nonempty σ] (u : Y → O[G] →ₐ[O] Matrix
     algebraMap O L (((comp ..) (M.map (u x))).det * (u x h).trace)) ∧ f.1 * β ∈ 𝒥 := by
   let ρ := lift S _ G (piRingEquiv.symm.toMonoidHom.comp (.pi ((lift ..).symm ∘
     (ofId O L).mapMatrix.comp ∘ u)))
-  have c := amitsur_charpoly_mem_of_span ρ (eq_top_mono (span_mono (Set.range_subset_iff.2 fun g k ↦
+  have c := Matrix.amitsur_charpoly_mem_of_span ρ (eq_top_mono (span_mono (Set.range_subset_iff.2 fun g k ↦
     ⟨⟨_, h₂ g k⟩, by ext x; simpa [ρ] using! ext_iff.1 (charpoly_map (ρ (.single g 1))
     (Pi.evalRingHom _ x)) k⟩)) (basis ..).span_eq)
   let ι := mapRingHom G κ
   have he x r i j : ρ (ι r) i j x = algebraMap O L (u x r i j) := by
     rw [lift_unique' (u x)]
     induction r using induction_linear <;> simp_all +zetaDelta [S.smul_def, RingHom.ext_iff]
-  obtain ⟨η, ⟨_, H⟩, ⟨rfl⟩⟩ := exists_adjugate_of_charpoly_mem ρ c (ι (V w))
+  obtain ⟨η, ⟨_, H⟩, ⟨rfl⟩⟩ := Matrix.exists_adjugate_of_charpoly_mem ρ c (ι (V w))
   use by convert H; simp [*, funext_iff], fun h M _ hM ↦ ?_
   choose m hm _ using by simpa [Submodule.mem_sup, ← eq_sub_iff_add_eq] using hM
-  obtain ⟨W, ⟨_, F⟩, rfl, ⟨e⟩⟩ := exists_adjugate_of_charpoly_mem ((blockFlattenAlgEquiv
+  obtain ⟨W, ⟨_, F⟩, rfl, ⟨e⟩⟩ := Matrix.exists_adjugate_of_charpoly_mem ((blockFlattenAlgEquiv
     N).toAlgHom.comp ρ.mapMatrix) (amitsur_charpoly_mem_matrix ρ c) (M.map ι)
   have e i j : ρ _ = ρ _ := ext (congrFun₂ e ⟨i, ·⟩ ⟨j, ·⟩)
   let a := (⟨_, F⟩ : S) • 1 - ι ∘ w ᵥ* W ⬝ᵥ ι ∘ m

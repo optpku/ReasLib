@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
@@ -6,7 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCombination
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.LocallyLipschitzTruncation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.HebeyToHilbertSobolev
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.PartitionOfUnityNormComparison
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 open DifferentialGeometry.PDE.RicciFlow
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -48,53 +54,17 @@ def deTurckSmoothRemainder (g₀ g_bg : SmoothRiemannianMetric I M)
         (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ)).hasCompactSupport }
   - rawTensorConnLapSmooth (I := I) g₀ 0 2 T
 
-def smoothCcToTensorHs (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
-    (T : SmoothCcTensor g₀ 0 2) :
-    TensorHs (I := I) (M := M) g₀ 0 2 σ where
-  coeff i :=
-    tensorL2Coeff (I := I) (M := M)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-      (SmoothCcTensor.toL2 T) i
-  weighted_summable :=
-    smoothCcTensor_tensorL2Coeff_weighted_summable (I := I) (M := M) g₀ σ T
-      (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-
-@[simp] theorem smoothCcToTensorHs_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
-    (T : SmoothCcTensor g₀ 0 2)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) g₀ 0 2) :
-    (smoothCcToTensorHs (I := I) (M := M) g₀ σ T).coeff i =
-      tensorL2Coeff (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-        (SmoothCcTensor.toL2 T) i :=
-  rfl
-
-@[simp] theorem smoothCcToTensorHs_zero (g₀ : SmoothRiemannianMetric I M) (σ : ℝ) :
-    smoothCcToTensorHs (I := I) (M := M) g₀ σ (0 : SmoothCcTensor g₀ 0 2) = 0 := by
-  refine DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs.ext ?_
-  funext i
-  rw [smoothCcToTensorHs_coeff]
-  rw [show SmoothCcTensor.toL2 (0 : SmoothCcTensor g₀ 0 2) = 0 from map_zero _]
-  rw [tensorL2Coeff_eq_inner, inner_zero_right]
-  rfl
-
-theorem norm_smoothCcToTensorHs_zero_le (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
-    {R : ℝ} (hR : 0 ≤ R) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
-  rw [smoothCcToTensorHs_zero, norm_zero]
-  exact hR
-
 theorem finiteEigenComboHs_eq (g₀ : SmoothRiemannianMetric I M)
     (F : Finset (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2))
     (c : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2 → ℝ) (σ : ℝ) :
     finiteEigenComboHs (I := I) (M := M) g₀ F c σ =
-      smoothCcToTensorHs (I := I) (M := M) g₀ σ
+      ccTensorToHs (I := I) (M := M) g₀ 2 σ
         (finiteEigenCombo (I := I) (M := M) g₀ F c) := by
   refine TensorHs.ext ?_
   funext i
-  rw [finiteEigenComboHs_coeff_eq, smoothCcToTensorHs_coeff,
+  rw [finiteEigenComboHs_coeff_eq, ccTensorToHs_coeff,
     ← SmoothCcTensor.toL2_apply]
 
 def deTurckTermFibreConst (n : ℕ) : ℝ := Real.sqrt ((n : ℝ) ^ 3)

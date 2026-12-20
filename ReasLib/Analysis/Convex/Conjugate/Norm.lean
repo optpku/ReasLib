@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -157,7 +158,7 @@ theorem ERealConvex.fenchelConjugate_supNorm_eq_if_l1Norm_le_one {n : ℕ} :
       fun p => if l1Norm p ≤ 1 then (0 : EReal) else ⊤ := by
   funext p
   by_cases hp : l1Norm p ≤ 1
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     apply le_antisymm
     · change ERealConvex.fenchelConjugate _ p ≤ ((0 : ℝ) : EReal)
       apply (fenchelConjugate_le_coe_iff_affine_le n _ p 0).2
@@ -173,7 +174,7 @@ theorem ERealConvex.fenchelConjugate_supNorm_eq_if_l1Norm_le_one {n : ℕ} :
           ERealConvex.fenchelConjugate (fun x : Fin n → ℝ => (‖x‖ : EReal)) p :=
         le_sSup ⟨0, rfl⟩
       simpa using hz
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     have hLip : ERealFunction.HasLipschitzBound (fun x : Fin n → ℝ => (‖x‖ : EReal)) 1 := by
       intro z x
       simpa using abs_norm_sub_norm_le z x

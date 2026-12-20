@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -111,7 +112,7 @@ private theorem figure17_2_measurableSet_mem_of_le_generatedFiltration
     refine Measurable.of_comap_le ?_
     exact le_iSup_of_le j <| le_iSup_of_le hjn le_rfl
   -- Proof comment: on the discrete state space `ℕ`, every subset is measurable.
-  simpa [Set.preimage, Set.mem_setOf_eq] using hXj_meas MeasurableSet.of_discrete
+  simpa [Set.preimage, Set.mem_ofPred_eq] using hXj_meas MeasurableSet.of_discrete
 
 /-- A positive `n`-step singleton mass followed by a positive one-step
 singleton mass yields a positive `(n + 1)`-step singleton mass. -/
@@ -1333,7 +1334,7 @@ private theorem figure17_2InvariantRawMeasure_isInvariant
                 by_cases hx : x = 1
                 · simp [hx]
                 · simp [hx]
-              simp only [if_pos rfl]
+              simp only [ite_eq_left rfl]
               have hcollapse :=
                 congrArg
                   (fun t : ENNReal ↦ invariantWeights r 1 * (1 - (r : ENNReal)) + t)
@@ -1618,7 +1619,7 @@ private theorem figure17_2_invariantBalance_zero_half
               by_cases hx : x = 1
               · simp [hx]
               · simp [hx]
-            simp only [if_pos rfl]
+            simp only [ite_eq_left rfl]
             have hcollapse :=
               congrArg
                 (fun t : ENNReal ↦ (π : Measure ℕ) ({1} : Set ℕ) * (1 / 2 : ENNReal) + t)

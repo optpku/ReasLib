@@ -1,7 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-08-23: migrated elaboration-sensitive rescaling proofs to Mathlib 4.33
 -- Modified 2026-05-16: style-warning cleanup
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Localization
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakHarnack
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.FiniteCover

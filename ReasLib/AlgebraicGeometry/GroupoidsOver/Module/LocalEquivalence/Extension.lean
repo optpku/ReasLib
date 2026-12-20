@@ -2,11 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Stackification
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Sites.Sheafification.Map
+public import ReasLib.CategoryTheory.Sites.SpecialCocontinuous
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Stackification.SmallCover
 public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
 public import Mathlib.Algebra.Module.Submodule.Defs

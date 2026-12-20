@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TimeTranslation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
@@ -1917,6 +1923,7 @@ open DifferentialGeometry.Geometry.Curvature
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] vectorTensorHsNormedSpace
 
+set_option maxHeartbeats 400000 in
 theorem curveShorteningLocalUniformDependence_of_compact
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H]

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Support
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
@@ -77,28 +84,12 @@ theorem integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_indicator_of_h
           f ((extChartAt I α).symm y) *
           Set.indicator (extChartAt I α).target (fun _ => (1 : ℝ)) y
         ∂(modelHaar (E := E)) := by
-  classical
   rw [integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_of_hasCompactSupport
-    (I := I) (M := M) g α hf_cont hf_cs hf_support]
-  have htgt_meas : MeasurableSet (extChartAt I α).target :=
-    measurableSet_extChartAt_target (I := I) α
-  rw [show
-      (∫ y in (extChartAt I α).target,
-          chartDensity g α ((extChartAt I α).symm y) *
-            f ((extChartAt I α).symm y)
-          ∂(modelHaar (E := E))) =
-        ∫ y, (extChartAt I α).target.indicator
-              (fun y' : E =>
-                chartDensity g α ((extChartAt I α).symm y') *
-                  f ((extChartAt I α).symm y')) y
-            ∂(modelHaar (E := E)) from
-        (MeasureTheory.integral_indicator htgt_meas).symm]
-  refine MeasureTheory.integral_congr_ae
-    (Filter.Eventually.of_forall (fun y => ?_))
-  simp only
-  by_cases hy : y ∈ (extChartAt I α).target
-  · rw [Set.indicator_of_mem hy, Set.indicator_of_mem hy, mul_one]
-  · rw [Set.indicator_of_notMem hy, Set.indicator_of_notMem hy, mul_zero]
+    g α hf_cont hf_cs hf_support, ← integral_indicator (measurableSet_extChartAt_target (I := I) α)]
+  apply integral_congr_ae
+  filter_upwards with y
+  by_cases hy : y ∈ (extChartAt I α).target <;>
+    simp only [Set.indicator, hy, ite_true, ite_false, mul_one, mul_zero]
 
 theorem integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_indicator
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -114,36 +105,6 @@ theorem integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_indicator
   exact integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_indicator_of_hasCompactSupport
     (I := I) (M := M) g α hf_cont (HasCompactSupport.of_compactSpace f) hf_support
 
-private def toEuclideanMeasurableEquiv :
-    E ≃ᵐ EuclN :=
-  (toEuclidean (E := E)).toHomeomorph.toMeasurableEquiv
-
-@[simp] private lemma toEuclideanMeasurableEquiv_apply (y : E) :
-    toEuclideanMeasurableEquiv (E := E) y = toEuclidean y := rfl
-
-@[simp] private lemma toEuclideanMeasurableEquiv_symm_apply (y : EuclN) :
-    (toEuclideanMeasurableEquiv (E := E)).symm y = (toEuclidean (E := E)).symm y := rfl
-
-omit [IsManifold I ∞ M] in
-private lemma toEuclidean_mem_chartTargetEuclid_iff
-    (α : M) (y : E) :
-    toEuclidean (E := E) y ∈ chartTargetEuclid (I := I) (M := M) α ↔
-      y ∈ (extChartAt I α).target := by
-  refine ⟨fun hy => ?_, fun hy => ?_⟩
-  · rcases hy with ⟨z, hz_target, hz_eq⟩
-    have hyz : y = z := ((toEuclidean (E := E)).injective hz_eq).symm
-    rw [hyz]; exact hz_target
-  · exact ⟨y, hy, rfl⟩
-
-omit [IsManifold I ∞ M] in
-private lemma chartTargetEuclid_measurableSet (α : M) :
-    MeasurableSet (chartTargetEuclid (I := I) (M := M) α) := by
-  have htarget_meas : MeasurableSet (extChartAt I α).target :=
-    measurableSet_extChartAt_target (I := I) α
-  change MeasurableSet (toEuclidean '' (extChartAt I α).target)
-  exact (toEuclideanMeasurableEquiv (E := E)).measurableEmbedding.measurableSet_image.mpr
-    htarget_meas
-
 theorem integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_of_hasCompactSupport
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -155,89 +116,12 @@ theorem integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_of_hasCompactS
           f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
         ∂(MeasureTheory.Measure.map (toEuclidean : E → EuclN)
             (modelHaar (E := E))) := by
-  classical
   rw [integral_riemannianVolumeMeasure_eq_modelHaar_chartTarget_of_hasCompactSupport
-    (I := I) (M := M) g α hf_cont hf_cs hf_support]
-  have htarget_meas : MeasurableSet (extChartAt I α).target :=
-    measurableSet_extChartAt_target (I := I) α
-  have hctE_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_measurableSet (I := I) (M := M) α
-  rw [show
-      (∫ y in (extChartAt I α).target,
-          chartDensity g α ((extChartAt I α).symm y) *
-            f ((extChartAt I α).symm y)
-          ∂(modelHaar (E := E))) =
-        ∫ y, (extChartAt I α).target.indicator
-              (fun y' : E =>
-                chartDensity g α ((extChartAt I α).symm y') *
-                  f ((extChartAt I α).symm y')) y
-            ∂(modelHaar (E := E)) from
-        (MeasureTheory.integral_indicator htarget_meas).symm]
-  rw [show
-      (∫ y in chartTargetEuclid (I := I) (M := M) α,
-          densityOnEuclid (I := I) g α y *
-            f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-          ∂(MeasureTheory.Measure.map (toEuclidean : E → EuclN)
-              (modelHaar (E := E)))) =
-        ∫ y',
-            (chartTargetEuclid (I := I) (M := M) α).indicator
-              (fun y'' : EuclN =>
-                densityOnEuclid (I := I) g α y'' *
-                  f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y''))) y'
-            ∂(MeasureTheory.Measure.map (toEuclidean : E → EuclN)
-                (modelHaar (E := E))) from
-        (MeasureTheory.integral_indicator hctE_meas).symm]
-  rw [show
-      (∫ y',
-          (chartTargetEuclid (I := I) (M := M) α).indicator
-            (fun y'' : EuclN =>
-              densityOnEuclid (I := I) g α y'' *
-                f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y''))) y'
-          ∂(MeasureTheory.Measure.map (toEuclidean : E → EuclN)
-              (modelHaar (E := E)))) =
-        ∫ y,
-          (chartTargetEuclid (I := I) (M := M) α).indicator
-            (fun y'' : EuclN =>
-              densityOnEuclid (I := I) g α y'' *
-                f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y'')))
-            (toEuclideanMeasurableEquiv (E := E) y)
-          ∂(modelHaar (E := E)) from ?_]
-  · refine MeasureTheory.integral_congr_ae
-      (Filter.Eventually.of_forall (fun y => ?_))
-    simp only
-    by_cases hy : y ∈ (extChartAt I α).target
-    · have hctE_y : toEuclideanMeasurableEquiv (E := E) y ∈
-          chartTargetEuclid (I := I) (M := M) α :=
-        (toEuclidean_mem_chartTargetEuclid_iff (I := I) (M := M) α y).mpr hy
-      rw [Set.indicator_of_mem hy, Set.indicator_of_mem hctE_y]
-      have h_symm_apply :
-          (toEuclidean (E := E)).symm (toEuclidean y) = y :=
-        (toEuclidean (E := E)).symm_apply_apply y
-      change chartDensity g α ((extChartAt I α).symm y) *
-          f ((extChartAt I α).symm y) =
-        densityOnEuclid (I := I) g α (toEuclidean y) *
-          f ((extChartAt I α).symm
-            ((toEuclidean (E := E)).symm (toEuclidean y)))
-      rw [h_symm_apply]
-      change chartDensity g α ((extChartAt I α).symm y) *
-          f ((extChartAt I α).symm y) =
-        chartDensity g α ((extChartAt I α).symm
-            ((toEuclidean (E := E)).symm (toEuclidean y))) *
-          f ((extChartAt I α).symm y)
-      rw [h_symm_apply]
-    · have hctE_off : toEuclideanMeasurableEquiv (E := E) y ∉
-          chartTargetEuclid (I := I) (M := M) α := by
-        intro hcontra
-        exact hy ((toEuclidean_mem_chartTargetEuclid_iff (I := I) (M := M) α y).mp hcontra)
-      rw [Set.indicator_of_notMem hy, Set.indicator_of_notMem hctE_off]
-  · exact MeasureTheory.integral_map_equiv
-      (μ := modelHaar (E := E))
-      (e := toEuclideanMeasurableEquiv (E := E))
-      (f := fun y'' : EuclN =>
-        (chartTargetEuclid (I := I) (M := M) α).indicator
-          (fun y''' : EuclN =>
-            densityOnEuclid (I := I) g α y''' *
-              f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y'''))) y'')
+    g α hf_cont hf_cs hf_support, map_toEuclidean_modelHaar_eq_volume]
+  have hm := DifferentialGeometry.Analysis.Sobolev.Chart.measurePreserving_chartTargetEuclid
+    (I := I) α
+  exact (hm.integral_comp (toEuclidean (E := E)).symm.toHomeomorph.measurableEmbedding
+    (fun y ↦ chartDensity g α ((extChartAt I α).symm y) * f ((extChartAt I α).symm y))).symm
 
 theorem integral_riemannianVolumeMeasure_eq_euclidean_chartTarget
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -266,31 +150,12 @@ theorem integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_indicator_of_h
             (fun _ => (1 : ℝ)) y
         ∂(MeasureTheory.Measure.map (toEuclidean : E → EuclN)
             (modelHaar (E := E))) := by
-  classical
   rw [integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_of_hasCompactSupport
-    (I := I) (M := M) g α hf_cont hf_cs hf_support]
-  have hctE_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_measurableSet (I := I) (M := M) α
-  rw [show
-      (∫ y in chartTargetEuclid (I := I) (M := M) α,
-          densityOnEuclid (I := I) g α y *
-            f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-          ∂(MeasureTheory.Measure.map (toEuclidean : E → EuclN)
-              (modelHaar (E := E)))) =
-        ∫ y,
-          (chartTargetEuclid (I := I) (M := M) α).indicator
-            (fun y' : EuclN =>
-              densityOnEuclid (I := I) g α y' *
-                f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y'))) y
-          ∂(MeasureTheory.Measure.map (toEuclidean : E → EuclN)
-              (modelHaar (E := E))) from
-        (MeasureTheory.integral_indicator hctE_meas).symm]
-  refine MeasureTheory.integral_congr_ae
-    (Filter.Eventually.of_forall (fun y => ?_))
-  simp only
-  by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [Set.indicator_of_mem hy, Set.indicator_of_mem hy, mul_one]
-  · rw [Set.indicator_of_notMem hy, Set.indicator_of_notMem hy, mul_zero]
+    g α hf_cont hf_cs hf_support, ← integral_indicator (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet (I := I) α)]
+  apply integral_congr_ae
+  filter_upwards with y
+  by_cases hy : y ∈ chartTargetEuclid (I := I) α <;>
+    simp only [Set.indicator, hy, ite_true, ite_false, mul_one, mul_zero]
 
 theorem integral_riemannianVolumeMeasure_eq_euclidean_chartTarget_indicator
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]

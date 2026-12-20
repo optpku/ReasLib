@@ -2,11 +2,21 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommResidualCoinvariants
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompactTensor
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactCharacters
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
+public import ReasLib.Algebra.Homology.DerivedCategory.Ext.Adjunction
+public import ReasLib.Algebra.Category.ModuleCat.Injective.Baer.Transfinite
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Adjunction
+public import ReasLib.CategoryTheory.Action.ModuleCat.Cofree.Adjunction
+public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.ChangeOfScalars
+public import Mathlib.CategoryTheory.Abelian.Projective.Resolution
+public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 
 /-!
 # Translation laws for residual coinvariants

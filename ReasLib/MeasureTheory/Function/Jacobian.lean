@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,6 +15,10 @@ public import ReasLib.MeasureTheory.BorelSpace.Continuity
 
 /-!
 # Pushforward densities and the inverse Jacobian
+
+For a differentiable map, the pushforward of Haar measure weighted by the
+absolute Jacobian dominates Haar measure on the image. Injectivity is not
+required for this inequality, including its weighted integral form.
 
 For a differentiable bijection from a measurable set onto its image, with
 nonvanishing within-derivative determinant, the pushforward of weighted
@@ -28,6 +34,52 @@ open Set
 open scoped ENNReal
 
 namespace MeasureTheory
+
+section AreaInequality
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [Measure.IsAddHaarMeasure μ]
+  {s : Set E} {f : E → E} {D : E → E →L[ℝ] E}
+
+/-- The Jacobian-weighted pushforward counts at least one preimage on the image.
+It suffices to know the derivative within the source set. -/
+theorem addHaar_le_map_withDensity_abs_det_fderiv (hs : MeasurableSet s)
+    (hd : ∀ x ∈ s, HasFDerivWithinAt f (D x) s x) :
+    μ.restrict (f '' s) ≤ Measure.map f
+      ((μ.restrict s).withDensity fun x => ENNReal.ofReal |(D x).det|) := by
+  classical
+  have hc : ContinuousOn f s := fun x hx => (hd x hx).continuousWithinAt
+  have ha : AEMeasurable f (μ.restrict s) := hc.aemeasurable hs
+  apply Measure.le_iff.mpr
+  intro t ht
+  have hm : MeasurableSet (f ⁻¹' t ∩ s) := by
+    have hu : Measurable (s.piecewise f 0) :=
+      hc.measurable_piecewise continuous_zero.continuousOn hs
+    convert (hu ht).inter hs using 1
+    ext x
+    by_cases hx : x ∈ s <;> simp [hx]
+  have hpre := ha.nullMeasurableSet_preimage ht
+  rw [Measure.restrict_apply ht, Measure.map_apply_of_aemeasurable
+    (ha.mono_ac (withDensity_absolutelyContinuous _ _)) ht,
+    withDensity_apply₀ _ hpre, Measure.restrict_restrict₀ hpre, ← Set.image_preimage_inter]
+  exact addHaar_image_le_lintegral_abs_det_fderiv μ hm
+    fun x hx => (hd x hx.2).mono inter_subset_right
+
+/-- The area inequality for an arbitrary nonnegative weight, including when
+the map is defined differentiably only on the set of integration. -/
+theorem lintegral_image_le_lintegral_abs_det_fderiv_mul (hs : MeasurableSet s)
+    (hd : ∀ x ∈ s, HasFDerivWithinAt f (D x) s x) (w : E → ℝ≥0∞) :
+    ∫⁻ y in f '' s, w y ∂μ ≤ ∫⁻ x in s, ENNReal.ofReal |(D x).det| * w (f x) ∂μ := by
+  have hc : ContinuousOn f s := fun x hx => (hd x hx).continuousWithinAt
+  have ha := (hc.aemeasurable hs).mono_ac (withDensity_absolutelyContinuous
+    (μ.restrict s) (fun x => ENNReal.ofReal |(D x).det|))
+  refine (lintegral_mono' (addHaar_le_map_withDensity_abs_det_fderiv μ hs hd)
+    (le_refl w)).trans ((lintegral_map_le w ha).trans_eq ?_)
+  exact lintegral_withDensity_eq_lintegral_mul_non_measurable₀ _
+    (aemeasurable_ofReal_abs_det_fderivWithin μ hs hd)
+    (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top) (fun x => w (f x))
+
+end AreaInequality
 
 /-- For a bijection from a measurable set `A` onto `B` with inverse `ψ` and nonvanishing
 within-derivative determinant, the pushforward of Haar measure restricted to `A` and weighted by

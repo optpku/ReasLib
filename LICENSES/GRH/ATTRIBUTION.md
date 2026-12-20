@@ -2,7 +2,12 @@
 
 Each declaration below adapts or closely follows, in whole or in part and with changes, a definition, statement or proof from Mathlib (Apache License, Version 2.0). Names may omit a namespace. Mathlib names and files are those of commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (the names also occur, in the same files, at 0df444a360eaa60ab8c11dca51a86af692955474).
 
-| file | declaration | Mathlib declaration | Mathlib file |
+The first column locates the corresponding result in ReasLib. The second
+preserves the attribution names, with current names noted where they differ.
+The Mathlib references and author credits follow the
+[compact edition](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/ATTRIBUTION.md).
+
+| ReasLib file | declaration | Mathlib declaration | Mathlib file |
 |---|---|---|---|
 | `../../ReasLib/NumberTheory/Adelic/Adeles/AdditiveCharBasic.lean` | `one_le_prod_norm_Φ` | `NumberField.InfinitePlace.one_le_of_lt_one` | `Mathlib/NumberTheory/NumberField/InfinitePlace/Basic.lean` |
 | `../../ReasLib/Topology/DenseRange/Pointwise.lean` | `DenseRange.eq` | `DenseRange.equalizer` | `Mathlib/Topology/DenseEmbedding.lean` |
@@ -43,8 +48,8 @@ Each declaration below adapts or closely follows, in whole or in part and with c
 | `../../ReasLib/RingTheory/MultivariateHensel.lean` | `IsAICLocal.multivariate_hensel` | the `Algebra.Etale` instance | `Mathlib/RingTheory/Polynomial/UniversalFactorizationRing.lean` |
 | `../../ReasLib/MeasureTheory/FundamentalDomain/Estimates.lean` | `IsDualFamily.fourier_inversion` | `UnitAddTorus.hasSum_mFourier_series_of_summable`, `UnitAddTorus.hasSum_mFourier_series_apply_of_summable` | `Mathlib/Analysis/Fourier/AddCircleMulti.lean` |
 | `../../ReasLib/Analysis/Complex/HolomorphicIntegral.lean` | `eventually_differentiableAt_integral` | `continuousWithinAt_clm_apply` | `Mathlib/Analysis/Normed/Module/FiniteDimension.lean` |
-| `../../ReasLib/Analysis/Matrix/OstrowskiTaussky.lean` | `rootCoeffEval_map` | `WittVector.IsPoly.map` | `Mathlib/RingTheory/WittVector/IsPoly.lean` |
-| `../../ReasLib/Analysis/Normed/ZpowSum.lean` | `nullstellensatz_exists_le_ker` | `finite_of_algHom_finiteType_of_isJacobsonRing`, `MvPolynomial.eq_vanishingIdeal_singleton_of_isMaximal` | `Mathlib/RingTheory/Jacobson/Ring.lean`, `Mathlib/RingTheory/Nullstellensatz.lean` |
+| `../../ReasLib/Algebra/Polynomial/GenericSchur.lean` | `rootCoeffEval_map` | `WittVector.IsPoly.map` | `Mathlib/RingTheory/WittVector/IsPoly.lean` |
+| `../../ReasLib/RingTheory/Nullstellensatz/Weak.lean` | `nullstellensatz_exists_le_ker` (now `Ideal.exists_le_ker_of_finiteType`) | `finite_of_algHom_finiteType_of_isJacobsonRing`, `MvPolynomial.eq_vanishingIdeal_singleton_of_isMaximal` | `Mathlib/RingTheory/Jacobson/Ring.lean`, `Mathlib/RingTheory/Nullstellensatz.lean` |
 | `../../ReasLib/AlgebraicGeometry/ConstantFunctions.lean` | `le_ker_iff_factors` | `AlgebraicGeometry.eq_bot_of_comp_quotientMk_eq_sigmaSpec` | `Mathlib/AlgebraicGeometry/PointsPi.lean` |
 | `../../ReasLib/AlgebraicGeometry/LocalTerms.lean` | `restrictAlg` | `Algebra.restrictScalars`, `Algebra.compHom` | `Mathlib/Algebra/Algebra/RestrictScalars.lean`, `Mathlib/Algebra/Algebra/Defs.lean` |
 | `../../ReasLib/AlgebraicGeometry/ProperSchemes.lean` | `exists_finiteType_atlas` | `AlgebraicGeometry.compactSpace_iff_exists` | `Mathlib/AlgebraicGeometry/Morphisms/QuasiCompact.lean` |
@@ -67,12 +72,12 @@ Each declaration below adapts or closely follows, in whole or in part and with c
 | `../../ReasLib/LinearAlgebra/Matrix/ClassicalInstances.lean` | `isUnit_fromBlocks_zero₁₂'` | `Matrix.isUnit_fromBlocks_zero₁₂` | `Mathlib/LinearAlgebra/Matrix/SchurComplement.lean` |
 | `../../ReasLib/LinearAlgebra/Matrix/ClassicalInstances.lean` | `isUnit_fromBlocks_zero₂₁'` | `Matrix.isUnit_fromBlocks_zero₂₁` | `Mathlib/LinearAlgebra/Matrix/SchurComplement.lean` |
 | `../../ReasLib/LinearAlgebra/Matrix/ClassicalInstances.lean` | `twoBlockTriangular_det₀` | `Matrix.twoBlockTriangular_det` | `Mathlib/LinearAlgebra/Matrix/Block.lean` |
-| `../../ReasLib/LinearAlgebra/Matrix/BlockDiagonalDet.lean` | `sq_le_norm_det_blockDiagPart` | `Matrix.IsHermitian.det_abs` | `Mathlib/Analysis/Matrix/Order.lean` |
+| `../../ReasLib/RepresentationTheory/DiscreteSeries/FlenstedJensen/PsiDecay.lean` | `sq_le_norm_det_blockDiagPart` | `Matrix.IsHermitian.det_abs` | `Mathlib/Analysis/Matrix/Order.lean` |
 | `../../ReasLib/LinearAlgebra/Matrix/CommonEigenvectors.lean` | `exists_ringEquiv_extend` | `IsAlgClosed.ringEquiv_of_equiv_of_charZero` | `Mathlib/FieldTheory/IsAlgClosed/Classification.lean` |
-| `../../ReasLib/MeasureTheory/Haar/MatrixUniqueness.lean` | `measurePreserving_sigma` | `MeasureTheory.measurePreserving_piEquivPiSubtypeProd` | `Mathlib/MeasureTheory/Constructions/Pi.lean` |
-| `../../ReasLib/Analysis/Calculus/PartialDerivComm.lean` | `levelSpace` | `Representation.invariants` | `Mathlib/RepresentationTheory/Invariants.lean` |
+| `../../ReasLib/MeasureTheory/Constructions/Pi.lean` | `measurePreserving_sigma` | `MeasureTheory.measurePreserving_piEquivPiSubtypeProd` | `Mathlib/MeasureTheory/Constructions/Pi.lean` |
+| `../../ReasLib/RepresentationTheory/Hecke/Level.lean` | `levelSpace` | `Representation.invariants` | `Mathlib/RepresentationTheory/Invariants.lean` |
 | `../../ReasLib/LinearAlgebra/Matrix/SmoothMatrices.lean` | `exists_contDiff_eventuallyEq` | `SmoothBumpFunction.contMDiff_smul`, `SmoothPartitionOfUnity.contMDiff_smul` | `Mathlib/Geometry/Manifold/PartitionOfUnity.lean`, `Mathlib/Geometry/Manifold/BumpFunction.lean` |
-| `../../ReasLib/MeasureTheory/Haar/Place.lean` | `continuous_lintegral_and_lt_top` | `continuousOn_integral_of_compact_support` | `Mathlib/MeasureTheory/Integral/Bochner/Set.lean` |
+| `../../ReasLib/MeasureTheory/Integral/Parametric/CompactSupport.lean` | `continuous_lintegral_and_lt_top` (generalized as `continuous_lintegral_of_compact_support`) | `continuousOn_integral_of_compact_support` | `Mathlib/MeasureTheory/Integral/Bochner/Set.lean` |
 | `../../ReasLib/NumberTheory/NumberField/QuadField.lean` | `totient_mul_totient_le_finrank` | `IsPrimitiveRoot.lcm_totient_le_finrank` | `Mathlib/NumberTheory/Cyclotomic/PrimitiveRoots.lean` |
 | `../../ReasLib/NumberTheory/LSeries/ZeroSymmetry.lean` | `prod_euler_factor_ne_zero` | `DirichletCharacter.LFunction_changeLevel` | `Mathlib/NumberTheory/LSeries/DirichletContinuation.lean` |
 | `../../ReasLib/RepresentationTheory/LocalGL/Green/MackeyFormula.lean` | `Hall.charpoly_endOnSub_mul_endOnQuot` | `LinearMap.det_eq_det_mul_det` | `Mathlib/LinearAlgebra/Determinant.lean` |

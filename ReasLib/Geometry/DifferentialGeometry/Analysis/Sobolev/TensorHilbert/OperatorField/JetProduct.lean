@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.CompositionJets
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
@@ -59,9 +65,65 @@ theorem exists_covariantJetNormSq_two_operatorFieldComposition_le
   have hgate : Module.finrank ℝ E / 2 + 1 ≤ 2 := by rw [hDim]
   exact h 2 hgate Φ W
 
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+/-- The mixed H² × H¹ and H¹ × H² estimates use the same passage
+from a bound with two radii to a product of squared jet norms. -/
+private theorem jetProduct_one_of_bound
+    (g : SmoothRiemannianMetric I M) (p r c i j : ℕ)
+    (h : ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r) (A B : ℝ),
+        0 ≤ A → 0 ≤ B →
+        covariantJetNormSq g i Φ ≤ A ^ 2 → covariantJetNormSq g j W ≤ B ^ 2 →
+        ‖(⟨ccOperatorFieldComp g p r c Φ W⟩ : SmoothCcTensorH1 g p c)‖ ≤ C * A * B) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
+        covariantJetNormSq g 1 (ccOperatorFieldComp g p r c Φ W) ≤
+          C * covariantJetNormSq g i Φ * covariantJetNormSq g j W := by
+  obtain ⟨C, _, hh⟩ := h
+  refine ⟨C ^ 2, sq_nonneg _, ?_⟩
+  intro Φ W
+  have hi := Real.sq_sqrt (covariantJetNormSq_nonneg (m := i) g Φ)
+  have hj := Real.sq_sqrt (covariantJetNormSq_nonneg (m := j) g W)
+  have hsq := pow_le_pow_left₀ (norm_nonneg _) (hh Φ W _ _
+    (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) hi.symm.le hj.symm.le) 2
+  rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet, mul_pow, mul_pow, hi, hj] at hsq
+  simpa only [covariantJetNormSq, Finset.sum_range_succ,
+    Finset.sum_range_zero, zero_add, Nat.add_zero, Nat.reduceAdd,
+    iteratedCovGrad_zero, iteratedCovGrad_succ] using hsq
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+/-- Either factor may carry the lower order. Both orientations hold with
+one constant, and at order two the product estimate itself suffices. -/
+theorem exists_mixed_operatorFieldComposition_jet_bound
+    (hDim : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric I M) (p r c : ℕ) {k : ℕ} (hk : k = 1 ∨ k = 2) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      (∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
+        covariantJetNormSq g k (ccOperatorFieldComp g p r c Φ W) ≤
+          C * covariantJetNormSq g 2 Φ * covariantJetNormSq g k W) ∧
+      ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
+        covariantJetNormSq g k (ccOperatorFieldComp g p r c Φ W) ≤
+          C * covariantJetNormSq g k Φ * covariantJetNormSq g 2 W := by
+  rcases hk with rfl | rfl
+  · let : NeZero (Module.finrank ℝ E) := ⟨by rw [hDim]; decide⟩
+    obtain ⟨A, hA, ha⟩ := jetProduct_one_of_bound g p r c 2 1
+      (operator_field_composition_h2_h1_to_h1_bound hDim g p r c)
+    obtain ⟨B, hB, hb⟩ := jetProduct_one_of_bound g p r c 1 2
+      (operator_field_composition_h1_h2_to_h1_bound hDim g p r c)
+    refine ⟨max A B, hA.trans (le_max_left _ _), fun Φ W => (ha Φ W).trans ?_,
+      fun Φ W => (hb Φ W).trans ?_⟩
+    · exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (le_max_left _ _) (covariantJetNormSq_nonneg (m := 2) g Φ))
+        (covariantJetNormSq_nonneg (m := 1) g W)
+    · exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (le_max_right _ _) (covariantJetNormSq_nonneg (m := 1) g Φ))
+        (covariantJetNormSq_nonneg (m := 2) g W)
+  · obtain ⟨C, hC, hc⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le hDim g p r c
+    exact ⟨C, hC, hc, hc⟩
+
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iteratedCovGrad_covGrad_norm_sq
+theorem iteratedCovGrad_covGrad_norm_sq
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (S : SmoothCcTensor g r s) :
     ‖iteratedCovGrad (I := I) g r (s + 1) i

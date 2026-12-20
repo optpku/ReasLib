@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSpace.Nemytskii
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
 
 set_option autoImplicit false
@@ -16,75 +23,7 @@ theorem timeL2_norm_le_of_ae_three_bound
     {A B C : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C)
     (hbound : ∀ᵐ t ∂(timeMeasure T), ‖h t‖ ≤ A * ‖p t‖ + B * ‖q t‖ + C * ‖r t‖) :
     ‖h‖ ≤ A * ‖p‖ + B * ‖q‖ + C * ‖r‖ := by
-  set Pf : ℝ → ℝ := fun t => ‖(p : ℝ → Y) t‖ with hPf
-  set Qf : ℝ → ℝ := fun t => ‖(q : ℝ → Z) t‖ with hQf
-  set Rf : ℝ → ℝ := fun t => ‖(r : ℝ → W) t‖ with hRf
-  have hmono : eLpNorm (h : ℝ → X) 2 (timeMeasure T) ≤
-      eLpNorm (A • Pf + B • Qf + C • Rf) 2 (timeMeasure T) := by
-    refine eLpNorm_mono_ae (Lp.aestronglyMeasurable h) ?_
-    filter_upwards [hbound] with t ht
-    have happ : (A • Pf + B • Qf + C • Rf) t = A * ‖p t‖ + B * ‖q t‖ + C * ‖r t‖ := by
-      simp [hPf, hQf, hRf, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    have hge : 0 ≤ (A • Pf + B • Qf + C • Rf) t := by
-      rw [happ]
-      exact add_nonneg
-        (add_nonneg (mul_nonneg hA (norm_nonneg _)) (mul_nonneg hB (norm_nonneg _)))
-        (mul_nonneg hC (norm_nonneg _))
-    rw [Real.norm_eq_abs, abs_of_nonneg hge, happ]
-    exact ht
-  have htri : eLpNorm (A • Pf + B • Qf + C • Rf) 2 (timeMeasure T) ≤
-      eLpNorm (A • Pf) 2 (timeMeasure T) + eLpNorm (B • Qf) 2 (timeMeasure T)
-        + eLpNorm (C • Rf) 2 (timeMeasure T) := by
-    have step1 : eLpNorm (A • Pf + B • Qf + C • Rf) 2 (timeMeasure T) ≤
-        eLpNorm (A • Pf + B • Qf) 2 (timeMeasure T) + eLpNorm (C • Rf) 2 (timeMeasure T) :=
-      eLpNorm_add_le (by norm_num)
-    have step2 : eLpNorm (A • Pf + B • Qf) 2 (timeMeasure T) ≤
-        eLpNorm (A • Pf) 2 (timeMeasure T) + eLpNorm (B • Qf) 2 (timeMeasure T) :=
-      eLpNorm_add_le (by norm_num)
-    exact le_trans step1 (add_le_add step2 le_rfl)
-  have hscaleP : eLpNorm (A • Pf) 2 (timeMeasure T) =
-      ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) := by
-    rw [eLpNorm_const_smul, eLpNorm_norm _ (Lp.aestronglyMeasurable p),
-      Real.enorm_eq_ofReal hA]
-  have hscaleQ : eLpNorm (B • Qf) 2 (timeMeasure T) =
-      ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) := by
-    rw [eLpNorm_const_smul, eLpNorm_norm _ (Lp.aestronglyMeasurable q),
-      Real.enorm_eq_ofReal hB]
-  have hscaleR : eLpNorm (C • Rf) 2 (timeMeasure T) =
-      ENNReal.ofReal C * eLpNorm (r : ℝ → W) 2 (timeMeasure T) := by
-    rw [eLpNorm_const_smul, eLpNorm_norm _ (Lp.aestronglyMeasurable r),
-      Real.enorm_eq_ofReal hC]
-  have hp_top : eLpNorm (p : ℝ → Y) 2 (timeMeasure T) ≠ ⊤ := Lp.eLpNorm_ne_top p
-  have hq_top : eLpNorm (q : ℝ → Z) 2 (timeMeasure T) ≠ ⊤ := Lp.eLpNorm_ne_top q
-  have hr_top : eLpNorm (r : ℝ → W) 2 (timeMeasure T) ≠ ⊤ := Lp.eLpNorm_ne_top r
-  have hAp_ne : ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hp_top
-  have hBq_ne : ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hq_top
-  have hCr_ne : ENNReal.ofReal C * eLpNorm (r : ℝ → W) 2 (timeMeasure T) ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hr_top
-  have hfinal : eLpNorm (h : ℝ → X) 2 (timeMeasure T) ≤
-      ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) +
-        ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) +
-        ENNReal.ofReal C * eLpNorm (r : ℝ → W) 2 (timeMeasure T) := by
-    calc eLpNorm (h : ℝ → X) 2 (timeMeasure T)
-        ≤ eLpNorm (A • Pf) 2 (timeMeasure T) + eLpNorm (B • Qf) 2 (timeMeasure T)
-            + eLpNorm (C • Rf) 2 (timeMeasure T) := hmono.trans htri
-      _ = _ := by rw [hscaleP, hscaleQ, hscaleR]
-  have hrhs_ne : ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) +
-      ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) +
-      ENNReal.ofReal C * eLpNorm (r : ℝ → W) 2 (timeMeasure T) ≠ ⊤ :=
-    ENNReal.add_ne_top.mpr ⟨ENNReal.add_ne_top.mpr ⟨hAp_ne, hBq_ne⟩, hCr_ne⟩
-  have hnormh : ‖h‖ = (eLpNorm (h : ℝ → X) 2 (timeMeasure T)).toReal := rfl
-  have hnormp : ‖p‖ = (eLpNorm (p : ℝ → Y) 2 (timeMeasure T)).toReal := rfl
-  have hnormq : ‖q‖ = (eLpNorm (q : ℝ → Z) 2 (timeMeasure T)).toReal := rfl
-  have hnormr : ‖r‖ = (eLpNorm (r : ℝ → W) 2 (timeMeasure T)).toReal := rfl
-  rw [hnormh, hnormp, hnormq, hnormr]
-  refine le_trans (ENNReal.toReal_mono hrhs_ne hfinal) ?_
-  rw [ENNReal.toReal_add (ENNReal.add_ne_top.mpr ⟨hAp_ne, hBq_ne⟩) hCr_ne,
-    ENNReal.toReal_add hAp_ne hBq_ne,
-    ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_mul,
-    ENNReal.toReal_ofReal hA, ENNReal.toReal_ofReal hB, ENNReal.toReal_ofReal hC]
+  exact Lp.norm_le_three_terms_of_ae hA hB hC hbound
 
 variable {T : ℝ}
   {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]

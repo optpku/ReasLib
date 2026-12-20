@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -552,7 +557,7 @@ theorem generalizedCauchyScale_isGeneralizedCauchyScale :
     have h_scale_pos : 0 < P.generalizedCauchyScale := by
       -- The explicit weighted scale is positive in both curvature branches.
       by_cases h_curv : P.generalizedGradientCurvature ≤ 0
-      · rw [GeneralizedTrustRegionSubproblem.generalizedCauchyScale, if_pos h_curv]
+      · rw [GeneralizedTrustRegionSubproblem.generalizedCauchyScale, ite_eq_left h_curv]
         norm_num
       · have h_curv_pos : 0 < P.generalizedGradientCurvature := lt_of_not_ge h_curv
         have h_gradient_norm_pos :
@@ -563,7 +568,7 @@ theorem generalizedCauchyScale_isGeneralizedCauchyScale :
               (‖P.inverseTransposeScaledGradient‖ ^ (3 : ℕ)) /
                 (P.radius * P.generalizedGradientCurvature) := by
           exact div_pos (pow_pos h_gradient_norm_pos _) (mul_pos P.radius_pos h_curv_pos)
-        rw [GeneralizedTrustRegionSubproblem.generalizedCauchyScale, if_neg h_curv]
+        rw [GeneralizedTrustRegionSubproblem.generalizedCauchyScale, ite_eq_right h_curv]
         exact lt_min h_ratio_pos zero_lt_one
     rw [P.isGeneralizedCauchyScale_iff]
     refine ⟨h_scale_pos, ?_, ?_⟩

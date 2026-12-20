@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,10 @@ module
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Subcanonical
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Cover
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.CategoryTheory.Sites.Family.Covering
 
 /-!

@@ -2,29 +2,27 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Over
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Sheafification
-public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientPresheaf.Desc
-public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents.Smooth
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientPresheaf
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Hom
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.EtaleEquivalenceRelation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSurjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.KernelPair
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Normal
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth.Flat
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.Smooth
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.FiniteComponents
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.CodimensionZero
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteComponents
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

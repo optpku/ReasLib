@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -68,7 +70,7 @@ theorem heightGap_zero_eq_zero [AddGroup E] [DecidableEq E]
   · unfold heightGap
     refine le_iInf fun p ↦ le_iInf fun q ↦ ?_
     by_cases hz : p.1.1 - q.1.1 = 0
-    · rw [if_pos hz, ← EReal.coe_zero, EReal.coe_le_coe_iff]
+    · rw [ite_eq_left hz, ← EReal.coe_zero, EReal.coe_le_coe_iff]
       exact sub_nonneg.mpr (horder p p.2 q q.2 (sub_eq_zero.mp hz))
     · simp [hz]
 

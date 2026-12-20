@@ -2,13 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Presheaf
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct
-public import ReasLib.CategoryTheory.Sites.Simplicial.Augmented.LocalHypercover
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Matching.Map
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
+public import ReasLib.CategoryTheory.Sites.Presheaf.LocallySurjective
+public import ReasLib.CategoryTheory.Sites.Simplicial.Augmented
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

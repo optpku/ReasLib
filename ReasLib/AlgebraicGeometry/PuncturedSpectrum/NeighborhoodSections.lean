@@ -2,14 +2,37 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.CohomologyStabilization
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor.Bifunctor
+public import ReasLib.CategoryTheory.Adjunction.RelativeCupProduct
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyColimit.Functorial
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.MilnorTriangle
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.IdealPower.Graded
+public import ReasLib.CategoryTheory.Pro.Sequential.Isomorphism
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.CategoryTheory.InverseSystem.MittagLeffler
+public import ReasLib.Topology.Sheaf.Pushforward
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+public import ReasLib.Topology.Sheaves.Abelian
+public import ReasLib.Topology.Sheaves.Pullback.FreeAbelianYoneda
+public import ReasLib.Topology.Sheaf.Support.ClosedSubset.Supported
+public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing
+public import ReasLib.RingTheory.Depth
+public import Mathlib.Order.WithBotTop
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Neighborhood
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Homology
-public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 
@@ -34,7 +57,7 @@ universe u
 
 namespace AlgebraicGeometry.PuncturedSpectrum
 
-open Scheme Scheme.Modules Scheme.ModuleDerived.DerivedCompletion
+open Scheme Scheme.Modules
   RingedSpace.Module.Derived
 
 /-- Sections on a neighborhood of the pullback of `V(I)`, regarded as an `A`-module

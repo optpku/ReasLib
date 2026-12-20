@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -221,30 +227,8 @@ namespace TensorHs
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {σ : ℝ}
 
 def finiteSupportSubmodule (σ : ℝ) :
-    Submodule ℝ (TensorHs (I := I) (M := M) g r s σ) where
-  carrier := {T | (Function.support T.coeff).Finite}
-  add_mem' := by
-    intro S T hS hT
-    refine Set.Finite.subset (hS.union hT) ?_
-    intro i hi
-    simp only [Function.mem_support, add_coeff, ne_eq] at hi
-    by_contra hcon
-    simp only [Set.mem_union, Function.mem_support, ne_eq, not_or,
-      not_not] at hcon
-    exact hi (by rw [hcon.1, hcon.2, add_zero])
-  zero_mem' := by
-    simp only [Set.mem_ofPred_eq, zero_coeff]
-    refine Set.finite_empty.subset ?_
-    intro i hi
-    simp only [Function.mem_support, ne_eq, not_true_eq_false] at hi
-  smul_mem' := by
-    intro c T hT
-    refine Set.Finite.subset hT ?_
-    intro i hi
-    simp only [Function.mem_support, smul_coeff, ne_eq] at hi
-    simp only [Function.mem_support, ne_eq]
-    intro hcon
-    exact hi (by rw [hcon, mul_zero])
+    Submodule ℝ (TensorHs (I := I) (M := M) g r s σ) :=
+  (TensorHs.coordinates (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ)).finiteSupport
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma mem_finiteSupportSubmodule {σ : ℝ}
@@ -268,14 +252,8 @@ lemma rescaleEquivL2_smul_basisVec
       lp.single 2 i
         (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
           T.coeff i) := by
-  classical
-  apply lp.ext
-  funext j
-  rw [rescaleEquivL2_apply, lp.single_apply]
-  simp only [smul_coeff, tensorHsBasisVec_coeff]
-  by_cases h : j = i
-  · subst h; simp
-  · simp [h]
+  exact (TensorHs.coordinates (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ)).rescale_smul_single
+    (b := tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ) (tensorHsBasisVec_coeff (I := I) (M := M) (g := g) (r := r) (s := s) σ) (T.coeff i) i
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasSum_smul_basisVec
@@ -283,25 +261,9 @@ theorem hasSum_smul_basisVec
     HasSum (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
       T.coeff i • tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i) T := by
   classical
-  rw [← ContinuousLinearEquiv.hasSum'
-    (e := (rescaleEquivL2 (I := I) (M := M)
-      (σ := σ)).toContinuousLinearEquiv)]
-  have h_l2 : HasSum
-      (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-        lp.single 2 i
-          (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-            T.coeff i))
-      (rescaleEquivL2 (I := I) (M := M)
-        (σ := σ) T) := by
-    have h := lp.hasSum_single (α := TensorEigenIdx (I := I) (M := M) g r s)
-      (E := fun _ => ℝ) (p := 2) (by norm_num)
-      (rescaleEquivL2 (I := I) (M := M)
-        (σ := σ) T)
-    refine h.congr_fun (fun i => ?_)
-    rw [rescaleEquivL2_apply]
-  refine h_l2.congr_fun (fun i => ?_)
-  rw [LinearIsometryEquiv.coe_toContinuousLinearEquiv,
-    rescaleEquivL2_smul_basisVec]
+  exact (TensorHs.coordinates (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ)).hasSum_smul
+    (TensorHs.norm_sq_eq_tsum (I := I) (M := M)) (b := tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ)
+    (tensorHsBasisVec_coeff (I := I) (M := M) (g := g) (r := r) (s := s) σ) T
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem mem_closure_finiteSupportSubmodule
@@ -310,17 +272,9 @@ theorem mem_closure_finiteSupportSubmodule
       (finiteSupportSubmodule (I := I) (M := M) (g := g) (r := r) (s := s) σ :
         Set (TensorHs (I := I) (M := M) g r s σ)) := by
   classical
-  refine mem_closure_of_tendsto
-    (hasSum_smul_basisVec (I := I) (M := M) T) ?_
-  refine Filter.Eventually.of_forall (fun u => ?_)
-  refine Submodule.sum_mem _ (fun i _ => ?_)
-  refine Submodule.smul_mem _ _ ?_
-  rw [mem_finiteSupportSubmodule]
-  refine Set.Finite.subset (Set.finite_singleton i) ?_
-  intro j hj
-  simp only [Function.mem_support, tensorHsBasisVec_coeff, ne_eq,
-    ite_eq_right_iff, one_ne_zero, imp_false, not_not] at hj
-  simpa using hj
+  exact (TensorHs.coordinates (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ)).dense_finiteSupport
+    (TensorHs.norm_sq_eq_tsum (I := I) (M := M)) (b := tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ)
+    (tensorHsBasisVec_coeff (I := I) (M := M) (g := g) (r := r) (s := s) σ) T
 
 end TensorHs
 
@@ -358,39 +312,9 @@ theorem tensorHsBasisVec_span_dense {g : SmoothRiemannianMetric I M}
       (Set.range (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ)) :
       Set (TensorHs (I := I) (M := M) g r s σ)) := by
   classical
-  refine tensorHsFiniteSupportSubmodule_dense (I := I) (M := M) (g := g) (r := r) (s := s)
-    |>.mono ?_
-  intro T hT
-  rw [SetLike.mem_coe, TensorHs.mem_finiteSupportSubmodule] at hT
-  classical
-  have h_eq : T = ∑ i ∈ hT.toFinset,
-      T.coeff i • tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i := by
-    refine TensorHs.ext ?_
-    funext j
-    have h_sum : (∑ i ∈ hT.toFinset,
-          T.coeff i • tensorHsBasisVec (I := I) (M := M) σ i).coeff j =
-        ∑ i ∈ hT.toFinset,
-          (if j = i then T.coeff i else 0) := by
-      induction hT.toFinset using Finset.induction with
-      | empty => simp
-      | insert a t ha ih =>
-          rw [Finset.sum_insert ha, Finset.sum_insert ha, ← ih,
-            TensorHs.add_coeff]
-          simp only [TensorHs.smul_coeff, tensorHsBasisVec_coeff,
-            mul_ite, mul_one, mul_zero]
-    rw [h_sum]
-    rw [Finset.sum_eq_single j]
-    · simp
-    · intro i _ hij
-      simp [Ne.symm hij]
-    · intro hj
-      have hzero : T.coeff j = 0 := by
-        by_contra hne
-        exact hj (hT.mem_toFinset.mpr (Function.mem_support.mpr hne))
-      simp [hzero]
-  rw [h_eq]
-  refine Submodule.sum_mem _ (fun i _ => ?_)
-  exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+  exact (TensorHs.coordinates (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ)).dense_span
+    (TensorHs.norm_sq_eq_tsum (I := I) (M := M)) (b := tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ)
+    (tensorHsBasisVec_coeff (I := I) (M := M) (g := g) (r := r) (s := s) σ)
 
 def tensorHsHilbertBasis {g : SmoothRiemannianMetric I M} {r s : ℕ} (σ : ℝ) :
     HilbertBasis (TensorEigenIdx (I := I) (M := M) g r s) ℝ

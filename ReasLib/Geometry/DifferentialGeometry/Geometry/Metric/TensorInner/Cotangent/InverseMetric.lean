@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Duality
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 import Mathlib.Data.Matrix.Mul
@@ -211,6 +217,51 @@ theorem MetricInverseInBasis.symmetric {Idx : Type*} [Fintype Idx] [DecidableEq 
   exact (Matrix.transpose_apply A j i).symm.trans hentry
 
 omit [FiniteDimensional ℝ E] in
+theorem metric_inner_eq_sum_repr {Idx : Type*} [Fintype Idx] {x : M}
+    (g : SmoothRiemannianMetric I M)
+    (bas : Module.Basis Idx Real (TangentSpace I x)) (X Y : TangentSpace I x) :
+    g.inner x X Y = ∑ m, bas.repr X m * g.inner x (bas m) Y := by
+  classical
+  have hX : (∑ m, bas.repr X m • bas m) = X := bas.sum_repr X
+  calc g.inner x X Y = g.inner x (∑ m, bas.repr X m • bas m) Y := by rw [hX]
+    _ = ∑ m, bas.repr X m * g.inner x (bas m) Y := by
+        rw [map_sum]
+        simp
+
+omit [FiniteDimensional ℝ E] in
+theorem metric_inner_eq_sum_repr_right {Idx : Type*} [Fintype Idx] {x : M}
+    (g : SmoothRiemannianMetric I M)
+    (bas : Module.Basis Idx Real (TangentSpace I x)) (X Y : TangentSpace I x) :
+    g.inner x X Y = ∑ m, bas.repr Y m * g.inner x X (bas m) := by
+  classical
+  rw [g.symm x X Y, metric_inner_eq_sum_repr (I := I) g bas Y X]
+  exact Finset.sum_congr rfl fun m _ => by rw [g.symm x (bas m) X]
+
+omit [FiniteDimensional ℝ E] in
+theorem repr_eq_inner_of_orthonormal {Idx : Type*} [Finite Idx]
+    [DecidableEq Idx] {x : M}
+    (g : SmoothRiemannianMetric I M)
+    (bas : Module.Basis Idx Real (TangentSpace I x))
+    (hON : ∀ k l, g.inner x (bas k) (bas l) = if k = l then (1 : Real) else 0)
+    (X : TangentSpace I x) (l : Idx) :
+    bas.repr X l = g.inner x X (bas l) := by
+  classical
+  have := Fintype.ofFinite Idx
+  rw [metric_inner_eq_sum_repr (I := I) g bas X (bas l)]
+  simp [hON]
+
+omit [FiniteDimensional ℝ E] in
+theorem metric_inner_eq_sum_repr_of_orthonormal {Idx : Type*} [Fintype Idx]
+    [DecidableEq Idx] {x : M} (g : SmoothRiemannianMetric I M)
+    (bas : Module.Basis Idx Real (TangentSpace I x))
+    (hON : ∀ k l, g.inner x (bas k) (bas l) = if k = l then (1 : Real) else 0)
+    (X Y : TangentSpace I x) :
+    g.inner x X Y = ∑ i, bas.repr X i * bas.repr Y i := by
+  rw [metric_inner_eq_sum_repr_right g bas X Y]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [repr_eq_inner_of_orthonormal g bas hON X, mul_comm]
+
+omit [FiniteDimensional ℝ E] in
 theorem coord_eq_sum_inverseMetric_mul_inner {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -246,6 +297,19 @@ theorem coord_eq_sum_inverseMetric_mul_inner {Idx : Type*} [Fintype Idx] [Decida
           rw [(hinv a j).1]
     _ = basis.coord a V := by
           simp
+
+omit [FiniteDimensional ℝ E] in
+theorem basis_repr_eq_sum_inv_inner
+    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (gInv : Idx -> Idx -> Real)
+    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
+    (Z : TangentSpace I x) (i : Idx) :
+    basis.repr Z i =
+      ∑ j : Idx, gInv i j * g.inner x Z (basis j) := by
+  refine (coord_eq_sum_inverseMetric_mul_inner (I := I) g x basis gInv hinv i Z).trans ?_
+  exact Finset.sum_congr rfl fun j _ => by rw [g.symm x Z (basis j)]
 
 theorem cotangentSharp_inner_eval
     (g : SmoothRiemannianMetric I M) (x : M)

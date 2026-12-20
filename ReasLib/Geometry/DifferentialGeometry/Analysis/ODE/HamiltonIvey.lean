@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.InvariantSet.Nagumo
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
@@ -41,8 +48,7 @@ theorem smul_add_curvatureOperatorReaction3_mem_posTangentConeAt
   have hγ₀ : γ 0 = A := by simp [γ]
   have hreaction : (1 / 2 : Real) • hamiltonIveyMatrixReaction A =
       curvatureOperatorReaction3 A := by
-    unfold hamiltonIveyMatrixReaction curvatureOperatorReaction3
-    module
+    rw [hamiltonIveyMatrixReaction, smul_smul, one_div, inv_mul_cancel₀ (by norm_num : (2 : ℝ) ≠ 0), one_smul]
   have hγ : HasDerivAt γ (K • A + curvatureOperatorReaction3 A) 0 := by
     have hc : HasDerivAt (fun t : Real => 1 + K * t) K 0 := by
       simpa using ((hasDerivAt_id (0 : Real)).const_mul K).const_add 1

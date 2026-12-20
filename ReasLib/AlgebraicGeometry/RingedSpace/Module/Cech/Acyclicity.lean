@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.Comparison
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.Sections
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Cohomology
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
 public import ReasLib.Topology.Sheaf.Cohomology.Cech
 import Mathlib.Tactic.CrossRefAttribute

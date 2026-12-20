@@ -1,3 +1,7 @@
+/-
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -7,7 +11,7 @@ Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
 -/
 
 public import Mathlib.Algebra.Module.Basic
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.Field.Basic
 
 /-!

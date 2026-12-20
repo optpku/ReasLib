@@ -1,3 +1,8 @@
+/-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -101,9 +106,9 @@ theorem exists_ofScheduledRun
         h_region k.1 (fun t i ↦ run.sample t.1 i omega)
   have hhistory (k : Fin (K + 1)) : Measurable
       (fun omega : Ω ↦ fun t : Fin k.1 ↦ fun i : ℕ ↦ run.sample t.1 i omega) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro t
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact h_sample_meas t.1 i
   have hstate_meas (k : Fin (K + 1)) : Measurable (stateFn k) := by
@@ -451,7 +456,7 @@ theorem ofScheduledRun_baseStep_eq_zero_of_not_survival
       StochasticRun.Localization.localizedPreBatchState run X initial_mem
         h_region k omega := by
     simpa only [attempt] using hstate
-  rw [StoppedAttempt.baseStep, dif_pos hk, hstate', hlocal]
+  rw [StoppedAttempt.baseStep, dite_eq_left hk, hstate', hlocal]
   rfl
 
 /-- The finite stopped base-step integrand is the
@@ -471,11 +476,11 @@ theorem ofScheduledRun_activeBaseStepIntegrand_eq_indicator
         (fun ω ↦ ‖run.baseStep k ω‖ ^ 2) omega := by
   by_cases hsurvival : omega ∈
       StochasticRun.Localization.survivalEvent run X k
-  · rw [StoppedAttemptAnalysis.activeBaseStepIntegrand, dif_pos hk,
+  · rw [StoppedAttemptAnalysis.activeBaseStepIntegrand, dite_eq_left hk,
       ofScheduledRun_baseStep_eq_run_of_survival run confidence X hX
         initial_mem h_region h_sample_meas k hk omega hsurvival,
       Set.indicator_of_mem hsurvival]
-  · rw [StoppedAttemptAnalysis.activeBaseStepIntegrand, dif_pos hk,
+  · rw [StoppedAttemptAnalysis.activeBaseStepIntegrand, dite_eq_left hk,
       ofScheduledRun_baseStep_eq_zero_of_not_survival run confidence X
         hX initial_mem h_region h_sample_meas k hk omega hsurvival,
       Set.indicator_of_notMem hsurvival]
@@ -533,7 +538,7 @@ theorem ofScheduledRun_activeGradientErrorIntegrand_eq_indicator
     have hstate' : attempt.state ⟨k, Nat.lt_succ_of_lt hk⟩ omega =
         Sum.inl () := by
       exact hstate.trans hlocal
-    rw [StoppedAttemptAnalysis.activeGradientErrorIntegrand, dif_pos hk,
+    rw [StoppedAttemptAnalysis.activeGradientErrorIntegrand, dite_eq_left hk,
       hstate', Set.indicator_of_notMem hsurvival]
     rfl
 

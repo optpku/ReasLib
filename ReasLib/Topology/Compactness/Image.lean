@@ -2,11 +2,15 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Integration reference: https://github.com/lsernau/grh-lean
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Instances.Real.Lemmas
 
@@ -62,3 +66,27 @@ lemma IsCompact.closure_image_eq_of_subset {X Y : Type*}
   have hCompact : IsCompact (closure A) :=
     hK.of_isClosed_subset isClosed_closure (closure_minimal hA hK.isClosed)
   exact (image_closure_of_isCompact hCompact hProject.continuousOn).symm
+
+open Set
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {s K : Set X} {f : Y → X}
+
+/-- If K is compact and s is closed in a topological space, then s ∩ K is compact as a subset of
+the subspace s. -/
+lemma IsCompact.preimage_val (k : IsCompact K) (h : IsClosed s := by infer_instance) :
+    IsCompact (Subtype.val ⁻¹' K : Set s) := h.isProperMap_subtypeVal.isCompact_preimage k
+
+/-- The image of a compact set under a continuous map is compact; continuity is found by
+automation unless supplied. -/
+lemma IsCompact.image_auto (h : IsCompact s) f (c : Continuous f := by fun_prop) :
+    IsCompact (f '' s : Set Y) := h.image c
+
+/-- The preimage of an open set under a continuous map is open; continuity is found by
+automation unless supplied. -/
+lemma IsOpen.preimage_of_continuous (h : IsOpen s) (c : Continuous f := by fun_prop) :
+  IsOpen (f ⁻¹' s) := c.1 _ h
+
+/-- The preimage of a closed set under a continuous map is closed; continuity is found by
+automation unless supplied. -/
+lemma IsClosed.preimage_of_continuous (h : IsClosed s) (c : Continuous f := by fun_prop) :
+  IsClosed (f ⁻¹' s) := h.preimage c

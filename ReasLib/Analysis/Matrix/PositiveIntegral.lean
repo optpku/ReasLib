@@ -2,6 +2,7 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 
 module
@@ -12,6 +13,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.Ring
+import ReasLib.MeasureTheory.Integral.Bochner.Positive
 
 /-!
 # Positive matrix integrals
@@ -148,16 +150,8 @@ theorem integral_posDef_of_ae
     filter_upwards [hM_pd] with ω hω
     simpa only [q, matrixQuadraticFormContinuousLinearMap_apply] using
       hω.dotProduct_mulVec_pos hx
-  have hsupport_ae : Set.univ ≤ᵐ[μ] Function.support q := by
-    filter_upwards [hq_pos] with ω hω _
-    exact ne_of_gt hω
-  have hsupport_pos : 0 < μ (Function.support q) :=
-    (Measure.measure_univ_pos.mpr (NeZero.ne μ)).trans_le (measure_mono_ae hsupport_ae)
-  have hq_integral_pos : 0 < ∫ ω, q ω ∂μ :=
-    (integral_pos_iff_support_of_nonneg_ae (hq_pos.mono fun _ hω => hω.le) hq_int).2
-      hsupport_pos
   calc
-    0 < ∫ ω, q ω ∂μ := hq_integral_pos
+    0 < ∫ ω, q ω ∂μ := hq_int.integral_pos_of_ae hq_pos
     _ = matrixQuadraticFormContinuousLinearMap x (∫ ω, M ω ∂μ) :=
       ContinuousLinearMap.integral_comp_comm (matrixQuadraticFormContinuousLinearMap x) hM_int
     _ = dotProduct (star x) (Matrix.mulVec (∫ ω, M ω ∂μ) x) :=

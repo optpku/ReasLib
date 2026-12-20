@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/ConstructiveBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.DecoderNames
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.RecursiveBounds
@@ -10,7 +14,7 @@ open scoped BigOperators Topology ContDiff
 open Filter
 
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 variable {A : Type*} [Primcodable A]
 
@@ -52,8 +56,8 @@ lemma Scaled.affine {s : A → ℕ → ℝ} (hs : ∀ a n, 0 ≤ s a n)
 
 lemma transition_scaled : Scaled (fun _ : Unit => fun _ => 1)
     (fun _ _ => Real.smoothTransition) :=
-  ⟨fun _ _ => Real.smoothTransition.contDiff, fun z => Quantitative.transitionBound z.2,
-    transitionBound.to_comp.comp Computable.snd, by intro _ r n x; simpa using Quantitative.transition_jet_bound r x⟩
+  ⟨fun _ _ => Real.smoothTransition.contDiff, fun z => Real.smoothTransition.derivBound z.2,
+    transitionBound.to_comp.comp Computable.snd, by intro _ r n x; simpa using Real.smoothTransition.norm_iteratedFDeriv_le r x⟩
 
 lemma selector_scaled (b a : A → ℕ) (hB : Computable b) :
     Scaled (fun _ _ => 1) (fun p _ => Profiles.selector (b p) (a p)) := by

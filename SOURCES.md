@@ -1,6 +1,9 @@
 # Books and papers
 
 ReasLib incorporates formalizations based on the works listed below.
+See [Attribution and licenses](ATTRIBUTION.md) for Lean sources and
+[the Stacks Project and StacksCore](ATTRIBUTION.md#stacks-project-and-stackscore)
+for the mathematical text and the Lean integration.
 
 ## Books
 

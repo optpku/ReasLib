@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.ChartDisk.Construction
 
 namespace DifferentialGeometry.Topology
@@ -48,12 +54,10 @@ theorem sublevelProfile_eq_zero_iff {δ s : ℝ} (hδ : 0 < δ) :
 
 theorem sublevelProfile_hasDerivAt_pos {δ : ℝ} (hδ : 0 < δ) :
     ∃ d : ℝ, 0 < d ∧ HasDerivAt (sublevelProfile δ) d 0 := by
-  obtain ⟨d, hd, hder⟩ := diskProfile_hasDerivAt_neg hδ
-  have hshift : HasDerivAt (fun s : ℝ => s + δ) 1 0 := (hasDerivAt_id 0).add_const δ
-  have hd' : HasDerivAt (diskProfile δ) d ((fun s : ℝ => s + δ) 0) := by
-    simpa only [zero_add] using hder
-  refine ⟨-d, neg_pos.mpr hd, ?_⟩
-  convert! (hd'.comp 0 hshift).const_sub (1 / 2) using 1
-  simp only [mul_one]
+  have hder : HasDerivAt (diskProfile δ) (-2 / δ) (0 + δ) := by
+    simpa only [zero_add] using diskProfile_hasDerivAt hδ
+  refine ⟨2 / δ, by positivity, ?_⟩
+  exact ((hder.comp 0 ((hasDerivAt_id (0 : ℝ)).add_const δ)).const_sub (1 / 2)).congr_deriv
+    (by ring)
 
 end DifferentialGeometry.Topology

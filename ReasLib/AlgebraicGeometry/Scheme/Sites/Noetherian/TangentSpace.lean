@@ -2,16 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.TangentSpace
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace.DualNumber
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Schlessinger.Types
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroFunctor
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.CategoryTheory.Cofibered.Fiber
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Scheme
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.DualNumber
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Noetherian.RimSchlessinger
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Artinian.Local
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Noetherian.Objects
 
 /-!
 # Tangent spaces of Type-valued functors on locally Noetherian schemes

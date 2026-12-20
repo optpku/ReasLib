@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -26,7 +33,7 @@ universe v₁ v₂ u₁ u₂
 
 noncomputable section
 
-namespace CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective
+namespace CategoryTheory.FilteredObject.Finite.FilteredInjective
 
 variable {A : Type u₁} {B : Type u₂}
   [Category.{v₁} A] [Category.{v₂} B] [Abelian A] [Abelian B]
@@ -37,7 +44,7 @@ namespace Extension
 @[stacks 05U1]
 def homotopy {T : A ⥤+ B} (E : Extension T) :
     HomotopyCategory.Plus (category A) ⥤
-      HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category B) :=
+      HomotopyCategory.Plus (FilteredObject.Finite B ℤᵒᵖ) :=
   E.functor.obj.mapHomotopyCategoryPlus
 
 namespace Homotopy
@@ -47,7 +54,7 @@ category. -/
 @[stacks 05U1 "bounded-below cochain-to-homotopy comparison"]
 def quotientIso {T : A ⥤+ B} (E : Extension T) :
     E.cochain ⋙
-        HomotopyCategory.Plus.quotient (DecreasingFilteredObject.Finite.category B) ≅
+        HomotopyCategory.Plus.quotient (FilteredObject.Finite B ℤᵒᵖ) ≅
       HomotopyCategory.Plus.quotient (category A) ⋙ E.homotopy :=
   Functor.Homotopy.Plus.quotientIso E.functor.obj
 
@@ -56,7 +63,7 @@ categories. -/
 @[stacks 05U1 "bounded-below forgetful comparison"]
 def forgetIso {T : A ⥤+ B} (E : Extension T) :
     E.homotopy ⋙
-        (DecreasingFilteredObject.Finite.Forget.functor B).mapHomotopyCategoryPlus ≅
+        (FilteredObject.Finite.forget B ℤᵒᵖ).mapHomotopyCategoryPlus ≅
       (forget A).mapHomotopyCategoryPlus ⋙
         T.obj.mapHomotopyCategoryPlus :=
   Functor.mapHomotopyCategoryPlusCompIso E.forgetIso ≪≫
@@ -67,4 +74,4 @@ end Homotopy
 
 end Extension
 
-end CategoryTheory.DecreasingFilteredObject.Finite.FilteredInjective
+end CategoryTheory.FilteredObject.Finite.FilteredInjective

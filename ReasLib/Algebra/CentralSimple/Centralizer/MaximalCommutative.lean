@@ -4,208 +4,95 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/RingTheory/SimpleRing/Centralizer.lean
+-/
+
 module
 
 public import ReasLib.Algebra.CentralSimple.Centralizer.DoubleCentralizer
-public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Algebra.Field.IsField
 
-/-! # Maximal Commutative Subalgebras and Subfields
-
-The characterization of maximal commutative subalgebras via centralizers,
-and the theory of maximal subfields of central division algebras.
-
-## Main declarations
-
-- `Subalgebra.IsMaximalCommutative` -- class for maximal commutative subalgebras
-- `Subalgebra.centralizer_eq_iff_isMaximalCommutative` -- characterization via centralizer
-- `Subalgebra.IsMaximalCommutative.centralizer_eq` -- a maximal commutative equals its centralizer
-- `Subalgebra.IsMaximalCommutative.mem_of_commutes` -- membership criterion
-- `Subalgebra.maximalCommutative_tfae` -- TFAE for subfields of CSAs
-- `IsMaximalSubfield` -- class for maximal subfields of division algebras
-- `IsMaximalSubfield.isField` -- a maximal subfield is indeed a field
-- `IsMaximalSubfield.finrank_sq` -- the square-dimension formula
-
-## References
-
-- [Stacks Project, Tag 074V](https://stacks.math.columbia.edu/tag/074V)
-- [Stacks Project, Tag 074W](https://stacks.math.columbia.edu/tag/074W)
-
-@stack 074V
-@stack 074W
--/
+/-! # Maximal commutative subalgebras and dimension -/
 
 @[expose] public section
 
-universe u v
+variable {F A : Type*} [Field F] [Ring A] [Algebra F A]
+
+variable [Algebra.IsCentral F A] [IsSimpleRing A]
+
+@[stacks 074V "(ii) ↔ (i)", stacks 074W]
+lemma Subalgebra.isMaximal_comm_iff_finrank [Module.Finite F A] (L : Subalgebra F A)
+    [IsMulCommutative L] [IsSimpleRing L] :
+    Subalgebra.centralizer F (L : Set A) = L ↔
+      Module.finrank F A = Module.finrank F L * Module.finrank F L := by
+  refine ⟨fun hL ↦ ?_, fun hL ↦ ?_⟩
+  · nth_rw 1 [← (Subalgebra.equivOfEq _ _ hL).toLinearEquiv.finrank_eq]
+    exact L.finrank_centralizer_mul_finrank.symm
+  · have h : Module.finrank F L = Module.finrank F (Subalgebra.centralizer F (L : Set A)) := by
+      simpa [ne_of_gt (Module.finrank_pos (M := L))] using
+        hL.symm.trans L.finrank_centralizer_mul_finrank.symm
+    apply Subalgebra.toSubmodule_injective
+    refine symm <| Submodule.eq_of_le_of_finrank_eq (Subalgebra.toSubmodule.le_iff_le.2 ?_) h
+    exact Subalgebra.le_centralizer_iff_isMulCommutative L|>.2 inferInstance
 
 namespace Subalgebra
 
-section
+variable (L : Subalgebra F A) [IsMulCommutative L]
 
-variable {R : Type u} [CommSemiring R]
-variable {A : Type v} [Semiring A] [Algebra R A]
+open scoped IsMulCommutative
 
-/-- A subalgebra is maximal commutative if it is commutative and maximal among commutative
-subalgebras. -/
-class IsMaximalCommutative (K : Subalgebra R A) : Prop extends IsMulCommutative K where
-  eq_of_le_of_comm (L : Subalgebra R A) (hKL : K ≤ L)
-      (hcomm : ∀ x y : L, x * y = y * x) : L = K
+/-- The centralizer of a commutative subalgebra `L` is an `L`-algebra via the inclusion
+`L ≤ C_A(L)`. -/
+scoped instance instAlgebraCentralizer : Algebra L (Subalgebra.centralizer F (L : Set A)) :=
+  RingHom.toAlgebra' (Subalgebra.inclusion ((le_centralizer_iff_isMulCommutative L).2
+    inferInstance)).toRingHom fun l c ↦ Subtype.ext <|
+    (Subalgebra.mem_centralizer_iff F).1 c.2 l.1 l.2
 
-theorem centralizer_eq_iff_isMaximalCommutative (K : Subalgebra R A) :
-    centralizer R (K : Set A) = K ↔ K.IsMaximalCommutative := by
-  constructor
-  · intro hC
-    refine
-      { toIsMulCommutative := IsMulCommutative.of_comm fun x y ↦ ?_
-        eq_of_le_of_comm := ?_ }
-    · have hKC : K ≤ centralizer R (K : Set A) := hC.symm ▸ le_rfl
-      exact Subtype.ext <| hKC y.2 x x.2
-    · intro L hKL hcomm
-      apply le_antisymm
-      · intro x hx
-        have hxC : x ∈ centralizer R (K : Set A) := by
-          rw [mem_centralizer_iff]
-          intro y hy
-          exact congrArg Subtype.val (hcomm ⟨y, hKL hy⟩ ⟨x, hx⟩)
-        simpa [hC] using hxC
-      · exact hKL
-  · intro hK
-    letI : IsMulCommutative K := hK.toIsMulCommutative
-    apply le_antisymm
-    · intro x hxC
-      rw [mem_centralizer_iff] at hxC
-      have hcomm :
-          ∀ a ∈ ((K : Set A) ∪ {x}), ∀ b ∈ ((K : Set A) ∪ {x}), a * b = b * a := by
-        intro a ha b hb
-        rcases ha with haK | rfl
-        · rcases hb with hbK | rfl
-          · exact setLike_mul_comm haK hbK
-          · exact hxC a haK
-        · rcases hb with hbK | rfl
-          · exact (hxC b hbK).symm
-          · simp
-      let L : Subalgebra R A := Algebra.adjoin R ((K : Set A) ∪ {x})
-      have hKL : K ≤ L := by
-        intro y hy
-        exact Algebra.subset_adjoin (Or.inl hy)
-      letI : IsMulCommutative L := Algebra.isMulCommutative_adjoin R (by
-        intro a ha b hb _
-        exact (commute_iff_eq a b).2 (hcomm a ha b hb))
-      have hLK : L = K := hK.eq_of_le_of_comm L hKL fun a b ↦ by
-        exact Subtype.ext <| setLike_mul_comm a.2 b.2
-      have hxL : x ∈ L := by
-        dsimp [L]
-        exact Algebra.subset_adjoin (Or.inr (by simp))
-      simpa [hLK] using hxL
-    · have hKC : K ≤ centralizer R (K : Set A) := by
-        intro x hx
-        rw [mem_centralizer_iff]
-        intro y hy
-        exact setLike_mul_comm hy hx
-      exact hKC
-
-namespace IsMaximalCommutative
-
-variable {K : Subalgebra R A}
-
-theorem centralizer_eq (hK : K.IsMaximalCommutative) :
-    centralizer R (K : Set A) = K :=
-  (K.centralizer_eq_iff_isMaximalCommutative).2 hK
-
-theorem mem_of_commutes (hK : K.IsMaximalCommutative) {x : A}
-    (hx : ∀ y ∈ K, y * x = x * y) : x ∈ K := by
-  have hxC : x ∈ centralizer R (K : Set A) := by
-    rw [mem_centralizer_iff]
-    intro y hy
-    exact hx y hy
-  simpa [hK.centralizer_eq] using hxC
-
-end IsMaximalCommutative
-
-end
+/-- The centralizer of a commutative simple subalgebra `L` of a finite-dimensional central
+simple algebra is central over `L`: by the double centralizer theorem, anything commuting
+with all of `C_A(L)` already lies in `L`. -/
+scoped instance isCentral_centralizer [FiniteDimensional F A] [IsSimpleRing L] :
+    Algebra.IsCentral L (Subalgebra.centralizer F (L : Set A)) where
+  out z hz := by
+    rw [Subalgebra.mem_center_iff] at hz
+    have hzA : (z : A) ∈ Subalgebra.centralizer F
+        (Subalgebra.centralizer F (L : Set A) : Set A) :=
+      (Subalgebra.mem_centralizer_iff F).2 fun g hg ↦ congrArg Subtype.val (hz ⟨g, hg⟩)
+    rw [L.centralizer_centralizer] at hzA
+    exact Algebra.mem_bot.2 ⟨⟨(z : A), hzA⟩, rfl⟩
 
 end Subalgebra
 
-section
 
-open Subalgebra
+namespace Subalgebra
 
-variable {k : Type u} [Field k]
-variable (A : CSA.{u, v} k)
-variable (K : Subalgebra k A) (hK : IsField K)
+variable {k D : Type*} [Field k] [DivisionRing D] [Algebra k D] {K : Subalgebra k D}
+  (hK : Maximal (fun L : Subalgebra k D ↦ IsMulCommutative L) K)
 
-local notation "C" => centralizer k (K : Set A)
+include hK
 
-private theorem subfield_le_centralizer (hK : IsField K) :
-    K ≤ C := by
-  letI : Field K := hK.toField
-  intro x hx
-  rw [mem_centralizer_iff]
+/-- Elements commuting with a maximal commutative subalgebra belong to it. -/
+theorem mem_of_commutes_of_maximal {x : D} (hx : ∀ y ∈ K, y * x = x * y) : x ∈ K :=
+  (K.maximal_comm_iff_self_centralizer.mp hK).le ((mem_centralizer_iff k).mpr hx)
+
+/-- A maximal commutative subalgebra is closed under ambient inversion. -/
+theorem inv_mem_of_maximal_commutative {x : D} (hx : x ∈ K) : x⁻¹ ∈ K := by
+  apply mem_of_commutes_of_maximal hK
   intro y hy
-  simpa using congrArg (fun z : K ↦ (z : A)) (mul_comm (⟨y, hy⟩ : K) ⟨x, hx⟩)
+  have : IsMulCommutative K := hK.1
+  exact (show Commute y x from setLike_mul_comm hy hx).inv_right₀
 
--- Proof sketch: apply Theorem 11.7.1 to the field subalgebra `K`. The dimension formula
--- identifies condition (1) with `Module.finrank k (Subalgebra.centralizer k (K : Set A)) = 1`,
--- which is equivalent to the centralizer being `K`; condition (3) is equivalent to the same
--- centralizer statement because a commutative `k`-subalgebra containing `K` lies in that
--- centralizer, and conversely `K` itself is commutative since it is a field.
-
-end
-section
-
-open Subalgebra
-
-variable {k : Type u} [Field k]
-variable {A : Type v} [DivisionRing A] [Algebra k A] [FiniteDimensional k A]
-  [Algebra.IsCentral k A]
-
-/-- A `k`-subalgebra of a division algebra is a maximal subfield if it is commutative and maximal
-among commutative `k`-subalgebras. In a division algebra, the field structure is then derived. -/
-class IsMaximalSubfield (K : Subalgebra k A) : Prop extends K.IsMaximalCommutative
-
-namespace IsMaximalSubfield
-
-variable {K : Subalgebra k A}
-
-omit [FiniteDimensional k A] [Algebra.IsCentral k A] in
-theorem inv_mem (hK : IsMaximalSubfield K) {x : A} (hx : x ∈ K) : x⁻¹ ∈ K := by
-  by_cases hx0 : x = 0
-  · rw [hx0, inv_zero]
-    exact K.zero_mem
-  · refine hK.toIsMaximalCommutative.mem_of_commutes ?_
-    intro y hy
-    letI : IsMulCommutative K := hK.toIsMaximalCommutative.toIsMulCommutative
-    have hxy : x * y = y * x := by
-      exact setLike_mul_comm hx hy
-    have hxy' : x⁻¹ * (x * y) * x⁻¹ = x⁻¹ * (y * x) * x⁻¹ :=
-      congrArg (fun z : A ↦ x⁻¹ * z * x⁻¹) hxy
-    calc
-      y * x⁻¹ = (x⁻¹ * x) * y * x⁻¹ := by rw [inv_mul_cancel₀ hx0, one_mul]
-      _ = x⁻¹ * (x * y) * x⁻¹ := by simp [mul_assoc]
-      _ = x⁻¹ * (y * x) * x⁻¹ := hxy'
-      _ = x⁻¹ * y * (x * x⁻¹) := by simp [mul_assoc]
-      _ = x⁻¹ * y := by rw [mul_inv_cancel₀ hx0, mul_one]
-
-omit [FiniteDimensional k A] [Algebra.IsCentral k A] in
-theorem isField (hK : IsMaximalSubfield K) : IsField K := by
-  letI : IsMulCommutative K := hK.toIsMaximalCommutative.toIsMulCommutative
+/-- A maximal commutative subalgebra is a field. -/
+theorem isField_of_maximal_commutative : IsField K := by
+  have : IsMulCommutative K := hK.1
   refine ⟨⟨0, 1, zero_ne_one⟩, fun a b ↦ Subtype.ext <| setLike_mul_comm a.2 b.2, ?_⟩
   intro a ha
-  refine ⟨⟨(a : A)⁻¹, hK.inv_mem a.2⟩, ?_⟩
+  refine ⟨⟨(a : D)⁻¹, inv_mem_of_maximal_commutative hK a.2⟩, ?_⟩
   apply Subtype.ext
   exact mul_inv_cancel₀ fun h ↦ ha <| Subtype.ext h
 
--- attribute [instance] isField -- IsField is not a typeclass
-
-noncomputable instance (K : Subalgebra k A) [hK : IsMaximalSubfield K] : Field K :=
-  hK.isField.toField
-
--- Proof sketch: apply Lemma 11.7.3 to the subfield `K ⊆ A`, using the derived field structure on
--- `K`. The maximal-subfield hypothesis yields the maximal-commutative clause of the TFAE, so the
--- implication from (3) to (1) gives the square-dimension formula.
-
-end IsMaximalSubfield
-
-end
-
-end
+end Subalgebra

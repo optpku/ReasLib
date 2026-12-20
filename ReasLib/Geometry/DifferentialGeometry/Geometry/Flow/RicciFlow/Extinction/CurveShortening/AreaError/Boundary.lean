@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaErrorBridge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
@@ -5,6 +11,8 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.
 section
 
 noncomputable section
+
+open DifferentialGeometry.Topology (diskBoundary)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
@@ -36,7 +44,6 @@ theorem SmoothDisk.isotopyVelocity_boundary_eq_curve_velocity
   intro t ht
   rw [htrace, hboundary t ht, sigma.lift_eq]
   rfl
-
 
 theorem SmoothDisk.boundaryCurvatureVelocity_eq_curve_curvatureVector [FiniteDimensional ℝ E]
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
@@ -115,7 +122,6 @@ theorem SmoothDisk.boundaryTangent_eq_deriv_lift_smul_loopVelocity
   rw [hleft, ← hchain, htracechain, loopVelocity, ← map_smul]
   simp only [smul_eq_mul, mul_one]
 
-
 theorem SmoothDisk.boundaryAreaError_isotopy_eq_curve_areaError [FiniteDimensional ℝ E]
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) Q)
@@ -159,10 +165,7 @@ theorem SmoothDisk.boundaryAreaError_isotopy_eq_curve_areaError [FiniteDimension
   · exact hcontinuous
   · exact hperiodic
 
-
-
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
-
 
 namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
 
@@ -171,52 +174,6 @@ open DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-theorem continuousOn_normalVelocityError_density [T2Space M] [I.Boundaryless] {D : RealTimeInterval}
-    (g : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJreg : J ⊆ D.regular)
-    (hJuniq : UniqueDiffOn ℝ J) (c : CurveMap M) (hc : c.SmoothOn (I := I) J)
-    (hi : c.ImmersedOn (I := I) J) :
-    ContinuousOn (fun p : ℝ × ℝ =>
-      Real.sqrt (c.normSq g (c.normalVelocityError g J) p.1 p.2) * c.speed g p.1 p.2)
-      (univ ×ˢ J) := by
-  have hκ : Field.SmoothOn (I := I) (c.curvatureVector g) J :=
-    Field.smoothOn_curvatureVector g hG hJreg hJuniq c hc hi
-  have hv : CurveMap.Field.SmoothOn (I := I) (c.velocity (I := I) J) J :=
-    CurveMap.Field.smoothOn_velocity c hc hJuniq
-  have hW : CurveMap.Field.SmoothOn (I := I)
-      (fun x t => c.velocity (I := I) J x t - c.curvatureVector g x t) J :=
-    CurveMap.Field.smoothOn_sub hc _ _ hv hκ
-  have hT : CurveMap.Field.SmoothOn (I := I) (c.unitTangent g) J :=
-    CurveMap.Field.smoothOn_unitTangent g hG hJreg c hc hi
-  have hinner : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => (g p.2).inner (c.lift p.1 p.2)
-      (c.velocity (I := I) J p.1 p.2 - c.curvatureVector g p.1 p.2)
-      (c.unitTangent g p.1 p.2)) (univ ×ˢ J) :=
-    CurveMap.Field.smoothOn_inner g hG hJreg c hc _ _ hW hT
-  have hsmul : CurveMap.Field.SmoothOn (I := I)
-      (fun x t => ((g t).inner (c.lift x t)
-        (c.velocity (I := I) J x t - c.curvatureVector g x t)
-        (c.unitTangent g x t)) • c.unitTangent g x t) J :=
-    CurveMap.Field.smoothOn_const_smul c hc
-      (fun x t => (g t).inner (c.lift x t)
-        (c.velocity (I := I) J x t - c.curvatureVector g x t)
-        (c.unitTangent g x t)) hinner (c.unitTangent g) hT
-  have hNVE : CurveMap.Field.SmoothOn (I := I) (c.normalVelocityError g J) J :=
-    (CurveMap.Field.smoothOn_sub hc _ _ hW hsmul).congr fun p hp => by
-      simp only [CurveMap.normalVelocityError]
-  have hnorm : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ =>
-      c.normSq g (c.normalVelocityError g J) p.1 p.2) (univ ×ˢ J) :=
-    CurveMap.Field.smoothOn_inner g hG hJreg c hc (c.normalVelocityError g J)
-      (c.normalVelocityError g J) hNVE hNVE
-  have hsqrt : ContinuousOn (fun p : ℝ × ℝ =>
-      Real.sqrt (c.normSq g (c.normalVelocityError g J) p.1 p.2)) (univ ×ˢ J) :=
-    hnorm.continuousOn.sqrt
-  have hspeed : ContinuousOn (fun p : ℝ × ℝ => c.speed g p.1 p.2) (univ ×ˢ J) :=
-    (CurveMap.Field.smoothOn_speed g hG hJreg c hc hi).continuousOn
-  have hint : ContinuousOn (fun p : ℝ × ℝ =>
-      Real.sqrt (c.normSq g (c.normalVelocityError g J) p.1 p.2) * c.speed g p.1 p.2)
-      (univ ×ˢ J) := hsqrt.mul hspeed
-  exact hint
 
 theorem periodic_normalVelocityError_density (g : ℝ → SmoothRiemannianMetric I M)
     (c : CurveMap M) {J : Set ℝ} (hc : c.SmoothOn (I := I) J)
@@ -251,7 +208,6 @@ theorem areaError_eq_of_subset
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.CurveMap
 
-
 namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
 
 open CurveShortening
@@ -283,6 +239,7 @@ theorem SmoothDisk.boundaryAreaError_isotopy_eq_areaError [CompactSpace Q]
         by
     have hdensity := CurveMap.continuousOn_normalVelocityError_density G hG hJ hJuniq
       (curveOfLoopFamily γ) hγ hi
+      (CurveMap.Field.smoothOn_curvatureVector G hG hJ hJuniq (curveOfLoopFamily γ) hγ hi)
     have hcont' := hdensity.comp (continuous_id.prodMk continuous_const).continuousOn
       (show MapsTo (fun y : ℝ => (y, t)) univ (univ ×ˢ J) from fun y _ => ⟨mem_univ y, ht⟩)
     exact continuousOn_univ.mp hcont'

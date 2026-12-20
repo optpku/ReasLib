@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.CovNormBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
@@ -95,56 +102,6 @@ private lemma
       rw [hw_zero]; ring
     rw [hLHS_zero]
     exact mul_nonneg hC_nn hQ_nn
-
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} [MeasurableSpace α] (μ : Measure α) (f : α → ℝ)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-  classical
-  have h2_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
-  have h2_ne_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) h2_ne_zero h2_ne_top hf]
-  have h2_toReal : ((2 : ℝ≥0∞)).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-  rw [h2_toReal]
-  have h_inner_eq : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
-      ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    refine lintegral_congr_ae ?_
-    filter_upwards with x
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-  rw [h_inner_eq, ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
-
-private lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
-    x ≤ y ^ ((1 : ℝ) / 2) := by
-  have h_xpow : x = (x ^ 2) ^ ((1 : ℝ) / 2) := by
-    rw [← ENNReal.rpow_natCast x 2, ← ENNReal.rpow_mul]
-    norm_num
-  conv_lhs => rw [h_xpow]
-  exact ENNReal.rpow_le_rpow h (by norm_num)
-
-private lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
-    (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt S) := by
-  rw [show S = Real.sqrt S * Real.sqrt S from (Real.mul_self_sqrt hS).symm,
-    ENNReal.ofReal_mul (Real.sqrt_nonneg _),
-    show (ENNReal.ofReal (Real.sqrt S)) * (ENNReal.ofReal (Real.sqrt S)) =
-      (ENNReal.ofReal (Real.sqrt S)) ^ 2 from by ring,
-    ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
-
-private lemma eLpNorm_two_le_ofReal_sqrt
-    {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : α → ℝ}
-    {S : ℝ} (hS : 0 ≤ S)
-    (h_sq : (eLpNorm f 2 μ) ^ 2 ≤ ENNReal.ofReal S) :
-    eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt S) := by
-  have h_pow := le_sqrt_of_sq_le h_sq
-  rw [sqrt_ofReal_eq_ofReal_sqrt hS] at h_pow
-  exact h_pow
-
-private lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
-    (x : X) :
-    (‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖ := by
-  rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (enorm_eq_nnnorm x).symm,
-    ← ofReal_norm x]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -275,7 +232,7 @@ private lemma sq_eLpNorm_chartWeight_mul_sqrt_sum_le_const_mul_h1NormSq
         simp only [Set.indicator_of_notMem hb, hf_def, hρ_def, hw_zero, zero_mul]
     rw [← hf_indicator]
     exact (aestronglyMeasurable_indicator_iff hK_meas).2 hf_restrict
-  rw [sq_eLpNorm_two_eq_lintegral_enorm_sq μ f hf_ae]
+  rw [eLpNorm_two_pow_two hf_ae]
   have h_grad_int :
       Integrable (tensorCovDerivPointwiseInner
         (I := I) (M := M) g r s S.toCcTensor S.toCcTensor) μ :=
@@ -366,7 +323,7 @@ theorem exists_eLpNorm_chartWeight_mul_sqrt_sum_chartRSTwistInv_cov_norm_sq_le_c
   set T : ℝ := C * ‖S‖ ^ 2 with hT_def
   have hT_nn : 0 ≤ T := mul_nonneg hC_nn (sq_nonneg _)
   have h_eLpNorm_le :=
-    eLpNorm_two_le_ofReal_sqrt hT_nn (h_sq S)
+    ENNReal.le_ofReal_sqrt_of_sq_le hT_nn (h_sq S)
   have hS_nn : 0 ≤ ‖S‖ := norm_nonneg _
   have h_sqrt_factor :
       Real.sqrt T = Real.sqrt C * ‖S‖ := by
@@ -376,7 +333,7 @@ theorem exists_eLpNorm_chartWeight_mul_sqrt_sum_chartRSTwistInv_cov_norm_sq_le_c
   rw [h_sqrt_factor,
     ENNReal.ofReal_mul (Real.sqrt_nonneg _)] at h_eLpNorm_le
   rw [show ENNReal.ofReal ‖S‖ = (‖S‖₊ : ℝ≥0∞) from
-    (coe_nnnorm_eq_ofReal_norm S).symm] at h_eLpNorm_le
+    (ofReal_norm S).trans (enorm_eq_nnnorm S)] at h_eLpNorm_le
   exact h_eLpNorm_le
 
 omit [NeZero (Module.finrank ℝ E)] in

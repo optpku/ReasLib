@@ -2,11 +2,14 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang, Zaiwen Wen
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
+public import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
 public import ReasLib.Analysis.InnerProductSpace.Monotone
 
 /-!
@@ -30,95 +33,74 @@ with self-adjointness and implies positivity of the operator.
 
 @[expose] public section
 
-/-- The operator norm of a positive endomorphism of a nonzero finite-dimensional real inner
-product space equals its first eigenvalue in decreasing order. -/
+section
+
+variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  {A : E →ₗ[𝕜] E}
+
+/-- Cauchy–Schwarz for a positive operator, including a degenerate quadratic form. -/
+theorem LinearMap.IsPositive.norm_inner_map_sq_le (ha : A.IsPositive) (x y : E) :
+    ‖inner 𝕜 (A x) y‖ ^ 2 ≤
+      RCLike.re (inner 𝕜 (A x) x) * RCLike.re (inner 𝕜 (A y) y) := by
+  let b : PreInnerProductSpace.Core 𝕜 E := {
+    inner := fun u v => inner 𝕜 (A u) v
+    conj_inner_symm := fun u v => by rw [inner_conj_symm, ha.isSymmetric]
+    re_inner_nonneg := ha.re_inner_nonneg_left
+    add_left := fun _ _ _ => by rw [map_add, inner_add_left]
+    smul_left := fun _ _ _ => by rw [map_smul, inner_smul_left] }
+  have h := InnerProductSpace.Core.inner_mul_inner_self_le (c := b) x y
+  change ‖inner 𝕜 (A x) y‖ * ‖inner 𝕜 (A y) x‖ ≤ _ at h
+  rw [ha.isSymmetric y x, norm_inner_symm (𝕜 := 𝕜) y (A x), ← sq] at h
+  exact h
+
+/-- A positive operator vanishes precisely on the null space of its real
+quadratic form, over either the real or the complex numbers. -/
+theorem LinearMap.IsPositive.re_inner_map_self_eq_zero_iff
+    (ha : A.IsPositive) {x : E} : RCLike.re (inner 𝕜 (A x) x) = 0 ↔ A x = 0 := by
+  constructor
+  · intro hx
+    have h := ha.norm_inner_map_sq_le x (A x)
+    rw [hx, zero_mul] at h
+    exact inner_self_eq_zero (𝕜 := 𝕜) |>.mp
+      (norm_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm h (sq_nonneg _))))
+  · intro h
+    simp [h]
+
+/-- A symmetric form vanishing on a subspace annihilates every vector of
+the subspace whose image also belongs to it. -/
+theorem LinearMap.IsSymmetric.apply_eq_zero_of_mem_of_inner_eq_zero
+    (ha : A.IsSymmetric) {K : Submodule 𝕜 E} {x : E} (hx : x ∈ K) (hax : A x ∈ K)
+    (hz : ∀ y ∈ K, inner 𝕜 (A y) y = 0) : A x = 0 := by
+  have h := hz _ (K.add_mem hx hax)
+  rw [map_add, inner_add_left, inner_add_right, inner_add_right, hz _ hx, hz _ hax,
+    ha (A x) x, zero_add, add_zero, ← two_mul] at h
+  exact inner_self_eq_zero (𝕜 := 𝕜) |>.mp ((mul_eq_zero.mp h).resolve_left two_ne_zero)
+
+end
+
+/-- The operator norm of a positive endomorphism is its largest eigenvalue. -/
 theorem LinearMap.IsPositive.norm_eq_eigenvalues_zero
-    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    {S : E →ₗ[ℝ] E} {k : ℕ} (hS : S.IsPositive)
-    (hn : Module.finrank ℝ E = k) (hk : 0 < k) :
+    {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+    [FiniteDimensional 𝕜 E] {S : E →ₗ[𝕜] E} {k : ℕ} (hS : S.IsPositive)
+    (hn : Module.finrank 𝕜 E = k) (hk : 0 < k) :
     ‖S.toContinuousLinearMap‖ = hS.isSymmetric.eigenvalues hn ⟨0, hk⟩ := by
-  have hS_nonneg : ∀ x : E, 0 ≤ S.toContinuousLinearMap.rayleighQuotient x := by
-    intro x
+  let T := S.toContinuousLinearMap
+  let i : Fin k := ⟨0, hk⟩
+  rw [ContinuousLinearMap.norm_eq_iSup_rayleighQuotient _ hS.isSymmetric]
+  have hval (x : E) : |T.rayleighQuotient x| = RCLike.re (inner 𝕜 x (S x)) / ‖x‖ ^ 2 := by
+    rw [ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf_apply,
+      inner_re_symm]
+    exact abs_of_nonneg (div_nonneg (hS.re_inner_nonneg_right x) (sq_nonneg _))
+  refine le_antisymm (ciSup_le fun x => ?_) ?_
+  · rw [hval]
     by_cases hx : x = 0
-    · simp [ContinuousLinearMap.rayleighQuotient, hx]
-    · rw [ContinuousLinearMap.rayleighQuotient]
-      exact div_nonneg (hS.inner_nonneg_left x) (sq_nonneg ‖x‖)
-  have hbdd_all :
-      BddAbove (Set.range fun x : E ↦ S.toContinuousLinearMap.rayleighQuotient x) := by
-    refine ⟨‖S.toContinuousLinearMap‖, ?_⟩
-    rintro y ⟨x, rfl⟩
-    exact le_trans
-      (by
-        simpa [abs_of_nonneg (hS_nonneg x)] using
-          S.toContinuousLinearMap.rayleighQuotient_le_norm x)
-      le_rfl
-  have hbdd_nonzero :
-      BddAbove
-        (Set.range fun x : {x : E // x ≠ 0} ↦ S.toContinuousLinearMap.rayleighQuotient x) :=
-    hbdd_all.mono <| by
-      rintro y ⟨x, rfl⟩
-      exact ⟨x, rfl⟩
-  have hnontrivial : Nontrivial E := Module.nontrivial_of_finrank_pos (hn ▸ hk)
-  have hnonempty : Nonempty {x : E // x ≠ 0} := by
-    obtain ⟨x, hx⟩ := @exists_ne E hnontrivial (0 : E)
-    exact ⟨⟨x, hx⟩⟩
-  have hiSup_nonzero_nonneg :
-      0 ≤ ⨆ x : {x : E // x ≠ 0}, S.toContinuousLinearMap.rayleighQuotient x := by
-    obtain ⟨x, hx⟩ := @exists_ne E hnontrivial (0 : E)
-    exact le_trans (hS_nonneg x) (le_ciSup hbdd_nonzero ⟨x, hx⟩)
-  have hsup_eq : (⨆ x : E, S.toContinuousLinearMap.rayleighQuotient x) =
-      ⨆ x : {x : E // x ≠ 0}, S.toContinuousLinearMap.rayleighQuotient x := by
-    apply le_antisymm
-    · refine ciSup_le ?_
-      intro x
-      by_cases hx : x = 0
-      · rw [hx, ContinuousLinearMap.rayleighQuotient_apply_zero]
-        exact hiSup_nonzero_nonneg
-      · exact le_ciSup hbdd_nonzero ⟨x, hx⟩
-    · refine @ciSup_le ℝ {x : E // x ≠ 0} _ hnonempty _ _ ?_
-      intro x
-      exact le_ciSup hbdd_all x.1
-  have hnorm_eq_sup :
-      ‖S.toContinuousLinearMap‖ = ⨆ x : E, S.toContinuousLinearMap.rayleighQuotient x := by
-    -- Positivity removes the absolute value from the Rayleigh-quotient norm formula.
-    rw [ContinuousLinearMap.norm_eq_iSup_rayleighQuotient _ hS.isSymmetric]
-    congr with x
-    exact abs_of_nonneg (hS_nonneg x)
-  have hM_eig :
-      Module.End.HasEigenvalue S
-        (⨆ x : {x : E // x ≠ 0}, S.toContinuousLinearMap.rayleighQuotient x) := by
-    -- The maximal Rayleigh quotient is itself an eigenvalue of the symmetric operator.
-    simpa [ContinuousLinearMap.rayleighQuotient] using!
-      (@LinearMap.IsSymmetric.hasEigenvalue_iSup_of_finiteDimensional
-        ℝ _ E _ _ _ S hnontrivial hS.isSymmetric)
-  obtain ⟨j, hj⟩ := hS.isSymmetric.exists_eigenvalues_eq hn hM_eig
-  rw [hnorm_eq_sup, hsup_eq]
-  apply le_antisymm
-  · -- The decreasing spectral ordering bounds every eigenvalue by the first entry.
-    rw [← hj]
-    exact (hS.isSymmetric.eigenvalues_antitone hn)
-      (show (⟨0, hk⟩ : Fin k) ≤ j by exact Nat.zero_le _)
-  · let i0 : Fin k := ⟨0, hk⟩
-    have hi0_ne : hS.isSymmetric.eigenvectorBasis hn i0 ≠ 0 := by
-      intro hzero
-      have hnorm : ‖hS.isSymmetric.eigenvectorBasis hn i0‖ = 1 :=
-        OrthonormalBasis.norm_eq_one _ _
-      simp [hzero] at hnorm
-    have hray :
-        S.toContinuousLinearMap.rayleighQuotient (hS.isSymmetric.eigenvectorBasis hn i0) =
-          hS.isSymmetric.eigenvalues hn i0 := by
-      -- Evaluate the Rayleigh quotient on a unit eigenvector for the top eigenvalue.
-      rw [ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf_apply]
-      change
-        RCLike.re
-            (inner ℝ (S (hS.isSymmetric.eigenvectorBasis hn i0))
-              (hS.isSymmetric.eigenvectorBasis hn i0)) /
-          ‖hS.isSymmetric.eigenvectorBasis hn i0‖ ^ 2 = hS.isSymmetric.eigenvalues hn i0
-      rw [hS.isSymmetric.apply_eigenvectorBasis hn i0, inner_smul_left,
-        OrthonormalBasis.norm_eq_one]
-      simp
-    rw [← hray]
-    exact le_ciSup hbdd_nonzero ⟨hS.isSymmetric.eigenvectorBasis hn i0, hi0_ne⟩
+    · simpa [hx] using hS.nonneg_eigenvalues hn i
+    exact (div_le_iff₀ (sq_pos_of_pos (norm_pos_iff.mpr hx))).mpr
+      (hS.isSymmetric.re_inner_apply_le_mul_norm_sq hn
+        (fun j => hS.isSymmetric.eigenvalues_antitone hn (show i ≤ j from Nat.zero_le _)) x)
+  · obtain ⟨x, hx, hv⟩ := hS.isSymmetric.exists_norm_eq_one_re_inner_apply_eq_eigenvalue hn i
+    have h := le_ciSup T.bddAbove_rayleighQuotient x
+    rwa [hval, hx, hv, one_pow, div_one] at h
 
 /-- A positive linear operator on a real inner product space is monotone because its
 diagonal inner products are nonnegative. -/

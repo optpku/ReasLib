@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.InnerProductSpace.OrientationPath
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleBlock
 
 set_option autoImplicit false
@@ -977,216 +984,24 @@ theorem euMap_mapsTo {μ : ℕ} (A : EuclideanSpace ℝ (Fin μ) ≃L[ℝ] Eucli
   change x = ULift.up 0
   exact ULift.ext h2
 
-theorem hrelMap_euMap_of_det_pos {μ : ℕ} (hμ : 1 ≤ μ)
+@[deprecated_arg hμ _hμ (since := "2026-12-15")]
+theorem hrelMap_euMap_of_det_pos {μ : ℕ} (_hμ : 1 ≤ μ)
     (A : EuclideanSpace ℝ (Fin μ) ≃L[ℝ] EuclideanSpace ℝ (Fin μ))
     (hA : 0 < LinearMap.det (A : EuclideanSpace ℝ (Fin μ) →ₗ[ℝ] EuclideanSpace ℝ (Fin μ)))
     (y : relativeHomology integerCoefficients (TopCat.of (EU.{u} μ)) ({ULift.up 0}ᶜ : Set (EU.{u} μ)) μ) :
     relativeHomologyMap integerCoefficients (euMap.{u} A) (euMap_mapsTo A) μ y = y := by
-  classical
-  have hJ : ∀ M : Matrix (Fin μ) (Fin μ) ℝ, 0 < M.det →
-      JoinedIn {N : Matrix (Fin μ) (Fin μ) ℝ | N.det ≠ 0} 1 M := by
-    intro M hM
-    set S : Set (Matrix (Fin μ) (Fin μ) ℝ) := {N | N.det ≠ 0} with hS
-    have hjoin : ∀ f : ℝ → Matrix (Fin μ) (Fin μ) ℝ, Continuous f →
-        (∀ t ∈ Set.Icc (0 : ℝ) 1, f t ∈ S) → JoinedIn S (f 0) (f 1) := by
-      intro f hf hfS
-      exact ⟨⟨⟨fun t => f t, hf.comp continuous_subtype_val⟩, rfl, rfl⟩, fun t => hfS t t.2⟩
-    have hmul : ∀ {A B : Matrix (Fin μ) (Fin μ) ℝ}, JoinedIn S 1 A → JoinedIn S 1 B →
-        JoinedIn S 1 (A * B) := by
-      intro A B hA hB
-      open scoped Pointwise in
-      have hSS : S * S ⊆ S := by
-        rw [Set.mul_subset_iff]
-        intro x hx y hy
-        simp only [hS, Set.mem_ofPred_eq, Matrix.det_mul] at hx hy ⊢
-        exact mul_ne_zero hx hy
-      have := (hA.mul hB).mono hSS
-      rwa [mul_one] at this
-    have hdiagpos : ∀ (i : Fin μ) (a : ℝ), 0 < a →
-        JoinedIn S 1 (Matrix.diagonal (Pi.mulSingle i a)) := by
-      intro i a ha
-      have h := hjoin (fun s => Matrix.diagonal (Pi.mulSingle i (Real.exp (s * Real.log a))))
-        (Continuous.matrix_diagonal ((continuous_mulSingle i).comp (by fun_prop))) (fun s _ => by
-          simp only [hS, Set.mem_ofPred_eq, Matrix.det_diagonal]
-          rw [Finset.prod_ne_zero_iff]
-          intro k _
-          by_cases hk : k = i
-          · subst hk; simp [Real.exp_ne_zero]
-          · simp [hk])
-      simpa [Real.exp_log ha] using h
-    have htr : ∀ (i j : Fin μ), i ≠ j → ∀ a : ℝ, JoinedIn S 1 (1 + Matrix.single i j a) := by
-      intro i j hij a
-      have h := hjoin (fun s => 1 + (s * a) • Matrix.single i j (1 : ℝ))
-        (continuous_const.add ((continuous_id.mul continuous_const).smul continuous_const))
-        (fun s _ => by
-          simp only [hS, Set.mem_ofPred_eq, Matrix.smul_single, smul_eq_mul, mul_one]
-          rw [← Matrix.transvection, Matrix.det_transvection_of_ne i j hij]; exact one_ne_zero)
-      simpa [Matrix.smul_single] using h
-    have hd2pos : ∀ (i j : Fin μ), i ≠ j → ∀ c : ℝ, 0 < c →
-        JoinedIn S 1 (Matrix.diagonal (fun k => if k = i then c else if k = j then c⁻¹ else 1)) := by
-      intro i j hij c hc
-      have h := hjoin (fun s => Matrix.diagonal (fun k => if k = i then Real.exp (s * Real.log c)
-          else if k = j then Real.exp (-(s * Real.log c)) else 1))
-        (Continuous.matrix_diagonal (continuous_pi fun k => by
-          split_ifs
-          · fun_prop
-          · fun_prop
-          · fun_prop)) (fun s _ => by
-          simp only [hS, Set.mem_ofPred_eq, Matrix.det_diagonal]
-          rw [Finset.prod_ne_zero_iff]
-          intro k _
-          split_ifs <;> simp [Real.exp_ne_zero])
-      simpa [Real.exp_neg, Real.exp_log hc] using h
-    have hrot : ∀ (i j : Fin μ), i ≠ j →
-        JoinedIn S 1 (Matrix.diagonal (fun k => if k = i then (-1 : ℝ) else if k = j then -1 else 1)) := by
-      intro i j hij
-      let R : ℝ → Matrix (Fin μ) (Fin μ) ℝ := fun θ =>
-        1 + (Real.cos θ - 1) • (Matrix.single i i 1 + Matrix.single j j 1) +
-          Real.sin θ • (Matrix.single j i 1 - Matrix.single i j 1)
-      have hR : Continuous R := by
-        refine (continuous_const.add ((Real.continuous_cos.sub continuous_const).smul
-          continuous_const)).add (Real.continuous_sin.smul continuous_const)
-      have hRS : ∀ θ, R θ ∈ S := by
-        intro θ
-        simp only [hS, Set.mem_ofPred_eq]
-        intro hdet
-        obtain ⟨v, hv0, hv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
-        have e1 := congrFun hv i
-        have e2 := congrFun hv j
-        have e3 : ∀ k, k ≠ i → k ≠ j → v k = 0 := by
-          intro k hki hkj
-          have := congrFun hv k
-          simpa [R, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.sub_mulVec, Matrix.single_mulVec, Function.update_apply,
-            hki, hkj] using this
-        replace e1 : v i + (Real.cos θ - 1) * v i + Real.sin θ * -v j = 0 := by
-          simpa [R, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.sub_mulVec, Matrix.single_mulVec,
-            hij, hij.symm] using e1
-        replace e2 : v j + (Real.cos θ - 1) * v j + Real.sin θ * v i = 0 := by
-          simpa [R, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.sub_mulVec, Matrix.single_mulVec,
-            hij, hij.symm] using e2
-        have hsc := Real.sin_sq_add_cos_sq θ
-        have hvi : v i = 0 := by
-          linear_combination (Real.cos θ) * e1 + (Real.sin θ) * e2 - v i * hsc
-        have hvj : v j = 0 := by
-          linear_combination (Real.cos θ) * e2 - (Real.sin θ) * e1 - v j * hsc
-        apply hv0
-        funext k
-        by_cases hki : k = i
-        · subst hki; simpa using hvi
-        by_cases hkj : k = j
-        · subst hkj; simpa using hvj
-        simpa using e3 k hki hkj
-      have h := hjoin (fun s => R (Real.pi * s)) (hR.comp (continuous_const.mul continuous_id))
-        (fun s _ => hRS _)
-      have h0 : R (Real.pi * 0) = 1 := by simp [R]
-      have h1 : R (Real.pi * 1) =
-          Matrix.diagonal (fun k => if k = i then (-1 : ℝ) else if k = j then -1 else 1) := by
-        ext k l
-        simp only [R, mul_one, Real.cos_pi, Real.sin_pi, Matrix.add_apply,
-          Matrix.smul_apply, Matrix.one_apply, Matrix.single_apply, Matrix.diagonal_apply,
-          smul_eq_mul]
-        by_cases hkl : k = l
-        · subst hkl
-          by_cases hki : k = i
-          · subst hki; simp [Ne.symm hij]
-          · by_cases hkj : k = j
-            · subst hkj; simp [hki, Ne.symm hki]
-            · simp [hki, hkj, Ne.symm hki, Ne.symm hkj]
-        · have : ¬ (i = k ∧ i = l) := fun h => hkl (h.1.symm.trans h.2)
-          have : ¬ (j = k ∧ j = l) := fun h => hkl (h.1.symm.trans h.2)
-          simp [*]
-      rw [h0, h1] at h
-      exact h
-    have hSL : ∀ N : Matrix.SpecialLinearGroup (Fin μ) ℝ, JoinedIn S 1 (N : Matrix (Fin μ) (Fin μ) ℝ) := by
-      intro N
-      rcases subsingleton_or_nontrivial (Fin μ) with hsub | hnt
-      · have hN1 : (N : Matrix (Fin μ) (Fin μ) ℝ) = 1 := by
-          ext k l
-          have hkl : k = l := Subsingleton.elim k l
-          subst hkl
-          have := Matrix.det_eq_elem_of_subsingleton (N : Matrix (Fin μ) (Fin μ) ℝ) k
-          rw [N.2] at this
-          simp [← this]
-        rw [hN1]
-        exact JoinedIn.refl (by simp [hS])
-      · refine Matrix.SpecialLinearGroup.diagonal_transvection_induction'
-          (fun N => JoinedIn S 1 (N : Matrix (Fin μ) (Fin μ) ℝ)) N ?_ ?_ ?_
-        · intro i j hij c hc
-          simp only [Matrix.SpecialLinearGroup.diag2n_coe]
-          rcases lt_or_gt_of_ne hc with hneg | hpos
-          · have hsplit : Matrix.diagonal (fun k => if k = i then c else if k = j then c⁻¹ else 1) =
-                Matrix.diagonal (fun k => if k = i then (-1 : ℝ) else if k = j then -1 else 1) *
-                  Matrix.diagonal (fun k => if k = i then -c else if k = j then (-c)⁻¹ else 1) := by
-              rw [Matrix.diagonal_mul_diagonal]
-              congr 1
-              funext k
-              split_ifs <;> simp [inv_neg]
-            rw [hsplit]
-            exact hmul (hrot i j hij) (hd2pos i j hij (-c) (neg_pos.mpr hneg))
-          · exact hd2pos i j hij c hpos
-        · intro i j hij a
-          rw [Matrix.SpecialLinearGroup.transvection_coe]
-          exact htr i j hij a
-        · intro A B hA hB
-          rw [Matrix.SpecialLinearGroup.coe_mul]
-          exact hmul hA hB
-    set i₀ : Fin μ := ⟨0, hμ⟩
-    set a := M.det
-    have hdet_d : ∀ x : ℝ, (Matrix.diagonal (Pi.mulSingle i₀ x)).det = x := by
-      intro x
-      rw [Matrix.det_diagonal]
-      rw [Finset.prod_eq_single i₀ (fun k _ hk => by simp [hk]) (fun h => absurd (Finset.mem_univ _) h)]
-      simp
-    have hM' : (M * Matrix.diagonal (Pi.mulSingle i₀ a⁻¹)).det = 1 := by
-      rw [Matrix.det_mul, hdet_d, mul_inv_cancel₀ hM.ne']
-    have hfac : M = (M * Matrix.diagonal (Pi.mulSingle i₀ a⁻¹)) * Matrix.diagonal (Pi.mulSingle i₀ a) := by
-      rw [mul_assoc, Matrix.diagonal_mul_diagonal]
-      change M = M * Matrix.diagonal (Pi.mulSingle i₀ a⁻¹ * Pi.mulSingle i₀ a)
-      rw [← Pi.mulSingle_mul, inv_mul_cancel₀ hM.ne',
-        Pi.mulSingle_one]
-      simp
-    rw [hfac]
-    exact hmul (hSL ⟨_, hM'⟩) (hdiagpos i₀ a hM)
-  let b := (EuclideanSpace.basisFun (Fin μ) ℝ).toBasis
-  let M : Matrix (Fin μ) (Fin μ) ℝ := LinearMap.toMatrix b b
-    (A : EuclideanSpace ℝ (Fin μ) →ₗ[ℝ] EuclideanSpace ℝ (Fin μ))
-  have hMdet : 0 < M.det := by rw [LinearMap.det_toMatrix]; exact hA
-  have hJM := hJ M hMdet
-  let γ : Path M 1 := hJM.somePath.symm
-  have hγS : ∀ t, (γ t).det ≠ 0 := fun t => hJM.somePath_mem _
-  let Φ : Matrix (Fin μ) (Fin μ) ℝ →ₗ[ℝ]
-      (EuclideanSpace ℝ (Fin μ) →L[ℝ] EuclideanSpace ℝ (Fin μ)) :=
-    (LinearMap.toContinuousLinearMap : (EuclideanSpace ℝ (Fin μ) →ₗ[ℝ] EuclideanSpace ℝ (Fin μ))
-      ≃ₗ[ℝ] _).toLinearMap ∘ₗ (Matrix.toLin b b).toLinearMap
-  have hΦ : Continuous Φ := LinearMap.continuous_of_finiteDimensional Φ
-  have hΦapp : ∀ N x, Φ N x = Matrix.toLin b b N x := fun N x => rfl
+  obtain ⟨H, hn, _⟩ := A.toContinuousLinearMap.exists_homotopy_of_det_pos hA
   let F : ContinuousMap.Homotopy (euMap.{u} A).hom
       (TopCat.Hom.hom (𝟙 (TopCat.of (EU.{u} μ)))) :=
-    { toFun := fun p => ULift.up (Φ (γ p.1) p.2.down)
-      continuous_toFun := continuous_uliftUp.comp
-        ((hΦ.comp (γ.continuous.comp continuous_fst)).clm_apply
-          (continuous_uliftDown.comp continuous_snd))
-      map_zero_left := fun x => by
-        simp only [hΦapp, Path.source, M, Matrix.toLin_toMatrix]
-        rfl
-      map_one_left := fun x => by
-        simp only [hΦapp, Path.target, Matrix.toLin_one]
-        rfl }
+    { toFun := fun p => ULift.up (H (p.1, p.2.down))
+      continuous_toFun := continuous_uliftUp.comp (H.continuous.comp
+        (continuous_fst.prodMk (continuous_uliftDown.comp continuous_snd)))
+      map_zero_left := fun x => congrArg ULift.up (H.map_zero_left x.down)
+      map_one_left := fun x => congrArg ULift.up (H.map_one_left x.down) }
   have hF : ∀ t, ∀ x ∈ ({ULift.up 0}ᶜ : Set (EU.{u} μ)),
       F (t, x) ∈ ({ULift.up 0}ᶜ : Set (EU.{u} μ)) := by
-    intro t x hx
-    simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hx ⊢
-    intro h0
-    apply hx
-    have hinj : Function.Injective (Matrix.toLin b b (γ t)) := by
-      have hu : IsUnit (Matrix.toLin b b (γ t)) := by
-        rw [LinearMap.isUnit_iff_isUnit_det, LinearMap.det_toLin]
-        exact (hγS t).isUnit
-      exact ((Module.End.isUnit_iff _).mp hu).1
-    have h1 : Matrix.toLin b b (γ t) x.down = Matrix.toLin b b (γ t) 0 := by
-      rw [map_zero]
-      exact congrArg ULift.down h0
-    exact congrArg ULift.up (hinj h1)
+    intro t x hx he
+    exact hn t x.down (fun e => hx (ULift.ext e)) (congrArg ULift.down he)
   have hid : Set.MapsTo (𝟙 (TopCat.of (EU.{u} μ))) ({ULift.up 0}ᶜ : Set (EU.{u} μ))
       ({ULift.up 0}ᶜ : Set (EU.{u} μ)) := fun x hx => hx
   rw [relativeHomologyMap_eq_of_homotopy (euMap.{u} A) (𝟙 _) (euMap_mapsTo A) hid F hF μ,
@@ -3525,7 +3340,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       ⟨TopCat.ofHom ⟨fun x : ULift.{u} (annulus (μ + 1)) => ⟨F x.down.1, hc.2.1 x.down.2⟩,
           (hc.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
             (fun x => x.down.2)).subtype_mk _⟩,
-        fun x hx => hc.2.2 ⟨hx, x.down.2⟩, by rw [annulusClass, dite_eq_left hc]; try rfl,
+        fun x hx => hc.2.2 ⟨hx, x.down.2⟩, by rw [annulusClass, dite_eq_left hc],
         fun x => rfl⟩
     have hs2 : ContinuousOn (fun z => F ((2 : ℝ) • z)) (unitSphere μ) ∧
         MapsTo (fun z => F ((2 : ℝ) • z)) (unitSphere μ) S :=
@@ -3540,7 +3355,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       ⟨TopCat.ofHom ⟨fun x : ULift.{u} (unitSphere μ) => ⟨F ((2 : ℝ) • x.down.1), hs2.2 x.down.2⟩,
           (hs2.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
             (fun x => x.down.2)).subtype_mk _⟩,
-        by rw [sphereClass, dite_eq_left hs2]; try rfl, fun x => rfl⟩
+        by rw [sphereClass, dite_eq_left hs2], fun x => rfl⟩
     obtain ⟨G₁, hG₁eq, hG₁def⟩ : ∃ G₁ : Sphere.liftedSphere.{u} μ ⟶ TopCat.of ↥S,
         sphereClass S T F gS =
           (singularHomologyMap integerCoefficients G₁ μ ≫ relπ integerCoefficients (TopCat.of ↥S) (Subtype.val ⁻¹' T) μ) gS ∧
@@ -3548,7 +3363,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       ⟨TopCat.ofHom ⟨fun x : ULift.{u} (unitSphere μ) => ⟨F x.down.1, hs1.2 x.down.2⟩,
           (hs1.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
             (fun x => x.down.2)).subtype_mk _⟩,
-        by rw [sphereClass, dite_eq_left hs1]; try rfl, fun x => rfl⟩
+        by rw [sphereClass, dite_eq_left hs1], fun x => rfl⟩
     let ρ : TopCat.of ↥(Subtype.val ⁻¹' S : Set ↥W) ⟶ TopCat.of ↥S :=
       TopCat.ofHom ⟨fun x => (⟨x.1.1, x.2⟩ : ↥S),
         (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
@@ -3775,7 +3590,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       ⟨TopCat.ofHom ⟨fun x : ULift.{u} (annulus (μ + 1)) => ⟨F x.down.1, hcA.2.1 x.down.2⟩,
           (hcA.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
             (fun x => x.down.2)).subtype_mk _⟩,
-        fun x hx => hcA.2.2 ⟨hx, x.down.2⟩, by rw [annulusClass, dite_eq_left hcA]; try rfl,
+        fun x hx => hcA.2.2 ⟨hx, x.down.2⟩, by rw [annulusClass, dite_eq_left hcA],
         fun x => rfl⟩
     obtain ⟨ψ, hψ, hψeq, hψdef⟩ : ∃ (ψ : TopCat.of (ULift.{u} (Disk (μ + 1))) ⟶ TopCat.of ↥B)
         (hψ : MapsTo ψ (ULift.down ⁻¹' diskSphere (μ + 1)) (Subtype.val ⁻¹' (B \ C))),

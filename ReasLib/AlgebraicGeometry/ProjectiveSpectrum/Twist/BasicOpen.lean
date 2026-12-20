@@ -2,16 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Multiplication
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Invertible
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
-public import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Module.Shift
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Basic
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Module.Graded.Shift
+public import ReasLib.Algebra.Module.Graded.NatToInt
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

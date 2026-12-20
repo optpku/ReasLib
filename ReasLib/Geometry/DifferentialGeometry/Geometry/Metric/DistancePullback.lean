@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Cross
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Local
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
@@ -59,40 +66,84 @@ theorem edistOf_le_of_quad_of_localDiffeomorph
   rw [localPullMetric_inner]
   exact hu z v
 
-omit [FiniteDimensional ℝ F] [T2Space N] in
-private theorem localPullMetric_eq_pullbackMetricCross
-    (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) :
-    localPullMetric g Φ Φ.isLocalDiffeomorph = Diffeomorph.pullbackMetricCross g Φ := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  rw [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner]
-
-private theorem localPullMetric_symm_pullbackMetricCross
-    (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) :
-    localPullMetric (Diffeomorph.pullbackMetricCross g Φ) Φ.symm
-      Φ.symm.isLocalDiffeomorph = g := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro p v w
-  have hd := (Φ.toOpenPartialHomeomorph_mdifferentiable (by decide)).comp_symm_deriv
-    (show p ∈ (Φ.toHomeomorph.toOpenPartialHomeomorph).target from mem_univ p)
-  have hv : mfderiv I J Φ (Φ.symm p) (mfderiv J I Φ.symm p v) = v :=
-    congrArg (fun D => D v) hd
-  have hw : mfderiv I J Φ (Φ.symm p) (mfderiv J I Φ.symm p w) = w :=
-    congrArg (fun D => D w) hd
-  rw [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner, hv, hw,
-    Φ.apply_symm_apply]
-
-theorem edistOf_pullbackMetricCross
-    (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x y : M) :
-    riemannianEDistOf (Diffeomorph.pullbackMetricCross g Φ) x y =
-      riemannianEDistOf g (Φ x) (Φ y) := by
-  apply le_antisymm
-  · have h := edistOf_localPullMetric_le (Diffeomorph.pullbackMetricCross g Φ)
-      Φ.symm Φ.symm.isLocalDiffeomorph (Φ x) (Φ y)
-    rw [localPullMetric_symm_pullbackMetricCross, Φ.symm_apply_apply, Φ.symm_apply_apply] at h
-    exact h
-  · have h := edistOf_localPullMetric_le g Φ Φ.isLocalDiffeomorph x y
-    rw [localPullMetric_eq_pullbackMetricCross] at h
-    exact h
-
 end DifferentialGeometry.Geometry.Metric
+
+open MeasureTheory
+open scoped Topology
+
+namespace DifferentialGeometry
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ F]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M]
+variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+  [IsManifold J ∞ N] [T2Space N]
+
+omit [FiniteDimensional ℝ F] [T2Space N] in
+private theorem pullback_path_integral_eq
+    (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
+    {x y : M} (γ : Path x y) (hγ : CMDiff 1 γ) :
+    (∫⁻ t, ENNReal.ofReal (Real.sqrt
+      ((Diffeomorph.pullbackMetricCross g Φ).inner (γ t)
+        (mfderiv% γ t 1) (mfderiv% γ t 1)))) =
+      ∫⁻ t, ENNReal.ofReal (Real.sqrt
+        (g.inner ((Path.map γ Φ.continuous) t)
+          (mfderiv% (Path.map γ Φ.continuous) t 1)
+          (mfderiv% (Path.map γ Φ.continuous) t 1))) := by
+  apply lintegral_congr
+  intro t
+  rw [Diffeomorph.pullbackMetricCross_inner]
+  have hΦMD : MDifferentiableAt I J (Φ : M → N) (γ t) :=
+    (Φ.contMDiff (γ t)).mdifferentiableAt (by simp)
+  have hγMD : MDifferentiableAt _ I (γ : unitInterval → M) t :=
+    (hγ t).mdifferentiableAt (by simp)
+  have hcomp := mfderiv_comp t hΦMD hγMD
+  change _ = ENNReal.ofReal (Real.sqrt
+    (g.inner (Φ (γ t))
+      (mfderiv _ J ((Φ : M → N) ∘ (γ : unitInterval → M)) t 1)
+      (mfderiv _ J ((Φ : M → N) ∘ (γ : unitInterval → M)) t 1)))
+  rw [hcomp]
+  rfl
+
+omit [FiniteDimensional ℝ F] [T2Space N] in
+theorem riemannianEDistOf_pullbackMetricCross
+    (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (x y : M) :
+    riemannianEDistOf (I := I) (Diffeomorph.pullbackMetricCross g Φ) x y =
+      riemannianEDistOf (I := J) g (Φ x) (Φ y) := by
+  rw [edistOf_iInf, edistOf_iInf]
+  apply le_antisymm
+  · apply le_iInf
+    intro δ
+    apply le_iInf
+    intro hδ
+    let γ : Path x y :=
+      (Path.map δ Φ.symm.continuous).cast
+        (Φ.symm_apply_apply x).symm (Φ.symm_apply_apply y).symm
+    have hγ : CMDiff 1 γ := by
+      rw [show (γ : unitInterval → M) =
+          (Φ.symm : N → M) ∘ (δ : unitInterval → N) by
+        exact Path.cast_coe _ _ _]
+      exact (Φ.symm.contMDiff.of_le (by norm_num)).comp hδ
+    refine iInf_le_of_le γ (iInf_le_of_le hγ ?_)
+    rw [pullback_path_integral_eq g Φ γ hγ]
+    have hmap : Path.map γ Φ.continuous = δ := by
+      apply Path.ext
+      funext t
+      simp [γ, Path.cast_coe]
+    rw [hmap]
+  · apply le_iInf
+    intro γ
+    apply le_iInf
+    intro hγ
+    let δ : Path (Φ x) (Φ y) := Path.map γ Φ.continuous
+    have hδ : CMDiff 1 δ :=
+      (Φ.contMDiff.of_le (by norm_num)).comp hγ
+    refine iInf_le_of_le δ (iInf_le_of_le hδ ?_)
+    exact (pullback_path_integral_eq g Φ γ hγ).symm.le
+
+end DifferentialGeometry

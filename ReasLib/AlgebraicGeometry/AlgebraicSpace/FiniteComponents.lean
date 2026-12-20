@@ -2,18 +2,33 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Data.List.TFAE
 public import Mathlib.Topology.Irreducible
-public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents.Locality
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
+public import Mathlib.CategoryTheory.ObjectProperty.InheritedFromHom
+public import ReasLib.AlgebraicGeometry.AffineScheme.StandardMorphisms
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardFpqc
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardSmooth
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardSyntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Cover
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.UniversalHomeomorphism
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Dimension.CodimensionZero
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.Topology.KrullDimension.Local
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Decent
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
 
 /-!
 # Finite irreducible components on compact opens of algebraic spaces

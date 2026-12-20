@@ -1,6 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
@@ -74,17 +82,17 @@ theorem not_area_conclusion_of_static_family
     (hfixed : ∀ t, γ t = γ a)
     (hErr : (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) a = 0)
     (hS : 0 ≤ scalarMinimum B.family a)
-    (hA : 0 ≤ loopFamilyLeastArea B.family.metric γ a) :
+    (hA : 0 ≤ leastSpanningAreaAlong B.family.metric γ a) :
     ¬ (∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric γ (t + h) -
-          loopFamilyLeastArea B.family.metric γ t) / h ≤
+      (leastSpanningAreaAlong B.family.metric γ (t + h) -
+          leastSpanningAreaAlong B.family.metric γ t) / h ≤
         -2 * Real.pi -
-            scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+            scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) := by
   refine not_slope_bound_of_constant_area (S := scalarMinimum B.family)
     (Err := (curveOfLoopFamily γ).areaError B.family.metric (Icc a b)) B.lt ?_ hErr ?_
   · intro t _
-    rw [loopFamilyLeastArea, loopFamilyLeastArea, hstatic t, hfixed t]
+    rw [leastSpanningAreaAlong, leastSpanningAreaAlong, hstatic t, hfixed t]
   · exact div_nonneg (mul_nonneg hS hA) (by norm_num)
 
 omit hNonempty [SigmaCompactSpace M] in
@@ -97,12 +105,12 @@ theorem not_rfs_csf_embedded_area_of_static_family
     (hErr : (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) a = 0)
     (hS : 0 ≤ scalarMinimum B.family a) :
     ¬ (∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric γ (t + h) -
-          loopFamilyLeastArea B.family.metric γ t) / h ≤
+      (leastSpanningAreaAlong B.family.metric γ (t + h) -
+          leastSpanningAreaAlong B.family.metric γ t) / h ≤
         -2 * Real.pi -
-            scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+            scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) :=
   not_area_conclusion_of_static_family B γ hstatic hfixed hErr hS
-    (loopFamilyLeastArea_nonneg B.family.metric γ hγ hctr a ⟨le_rfl, B.lt.le⟩)
+    (Geometry.leastSpanningArea_nonneg (B.family.metric a) (γ a))
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening

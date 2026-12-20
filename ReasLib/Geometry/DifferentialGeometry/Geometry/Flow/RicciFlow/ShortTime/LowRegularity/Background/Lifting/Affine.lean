@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Forcing.SmoothIdentification
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
@@ -17,8 +23,8 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral
   (ccTensorToHs ccTensorToHs_add ccTensorToHs_coeff ccToHsLin ccToHsLin_apply
     deTurckSmoothN deTurckSmoothRemainder deTurckSmoothRemainderTensorHs
-    norm_smoothCcToTensorHs_ccTensor02Symm_le smoothCcToTensorHs
-    tensorHsInclusion_smoothCcToTensorHs)
+    norm_ccTensorToHs_ccTensor02Symm_le
+    tensorHsInclusion_ccTensorToHs)
 open DifferentialGeometry.Analysis.Parabolic (lowerState)
 
 variable
@@ -50,7 +56,7 @@ private noncomputable abbrev incl32Background (g : SmoothRiemannianMetric I M) :
 
 private theorem ccHs_eq
     (g : SmoothRiemannianMetric I M) (σ : ℝ) (S : SmoothCcTensor g 0 2) :
-    smoothCcToTensorHs (I := I) (M := M) g σ S =
+    ccTensorToHs (I := I) (M := M) g 2 σ S =
       ccTensorToHs (I := I) (M := M) g 2 σ S :=
   TensorHs.ext (funext fun _ => rfl)
 
@@ -58,8 +64,8 @@ private theorem congr_cc
     (g : SmoothRiemannianMetric I M) {a b : ℝ} (hab : a = b)
     (S : SmoothCcTensor g 0 2) :
     tensorHsCongr (I := I) (M := M) g 0 2 hab
-        (smoothCcToTensorHs (I := I) (M := M) g a S) =
-      smoothCcToTensorHs (I := I) (M := M) g b S := by
+        (ccTensorToHs (I := I) (M := M) g 2 a S) =
+      ccTensorToHs (I := I) (M := M) g 2 b S := by
   cases hab
   rfl
 
@@ -76,8 +82,8 @@ private theorem incl_cc
 private theorem norm_cc
     (g : SmoothRiemannianMetric I M) {a b : ℝ} (hab : a = b)
     (S : SmoothCcTensor g 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g a S‖ =
-      ‖smoothCcToTensorHs (I := I) (M := M) g b S‖ := by
+    ‖ccTensorToHs (I := I) (M := M) g 2 a S‖ =
+      ‖ccTensorToHs (I := I) (M := M) g 2 b S‖ := by
   cases hab
   rfl
 
@@ -87,7 +93,7 @@ private theorem smoothN_eq
     (hδ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g T) δ) :
     deTurckSmoothN (I := I) (M := M) g gB a T hδ_lt hδ =
-      smoothCcToTensorHs (I := I) (M := M) g (a : ℝ)
+      ccTensorToHs (I := I) (M := M) g 2 (a : ℝ)
         (deTurckSmoothRemainder (I := I) g gB T hδ_lt hδ) :=
   rfl
 
@@ -175,7 +181,7 @@ theorem deTurckRemainderOnLowerState_affine_background
     (hR : 0 < R) (hρ : 0 < ρ) (hRρ : R ≤ ρ)
     (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (hreal' : ∀ S : SmoothCcTensor g 0 2,
@@ -246,13 +252,13 @@ theorem deTurckRemainderOnLowerState_affine_background
     have hball : ‖tensorHsInclusion (I := I) (M := M) (g := g)
         (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-        (smoothCcToTensorHs (I := I) (M := M) g
+        (ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 2) S)‖ ≤ R := by
       rw [hS]
       exact v.2
-    have hnorm : ‖smoothCcToTensorHs (I := I) (M := M) g
+    have hnorm : ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) S‖ ≤ R := by
-      rwa [tensorHsInclusion_smoothCcToTensorHs] at hball
+      rwa [tensorHsInclusion_ccTensorToHs] at hball
     have hnorm2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ R := by
       rw [← ccHs_eq,
         ← norm_cc (I := I) (M := M) g
@@ -262,11 +268,11 @@ theorem deTurckRemainderOnLowerState_affine_background
         (ccTensor02Symm (I := I) (M := M) g S)‖ ≤ ρ := by
       refine le_trans ?_ (le_trans hnorm2 hRρ)
       rw [← ccHs_eq, ← ccHs_eq]
-      exact norm_smoothCcToTensorHs_ccTensor02Symm_le (I := I) (M := M) g (2 : ℝ) S
+      exact norm_ccTensorToHs_ccTensor02Symm_le (I := I) (M := M) g (2 : ℝ) S
     have hrad : lowRadial (I := I) (M := M) g ρ S =
         ccTensor02Symm (I := I) (M := M) g S :=
       lowRadial_eq_self (I := I) (M := M) g S hsymm2
-    have hveq : v = ⟨smoothCcToTensorHs (I := I) (M := M) g
+    have hveq : v = ⟨ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 2) S, hball⟩ := Subtype.ext hS.symm
     set A := lowCoreActionCoefficientsBackground (I := I) (M := M)
       g gB hρ.le hδ0 hδ_le hreal' S with hA
@@ -275,7 +281,7 @@ theorem deTurckRemainderOnLowerState_affine_background
         deTurckSmoothRemainderTensorHs (I := I) (M := M) g gB 1
             (ccTensor02Symm (I := I) (M := M) g S) hδ
             (hreal _ (symm_h2_of_state (I := I) (M := M) g S hball)) =
-          smoothCcToTensorHs (I := I) (M := M) g ((1 : ℕ) : ℝ)
+          ccTensorToHs (I := I) (M := M) g 2 ((1 : ℕ) : ℝ)
             (deTurckSmoothRemainder (I := I) g gB
               (ccTensor02Symm (I := I) (M := M) g S) hδ
               (hreal _ (symm_h2_of_state (I := I) (M := M) g S hball))) := by
@@ -316,7 +322,7 @@ theorem deTurckRemainderOnLowerState_affine_background
         ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)
           (A.secondOrderAction (I := I) (M := M) S') := by
       rw [ccToHsLin_apply]
-      exact secondOrderActionThirdToFirstOrder_ccTensorToHs (I := I) (M := M) hDim g A S'
+      exact secondOrderActionThirdToFirstOrder_ccTensorToHs g A S'
     have e7 : A.firstOrderActionSecondToFirstOrder (I := I) (M := M)
           (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ) S') =
         ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ)

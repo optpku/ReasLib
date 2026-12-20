@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.JetBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.DeTurckLie.CovariantDerivativeInsertionBackgroundDifference
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.ConnectionInsertionFirstOrderBounds
@@ -41,15 +47,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private lemma sum5_sq_le_sq {a b c d e : ℝ}
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d) (he : 0 ≤ e) :
-    a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 ≤
-      (a + b + c + d + e) ^ 2 := by
-  nlinarith [mul_nonneg ha hb, mul_nonneg ha hc, mul_nonneg ha hd,
-    mul_nonneg ha he, mul_nonneg hb hc, mul_nonneg hb hd,
-    mul_nonneg hb he, mul_nonneg hc hd, mul_nonneg hc he,
-    mul_nonneg hd he]
-
 theorem tail_h1_uniform
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -91,8 +88,6 @@ theorem tail_h1_uniform
   let base : ℝ → ℝ := fun R =>
     BD R + BI R + BV0 R + BA0 R + BR0 R
   let slope : ℝ → ℝ := fun R => BV1 R + BA1 R + BR1 R
-  let B0 : ℝ → ℝ := fun R => 5 * base R
-  let B1 : ℝ → ℝ := fun R => 5 * slope R
   have hbase : ∀ R : ℝ, 0 ≤ R → 0 ≤ base R := by
     intro R hR
     dsimp only [base]
@@ -105,9 +100,7 @@ theorem tail_h1_uniform
     intro R hR
     dsimp only [slope]
     exact add_nonneg (add_nonneg (hBV1 R hR) (hBA1 R hR)) (hBR1 R hR)
-  refine ⟨B0, B1,
-    fun R hR => mul_nonneg (by norm_num) (hbase R hR),
-    fun R hR => mul_nonneg (by norm_num) (hslope R hR), ?_⟩
+  refine ⟨base, slope, hbase, hslope, ?_⟩
   intro g₀ hEq hjet g₁ P htie δ hδ_le hδ_nonneg hbound
     R A hR hA_nonneg hP htop
   have hjet1 := hjet 1 (by norm_num)
@@ -146,17 +139,11 @@ theorem tail_h1_uniform
     (by simpa only [vR] using hVf)
     (by simpa only [aR] using hAf)
     (by simpa only [rR] using hRf)
-  have hinside :
-      0 ≤ 5 * (dR ^ 2 + iR ^ 2 + vR ^ 2 + aR ^ 2 + rR ^ 2) := by
-    positivity
-  rw [Real.sq_sqrt hinside] at htail
-  have hfive := sum5_sq_le_sq hdR hiR hvR haR hrR
-  have hB : B0 R + B1 R * A = 5 * (dR + iR + vR + aR + rR) := by
-    dsimp only [B0, B1, base, slope, dR, iR, vR, aR, rR]
-    ring
-  refine htail.trans ?_
-  rw [hB]
-  nlinarith [hfive, sq_nonneg (dR + iR + vR + aR + rR)]
+  rw [abs_of_nonneg hdR, abs_of_nonneg hiR, abs_of_nonneg hvR,
+    abs_of_nonneg haR, abs_of_nonneg hrR] at htail
+  refine htail.trans_eq ?_
+  dsimp only [base, slope, dR, iR, vR, aR, rR]
+  ring
 
 end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
 

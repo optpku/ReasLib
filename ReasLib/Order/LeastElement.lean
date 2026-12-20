@@ -2,12 +2,13 @@
 Copyright (c) 2026 Wanli Ma, Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Wanli Ma, Zichen Wang
+Source: https://github.com/wl-ma/MatDecompFormal
 -/
 
 module
 
 public import Mathlib.Logic.Equiv.Sum
-public import Mathlib.Data.Sum.Order
+public import Mathlib.Order.Sum.Order
 
 /-!
 # Splitting off a least element

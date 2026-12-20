@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.OneSquare
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.CostOfSquares
 
@@ -182,7 +187,7 @@ theorem exists_isTriangle : ∃ d, IsTriangle D.m (D.triangleOrder z) D.CostsSqu
     erw [← inner_formRep (u n)⁻¹, inner_eq_petersson, funext (formRep_apply _ _),
       h₀'.isArrow_modDatum.2.coe_formLift]
     simp [petersson, ↓conj_petersson] at K
-    simp [Space.lift, ← integral_conj, u, rep_apply_apply, e₁, petersson, -θ_apply,
+    simp [Space.lift, ← integral_conj, u, MonoidHom.apply_apply_eq_mul, e₁, petersson, -θ_apply,
       ← pairTheta.eq_1, ← modKernel.eq_1, mul_assoc, mul_left_comm _ (c₁ ..)] at K M ⊢
     erw [K, (eq_inv_mul_iff_mul_eq₀ (by simpa using left_ne_zero_of_mul_eq_one (n₁ ..))).2 (M ..)]
     simp [← mul_assoc]; rfl⟩⟩

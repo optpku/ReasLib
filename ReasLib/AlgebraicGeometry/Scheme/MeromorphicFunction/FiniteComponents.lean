@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,6 @@ public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
 public import ReasLib.AlgebraicGeometry.Scheme.Module.WeaklyAssociatedPoints.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.RationalFunction
-public import ReasLib.AlgebraicGeometry.Scheme.WeaklyAssociatedPoints
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.ZeroDivisor
 public import ReasLib.Topology.Presheaf.Localization
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree

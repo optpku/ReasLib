@@ -1,21 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.BallBoundary
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Area.Euclidean
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ConvexProjection
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-
-
-
-
-
-
-
-
-
-
-
-
 
 noncomputable section
 
@@ -24,7 +18,6 @@ open DifferentialGeometry.Topology
 open scoped NNReal Topology
 
 namespace DifferentialGeometry.Geometry
-
 
 def diskRetraction : ℂ → closedDisk :=
   convexProjection ⟨0, by simp⟩ isClosed_closedBall.isComplete (convex_closedBall (0 : ℂ) 1)
@@ -35,30 +28,28 @@ theorem diskRetraction_lipschitz : LipschitzWith 1 diskRetraction :=
 @[simp] theorem diskRetraction_coe (z : closedDisk) : diskRetraction z = z :=
   convexProjection_of_mem _ _ _ z
 
-
 def diskExtension {Q : Type*} (u : closedDisk → Q) : ℂ → Q := u ∘ diskRetraction
 
 @[simp] theorem diskExtension_coe {Q : Type*} (u : closedDisk → Q) (z : closedDisk) :
     diskExtension u z = u z := by simp [diskExtension]
 
+theorem diskExtension_of_mem {Q : Type*} (u : closedDisk → Q) {z : ℂ}
+    (hz : z ∈ Metric.closedBall (0 : ℂ) 1) : diskExtension u z = u ⟨z, hz⟩ :=
+  diskExtension_coe u ⟨z, hz⟩
+
 theorem diskExtension_lipschitz {Q : Type*} [PseudoMetricSpace Q]
     {u : closedDisk → Q} {C : ℝ≥0} (hu : LipschitzWith C u) : LipschitzWith C (diskExtension u) := by
   simpa [diskExtension] using hu.comp diskRetraction_lipschitz
-
 
 theorem ae_disk_interior : ∀ᵐ z ∂volume.restrict (Metric.closedBall (0 : ℂ) 1),
     z ∈ Metric.ball (0 : ℂ) 1 :=
   ae_mem_ball_of_measure_sphere_eq_zero (addHaar_sphere volume (0 : ℂ) 1)
 
-
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-
 def euclideanDiskArea (u : closedDisk → E) : ℝ :=
   euclideanArea (diskExtension u) (Metric.closedBall 0 1)
-
-
 
 theorem euclideanDiskArea_eq_of_extension (u : closedDisk → E) (U : ℂ → E)
     (hU : ∀ z : closedDisk, U z = u z) :
@@ -92,7 +83,6 @@ theorem integrable_euclideanDiskAreaDensity {u : closedDisk → E} {C : ℝ≥0}
     (hu : LipschitzWith C u) :
     IntegrableOn (euclideanAreaDensity (diskExtension u)) (Metric.closedBall 0 1) :=
   integrableOn_euclideanAreaDensity (diskExtension_lipschitz hu) _
-
 
 theorem euclideanDiskArea_comp_le {u : closedDisk → E} {f : E → F} {C L : ℝ≥0}
     (hu : LipschitzWith C u) (hf : LipschitzWith L f) :

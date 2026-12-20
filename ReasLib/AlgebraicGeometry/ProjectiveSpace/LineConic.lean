@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,8 +13,11 @@ public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
 public import Mathlib.Data.Fin.VecNotation
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.ClosedSubscheme.CoordinateIdeal
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist.Invertible
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.DegreeOpen
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.CategoryTheory.Monoidal.Picard
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.IdealClosure
 

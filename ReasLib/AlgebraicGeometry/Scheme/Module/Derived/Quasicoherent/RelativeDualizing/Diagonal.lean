@@ -2,12 +2,39 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.Relative
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.RightAdjoint
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.RelativeRestriction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
+public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
+public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pullback
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Generation
+public import ReasLib.CategoryTheory.Monoidal.Adjunction.ProjectionFormula
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiCompact
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiSeparated
+public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.TopDegreeBaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
+public import ReasLib.CategoryTheory.Abelian.Functor.CohomologicalDimension
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Canonical
+public import ReasLib.CategoryTheory.Triangulated.TStructure.Functor.Amplitude
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Presheaf
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Limit.StageComparison
+public import ReasLib.CategoryTheory.DerivedCategory.Truncation.Lower.Tower.Cone
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.RepresentedHom
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Shift
+public import Mathlib.Order.WithBotTop
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.ToUnbounded
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ProjectionFormula.KFlatModel
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.CategoryTheory.Monoidal.RightInternalHom.Dualizable
 
 /-!
 # The diagonal for relative dualizing complexes
@@ -21,7 +48,6 @@ of the canonical isomorphism from that open subscheme to the fiber product.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.RingedSpace.ModuleDerived.KFlat
 open CategoryTheory.MonoidalCategory
 
 noncomputable section

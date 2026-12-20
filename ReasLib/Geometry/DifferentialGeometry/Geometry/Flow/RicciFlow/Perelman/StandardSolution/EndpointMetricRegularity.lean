@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointChartCurvature
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
@@ -163,11 +169,5 @@ theorem metricCovDerivNorm_joint_continuousOn (gRef : SmoothRiemannianMetric I M
   have hc := (referenceCovariantMetricNormSq_contMDiffOn g J hgram gRef a).continuousOn.sqrt
   apply hc.congr
   intro p _
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gRef p.2
-  have hinv : MetricInverseInBasis gRef p.2 basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I p.2)))) := by
-    have hh := metricInverseInBasis_of_orthonormal gRef basis hON
-    intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using hh i j
-  exact metricCovDerivNorm_eq_iterCov (g p.1) gRef a basis hinv
+  exact metricCovDerivNorm_eq_iterCov (g p.1) gRef a
 end DifferentialGeometry.PDE.RicciFlow

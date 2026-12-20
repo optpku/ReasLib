@@ -2,14 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Homotopy
+public import ReasLib.Algebra.Category.DifferentialGraded.Functor
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
 public import ReasLib.Algebra.Category.DifferentialGraded.Representable
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Homotopy
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
 
 /-!
 # Enriched representable functors

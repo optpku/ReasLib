@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -38,7 +43,7 @@ theorem normalFace_eq_maximizers {n : ℕ} (f : (Fin n → ℝ) → EReal) (x y 
         (dotProductEquiv ℝ (Fin n) y) := by
   ext p
   rw [mem_maximizers_iff]
-  simp only [subdifferentialNormalFaceAt, mem_setOf_eq, Set.mem_preimage,
+  simp only [subdifferentialNormalFaceAt, Set.mem_ofPred_eq, Set.mem_preimage,
     dotProductEquiv_apply_apply, dotProduct_sub, sub_nonpos]
 
 /-- Positive rescaling of a direction leaves its normal face unchanged. -/
@@ -50,7 +55,7 @@ theorem normalFace_pos_smul {n : ℕ} (f : (Fin n → ℝ) → EReal)
     calc
       a * r ≤ 0 ↔ a * r ≤ a * 0 := by rw [mul_zero]
       _ ↔ r ≤ 0 := mul_le_mul_iff_right₀ ha
-  simp only [subdifferentialNormalFaceAt, mem_setOf_eq, smul_dotProduct, smul_eq_mul, hmul]
+  simp only [subdifferentialNormalFaceAt, Set.mem_ofPred_eq, smul_dotProduct, smul_eq_mul, hmul]
 
 /-- At an interior point of the effective domain the coordinate supporting slopes are
 nonempty and bounded. -/

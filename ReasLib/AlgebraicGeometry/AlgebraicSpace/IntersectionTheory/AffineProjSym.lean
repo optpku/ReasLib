@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,6 @@ module
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.QuotientChart
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.CanonicalAlgebra
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Associated.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
 public import ReasLib.CategoryTheory.Monoidal.InvertibleQuotient
 
 /-! Actual affine Proj(Sym Γ(E)) and its generator-to-O(1) quotient map. -/

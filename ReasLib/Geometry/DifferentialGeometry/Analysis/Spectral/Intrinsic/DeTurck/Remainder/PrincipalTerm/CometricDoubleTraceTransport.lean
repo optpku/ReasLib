@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SpectralGarding
@@ -105,7 +111,7 @@ private lemma operatorFieldComposition_cometricDoubleTrace_apply (g : SmoothRiem
     Tensor0SSpace.eval
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
           (ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
-            (DeTurck.cometricDoubleTraceField (I := I) g s) K).toSection x) D) m =
+            (pureTrace g g s) K).toSection x) D) m =
       ∑ k : Fin (Module.finrank ℝ E),
         Tensor0SSpace.eval
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 2) I x from
@@ -118,7 +124,7 @@ private lemma operatorFieldComposition_cometricDoubleTrace_apply (g : SmoothRiem
               ((Module.finBasis ℝ E) k)) m)) := by
   rw [show (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
         (ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
-          (DeTurck.cometricDoubleTraceField (I := I) g s) K).toSection x) D =
+          (pureTrace g g s) K).toSection x) D =
       DeTurck.cometricDoubleTraceFib (I := I) g s x
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 2) I x from
           K.toSection x) D) from rfl]
@@ -139,7 +145,7 @@ private lemma rawTensorConnLap_toSection_eq_cometricDoubleTrace (g : SmoothRiema
     (Φ : SmoothCcTensor g r s) (x : M) :
     (rawTensorConnLapSmooth (I := I) g r s Φ).toSection x =
       (ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
-        (DeTurck.cometricDoubleTraceField (I := I) g s)
+        (pureTrace g g s)
         (iteratedCovGrad (I := I) g r s 2 Φ)).toSection x := by
   classical
   apply tensorRS_eq_of_eval_eq
@@ -162,7 +168,7 @@ theorem rawTensorConnLapSmooth_eq_operatorFieldComposition_cometricDoubleTrace_r
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (Φ : SmoothCcTensor g r s) :
     rawTensorConnLapSmooth (I := I) g r s Φ =
       ccOperatorFieldComp (I := I) (M := M) g r (s + 2) s
-        (DeTurck.cometricDoubleTraceField (I := I) g s)
+        (pureTrace g g s)
         (iteratedCovGrad (I := I) g r s 2 Φ) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
@@ -220,12 +226,12 @@ private lemma operatorFieldApplication_connLap_commutator (Φ : SmoothCcTensor g
       operatorFieldApply (I := I) (M := M) g₀ 2 2 (oneMinusConnLapSmooth (I := I) g₀ 2 2 Φ) W +
         (-(operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ (rawTensorConnLapSmooth (I := I) g₀ 0 2 W))
           - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-            (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+            (pureTrace g₀ g₀ 2)
               (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
                 (slotExtend (I := I) (M := M) g₀ 2 (2 + 1) (covGrad (I := I) (M := M) g₀ 2 2 Φ))
                 (covGrad (I := I) (M := M) g₀ 0 2 W))
           - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-            (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+            (pureTrace g₀ g₀ 2)
               (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
                 (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
                   (slotExtend (I := I) (M := M) g₀ 2 2 Φ))
@@ -233,7 +239,7 @@ private lemma operatorFieldApplication_connLap_commutator (Φ : SmoothCcTensor g
   have hlap : operatorFieldApply (I := I) (M := M) g₀ 2 2 (rawTensorConnLapSmooth (I := I) g₀ 2 2 Φ)
     W =
       operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-        (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+        (pureTrace g₀ g₀ 2)
         (operatorFieldApply (I := I) (M := M) g₀ 2 (2 + 2)
           (covGrad (I := I) (M := M) g₀ 2 (2 + 1) (covGrad (I := I) (M := M) g₀ 2 2 Φ)) W) := by
     rw [rawTensorConnLapSmooth_eq_operatorFieldComposition_cometricDoubleTrace_rs (I := I) (M := M) g₀ 2 2 Φ]
@@ -256,14 +262,14 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_deco
             (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q Φ)
                 (rawTensorConnLapSmooth (I := I) g₀ 0 2 W))
             - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-              (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+              (pureTrace g₀ g₀ 2)
                 (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
                   (slotExtend (I := I) (M := M) g₀ 2 (2 + 1)
                     (covGrad (I := I) (M := M) g₀ 2 2
                       (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q Φ)))
                   (covGrad (I := I) (M := M) g₀ 0 2 W))
             - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-              (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+              (pureTrace g₀ g₀ 2)
                 (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
                   (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
                     (slotExtend (I := I) (M := M) g₀ 2 2
@@ -274,14 +280,14 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_deco
     -(operatorFieldApply (I := I) (M := M) g₀ 2 2 (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q Φ)
           (rawTensorConnLapSmooth (I := I) g₀ 0 2 W))
       - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-        (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+        (pureTrace g₀ g₀ 2)
           (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
             (slotExtend (I := I) (M := M) g₀ 2 (2 + 1)
               (covGrad (I := I) (M := M) g₀ 2 2
                 (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q Φ)))
             (covGrad (I := I) (M := M) g₀ 0 2 W))
       - operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2
-        (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+        (pureTrace g₀ g₀ 2)
           (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 2)
             (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
               (slotExtend (I := I) (M := M) g₀ 2 2

@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+/-
 Authors: Yuan Liao, Jack McCarthy
 Modified by: Ziyang Qin
 -/
@@ -60,6 +64,23 @@ theorem interior_product_apply (s : ℕ) (x : M) (v : TangentSpace I x)
     (T : Tensor0SSpace (s + 1) I x) (w : Fin s → TangentSpace I x) :
     interiorProduct s x v T w = T (Fin.cons v w) := by
   rfl
+
+omit [CompleteSpace 𝕜] in
+/-- In model coordinates contraction in the first slot is evaluation at
+the model vector followed by the remaining arguments. -/
+theorem toModel_interiorProduct_apply (s : ℕ) (x : M) (v : TangentSpace I x)
+    (D : Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
+    Tensor0SSpace.toModel (interiorProduct (I := I) s x v D) w =
+      Tensor0SSpace.toModel D (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) w) :=
+  rfl
+
+omit [CompleteSpace 𝕜] in
+theorem toModel_interiorProduct_apply_tangent (s : ℕ) (x : M) (v : TangentSpace I x)
+    (D : Tensor0SSpace (s + 1) I x) (w : Fin s → TangentSpace I x) :
+    Tensor0SSpace.toModel (interiorProduct (I := I) s x v D) (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (w i)) =
+      Tensor0SSpace.toModel D (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
+        (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (w i))) :=
+  toModel_interiorProduct_apply s x v D _
 
 noncomputable def modelTensorWithCovector (r : ℕ) (α : Tensor0SModel 1 𝕜 E) :
     Tensor0SModel r 𝕜 E →L[𝕜] Tensor0SModel (r + 1) 𝕜 E :=

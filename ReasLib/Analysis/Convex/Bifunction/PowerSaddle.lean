@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -189,7 +194,7 @@ private theorem powerSecondSection_not_concave_at_half :
       (fun v => openUnitSquarePowerSaddle (fun _ : Fin 1 => (1 / 2 : ℝ)) v) (a • x + b • y) =
         oneDimensionalPowerKernel (fun _ : Fin 1 => (1 / 2 : ℝ)) (a • x + b • y) := by
     -- The midpoint falls back inside `(0, 1)`, so the section takes the finite power-kernel value.
-    simp only [openUnitSquarePowerSaddle, if_pos hxyOpen, if_pos huOpen]
+    simp only [openUnitSquarePowerSaddle, ite_eq_left hxyOpen, ite_eq_left huOpen]
   rw [hLeft, hRight] at hIneq
   simp [oneDimensionalPowerKernel] at hIneq
 

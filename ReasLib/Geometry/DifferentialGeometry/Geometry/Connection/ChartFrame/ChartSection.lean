@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
@@ -5,7 +12,6 @@ import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-
 
 noncomputable section
 
@@ -267,6 +273,42 @@ abbrev trivToE (α x : M) : TangentSpace I x →L[ℝ] E :=
 variable (I) in
 abbrev trivFromE (α x : M) : E →L[ℝ] TangentSpace I x :=
   (trivializationAt E (TangentSpace I) α).symmL ℝ x
+
+section Center
+
+open DifferentialGeometry.Tensor.Coordinates
+
+omit [FiniteDimensional ℝ E] in
+lemma trivToE_self_eq_centeredChartTangentEquiv (x : M) :
+    trivToE I x x = (centeredChartTangentEquiv (I := I) x).toContinuousLinearMap :=
+  (Trivialization.coe_continuousLinearEquivAt_eq' (R := ℝ)
+    (trivializationAt E (TangentSpace I) x) (FiberBundle.mem_baseSet_trivializationAt' x)).symm
+
+omit [FiniteDimensional ℝ E] in
+lemma trivToE_self_apply (x : M) (v : TangentSpace I x) :
+    trivToE I x x v = centeredChartTangentEquiv (I := I) x v := by
+  rw [trivToE_self_eq_centeredChartTangentEquiv]
+  rfl
+
+omit [FiniteDimensional ℝ E] in
+lemma trivFromE_self_apply (x : M) (w : E) :
+    trivFromE I x x w = (centeredChartTangentEquiv (I := I) x).symm w := by
+  rw [centeredChartTangentEquiv, Trivialization.symm_continuousLinearEquivAt_eq]
+
+omit [FiniteDimensional ℝ E] in
+lemma trivToE_self_apply_tangentSpaceModel (x : M) (v : TangentSpace I x) :
+    trivToE I x x v = tangentSpaceModelContinuousLinearEquiv (I := I) x v :=
+  (trivToE_self_apply x v).trans (centeredChartTangentEquiv_apply x v)
+
+omit [FiniteDimensional ℝ E] in
+lemma trivToE_center (x : M) (v : TangentSpace I x) : trivToE I x x v = (v : E) := by
+  rw [trivToE_self_apply_tangentSpaceModel, tangentSpaceModelContinuousLinearEquiv_apply]
+
+omit [FiniteDimensional ℝ E] in
+lemma trivFromE_center (x : M) (w : E) : trivFromE I x x w = (w : TangentSpace I x) := by
+  rw [trivFromE_self_apply, centeredChartTangentEquiv_symm_apply]
+
+end Center
 
 variable (I) in
 omit [FiniteDimensional ℝ E] in

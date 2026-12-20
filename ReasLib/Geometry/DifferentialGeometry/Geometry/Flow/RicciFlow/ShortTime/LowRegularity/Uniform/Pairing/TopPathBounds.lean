@@ -1,8 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.PrincipalDefect
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDerivativePairing.ZeroOrderCoefficient
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDerivativePairing.FirstOrderCoefficient
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantTensorBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.TopDeviationBounds
 
 set_option autoImplicit false
 
@@ -71,7 +77,7 @@ theorem top_pair_h2_uniform
               ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖ ^ 2 := by
   classical
   obtain ⟨ρ, Cdev, hρ, hCdev, hdev⟩ :=
-    top_path_dev_uniform (I := I) (M := M) hDim gBase hΛ
+    principalDefect_average_h2_uniform (I := I) (M := M) hDim gBase hΛ
   obtain ⟨K, hK⟩ := exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   let C : ℝ := Cdev * h2CovsumC K.rankTwo
   refine ⟨ρ, C, hρ, mul_nonneg hCdev (h2CovsumC_nonneg K.rankTwo), ?_⟩
@@ -142,9 +148,8 @@ theorem top_pair_h4_uniform
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (oneMinusConnLapSmooth (I := I) g 0 2 U)‖ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U‖ := by
-    rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
-    exact (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-      (I := I) (M := M) g 2 U).symm
+    exact (ccTensorToHs_add_two_mul_norm_eq_oneMinusIter
+      (I := I) (M := M) g 2 1 U).symm
   rwa [hshift] at h
 
 theorem top_pair_h5_uniform
@@ -180,7 +185,7 @@ theorem top_pair_h5_uniform
             C * R *
               ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) U‖ ^ 2 := by
   obtain ⟨ρ, Cdev, hρ, hCdev, hdev⟩ :=
-    top_path_dev_uniform (I := I) (M := M) hDim gBase hΛ
+    principalDefect_average_h2_uniform (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldApplication_h23_uniform (I := I) (M := M) hDim gBase hΛ
   let C : ℝ := Capp * Cdev
@@ -203,14 +208,14 @@ theorem top_pair_h5_uniform
           ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ := by
     simpa only [A, Φ] using happ g hEq hjet Φ W (Cdev * R)
       (mul_nonneg hCdev hR) hΦ
-  have hpair := one_minus_connection_laplacian_squared_pairing_h3_h1_bound
-    (I := I) (M := M) g W A
+  have hpair := ccTensorToHs_odd_pair_le g 1 0 W A
+  rw [show ((1 + 2 * 1 : ℕ) : ℝ) = 3 by norm_num,
+    show ((1 + 2 * 0 : ℕ) : ℝ) = 1 by norm_num] at hpair
   have hshift :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) U‖ := by
-    rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
-    exact (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-      (I := I) (M := M) g 3 U).symm
+    exact (ccTensorToHs_add_two_mul_norm_eq_oneMinusIter
+      (I := I) (M := M) g 3 1 U).symm
   change
     |tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2

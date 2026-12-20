@@ -2,13 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Epi
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 
 /-!

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,14 @@ module
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import ReasLib.Algebra.Polynomial.ArtinSchreier
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.ConstantPullback
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FiberColimits
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.MonoComplement
+public import ReasLib.CategoryTheory.Galois.SetValued
+public import Mathlib.Data.Fintype.Shrink
+public import ReasLib.CategoryTheory.Galois.Functoriality
+public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.ZMod
 
 /-!

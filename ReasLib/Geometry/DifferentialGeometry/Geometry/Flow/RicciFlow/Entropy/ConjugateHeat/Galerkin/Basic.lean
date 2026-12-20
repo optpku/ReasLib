@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Measurability
@@ -297,58 +303,33 @@ theorem galerkinPert_fin_of
                 (I := I) (M := M) q 0 0
                 (conjCoeff (I := I) (M := M) S
                   ((T : Real) - s)) U)) i := by
-  dsimp
-  intro F c i
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
-  let hc := tensorResolventL2_isCompactOperator
-    (I := I) (M := M) q 0 0
-  let v2 := scalarGalerkinVec (I := I) (M := M) q F c 2
-  let hv2 := scalarGalerkinVec_finite (I := I) (M := M) q F c 2
-  let v1 := scalarGalerkinVec (I := I) (M := M) q F c 1
-  let hv1 := scalarGalerkinVec_finite (I := I) (M := M) q F c 1
-  let v0 := scalarGalerkinVec (I := I) (M := M) q F c 0
-  let hv0 := scalarGalerkinVec_finite (I := I) (M := M) q F c 0
+  intro q F c i
+  let hc := tensorResolventL2_isCompactOperator q 0 0
+  let v2 := scalarGalerkinVec q F c 2
+  let hv2 := scalarGalerkinVec_finite q F c 2
+  let v1 := scalarGalerkinVec q F c 1
+  let hv1 := scalarGalerkinVec_finite q F c 1
+  let v0 := scalarGalerkinVec q F c 0
+  let hv0 := scalarGalerkinVec_finite q F c 0
   let U :=
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
-      (I := I) (M := M) v0 hv0
+      v0 hv0
   have hA2 :
-      (lapDiffA20 (I := I) (M := M) S.family.metric T s v2).coeff i =
-        tensorL2Coeff (I := I) (M := M) hc
+      (lapDiffA20 S.family.metric T s v2).coeff i =
+        tensorL2Coeff hc
           (SmoothCcTensor.toL2
-            (scalarLapDiffCc (I := I) q
+            (scalarLapDiffCc q
               (S.family.metric ((T : Real) - s)) U)) i := by
-    rw [← tensorHsZeroEquivL2_tensorL2Coeff (I := I) (M := M) hc]
+    rw [← tensorHsZeroEquivL2_tensorL2Coeff hc]
     rw [hs ⟨v2, hv2⟩, lapDiffCore_eq_cc]
-    rw [scalarGalerkinRepr_eq (I := I) (M := M) q F c 2 0]
-  have hinc :
-      tensorHsInclusion (I := I) (M := M)
-          (g := q) (r := 0) (s := 0)
-          (show (1 : Real) ≤ 2 by norm_num) v2 = v1 := by
-    exact scalarGalerkinVec_inc (I := I) (M := M) q F c
-      (show (1 : Real) ≤ 2 by norm_num)
-  have hA1 :
-      ((conjA1 (I := I) (M := M) S T s).comp
-          (tensorHsInclusion (I := I) (M := M)
-            (g := q) (r := 0) (s := 0)
-            (show (1 : Real) ≤ 2 by norm_num)) v2).coeff i =
-        tensorL2Coeff (I := I) (M := M) hc
-          (SmoothCcTensor.toL2
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.scalarSmul
-              (I := I) (M := M) q 0 0
-              (conjCoeff (I := I) (M := M) S ((T : Real) - s)) U)) i := by
-    rw [ContinuousLinearMap.comp_apply, hinc, conjA1, scalarPotH0_apply]
-    rw [tensorHsZeroEquivL2_symm_coeff]
-    rw [scalarPotOp_apply_scalarH1Core (I := I) (M := M) q
-      (conjCoeff (I := I) (M := M) S ((T : Real) - s)) ⟨v1, hv1⟩]
-    rw [scalarPotCore_apply]
-    rw [scalarGalerkinRepr_eq (I := I) (M := M) q F c 1 0]
-  change
-    (lapDiffA20 (I := I) (M := M) S.family.metric T s v2).coeff i +
-      ((conjA1 (I := I) (M := M) S T s).comp
-        (tensorHsInclusion (I := I) (M := M)
-          (g := q) (r := 0) (s := 0)
-          (show (1 : Real) ≤ 2 by norm_num)) v2).coeff i = _
-  rw [hA2, hA1, map_add, tensorL2Coeff_add]
+    rw [scalarGalerkinRepr_eq q F c 2 0]
+  have hrepr : ccTensorToHs q 0 1 U = scalarGalerkinVec (S.family.metric (T : Real)) F c 1 :=
+    ccToHsLin_repr q 0 zero_le_one v1 hv1
+  simp only [scalarGalerkinPert, add_apply, TensorHs.add_coeff]
+  rw [hA2,
+    ContinuousLinearMap.comp_apply, scalarGalerkinVec_inc, conjA1,
+    ← hrepr, scalarPotH0_apply_ccTensorToHs, ccTensorToHs_coeff,
+    map_add, tensorL2Coeff_add]
 
 theorem scalarGalerkinPert_fin
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -807,6 +788,15 @@ theorem exists_galerkin_solution_on
   exact scalarGalerkinCoefficients_isConjGalerkinSolution (I := I) (M := M)
     S T tau u0 F γ (by simpa only [w0] using hγ0) hγcont hγderiv
 
+theorem IsConjGalerkinSolution.mono
+    {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} {T : D.RegularTime}
+    {τ τ' : ℝ} {u₀ F V} (hV : IsConjGalerkinSolution S T τ u₀ F V) (h : τ' ≤ τ) :
+    IsConjGalerkinSolution S T τ' u₀ F V where
+  cont i hi := (hV.cont i hi).mono (fun _ ht => ⟨ht.1, ht.2.trans h⟩)
+  deriv t ht := hV.deriv t ⟨ht.1, ht.2.trans_le h⟩
+  initial := hV.initial
+  support := hV.support
+
 theorem galerkin_time_mono
     {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
     {T : D.RegularTime} {G : ConjGalerkinTime}
@@ -816,17 +806,7 @@ theorem galerkin_time_mono
   refine { pos := htau, le_one := hle.trans hG.le_one, exists_solution := ?_ }
   intro u0 F
   obtain ⟨V, hV⟩ := hG.exists_solution u0 F
-  refine ⟨V, ?_⟩
-  refine
-    { cont := ?_
-      deriv := ?_
-      initial := hV.initial
-      support := hV.support }
-  · intro i hi
-    exact (hV.cont i hi).mono (fun _ ht => ⟨ht.1, ht.2.trans hle⟩)
-  · intro t ht i hi
-    exact hV.deriv t ⟨ht.1, ht.2.trans_le hle⟩ i hi
-
+  exact ⟨V, hV.mono hle⟩
 
 theorem exists_scalar_galerkin_solution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

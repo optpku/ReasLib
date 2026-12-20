@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
@@ -76,75 +82,8 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       -∫ x, f x * divergenceG (I := I) g X x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  classical
-  set Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := smoothSmul (I := I) f hf X with hY_def
-  have hY_support : Function.support (Y : ∀ x, TangentSpace I x) ⊆
-      Function.support (X : ∀ x, TangentSpace I x) := by
-    intro x hx
-    by_contra hneX
-    have hXx : X x = 0 := Function.notMem_support.mp hneX
-    have hYx : (Y : ∀ x, TangentSpace I x) x = (0 : TangentSpace I x) := by
-      change f x • X x = (0 : TangentSpace I x)
-      rw [hXx]
-      exact smul_zero _
-    exact hx hYx
-  have hY_cs : HasCompactSupport Y := by
-    refine HasCompactSupport.of_support_subset_isCompact (hX : IsCompact (tsupport X)) ?_
-    exact hY_support.trans (subset_tsupport _)
-  have hY_div : ∀ x : M,
-      divergenceG (I := I) g Y x =
-        f x * divergenceG (I := I) g X x + tangentSectionAction (I := I) X f x :=
-    divergence_g_smoothSmul (I := I) g f hf X
-  have hf_cont : Continuous f := hf.continuous
-  have hX_div_cont : Continuous (divergenceG (I := I) g X) :=
-    (divergence_g_contMDiff (I := I) g X).continuous
-  have hAct_cont : Continuous (tangentSectionAction (I := I) X f) :=
-    (tangentSectionAction_contMDiff (I := I) X hf).continuous
-  have hX_div_cs : HasCompactSupport (divergenceG (I := I) g X) :=
-    hasCompactSupport_divergence_g (I := I) g hX
-  have hAct_cs : HasCompactSupport (tangentSectionAction (I := I) X f) :=
-    hasCompactSupport_tangentSectionAction (I := I) hX f
-  have hMul_cont : Continuous (fun x : M => f x * divergenceG (I := I) g X x) :=
-    hf_cont.mul hX_div_cont
-  have hMul_cs : HasCompactSupport (fun x : M => f x * divergenceG (I := I) g X x) :=
-    hX_div_cs.mul_left
-  have h_div_Y_zero :
-      ∫ x, divergenceG (I := I) g Y x ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 :=
-    integral_divergence_eq_zero_of_hasCompactSupport (I := I) g Y hY_cs
-  have h_eq_pointwise : ∀ x : M, divergenceG (I := I) g Y x =
-      f x * divergenceG (I := I) g X x + tangentSectionAction (I := I) X f x :=
-    hY_div
-  have h_div_Y_split :
-      ∫ x, divergenceG (I := I) g Y x ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫ x, (f x * divergenceG (I := I) g X x +
-                tangentSectionAction (I := I) X f x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    exact h_eq_pointwise x
-  have h_int_mul : Integrable (fun x : M => f x * divergenceG (I := I) g X x)
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
-      (I := I) g hMul_cont hMul_cs
-  have h_int_act : Integrable (tangentSectionAction (I := I) X f)
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
-      (I := I) g hAct_cont hAct_cs
-  have h_int_split :
-      ∫ x, (f x * divergenceG (I := I) g X x +
-              tangentSectionAction (I := I) X f x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-        ∫ x, f x * divergenceG (I := I) g X x
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) +
-          ∫ x, tangentSectionAction (I := I) X f x
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integral_add h_int_mul h_int_act
-  have h_sum_zero :
-      ∫ x, f x * divergenceG (I := I) g X x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) +
-        ∫ x, tangentSectionAction (I := I) X f x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) = 0 := by
-    rw [← h_int_split, ← h_div_Y_split]; exact h_div_Y_zero
-  linarith [h_sum_zero]
+  have h := integral_divergence_mul_eq_neg_of_hasCompactSupport g X hX hf
+  simpa only [neg_neg, mul_comm] using congrArg Neg.neg h.symm
 
 theorem integral_tangentSectionAction_mul_add_eq_neg
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]

@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -41,6 +43,20 @@ universe u v
 
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {β : Type v} [PseudoMetricSpace β]
+
+/-- Continuous maps preserve convergence in measure on finite measure spaces.
+No uniform continuity or bound on the range is needed. -/
+theorem TendstoInMeasure.comp_continuous {E F : Type*} [PseudoEMetricSpace E]
+    [PseudoEMetricSpace F] {μ : Measure Ω} [IsFiniteMeasure μ]
+    {f : ℕ → Ω → E} {g : Ω → E} {φ : E → F} (h : TendstoInMeasure μ f atTop g)
+    (hf : ∀ n, AEStronglyMeasurable (f n) μ) (hφ : Continuous φ) :
+    TendstoInMeasure μ (fun n x ↦ φ (f n x)) atTop (fun x ↦ φ (g x)) := by
+  refine (exists_seq_tendstoInMeasure_atTop_iff
+    (fun n ↦ hφ.comp_aestronglyMeasurable (hf n))).mpr fun ns hns ↦ ?_
+  obtain ⟨ms, hms, hpoint⟩ := (h.comp hns.tendsto_atTop).exists_seq_tendsto_ae
+  refine ⟨ms, hms, ?_⟩
+  filter_upwards [hpoint] with x hx
+  exact hφ.continuousAt.tendsto.comp hx
 
 /-- Convergence in measure along a filter is preserved when the measure is replaced by a
 dominated measure, since the measure of each deviation set can only decrease. -/

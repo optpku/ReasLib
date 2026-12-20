@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,8 +11,6 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.AbelianComparison
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.Adjunction.Derived.Bounded
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Square
-public import ReasLib.CategoryTheory.Sites.TopologyComparison.Consequences
 
 /-!
 # Bounded-below derived small-étale to ph comparison

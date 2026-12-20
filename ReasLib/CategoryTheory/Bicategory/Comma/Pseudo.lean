@@ -2,14 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Lax
 public import ReasLib.CategoryTheory.Bicategory.LocalProperties
-public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Lift
-public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.LocalProperties
+public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Construction
 public import ReasLib.CategoryTheory.Bicategory.Comma.Projection.Endpoint
 
 @[expose] public section

@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.DualPair.ThetaIntegralLaws
 
 set_option autoImplicit false
@@ -145,7 +150,7 @@ lemma exists_unfold_constant_term : ∃ c ≠ (0 : ℝ), ∀ a b f g, let F h :=
   have hk γ y h : k (γ • y) (V'.ratEmbed γ * h) = k y h := (((toPerm γ).subtypeEquiv fun x ↦ .trans
     (smul_left_cancel_iff γ).symm (by erw [smul_span]; simp)).tsum_eq _).symm.trans (tsum_congr fun
     x ↦ by simpa [constTermAt_eq_integral A a b,
-    rep_apply_apply] using! congr(integral _ fun _ ↦ $(thetaTerm_ratEmbed_mul ..)))
+    MonoidHom.apply_apply_eq_mul] using! congr(integral _ fun _ ↦ $(thetaTerm_ratEmbed_mul ..)))
   have km y : Measurable (k y) :=
     .tsum fun _ ↦ by simpa [constTermAt_eq_integral A a b, -sourceTerm_radicalElt] using
     (Continuous.stronglyMeasurable (by fun_prop)).integral_prod_left.measurable

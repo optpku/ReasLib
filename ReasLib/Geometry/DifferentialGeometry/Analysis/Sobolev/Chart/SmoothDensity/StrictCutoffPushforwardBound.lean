@@ -1,4 +1,11 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrictMemWkpHigherOrder
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.Sobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.StrictCutoff
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.CompactNeighborhood
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
@@ -419,8 +426,8 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
       (d := Module.finrank ℝ E) k hp_one hΩγ_target_open hη_γ_local_smooth
       hη_γ_local_iter_bound hchartPushedγV_mem
   have hψ_γ_local_pair_Ωγ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_eq_of_tsupport_subset
-      (d := Module.finrank ℝ E) k hp_one hΩγ_target_open hΩγ_open
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.restrict_of_tsupport_subset
+      (d := Module.finrank ℝ E) hp_one hΩγ_open hΩγ_target_open
       hΩγ_subset_target hψ_γ_local_mem_Ωγ_target hψ_γ_local_support_in_Ωγ
   have hψ_γ_local_mem_Ωγ : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) k p ψ_γ_local Ω_γ := hψ_γ_local_pair_Ωγ.1
@@ -441,9 +448,6 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
     hψ_total_support_in_η_combined_α.trans hη_combined_α_support_Ωα
   have hψ_total_support_Ωα_target : tsupport ψ_total ⊆ Ωα_target :=
     hψ_total_support_Ωα.trans hΩα_subset_target
-  have hψ_total_compact : HasCompactSupport ψ_total := by
-    refine hη_combined_α_compact.of_isClosed_subset (isClosed_tsupport _)
-      hψ_total_support_in_η_combined_α
   have h_ψγ_local_comp_mem :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) k p (fun y => ψ_γ_local (Φ.toFun y)) Ω_α :=
@@ -464,7 +468,7 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
         (d := Module.finrank ℝ E) k p ψ_total Ωα_target :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.extend_zero
       (d := Module.finrank ℝ E) hp_one hΩα_open hΩα_target_open
-      hΩα_subset_target hψ_total_mem_Ωα hψ_total_support_Ωα hψ_total_compact
+      hΩα_subset_target hψ_total_mem_Ωα hψ_total_support_Ωα
   have h_pointwise_eq : ∀ y ∈ Ωα_target,
       chartPushedRaw (I := I) (M := M) α
           (fun x => pou (I := I) (M := M) γ x *
@@ -672,9 +676,9 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
         (d := Module.finrank ℝ E) k p ψ_total Ωα_target ≤
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) k p ψ_total Ω_α :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_le_of_tsupport_subset_mem_small
-      (d := Module.finrank ℝ E) k hp_one hΩα_target_open hΩα_open
-      hΩα_subset_target hψ_total_mem_Ωα hψ_total_support_Ωα
+    (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.norm_extend_zero
+      (d := Module.finrank ℝ E) hp_one hΩα_open hΩα_target_open
+      hΩα_subset_target hψ_total_mem_Ωα hψ_total_support_Ωα).le
   refine h_bridge_α.trans ?_
   have h_leib_step : DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
       (d := Module.finrank ℝ E) k p ψ_total Ω_α ≤
@@ -731,102 +735,6 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
     rw [ENNReal.ofReal_mul hK_leib_α_pos.le]
     ring
   exact h_K_eq ▸ le_refl _
-
-omit [FiniteDimensional ℝ E] [TopologicalSpace M] in
-theorem memWkp_finset_sum
-    (k : ℕ) {p : ℝ≥0∞} (hp_one : 1 ≤ p)
-    {Ω : Set EuclN} (hΩ : IsOpen Ω)
-    {S : Finset M} {f : M → EuclN → ℝ}
-    (hf_mem : ∀ γ ∈ S,
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := Module.finrank ℝ E) k p (f γ) Ω) :
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-      (d := Module.finrank ℝ E) k p (fun y => ∑ γ ∈ S, f γ y) Ω := by
-  classical
-  induction S using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      exact DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_zero_fun
-        (d := Module.finrank ℝ E) hp_one hΩ
-  | insert δ T hδ ih =>
-      have hf_δ_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-          (d := Module.finrank ℝ E) k p (f δ) Ω :=
-        hf_mem δ (Finset.mem_insert_self δ T)
-      have h_T_mem : ∀ ε ∈ T,
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-            (d := Module.finrank ℝ E) k p (f ε) Ω := fun ε hε =>
-        hf_mem ε (Finset.mem_insert_of_mem hε)
-      have h_sumT_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-          (d := Module.finrank ℝ E) k p
-          (fun y => ∑ ε ∈ T, f ε y) Ω := ih h_T_mem
-      have h_eq : (fun y : EuclN => ∑ ε ∈ insert δ T, f ε y) =
-          (fun y : EuclN => f δ y + ∑ ε ∈ T, f ε y) := by
-        funext y; rw [Finset.sum_insert hδ]
-      rw [h_eq]
-      exact DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.add
-        (d := Module.finrank ℝ E) hp_one hΩ hf_δ_mem h_sumT_mem
-
-omit [IsManifold I ∞ M] in
-theorem wkpNorm_finset_sum_le_chartTarget
-    [I.Boundaryless] (α : M) (k : ℕ) {p : ℝ≥0∞} (hp_one : 1 ≤ p)
-    {S : Finset M} {f : M → EuclN → ℝ}
-    (hf_mem : ∀ γ ∈ S,
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := Module.finrank ℝ E) k p (f γ) (chartTargetEuclid (I := I) (M := M) α)) :
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-      (d := Module.finrank ℝ E) k p (fun y => ∑ γ ∈ S, f γ y)
-      (chartTargetEuclid (I := I) (M := M) α) ≤
-      ∑ γ ∈ S,
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-          (d := Module.finrank ℝ E) k p (f γ) (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  induction S using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_zero_fun_zero
-        (d := Module.finrank ℝ E) hp_one hΩ_open]
-  | insert γ S hγ ih =>
-      have h_S_mem : ∀ δ ∈ S,
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-            (d := Module.finrank ℝ E) k p (f δ) Ω := fun δ hδ =>
-        hf_mem δ (Finset.mem_insert_of_mem hδ)
-      have hf_γ_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-          (d := Module.finrank ℝ E) k p (f γ) Ω := hf_mem γ (Finset.mem_insert_self γ S)
-      have h_sumS_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-          (d := Module.finrank ℝ E) k p
-          (fun y => ∑ δ ∈ S, f δ y) Ω :=
-        memWkp_finset_sum (k := k) hp_one hΩ_open h_S_mem
-      have h_eq_sum : (fun y : EuclN => ∑ δ ∈ insert γ S, f δ y) =
-          (fun y : EuclN => f γ y + ∑ δ ∈ S, f δ y) := by
-        funext y; rw [Finset.sum_insert hγ]
-      rw [h_eq_sum]
-      have h_triangle :=
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_add_le
-          (d := Module.finrank ℝ E) hp_one hΩ_open hf_γ_mem h_sumS_mem
-      have h_ih := ih h_S_mem
-      have h_RHS_eq : ∑ δ ∈ insert γ S,
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-            (d := Module.finrank ℝ E) k p (f δ) Ω =
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-            (d := Module.finrank ℝ E) k p (f γ) Ω +
-            ∑ δ ∈ S,
-              DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-                (d := Module.finrank ℝ E) k p (f δ) Ω := by
-        rw [Finset.sum_insert hγ]
-      rw [h_RHS_eq]
-      have h_step : DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-          (d := Module.finrank ℝ E) k p (f γ) Ω +
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-            (d := Module.finrank ℝ E) k p (fun y => ∑ δ ∈ S, f δ y) Ω ≤
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-            (d := Module.finrank ℝ E) k p (f γ) Ω +
-            ∑ δ ∈ S,
-              DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-                (d := Module.finrank ℝ E) k p (f δ) Ω := by
-        exact add_le_add le_rfl h_ih
-      exact h_triangle.trans h_step
 
 theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
     [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
@@ -939,8 +847,8 @@ theorem wkpNorm_chartPushedRaw_strictCutoff_mul_le
           (fun x => pou (I := I) (M := M) γ x *
             (chartStrictCutoff (I := I) (M := M) α x * v x)))
         Ωα_target := fun γ _ => (hCγ_bound γ hv).1
-  have h_triangle := wkpNorm_finset_sum_le_chartTarget (I := I) (M := M) (α := α)
-    k hp_one (S := S) (f := fun γ y =>
+  have h_triangle := DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_sum_le
+    (k := k) hp_one (chartTargetEuclid_isOpen (I := I) α) S (fun γ y =>
       chartPushedRaw (I := I) (M := M) α
         (fun x => pou (I := I) (M := M) γ x *
           (chartStrictCutoff (I := I) (M := M) α x * v x)) y) h_per_γ_mem

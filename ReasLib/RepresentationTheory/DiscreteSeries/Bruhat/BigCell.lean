@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.MeasureTheory.Haar.SubgroupIntegral
 import ReasLib.NumberTheory.Adelic.Poincare.BesselSubgroup
 import ReasLib.MeasureTheory.Haar.Place
@@ -338,8 +343,8 @@ w_l(c) (`floorWeyl`) is measurable. -/
 @[fun_prop] lemma measurable_floorWeyl [H : IsHermUnit T.splitGram] :
     Measurable (floorWeyl l : A → T.G) :=
   measurable_unitary_of_coe (by
-  have : Measurable (@IsUnit A _) := measurableEmbedding_units_val.measurableSet_range.mem
-  repeat apply measurable_pi_lambda <;> intro
+  have : Measurable (@IsUnit A _) := Units.measurableEmbedding_val.measurableSet_range.mem
+  refine Measurable.of_eval fun i => Measurable.of_eval fun j => ?_
   simp [floorWeyl, weylOn, eq_ite_iff]; apply_rules [Measurable.ite] <;> measurability)
 
 @[fun_prop] lemma continuous_heisenbergElem [H : IsHermUnit T.splitGram]
@@ -481,8 +486,8 @@ lemma Place.plancherel_inequality (η : Aˣ) {f : (ι → A) → ℂ} (hf : Inte
   have e v : ‖∫ w, P.ψ (η * u⁻¹ * star v ⬝ᵥ w) * f w‖ ^ 2 * ∏ i, ↑(G (v i)) = ∫ x, g v x := by
     simp [← Complex.conj_mul', ← integral_conj, ← integral_prod_mul, mul_assoc,
       g, mul_sub, ψ.map_sub_eq_div, division_def, Complex.inv_eq_conj]; ac_rfl
-  grw [lintegral_eq_mul_lintegral_map (map_mulVec_volume _ (star u⁻¹.1 • 1) _), lintegral_map, ← b,
-    lintegral_eq_mul_lintegral_map (map_mul_volume (η * u⁻¹)) (md_ne_zero_and_ne_top
+  grw [lintegral_eq_mul_of_eq_inv_smul (map_mulVec_volume _ (star u⁻¹.1 • 1) _), lintegral_map, ← b,
+    lintegral_eq_mul_of_eq_inv_smul (map_mul_volume (η * u⁻¹)) (md_ne_zero_and_ne_top
     _), lintegral_map] <;> try simp [← mul_assoc, mul_pow,
     ENNReal.mul_div_right_comm, ENNReal.div_self, ← star_mul, e, IsUnit.pow]
   grw [← ofReal_integral_norm_eq_lintegral_enorm (by exact J.integral_prod_left), mul_assoc, card,

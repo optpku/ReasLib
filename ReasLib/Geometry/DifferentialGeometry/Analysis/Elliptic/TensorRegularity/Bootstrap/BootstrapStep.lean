@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.InteriorRegularity.NirenbergH2
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Iteration
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
@@ -270,42 +277,6 @@ lemma rpow_half_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
       (ENNReal.ofReal (Real.sqrt S)) ^ 2 from by ring,
     ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
   norm_num
-
-omit [NeZero d] in
-private lemma eLpNorm_two_sq_eq_ofReal_integral_sq
-    {Ω : Set EE} {h : EE → ℝ}
-    (hh_l2 : MemLp h 2 (volume.restrict Ω)) :
-    (eLpNorm h 2 (volume.restrict Ω)) ^ 2 =
-      ENNReal.ofReal (∫ x in Ω, h x ^ 2 ∂(volume : Measure EE)) := by
-  classical
-  have h_sq_lintegral :
-      (eLpNorm h 2 (volume.restrict Ω)) ^ 2 =
-        ∫⁻ x, (‖h x‖ₑ : ℝ≥0∞) ^ 2 ∂(volume.restrict Ω) := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
-      (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞))
-      hh_l2.aestronglyMeasurable]
-    have h2 : (2 : ℝ≥0∞).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-    rw [h2]
-    have h_inner_eq : ∫⁻ x, (‖h x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂(volume.restrict Ω) =
-        ∫⁻ x, (‖h x‖ₑ : ℝ≥0∞) ^ 2 ∂(volume.restrict Ω) := by
-      refine lintegral_congr_ae ?_
-      filter_upwards with x
-      rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-    rw [h_inner_eq, ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-    norm_num
-  rw [h_sq_lintegral]
-  have h_pt : ∀ x : EE, (‖h x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal (h x ^ 2) := by
-    intro x
-    rw [← Real.enorm_eq_ofReal (sq_nonneg _)]
-    rw [show h x ^ 2 = h x * h x from by ring, enorm_mul]
-    rw [show (‖h x‖ₑ : ℝ≥0∞) ^ 2 = ‖h x‖ₑ * ‖h x‖ₑ from by ring]
-  rw [lintegral_congr (fun x => h_pt x)]
-  have h_sq_int : Integrable (fun x => h x ^ 2) (volume.restrict Ω) := by
-    have := hh_l2.integrable_sq
-    simpa [pow_two] using this
-  have h_sq_nn : 0 ≤ᵐ[volume.restrict Ω] fun x => h x ^ 2 :=
-    Filter.Eventually.of_forall (fun x => sq_nonneg _)
-  exact (ofReal_integral_eq_lintegral_ofReal h_sq_int h_sq_nn).symm
 
 theorem smooth_cc_h2_local_memWkp_two
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
@@ -633,8 +604,7 @@ theorem smooth_cc_h2_local_memWkp_two
         (volume.restrict Ω'') :=
       (h_iter_smooth.continuous.memLp_of_hasCompactSupport
         (μ := (volume : Measure EE)) (p := 2) h_iter_compact).restrict _
-    have h_sq_eq := eLpNorm_two_sq_eq_ofReal_integral_sq (d := d)
-      (Ω := Ω'') (h := iterClassicalPartial (d := d) j β u) h_iter_l2
+    have h_sq_eq := h_iter_l2.eLpNorm_two_pow_two_eq_ofReal_integral_sq
     have h_int_le := h_iter_classical_bound j hj_le β
     have h_sq_le : (eLpNorm (iterClassicalPartial (d := d) j β u) 2
         (volume.restrict Ω'')) ^ 2 ≤ ENNReal.ofReal (C₀ * D) := by

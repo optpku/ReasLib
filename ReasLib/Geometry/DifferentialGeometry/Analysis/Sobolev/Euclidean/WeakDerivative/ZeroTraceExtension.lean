@@ -1,5 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.BallExtension.RoughInput
 
 noncomputable section
 open Set Filter MeasureTheory
@@ -7,7 +12,7 @@ open scoped Topology ENNReal
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-variable {d : ℕ} [NeZero d] {ι : Type*}
+variable {d : ℕ} {ι : Type*}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "F" => EuclideanSpace ℝ ι
 
@@ -18,10 +23,8 @@ theorem exists_weak_extension_of_memW01p_sub
     ∃ (v : E → F), Nonempty (∀ i, DeGiorgi.MemW1pWitness 2 (fun x => v x i) Ω) ∧
       EqOn v q U ∧ EqOn v w Uᶜ := by
   classical
-  have hz (i : ι) : DeGiorgi.MemW01p 2 (U.indicator (fun x => q x i - w x i)) univ := by
-    simpa only [ENNReal.ofReal_ofNat] using
-      DeGiorgi.zeroExtend_memW01p_p hU (by norm_num : (1 : ℝ) < 2)
-        (by simpa only [ENNReal.ofReal_ofNat] using hqw i)
+  have hz (i : ι) : DeGiorgi.MemW01p 2 (U.indicator (fun x => q x i - w x i)) univ :=
+    (hqw i).indicator hU.measurableSet (subset_univ _)
   let hd (i : ι) := DeGiorgi.MemW1p.someWitness (hz i).memW1p
   let v : E → F := fun x => WithLp.toLp 2 fun i =>
     w x i + U.indicator (fun y => q y i - w y i) x

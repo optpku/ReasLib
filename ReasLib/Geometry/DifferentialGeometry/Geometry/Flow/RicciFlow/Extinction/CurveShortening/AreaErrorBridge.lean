@@ -1,7 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundaryFlux
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 
@@ -116,7 +125,7 @@ def SmoothDisk.boundaryNormalVelocityProjection (u : SmoothDisk (I := 𝓘(ℝ, 
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
     TangentSpace 𝓘(ℝ, E) (u.map (diskBoundary (x : Surgery.Topology.Circle))) :=
   let T := u.boundaryTangent (diskBoundary (x : Surgery.Topology.Circle))
   let W := u.boundaryNormalVelocity g gamma sigma htrace V x
@@ -127,7 +136,7 @@ def SmoothDisk.boundaryNormalVelocityErrorDensity (u : SmoothDisk (I := 𝓘(ℝ
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) : ℝ :=
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) : ℝ :=
   Real.sqrt (g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
       (u.boundaryNormalVelocityProjection g gamma sigma htrace V x)
       (u.boundaryNormalVelocityProjection g gamma sigma htrace V x)) * u.boundarySpeed g x
@@ -136,7 +145,7 @@ theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_unitTangentProjection
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (gamma : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ) :
     u.boundaryNormalVelocityErrorDensity g gamma sigma htrace V x =
       Real.sqrt (g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
         (u.boundaryNormalVelocity g gamma sigma htrace V x -
@@ -169,7 +178,7 @@ theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_curve
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z))
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z))
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop Q)
     (J : Set ℝ) (t : ℝ)
     (hpoint : ∀ x : ℝ, (curveOfLoopFamily γ).lift (sigma.lift x) t =
@@ -187,7 +196,7 @@ theorem SmoothDisk.boundaryNormalVelocityErrorDensity_eq_curve
         deriv (sigma.lift) x := by
   set c : CurveMap Q := curveOfLoopFamily γ with hc
   set a : ℝ := deriv (sigma.lift) x with ha
-  set z : Disk := diskBoundary (x : Surgery.Topology.Circle) with hz
+  set z : closedDisk := diskBoundary (x : Surgery.Topology.Circle) with hz
   have hpointx : c.lift (sigma.lift x) t = u.map z := by rw [hpoint x, hz]
   have hW : u.boundaryNormalVelocity (G t) gamma sigma htrace V x =
       c.velocity J (sigma.lift x) t - c.curvatureVector G (sigma.lift x) t := by
@@ -249,7 +258,7 @@ theorem SmoothDisk.integral_boundaryNormalVelocityErrorDensity_eq_areaError
     (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) Q) (gamma : RegularLoop 𝓘(ℝ, E) Q)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z))
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z))
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop Q)
     (J : Set ℝ) (t : ℝ)
     (hpoint : ∀ x : ℝ, (curveOfLoopFamily γ).lift (sigma.lift x) t =

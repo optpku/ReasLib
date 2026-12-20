@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Splitting.TerminalProductExtension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Trace.TerminalScalar
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Product.UniversalCoverScalar
@@ -109,8 +115,8 @@ theorem metricComplete_of_universalCover_product
   have hc : RiemannianMetricComplete
       ((G.S.family.metric t).prod (euclideanMetric (E := ℝ))) := by
     rw [← heq]
-    exact DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_pullbackMetricCross
-      (J := I) hlift Phi
+    exact DifferentialGeometry.RiemannianMetricComplete.pullbackCross
+      (J := I) _ Phi hlift
   have hfac : RiemannianMetricComplete (I := 𝓡 2) (G.S.family.metric t) :=
     (RiemannianMetricComplete.prod_iff.mp hc).1
   dsimp only [MetricComplete, PointedFlowData.atTime]

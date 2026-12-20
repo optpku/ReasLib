@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.FlenstedJensen.RepresentationDefs
 import ReasLib.NumberTheory.Adelic.Reduction.MahlerForms
 
@@ -51,7 +56,7 @@ x_i, at most C·2^{f∑_{i,j} max(x_i+x_j,0)} hermitian T over E lie in B after 
 2^{−(x_i+x_j)} at infinity; f counts infinite places. -/
 lemma encard_hermitian_le [Field E'] [CMType E'] [Fintype n'] {B} (hB : IsCompact B) : ∃ C ≠ ∞,
   ∀ x : n' → ℤ, {T | Tᴴ = T ∧ (of fun i j ↦ ↑(twoAtInfinity E' ^ (-(x i + x j))) * toAdele (T i j :
-  E')) ∈ B}.encard ≤ C * .ofReal ((2 ^ numInfPlaces E') ^ ∑ i, ∑ j, (x i + x j).toNat) :=
+  E')) ∈ B}.encard ≤ C * .ofReal ((2 ^ NumberField.numInfPlaces E') ^ ∑ i, ∑ j, (x i + x j).toNat) :=
   exists_isUnit_sub_star.elim fun θ h ↦ ((rpow_left_surjective two_ne_zero).exists.1
   (encard_le_of_dyadic_box ((hB.add (hB.smul (toAdele (θ : E')))).image_auto
   vec (by fun_prop [vec])))).imp fun C ↦ .imp (by simp) fun k x ↦ by
@@ -93,7 +98,7 @@ lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Non
     lintegral_indicator_const_le]
   simp [ENNReal.tsum_sigma'] at b ⊢
   grw [k, (mul_assoc ..).le, mul_div_le, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left,
-    @tsum_prod_le_prod_tsum _ _ ℤ ((2 ^ numInfPlaces E)⁻¹ ^ ·.natAbs.div2),
+    @tsum_prod_le_prod_tsum _ _ ℤ ((2 ^ NumberField.numInfPlaces E)⁻¹ ^ ·.natAbs.div2),
     le_of_add_le_left (tsum_nat_add_neg (by simp)).ge]; swap
   choose x Y v hx using h₀ _
   have ⟨σ, _, hσ⟩ := exists_ne_zero_of_sum_ne_zero ((star Y * V.isUnit_J.unit * Y).det_ne_zero
@@ -110,7 +115,7 @@ lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Non
     (inv_mem_inv.2 Z.2), by simp [move, ratEmbed, toRatCoords, G.mat, U.map]⟩) _]
   let W a j := (a - x j).toNat
   simp [σ.sum_comp, ideleAbs_det_x] at hy hx ⊢
-  grw [mul_div, ← mul_assoc, mul_rotate' _ (C₁ * 2 ^ (numInfPlaces E * (card n).succ ^ 2 * K)),
+  grw [mul_div, ← mul_assoc, mul_rotate' _ (C₁ * 2 ^ (NumberField.numInfPlaces E * (card n).succ ^ 2 * K)),
     ← encard_image_le (Y.2 * ·.1 - 1 |>.vec), ← encard_mono fun u k ↦ ?_,
     ← minkowski_first (dyadicDiag fun (i, j) ↦ W (x i) j), ideleAbs_det_dyadicDiag_natCast,
     prod_pow_eq_pow_sum, ← ENNReal.inv_pow, ← division_def]

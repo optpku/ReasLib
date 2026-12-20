@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInjectivity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.PartialForcing
@@ -29,16 +35,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M]
 
-theorem smoothHs_inj (g : SmoothRiemannianMetric I M) (σ : ℝ) :
-    Function.Injective (smoothCcToTensorHs (I := I) (M := M) g σ) := by
-  intro S T hST
-  apply ccToHs_injective (I := I) (M := M) g 2 σ
-  apply TensorHs.ext
-  funext i
-  have hi := congrArg (fun u => u.coeff i) hST
-  simpa only [ccTensorToHs_coeff, smoothCcToTensorHs_coeff] using hi
-
-theorem deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq
+theorem deTurckSmoothRemainderTensorHs_eq_of_ccTensorToHs_eq
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
@@ -47,12 +44,12 @@ theorem deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq
     {δ' : ℝ} (hδ'_lt : δ' < 1)
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T') δ')
-    (hTT' : smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T =
-      smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T') :
+    (hTT' : ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) T =
+      ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) T') :
     deTurckSmoothRemainderTensorHs (I := I) (M := M) g₀ g_bg a T hδ_lt hδ =
       deTurckSmoothRemainderTensorHs (I := I) (M := M) g₀ g_bg a T' hδ'_lt hδ' := by
   have hT : T = T' :=
-    smoothHs_inj (I := I) (M := M) g₀ ((a : ℝ) + 2) hTT'
+    ccToHs_injective g₀ 2 ((a : ℝ) + 2) hTT'
   subst T'
   have hg :
       tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ =
@@ -79,14 +76,14 @@ theorem deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq
 def smoothCore (g₀ : SmoothRiemannianMetric I M) (R : ℝ) :
     Set (lowerState (I := I) (M := M) g₀ 1 R) :=
   lowerCore
-    (Set.range (smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2)))
+    (Set.range (ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 2)))
     (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)) R
 
 theorem smoothCore_dense (g₀ : SmoothRiemannianMetric I M)
     {R : ℝ} (hR : 0 < R) : Dense (smoothCore (I := I) (M := M) g₀ R) := by
   exact dense_lowerCore
-    (smoothCcToTensorHs_denseRange (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2))
+    (ccTensorToHs_denseRange (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 2))
     (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)) hR
 
@@ -96,31 +93,31 @@ def coreRep (g₀ : SmoothRiemannianMetric I M) {R : ℝ}
 
 theorem coreRep_spec (g₀ : SmoothRiemannianMetric I M) {R : ℝ}
     (x : smoothCore (I := I) (M := M) g₀ R) :
-    smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2) (coreRep g₀ x) =
+    ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 2) (coreRep g₀ x) =
       (x.1.1 : TensorHs (I := I) (M := M) g₀ 0 2 (((1 : ℕ) : ℝ) + 2)) :=
   Classical.choose_spec x.property
 
 theorem coreSymm_h2 (g₀ : SmoothRiemannianMetric I M) {R : ℝ}
     (x : smoothCore (I := I) (M := M) g₀ R) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1)
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1)
       (ccTensor02Symm (I := I) (M := M) g₀ (coreRep g₀ x))‖ ≤ R := by
-  have hsymm := norm_smoothCcToTensorHs_ccTensor02Symm_le
+  have hsymm := norm_ccTensorToHs_ccTensor02Symm_le
     (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) (coreRep g₀ x)
-  have hincl := tensorHsInclusion_smoothCcToTensorHs
-    (I := I) (M := M) g₀
+  have hincl := tensorHsInclusion_ccTensorToHs
+    (I := I) (M := M) g₀ 2
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith) (coreRep g₀ x)
   have hxR :
       ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith) (x.1.1)‖ ≤ R :=
     x.1.2
   calc
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1)
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1)
         (ccTensor02Symm (I := I) (M := M) g₀ (coreRep g₀ x))‖ ≤
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1)
+        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1)
           (coreRep g₀ x)‖ := hsymm
     _ = ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-          (smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2)
+          (ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 2)
             (coreRep g₀ x))‖ := by
       rw [hincl]
     _ = ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
@@ -130,7 +127,7 @@ theorem coreSymm_h2 (g₀ : SmoothRiemannianMetric I M) {R : ℝ}
 
 def deTurckRemainderOnSmoothCore (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ} (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ) :
     smoothCore (I := I) (M := M) g₀ R →

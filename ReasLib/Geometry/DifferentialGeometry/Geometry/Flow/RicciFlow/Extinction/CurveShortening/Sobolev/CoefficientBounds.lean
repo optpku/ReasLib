@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 
@@ -1201,75 +1207,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ}
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem ambient_diffusion_h2_norm_le_of_small_state
-    (c₀ : SmoothImmersion (I := I) (M := M))
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
-    {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
-    {r : EuclideanSpace ℝ (Fin n) → M} {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n))}
-    (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
-    (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
-    (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr)) :
-    let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
-    let g₀ := c₀.pullbackMetric (g 0)
-    let J := (circleFirstJet (ι := Fin n) g₀).comp
-      (circleHsPiCongr g₀ (Fin n)
-        (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let K := circleHsPiInclusion g₀ (Fin n)
-      (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ (ScalarVectorTimeCoefficients.radius C) ∧ δ ≤ 1 ∧ ∃ A : ℝ, 0 ≤ A ∧
-      ∀ T : ℝ, T ≤ δ →
-      ∀ field : timeL2 (CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2)) T,
-      ∀ w : ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1),
-      ContinuousOn w (Icc 0 T) →
-      w =ᵐ[timeMeasure T] (fun t => K (field t)) →
-      (∀ t ∈ Icc 0 T, ‖w t‖ ≤ δ) →
-      ∃ a₂ : timeL2 (TensorHs g₀ 0 0 2) T,
-        (fun t => tensorHsInclusion (by norm_num : ((1 : ℕ) : ℝ) ≤ 2) (a₂ t)) =ᵐ[timeMeasure T]
-          (fun t => tensorHsCongrL g₀ 0 0
-            (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
-            (extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le (ScalarVectorTimeCoefficients.diffusion C) t (J (w t)))) ∧
-        ‖a₂‖ ≤ A * (Real.sqrt T + ‖field‖) := by
-  intro C g₀ J K
-  obtain ⟨δ, hδ, hδC, hδ1, hJδ, Krange, hK, hKS, R, _, hb⟩ :=
-    ambient_firstJet_bounds_on_closedBall c₀ g ht he hr hEU hleft β hG
-  obtain ⟨A, hA, ha₂⟩ := ambient_diffusion_h2_norm_le c₀ g ht he hr hEU hleft β hG
-    hK hKS R
-  refine ⟨δ, hδ, hδC, hδ1, A, hA, ?_⟩
-  intro T hT field w hw hwu hbound
-  change ‖J‖ * δ ≤ (ScalarVectorTimeCoefficients.radius C) at hJδ
-  have hJw : ∀ t ∈ Icc 0 T, ‖J (w t)‖ ≤ (ScalarVectorTimeCoefficients.radius C) := by
-    intro t htt
-    calc
-      ‖J (w t)‖ ≤ ‖J‖ * ‖w t‖ := J.le_opNorm _
-      _ ≤ ‖J‖ * δ := mul_le_mul_of_nonneg_left (hbound t htt) (norm_nonneg J)
-      _ ≤ (ScalarVectorTimeCoefficients.radius C) := hJδ
-  apply ha₂ T (hT.trans hδ1) (hT.trans hδC) field w hw hwu hJw
-  · have ht : ∀ᵐ t ∂timeMeasure T, t ∈ Icc 0 T := ae_restrict_mem measurableSet_Icc
-    filter_upwards [ht] with t htt
-    exact (hb t ⟨htt.1, htt.2.trans hT⟩ (w t) (hbound t htt)).1
-  · have ht : ∀ᵐ t ∂timeMeasure T, t ∈ Icc 0 T := ae_restrict_mem measurableSet_Icc
-    filter_upwards [ht] with t htt
-    exact (hb t ⟨htt.1, htt.2.trans hT⟩ (w t) (hbound t htt)).2
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-end
-
-noncomputable section
-open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
-open MeasureTheory Filter Set
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Geometry.Curvature
-
-variable {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
 private theorem scalarVectorTimeCoefficients_reaction_h2_norm_le
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
@@ -1438,80 +1375,7 @@ private theorem ambient_reaction_h2_norm_le
   rw [hcongr, ← hp]
   rfl
 
-private theorem ambient_reaction_h2_norm_le_of_small_state
-    (c₀ : SmoothImmersion (I := I) (M := M))
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
-    {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
-    {r : EuclideanSpace ℝ (Fin n) → M} {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n))}
-    (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
-    (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
-    (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr)) :
-    let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
-    let g₀ := c₀.pullbackMetric (g 0)
-    let J := (circleFirstJet (ι := Fin n) g₀).comp
-      (circleHsPiCongr g₀ (Fin n)
-        (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let K := circleHsPiInclusion g₀ (Fin n)
-      (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ (ScalarVectorTimeCoefficients.radius C) ∧ δ ≤ 1 ∧ ∃ A : ℝ, 0 ≤ A ∧
-      ∀ T : ℝ, T ≤ δ →
-      ∀ field : timeL2 (CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2)) T,
-      ∀ w : ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1),
-      ContinuousOn w (Icc 0 T) →
-      w =ᵐ[timeMeasure T] (fun t => K (field t)) →
-      (∀ t ∈ Icc 0 T, ‖w t‖ ≤ δ) →
-      ∃ b₂ : timeL2 (PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 2)) T,
-        (fun t => (circleHsPiInclusion g₀ (Fin n)
-          (by norm_num : ((1 : ℕ) : ℝ) ≤ 2)) (b₂ t)) =ᵐ[timeMeasure T]
-          (fun t => circleHsPiCongr g₀ (Fin n)
-            (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
-            (extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le (ScalarVectorTimeCoefficients.reaction C) t (J (w t)))) ∧
-        ‖b₂‖ ≤ A * (Real.sqrt T + ‖field‖) := by
-  intro C g₀ J K
-  obtain ⟨δ, hδ, hδC, hδ1, hJδ, Krange, hK, hKS, R, _, hb⟩ :=
-    ambient_firstJet_bounds_on_closedBall c₀ g ht he hr hEU hleft β hG
-  obtain ⟨A, hA, hb₂⟩ := ambient_reaction_h2_norm_le c₀ g ht he hr hEU hleft β hG
-    hK hKS R
-  refine ⟨δ, hδ, hδC, hδ1, A, hA, ?_⟩
-  intro T hT field w hw hwu hbound
-  change ‖J‖ * δ ≤ (ScalarVectorTimeCoefficients.radius C) at hJδ
-  have hJw : ∀ t ∈ Icc 0 T, ‖J (w t)‖ ≤ (ScalarVectorTimeCoefficients.radius C) := by
-    intro t htt
-    calc
-      ‖J (w t)‖ ≤ ‖J‖ * ‖w t‖ := J.le_opNorm _
-      _ ≤ ‖J‖ * δ := mul_le_mul_of_nonneg_left (hbound t htt) (norm_nonneg J)
-      _ ≤ (ScalarVectorTimeCoefficients.radius C) := hJδ
-  apply hb₂ T (hT.trans hδ1) (hT.trans hδC) field w hw hwu hJw
-  · have ht : ∀ᵐ t ∂timeMeasure T, t ∈ Icc 0 T := ae_restrict_mem measurableSet_Icc
-    filter_upwards [ht] with t htt
-    exact (hb t ⟨htt.1, htt.2.trans hT⟩ (w t) (hbound t htt)).1
-  · have ht : ∀ᵐ t ∂timeMeasure T, t ∈ Icc 0 T := ae_restrict_mem measurableSet_Icc
-    filter_upwards [ht] with t htt
-    exact (hb t ⟨htt.1, htt.2.trans hT⟩ (w t) (hbound t htt)).2
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-end
-
-noncomputable section
-open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
-open MeasureTheory Filter Set
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Geometry.Curvature
-
-variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-  {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
+set_option maxHeartbeats 600000 in
 private theorem ambient_coefficients_h2_norm_le_of_small_state
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
@@ -1551,19 +1415,21 @@ private theorem ambient_coefficients_h2_norm_le_of_small_state
         ‖a₂‖ ≤ A * (Real.sqrt T + ‖field‖) ∧
         ‖b₂‖ ≤ B * (Real.sqrt T + ‖field‖) := by
   intro C g₀ J K H P
-  obtain ⟨δa, hδa, hδaC, hδa1, A, hA, ha⟩ :=
-    ambient_diffusion_h2_norm_le_of_small_state c₀ g ht he hr hEU hleft β hG
-  obtain ⟨δb, hδb, _, _, B, hB, hb⟩ :=
-    ambient_reaction_h2_norm_le_of_small_state c₀ g ht he hr hEU hleft β hG
-  refine ⟨min δa δb, lt_min hδa hδb, (min_le_left _ _).trans hδaC,
-    (min_le_left _ _).trans hδa1, A, B, hA, hB, ?_⟩
-  intro T hTδ field w hw hwu hbound
-  have hwa : ∀ t ∈ Icc 0 T, ‖w t‖ ≤ δa := fun t ht =>
-    (hbound t ht).trans (min_le_left _ _)
-  have hwb : ∀ t ∈ Icc 0 T, ‖w t‖ ≤ δb := fun t ht =>
-    (hbound t ht).trans (min_le_right _ _)
-  obtain ⟨a₂, ha₂, hanorm⟩ := ha T (hTδ.trans (min_le_left _ _)) field w hw hwu hwa
-  obtain ⟨b₂, hb₂, hbnorm⟩ := hb T (hTδ.trans (min_le_right _ _)) field w hw hwu hwb
+  obtain ⟨δ, hδ, hδC, hδ1, hJδ, Krange, hK, hKS, R, _, hb⟩ :=
+    ambient_firstJet_bounds_on_closedBall c₀ g ht he hr hEU hleft β hG
+  obtain ⟨A, hA, ha⟩ := ambient_diffusion_h2_norm_le c₀ g ht he hr hEU hleft β hG
+    hK hKS R
+  obtain ⟨B, hB, hreact⟩ := ambient_reaction_h2_norm_le c₀ g ht he hr hEU hleft β hG hK hKS R
+  refine ⟨δ, hδ, hδC, hδ1, A, B, hA, hB, ?_⟩
+  intro T hT field w hw hwu hbound
+  have hJw : ∀ t ∈ Icc 0 T, ‖J (w t)‖ ≤ ScalarVectorTimeCoefficients.radius C :=
+    fun t ht ↦ (J.le_opNorm _).trans <|
+      (mul_le_mul_of_nonneg_left (hbound t ht) (norm_nonneg J)).trans hJδ
+  have htime : ∀ᵐ t ∂timeMeasure T, t ∈ Icc 0 T := ae_restrict_mem measurableSet_Icc
+  have hdata := htime.mono fun t htt ↦ hb t ⟨htt.1, htt.2.trans hT⟩ (w t) (hbound t htt)
+  obtain ⟨himage, hsum⟩ := Filter.eventually_and.mp hdata
+  obtain ⟨a₂, ha₂, hanorm⟩ := ha T (hT.trans hδ1) (hT.trans hδC) field w hw hwu hJw himage hsum
+  obtain ⟨b₂, hb₂, hbnorm⟩ := hreact T (hT.trans hδ1) (hT.trans hδC) field w hw hwu hJw himage hsum
   exact ⟨a₂, b₂, ha₂, hb₂, hanorm, hbnorm⟩
 
 private theorem ambient_parameterDerivative_duhamel_equation
@@ -1592,7 +1458,7 @@ private theorem ambient_parameterDerivative_duhamel_equation
         (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
         (extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le (ScalarVectorTimeCoefficients.reaction C) t (J (w t)))
       let L := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
-        tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((1 : ℕ) : ℝ))
+        MaximalRegularity.tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((1 : ℕ) : ℝ))
       let Q := AddCircle.parameterSecondDerivativeHsPi (ι := Fin n) g₀ 1
       let m := coordinateMultiplication (ι := Fin n) (scalarHsMul g₀ 1 (by norm_num))
       (∀ᵐ t ∂timeMeasure T,

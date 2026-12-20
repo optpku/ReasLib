@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,8 +11,9 @@ module
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import ReasLib.Algebra.Module.CountablyGenerated.Basic
 public import ReasLib.LinearAlgebra.QuotientByIdeal
-public import ReasLib.LinearAlgebra.UniversallyInjective.Projective
-public import ReasLib.RingTheory.Flatness.MittagLeffler.Projective
+public import ReasLib.LinearAlgebra.UniversallyInjective
+public import ReasLib.RingTheory.Finiteness.Projective.CountablyGenerated
+public import ReasLib.RingTheory.Flatness.MittagLeffler
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.AutoAssociated
 public import ReasLib.RingTheory.MvPolynomial.SquareZero
 import Mathlib.Tactic.CrossRefAttribute

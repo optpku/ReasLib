@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TameBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ProductGridRankLeftBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
 
 open DifferentialGeometry.TensorMetric (
@@ -50,7 +55,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
         (σ : Equiv.Perm (Fin (p + 2))) (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i) x
             ((iteratedCovGrad (I := I) g₀ (p + 2) p i
-              (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ p σ)).toSection x) ≤
+              (reindexedPureTrace g₀ g₁ p σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
             Combinatorics.antidiagonalTupleGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
@@ -59,7 +64,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
   obtain ⟨CD, hCD_nn, hCD⟩ :=
     exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
       (I := I) (M := M) g₀ hδ₀
-  let Φ : SmoothCcTensor g₀ (p + 2) p := cometricDoubleTraceField (I := I) g₀ p
+  let Φ : SmoothCcTensor g₀ (p + 2) p := pureTrace g₀ g₀ p
   have hS_ex : ∀ m : ℕ, ∃ S : ℝ, 0 ≤ S ∧ ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + m) x
         ((iteratedCovGrad (I := I) g₀ (p + 2) p m Φ).toSection x) ≤ S :=
@@ -75,7 +80,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
   have hCQ : ∀ i, 0 ≤ CQ i := by
     intro i
-    exact mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) i)
+    exact mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) i)
       (Finset.sum_nonneg fun m _ => mul_nonneg (hS_nn m)
         (Finset.sum_nonneg fun l _ => mul_nonneg (pow_nonneg hfr (p + 1)) (hCD_nn l)))
   refine ⟨C, fun i => by
@@ -100,7 +105,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
         (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
         (Finset.mem_range.mpr (by omega))
   let W : SmoothCcTensor g₀ (p + 2) (p + 2) :=
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ (p + 1)
+    slotInsertEndoCc (I := I) (M := M) g₀ (p + 1)
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
   have hW : ∀ l : ℕ,
       riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) ((p + 2) + l) x
@@ -169,7 +174,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
             (ccOperatorFieldComp (I := I) (M := M) g₀ (p + 2) (p + 2) p Φ W)).toSection x) ≤
         CQ i * G := by
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
         (I := I) (M := M) g₀ i (p + 2) (p + 2) p Φ W x) ?_
     calc
       diagonalGridGrowthFactor (E := E) i * ∑ m ∈ Finset.range (i + 1),
@@ -181,7 +186,7 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
           ≤ diagonalGridGrowthFactor (E := E) i * ∑ m ∈ Finset.range (i + 1),
               (S m * ∑ l ∈ Finset.range (i + 1 - m), fr ^ (p + 1) * CD l) * G :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell)
-          (operatorFieldApplicationGdiag_nonneg (E := E) i)
+          (diagonalGridGrowthFactor_nonneg (E := E) i)
       _ = CQ i * G := by
         dsimp only [CQ]
         rw [← Finset.sum_mul]
@@ -191,11 +196,11 @@ theorem lieCorrectionZeroTr_pointwise_antidiagonalGrid_le
           ((iteratedCovGrad (I := I) g₀ (p + 2) p i Φ).toSection x) ≤
         S i * G :=
     (hS i x).trans (by nlinarith [hS_nn i, hG_one])
-  rw [lieCorrectionZeroTr, riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
+  rw [reindexedPureTrace, riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
     (I := I) (M := M) g₀ (p + 2) p
-      (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ p) σ i x]
-  rw [show lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ p =
-      pureTrace (I := I) (M := M) g₀ g₁ p from rfl]
+      (pureTrace g₀ g₁ p) σ i x]
+  rw [show pureTrace g₀ g₁ p =
+      pureTrace g₀ g₁ p from rfl]
   rw [pureTrace_split (I := I) (M := M) g₀ g₁ p,
     iteratedCovGrad_add, SmoothCcTensor.toSection_add]
   refine le_trans
@@ -220,7 +225,7 @@ theorem lieCorrectionZeroTr_two_pointwise_antidiagonalGrid_le
         (σ : Equiv.Perm (Fin 4)) (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
             ((iteratedCovGrad (I := I) g₀ 4 2 i
-              (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 σ)).toSection x) ≤
+              (reindexedPureTrace g₀ g₁ 2 σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
             Combinatorics.antidiagonalTupleGrid
               (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x

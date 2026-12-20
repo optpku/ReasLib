@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.OperatorNorm
 import ReasLib.RepresentationTheory.DiscreteSeries.Bessel.UnipotentCoords
 import ReasLib.RepresentationTheory.DiscreteSeries.Haar.RegularRepL2
 
@@ -44,11 +50,11 @@ lemma exists_dilation (hT : 1 ≤ T) : ∃ d : 𝔰.G₁, ‖d.1.1‖ ≤ T ^ �
   refine (exists_U_coe_eq (x := diagonal fun i ↦ T ^ (𝔰.ϱ - level i : ℤ)) (by
     simp [← ext_iff, level, ← zpow_add₀ t]; grind [zpow_zero])).imp fun d e ↦ ⟨by simp [
       pi_norm_le_iff_of_nonempty, ← zpow_natCast, zpow_le_zpow_right₀, *], ?c, fun u hu ↦ .trans
-    (norm_le_insert' _ 1) (add_le_add (by simp) (sq (_ : ℝ) ▸ l2_opNorm_le_of_apply fun i j ↦ ?_))⟩
+    (norm_le_insert' _ 1) (add_le_add (by simp) (sq (_ : ℝ) ▸ Matrix.l2_opNorm_le_card_mul_of_apply fun i j ↦ ?_))⟩
   · simp [inv_diagonal, Ring.inverse, Pi.isUnit_iff, zpow_sub₀, field, *]
   simp [↓Matrix.sub_apply, ↓?c]; by_cases level j ≤
     level i <;> split <;> simp [mem_besselU.1, field, *]
-  grw [norm_apply_le_l2_opNorm, (by lia : _ - _ ≤ -1)]; simp [field]
+  grw [Matrix.norm_entry_le_l2_opNorm, (by lia : _ - _ ≤ -1)]; simp [field]
 
 include hS
 
@@ -76,12 +82,13 @@ lemma measurePreserving_conj_bessel {μ s} [IsHaarMeasure μ] (n : besselS ≤ n
     exact norm_mul_le_of_le (norm_mul_le_of_le b k) ((U.norm_inv _).trans_le b)))).1 (.trans (by
     simp [mul_iSup]) (Equiv.mulLeft ⟨s, h⟩).iSup_comp) ▸ mulEquivHaarChar_smul_map ..)
 
+set_option synthInstance.maxSize 384 in
 lemma exists_measurePreserving_freeEntries (hp : ∀ a i, p (a, i) ↔ ¬P (.inl a) i ∧ level i < 2 *
   𝔰.ϱ - a) {g : 𝔰.G₁} (hg : g ∈ besselU) : ∃ T, MeasurePreserving T ∧ ∀ u ∈ S, freeEntries p (u *
   g) = T (freeEntries p u) := let Z a j (x : Subtype p) := ite (x.1.1 = a) ((g.1.1 - 1) x.1.2 j) 0
   let Y := 1 + of fun x : Subtype p ↦ Z x.1.1 x.1.2
   ⟨_, .add_right _ (freeEntries p g) (.comp (.skew_product (f := Y.mulVec) ⟨by fun_prop, by
-    simp [map_mulVec_haar, det_eq_one_of_unitriangular (Z := Y) (lev := (-level ·.1.2 : _ → ℤ))
+    simp [MeasureTheory.Measure.map_mulVec_haar, det_eq_one_of_unitriangular (Z := Y) (lev := (-level ·.1.2 : _ → ℤ))
       (by simp_all [Y, Z, mem_besselU])]⟩ (by fun_prop) (.of_forall fun v ↦ map_add_right_eq_self _
     fun a ↦ (Z a (eStar a) ⬝ᵥ v).im)) (measurePreserving_sub_right _ (freeEntries p 1))), fun u h ↦
     eq_add_of_sub_eq (.symm (by
@@ -104,7 +111,7 @@ lemma IsUnimodularHaar.of_freeEntries (hp : ∀ a i, p (a, i) ↔ ¬P (.inl a) i
     hS hp (l g.2)).elim fun _ t ↦ (v.1.measurableEmbedding hi).map_injective (by
     simpa [map_map v.1, measurable_mul_const, v.2, comp_def, t] using (t.1.comp v).2)⟩
   have g := isUnit_iff.1 (.of_mul_eq_one _ (by
-    simpa using (v.lintegral_comp (by fun_prop)).trans lintegral_gaussian_eq_one))
+    simpa using (v.lintegral_comp (by fun_prop)).trans (IsGaussianVolume.complexSq.pi.prod_volume IsGaussianVolume.realSq.pi).lintegral_enorm_exp_neg_pi))
   exact have := IsHaarMeasure.smul (G := S) haar g.1 g.2; { hasCutoff_of_proper with }
 
 omit hS
@@ -117,6 +124,7 @@ omit hS
 
 attribute [local simp] level Injective Prod.ext_iff inclMatrix
 
+set_option synthInstance.maxSize 384 in
 /-- The free entries (`freeEntries` at `IsFreeEntry₀`) determine an element of 𝖴⁰, and they carry
 the measure `Shape.besselHaar₀` on 𝖴⁰ to Lebesgue measure.
 
@@ -140,11 +148,12 @@ lemma besselHaar₀_spec : (Injective fun u : (𝔰.middleGram 1).besselU0 ↦
     q) := have : E (c q.1) = _ := E.4 _; by simp_all [E, g, unipotentOf, mul_apply, sub_eq_add_neg]
   have hc : Continuous c := E.symm.1.continuous_of_finiteDimensional.comp (by fun_prop)
   by refine ⟨by simp +contextual [mem_besselU0_iff_unipotentOf, ← e, -Prod.ext_iff], .map_of_comp
-    (.congr ((HasGaussianIntegral.measurePreserving E fun q ↦ by
+    (.congr (((IsGaussianVolume.complexSq.matrix.prod_volume IsGaussianVolume.realSq.matrix).measurePreserving
+      (IsGaussianVolume.complexSq.pi.prod_volume IsGaussianVolume.realSq.pi) E fun q ↦ by
     convert t (‖uncurry (g q) ·‖ ^ 2) (q.2ᵀ · · ^ 2) _ <;> simp [E, g, mul_apply, uncurry,
       skewOfReal, div_pow, RCLike.norm_sq_eq_def]; grind).comp (.skew_product (.id _) ?_ (.of_forall
-    (map_add_right_eq_self _ <| c · |>.2)))) ?_ (.of_forall e)) ?_ ?_⟩ <;> first
-      | exact Continuous.measurable (by fun_prop) | fun_prop
+    (map_add_right_eq_self _ <| c · |>.2)))) ?_ (.of_forall e)) ?_ ?_⟩ <;>
+      exact Continuous.measurable (by fun_prop)
 
 instance isUnimodularHaar_besselHaar₀ : IsUnimodularHaar 𝔰.besselHaar₀ :=
   .of_freeEntries mem_besselU0_iff_apply (by simp; lia) besselS_le_normalizer_besselU0 inf_le_left

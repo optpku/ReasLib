@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,7 +15,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import Mathlib.CategoryTheory.Limits.Types.Products
 public import ReasLib.CategoryTheory.Linear.Functor
-public import ReasLib.Algebra.Category.FGModuleCat.FiniteProducts
 
 /-!
 # The unique `R`-linear lift of a finite-product-preserving functor to types

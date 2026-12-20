@@ -2,11 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.Derived
+public import ReasLib.Algebra.Homology.DerivedCategory.AddCommGrpCat
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech
+public import Mathlib.Algebra.Homology.DerivedCategory.Plus
 public import ReasLib.CategoryTheory.Sites.Cech.Precomp
 public import ReasLib.CategoryTheory.Sites.Cech.Refinement
 public import ReasLib.Topology.Opens.Instances

@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/CompactDetectorEvaluation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.CompactDetectorOracle
 
@@ -14,31 +18,15 @@ open scoped ContDiff Topology BigOperators
 
 variable {F : PlanarComponents}
 
-def Ready (o : PlanarJetOracle F) (e : DetectorExpr) (he : e.Valid)
-    (q : RationalSpaceTime) (ε : ℚ) (n : ℕ) : Prop :=
-  (e.enclose o he q n).radius ≤ ε
-
-instance readyDecidable (o : PlanarJetOracle F) (e : DetectorExpr) (he : e.Valid)
-    (q : RationalSpaceTime) (ε : ℚ) (n : ℕ) : Decidable (Ready o e he q ε n) :=
-  inferInstanceAs (Decidable ((e.enclose o he q n).radius ≤ ε))
-
-theorem ready_exists (o : PlanarJetOracle F) (hF : ∀ j, ContDiff ℝ ∞ (F j))
-    {e : DetectorExpr} (he : e.Valid) (q : RationalSpaceTime)
-    {ε : ℚ} (hε : 0 < ε) : ∃ n, Ready o e he q ε n := by
-  have hε' : (0 : ℝ) < ε := by exact_mod_cast hε
-  obtain ⟨n, hn⟩ := ((e.enclose_converges o hF he q).2.eventually_lt_const hε').exists
-  exact ⟨n, by exact_mod_cast hn.le⟩
-
 def evaluateRational (o : PlanarJetOracle F) (hF : ∀ j, ContDiff ℝ ∞ (F j))
     (e : DetectorExpr) (he : e.Valid) (q : RationalSpaceTime)
     (ε : ℚ) (hε : 0 < ε) : ℚ :=
-  (e.enclose o he q (Nat.find (ready_exists o hF he q hε))).center
+  (e.enclose_approximates o hF he q).evaluate ε hε
 
 theorem evaluateRational_spec (o : PlanarJetOracle F) (hF : ∀ j, ContDiff ℝ ∞ (F j))
     {e : DetectorExpr} (he : e.Valid) (q : RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) :
-    |e.val F (rationalPoint q) - (evaluateRational o hF e he q ε hε : ℝ)| ≤ (ε : ℝ) := by
-  exact (e.enclose_contains o hF he q (Nat.find (ready_exists o hF he q hε))).trans
-    (by exact_mod_cast Nat.find_spec (ready_exists o hF he q hε))
+    |e.val F (rationalPoint q) - (evaluateRational o hF e he q ε hε : ℝ)| ≤ (ε : ℝ) :=
+  (e.enclose_approximates o hF he q).evaluate_spec ε hε
 
 def derivativeBound (o : PlanarJetOracle F) (e : DetectorExpr) (M : ℚ) : ℚ :=
   ∑ k : Fin 4, (e.diff k).bound o M

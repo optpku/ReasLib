@@ -2,15 +2,52 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Over.BaseChange
-public import ReasLib.AlgebraicGeometry.CycleGroup.FlatBaseChange.Composition
-public import ReasLib.AlgebraicGeometry.ChowGroup.FlatBaseChange.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.FlatProjection
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction.FlatCompatibility
+public import ReasLib.Topology.IrreducibleCloseds.Soberification.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Topology.Noetherian.Basic
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FunctionField.Units
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Union
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Support
+public import ReasLib.AlgebraicGeometry.Scheme.Topology.MinimalSpecialization
+public import ReasLib.AlgebraicGeometry.Scheme.Module.SchemeTheoreticSupport
+public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleComponent
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Spectral.ConstructibleTopology
+import ReasLib.AlgebraicGeometry.Scheme.Topology.Valuation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Stalk
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Over.BaseChange
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
+public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 
 /-!
 # Continuity diagrams for cycles and Chow groups

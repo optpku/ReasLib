@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,10 +10,9 @@ module
 public import Mathlib.Data.List.TFAE
 import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
 import Mathlib.RingTheory.Flat.Tensor
-public import ReasLib.RingTheory.Flat.Ideal
 public import ReasLib.RingTheory.Valuation.Locally
-public import ReasLib.RingTheory.WeakDimension
-import ReasLib.CategoryTheory.DerivedCategory.Monoidal.TorAmplitude.Triangulated
+public import ReasLib.Algebra.Category.ModuleCat.FlatResolution
+public import ReasLib.RingTheory.GlobalDimension.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

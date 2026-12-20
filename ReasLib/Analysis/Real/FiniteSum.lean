@@ -1,4 +1,9 @@
 /-
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
+Project credit: https://github.com/optpku/ReasBook
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -38,35 +43,57 @@ of any real multiple are bounded by finite sums.
 
 namespace Real
 
+/-- Square root is subadditive on the nonnegative reals. -/
+theorem sqrt_add_le_add_sqrt (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    √(x + y) ≤ √x + √y := by
+  refine sqrt_le_iff.mpr ⟨add_nonneg (sqrt_nonneg _) (sqrt_nonneg _), ?_⟩
+  rw [add_sq, sq_sqrt hx, sq_sqrt hy]
+  linarith only [mul_nonneg (sqrt_nonneg x) (sqrt_nonneg y)]
+
+/-- Subadditivity on finite sums, with nonnegativity needed only on the
+summation set. -/
+theorem sqrt_sum_le_sum_sqrt {ι : Type*} (s : Finset ι) (f : ι → ℝ)
+    (hf : ∀ i ∈ s, 0 ≤ f i) :
+    √(∑ i ∈ s, f i) ≤ ∑ i ∈ s, √(f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert i s hi ih =>
+    have hs : ∀ j ∈ s, 0 ≤ f j := fun j hj => hf j (Finset.mem_insert_of_mem hj)
+    rw [Finset.sum_insert hi, Finset.sum_insert hi]
+    exact (sqrt_add_le_add_sqrt _ _ (hf i (Finset.mem_insert_self _ _))
+      (Finset.sum_nonneg hs)).trans (add_le_add le_rfl (ih hs))
+
 /-- The scalar product of two finite real families is bounded below by the negative product of their Euclidean lengths. -/
 lemma neg_sqrt_mul_sqrt_le_sum_mul {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
     -(Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) *
         Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ)))) ≤
       s.sum (fun i : ι => a i * b i) := by
-  have h :
-      s.sum (fun i : ι => (-a i) * b i) ≤
-        Real.sqrt (s.sum (fun i : ι => (-a i) ^ (2 : ℕ))) *
-          Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ))) := by
-    simpa using
-      (Real.sum_mul_le_sqrt_mul_sqrt (s := s)
-        (f := fun i : ι => -a i) (g := b))
-  have h' :
-      - s.sum (fun i : ι => a i * b i) ≤
-        Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) *
-          Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ))) := by
-    simpa [neg_mul, Finset.sum_neg_distrib, neg_sq] using h
-  have h'' := neg_le_neg h'
-  simpa using h''
+  apply neg_le.mp
+  simpa only [neg_mul, neg_sq, Finset.sum_neg_distrib] using
+    Real.sum_mul_le_sqrt_mul_sqrt s (fun i => -a i) b
 
 /-- The absolute scalar product of two finite real families is bounded by the product of their Euclidean lengths. -/
 lemma abs_sum_mul_le_sqrt_mul_sqrt {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
     |s.sum (fun i : ι => a i * b i)| ≤
       Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) *
         Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ))) := by
-  refine (abs_le).2 ?_
-  constructor
-  · exact neg_sqrt_mul_sqrt_le_sum_mul s a b
-  · exact Real.sum_mul_le_sqrt_mul_sqrt s a b
+  exact abs_le.mpr ⟨neg_sqrt_mul_sqrt_le_sum_mul s a b, Real.sum_mul_le_sqrt_mul_sqrt s a b⟩
+
+/-- Weighted Cauchy–Schwarz. The weight on the pairing may interpolate
+two different weights on the squared norms. -/
+theorem abs_sum_weighted_mul_le {ι : Type*} (s : Finset ι) (a b : ι → ℝ)
+    {w p q : ι → ℝ} (hp : ∀ i ∈ s, 0 ≤ p i) (hq : ∀ i ∈ s, 0 ≤ q i)
+    (hw : ∀ i ∈ s, w i = √(p i) * √(q i)) :
+    |∑ i ∈ s, w i * (a i * b i)| ≤
+      √(∑ i ∈ s, p i * a i ^ 2) * √(∑ i ∈ s, q i * b i ^ 2) := by
+  have h := abs_sum_mul_le_sqrt_mul_sqrt s (fun i => √(p i) * a i) (fun i => √(q i) * b i)
+  have sq (u f : ι → ℝ) (hu : ∀ i ∈ s, 0 ≤ u i) :
+      ∑ i ∈ s, (√(u i) * f i) ^ 2 = ∑ i ∈ s, u i * f i ^ 2 :=
+    Finset.sum_congr rfl fun i hi => by rw [mul_pow, Real.sq_sqrt (hu i hi)]
+  rw [sq p a hp, sq q b hq] at h
+  refine le_trans (le_of_eq (congrArg abs (Finset.sum_congr rfl ?_))) h
+  exact fun i hi => by rw [hw i hi, mul_mul_mul_comm]
 
 /-- The sum of the squares of coordinate sums expands into the two sums of squares and twice the scalar product. -/
 lemma sum_add_sq {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
@@ -74,106 +101,17 @@ lemma sum_add_sq {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
       s.sum (fun i : ι => (a i) ^ (2 : ℕ)) +
         s.sum (fun i : ι => (b i) ^ (2 : ℕ)) +
         2 * s.sum (fun i : ι => a i * b i) := by
-  classical
-  calc
-    s.sum (fun i : ι => (a i + b i) ^ (2 : ℕ))
-        = s.sum (fun i : ι =>
-            (a i) ^ (2 : ℕ) + (b i) ^ (2 : ℕ) + 2 * (a i * b i)) := by
-          refine Finset.sum_congr rfl ?_
-          intro i hi
-          simpa [mul_assoc] using (add_sq' (a i) (b i))
-    _ = s.sum (fun i : ι => (a i) ^ (2 : ℕ)) +
-        s.sum (fun i : ι => (b i) ^ (2 : ℕ)) +
-        s.sum (fun i : ι => 2 * (a i * b i)) := by
-          simp [Finset.sum_add_distrib, add_assoc]
-    _ = s.sum (fun i : ι => (a i) ^ (2 : ℕ)) +
-        s.sum (fun i : ι => (b i) ^ (2 : ℕ)) +
-        2 * s.sum (fun i : ι => a i * b i) := by
-          have hmul :
-              s.sum (fun i : ι => 2 * (a i * b i)) =
-                2 * s.sum (fun i : ι => a i * b i) := by
-            simpa using
-              (Finset.mul_sum (s := s)
-                (a := (2 : ℝ)) (f := fun i : ι => a i * b i)).symm
-          simp [hmul, add_assoc]
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun i _ => by ring
 
 /-- The sum of squared coordinate sums is bounded by the square of the sum of the Euclidean lengths. -/
 lemma sum_add_sq_le_rhs_sq {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
     s.sum (fun i : ι => (a i + b i) ^ (2 : ℕ)) ≤
       (Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) +
         Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ)))) ^ (2 : ℕ) := by
-  have hsumA_nonneg :
-      0 ≤ s.sum (fun i : ι => (a i) ^ (2 : ℕ)) := by
-    exact Finset.sum_nonneg (fun i hi => sq_nonneg (a i))
-  have hsumB_nonneg :
-      0 ≤ s.sum (fun i : ι => (b i) ^ (2 : ℕ)) := by
-    exact Finset.sum_nonneg (fun i hi => sq_nonneg (b i))
-  have hcross :
-      s.sum (fun i : ι => a i * b i) ≤
-        Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) *
-          Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ))) :=
-    Real.sum_mul_le_sqrt_mul_sqrt s a b
-  have htwo : 0 ≤ (2 : ℝ) := by
-    norm_num
-  have hcross2 :
-      2 * s.sum (fun i : ι => a i * b i) ≤
-        2 * (Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) *
-          Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ)))) := by
-    exact mul_le_mul_of_nonneg_left hcross htwo
-  have hcross2' :
-      2 * s.sum (fun i : ι => a i * b i) ≤
-        2 * Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) *
-          Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ))) := by
-    simpa [mul_assoc] using hcross2
-  have hsqA :
-      (Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ)))) ^ (2 : ℕ) =
-        s.sum (fun i : ι => (a i) ^ (2 : ℕ)) := by
-    simpa using (Real.sq_sqrt hsumA_nonneg)
-  have hsqB :
-      (Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ)))) ^ (2 : ℕ) =
-        s.sum (fun i : ι => (b i) ^ (2 : ℕ)) := by
-    simpa using (Real.sq_sqrt hsumB_nonneg)
-  have hsq :
-      (Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) +
-        Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ)))) ^ (2 : ℕ) =
-        s.sum (fun i : ι => (a i) ^ (2 : ℕ)) +
-          s.sum (fun i : ι => (b i) ^ (2 : ℕ)) +
-          2 * Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) *
-            Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ))) := by
-    calc
-      (Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) +
-        Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ)))) ^ (2 : ℕ)
-          = (Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ)))) ^ (2 : ℕ) +
-            (Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ)))) ^ (2 : ℕ) +
-            2 * Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) *
-              Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ))) := by
-        simpa using
-          (add_sq'
-            (Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))))
-            (Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ)))))
-      _ = s.sum (fun i : ι => (a i) ^ (2 : ℕ)) +
-          s.sum (fun i : ι => (b i) ^ (2 : ℕ)) +
-          2 * Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) *
-            Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ))) := by
-        simp [hsqA, hsqB, add_assoc]
-  calc
-    s.sum (fun i : ι => (a i + b i) ^ (2 : ℕ))
-        = s.sum (fun i : ι => (a i) ^ (2 : ℕ)) +
-          s.sum (fun i : ι => (b i) ^ (2 : ℕ)) +
-          2 * s.sum (fun i : ι => a i * b i) :=
-        sum_add_sq s a b
-    _ ≤ s.sum (fun i : ι => (a i) ^ (2 : ℕ)) +
-          s.sum (fun i : ι => (b i) ^ (2 : ℕ)) +
-          2 * Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) *
-            Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ))) := by
-          have h :=
-            add_le_add_left hcross2'
-              (s.sum (fun i : ι => (a i) ^ (2 : ℕ)) +
-                s.sum (fun i : ι => (b i) ^ (2 : ℕ)))
-          simpa [add_assoc] using h
-    _ = (Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) +
-          Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ)))) ^ (2 : ℕ) := by
-          simpa using hsq.symm
+  rw [sum_add_sq, add_sq, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _),
+    Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+  linarith only [Real.sum_mul_le_sqrt_mul_sqrt s a b]
 
 /-- The Euclidean length of a sum of finite real families is at most the sum of their Euclidean lengths. -/
 theorem sqrt_sum_add_sq_le {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :

@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import Mathlib.Topology.Homeomorph.Defs
 
 open Set Filter
@@ -75,22 +81,15 @@ theorem exists_contDiffOn_saddle_band_cutoff_graph
       ∀ z : ℝ × ℝ, 0 < β z.1 → ∀ t ∈ Ioo a (t₀ / 2),
         ((1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2 = s + t + θ (t, z.1) * (t₀ - t) ↔
           z ∈ U ∧ t = g z) := by
-  let A : ℝ → ℝ := fun t =>
-    (1 - Real.smoothTransition ((t - t₀ / 4) / (t₀ / 4))) * (t₀ - t)
-  have hwidth : t₀ / 2 - t₀ / 4 = t₀ / 4 := by ring
+  let A := Real.smoothTaper (t₀ / 4) (t₀ / 2) t₀
   have hab : t₀ / 4 < t₀ / 2 := by linarith
   have hbc : t₀ / 2 ≤ t₀ := by linarith
-  have hA : ContDiff ℝ ∞ A := by
-    simpa only [hwidth] using Real.smoothTransition.contDiff_one_sub_mul_sub (t₀ / 4) (t₀ / 2) t₀
-  have hAb : A (t₀ / 2) = 0 := by
-    simpa only [A, hwidth] using Real.smoothTransition.one_sub_mul_sub_eq_zero (c := t₀) hab le_rfl
-  have hAanti : StrictAntiOn A (Iio (t₀ / 2)) := by
-    simpa only [hwidth] using Real.smoothTransition.strictAntiOn_one_sub_mul_sub hab hbc
-  have hAderiv (t : ℝ) (ht : t < t₀ / 2) : deriv A t < 0 := by
-    simpa only [hwidth] using Real.smoothTransition.deriv_one_sub_mul_sub_neg hab hbc ht
+  have hA : ContDiff ℝ ∞ A := Real.smoothTaper.contDiff _ _ _
+  have hAb : A (t₀ / 2) = 0 := Real.smoothTaper.eq_zero hab le_rfl
+  have hAanti : StrictAntiOn A (Iio (t₀ / 2)) := Real.smoothTaper.strictAntiOn hab hbc
   have hprofile (t u : ℝ) : t + θ (t, u) * (t₀ - t) = t₀ - β u * A t := by
     rw [hθ]
-    dsimp only [A]
+    simp only [A, Real.smoothTaper, Real.smoothStep, show t₀ / 2 - t₀ / 4 = t₀ / 4 by ring]
     ring
   let q : ℝ × ℝ → ℝ := fun z => (1 - z.1 ^ 2) * (z.2 ^ 2 + 2 * s) / 2
   let U : Set (ℝ × ℝ) := {z | 0 < β z.1 ∧ s + t₀ - β z.1 * A a < q z ∧ q z < s + t₀}
@@ -99,7 +98,7 @@ theorem exists_contDiffOn_saddle_band_cutoff_graph
     (isOpen_lt continuous_const (hβ.continuous.comp continuous_fst)).inter
       ((isOpen_lt (by fun_prop) hq.continuous).inter (isOpen_lt hq.continuous continuous_const))
   obtain ⟨g, hg, hgeq, hsign⟩ := exists_contDiffOn_saddle_band_profile_graph
-    hβ hA (s := s) ha hAb (fun t ht => hAderiv t ht.2)
+    hβ hA (s := s) ha hAb (fun _ ht => Real.smoothTaper.deriv_neg hab hbc ht.2)
   have hmodel (z : ℝ × ℝ) (t : ℝ) :
       q z = s + t + θ (t, z.1) * (t₀ - t) ↔ q z = s + t₀ - β z.1 * A t := by
     rw [add_assoc, hprofile, add_sub_assoc]
@@ -111,11 +110,7 @@ theorem exists_contDiffOn_saddle_band_cutoff_graph
     rw [hmodel]
     constructor
     · intro heq
-      have hAt : 0 < A t := by
-        have hχ : 0 < 1 - Real.smoothTransition ((t - t₀ / 4) / (t₀ / 4)) :=
-          sub_pos.mpr (Real.smoothTransition.lt_one_of_lt_one
-            ((div_lt_one (by linarith : 0 < t₀ / 4)).mpr (by linarith [ht.2])))
-        exact mul_pos hχ (by linarith [ht.2])
+      have hAt : 0 < A t := Real.smoothTaper.pos hab hbc ht.2
       have hlow := mul_lt_mul_of_pos_left (hAanti ha ht.2 ht.1) hz
       have hzU : z ∈ U := ⟨hz, by linarith, by
         have := mul_pos hz hAt

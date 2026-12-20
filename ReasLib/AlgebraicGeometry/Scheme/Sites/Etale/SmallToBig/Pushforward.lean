@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,13 +15,16 @@ public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.Adjunction.Derived.Bounded
 public import ReasLib.CategoryTheory.Adjunction.Derived.Unbounded
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Square
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import ReasLib.CategoryTheory.Sites.Over.Adjunction
-public import ReasLib.CategoryTheory.Sites.Over.Derived.Unbounded
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.BoundedBelow
+public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Abelian
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow.Square
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow.Exact
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.ZMod
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Adjunction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig
+public import ReasLib.Algebra.Homology.DerivedCategory.Adjunction
+public import ReasLib.CategoryTheory.Functor.Lift.AddCommGrp
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

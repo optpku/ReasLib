@@ -1,4 +1,19 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival.Reset
+
+/-!
+# Survival of prospective necks with varying curvature thresholds
+
+The derivative estimates are needed only above a threshold. On a sequence
+of selected necks, its ratio to the neck scale tends to zero. This permits
+a single backward trace construction and a scale bound uniform in the
+threshold.
+-/
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +36,7 @@ open private exists_pointed_cylinder_convergence_of_selected_necks
   selected_neck_slab_traces_mono_depth exists_threeModel_cylinder selectedChartExtension
   selected_chart_image_trace_of_extended_points reset_time_bounds_of_scale_lower_bound
   ObservedHistory.scalar_deriv_bound_at_actual_source_reset BackwardPointTrace.concat from
-  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival
+  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival.Reset
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -1221,7 +1236,9 @@ private theorem selected_neck_traces_cylindrical_of_threshold_ratio
     (fun i => s (f i)) (fun i => G (f i)) (fun i => L (f i))
     (fun i => eta (f i)) (fun i => m (f i)) (fun i => O (f i)) htarget htraces
 
-private theorem selected_neck_traces_at_depth_of_threshold_ratio
+/-- Reach any fixed backward depth after passing to a subsequence, even for
+varying derivative thresholds negligible relative to the selected scales. -/
+theorem exists_selected_neck_traces_at_arbitrary_depth_of_threshold_ratio
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
     (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
@@ -1308,7 +1325,9 @@ private theorem selected_neck_traces_at_depth_of_threshold_ratio
   obtain ⟨P, ⟨e⟩⟩ := exists_threeModel_cylinder.{u}
   exact h H last s G L hinit eta m O heta hm hscale ha hsa P e spherePoint
 
-private theorem prospective_neck_convergence_improving_of_threshold_ratio
+/-- Improving necks converge on the required backward windows under a
+vanishing threshold-to-scale ratio. -/
+theorem exists_prospective_neck_convergence_of_improving_necks_of_threshold_ratio
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
     (hr : StandardCap.transitionEnd + eps⁻¹ + 1 < r)
@@ -1439,7 +1458,7 @@ private theorem prospective_neck_convergence_improving_of_threshold_ratio
               Real.sqrt (normSq0S g x (r + 2)
                 (cylinderTensorCovDeriv g (Z q v) r x)) ≤ η := by
   obtain ⟨ε₀, δ₀, hε₀, hδ₀, hiter⟩ :=
-    selected_neck_traces_at_depth_of_threshold_ratio D r eps a₀ Ctime ha₀ heps hepssmall hr hfit
+    exists_selected_neck_traces_at_arbitrary_depth_of_threshold_ratio D r eps a₀ Ctime ha₀ heps hepssmall hr hfit
   refine ⟨ε₀, δ₀, hε₀, hδ₀, ?_⟩
   intro H last s G L hinit eta m O heta hm hscale a ha hsa
     parameters records hfixed hlower hdelta haccuracy hmargin horder q0 hq0 hqlim hderiv hfinal
@@ -1554,7 +1573,7 @@ private theorem exists_subsequence_selected_neck_append_backward_of_threshold_ra
             ((H (ind i)).appendEvent (E (ind i)).incoming.lt (E (ind i)) (hinit (ind i)))
             (Fin.last (H (ind i)).eventCount) N' (Real.sqrt (N i).scale⁻¹)) := by
   obtain ⟨ε₀, δ₀, hε₀, hδ₀, hrec⟩ :=
-    prospective_neck_convergence_improving_of_threshold_ratio D r eps a₀ Ctime ha₀ heps
+    exists_prospective_neck_convergence_of_improving_necks_of_threshold_ratio D r eps a₀ Ctime ha₀ heps
         hepssmall hr hfit
   refine ⟨ε₀, δ₀, hε₀, hδ₀, ?_⟩
   intro H s Qstage E hinit eta m O heta hm hscale a ha hsa
@@ -1787,79 +1806,5 @@ theorem exists_threshold_uniform_selected_neck_append_backward
       hmargin horder
     hderiv hfinal hpinch hpinchFinal hcap center precision order d w Jbig hJbig hzero hmark
     η m O hη hm hscale (hη.trans hηδ) (hkm.trans hm)
-
-private theorem exists_uniform_selected_neck_append_backward_of_threshold_uniform
-    (D r tol a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
-    (htol : 0 < tol) (htolsmall : tol ≤ 1 / 1000)
-    (hr : StandardCap.transitionEnd + tol⁻¹ + 1 < r)
-    (hfit : 64 * (r + tol⁻¹) < D) :
-    ∃ ε₀ δ₀ : ℝ, 0 < ε₀ ∧ 0 < δ₀ ∧
-    ∀ {δ : ℝ}, 0 < δ → ∀ hδ1 : δ < 1, ∀ k : ℕ,
-    ∀ (a q₀ : ℝ), 0 < a → 0 < q₀ →
-    ∀ phi : ℝ → ℝ, Perelman.AdmissiblePinchingFunction phi →
-    ∃ (ηstar : ℝ) (mstar : ℕ) (Qmin : ℝ)
-      (hηδ : ηstar ≤ δ) (hkm : k ≤ mstar),
-      0 < ηstar ∧ 0 < Qmin ∧
-    ∀ (H : ObservedHistory.{u}) (s : ℝ) (Qstage : OrientedThreeStage.{u})
-      (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Qstage
-        (H.time (Fin.last H.eventCount)) s)
-      (hinit : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
-        H.initialMetric (Fin.last H.eventCount)),
-    a ≤ s →
-    ∀ (parameters : CutoffParameters) (records : ∀ j : Fin H.eventCount,
-      GeometricCutoffRecord H j parameters),
-    (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
-    (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
-    (∀ j b, (records j).delta b ≤ δ₀) → parameters.modelAccuracy ≤ ε₀ →
-    D + 1 ≤ parameters.modelRadius → ⌈tol⁻¹⌉₊ + 2 ≤ parameters.modelOrder →
-    (∀ j : Fin H.eventCount, ∀ y : (H.stage j.castSucc).Carrier,
-      ∀ t ∈ Ioo (H.time j.castSucc) (H.time j.succ),
-        q₀ < (H.event j).incoming.flow.scalar t y →
-        |derivWithin (fun v => (H.event j).incoming.flow.scalar v y) (Iic t) t| ≤
-          Ctime * (H.event j).incoming.flow.scalar t y ^ 2) →
-    (∀ y, ∀ t ∈ Ioo (H.time (Fin.last H.eventCount)) s, q₀ < E.incoming.flow.scalar t y →
-      |derivWithin (fun v => E.incoming.flow.scalar v y) (Iic t) t| ≤ Ctime *
-          E.incoming.flow.scalar t y ^ 2) →
-    (∀ j : Fin H.eventCount, Perelman.PhiAlmostNonnegative (H.event j).incoming.flow
-      (Ico (H.time j.castSucc) (H.time j.succ)) phi) →
-    Perelman.PhiAlmostNonnegative E.incoming.flow (Ico (H.time (Fin.last H.eventCount)) s) phi →
-    (∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex) (z : ThreeBall),
-      ((records j).static b).neck.scale / 2 ≤ metricScalarAt ((records j).static b).witness.metric
-        (((records j).static b).witness.cap z)) →
-    ∀ (center : ∀ j : Fin H.eventCount, (H.event j).RetainedBoundaryIndex →
-        (H.event j).incoming.terminalRegularOpen)
-      (precision : ∀ j : Fin H.eventCount, (H.event j).RetainedBoundaryIndex → ℝ)
-      (order : ∀ j : Fin H.eventCount, (H.event j).RetainedBoundaryIndex → ℕ)
-      (d : ∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex),
-        normalizedDatum (H.event j).terminal.metric (center j b) (precision j b) (order j b))
-      (w : ∀ (j : Fin H.eventCount) (b : (H.event j).RetainedBoundaryIndex),
-        StandardCap.CanonicalStaticInsertionWitness (d j b)
-          parameters.fixed.collarLength parameters.fixed.collar_pos parameters.modelRadius
-          parameters.modelOrder parameters.modelAccuracy)
-      (Jbig : ∀ j : Fin H.eventCount, (H.event j).RetainedBoundaryIndex →
-        standardCapWindow parameters.modelRadius → (H.stage j.succ).Carrier),
-    (∀ j b, IsSmoothEmbedding ThreeModel ThreeModel ∞ (Jbig j b)) →
-    (∀ j b y (v z : TangentSpace ThreeModel y), (w j b).windowMetric.inner y v z =
-      ((records j).static b).neck.scale * (H.initialMetric j.succ).inner (Jbig j b y)
-        (mfderiv ThreeModel ThreeModel (Jbig j b) y v)
-            (mfderiv ThreeModel ThreeModel (Jbig j b) y z)) →
-    (∀ j b z, ∃ u : standardCapWindow parameters.modelRadius,
-      ‖u.val‖ ≤ StandardCap.transitionEnd ∧
-      Jbig j b u = ((records j).static b).inclusion (((records j).static b).witness.cap z)) →
-    ∀ (η : ℝ) (m : ℕ) (O : NormalizedNeck E.terminal.metric η m),
-    ∀ (hη : η ≤ ηstar) (hm : mstar ≤ m), Qmin ≤ O.scale →
-    let N := (O.monoDelta (hη.trans hηδ) hδ1).lowerOrder (hkm.trans hm)
-    ∃ N' : NormalizedNeck ((H.appendEvent E.incoming.lt E hinit).event
-      (Fin.last H.eventCount)).terminal.metric δ k,
-      HEq N' N ∧ Nonempty (IncomingBackwardNeck (H.appendEvent E.incoming.lt E hinit)
-        (Fin.last H.eventCount) N' (Real.sqrt N.scale⁻¹)) := by
-  obtain ⟨ε₀, δ₀, hε₀, hδ₀, h⟩ :=
-    exists_threshold_uniform_selected_neck_append_backward D r tol a₀ Ctime ha₀ htol
-      htolsmall hr hfit
-  refine ⟨ε₀, δ₀, hε₀, hδ₀, ?_⟩
-  intro δ hδ hδ1 k a q₀ ha hq₀ phi hphi
-  obtain ⟨ηstar, mstar, Λ, hηδ, hkm, hηstar, hΛ, hmain⟩ := h hδ hδ1 k a ha phi hphi
-  exact ⟨ηstar, mstar, Λ * max q₀ 1, hηδ, hkm, hηstar,
-    mul_pos hΛ (lt_max_of_lt_right one_pos), hmain q₀ hq₀⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.InnerProductSpace.OrientationPath
 import ReasLib.Geometry.DifferentialGeometry.Topology.LocalDegree.ReflectionDegree
 import Mathlib.Basic.Sign.Basic
 
@@ -44,13 +51,6 @@ private theorem reflection_degree_eq_det_sign
   · rw [finrank_span_singleton hv, pow_one, euclideanSphereDegree_reflection v hv]
     norm_num
 
-private theorem orthogonal_det_mul
-    (A B : EuclideanSpace ℝ (Fin (d + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :
-    LinearMap.det (A * B).toLinearMap =
-      LinearMap.det A.toLinearMap * LinearMap.det B.toLinearMap := by
-  change LinearMap.det (A.toLinearMap * B.toLinearMap) = _
-  exact map_mul LinearMap.det _ _
-
 theorem euclideanSphereDegree_linearIsometryEquiv
     (A : EuclideanSpace ℝ (Fin (d + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :
     euclideanSphereDegree (linearSphereMap A.toContinuousLinearEquiv) =
@@ -65,7 +65,7 @@ theorem euclideanSphereDegree_linearIsometryEquiv
     simp
   | cons v l ih =>
     rw [List.map_cons, List.prod_cons, linearSphereMap_linearIsometryEquiv_mul,
-      euclideanSphereDegree_comp, orthogonal_det_mul, sign_mul, SignType.coe_mul]
+      euclideanSphereDegree_comp, LinearIsometryEquiv.det_mul, sign_mul, SignType.coe_mul]
     change euclideanSphereDegree (unitSphereReflection v) * _ = _
     rw [reflection_degree_eq_det_sign, ih]
 

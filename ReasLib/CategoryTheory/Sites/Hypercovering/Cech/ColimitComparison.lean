@@ -2,12 +2,12 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Hypercovering.Cech.Colimit
-public import ReasLib.CategoryTheory.Sites.Hypercovering.Cech.ComparisonData
+public import ReasLib.CategoryTheory.Sites.Hypercovering.Cech.DerivedComparison
 public import ReasLib.CategoryTheory.Sites.Hypercovering.PresheafTarget.Cech.ColimitComparison
 import Mathlib.Tactic.CrossRefAttribute
 

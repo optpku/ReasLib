@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.DifferentialOperatorProportionalBounds
@@ -9,7 +15,7 @@ open DifferentialGeometry.TensorMetric
   (coframeS
     coframeS_apply
     covariantTensorInnerPointwise
-    exists_tangent_orthonormalBasisS_with_norm_sum
+    exists_tangent_orthonormalBasisRS_with_norm_sum
     fiberNormSqComponent
     fiberNormSqSummand
     fiberNormSqSummand_eq_component_sq
@@ -35,9 +41,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -601,7 +605,7 @@ theorem exists_proportional_pureRFrozenFrameDiffOp_orderZero
           g.inner x₀ (B i x₀) (B j x₀) = if i = j then (1 : ℝ) else 0 := by
         intro i j; rw [hB_def]; exact smoothOrthoFrame_orthonormal_at_center (I := I) g x₀ i j
       obtain ⟨n, e, _bse, hn, _hbse_eq, horth, _hpars, _hexp, _hreprm1⟩ :=
-        exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g (m + 1) x₀
+        exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g 0 (m + 1) x₀
       set K₀ : Fin 0 → Fin n := fun k => k.elim0 with hK₀
       have hreprS : ∀ S : TensorRSSpace 0 m I x₀,
           riemannianFiberNormSq (I := I) (M := M) g 0 m x₀ S =

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Extended
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Conformal.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
@@ -126,13 +132,7 @@ theorem exists_metricDerivENormSupOn_conformal_convexComb_bound
       Real.sqrt (normSq0S R x (2 + j)
         (iterCov R 2 (metricTensorField h - metricTensorField g₀) j x)) ≤ N.toReal := by
     intro j hj x hx
-    obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis R x
-    have hinv : MetricInverseInBasis R x basis
-        (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-      have hb := metricInverseInBasis_of_orthonormal R basis hON
-      intro i l
-      simpa [identityInvMetric, diagonalInvMetric] using hb i l
-    rw [← metricDerivNorm_eq_iterCov h g₀ R j basis hinv]
+    rw [← metricDerivNorm_eq_iterCov h g₀ R j]
     exact (ENNReal.ofReal_le_iff_le_toReal hN).mp
       (ofReal_metricDerivNorm_le_sup K k h g₀ R hj hx)
   apply (metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
@@ -146,7 +146,7 @@ theorem exists_metricDerivENormSupOn_conformal_convexComb_bound
       have hb := metricInverseInBasis_of_orthonormal R basis hON
       intro i l
       simpa [identityInvMetric, diagonalInvMetric] using hb i l
-    rw [metricDerivNorm_eq_iterCov _ _ R j basis hinv,
+    rw [metricDerivNorm_eq_iterCov _ _ R j,
       metricTensorField_conformal_convexComb_sub, iterCov_add,
       DifferentialGeometry.Geometry.Tensor.iterCov_smul]
     change Real.sqrt (normSq0S R x (2 + j)

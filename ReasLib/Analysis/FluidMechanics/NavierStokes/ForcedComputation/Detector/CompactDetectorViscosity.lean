@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/CompactDetectorViscosity.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.CompactDetectorProgram
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorViscosityProgram
@@ -30,7 +34,7 @@ theorem unitForceName_spec {V : ℝ → Plane → Plane}
 def viscosityBalls {V : ℝ → Plane → Plane} {ν : ℝ} {y : SpaceTime}
     (hV : ContDiff ℝ ∞ (Function.uncurry V)) (o : PlanarJetOracle (components V))
     (C L : ℕ) (α : List (Fin 4)) (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime)
-    (ha : IsFastRealName a ν) (hb : IsFastName b y) (n : ℕ) (j : Fin 3) : QBall :=
+    (ha : IsFastRealName a ν) (hb : IsFastName b y) (n : ℕ) (j : Fin 3) : RatBall :=
   ((realNameBall a n).pow (α.count 0 + if j = 2 then 1 else 2)).mul
     (vectorNameBall (unitForceName hV o C L α (scaleTimeName a b ha hb)) n j)
 
@@ -41,7 +45,7 @@ theorem viscosityBalls_contains {V : ℝ → Plane → Plane} {ν : ℝ} {y : Sp
     (viscosityBalls hV o C L α a b ha hb n j).Contains
       (mixedDerivative (detectorViscosityForce V C L ν) α y j) := by
   rw [mixedDerivative_detectorViscosityForce V hV]
-  exact QBall.contains_mul (QBall.contains_pow (realNameBall_contains ha n) _)
+  exact RatBall.Contains.mul (RatBall.Contains.pow (realNameBall_contains ha n) _)
     (vectorNameBall_contains (unitForceName_spec hV o C L α
       (scaleTimeName_spec a b ha hb)) n j)
 
@@ -49,7 +53,7 @@ theorem viscosityBalls_converges {V : ℝ → Plane → Plane} {ν : ℝ} {y : S
     (hV : ContDiff ℝ ∞ (Function.uncurry V)) (o : PlanarJetOracle (components V))
     (C L : ℕ) (α : List (Fin 4)) (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime)
     (ha : IsFastRealName a ν) (hb : IsFastName b y) (j : Fin 3) :
-    QBall.Converges (fun n => viscosityBalls hV o C L α a b ha hb n j)
+    RatBall.Converges (fun n => viscosityBalls hV o C L α a b ha hb n j)
       (mixedDerivative (detectorViscosityForce V C L ν) α y j) := by
   rw [mixedDerivative_detectorViscosityForce V hV]
   exact ((realNameBall_converges ha).pow _).mul

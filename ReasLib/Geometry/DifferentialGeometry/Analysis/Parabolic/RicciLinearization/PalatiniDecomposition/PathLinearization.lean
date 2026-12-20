@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Retag
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
@@ -46,19 +53,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-def ccTensorRetagMetric (g' : SmoothRiemannianMetric I M) {g : SmoothRiemannianMetric I M}
-    (S : SmoothCcTensor g 0 2) : SmoothCcTensor g' 0 2 :=
-  { toSection := S.toSection
-    hasCompactSupport := S.hasCompactSupport }
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma ccTensorBilin_ccTensorRetagMetric (g' : SmoothRiemannianMetric I M)
-    {g : SmoothRiemannianMetric I M} (S : SmoothCcTensor g 0 2) (b : M)
-    (u w : TangentSpace I b) :
-    smoothCcTensorBilinForm (I := I) g' (ccTensorRetagMetric (I := I) g' S) b u w =
-      smoothCcTensorBilinForm (I := I) g S b u w := rfl
 
 def linearizedKoszulCovec (g' : SmoothRiemannianMetric I M) (S : SmoothCcTensor g' 0 2)
     (x : M) (u ζ : TangentSpace I x) : TangentSpace I x →ₗ[ℝ] ℝ :=
@@ -201,7 +195,7 @@ def realizedVelocityCc
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
     (s₀ : ℝ) : SmoothCcTensor (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) 0 2 :=
-  ccTensorRetagMetric (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
+  SmoothCcTensor.retagEquiv g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) 0 2
     (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))
 
 end NormedRealizedVelocity
@@ -249,7 +243,7 @@ lemma realizedVelocityCc_bilin
   ring
 
 lemma one_mem_metricPerturbationPathDomain {δ δ' : ℝ} (hδ_lt : δ < 1) :
-    (1 : ℝ) ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') := by
+    (1 : ℝ) ∈ metricPerturbationPathDomain δ δ' := by
   change |1 - (1 : ℝ)| * δ' + |(1 : ℝ)| * δ < 1
   rw [sub_self, abs_zero, abs_one, zero_mul, one_mul, zero_add]
   exact hδ_lt
@@ -263,8 +257,8 @@ lemma metricPerturbationPath_inner_affine
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    {s₀ s : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (hs : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    {s₀ s : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain δ δ')
+    (hs : s ∈ metricPerturbationPathDomain δ δ')
     (b : M) (u w : TangentSpace I b) :
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner b u w =
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀).inner b u w
@@ -286,8 +280,8 @@ private lemma metricDiffCovDeriv_metricPerturbationPath_affine
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    {s₀ s : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (hs : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    {s₀ s : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain δ δ')
+    (hs : s ∈ metricPerturbationPathDomain δ δ')
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     metricDiffCovDeriv (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
@@ -348,8 +342,8 @@ private lemma connectionDifference_metricPerturbationPath_inner_koszul
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    {s₀ s : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (hs : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    {s₀ s : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain δ δ')
+    (hs : s ∈ metricPerturbationPathDomain δ δ')
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     2 * (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner x
         (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
@@ -412,8 +406,8 @@ theorem connectionDifference_metricPerturbationPath_eq_smul_sharp
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    {s₀ s : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (hs : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    {s₀ s : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain δ δ')
+    (hs : s ∈ metricPerturbationPathDomain δ δ')
     (b : M) (u ζ : TangentSpace I b) :
     PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) b u ζ =
@@ -469,9 +463,9 @@ private lemma linearizedKoszulCovec_eq_endpoint_flat
           (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀) b u ζ)).toLinearMap := by
   classical
-  have h1mem : (1 : ℝ) ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have h1mem : (1 : ℝ) ∈ metricPerturbationPathDomain δ δ' :=
     one_mem_metricPerturbationPathDomain hδ_lt
-  have hs₀mem : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hs₀mem : s₀ ∈ metricPerturbationPathDomain δ δ' :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt (Set.mem_Icc_of_Ioo hs₀)
   have hne : (1 : ℝ) - s₀ ≠ 0 := sub_ne_zero.mpr (ne_of_gt hs₀.2)
   ext z
@@ -594,12 +588,12 @@ private lemma sharpPsiField_jointContMDiffOn
       (fun p : M × ℝ => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) p.1
         (linearizedKoszulSharpField (I := I) g₀ T T' hδ hδ' s₀ p.2 (fun b' => Y b') (fun b' => Z b')
           p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') := by
   have hinv : ∀ (α : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
         (fun p : M × ℝ => chartInvGramMatrix (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 i j)
-        ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
+        ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') :=
     fun α i j => metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free
       (I := I) g₀ T T' hδ hδ' α i j
   have hcv : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
@@ -608,7 +602,7 @@ private lemma sharpPsiField_jointContMDiffOn
           linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
             (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s₀) p.1 (Z p.1) (Y p.1)
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p.1))
-        ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+        ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     intro α j
     exact (linearizedKoszulCovec_basis_contMDiffOn (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
       hs₀ Y Z α j).comp contMDiffOn_fst (fun p hp => hp.1)
@@ -766,7 +760,7 @@ private lemma continuousOn_metricPerturbationPath_invGram_slice
     (x : M) (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn
       (fun s : ℝ => chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x i j)
-      (metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      (metricPerturbationPathDomain δ δ') := by
   have hjoint := metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free
     (I := I) g₀ T T' hδ hδ' x i j
   have hmap : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞ (fun s : ℝ => (x, s)) :=
@@ -806,7 +800,7 @@ private lemma tendsto_metricSharp_metricPerturbationPath_fixed
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
-    {s₀ : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    {s₀ : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain δ δ')
     (x : M) (α₀ : TangentSpace I x →ₗ[ℝ] ℝ) :
     Filter.Tendsto
       (fun s : ℝ => DifferentialGeometry.Geometry.Operator.metricSharp (I := I)
@@ -842,7 +836,7 @@ private lemma tendsto_metricSharp_metricPerturbationPath_varying
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
-    {s₀ : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    {s₀ : ℝ} (hs₀ : s₀ ∈ metricPerturbationPathDomain δ δ')
     (x : M) {κ : ℝ → TangentSpace I x →ₗ[ℝ] ℝ}
     (hκ : ∀ j : Fin (Module.finrank ℝ E),
       Filter.Tendsto (fun s : ℝ => κ s (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j x)) (𝓝 s₀)
@@ -941,7 +935,7 @@ private lemma realizedRicciPathValue_eq_ricciTensor_metricPerturbationPath
     realizedRicciPathValue (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x v w s =
       ricciTensor (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x v w := by
   obtain ⟨h0, h1⟩ := hs
-  have hmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hmem : s ∈ metricPerturbationPathDomain δ δ' :=
     abs_convex_smallConstant_lt_one hδ_lt hδ'_lt ⟨h0, h1⟩
   have hclamp : max 0 (min s 1) = s := by rw [min_eq_left h1, max_eq_right h0]
   rw [realizedRicciPathValue]
@@ -962,7 +956,7 @@ private lemma covDerivConnectionDifference_metricPerturbationPath_eq_smul_covDer
     {δ' : ℝ} (hδ'_lt : δ' < 1)
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     {s₀ : ℝ} (hs₀ : s₀ ∈ Set.Ioo (0 : ℝ) 1)
-    {s : ℝ} (hs : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    {s : ℝ} (hs : s ∈ metricPerturbationPathDomain δ δ')
     (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     covDerivConnectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
@@ -971,7 +965,7 @@ private lemma covDerivConnectionDifference_metricPerturbationPath_eq_smul_covDer
         covDerivSharp (I := I) g₀ T T' x hδ hδ' s₀ s
           (fun b => X b) (fun b => Y b) (fun b => Z b) := by
   classical
-  have hs₀mem : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hs₀mem : s₀ ∈ metricPerturbationPathDomain δ δ' :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt (Set.mem_Icc_of_Ioo hs₀)
   have hexpand : covDerivConnectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
@@ -1035,7 +1029,7 @@ private lemma pathValue_sub_eq_mul_slopeCore
       (s - s₀) * slopeCore (I := I) g₀ T T' x v w hδ hδ' s₀ s := by
   classical
   have hs₀Icc : s₀ ∈ Set.Icc (0 : ℝ) 1 := Set.mem_Icc_of_Ioo hs₀
-  have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hsmem : s ∈ metricPerturbationPathDomain δ δ' :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt hs
   rw [realizedRicciPathValue_eq_ricciTensor_metricPerturbationPath (I := I) g₀ T T' x v w
       hδ_lt hδ hδ'_lt hδ' hs,
@@ -1054,7 +1048,7 @@ private lemma pathValue_sub_eq_mul_slopeCore
   set Wf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨smoothExtensionTangent (I := I) x w,
       smoothExtensionTangent_contMDiff (I := I) x w⟩ with hWf
-  have hs₀mem : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hs₀mem : s₀ ∈ metricPerturbationPathDomain δ δ' :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt hs₀Icc
   have hA : covDerivConnectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
@@ -1165,7 +1159,7 @@ private lemma slopeCore_tendsto
     Filter.Tendsto (slopeCore (I := I) g₀ T T' x v w hδ hδ' s₀) (𝓝 s₀)
       (𝓝 (slopeCore (I := I) g₀ T T' x v w hδ hδ' s₀ s₀)) := by
   classical
-  have hs₀mem : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hs₀mem : s₀ ∈ metricPerturbationPathDomain δ δ' :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt (Set.mem_Icc_of_Ioo hs₀)
   set Vf : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨smoothExtensionTangent (I := I) x v,

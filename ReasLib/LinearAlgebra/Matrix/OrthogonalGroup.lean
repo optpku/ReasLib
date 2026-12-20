@@ -2,16 +2,18 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Real.Star
+public import Mathlib.Basic.Real.Star
 
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import ReasLib.LinearAlgebra.Matrix.Conjugation
 public import Mathlib.Tactic.Ring
 
 public import Mathlib.LinearAlgebra.UnitaryGroup
@@ -111,11 +113,7 @@ theorem trace_eq_trace_orthogonal_conj
     (A U : Matrix n n ℝ)
     (hU : U ∈ Matrix.orthogonalGroup n ℝ) :
     Matrix.trace A = Matrix.trace (Uᵀ * A * U) := by
-  have hU' : U * Uᵀ = 1 := (Matrix.mem_orthogonalGroup_iff n ℝ).mp hU
-  calc
-    Matrix.trace A = Matrix.trace (A * U * Uᵀ) := by
-      simp [Matrix.mul_assoc, hU']
-    _ = Matrix.trace (Uᵀ * A * U) := Matrix.trace_mul_cycle A U Uᵀ
+  exact (trace_conj_of_mul_eq_one ((mem_orthogonalGroup_iff n ℝ).mp hU)).symm
 
 /-- The trace of an orthogonal conjugate of a real diagonal matrix is the sum
 of its diagonal entries. -/
@@ -184,7 +182,6 @@ Gramian `K * Kᵀ` has eigenvalues `s i ^ 2` in the left singular basis. -/
 theorem mul_transpose_self_eq_svd_sq
     [Fintype n] [DecidableEq n]
     (K U V : Matrix n n ℝ) (s : n → ℝ)
-    (hU : U ∈ Matrix.orthogonalGroup n ℝ)
     (hV : V ∈ Matrix.orthogonalGroup n ℝ)
     (hK : K = U * Matrix.diagonal s * Vᵀ) :
     K * Kᵀ = U * Matrix.diagonal (fun i => s i ^ 2) * Uᵀ := by
@@ -208,7 +205,7 @@ theorem mul_transpose_self_add_smul_one_eq_svd_shift
   have hUUt : U * Uᵀ = 1 := (Matrix.mem_orthogonalGroup_iff n ℝ).mp hU
   have hshift : U * Matrix.diagonal (fun _ : n ↦ α) * Uᵀ = α • (1 : Matrix n n ℝ) := by
     rw [← Matrix.smul_one_eq_diagonal, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, hUUt]
-  rw [Matrix.mul_transpose_self_eq_svd_sq K U V s hU hV hK, ← hshift,
+  rw [Matrix.mul_transpose_self_eq_svd_sq K U V s hV hK, ← hshift,
     ← Matrix.add_mul, ← Matrix.mul_add, Matrix.diagonal_add]
 
 /-- For an orthogonal factorization `K = U * Matrix.diagonal s * Vᵀ`, the shifted Gramian
@@ -343,8 +340,7 @@ lemma ordered_relative_orthogonal_left
                 Matrix.reindex σ₀ σ₀ ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ) by
                   simp [Matrix.transpose_submatrix]]
             symm
-            simpa using
-              (Matrix.reindexLinearEquiv_mul ℝ ℝ σ₀ σ₀ σ₀ (Q : Matrix (Fin n) (Fin n) ℝ) ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ))
+            simp
     _ = Matrix.reindex σ₀ σ₀ (1 : Matrix (Fin n) (Fin n) ℝ) := by
           rw [show (Q : Matrix (Fin n) (Fin n) ℝ) * (Q : Matrix (Fin n) (Fin n) ℝ)ᵀ = (1 : Matrix (Fin n) (Fin n) ℝ) by
             exact (Matrix.mem_orthogonalGroup_iff (A := (Q : Matrix (Fin n) (Fin n) ℝ)) (R := ℝ)).1 Q.2]
@@ -366,8 +362,7 @@ lemma ordered_relative_orthogonal_right
                 Matrix.reindex σ₀ σ₀ ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ) by
                   simp [Matrix.transpose_submatrix]]
             symm
-            simpa using
-              (Matrix.reindexLinearEquiv_mul ℝ ℝ σ₀ σ₀ σ₀ ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ) (Q : Matrix (Fin n) (Fin n) ℝ))
+            simp
     _ = Matrix.reindex σ₀ σ₀ (1 : Matrix (Fin n) (Fin n) ℝ) := by
           rw [show ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ) * (Q : Matrix (Fin n) (Fin n) ℝ) = (1 : Matrix (Fin n) (Fin n) ℝ) by
             exact (Matrix.mem_orthogonalGroup_iff' (A := (Q : Matrix (Fin n) (Fin n) ℝ)) (R := ℝ)).1 Q.2]
@@ -404,22 +399,6 @@ lemma ordered_prefix_projector_entry_symm
   apply Finset.sum_congr rfl
   intro k hk
   ring
-
-/-- Conjugating a real diagonal matrix by a matrix satisfying
-`Q * Qᵀ = 1` preserves its characteristic polynomial. -/
-lemma orthogonal_conjugate_diagonal_charpoly_eq
-    (x : Fin n → ℝ) (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q * Qᵀ = 1) :
-    (Qᵀ * diagonal x * Q : Matrix (Fin n) (Fin n) ℝ).charpoly = (diagonal x : Matrix (Fin n) (Fin n) ℝ).charpoly := by
-  -- Cyclically commute the factors inside the characteristic polynomial until the orthogonal
-  -- cancellation `Q * Qᵀ = 1` becomes visible.
-  calc
-    (Qᵀ * diagonal x * Q : Matrix (Fin n) (Fin n) ℝ).charpoly = ((diagonal x * Q) * Qᵀ).charpoly := by
-      rw [show Qᵀ * diagonal x * Q = Qᵀ * (diagonal x * Q) by simp [Matrix.mul_assoc]]
-      simpa [Matrix.mul_assoc] using Matrix.charpoly_mul_comm Qᵀ (diagonal x * Q)
-    _ = ((diagonal x) * (Q * Qᵀ)).charpoly := by
-      simp [Matrix.mul_assoc]
-    _ = (diagonal x : Matrix (Fin n) (Fin n) ℝ).charpoly := by
-      simp [hQ]
 
 end
 

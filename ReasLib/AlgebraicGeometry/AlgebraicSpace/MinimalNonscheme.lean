@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,9 +10,9 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChangeOfBase
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Reduced
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Irreducible
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 
 /-!
 # Minimal nonscheme algebraic spaces

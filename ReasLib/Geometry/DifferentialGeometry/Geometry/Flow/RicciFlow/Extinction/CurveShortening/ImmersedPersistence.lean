@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.Compactness.Positivity
 import ReasLib.Geometry.DifferentialGeometry.Topology.Compactness.TimeInterval
 import Mathlib.Algebra.Field.Periodic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistenceFrontier
@@ -42,49 +49,6 @@ theorem isOpen_setOf_tangentBundle_snd_ne_zero :
     exact fun hcon => hv ((e.continuousLinearEquivAt ℝ v.1 hbase).map_eq_zero_iff.mp hcon)
   exact (e.isOpen_inter_preimage hU).mem_nhds hvU
 
-private theorem exists_eventually_forall_mem_of_isCompact
-    {X : Type*} [TopologicalSpace X] {K : Set X} (hK : IsCompact K)
-    {t₀ T : ℝ} (ht : t₀ < T) {Y : Type*} [TopologicalSpace Y]
-    {f : X × ℝ → Y} {U : Set Y} (hU : IsOpen U)
-    (hf : ContinuousOn f (K ×ˢ Icc t₀ T))
-    (hKU : ∀ x, x ∈ K → f (x, t₀) ∈ U) :
-    ∃ τ, 0 < τ ∧ τ ≤ T - t₀ ∧
-      ∀ x, x ∈ K → ∀ t, t ∈ Icc t₀ (t₀ + τ) → f (x, t) ∈ U := by
-  have hpre : f ⁻¹' U ∈ 𝓝ˢ[K ×ˢ Icc t₀ T] (K ×ˢ ({t₀} : Set ℝ)) := by
-    have hU' : U ∈ 𝓝ˢ (f '' (K ×ˢ ({t₀} : Set ℝ))) :=
-      hU.mem_nhdsSet.mpr <| by
-        rintro _ ⟨p, hp, rfl⟩
-        rcases p with ⟨x, t⟩
-        rcases hp with ⟨hx, htmem⟩
-        have ht' : t = t₀ := by simpa using htmem
-        subst t
-        exact hKU x hx
-    have hpre' := hf.preimage_mem_nhdsSetWithin_of_mem_nhdsSet hU'
-    refine (nhdsSetWithin_mono_left ?_ hpre')
-    intro p hp
-    rcases p with ⟨x, t⟩
-    rcases hp with ⟨hx, htmem⟩
-    have ht' : t = t₀ := by simpa using htmem
-    subst t
-    exact ⟨⟨hx, ⟨le_rfl, ht.le⟩⟩, ⟨x, t₀⟩, ⟨hx, rfl⟩, rfl⟩
-  obtain ⟨V, hVopen, hVtarget, hVsub⟩ := mem_nhdsSetWithin.mp hpre
-  obtain ⟨Ux, Vt, hUxopen, hVtopen, hKUx, ht₀Vt, hUV⟩ :=
-    generalized_tube_lemma hK isCompact_singleton hVopen hVtarget
-  obtain ⟨ε, hεpos, hεsub⟩ := Metric.mem_nhds_iff.mp (hVtopen.mem_nhds (ht₀Vt rfl))
-  refine ⟨min (ε / 2) (T - t₀), lt_min (by positivity) (sub_pos.mpr ht), min_le_right _ _, ?_⟩
-  intro x hx t htI
-  have htt : t ∈ Vt := by
-    refine hεsub ?_
-    rw [Metric.mem_ball, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr htI.1)]
-    have htminus : t - t₀ ≤ min (ε / 2) (T - t₀) := by linarith [htI.2]
-    have hτ : min (ε / 2) (T - t₀) < ε :=
-      lt_of_le_of_lt (min_le_left _ _) (by linarith)
-    exact lt_of_le_of_lt htminus hτ
-  have htT : t ∈ Icc t₀ T := by
-    refine ⟨htI.1, ?_⟩
-    linarith [htI.2, min_le_right (ε / 2) (T - t₀)]
-  exact hVsub ⟨hUV ⟨hKUx hx, htt⟩, ⟨hx, htT⟩⟩
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem curveShorteningImmersedPersistence :
     CurveShorteningImmersedPersistence (I := I) (M := M) := by
@@ -96,9 +60,10 @@ theorem curveShorteningImmersedPersistence :
   have hF : ContinuousOn F ((Icc (0 : ℝ) 1) ×ˢ Icc t₀ T) :=
     (CurveMap.Field.smoothOn_X c (Icc t₀ T) hc).continuousOn.mono
       (Set.prod_mono (subset_univ _) Subset.rfl)
-  obtain ⟨τ, hτpos, hτle, hτ⟩ :=
-    exists_eventually_forall_mem_of_isCompact isCompact_Icc ht hU hF
-      (fun x _ => hX₀ x)
+  obtain ⟨τ, hτpos, hτT, hτ⟩ :=
+    isCompact_Icc.exists_pos_forall_mem_on_Icc ht (f := fun t x => F (x, t)) hU
+      (hF.comp continuous_swap.continuousOn fun _ h => ⟨h.2, h.1⟩) (fun x _ => hX₀ x)
+  have hτle : τ ≤ T - t₀ := by linarith
   refine ⟨τ, hτpos, hτle, ?_⟩
   intro x t htI
   obtain ⟨y, hyI, hyx⟩ := AddCircle.eq_coe_Ico (x : AddCircle (1 : ℝ))
@@ -121,7 +86,7 @@ theorem curveShorteningImmersedPersistence :
     rw [harg]
     exact ((hXper.int_mul n) x).symm
   rw [hXyx]
-  exact hτ y (⟨hyI.1, hyI.2.le⟩) t htI
+  exact hτ t htI y ⟨hyI.1, hyI.2.le⟩
 
 namespace CurveMap
 

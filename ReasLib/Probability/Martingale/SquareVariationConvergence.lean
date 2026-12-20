@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -278,7 +279,7 @@ public theorem ae_tendsto_limitProcess_of_bddAbove_squareVariation
     -- Proof comment: on the trimmed full-measure existence event, `g'` picks the pathwise limit.
     filter_upwards [ae_exists_limit_trim_of_ae_exists_limit
       (X := X) (ℱ := ℱ) (μ := μ) hX hAe] with ω hω
-    simp_rw [g', dif_pos hω]
+    simp_rw [g', dite_eq_left hω]
     exact hω.choose_spec
   have hg'm : AEStronglyMeasurable[⨆ n, ℱ n] g' (μ.trim hle) :=
     (@aemeasurable_of_tendsto_metrizable_ae' _ _ (⨆ n, ℱ n) _ _ _ _ _ _ _

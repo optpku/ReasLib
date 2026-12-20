@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Remainder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.QuadraticTensor
@@ -60,12 +66,9 @@ private theorem routeProdSq (g : SmoothRiemannianMetric I M) (σ : Fin 8 ≃ Fin
         ((tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x).domDomCongr σ) =
       normSq0S (I := I) g x 4 (A x) * normSq0S (I := I) g x 4 (B x) := by
   classical
-  obtain ⟨basis, hON⟩ := quad_onFrame (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
-  rw [Tensor0SBundle.normSq0S_domDomCongr (I := I) g x basis hinv σ]
-  exact normSq0S_product (I := I) g x basis hinv A B
+  rw [Tensor0SBundle.normSq0S_domDomCongr (I := I) g x σ]
+  rw [tensor0SField_product_eq]
+  exact normSq0S_prod g x (A x) (B x)
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_norm_sq_le (g : SmoothRiemannianMetric I M) (σ : Fin 8 ≃ Fin 8)

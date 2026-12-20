@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Height.OneDeterminant
 import ReasLib.NumberTheory.Automorphic.CuspForms.Trace.BadShare
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.CrudeEnergy

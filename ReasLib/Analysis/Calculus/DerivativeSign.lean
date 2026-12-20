@@ -2,12 +2,14 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.DerivativeTest
 
 /-!
 # Derivative signs and monotonicity
@@ -145,3 +147,14 @@ public lemma exists_posInterval_lt_zero_of_hasDerivAt_neg_zero {g : ℝ → ℝ}
   refine ⟨δ, hδ, ?_⟩
   intro α hα hαδ
   simpa only [h0] using hlt hα hαδ
+
+/-- A strict derivative test with the derivative supplied explicitly.
+It suffices to check its sign in the open interval. -/
+public theorem Real.pos_of_pos_deriv {f g : ℝ → ℝ} {u : ℝ} (hu : 0 < u) (hf : f 0 = 0)
+    (hd : ∀ x ∈ Set.Icc 0 u, HasDerivAt f (g x) x)
+    (hg : ∀ x ∈ Set.Ioo 0 u, 0 < g x) : 0 < f u := by
+  obtain ⟨x, hx, e⟩ := exists_hasDerivAt_eq_slope f g hu
+    (fun x hx ↦ (hd x hx).continuousAt.continuousWithinAt)
+    (fun x hx ↦ hd x ⟨hx.1.le, hx.2.le⟩)
+  rw [hf, sub_zero, sub_zero] at e
+  exact (div_pos_iff_of_pos_right hu).mp (e ▸ hg x hx)

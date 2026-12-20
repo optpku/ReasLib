@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -451,7 +452,7 @@ lemma zeroDimensionalExposedFaces_encard_le
             exists_oneDimensional_exposed_superface hQ hF.2.1 hF.1 hF.2.2 hQ_dim_pos
           exact ⟨G, ⟨hG_exposed, hG_dim⟩, hFG⟩
         · intro G hG
-          simpa only [vertices, Set.mem_setOf_eq, and_assoc, and_left_comm, and_comm] using
+          simpa only [vertices, Set.mem_ofPred_eq, and_assoc, and_left_comm, and_comm] using
             oneDimensionalExposedFace_zeroSubfaces_encard_le_two
               hQ hG.1 hG.2
       calc
@@ -1057,7 +1058,7 @@ lemma ambientTopExposedFaces_encard_le
           have hcodimG : polyhedronDim G + 2 = polyhedronDim Q := by
             have hGdim_eq : polyhedronDim G = d - 2 := hG.2
             omega
-          simpa only [facets, Set.mem_setOf_eq] using
+          simpa only [facets, Set.mem_ofPred_eq] using
             codimTwoExposedFace_superfacets_encard_le_two
               ⟨m, A, b, hQeq⟩ hG_nonempty hG.1 hcodimG
       calc

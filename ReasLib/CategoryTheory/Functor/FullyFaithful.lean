@@ -4,28 +4,51 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/CategoryTheory/Endomorphism.lean
+-/
+
 module
 
-public import Mathlib.CategoryTheory.Functor.FullyFaithful
-public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Algebra.Algebra.Equiv
+public import Mathlib.CategoryTheory.Linear.LinearFunctor
 
 /-!
-# Fully Faithful Functors from Bijective Hom Maps
+# Endomorphism rings under fully faithful functors
 
-This leaf packages a family of bijective maps on Hom sets as Mathlib's concrete
-`Functor.FullyFaithful` structure.  It is independent of additive, linear, shifted, or
-triangulated structure.
+A fully faithful functor `F` induces an isomorphism `End X ≃ End (F.obj X)`. Mathlib records
+the multiplicative version `CategoryTheory.Functor.FullyFaithful.mulEquivEnd`; this file upgrades
+it to a ring isomorphism (for additive functors between preadditive categories) and to an
+`R`-algebra isomorphism (for `R`-linear functors between `R`-linear categories).
 -/
 
 @[expose] public section
 
-noncomputable section
-
-universe vC uC vD uD
-
 namespace CategoryTheory.Functor.FullyFaithful
 
-variable {C : Type uC} {D : Type uD}
-variable [Category.{vC} C] [Category.{vD} D]
+open CategoryTheory.Linear
+
+universe v₁ v₂ u₁ u₂
+
+variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+  [Preadditive C] [Preadditive D] {F : C ⥤ D} [F.Additive] (hF : F.FullyFaithful) (X : C)
+
+/-- `mulEquivEnd` as an isomorphism between endomorphism rings. -/
+@[simps!]
+noncomputable def ringEquivEnd : End X ≃+* End (F.obj X) where
+  __ := hF.mulEquivEnd X
+  map_add' _ _ := by ext; simp [mulEquivEnd]
+
+/-- `mulEquivEnd` as an isomorphism between endomorphism algebras. -/
+@[simps!]
+noncomputable def algEquivEnd (R : Type*) [CommSemiring R] [CategoryTheory.Linear R C]
+    [CategoryTheory.Linear R D] [F.Linear R] : End X ≃ₐ[R] End (F.obj X) where
+  __ := hF.ringEquivEnd X
+  commutes' r := by
+    ext
+    simp [Algebra.algebraMap_eq_smul_one]
 
 end CategoryTheory.Functor.FullyFaithful

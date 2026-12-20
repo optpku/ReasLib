@@ -1,7 +1,18 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
-open DifferentialGeometry.Analysis.Spectral
+
+/-! # Covariant differentiation on the Sobolev scale
+
+Restriction from any admissible source order is built into the operator.
+The sharp smooth-core estimate therefore suffices at every higher order.
+-/
 
 noncomputable section
 
@@ -15,7 +26,7 @@ namespace Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Sobolev
+open DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Spectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -30,46 +41,31 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private noncomputable def iterCovGradCcLin
     (g : SmoothRiemannianMetric I M) (s j : ℕ) :
     SmoothCcTensor g 0 s →ₗ[ℝ] SmoothCcTensor g 0 (s + j) where
-  toFun := iteratedCovGrad (I := I) g 0 s j
-  map_add' := iteratedCovGrad_add (I := I) (M := M) g 0 s j
-  map_smul' := iteratedCovGrad_smul (I := I) (M := M) g 0 s j
+  toFun := iteratedCovGrad g 0 s j
+  map_add' := iteratedCovGrad_add g 0 s j
+  map_smul' := iteratedCovGrad_smul g 0 s j
 
-noncomputable def iterCovGradHs
-    (g : SmoothRiemannianMetric I M) (s j k : ℕ) :
-    TensorHs (I := I) (M := M) g 0 s ((k : ℝ) + (j : ℝ)) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 (s + j) (k : ℝ) :=
-  ((ccToHsLin (I := I) (M := M) g (s + j) (k : ℝ)).comp
-      (iterCovGradCcLin (I := I) (M := M) g s j)).extendOfNorm
-    (ccToHsLin (I := I) (M := M) g s ((k : ℝ) + (j : ℝ)))
+/-- The `j`-fold derivative of a rank-`s` covariant tensor, with values
+in Hᵏ and input regularity at least `k + j`. -/
+def iterCovGradHs (g : SmoothRiemannianMetric I M) (s j k : ℕ) {σ : ℝ}
+    (h : ((k + j : ℕ) : ℝ) ≤ σ) :
+    TensorHs g 0 s σ →L[ℝ] TensorHs g 0 (s + j) (k : ℝ) :=
+  (((ccToHsLin g (s + j) (k : ℝ)).comp
+    (iterCovGradCcLin g s j)).extendOfNorm
+      (ccToHsLin g s ((k + j : ℕ) : ℝ))).comp (tensorHsInclusion h)
 
 theorem iterCovGradHs_apply_ccTensorToHs
-    (g : SmoothRiemannianMetric I M) (s j k : ℕ)
-    (W : SmoothCcTensor g 0 s) :
-    iterCovGradHs (I := I) (M := M) g s j k
-        (ccTensorToHs (I := I) (M := M) g s ((k : ℝ) + (j : ℝ)) W) =
-      ccTensorToHs (I := I) (M := M) g (s + j) (k : ℝ)
-        (iteratedCovGrad (I := I) g 0 s j W) := by
-  have hdense : DenseRange
-      (ccToHsLin (I := I) (M := M) g s ((k : ℝ) + (j : ℝ))) :=
-    ccToHsLin_dense (I := I) (M := M) g s (by positivity)
-  obtain ⟨C, _, hC⟩ := ccGrad_le (I := I) (M := M) g s j k
-  change
-    (((ccToHsLin (I := I) (M := M) g (s + j) (k : ℝ)).comp
-        (iterCovGradCcLin (I := I) (M := M) g s j)).extendOfNorm
-      (ccToHsLin (I := I) (M := M) g s ((k : ℝ) + (j : ℝ))))
-        ((ccToHsLin (I := I) (M := M) g s ((k : ℝ) + (j : ℝ))) W) =
-      ((ccToHsLin (I := I) (M := M) g (s + j) (k : ℝ)).comp
-        (iterCovGradCcLin (I := I) (M := M) g s j)) W
-  apply LinearMap.extendOfNorm_eq hdense
-  refine ⟨C, ?_⟩
-  intro S
-  change
-    ‖ccTensorToHs (I := I) (M := M) g (s + j) (k : ℝ)
-        (iteratedCovGrad (I := I) g 0 s j S)‖ ≤
-      C * ‖ccTensorToHs (I := I) (M := M) g s ((k : ℝ) + (j : ℝ)) S‖
-  have hkj : ((k + j : ℕ) : ℝ) = (k : ℝ) + (j : ℝ) := by norm_num
-  rw [← hkj]
-  exact hC S
+    (g : SmoothRiemannianMetric I M) (s j k : ℕ) {σ : ℝ}
+    (h : ((k + j : ℕ) : ℝ) ≤ σ) (W : SmoothCcTensor g 0 s) :
+    iterCovGradHs g s j k h (ccTensorToHs g s σ W) =
+      ccTensorToHs g (s + j) (k : ℝ) (iteratedCovGrad g 0 s j W) := by
+  rw [iterCovGradHs, ContinuousLinearMap.comp_apply, tensorHsInclusion_ccTensorToHs]
+  let A := (ccToHsLin g (s + j) (k : ℝ)).comp (iterCovGradCcLin g s j)
+  let B := ccToHsLin g s ((k + j : ℕ) : ℝ)
+  change A.extendOfNorm B (B W) = A W
+  apply LinearMap.extendOfNorm_eq (ccToHsLin_dense g s (by positivity))
+  obtain ⟨C, _, hC⟩ := ccGrad_le g s j k
+  exact ⟨C, hC⟩
 
 end Spectral
 end Analysis

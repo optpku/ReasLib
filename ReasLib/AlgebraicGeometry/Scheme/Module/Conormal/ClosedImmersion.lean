@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.Topology.Sheaves.Sheafify
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.BaseChange
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.ChangeOfPresentation
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Restrict

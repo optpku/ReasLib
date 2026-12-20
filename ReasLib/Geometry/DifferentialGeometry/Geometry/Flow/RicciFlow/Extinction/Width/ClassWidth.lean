@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.LocalComparison
 import Mathlib.Topology.Sequences
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
@@ -28,7 +35,6 @@ theorem regularFamily_area_bddAbove (g : SmoothRiemannianMetric I Q)
     BddAbove (Set.range (fun k => regularLeastArea g (Γ k))) :=
   (isCompact_range ((continuous_regularLeastArea g).comp Γ.continuous)).bddAbove
 
-
 def familyMaximum (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) : ℝ :=
   sSup (Set.range (fun k => regularLeastArea g (Γ k)))
@@ -37,7 +43,6 @@ theorem regularLeastArea_le_familyMaximum (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) (k : Sphere 2) :
     regularLeastArea g (Γ k) ≤ familyMaximum g Γ :=
   le_csSup (regularFamily_area_bddAbove g Γ) ⟨k, rfl⟩
-
 
 theorem familyMaximum_attained (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) :
@@ -55,11 +60,9 @@ theorem familyMaximum_nonneg (g : SmoothRiemannianMetric I Q)
   rw [hk]
   exact regularLeastArea_nonneg g (Γ k)
 
-
 def regularAreaMap (g : SmoothRiemannianMetric I Q) :
     C(ContractibleRegularLoop (I := I) (Q := Q), ℝ) :=
   ⟨regularLeastArea g, continuous_regularLeastArea g⟩
-
 
 theorem familyMaximum_eq_norm (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) :
@@ -74,14 +77,12 @@ theorem familyMaximum_eq_norm (g : SmoothRiemannianMetric I Q)
       Real.norm_eq_abs, abs_of_nonneg (regularLeastArea_nonneg g (Γ k))] using
       regularLeastArea_le_familyMaximum g Γ k
 
-
 theorem continuous_familyMaximum (g : SmoothRiemannianMetric I Q) :
     Continuous (familyMaximum g : RegularFamily (I := I) (Q := Q) (Sphere 2) → ℝ) := by
   have h : Continuous (fun Γ : RegularFamily (I := I) (Q := Q) (Sphere 2) =>
       ‖(regularAreaMap g).comp Γ‖) :=
     continuous_norm.comp (ContinuousMap.continuous_postcomp (regularAreaMap g))
   exact h.congr fun Γ => (familyMaximum_eq_norm g Γ).symm
-
 
 def representativeMaxima (g : SmoothRiemannianMetric I Q)
     (ξ : FreeContractibleSphereClass Q) : Set ℝ :=
@@ -98,7 +99,6 @@ theorem representativeMaxima_bddBelow (g : SmoothRiemannianMetric I Q)
   rintro _ ⟨Γ, rfl⟩
   exact familyMaximum_nonneg g Γ.1
 
-
 def classWidth (g : SmoothRiemannianMetric I Q) (ξ : FreeContractibleSphereClass Q) : ℝ :=
   sInf (representativeMaxima g ξ)
 
@@ -113,7 +113,6 @@ theorem classWidth_le_familyMaximum (g : SmoothRiemannianMetric I Q)
     classWidth g ξ ≤ familyMaximum g Γ.1 :=
   csInf_le (representativeMaxima_bddBelow g ξ) ⟨Γ, rfl⟩
 
-
 theorem familyMaximum_le_mul (g h : SmoothRiemannianMetric I Q) {c : ℝ} (hc : 0 ≤ c)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2))
     (hpoint : ∀ k, regularLeastArea h (Γ k) ≤ c * regularLeastArea g (Γ k)) :
@@ -122,7 +121,6 @@ theorem familyMaximum_le_mul (g h : SmoothRiemannianMetric I Q) {c : ℝ} (hc : 
   rintro _ ⟨k, rfl⟩
   exact (hpoint k).trans
     (mul_le_mul_of_nonneg_left (regularLeastArea_le_familyMaximum g Γ k) hc)
-
 
 theorem classWidth_le_mul (g h : SmoothRiemannianMetric I Q) {c : ℝ} (hc : 0 < c)
     (ξ : FreeContractibleSphereClass Q)
@@ -137,7 +135,6 @@ theorem classWidth_le_mul (g h : SmoothRiemannianMetric I Q) {c : ℝ} (hc : 0 <
   have h := (div_le_iff₀ hc).mp hlower
   simpa only [mul_comm] using h
 
-
 theorem exists_representative_maximum_lt (g : SmoothRiemannianMetric I Q)
     (ξ : FreeContractibleSphereClass Q) {η : ℝ} (hη : 0 < η) :
     ∃ Γ : RegularRepresentative (I := I) ξ, familyMaximum g Γ.1 < classWidth g ξ + η := by
@@ -147,7 +144,6 @@ theorem exists_representative_maximum_lt (g : SmoothRiemannianMetric I Q)
       lt_add_of_pos_right _ hη)
   exact ⟨Γ, hΓ⟩
 
-
 def nullFamilyClass (q : Q) : FreeContractibleSphereClass Q :=
   DifferentialGeometry.Topology.FreeHomotopyClass.mk (ContinuousMap.const (Sphere 2)
     (⟨DifferentialGeometry.Topology.FreeLoop.constants q, ContinuousMap.nullhomotopic_of_constant q⟩ : DifferentialGeometry.Topology.contractibleLoop Q))
@@ -155,17 +151,16 @@ def nullFamilyClass (q : Q) : FreeContractibleSphereClass Q :=
 def constantRegularRepresentative (q : Q) : RegularRepresentative (I := I) (nullFamilyClass q) :=
   ⟨ContinuousMap.const (Sphere 2) (constantContractibleRegularLoop q), rfl⟩
 
-omit connectedQ in
+omit connectedQ compactQ t2Q boundarylessI finiteDimensionalE in
 theorem regularLeastArea_constant (g : SmoothRiemannianMetric I Q) (q : Q) :
     regularLeastArea g (constantContractibleRegularLoop q) = 0 :=
-  leastArea_const g q
+  Geometry.leastSpanningArea_constant g q
 
-omit connectedQ in
+omit connectedQ compactQ t2Q boundarylessI finiteDimensionalE in
 theorem familyMaximum_constant (g : SmoothRiemannianMetric I Q) (q : Q) :
     familyMaximum g (constantRegularRepresentative (I := I) q).1 = 0 := by
   unfold familyMaximum constantRegularRepresentative
   simp only [ContinuousMap.const_apply, regularLeastArea_constant, Set.range_const, csSup_singleton]
-
 
 theorem classWidth_null (g : SmoothRiemannianMetric I Q) (q : Q) :
     classWidth g (nullFamilyClass q) = 0 := by
@@ -274,41 +269,8 @@ theorem eventually_uniform_relative_metric_bound
     (t₀ : D.carrier) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t : D.carrier in 𝓝 t₀, ∀ q (v : TangentSpace I q),
       |(g t).inner q v v - (g t₀).inner q v v| ≤ ε * (g t₀).inner q v v := by
-  let U := MetricUnitTangent (I := I) (M := Q) (g t₀)
-  let : CompactSpace U := isCompact_univ_iff.mp (metricUnit_compact (g t₀))
-  let F : D.carrier → C(U, ℝ) := fun t =>
-    ⟨fun p => (g t).inner p.1.proj p.1.2 p.1.2,
-      (metricQuad_cont (g t)).comp continuous_subtype_val⟩
-  have hF : Continuous F := by
-    apply ContinuousMap.continuous_of_continuous_uncurry
-    change Continuous (fun p : D.carrier × U =>
-      (g p.1).inner p.2.1.proj p.2.1.2 p.2.1.2)
-    have hquad := DifferentialGeometry.Geometry.Curvature.tensor0SFamily_quadCont hg.metricTensor_cont
-    have hc := hquad.comp (continuous_fst.prodMk
-      (continuous_subtype_val.comp continuous_snd :
-        Continuous (fun p : D.carrier × U => p.2.1)))
-    convert hc using 1
-    ext p
-    simp only [Function.comp_apply, quad02, Tensor0SBundle.metricTensorField_apply]
-    rfl
-  have hclose := (Metric.tendsto_nhds.mp (hF.tendsto t₀)) ε hε
-  filter_upwards [hclose] with t ht
-  have heval (q : Q) (v : TangentSpace I q) :
-      quad02 (Tensor0SBundle.metricTensorField (g t) q -
-        Tensor0SBundle.metricTensorField (g t₀) q) v =
-      (g t).inner q v v - (g t₀).inner q v v := by
-    unfold quad02
-    rw [sub_apply, Tensor0SBundle.metricTensorField_apply,
-      Tensor0SBundle.metricTensorField_apply]
-  have hall := unitAbsBound_to_all (g t₀)
-    (fun q => Tensor0SBundle.metricTensorField (g t) q -
-      Tensor0SBundle.metricTensorField (g t₀) q) (C := ε) (by
-    intro p
-    have hp := (ContinuousMap.dist_apply_le_dist p).trans_lt ht
-    rw [heval]
-    convert! hp.le using 1)
-  simpa only [heval] using hall
-
+  exact Geometry.eventually_metric_quad_error (fun t : D.carrier ↦ g t)
+    (Geometry.Curvature.metricTimeBundleQuad_cont_of_metricFamilySmoothOn g hg (fun _ hx ↦ hx)) t₀ hε
 
 theorem classWidth_relative_metric_bound (g h : SmoothRiemannianMetric I Q)
     {δ : ℝ} (hδ : 0 ≤ δ) (hδone : δ < 1)
@@ -329,30 +291,6 @@ theorem classWidth_relative_metric_bound (g h : SmoothRiemannianMetric I Q)
     (Real.sqrt_le_sqrt (by linarith)) hquad ξ
   rw [Real.sq_sqrt hminus.le, Real.sq_sqrt hplus] at hw
   exact abs_le.mpr ⟨by nlinarith [hw.1], by nlinarith [hw.2]⟩
-
-
-omit connectedQ in
-theorem leastArea_relative_metric_bound (g h : SmoothRiemannianMetric I Q)
-    {δ : ℝ} (hδ : 0 ≤ δ) (hδone : δ < 1)
-    (hmetric : ∀ q (v : TangentSpace I q),
-      |h.inner q v v - g.inner q v v| ≤ δ * g.inner q v v)
-    (γ : DifferentialGeometry.Topology.freeLoop Q) (hctr : ContinuousMap.Nullhomotopic γ)
-    (hlipg : IsLipschitzLoop g γ) (hliph : IsLipschitzLoop h γ) :
-    |leastArea h γ hctr hliph - leastArea g γ hctr hlipg| ≤
-      δ * leastArea g γ hctr hlipg := by
-  have hminus : 0 < 1 - δ := sub_pos.mpr hδone
-  have hplus : 0 ≤ 1 + δ := by linarith
-  have hquad : ∀ q (v : TangentSpace I q),
-      (Real.sqrt (1 - δ)) ^ 2 * g.inner q v v ≤ h.inner q v v ∧
-      h.inner q v v ≤ (Real.sqrt (1 + δ)) ^ 2 * g.inner q v v := by
-    intro q v
-    rw [Real.sq_sqrt hminus.le, Real.sq_sqrt hplus]
-    obtain ⟨hl, hu⟩ := abs_le.mp (hmetric q v)
-    constructor <;> nlinarith
-  have ha := leastArea_metric_comparison g h (Real.sqrt_pos.mpr hminus)
-    (Real.sqrt_le_sqrt (by linarith)) hquad γ hctr hlipg hliph
-  rw [Real.sq_sqrt hminus.le, Real.sq_sqrt hplus] at ha
-  exact abs_le.mpr ⟨by nlinarith [ha.1], by nlinarith [ha.2]⟩
 
 include finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
 theorem continuousOn_classWidth_metricFamily
@@ -380,56 +318,18 @@ theorem continuousOn_classWidth_metricFamily
   exact (classWidth_relative_metric_bound (g t₀) (g t) hδ.le hδone ht ξ).trans_lt hδA
 
 omit connectedQ in
-include finiteDimensionalE boundarylessI t2Q compactQ in
-theorem continuousOn_leastArea_metricFamily
-    (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval)
-    (g : ℝ → SmoothRiemannianMetric I Q)
-    (hg : DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn D g)
-    (g₀ : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.freeLoop Q)
-    (hctr : ContinuousMap.Nullhomotopic γ) (hlip : IsLipschitzLoop g₀ γ) :
-    ContinuousOn (fun t => leastArea (g t) γ hctr
-      ((isLipschitzLoop_metric_iff g₀ (g t) γ).mp hlip)) D.carrier := by
-  let hLip (t : ℝ) := (isLipschitzLoop_metric_iff g₀ (g t) γ).mp hlip
-  apply continuousOn_iff_continuous_domRestrict.mpr
-  rw [continuous_iff_continuousAt]
-  intro t₀
-  apply Metric.tendsto_nhds.mpr
-  intro ε hε
-  let A := leastArea (g t₀) γ hctr (hLip t₀)
-  have hA : 0 ≤ A := leastArea_nonneg (g t₀) γ hctr (hLip t₀)
-  let δ := min (1 / 2 : ℝ) (ε / (A + 1))
-  have hδ : 0 < δ := lt_min (by norm_num) (div_pos hε (by positivity))
-  have hδone : δ < 1 := (min_le_left _ _).trans_lt (by norm_num)
-  have hδA : δ * A < ε := by
-    have hh := (le_div_iff₀ (show 0 < A + 1 by positivity)).mp
-      (show δ ≤ ε / (A + 1) from min_le_right _ _)
-    nlinarith
-  filter_upwards [eventually_uniform_relative_metric_bound D g hg t₀ hδ] with t ht
-  rw [Real.dist_eq]
-  exact (leastArea_relative_metric_bound (g t₀) (g t) hδ.le hδone ht γ hctr
-    (hLip t₀) (hLip t)).trans_lt hδA
-
-
-omit connectedQ in
 theorem regularLeastArea_relative_metric_bound (g h : SmoothRiemannianMetric I Q)
-    {δ : ℝ} (hδ : 0 ≤ δ) (hδone : δ < 1)
+    {δ : ℝ} (hδ : 0 < δ) (hδone : δ < 1)
     (hmetric : ∀ q (v : TangentSpace I q),
       |h.inner q v v - g.inner q v v| ≤ δ * g.inner q v v)
     (γ : ContractibleRegularLoop (I := I) (Q := Q)) :
     |regularLeastArea h γ - regularLeastArea g γ| ≤ δ * regularLeastArea g γ := by
-  have hminus : 0 < 1 - δ := sub_pos.mpr hδone
-  have hplus : 0 ≤ 1 + δ := by linarith
-  have hquad : ∀ q (v : TangentSpace I q),
-      (Real.sqrt (1 - δ)) ^ 2 * g.inner q v v ≤ h.inner q v v ∧
-      h.inner q v v ≤ (Real.sqrt (1 + δ)) ^ 2 * g.inner q v v := by
-    intro q v
-    rw [Real.sq_sqrt hminus.le, Real.sq_sqrt hplus]
-    obtain ⟨hl, hu⟩ := abs_le.mp (hmetric q v)
-    constructor <;> nlinarith
-  have harea := regularLeastArea_metric_comparison g h (Real.sqrt_pos.mpr hminus)
-    (Real.sqrt_le_sqrt (by linarith)) hquad γ
-  rw [Real.sq_sqrt hminus.le, Real.sq_sqrt hplus] at harea
-  exact abs_le.mpr ⟨by nlinarith [harea.1], by nlinarith [harea.2]⟩
+  apply Geometry.leastSpanningArea_metric_relative_error g h hδ hδone _ _
+    γ.1.toContinuousLoop
+  · intro q v
+    linarith [(abs_le.mp (hmetric q v)).1]
+  · intro q v
+    linarith [(abs_le.mp (hmetric q v)).2]
 
 omit connectedQ in
 theorem tendsto_regularLeastArea_of_uniform_metric
@@ -474,7 +374,7 @@ theorem tendsto_regularLeastArea_of_uniform_metric
           |regularLeastArea g (γseq j) - regularLeastArea g γ| := abs_sub_le _ _ _
     _ ≤ δ * regularLeastArea g (γseq j) +
         |regularLeastArea g (γseq j) - regularLeastArea g γ| :=
-      add_le_add (regularLeastArea_relative_metric_bound g (gseq j) hδ.le hδone hj
+      add_le_add (regularLeastArea_relative_metric_bound g (gseq j) hδ hδone hj
         (γseq j)) le_rfl
     _ < δ * B + ε / 2 :=
       add_lt_add_of_le_of_lt (mul_le_mul_of_nonneg_left hBbound hδ.le) hhalf
@@ -528,7 +428,7 @@ theorem continuousOn_regularLeastArea_family [Nonempty Q]
   have hbdd : regularLeastArea (g t₀.1) (Γ t.1) ≤ A + 1 := by
     have h := (abs_le.mp hloop').2
     linarith
-  have hrel := regularLeastArea_relative_metric_bound (g t₀.1) (g t.1) hδ.le hδone ht
+  have hrel := regularLeastArea_relative_metric_bound (g t₀.1) (g t.1) hδ hδone ht
     (Γ t.1)
   calc |regularLeastArea (g t.1) (Γ t.1) - A| ≤
       |regularLeastArea (g t.1) (Γ t.1) - regularLeastArea (g t₀.1) (Γ t.1)| +

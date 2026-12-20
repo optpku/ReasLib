@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.CovariantDerivative.Variation.TwoParameterFields
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.CovariantDerivative.Variation.ChainRule
-import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SmoothGerm
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
@@ -82,8 +88,7 @@ private theorem exists_smooth_exp
   have hc : ∀ i, ∃ f : Real -> Real,
       ContMDiff 𝓘(Real, Real) 𝓘(Real, Real) ∞ f ∧
         f =ᶠ[𝓝 t] cLocal i :=
-    fun i => exists_contMDiff_eventuallyEq_of_contMDiffOn (I := 𝓘(Real, Real))
-      hUopen htU (hcLocalOn i)
+    fun i => (hcLocalOn i).exists_contMDiff_eventuallyEq hUopen htU
   choose c hcsm hceq using hc
   have hγcont : ContinuousAt γ t := hγ.continuous.continuousAt
   have hBcurve :

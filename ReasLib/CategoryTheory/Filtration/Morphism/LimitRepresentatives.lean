@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -25,10 +32,10 @@ noncomputable section
 universe u v
 
 namespace CategoryTheory
-namespace DecreasingFilteredObject.Hom
+namespace FilteredObject.Hom
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable {X Y : DecreasingFilteredObject C}
+variable {X Y : FilteredObject C ℤᵒᵖ}
 
 /-- Explicit eventual boundary and cycle representatives of a filtered morphism, together with
 their universal extremal properties.  Cycles live in the source and boundaries live in the
@@ -36,9 +43,9 @@ target, so this owner applies to arbitrary filtered morphisms rather than only e
 @[stacks 012I "explicit limit representatives of a filtered morphism"]
 structure LimitRepresentatives (f : X ⟶ Y) where
   /-- The eventual boundary representative at a filtration index. -/
-  boundary : ℤ → Subobject Y.obj
+  boundary : ℤ → Subobject Y.X
   /-- The eventual cycle representative at a filtration index. -/
-  cycle : ℤ → Subobject X.obj
+  cycle : ℤ → Subobject X.X
   /-- The eventual boundary is the least upper bound of all finite boundary representatives. -/
   boundary_isLUB (p : ℤ) :
     IsLUB (Set.range fun r : ℕ ↦ f.boundaryRepresentative r p) (boundary p)
@@ -59,5 +66,5 @@ end Canonical
 
 end LimitRepresentatives
 
-end DecreasingFilteredObject.Hom
+end FilteredObject.Hom
 end CategoryTheory

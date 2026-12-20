@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.SlotPermutation
@@ -14,9 +20,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -547,6 +551,31 @@ private lemma unitModel_covGrad_apply
     (unitTensor (I := I) (M := M) x) v
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+/-- Differentiation adds a fixed leading slot to a covariant permutation. -/
+theorem unitModel_covGrad_domDomCongr
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
+    (S S' : SmoothCcTensor g 0 s)
+    (h : ∀ y : M, unitModel g s S' y =
+      ContinuousMultilinearMap.domDomCongr σ (unitModel g s S y)) (x : M) :
+    unitModel g (s + 1) (covGrad g 0 s S') x =
+      ContinuousMultilinearMap.domDomCongr (Equiv.Perm.decomposeFin.symm (0, σ))
+        (unitModel g (s + 1) (covGrad g 0 s S) x) := by
+  apply ContinuousMultilinearMap.ext
+  intro v
+  rw [unitModel_covGrad_apply g s S' x v, ContinuousMultilinearMap.domDomCongr_apply,
+    unitModel_covGrad_apply g s S x (fun k => v ((Equiv.Perm.decomposeFin.symm (0, σ)) k)),
+    tensorCovDerivAt_unit_toModel_domDomCongr_of_section g s σ S S' h x (v 0),
+    ContinuousMultilinearMap.domDomCongr_apply]
+  have hzero : v ((Equiv.Perm.decomposeFin.symm (0, σ)) (0 : Fin (s + 1))) = v 0 := by
+    rw [Equiv.Perm.decomposeFin_symm_apply_zero]
+  have htail : (Matrix.vecTail fun k : Fin (s + 1) =>
+      v ((Equiv.Perm.decomposeFin.symm (0, σ)) k)) = fun j : Fin s => Matrix.vecTail v (σ j) := by
+    funext j
+    change v ((Equiv.Perm.decomposeFin.symm (0, σ)) (Fin.succ j)) = v (Fin.succ (σ j))
+    rw [Equiv.Perm.decomposeFin_symm_apply_succ, Equiv.swap_self, Equiv.refl_apply]
+  rw [hzero, htail]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem exists_iteratedCovGrad_unit_toModel_domDomCongr
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
     (S S' : SmoothCcTensor g 0 s)
@@ -565,36 +594,9 @@ theorem exists_iteratedCovGrad_unit_toModel_domDomCongr
   | zero => exact ⟨σ, hSS'⟩
   | succ i ih =>
     obtain ⟨σ', hσ'⟩ := ih
-    refine ⟨Equiv.Perm.decomposeFin.symm (0, σ'), fun x => ?_⟩
-    apply ContinuousMultilinearMap.ext
-    intro v
-    change unitModel (I := I) (M := M) g (s + i + 1)
-        (covGrad (I := I) (M := M) g 0 (s + i)
-          (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S')) x v =
-      ContinuousMultilinearMap.domDomCongr (Equiv.Perm.decomposeFin.symm (0, σ'))
-        (unitModel (I := I) (M := M) g (s + i + 1)
-          (covGrad (I := I) (M := M) g 0 (s + i)
-            (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S)) x) v
-    rw [unitModel_covGrad_apply (I := I) (M := M) g (s + i)
-      (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S') x v]
-    rw [ContinuousMultilinearMap.domDomCongr_apply,
-      unitModel_covGrad_apply (I := I) (M := M) g (s + i)
-        (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S) x
-        (fun k => v ((Equiv.Perm.decomposeFin.symm (0, σ')) k))]
-    rw [tensorCovDerivAt_unit_toModel_domDomCongr_of_section (I := I) (M := M) g (s + i) σ'
-      (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S)
-      (iteratedCovGrad (E := E) (H := H) (I := I) (M := M) g 0 s i S') hσ' x (v 0)]
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    have hzero : v ((Equiv.Perm.decomposeFin.symm (0, σ')) (0 : Fin (s + i + 1))) = v 0 := by
-      rw [Equiv.Perm.decomposeFin_symm_apply_zero]
-    have htail :
-        (Matrix.vecTail fun k : Fin (s + i + 1) =>
-            v ((Equiv.Perm.decomposeFin.symm (0, σ')) k)) =
-          fun j : Fin (s + i) => Matrix.vecTail v (σ' j) := by
-      funext j
-      change v ((Equiv.Perm.decomposeFin.symm (0, σ')) (Fin.succ j)) = v (Fin.succ (σ' j))
-      rw [Equiv.Perm.decomposeFin_symm_apply_succ, Equiv.swap_self, Equiv.refl_apply]
-    rw [hzero, htail]
+    exact ⟨Equiv.Perm.decomposeFin.symm (0, σ'),
+      unitModel_covGrad_domDomCongr g (s + i) σ' (iteratedCovGrad g 0 s i S)
+        (iteratedCovGrad g 0 s i S') hσ'⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in

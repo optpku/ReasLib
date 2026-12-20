@@ -4,14 +4,23 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/RingTheory/Morita/End.lean
+-/
+
 module
 
-public import ReasLib.Algebra.CentralSimple.SimpleModule.Uniqueness
+public import ReasLib.Algebra.CentralSimple.SimpleModule.DirectSum
 public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 public import Mathlib.LinearAlgebra.Matrix.Module
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.SimpleRing.Congr
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import ReasLib.RingTheory.Morita.End
 
 @[expose] public section
 
@@ -24,148 +33,6 @@ description for finite modules.
 -/
 
 universe u v w w' w''
-
-section MatrixModel
-
-open scoped Matrix.Module
-
-variable {K : Type v} [DivisionRing K]
-variable {n : ℕ}
-
-private noncomputable def endSelfToMatrixModuleEnd :
-    Module.End K K →+* Module.End (Matrix (Fin n) (Fin n) K) (Fin n → K) where
-  toFun f := LinearMap.mapMatrixModule (Fin n) f
-  map_one' := by
-    ext v i
-    simp [LinearMap.mapMatrixModule_apply]
-  map_mul' f g := by
-    ext v i
-    simp [LinearMap.mapMatrixModule_apply]
-  map_zero' := by
-    ext v i
-    simp [LinearMap.mapMatrixModule_apply]
-  map_add' f g := by
-    ext v i
-    simp [LinearMap.mapMatrixModule_apply]
-
-private noncomputable def scalarToMatrixModuleEnd :
-    Kᵐᵒᵖ →+* Module.End (Matrix (Fin n) (Fin n) K) (Fin n → K) :=
-  endSelfToMatrixModuleEnd.comp (RingEquiv.moduleEndSelf K).toRingHom
-
-private theorem scalarToMatrixModuleEnd_apply (x : Kᵐᵒᵖ) (v : Fin n → K) :
-    scalarToMatrixModuleEnd x v = fun i ↦ v i * MulOpposite.unop x := by
-  ext i
-  simp [scalarToMatrixModuleEnd, endSelfToMatrixModuleEnd, LinearMap.mapMatrixModule_apply]
-
-private noncomputable def matrixModuleEndScalar (hn : 1 ≤ n)
-    (f : Module.End (Matrix (Fin n) (Fin n) K) (Fin n → K)) : K :=
-  f (Pi.single ⟨0, hn⟩ (1 : K)) ⟨0, hn⟩
-
-private theorem matrixModuleEnd_basis_eq (hn : 1 ≤ n)
-    (f : Module.End (Matrix (Fin n) (Fin n) K) (Fin n → K)) :
-    ∀ i : Fin n,
-      f (Pi.single i (1 : K)) = Pi.single i (matrixModuleEndScalar hn f) := by
-  let i0 : Fin n := ⟨0, hn⟩
-  have h0 : f (Pi.single i0 (1 : K)) = Pi.single i0 (matrixModuleEndScalar hn f) := by
-    simpa [matrixModuleEndScalar, i0, Matrix.Module.single_smul] using
-      (f.map_smul (Matrix.single i0 i0 (1 : K)) (Pi.single i0 (1 : K)))
-  intro i
-  simpa [i0, h0, Matrix.Module.single_smul] using
-    (f.map_smul (Matrix.single i i0 (1 : K)) (Pi.single i0 (1 : K)))
-
-private theorem scalarToMatrixModuleEnd_left_inv (hn : 1 ≤ n) (x : Kᵐᵒᵖ) :
-    matrixModuleEndScalar hn (scalarToMatrixModuleEnd x) = MulOpposite.unop x := by
-  simp [matrixModuleEndScalar, scalarToMatrixModuleEnd_apply]
-
-private theorem scalarToMatrixModuleEnd_right_inv (hn : 1 ≤ n)
-    (f : Module.End (Matrix (Fin n) (Fin n) K) (Fin n → K)) :
-    scalarToMatrixModuleEnd (MulOpposite.op (matrixModuleEndScalar hn f)) = f := by
-  ext v i
-  have hbasis := matrixModuleEnd_basis_eq hn f
-  have hv : v = ∑ j : Fin n, v j • (Pi.single j (1 : K) : Fin n → K) := by
-    ext j
-    simp [Pi.single_apply]
-  have hfv : f v = ∑ j : Fin n, v j • f (Pi.single j (1 : K)) := by
-    ext i
-    rw [hv, map_sum]
-    simp [Pi.single_apply, f.map_smul_of_tower]
-  calc
-    scalarToMatrixModuleEnd (MulOpposite.op (matrixModuleEndScalar hn f)) v i
-        = (fun j ↦ v j * matrixModuleEndScalar hn f) i := by
-            simp [scalarToMatrixModuleEnd_apply]
-    _ = (f v) i := by
-      rw [hfv]
-      simp [hbasis, Pi.single_apply]
-
-private noncomputable def scalarToMatrixModuleEndEquiv (hn : 1 ≤ n) :
-    Kᵐᵒᵖ ≃+* Module.End (Matrix (Fin n) (Fin n) K) (Fin n → K) where
-  toFun := scalarToMatrixModuleEnd
-  invFun f := MulOpposite.op (matrixModuleEndScalar hn f)
-  left_inv x := by
-    apply MulOpposite.unop_injective
-    exact scalarToMatrixModuleEnd_left_inv hn x
-  right_inv := scalarToMatrixModuleEnd_right_inv hn
-  map_mul' := scalarToMatrixModuleEnd.map_mul
-  map_add' := scalarToMatrixModuleEnd.map_add
-
-section
-
-variable {k : Type u} [Field k] [Algebra k K]
-
-private noncomputable def endSelfToMatrixModuleEndAlgHom :
-    Module.End K K →ₐ[k] Module.End (Matrix (Fin n) (Fin n) K) (Fin n → K) where
-  toFun f := LinearMap.mapMatrixModule (Fin n) f
-  map_one' := by
-    ext v i
-    simp [LinearMap.mapMatrixModule_apply]
-  map_mul' f g := by
-    ext v i
-    simp [LinearMap.mapMatrixModule_apply]
-  map_zero' := by
-    ext v i
-    simp [LinearMap.mapMatrixModule_apply]
-  map_add' f g := by
-    ext v i
-    simp [LinearMap.mapMatrixModule_apply]
-  commutes' c := by
-    ext v i
-    simp [LinearMap.mapMatrixModule_apply, Algebra.algebraMap_eq_smul_one]
-
-private noncomputable def scalarToMatrixModuleEndAlgHom :
-    Kᵐᵒᵖ →ₐ[k] Module.End (Matrix (Fin n) (Fin n) K) (Fin n → K) :=
-  endSelfToMatrixModuleEndAlgHom.comp
-    (AlgEquiv.moduleEndSelf k : Kᵐᵒᵖ ≃ₐ[k] Module.End K K).toAlgHom
-
-private noncomputable def scalarToMatrixModuleEndAlgEquiv (hn : 1 ≤ n) :
-    Kᵐᵒᵖ ≃ₐ[k] Module.End (Matrix (Fin n) (Fin n) K) (Fin n → K) :=
-  AlgEquiv.ofRingEquiv (f := scalarToMatrixModuleEndEquiv hn)
-    (fun c ↦ scalarToMatrixModuleEndAlgHom.commutes c)
-/-- For the standard simple module over `Matrix (Fin n) (Fin n) K`, the
-endomorphism ring is `k`-algebra isomorphic to `Kᵐᵒᵖ`. -/
-@[stacks 074E, no_expose]
-noncomputable def matrix_endomorphism_alg_equiv_op (hn : 1 ≤ n) :
-    Module.End (Matrix (Fin n) (Fin n) K) (Fin n → K) ≃ₐ[k] Kᵐᵒᵖ :=
-  (scalarToMatrixModuleEndAlgEquiv hn).symm
-
-/-- Read the right-multiplication scalar from the first standard basis vector. -/
-@[simp]
-theorem matrix_endomorphism_alg_equiv_op_apply (hn : 1 ≤ n)
-    (f : Module.End (Matrix (Fin n) (Fin n) K) (Fin n → K)) :
-    matrix_endomorphism_alg_equiv_op (k := k) hn f =
-      MulOpposite.op (f (Pi.single ⟨0, hn⟩ (1 : K)) ⟨0, hn⟩) := by
-  rfl
-
-/-- A scalar in the opposite ring acts on every vector coordinate on the right. -/
-@[simp]
-theorem matrix_endomorphism_alg_equiv_op_symm_apply (hn : 1 ≤ n)
-    (x : Kᵐᵒᵖ) (v : Fin n → K) :
-    (matrix_endomorphism_alg_equiv_op (k := k) hn).symm x v =
-      fun i ↦ v i * MulOpposite.unop x :=
-  scalarToMatrixModuleEnd_apply x v
-
-end
-
-end MatrixModel
 
 section SimpleModuleEndomorphisms
 
@@ -191,25 +58,13 @@ variable [Module k M] [IsScalarTower k A M]
 omit [IsSimpleRing A] in
 /-- For a simple left `A`-module `M`, the endomorphism skew field
 `Module.End A M` is finite-dimensional over `k`. -/
-@[stacks 074E]
-theorem finiteDimensional_end :
+@[stacks 074E "(5) part 2"]
+instance finiteDimensional_end :
     FiniteDimensional k (Module.End A M) := by
   let _ : FiniteDimensional k M :=
-    IsSimpleModule.finiteDimensional (k := k) (A := A) (M := M)
-  let forgetEnd :
-      Module.End A M →ₗ[k] Module.End k M :=
-    { toFun := fun f ↦
-        { toFun := f
-          map_add' := f.map_add
-          map_smul' := fun c x ↦ by
-            simpa [Algebra.smul_def] using f.map_smul ((algebraMap k A) c) x }
-      map_add' := fun f g ↦ rfl
-      map_smul' := fun c f ↦ rfl }
-  have hforget : Function.Injective forgetEnd := by
-    intro f g hfg
-    ext x
-    exact congrArg (fun h : Module.End k M ↦ h x) hfg
-  exact FiniteDimensional.of_injective forgetEnd hforget
+    Module.Finite.of_isSimpleModule k A M
+  exact FiniteDimensional.of_injective (LinearMap.restrictScalarsₗ (S := A) (M := M) (N := M) (R := k) (R₁ := k))
+    (LinearMap.restrictScalars_injective k)
 
 end IsSimpleModule
 
@@ -265,16 +120,12 @@ noncomputable def centerModuleEndEquiv
       apply Subtype.ext
       simpa [centerToModuleEndCenter] using hfr.symm
 
-theorem simple_module_moduleFinite_over_end'
+theorem IsSimpleModule.moduleFinite_over_end
     (A : Type v) (M : Type w)
     [Ring A] [IsSimpleRing A] [IsArtinianRing A]
     [AddCommGroup M] [Module A M] [IsSimpleModule A M] :
     Module.Finite (Module.End A M) M := by
-  let hA : IsIsotypic A A := IsSimpleRing.isIsotypic A A
-  obtain ⟨n, _, S, _hS, ⟨e⟩⟩ := hA.linearEquiv_fun
-  have hSM : Nonempty (S ≃ₗ[A] M) := IsSimpleModule.nonempty_linearEquiv
-  let eSM : S ≃ₗ[A] M := hSM.some
-  let e' : A ≃ₗ[A] Fin n → M := e.trans <| .piCongrRight fun _ ↦ eSM
+  obtain ⟨n, ⟨e'⟩⟩ := IsSimpleModule.nonempty_linearEquiv_fin_fun (A := A) (M := M) (N := A)
   let v : Fin n → M := e' (1 : A)
   have hspan : Submodule.span (Module.End A M) (Set.range v) = ⊤ := by
     rw [eq_top_iff]
@@ -303,7 +154,7 @@ theorem simple_module_moduleFinite_over_end'
     ((span_range_eq_top_iff_surjective_fintypeLinearCombination (Module.End A M) v).1
       hspan)
 
-noncomputable def module_double_centralizer_of_finite_end'
+noncomputable def IsSimpleModule.doubleCentralizerRingEquiv
     (A : Type v) (M : Type w) [Ring A] [IsSimpleRing A] [AddCommGroup M] [Module A M]
     [Nontrivial M] [IsSemisimpleModule A M] [Module.Finite (Module.End A M) M] :
     A ≃+* Module.End (Module.End A M) M :=
@@ -315,8 +166,7 @@ namespace IsSimpleModule
 /-- The centers of `A` and `Module.End A M` are canonically ring-isomorphic. -/
 @[stacks 074E]
 noncomputable def centerEquiv
-    {k : Type u} {A : Type v} {M : Type w}
-    [Field k] [Ring A] [Algebra k A] [FiniteDimensional k A] [IsSimpleRing A]
+    {A : Type v} {M : Type w} [Ring A] [IsSimpleRing A]
     [AddCommGroup M] [Module A M] [IsSimpleModule A M]
     [IsArtinianRing A] :
     Subring.center A ≃+* Subring.center (Module.End A M) := by
@@ -325,71 +175,15 @@ noncomputable def centerEquiv
   let _ : DecidableEq (Module.End A M) := Classical.decEq _
   let _ : DivisionRing (Module.End A M) := Module.End.instDivisionRing
   let _ : IsSemisimpleRing A := IsSimpleRing.isSemisimpleRing_iff_isArtinianRing.mpr inferInstance
-  let _ : Module.Finite (Module.End A M) M := simple_module_moduleFinite_over_end' A M
+  let _ : Module.Finite (Module.End A M) M := IsSimpleModule.moduleFinite_over_end A M
   let e : A ≃+* Module.End (Module.End A M) M :=
-    module_double_centralizer_of_finite_end' A M
+    IsSimpleModule.doubleCentralizerRingEquiv A M
   exact (Subring.centerCongr e).trans <|
     (centerModuleEndEquiv (Module.End A M) M).symm
 
 end IsSimpleModule
 
-section FiniteFunctionRanks
-
-variable {k : Type u} {V : Type v}
-variable [Field k] [AddCommGroup V] [Module k V] [FiniteDimensional k V]
-
-omit [FiniteDimensional k V] in
-private theorem fin_succ_fun_nonempty_linearEquiv (n : ℕ) :
-    Nonempty ((Fin (n + 1) → V) ≃ₗ[k] V × (Fin n → V)) := by
-  refine ⟨?_⟩
-  refine
-    { toFun := fun f ↦ (f 0, fun i ↦ f i.succ)
-      invFun := fun p i ↦ Fin.cases p.1 p.2 i
-      map_add' := fun f g ↦ rfl
-      map_smul' := fun c f ↦ rfl
-      left_inv := ?_
-      right_inv := ?_ }
-  · intro f
-    ext i
-    cases i using Fin.cases with
-    | zero =>
-        rfl
-    | succ i =>
-        rfl
-  · intro p
-    rcases p with ⟨x, f⟩
-    rfl
-
-private theorem finrank_fin_fun (n : ℕ) :
-    Module.finrank k (Fin n → V) = n * Module.finrank k V := by
-  induction n with
-  | zero =>
-      simp [Module.finrank_pi_fintype]
-  | succ n ih =>
-      obtain ⟨e⟩ := fin_succ_fun_nonempty_linearEquiv (k := k) (V := V) n
-      calc
-        Module.finrank k (Fin (n + 1) → V) = Module.finrank k (V × (Fin n → V)) :=
-          e.finrank_eq
-        _ = Module.finrank k V + Module.finrank k (Fin n → V) := Module.finrank_prod
-        _ = Module.finrank k V + n * Module.finrank k V := by rw [ih]
-        _ = n * Module.finrank k V + Module.finrank k V := by rw [Nat.add_comm]
-        _ = (n + 1) * Module.finrank k V := by rw [Nat.add_mul, one_mul]
-
-end FiniteFunctionRanks
-
 namespace IsSimpleModule
-
-section
-
-open Module.End
-open scoped Matrix.Module
-
-variable {k : Type u} {A : Type v} {M : Type w}
-variable [Field k] [Ring A] [Algebra k A] [FiniteDimensional k A] [IsSimpleRing A]
-variable [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-variable [Module k M] [IsScalarTower k A M]
-
-end
 
 section FiniteModuleEndomorphisms
 
@@ -400,18 +194,6 @@ variable [AddCommGroup N] [Module A N] [Module.Finite A N]
 variable [Module k M] [IsScalarTower k A M]
 variable [Module k N] [IsScalarTower k A N]
 
-private theorem nonempty_linearEquiv_fin_fun'
-    {A : Type v} [Ring A] [IsSimpleRing A] [IsArtinianRing A] {M : Type w} {N : Type w'}
-    [AddCommGroup M] [Module A M]
-    [AddCommGroup N] [Module A N] [IsSimpleModule A M] [Module.Finite A N] :
-    ∃ n : ℕ, Nonempty (N ≃ₗ[A] (Fin n → M)) := by
-  let _ : IsSemisimpleRing A :=
-    IsSimpleRing.isSemisimpleRing_iff_isArtinianRing.mpr inferInstance
-  let hNM : IsIsotypicOfType A N M := fun S _ ↦ by
-    let _ : IsSimpleModule A S := ‹_›
-    exact IsSimpleModule.nonempty_linearEquiv
-  exact hNM.linearEquiv_fun
-
 /-- For a finite left `A`-module `N`, the endomorphism ring `Module.End A N`
 is `k`-algebra isomorphic to a matrix algebra over the skew field `Module.End A M`, where `M` is
 any simple left `A`-module. -/
@@ -420,7 +202,7 @@ theorem end_algEquiv_matrix :
     ∃ n : ℕ, Nonempty (Module.End A N ≃ₐ[k] Matrix (Fin n) (Fin n) (Module.End A M)) := by
   let _ : IsArtinianRing A := IsArtinianRing.of_finite k A
   obtain ⟨n, ⟨e⟩⟩ :=
-    nonempty_linearEquiv_fin_fun' (A := A) (M := M) (N := N)
+    nonempty_linearEquiv_fin_fun (A := A) (M := M) (N := N)
   refine ⟨n, ?_⟩
   exact ⟨(e.conjAlgEquiv k).trans (endVecAlgEquivMatrixEnd (Fin n) k A M)⟩
 
@@ -430,4 +212,71 @@ end IsSimpleModule
 
 end SimpleModuleEndomorphisms
 
-end
+section Wedderburn
+
+open scoped Matrix.Module IsSimpleRing
+
+variable (k : Type u) (A : Type v) [Field k] [Ring A] [Algebra k A]
+    (n : ℕ) [NeZero n] (D : Type w) [DivisionRing D] [Algebra k D]
+    (e : A ≃ₐ[k] Matrix (Fin n) (Fin n) D)
+
+/-- A Wedderburn presentation identifies endomorphisms of the column module
+with the opposite of the division algebra. -/
+@[stacks 074E "(3) first part"]
+noncomputable def Module.End.columnEquivOpposite (e : A ≃ₐ[k] Matrix (Fin n) (Fin n) D) :
+    let : Module A (Fin n → D) := Module.compHom _ e.toRingEquiv.toRingHom
+    Module.End A (Fin n → D) ≃ₐ[k] Dᵐᵒᵖ :=
+  let : Module A (Fin n → D) := Module.compHom _ e.toRingEquiv.toRingHom
+  (Module.End.equivOfCompatibleAction e (M := Fin n → D) (fun _ _ ↦ rfl)).trans
+    (Module.End.matrixEquivOpposite k (Fin n) D)
+
+namespace IsSimpleModule
+
+variable (M : Type w') [AddCommGroup M] [Module A M] [IsSimpleModule A M]
+    [Module k M] [IsScalarTower k A M]
+
+include e in
+omit [Module k M] [IsScalarTower k A M] in
+private theorem nonempty_equiv_column :
+    let : Module A (Fin n → D) := Module.compHom _ e.toRingEquiv.toRingHom
+    Nonempty (M ≃ₗ[A] (Fin n → D)) := by
+  intro _
+  have : IsSimpleRing A := .of_ringEquiv e.symm.toRingEquiv inferInstance
+  have : IsArtinianRing A := e.symm.toRingEquiv.isArtinianRing
+  have : IsSimpleModule A (Fin n → D) := IsSimpleModule.of_wedderburn k A D e
+  exact IsSimpleModule.nonempty_linearEquiv
+
+include e in
+/-- The endomorphism algebra of any simple module determines the division factor. -/
+theorem nonempty_endEquiv_opposite : Nonempty (Module.End A M ≃ₐ[k] Dᵐᵒᵖ) :=
+  let : Module A (Fin n → D) := Module.compHom _ e.toRingEquiv.toRingHom
+  ⟨((nonempty_equiv_column k A n D e M).some.conjAlgEquiv k).trans
+    (Module.End.columnEquivOpposite k A n D e)⟩
+
+include e in
+theorem finrank_end_of_wedderburn :
+    Module.finrank k (Module.End A M) = Module.finrank k D :=
+  ((nonempty_endEquiv_opposite k A n D e M).some.toLinearEquiv.trans
+    (MulOpposite.opLinearEquiv k (M := D)).symm).finrank_eq
+
+include e in
+theorem finrank_of_wedderburn [Module.Finite k D] :
+    Module.finrank k M = n * Module.finrank k D := by
+  let : Module A (Fin n → D) := Module.compHom _ e.toRingEquiv.toRingHom
+  obtain ⟨f⟩ := nonempty_equiv_column k A n D e M
+  simp only [(f.restrictScalars k).finrank_eq, Module.finrank_pi_fintype, Finset.sum_const,
+    Finset.card_univ, Fintype.card_fin, smul_eq_mul]
+
+/-- Dimension of a simple algebra in terms of a simple module and its commutant. -/
+@[stacks 074E "(5) part 4"]
+theorem finrank_mul_finrank_end [IsSimpleRing A] [Module.Finite k A] :
+    Module.finrank k A * Module.finrank k (Module.End A M) = Module.finrank k M ^ 2 := by
+  have : IsArtinianRing A := IsArtinianRing.of_finite k A
+  obtain ⟨n, hn, D, _, _, _, ⟨wdb⟩⟩ := IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite k A
+  rw [wdb.toLinearEquiv.finrank_eq, Module.finrank_matrix, Fintype.card_fin,
+    finrank_end_of_wedderburn k A n D wdb M, finrank_of_wedderburn k A n D wdb M]
+  ring
+
+end IsSimpleModule
+
+end Wedderburn

@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Algebra.Polynomial.Roots
 import ReasLib.NumberTheory.GaloisRepresentation.BaseChange.BaseChangeLabel
 import ReasLib.NumberTheory.GaloisRepresentation.LocalGlobal.EigencharCompatibility
 
@@ -17,7 +23,8 @@ This file: Compatibility on inertia for squarefree depth-zero types induced with
 determinant. -/
 
 open NumberField Polynomial Ideal Finset Function Module Fin QZChar Fint
-attribute [local simp] roots_prod prod_eq_zero_iff X_ne_C Polynomial.map_prod Units.ext_iff
+attribute [local simp] roots_prod_X_sub_C_pow roots_prod_X_sub_C_map prod_eq_zero_iff
+  X_ne_C Polynomial.map_prod Units.ext_iff
   prod_ofFn prod_univ_add sum_univ_add Subtype.ext_iff Multiset.prod_nsmul roots_mul
 
 /-- Let r be attached to an eigenform f (standard space, Weil data) with label c, χ_l, t_l at
@@ -84,5 +91,5 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
     ((hs.exists_attached_descent r he' he).2.1 hr A).rec fun a ⟨b, d⟩ ↦ .imp a (.imp (b _) ((d ⟨σ,
     H hσ, (hA.artinAt_trivial_iff_decompGroup_le _).1 D hσ.1⟩).rec fun d e ↦ .imp (e _) (d ▸ ·)))
     (ih hf' he' r B ⟨h₁.map _, hχ, h₃, hl⟩ hq ⟨B, hg.2, hσ, φ, algebraMap _ _ π, _, _, k,
-    (e · ▸ rfl), by simp [w, B.isUniformiser_iff, hA.isUniformiser_iff.1, *, w.3,
-    ← w.valuation_liesOver _, ramificationIdx'_eq_ramificationIdx], hz⟩)
+    (e · ▸ rfl), by simp [w, B.isUniformiser_iff, hA.isUniformiser_iff.1, *,
+    ← w.valuation_liesOver _], hz⟩)

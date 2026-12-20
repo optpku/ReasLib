@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Bicategory.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.OnHom
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.Pseudofunctor.Mapping
+public import ReasLib.CategoryTheory.Bicategory.Equivalence.ObjectProperty
 public import ReasLib.CategoryTheory.Bicategory.LocalProperties
 
 @[expose] public section

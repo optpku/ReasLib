@@ -2,15 +2,22 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Algebraization
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Exactness
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Hom
+import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
+import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
+import Mathlib.RingTheory.AdicCompletion.Exactness
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteKernel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Support.IdealPower
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent.Closure
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
 public import Mathlib.CategoryTheory.EssentialImage
 

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Yunxi Duan, Zaiwen Wen, Ziyu Wang, Xuanzhi Ren, Suwan Wu
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -406,6 +407,15 @@ theorem radial_ball_clip_eq_sub_shrinkage (μ : PosReal) (x : E) :
 
 end
 
+/-- A homothety takes a set with bounded radius into the corresponding closed ball. -/
+theorem Metric.singleton_add_smul_subset_closedBall_of_subset
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {C : Set E} {R r : ℝ}
+    (hC : C ⊆ Metric.closedBall 0 R) (hr : 0 ≤ r) (x : E) :
+    {x} + r • C ⊆ Metric.closedBall x (r * R) := by
+  rintro _ ⟨_, rfl : _ = x, _, ⟨y, hy, rfl⟩, rfl⟩
+  simpa [Metric.mem_closedBall, dist_eq_norm, norm_smul, abs_of_nonneg hr] using
+    (mul_le_mul_of_nonneg_left (Metric.mem_closedBall.mp (hC hy)) hr)
+
 /-- A translated dilate of a subset of `closedBall 0 R` lies in `closedBall x (r * R)`
 for every nonnegative scale `r`. -/
 theorem Metric.singleton_add_smul_subset_closedBall
@@ -413,22 +423,7 @@ theorem Metric.singleton_add_smul_subset_closedBall
     (hC : C ⊆ Metric.closedBall (0 : Fin d → ℝ) R) (hr : 0 ≤ r)
     (x : Fin d → ℝ) :
     ({x} : Set (Fin d → ℝ)) + r • C ⊆ Metric.closedBall x (r * R) := by
-  -- Rewrite points in the translated dilate as `x + r • y` and bound the displacement from `x`.
-  intro z hz
-  rcases hz with ⟨u, hu, w, hw, rfl⟩
-  simp only [Set.mem_singleton_iff] at hu
-  subst u
-  simp only [Set.mem_smul_set] at hw
-  rcases hw with ⟨v, hv, rfl⟩
-  rw [Metric.mem_closedBall, dist_eq_norm]
-  have hvR : ‖v‖ ≤ R := by
-    simpa [Metric.mem_closedBall, dist_eq_norm] using hC hv
-  calc
-    ‖x + r • v - x‖ = ‖r • v‖ := by simp
-    _ = |r| * ‖v‖ := norm_smul _ _
-    _ ≤ r * R := by
-      rw [abs_of_nonneg hr]
-      gcongr
+  exact Metric.singleton_add_smul_subset_closedBall_of_subset hC hr x
 
 /-- If `‖x₁ - x₂‖ ≤ 2ε`, then the midpoint lies in both `ε`-thickenings of `{x₁}` and `{x₂}`. -/
 private lemma midpoint_mem_add_smul_unitBall_of_norm_sub_le {E : Type*} [NormedAddCommGroup E]

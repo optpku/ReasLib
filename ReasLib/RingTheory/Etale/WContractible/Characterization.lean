@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,8 +14,8 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.ExtremallyDisconnected
 public import ReasLib.RingTheory.Etale.WContractible
-public import ReasLib.RingTheory.Etale.Weakly.IndEtale
-public import ReasLib.RingTheory.Henselian.StrictHenselian.EtaleRetraction
+public import ReasLib.RingTheory.Etale.Retraction
+public import ReasLib.RingTheory.Henselian.StrictHenselian
 public import ReasLib.RingTheory.RingHom.IndEtale.Basic
 public import ReasLib.RingTheory.RingHom.IndZariski.Retraction
 import Mathlib.Tactic.CrossRefAttribute

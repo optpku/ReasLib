@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -402,7 +403,7 @@ theorem initialAugmentedObjective_eq
   rw [initialAugmentedObjective,
     ReasLib.Optimization.Constraints.MixedConstraintProblem.augmentedLagrangian_eq]
   simp only [InteriorPointPenaltyProblem.toMixedConstraintProblem_eqCount, Nat.not_lt_zero,
-    if_false, InteriorPointPenaltyProblem.toMixedConstraintProblem_objective,
+    ite_false, InteriorPointPenaltyProblem.toMixedConstraintProblem_objective,
     InteriorPointPenaltyProblem.toMixedConstraintProblem_constraint]
   rfl
 
@@ -438,7 +439,7 @@ lemma initialAugmentedObjective_split
   norm_num [objective, constraint, initialPoint]
   simp only [div_eq_mul_inv, one_mul]
   by_cases h0 : x 0 < (σ 0)⁻¹ <;> by_cases h1 : x 1 < (σ 1)⁻¹ <;>
-    simp only [h0, h1, if_true, if_false] <;> ring
+    simp only [h0, h1, ite_true, ite_false] <;> ring
 
 /-- For positive σ0, the first scalar term of the augmented objective is nonnegative. -/
 private lemma first_augmented_block_nonneg
@@ -451,7 +452,7 @@ private lemma first_augmented_block_nonneg
   by_cases ht : t < 1 / σ0
   · -- On the active branch, the block is a positive multiple of a square.
     have hnonneg : 0 ≤ (1 / 2 : ℝ) * σ0 * t ^ (2 : ℕ) := by positivity
-    rw [if_pos ht]
+    rw [ite_eq_left ht]
     exact hnonneg
   · -- On the constant branch, the threshold gives `t ≥ 1 / σ0`, leaving a positive gap.
     have hthreshold : 1 / σ0 ≤ t := le_of_not_gt ht
@@ -461,7 +462,7 @@ private lemma first_augmented_block_nonneg
     have hrearrange : t - 1 / (2 * σ0) = (t - 1 / σ0) + 1 / (2 * σ0) := by
       simp only [div_eq_mul_inv, mul_inv_rev]
       ring
-    rw [if_neg ht, hrearrange]
+    rw [ite_eq_right ht, hrearrange]
     exact hsum
 
 /-- For 0 < σ1 ≤ 2, the second scalar term is bounded below by −2 / (σ1 + 2). -/
@@ -489,7 +490,7 @@ private lemma second_augmented_block_lower_bound_of_le_two
       exact hsquare
     have hbound : -(2 / (σ1 + 2 : ℝ)) ≤ ((σ1 + 2) / 2 : ℝ) * t ^ (2 : ℕ) - 2 * t := by
       linarith
-    rw [if_pos ht]
+    rw [ite_eq_left ht]
     exact hbound
   · -- On the constant branch, the block is monotone on `[1 / σ1, ∞)`, so its minimum is at the boundary.
     let u : ℝ := 1 / σ1
@@ -519,7 +520,7 @@ private lemma second_augmented_block_lower_bound_of_le_two
           t ^ (2 : ℕ) - t - 1 / (2 * σ1) := by
         simpa [u] using sub_le_sub_right htail (1 / (2 * σ1))
       exact le_trans hboundary htail'
-    rw [if_neg ht]
+    rw [ite_eq_right ht]
     exact hbound
 
 /-- For 0 < σ1 ≤ 2, the second scalar term attains −2 / (σ1 + 2) at 2 / (σ1 + 2). -/
@@ -532,7 +533,7 @@ private lemma second_augmented_block_value_at_candidate_of_le_two
       -(2 / (σ1 + 2 : ℝ)) := by
   by_cases hlt : 2 / (σ1 + 2) < 1 / σ1
   · -- In the strict case, the active quadratic branch gives the value directly.
-    rw [if_pos hlt]
+    rw [ite_eq_left hlt]
     field_simp [show (σ1 + 2 : ℝ) ≠ 0 by linarith]
     ring_nf
   · -- If the active-branch inequality fails while `σ1 ≤ 2`, then necessarily `σ1 = 2`.
@@ -542,7 +543,7 @@ private lemma second_augmented_block_value_at_candidate_of_le_two
         have hpos : 0 < σ1 + 2 := by positivity
         simpa only [one_mul] using (div_le_div_iff₀ hσ1 hpos).mp hge
       linarith
-    rw [if_neg hlt]
+    rw [ite_eq_right hlt]
     norm_num [hσ1_eq_two]
 
 /-- For positive σ1 with 2 ≤ σ1, the second scalar term is bounded below by −1 / 4 − 1 / (2 * σ1). -/
@@ -575,7 +576,7 @@ private lemma second_augmented_block_lower_bound_of_two_le
       have hpos : 0 < σ1 + 2 := by positivity
       field_simp [hσ1, hpos]
       nlinarith only [hsq]
-    rw [if_pos ht]
+    rw [ite_eq_left ht]
     exact le_trans hcompare hactive
   · -- On the constant branch, complete the square around `1 / 2`.
     have hsquare : 0 ≤ (t - 1 / 2) ^ (2 : ℕ) := sq_nonneg _
@@ -584,7 +585,7 @@ private lemma second_augmented_block_lower_bound_of_two_le
     have hbound : (-1 / 4 : ℝ) - 1 / (2 * σ1) ≤ t ^ (2 : ℕ) - t - 1 / (2 * σ1) := by
       rw [← hcompleted] at hsquare
       linarith
-    rw [if_neg ht]
+    rw [ite_eq_right ht]
     exact hbound
 
 /-- For coordinatewise positive penalties σ, the explicit candidate globally minimizes
@@ -628,7 +629,7 @@ theorem isMinOn_initialAugmentedMinimizer
             (1 / 2 : ℝ) * σ 0 * (m 0) ^ (2 : ℕ)
           else
             m 0 - 1 / (2 * σ 0)) = 0 := by
-        rw [hm0, if_pos hσ0_inv]
+        rw [hm0, ite_eq_left hσ0_inv]
         ring
       have hsecond_m :
           (if m 1 < 1 / σ 1 then
@@ -687,7 +688,7 @@ theorem isMinOn_initialAugmentedMinimizer
             (1 / 2 : ℝ) * σ 0 * (m 0) ^ (2 : ℕ)
           else
             m 0 - 1 / (2 * σ 0)) = 0 := by
-        rw [hm0, if_pos hσ0_inv]
+        rw [hm0, ite_eq_left hσ0_inv]
         ring
       have hsecond_m :
           (if m 1 < 1 / σ 1 then
@@ -695,7 +696,7 @@ theorem isMinOn_initialAugmentedMinimizer
           else
             (m 1) ^ (2 : ℕ) - m 1 - 1 / (2 * σ 1)) =
             (-1 / 4 : ℝ) - 1 / (2 * σ 1) := by
-        rw [hm1, if_neg hhalf_not_lt]
+        rw [hm1, ite_eq_right hhalf_not_lt]
         ring
       rw [hfirst_m, hsecond_m]
       ring

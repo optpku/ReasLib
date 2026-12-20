@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
@@ -306,11 +312,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
     have hsub := iterCov_sub (I := I) g 2 D₁.forward.pullback
       (Tensor0SBundle.metricTensorField (I := I) g) (r' + 1)
     rw [hδ₀def, hsub, iterCov_metric_zero, sub_zero]
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) g basis hON
-    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) D₁.forward.pullback g (r' + 1) basis hinv]
+    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) D₁.forward.pullback g (r' + 1)]
     calc tensor02CovDerivNormWith (I := I) (r' + 1) D₁.forward.pullback g g x
         ≤ ε := D₁.forward.cov_deriv_small (r' + 1) (by omega) hrp x (hKGU (hVKG hxV))
       _ ≤ ε₀ := hεε₀
@@ -318,12 +320,8 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₁ x (2 + j)
         (iterCov (I := I) G₁ 2 (Tensor0SBundle.metricTensorField (I := I) g) j x)) ≤ ε₀ := by
     intro hNV x hxV j hj1 hjp
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) G₁ x
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) G₁ basis hON
     rw [← tensor02CovDerivNormWith_eq_iterCov (I := I)
-      (Tensor0SBundle.metricTensorField (I := I) g) G₁ j basis hinv]
+      (Tensor0SBundle.metricTensorField (I := I) g) G₁ j]
     rw [hgKtow hNV j x hxV]
     calc tensor02CovDerivNormWith (I := I) j D₁.reverse.pullback h h ((Φ : M → N) x)
         ≤ ε := D₁.reverse.cov_deriv_small j hj1 hjp ((Φ : M → N) x)
@@ -333,11 +331,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₁ x (2 + k)
         (iterCov (I := I) G₁ 2 δ₁ k x)) ≤ ε' := by
     intro hNV x hxV k hkp
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) G₁ x
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) G₁ basis hON
-    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) δ₁ G₁ k basis hinv]
+    rw [← tensor02CovDerivNormWith_eq_iterCov (I := I) δ₁ G₁ k]
     rw [hδ₁tow hNV k x hxV]
     have hΦxK₂ : (Φ : M → N) x ∈ (K₂ : Set N) :=
       himg (Set.mem_image_of_mem _ (hKGU (hVKG hxV)))
@@ -404,12 +398,12 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
         (P₁ - D₁.forward.pullback) (a' + 1)
       have hx1 := DFunLike.congr_fun hfe x
       have hx2 := DFunLike.congr_fun hx1
-        (fun q => slots ((acEquiv (a' + 1)).symm q))
+        (fun q => slots ((finCongr (Nat.add_comm 2 (a' + 1))).symm q))
       change _ = (ContinuousMultilinearMap.domDomCongr
-        (acEquiv (a' + 1)) _) _ at hx2
+        (finCongr (Nat.add_comm 2 (a' + 1))) _) _ at hx2
       rw [ContinuousMultilinearMap.domDomCongr_apply] at hx2
-      have hslots : (fun q => slots ((acEquiv (a' + 1)).symm
-          ((acEquiv (a' + 1)) q))) = slots := by
+      have hslots : (fun q => slots ((finCongr (Nat.add_comm 2 (a' + 1))).symm
+          ((finCongr (Nat.add_comm 2 (a' + 1))) q))) = slots := by
         funext q
         rw [Equiv.symm_apply_apply]
       rw [hslots] at hx2
@@ -439,11 +433,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
       change Tensor0SBundle.Tensor0SSpace.eval
         (iterCov (I := I) g 2 (P₁ - D₁.forward.pullback) (a' + 1) x) slots = 0 at hz
       rw [hz, sub_zero]
-    obtain ⟨basis, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-    have hinv := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) g basis hON
-    rw [tensor02CovDerivNormWith_eq_iterCov (I := I) P'' g (a' + 1) basis hinv, hdecI]
+    rw [tensor02CovDerivNormWith_eq_iterCov (I := I) P'' g (a' + 1), hdecI]
     exact hCp x hxV (a' + 1) (by omega) hap
   have hc0P'' : ∀ x ∈ K,
       metricTensorErrorNorm (I := I) P'' g x ≤ ε + ε' * (1 + ε₀) := by

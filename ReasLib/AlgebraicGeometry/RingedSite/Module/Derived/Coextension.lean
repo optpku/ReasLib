@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coextension
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
 public import ReasLib.CategoryTheory.Adjunction.Derived.Unbounded
 
 @[expose] public section

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Algebra.CovariantSumCross
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
@@ -134,11 +140,7 @@ theorem reverseJetOne
       (revJetOneC (E := E) Λ) := by
   have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hEq.1
   intro x _
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₀ x
-  have hinv : MetricInverseInBasis (I := I) g₀ x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON
-  rw [metricCovDerivNorm_eq_iterCov (I := I) gBase g₀ 1 basis hinv]
+  rw [metricCovDerivNorm_eq_iterCov (I := I) gBase g₀ 1]
   have htel := iterCov_one_eq (I := I) gBase g₀ 2
     (metricTensorField (I := I) gBase)
   have hself := iterCov_metric_zero (I := I) gBase 0
@@ -188,11 +190,7 @@ theorem reverseJetTwo
             (3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * L₁))
         else 0) 2
   intro x _
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₀ x
-  have hinv : MetricInverseInBasis (I := I) g₀ x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON
-  rw [metricCovDerivNorm_eq_iterCov (I := I) gBase g₀ 2 basis hinv]
+  rw [metricCovDerivNorm_eq_iterCov (I := I) gBase g₀ 2]
   have hcomp := sqrt_normSq0S_comp (I := I) hEq (Set.mem_univ x) 4
     (iterCov (I := I) g₀ 2 (metricTensorField (I := I) gBase) 2 x)
   have htwo := iterCovG1_two (I := I) g₀ gBase 2

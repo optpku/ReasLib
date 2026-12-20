@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,10 +10,7 @@ module
 import Mathlib.Tactic.CrossRefAttribute
 -- `FiberedCategory.Fibered` supplies the Cartesian lifts used by the explicit inverse.
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
-public import ReasLib.CategoryTheory.Functor.Equivalence
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Comparison.Functor
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Iso
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Symmetry.Equivalence
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Equivalences.Swap
 
 /-!

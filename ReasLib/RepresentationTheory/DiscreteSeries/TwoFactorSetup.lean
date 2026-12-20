@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.GaussianShape
 
 set_option autoImplicit false
@@ -107,10 +112,10 @@ lemma norm_dsCoeff_pow_four_le {h} [hg : l.HasLargeGap h] (g : USign ε) : ‖l.
   (1 + ‖g.1.1 - blockDiagPart ε g‖ ^ 2)⁻¹ ^ h := by
   have b (X : Matrix n n ℂ) (H := X.posSemidef_conjTranspose_mul_self) (e := H.eigenvalues_nonneg) :
       1 + ‖X‖ ^ 2 ≤ ‖(Xᴴ * X).charpoly.eval (-1)‖ := by
-    rw [← ofReal_re (_ ^ 2), ← (show ∀ B : Matrix n n ℂ, (Bᴴ * B).trace = ↑(‖B‖ ^ 2) from fun B ↦ Matrix.trace_star_mul_self_eq_norm_sq)]; simpa [H.1.charpoly_eq,
+    rw [← ofReal_re (_ ^ 2), ← Matrix.trace_conjTranspose_mul_self_complex]; simpa [H.1.charpoly_eq,
       Polynomial.eval_prod, ← neg_add',
       -neg_add_rev, *, H.1.trace_eq_sum_eigenvalues, add_nonneg, ← re_eq_norm.2] using
-      univ.induction_on (by simp) (by simp_intro a s ..; nlinarith [e a, s.sum_nonneg' e])
+      univ.induction_on (by simp) (by simp_intro a s ..; nlinarith [e a, Finset.sum_nonneg (s := s) (fun i _ => e i)])
   grw [b, eval_charpoly, (?_ : _ - _ = -((blockDiagPart ε g)ᴴ * blockDiagPart ε g)), pow_mul _ 2 2,
     det_neg, (le_div_iff₀ _).2 (norm_dsCoeff_sq_mul_det_pow_le_one hg (by bound) g)] <;> simp [sq,
     mul_pow, ↓map_neg]

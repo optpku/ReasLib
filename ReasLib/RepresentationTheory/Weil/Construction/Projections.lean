@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Construction.PairDefs
 import ReasLib.RepresentationTheory.Weil.Fock.FockHarmonicCoeff
 
@@ -24,7 +29,7 @@ variable {E : Type*} [Field E] [CMType E] [WeilData E] {n}
 
 attribute [local simp] IsOpen.measurableSet isOpen_stdLattice fst_sum snd_sum Measure.real
   mem_integralBox finVec idem_mul_self smul_smul idem_apply smul_mem_stdLattice idem_mul_mem_Ô
-  realVec rep_apply_apply stdForm finMultiplier_ne_zero finMultiplier_inv weilMultiplier
+  realVec MonoidHom.apply_apply_eq_mul stdForm finMultiplier_ne_zero finMultiplier_inv weilMultiplier
   realMultiplier stdAddChar ω_ϱ finHeisOp
 
 lemma heisRep_right_rho : (V.heisRep.right (adelicSum E s)).ρ y =
@@ -76,7 +81,7 @@ lemma _root_.Gf.mulVec_mem_integralBox (g : Gf E n) (h : ∀ w ∈ S, atPlace w 
 
 lemma map_projOn {f} {F : _ → _} (h : ∀ y ∈ stdLattice E n, L (V.finHeisOp (idem S.conjClosure • y)
   f) = F y := by tauto) : L (V.projOn S f) = ∫ y in stdLattice E n, F y ∂latticeMeasure E n := by
-  erw [← setIntegral_congr_fun (by simp) h, strongIntegral_apply _ _ fun _ ↦ ?_,
+  erw [← setIntegral_congr_fun (by simp) h, ContinuousLinearMap.strongIntegral_apply _ _ fun _ ↦ ?_,
     L.integral_comp_comm] <;>
     exact isCompact_stdLattice.integrableOn _ (by simp; fun_prop [finVec, semichar])
 

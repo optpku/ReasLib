@@ -2,6 +2,7 @@
 Copyright (c) 2025 Yantao Li. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, fixed-point-iterations-in-lean, Yantao Li
+Source: https://github.com/TTony2019/fixed-point-iterations-in-lean
 -/
 import ReasLib.Analysis.InnerProductSpace.FixedPointIteration.Nonexpansive.Definitions
 import ReasLib.Analysis.InnerProductSpace.Quasinonexpansive

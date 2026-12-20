@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,12 +14,12 @@ public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import Mathlib.CategoryTheory.Preadditive.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Finite
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.QuasiFinite
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.EtaleNeighborhood
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Presheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.ResidueField
+import Mathlib.RingTheory.Etale.QuasiFinite
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Admissible
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
 public import Mathlib.FieldTheory.Minpoly.Field
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk.Coproduct
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Fiber
 
 /-!
 # Stalk comparison for the compact-support presheaf

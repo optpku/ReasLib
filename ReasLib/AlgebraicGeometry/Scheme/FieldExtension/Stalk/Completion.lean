@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,8 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Stalk.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Stalk.MaximalIdeal
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Stalk.Local
+public import ReasLib.RingTheory.RingHom.Local.MaximalIdeal
 public import ReasLib.AlgebraicGeometry.Scheme.LocalRing.Completion
 
 /-!

@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -9,7 +16,6 @@ module
 public import ReasLib.CategoryTheory.DerivedCategory.Ext.SpectralSequence.Basic
 public import ReasLib.CategoryTheory.Filtration.Complex.Convergence
 public import ReasLib.CategoryTheory.Filtration.Complex.Quotient
-public import ReasLib.CategoryTheory.Filtration.Complex.SpectralSequence.Realization
 public import ReasLib.CategoryTheory.Homology.SpectralSequence.Bounded.FromZero
 public import ReasLib.CategoryTheory.Shift.ShiftedHom.AddCommGrp
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
@@ -24,6 +30,7 @@ modules.
 
 @[expose] public section
 
+open CategoryTheory.HomologicalComplex.Filtered
 open CategoryTheory Limits Pretriangulated ShiftedHom
 open scoped DerivedExt
 
@@ -45,7 +52,7 @@ namespace Target
 @[stacks 0G1X "target-filtration vanishing"]
 def VanishesAbove (M : DerivedCategory A) (K : FilteredComplex A) : Prop :=
   ∀ n : ℤ, ∃ p₀ : ℤ, ∀ p : ℤ, p₀ ≤ p →
-    IsZero (addCommGrp M (DerivedCategory.Q.obj (K.stage p)) n)
+    IsZero (addCommGrp M (DerivedCategory.Q.obj (Stage.complex K p)) n)
 
 end Target
 

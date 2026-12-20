@@ -2,14 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Localization.Ambient
-public import ReasLib.AlgebraicGeometry.RingedSite.Localization.Induced
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Square
-public import ReasLib.CategoryTheory.Sites.BeckChevalley
+public import ReasLib.Algebra.Category.Ring.Sheaf
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
+public import ReasLib.CategoryTheory.Sites.Over.Topos
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
+public import Mathlib.CategoryTheory.Comma.LocallySmall
+public import ReasLib.CategoryTheory.Sites.Topos.TwoMorphism
+public import ReasLib.CategoryTheory.Sites.Over.Square
 public import ReasLib.CategoryTheory.Sites.Over.Cocontinuity
 public import Mathlib.CategoryTheory.Adjunction.Mates
 import Mathlib.Tactic.CrossRefAttribute

@@ -1,7 +1,10 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/Arithmetic.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.ProfileJets
-import ReasLib.Computability.PrimrecNat
-import ReasLib.Computability.Primrec.IntArithmetic
+import ReasLib.Computability.Primrec.FunProp
 
 namespace OAI
 
@@ -16,12 +19,6 @@ noncomputable section
 namespace RecursiveArithmetic
 open Encodable Primrec
 
-@[simp] theorem encode_int_ofNat (n : ℕ) : encode (n : ℤ) = 2 * n := rfl
-@[simp] theorem encode_int_negSucc (n : ℕ) : encode (Int.negSucc n) = 2 * n + 1 := rfl
-
-theorem intOfNat : Primrec (fun n : ℕ => (n : ℤ)) :=
-  Primrec.int_natCast
-
 theorem intNegative : PrimrecPred (fun z : ℤ => z < 0) :=
   (Primrec.int_lt.comp Primrec.id (Primrec.const 0))
 
@@ -30,25 +27,6 @@ theorem intAbsSign {α β : Type*} [Primcodable α] [Primcodable β]
     Primrec (fun a => if f a < 0 then h a (f a).natAbs else g a (f a).natAbs) :=
   Primrec.ite (intNegative.comp hf) (hh.comp Primrec.id (Primrec.int_natAbs.comp hf))
     (hg.comp Primrec.id (Primrec.int_natAbs.comp hf))
-
-end RecursiveArithmetic
-
-attribute [fun_prop] Primrec
-attribute [fun_prop] Primrec.id Primrec.const Primrec.comp Primrec.pair Primrec.fst Primrec.snd
-attribute [fun_prop] RecursiveArithmetic.intOfNat Primrec.int_natAbs
-attribute [fun_prop] Primrec.int_neg Primrec.nat_factorial
-namespace RecursiveArithmetic
-@[fun_prop] theorem int_add : Primrec (fun p : ℤ × ℤ => p.1 + p.2) := Primrec.int_add
-@[fun_prop] theorem int_sub : Primrec (fun p : ℤ × ℤ => p.1 - p.2) := Primrec.int_sub
-@[fun_prop] theorem int_mul : Primrec (fun p : ℤ × ℤ => p.1 * p.2) := Primrec.int_mul
-@[fun_prop] theorem nat_add : Primrec (fun p : ℕ × ℕ => p.1 + p.2) := Primrec.nat_add
-@[fun_prop] theorem nat_sub : Primrec (fun p : ℕ × ℕ => p.1 - p.2) := Primrec.nat_sub
-@[fun_prop] theorem nat_mul : Primrec (fun p : ℕ × ℕ => p.1 * p.2) := Primrec.nat_mul
-@[fun_prop] theorem nat_pow : Primrec (fun p : ℕ × ℕ => p.1 ^ p.2) := Primrec.nat_pow
-@[fun_prop] theorem nat_div : Primrec (fun p : ℕ × ℕ => p.1 / p.2) := Primrec.nat_div
-@[fun_prop] theorem nat_mod : Primrec (fun p : ℕ × ℕ => p.1 % p.2) := Primrec.nat_mod
-@[fun_prop] theorem nat_max : Primrec (fun p : ℕ × ℕ => max p.1 p.2) := Primrec.nat_max
-@[fun_prop] theorem natSucc : Primrec Nat.succ := Primrec.succ
 
 @[fun_prop] theorem list_cons {α : Type*} [Primcodable α] :
     Primrec (fun p : α × List α => p.1 :: p.2) := Primrec.list_cons
@@ -133,8 +111,7 @@ namespace RecursiveArithmetic
   (Primrec.fst.comp Primrec.snd).comp (Primrec.of_equiv (e := Machine.codeEquiv))
 @[fun_prop] theorem machineStart : Primrec Machine.start :=
   (Primrec.fst.comp (Primrec.snd.comp Primrec.snd)).comp (Primrec.of_equiv (e := Machine.codeEquiv))
-@[fun_prop] theorem listLength {α : Type*} [Primcodable α] : Primrec (List.length : List α → ℕ) :=
-  Primrec.list_length
+attribute [fun_prop] Primrec.list_length
 
 @[fun_prop] theorem ofDigits : Primrec (fun p : ℕ × List ℕ => Nat.ofDigits p.1 p.2) := by
   have hg : Primrec (fun p : (ℕ × List ℕ) × ℕ × ℕ => p.2.1 + p.1.1 * p.2.2) := by fun_prop

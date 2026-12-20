@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/FourShearSchedule.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarHamiltonian
 
 namespace OAI
@@ -22,12 +27,12 @@ theorem slot_order (k : Fin 4) : slotStart k < slotFinish k := by
   dsimp [slotStart, slotFinish]
   linarith
 
-def slotClock (k : Fin 4) : ℝ → ℝ := smoothRamp (slotStart k) (slotFinish k)
+def slotClock (k : Fin 4) : ℝ → ℝ := Real.smoothStep (slotStart k) (slotFinish k)
 
-def slotPulse (k : Fin 4) : ℝ → ℝ := smoothPulse (slotStart k) (slotFinish k)
+def slotPulse (k : Fin 4) : ℝ → ℝ := Real.smoothPulse (slotStart k) (slotFinish k)
 
 theorem slotClock_smooth (k : Fin 4) : ContDiff ℝ ∞ (slotClock k) :=
-  smoothRamp_smooth _ _
+  Real.smoothStep.contDiff _ _
 
 theorem slotClock_hasDerivAt (k : Fin 4) (t : ℝ) :
     HasDerivAt (slotClock k) (slotPulse k t) t :=
@@ -83,15 +88,15 @@ theorem clock_previous {j k : Fin 4} {t : ℝ}
     (hj : j < k) (ht : t ∈ slotRegion k) :
     slotClock j t = 1 ∧ slotPulse j t = 0 := by
   have hord : (slotStart j : ℝ) < slotFinish j := by exact_mod_cast slot_order j
-  exact ⟨smoothRamp_after hord (previous_finish_lt hj ht).le,
-    smoothPulse_after hord (previous_finish_lt hj ht).le⟩
+  exact ⟨Real.smoothStep.eq_one hord (previous_finish_lt hj ht).le,
+    Real.smoothPulse.eq_zero_of_ge hord (previous_finish_lt hj ht).le⟩
 
 theorem clock_future {j k : Fin 4} {t : ℝ}
     (hj : k < j) (ht : t ∈ slotRegion k) :
     slotClock j t = 0 ∧ slotPulse j t = 0 := by
   have hord : (slotStart j : ℝ) < slotFinish j := by exact_mod_cast slot_order j
-  exact ⟨smoothRamp_before hord (lt_future_start hj ht).le,
-    smoothPulse_before hord (lt_future_start hj ht).le⟩
+  exact ⟨Real.smoothStep.eq_zero hord (lt_future_start hj ht).le,
+    Real.smoothPulse.eq_zero_of_le hord (lt_future_start hj ht).le⟩
 
 def route (μ : ℝ) (c w : Plane) (t : ℝ) : Plane :=
   c + shearX (slotClock 3 t * (μ - 1))
@@ -155,7 +160,7 @@ theorem scheduledVelocity_smooth (μ : ℝ) (c : Plane) {χ : Plane → ℝ}
   unfold scheduledVelocity
   apply ContDiff.sum
   intro k _
-  exact ((smoothPulse_smooth (slotStart k) (slotFinish k)).comp contDiff_fst).smul
+  exact ((Real.smoothPulse.contDiff (slotStart k) (slotFinish k)).comp contDiff_fst).smul
     ((field_smooth (hχ.mul (fourShearPotential_smooth μ c k))).comp contDiff_snd)
 
 theorem scheduledVelocity_compactSupport (μ : ℝ) (c : Plane) {χ : Plane → ℝ}
@@ -218,7 +223,7 @@ theorem route_hasDerivAt {μ : ℝ} (hμ : μ ≠ 0) (c w : Plane) (χ : Plane �
 
 theorem route_initial (μ : ℝ) (c w : Plane) : route μ c w 0 = w := by
   have hz (k : Fin 4) : slotClock k 0 = 0 := by
-    apply smoothRamp_before
+    apply Real.smoothStep.eq_zero
     · exact_mod_cast slot_order k
     · dsimp [slotStart]
       positivity
@@ -228,7 +233,7 @@ theorem route_initial (μ : ℝ) (c w : Plane) : route μ c w 0 = w := by
 theorem route_final {μ : ℝ} (hμ : μ ≠ 0) (c w : Plane) :
     route μ c w 1 = ![c 0 + μ * (w 0 - c 0), c 1 + (w 1 - c 1) / μ] := by
   have ho (k : Fin 4) : slotClock k 1 = 1 := by
-    apply smoothRamp_after
+    apply Real.smoothStep.eq_one
     · exact_mod_cast slot_order k
     · have hk : (k.val : ℚ) < 4 := by exact_mod_cast k.isLt
       dsimp [slotFinish]
@@ -245,7 +250,7 @@ theorem route_bound {μ h : ℝ} (hμ : 0 < μ) (hh : 0 ≤ h) (c w : Plane)
     (t : ℝ) : ‖route μ c w t - c‖ ≤ 2 * h := by
   obtain ⟨k, hk⟩ := exists_slotRegion t
   rw [route_eq_stage hμ.ne' c w hk]
-  exact fourShearPath_bound (smoothRamp_range _ _ _) hμ hh c w hx hy hμx hyμ k
+  exact fourShearPath_bound (Real.smoothStep.mem_Icc _ _ _) hμ hh c w hx hy hμx hyμ k
 
 end ForcedComputation.PlanarHamiltonian
 

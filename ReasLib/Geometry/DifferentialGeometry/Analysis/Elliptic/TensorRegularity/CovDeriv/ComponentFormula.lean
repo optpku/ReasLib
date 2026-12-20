@@ -1,11 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.IntrinsicComponent
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.SlotCorrectionComponent
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
@@ -15,7 +20,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Laplacian
 namespace TensorRegularity
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -269,6 +273,67 @@ lemma covDerivLowerOrderTerm_def
         covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 y *
           tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := rfl
+
+open DifferentialGeometry.Geometry.Operator in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+/-- The Christoffel correction to a tensor component changes a single index at a time.
+The upper and lower indices contribute with opposite signs. -/
+theorem covDerivLowerOrderTerm_eq_sum_update
+    (g : SmoothRiemannianMetric I M) {r s : ℕ} (S : SmoothCcTensor g r s) (α : M)
+    (m : Fin (Module.finrank ℝ E)) (A : Fin r → Fin (Module.finrank ℝ E))
+    (B : Fin s → Fin (Module.finrank ℝ E))
+    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))} (hy : y ∈ chartTargetEuclid (I := I) α) :
+    let b := (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
+    covDerivLowerOrderTerm g r s S α m A B y =
+      (∑ k, ∑ i, chartChristoffel (I := I) g α m i (A k) (extChartAt I α b) *
+        tensorChartComponentRaw g r s S α (Function.update A k i) B b) -
+      (∑ l, ∑ j, chartChristoffel (I := I) g α m (B l) j (extChartAt I α b) *
+        tensorChartComponentRaw g r s S α A (Function.update B l j) b) := by
+  classical
+  let b := (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
+  have hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
+    rw [TangentBundle.trivializationAt_baseSet]
+    exact symm_toEuclidean_symm_mem_chartAtSource (I := I) α hy
+  dsimp only
+  rw [covDerivLowerOrderTerm_def, Fintype.sum_prod_type]
+  simp only [covDerivLowerOrderCoeff_def, sub_mul, Finset.sum_sub_distrib]
+  congr 1
+  · simp_rw [← Finset.sum_mul]
+    simp only [mul_ite, ite_mul, mul_one, mul_zero, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    simp_rw [Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    have h := Fintype.sum_prod_ite_erase_mul A k (fun C =>
+      chartChristoffel (I := I) g α m (C k) (A k) (extChartAt I α b) *
+        tensorChartComponentRaw g r s S α C B b)
+    simp only [Function.update_self] at h
+    rw [← h]
+    refine Finset.sum_congr rfl (fun C _ => ?_)
+    rw [inputSlotCoeff_eq_entry_mul_const g r α m k A C hy,
+      chartLeviCivitaParallelCLM_coordEntry_eq_chartChristoffel g α hb m (A k) (C k),
+      chartChristoffel_symm g α (C k) m (A k)]
+    rw [mul_assoc, mul_left_comm]
+    congr 2
+    funext j
+    by_cases heq : C j = A j
+    · rw [ite_eq_left heq, ite_eq_left heq.symm]
+    · rw [ite_eq_right heq, ite_eq_right (Ne.symm heq)]
+  · rw [Finset.sum_comm]
+    simp_rw [← Finset.sum_mul]
+    simp only [mul_ite, ite_mul, mul_one, mul_zero, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    simp_rw [Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun l _ => ?_)
+    have h := Fintype.sum_prod_ite_erase_mul B l (fun C =>
+      chartChristoffel (I := I) g α m (B l) (C l) (extChartAt I α b) *
+        tensorChartComponentRaw g r s S α A C b)
+    simp only [Function.update_self] at h
+    rw [← h]
+    refine Finset.sum_congr rfl (fun C _ => ?_)
+    rw [outputSlotCoeff_eq_entry_mul_const g s α m l B C hy,
+      chartLeviCivitaParallelCLM_coordEntry_eq_chartChristoffel g α hb m (C l) (B l),
+      chartChristoffel_symm g α (B l) m (C l), mul_assoc, mul_left_comm]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

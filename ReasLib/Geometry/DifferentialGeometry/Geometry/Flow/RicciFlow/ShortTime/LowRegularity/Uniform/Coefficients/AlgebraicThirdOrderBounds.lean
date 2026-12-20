@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.InverseThirdOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 
@@ -35,6 +41,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem insOneICG
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (i : ℕ)
@@ -96,7 +103,7 @@ private theorem insOneICG
         ‖iteratedCovGrad (I := I) g 1 1 i
           (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖]
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem idSlotPt
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (x : M) :
@@ -115,12 +122,13 @@ private theorem idSlotPt
         (metricComparisonEndomorphismField (I := I) (M := M) g g)).toSection x) ≤ 9 := by
     have hb := riemannianFiberNormSq_idEndo_le (I := I) (M := M) g x
     rw [hDim] at hb
-    rw [← sharpFlatEndoCc_eq_slotInsert_fullRaised
+    rw [← sharpFlatEndoCc_eq_slotInsert
       (I := I) (M := M) g g]
     norm_num at hb
     exact hb
   linarith
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem idSlotSucc
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (m : ℕ) :
@@ -129,10 +137,11 @@ private theorem idSlotSucc
           (metricComparisonEndomorphismField (I := I) (M := M) g g))‖ = 0 := by
   have h := insOneICG (I := I) (M := M) hDim g (m + 1)
     (metricComparisonEndomorphismField (I := I) (M := M) g g)
-  rw [iteratedCovGrad_slotInsert_fullRaised_id_succ_eq_zero
+  rw [iteratedCovGrad_slotInsert_self_eq_zero
     (I := I) (M := M) g m, norm_zero, mul_zero] at h
   exact le_antisymm h (norm_nonneg _)
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem idSlotJet
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -166,7 +175,7 @@ private theorem fullSlotSplit (g gm : SmoothRiemannianMetric I M) :
       inverseMetricDifferenceSlotCoefficient (I := I) g gm +
         slotInsertEndoCc (I := I) (M := M) g 1
           (metricComparisonEndomorphismField (I := I) (M := M) g g) := by
-  rw [metricComparisonEndomorphismField_diff_split (I := I) (M := M) g gm,
+  rw [metricComparisonEndomorphismField_eq_diff_add_self g gm g,
     slotInsertEndoCc_add,
     inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gm]
 
@@ -286,7 +295,8 @@ theorem fullRaised_h3_uniform
                 (metricComparisonEndomorphismField (I := I) (M := M) g g)).toSection x))
       _ ≤ 2 * ((Cinv * N) ^ 2 + 27) := by
         refine mul_le_mul_of_nonneg_left (add_le_add ?_ ?_) (by norm_num)
-        · simpa only [N] using hinvPt x
+        · exact (hinvPt x).trans (pow_le_pow_left₀ (mul_nonneg hCinv (norm_nonneg _))
+            (mul_le_mul_of_nonneg_left (ccToHs_norm_mono g 2 (by norm_num) T) hCinv) 2)
         · exact idSlotPt (I := I) (M := M) hDim g x
       _ ≤ 2 * (Cinv ^ 2 + 27) * (1 + N) ^ 2 :=
         affineSq Cinv 27 N (by norm_num) hN

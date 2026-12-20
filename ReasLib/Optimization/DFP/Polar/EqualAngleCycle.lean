@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, ReasLib, ReasBook
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -117,7 +119,7 @@ private theorem unitStage_first (x : ℝ × ℝ × ℝ) (ζ η : ℝ) :
     Matrix.sub_apply, Matrix.add_apply, Matrix.vecMulVec_apply, Matrix.one_apply, Matrix.of_apply,
     smul_eq_mul, RealSymmetric2.matrix_eq, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_ne_one, (by decide : (1 : Fin 2) ≠ 0),
-    if_true, if_false, one_mul, mul_one, zero_mul, mul_zero, add_zero,
+    ite_true, ite_false, one_mul, mul_one, zero_mul, mul_zero, add_zero,
     div_eq_mul_inv, ← inv_pow]
   ring
 

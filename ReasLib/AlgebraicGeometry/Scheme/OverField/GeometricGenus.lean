@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,9 +10,21 @@ module
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleComponent
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.GeometricallyIrreducible
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over.Proper
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.GeometricGenus
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Normalization
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Normal
+public import Mathlib.AlgebraicGeometry.Geometrically.Connected
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Regular
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Regular
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Birational
 
 /-!
 # One-dimensional components for geometric genus

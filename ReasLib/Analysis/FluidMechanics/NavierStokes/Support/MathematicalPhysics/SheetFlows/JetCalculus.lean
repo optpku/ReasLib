@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/SheetFlows/JetCalculus.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.Model
@@ -34,61 +38,9 @@ theorem flatBound_nonneg (p : ℚ[X]) : 0 ≤ flatBound p := by
   intro n _
   positivity
 
-theorem pow_mul_exp_neg_le_factorial {z : ℝ} (hz : 0 ≤ z) (n : ℕ) :
-    z^n * Real.exp (-z) ≤ n.factorial :=
-  Real.pow_mul_exp_neg_le_factorial hz n
-
 theorem flatJet_bound (p : ℚ[X]) (x : ℝ) : |flatJet p x| ≤ (flatBound p : ℝ) := by
-  by_cases hx : x ≤ 0
-  · simp only [flatJet, expNegInvGlue.zero_of_nonpos hx, mul_zero, abs_zero]
-    exact_mod_cast flatBound_nonneg p
-  have hx : 0 < x := lt_of_not_ge hx
-  have hi : 0 ≤ x⁻¹ := inv_nonneg.mpr hx.le
-  have he : expNegInvGlue x = Real.exp (-x⁻¹) := by simp [expNegInvGlue,hx.not_ge]
-  have hv : (p.map (Rat.castHom ℝ)).eval x⁻¹ =
-      ∑ n ∈ p.support, (p.coeff n : ℝ) * (x⁻¹)^n := by
-    rw [Polynomial.eval_map, Polynomial.eval₂_eq_sum]
-    rfl
-  rw [flatJet, hv, he, Finset.sum_mul]
-  calc
-    |∑ n ∈ p.support, (p.coeff n:ℝ)*(x⁻¹)^n*Real.exp (-x⁻¹)|
-        ≤ ∑ n ∈ p.support, |(p.coeff n:ℝ)*(x⁻¹)^n*Real.exp (-x⁻¹)| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ n ∈ p.support, (|p.coeff n|:ℝ)*(n.factorial:ℝ) := by
-      apply Finset.sum_le_sum
-      intro n _
-      rw [abs_mul, abs_mul, abs_of_nonneg (pow_nonneg hi _), abs_of_pos (Real.exp_pos _)]
-      simpa only [Rat.cast_abs, Nat.cast_ofNat, mul_assoc] using
-        mul_le_mul_of_nonneg_left (pow_mul_exp_neg_le_factorial hi n) (abs_nonneg (p.coeff n:ℝ))
-    _ = (flatBound p:ℝ) := by simp [flatBound]
-
-def transitionReciprocal (x : ℝ) : ℝ :=
-  (expNegInvGlue x + expNegInvGlue (1-x))⁻¹
-
-theorem transitionReciprocal_smooth : ContDiff ℝ (⊤ : ℕ∞) transitionReciprocal := by
-  exact (expNegInvGlue.contDiff.add
-    (expNegInvGlue.contDiff.comp (contDiff_const.sub contDiff_id))).inv
-      (fun x => (Real.smoothTransition.pos_denom x).ne')
-
-theorem transitionReciprocal_bound (x : ℝ) : |transitionReciprocal x| ≤ 16 :=
-  (expNegInvGlue.abs_inv_denom_le x).trans (by norm_num)
-
-theorem transitionReciprocal_hasDerivAt (x : ℝ) :
-    HasDerivAt transitionReciprocal
-      (-(transitionReciprocal x * transitionReciprocal x) *
-        (flatJet (Polynomial.X^2) x - flatJet (Polynomial.X^2) (1-x))) x := by
-  have hg (x : ℝ) : HasDerivAt expNegInvGlue (flatJet (Polynomial.X^2) x) x := by
-    have hh := flatJet_hasDerivAt (1:ℚ[X]) x
-    have he : flatJet (1:ℚ[X]) = expNegInvGlue := by
-      funext y; simp [flatJet]
-    rw [he, show flatNext (1:ℚ[X]) = Polynomial.X^2 by simp [flatNext]] at hh
-    exact hh
-  have hd := (hg x).add ((hg (1-x)).comp x ((hasDerivAt_const x 1).sub (hasDerivAt_id x)))
-  convert hd.inv (Real.smoothTransition.pos_denom x).ne' using 1 <;>
-    first
-    | rfl
-    | simp only [transitionReciprocal, zero_sub, mul_neg, mul_one, Pi.add_apply, Function.comp_def]
-      field_simp [(Real.smoothTransition.pos_denom x).ne']
-      ring
+  simpa [flatJet, Polynomial.eval_map, flatBound] using
+    expNegInvGlue.abs_eval₂_inv_mul_le p (Rat.castHom ℝ) 0 x
 
 inductive JetExpr where
   | const : ℚ → JetExpr
@@ -108,7 +60,7 @@ def eval : JetExpr → ℝ → ℝ
   | .mul f g => fun x => f.eval x * g.eval x
   | .affine a b f => fun x => f.eval ((a:ℝ)*x+b)
   | .flat p => flatJet p
-  | .reciprocal => transitionReciprocal
+  | .reciprocal => expNegInvGlue.denom⁻¹
 
 theorem smooth (f : JetExpr) : ContDiff ℝ (⊤ : ℕ∞) f.eval := by
   induction f with
@@ -118,7 +70,7 @@ theorem smooth (f : JetExpr) : ContDiff ℝ (⊤ : ℕ∞) f.eval := by
   | mul f g hf hg => exact hf.mul hg
   | affine a b f hf => exact hf.comp ((contDiff_const.mul contDiff_id).add contDiff_const)
   | flat p => exact flatJet_smooth p
-  | reciprocal => exact transitionReciprocal_smooth
+  | reciprocal => exact expNegInvGlue.contDiff_inv_denom
 
 def diff : JetExpr → JetExpr
   | .const _ => .const 0
@@ -144,7 +96,8 @@ theorem diff_correct (f : JetExpr) (x : ℝ) : HasDerivAt f.eval (f.diff.eval x)
       all_goals first | rfl | simp [diff,eval,mul_comm]
   | flat p => exact flatJet_hasDerivAt p x
   | reciprocal =>
-      simpa [diff, eval, sub_eq_add_neg, add_comm] using transitionReciprocal_hasDerivAt x
+      simpa [diff, eval, flatJet, expNegInvGlue.invPowMul, sub_eq_add_neg, add_comm, pow_two] using
+        expNegInvGlue.hasDerivAt_inv_denom x
 
 def nth (f : JetExpr) : ℕ → JetExpr
   | 0 => f
@@ -164,7 +117,7 @@ def bound : JetExpr → ℚ → ℚ
   | .mul f g, R => f.bound R * g.bound R
   | .affine a b f, R => f.bound (|a| * |R| + |b|)
   | .flat p, _ => flatBound p
-  | .reciprocal, _ => 16
+  | .reciprocal, _ => 9
 
 theorem bound_nonneg (f : JetExpr) (R : ℚ) : 0 ≤ f.bound R := by
   induction f generalizing R with
@@ -194,7 +147,7 @@ theorem bound_correct (f : JetExpr) (R : ℚ) (x : ℝ) (hx : |x| ≤ |(R:ℝ)|)
       exact (abs_add_le _ _).trans (add_le_add
         (by simpa only [abs_mul] using mul_le_mul_of_nonneg_left hx (abs_nonneg (a:ℝ))) le_rfl)
   | flat p => exact flatJet_bound p x
-  | reciprocal => exact transitionReciprocal_bound x
+  | reciprocal => simpa [eval, bound, expNegInvGlue.denom] using expNegInvGlue.abs_inv_denom_le x
 
 theorem nth_bound (f : JetExpr) (n : ℕ) (R : ℚ) (x : ℝ) (hx : |x| ≤ |(R:ℝ)|) :
     |iteratedDeriv n f.eval x| ≤ ((f.nth n).bound R:ℝ) := by

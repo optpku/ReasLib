@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,8 @@ module
 public import Mathlib.CategoryTheory.Category.Cat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Glueing
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Quasicoherent.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 
 /-!
 # Quasi-coherent modules on groupoids in algebraic spaces

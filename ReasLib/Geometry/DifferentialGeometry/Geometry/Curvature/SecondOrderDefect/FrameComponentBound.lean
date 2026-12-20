@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.CurvatureDefect
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.PointwiseCurvatureBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Algebra
@@ -10,9 +16,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
     CovariantDerivative
@@ -57,7 +61,7 @@ theorem riemannSec_covApply_fiberNormSq_le
             (covApply (tensorCov (I := I) g 0 2) X
               (fun y : M => T₀.toSection y) x) := by
   obtain ⟨Cx, hCx_nonneg, hbound⟩ :=
-    exists_Cx_riemannianFiberNormSq_riemannOp_tensorCovS_le (I := I) (M := M) g 2 x
+    exists_Cx_riemannianFiberNormSq_riemannOp_tensorCovRS_le (I := I) (M := M) g 0 2 x
   refine ⟨Cx, hCx_nonneg, ?_⟩
   have hZ := covApplyRS_contMDiff (I := I) g 0 2 (T := fun y : M => T₀.toSection y)
     T₀.toSection.contMDiff (X := X) hX

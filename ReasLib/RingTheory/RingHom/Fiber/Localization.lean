@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -69,9 +70,13 @@ section InstanceChecks
 
 variable (p : Ideal R) [p.IsPrime] (g : S)
 
+#guard_msgs(drop info) in
 #synth Algebra S (p.Fiber S)
+#guard_msgs(drop info) in
 #synth IsScalarTower R S (p.Fiber S)
+#guard_msgs(drop info) in
 #synth IsScalarTower R S (Localization.Away g)
+#guard_msgs(drop info) in
 #synth Algebra (p.Fiber S) (Localization.Away g ⊗[S] p.Fiber S)
 
 end InstanceChecks

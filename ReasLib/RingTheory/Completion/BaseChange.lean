@@ -2,13 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.RingTheory.TensorProduct.Maps
-public import ReasLib.RingTheory.AdicCompletion.Map
-public import ReasLib.RingTheory.Completion.FormallySmoothLift
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import ReasLib.RingTheory.Topology.Adic.Continuity
+public import ReasLib.RingTheory.Completion.LocalRing
+public import ReasLib.FieldTheory.GeometricRegularity
+public import ReasLib.RingTheory.LocalRing.ResidueField.ClosedFiber
+public import ReasLib.RingTheory.RingHom.Fiber.Quotient
+public import ReasLib.RingTheory.Smooth.Adic.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

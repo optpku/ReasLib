@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -51,7 +52,7 @@ theorem effectiveDomain_neg_sliceConjugate {m n : ℕ}
     effectiveDomain (Set.univ : Set (Fin m → ℝ)) (fun u => -fenchelConjugate (F u) xStar) =
       bifunctionDom F := by
   ext u
-  simp only [effectiveDomain_eq, Set.mem_setOf_eq, Set.mem_univ, true_and, bifunctionDom]
+  simp only [effectiveDomain_eq, Set.mem_ofPred_eq, Set.mem_univ, true_and, bifunctionDom]
   change -fenchelConjugate (F u) xStar < ⊤ ↔ _
   rw [neg_sliceConjugate_eq_iInf, iInf_lt_iff]
   apply exists_congr

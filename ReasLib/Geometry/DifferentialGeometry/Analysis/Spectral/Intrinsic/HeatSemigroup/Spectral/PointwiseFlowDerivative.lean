@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.JointSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
@@ -86,21 +93,6 @@ def eigenBilinScalar (g : SmoothRiemannianMetric I M)
     (i : TensorEigenIdx (I := I) (M := M) g 0 2) : ℝ :=
   ccTensorBilinSymm (I := I) g (eigenSmooth (I := I) (M := M) g i) x v w
 
-theorem norm_smoothCcToTensorHs_eigenSmooth (g : SmoothRiemannianMetric I M) (σ : ℝ)
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g σ (eigenSmooth (I := I) (M := M) g i)‖ =
-      Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) := by
-  classical
-  have heq : smoothCcToTensorHs (I := I) (M := M) g σ (eigenSmooth (I := I) (M := M) g i) =
-      tensorHsBasisVec (I := I) (M := M) (g := g) (r := 0) (s := 2) σ i := by
-    refine TensorHs.ext ?_
-    funext j
-    rw [smoothCcToTensorHs_coeff, tensorHsBasisVec_coeff,
-      show SmoothCcTensor.toL2 (eigenSmooth (I := I) (M := M) g i) =
-          (eigenSmooth (I := I) (M := M) g i : TensorL2 0 2 g) from SmoothCcTensor.toL2_apply _,
-      tensorL2Coeff_ofCompact_eigenSmooth (I := I) (M := M) g j i]
-  rw [heq, norm_tensorHsBasisVec (I := I) (M := M) i]
-
 theorem abs_eigenBilinScalar_le (g : SmoothRiemannianMetric I M) (m : ℕ)
     (h_lossy : 2 * Module.finrank ℝ E + 4 ≤ m)
     (x : M) (v w : TangentSpace I x) :
@@ -113,7 +105,9 @@ theorem abs_eigenBilinScalar_le (g : SmoothRiemannianMetric I M) (m : ℕ)
       h_lossy
   refine ⟨C, hC_pos, fun i => ?_⟩
   have hb := hC (eigenSmooth (I := I) (M := M) g i) x v w
-  rw [norm_smoothCcToTensorHs_eigenSmooth (I := I) (M := M) g (m : ℝ) i] at hb
+  rw [show ccTensorToHs g 2 (m : ℝ) (eigenSmooth g i) =
+      tensorHsBasisVec (g := g) (r := 0) (s := 2) (m : ℝ) i from
+      ccToHs_eigen g 2 (m : ℝ) i, norm_tensorHsBasisVec] at hb
   calc |eigenBilinScalar (I := I) g x v w i|
       = |ccTensorBilinSymm (I := I) g (eigenSmooth (I := I) (M := M) g i) x v w| := rfl
     _ ≤ C * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) *

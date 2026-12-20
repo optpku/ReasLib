@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProduct
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CompleteTrichotomy
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
@@ -9,7 +15,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.PositiveSectiona
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureTrichotomy
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Cross
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Product
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CompletenessPullback
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.ModelChange
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SmoothModelTransport
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.HalfSpaceModel
@@ -193,8 +199,8 @@ theorem nonempty_terminalSurfaceProduct_of_hasCurvatureSurfaceProductSplitting
     h := hmetric
     Phi := Φ
     product := hproduct
-    complete := DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_pullbackMetricCross
-      P.completeN Ψ
+    complete := DifferentialGeometry.RiemannianMetricComplete.pullbackCross
+      _ Ψ P.completeN
     positive := hasPositiveSectionalCurvature_of_forall_metricScalarAt_pos_of_finrank_eq_two
       hmetric (by simp) hscalar' }⟩
 

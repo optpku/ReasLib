@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingScalar.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingDriftSupport
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.PlaneImpulseScalar
 
@@ -22,7 +27,7 @@ theorem expandingDrift_compact_coefficients (M : Alternating.Machine)
   have hxl : x ∉ L := fun h => hx (Or.inl h)
   have hxp : x ∉ tsupport (spatialImpulse p) := fun h => hx (Or.inr h)
   refine ⟨hz t ht x hxl, ?_⟩
-  change smoothPulse 0 1 t * spatialImpulse p x = 0
+  change Real.smoothPulse 0 1 t * spatialImpulse p x = 0
   rw [image_eq_zero_of_notMem_tsupport hxp, mul_zero]
 
 theorem expanding_scalar_exists (hE : PlaneScalarExistence)
@@ -33,7 +38,7 @@ theorem expanding_scalar_exists (hE : PlaneScalarExistence)
       GlobalPlaneScalarSolution ν (expandingDrift M hM blank m ν D K) (unitImpulse p) w ∧
       (∀ t, 0 ≤ t → ∀ x, 0 ≤ w t x) ∧
       (∀ t, 0 ≤ t → Integrable (w t)) ∧
-      (∀ t, 0 ≤ t → (∫ x, w t x) = smoothRamp 0 1 t) :=
+      (∀ t, 0 ≤ t → (∫ x, w t x) = Real.smoothStep 0 1 t) :=
   unitImpulse_scalar_exists hE ν hν _ p
     (expandingDrift_smooth M hM blank m hν hD hK)
     (expandingDrift_compact_coefficients M hM blank m hν hD hK p)

@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.AlgebraicGeometry.Cohomology.Etale.TestRings
 import ReasLib.NumberTheory.GaloisRepresentation.EvenRank.ThetaLift
 
@@ -30,7 +35,7 @@ attribute [local simp] Matrix.map AlgHom.map_det vacuumWeight pairSign realConv 
 
 lemma linSubst_letterMinor {i} {c : p → n} {κ} (hi : ∀ a, s' (i a) = κ) (hc : c.Injective) (h : ∀ k,
   s k = κ ↔ k ∈ range c) (u : GInf E s) τ : linSubst (complexLinearPart (pairHomInf (s' :=
-  s') (u⁻¹, 1))) (letterMinor τ i c) = principalMinor (u τ) (s · = κ) • letterMinor τ i c := by
+  s') (u⁻¹, 1))) (letterMinor τ i c) = principalMinor (u τ).1.1 (s · = κ) • letterMinor τ i c := by
   rw [letterMinor, ← det_transpose, AlgHom.map_det, ← C_mul', principalMinor, ← det_reindex_self
     (.trans (.subtypeEquivRight h) (.symm (.ofInjective c hc))), C.map_det, ← det_mul]
   congr with; simp [complexLinearPart, linSubst, posProj, blockDiagonal_apply, (h _).2,
@@ -40,7 +45,7 @@ lemma linSubst_letterMinor {i} {c : p → n} {κ} (hi : ∀ a, s' (i a) = κ) (h
 lemma realInner_realPairWeil_eq_holMinorsPi (s : n → _) (s' : n' → _) P (hP :
   P ∈ supported ℂ {p | realSigns E (homSigns s s') p = 1}) {ν c : _ → ℕ} γ e (h : ∀ u : GInf E s,
   linSubst (complexLinearPart (pairHomInf (s' := s') (u⁻¹, 1))) P =
-  (∏ w, principalMinor (u w) (s · = 1) ^ ν w * principalMinor (u w) (s · = -1) ^ c w) • P) u :
+  (∏ w, principalMinor (u w).1.1 (s · = 1) ^ ν w * principalMinor (u w).1.1 (s · = -1) ^ c w) • P) u :
   let v w i := ite (s i = 1) (-ν w : ℤ) ↑(card n' - negCount s') - c w - e w
   let k w i : ℤ := ite (s i = 1) (-(c w + negCount s')) 0
   let C u y := realInner P (realPairWeil (s' := s') γ e (u, y) P)
@@ -48,11 +53,11 @@ lemma realInner_realPairWeil_eq_holMinorsPi (s : n → _) (s' : n' → _) P (hP 
   simp [holMinorsPi, ite_sub, negCount, ← card_subtype_compl, realPairWeil]
   rw [← fockMatrixCoeff, fockMatrixCoeff_eq_realInner (d := const _ 0),
     ← congrArg (linSubst _) ((inv_smul_eq_iff₀ _).2 (h u⁻¹))]
-  any_goals grind [_root_.pderiv_comm,
+  any_goals grind [MvPolynomial.pderiv_comm,
     pderiv_eq_zero_of_notMem_vars ∘ Set.notMem_subset (MvPolynomial.mem_supported.1 hP)]
   all_goals simp [← linSubst_mul, ← U.principalMinor_coe_inv, ← inv_eq_conj, holMinors_ite_sign,
     one_kronecker, jacobi_complementary_minor, ← fun w ↦ prod_fiberwise' s' fun σ ↦
-    principalMinor (u w) (σ * s · = 1) / (u w).1.1.det, zpow_add₀, field,
+    principalMinor (u w).1.1 (σ * s · = 1) / (u w).1.1.det, zpow_add₀, field,
     zpow_sub₀, div_pow, prod_ne_zero_iff, neg_eq_iff_eq_neg]
 
 /-- For signature (p,q) and a definite second space of rank n′, the product over places of the
@@ -127,7 +132,7 @@ lemma reproducing_formula_modKernel [WeilData E] {𝔪 N} [Fact (N ≠ 0)] (hN :
       ((integrated _).flip _).1).ker (by aesop)) γ' _) x; revert this
   all_goals simp [*, (hQ.2 (realInner Q₀)).eq_holMinorsPi_mul ho hd (by
     rw [conj_modelInner, ← modelInner_weilRep (realAction _) <| pairHomInf ⟨·, 1⟩]
-    simp [realPairWeil, rep_apply_apply, ← map_mul, inv_eq_conj]), hi.mul_const, mul_assoc, mul_add,
+    simp [realPairWeil, MonoidHom.apply_apply_eq_mul, ← map_mul, inv_eq_conj]), hi.mul_const, mul_assoc, mul_add,
     eq_zero_of_modelInner_self.mt, mul_left_comm (holMinorsPi ..), integral_add,
     fun ψ : rapidOfLevel S N ↦
     IsBoundedMeasurable.integrable_mul_comp (.of ψ.2.1.2.bounded ψ.2.1.1.1) hi (x * ⟨·, 1⟩)]

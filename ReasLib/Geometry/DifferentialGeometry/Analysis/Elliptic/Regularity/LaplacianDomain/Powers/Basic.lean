@@ -1,4 +1,16 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Defs
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
+
+/-! # Powers of the scalar Laplacian domain
+
+The resolvent lands in the Sobolev completion. Its powers in the L²
+endomorphism algebra describe all subsequent domain conditions.
+-/
 
 noncomputable section
 
@@ -20,89 +32,90 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-theorem laplacianDomainPow_le_of_le
-    (g : SmoothRiemannianMetric I M) {k j : ℕ} (hjk : j ≤ k)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g k) :
-    u_h ∈ laplacianDomainPow (I := I) (M := M) g j := by
-  classical
-  obtain ⟨d, hd⟩ : ∃ d : ℕ, k = j + d := Nat.exists_eq_add_of_le hjk
-  subst hd
-  clear hjk
-  induction d with
-  | zero =>
-      simpa using hu_h
-  | succ d ih =>
-      have h_succ_eq : j + (d + 1) = (j + d) + 1 := by ring
-      rw [h_succ_eq] at hu_h
-      have hu_h_jd : u_h ∈ laplacianDomainPow (I := I) (M := M) g (j + d) := by
-        rw [DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_succ_mem_iff] at hu_h
-        obtain ⟨f, hf⟩ := hu_h
-        by_cases h_jd_zero : j + d = 0
-        · rw [h_jd_zero]
-          rw [DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_zero]
-          exact Submodule.mem_top
-        · obtain ⟨n, hn⟩ : ∃ n : ℕ, j + d = n + 1 :=
-            Nat.exists_eq_succ_of_ne_zero h_jd_zero
-          rw [hn] at hf ⊢
-          rw [DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2_succ_apply] at hf
-          rw [DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_succ_mem_iff]
-          refine ⟨DifferentialGeometry.Analysis.Laplacian.resolventL2
-            (I := I) (M := M) g f, ?_⟩
-          rw [hf]
-          congr 1
-          have h1 : DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2
-              (I := I) (M := M) g n
-              (DifferentialGeometry.Analysis.Laplacian.resolventL2
-                (I := I) (M := M) g f) =
-            DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2
-              (I := I) (M := M) g (n + 1) f := by
-            rw [DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2_add]
-            rfl
-          have h2 : DifferentialGeometry.Analysis.Laplacian.resolventL2
-              (I := I) (M := M) g
-              (DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2
-                (I := I) (M := M) g n f) =
-            DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2
-              (I := I) (M := M) g (n + 1) f := by
-            rw [DifferentialGeometry.Analysis.Laplacian.iteratedResolventL2_succ_apply]
-          rw [h1, h2]
-      exact ih hu_h_jd
+/-- The common graph domain up to order `k`, in the H¹ completion. -/
+def laplacianDomainPow (g : SmoothRiemannianMetric I M) : ℕ → Submodule ℝ (H1Compl g)
+  | 0 => ⊤
+  | k + 1 => LinearMap.range
+      ((resolvent g).toLinearMap.comp (resolventL2 g ^ k).toLinearMap)
 
-theorem laplacianDomainPow_succ_exists_resolvent_preimage
-    (g : SmoothRiemannianMetric I M) {k : ℕ} (hk_pos : 1 ≤ k)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g (k + 1)) :
-    ∃ v_h : H1Compl (I := I) (M := M) g,
-      v_h ∈ laplacianDomainPow (I := I) (M := M) g k ∧
-      H1ComplToLp (I := I) (M := M) g v_h =
-        laplacianDomain.preimage (I := I) (M := M) g
-          ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
-            (I := I) (M := M) g k hu_h⟩ := by
-  classical
-  rw [laplacianDomainPow_succ_mem_iff] at hu_h
-  obtain ⟨f, hf⟩ := hu_h
-  obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := Nat.exists_eq_succ_of_ne_zero (by omega)
-  have h_apply :
-      iteratedResolventL2 (I := I) (M := M) g (k' + 1) f =
-        resolventL2 (I := I) (M := M) g
-          (iteratedResolventL2 (I := I) (M := M) g k' f) :=
-    iteratedResolventL2_succ_apply (I := I) (M := M) g k' f
-  have h_resolventL2_apply : resolventL2 (I := I) (M := M) g
-        (iteratedResolventL2 (I := I) (M := M) g k' f) =
-      H1ComplToLp (I := I) (M := M) g
-        (resolvent (I := I) (M := M) g
-          (iteratedResolventL2 (I := I) (M := M) g k' f)) := by
-    rfl
-  refine ⟨resolvent (I := I) (M := M) g
-    (iteratedResolventL2 (I := I) (M := M) g k' f), ?_, ?_⟩
-  · rw [laplacianDomainPow_succ_mem_iff]
-    refine ⟨f, rfl⟩
-  · apply resolvent_injective (I := I) (M := M) g
-    rw [resolvent_laplacianDomain_preimage_eq]
-    rw [← h_resolventL2_apply]
-    rw [← h_apply]
-    exact hf.symm
+variable (g : SmoothRiemannianMetric I M)
+
+@[simp] lemma laplacianDomainPow_zero : laplacianDomainPow g 0 = ⊤ := rfl
+
+@[simp] lemma laplacianDomainPow_one : laplacianDomainPow g 1 = laplacianDomain g := by
+  rw [laplacianDomainPow, pow_zero]
+  rfl
+
+lemma laplacianDomainPow_succ_mem_iff (k : ℕ) {u : H1Compl g} :
+    u ∈ laplacianDomainPow g (k + 1) ↔
+      ∃ f, u = resolvent g ((resolventL2 g ^ k) f) := by
+  rw [laplacianDomainPow, LinearMap.mem_range]
+  exact exists_congr fun _ => eq_comm
+
+theorem laplacianDomainPow_antitone : Antitone (laplacianDomainPow g) := by
+  rintro (_ | j) k hj
+  · exact le_top
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le hj
+  rw [Nat.succ_add]
+  intro u hu
+  obtain ⟨f, rfl⟩ := (laplacianDomainPow_succ_mem_iff g _).mp hu
+  rw [pow_add]
+  exact (laplacianDomainPow_succ_mem_iff g _).mpr ⟨(resolventL2 g ^ n) f, rfl⟩
+
+lemma laplacianDomainPow_succ_subset_laplacianDomain (k : ℕ) :
+    laplacianDomainPow g (k + 1) ≤ laplacianDomain g := by
+  rw [← laplacianDomainPow_one]
+  exact laplacianDomainPow_antitone g (Nat.succ_le_succ (Nat.zero_le k))
+
+/-- The L² image of the positive-order domain is exactly the range of
+the corresponding resolvent power. -/
+theorem exists_laplacianDomainPow_lift_iff (k : ℕ)
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
+    (∃ v ∈ laplacianDomainPow g (k + 1), H1ComplToLp g v = u) ↔
+      ∃ f, (resolventL2 g ^ (k + 1)) f = u := by
+  rw [pow_succ']
+  constructor
+  · rintro ⟨v, hv, rfl⟩
+    obtain ⟨f, rfl⟩ := (laplacianDomainPow_succ_mem_iff g k).mp hv
+    exact ⟨f, rfl⟩
+  · rintro ⟨f, rfl⟩
+    exact ⟨_, (laplacianDomainPow_succ_mem_iff g k).mpr ⟨f, rfl⟩, rfl⟩
+
+/-- Removing one resolvent reduces the power by one. -/
+theorem laplacianDomainPow_succ_preimage_iff (k : ℕ) {u : H1Compl g}
+    (hu : u ∈ laplacianDomain g) :
+    u ∈ laplacianDomainPow g (k + 1) ↔
+      ∃ f, (resolventL2 g ^ k) f = laplacianDomain.preimage g ⟨u, hu⟩ := by
+  rw [laplacianDomainPow_succ_mem_iff]
+  refine exists_congr fun f => ?_
+  rw [← (resolvent_injective g).eq_iff (a := (resolventL2 g ^ k) f),
+    resolvent_laplacianDomain_preimage_eq, eq_comm]
+
+theorem laplacianDomainPow_add_two_iff (k : ℕ) {u : H1Compl g}
+    (hu : u ∈ laplacianDomain g) :
+    u ∈ laplacianDomainPow g (k + 2) ↔
+      ∃ v ∈ laplacianDomainPow g (k + 1),
+        H1ComplToLp g v = laplacianDomain.preimage g ⟨u, hu⟩ :=
+  (laplacianDomainPow_succ_preimage_iff g (k + 1) hu).trans
+    (exists_laplacianDomainPow_lift_iff g k _).symm
+
+/-- A smooth function is in every power domain. -/
+theorem smoothToH1Compl_mem_laplacianDomainPow (k : ℕ) (v : SmoothScalar g) :
+    smoothToH1Compl g v ∈ laplacianDomainPow g k := by
+  induction k generalizing v with
+  | zero => exact Submodule.mem_top
+  | succ k ih =>
+    cases k with
+    | zero => simpa using smoothToH1Compl_mem_laplacianDomain v
+    | succ k =>
+      refine (laplacianDomainPow_add_two_iff g k
+        (smoothToH1Compl_mem_laplacianDomain v)).mpr ⟨_, ih v.oneSubLapClassical, ?_⟩
+      rw [H1ComplToLp_smoothToH1Compl, laplacianDomain_preimage_smoothToH1Compl]
+
+theorem resolventL2_smoothToLp_oneSubLap (v : SmoothScalar g) :
+    resolventL2 g (smoothToLp g v.oneSubLapClassical) = smoothToLp g v := by
+  rw [resolventL2_apply, ← smoothToH1Compl_eq_resolvent_oneSubLap v,
+    H1ComplToLp_smoothToH1Compl]
 
 end DifferentialGeometry.Analysis.Laplacian
 

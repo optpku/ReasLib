@@ -1,4 +1,9 @@
 /-
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: ReasLib, ReasBook, Xuanzhi Ren, Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -3010,7 +3015,7 @@ functional on the real `Lp` unit indicators defines a signed measure. -/
 @[expose] public def indicatorSignedMeasure (hp : p ≠ ∞) (ℓ : StrongDual ℝ (Lp ℝ p μ)) : SignedMeasure α where
   measureOf' s := ℓ (Lp.unitIndicator μ p s)
   empty' := by simp
-  not_measurable' s hs := by simp only [Lp.unitIndicator, dif_neg hs, map_zero]
+  not_measurable' s hs := by simp only [Lp.unitIndicator, dite_eq_right hs, map_zero]
   m_iUnion' s hs hd := (Lp.hasSum_unitIndicator μ p hs hd hp).mapL ℓ
 
 /-- On any set, the signed measure evaluates to the functional applied to

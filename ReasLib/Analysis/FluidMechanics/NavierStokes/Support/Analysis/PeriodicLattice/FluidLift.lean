@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/FluidLift.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.Calculus.Deriv.Periodic
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.Compiler
 
 namespace OAI
@@ -30,14 +35,6 @@ theorem spaceD_cover {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     spaceD i F t (torusMk x) =
       deriv (fun s : ℝ => spaceLift F t (x + EuclideanSpace.single i s)) 0 := by
   simp only [spaceD, spaceLift, mk_add]
-
-theorem periodic_deriv {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
-    {f : ℝ → A} {c : ℝ} (hf : Function.Periodic f c) :
-    Function.Periodic (deriv f) c := by
-  intro x
-  rw [← deriv_comp_add_const]
-  congr 1
-  exact funext hf
 
 theorem contDiff_partial {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     {v : ℝ → ℝ → A} (hv : ContDiff ℝ ∞ (Function.uncurry v)) :
@@ -114,7 +111,7 @@ theorem b_periodic (d : Input) (t : ℝ) : Function.Periodic (b d t) 1 :=
   fun y => congrArg Prod.snd (CompilerPlanar.velocity_periodic d t 0 y)
 
 theorem bdy_periodic (d : Input) (t : ℝ) : Function.Periodic (bdy d t) 1 :=
-  periodic_deriv (b_periodic d t)
+  (b_periodic d t).deriv
 
 def velocity (d : Input) : VectorField :=
   letI := twoAtLeastTwo

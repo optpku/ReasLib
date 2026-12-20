@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Functor
-public import ReasLib.Algebra.Homology.HomotopyCategory.Injective.Functor
+public import ReasLib.Algebra.Homology.HomotopyCategory.Injective.Resolution
+public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
 public import Mathlib.CategoryTheory.Localization.Predicate
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 public import Mathlib.Tactic.CrossRefAttribute

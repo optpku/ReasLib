@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/DetectorClockExpressions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorReference
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.EffectiveProfiles
 
@@ -20,18 +25,12 @@ def phaseExpression (C L n : ℕ) : ProfileExpr :=
     (.ramp (blockStart n + duration C L n)
       (blockStart n + 2 * duration C L n))
 
-theorem smoothRamp_window (a δ t : ℝ) :
-    smoothRamp a (a + δ) t = smoothRamp 0 1 ((t - a) / δ) := by
-  simp only [smoothRamp]
-  rw [show a + δ - a = δ by ring]
-  norm_num
-
 theorem injectionExpression_val (C L n : ℕ) :
     (injectionExpression C L n).val = detectorInjectionFraction C L n := by
   funext t
   rw [injectionExpression, ProfileExpr.val_ramp]
   simp only [Rat.cast_add]
-  rw [smoothRamp_window]
+  rw [Real.smoothStep.eq_unit]
   simp only [blockStart, Rat.cast_mul, Rat.cast_add, Rat.cast_natCast,
     Rat.cast_ofNat, Rat.cast_one, detectorInjectionFraction]
 
@@ -42,7 +41,7 @@ theorem phaseExpression_val (C L n : ℕ) :
     Rat.cast_add, Rat.cast_mul, Rat.cast_natCast, Rat.cast_ofNat, Rat.cast_one]
   have he : (blockStart n : ℝ) + 2 * (duration C L n : ℝ) =
       ((blockStart n : ℝ) + (duration C L n : ℝ)) + (duration C L n : ℝ) := by ring
-  rw [he, smoothRamp_window]
+  rw [he, Real.smoothStep.eq_unit]
   unfold detectorPhase
   congr 2
   simp only [blockStart, Rat.cast_mul, Rat.cast_add, Rat.cast_natCast,

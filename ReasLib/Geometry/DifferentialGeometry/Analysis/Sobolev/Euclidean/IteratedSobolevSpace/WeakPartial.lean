@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+import ReasLib.Analysis.Distribution.WeakDerivative.Divergence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Product
 
 noncomputable section
@@ -12,15 +18,13 @@ namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-theorem MemWkp.iterWeakPartial_mem
-    {k j : ℕ} {p : ℝ≥0∞} {Ω : Set E} {u : E → ℝ}
-    (hu : MemWkp (k + j) p u Ω) (α : Fin j → Fin d) :
-    MemWkp k p (iterWeakPartial p j α u Ω) Ω := by
-  induction j generalizing u with
-  | zero => simpa only [Nat.add_zero, iterWeakPartial_zero] using hu
-  | succ j ih =>
-    rw [iterWeakPartial_succ]
-    exact ih (hu.chosenWeakPartial_mem (α 0)) (fun i => α i.succ)
+theorem MemWkp.chosenWeakPartial_ae_eq
+    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
+    {u g : E → ℝ} (hu : MemWkp (k + 1) p u Ω)
+    {i : Fin d} (hg : LocallyIntegrable g (volume.restrict Ω))
+    (hweak : DeGiorgi.HasWeakPartialDeriv i g u Ω) :
+    chosenWeakPartialOrZero p i u Ω =ᵐ[volume.restrict Ω] g :=
+  chosenWeakPartialOrZero_ae_eq_of_isWeak hp hΩ hu.memW1p hg hweak
 
 theorem MemWkp.mem_of_hasWeakPartialDeriv
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -28,11 +32,8 @@ theorem MemWkp.mem_of_hasWeakPartialDeriv
     {i : Fin d} (hg : LocallyIntegrable g (volume.restrict Ω))
     (hweak : DeGiorgi.HasWeakPartialDeriv i g u Ω) :
     MemWkp k p g Ω := by
-  have hchosen := chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p i
-  have hchosenLp := chosenWeakPartialOrZero_memLp_of_mem hu.memW1p i
-  have hae := DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ hchosen hweak
-    (hchosenLp.locallyIntegrable hp) hg
-  exact (MemWkp_congr_ae hp hΩ hae).mp (hu.chosenWeakPartial_mem i)
+  exact (MemWkp_congr_ae hp hΩ (hu.chosenWeakPartial_ae_eq hp hΩ hg hweak)).mp
+    (hu.chosenWeakPartial_mem i)
 
 theorem chosenWeakPartialOrZero_comm_ae
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -41,7 +42,7 @@ theorem chosenWeakPartialOrZero_comm_ae
       chosenWeakPartialOrZero p i (chosenWeakPartialOrZero p j u Ω) Ω := by
   have hi := (hu.chosenWeakPartial_mem i).memW1p
   have hj := (hu.chosenWeakPartial_mem j).memW1p
-  exact Sobolev.ae_eq_of_weak_second_deriv_comm hΩ
+  exact MeasureTheory.ae_eq_of_weak_second_deriv_comm hΩ
     (ae_restrict_mem hΩ.measurableSet) (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
     (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p i)
     (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j)
@@ -49,6 +50,28 @@ theorem chosenWeakPartialOrZero_comm_ae
     (chosenWeakPartialOrZero_isWeakPartial_of_mem hj i)
     ((chosenWeakPartialOrZero_memLp_of_mem hi j).locallyIntegrable hp)
     ((chosenWeakPartialOrZero_memLp_of_mem hj i).locallyIntegrable hp)
+
+/-- Commute a weak derivative past a string of derivatives. At each
+step the first two derivatives can be exchanged on the original domain. -/
+theorem MemWkp.iterWeakPartial_chosen_ae
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
+    {u : E → ℝ} {m : ℕ} (hu : MemWkp (m + 1) p u Ω)
+    (α : Fin m → Fin d) (i : Fin d) :
+    iterWeakPartial p m α (chosenWeakPartialOrZero p i u Ω) Ω =ᵐ[volume.restrict Ω]
+      chosenWeakPartialOrZero p i (iterWeakPartial p m α u Ω) Ω := by
+  induction m generalizing u with
+  | zero => exact Filter.EventuallyEq.rfl
+  | succ m ih =>
+    rw [iterWeakPartial_succ, iterWeakPartial_succ]
+    exact (iterWeakPartial_ae_congr hp hΩ m (fun j => α j.succ)
+      (chosenWeakPartialOrZero_comm_ae hp hΩ (hu.le_of_le (by omega)) i (α 0))).trans
+      (ih (hu.chosenWeakPartial_mem (α 0)) (fun j => α j.succ))
+
+theorem MemWkp.iterWeakPartial_memW1p {p : ℝ≥0∞} {Ω : Set E}
+    {u : E → ℝ} {m : ℕ} (hu : MemWkp (m + 1) p u Ω) (α : Fin m → Fin d) :
+    DeGiorgi.MemW1p p (iterWeakPartial p m α u Ω) Ω := by
+  rw [Nat.add_comm] at hu
+  exact (hu.iterWeakPartial_mem α).memW1p
 
 theorem memWkp_succ_of_hasWeakPartialDeriv
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)

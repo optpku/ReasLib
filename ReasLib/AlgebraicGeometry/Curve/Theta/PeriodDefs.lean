@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Data.WeilDataOfE
 import ReasLib.NumberTheory.ClassFieldTheory.HeckeL.AutCharLFunction
 import ReasLib.NumberTheory.ComplexMultiplication.FormalGroup.FormalHeight
@@ -14,7 +19,7 @@ curve, its period and the scale of derivatives. -/
 
 /-- The principal f-th root of the complex number υ(α)⁻¹|α|^(1/2), where α = `Parameters.α` and f
 is the number of infinite places of E. -/
-noncomputable def Parameters.vacuumRoot P s := (chiFin (α P s))⁻¹ ^ (numInfPlaces (P.E s) : ℂ)⁻¹
+noncomputable def Parameters.vacuumRoot P s := (chiFin (α P s))⁻¹ ^ (NumberField.numInfPlaces (P.E s) : ℂ)⁻¹
 
 open NumberField Real
 

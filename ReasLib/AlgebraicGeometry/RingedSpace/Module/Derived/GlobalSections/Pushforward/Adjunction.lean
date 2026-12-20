@@ -2,12 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.Pushforward
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Derived
+public import ReasLib.CategoryTheory.Sites.GlobalSections.Terminal
+public import ReasLib.CategoryTheory.Limits.ChangeOfIndex
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

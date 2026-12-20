@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/abenenson/rellich-kondrachov
+-/
+
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.Compactness.Compact
 

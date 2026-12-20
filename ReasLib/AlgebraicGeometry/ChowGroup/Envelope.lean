@@ -2,15 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.ShortComplex.Ab
-public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward.Composition
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Envelope
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Over
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Proper.Over
 
 /-!
 # Chow groups and envelopes

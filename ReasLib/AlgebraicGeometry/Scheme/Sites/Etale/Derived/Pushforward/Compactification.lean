@@ -2,14 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pushforward
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupport
+public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.ExtensionByZero
-public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Naturality
 public import Mathlib.CategoryTheory.Functor.Derived.Adjunction

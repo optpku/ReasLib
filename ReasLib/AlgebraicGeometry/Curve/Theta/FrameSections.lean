@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.AlgebraicGeometry.Curve.Theta.TightFrameExists
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ lemma Space.taylor_line_eq_subst_jetSeries {E n} [Field E] [CMType E] [WeilData 
   let L := a • ∑ p, innerSLFlip ℂ (v p) ∘SL .proj p
   rcases (hasFPowerSeriesAt_iff (p := .ofScalars ℂ _) (z₀ := 0).2
     (.of_forall fun t ↦ by simpa [mul_pow, mul_assoc, div_eq_inv_mul, mul_left_comm] using
-    hasSum_integral_of_dominated_convergence (μ := realMeasure _) _ (by fun_prop [realVac]) (fun _ ↦
+    hasSum_integral_of_dominated_convergence (μ := GaussianFourier.normalizedVolume _) _ (by fun_prop [realVac]) (fun _ ↦
     .of_forall (by simp; grw [L.le_opNorm ·, norm_apply_le])) (by simp [Summable.mul_right,
     expSeries_div_summable]) (by simpa [tsum_mul_right, exp_eq_tsum_div, Real.exp_eq_exp_ℝ,
     mul_assoc] using (integrable_exp_mul_realVac (_ * _)).mul_const _) (.of_forall fun w ↦

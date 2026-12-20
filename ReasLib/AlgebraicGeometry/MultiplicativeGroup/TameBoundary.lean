@@ -2,13 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
 public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.CodimensionOneRamification
-public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.FiniteEtale
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FiberColimits
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.MonoComplement
+public import ReasLib.CategoryTheory.Galois.SetValued
+public import Mathlib.Data.Fintype.Shrink
+public import ReasLib.CategoryTheory.Galois.Equivalence
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic

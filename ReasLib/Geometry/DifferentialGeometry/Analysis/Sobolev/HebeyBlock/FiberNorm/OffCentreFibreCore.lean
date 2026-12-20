@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.TensorSection
@@ -57,13 +63,8 @@ theorem tensorFiberNorm_sq_le_chartAlphaComponents_on_compact
   obtain ⟨C₀, hC₀_pos, hC₀_bound⟩ :=
     tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK hKsub
-  set B : ℝ :=
-    midxPairCard (E := E) r s *
-      (tensorChartBasisNormConstant (E := E) r s) ^ 2 with hB_def
-  have hB_nn : 0 ≤ B := by
-    rw [hB_def]
-    exact mul_nonneg (midxPairCard_nonneg (E := E) r s)
-      (sq_nonneg _)
+  set B := tensorChartBasisEnergy (E := E) r s with hB_def
+  have hB_nn : 0 ≤ B := tensorChartBasisEnergy_nonneg r s
   refine ⟨C₀ ^ 2 * B + 1, by positivity, ?_⟩
   intro T x hxK
   have hx_source : x ∈ (chartAt H α).source := hKsub hxK
@@ -95,7 +96,7 @@ theorem tensorFiberNorm_sq_le_chartAlphaComponents_on_compact
             ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
               (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx x) ^ 2 := by
     have h_base :=
-      tensorRSModel_norm_sq_le_sum_projection_sq (E := E) r s v
+      tensorRSModel_norm_sq_le_basisEnergy (E := E) r s v
     have h_proj_eq : ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin s → Fin (Module.finrank ℝ E)),
         tensorChartComponentProjection (E := E) r s Idx Jdx v =
@@ -103,8 +104,7 @@ theorem tensorFiberNorm_sq_le_chartAlphaComponents_on_compact
       intro Idx Jdx
       rw [tensorChartComponentRaw_def, hv_def]
     calc ‖v‖ ^ 2
-        ≤ midxPairCard (E := E) r s *
-            (tensorChartBasisNormConstant (E := E) r s) ^ 2 *
+        ≤ tensorChartBasisEnergy (E := E) r s *
             ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
               ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
                 (tensorChartComponentProjection (E := E) r s Idx Jdx v) ^ 2 := h_base

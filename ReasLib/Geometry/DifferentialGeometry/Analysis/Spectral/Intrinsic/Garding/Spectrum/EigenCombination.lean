@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.FaithfulH1Embedding
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.InteriorRegularity.TensorAllOrdersRegularity
@@ -86,25 +92,6 @@ theorem finiteEigenCombo_toL2
 
 open scoped Classical in
 omit [BoundarylessManifold I M] in
-theorem tensorL2Coeff_ofCompact_eigenSmooth
-    (i j : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
-    tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
-        ((eigenSmooth (I := I) (M := M) g j : TensorL2 0 2 g)) i =
-      (if i = j then (1 : ℝ) else 0) := by
-  classical
-  set b := tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-    (hCompact (I := I) (M := M) g) with hb_def
-  have hbj : (eigenSmooth (I := I) (M := M) g j : TensorL2 0 2 g) = b j := by
-    rw [hb_def, tensorResolventHilbertEigenbasisSigma_apply
-      (I := I) (M := M) (hCompact (I := I) (M := M) g) j,
-      eigenvectorSmooth_toL2 (I := I) (M := M) g 0 2 j]
-  rw [tensorL2Coeff_eq_inner, hbj]
-  have horth := b.orthonormal
-  rw [orthonormal_iff_ite] at horth
-  exact horth i j
-
-open scoped Classical in
-omit [BoundarylessManifold I M] in
 theorem finiteEigenCombo_tensorL2Coeff
     (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
     (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
@@ -112,39 +99,7 @@ theorem finiteEigenCombo_tensorL2Coeff
     tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
         ((finiteEigenCombo (I := I) (M := M) g F c : TensorL2 0 2 g)) i =
       (if i ∈ F then c i else 0) := by
-  classical
-  rw [tensorL2Coeff_eq_inner, finiteEigenCombo_toL2,
-    inner_sum]
-  have h_term : ∀ j ∈ F,
-      (inner ℝ
-          (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (hCompact (I := I) (M := M) g) i)
-          (c j • tensorResolventEigenbasisVec (I := I) (M := M)
-            (hCompact (I := I) (M := M) g) j) : ℝ) =
-        (if i = j then c j else 0) := by
-    intro j _
-    rw [inner_smul_right]
-    rw [show tensorResolventEigenbasisVec (I := I) (M := M)
-            (hCompact (I := I) (M := M) g) j =
-          tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (hCompact (I := I) (M := M) g) j from
-        (tensorResolventHilbertEigenbasisSigma_apply
-          (I := I) (M := M) (hCompact (I := I) (M := M) g) j).symm]
-    have horth := (tensorResolventHilbertEigenbasisSigma
-        (I := I) (M := M) (hCompact (I := I) (M := M) g)).orthonormal
-    rw [orthonormal_iff_ite] at horth
-    rw [horth i j]
-    by_cases h : i = j <;> simp [h]
-  rw [Finset.sum_congr rfl h_term]
-  by_cases hiF : i ∈ F
-  · rw [Finset.sum_eq_single i]
-    · simp [hiF]
-    · intro j _ hji
-      rw [ite_eq_right (fun h => hji h.symm)]
-    · intro h; exact absurd hiF h
-  · rw [ite_eq_right hiF, Finset.sum_eq_zero]
-    intro j hj
-    rw [ite_eq_right (fun h => hiF (by rw [h]; exact hj))]
+  exact tensorL2Coeff_sum_eigenvectorSmooth g 0 2 F c i
 
 theorem finiteEigenCombo_weakSolution
     (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
@@ -170,42 +125,6 @@ theorem finiteEigenCombo_weakSolution
   rw [tensorL2Inner_smul_left]
   ring
 
-theorem rawConnLapSmooth_tensorL2Coeff
-    (T : SmoothCcTensor g 0 2)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
-    tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
-        (SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g 0 2 T)) i =
-      (- TensorEigenIdx.lambda (I := I) (M := M) i) *
-        tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
-          (SmoothCcTensor.toL2 T) i := by
-  have h_split :
-      rawTensorConnLapSmooth (I := I) g 0 2 T =
-        T - oneMinusConnLapSmooth (I := I) g 0 2 T := by
-    rw [show oneMinusConnLapSmooth (I := I) g 0 2 T =
-          T - rawTensorConnLapSmooth (I := I) g 0 2 T from rfl]
-    abel
-  rw [h_split, map_sub, tensorL2Coeff_eq_inner, inner_sub_right,
-    ← tensorL2Coeff_eq_inner, ← tensorL2Coeff_eq_inner,
-    tensorL2Coeff_ofCompact_oneMinusConnLapSmooth
-      (I := I) (M := M) g (hCompact (I := I) (M := M) g) T i]
-  ring
-
-theorem rawConnLapIter_tensorL2Coeff
-    (T : SmoothCcTensor g 0 2)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) (j : ℕ) :
-    tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
-        (SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g 0 2 j T)) i =
-      (- TensorEigenIdx.lambda (I := I) (M := M) i) ^ j *
-        tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
-          (SmoothCcTensor.toL2 T) i := by
-  induction j with
-  | zero => simp
-  | succ j ih =>
-      rw [rawTensorConnLapIter_succ,
-        rawConnLapSmooth_tensorL2Coeff (I := I) (M := M) g
-          (rawTensorConnLapIter (I := I) g 0 2 j T) i, ih, pow_succ]
-      ring
-
 open scoped Classical in
 private lemma finiteEigenCombo_iterRawConnLap_tensorL2Coeff
     (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
@@ -217,7 +136,7 @@ private lemma finiteEigenCombo_iterRawConnLap_tensorL2Coeff
             (finiteEigenCombo (I := I) (M := M) g F c))) i =
       (if i ∈ F then (- TensorEigenIdx.lambda (I := I) (M := M) i) ^ j * c i
         else 0) := by
-  rw [rawConnLapIter_tensorL2Coeff (I := I) (M := M) g
+  rw [rawIter_coeff g 2 (hCompact g)
     (finiteEigenCombo (I := I) (M := M) g F c) i j,
     show SmoothCcTensor.toL2 (finiteEigenCombo (I := I) (M := M) g F c) =
         (finiteEigenCombo (I := I) (M := M) g F c : TensorL2 0 2 g) from

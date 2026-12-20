@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.LocalGL.TraceFormula.TraceComparison
 import ReasLib.NumberTheory.Adelic.Hecke.ClassSumBounds
 import ReasLib.NumberTheory.Automorphic.CuspForms.Trace.GoodIdempotent
@@ -230,12 +235,12 @@ lemma weylNormSq_linePolyCoords_le z : let y := φ ∘ eval z ∘ linePolyCoords
     ((d (fromRows 0 (of (x ⟨⟨τ, ·⟩, ·⟩)))).trans ?_))
   refine fun q ↦ .trans ?_ (b.trans (by
     grw [norm_det_le_norm_pow, l2_opNorm_conjTranspose_mul_self, ← sq,
-      l2_opNorm_le_of_apply (M := D.gProd ^ 4)
+      Matrix.l2_opNorm_le_card_mul_of_apply (M := D.gProd ^ 4)
       (by cases l <;> simp [Z, E, apply_ite, q, NeZero.one_le, one_le_pow₀])]; norm_cast
     simp; exact pow_le_pow (by grw [A, Nat.sub_le, j.2.2]; exact D.nat_le_of_hasLogBound)
       D.nat_le_of_hasLogBound (by grw [A, Nat.sub_le, j.2.2]; grind)))
   grw [weylNormSq_smul, weylNormSq, re_le_norm,
-    ← norm_det_le_norm_det_of_posSemidef (posSemidef_self_mul_conjTranspose
+    ← Matrix.PosSemidef.norm_det_le_of_sub_posSemidef (posSemidef_self_mul_conjTranspose
     Y.toCols₂) (by convert Y.toCols₁.posSemidef_self_mul_conjTranspose; ext; simp)]
   iterate 2 simp [star_weylEval, weylKernel, highestPoly, tableauPoly, minor, det_apply,
     rowSubst, ↓det_transpose, Fin.val_eq_val _ ⟨h, B⟩, -sum_sum_type, @sum_sum_type (Fin _)]

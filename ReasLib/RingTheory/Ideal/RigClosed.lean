@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -16,7 +17,7 @@ public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Topology.Algebra.Ring.Ideal
 public import ReasLib.RingTheory.Completion.LocalRing
-public import ReasLib.RingTheory.Topology.Adic.Nilradical
+public import ReasLib.RingTheory.Topology.Adic.Complete
 
 /-!
 # Rig-closed primes of Noetherian adic rings

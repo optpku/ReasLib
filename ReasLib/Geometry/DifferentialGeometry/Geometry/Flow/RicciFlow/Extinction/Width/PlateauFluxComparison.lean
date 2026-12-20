@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonAttainment
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskAreaMetricFirstVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Pullback.Smoothness
@@ -19,8 +25,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem SmoothDisk.transportedArea_eq_diskArea_pullbackMetric
     (u : SmoothDisk (I := I) (Q := Q)) (G : ℝ → SmoothRiemannianMetric I Q)
     (Φ : ℝ → Q ≃ₘ⟮I, I⟯ Q) (t : ℝ) :
-    u.transportedArea G Φ t = diskArea (Diffeomorph.pullbackMetric (G t) (Φ t)) u.map := by
-  rw [SmoothDisk.transportedArea, ← diskArea_comp_diffeomorph (Φ t) (G t) u,
+    u.transportedArea G Φ t = Geometry.riemannianDiskArea (Diffeomorph.pullbackMetric (G t) (Φ t)) u.map := by
+  rw [SmoothDisk.transportedArea, ← Geometry.riemannianDiskArea_pullbackMetricCross (G t) (Φ t) u.map,
     Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
 
 section ParameterPullbackSmoothness
@@ -103,13 +109,13 @@ theorem exists_metricFamilySmoothOn_parameterPullback :
       (Φ : ℝ → ℂ ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ ℂ),
       MetricFamilySmoothOn (RealTimeInterval.openInterval (-1) 1 0 (by norm_num))
         (fun t => Diffeomorph.pullbackMetric (G t) (Φ t)) := by
-  refine ⟨fun _ => DifferentialGeometry.Geometry.euclideanMetric ℂ,
+  refine ⟨fun _ => DifferentialGeometry.euclideanMetric (E := ℂ),
     fun _ => Diffeomorph.refl 𝓘(ℝ, ℂ) ℂ ∞, ?_⟩
   let D' := RealTimeInterval.openInterval (-1) 1 0 (by norm_num)
   have hG : MetricFamilySmoothOn (I := 𝓘(ℝ, ℂ)) (M := ℂ) D'
-      (fun _ => DifferentialGeometry.Geometry.euclideanMetric ℂ) :=
+      (fun _ => DifferentialGeometry.euclideanMetric (E := ℂ)) :=
     DifferentialGeometry.Geometry.Curvature.metricFamilySmoothOn_stationary
-      (DifferentialGeometry.Geometry.euclideanMetric ℂ) D'
+      (DifferentialGeometry.euclideanMetric (E := ℂ)) D'
   have hΦ : ContMDiffOn ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ) ∞
       (fun p : ℝ × ℂ => (Diffeomorph.refl 𝓘(ℝ, ℂ) ℂ ∞) p.2) (Set.univ ×ˢ Set.univ) :=
     contMDiffOn_snd
@@ -137,12 +143,12 @@ theorem SmoothDisk.hasDerivAt_transportedArea_metricFamily
     (hΦ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × Q => Φ p.1 p.2) (T ×ˢ univ))
     (hΦt : Φ t₀ = Diffeomorph.refl I Q ∞)
     {J : Set ℝ} (hJ : J ∈ 𝓝 t₀) (hconf : u.IsConformal (G t₀)) :
-    IntegrableOn (diskExtension (u.metricVariationDensity
+    IntegrableOn (Geometry.diskExtension (u.metricVariationDensity
         (fun r => Diffeomorph.pullbackMetric (G r) (Φ r)) J t₀))
         (Metric.closedBall (0 : ℂ) 1) ∧
       HasDerivAt (fun t => u.transportedArea G Φ t)
         ((1 / 2) * ∫ z in Metric.closedBall (0 : ℂ) 1,
-          diskExtension (u.metricVariationDensity
+          Geometry.diskExtension (u.metricVariationDensity
             (fun r => Diffeomorph.pullbackMetric (G r) (Φ r)) J t₀) z) t₀ := by
   obtain ⟨r, _hr, hball⟩ := Metric.mem_nhds_iff.mp (inter_mem (hT.mem_nhds hTt) ht₀)
   have hi : t₀ ∈ Set.Ioo (t₀ - r) (t₀ + r) := ⟨by linarith, by linarith⟩
@@ -164,7 +170,7 @@ theorem SmoothDisk.hasDerivAt_transportedArea_metricFamily
     (fun r => Diffeomorph.pullbackMetric (G r) (Φ r)) J (hG := hG')
     (isOpen_Ioo.mem_nhds hi) hJ hconf'
   refine ⟨hint, ?_⟩
-  rw [show (fun t => diskArea (Diffeomorph.pullbackMetric (G t) (Φ t)) u.map) =
+  rw [show (fun t => Geometry.riemannianDiskArea (Diffeomorph.pullbackMetric (G t) (Φ t)) u.map) =
       (fun t => u.transportedArea G Φ t) from
     funext fun t => (SmoothDisk.transportedArea_eq_diskArea_pullbackMetric u G Φ t).symm]
     at hderiv

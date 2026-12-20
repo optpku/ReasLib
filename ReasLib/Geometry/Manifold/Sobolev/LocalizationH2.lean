@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/abenenson/rellich-kondrachov
+-/
+
 import ReasLib.Geometry.Manifold.Sobolev.Localization
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.H2
 
@@ -112,8 +116,7 @@ lemma localize_mem_C2c {f : M → ℝ} (hf : ContMDiff I Iℝ 2 f) (i : d.ι) :
   have hTsupport : tsupport (localize (d := d) f i) ⊆ (chart (d := d) i).target :=
     FiniteChartData.tsupport_localize_subset_target (d := d) (I := I) (f := f) i
   have hDiff : ContDiff ℝ 2 (localize (d := d) f i) :=
-    RellichKondrachov.Analysis.Calculus.ContDiff.contDiff_of_contDiffOn_of_tsupport_subset
-      (𝕜 := ℝ) (E := E) (F := ℝ) hOpen hDiffOn hTsupport
+    hDiffOn.contDiff_of_tsupport_subset hOpen hTsupport
   have hCs : HasCompactSupport (localize (d := d) f i) :=
     FiniteChartData.hasCompactSupport_localize (d := d) (I := I) (f := f) i
   exact ⟨hDiff, hCs⟩

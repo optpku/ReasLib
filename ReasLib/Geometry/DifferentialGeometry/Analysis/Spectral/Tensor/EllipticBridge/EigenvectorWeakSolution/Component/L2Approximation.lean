@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.Approximation
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -46,60 +52,6 @@ theorem eigenvectorSmoothApprox_tendsto
     (exists_smoothApprox (I := I) (M := M) g r s i)
 
 open DifferentialGeometry.Analysis.Spectral in
-private lemma resolventL2_eq_smul_eigenvector
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
-    TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-        (eigenvectorResolvent (I := I) (M := M) g r s i) =
-      i.fst.val •
-        tensorResolventEigenbasisVec (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
-          i := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have h_eq := eigenvector_eq_resolvent_smul (I := I) (M := M) g r s i
-  have hμ_ne : i.fst.val ≠ 0 := i.fst.val_ne_zero
-  rw [h_eq, smul_smul, mul_inv_cancel₀ hμ_ne, one_smul]
-
-open DifferentialGeometry.Analysis.Spectral in
-private lemma smoothApprox_coe_tendsto
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
-    Filter.Tendsto
-      (fun n => (((eigenvectorSmoothApprox (I := I) (M := M)
-            g r s i n).toCcTensor) : TensorL2 r s g))
-      atTop
-      (𝓝 (i.fst.val •
-        tensorResolventEigenbasisVec (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
-          i)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have h_l2 :
-      Filter.Tendsto
-        (fun n => TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (smoothToTensorH1Compl (I := I) (M := M) g r s
-            (eigenvectorSmoothApprox (I := I) (M := M) g r s i n)))
-        atTop
-        (𝓝 (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (eigenvectorResolvent (I := I) (M := M) g r s i))) :=
-    ((TensorH1ComplToTensorL2 (I := I) (M := M) g r s).continuous.tendsto _).comp
-      (eigenvectorSmoothApprox_tendsto (I := I) (M := M) g r s i)
-  have h_term :
-      (fun n => TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (smoothToTensorH1Compl (I := I) (M := M) g r s
-            (eigenvectorSmoothApprox (I := I) (M := M) g r s i n))) =
-        fun n => (((eigenvectorSmoothApprox (I := I) (M := M)
-          g r s i n).toCcTensor) : TensorL2 r s g) := by
-    funext n
-    exact TensorH1ComplToTensorL2_smoothToTensorH1Compl_eq_coe
-      (I := I) (M := M) g r s
-      (eigenvectorSmoothApprox (I := I) (M := M) g r s i n)
-  rw [h_term, resolventL2_eq_smul_eigenvector (I := I) (M := M)
-    g r s i] at h_l2
-  exact h_l2
-
-open DifferentialGeometry.Analysis.Spectral in
 private lemma smoothApprox_smul_coe_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
@@ -112,12 +64,11 @@ private lemma smoothApprox_smul_coe_tendsto
       (𝓝 (tensorResolventEigenbasisVec (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
         i)) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  have h_smul :=
-    (smoothApprox_coe_tendsto (I := I) (M := M) g r s i).const_smul
-      (i.fst.val)⁻¹
-  have hμ_ne : i.fst.val ≠ 0 := i.fst.val_ne_zero
-  rwa [smul_smul, inv_mul_cancel₀ hμ_ne, one_smul] at h_smul
+  rw [eigenvector_eq_resolvent_smul]
+  have h := ((TensorH1ComplToTensorL2 g r s).continuous.tendsto _).comp
+    (eigenvectorSmoothApprox_tendsto g r s i)
+  simpa only [Function.comp_def, TensorH1ComplToTensorL2_smoothToTensorH1Compl_eq_coe]
+    using h.const_smul (i.fst.val)⁻¹
 
 theorem eigenvectorChartComponentL2_approx_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,11 @@ module
 public import Mathlib.Algebra.Category.Ring.Limits
 public import Mathlib.CategoryTheory.Sites.LocallyInjective
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Reduction.Class
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.EtaleSite.AffineComparison
+public import ReasLib.AlgebraicGeometry.Presheaf.Reduction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Reduction.Affine
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
 
 /-!

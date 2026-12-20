@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Yifan Bai, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,7 +15,9 @@ public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
+import ReasLib.Analysis.InnerProductSpace.Euclidean.DotProduct
 public import ReasLib.Analysis.Normed.Lp.CoordinateNorm
+public import ReasLib.Analysis.Matrix.FrobeniusTrace
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
 
@@ -196,41 +199,23 @@ open scoped Matrix.Norms.Frobenius
 
 universe u v
 
-/-- The Euclidean norm of a matrix applied to a vector is bounded by the product of the
-matrix's Frobenius norm and the vector's Euclidean norm. -/
-private lemma toEuclideanLin_apply_le_frobenius_norm {𝕜 : Type*} [RCLike 𝕜]
-    {m : Type u} {n : Type v} [Fintype m] [Fintype n] [DecidableEq n]
-    (A : Matrix m n 𝕜) (x : EuclideanSpace 𝕜 n) :
-    ‖A.toEuclideanLin.toContinuousLinearMap x‖ ≤ ‖A‖ * ‖x‖ := by
-  have hmulVec :
-      ‖replicateCol (Fin 1) (A.mulVec x.ofLp)‖ = ‖WithLp.toLp 2 (A.mulVec x.ofLp)‖ :=
-    frobenius_norm_replicateCol (ι := Fin 1) (v := A.mulVec x.ofLp)
-  have hx :
-      ‖replicateCol (Fin 1) x.ofLp‖ = ‖WithLp.toLp 2 x.ofLp‖ :=
-    frobenius_norm_replicateCol (ι := Fin 1) (v := x.ofLp)
-  calc
-    ‖A.toEuclideanLin.toContinuousLinearMap x‖ = ‖WithLp.toLp 2 (A.mulVec x.ofLp)‖ := by
-      change ‖A.toEuclideanLin x‖ = _
-      rfl
-    _ = ‖replicateCol (Fin 1) (A.mulVec x.ofLp)‖ := by
-      symm
-      exact hmulVec
-    _ = ‖A * replicateCol (Fin 1) x.ofLp‖ := by
-      rw [← replicateCol_mulVec]
-    _ ≤ ‖A‖ * ‖replicateCol (Fin 1) x.ofLp‖ := frobenius_norm_mul A _
-    _ = ‖A‖ * ‖WithLp.toLp 2 x.ofLp‖ := by
-      rw [hx]
-    _ = ‖A‖ * ‖x‖ := by
-      rfl
-
 /-- The continuous linear map induced by a matrix on Euclidean space has operator norm bounded by
 its Frobenius norm. -/
 theorem toEuclideanLin_opNorm_le_frobenius_norm {𝕜 : Type*} [RCLike 𝕜]
     {m : Type u} {n : Type v} [Fintype m] [Fintype n] [DecidableEq n] (A : Matrix m n 𝕜) :
     ‖A.toEuclideanLin.toContinuousLinearMap‖ ≤ ‖A‖ := by
-  refine ContinuousLinearMap.opNorm_le_bound
-      A.toEuclideanLin.toContinuousLinearMap (norm_nonneg A) fun x ↦ ?_
-  simpa using toEuclideanLin_apply_le_frobenius_norm A x
+  apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+  rw [frobenius_norm_sq_eq_re_hilbertSchmidtInner]
+  exact A.toEuclideanLin.toContinuousLinearMap.opNorm_sq_le_hilbertSchmidtInner
+
+/-- The Euclidean norm of a matrix applied to a vector is bounded by the product of the
+matrix's Frobenius norm and the vector's Euclidean norm. -/
+lemma toEuclideanLin_apply_le_frobenius_norm {𝕜 : Type*} [RCLike 𝕜]
+    {m : Type u} {n : Type v} [Fintype m] [Fintype n] [DecidableEq n]
+    (A : Matrix m n 𝕜) (x : EuclideanSpace 𝕜 n) :
+    ‖A.toEuclideanLin.toContinuousLinearMap x‖ ≤ ‖A‖ * ‖x‖ := by
+  exact (A.toEuclideanLin.toContinuousLinearMap.le_opNorm x).trans
+    (mul_le_mul_of_nonneg_right A.toEuclideanLin_opNorm_le_frobenius_norm (norm_nonneg _))
 
 end
 
@@ -321,34 +306,86 @@ section L2Operator
 
 open scoped Matrix.Norms.L2Operator
 
+section
+
+variable {m n 𝕜 : Type*} [Fintype m] [Fintype n] [DecidableEq n] [RCLike 𝕜]
+
+/-- Evaluate on the unit vector supported at the column index. -/
+lemma norm_col_le_l2_opNorm (A : Matrix m n 𝕜) (j : n) :
+    ‖toLp 2 (A.col j)‖ ≤ ‖A‖ := by
+  simpa using A.l2_opNorm_mulVec (toLp 2 (Pi.single j 1))
+
+/-- The Euclidean operator norm controls every coefficient. -/
+lemma norm_entry_le_l2_opNorm (A : Matrix m n 𝕜) (i : m) (j : n) :
+    ‖A i j‖ ≤ ‖A‖ :=
+  (PiLp.norm_apply_le (toLp 2 (A.col j)) i).trans (A.norm_col_le_l2_opNorm j)
+
+/-- The Frobenius and operator norm bounds agree for a matrix unit. -/
+lemma l2_opNorm_single_eq [DecidableEq m] (i : m) (j : n) (c : 𝕜) :
+    ‖single i j c‖ = ‖c‖ := by
+  refine le_antisymm ((toEuclideanLin_opNorm_le_frobenius_norm _).trans_eq
+    (frobenius_norm_single i j c)) ?_
+  simpa using (single i j c).norm_entry_le_l2_opNorm i j
+
+/-- Bound the operator norm by the root of the number of entries times a uniform bound. -/
+lemma l2_opNorm_le_sqrt_card_mul_of_apply {A : Matrix m n 𝕜} {M : ℝ}
+    (hM : 0 ≤ M) (h : ∀ i j, ‖A i j‖ ≤ M) :
+    ‖A‖ ≤ Real.sqrt (Fintype.card m * (Fintype.card n : ℝ)) * M :=
+  (toEuclideanLin_opNorm_le_frobenius_norm A).trans
+    (frobenius_norm_le_sqrt_card_mul_of_apply hM h)
+
+/-- The estimate by a sum of entry bounds works even for empty matrices,
+where the hypothesis need not imply nonnegativity. -/
+lemma l2_opNorm_le_card_mul_of_apply {A : Matrix m n 𝕜} {M : ℝ}
+    (h : ∀ i j, ‖A i j‖ ≤ M) :
+    ‖A‖ ≤ Fintype.card m * (Fintype.card n : ℝ) * M := by
+  rcases isEmpty_or_nonempty m with h₀ | hi
+  · simp [Subsingleton.elim A 0]
+  rcases isEmpty_or_nonempty n with h₀ | hj
+  · simp [Subsingleton.elim A 0]
+  obtain ⟨i⟩ := hi
+  obtain ⟨j⟩ := hj
+  have hM := (norm_nonneg _).trans (h i j)
+  refine (l2_opNorm_le_sqrt_card_mul_of_apply hM h).trans (mul_le_mul_of_nonneg_right ?_ hM)
+  have hm : 1 ≤ (Fintype.card m : ℝ) := by exact_mod_cast Fintype.card_pos_iff.mpr ⟨i⟩
+  have hn : 1 ≤ (Fintype.card n : ℝ) := by exact_mod_cast Fintype.card_pos_iff.mpr ⟨j⟩
+  exact Real.sqrt_le_self_iff.mpr (.inr <| one_le_mul_of_one_le_of_one_le hm hn)
+
+open scoped Matrix.Norms.Frobenius in
+/-- The Frobenius norm is at most the Euclidean operator norm times the
+square root of the dimension of the domain. -/
+lemma frobenius_norm_le_sqrt_card_mul_opNorm (A : Matrix m n 𝕜) :
+    ‖A‖ ≤ Real.sqrt (Fintype.card n : ℝ) * ‖A.toEuclideanLin.toContinuousLinearMap‖ := by
+  refine (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))).mp ?_
+  rw [frobenius_norm_sq_eq_re_hilbertSchmidtInner, mul_pow, Real.sq_sqrt (by positivity)]
+  simpa only [finrank_euclideanSpace] using
+    A.toEuclideanLin.toContinuousLinearMap.hilbertSchmidtInner_self_le_finrank_mul_norm_sq
+
+open scoped Matrix.Norms.Frobenius in
+/-- Left multiplication acts on the Hilbert–Schmidt space by postcomposition. -/
+lemma frobenius_norm_mul_le_opNorm_left {l : Type*} [Fintype l]
+    (A : Matrix m n 𝕜) (B : Matrix n l 𝕜) :
+    ‖A * B‖ ≤ ‖A.toEuclideanLin.toContinuousLinearMap‖ * ‖B‖ := by
+  classical
+  refine (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _))).mp ?_
+  have hcomp : (A * B).toEuclideanLin.toContinuousLinearMap =
+      A.toEuclideanLin.toContinuousLinearMap.comp B.toEuclideanLin.toContinuousLinearMap := by
+    ext x i
+    exact congrFun (mulVec_mulVec x.ofLp A B).symm i
+  rw [frobenius_norm_sq_eq_re_hilbertSchmidtInner, mul_pow,
+    frobenius_norm_sq_eq_re_hilbertSchmidtInner, hcomp]
+  exact A.toEuclideanLin.toContinuousLinearMap.hilbertSchmidtInner_comp_le _
+
+end
+
 /-- The squared Euclidean norm of each column is bounded by the
 squared ambient Euclidean operator norm. -/
 theorem sum_sq_col_le_l2_opNorm_sq
     {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
     (K : Matrix ι κ ℝ) (i : κ) :
     ∑ j : ι, (K j i) ^ (2 : ℕ) ≤ ‖K‖ ^ (2 : ℕ) := by
-  let x : EuclideanSpace ℝ κ := WithLp.toLp 2 (Pi.single i (1 : ℝ))
-  have hxnorm : ‖x‖ = 1 := by
-    -- The basis vector `e_i` has Euclidean norm `1`.
-    simp [x]
-  have hbound :
-      ‖(EuclideanSpace.equiv ι ℝ).symm <| Matrix.mulVec K x‖ ≤ ‖K‖ := by
-    -- Applying the matrix to `e_i` turns the operator norm bound into a column bound.
-    simpa [hxnorm, x] using K.l2_opNorm_mulVec x
-  have hsquare :
-      ‖(EuclideanSpace.equiv ι ℝ).symm <| Matrix.mulVec K x‖ ^ (2 : ℕ) ≤ ‖K‖ ^ (2 : ℕ) := by
-    -- Squaring both sides identifies the squared output norm with the column energy.
-    simpa [pow_two] using
-      (mul_le_mul hbound hbound (norm_nonneg _) (norm_nonneg _))
-  have hcolumn_norm :
-      ‖WithLp.toLp 2 (K.col i)‖ ^ (2 : ℕ) ≤ ‖K‖ ^ (2 : ℕ) := by
-    simpa [x] using hsquare
-  -- `K.mulVec e_i` is exactly the `i`th column, whose Euclidean squared norm is the column energy.
-  calc
-    ∑ j : ι, (K j i) ^ (2 : ℕ) = ‖WithLp.toLp 2 (K.col i)‖ ^ (2 : ℕ) := by
-      symm
-      simpa using EuclideanSpace.real_norm_sq_eq (WithLp.toLp 2 (K.col i))
-    _ ≤ ‖K‖ ^ (2 : ℕ) := hcolumn_norm
+  simpa only [EuclideanSpace.real_norm_sq_eq, ofLp_toLp, col_apply] using
+    pow_le_pow_left₀ (norm_nonneg _) (K.norm_col_le_l2_opNorm i) 2
 
 /-- For nonnegative weights summing to one, the weighted average of squared column norms
 is bounded by the squared Euclidean operator norm. -/
@@ -357,43 +394,9 @@ theorem sum_weighted_sq_col_le_l2_opNorm_sq
     (p : κ → ℝ) (K : Matrix ι κ ℝ)
     (hp_nonneg : ∀ i, 0 ≤ p i) (hp_sum : ∑ i : κ, p i = 1) :
     ∑ i : κ, p i * ∑ j : ι, (K j i) ^ (2 : ℕ) ≤ ‖K‖ ^ (2 : ℕ) := by
-  have hweighted_le :
-      ∑ i : κ, p i * ∑ j : ι, (K j i) ^ (2 : ℕ) ≤
-        ∑ i : κ, p i * (‖K‖ ^ (2 : ℕ)) := by
-    -- Apply the column estimate entrywise before taking the weighted sum.
-    refine Finset.sum_le_sum ?_
-    intro i hi
-    exact mul_le_mul_of_nonneg_left
-      (sum_sq_col_le_l2_opNorm_sq K i)
-      (hp_nonneg i)
-  calc
-    ∑ i : κ, p i * ∑ j : ι, (K j i) ^ (2 : ℕ)
-        ≤ ∑ i : κ, p i * (‖K‖ ^ (2 : ℕ)) := hweighted_le
-    _ = (∑ i : κ, p i) * (‖K‖ ^ (2 : ℕ)) := by
-      rw [Finset.sum_mul]
-    _ = ‖K‖ ^ (2 : ℕ) := by
-      rw [hp_sum, one_mul]
-
-/-- Every diagonal entry of a real matrix is bounded in absolute value
-by the ambient Euclidean operator norm. -/
-private theorem sq_diag_le_l2_opNorm_sq
-    {n : ℕ} (K : Matrix (Fin n) (Fin n) ℝ) (i : Fin n) :
-    |K i i| ^ (2 : ℕ) ≤ ‖K‖ ^ (2 : ℕ) := by
-  -- The diagonal term is one summand in the squared norm of the `i`th column.
-  have hdiag_le_column :
-      (K i i) ^ (2 : ℕ) ≤ ∑ j : Fin n, (K j i) ^ (2 : ℕ) := by
-    simpa using
-      (Finset.single_le_sum
-        (fun j _ ↦ sq_nonneg (K j i))
-        (Finset.mem_univ i))
-  have habs_sq :
-      |K i i| ^ (2 : ℕ) = (K i i) ^ (2 : ℕ) := by
-    simp [pow_two]
-  -- The stronger column estimate closes the entrywise bound immediately.
-  calc
-    |K i i| ^ (2 : ℕ) = (K i i) ^ (2 : ℕ) := habs_sq
-    _ ≤ ∑ j : Fin n, (K j i) ^ (2 : ℕ) := hdiag_le_column
-    _ ≤ ‖K‖ ^ (2 : ℕ) := sum_sq_col_le_l2_opNorm_sq K i
+  simpa only [← Finset.sum_mul, hp_sum, one_mul] using Finset.sum_le_sum
+    (s := Finset.univ) fun i _ => mul_le_mul_of_nonneg_left
+      (sum_sq_col_le_l2_opNorm_sq K i) (hp_nonneg i)
 
 /-- Unitary conjugation preserves the ambient Euclidean operator
 norm. -/
@@ -411,6 +414,32 @@ theorem l2_opNorm_star_mul_mul_unitary
           simpa using
             (CStarRing.norm_coe_unitary_mul
               (U := star U) (A := A))
+
+open scoped ComplexOrder
+
+/-- The defect of a contraction is positive semidefinite, also for rectangular
+matrices over a real inner product space. -/
+lemma posSemidef_one_sub_mul_conjTranspose {𝕜 ι n : Type*} [RCLike 𝕜]
+    [Fintype ι] [DecidableEq ι] [Fintype n] [DecidableEq n]
+    {E : Matrix ι n 𝕜} (h : ‖E‖ ≤ 1) : (1 - E * Eᴴ).PosSemidef := by
+  apply posSemidef_iff_dotProduct_mulVec.mpr
+  refine ⟨isHermitian_one.sub E.posSemidef_self_mul_conjTranspose.isHermitian, fun x => ?_⟩
+  have hn : ‖toLp 2 (Eᴴ *ᵥ x)‖ ≤ ‖toLp 2 x‖ := by
+    refine (l2_opNorm_mulVec Eᴴ (toLp 2 x)).trans ?_
+    rw [l2_opNorm_conjTranspose]
+    exact mul_le_of_le_one_left (norm_nonneg _) h
+  have he : star x ⬝ᵥ (E * Eᴴ) *ᵥ x = star (Eᴴ *ᵥ x) ⬝ᵥ (Eᴴ *ᵥ x) := by
+    rw [star_mulVec, conjTranspose_conjTranspose, ← mulVec_mulVec, dotProduct_mulVec]
+  rw [sub_mulVec, one_mulVec, dotProduct_sub, he, sub_nonneg,
+    EuclideanSpace.star_dot_self_eq_norm_sq, EuclideanSpace.star_dot_self_eq_norm_sq,
+    ← RCLike.ofReal_pow, ← RCLike.ofReal_pow, RCLike.ofReal_le_ofReal]
+  exact pow_le_pow_left₀ (norm_nonneg _) hn _
+
+/-- Matrix Bessel inequality for a contraction followed by any linear map. -/
+lemma posSemidef_bessel {𝕜 ι m n : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
+    [Fintype m] [Fintype n] [DecidableEq n] {E : Matrix ι n 𝕜} (h : ‖E‖ ≤ 1)
+    (X : Matrix m ι 𝕜) : (X * (1 - E * Eᴴ) * Xᴴ).PosSemidef :=
+  (posSemidef_one_sub_mul_conjTranspose h).mul_mul_conjTranspose_same X
 
 end L2Operator
 
@@ -464,14 +493,6 @@ section
 
 open scoped Matrix.Norms.L2Operator
 
-/-- The Euclidean norm of each column is bounded by the Euclidean operator norm. -/
-private theorem Matrix.col_l2Norm_le_l2OpNorm {m n : ℕ}
-    (A : Matrix (Fin m) (Fin n) ℝ) (j : Fin n) :
-    l2Norm (A.col j) ≤ matrixL2OperatorNorm A := by
-  refine (sq_le_sq₀ (l2Norm_isVectorNorm.nonneg _) (norm_nonneg A)).1 ?_
-  rw [l2Norm_eq_sqrt_sum_sq, Real.sq_sqrt (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)]
-  simpa only [Matrix.col_apply, sq_abs] using Matrix.sum_sq_col_le_l2_opNorm_sq A j
-
 /-- The absolute sum of each row is bounded by the Euclidean operator norm times
 the square root of the number of columns. -/
 private lemma Matrix.row_l1Norm_le_sqrt_cols_mul_l2OpNorm {m n : ℕ}
@@ -482,8 +503,8 @@ private lemma Matrix.row_l1Norm_le_sqrt_cols_mul_l2OpNorm {m n : ℕ}
     have hTranspose : matrixL2OperatorNorm Aᵀ = matrixL2OperatorNorm A := by
       simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
         Matrix.l2_opNorm_conjTranspose A
-    simpa only [Matrix.col_transpose] using
-      (Matrix.col_l2Norm_le_l2OpNorm Aᵀ i).trans_eq hTranspose
+    simpa only [Matrix.col_transpose, l2Norm, lpNorm] using
+      (Aᵀ.norm_col_le_l2_opNorm i).trans_eq hTranspose
   -- Compare the row `ℓ₁` norm to its `ℓ₂` norm, then transport the `ℓ₂` bound from the
   -- transpose column estimate.
   calc
@@ -511,16 +532,7 @@ lemma matrixInfinityNorm_le_of_rowVectorOneNorm_le {m n : ℕ}
 theorem matrixMaxEntryNorm_le_matrixL2OperatorNorm {m n : ℕ}
     (A : Matrix (Fin m) (Fin n) ℝ) :
     matrixMaxEntryNorm A ≤ (matrixL2OperatorNorm A) := by
-  have hOpnonneg : 0 ≤ (matrixL2OperatorNorm A) := by
-    exact norm_nonneg A
-  unfold matrixMaxEntryNorm
-  refine (Matrix.norm_le_iff hOpnonneg).2 ?_
-  intro i j
-  have hEntry : ‖A i j‖ ≤ (l2Norm (A.col j)) := by
-    -- Each entry is bounded by the Euclidean norm of its column.
-    simpa [l2Norm, lpNorm, Matrix.col_apply] using
-      (PiLp.norm_apply_le (x := WithLp.toLp (2 : ENNReal) (A.col j)) i)
-  exact hEntry.trans (Matrix.col_l2Norm_le_l2OpNorm A j)
+  exact (Matrix.norm_le_iff (norm_nonneg A)).mpr A.norm_entry_le_l2_opNorm
 
 /-- The row-sum operator norm divided by the square root of the number of columns
 is bounded by the Euclidean operator norm. -/

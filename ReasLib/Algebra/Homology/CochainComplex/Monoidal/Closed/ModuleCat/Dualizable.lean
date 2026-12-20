@@ -2,15 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.Data.Int.Interval
 public import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective
-public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed.ModuleCat.Iterated.Finite
+public import ReasLib.Algebra.Homology.CochainComplex.Bounded
+public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed.ModuleCat.Iterated
+public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise.FiniteProjective
 public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
-public import ReasLib.CategoryTheory.Monoidal.Closed.Duality.Source
 
 /-!
 # Dualizability of bounded finite-projective module complexes

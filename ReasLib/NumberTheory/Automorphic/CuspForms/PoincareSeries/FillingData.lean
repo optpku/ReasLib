@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.BandLimits
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.BesselCut
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.SteepParameters
@@ -141,7 +146,7 @@ noncomputable def Data.filling := by refine' (Filling.mk (fintypeChosen := _) _ 
        use fun h a ⟨_, k⟩ ↦ ⟨h a k, h _ (by simpa)⟩, fun h w k ↦ by_cases (h w ⟨·, k⟩ |>.1) fun n ↦
          star_star w ▸ (h _ ⟨(D.isChosen_star_iff k).2 n, by simpa⟩).2) D.card_chosenPlace P.star_ϖ
   P.different_eq_span_varpi ..) <;> and_intros <;> (try rify [Shape.k, card_X₀,
-  finrank_eq_two_mul_card_infinitePlace, inv_pow, pow_mul']) <;> use D.le_of_hasLogBound
+  NumberField.finrank_eq_two_mul_card_infinitePlace, inv_pow, pow_mul']) <;> use D.le_of_hasLogBound
 
 /-- The level group `Data.columnLevel` on X₀ is the preimage of the principal congruence subgroup
 K(g) under the embedding of the finite adelic points of U(X₀) in those of U(Y₀). -/

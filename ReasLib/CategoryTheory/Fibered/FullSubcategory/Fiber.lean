@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
-public import ReasLib.CategoryTheory.Fibered.Fiber.Isomorphism
+public import ReasLib.CategoryTheory.Fibered.Fiber.Hom
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

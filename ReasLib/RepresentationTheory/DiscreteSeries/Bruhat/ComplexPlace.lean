@@ -1,3 +1,11 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.InnerProductSpace.Euclidean.DotProduct
+import ReasLib.MeasureTheory.Measure.Haar.Radial
+import ReasLib.Analysis.SpecialFunctions.Pow.LocalIntegrability
 import ReasLib.RepresentationTheory.DiscreteSeries.Bessel.RealMeasures
 
 set_option autoImplicit false
@@ -30,7 +38,7 @@ attribute [local simp] wave skewAdjoint.mem_iff LeftInverse Matrix.mul_apply inc
 
 /-- The place ℂ. -/
 @[simps] instance complexPlace :
-  Place ℂ := have e := HasGaussianIntegral.integral_exp_eq (V := ℂ) one_pos
+  Place ℂ := have e := IsGaussianVolume.complexSq.integral_exp_eq one_pos
   have J := Integrable.of_integral_ne_zero (e.trans_ne (by simp))
   have h z := integral_cexp_neg_mul_sq_norm_add (b := 1) one_pos (2 * I) (z / I)
   have := ofReal_integral_norm_eq_lintegral_enorm (J.const_mul π)
@@ -40,10 +48,10 @@ attribute [local simp] wave skewAdjoint.mem_iff LeftInverse Matrix.mul_apply inc
     simp [← Complex.exp_add, sub_add_sub_comm]⟩ (.ofReal (π ^ 2)) ?_ ?_ ?_ ⟨?_, by
     rw [map_prod_map, Measure.map_map, ← volume_preserving_equiv_real_prod.symm.2] <;> try fun_prop
     congr 1; simp [Complex.ext_iff]⟩ ?_ ?_ ?_ ⟨(‖·‖⁻¹),
-    locallyIntegrable_of_norm_le_rpow (C := 1) (α := 1) ?_ ?_ ?_ ?_, ?_⟩ ?_ ⟨_, ?_, J, ?_, ?_, by
+    locallyIntegrable_inv_norm (by simp), ?_⟩ ?_ ⟨_, ?_, J, ?_, ?_, by
     simp_all [← Complex.exp_add, ↓sub_conj, mul_right_comm _ _ I, ← sub_eq_add_neg, sq,
-      ← ofReal_norm, abs_of_pos pi_pos]; grind⟩ <;> norm_num +contextual [map_mulVec_haar,
-    Pi.le_def, exp_pos, add_mul, ae_ne, neg_div, rpow_neg_one, ENNReal.inv_pow] <;> fun_prop [wave]
+      ← ofReal_norm, abs_of_pos pi_pos]; grind⟩ <;> norm_num +contextual [MeasureTheory.Measure.map_mulVec_haar,
+    Pi.le_def, exp_pos, add_mul, ae_ne, neg_div, ENNReal.inv_pow] <;> fun_prop [wave]
 
 /-- The basis of V_ϱ = X₀ ⊕ ℂz made of the hyperbolic pair (1+i)/2·(x_{k₀} ± z) and the
 orthonormal vectors x_i, i ≠ k₀. -/
@@ -57,18 +65,15 @@ r^{k−1}/(k−1)! dr on r > 0. -/
 lemma measurePreserving_normSq_sphereDensity [Nonempty κ] :
   MeasurePreserving (fun ω : κ → ℂ ↦ ‖star ω ⬝ᵥ ω‖) volume
   ((volume.restrict (Ioi 0)).withDensity fun r ↦ .ofReal (sphereDensity (card κ) r / 2)) := by
-  refine have k a := Eq.trans ?_ (Complex.volume_sum_rpow_lt κ one_le_two √a); ⟨by fun_prop,
-    FiniteSpanningSetsIn.ext (borel_eq_generateFrom_Iio ℝ) isPiSystem_Iio ⟨(Iio ·), by simp, (k ·
-    |>.trans_lt (by tauto)), iUnion_eq_univ_iff.2 exists_nat_gt⟩ fun _ ⟨a, e⟩ ↦ e ▸ (k a).trans ?_⟩
-  simp (disch := first | positivity | measurability)
-    [preimage, ↓← sqrt_eq_rpow, ↓star_dot_self_eq_norm_sq, EuclideanSpace.norm_sq_eq]
-  rw [withDensity_apply, restrict_restrict, (by grind : _ ∩ _ = Ioo 0 (√a ^ 2)),
-    restrict_Ioo_eq_restrict_Ioc, ← ofReal_integral_eq_lintegral_ofReal (Continuous.integrableOn_Ioc
-    (by fun_prop)) (ae_restrict_of_forall_mem ..), ← intervalIntegral.integral_of_le, pow_mul] <;>
-    norm_num [← ENNReal.ofReal_pow, sq_nonneg, ← ENNReal.ofReal_mul, Real.Gamma_nat_eq_factorial,
-    ← Nat.mul_factorial_pred card_ne_zero, card_pos]
-  grind [card_pos]
-  bound
+  have he (ω : κ → ℂ) : ‖star ω ⬝ᵥ ω‖ = ∑ i, ‖ω i‖ ^ 2 := by
+    rw [EuclideanSpace.star_dot_self_eq_sum, RCLike.norm_ofReal, abs_of_nonneg
+      (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+  have hd (r : ℝ) : sphereDensity (card κ) r / 2 =
+      π ^ card κ / (card κ - 1).factorial * r ^ (card κ - 1) := by
+    unfold sphereDensity
+    ring
+  simp_rw [he, hd]
+  exact Complex.measurePreserving_sum_norm_sq κ
 
 lemma lintegral_eq_polar k {g} (m : Measurable g) : ∫⁻ ω : κ → ℂ, g ω = ∫⁻ r in Ioi 0,
     .ofReal (sphereDensity (card κ) r / 2) * ∫⁻ h : U 1, g (h.1.1 *ᵥ √r • Pi.single k 1) := by
@@ -141,7 +146,7 @@ lemma map_orbitPoint_cellLaw_top (_ : 1 < 𝔰.k) : (cellLaw 𝔰.ϱ ∗ₘ volu
     ((fun Γ ↦ map (χ Γ) (volume.withDensity fun p ↦ .ofReal (sphereDensity 𝔰.k (Γ + ‖p.1‖ ^ 2)⁺)))
     <| 2 * im ·.1)) ⟨fun a s ↦ ?_, fun f m ↦ ?_⟩] <;> simp (disch := with_unfolding_all fun_prop)
     only [lintegral_map, lintegral_mconv, lintegral_withDensity_eq_lintegral_mul, Pi.mul_apply]
-  any_goals exact continuous_lintegral_and_lt_top ((s.image_auto (· 𝔰.z)).prod isCompact_univ) (by
+  any_goals exact continuous_lintegral_of_compact_support ((s.image_auto (· 𝔰.z)).prod isCompact_univ) (by
     fun_prop) fun _ _ h ↦ ⟨⟨_, subset_closure (right_ne_zero_of_mul h), rfl⟩, ⟨⟩⟩
   all_goals simp (disch := fun_prop) only [volume_eq_prod, lintegral_prod, lintegral_const_mul]
   · rw [← lintegral_neg_eq_self, (by simp : 2 * im _ = -1)]; congr with c

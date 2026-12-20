@@ -1,7 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MinimalDiskAreaVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
 
 noncomputable section
+
+open DifferentialGeometry.Topology (diskBoundary)
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology NNReal ENNReal
@@ -23,28 +33,29 @@ theorem diskArea_eq_leastArea_of_minimizingSmoothDisk
     (hctr : ContinuousMap.Nullhomotopic γ.toContinuousLoop)
     (u : Width.SmoothDisk (I := I) (Q := M)) (σ : Width.SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ θ : Surgery.Topology.Circle,
-      u.map (Width.diskBoundary θ) = γ.toContinuousLoop (σ.map θ))
+      u.map (diskBoundary θ) = γ.toContinuousLoop (σ.map θ))
     (hmin : ∀ v : Width.SmoothDisk (I := I) (Q := M),
-      (∀ θ : Surgery.Topology.Circle, v.map (Width.diskBoundary θ) = γ.toContinuousLoop θ) →
-        Width.diskArea g u.map ≤ Width.diskArea g v.map)
-    (hdensity : ∀ v : Width.DiskCompetitor g γ.toContinuousLoop,
+      (∀ θ : Surgery.Topology.Circle, v.map (diskBoundary θ) = γ.toContinuousLoop θ) →
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map)
+    (hdensity : ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop,
       ∃ w : ℕ → Width.SmoothDisk (I := I) (Q := M),
-        (∀ j θ, (w j).map (Width.diskBoundary θ) = γ.toContinuousLoop θ) ∧
-          Tendsto (fun j => Width.diskArea g (w j).map) atTop
-            (𝓝 (Width.diskArea g v.1.map))) :
-    Width.diskArea g u.map =
-      Width.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+        (∀ j θ, (w j).map (diskBoundary θ) = γ.toContinuousLoop θ) ∧
+          Tendsto (fun j => Geometry.riemannianDiskArea g (w j).map) atTop
+            (𝓝 (Geometry.riemannianDiskArea g v.1.map))) :
+    Geometry.riemannianDiskArea g u.map =
+      Geometry.leastSpanningArea g γ.toContinuousLoop := by
   apply le_antisymm
   · apply le_csInf (Width.competitorAreas_nonempty g γ.toContinuousLoop hctr (γ.isLipschitz g))
-    rintro _ ⟨v, rfl⟩
+    intro a ha
+    obtain ⟨v, rfl⟩ := (Geometry.mem_spanningDiskAreas_iff _ _).mp ha
     obtain ⟨w, htracew, hlim⟩ := hdensity v
     exact ge_of_tendsto' hlim (fun j => hmin (w j) (htracew j))
   · obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g
-    have htracelip : ∀ θ, ulip.map (Width.diskBoundary θ) =
+    have htracelip : ∀ θ, ulip.map (diskBoundary θ) =
         γ.toContinuousLoop (σ.map θ) := by
       simpa only [hulip] using htrace
     obtain ⟨v, hv⟩ := Width.zero_area_trace_annulus g γ hγ σ ulip htracelip
-    have hle := Width.leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
+    have hle := Geometry.DiskCompetitor.leastSpanningArea_le v
     simpa only [hv, hulip] using hle
 
 theorem exists_diskCompetitor_diskArea_eq_leastArea_of_minimizingSmoothDisk
@@ -53,21 +64,21 @@ theorem exists_diskCompetitor_diskArea_eq_leastArea_of_minimizingSmoothDisk
     (hctr : ContinuousMap.Nullhomotopic γ.toContinuousLoop)
     (u : Width.SmoothDisk (I := I) (Q := M)) (σ : Width.SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ θ : Surgery.Topology.Circle,
-      u.map (Width.diskBoundary θ) = γ.toContinuousLoop (σ.map θ))
+      u.map (diskBoundary θ) = γ.toContinuousLoop (σ.map θ))
     (hmin : ∀ v : Width.SmoothDisk (I := I) (Q := M),
-      (∀ θ : Surgery.Topology.Circle, v.map (Width.diskBoundary θ) = γ.toContinuousLoop θ) →
-        Width.diskArea g u.map ≤ Width.diskArea g v.map)
-    (hdensity : ∀ v : Width.DiskCompetitor g γ.toContinuousLoop,
+      (∀ θ : Surgery.Topology.Circle, v.map (diskBoundary θ) = γ.toContinuousLoop θ) →
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map)
+    (hdensity : ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop,
       ∃ w : ℕ → Width.SmoothDisk (I := I) (Q := M),
-        (∀ j θ, (w j).map (Width.diskBoundary θ) = γ.toContinuousLoop θ) ∧
-          Tendsto (fun j => Width.diskArea g (w j).map) atTop
-            (𝓝 (Width.diskArea g v.1.map))) :
-    ∃ w : Width.DiskCompetitor g γ.toContinuousLoop,
-      Width.diskArea g w.1.map =
-        Width.leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+        (∀ j θ, (w j).map (diskBoundary θ) = γ.toContinuousLoop θ) ∧
+          Tendsto (fun j => Geometry.riemannianDiskArea g (w j).map) atTop
+            (𝓝 (Geometry.riemannianDiskArea g v.1.map))) :
+    ∃ w : Geometry.DiskCompetitor g γ.toContinuousLoop,
+      Geometry.riemannianDiskArea g w.1.map =
+        Geometry.leastSpanningArea g γ.toContinuousLoop := by
   have hA := diskArea_eq_leastArea_of_minimizingSmoothDisk g γ hγ hctr u σ htrace hmin hdensity
   obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g
-  have htracelip : ∀ θ, ulip.map (Width.diskBoundary θ) =
+  have htracelip : ∀ θ, ulip.map (diskBoundary θ) =
       γ.toContinuousLoop (σ.map θ) := by
     simpa only [hulip] using htrace
   obtain ⟨v, hv⟩ := Width.zero_area_trace_annulus g γ hγ σ ulip htracelip
@@ -80,18 +91,18 @@ theorem exists_diskCompetitor_diskArea_eq_loopFamilyLeastArea
     (hctr : ∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t))
     (hslice : ∀ t ∈ Ico a b, ∃ (u : Width.SmoothDisk (I := I) (Q := M))
         (σ : Width.SmoothWeaklyMonotoneCircleMap),
-      (∀ θ : Surgery.Topology.Circle, u.map (Width.diskBoundary θ) = γ t (σ.map θ)) ∧
+      (∀ θ : Surgery.Topology.Circle, u.map (diskBoundary θ) = γ t (σ.map θ)) ∧
       ∀ v : Width.SmoothDisk (I := I) (Q := M),
-        (∀ θ : Surgery.Topology.Circle, v.map (Width.diskBoundary θ) = γ t θ) →
-          Width.diskArea (B.family.metric t) u.map ≤
-            Width.diskArea (B.family.metric t) v.map)
-    (hdensity : ∀ t ∈ Ico a b, ∀ v : Width.DiskCompetitor (B.family.metric t) (γ t),
+        (∀ θ : Surgery.Topology.Circle, v.map (diskBoundary θ) = γ t θ) →
+          Geometry.riemannianDiskArea (B.family.metric t) u.map ≤
+            Geometry.riemannianDiskArea (B.family.metric t) v.map)
+    (hdensity : ∀ t ∈ Ico a b, ∀ v : Geometry.DiskCompetitor (B.family.metric t) (γ t),
       ∃ w : ℕ → Width.SmoothDisk (I := I) (Q := M),
-        (∀ j θ, (w j).map (Width.diskBoundary θ) = γ t θ) ∧
-          Tendsto (fun j => Width.diskArea (B.family.metric t) (w j).map) atTop
-            (𝓝 (Width.diskArea (B.family.metric t) v.1.map))) :
-    ∀ t ∈ Ico a b, ∃ u : Width.DiskCompetitor (B.family.metric t) (γ t),
-      Width.diskArea (B.family.metric t) u.1.map = loopFamilyLeastArea B.family.metric γ t := by
+        (∀ j θ, (w j).map (diskBoundary θ) = γ t θ) ∧
+          Tendsto (fun j => Geometry.riemannianDiskArea (B.family.metric t) (w j).map) atTop
+            (𝓝 (Geometry.riemannianDiskArea (B.family.metric t) v.1.map))) :
+    ∀ t ∈ Ico a b, ∃ u : Geometry.DiskCompetitor (B.family.metric t) (γ t),
+      Geometry.riemannianDiskArea (B.family.metric t) u.1.map = leastSpanningAreaAlong B.family.metric γ t := by
   intro t ht
   have htIcc : t ∈ Icc a b := ⟨ht.1, ht.2.le⟩
   obtain ⟨u, σ, htrace, hmin⟩ := hslice t ht

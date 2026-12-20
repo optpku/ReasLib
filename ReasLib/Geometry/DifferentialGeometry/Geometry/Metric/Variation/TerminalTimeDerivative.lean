@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 import Mathlib.Analysis.Calculus.FDeriv.Extend
 
@@ -5,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+namespace DifferentialGeometry.PDE.RicciFlow
 
 open Bundle Manifold Filter DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
@@ -37,10 +43,10 @@ theorem metricTime_hasDerivWithinAt_terminal
     (Filter.eventuallyEq_of_mem (Ioo_mem_nhdsLT hab)
       fun t ht => (hderiv t ht).deriv).symm
 
-theorem iteratedMetricTimeDerivWithin_eq_of_terminal_tower
+theorem iterate_metricTimeDerivWithin_eq_of_terminal
     (g : ℝ → SmoothRiemannianMetric I M) {r : ℕ} {x : M}
     (A : ℝ → Tensor0SSpace r I x) (B : ℕ → ℝ → Tensor0SSpace r I x)
-    {a b : ℝ} (hab : a < b)
+    {a b : ℝ} (hab : a < b) {J : Set ℝ} (hsub : Set.Ioc a b ⊆ J) (hend : J ⊆ Set.Iic b)
     (hzero : ∀ t ∈ Set.Ioc a b, B 0 t = A t)
     (hB : ∀ q, ContinuousWithinAt (B q) (Set.Iio b) b)
     (hcor : ∀ q, ContinuousWithinAt
@@ -49,83 +55,33 @@ theorem iteratedMetricTimeDerivWithin_eq_of_terminal_tower
     (hderiv : ∀ q, ∀ t ∈ Set.Ioo a b, HasDerivAt (B q)
       (B (q + 1) t - covariantEndomorphismAction0S (B q t) (ricciSharp (g t) x)) t) :
     ∀ q, ∀ t ∈ Set.Ioc a b,
-      iteratedMetricTimeDerivWithin g (Set.Iic b) A q t = B q t ∧
+      (metricTimeDerivWithin g J)^[q] A t = B q t ∧
       DifferentiableWithinAt ℝ
-        (iteratedMetricTimeDerivWithin g (Set.Iic b) A q) (Set.Iic b) t := by
+        ((metricTimeDerivWithin g J)^[q] A) J t := by
   have hwithin (q : ℕ) (t : ℝ) (ht : t ∈ Set.Ioc a b) :
       HasDerivWithinAt (B q)
         (B (q + 1) t - covariantEndomorphismAction0S (B q t) (ricciSharp (g t) x))
-        (Set.Iic b) t := by
-    rcases lt_or_eq_of_le ht.2 with htb | rfl
-    · exact (hderiv q t ⟨ht.1, htb⟩).hasDerivWithinAt
-    · exact metricTime_hasDerivWithinAt_terminal g hab (hB q) (hB (q + 1))
-        (hcor q) (hderiv q)
-  have hlocal (t : ℝ) (ht : t ∈ Set.Ioc a b) : Set.Ioc a b ∈ 𝓝[Set.Iic b] t := by
-    filter_upwards [mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds ht.1),
-      self_mem_nhdsWithin] with s hs hs'
-    exact ⟨hs, hs'⟩
-  have heq : ∀ q, ∀ t ∈ Set.Ioc a b,
-      iteratedMetricTimeDerivWithin g (Set.Iic b) A q t = B q t := by
-    intro q
-    induction q with
-    | zero => exact fun t ht => (hzero t ht).symm
-    | succ q ih =>
-      intro t ht
-      have hevent : iteratedMetricTimeDerivWithin g (Set.Iic b) A q =ᶠ[𝓝[Set.Iic b] t] B q :=
-        Filter.eventuallyEq_of_mem (hlocal t ht) fun s hs => ih s hs
-      have hd := (hwithin q t ht).congr_of_eventuallyEq hevent (ih t ht)
-      have huniq : UniqueDiffWithinAt ℝ (Set.Iic b) t := uniqueDiffOn_Iic b t ht.2
-      change metricTimeDerivWithin g (Set.Iic b)
-        (iteratedMetricTimeDerivWithin g (Set.Iic b) A q) t = B (q + 1) t
-      rw [metricTimeDerivWithin_eq_of_hasDerivWithinAt g hd huniq, ih t ht]
-      exact sub_add_cancel _ _
-  intro q t ht
-  refine ⟨heq q t ht, ?_⟩
-  exact ((hwithin q t ht).congr_of_eventuallyEq
-    (Filter.eventuallyEq_of_mem (hlocal t ht) fun s hs => heq q s hs)
-    (heq q t ht)).differentiableWithinAt
-
-open Set in
-theorem iteratedMetricTimeDerivWithin_eq_of_terminal_tower_Icc
-    (g : ℝ → SmoothRiemannianMetric I M) {r : ℕ} {x : M}
-    (A : ℝ → Tensor0SSpace r I x) (B : ℕ → ℝ → Tensor0SSpace r I x)
-    {c a b : ℝ} (hca : c ≤ a) (hab : a < b)
-    (hzero : ∀ t ∈ Set.Ioc a b, B 0 t = A t)
-    (hB : ∀ q, ContinuousWithinAt (B q) (Set.Iio b) b)
-    (hcor : ∀ q, ContinuousWithinAt
-      (fun t => covariantEndomorphismAction0S (B q t) (ricciSharp (g t) x))
-      (Set.Iio b) b)
-    (hderiv : ∀ q, ∀ t ∈ Set.Ioo a b, HasDerivAt (B q)
-      (B (q + 1) t - covariantEndomorphismAction0S (B q t) (ricciSharp (g t) x)) t) :
-    ∀ q, ∀ t ∈ Set.Ioc a b,
-      iteratedMetricTimeDerivWithin g (Set.Icc c b) A q t = B q t ∧
-      DifferentiableWithinAt ℝ
-        (iteratedMetricTimeDerivWithin g (Set.Icc c b) A q) (Set.Icc c b) t := by
-  have hwithin (q : ℕ) (t : ℝ) (ht : t ∈ Set.Ioc a b) :
-      HasDerivWithinAt (B q)
-        (B (q + 1) t - covariantEndomorphismAction0S (B q t) (ricciSharp (g t) x))
-        (Set.Icc c b) t := by
+        J t := by
     rcases lt_or_eq_of_le ht.2 with htb | rfl
     · exact (hderiv q t ⟨ht.1, htb⟩).hasDerivWithinAt
     · exact (metricTime_hasDerivWithinAt_terminal g hab (hB q) (hB (q + 1))
-        (hcor q) (hderiv q)).mono (fun z hz => hz.2)
-  have hlocal (t : ℝ) (ht : t ∈ Set.Ioc a b) : Set.Ioc a b ∈ 𝓝[Set.Icc c b] t := by
-    filter_upwards [mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds ht.1), self_mem_nhdsWithin] with s hs hs'
-    exact ⟨hs, hs'.2⟩
+        (hcor q) (hderiv q)).mono hend
+  have hlocal (t : ℝ) (ht : t ∈ Set.Ioc a b) : Set.Ioc a b ∈ 𝓝[J] t := by
+    filter_upwards [mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds ht.1),
+      self_mem_nhdsWithin] with s hs hs'
+    exact ⟨hs, hend hs'⟩
   have heq : ∀ q, ∀ t ∈ Set.Ioc a b,
-      iteratedMetricTimeDerivWithin g (Set.Icc c b) A q t = B q t := by
+      (metricTimeDerivWithin g J)^[q] A t = B q t := by
     intro q
     induction q with
     | zero => exact fun t ht => (hzero t ht).symm
     | succ q ih =>
       intro t ht
-      have hevent : iteratedMetricTimeDerivWithin g (Set.Icc c b) A q =ᶠ[𝓝[Set.Icc c b] t] B q :=
+      have hevent : (metricTimeDerivWithin g J)^[q] A =ᶠ[𝓝[J] t] B q :=
         Filter.eventuallyEq_of_mem (hlocal t ht) fun s hs => ih s hs
       have hd := (hwithin q t ht).congr_of_eventuallyEq hevent (ih t ht)
-      have huniq : UniqueDiffWithinAt ℝ (Set.Icc c b) t :=
-        uniqueDiffOn_Icc (hca.trans_lt hab) t ⟨(hca.trans_lt ht.1).le, ht.2⟩
-      change metricTimeDerivWithin g (Set.Icc c b)
-        (iteratedMetricTimeDerivWithin g (Set.Icc c b) A q) t = B (q + 1) t
+      have huniq := ((uniqueDiffOn_Ioc a b) t ht).mono hsub
+      rw [Function.iterate_succ_apply']
       rw [metricTimeDerivWithin_eq_of_hasDerivWithinAt g hd huniq, ih t ht]
       exact sub_add_cancel _ _
   intro q t ht
@@ -134,6 +90,6 @@ theorem iteratedMetricTimeDerivWithin_eq_of_terminal_tower_Icc
     (Filter.eventuallyEq_of_mem (hlocal t ht) fun s hs => heq q s hs)
     (heq q t ht)).differentiableWithinAt
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+end DifferentialGeometry.PDE.RicciFlow
 
 end

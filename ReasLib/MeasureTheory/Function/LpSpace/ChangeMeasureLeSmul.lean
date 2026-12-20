@@ -2,6 +2,7 @@
 Copyright (c) 2026 Adam Benenson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Adam Benenson
+Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
 module
@@ -14,7 +15,9 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 /-!
 # Lᵖ maps for comparable measures
 
-Transfer `L^p` spaces across comparable measures.
+For an almost everywhere measurable map with pushforward bounded by a finite
+multiple of the target measure, composition is a bounded linear map on `L^p`.
+Its norm is at most one if the pushforward is bounded by the target measure.
 
 This file packages a common pattern used in manifold analysis: if two measures are comparable
 up to a scalar multiple (`ν ≤ c • μ` with `c ≠ ∞`), then any `L^p(μ)` function is also in `L^p(ν)`,
@@ -39,45 +42,46 @@ variable {α : Type*} [MeasurableSpace α] {μ ν : Measure α}
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-omit [NormedSpace ℝ E] [Fact (1 ≤ p)] in
-private lemma memLp_changeMeasure {c : ℝ≥0∞} (hc : c ≠ ∞) (hν : ν ≤ c • μ) (f : Lp E p μ) :
-    MeasureTheory.MemLp (fun x : α => f x) p ν := by
-  have hfμ : MeasureTheory.MemLp (fun x : α => f x) p μ := by
-    simpa using (MeasureTheory.Lp.memLp f)
-  exact
-    MeasureTheory.MemLp.of_measure_le_smul
-      (μ := μ) (μ' := ν) (p := p) (f := fun x : α => f x) hc hν hfμ
-
-private noncomputable def changeMeasureFun {c : ℝ≥0∞} (hc : c ≠ ∞) (hν : ν ≤ c • μ) (f : Lp E p μ) :
-    Lp E p ν :=
-  (memLp_changeMeasure (μ := μ) (ν := ν) (p := p) hc hν f).toLp fun x : α => f x
-
-omit [NormedSpace ℝ E] [Fact (1 ≤ p)] in
-private lemma changeMeasureFun_coe {c : ℝ≥0∞} (hc : c ≠ ∞) (hν : ν ≤ c • μ) (f : Lp E p μ) :
-    (changeMeasureFun (μ := μ) (ν := ν) (p := p) hc hν f : α → E) =ᵐ[ν] f := by
-    simpa [changeMeasureFun] using
-      (MeasureTheory.MemLp.coeFn_toLp (memLp_changeMeasure (μ := μ) (ν := ν) (p := p) hc hν f))
-
-/-- The identity map as a linear map `Lp E p μ →ₗ[ℝ] Lp E p ν` under a measure bound `ν ≤ c • μ`. -/
-@[no_expose]
+/-- The identity on representatives as a linear map between comparable measures. -/
 noncomputable def changeMeasureₗ {c : ℝ≥0∞} (hc : c ≠ ∞) (hν : ν ≤ c • μ) :
-    Lp E p μ →ₗ[ℝ] Lp E p ν where
-  toFun := changeMeasureFun (μ := μ) (ν := ν) (p := p) hc hν
-  map_add' f g := by
-    apply Lp.ext
-    have habs := Measure.absolutelyContinuous_of_le_smul hν
-    filter_upwards [changeMeasureFun_coe hc hν (f + g), changeMeasureFun_coe hc hν f,
-      changeMeasureFun_coe hc hν g, habs.ae_eq (Lp.coeFn_add f g),
-      Lp.coeFn_add (changeMeasureFun hc hν f) (changeMeasureFun hc hν g)]
-      with x hsum hf hg hsource htarget
-    exact hsum.trans (by simpa only [Pi.add_apply, hf, hg, htarget] using hsource)
-  map_smul' r f := by
-    apply Lp.ext
-    have habs := Measure.absolutelyContinuous_of_le_smul hν
-    filter_upwards [changeMeasureFun_coe hc hν (r • f), changeMeasureFun_coe hc hν f,
-      habs.ae_eq (Lp.coeFn_smul r f), Lp.coeFn_smul r (changeMeasureFun hc hν f)]
-      with x hsmul hf hsource htarget
-    exact hsmul.trans (by simpa only [RingHom.id_apply, Pi.smul_apply, hf, htarget] using hsource)
+    Lp E p μ →ₗ[ℝ] Lp E p ν :=
+  (LpToLpOfMeasureLeSMul hc hν).toLinearMap
+
+section Pullback
+
+variable {β : Type*} [MeasurableSpace β] {ρ : Measure β}
+  {φ : β → α} (hφ : AEMeasurable φ ρ) {c : ℝ≥0∞}
+
+include hφ
+
+private lemma preserves_mk : MeasurePreserving (hφ.mk φ) ρ (ρ.map φ) :=
+  ⟨hφ.measurable_mk, Measure.map_congr hφ.ae_eq_mk.symm⟩
+
+/-- Pull back along an almost everywhere measurable map with bounded pushforward. -/
+@[no_expose]
+noncomputable def compOfMapLeSMul (hφ : AEMeasurable φ ρ) (hc : c ≠ ∞) (h : ρ.map φ ≤ c • μ) :
+    Lp E p μ →L[ℝ] Lp E p ρ :=
+  (compMeasurePreservingₗᵢ ℝ _ (preserves_mk hφ)).toContinuousLinearMap.comp
+    (LpToLpOfMeasureLeSMul hc h)
+
+lemma coeFn_compOfMapLeSMul (hc : c ≠ ∞) (h : ρ.map φ ≤ c • μ) (f : Lp E p μ) :
+    compOfMapLeSMul hφ hc h f =ᵐ[ρ] f ∘ φ := by
+  refine (coeFn_compMeasurePreserving (LpToLpOfMeasureLeSMul hc h f)
+    (preserves_mk hφ)).trans ?_
+  filter_upwards [Measure.tendsto_ae_map hφ (coeFn_LpToLpOfMeasureLeSMul hc h f),
+    hφ.ae_eq_mk] with y hy he
+  simp only [Function.comp_apply, ← he]
+  exact hy
+
+lemma norm_compOfMapLeSMul_le (hc : c ≠ ∞) (h : ρ.map φ ≤ c • μ) :
+    ‖(compOfMapLeSMul hφ hc h : Lp E p μ →L[ℝ] Lp E p ρ)‖ ≤
+      c.toReal ^ (1 / p).toReal := by
+  refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun f ↦ ?_
+  change ‖compMeasurePreserving _ (preserves_mk hφ) (LpToLpOfMeasureLeSMul hc h f)‖ ≤ _
+  rw [norm_compMeasurePreserving]
+  exact (LpToLpOfMeasureLeSMul hc h).le_of_opNorm_le (norm_LpToLpOfMeasureLeSMul_le hc h) f
+
+end Pullback
 
 set_option linter.unusedVariables false in
 /-- The identity map as a continuous linear map `Lp E p μ →L[ℝ] Lp E p ν`

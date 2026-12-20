@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
@@ -28,16 +34,6 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
-lemma self_mem_chartLeviCivitaGoodSet (α : M) :
-    α ∈ chartLeviCivitaGoodSet (I := I) α := by
-  classical
-  refine mem_chartLeviCivitaGoodSet_iff.mpr ⟨?_, ?_, ?_⟩
-  · exact mem_extChartAt_source α
-  · exact FiberBundle.mem_baseSet_trivializationAt' α
-  · have hint : I.IsInteriorPoint α := BoundarylessManifold.isInteriorPoint
-    exact (ModelWithCorners.isInteriorPoint_iff).mp hint
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 lemma iUnion_chartLeviCivitaGoodSet :

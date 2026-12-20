@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Shimura.IntegralModel.NeatLevel
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.FrameNorm
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.GramLiouville
@@ -55,7 +60,7 @@ lemma Filling.siegel_lemma {E} [Field E] [CMType E] [StablyUnram E] {κ} [Fintyp
     simpa [↓move_vecAtPoint, mulVec, Space.vecAtPoint, dotProduct, snd_sum] using! j · i), fun z ↦
     g.1 (det_eq_zero_of_row_eq_zero i (by simpa [hl] using congr((l *ᵥ $z) ·)))⟩
   grw [← H, mul_right_comm, ← le_mul_of_one_le_left (by positivity), ← zpow_natCast 2, zpow_comm,
-    zpow_sum_of_ne_zero (by simp), zpow_natCast, ← (g.2 _).2]
+    Finset.zpow_sum₀ (by simp), zpow_natCast, ← (g.2 _).2]
   gcongr; simpa [archCoords, ↓move_vecAtPoint, Space.vecAtPoint, PiLp.norm_eq_of_L2, sum_prod_type,
     mulVec_eq_sum, fst_sum, -coe_units_inv, ↓mulVec_mulVec] using!
     congr(√(∑ v, $(sum_norm_sq_mulVec_of_isometry (hr v) ((r v).2 *ᵥ _)))).le

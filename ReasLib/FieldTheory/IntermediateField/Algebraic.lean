@@ -4,9 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/FieldTheory/IntermediateField/Algebraic.lean
+-/
+
 module
 
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.FieldTheory.IntermediateField.Algebraic
 public import Mathlib.RingTheory.Algebraic.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 
@@ -52,7 +60,7 @@ theorem isAlgebraicIffFiniteDimensionalAdjoinSimple :
     constructor
     intro α
     -- Local instance justification (proof-local temporary data): use the assumed finite dimensionality of the selected simple subextension to obtain its algebraicity.
-    letI : FiniteDimensional k k⟮α⟯ := h α
+    have : FiniteDimensional k k⟮α⟯ := h α
     have hSub : Algebra.IsAlgebraic k k⟮α⟯ := Algebra.IsAlgebraic.of_finite k k⟮α⟯
     have hgen : IsAlgebraic k (AdjoinSimple.gen k α) := hSub.isAlgebraic (AdjoinSimple.gen k α)
     have hα : IsAlgebraic k ((AdjoinSimple.gen k α : k⟮α⟯) : E) :=
@@ -107,3 +115,11 @@ theorem isFieldOfAlgebraic (R : Subring E) (hF : ∀ x : F, algebraMap F E x ∈
 end
 
 end Subring
+
+/-- Restricting scalars on an intermediate field along a tower `F₀ → F → E` does not change
+the `E`-side rank: `Module.finrank (L.restrictScalars F₀) E = Module.finrank L E`. -/
+@[simp]
+theorem IntermediateField.finrank_restrictScalars
+    {F E : Type*} [Field F] [Field E] [Algebra F E] (L : IntermediateField F E)
+    {F₀ : Type*} [Field F₀] [Algebra F₀ F] [Algebra F₀ E] [IsScalarTower F₀ F E] :
+    Module.finrank (L.restrictScalars F₀) E = Module.finrank L E := rfl

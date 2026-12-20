@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -68,7 +75,7 @@ variable {K L Q : HomologicalComplex (ModuleCat.{uM} R) c}
 
 /-- The filtered object carried by one term of a submodule-filtered homological complex. -/
 noncomputable def term (F : SubmoduleFiltration K) (i : ι) :
-    CategoryTheory.DecreasingFilteredObject (ModuleCat.{uM} R) :=
+    CategoryTheory.FilteredObject (ModuleCat.{uM} R) ℤᵒᵖ :=
   ModuleCat.SubmoduleFiltration.object (F.submodule i) (F.antitone i)
 
 /-- A complex map preserves submodule filtrations when every component preserves every stage. -/

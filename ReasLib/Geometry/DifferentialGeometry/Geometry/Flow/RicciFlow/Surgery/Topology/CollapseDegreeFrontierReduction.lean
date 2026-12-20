@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonClassDegreeData
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonLocalLength
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticWitnessDistance
@@ -45,20 +51,20 @@ theorem restrictedEDistLe_refl (g : SmoothRiemannianMetric I M)
   fun _ _ => le_rfl
 
 theorem not_restrictedEDistLe_standardEuclideanMetric_scaleMetric :
-    ¬ RestrictedEDistLe (Geometry.standardEuclideanMetric ℝ) ⊤
+    ¬ RestrictedEDistLe (DifferentialGeometry.euclideanMetric (E := ℝ)) ⊤
       (scaleMetric (1 / 2) (by norm_num)
-        ((Geometry.standardEuclideanMetric ℝ).restrictOpen (⊤ : TopologicalSpace.Opens ℝ))) := by
+        ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen (⊤ : TopologicalSpace.Opens ℝ))) := by
   intro h
   have hbase : riemannianEDistOf
-      ((Geometry.standardEuclideanMetric ℝ).restrictOpen (⊤ : TopologicalSpace.Opens ℝ))
+      ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen (⊤ : TopologicalSpace.Opens ℝ))
       (⟨0, trivial⟩ : ↥(⊤ : TopologicalSpace.Opens ℝ)) ⟨1, trivial⟩ = 1 := by
     rw [DifferentialGeometry.riemannianEDistOf_restrictOpen_of_isClosed _ _
       (show IsClosed (↑(⊤ : TopologicalSpace.Opens ℝ) : Set ℝ) from isClosed_univ)]
-    rw [Geometry.riemannianEDistOf_standardEuclideanMetric, edist_dist]
+    rw [DifferentialGeometry.riemannianEDistOf_euclideanMetric, edist_dist]
     norm_num
   have hle := h (⟨0, trivial⟩ : ↥(⊤ : TopologicalSpace.Opens ℝ)) ⟨1, trivial⟩
   rw [DifferentialGeometry.edistOf_scale (1 / 2) (by norm_num)
-      ((Geometry.standardEuclideanMetric ℝ).restrictOpen (⊤ : TopologicalSpace.Opens ℝ)) _ _,
+      ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen (⊤ : TopologicalSpace.Opens ℝ)) _ _,
     hbase, mul_one] at hle
   have hlt : ENNReal.ofReal (Real.sqrt (1 / 2)) < 1 := by
     rw [ENNReal.ofReal_lt_one]
@@ -88,19 +94,19 @@ theorem mapDistanceFactorOne_id {g : SmoothRiemannianMetric I M} :
   fun _ _ => le_rfl
 
 theorem not_mapDistanceFactorOne_standardEuclideanMetric_scaleMetric :
-    ¬ MapDistanceFactorOne (Geometry.standardEuclideanMetric ℝ)
-      (scaleMetric 2 (by norm_num) (Geometry.standardEuclideanMetric ℝ)) id := by
-  have hbase : riemannianEDistOf (Geometry.standardEuclideanMetric ℝ) (0 : ℝ) 1 = 1 := by
-    rw [Geometry.riemannianEDistOf_standardEuclideanMetric, edist_dist, Real.dist_eq]
+    ¬ MapDistanceFactorOne (DifferentialGeometry.euclideanMetric (E := ℝ))
+      (scaleMetric 2 (by norm_num) (DifferentialGeometry.euclideanMetric (E := ℝ))) id := by
+  have hbase : riemannianEDistOf (DifferentialGeometry.euclideanMetric (E := ℝ)) (0 : ℝ) 1 = 1 := by
+    rw [DifferentialGeometry.riemannianEDistOf_euclideanMetric, edist_dist, Real.dist_eq]
     norm_num
   have hscaled : riemannianEDistOf
-      (scaleMetric 2 (by norm_num) (Geometry.standardEuclideanMetric ℝ)) (0 : ℝ) 1 =
+      (scaleMetric 2 (by norm_num) (DifferentialGeometry.euclideanMetric (E := ℝ))) (0 : ℝ) 1 =
       ENNReal.ofReal (Real.sqrt 2) := by
     rw [DifferentialGeometry.edistOf_scale, hbase, mul_one]
   intro h
   have h01 : riemannianEDistOf
-      (scaleMetric 2 (by norm_num) (Geometry.standardEuclideanMetric ℝ)) (0 : ℝ) 1 ≤
-      riemannianEDistOf (Geometry.standardEuclideanMetric ℝ) (0 : ℝ) 1 := h 0 1
+      (scaleMetric 2 (by norm_num) (DifferentialGeometry.euclideanMetric (E := ℝ))) (0 : ℝ) 1 ≤
+      riemannianEDistOf (DifferentialGeometry.euclideanMetric (E := ℝ)) (0 : ℝ) 1 := h 0 1
   rw [hscaled, hbase] at h01
   have hgt : (1 : ENNReal) < ENNReal.ofReal (Real.sqrt 2) := by
     rw [← ENNReal.ofReal_one, ENNReal.ofReal_lt_ofReal_iff (Real.sqrt_pos.mpr (by norm_num))]

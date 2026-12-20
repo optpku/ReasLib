@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
@@ -438,8 +444,8 @@ private theorem covariantJetNormSq_iteratedCovGrad_one_le
     covariantJetNormSq (I := I) (M := M) g 1
         (iteratedCovGrad (I := I) g 0 s 1 W) ≤
       covariantJetNormSq (I := I) (M := M) g 2 W := by
-  have h0 := iteratedCovGrad_comp_norm (I := I) (M := M) g s 1 0 W
-  have h1 := iteratedCovGrad_comp_norm (I := I) (M := M) g s 1 1 W
+  have h0 := Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 s 1 0 W
+  have h1 := Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 s 1 1 W
   unfold covariantJetNormSq
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
     Nat.reduceAdd] at h0 h1 ⊢

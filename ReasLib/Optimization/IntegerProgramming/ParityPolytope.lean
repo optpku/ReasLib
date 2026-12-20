@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -97,14 +98,14 @@ every row indexed by an odd-cardinality support. -/
 theorem mem_odd_set_polyhedron_iff {n : ℕ} {x : Fin n → ℝ} :
     x ∈ odd_set_polyhedron n ↔
       x ∈ Set.Icc (0 : Fin n → ℝ) 1 ∧ ∀ S : odd_subset n, odd_set_inequality S.1 x := by
-  simp only [odd_set_polyhedron, Set.mem_inter_iff, Set.mem_iInter, Set.mem_setOf_eq]
+  simp only [odd_set_polyhedron, Set.mem_inter_iff, Set.mem_iInter, Set.mem_ofPred_eq]
 
 /-- A point belongs to the even-set polyhedron exactly when it lies in the unit box and satisfies
 every row indexed by an even-cardinality support. -/
 theorem mem_even_set_polyhedron_iff {n : ℕ} {x : Fin n → ℝ} :
     x ∈ even_set_polyhedron n ↔
       x ∈ Set.Icc (0 : Fin n → ℝ) 1 ∧ ∀ S : even_subset n, odd_set_inequality S.1 x := by
-  simp only [even_set_polyhedron, Set.mem_inter_iff, Set.mem_iInter, Set.mem_setOf_eq]
+  simp only [even_set_polyhedron, Set.mem_inter_iff, Set.mem_iInter, Set.mem_ofPred_eq]
 
 /-- On a `0/1` vector, a finite coordinate sum is the cardinality of the
 coordinates equal to `1` on that finite set. -/

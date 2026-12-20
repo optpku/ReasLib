@@ -2,11 +2,21 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Blowup.Admissible
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Closed.InverseImage
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalGeneration
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Ideal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
 
 /-!

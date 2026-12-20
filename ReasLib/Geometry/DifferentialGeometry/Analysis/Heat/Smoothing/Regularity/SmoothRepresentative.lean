@@ -1,5 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.Defs
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.IteratedSmooth
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
@@ -22,6 +27,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Laplacian.Spectral
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 private local instance : MeasurableSpace E := borel E
@@ -176,7 +182,8 @@ theorem heatSemigroup_contMDiff_in_time
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ]
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)))
       (Set.Ioi 0) :=
-    contDiffOn_heatSemigroup_Ioi (I := I) (M := M) g
+    (DifferentialGeometry.Analysis.Laplacian.resolventHilbertEigenbasisSigma g).contDiffOn_heatSemigroup_Ioi
+      (fun i => EigenIdx.lambda_nonneg i)
   let evalAt :
       (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ]
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) →L[ℝ]

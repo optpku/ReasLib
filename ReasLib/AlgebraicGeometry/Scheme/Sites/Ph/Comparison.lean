@@ -2,12 +2,27 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Cover.Ph.Comparison
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fppf
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CohenMacaulay.Locus
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
+public import ReasLib.AlgebraicGeometry.Scheme.Pullback.Opens
+import Mathlib.RingTheory.Etale.QuasiFinite
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.DirectedAffine
+public import ReasLib.CategoryTheory.Limits.Shapes.Products.FiniteSubproducts
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Ph
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Cover
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Basic
 public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 

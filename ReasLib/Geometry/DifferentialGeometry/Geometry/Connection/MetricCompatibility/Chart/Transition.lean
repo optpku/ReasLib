@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Chart.TransitionMap
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Chart.TransitionJacobian
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Equation.Basic
@@ -437,13 +443,7 @@ lemma partialDeriv_mul (k : Fin (Module.finrank ℝ E)) (u v : E → ℝ) {y : E
     (hu : DifferentiableAt ℝ u y) (hv : DifferentiableAt ℝ v y) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z => u z * v z) y =
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k u y * v y + u y * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k v y := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  have hmul : fderiv ℝ (fun z => u z * v z) y =
-      u y • fderiv ℝ v y + v y • fderiv ℝ u y := fderiv_mul hu hv
-  rw [hmul]
-  simp only [add_apply, FunLike.coe_smul, Pi.smul_apply,
-    smul_eq_mul]
-  ring
+  exact DifferentialGeometry.Tensor.Coordinates.partialDeriv.mul k hu hv
 
 lemma partialDeriv_chartTransition_pullback_summand [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α β : M)
@@ -502,9 +502,7 @@ lemma partialDeriv_finset_sum {ι : Type*} (s : Finset ι)
     (hf : ∀ i ∈ s, DifferentiableAt ℝ (f i) y) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun z => ∑ i ∈ s, f i z) y =
       ∑ i ∈ s, DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (f i) y := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  rw [fderiv_fun_sum hf]
-  rw [sum_apply]
+  exact DifferentialGeometry.Tensor.Coordinates.partialDeriv.sum k hf
 
 omit [IsManifold I ∞ M] in
 lemma partialDeriv_double_finset_sum {ι κ : Type*} (s : Finset ι) (t : Finset κ)

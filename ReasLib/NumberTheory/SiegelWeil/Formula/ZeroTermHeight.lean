@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.DualPair.ThetaIntegralLaws
 
 set_option autoImplicit false
@@ -119,7 +124,7 @@ lemma mixedValue_splitWeil h x f : mixedValue T P x (splitWeil S T (1, h) f) =
 
 /-- For x ∈ ℕ^p, the operator 2^{−f·rk T·∑x_i} ω(levi(diag 2^{x_i})), with 2 the archimedean
 idele and f the number of infinite places. -/
-noncomputable def normalisedTorus (x : p → ℕ) := (((2 ^ numInfPlaces E) ^ ∑ i,
+noncomputable def normalisedTorus (x : p → ℕ) := (((2 ^ NumberField.numInfPlaces E) ^ ∑ i,
   x i) ^ card m : ℂ)⁻¹ • splitWeil S T (P.levi (dyadicDiag (x ·), 1), 1)
 
 @[simp] lemma normalisedTorus_zero : normalisedTorus T P 0 = 1 := by simp [normalisedTorus,
@@ -155,7 +160,7 @@ lemma norm_zeroTerm_parabolic_mul {E n m p} [Field E] [CMType E] [WeilData E] [F
   [Fintype m] [Fintype p] {s t} {S : Space E n s} {T : Space E m t} {P : CompleteSplitting S p} {g}
   {a : GL p _} (hk : P.ActsOnFrame g a.1) g' f : ‖P.lagrangian.zeroTerm T (splitWeil S T (g * g', 1)
   f)‖ = √(ideleAbs a.det) ^ card m * ‖P.lagrangian.zeroTerm T (splitWeil S T (g', 1) f)‖ := by
-  rw [← Prod.mk_one_mul_mk_one, ← rep_apply_apply]
+  rw [← Prod.mk_one_mul_mk_one, ← MonoidHom.apply_apply_eq_mul]
   simp [zeroTerm_lagrangian_eq_theta, splitWeil, P.card_eq, -one_mul,
     homSource_zeroTerm_pairWeil (g₀ := 1) (hk := hk)]
 
@@ -168,7 +173,7 @@ lemma norm_zeroTerm_vacElem_pos g : 0 < ‖P.lagrangian.zeroTerm T
   have ⟨_, _, h⟩ := IsAdapted.mixedTerm_omega_vacElem (.of_eq_submatrix_mul (A :=
     G.mat _) (.imp (by simpa [maxCompactU, U] using! · ·) mem_Kf.1 (div_mem (H g) (H g₀))) id h
     (by simp [Splitting.frameAt, division_def]) : P.IsAdapted (g₀ * κ g₀ * (κ g)⁻¹) 1)
-  rw [← mul_inv_cancel_right g (κ g), ← rep_apply_apply] at *
+  rw [← mul_inv_cancel_right g (κ g), ← MonoidHom.apply_apply_eq_mul] at *
   simpa [prod_empty, *, mixedTerm, chiAdelic, vacElem_apply_eq_prod_lineTheta, funext_iff, vacuumFn,
     P.zeroTerm_omega 1 _ (e _) (b _).det rfl] using congr($(h 0) 0 = 0)
 
@@ -179,10 +184,10 @@ lemma exists_zeroTerm_normalisedTorus_le (P' : CompleteSplitting S r) {K} (Z : M
   (h : Z * P'.kAdelic = 1) (hK : IsCompact K) : ∃ R : NNReal, ∀ g ∈ K, ∀ x u : p → ℕ,
   Z * g.mat * P.kAdelic * (dyadicDiag (x ·)).1 = Z * g.mat * P.kAdelic * (dyadicDiag (u ·)).1 →
   ∀ f, ‖P'.lagrangian.zeroTerm T (splitWeil S T (g, 1) (normalisedTorus T P x f))‖ ≤ R * ‖f‖ *
-  ((2 ^ numInfPlaces E) ^ (∑ i, u i - ∑ i, x i : ℤ)) ^ card m := by
+  ((2 ^ NumberField.numInfPlaces E) ^ (∑ i, u i - ∑ i, x i : ℤ)) ^ card m := by
   have c := (isCompact_closedBall_prod_integral (E := E)).matrix (m := p) (n := p)
   constructor; introv hg _; choose κ hκ a _ e _ using P'.iwasawa _
-  simp [normalisedTorus, rep_apply_apply, ↓zpow_natCast_sub_natCast₀, div_pow, field]
+  simp [normalisedTorus, MonoidHom.apply_apply_eq_mul, ↓zpow_natCast_sub_natCast₀, div_pow, field]
   grw [← mul_inv_cancel_right (g * _), norm_zeroTerm_parabolic_mul e, ← mul_inv_cancel_left _ a.det,
     map_mul, sqrt_mul', ideleAbs_det_dyadicDiag_natCast u, sqrt_sq,
     (le_max_iff.2 ((le_total ..).imp_left (le_csSup ((isCompact_setOf_le_ideleAbs_det

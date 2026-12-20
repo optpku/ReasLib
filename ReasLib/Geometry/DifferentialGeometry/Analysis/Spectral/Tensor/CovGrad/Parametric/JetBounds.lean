@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
@@ -35,12 +41,7 @@ theorem joint_riemannianFiberNormSq_cont
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) {S K : Set ℝ}
     (hKS : K ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ) :
     ContinuousOn (fun p : ℝ × M =>
       riemannianFiberNormSq (I := I) (M := M) g₀ r s p.2
         ((Φ p.1).toSection p.2))
@@ -105,18 +106,9 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem covGrad_iter_joint
     (g₀ : SmoothRiemannianMetric I M) (r s i : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel r (s + i) ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r (s + i) ℝ E)
-        (E := fun z : M => TensorRSSpace r (s + i) I z) p.1
-        ((iteratedCovGrad (I := I) g₀ r s i (Φ p.2)).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S) := by
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ) :
+    JointlySmoothCcTensorFamily g₀ r (s + i) S
+      (fun τ => iteratedCovGrad (I := I) g₀ r s i (Φ τ)) := by
   induction i with
   | zero => exact hjoint
   | succ j ih =>
@@ -130,12 +122,7 @@ theorem joint_jet_riemannianFiberNormSq
     (g₀ : SmoothRiemannianMetric I M) (r s i : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) {S K : Set ℝ}
     (hKS : K ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ) :
     ContinuousOn (fun p : ℝ × M =>
       riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) p.2
         ((iteratedCovGrad (I := I) g₀ r s i (Φ p.1)).toSection p.2))
@@ -198,12 +185,7 @@ theorem joint_jet_small
     (g₀ : SmoothRiemannianMetric I M) (r s p : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) {S : Set ℝ} {t₀ : ℝ}
     (hS : S ∈ 𝓝 t₀) (hzero : Φ t₀ = 0)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1
-        ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t in 𝓝 t₀, ∀ i : ℕ, i ≤ p → ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
@@ -254,12 +236,7 @@ theorem joint_jet_bdd
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) {S K : Set ℝ}
     (hK : IsCompact K) (hKS : K ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ) :
     ∃ B : ℕ → ℝ, (∀ i, 0 ≤ B i) ∧
       ∀ i t, t ∈ K → ∀ x : M,
         riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x

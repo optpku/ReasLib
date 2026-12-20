@@ -2,13 +2,22 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
 public import Mathlib.RingTheory.Spectrum.Prime.Chevalley
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension
+public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Branch
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Comparison
+public import ReasLib.Topology.ConnectedComponents.Maps
+public import ReasLib.Topology.ConnectedComponents.Finite
+public import ReasLib.AlgebraicGeometry.Scheme.Unibranch
+public import ReasLib.Data.Set.Card
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

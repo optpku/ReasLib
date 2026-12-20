@@ -2,13 +2,27 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Torsor.Defs
 public import Mathlib.CategoryTheory.CommSq
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Extension.Infinitesimal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Extension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SquareZeroExtension
+public import ReasLib.CategoryTheory.Sites.LocalIsoDescent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient.Module
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Tensor.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationBaseChange
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationMonoidal
+public import ReasLib.CategoryTheory.Sites.LocallySurjective
 
 /-!
 # Compatible maps of mixed-scalar extensions

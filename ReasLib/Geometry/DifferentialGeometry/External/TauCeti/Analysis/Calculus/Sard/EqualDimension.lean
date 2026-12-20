@@ -2,6 +2,8 @@
 Copyright (c) 2026 Joseph Tooby-Smith. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Tooby-Smith, Codex
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/TauCetiProject/TauCeti
 -/
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.MeasureTheory.Function.Jacobian

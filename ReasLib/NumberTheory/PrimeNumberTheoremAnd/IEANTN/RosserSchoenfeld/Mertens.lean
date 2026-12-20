@@ -1,7 +1,11 @@
+/-
+Source: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+-/
+
+import ReasLib.NumberTheory.PrimeCounting.Mertens.Second
 import Architect
-import Mathlib.MeasureTheory.Measure.Stieltjes
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.MediumPNT
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.IEANTN.SecondaryDefinitions
+import ReasLib.NumberTheory.Chebyshev.Stieltjes
+import ReasLib.NumberTheory.PrimeNumberTheoremAnd.StrongPNT
 import Mathlib.Tactic
 
 blueprint_comment /--
@@ -18,66 +22,14 @@ open scoped Topology
 open Chebyshev Finset Nat Real MeasureTheory Filter Asymptotics
 
 theorem pntBigO : (θ - id) =O[atTop] fun (x : ℝ) ↦ x / log x ^ 2 := by
-  obtain ⟨c, hc⟩ := MediumPNT
-  have hl : (ψ - id) =O[atTop] fun (x : ℝ) ↦ x / log x ^ 2 := by
-    have h_exp : (fun x : ℝ => exp (-c * (log x) ^ (1 / 10 : ℝ))) =O[atTop]
-      (fun x : ℝ => (log x) ^ (-2 : ℝ)) := by
-      -- This lemma is autoformalized by Aristotle.
-      have h_exp : Tendsto (fun x : ℝ => exp (-c * (log x) ^ (1 / 10 : ℝ)) * (log x) ^ 2)
-        atTop (𝓝 0) := by
-        suffices h_y : Tendsto (fun y : ℝ => exp (-c * y) * y ^ 20) atTop (nhds 0) by
-          have h_subst : Tendsto (fun x : ℝ => exp (-c * (log x) ^ (1 / 10 : ℝ)) *
-          ((log x) ^ (1 / 10 : ℝ)) ^ 20) atTop (𝓝 0) :=
-          h_y.comp (tendsto_rpow_atTop (by norm_num) |> Tendsto.comp <| tendsto_log_atTop)
-          refine h_subst.congr' ?_
-          filter_upwards [eventually_gt_atTop 1] with x hx
-          rw [← rpow_natCast, ← rpow_mul (log_nonneg hx.le)]
-          norm_num
-        suffices h_z : Tendsto (fun z : ℝ => exp (-z) * (z / c) ^ 20) atTop (nhds 0) by
-          convert h_z.comp (tendsto_id.const_mul_atTop hc.1) using 2
-          norm_num [hc.1.ne']
-        convert (tendsto_pow_mul_exp_neg_atTop_nhds_zero 20).div_const (c ^ 20) using 2 <;> ring
-      rw [isBigO_iff]
-      obtain ⟨M, hM⟩ := eventually_atTop.mp (h_exp.eventually (Metric.ball_mem_nhds _ zero_lt_one))
-      norm_cast
-      norm_num
-      refine ⟨1, Max.max M 2, fun x hx => ?_⟩
-      rw [← div_eq_mul_inv, le_div_iff₀ (sq_pos_of_pos <| log_pos <| by grind [le_max_right M 2])]
-      have := abs_lt.mp (hM x <| le_trans (le_max_left M 2) hx)
-      norm_num at *
-      nlinarith
-    refine hc.2.trans ?_
-    convert! (isBigO_refl (fun x : ℝ => x) atTop).mul h_exp using 2
-    simp [field]
-  have : θ - id = (ψ - id) + (θ - ψ) := by ring
-  refine this ▸ hl.add (isBigO_iff.2 ⟨432, ?_⟩)
-  filter_upwards [Ioi_mem_atTop 1] with x hx
-  simp only [Pi.sub_apply, norm_eq_abs, norm_div, norm_pow, sq_abs, mul_div]
-  have nonnegx : 0 ≤ x := by grind
-  calc
-  _ ≤ 2 * √x * log x := by rw [← neg_sub, abs_neg]; exact abs_psi_sub_theta_le_sqrt_mul_log hx.le
-  _ ≤ _ := by
-    rw [le_div_iff₀ (sq_pos_of_pos (log_pos hx)), mul_assoc, ← pow_succ' _ 2]
-    simp only [reduceAdd]
-    have : log x ^ 3 ≤ 216 * x ^ (1 / 2 : ℝ) := by
-      have := rpow_le_rpow (log_nonneg hx.le) (log_le_rpow_div nonnegx
-        (by grind : 0 < 1 / (6 : ℝ))) (by grind : 0 ≤ (3 : ℝ))
-      simp only [rpow_ofNat, one_div, div_inv_eq_mul, mul_comm,
-        mul_rpow (by grind : 0 ≤ (6 : ℝ)) (rpow_nonneg nonnegx _), ← rpow_mul nonnegx] at this
-      norm_num at this
-      exact this
-    have := mul_le_mul_of_nonneg_left this (mul_nonneg (by simp : 0 ≤ (2 : ℝ)) (by simp : 0 ≤ √x))
-    rw [← sqrt_eq_rpow, mul_comm 216 √x, ← mul_assoc, mul_assoc 2 √x √x, mul_self_sqrt nonnegx,
-      ← mul_comm 216, ← mul_assoc] at this
-    nth_rewrite 3 [← abs_of_nonneg nonnegx] at this
-    norm_num at this
-    exact this
+  simpa only [Real.rpow_two] using (Chebyshev.theta_sub_id_isLittleO_div_log_rpow 2).isBigO
 
 @[blueprint
   "rs-pnt"
   (title := "A medium version of the prime number theorem")
   (statement := /-- $\vartheta(x) = x + O( x / \log^2 x)$. -/)
-  (proof := /-- This in principle follows by establishing an analogue of Theorem \ref{chebyshev-asymptotic}, using mediumPNT in place of weakPNT. -/)
+  (proof := /-- Apply the logarithmic saving with exponent two and enlarge
+    the constant on the remaining bounded interval. -/)
   (latexEnv := "theorem")
   (discussion := 597)]
 theorem pnt : ∃ C ≥ 0, ∀ x ≥ 2, |θ x - x| ≤ C * x / log x ^ 2 := by
@@ -332,6 +284,11 @@ lemma pre_413_measure_inter {x : ℝ} (hx : 2 ≤ x) (y : Finset.Ico 1 ⌊x⌋�
             linarith
       simp
 
+private lemma primes_Ioc_eq_Iic (x : ℝ) : filter Prime (Ioc 0 ⌊x⌋₊) = filter Prime (Iic ⌊x⌋₊) := by
+  ext p
+  simp only [mem_filter, mem_Ioc, mem_Iic]
+  exact ⟨fun hp ↦ ⟨hp.1.2, hp.2⟩, fun hp ↦ ⟨⟨hp.2.pos, hp.1⟩, hp.2⟩⟩
+
 @[blueprint
   "rs-pre-413"
   (title := "RS-prime display before (4.13)")
@@ -342,146 +299,17 @@ lemma pre_413_measure_inter {x : ℝ} (hx : 2 ≤ x) (y : Finset.Ico 1 ⌊x⌋�
 theorem pre_413 {f : ℝ → ℝ} {x : ℝ} (hf : ContinuousOn f (Set.Icc 2 (x + 1))) (hx : 2 ≤ x) :
     ∑ p ∈ filter Prime (Iic ⌊x⌋₊), f p =
       ∫ y in Set.Icc 2 x, f y / log y ∂θ.Stieltjes.measure := by
-  rw [← (MeasureTheory.Integrable.hasSum_intervalIntegral _ 0).tsum_eq]
-  · rw [tsum_of_nat_of_neg_add_one]
-    · conv =>
-        rhs
-        rhs
-        arg 1
-        intro n
-        rw [intervalIntegral.integral_of_le (by simp)]
-        rw [MeasureTheory.setIntegral_measure_zero]
-        . skip
-        . tactic =>
-            rw [Measure.restrict_apply]
-            apply MeasureTheory.measure_inter_null_of_null_left
-            simp only [«θ».Stieltjes, neg_add_rev, Int.reduceNeg, Int.cast_add, Int.cast_neg,
-              Int.cast_one, Int.cast_natCast, zero_add, neg_add_cancel_comm,
-              StieltjesFunction.measure_Ioc, theta, ENNReal.ofReal_eq_zero, tsub_le_iff_right]
-            rw [Finset.Ioc_eq_empty_of_le]
-            · rw [Finset.Ioc_eq_empty_of_le]
-              simp
-              linarith
-            · simp
-              linarith
-            · simp
-      simp only [Int.cast_natCast, zero_add, tsum_zero, add_zero]
-      rw [tsum_eq_sum' (s := Finset.Ico 1 ⌊x⌋₊)]
-      · conv =>
-          rhs
-          arg 2
-          intro k
-          rw [intervalIntegral.integral_congr_ae_restrict (g := fun _ => (f (k + 1)) / (Real.log (k + 1))) (by
-            rw [Set.uIoc_of_le (by simp)]
-            conv =>
-              pattern Set.Ioc _ _
-              equals (Set.Ioo ↑k ↑(k + 1)) ∪ {↑(k + 1)} => simp
-            rw [MeasureTheory.ae_restrict_union_eq]
-            unfold Filter.EventuallyEq
-            rw [Filter.eventually_sup, ← Filter.EventuallyEq]
-            refine ⟨?_, ?_⟩
-            · unfold Filter.EventuallyEq
-              rw [MeasureTheory.ae_iff, MeasureTheory.Measure.restrict_apply', Set.inter_comm]
-              apply MeasureTheory.measure_inter_null_of_null_left
-              · rw [MeasureTheory.Measure.restrict_apply']
-                · apply MeasureTheory.measure_inter_null_of_null_left
-                  simp [«θ».Stieltjes, leftLim_theta_succ]
-                · simp
-              · simp
-            · rw [Measure.restrict_restrict (by simp)]
-              by_cases k_succ_mem: ↑k + (1: ℝ) ∈ Set.Icc (2: ℝ) x
-              · simp only [cast_add, cast_one, Set.singleton_inter_of_mem k_succ_mem,
-                  Measure.restrict_singleton, StieltjesFunction.measure_singleton, «θ».Stieltjes, leftLim_theta_succ, theta_succ_sub]
-                split_ifs
-                · rename_i k_prime
-                  rw [MeasureTheory.Measure.ae_ennreal_smul_measure_iff]
-                  · simp
-                  · have := k_prime.two_le
-                    simp_rw [ne_eq, ENNReal.ofReal_eq_zero, not_le]
-                    apply Real.log_pos
-                    simp
-                    grind
-                · simp
-              · rw [Set.singleton_inter_of_notMem]
-                · simp
-                · simp
-                  simp at k_succ_mem
-                  grind
-          )]
-        simp_rw [intervalIntegral.integral_const']
-        simp only [measurableSet_Ioc, measureReal_restrict_apply, add_lt_iff_neg_left, not_lt,
-          zero_le_one, Set.Ioc_eq_empty, measureReal_empty, sub_zero, smul_eq_mul]
-        nth_rw 2 [← Finset.sum_coe_sort]
-        simp_rw [pre_413_measure_inter hx]
-        simp only [ite_mul, zero_mul]
-        have log_succ (y: Finset.Ico 1 ⌊x⌋₊) : Real.log (y + 1) ≠ 0 := by
-          have foo := y.property
-          simp
-          norm_cast
-          grind
-        field_simp [log_succ]
-        rw [Finset.sum_coe_sort (f := fun y => (if Nat.Prime (y + 1) then (f (↑y + 1)) else 0)),
-            Finset.sum_Ico_eq_sum_range]
-        norm_cast
-        ring_nf
-        conv =>
-          rhs
-          arg 1
-          arg 1
-          equals ⌊x⌋₊ + 1 - 2 => simp
-        rw [← Finset.sum_Ico_eq_sum_range (m := 2) (f := fun x => if Nat.Prime (x) then f ↑(x) else 0)]
-        conv =>
-          rhs
-          arg 1
-          equals Finset.Icc 2 ⌊x⌋₊ =>
-            ext a
-            simp
-        rw [Finset.sum_filter, Finset.Iic_eq_Icc]
-        rw [← Finset.sum_subset (s₁ := Finset.Icc 2 ⌊x⌋₊)]
-        · intro a ha
-          simp at ha
-          simp
-          omega
-        · intro a ha a_not
-          simp at a_not
-          simp at ha
-          have a_lt: a < 2 := by omega
-          have not_prime : ¬ Nat.Prime a := by
-            by_cases a_eq: a = 0
-            · simp [a_eq, Nat.not_prime_zero]
-            · by_cases a_eq: a = 1
-              · simp [a_eq, Nat.not_prime_one]
-              · omega
-          simp [not_prime]
-      · apply support_pre413 hx
-    · simp only [Int.cast_natCast, zero_add]
-      apply summable_pre413 (by exact Metric.isBounded_Icc 2 x) (by exact
-        measurableSet_Icc)
-    · rw [summable_congr (g := 0)]
-      · apply summable_zero
-      · intro n
-        rw [intervalIntegral.integral_of_le (by simp)]
-        have inter_empty: Set.Ioc (-1 + -(n: ℝ)) (-↑n) ∩ Set.Icc 2 x = ∅ := by
-          ext a
-          simp only [Set.mem_inter_iff, Set.mem_Ioc, add_neg_lt_iff_lt_add, Set.mem_Icc,
-            Set.mem_empty_iff_false, iff_false, not_and, not_le, and_imp]
-          intros
-          linarith
-        simp [inter_empty]
-  · apply ContinuousOn.integrableOn_Icc
-    intro a ha
-    have a_ne: a ≠ 0 := by grind
-    apply ContinuousWithinAt.div
-    · apply hf.mono (t := Set.Icc _ _)
-      · intro a ha
-        simp
-        simp at ha
-        grind
-      · simpa using ha
-    · apply ContinuousAt.continuousWithinAt
-      fun_prop (disch := assumption)
-    · simp
-      grind
+  have heq : θ.Stieltjes = thetaStieltjes := by
+    ext t
+    exact (thetaStieltjes_apply t).symm
+  rw [heq, ← sum_primes_eq_integral, primes_Ioc_eq_Iic]
+
+private lemma differentiableAt_div_log {f : ℝ → ℝ} {x : ℝ}
+    (hf : ∀ t ∈ Set.Icc 2 x, DifferentiableAt ℝ f t) :
+    ∀ t ∈ Set.Icc 2 x, DifferentiableAt ℝ (fun s ↦ f s / log s) t := by
+  intro t ht
+  have ht' : 1 < t := one_lt_two.trans_le ht.1
+  exact (hf t ht).div (Real.differentiableAt_log (by linarith)) (log_pos ht').ne'
 
 @[blueprint
   "rs-413"
@@ -494,22 +322,8 @@ theorem eq_413 {f : ℝ → ℝ} {x : ℝ} (hx : 2 ≤ x) (hf : ∀ t ∈ Set.Ic
     (hd : IntervalIntegrable (fun t => deriv (fun s ↦ f s / log s) t) volume 2 x) :
     ∑ p ∈ filter Prime (Iic ⌊x⌋₊), f p = f x * θ x / log x -
       ∫ y in 2..x, θ y * deriv (fun t ↦ f t / log t) y := by
-  rw [sum_filter, Iic_eq_Icc, bot_eq_zero]
-  let a : ℕ → ℝ := Set.indicator {n | Nat.Prime n} (fun n ↦ log n)
-  trans ∑ n ∈ Icc 0 ⌊x⌋₊, (f n / Real.log n) * a n
-  · refine sum_congr rfl fun n hn ↦ ?_
-    split_ifs with h
-    · have : Real.log n ≠ 0 := log_ne_zero_of_pos_of_ne_one (mod_cast h.pos) (mod_cast h.ne_one)
-      simp [a, h, field]
-    · simp [a, h]
-  rw [sum_mul_eq_sub_integral_mul₁ a (f := fun n ↦ (f n / log n)) (by simp [a]) (by simp [a]) _ _ (intervalIntegrable_iff_integrableOn_Icc_of_le hx|>.mp hd),
-    ← intervalIntegral.integral_of_le hx, theta_eq_sum_Icc]
-  · simp [a, Set.indicator_apply, sum_filter, theta_eq_sum_Icc]
-    field_simp
-    congr; ext; ring
-  · intro t ht
-    have : log t ≠ 0 := by simp; grind
-    fun_prop (disch := grind)
+  rw [← primes_Ioc_eq_Iic, sum_primes_eq_integral,
+    integral_Icc_theta_by_parts hx (differentiableAt_div_log hf) hd, div_mul_eq_mul_div]
 
 /-- `Ioc a b` minus its open interior is the right endpoint. -/
 private lemma Ioc_diff_Ioo_right {a b : ℝ} (h : a < b) :
@@ -534,69 +348,12 @@ theorem eq_414 {f : ℝ → ℝ} {x : ℝ} (hx : 2 ≤ x) (hf : ∀ t ∈ Set.Ic
     ∑ p ∈ filter Prime (Iic ⌊x⌋₊), f p =
     (∫ y in 2..x, f y / log y) + 2 * f 2 / Real.log 2 +
     f x * (θ x - x) / log x -
-    ∫ y in 2..x, (θ y - y) * deriv (fun s ↦ f s / log s) y :=
-  let hcc := Set.uIcc_of_le hx
-  let hoc := Set.uIoc_of_le hx
-  have hm : Set.Ioo 2 x ∈ ae (volume.restrict (Set.Ioc 2 x)) := by
-    by_cases hp : 2 < x
-    · rw [mem_ae_iff, Measure.restrict_apply' measurableSet_Ioc, ← Set.sdiff_eq_compl_inter,
-        Ioc_diff_Ioo_right hp, volume_singleton]
-    · simp_all
-  have hae : (fun t ↦ deriv (fun s ↦ f s / log s) t) =ᶠ[ae (volume.restrict (Set.Ioc 2 x))]
-    derivWithin (fun t ↦ f t / log t) (Set.uIcc 2 x) := by
-    filter_upwards [hm] with y hy
-    have : Set.Icc 2 x ∈ 𝓝 y := mem_nhds_iff.2
-      ⟨Set.Ioo 2 x, Set.Ioo_subset_Icc_self, ⟨isOpen_Ioo, hy⟩⟩
-    refine (DifferentiableAt.derivWithin ?_ (uniqueDiffWithinAt_of_mem_nhds (hcc ▸ this))).symm
-    refine (hf y (Set.Ioo_subset_Icc_self hy)).fun_div
-      (differentiableAt_log (by simp_all; linarith)) ?_
-    linarith [Real.log_pos (by simp_all; linarith)]
-  calc
-  _ = f x * (θ x - x) / log x + x * f x / log x -
-    (∫ y in 2..x, (θ y - y) * deriv (fun t ↦ f t / log t) y) -
-    ∫ y in 2..x, y * deriv (fun t ↦ f t / log t) y := by
-    rw [eq_413 hx hf hd, ← tsub_add_eq_tsub_tsub, ← intervalIntegral.integral_add _
-      (hd.continuousOn_mul (by fun_prop))]
-    · ring_nf
-    · refine (intervalIntegrable_iff_integrableOn_Ioc_of_le hx).2 ?_
-      have hb : ∀ᵐ y ∂volume.restrict (Set.Ioc 2 x), ‖θ y - y‖ ≤ θ x + x := by
-        refine ae_restrict_of_forall_mem measurableSet_Ioc (fun y hy => ?_)
-        calc
-        _ ≤ ‖θ y‖ + ‖y‖ := by bound
-        _ = θ y + y := by rw [norm_of_nonneg (theta_nonneg y), norm_of_nonneg (by grind : 0 ≤ y)]
-        _ ≤ θ x + x := add_le_add (theta_mono hy.2) hy.2
-      exact ((intervalIntegrable_iff_integrableOn_Ioc_of_le hx).1 hd).bdd_mul
-        (theta_mono.measurable.aestronglyMeasurable.sub (by fun_prop)) hb
-  _ = f x * (θ x - x) / log x +
-    ((∫ y in 2..x, 1 * (f y / log y) + y * derivWithin (fun t ↦ f t / log t) (Set.uIcc 2 x) y) +
-    2 * f 2 / log (2 : ℝ)) -
-    (∫ y in 2..x, (θ y - y) * deriv (fun t ↦ f t / log t) y) -
-    ∫ y in 2..x, y * deriv (fun t ↦ f t / log t) y := by
-    rw [← sub_add_cancel (x * f x / log x) (2 * f 2 / log (2 : ℝ)),
-      intervalIntegral.integral_deriv_mul_eq_sub_of_hasDerivWithinAt, mul_div, mul_div]
-    · intro y _; exact (hasDerivAt_id' y).hasDerivWithinAt
-    · refine fun y hy ↦ (hf y (hcc ▸ hy)|>.fun_div ?_ ?_).differentiableWithinAt.hasDerivWithinAt
-      · exact differentiableAt_log (by simp_all; linarith)
-      · linarith [Real.log_pos (by simp_all; linarith)]
-    · exact intervalIntegrable_const
-    · exact hd.congr_ae (hoc ▸ hae)
-  _ = f x * (θ x - x) / log x +
-    ((∫ y in 2..x, f y / log y) + (∫ y in 2..x, y * deriv (fun t ↦ f t / log t) y) +
-    2 * f 2 / log (2 : ℝ)) -
-    (∫ y in 2..x, (θ y - y) * deriv (fun t ↦ f t / log t) y) -
-    ∫ y in 2..x, y * deriv (fun t ↦ f t / log t) y := by
-    have : (fun y ↦ y * deriv (fun t ↦ f t / log t) y) =ᶠ[ae (volume.restrict (Set.Ioc 2 x))]
-      fun y ↦ y * derivWithin (fun t ↦ f t / log t) (Set.uIcc 2 x) y := by
-      filter_upwards [Filter.eventually_iff.1 hae.eventually] with y hy
-      grind
-    have hi := intervalIntegral.integral_congr_ae_restrict (hoc ▸ this)
-    simp only [one_mul, sub_left_inj, add_right_inj, add_left_inj, hi]
-    refine intervalIntegral.integral_add (ContinuousOn.intervalIntegrable_of_Icc hx ?_) ?_
-    · refine ContinuousOn.div₀ ?_ (continuousOn_log.mono (by grind))
-        (fun x hx => by linarith [Real.log_pos (by simp_all; linarith)])
-      exact fun y hy ↦ (hf y hy).continuousAt.continuousWithinAt
-    · exact (hd.continuousOn_mul (by fun_prop)).congr_ae (hoc ▸ this)
-  _ = _ := by ring
+    ∫ y in 2..x, (θ y - y) * deriv (fun s ↦ f s / log s) y := by
+  rw [← primes_Ioc_eq_Iic, sum_primes_eq_integral]
+  have h := integral_Icc_theta_sub_integral hx (differentiableAt_div_log hf) hd
+  rw [sub_eq_iff_eq_add] at h
+  rw [h]
+  ring
 
 @[blueprint
   "rs-416"
@@ -780,13 +537,6 @@ theorem ioiIntegral_tendsto_zero {ι E : Type*} [NormedAddCommGroup E] [NormedSp
   exact Tendsto.congr' this (sub_self (∫ x in Set.Ioi a, f x ∂μ) ▸ (Tendsto.const_sub _ <|
     intervalIntegral_tendsto_integral_Ioi a hfi hb))
 
-@[blueprint
-  "Meissel-Mertens-constant"
-  (title := "Meissel-Mertens constant B")
-  (statement := /--
-  $B := \lim_{x \to \infty} \left( \sum_{p \leq x} \frac{1}{p} - \log \log x \right)$. -/)]
-noncomputable def _root_.meisselMertensConstant : ℝ := - log (log 2) + L (fun x => 1 / x)
-
 theorem integrableOn_deriv_inv_div_log : IntegrableOn (fun y ↦ (θ y - y) *
     deriv (fun t ↦ 1 / t / Real.log t) y) (Set.Ioi 2) volume ∧
     ∀ x ≥ 2, IntervalIntegrable (fun t ↦ deriv (fun s ↦ 1 / s / Real.log s) t) volume 2 x := by
@@ -795,33 +545,39 @@ theorem integrableOn_deriv_inv_div_log : IntegrableOn (fun y ↦ (θ y - y) *
   · rw [deriv_fun_div (differentiableAt_const 1) differentiableAt_id (by grind), abs_div]
     simp
 
-theorem meisselMertensConstant_identity {x : ℝ} (hx : 2 ≤ x) :
+private theorem sum_prime_reciprocal_eq_L {x : ℝ} (hx : 2 ≤ x) :
     ∑ p ∈ filter Prime (Iic ⌊x⌋₊), 1 / (p : ℝ) =
-    log (log x) + meisselMertensConstant + (θ x - x) / (x * log x) +
+    log (log x) + (-log (log 2) + L (fun x => 1 / x)) + (θ x - x) / (x * log x) +
     ∫ y in Set.Ioi x, (θ y - y) * deriv (fun s ↦ 1 / s / Real.log s) y := by
   have integral_eq_loglog : ∫ y in 2..x, 1 / y / log y = log (log x) - log (log 2) := by
-    have {y} (hy : y ∈ Set.uIcc 2 x) := (Set.uIcc_of_le hx ▸ hy).1
-    have {y} (hy : y ∈ Set.uIcc 2 x) : log y ≠ 0 :=
-      log_ne_zero_of_pos_of_ne_one (by grind) (by grind)
-    refine intervalIntegral.integral_eq_sub_of_hasDerivAt (f := Real.log ∘ log) (fun y hy => ?_) ?_
-    · convert! (hasDerivAt_log (this hy)).comp y (hasDerivAt_log (by grind)) using 1
-      field_simp
-    · exact ContinuousOn.intervalIntegrable_of_Icc hx (by fun_prop (disch := aesop))
+    simpa only [one_div] using integral_inv_div_log one_lt_two (one_lt_two.trans_le hx)
   rw [eq_415 (by fun_prop (disch := grind)) hx integrableOn_deriv_inv_div_log.1
-    (integrableOn_deriv_inv_div_log.2 x hx), integral_eq_loglog, meisselMertensConstant]
+    (integrableOn_deriv_inv_div_log.2 x hx), integral_eq_loglog]
   ring
 
 @[blueprint
   "rs-419"]
 theorem mertens_second_theorem : Filter.atTop.Tendsto (fun x : ℝ ↦
     ∑ p ∈ filter Nat.Prime (Iic ⌊x⌋₊), 1 / (p : ℝ) - log (log x)) (𝓝 meisselMertensConstant) := by
-  have lem : ∀ᶠ x in atTop, meisselMertensConstant + ((θ x - x) / (x * log x) +
+  refine Mertens.tendsto_sum_prime_div_sub_log_log.congr' ?_
+  filter_upwards with x
+  rw [primes_Ioc_eq_Iic]
+
+@[blueprint
+  "rs-Meissel-Mertens-constant"
+  (title := "Rosser and Schoenfeld’s expression for the Meissel-Mertens constant")
+  (statement := /--
+  $B = -\log\log 2 + L_{t \mapsto 1/t} = \lim_{x \to \infty} \left( \sum_{p \leq x} \frac{1}{p} - \log \log x \right)$. -/)]
+theorem meisselMertensConstant_eq_L :
+    meisselMertensConstant = -log (log 2) + L (fun x => 1 / x) := by
+  apply tendsto_nhds_unique mertens_second_theorem
+  have lem : ∀ᶠ x in atTop, (-log (log 2) + L (fun x => 1 / x)) + ((θ x - x) / (x * log x) +
     ∫ y in Set.Ioi x, (θ y - y) * deriv (fun s ↦ 1 / s / Real.log s) y) =
     ∑ p ∈ filter Nat.Prime (Iic ⌊x⌋₊), 1 / (p : ℝ) - log (log x):= by
     filter_upwards [Ici_mem_atTop 2] with y hy
-    rw [meisselMertensConstant_identity hy]
+    rw [sum_prime_reciprocal_eq_L hy]
     ring
-  rw [← add_zero meisselMertensConstant, ← add_zero 0]
+  rw [← add_zero (-log (log 2) + L (fun x => 1 / x)), ← add_zero (0 : ℝ)]
   refine (tendsto_const_nhds.add (Tendsto.add ?_
     (ioiIntegral_tendsto_zero 2 integrableOn_deriv_inv_div_log.1 tendsto_id))).congr' lem
   · obtain ⟨C, hC⟩ := pnt
@@ -834,6 +590,13 @@ theorem mertens_second_theorem : Filter.atTop.Tendsto (fun x : ℝ ↦
       · rw [div_right_comm, ← div_div, mul_div_cancel_right₀ _ (by grind)]; field_simp; rfl
       · exact mul_nonneg (h1 hy).le (h2 hy)
     · exact ((tendsto_pow_atTop (by linarith : 3 ≠ 0)).comp tendsto_log_atTop).const_div_atTop C
+
+theorem meisselMertensConstant_identity {x : ℝ} (hx : 2 ≤ x) :
+    ∑ p ∈ filter Prime (Iic ⌊x⌋₊), 1 / (p : ℝ) =
+    log (log x) + meisselMertensConstant + (θ x - x) / (x * log x) +
+    ∫ y in Set.Ioi x, (θ y - y) * deriv (fun s ↦ 1 / s / Real.log s) y := by
+  rw [meisselMertensConstant_eq_L]
+  exact sum_prime_reciprocal_eq_L hx
 
 @[blueprint
   "rs-419"

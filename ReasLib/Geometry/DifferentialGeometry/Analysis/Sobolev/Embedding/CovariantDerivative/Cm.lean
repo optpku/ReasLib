@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Defs
 
@@ -53,6 +59,61 @@ omit [CompactSpace M] [SigmaCompactSpace M] in
     iteratedCovGrad g r s (j + 1) T =
       covGrad (I := I) (M := M) g r (s + j)
         (iteratedCovGrad g r s j T) := rfl
+
+omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
+/-- Every positive covariant derivative of a parallel tensor vanishes. -/
+theorem iteratedCovGrad_eq_zero_of_covGrad_eq_zero (g : SmoothRiemannianMetric I M) (a b : ℕ)
+    (W : SmoothCcTensor g a b)
+    (hW : covGrad (I := I) (M := M) g a b W = 0) :
+    ∀ k : ℕ, iteratedCovGrad (I := I) g a b (k + 1) W = 0 := by
+  intro k
+  induction k with
+  | zero =>
+      rw [iteratedCovGrad_succ, iteratedCovGrad_zero]
+      exact hW
+  | succ k ih =>
+      rw [iteratedCovGrad_succ, ih, covGrad_zero]
+
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)]
+    [CompactSpace M] [SigmaCompactSpace M] in
+/-- Applying any rank-indexed observable after two blocks of covariant derivatives
+gives the same value as applying it after their sum. The observable absorbs the
+change of bracketing in the tensor rank. -/
+theorem iteratedCovGrad_comp_apply (g : SmoothRiemannianMetric I M) (r s j i : ℕ)
+    (S : SmoothCcTensor g r s) {α : Sort*} (F : ∀ k, SmoothCcTensor g r k → α) :
+    F ((s + j) + i) (iteratedCovGrad g r (s + j) i (iteratedCovGrad g r s j S)) =
+      F (s + (j + i)) (iteratedCovGrad g r s (j + i) S) := by
+  induction i generalizing F with
+  | zero => rfl
+  | succ i ih => exact ih fun k V => F (k + 1) (covGrad g r k V)
+
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)]
+    [CompactSpace M] in
+theorem norm_iteratedCovGrad_comp (g : SmoothRiemannianMetric I M) (r s j i : ℕ)
+    (S : SmoothCcTensor g r s) :
+    ‖iteratedCovGrad g r (s + j) i (iteratedCovGrad g r s j S)‖ =
+      ‖iteratedCovGrad g r s (j + i) S‖ :=
+  iteratedCovGrad_comp_apply g r s j i S fun _ V => ‖V‖
+
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)]
+    [CompactSpace M] [SigmaCompactSpace M] in
+/-- Summing a nonnegative quantity over the first q+1 derivative orders after m
+derivatives costs at most the sum over orders zero through q+m. -/
+theorem sum_iteratedCovGrad_comp_le (g : SmoothRiemannianMetric I M) {r s : ℕ} (q m : ℕ)
+    (S : SmoothCcTensor g r s) (F : ∀ k, SmoothCcTensor g r k → ℝ)
+    (hF : ∀ k V, 0 ≤ F k V) :
+    (∑ i ∈ Finset.range (q + 1),
+      F (s + m + i) (iteratedCovGrad g r (s + m) i (iteratedCovGrad g r s m S))) ≤
+      ∑ i ∈ Finset.range (q + m + 1), F (s + i) (iteratedCovGrad g r s i S) := by
+  let f := fun i => F (s + i) (iteratedCovGrad g r s i S)
+  have h := Finset.sum_range_add f m (q + 1)
+  rw [← Nat.add_assoc, Nat.add_comm m q] at h
+  refine le_trans (b := ∑ i ∈ Finset.range (q + 1), f (m + i)) (le_of_eq ?_) ?_
+  · exact Finset.sum_congr rfl fun i _ => iteratedCovGrad_comp_apply g r s m i S F
+  · change _ ≤ ∑ i ∈ Finset.range (q + m + 1), f i
+    rw [h]
+    exact le_add_of_nonneg_left (Finset.sum_nonneg fun _ _ => hF _ _)
 
 end NormedSpaceModel
 

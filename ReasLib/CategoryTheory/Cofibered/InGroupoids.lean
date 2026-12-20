@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,10 +13,10 @@ public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Definition
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.InGroupoids
 public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Basic
-public import ReasLib.CategoryTheory.Fibered.PseudoPullback.Closure
-public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.ULift
-public import ReasLib.CategoryTheory.Fibered.TwoFibreProduct.FullSubbicategory.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
+public import ReasLib.CategoryTheory.Bicategory.LocallyInduced.Construction
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Basic
 
 /-!
 # The bicategory of categories cofibered in groupoids

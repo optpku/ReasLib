@@ -1,6 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -24,32 +32,32 @@ private theorem sqrt_inner_smul_of_nonneg (g : SmoothRiemannianMetric I Q) (p : 
 private theorem disk_within_speed_bound (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) :
     ∃ V : ℝ, 0 ≤ V ∧ ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ v : ℂ,
-      Real.sqrt (g.inner (diskExtension u.map z)
-        (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
+      Real.sqrt (g.inner (Geometry.diskExtension u.map z)
+        (mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
           (v : ℂ))
-        (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
+        (mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
           (v : ℂ)))
         ≤ V * ‖v‖ := by
   have hud : UniqueMDiffOn 𝓘(ℝ, ℂ) (Metric.closedBall (0 : ℂ) 1) :=
     fun z hz => (disk_uniqueDiffWithinAt ⟨z, hz⟩).uniqueMDiffWithinAt
-  let j : Disk × Disk → TangentBundle 𝓘(ℝ, ℂ) ℂ := fun p =>
+  let j : closedDisk × closedDisk → TangentBundle 𝓘(ℝ, ℂ) ℂ := fun p =>
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℂ)).symm ((p.1 : ℂ), (p.2 : ℂ))
   have hj : Continuous j :=
     (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℂ)).symm.continuous.comp
       ((continuous_subtype_val.comp continuous_fst).prodMk
         (continuous_subtype_val.comp continuous_snd))
   have hjet := u.contMDiffOn_extension.continuousOn_tangentMapWithin (by simp) hud
-  have hc : Continuous (fun p : Disk × Disk =>
-      tangentMapWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1)
+  have hc : Continuous (fun p : closedDisk × closedDisk =>
+      tangentMapWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1)
         (j p)) :=
     hjet.comp_continuous hj (fun p => p.1.property)
   have hs := (continuous_tangentMetricSpeed g).comp hc
   obtain ⟨V, hV⟩ := (isCompact_range hs).bddAbove
-  have hunit (z v : Disk) :
-      Real.sqrt (g.inner (diskExtension u.map z)
-        (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
+  have hunit (z v : closedDisk) :
+      Real.sqrt (g.inner (Geometry.diskExtension u.map z)
+        (mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
           (v : ℂ))
-        (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
+        (mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
           (v : ℂ)))
         ≤ max 0 V := by
     exact (hV ⟨(z, v), rfl⟩).trans (le_max_right _ _)
@@ -57,9 +65,9 @@ private theorem disk_within_speed_bound (g : SmoothRiemannianMetric I Q)
   intro z hz v
   by_cases hv : v = 0
   · subst v
-    let A : ℂ →L[ℝ] TangentSpace I (diskExtension u.map z) :=
-      mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
-    change Real.sqrt (g.inner (diskExtension u.map z) (A 0) (A 0)) ≤ max 0 V * ‖(0 : ℂ)‖
+    let A : ℂ →L[ℝ] TangentSpace I (Geometry.diskExtension u.map z) :=
+      mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
+    change Real.sqrt (g.inner (Geometry.diskExtension u.map z) (A 0) (A 0)) ≤ max 0 V * ‖(0 : ℂ)‖
     simp
   · have hn : ‖v‖ ≠ 0 := norm_ne_zero_iff.mpr hv
     let w : ℂ := ‖v‖⁻¹ • v
@@ -69,16 +77,16 @@ private theorem disk_within_speed_bound (g : SmoothRiemannianMetric I Q)
         inv_mul_cancel₀ hn, le_refl]
     have heq : ‖v‖ • w = v := by
       simp only [w, smul_smul, mul_inv_cancel₀ hn, one_smul]
-    have hb := hunit (⟨z, hz⟩ : Disk) (⟨w, hw⟩ : Disk)
-    have hscale := sqrt_inner_smul_of_nonneg g (diskExtension u.map z)
-      (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z w)
+    have hb := hunit (⟨z, hz⟩ : closedDisk) (⟨w, hw⟩ : closedDisk)
+    have hscale := sqrt_inner_smul_of_nonneg g (Geometry.diskExtension u.map z)
+      (mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z w)
       ‖v‖ (norm_nonneg v)
-    have hd : mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
+    have hd : mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map)
         (Metric.closedBall (0 : ℂ) 1) z v =
-      ‖v‖ • mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
+      ‖v‖ • mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map)
         (Metric.closedBall (0 : ℂ) 1) z w := by
-      let A : ℂ →L[ℝ] TangentSpace I (diskExtension u.map z) :=
-        mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
+      let A : ℂ →L[ℝ] TangentSpace I (Geometry.diskExtension u.map z) :=
+        mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z
       change A v = ‖v‖ • A w
       calc
         A v = A (‖v‖ • w) := congrArg A heq.symm
@@ -118,7 +126,7 @@ private theorem riemannianEDistOf_le_within_speed_bound
 
 private theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) :
-    ∃ V : ℝ, 0 ≤ V ∧ ∀ z w : Disk,
+    ∃ V : ℝ, 0 ≤ V ∧ ∀ z w : closedDisk,
       riemannianEDistOf g (u.map z) (u.map w) ≤ ENNReal.ofReal V * edist z w := by
   obtain ⟨V, hV, hbound⟩ := disk_within_speed_bound g u
   refine ⟨V, hV, ?_⟩
@@ -127,11 +135,11 @@ private theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
   have hmaps : MapsTo line (Icc (0 : ℝ) 1) (Metric.closedBall (0 : ℂ) 1) :=
     fun t ht => (convex_closedBall (0 : ℂ) 1).add_smul_sub_mem z.property w.property ht
   have hline : ContDiff ℝ ∞ line := contDiff_const.add (contDiff_id.smul contDiff_const)
-  let gamma : ℝ → Q := diskExtension u.map ∘ line
+  let gamma : ℝ → Q := Geometry.diskExtension u.map ∘ line
   have hgamma : ContMDiffOn 𝓘(ℝ, ℝ) I 1 gamma (Icc (0 : ℝ) 1) :=
     (u.contMDiffOn_extension.comp hline.contMDiff.contMDiffOn hmaps).of_le (by simp)
-  have hgamma0 : gamma 0 = u.map z := by simp [gamma, line, diskExtension_coe]
-  have hgamma1 : gamma 1 = u.map w := by simp [gamma, line, diskExtension_coe]
+  have hgamma0 : gamma 0 = u.map z := by simp [gamma, line, Geometry.diskExtension_coe]
+  have hgamma1 : gamma 1 = u.map w := by simp [gamma, line, Geometry.diskExtension_coe]
   have hs (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
       Real.sqrt (g.inner (gamma t)
         (mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1)
@@ -148,10 +156,10 @@ private theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
     rw [hdl'] at hd
     have hd1 := congrArg (fun L : ℝ →L[ℝ] TangentSpace I (gamma t) => L 1) hd
     have heq : mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1 =
-        mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1)
+        mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map) (Metric.closedBall (0 : ℂ) 1)
           (line t) ((w : ℂ) - (z : ℂ)) := by
       change mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t (1 : ℝ) =
-        (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
+        (mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map)
           (Metric.closedBall (0 : ℂ) 1) (line t) :
           ℂ →L[ℝ] TangentSpace I (gamma t)) ((1 : ℝ) • ((w : ℂ) - (z : ℂ))) at hd1
       simpa only [one_smul] using! hd1
@@ -168,7 +176,7 @@ private theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
 
 private theorem smoothDisk_exists_lipschitz (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) :
-    ∃ v : LipschitzDisk g, v.map = u.map := by
+    ∃ v : Geometry.LipschitzDisk g, v.map = u.map := by
   obtain ⟨V, hV, hbound⟩ := smooth_disk_edist_bound g u
   refine ⟨⟨u.map, ?_⟩, rfl⟩
   refine ⟨NNReal.mk V hV, ?_⟩
@@ -185,12 +193,12 @@ structure PlateauInteriorMinimizer (g : SmoothRiemannianMetric I Q)
   trace : ∀ theta : Surgery.Topology.Circle, disk.map (diskBoundary theta) = γ theta
   conformal : disk.IsConformal g
   harmonic : disk.IsHarmonic g
-  finite : IntegrableOn (diskJacobian g disk.map) (Metric.closedBall (0 : ℂ) 1)
-  minimizingLipschitz : ∀ w : LipschitzDisk g,
+  finite : IntegrableOn (Geometry.riemannianDiskAreaDensity g disk.map) (Metric.closedBall (0 : ℂ) 1)
+  minimizingLipschitz : ∀ w : Geometry.LipschitzDisk g,
     (∀ theta : Surgery.Topology.Circle, w.map (diskBoundary theta) = γ theta) →
-      diskArea g disk.map ≤ diskArea g w.map
+      Geometry.riemannianDiskArea g disk.map ≤ Geometry.riemannianDiskArea g w.map
 
-theorem isSignedWeaklyMonotoneTrace_of_diskTrace_eq {u : Disk → Q}
+theorem isSignedWeaklyMonotoneTrace_of_diskTrace_eq {u : closedDisk → Q}
     {γ : DifferentialGeometry.Topology.freeLoop Q}
     (h : ∀ theta : Surgery.Topology.Circle, u (diskBoundary theta) = γ theta) :
     IsSignedWeaklyMonotoneTrace u γ :=
@@ -203,13 +211,13 @@ theorem classical_plateau_morrey_of_finite_lipschitz_of_minimizer
     ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
       u.IsConformal g ∧ u.IsHarmonic g ∧
       IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop ∧
-      IntegrableOn (diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
-      (∀ w : LipschitzDisk g,
+      IntegrableOn (Geometry.riemannianDiskAreaDensity g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
+      (∀ w : Geometry.LipschitzDisk g,
         (∀ theta, w.map (diskBoundary theta) = gamma theta) →
-        diskArea g u.map ≤ diskArea g w.map) ∧
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map) ∧
       ∀ w : SmoothDisk (I := I) (Q := Q),
         (∀ theta, w.map (diskBoundary theta) = gamma theta) →
-        diskArea g u.map ≤ diskArea g w.map := by
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map := by
   obtain ⟨u, htrace, hconf, hharm, hfin, hmin⟩ := h
   refine ⟨u, hconf, hharm, isSignedWeaklyMonotoneTrace_of_diskTrace_eq htrace, hfin, hmin, ?_⟩
   intro w hw

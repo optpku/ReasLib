@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/FormulaNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.FieldExpressions
 
@@ -84,7 +88,7 @@ lemma choosePrecision_dom (L ε : ℚ) (hε : 0 < ε) : (choosePrecision L ε).D
   have hn' : (1 / 2 : ℚ) ^ n * L ≤ ε / 2 := by exact_mod_cast hn''
   exact Nat.rfindOpt_dom.mpr ⟨n, n, by rw [ite_eq_left hn']; rfl⟩
 
-def evalName (a : Formula d) (name : ℕ → Part (Fin d → ℚ)) (ε : ℚ) : Part Ball := do
+def evalName (a : Formula d) (name : ℕ → Part (Fin d → ℚ)) (ε : ℚ) : Part RatBall := do
   let q₀ ← name 0
   let R := 2 + ∑ i, |q₀ i|
   let L := a.lipBound R
@@ -138,8 +142,8 @@ lemma name_box {name : ℕ → Part (Fin d → ℚ)} {x : Fin d → ℝ}
     linarith
 
 lemma evalName_spec (a : Formula d) {name : ℕ → Part (Fin d → ℚ)} {x : Fin d → ℝ}
-    (hn : RationalName name x) (ε : ℚ) (hε : 0 < ε) {b : Ball} (hb : b ∈ a.evalName name ε) :
-    b.Covers (a.value x) ∧ b.radius ≤ ε := by
+    (hn : RationalName name x) (ε : ℚ) (hε : 0 < ε) {b : RatBall} (hb : b ∈ a.evalName name ε) :
+    b.Contains (a.value x) ∧ b.radius ≤ ε := by
   obtain ⟨q₀, h₀, hrest⟩ := Part.mem_bind_iff.mp hb
   obtain ⟨n, hn', hrest⟩ := Part.mem_bind_iff.mp hrest
   obtain ⟨q, hq, hrest⟩ := Part.mem_bind_iff.mp hrest
@@ -154,12 +158,13 @@ lemma evalName_spec (a : Formula d) {name : ℕ → Part (Fin d → ℚ)} {x : F
   have hbound := rationalName_spec hn n hq
   have hL : (0 : ℝ) ≤ a.lipBound (2 + ∑ i, |q₀ i|) := by exact_mod_cast a.lipBound_nonneg _
   refine ⟨?_, by change c.radius + (1 / 2 : ℚ) ^ n * a.lipBound (2 + ∑ i, |q₀ i|) ≤ ε; linarith⟩
-  change |(c.center : ℝ) - a.value x| ≤ _
+  unfold RatBall.Contains
+  rw [abs_sub_comm]
   calc
     _ ≤ |(c.center : ℝ) - a.value (fun i => (q i : ℝ))| +
         |a.value (fun i => (q i : ℝ)) - a.value x| := abs_sub_le _ _ _
     _ ≤ (c.radius : ℝ) + (a.lipBound (2 + ∑ i, |q₀ i|) : ℝ) * accuracy n :=
-      add_le_add hc (hdist.trans (mul_le_mul_of_nonneg_left hbound hL))
+      add_le_add hc.abs_center_sub (hdist.trans (mul_le_mul_of_nonneg_left hbound hL))
     _ = _ := by simp [accuracy, mul_comm]
 
 lemma evalName_dom (a : Formula d) {name : ℕ → Part (Fin d → ℚ)} {x : Fin d → ℝ}

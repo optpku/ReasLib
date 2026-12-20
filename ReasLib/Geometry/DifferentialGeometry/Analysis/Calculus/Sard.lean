@@ -2,6 +2,7 @@
 Copyright (c) 2026 Joseph Tooby-Smith. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Tooby-Smith, Codex
+Source: https://github.com/qinz1yang/differential-geometry
 -/
 import ReasLib.Geometry.DifferentialGeometry.External.TauCeti.Analysis.Calculus.Sard.EqualDimension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Rademacher

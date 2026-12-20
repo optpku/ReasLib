@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ParametricIntervalIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
@@ -70,10 +77,7 @@ private theorem toModel_section_intervalIntegrable
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (x : M) :
     IntervalIntegrable
       (fun t : ℝ => TensorRSSpace.toModel ((Φ t).toSection x)) volume 0 1 :=
@@ -86,10 +90,7 @@ private theorem chartRepr_pathIntegralCoeffField_eq
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (α b : M) :
     DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
         (fun y : M => (pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint).toSection
@@ -124,11 +125,7 @@ private theorem chartRepr_comp_symm_jointContDiffOn
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℝ → SmoothCcTensor g₀ r s)
     (S : Set ℝ) (α : M)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((F p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hF : JointlySmoothCcTensorFamily g₀ r s S F) :
     ContDiffOn ℝ ∞
       (fun q : ℝ × E => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) r s α (fun z : M => (F q.1).toSection z) ((extChartAt I α).symm q.2))
@@ -144,11 +141,7 @@ private theorem fderiv_chartRepr_jointContinuousOn
     (F : ℝ → SmoothCcTensor g₀ r s)
     (S : Set ℝ) (_hS : IsOpen S) (α : M) {U : Set E} (hU : IsOpen U)
     (hUtgt : U ⊆ (extChartAt I α).target)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((F p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hF : JointlySmoothCcTensorFamily g₀ r s S F) :
     ContinuousOn
       (fun q : ℝ × E => fderiv ℝ (fun y : E =>
           DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
@@ -189,10 +182,7 @@ private theorem hasFDerivAt_chartRepr_pathIntegral
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (α : M) {y₀ : E} (hy₀ : y₀ ∈ interior ((extChartAt I α).target : Set E)) :
     HasFDerivAt
       (fun y : E => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
@@ -209,126 +199,13 @@ private theorem hasFDerivAt_chartRepr_pathIntegral
     fun t y => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
       (I := I) r s α (fun z : M => (Φ t).toSection z) ((extChartAt I α).symm y) with hGfn
   set F : E → ℝ → TensorRSModel r s ℝ E := fun y t => Gfn t y with hF
-  set F' : E → ℝ → E →L[ℝ] TensorRSModel r s ℝ E :=
-    fun y t => fderiv ℝ (Gfn t) y with hF'
-  have hInt_open : IsOpen (interior ((extChartAt I α).target : Set E)) := isOpen_interior
-  have hInt_sub : interior ((extChartAt I α).target : Set E) ⊆ (extChartAt I α).target :=
-    interior_subset
-  obtain ⟨ε, hε_pos, hε_ball⟩ := Metric.isOpen_iff.mp hInt_open y₀ hy₀
-  set ε2 : ℝ := ε / 2 with hε2
-  have hε2_pos : 0 < ε2 := by positivity
-  have hclosed_sub : Metric.closedBall y₀ ε2 ⊆ interior ((extChartAt I α).target : Set E) := by
-    intro y hy
-    apply hε_ball
-    rw [Metric.mem_ball]
-    rw [Metric.mem_closedBall] at hy
-    calc dist y y₀ ≤ ε2 := hy
-      _ < ε := by rw [hε2]; linarith
-  have hball_sub : Metric.ball y₀ ε2 ⊆ interior ((extChartAt I α).target : Set E) :=
-    (Metric.ball_subset_closedBall).trans hclosed_sub
-  have hcompact : IsCompact (Set.Icc (0 : ℝ) 1 ×ˢ Metric.closedBall y₀ ε2) :=
-    isCompact_Icc.prod (isCompact_closedBall y₀ ε2)
-  have hfderiv_cont : ContinuousOn
-      (fun q : ℝ × E => F' q.2 q.1)
-      (S ×ˢ interior ((extChartAt I α).target : Set E)) := by
-    have := fderiv_chartRepr_jointContinuousOn (I := I) g₀ r s Φ S hS α
-      (U := interior ((extChartAt I α).target : Set E)) hInt_open hInt_sub hjoint
-    exact this
-  have hfderiv_cont_swap : ContinuousOn
-      (fun q : ℝ × E => F' q.2 q.1)
-      (Set.Icc (0 : ℝ) 1 ×ˢ Metric.closedBall y₀ ε2) := by
-    refine hfderiv_cont.mono ?_
-    rintro ⟨t, y⟩ ⟨ht, hy⟩
-    exact ⟨hSI ((Set.uIcc_of_le (by norm_num : (0:ℝ) ≤ 1)).symm ▸ ht), hclosed_sub hy⟩
-  obtain ⟨C, hC⟩ := hcompact.exists_bound_of_continuousOn hfderiv_cont_swap
-  have hbound : ∀ t ∈ Set.Icc (0:ℝ) 1, ∀ y ∈ Metric.closedBall y₀ ε2, ‖F' y t‖ ≤ C := by
-    intro t ht y hy
-    exact hC (t, y) ⟨ht, hy⟩
-  have hdiff_all : ∀ t : ℝ, t ∈ S → ∀ y ∈ interior ((extChartAt I α).target : Set E),
-      HasFDerivAt (fun y => F y t) (F' y t) y := by
-    intro t ht y hy
-    have hy_target : y ∈ (extChartAt I α).target := hInt_sub hy
-    have hjoint_at : ContDiffWithinAt ℝ ∞
-        (fun q : ℝ × E => Gfn q.1 q.2) (S ×ˢ (extChartAt I α).target) (t, y) :=
-      chartRepr_euclid_jointContDiffWithinAt (I := I) g₀ r s Φ S α hjoint ht hy_target
-    have hslice : ContDiffWithinAt ℝ ∞ (fun y' : E => Gfn t y')
-        (extChartAt I α).target y := by
-      have hcomp : ContDiffWithinAt ℝ ∞ (fun y' : E => (t, y'))
-          (extChartAt I α).target y :=
-        contDiffWithinAt_const.prodMk contDiffWithinAt_id
-      have hmaps : Set.MapsTo (fun y' : E => (t, y')) (extChartAt I α).target
-          (S ×ˢ (extChartAt I α).target) := fun y' hy' => ⟨ht, hy'⟩
-      have hc := ContDiffWithinAt.comp (𝕜 := ℝ) (n := ∞)
-        (g := fun q : ℝ × E => Gfn q.1 q.2) (f := fun y' : E => (t, y'))
-        y hjoint_at hcomp hmaps
-      exact hc
-    have htgt_nhds : (extChartAt I α).target ∈ 𝓝 y :=
-      Filter.mem_of_superset (hInt_open.mem_nhds hy) hInt_sub
-    have hslice_at : ContDiffAt ℝ ∞ (fun y' : E => Gfn t y') y :=
-      hslice.contDiffAt htgt_nhds
-    exact (hslice_at.differentiableAt (by norm_num)).hasFDerivAt
-  set μ : Measure ℝ := volume with hμ
-  have hGfn_slice_cont : ∀ y ∈ interior ((extChartAt I α).target : Set E),
-      ContinuousOn (fun t : ℝ => Gfn t y) (Set.uIcc (0:ℝ) 1) := by
-    intro y hy
-    have hy_target : y ∈ (extChartAt I α).target := hInt_sub hy
-    intro t ht
-    have hts : t ∈ S := hSI ht
-    have hjoint_at : ContDiffWithinAt ℝ ∞
-        (fun q : ℝ × E => Gfn q.1 q.2) (S ×ˢ (extChartAt I α).target) (t, y) :=
-      chartRepr_euclid_jointContDiffWithinAt (I := I) g₀ r s Φ S α hjoint hts hy_target
-    have hsliceT : ContDiffWithinAt ℝ ∞ (fun t' : ℝ => Gfn t' y) S t := by
-      have hcomp : ContDiffWithinAt ℝ ∞ (fun t' : ℝ => (t', y)) S t :=
-        contDiffWithinAt_id.prodMk contDiffWithinAt_const
-      have hmaps : Set.MapsTo (fun t' : ℝ => (t', y)) S
-          (S ×ˢ (extChartAt I α).target) := fun t' ht' => ⟨ht', hy_target⟩
-      have hc := ContDiffWithinAt.comp (𝕜 := ℝ) (n := ∞)
-        (g := fun q : ℝ × E => Gfn q.1 q.2) (f := fun t' : ℝ => (t', y))
-        t hjoint_at hcomp hmaps
-      exact hc
-    have hsliceAt : ContDiffAt ℝ ∞ (fun t' : ℝ => Gfn t' y) t :=
-      hsliceT.contDiffAt (hS.mem_nhds hts)
-    exact hsliceAt.continuousAt.continuousWithinAt
-  have hF_meas : ∀ᶠ y in 𝓝 y₀, AEStronglyMeasurable (F y) (μ.restrict (Ι (0:ℝ) 1)) := by
-    filter_upwards [hInt_open.mem_nhds hy₀] with y hy_mem
-    rw [Set.uIoc_of_le (by norm_num : (0:ℝ) ≤ 1)]
-    refine ContinuousOn.aestronglyMeasurable ?_ measurableSet_Ioc
-    refine (hGfn_slice_cont y hy_mem).mono ?_
-    rw [Set.uIcc_of_le (by norm_num : (0:ℝ) ≤ 1)]
-    exact Set.Ioc_subset_Icc_self
-  have hF_int : IntervalIntegrable (F y₀) μ 0 1 :=
-    (hGfn_slice_cont y₀ hy₀).intervalIntegrable
-  have hF'_meas : AEStronglyMeasurable (F' y₀) (μ.restrict (Ι (0:ℝ) 1)) := by
-    rw [Set.uIoc_of_le (by norm_num : (0:ℝ) ≤ 1)]
-    refine ContinuousOn.aestronglyMeasurable ?_ measurableSet_Ioc
-    have hcont : ContinuousOn (fun t : ℝ => F' y₀ t) (Set.Icc (0:ℝ) 1) := by
-      have hmapsto : Set.MapsTo (fun t : ℝ => (t, y₀))
-          (Set.Icc (0:ℝ) 1) (Set.Icc (0:ℝ) 1 ×ˢ Metric.closedBall y₀ ε2) :=
-        fun t ht => ⟨ht, Metric.mem_closedBall_self hε2_pos.le⟩
-      have hmap_cont : ContinuousOn (fun t : ℝ => (t, y₀)) (Set.Icc (0:ℝ) 1) :=
-        (continuous_id.prodMk continuous_const).continuousOn
-      exact (hfderiv_cont_swap.comp hmap_cont hmapsto)
-    exact hcont.mono Set.Ioc_subset_Icc_self
-  have h_bound : ∀ᵐ t ∂μ.restrict (Ι (0:ℝ) 1), ∀ y ∈ Metric.ball y₀ ε2, ‖F' y t‖ ≤ C := by
-    rw [Set.uIoc_of_le (by norm_num : (0:ℝ) ≤ 1)]
-    refine (ae_restrict_iff' measurableSet_Ioc).mpr (Filter.Eventually.of_forall ?_)
-    intro t ht y hy
-    exact hbound t (Set.Ioc_subset_Icc_self ht) y (Metric.ball_subset_closedBall hy)
-  have hbound_int : IntervalIntegrable (fun _ : ℝ => C) μ 0 1 :=
-    intervalIntegrable_const
-  have h_diff : ∀ᵐ t ∂μ.restrict (Ι (0:ℝ) 1), ∀ y ∈ Metric.ball y₀ ε2,
-      HasFDerivAt (fun y => F y t) (F' y t) y := by
-    rw [Set.uIoc_of_le (by norm_num : (0:ℝ) ≤ 1)]
-    refine (ae_restrict_iff' measurableSet_Ioc).mpr (Filter.Eventually.of_forall ?_)
-    intro t _ht y hy
-    exact hdiff_all t (hSI (by rw [Set.uIcc_of_le (by norm_num : (0:ℝ) ≤ 1)]; exact
-                                 Set.Ioc_subset_Icc_self _ht))
-      y (hball_sub hy)
-  have hsmem : Metric.ball y₀ ε2 ∈ 𝓝 y₀ := Metric.ball_mem_nhds y₀ hε2_pos
-  have hkey := hasFDerivAt_integral_of_dominated_of_fderiv_le''
-    (F := F) (F' := F') (bound := fun _ => C) (a := 0) (b := 1) (μ := μ) (x₀ := y₀)
-    (s := Metric.ball y₀ ε2) hsmem hF_meas hF_int hF'_meas h_bound hbound_int h_diff
-  have hLHSeq : (fun y : E => ∫ t in (0:ℝ)..1, F y t ∂μ) =
+  have hG := chartRepr_comp_symm_jointContDiffOn (I := I) g₀ r s Φ S α hjoint
+  have hFjoint : ContDiffOn ℝ 1 F.uncurry (interior (extChartAt I α).target ×ˢ S) := by
+    exact (hG.comp (contDiffOn_snd.prodMk contDiffOn_fst)
+      (fun _ h => ⟨h.2, interior_subset h.1⟩)).of_le (by simp)
+  have hkey := intervalIntegral.hasFDerivAt_of_contDiffOn
+    F _ isOpen_interior 0 1 S hS hSI y₀ hy₀ hFjoint
+  have hLHSeq : (fun y : E => ∫ t in (0:ℝ)..1, F y t) =
       (fun y : E => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) r s α
         (fun z : M =>
@@ -347,10 +224,7 @@ private theorem fderiv_chartRepr_pathIntegral_apply_data
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (α : M) {y₀ : E} (hy₀ : y₀ ∈ interior ((extChartAt I α).target : Set E)) (dir : E) :
     (fderiv ℝ (fun y : E => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
         (I := I) r s α
@@ -387,10 +261,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 private theorem chartE_repr_slice_continuousOn
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (α x : M) (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S) :
     ContinuousOn
       (fun t : ℝ => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
@@ -417,10 +288,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 private theorem intervalIntegrable_slotInput
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
     (hx_source : x ∈ (chartAt H x).source) (k : Fin r) :
@@ -461,10 +329,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 private theorem intervalIntegrable_slotOutput
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
     (hx_source : x ∈ (chartAt H x).source) (l : Fin s) :
@@ -506,10 +371,7 @@ private theorem inputSlotCorrection_pathIntegral_comm
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (k : Fin r) :
     (trivializationAt (TensorRSModel r s ℝ E)
         (fun y' : M => TensorRSSpace r s I y') x).continuousLinearMapAt ℝ x
@@ -549,10 +411,7 @@ private theorem outputSlotCorrection_pathIntegral_comm
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (l : Fin s) :
     (trivializationAt (TensorRSModel r s ℝ E)
         (fun y' : M => TensorRSSpace r s I y') x).continuousLinearMapAt ℝ x
@@ -592,10 +451,7 @@ private theorem covApply_chartE_pathIntegral_comm
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s x
         (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
@@ -802,10 +658,7 @@ private theorem tensorCovDerivAt_pathIntegralCoeffField_eq
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (x : M) (v : E) :
     TensorRSSpace.toModel (tensorCovDerivAt (I := I) (M := M) g₀ r s
         (pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint) x v) =
@@ -936,10 +789,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem covGradParametric_tcd_toModel_continuousOn
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
     (x : M) (v : E) (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S) :
     ContinuousOn
       (fun t : ℝ => TensorRSSpace.toModel (tensorCovDerivAt (I := I) (M := M) g₀ r s (Φ t) x v))
@@ -997,15 +847,9 @@ private theorem toModel_covGrad_pathIntegralCoeffField_eq
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
-    (hjg : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r (s + 1) ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r (s + 1) ℝ E)
-        (E := fun z : M => TensorRSSpace r (s + 1) I z) q.1
-        ((covGrad (I := I) (M := M) g₀ r s (Φ q.2)).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
+    (hjg : JointlySmoothCcTensorFamily g₀ r (s + 1) S
+      (fun τ => covGrad (I := I) (M := M) g₀ r s (Φ τ)))
     (x : M) :
     TensorRSSpace.toModel
         ((covGrad (I := I) (M := M) g₀ r s
@@ -1092,15 +936,9 @@ theorem covGrad_pathIntegral_comm
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) q.1 ((Φ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S))
-    (hjg : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r (s + 1) ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r (s + 1) ℝ E)
-        (E := fun z : M => TensorRSSpace r (s + 1) I z) q.1
-        ((covGrad (I := I) (M := M) g₀ r s (Φ q.2)).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g₀ r s S Φ)
+    (hjg : JointlySmoothCcTensorFamily g₀ r (s + 1) S
+      (fun τ => covGrad (I := I) (M := M) g₀ r s (Φ τ))) :
     covGrad (I := I) (M := M) g₀ r s
         (pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint) =
       pathIntegralCoeffField (I := I) (M := M) g₀ r (s + 1)

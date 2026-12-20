@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,7 +12,9 @@ public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.Catenary.Basic
-public import ReasLib.Topology.Specialization.Dimension.Catenary
+public import ReasLib.Topology.IrreducibleCloseds.Soberification.Basic
+public import ReasLib.Topology.Noetherian.Basic
+public import ReasLib.Topology.Specialization.Dimension
 
 @[expose] public section
 

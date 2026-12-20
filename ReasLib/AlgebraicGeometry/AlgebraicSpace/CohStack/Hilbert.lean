@@ -2,14 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.TensorPower
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Perfect.Invertible
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Numerical.Immersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Numerical.TensorPower
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Euler
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Algebraic
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian
 public import ReasLib.RingTheory.Polynomial.IntegerValued
 
 /-!

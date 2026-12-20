@@ -2,14 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 import Mathlib.Tactic.CrossRefAttribute
-import ReasLib.CategoryTheory.Fibered.Stack.Hom.Precomposition.Lift.Coherence
-public import ReasLib.CategoryTheory.Fibered.Stack.InverseImage.Comparison.MapHom.Choice.Pushforward
-public import ReasLib.CategoryTheory.Fibered.Stack.InverseImage.Comparison.MapHom.HomComparison
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Precomposition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import ReasLib.CategoryTheory.Sites.Sheafification.Map
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Unit.Naturality.Map
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Pseudofunctor.Construction
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
+public import Mathlib.CategoryTheory.Sites.Descent.Precoverage
+public import ReasLib.CategoryTheory.Sites.Precoverage.Continuous
 
 /-!
 # Choice coherence for the direct inverse-image morphism construction

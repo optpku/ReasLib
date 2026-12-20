@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.QuadraticComparison
@@ -264,6 +270,40 @@ variable {ι : Type*} [Fintype ι]
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 local notation "F" => EuclideanSpace ℝ ι
 
+/-- Harmonic comparison on any pair of nested concentric disks. -/
+theorem integral_weakGrad_sq_le_of_harmonic_error
+    {z h : V → F} {b : V} {r R δ : ℝ}
+    {K : ℝ} (hK : 4 ≤ K) (hr : 0 ≤ r) (hrR : r ≤ R)
+    (hz : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => z x i) (Metric.ball b R))
+    (hh : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => h x i) (Metric.ball b R))
+    (hEuler : ∀ i (φ : V → ℝ), DeGiorgi.IsSmoothTestOn (Metric.ball b R) φ →
+      (∫ x in Metric.ball b R, inner ℝ ((hh i).weakGrad x) (DeGiorgi.smoothGradField φ x)) = 0)
+    (herror : (∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2) ≤
+      δ * ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2) :
+    (∑ i : ι, ∫ x in Metric.ball b r, ‖(hz i).weakGrad x‖ ^ 2) ≤
+      (K * (1 + δ) * (r / R) ^ 2 + 2 * δ) *
+        ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2 := by
+  let : IsFiniteMeasure (volume.restrict (Metric.ball b R)) :=
+    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
+  let : IsFiniteMeasure (volume.restrict (Metric.ball b r)) :=
+    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
+  have hle := Measure.restrict_mono_set (volume : Measure V) (Metric.ball_subset_ball (x := b) hrR)
+  have hstep (i : ι) :
+      (∫ x in Metric.ball b r, ‖(hz i).weakGrad x‖ ^ 2) ≤
+        K * (r / R) ^ 2 * (∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2) +
+        (2 + K * (r / R) ^ 2) * ∫ x in Metric.ball b R,
+          ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2 := by
+    obtain ⟨_, hv⟩ := weakGrad_decay_of_harmonic (hh i) (hEuler i)
+    simpa only [sub_zero] using (hz i).weakGrad_memLp.integral_norm_sub_sq_le_of_comparison
+      (hh i).weakGrad_memLp hle (sq_nonneg _) (mul_le_mul_of_nonneg_right hK (sq_nonneg _))
+      (hv 0 hr hrR).1
+  have hs := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hstep i)
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum] at hs
+  have hK0 : 0 ≤ K := by linarith
+  refine hs.trans ((add_le_add le_rfl
+    (mul_le_mul_of_nonneg_left herror (by positivity))).trans_eq ?_)
+  ring
+
 theorem integral_weakGrad_sq_le_of_harmonic_comparison_error
     {z h : V → F} {b : V} {r R δ : ℝ}
     (hR : 0 < R) (hr : 0 ≤ r) (hrR : r ≤ R / 4)
@@ -272,53 +312,12 @@ theorem integral_weakGrad_sq_le_of_harmonic_comparison_error
     (hEuler : ∀ i (φ : V → ℝ), DeGiorgi.IsSmoothTestOn (Metric.ball b R) φ →
       (∫ x in Metric.ball b R, inner ℝ ((hh i).weakGrad x) (DeGiorgi.smoothGradField φ x)) = 0)
     (herror : (∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2) ≤
-      δ * ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2)
-:
+      δ * ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2) :
     (∑ i : ι, ∫ x in Metric.ball b r, ‖(hz i).weakGrad x‖ ^ 2) ≤
       (256 * (1 + δ) * (r / R) ^ 2 + 2 * δ) *
         ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x‖ ^ 2 := by
-  let Ei (i : ι) (a : ℝ) := ∫ x in Metric.ball b a, ‖(hz i).weakGrad x‖ ^ 2
-  let Hi (i : ι) (a : ℝ) := ∫ x in Metric.ball b a, ‖(hh i).weakGrad x‖ ^ 2
-  let Di (i : ι) (a : ℝ) := ∫ x in Metric.ball b a, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2
-  have hsub : Metric.ball b r ⊆ Metric.ball b R := Metric.ball_subset_ball (by linarith)
-  have hzi (i : ι) : IntegrableOn (fun x => ‖(hz i).weakGrad x‖ ^ 2) (Metric.ball b R) :=
-    (hz i).weakGrad_memLp.norm.integrable_sq
-  have hhi (i : ι) : IntegrableOn (fun x => ‖(hh i).weakGrad x‖ ^ 2) (Metric.ball b R) :=
-    (hh i).weakGrad_memLp.norm.integrable_sq
-  have hdi (i : ι) : IntegrableOn (fun x => ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2)
-      (Metric.ball b R) := ((hz i).weakGrad_memLp.sub (hh i).weakGrad_memLp).norm.integrable_sq
-  have hpoint (v w : V) : ‖v‖ ^ 2 ≤ 2 * ‖v - w‖ ^ 2 + 2 * ‖w‖ ^ 2 := by
-    have hnorm : ‖v‖ ≤ ‖v - w‖ + ‖w‖ := by simpa only [sub_add_cancel] using norm_add_le (v - w) w
-    nlinarith [sq_nonneg (‖v - w‖ - ‖w‖), norm_nonneg v, norm_nonneg (v - w), norm_nonneg w]
-  have hsplit (i : ι) : Ei i r ≤ 2 * Di i r + 2 * Hi i r := by
-    rw [← integral_const_mul, ← integral_const_mul,
-      ← integral_add ((hdi i).mono_set hsub |>.const_mul 2) ((hhi i).mono_set hsub |>.const_mul 2)]
-    exact integral_mono_ae ((hzi i).mono_set hsub)
-      (((hdi i).mono_set hsub |>.const_mul 2).add ((hhi i).mono_set hsub |>.const_mul 2))
-      (Eventually.of_forall fun x => hpoint _ _)
-  have hreverse (i : ι) : Hi i R ≤ 2 * Di i R + 2 * Ei i R := by
-    rw [← integral_const_mul, ← integral_const_mul,
-      ← integral_add ((hdi i).const_mul 2) ((hzi i).const_mul 2)]
-    apply integral_mono_ae (hhi i) (((hdi i).const_mul 2).add ((hzi i).const_mul 2))
-    filter_upwards with x
-    have hp := hpoint ((hh i).weakGrad x) ((hz i).weakGrad x)
-    rwa [norm_sub_rev ((hh i).weakGrad x)] at hp
-  have hD (i : ι) : Di i r ≤ Di i R := setIntegral_mono_set (hdi i)
-    (Eventually.of_forall fun _ => sq_nonneg _) (Eventually.of_forall hsub)
-  have hH (i : ι) : Hi i r ≤ 64 * (r / R) ^ 2 * Hi i R :=
-    integral_weakGrad_sq_le_radius_ratio_sq_of_harmonic hR hr hrR (hh i) (hEuler i)
-  have hsum := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) =>
-    (hsplit i).trans (add_le_add (mul_le_mul_of_nonneg_left (hD i) (by norm_num))
-      (mul_le_mul_of_nonneg_left (hH i) (by norm_num))))
-  simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hsum
-  have hreverseSum := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hreverse i)
-  simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hreverseSum
-  change (∑ i, Di i R) ≤ δ * ∑ i, Ei i R at herror
-  have henergy : (∑ i, Hi i R) ≤ 2 * (1 + δ) * ∑ i, Ei i R := by linarith
-  have h1 := mul_le_mul_of_nonneg_left herror (by norm_num : (0 : ℝ) ≤ 2)
-  have h2 := mul_le_mul_of_nonneg_left henergy (by positivity : 0 ≤ 128 * (r / R) ^ 2)
-  change (∑ i, Ei i r) ≤ _
-  nlinarith
+  exact integral_weakGrad_sq_le_of_harmonic_error (by norm_num : (4 : ℝ) ≤ 256)
+    hr (by linarith) hz hh hEuler herror
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 
@@ -417,6 +416,40 @@ variable {ι : Type*} [Fintype ι]
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 local notation "F" => EuclideanSpace ℝ ι
 
+/-- Comparison for the energy after subtracting the best constant. -/
+theorem integral_weakGrad_sub_average_sq_le_of_harmonic_error
+    {z h : V → F} {b : V} {r R : ℝ}
+    {K : ℝ} (hK : 4 ≤ K) (hr : 0 ≤ r) (hrR : r ≤ R)
+    (hz : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => z x i) (Metric.ball b R))
+    (hh : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => h x i) (Metric.ball b R))
+    (hEuler : ∀ i (φ : V → ℝ), DeGiorgi.IsSmoothTestOn (Metric.ball b R) φ →
+      (∫ x in Metric.ball b R, inner ℝ ((hh i).weakGrad x) (DeGiorgi.smoothGradField φ x)) = 0) :
+    (∑ i : ι, ∫ x in Metric.ball b r,
+      ‖(hz i).weakGrad x - ⨍ y in Metric.ball b r, (hz i).weakGrad y‖ ^ 2) ≤
+      K * (r / R) ^ 4 *
+        (∑ i : ι, ∫ x in Metric.ball b R,
+          ‖(hz i).weakGrad x - ⨍ y in Metric.ball b R, (hz i).weakGrad y‖ ^ 2) +
+      (2 + K * (r / R) ^ 4) *
+        ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2 := by
+  let : IsFiniteMeasure (volume.restrict (Metric.ball b R)) :=
+    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
+  let : IsFiniteMeasure (volume.restrict (Metric.ball b r)) :=
+    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
+  have hle := Measure.restrict_mono_set (volume : Measure V) (Metric.ball_subset_ball (x := b) hrR)
+  let p (i : ι) := ⨍ x in Metric.ball b R, (hz i).weakGrad x
+  have hcomponent (i : ι) :
+      (∫ x in Metric.ball b r,
+        ‖(hz i).weakGrad x - ⨍ y in Metric.ball b r, (hz i).weakGrad y‖ ^ 2) ≤
+      K * (r / R) ^ 4 * (∫ x in Metric.ball b R, ‖(hz i).weakGrad x - p i‖ ^ 2) +
+        (2 + K * (r / R) ^ 4) * ∫ x in Metric.ball b R,
+          ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2 := by
+    obtain ⟨a, hv⟩ := weakGrad_decay_of_harmonic (hh i) (hEuler i)
+    exact ((hz i).weakGrad_memLp.mono_measure hle).integral_norm_sub_average_sq_le a |>.trans
+      ((hz i).weakGrad_memLp.integral_norm_sub_sq_le_of_comparison (hh i).weakGrad_memLp hle
+        (by positivity) (mul_le_mul_of_nonneg_right hK (by positivity)) (hv (p i) hr hrR).2)
+  have hs := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hcomponent i)
+  simpa only [Finset.sum_add_distrib, ← Finset.mul_sum] using hs
+
 theorem integral_weakGrad_sub_average_sq_le_of_harmonic_comparison
     {z h : V → F} {b : V} {r R : ℝ}
     (hR : 0 < R) (hr : 0 ≤ r) (hrR : r ≤ R / 8)
@@ -431,41 +464,31 @@ theorem integral_weakGrad_sub_average_sq_le_of_harmonic_comparison
           ‖(hz i).weakGrad x - ⨍ y in Metric.ball b R, (hz i).weakGrad y‖ ^ 2) +
       (2 + 16384 * (r / R) ^ 4) *
         ∑ i : ι, ∫ x in Metric.ball b R, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2 := by
-  let : IsFiniteMeasure (volume.restrict (Metric.ball b R)) :=
-    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
-  let : IsFiniteMeasure (volume.restrict (Metric.ball b r)) :=
-    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
-  have hsub : Metric.ball b r ⊆ Metric.ball b R := Metric.ball_subset_ball (by linarith)
-  let c := fun i => ⨍ y in Metric.ball b R, (hz i).weakGrad y
-  let Z := fun i => ∫ x in Metric.ball b R, ‖(hz i).weakGrad x - c i‖ ^ 2
-  let D := fun i => ∫ x in Metric.ball b R, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2
-  have hcomponent (i : ι) :
-      (∫ x in Metric.ball b r,
-        ‖(hz i).weakGrad x - ⨍ y in Metric.ball b r, (hz i).weakGrad y‖ ^ 2) ≤
-        16384 * (r / R) ^ 4 * Z i + (2 + 16384 * (r / R) ^ 4) * D i := by
-    obtain ⟨a, ha⟩ := exists_integral_weakGrad_sub_sq_le_radius_ratio_pow_four_of_harmonic
-      hR hr hrR (hh i) (c i) (hEuler i)
-    have hzi := (hz i).weakGrad_memLp.mono_measure (Measure.restrict_mono_set volume hsub)
-    have hhi := (hh i).weakGrad_memLp.mono_measure (Measure.restrict_mono_set volume hsub)
-    have hmin :=
-      DifferentialGeometry.Analysis.integral_norm_sub_average_sq_le_integral_norm_sub_sq hzi a
-    have hsplit :=
-      DifferentialGeometry.Analysis.integral_norm_sub_const_sq_le_two_difference_add hzi hhi a
-    have hreverse := DifferentialGeometry.Analysis.integral_norm_sub_const_sq_le_two_difference_add
-      (hh i).weakGrad_memLp (hz i).weakGrad_memLp (c i)
-    have hdiff : (∫ x in Metric.ball b r, ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2) ≤ D i :=
-      setIntegral_mono_set ((hz i).weakGrad_memLp.sub (hh i).weakGrad_memLp).norm.integrable_sq
-        (Eventually.of_forall fun x => sq_nonneg _) (Eventually.of_forall hsub)
-    have hrevereq :
-        (∫ x in Metric.ball b R, ‖(hh i).weakGrad x - (hz i).weakGrad x‖ ^ 2) = D i := by
-      apply integral_congr_ae
-      exact Eventually.of_forall fun x => by dsimp only [D]; rw [norm_sub_rev]
-    rw [hrevereq] at hreverse
-    have hmult := mul_le_mul_of_nonneg_left hreverse (by positivity : 0 ≤ 4096 * (r / R) ^ 4)
-    have hresult := hmin.trans hsplit
-    nlinarith
-  have hs := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hcomponent i)
-  simpa only [Finset.sum_add_distrib, ← Finset.mul_sum] using hs
+  exact integral_weakGrad_sub_average_sq_le_of_harmonic_error
+    (by norm_num : (4 : ℝ) ≤ 16384) hr (by linarith) hz hh hEuler
+
+theorem integral_weakGrad_sub_average_sq_le_of_harmonic_error_bound
+    {K B : ℝ} (hK : 4 ≤ K)
+    {z h : V → F} {b : V} {r R : ℝ}
+    (hR : 0 < R) (hr : 0 ≤ r) (hrR : r ≤ R)
+    (hz : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => z x i) (Metric.ball b R))
+    (hh : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => h x i) (Metric.ball b R))
+    (hEuler : ∀ i (φ : V → ℝ), DeGiorgi.IsSmoothTestOn (Metric.ball b R) φ →
+      (∫ x in Metric.ball b R, inner ℝ ((hh i).weakGrad x) (DeGiorgi.smoothGradField φ x)) = 0)
+    (herr : (∑ i, ∫ x in Metric.ball b R,
+      ‖(hz i).weakGrad x - (hh i).weakGrad x‖ ^ 2) ≤ B) :
+    (∑ i : ι, ∫ x in Metric.ball b r,
+      ‖(hz i).weakGrad x - ⨍ y in Metric.ball b r, (hz i).weakGrad y‖ ^ 2) ≤
+      K * (r / R) ^ 4 *
+        (∑ i : ι, ∫ x in Metric.ball b R,
+          ‖(hz i).weakGrad x - ⨍ y in Metric.ball b R, (hz i).weakGrad y‖ ^ 2) +
+      ((2 + K) * B) := by
+  have hm := integral_weakGrad_sub_average_sq_le_of_harmonic_error hK hr hrR hz hh hEuler
+  have hK0 : 0 ≤ K := by linarith
+  have ht := pow_le_one₀ (div_nonneg hr hR.le) ((div_le_one hR).mpr hrR) (n := 4)
+  exact hm.trans (add_le_add le_rfl (mul_le_mul
+    (add_le_add le_rfl (mul_le_of_le_one_right hK0 ht)) herr
+    (Finset.sum_nonneg fun _ _ => integral_nonneg fun _ => sq_nonneg _) (by positivity)))
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 

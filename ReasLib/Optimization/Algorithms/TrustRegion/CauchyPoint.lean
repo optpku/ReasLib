@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -261,7 +266,7 @@ theorem TrustRegionSubproblem.cauchyPointScale_eq_min_of_pos_curvature
     P.cauchyPointScale =
       min ((‖P.gradient‖ ^ (3 : ℕ)) / (P.radius * P.gradientCurvature)) 1 := by
   -- The positive-curvature branch keeps exactly the clipped minimizer formula.
-  rw [TrustRegionSubproblem.cauchyPointScale, if_neg (not_le_of_gt h_curv)]
+  rw [TrustRegionSubproblem.cauchyPointScale, ite_eq_right (not_le_of_gt h_curv)]
 
 /-- The Cauchy scale is nonnegative. -/
 lemma TrustRegionSubproblem.cauchyPointScale_nonneg
@@ -823,13 +828,13 @@ theorem TrustRegionSubproblem.cauchyPointPredictedReductionLowerBound
               (mul_le_of_le_one_left (norm_nonneg _) (by norm_num)) P.radius_pos.le
           _ = P.radius * ‖P.gradient‖ := mul_comm _ _
       by_cases h_norm : P.hessianOperatorNorm = 0
-      · rw [dif_pos h_norm]
+      · rw [dite_eq_left h_norm]
         exact hhalf.trans hboundary
-      · rw [dif_neg h_norm]
+      · rw [dite_eq_right h_norm]
         exact (mul_le_mul_of_nonneg_left (min_le_left _ _) hhalf_nonneg).trans
           (hhalf.trans hboundary)
     · have h_curv_pos : 0 < P.gradientCurvature := lt_of_not_ge h_curv
-      rw [dif_neg (P.hessianOperatorNorm_pos_of_pos_gradientCurvature h_grad h_curv_pos).ne']
+      rw [dite_eq_right (P.hessianOperatorNorm_pos_of_pos_gradientCurvature h_grad h_curv_pos).ne']
       by_cases hratio : (‖P.gradient‖ ^ (3 : ℕ)) / (P.radius * P.gradientCurvature) ≤ 1
       · exact P.cauchyPointReductionBound_of_ratio_le_one h_grad h_curv_pos hratio
       · exact P.cauchyPointReductionBound_of_one_lt_ratio h_grad h_curv_pos (lt_of_not_ge hratio)
@@ -926,7 +931,7 @@ theorem TrustRegionSubproblem.predictedReduction_ge_cauchyBound
           P.radius * ‖P.gradient‖ - (1 / 2 : ℝ) * P.radius ^ 2 * P.hessianOperatorNorm := by
         rw [hB]
         nlinarith only [mul_nonneg P.radius_pos.le (norm_nonneg P.gradient)]
-      rw [if_pos hB]
+      rw [ite_eq_left hB]
       exact hbranch.trans (hlower.trans hcompare)
     · let t := min P.radius (‖P.gradient‖ / P.hessianOperatorNorm)
       have hBnonneg : 0 ≤ P.hessianOperatorNorm := by
@@ -940,7 +945,7 @@ theorem TrustRegionSubproblem.predictedReduction_ge_cauchyBound
       have hbranch : (1 / 2 : ℝ) * ‖P.gradient‖ * t ≤
           t * ‖P.gradient‖ - (1 / 2 : ℝ) * t ^ 2 * P.hessianOperatorNorm :=
         P.halfGradientMinRadiusQuotient_le_trialLowerBound hB
-      rw [if_neg hB]
+      rw [ite_eq_right hB]
       exact hbranch.trans (hlower.trans hcompare)
 
 /-- The Cauchy point has model value at most that of the zero step, which is feasible

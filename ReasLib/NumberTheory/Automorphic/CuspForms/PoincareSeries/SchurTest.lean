@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.AmplitudeSums
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.VolumeKernel
 
@@ -68,20 +73,20 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰) (c 
 number of infinite places, and D = 𝖽 for j > ϱ, else τ^(13−32j)𝖽₁. -/
 noncomputable def classSize (j : Fin (𝔰.ϱ + 2)) x := S.tailScale ^ 2 * √(ite (𝔰.ϱ < j) S.mainEnergy
   (S.tailScale ^ 13 / (S.tailScale ^ 32) ^ j.1 * S.besselEnergy) /
-  (S.countWeight 0 * S.g ^ (2 * min 𝔰.ϱ j * 𝔰.k * numInfPlaces E) * x ^ (𝔰.k + 1)))
+  (S.countWeight 0 * S.g ^ (2 * min 𝔰.ϱ j * 𝔰.k * NumberField.numInfPlaces E) * x ^ (𝔰.k + 1)))
 
 /-- Let γ be near with x = ∏_v|𝗀_v(γ)| ≥ 1, and let a be the top-level class size
 `Filling.classSize` at x. Then b^(−k³f) ≤ a, and the product over infinite places of the open-cell
 masses `cellMass` at γ is at most (νa/2)². -/
 lemma IsNear.le_classSize_and_cellMass_le {S : Filling E 𝔰} {γ} [ok : S.IsAdmissible] (n :
-  S.IsNear γ) (N : 1 ≤ S.termDiscNorm γ) : (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ ≤ S.classSize ⊤
+  S.IsNear γ) (N : 1 ≤ S.termDiscNorm γ) : (S.b ^ (𝔰.k ^ 3 * NumberField.numInfPlaces E))⁻¹ ≤ S.classSize ⊤
   (S.termDiscNorm γ) ∧ ∏ v, cellMass (S.ratToInf γ v) (S.besselSys v).deg S.boxSize (Fintype.card
   (S.besselSys v).I) ≤ (S.unipCovolume * S.classSize ⊤ (S.termDiscNorm γ) / 2) ^ 2 := by
   apply S.of_size_bounds; intros
   obtain ⟨⟨_, e⟩, b, m, Q, q, h, t, K⟩ := S.ϱ_le.dest, S.one_le_b, ok.packetConst_mul_mass_le,
     S.N_le, S.size_le, S.pow_le_k, ‹2 ≤ S.tailScale›,
     univ.one_le_prod₀ fun v _ ↦ S.one_le_abs_kappa v, Nonempty.intro 𝔰.k₀,
-    S.besselDegree_pos, mass_pos E 𝔰.r, rootDiscr_pos E, 𝔰.openCellConst_pos
+    S.besselDegree_pos, mass_pos E 𝔰.r, NumberField.rootDiscr_pos E, 𝔰.openCellConst_pos
   rw [classSize, termDiscNorm, frameScaleProd, ite_eq_left, min_eq_left] at *; constructor
   grw [countWeight, ← ok.besselEnergy_le, besselEnergy, columnDim, g_le_b_pow, ← S.N_prime.one_le,
     ← t, ← one_le_two, one_pow, ← t, ← one_le_two, fun v ↦ ((n.norm_map_leadingMinor_le ⊤ v).trans'
@@ -93,11 +98,11 @@ lemma IsNear.le_classSize_and_cellMass_le {S : Filling E 𝔰} {γ} [ok : S.IsAd
     ← pow_abs_two_mul (kappa ..), add_comm 𝔰.k, pow_add] at *
   grw [packetConst, unipOrder, siegelConst, ← two_le_pi, tsub_le_self, Nat.factorial_le_pow, ← b,
     ← S.N_prime.one_le, abs_kappa_le, tsub_le_self, tsub_le_self] at m; set g := S.g
-  simp (disch := positivity) only [volÔ_eq, abs_discr_eq_rootDiscr_pow, prod_pow_eq_pow_sum _ _ |_|,
+  simp (disch := positivity) only [volÔ_eq, NumberField.abs_discr_eq_rootDiscr_pow, prod_pow_eq_pow_sum _ _ |_|,
     boxSize, columnDim, tailScale, Finset.prod_div_distrib, prod_const, prod_mul_distrib, card_univ,
     prod_pow, Fintype.card_pi, Fintype.card_fin, ← Real.log_le_log_iff, log_mul, log_div,
     Real.log_pow, Real.log_inv, Real.log_rpow, log_sqrt, Real.log_one, push_cast] at *; rify at *
-  linear_combination (norm := rw [← neg_nonneg, ← e]) m + 3 * t + ↑(numInfPlaces E) *
+  linear_combination (norm := rw [← neg_nonneg, ← e]) m + 3 * t + ↑(NumberField.numInfPlaces E) *
     (((𝔰.k + 𝔰.ϱ + 0.5) * q + Real.log S.b * h) / 1000 + 𝔰.ϱ ^ 7 * Q)
   clear * - b N K; ring_nf; positivity
   repeat simp [one_le_pow₀, b]

@@ -2,16 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Coherent
+public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.ExtensionByZero
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint.PlusModel
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward.BoundedBelow
 public import ReasLib.CategoryTheory.Pro.Presentation
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import Mathlib.Algebra.Homology.DerivedCategory.TStructure

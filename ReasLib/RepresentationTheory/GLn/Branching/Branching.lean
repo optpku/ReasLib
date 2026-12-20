@@ -1,5 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.GLn.Branching.BranchingVector
-import ReasLib.Analysis.Matrix.ExpSurjective
+import ReasLib.RepresentationTheory.DiscreteSeries.Haar.PolarDecomposition
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -157,7 +162,7 @@ lemma PolyRep.exists_cyclic_lower_triangular κ : ∃ v, ∀ r, (∀ g, (∀ τ,
     ∑ d with E τ d < E τ c, M τ d c) 0).mk' _).toContinuousLinearMap
   let v := weylEval (R := ℂ) N κ (permArray E); use schur κ u *ᵥ v, fun r h ↦
     (dotProductEquiv ..).injective (ext_schur_weylEval E fun g ↦ ?_)
-  simpa using eq_zero_of_submersion (analyticOnNhd_evalMat (P :=
+  simpa using AnalyticOnNhd.eq_zero_of_submersion (analyticOnNhd_evalMat (P :=
     C ∘ r ⬝ᵥ schur κ (genericMatrixAt ℂ _) *ᵥ C ∘ v)) (((1 - u •
     U).hasStrictFDerivAt.const_add u).fun_mul' (U.hasStrictFDerivAt.const_add 1)) (a := 0)
     (by bound) (.of_forall fun M ↦ let g τ := ((1 + M - U M) τ).submatrix (ι τ ∘ .inl) (ι τ ∘ .inl)

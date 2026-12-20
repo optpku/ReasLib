@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ChartDistance.FirstExit
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ChartDistance.InverseMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
@@ -121,7 +127,6 @@ theorem mapsTo_chart_ball_of_lipschitz_curve_energy_lt
         ENNReal.ofReal (Real.sqrt (∫ s in Icc (0 : ℝ) 1,
           (riemannianCurveSpeed g γ s) ^ 2)) := by
     have he := riemannianEDistOf_le_ofReal_sqrt_interval_energy g hγ ht.1
-      (henergy.mono_set (Icc_subset_Icc le_rfl ht.2))
     rw [hstart] at he
     apply he.trans
     apply ENNReal.ofReal_le_ofReal

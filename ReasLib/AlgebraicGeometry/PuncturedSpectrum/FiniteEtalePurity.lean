@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
-public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.PrincipalQuotient
+public import ReasLib.AlgebraicGeometry.Scheme.Spec.IdealSubobject
+public import ReasLib.RingTheory.Ideal.Principal
+public import ReasLib.RingTheory.LocalRing.Quotient
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum.Purity
 public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
 public import ReasLib.RingTheory.Depth

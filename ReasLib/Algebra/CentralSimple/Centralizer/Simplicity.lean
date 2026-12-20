@@ -4,486 +4,193 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/RingTheory/SimpleRing/Centralizer.lean
+-/
+
 module
 
-public import ReasLib.Algebra.CentralSimple.SimpleModule.SimpleModule
-public import ReasLib.Algebra.CentralSimple.TensorProduct
-public import Mathlib.Algebra.BrauerGroup.Defs
-public import Mathlib.Tactic.CrossRefAttribute
-import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.Algebra.Central.End
+public import Mathlib.LinearAlgebra.Basis.MulOpposite
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import ReasLib.Algebra.Algebra.Subalgebra.Conjugation
+public import ReasLib.Algebra.Algebra.Subalgebra.MaximalCommutative
+public import ReasLib.Algebra.Central.TensorProduct
+public import ReasLib.RingTheory.SimpleRing.Algebra
+public import ReasLib.RingTheory.SimpleRing.Endomorphism
+public import ReasLib.Algebra.CentralSimple.SkolemNoether
 
-/-! # Simplicity of the Centralizer
+/-!
+# Centralizers in central simple algebras
 
-The centralizer of a simple subalgebra of a finite-dimensional central simple algebra is simple.
+Let `A` be a finite-dimensional central simple algebra over a field `F` and let `B` be a simple
+subalgebra of `A`. This file proves that the centralizer of `B` in `A` is again a simple ring,
+and that its dimension satisfies `dim C_A(B) * dim B = dim A`.
 
-## Main declarations
+Both proofs embed `B` into `T := A ⊗[F] Module.End F B` twice: once as `b ↦ b ⊗ 1` and once as
+`b ↦ 1 ⊗ (left multiplication by b)`. By Skolem–Noether the two embeddings are conjugate by a
+unit of `T`, hence so are the centralizers of their ranges (`AlgHom.range_conj` and
+`Subalgebra.conj_centralizer`). The first centralizer is `C_A(B) ⊗ End F B`, the second is
+`A ⊗ Bᵐᵒᵖ` (by `Subalgebra.centralizer_range_lmul`); comparing simplicity and dimensions of
+the two sides yields the results.
 
-- `Subalgebra.isSimpleRing_centralizer` -- if `A` is a finite central simple `k`-algebra and
-  `B` is a simple subalgebra of `A`, then `Subalgebra.centralizer k (B : Set A)` is simple.
+## Main results
 
-## References
-
-- [Stacks Project, Tag 074T](https://stacks.math.columbia.edu/tag/074T)
-
-@stack 074T
+* `Subalgebra.centralizer_isSimple`: the centralizer of a simple subalgebra of a
+  finite-dimensional central simple algebra is simple.
+* `Subalgebra.finrank_centralizer_mul_finrank`: `dim C_A(B) * dim B = dim A`.
 -/
 
 @[expose] public section
 
 universe u v
 
-namespace Subalgebra
-
 open scoped TensorProduct
 
-section
+section CentralSimple
 
-variable {k : Type u} [Field k]
-variable (A : CSA.{u, v} k) (B : Subalgebra k A)
-variable [IsSimpleRing B]
+variable {F : Type u} {A : Type v} [Field F] [Ring A] [Algebra F A]
 
-local notation "C" => centralizer k (B : Set A)
+/-- Over a field, `S ⊗ C → A ⊗ C` is injective for a subalgebra `S` of `A`. -/
+private lemma map_val_id_injective (S : Subalgebra F A) (C : Type*) [Ring C] [Algebra F C] :
+    Function.Injective (Algebra.TensorProduct.map S.val (AlgHom.id F C)) := by
+  have h : (Algebra.TensorProduct.map S.val (AlgHom.id F C)).toLinearMap =
+      S.val.toLinearMap.rTensor C := TensorProduct.ext' fun _ _ ↦ by simp
+  rw [← AlgHom.coe_toLinearMap, h]
+  exact Module.Flat.rTensor_preserves_injective_linearMap _ Subtype.val_injective
 
-private theorem exists_simple_regular_submodule
-    {R : Type v} [Ring R] [Algebra k R] [FiniteDimensional k R] [Nontrivial R] :
-    ∃ M : Submodule R R, IsSimpleModule R M := by
-  -- Reuse the earlier finite-algebra existence theorem rather than rebuilding the Artinian
-  -- argument locally.
-  simpa using FiniteDimensional.exists_simpleSubmodule_regular (k := k) (A := R)
+/-- Over a field, `A ⊗ S → A ⊗ C` is injective for a subalgebra `S` of `C`. -/
+private lemma map_id_val_injective {C : Type*} [Ring C] [Algebra F C] (S : Subalgebra F C) :
+    Function.Injective (Algebra.TensorProduct.map (AlgHom.id F A) S.val) := by
+  have h : (Algebra.TensorProduct.map (AlgHom.id F A) S.val).toLinearMap =
+      S.val.toLinearMap.lTensor A := TensorProduct.ext' fun _ _ ↦ by simp
+  rw [← AlgHom.coe_toLinearMap, h]
+  exact Module.Flat.lTensor_preserves_injective_linearMap _ Subtype.val_injective
 
-/-- A simple left module over the finite-dimensional algebra `A`
-is finite dimensional over `k`. -/
-private theorem simple_module_finite_dimensional
-    {R : Type v} [Ring R] [Algebra k R] [FiniteDimensional k R]
-    {M : Type*} [AddCommGroup M] [Module R M] [Module k M] [IsScalarTower k R M]
-    [IsSimpleModule R M] :
-    FiniteDimensional k M := by
-  -- This is exactly the finite-dimensionality statement already proved for simple modules over
-  -- finite-dimensional algebras.
-  simpa using IsSimpleModule.finiteDimensional (k := k) (A := R) (M := M)
+/-- In `A ⊗[F] C`, the centralizer of `B ⊗ 1` is isomorphic to `C_A(B) ⊗[F] C`. -/
+private lemma centralizer_includeLeft_equiv (B : Subalgebra F A) (C : Type*)
+    [Ring C] [Algebra F C] :
+    Nonempty ((Subalgebra.centralizer F (B : Set A) ⊗[F] C) ≃ₐ[F] Subalgebra.centralizer F
+      (((Algebra.TensorProduct.includeLeft (R := F) (S := F) (B := C)).comp B.val).range :
+        Set (A ⊗[F] C))) := by
+  rw [AlgHom.range_comp, Subalgebra.range_val,
+    Subalgebra.centralizer_coe_map_includeLeft_eq_center_tensorProduct]
+  exact ⟨AlgEquiv.ofInjective _ (map_val_id_injective _ C)⟩
 
-/-- Under the simple-module double-centralizer equivalence, an element
-of `A` acts on `M` by its original scalar action. -/
-private theorem simple_module_double_centralizer_apply
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] (a : A) (m : M) :
-    IsSimpleModule.doubleCentralizerAlgEquiv (k := k) (A := A) (M := M) a m = a • m := by
-  -- The imported double-centralizer equivalence is definitionally the original `A`-action.
-  rfl
+/-- If the centralizer of `B ⊗ 1` in `A ⊗[F] C` is simple, then so is the centralizer of `B`
+in `A`: the former is isomorphic to `C_A(B) ⊗[F] C`, and simplicity descends to the left
+tensor factor. -/
+private lemma isSimpleRing_of_centralizer_includeLeft (B : Subalgebra F A) (C : Type*)
+    [Ring C] [Algebra F C]
+    (h : IsSimpleRing (Subalgebra.centralizer F
+      (((Algebra.TensorProduct.includeLeft (R := F) (S := F) (B := C)).comp B.val).range :
+        Set (A ⊗[F] C)))) :
+    IsSimpleRing (Subalgebra.centralizer F (B : Set A)) := by
+  obtain ⟨e⟩ := centralizer_includeLeft_equiv B C
+  have : IsSimpleRing ((Subalgebra.centralizer F (B : Set A)) ⊗[F] C) :=
+    .of_ringEquiv e.symm.toRingEquiv h
+  exact IsSimpleRing.left_of_tensor (K := F)
+    (A := Subalgebra.centralizer F (B : Set A)) (B := C)
 
-/-- Under the simple-module double-centralizer equivalence,
-multiplication in `A` acts by composition on `M`. -/
-private theorem simple_module_double_centralizer_mul_apply
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] (a b : A) (m : M) :
-    IsSimpleModule.doubleCentralizerAlgEquiv (k := k) (A := A) (M := M) (a * b) m =
-      a • (IsSimpleModule.doubleCentralizerAlgEquiv (k := k) (A := A) (M := M) b m) := by
-  -- Evaluate the multiplicativity of the double-centralizer map at the vector `m`.
-  have hmul :=
-    congrArg (fun f : Module.End (Module.End A M) M ↦ f m)
-      ((IsSimpleModule.doubleCentralizerAlgEquiv (k := k) (A := A) (M := M)).map_mul a b)
-  simpa [simple_module_double_centralizer_apply] using hmul
+/-- In `A ⊗[F] C`, the centralizer of `B ⊗ 1` is `C_A(B) ⊗ C`; in particular its dimension
+is `dim C_A(B) * dim C`. -/
+private lemma finrank_centralizer_includeLeft (B : Subalgebra F A) (C : Type*)
+    [Ring C] [Algebra F C] :
+    Module.finrank F (Subalgebra.centralizer F
+      (((Algebra.TensorProduct.includeLeft (R := F) (S := F) (B := C)).comp B.val).range :
+        Set (A ⊗[F] C))) =
+      Module.finrank F (Subalgebra.centralizer F (B : Set A)) * Module.finrank F C := by
+  obtain ⟨e⟩ := centralizer_includeLeft_equiv B C
+  rw [← e.toLinearEquiv.finrank_eq, Module.finrank_tensorProduct]
 
-/-- If the endomorphism ring of a nonzero module is central over `k`,
-then the coefficient division ring is central over `k` as well. -/
-private theorem endomorphism_ring_isCentral_of_central
-    {D : Type v} {M : Type v} [DivisionRing D] [AddCommGroup M] [Module D M] [Nontrivial M]
-    [Algebra k D] [Module k M] [IsScalarTower k D M]
-    [Algebra.IsCentral k (Module.End D M)] :
-    Algebra.IsCentral k D := by
-  refine ⟨fun x hx ↦ ?_⟩
-  -- Turn a central element of `D` into the corresponding scalar endomorphism of `M`.
-  have hxD : x ∈ Set.center D := by
-    rw [Semigroup.mem_center_iff]
-    rw [Subalgebra.mem_center_iff] at hx
-    intro y
-    exact hx y
-  let fx : Module.End D M := Module.End.smulLeft x hxD
-  have hfx : fx ∈ Subalgebra.center k (Module.End D M) := by
-    -- Every `D`-linear endomorphism commutes with scalar multiplication by `x`.
-    rw [Subalgebra.mem_center_iff]
-    intro f
-    ext m
-    simp [fx]
-  obtain ⟨a, ha⟩ := (Algebra.IsCentral.mem_center_iff k).1 hfx
-  obtain ⟨m, hm⟩ := exists_ne (0 : M)
-  refine ⟨a, ?_⟩
-  -- Evaluate the equality of scalar endomorphisms on one nonzero vector to recover the scalar.
-  apply smul_left_injective D hm
-  have hEval := congrArg (fun f : Module.End D M ↦ f m) ha
-  simp [fx, Algebra.algebraMap_eq_smul_one] at hEval
-  simpa using hEval.symm
+/-- In `A ⊗[F] Module.End F B`, the centralizer of `B` embedded as
+`b ↦ 1 ⊗ (left multiplication by b)` is isomorphic to `A ⊗ Bᵐᵒᵖ`
+(by `Subalgebra.centralizer_range_lmul`). -/
+private lemma centralizer_includeRight_lmul_equiv (B : Type*) [Ring B] [Algebra F B] :
+    Nonempty ((A ⊗[F] Bᵐᵒᵖ) ≃ₐ[F] Subalgebra.centralizer F
+      (((Algebra.TensorProduct.includeRight (R := F) (A := A)).comp
+        (Algebra.lmul F B)).range : Set (A ⊗[F] Module.End F B))) := by
+  rw [AlgHom.range_comp, Subalgebra.centralizer_coe_map_includeRight_eq_center_tensorProduct]
+  exact ⟨(Algebra.TensorProduct.congr .refl
+    ((AlgEquiv.ofInjective _ (Algebra.rmul_injective F B)).trans
+      (Subalgebra.equivOfEq _ _ (Subalgebra.centralizer_range_lmul F B).symm))).trans
+    (AlgEquiv.ofInjective _ (map_id_val_injective _))⟩
 
-/-- If `L = Module.End A M` for a simple `A`-module `M`, then `L` is
-central over `k` whenever `A` is central over `k`. -/
-private theorem simple_module_end_isCentral
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] [Algebra.IsCentral k A] :
-    Algebra.IsCentral k (Module.End A M) := by
-  -- First transfer centrality from `A` to the double-centralizer endomorphism ring of `M`.
-  let e := IsSimpleModule.doubleCentralizerAlgEquiv (k := k) (A := A) (M := M)
-  letI : Algebra.IsCentral k (Module.End (Module.End A M) M) :=
-    Algebra.IsCentral.of_algEquiv k A (Module.End (Module.End A M) M) e
-  letI : Nontrivial M := IsSimpleModule.nontrivial A M
-  letI : DecidableEq (Module.End A M) := Classical.decEq _
-  letI : DivisionRing (Module.End A M) := Module.End.instDivisionRing
-  -- Then descend centrality from that endomorphism ring back to `Module.End A M`.
-  exact endomorphism_ring_isCentral_of_central (k := k) (D := Module.End A M) (M := M)
+/-- In `A ⊗[F] Module.End F B`, the centralizer of `B` embedded as
+`b ↦ 1 ⊗ (left multiplication by b)` is `A ⊗ Bᵐᵒᵖ`; in particular its dimension is
+`dim A * dim B`. -/
+private lemma finrank_centralizer_includeRight_lmul (B : Type*) [Ring B] [Algebra F B] :
+    Module.finrank F (Subalgebra.centralizer F
+      (((Algebra.TensorProduct.includeRight (R := F) (A := A)).comp
+        (Algebra.lmul F B)).range : Set (A ⊗[F] Module.End F B))) =
+      Module.finrank F A * Module.finrank F B := by
+  obtain ⟨e⟩ := centralizer_includeRight_lmul_equiv (F := F) (A := A) B
+  rw [← e.toLinearEquiv.finrank_eq, Module.finrank_tensorProduct, MulOpposite.finrank]
 
-omit [IsSimpleRing B] in
-/-- The left action of `B` commutes with every `A`-linear
-endomorphism of the chosen simple module. -/
-private theorem subalgebra_action_commutes
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] (b : B) (l : Module.End A M) (m : M) :
-    (b : A) • (l m) = l ((b : A) • m) := by
-  -- This is the `A`-linearity of `l` specialized to the scalar `b`.
-  exact (l.map_smul (b : A) m).symm
+variable [Algebra.IsCentral F A] [IsSimpleRing A]
 
-/-- The subalgebra `B` acts on the chosen simple `A`-module by
-restriction of the ambient `A`-action. -/
-private noncomputable def subalgebra_action_to_End
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] :
-    B →ₐ[k] Module.End k M :=
-  { toFun := fun b ↦
-      { toFun := fun m ↦ (b : A) • m
-        map_add' := fun m n ↦ smul_add (b : A) m n
-        map_smul' := fun c m ↦ by
-          -- The `B`-action is `k`-linear because it comes from the `A`-module structure.
-          simpa using (smul_comm c (b : A) m).symm }
-    map_one' := by
-      ext m
-      simp
-    map_mul' := by
-      intro b₁ b₂
-      ext m
-      simp [mul_smul]
-    map_zero' := by
-      ext m
-      simp
-    map_add' := by
-      intro b₁ b₂
-      ext m
-      simp [add_smul]
-    commutes' := by
-      intro c
-      ext m
-      simp }
+/-- The centralizer in `A ⊗[F] Module.End F B` of `B` embedded as
+`b ↦ 1 ⊗ (left multiplication by b)` is simple: it is isomorphic to `A ⊗[F] Bᵐᵒᵖ` by
+`Subalgebra.centralizer_range_lmul`. -/
+private lemma isSimpleRing_centralizer_includeRight_lmul (B : Type*) [Ring B] [Algebra F B]
+    [IsSimpleRing B] :
+    IsSimpleRing (Subalgebra.centralizer F
+      (((Algebra.TensorProduct.includeRight (R := F) (A := A)).comp
+        (Algebra.lmul F B)).range : Set (A ⊗[F] Module.End F B))) := by
+  obtain ⟨e⟩ := centralizer_includeRight_lmul_equiv (F := F) (A := A) B
+  exact .of_ringEquiv e.toRingEquiv
+    (Algebra.TensorProduct.isSimpleRing (K := F) (A := A) (B := Bᵐᵒᵖ))
 
-/-- Every `A`-linear endomorphism of `M` is naturally `k`-linear. -/
-private noncomputable def moduleEnd_action_to_End
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] :
-    Module.End A M →ₐ[k] Module.End k M :=
-  { toFun := fun l ↦ LinearMap.restrictScalars k l
-    map_one' := rfl
-    map_mul' := fun _ _ ↦ rfl
-    map_zero' := rfl
-    map_add' := fun _ _ ↦ rfl
-    commutes' := by
-      intro c
-      ext m
-      simp [Algebra.algebraMap_eq_smul_one] }
+/-- By Skolem–Noether, the centralizers of the two embeddings of `B` into
+`A ⊗[F] Module.End F B` are conjugate. -/
+private lemma exists_centralizer_includeRight_eq_conj [FiniteDimensional F A]
+    (B : Subalgebra F A) [IsSimpleRing B] :
+    ∃ x : (A ⊗[F] Module.End F B)ˣ,
+      Subalgebra.centralizer F
+        (((Algebra.TensorProduct.includeRight (R := F) (A := A)).comp
+          (Algebra.lmul F B)).range : Set (A ⊗[F] Module.End F B)) =
+      (Subalgebra.centralizer F
+        (((Algebra.TensorProduct.includeLeft (R := F) (S := F)
+          (B := Module.End F B)).comp B.val).range :
+          Set (A ⊗[F] Module.End F B))).conj x := by
+  obtain ⟨x, hx⟩ := skolemNoether F (A ⊗[F] Module.End F B) B
+    (Algebra.TensorProduct.includeLeft.comp B.val)
+    (Algebra.TensorProduct.includeRight.comp (Algebra.lmul F B))
+  exact ⟨x, by rw [AlgHom.range_conj hx, Subalgebra.conj_centralizer]⟩
 
-/-- The commuting `B`- and `End_A(M)`-actions on `M` induce the
-canonical tensor-product action. -/
-private noncomputable def tensor_product_action_to_End
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] :
-    TensorProduct k B (Module.End A M) →ₐ[k] Module.End k M :=
-  Algebra.TensorProduct.lift
-    (subalgebra_action_to_End (k := k) (A := A) (B := B))
-    (moduleEnd_action_to_End (k := k) (A := A))
-    (fun b l ↦ by
-      -- The two generator actions commute because every `A`-linear endomorphism commutes with the
-      -- ambient `A`-action restricted to `B`.
-      ext m
-      exact subalgebra_action_commutes (k := k) (A := A) (B := B) b l m)
+/-- The centralizer of a simple subalgebra of a finite-dimensional central simple algebra is
+simple. -/
+@[stacks 074T "first part"]
+theorem Subalgebra.centralizer_isSimple [FiniteDimensional F A] (B : Subalgebra F A)
+    [IsSimpleRing B] :
+    IsSimpleRing (Subalgebra.centralizer F (B : Set A)) := by
+  obtain ⟨x, hE⟩ := exists_centralizer_includeRight_eq_conj B
+  have h1 : IsSimpleRing ((Subalgebra.centralizer F
+      (((Algebra.TensorProduct.includeLeft (R := F) (S := F)
+        (B := Module.End F B)).comp B.val).range :
+        Set (A ⊗[F] Module.End F B))).conj x) :=
+    .of_ringEquiv (Subalgebra.equivOfEq _ _ hE).toRingEquiv
+      (isSimpleRing_centralizer_includeRight_lmul (F := F) (A := A) B)
+  exact isSimpleRing_of_centralizer_includeLeft _ _
+    ((Subalgebra.isSimpleRing_conj_iff _ x).1 h1)
 
-omit [IsSimpleRing B] in
-/-- On a pure tensor, the tensor-product action is the expected
-composition of the `B`-action and the `End_A(M)`-action. -/
-private theorem tensor_product_action_to_End_tmul_apply
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] (b : B) (l : Module.End A M) (m : M) :
-    tensor_product_action_to_End (k := k) (A := A) (B := B) (M := M) (b ⊗ₜ[k] l) m =
-      (b : A) • l m := by
-  rfl
+/-- The dimension of the centralizer of a simple subalgebra `B` of a finite-dimensional
+central simple algebra `A` satisfies `dim C_A(B) * dim B = dim A`. -/
+@[stacks 074T "second part"]
+theorem Subalgebra.finrank_centralizer_mul_finrank [FiniteDimensional F A]
+    (B : Subalgebra F A) [IsSimpleRing B] :
+    Module.finrank F (Subalgebra.centralizer F (B : Set A)) * Module.finrank F B =
+      Module.finrank F A := by
+  have : Nontrivial B := ⟨1, 0, fun h ↦ one_ne_zero (α := A) (congrArg Subtype.val h)⟩
+  obtain ⟨x, hE⟩ := exists_centralizer_includeRight_eq_conj B
+  have key := (finrank_centralizer_includeLeft B (Module.End F B)).symm.trans <|
+    ((congrArg (fun S : Subalgebra F (A ⊗[F] Module.End F B) ↦ Module.finrank F ↥S) hE).trans
+      (Subalgebra.finrank_conj _ x)).symm.trans <|
+    finrank_centralizer_includeRight_lmul (F := F) (A := A) B
+  rw [Module.finrank_linearMap, ← mul_assoc] at key
+  exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero Module.finrank_pos.ne') key
 
-/-- The tensor-product action on `M` obtained from the commuting
-`B`- and `Module.End A M`-actions. -/
-private noncomputable abbrev tensor_product_module
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] :
-    Module (TensorProduct k B (Module.End A M)) M :=
-  Module.compHom M (tensor_product_action_to_End (k := k) (A := A) (B := B) (M := M)).toRingHom
-
-omit [IsSimpleRing B] in
-/-- The tensor-product action on `M` is compatible with the ambient
-`k`-scalar action. -/
-private theorem tensor_product_module_isScalarTower
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] :
-    letI : Module (TensorProduct k B (Module.End A M)) M :=
-      tensor_product_module (k := k) (A := A) (B := B) (M := M)
-    IsScalarTower k (TensorProduct k B (Module.End A M)) M := by
-  letI : Module (TensorProduct k B (Module.End A M)) M :=
-    tensor_product_module (k := k) (A := A) (B := B) (M := M)
-  refine ⟨?_⟩
-  intro c x m
-  -- Evaluate the scalar-compatibility of the tensor-product action at the vector `x • m`.
-  change tensor_product_action_to_End (k := k) (A := A) (B := B) (M := M) (c • x) m =
-    c • (tensor_product_action_to_End (k := k) (A := A) (B := B) (M := M) x m)
-  -- Route correction: use the built-in `k`-linearity of the tensor-product action map, which
-  -- avoids rewriting the tensor scalar action through multiplication by hand.
-  simpa using
-    congrArg
-      (fun f : Module.End k M ↦ f m)
-      ((tensor_product_action_to_End (k := k) (A := A) (B := B) (M := M)).map_smul c x)
-
-/-- The tensor-linear endomorphism ring attached to the action of
-`B ⊗[k] Module.End A M` on `M`. -/
-private noncomputable abbrev tensor_product_moduleEnd
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] : Type v :=
-  letI : Module (TensorProduct k B (Module.End A M)) M :=
-    tensor_product_module (k := k) (A := A) (B := B) (M := M)
-  Module.End (TensorProduct k B (Module.End A M)) M
-
-omit [IsSimpleRing B] in
-/-- The tensor-linear endomorphism type inherits its ring structure
-from the ambient endomorphism ring once the tensor action on `M` is fixed. -/
-private noncomputable instance tensor_product_moduleEnd_ring
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] :
-    Ring (tensor_product_moduleEnd (k := k) (A := A) (B := B) (M := M)) := by
-  letI : Module (TensorProduct k B (Module.End A M)) M :=
-    tensor_product_module (k := k) (A := A) (B := B) (M := M)
-  infer_instance
-
-omit [IsSimpleRing B] in
-/-- Tensor-linear endomorphisms are naturally a `k`-module via the
-ambient scalar action on endomorphisms. -/
-private noncomputable instance tensor_product_moduleEnd_module
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] :
-    Module k (tensor_product_moduleEnd (k := k) (A := A) (B := B) (M := M)) := by
-  letI : Module (TensorProduct k B (Module.End A M)) M :=
-    tensor_product_module (k := k) (A := A) (B := B) (M := M)
-  letI : IsScalarTower k (TensorProduct k B (Module.End A M)) M :=
-    tensor_product_module_isScalarTower (k := k) (A := A) (B := B) (M := M)
-  infer_instance
-
-omit [IsSimpleRing B] in
-/-- Tensor-linear endomorphisms form a `k`-algebra under scalar
-multiplication by endomorphisms of `M`. -/
-private noncomputable instance tensor_product_moduleEnd_algebra
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] :
-    Algebra k (tensor_product_moduleEnd (k := k) (A := A) (B := B) (M := M)) := by
-  letI : Module (TensorProduct k B (Module.End A M)) M :=
-    tensor_product_module (k := k) (A := A) (B := B) (M := M)
-  letI : IsScalarTower k (TensorProduct k B (Module.End A M)) M :=
-    tensor_product_module_isScalarTower (k := k) (A := A) (B := B) (M := M)
-  infer_instance
-
-omit [IsSimpleRing B] in
-/-- Tensor-linear endomorphisms of `M` form a finite-dimensional
-`k`-vector space. -/
-private theorem tensor_product_moduleEnd_finiteDimensional
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] [FiniteDimensional k M] :
-    letI : Module (TensorProduct k B (Module.End A M)) M :=
-      tensor_product_module (k := k) (A := A) (B := B) (M := M)
-    letI : IsScalarTower k (TensorProduct k B (Module.End A M)) M :=
-      tensor_product_module_isScalarTower (k := k) (A := A) (B := B) (M := M)
-    FiniteDimensional k (tensor_product_moduleEnd (k := k) (A := A) (B := B) (M := M)) := by
-  let R := TensorProduct k B (Module.End A M)
-  letI : Module R M :=
-    tensor_product_module (k := k) (A := A) (B := B) (M := M)
-  letI : IsScalarTower k R M :=
-    tensor_product_module_isScalarTower (k := k) (A := A) (B := B) (M := M)
-  let forgetEnd :
-      tensor_product_moduleEnd (k := k) (A := A) (B := B) (M := M) →ₗ[k] Module.End k M :=
-    { toFun := fun f ↦
-        { toFun := f
-          map_add' := f.map_add
-          map_smul' := fun c x ↦ by
-            simpa [Algebra.smul_def] using f.map_smul ((algebraMap k R) c) x }
-      map_add' := fun f g ↦ rfl
-      map_smul' := fun c f ↦ rfl }
-  have hforget : Function.Injective forgetEnd := by
-    intro f g hfg
-    ext x
-    exact congrArg (fun h : Module.End k M ↦ h x) hfg
-  exact FiniteDimensional.of_injective forgetEnd hforget
-
- -- TODO: simpa [tensor_product_module] using
-
--- Restriction-of-scalars is proved by checking commutation with the right tensor generator.
-
- -- TODO: simpa using
-
--- Tensor-linearity of a centralizing element is checked first on pure tensors and then extended
--- by tensor induction.
-
-omit [IsSimpleRing B] in
-/-- The tensor-linear endomorphism ring `tensor_product_moduleEnd` is definitionally
-`Module.End R M` for `R = B ⊗[k] Module.End A M`. -/
-private noncomputable abbrev tensorProductModuleEndAlgEquiv
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] :
-    letI : Module (TensorProduct k B (Module.End A M)) M :=
-      tensor_product_module (k := k) (A := A) (B := B) (M := M)
-    letI : IsScalarTower k (TensorProduct k B (Module.End A M)) M :=
-      tensor_product_module_isScalarTower (k := k) (A := A) (B := B) (M := M)
-    tensor_product_moduleEnd (k := k) (A := A) (B := B) (M := M) ≃ₐ[k]
-      Module.End (TensorProduct k B (Module.End A M)) M := by
-  let R := TensorProduct k B (Module.End A M)
-  letI : Module R M := tensor_product_module (k := k) (A := A) (B := B) (M := M)
-  letI : IsScalarTower k R M :=
-    tensor_product_module_isScalarTower (k := k) (A := A) (B := B) (M := M)
-  change Module.End R M ≃ₐ[k] Module.End R M
-  refine
-    { __ := RingEquiv.refl (Module.End R M)
-      commutes' := ?_ }
-  intro c
-  rfl
-
-omit [IsSimpleRing B] in
-/-- The endomorphism ring of `M` over `B ⊗[k] Module.End A M`. -/
-private noncomputable abbrev tensorEndDirectType
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] : Type v :=
-  let R := TensorProduct k B (Module.End A M)
-  letI : Module R M := tensor_product_module (k := k) (A := A) (B := B) (M := M)
-  letI : IsScalarTower k R M :=
-    tensor_product_module_isScalarTower (k := k) (A := A) (B := B) (M := M)
-  Module.End R M
-
-omit [IsSimpleRing B] in
-/-- A linear equivalence with `Fin n → S` rewrites the
-`k`-dimension as `n * dim_k(S)`. -/
-private theorem finrank_eq_mul_finrank_of_linearEquivPi
-    {R : Type v} [Ring R] [Algebra k R] {n : ℕ}
-    {S : Type*} [AddCommGroup S] [Module R S] [Module k S] [IsScalarTower k R S]
-    {N : Type*} [AddCommGroup N] [Module R N] [Module k N] [IsScalarTower k R N]
-    [FiniteDimensional k S] [FiniteDimensional k N]
-    (e : N ≃ₗ[R] (Fin n → S)) :
-    Module.finrank k N = n * Module.finrank k S := by
-  -- Compare `k`-dimensions by forgetting the `R`-action and using the standard finrank formula
-  -- for a finite product of `n` copies of `S`.
-  calc
-    Module.finrank k N = Module.finrank k (Fin n → S) := by
-      simpa using (e.restrictScalars k).finrank_eq
-    _ = n * Module.finrank k S := by rw [Module.finrank_pi_fintype]; simp
-
-omit [IsSimpleRing B] in
-/-- Over a finite-dimensional simple `k`-algebra `R`, the
-endomorphism ring of any finite nontrivial left `R`-module is simple. -/
-private theorem finiteModuleEndIsSimpleRing
-    {R : Type v} [Ring R] [Algebra k R] [FiniteDimensional k R] [IsSimpleRing R]
-    {N : Type*} [AddCommGroup N] [Module R N] [Nontrivial N] [Module.Finite R N]
-    [Module k N] [IsScalarTower k R N] [FiniteDimensional k N] :
-    IsSimpleRing (Module.End R N) := by
-  classical
-  letI : IsArtinianRing R := IsArtinianRing.of_finite k R
-  obtain ⟨S, hS⟩ := exists_simple_regular_submodule (k := k) (R := R)
-  letI : IsSimpleModule R ↥S := hS
-  letI : DivisionRing (Module.End R ↥S) := Module.End.instDivisionRing
-  letI : IsSimpleRing (Module.End R ↥S) := inferInstance
-  letI : FiniteDimensional k ↥S := simple_module_finite_dimensional (k := k) (R := R) (M := ↥S)
-  obtain ⟨n, ⟨eN⟩⟩ := IsSimpleModule.nonempty_linearEquiv_fin_fun (A := R) (M := ↥S) (N := N)
-  have hN :
-      Module.finrank k N = n * Module.finrank k ↥S :=
-    finrank_eq_mul_finrank_of_linearEquivPi (k := k) eN
-  have hNpos : 0 < Module.finrank k N := Module.finrank_pos
-  have hnpos : 0 < n := by
-    by_contra hn
-    have hn0 : n = 0 := Nat.eq_zero_of_not_pos hn
-    rw [hn0, zero_mul] at hN
-    exact (Nat.ne_of_gt hNpos) hN
-  letI : NeZero n := ⟨Nat.ne_zero_of_lt hnpos⟩
-  let eEnd :
-      Module.End R N ≃ₐ[k] Matrix (Fin n) (Fin n) (Module.End R ↥S) :=
-    (eN.conjAlgEquiv k).trans (endVecAlgEquivMatrixEnd (Fin n) k R ↥S)
-  -- Transport simplicity from the explicit matrix model, where the coefficient ring is the
-  -- division algebra `Module.End R S`.
-  have hMatrix : IsSimpleRing (Matrix (Fin n) (Fin n) (Module.End R ↥S)) :=
-    IsSimpleRing.matrix (Fin n) (Module.End R ↥S)
-  exact IsSimpleRing.of_ringEquiv eEnd.toRingEquiv.symm hMatrix
-
-omit [IsSimpleRing B] in
-/-- Once
-`R = B ⊗[k] Module.End A M` is simple, the direct endomorphism ring `Module.End R M` is simple. -/
-private theorem tensorEndDirect_isSimpleRing
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] [FiniteDimensional k M]
-    (hR : IsSimpleRing (TensorProduct k B (Module.End A M))) :
-    IsSimpleRing (tensorEndDirectType (k := k) (A := A) (B := B) (M := M)) := by
-  let R := TensorProduct k B (Module.End A M)
-  letI : Module R M := tensor_product_module (k := k) (A := A) (B := B) (M := M)
-  letI : IsScalarTower k R M :=
-    tensor_product_module_isScalarTower (k := k) (A := A) (B := B) (M := M)
-  letI : IsSimpleRing R := hR
-  letI : Module.Finite R M := Module.Finite.of_restrictScalars_finite k R M
-  letI : Nontrivial M := IsSimpleModule.nontrivial A M
-  -- Route correction: discharge the heavy matrix-model argument once in the generic
-  -- `Module.End R N` theorem and specialize it here through a single `change`.
-  change IsSimpleRing (Module.End R M)
-  exact finiteModuleEndIsSimpleRing (k := k) (R := R) (N := M)
-
-omit [IsSimpleRing B] in
-/-- Once `R = B ⊗[k] Module.End A M` is simple, the tensor-linear
-endomorphism ring of the finite `R`-module `M` is simple as well. -/
-private theorem tensor_end_isSimpleRing
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] [FiniteDimensional k M]
-    (hR : IsSimpleRing (TensorProduct k B (Module.End A M))) :
-    letI : Module (TensorProduct k B (Module.End A M)) M :=
-      tensor_product_module (k := k) (A := A) (B := B) (M := M)
-    letI : IsScalarTower k (TensorProduct k B (Module.End A M)) M :=
-      tensor_product_module_isScalarTower (k := k) (A := A) (B := B) (M := M)
-    IsSimpleRing (tensor_product_moduleEnd (k := k) (A := A) (B := B) (M := M)) := by
-  let R := TensorProduct k B (Module.End A M)
-  letI : Module R M := tensor_product_module (k := k) (A := A) (B := B) (M := M)
-  letI : IsScalarTower k R M := tensor_product_module_isScalarTower
-    (k := k) (A := A) (B := B) (M := M)
-  have hDirect :
-      IsSimpleRing (tensorEndDirectType (k := k) (A := A) (B := B) (M := M)) :=
-    tensorEndDirect_isSimpleRing (k := k) (A := A) (B := B) (M := M) hR
-  change IsSimpleRing (Module.End R M) at hDirect
-  -- Route correction: prove simplicity in the direct `Module.End R M` normal form and transport
-  -- back to the public alias only once.
-  exact IsSimpleRing.of_ringEquiv
-    (tensorProductModuleEndAlgEquiv (k := k) (A := A) (B := B) (M := M)).toRingEquiv.symm
-    hDirect
-
-/-- For a simple `A`-module `M`, the tensor product
-`B ⊗[k] Module.End_A(M)` is simple because the endomorphism algebra is finite-central over `k`. -/
-private theorem tensorProductWithModuleEnd_isSimpleRing
-    {M : Type v} [AddCommGroup M] [Module A M] [IsSimpleModule A M]
-    [Module k M] [IsScalarTower k A M] [FiniteDimensional k M] :
-    IsSimpleRing (TensorProduct k B (Module.End A M)) := by
-  let L := Module.End A M
-  letI : DecidableEq L := Classical.decEq _
-  letI : DivisionRing L := Module.End.instDivisionRing
-  letI : FiniteDimensional k L :=
-    IsSimpleModule.finiteDimensional_end (k := k) (A := A) (M := M)
-  letI : Algebra.IsCentral k L := simple_module_end_isCentral (k := k) (A := A) (M := M)
-  -- The tensor-product factor `L = End_A(M)` is the finite-central division algebra used in the source argument.
-  exact
-    isSimpleRing_tensorProduct_of_finite_central_factor
-      (k := k) (A := B) (A' := L) (Or.inr ⟨inferInstance, inferInstance⟩)
-
--- Proof sketch: choose a simple left `A`-module `M`, let `L := Module.End A M`, and rewrite the
--- centralizer of `B` as the endomorphism ring of `M` as a right `B ⊗[k] Lᵐᵒᵖ`-module. The tensor
--- product algebra is simple by the earlier tensor-product lemma, so the endomorphism ring is
--- simple by the finite-module structure theorem for simple algebras.
-
-end
-
-end Subalgebra
-
-end
+end CentralSimple

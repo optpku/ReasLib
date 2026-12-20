@@ -2,15 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Fiber
-public import ReasLib.AlgebraicGeometry.CycleGroup
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
-public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
-public import ReasLib.RingTheory.Catenary.Field
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.RingTheory.Catenary.Universally
 
 /-!
 # Families of cycles on fibres

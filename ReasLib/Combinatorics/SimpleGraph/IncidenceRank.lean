@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -212,7 +214,7 @@ private lemma Connected.isBipartite_of_edge_sum_eq_zero_of_vertex_ne_zero {G : S
   · -- The `+` and `-` level sets are disjoint because `x v₀ ≠ 0`.
     rw [Set.disjoint_left]
     intro v hs ht
-    simp only [s, t, Set.mem_setOf_eq] at hs ht
+    simp only [s, t, Set.mem_ofPred_eq] at hs ht
     have : x v₀ = 0 := by
       linarith
     exact hv₀ this
@@ -289,7 +291,7 @@ lemma bipartiteComponentSignVector_out {G : SimpleGraph V}
     bipartiteComponentSignVector c c.1.out = 1 := by
   classical
   have hout : c.1.out ∈ c.1.supp := c.1.out_eq
-  rw [bipartiteComponentSignVector, dif_pos hout]
+  rw [bipartiteComponentSignVector, dite_eq_left hout]
   have hcolor :
       bipartite_component_coloring c ⟨c.1.out, hout⟩ =
         bipartite_component_coloring c ⟨c.1.out, c.1.out_eq⟩ := by
@@ -304,7 +306,7 @@ lemma bipartiteComponentSignVector_eq_zero_of_not_mem {G : SimpleGraph V}
     bipartiteComponentSignVector c v = 0 := by
   -- Outside the component, the sign vector is defined to be zero.
   classical
-  rw [bipartiteComponentSignVector, dif_neg hv]
+  rw [bipartiteComponentSignVector, dite_eq_right hv]
 
 /-- Evaluating a component sign vector at a representative vertex of a
 different connected component gives zero. -/
@@ -340,7 +342,7 @@ lemma bipartiteComponentSignVector_edge_sum_eq_zero {G : SimpleGraph V}
     -- Along an edge in the component, the two endpoint colors are distinct, so the normalized
     -- signs are opposite.
     classical
-    rw [bipartiteComponentSignVector, dif_pos hu, bipartiteComponentSignVector, dif_pos hv]
+    rw [bipartiteComponentSignVector, dite_eq_left hu, bipartiteComponentSignVector, dite_eq_left hv]
     simpa using
       fin2_color_sign_add_eq_zero
         (bipartite_component_coloring c ⟨u, hu⟩)
@@ -353,7 +355,7 @@ lemma bipartiteComponentSignVector_edge_sum_eq_zero {G : SimpleGraph V}
     -- If one endpoint were in the component then adjacency would force the other one in as well,
     -- so outside the component both values are zero.
     classical
-    rw [bipartiteComponentSignVector, dif_neg hu, bipartiteComponentSignVector, dif_neg hv]
+    rw [bipartiteComponentSignVector, dite_eq_right hu, bipartiteComponentSignVector, dite_eq_right hv]
     ring
 
 /-- The normalized sign vector of a bipartite component lies in the

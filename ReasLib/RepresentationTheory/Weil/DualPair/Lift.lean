@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.CuspForms.Petersson
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ structure Space.ModerateWeight where
   (weightFn : C(G E s, ℂ)) (groupMap : C(G E s, G E t)) isModerate : S.IsModerate weightFn
   height_le : ∃ C, ∀ g, T.height (groupMap g) ≤ S.height g * C
 
-attribute [local simp] lift mul_pow rep_apply_apply le_of_lt
+attribute [local simp] lift mul_pow MonoidHom.apply_apply_eq_mul le_of_lt
 attribute [local simp ←] integral_const_mul mul_assoc
 
 omit [CompleteSpace X] in
@@ -101,8 +106,8 @@ def liftBilin : X →ₗ[ℂ] S.rapidFunctions.1 →ₗ[ℂ] G E t → ℂ := by
 
 /-- For y automorphic of rapid decay for S and each h in the group of T, the value at h of the
 theta lift of y is a continuous linear functional of the datum φ. -/
-lemma exists_clm_lift : ∃ L : _ → X →L[ℂ] ℂ, ∀ φ h, lift K φ y h = L h φ := ⟨(strongIntegral
-  S.quotMeasure fun g ↦ y g • K.θ ∘L K.ω ⟨g, ·⟩), by simp [strongIntegral_apply, mul_comm (y _),
+lemma exists_clm_lift : ∃ L : _ → X →L[ℂ] ℂ, ∀ φ h, lift K φ y h = L h φ := ⟨(ContinuousLinearMap.strongIntegral
+  S.quotMeasure fun g ↦ y g • K.θ ∘L K.ω ⟨g, ·⟩), by simp [ContinuousLinearMap.strongIntegral_apply, mul_comm (y _),
   integrable_theta_mul, *]⟩
 
 /-- Let y and F be automorphic of rapid decay for S and U, and w = (M, j) a `Space.ModerateWeight`

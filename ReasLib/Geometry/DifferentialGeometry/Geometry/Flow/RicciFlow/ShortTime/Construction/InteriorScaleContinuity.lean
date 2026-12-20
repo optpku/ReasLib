@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.HeatTrace
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.PullbackEvaluationChainRule
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.DeTurckNonlinearity
@@ -60,37 +66,8 @@ private theorem hom_integral_eq
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) T) :
     (∫ τ in (0:ℝ)..s, (homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) τ)
       = (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * s) - 1) * u₀.coeff i := by
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-  set c := u₀.coeff i with hc_def
-  have hderiv : ⇑(homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) =ᵐ[timeMeasure T]
-      fun t => -lam * (Real.exp (-lam * t) * c) :=
-    coeFn_ofContinuousOn _
-  have hint_congr : (∫ τ in (0:ℝ)..s, (homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i)
-    τ)
-      = ∫ τ in (0:ℝ)..s, -lam * (Real.exp (-lam * τ) * c) := by
-    refine intervalIntegral.integral_congr_ae ?_
-    have hsub : Set.uIoc (0 : ℝ) s ⊆ Set.Icc (0 : ℝ) T :=
-      (Set.uIoc_subset_uIcc).trans (uIcc_subset_Icc ⟨le_rfl, hs.1.trans hs.2⟩ hs)
-    have hae := ae_restrict_of_ae_restrict_of_subset (μ := volume) hsub hderiv
-    rw [ae_restrict_iff' measurableSet_uIoc] at hae
-    filter_upwards [hae] with τ hτ using hτ
-  rw [hint_congr]
-  have hF : ∀ τ : ℝ, HasDerivAt (fun τ => Real.exp (-lam * τ) * c)
-      (-lam * (Real.exp (-lam * τ) * c)) τ := by
-    intro τ
-    have hlin : HasDerivAt (fun τ : ℝ => -lam * τ) (-lam) τ := by
-      simpa using (hasDerivAt_id τ).const_mul (-lam)
-    have hexp : HasDerivAt (fun τ => Real.exp (-lam * τ))
-        (Real.exp (-lam * τ) * (-lam)) τ := hlin.exp
-    have := hexp.mul_const c
-    have hcoeff : Real.exp (-lam * τ) * (-lam) * c =
-        -lam * (Real.exp (-lam * τ) * c) := by ring
-    rw [← hcoeff]
-    exact this
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun τ _ => hF τ)
-    (by apply Continuous.intervalIntegrable; fun_prop)]
-  simp only [mul_zero, Real.exp_zero, one_mul]
-  ring
+  simpa only [smul_eq_mul, sub_mul, one_mul] using!
+    heatModeDeriv_integral (TensorEigenIdx.lambda i) (u₀.coeff i) hs
 
 omit [BoundarylessManifold I M] in
 private theorem coeffFun_u_eq

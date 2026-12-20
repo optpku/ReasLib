@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Slope
@@ -55,47 +61,30 @@ theorem bumpRadius_eq_cylinderRadius_of_le_dist {r : ℝ} (hr : 2 ≤ dist r 0) 
   rw [bumpRadius_eq_roundRadius_of_dist_le (by simp)]
   simp [roundRadius]
 
-private def transitionWidth : ℝ := 2 * (Real.pi - 1)
+def transitionEnd : ℝ := 2 * Real.pi - 1
 
-private theorem transitionWidth_pos : 0 < transitionWidth := by
-  unfold transitionWidth
-  nlinarith [Real.pi_gt_three]
+theorem one_lt_transitionEnd : 1 < transitionEnd := by
+  unfold transitionEnd
+  linarith [Real.pi_gt_three]
 
-def slope (r : ℝ) : ℝ :=
-  1 - Real.smoothTransition ((r - 1) / transitionWidth)
+theorem transitionEnd_pos : 0 < transitionEnd := zero_lt_one.trans one_lt_transitionEnd
 
-theorem contDiff_slope : ContDiff ℝ (⊤ : ℕ∞) slope := by
-  unfold slope transitionWidth
-  fun_prop
+def slope (r : ℝ) : ℝ := 1 - Real.smoothStep 1 transitionEnd r
+
+theorem contDiff_slope : ContDiff ℝ (⊤ : ℕ∞) slope :=
+  contDiff_const.sub (Real.smoothStep.contDiff 1 transitionEnd)
 
 theorem slope_eq_one_of_le {r : ℝ} (hr : r ≤ 1) : slope r = 1 := by
-  unfold slope
-  rw [Real.smoothTransition.zero_of_nonpos]
-  · ring
-  · exact div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hr) transitionWidth_pos.le
+  rw [slope, Real.smoothStep.eq_zero one_lt_transitionEnd hr, sub_zero]
 
-theorem slope_eq_zero_of_le {r : ℝ} (hr : 2 * Real.pi - 1 ≤ r) : slope r = 0 := by
-  unfold slope
-  rw [Real.smoothTransition.one_of_one_le]
-  · ring
-  · rw [le_div_iff₀ transitionWidth_pos]
-    unfold transitionWidth
-    linarith
+theorem slope_eq_zero_of_le {r : ℝ} (hr : transitionEnd ≤ r) : slope r = 0 := by
+  rw [slope, Real.smoothStep.eq_one one_lt_transitionEnd hr, sub_self]
 
-theorem slope_mem_Icc (r : ℝ) : slope r ∈ Set.Icc (0 : ℝ) 1 := by
-  constructor
-  · unfold slope
-    linarith [Real.smoothTransition.le_one ((r - 1) / transitionWidth)]
-  · unfold slope
-    linarith [Real.smoothTransition.nonneg ((r - 1) / transitionWidth)]
+theorem slope_mem_Icc (r : ℝ) : slope r ∈ Set.Icc (0 : ℝ) 1 :=
+  Real.smoothStep.one_sub_mem_Icc 1 transitionEnd r
 
-theorem antitone_slope : Antitone slope := by
-  intro a b hab
-  unfold slope
-  have harg : (a - 1) / transitionWidth ≤ (b - 1) / transitionWidth := by
-    rw [div_le_div_iff_of_pos_right transitionWidth_pos]
-    linarith
-  linarith [Real.smoothTransition.monotone harg]
+theorem antitone_slope : Antitone slope :=
+  fun _ _ hab => sub_le_sub_left (Real.smoothStep.monotone one_lt_transitionEnd hab) _
 
 def phase (r : ℝ) : ℝ :=
   ∫ s in (0 : ℝ)..r, slope s
@@ -147,26 +136,13 @@ theorem contDiff_radius : ContDiff ℝ (⊤ : ℕ∞) radius := by
 theorem radius_eq_roundRadius_of_le {r : ℝ} (hr : r ≤ 1) : radius r = roundRadius r := by
   simp only [radius, roundRadius, phase_eq_self_of_le hr]
 
-def transitionEnd : ℝ := 2 * Real.pi - 1
-
-theorem transitionEnd_pos : 0 < transitionEnd := by
-  unfold transitionEnd
-  nlinarith [Real.pi_gt_three]
-
 theorem phase_transitionEnd : phase transitionEnd = Real.pi := by
   have hcont := contDiff_slope.continuous
   have hfirst : (∫ x in (0 : ℝ)..1, slope x) = 1 :=
     phase_eq_self_of_le le_rfl
   have hsecond : (∫ x in (1 : ℝ)..transitionEnd, slope x) = Real.pi - 1 := by
-    unfold slope
-    rw [show transitionWidth = transitionEnd - 1 by
-      unfold transitionWidth transitionEnd
-      ring]
-    have ht : Continuous (fun x : ℝ =>
-        Real.smoothTransition ((x - 1) / (transitionEnd - 1))) := by fun_prop
-    rw [intervalIntegral.integral_sub intervalIntegrable_const (ht.intervalIntegrable _ _)]
-    rw [Real.smoothTransition.integral_comp_sub_div]
-    simp only [intervalIntegral.integral_const, smul_eq_mul, mul_one]
+    rw [show slope = (fun x => 1 - Real.smoothStep 1 transitionEnd x) from rfl,
+      Real.smoothStep.integral_one_sub]
     unfold transitionEnd
     ring
   unfold phase
@@ -314,7 +290,7 @@ theorem deriv_deriv_radius_of_le_one {r : ℝ} (hr : r ≤ 1) :
 
 theorem deriv_radius_of_transitionEnd_le {r : ℝ} (hr : transitionEnd ≤ r) :
     deriv radius r = 0 := by
-  rw [deriv_radius, slope_eq_zero_of_le (by simpa [transitionEnd] using hr), mul_zero]
+  rw [deriv_radius, slope_eq_zero_of_le hr, mul_zero]
 
 theorem deriv_deriv_radius_of_transitionEnd_le {r : ℝ} (hr : transitionEnd ≤ r) :
     deriv (deriv radius) r = 0 := by

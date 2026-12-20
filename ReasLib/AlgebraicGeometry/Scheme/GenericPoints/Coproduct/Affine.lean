@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Coproduct.FiniteComponents
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Normalization
 public import ReasLib.RingTheory.Localization.TotalQuotient
 import Mathlib.Tactic.CrossRefAttribute
 

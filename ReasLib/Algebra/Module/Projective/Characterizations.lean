@@ -4,37 +4,39 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/Algebra/Module/Projective.lean
+-/
+
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.Projective
-public import Mathlib.CategoryTheory.Abelian.Projective.Basic
-public import ReasLib.CategoryTheory.Abelian.Projective.Characterizations
-public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.Algebra.Module.Projective
+import ReasLib.Tactic.StacksAttribute
+
+/-! # A lifting criterion for projective modules
+-/
 
 @[expose] public section
 
-/-!
-# Projective modules and exact represented Hom
+add_to_stacks 09FP Module.projective_lifting_property
 
-The categorical projectivity criterion is owned by
-`CategoryTheory.projective_iff_exact_preadditiveCoyonedaObj`.  This leaf adds
-only the ModuleCat bridge, so module users do not need to reconstruct
-category-theoretic instances in each proof.
--/
+universe u v
 
-noncomputable section
-
-open CategoryTheory CategoryTheory.Limits ModuleCat
-
-universe v u
-
-namespace Module.Projective
-
-variable {R : Type u} [Ring R] [Small.{v} R]
-
-/- Proof strategy: compose
-`CategoryTheory.projective_iff_exact_preadditiveCoyonedaObj (of R P)` with
-`IsProjective.iff_projective P`; this keeps all instance construction in the
-canonical categorical bridge. -/
-
-end Module.Projective
+/-- A module is projective exactly when every map from it into the range of
+a linear map lifts along that map. -/
+@[stacks 07JX]
+theorem Module.projective_iff_lift_map_range_le
+    {R : Type u} [Semiring R] {P : Type v} [AddCommMonoid P] [Module R P] [Small.{v} R] :
+    Module.Projective R P ↔ ∀ {M N : Type v} [AddCommMonoid M] [AddCommMonoid N] [Module R M]
+      [Module R N] (α : P →ₗ[R] M) (β : N →ₗ[R] M), LinearMap.range α ≤ LinearMap.range β →
+      ∃ γ : P →ₗ[R] N, α = β.comp γ := by
+  refine ⟨fun _ _ _ _ _ _ _ α β h ↦ ?_, fun H ↦ .of_lifting_property' fun {M} N _ _ _ _ f g hf ↦ ?_⟩
+  · obtain ⟨γ, hγ⟩ := Module.projective_lifting_property β.rangeRestrict
+      (LinearMap.codRestrict (LinearMap.range β) α fun x ↦ h (LinearMap.mem_range_self α x))
+      (LinearMap.surjective_rangeRestrict β)
+    exact ⟨γ, by simpa [LinearMap.ext_iff, Subtype.ext_iff, eq_comm] using hγ⟩
+  obtain ⟨γ, hγ⟩ := H g f (by grw [f.range_eq_top_of_surjective hf, ← le_top])
+  exact ⟨γ, hγ.symm⟩

@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.LinearAlgebra.Trace.Projective
+public import ReasLib.LinearAlgebra.Determinant.Projective
+public import Mathlib.RingTheory.Trace.Defs
 public import ReasLib.RingTheory.Node.PowerMap
 public import ReasLib.RingTheory.RingHom.Unramified
 public import Mathlib.Algebra.Algebra.Operations

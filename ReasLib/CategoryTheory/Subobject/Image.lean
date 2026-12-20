@@ -4,6 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/CategoryTheory/Subobject/Limits.lean
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Abelian.Basic
@@ -40,13 +47,12 @@ theorem Subobject.not_imageSubobject_le_of_not_factors
     ¬ imageSubobject f ≤ A :=
   fun h ↦ hf (Subobject.factors_of_imageSubobject_le f A h)
 
-/-- In a balanced category with equalizers, the image subobject of an epimorphism is top. -/
-theorem imageSubobject_eq_top_of_epi [HasEqualizers C] [Balanced C]
-    {X Y : C} (f : X ⟶ Y) [Epi f] :
-    imageSubobject f = (⊤ : Subobject Y) := by
-  have hE : Epi (image.ι f) := epi_image_of_epi f
-  exact Subobject.isIso_iff_mk_eq_top (image.ι f) |>.mp
-    ((isIso_iff_mono_and_epi (image.ι f)).mpr ⟨inferInstance, hE⟩)
+omit [HasImages C] in
+/-- In a balanced category, every epimorphism admitting an image has top image. -/
+theorem imageSubobject_eq_top_of_epi [Balanced C] {X Y : C} (f : X ⟶ Y) [HasImage f] [Epi f] :
+    imageSubobject f = ⊤ :=
+  have : Epi (image.ι f) := epi_of_epi_fac (image.fac f)
+  (Subobject.isIso_iff_mk_eq_top _).mp (isIso_of_mono_of_epi _)
 
 /-- The image subobject of a split epimorphism is top, without balancedness or equalizers. -/
 theorem imageSubobject_eq_top_of_isSplitEpi

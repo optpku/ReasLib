@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Parametric.Composition
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.StronglyMeasurable.Separate
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 
 set_option autoImplicit false

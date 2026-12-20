@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.FirstVariation.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.CovariantDerivative.Variation.ChainRule
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
@@ -112,7 +118,7 @@ theorem deriv2_geo_on_at
       hessFun (I := I) g f (γ t)
         ((mfderiv 𝓘(ℝ, ℝ) I γ t : ℝ →L[ℝ] TangentSpace I (γ t)) 1)
         ((mfderiv 𝓘(ℝ, ℝ) I γ t : ℝ →L[ℝ] TangentSpace I (γ t)) 1) := by
-  obtain ⟨F, hF, hFf⟩ := DifferentialGeometry.exists_contMDiff_eventuallyEq_of_contMDiffOn (I := I) hU ht hf
+  obtain ⟨F, hF, hFf⟩ := hf.exists_contMDiff_eventuallyEq hU ht
   have hcomp : (F ∘ γ) =ᶠ[𝓝 t] (f ∘ γ) :=
     hγ.continuous.continuousAt.eventually hFf
   calc

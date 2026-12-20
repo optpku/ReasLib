@@ -1,15 +1,23 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RecoveryEndomorphismJetBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.IteratedApplication
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.CometricRaise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
 
+open DifferentialGeometry.TensorMetric (riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_cauchy_schwarz_sq)
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
-  exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq
-  riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise
-  riemannianFiberNormSq_nonneg riemannianFiberNormSq_sum_le_card_mul
-  tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
+open DifferentialGeometry.TensorMetric
+  (coframeS coframeS_apply exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent
+   riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg
+   riemannianFiberNormSq_sum_le_card_mul)
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -75,31 +83,22 @@ omit [I.Boundaryless] in
     (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁ x) =
       metricComparisonEndomorphism (I := I) g₀ g₁ x := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_neg_fib (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (-v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_neg]
-  rw [← neg_one_smul ℝ (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r)
-        (s := s) (x := x) v)]
-  rw [tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-  ring
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_smul_fib (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (c : ℝ)
-    (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (c • v) =
-      c ^ 2 * riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (c • v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_smul]
-  rw [tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-  ring
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
+    [I.Boundaryless] [SigmaCompactSpace M] in
+/-- Split the comparison field into its variation and the identity field.
+The identity can be expressed using any reference metric. -/
+theorem metricComparisonEndomorphismField_eq_diff_add_self
+    (g₀ g₁ g : SmoothRiemannianMetric I M) :
+    metricComparisonEndomorphismField g₀ g₁ =
+      metricComparisonDifferenceEndomorphismField g₀ g₁ +
+        metricComparisonEndomorphismField g g := by
+  apply ContMDiffSection.ext
+  intro x
+  rw [ContMDiffSection.coe_add]
+  change metricComparisonEndomorphism g₀ g₁ x =
+    metricComparisonDifferenceEndomorphism g₀ g₁ x + metricComparisonEndomorphism g g x
+  rw [metricComparisonEndomorphism_self, metricComparisonDifferenceEndomorphism,
+    sub_add_cancel]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -127,304 +126,26 @@ private lemma slotExtendFib_id_eq (r : ℕ) (x : M) :
   rw [slotExtendFib_apply, ContinuousLinearMap.id_comp,
     ContinuousLinearEquiv.symm_apply_apply, ContinuousLinearMap.id_apply]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma operatorFieldApplicationLeibnizPsi_diag_eq (g : SmoothRiemannianMetric I M) (b c : ℕ)
-    (Φ : SmoothCcTensor g b c) (i : ℕ) :
-    operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i i =
-      slotExtendIter (I := I) (M := M) g b c i Φ := by
-  induction i with
-  | zero => rfl
-  | succ i ih =>
-      have hss : operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) (i + 1) =
-          (if i + 1 < i + 1 then
-              covGrad (I := I) (M := M) g (b + (i + 1)) (c + i)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (i + 1))
-            else 0) +
-            castCcTensorSourceRank g (c + (i + 1)) (by omega : (b + i) + 1 = b + (i + 1))
-              (castCcTensorRank g ((b + i) + 1) (by omega : (c + i) + 1 = c + (i + 1))
-                (slotExtend (I := I) (M := M) g (b + i) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i i))) := rfl
-      rw [hss, ite_eq_right (by omega : ¬ i + 1 < i + 1), zero_add]
-      rw [show castCcTensorSourceRank g (c + (i + 1)) (by omega : (b + i) + 1 = b + (i + 1))
-            (castCcTensorRank g ((b + i) + 1) (by omega : (c + i) + 1 = c + (i + 1))
-              (slotExtend (I := I) (M := M) g (b + i) (c + i)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i i))) =
-          slotExtend (I := I) (M := M) g (b + i) (c + i)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i i) from by
-        rw [castCcTensorRank, castCcTensorSourceRank]]
-      rw [show slotExtendIter (I := I) (M := M) g b c (i + 1) Φ =
-            slotExtend (I := I) (M := M) g (b + i) (c + i)
-              (slotExtendIter (I := I) (M := M) g b c i Φ) from rfl, ih]
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_iteratedCovGrad_exp_congr (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (Φ : SmoothCcTensor g r s) (x : M) {e₁ e₂ : ℕ} (h : e₁ = e₂) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + e₁) x
-        ((iteratedCovGrad (I := I) g r s e₁ Φ).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + e₂) x
-        ((iteratedCovGrad (I := I) g r s e₂ Φ).toSection x) := by
-  subst h; rfl
-
-omit [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_le
-    (g : SmoothRiemannianMetric I M) (b c : ℕ) (Φ : SmoothCcTensor g b c) (x : M) :
-    ∀ i k p d : ℕ, k + d = i →
-      riemannianFiberNormSq (I := I) (M := M) g (b + k) ((c + i) + p) x
-          ((iteratedCovGrad (I := I) g (b + k) (c + i) p
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i k)).toSection x) ≤
-        (4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ k *
-          riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
-            ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x) := by
-  intro i
-  induction i with
-  | zero =>
-    intro k p d hkd
-    obtain rfl : k = 0 := by omega
-    obtain rfl : d = 0 := by omega
-    have happ : operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ 0 0 = Φ := rfl
-    rw [happ]
-    simp only [pow_zero, one_mul]
-    exact le_of_eq rfl
-  | succ i ih =>
-    intro k p d hkd
-    match k, hkd with
-    | 0, hkd =>
-      obtain rfl : d = i + 1 := by omega
-      have h0 : operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) 0 =
-          covGrad (I := I) (M := M) g (b + 0) (c + i)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0) := rfl
-      rw [h0]
-      have hcomm : riemannianFiberNormSq (I := I) (M := M) g (b + 0) ((c + (i + 1)) + p) x
-            ((iteratedCovGrad (I := I) g (b + 0) (c + (i + 1)) p
-              (covGrad (I := I) (M := M) g (b + 0) (c + i)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0))).toSection x) =
-          riemannianFiberNormSq (I := I) (M := M) g (b + 0) ((c + i) + (p + 1)) x
-            ((iteratedCovGrad (I := I) g (b + 0) (c + i) (p + 1)
-              (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0)).toSection x) :=
-        riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g (b + 0) (c + i) p
-          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i 0) x
-      rw [hcomm]
-      have hih := ih 0 (p + 1) i (by omega)
-      rw [riemannianFiberNormSq_iteratedCovGrad_exp_congr (I := I) (M := M) g b c Φ x
-        (show (p + 1) + i = p + (i + 1) by omega)] at hih
-      refine le_trans hih ?_
-      refine mul_le_mul_of_nonneg_right ?_
-        (riemannianFiberNormSq_nonneg (I := I) (M := M) g b (c + (p + (i + 1))) x _)
-      exact mul_le_mul_of_nonneg_right
-        (pow_le_pow_right₀ (by norm_num) (by omega)) (by positivity)
-    | (j + 1), hkd =>
-      have hjd : j + d = i := by omega
-      have hrec : operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) (j + 1) =
-          (if j + 1 < i + 1 then
-              covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))
-            else 0) +
-            slotExtend (I := I) (M := M) g (b + j) (c + i)
-              (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) := by
-        rw [show operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ (i + 1) (j + 1) =
-            (if j + 1 < i + 1 then
-                covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))
-              else 0) +
-              castCcTensorSourceRank g (c + (i + 1)) (by omega : (b + j) + 1 = b + (j + 1))
-                (castCcTensorRank g ((b + j) + 1) (by omega : (c + i) + 1 = c + (i + 1))
-                  (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                    (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))) from rfl]
-        rw [show castCcTensorSourceRank g (c + (i + 1)) (by omega : (b + j) + 1 = b + (j + 1))
-              (castCcTensorRank g ((b + j) + 1) (by omega : (c + i) + 1 = c + (i + 1))
-                (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))) =
-            slotExtend (I := I) (M := M) g (b + j) (c + i)
-              (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) from by
-          rw [castCcTensorRank, castCcTensorSourceRank]]
-      rw [hrec]
-      by_cases hji : j < i
-      · rw [ite_eq_left (by omega : j + 1 < i + 1)]
-        rw [iteratedCovGrad_add]
-        rw [show ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-              (covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))) +
-            iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-              (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))).toSection x) =
-            (iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-              (covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1)))).toSection x +
-              (iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-                (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))).toSection x from by
-          rw [SmoothCcTensor.toSection_add]; rfl]
-        refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g (b + (j + 1))
-          ((c + (i + 1)) + p) x _ _) ?_
-        obtain ⟨e, he⟩ : ∃ e, (j + 1) + e = i := ⟨i - (j + 1), by omega⟩
-        have hcommA : riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + (i + 1)) + p) x
-              ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-                (covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1)))).toSection x) =
-            riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + i) + (p + 1)) x
-              ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + i) (p + 1)
-                (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1))).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g (b + (j + 1)) (c + i) p
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1)) x
-        have bA : riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + (i + 1)) + p) x
-              ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-                (covGrad (I := I) (M := M) g (b + (j + 1)) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i (j + 1)))).toSection x) ≤
-            (4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ (j + 1) *
-              riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
-                ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x) := by
-          rw [hcommA]
-          have hihA := ih (j + 1) (p + 1) e he
-          rw [riemannianFiberNormSq_iteratedCovGrad_exp_congr (I := I) (M := M) g b c Φ x
-            (show (p + 1) + e = p + d by omega)] at hihA
-          exact hihA
-        have hsl : riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + (i + 1)) + p) x
-              ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-                (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))).toSection x) ≤
-            (Module.finrank ℝ E : ℝ) *
-              riemannianFiberNormSq (I := I) (M := M) g (b + j) ((c + i) + p) x
-                ((iteratedCovGrad (I := I) g (b + j) (c + i) p
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j)).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g (b + j) (c + i)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) p x
-        have bB : riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + (i + 1)) + p) x
-              ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-                (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))).toSection x) ≤
-            (4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ (j + 1) *
-              riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
-                ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x) := by
-          refine le_trans hsl ?_
-          refine le_trans (mul_le_mul_of_nonneg_left (ih j p d hjd) (by positivity))
-            (le_of_eq ?_)
-          rw [pow_succ]; ring
-        rw [show (4 : ℝ) ^ (i + 1) * (Module.finrank ℝ E : ℝ) ^ (j + 1) *
-              riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
-                ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x) =
-            4 * ((4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ (j + 1) *
-              riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
-                ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x)) from by
-          rw [pow_succ]; ring]
-        linarith [bA, bB]
-      · have hji' : ¬ (j + 1 < i + 1) := by omega
-        rw [ite_eq_right hji', zero_add]
-        have hsl : riemannianFiberNormSq (I := I) (M := M) g (b + (j + 1)) ((c + (i + 1)) + p) x
-              ((iteratedCovGrad (I := I) g (b + (j + 1)) (c + (i + 1)) p
-                (slotExtend (I := I) (M := M) g (b + j) (c + i)
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j))).toSection x) ≤
-            (Module.finrank ℝ E : ℝ) *
-              riemannianFiberNormSq (I := I) (M := M) g (b + j) ((c + i) + p) x
-                ((iteratedCovGrad (I := I) g (b + j) (c + i) p
-                  (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j)).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g (b + j) (c + i)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g b c Φ i j) p x
-        refine le_trans hsl ?_
-        refine le_trans (mul_le_mul_of_nonneg_left (ih j p d hjd) (by positivity)) ?_
-        rw [show (Module.finrank ℝ E : ℝ) *
-              ((4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ j *
-                riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
-                  ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x)) =
-            (4 : ℝ) ^ i * (Module.finrank ℝ E : ℝ) ^ (j + 1) *
-              riemannianFiberNormSq (I := I) (M := M) g b (c + (p + d)) x
-                ((iteratedCovGrad (I := I) g b c (p + d) Φ).toSection x) from by
-          rw [pow_succ]; ring]
-        refine mul_le_mul_of_nonneg_right ?_
-          (riemannianFiberNormSq_nonneg (I := I) (M := M) g b (c + (p + d)) x _)
-        exact mul_le_mul_of_nonneg_right
-          (pow_le_pow_right₀ (by norm_num) (by omega)) (by positivity)
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma iteratedCovGrad_zero_tensor' (g₀ : SmoothRiemannianMetric I M) (r s m : ℕ) :
-    iteratedCovGrad (I := I) g₀ r s m (0 : SmoothCcTensor g₀ r s) = 0 := by
-  induction m with
-  | zero => rw [iteratedCovGrad_zero]
-  | succ m ih => rw [iteratedCovGrad_succ, ih, covGrad_zero]
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma iteratedCovGrad_eq_zero_of_covGrad_eq_zero' (g₀ : SmoothRiemannianMetric I M)
-    (r s : ℕ) (X : SmoothCcTensor g₀ r s)
-    (hX : covGrad (I := I) (M := M) g₀ r s X = 0) (m : ℕ) :
-    iteratedCovGrad (I := I) g₀ r s (m + 1) X = 0 := by
-  induction m with
-  | zero => rw [iteratedCovGrad_succ, iteratedCovGrad_zero]; exact hX
-  | succ m ih => rw [iteratedCovGrad_succ, ih, covGrad_zero]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma metricComparisonEndomorphism_self (g₀ : SmoothRiemannianMetric I M) (x : M) :
-    metricComparisonEndomorphism (I := I) g₀ g₀ x =
-      ContinuousLinearMap.id ℝ (TangentSpace I x) := by
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM, ContinuousLinearMap.id_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma fullRaisedEndo_comp_recovery (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    (metricComparisonEndomorphism (I := I) g₀ g₁ x).comp (metricComparisonEndomorphism (I := I) g₁ g₀ x) =
-      ContinuousLinearMap.id ℝ (TangentSpace I x) := by
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
-    metricComparisonEndomorphism_apply, metricComparisonEndomorphism_apply]
-  rw [g0FlatCLM_inverseMetricSharpFib (I := I) g₀ x (g0FlatCLM (I := I) g₁ x v)]
-  rw [inverseMetricSharpFib_g0FlatCLM (I := I) g₁ x v]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma recovery_comp_fullRaisedEndo (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    (metricComparisonEndomorphism (I := I) g₁ g₀ x).comp (metricComparisonEndomorphism (I := I) g₀ g₁ x) =
-      ContinuousLinearMap.id ℝ (TangentSpace I x) := by
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
-    metricComparisonEndomorphism_apply, metricComparisonEndomorphism_apply]
-  rw [g0FlatCLM_inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x v)]
-  rw [inverseMetricSharpFib_g0FlatCLM (I := I) g₀ x v]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma slotInsertEndoFib_comp_eq (s : ℕ) (x : M)
-    (A B : TangentSpace I x →L[ℝ] TangentSpace I x) :
-    ContinuousLinearMap.comp (slotInsertEndomorphism (I := I) (M := M) (s + 1) 0 x A)
-        (slotInsertEndomorphism (I := I) (M := M) (s + 1) 0 x B) =
-      slotInsertEndomorphism (I := I) (M := M) (s + 1) 0 x (ContinuousLinearMap.comp B A) := by
-  exact slotInsertFib_comp (I := I) (M := M) s x A B
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma slotInsertEndoFib_id_eq' (s : ℕ) (x : M) :
-    slotInsertEndomorphism (I := I) (M := M) (s + 1) 0 x
-        (ContinuousLinearMap.id ℝ (TangentSpace I x)) =
-      ContinuousLinearMap.id ℝ (Tensor0SSpace (s + 1) I x) := by
-  exact slotInsertFib_id (I := I) (M := M) s x
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private lemma operatorFieldComposition_recovery_eq (g₀ g₁ : SmoothRiemannianMetric I M) :
     ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 1
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))
+        (slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))
+        (slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))
           =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+      slotInsertEndoCc (I := I) (M := M) g₀ 0
         (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
   rw [operatorFieldComposition_toSection]
   simp only [slotInsertEndoCc_toSection, metricComparisonEndomorphismField_apply]
-  rw [slotInsertEndoFib_comp_eq, fullRaisedEndo_comp_recovery, metricComparisonEndomorphism_self]
+  rw [slotInsertFib_comp, metricComparisonEndomorphism_comp,
+    metricComparisonEndomorphism_self, metricComparisonEndomorphism_self]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [SigmaCompactSpace M] in
-private lemma endoCovariantDerivative_fullRaised_self_eq_zero (g₀ : SmoothRiemannianMetric I M)
+lemma endoCovariantDerivative_fullRaised_self_eq_zero (g₀ : SmoothRiemannianMetric I M)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (v : TangentSpace I x) :
     ((endoCovariantDerivative (I := I) (M := M) g₀)
         (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) x v) (Y x) = 0 := by
@@ -439,9 +160,9 @@ private lemma endoCovariantDerivative_fullRaised_self_eq_zero (g₀ : SmoothRiem
   rw [sub_self]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma covGrad_slotInsert_self_eq_zero (g₀ : SmoothRiemannianMetric I M) :
+lemma covGrad_slotInsert_self_eq_zero (g₀ : SmoothRiemannianMetric I M) :
     covGrad (I := I) (M := M) g₀ 1 1
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        (slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀)) = 0 := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
@@ -451,7 +172,7 @@ private lemma covGrad_slotInsert_self_eq_zero (g₀ : SmoothRiemannianMetric I M
   apply Tensor0SSpace.toModel_injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)
   rw [covGrad_toSection_apply_eval (I := I) (M := M) g₀ 1 1
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+    (slotInsertEndoCc (I := I) (M := M) g₀ 0
       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀)) x D m]
   rw [tensorCovDerivAt_slotInsertEndoCc_eq (I := I) (M := M) g₀ 0
     (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) x (m 0)]
@@ -475,12 +196,12 @@ private lemma covGrad_slotInsert_self_eq_zero (g₀ : SmoothRiemannianMetric I M
   simp [SmoothCcTensor.toSection_zero]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma iteratedCovGrad_slotInsert_self_eq_zero (g₀ : SmoothRiemannianMetric I M) (m : ℕ) :
+lemma iteratedCovGrad_slotInsert_self_eq_zero (g₀ : SmoothRiemannianMetric I M) (m : ℕ) :
     iteratedCovGrad (I := I) g₀ 1 1 (m + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        (slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀)) = 0 :=
-  iteratedCovGrad_eq_zero_of_covGrad_eq_zero' (I := I) (M := M) g₀ 1 1
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀))
+  iteratedCovGrad_eq_zero_of_covGrad_eq_zero (I := I) (M := M) g₀ 1 1
+    (slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀))
     (covGrad_slotInsert_self_eq_zero (I := I) (M := M) g₀) m
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -488,15 +209,15 @@ omit [I.Boundaryless] in
 private lemma slotInsertEndoCc_raisedEndoField_comp_swap_eq_id (g₀ g₁ : SmoothRiemannianMetric I M)
     (x : M) :
     (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        (slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x).comp
       (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        (slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀)).toSection x) =
       ContinuousLinearMap.id ℝ (Tensor0SSpace 1 I x) := by
   simp only [slotInsertEndoCc_toSection, metricComparisonEndomorphismField_apply]
-  rw [slotInsertEndoFib_comp_eq, recovery_comp_fullRaisedEndo]
-  exact slotInsertEndoFib_id_eq' (I := I) (M := M) 0 x
+  rw [slotInsertFib_comp, metricComparisonEndomorphism_comp,
+    metricComparisonEndomorphism_self, slotInsertFib_id]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -504,11 +225,11 @@ private lemma slotInsertIter_recovery_comp_eq_id (g₀ g₁ : SmoothRiemannianMe
     (w : ℕ) (x : M) :
     (show Tensor0SSpace (1 + w) I x →L[ℝ] Tensor0SSpace (1 + w) I x from
         (slotExtendIter (I := I) (M := M) g₀ 1 1 w
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x).comp
       (show Tensor0SSpace (1 + w) I x →L[ℝ] Tensor0SSpace (1 + w) I x from
         (slotExtendIter (I := I) (M := M) g₀ 1 1 w
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))).toSection x) =
       ContinuousLinearMap.id ℝ (Tensor0SSpace (1 + w) I x) := by
   induction w with
@@ -516,18 +237,18 @@ private lemma slotInsertIter_recovery_comp_eq_id (g₀ g₁ : SmoothRiemannianMe
       exact slotInsertEndoCc_raisedEndoField_comp_swap_eq_id (I := I) (M := M) g₀ g₁ x
   | succ w ih =>
       rw [show slotExtendIter (I := I) (M := M) g₀ 1 1 (w + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)) =
           slotExtend (I := I) (M := M) g₀ (1 + w) (1 + w)
             (slotExtendIter (I := I) (M := M) g₀ 1 1 w
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+              (slotInsertEndoCc (I := I) (M := M) g₀ 0
                 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))) from rfl]
       rw [show slotExtendIter (I := I) (M := M) g₀ 1 1 (w + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀)) =
           slotExtend (I := I) (M := M) g₀ (1 + w) (1 + w)
             (slotExtendIter (I := I) (M := M) g₀ 1 1 w
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+              (slotInsertEndoCc (I := I) (M := M) g₀ 0
                 (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))) from rfl]
       rw [slotExtend_toSection, slotExtend_toSection, slotExtendFib_comp, ih]
       exact slotExtendFib_id_eq (I := I) (M := M) (1 + w) x
@@ -538,11 +259,11 @@ private lemma master_isolation' (g₀ g₁ : SmoothRiemannianMetric I M) (w : �
     (X : SmoothCcTensor g₀ 1 (1 + w)) :
     ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + w) (1 + w)
         (slotExtendIter (I := I) (M := M) g₀ 1 1 w
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)))
         (ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + w) (1 + w)
           (slotExtendIter (I := I) (M := M) g₀ 1 1 w
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))) X) = X := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
@@ -551,138 +272,6 @@ private lemma master_isolation' (g₀ g₁ : SmoothRiemannianMetric I M) (w : �
   rw [← ContinuousLinearMap.comp_assoc]
   rw [slotInsertIter_recovery_comp_eq_id (I := I) (M := M) g₀ g₁ w x]
   rw [ContinuousLinearMap.id_comp]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma slotInsertEndoCc_add_local (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ s (A + B) =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ s A +
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((endoSlotZeroCcTensor (I := I) (M := M) g₀ s A +
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x) =
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ s A).toSection x +
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ s B).toSection x from by
-    rw [SmoothCcTensor.toSection_add]; rfl]
-  rw [add_apply]
-  simp only [slotInsertEndoCc_toSection]
-  rw [show ((A + B) x) = A x + B x from by rw [ContMDiffSection.coe_add]; rfl]
-  rw [slotInsertEndomorphism_add_left, add_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
-    [I.Boundaryless] [SigmaCompactSpace M] in
-private lemma metricComparisonEndomorphismField_recovery_decomp (g₀ g₁ : SmoothRiemannianMetric I M) :
-    metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀ =
-      metricComparisonDifferenceEndomorphismField (I := I) g₁ g₀ +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ := by
-  apply ContMDiffSection.ext
-  intro x
-  rw [show ((metricComparisonDifferenceEndomorphismField (I := I) g₁ g₀ +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) x) =
-      metricComparisonDifferenceEndomorphismField (I := I) g₁ g₀ x +
-        metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ x from by
-    rw [ContMDiffSection.coe_add]; rfl]
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [metricComparisonEndomorphismField_apply, add_apply]
-  rw [show (metricComparisonDifferenceEndomorphismField (I := I) g₁ g₀ x) = metricComparisonDifferenceEndomorphism (I := I) g₁ g₀ x
-    from rfl]
-  rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_self, ContinuousLinearMap.id_apply]
-  rw [metricComparisonEndomorphism_eq_diff_add_id]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma interior_product_toModel_eval (s : ℕ) (x : M) (v : TangentSpace I x)
-    (D : Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
-    Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) w =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) w) := by
-  have h1 : Tensor0SSpace.toModel
-      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) =
-      Tensor0SBundle.modelInteriorProduct (𝕜 := ℝ) (E := E) s
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
-        (Tensor0SSpace.toModel D) := rfl
-  rw [h1]
-  rfl
-
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-  (smoothCcTensorBilinForm ccTensorModel ccTensorMultilinear ccTensorBilin_apply) in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma unitModel_eq_ccTensorBilin_local (g₀ : SmoothRiemannianMetric I M)
-    (S : SmoothCcTensor g₀ 0 2) (b : M) (u w : TangentSpace I b) :
-    unitModel (I := I) (M := M) g₀ 2 S b
-        ![tangentSpaceModelContinuousLinearEquiv (I := I) b u,
-          tangentSpaceModelContinuousLinearEquiv (I := I) b w] =
-      smoothCcTensorBilinForm (I := I) g₀ S b u w := by
-  rw [ccTensorBilin_apply (I := I) g₀ S b u w, ccTensorModel]
-  rw [show ccTensorMultilinear (I := I) g₀ S b =
-      (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from S.toSection b)
-        (unitZeroSec (I := I) (M := M) b) from rfl]
-  rw [unitModel]
-  refine congrArg _ ?_
-  funext k
-  fin_cases k <;> rfl
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma cotangentToDual_cometricRaiseSlot0_eq (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) (x : M) (om : Tensor0SSpace 1 I x) (w : TangentSpace I x) :
-    cotangentToDual (I := I)
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-            (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) om) w =
-      ccTensorBilinSymm (I := I) g₀ T x (inverseMetricSharpFib (I := I) g₀ x om) w := by
-  rw [cotangentToDual_apply]
-  rw [cometricRaiseSlot0Field_toSection]
-  rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 0 x _ om]
-  rw [show (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) (0 + 1) x
-          (inverseMetricSharpFib (I := I) g₀ x om)
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 2) I x from
-              (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-            (unitTensor (I := I) (M := M) x)) (fun _ : Fin 1 => w) : ℝ) =
-      Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) (0 + 1) x
-          (inverseMetricSharpFib (I := I) g₀ x om)
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 2) I x from
-              (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-            (unitTensor (I := I) (M := M) x)))
-        (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x w) from
-    (Tensor0SSpace.toModel_apply_tangent _ _).symm]
-  rw [interior_product_toModel_eval (I := I) (M := M) (0 + 1) x
-    (inverseMetricSharpFib (I := I) g₀ x om)
-    ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 2) I x from
-        (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-      (unitTensor (I := I) (M := M) x))
-        (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x w)]
-  rw [show Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (0 + 2) I x from
-            (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-          (unitTensor (I := I) (M := M) x))
-        (Fin.cons
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (inverseMetricSharpFib (I := I) g₀ x om))
-          (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x w)) =
-      unitModel (I := I) (M := M) g₀ 2 (ccTensor02Symm (I := I) (M := M) g₀ T) x
-        ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (inverseMetricSharpFib (I := I) g₀ x om),
-          tangentSpaceModelContinuousLinearEquiv (I := I) x w] from by
-    rw [unitModel]
-    congr 1
-    funext k
-    refine Fin.cases ?_ (fun j => ?_) k
-    · simp only [Fin.cons_zero, Matrix.cons_val_zero]
-    · simp only [Fin.cons_succ]
-      fin_cases j
-      rfl]
-  rw [unitModel_eq_ccTensorBilin_local, smoothCcTensorBilinForm_ccTensor02Symm]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -702,13 +291,33 @@ private lemma cotangentToDual_slotInsertEndoFib (x : M)
   fin_cases k
   simp
 
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+/-- On covectors, lowering after raising is precomposition by the
+metric comparison on tangent vectors. -/
+theorem sharpFlatEndoCc_eq_slotInsert (g₀ g₁ : SmoothRiemannianMetric I M) :
+    sharpFlatEndoCc g₀ g₁ =
+      slotInsertEndoCc g₀ 0 (metricComparisonEndomorphismField g₀ g₁) := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  apply tensorRSSpace_ext 1 1 x
+  intro om
+  apply cotangentToDualLinear_injective (I := I) (x := x)
+  apply LinearMap.ext
+  intro w
+  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
+  change cotangentToDual (g0FlatCLM g₀ x (inverseMetricSharpFib g₁ x om)) w =
+    cotangentToDual (slotInsertEndomorphism 1 0 x (metricComparisonEndomorphism g₀ g₁ x) om) w
+  rw [cotangentToDual_g0FlatCLM, cotangentToDual_slotInsertEndoFib, inner_sharp_mixed]
+
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma slotInsertEndoCc_gInvDiffRaised_eq_cometricRaise
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w) :
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonDifferenceEndomorphismField (I := I) g₁ g₀) =
+    slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonDifferenceEndomorphismField (I := I) g₁ g₀) =
       cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 (ccTensor02Symm (I := I) (M := M) g₀ T) := by
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
@@ -741,60 +350,14 @@ private lemma slotInsert_recovery_decomp
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w) :
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀) =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+    slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀) =
+      slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) +
         cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 (ccTensor02Symm (I := I) (M := M) g₀ T) := by
-  rw [metricComparisonEndomorphismField_recovery_decomp (I := I) (M := M) g₀ g₁]
-  rw [slotInsertEndoCc_add_local]
+  rw [metricComparisonEndomorphismField_eq_diff_add_self g₁ g₀ g₀]
+  rw [slotInsertEndoCc_add]
   rw [slotInsertEndoCc_gInvDiffRaised_eq_cometricRaise (I := I) (M := M) g₀ g₁ T htie]
   exact add_comm _ _
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le_pointwise
-    (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) (k : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 k (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) ≤
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 k T).toSection x) := by
-  have hswap_inv : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 k
-        (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 k T).toSection x) :=
-    riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
-      (Equiv.swap (0 : Fin 2) 1) T k x
-  set A := iteratedCovGrad (I := I) g₀ 0 2 k T with hA
-  set B := iteratedCovGrad (I := I) g₀ 0 2 k
-    (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T) with hB
-  have hiter : iteratedCovGrad (I := I) g₀ 0 2 k (ccTensor02Symm (I := I) (M := M) g₀ T) =
-      (1 / 2 : ℝ) • A + (1 / 2 : ℝ) • B := by
-    rw [hA, hB]; exact iteratedCovGrad_ccTensor02Symm_eq (I := I) (M := M) g₀ T k
-  have htoSec : ((iteratedCovGrad (I := I) g₀ 0 2 k
-        (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x : TensorRSSpace 0 (2 + k) I x) =
-      (1 / 2 : ℝ) • (A.toSection x) + (1 / 2 : ℝ) • (B.toSection x) := by
-    rw [hiter]
-    rw [show (((1 / 2 : ℝ) • A + (1 / 2 : ℝ) • B).toSection x) =
-        ((1 / 2 : ℝ) • A).toSection x + ((1 / 2 : ℝ) • B).toSection x from by
-      rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add]; rfl]
-    rw [show (((1 / 2 : ℝ) • A).toSection x) = (1 / 2 : ℝ) • (A.toSection x) from by
-        rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul]; rfl,
-      show (((1 / 2 : ℝ) • B).toSection x) = (1 / 2 : ℝ) • (B.toSection x) from by
-        rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul]; rfl]
-  rw [htoSec]
-  calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x
-          ((1 / 2 : ℝ) • (A.toSection x) + (1 / 2 : ℝ) • (B.toSection x))
-      ≤ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x ((1 / 2 : ℝ) • (A.toSection x)) +
-          2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x
-            ((1 / 2 : ℝ) • (B.toSection x)) :=
-        riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (2 + k) x _ _
-    _ = (1 / 2 : ℝ) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x (A.toSection x) +
-          (1 / 2 : ℝ) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x (B.toSection x) := by
-        rw [riemannianFiberNormSq_smul_fib, riemannianFiberNormSq_smul_fib]; ring
-    _ = (1 / 2 : ℝ) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x (A.toSection x) +
-          (1 / 2 : ℝ) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x (A.toSection x) := by
-        rw [hswap_inv]
-    _ = riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + k) x (A.toSection x) := by ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_SI_M_succ_le
@@ -804,19 +367,19 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_SI_M_succ_le
     (j : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + (j + 1)) x
         ((iteratedCovGrad (I := I) g₀ 1 1 (j + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))).toSection x) ≤
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (j + 1)) x
         ((iteratedCovGrad (I := I) g₀ 0 2 (j + 1) T).toSection x) := by
   rw [slotInsert_recovery_decomp (I := I) (M := M) g₀ g₁ T htie, iteratedCovGrad_add]
   rw [show ((iteratedCovGrad (I := I) g₀ 1 1 (j + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        (slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀)) +
         iteratedCovGrad (I := I) g₀ 1 1 (j + 1)
           (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
             (ccTensor02Symm (I := I) (M := M) g₀ T))).toSection x) =
       (iteratedCovGrad (I := I) g₀ 1 1 (j + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        (slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀))).toSection x +
         (iteratedCovGrad (I := I) g₀ 1 1 (j + 1)
           (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
@@ -827,12 +390,12 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_SI_M_succ_le
       (0 : TensorRSSpace 1 (1 + (j + 1)) I x) from by rw [SmoothCcTensor.toSection_zero]; rfl]
   rw [zero_add]
   refine le_trans (le_of_eq ?_)
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le_pointwise (I := I) (M := M) g₀ T (j + 1) x)
+    (riemannianFiberNormSq_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g₀ T (j + 1) x)
   exact riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (E := E) (I := I) (M := M)
     g₀ 0
     (ccTensor02Symm (I := I) (M := M) g₀ T) (j + 1) x
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_operatorFieldApplicationLeibnizPsi_recovery_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -840,24 +403,26 @@ private lemma riemannianFiberNormSq_operatorFieldApplicationLeibnizPsi_recovery_
     (m : ℕ) (k : ℕ) (hk : k ≤ m) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ (1 + k) (1 + (m + 1)) x
         ((operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 1
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀)) (m + 1) k).toSection x) ≤
       4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ k *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x) := by
-  have hkey := riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_le (I := I) (M := M) g₀ 1 1
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-      (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀)) x (m + 1) k 0 ((m + 1) - k) (by omega)
-  refine le_trans (le_of_eq ?_) (le_trans hkey ?_)
-  · rfl
-  · refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-    rw [riemannianFiberNormSq_iteratedCovGrad_exp_congr (I := I) (M := M) g₀ 1 1
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-        (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀)) x
-      (show 0 + ((m + 1) - k) = (m - k) + 1 by omega)]
-    exact riemannianFiberNormSq_iteratedCovGrad_SI_M_succ_le (I := I) (M := M) g₀ g₁ T htie (m - k) x
+  let Φ := slotInsertEndoCc g₀ 0 (metricComparisonEndomorphismField g₁ g₀)
+  have hkey := riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_binomial_le
+    g₀ 1 1 Φ (m + 1) k 0 (by omega) x
+  refine hkey.trans (mul_le_mul ?_ ?_ (riemannianFiberNormSq_nonneg g₀ _ _ x _) (by positivity))
+  · refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+    have hchoose : ((m + 1).choose k : ℝ) ≤ 2 ^ (m + 1) := by
+      exact_mod_cast Nat.choose_le_two_pow (m + 1) k
+    refine (pow_le_pow_left₀ (Nat.cast_nonneg _) hchoose 2).trans_eq ?_
+    rw [← pow_mul, Nat.mul_comm, pow_mul]
+    norm_num
+  · rw [riemannianFiberNormSq_iteratedCovGrad_order_congr g₀ 1 1
+      (show (m + 1) - k + 0 = (m - k) + 1 by omega) Φ x]
+    exact riemannianFiberNormSq_iteratedCovGrad_SI_M_succ_le g₀ g₁ T htie (m - k) x
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_iteratedCovGrad_SI_F_leibniz_grid_bound
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -865,12 +430,12 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_SI_F_leibniz_grid_bound
     (m : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + (m + 1)) x
         ((iteratedCovGrad (I := I) g₀ 1 1 (m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) ≤
       (Module.finrank ℝ E : ℝ) ^ (m + 1) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + 0) x
           ((iteratedCovGrad (I := I) g₀ 1 1 0
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) *
         ((m + 1 : ℝ) * ∑ k ∈ Finset.range (m + 1),
           (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ k *
@@ -878,46 +443,46 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_SI_F_leibniz_grid_bound
               ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
             riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
               ((iteratedCovGrad (I := I) g₀ 1 1 k
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+                (slotInsertEndoCc (I := I) (M := M) g₀ 0
                   (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)) := by
   have hleib := iteratedCovGrad_operatorFieldComposition_eq (I := I) (M := M) g₀ 1 1 1
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))
+    (slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))
+    (slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))
       (m + 1)
   rw [operatorFieldComposition_recovery_eq (I := I) (M := M) g₀ g₁,
     iteratedCovGrad_slotInsert_self_eq_zero (I := I) (M := M) g₀ m,
     Finset.sum_range_succ,
-    operatorFieldApplicationLeibnizPsi_diag_eq (I := I) (M := M) g₀ 1 1
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))
+    operatorFieldApplicationLeibnizPsi_diag (I := I) (M := M) g₀ 1 1
+      (slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))
       (m + 1)] at hleib
   set sigSum := ∑ k ∈ Finset.range (m + 1), ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + k)
     (1 + (m + 1))
     (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 1
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))
+      (slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀))
       (m + 1) k)
     (iteratedCovGrad (I := I) g₀ 1 1 k
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)))
+      (slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)))
     with hsigDef
   have hdiag : ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + (m + 1)) (1 + (m + 1))
         (slotExtendIter (I := I) (M := M) g₀ 1 1 (m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀)))
         (iteratedCovGrad (I := I) g₀ 1 1 (m + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))) = -sigSum :=
     eq_neg_of_add_eq_zero_right hleib.symm
   have hmi := master_isolation' (I := I) (M := M) g₀ g₁ (m + 1)
     (iteratedCovGrad (I := I) g₀ 1 1 (m + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)))
+      (slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)))
   rw [hdiag] at hmi
   have hsigToSection : (sigSum.toSection x : TensorRSSpace 1 (1 + (m + 1)) I x) =
       ∑ k ∈ Finset.range (m + 1),
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + k) (1 + (m + 1))
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 1
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀)) (m + 1) k)
           (iteratedCovGrad (I := I) g₀ 1 1 k
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)))).toSection x) := by
     rw [hsigDef, SmoothCcTensor.toSection_sum_apply]
   have hSigmaBound : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + (m + 1)) x
@@ -928,17 +493,17 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_SI_F_leibniz_grid_bound
             ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
             ((iteratedCovGrad (I := I) g₀ 1 1 k
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+              (slotInsertEndoCc (I := I) (M := M) g₀ 0
                 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) := by
     rw [hsigToSection]
     refine le_trans (riemannianFiberNormSq_sum_le_card_mul (I := I) (M := M) g₀ 1 (1 + (m + 1)) x
       (Finset.range (m + 1)) (fun k =>
         (ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + k) (1 + (m + 1))
         (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 1
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₀)) (m + 1) k)
         (iteratedCovGrad (I := I) g₀ 1 1 k
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)))).toSection x)) ?_
     rw [Finset.card_range, Nat.cast_add, Nat.cast_one]
     apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -955,29 +520,13 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_SI_F_leibniz_grid_bound
   refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 1 (1 + (m + 1))
     (1 + (m + 1)) x _ _) ?_
   rw [riemannianFiberNormSq_slotExtendIter_eq (I := I) (M := M) g₀ 1 1 (m + 1)
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)) x]
+    (slotInsertEndoCc (I := I) (M := M) g₀ 0 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)) x]
   rw [show ((-sigSum).toSection x : TensorRSSpace 1 (1 + (m + 1)) I x) =
       -(sigSum.toSection x) from by rw [SmoothCcTensor.toSection_neg]; rfl]
-  rw [riemannianFiberNormSq_neg_fib]
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_neg]
   exact mul_le_mul_of_nonneg_left hSigmaBound
     (mul_nonneg (by positivity)
       (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + 0) x _))
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma coframeS_one_eq_g0FlatCLM' (g₀ : SmoothRiemannianMetric I M) (x : M)
-    {n : ℕ} (e : Fin n → TangentSpace I x) (K : Fin 1 → Fin n) :
-    coframeS (I := I) (M := M) g₀ x 1 e K = g0FlatCLM (I := I) g₀ x (e (K 0)) := by
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  apply LinearMap.ext
-  intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply, cotangentToDual_apply,
-    cotangentToDual_apply]
-  rw [show coframeS (I := I) (M := M) g₀ x 1 e K (fun _ : Fin 1 => w) =
-      ∏ k : Fin 1, g₀.inner x (e (K k)) w from coframeS_apply (I := I) (M := M) g₀ x 1 e K _]
-  rw [Fin.prod_univ_one]
-  rw [g0FlatCLM_apply, dualToCotangent_apply]
-  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -986,11 +535,11 @@ private lemma fiberNormSqComponent_slotInsertFULL
     (e : Fin n → TangentSpace I x)
     (K : Fin 1 → Fin n) (J : Fin 1 → Fin n) :
     fiberNormSqComponent (I := I) (M := M) g₀ x 1 1
-        ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        ((slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x) n e K J =
       g₀.inner x (e (K 0)) (metricComparisonEndomorphism (I := I) g₀ g₁ x (e (J 0))) := by
   have hcomp : fiberNormSqComponent (I := I) (M := M) g₀ x 1 1
-        ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        ((slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x) n e K J =
       Tensor0SSpace.toModel
         ((slotInsertEndomorphism (I := I) (M := M) 1 0 x (metricComparisonEndomorphism (I := I) g₀ g₁ x))
@@ -1015,27 +564,27 @@ private lemma riemannianFiberNormSq_slotInsertFULL_zero_le
     (hbound : metricCauchySchwarzBound (I := I) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 1 1 x
-        ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        ((slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x) ≤
       ((Module.finrank ℝ E : ℝ)) ^ 2 * (1 / (1 - δ₀)) ^ 2 := by
   classical
   have hceil0 : 0 < 1 - δ₀ := by linarith
   have hcoeff : 0 < 1 - δ := by linarith
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   have hg₁ : ∀ (b : M) (u₁ u₂ : TangentSpace I b),
       g₁.inner b u₁ u₂ = g₀.inner b u₁ u₂ + ccTensorBilinSymm (I := I) g₀ T b u₁ u₂ :=
     fun b u₁ u₂ => h b u₁ u₂
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 1 1 x
-    ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 1 1 x
+    ((slotInsertEndoCc (I := I) (M := M) g₀ 0
       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x) e bse hnE hbse horth]
   have hinv_le : 1 / (1 - δ) ≤ 1 / (1 - δ₀) := by
     rw [div_le_div_iff₀ hcoeff hceil0]; linarith
   have hinv₀_nn : 0 ≤ 1 / (1 - δ₀) := by positivity
   have heach : ∀ (K J : Fin 1 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 1 1
-        ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        ((slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x) n e K J) ^ 2 ≤
         (1 / (1 - δ₀)) ^ 2 := by
     intro K J
@@ -1063,7 +612,7 @@ private lemma riemannianFiberNormSq_slotInsertFULL_zero_le
       _ ≤ (1 / (1 - δ₀)) ^ 2 := huu_le
   calc ∑ K : Fin 1 → Fin n, ∑ J : Fin 1 → Fin n,
         (fiberNormSqComponent (I := I) (M := M) g₀ x 1 1
-          ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          ((slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)).toSection x) n e K J) ^ 2
       ≤ ∑ K : Fin 1 → Fin n, ∑ J : Fin 1 → Fin n, (1 / (1 - δ₀)) ^ 2 :=
         Finset.sum_le_sum (fun K _ => Finset.sum_le_sum (fun J _ => heach K J))
@@ -1084,11 +633,11 @@ private lemma fiberNormSqComponent_slotInsertE
     (e : Fin n → TangentSpace I x)
     (K : Fin 1 → Fin n) (J : Fin 1 → Fin n) :
     fiberNormSqComponent (I := I) (M := M) g₀ x 1 1
-        ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        ((slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)).toSection x) n e K J =
       g₀.inner x (e (K 0)) (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x (e (J 0))) := by
   have hcomp : fiberNormSqComponent (I := I) (M := M) g₀ x 1 1
-        ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        ((slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)).toSection x) n e K J =
       Tensor0SSpace.toModel
         ((slotInsertEndomorphism (I := I) (M := M) 1 0 x (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x))
@@ -1113,20 +662,20 @@ private lemma riemannianFiberNormSq_slotInsertE_zero_le
     (hbound : metricCauchySchwarzBound (I := I) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 1 1 x
-        ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        ((slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)).toSection x) ≤
       ((Module.finrank ℝ E : ℝ)) ^ 2 * (1 / (1 - δ₀)) ^ 2 := by
   classical
   have hceil0 : 0 < 1 - δ₀ := by linarith
   have hcoeff : 0 < 1 - δ := by linarith
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   have hg₁ : ∀ (b : M) (u₁ u₂ : TangentSpace I b),
       g₁.inner b u₁ u₂ = g₀.inner b u₁ u₂ + ccTensorBilinSymm (I := I) g₀ T b u₁ u₂ :=
     fun b u₁ u₂ => h b u₁ u₂
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 1 1 x
-    ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 1 1 x
+    ((slotInsertEndoCc (I := I) (M := M) g₀ 0
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)).toSection x) e bse hnE hbse horth]
   have hinv₀_nn : 0 ≤ 1 / (1 - δ₀) := by positivity
   have hratio : δ / (1 - δ) ≤ 1 / (1 - δ₀) := by
@@ -1134,7 +683,7 @@ private lemma riemannianFiberNormSq_slotInsertE_zero_le
     nlinarith [mul_le_mul_of_nonneg_left hδ hδ0, sq_nonneg (1 - δ)]
   have heach : ∀ (K J : Fin 1 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 1 1
-        ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        ((slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)).toSection x) n e K J) ^ 2 ≤
         (1 / (1 - δ₀)) ^ 2 := by
     intro K J
@@ -1162,7 +711,7 @@ private lemma riemannianFiberNormSq_slotInsertE_zero_le
       _ ≤ (1 / (1 - δ₀)) ^ 2 := huu_le
   calc ∑ K : Fin 1 → Fin n, ∑ J : Fin 1 → Fin n,
         (fiberNormSqComponent (I := I) (M := M) g₀ x 1 1
-          ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          ((slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)).toSection x) n e K J) ^ 2
       ≤ ∑ K : Fin 1 → Fin n, ∑ J : Fin 1 → Fin n, (1 / (1 - δ₀)) ^ 2 :=
         Finset.sum_le_sum (fun K _ => Finset.sum_le_sum (fun J _ => heach K J))
@@ -1189,19 +738,19 @@ private theorem
         (x : M),
         (riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + 0) x
             ((iteratedCovGrad (I := I) g₀ 1 1 0
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+              (slotInsertEndoCc (I := I) (M := M) g₀ 0
                 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) ≤ A) ∧
         (∀ m : ℕ,
           riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + (m + 1)) x
               ((iteratedCovGrad (I := I) g₀ 1 1 (m + 1)
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+                (slotInsertEndoCc (I := I) (M := M) g₀ 0
                   (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) ≤
             B m * ∑ k ∈ Finset.range (m + 1),
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x
                   ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x) *
                 riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
                   ((iteratedCovGrad (I := I) g₀ 1 1 k
-                    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+                    (slotInsertEndoCc (I := I) (M := M) g₀ 0
                       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)) := by
   refine ⟨(Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2,
     fun m => (Module.finrank ℝ E : ℝ) ^ (m + 1) *
@@ -1216,7 +765,7 @@ private theorem
   · intro m
     have hbase : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + 0) x
         ((iteratedCovGrad (I := I) g₀ 1 1 0
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) ≤
         (Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2 := by
       rw [iteratedCovGrad_zero]
@@ -1225,7 +774,7 @@ private theorem
     refine le_trans hgrid ?_
     set SF0 : ℝ := riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + 0) x
       ((iteratedCovGrad (I := I) g₀ 1 1 0
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        (slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) with hSF0
     have hSF0_nn : 0 ≤ SF0 := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + 0) x _
     set S : ℝ := ∑ k ∈ Finset.range (m + 1),
@@ -1233,7 +782,7 @@ private theorem
           ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
           ((iteratedCovGrad (I := I) g₀ 1 1 k
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) with hSdef
     have hsumbnd : (m + 1 : ℝ) * ∑ k ∈ Finset.range (m + 1),
           (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ k *
@@ -1241,7 +790,7 @@ private theorem
               ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
             riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
               ((iteratedCovGrad (I := I) g₀ 1 1 k
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+                (slotInsertEndoCc (I := I) (M := M) g₀ 0
                   (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)
         ≤ ((m : ℝ) + 1) * (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ m * S) := by
       rw [hSdef]
@@ -1257,7 +806,7 @@ private theorem
         riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x _
       have hSFk_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
           ((iteratedCovGrad (I := I) g₀ 1 1 k
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0
               (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) :=
         riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + k) x _
       have hfk : (Module.finrank ℝ E : ℝ) ^ k ≤ (Module.finrank ℝ E : ℝ) ^ m :=
@@ -1269,14 +818,14 @@ private theorem
                 ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
               riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
                 ((iteratedCovGrad (I := I) g₀ 1 1 k
-                  (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+                  (slotInsertEndoCc (I := I) (M := M) g₀ 0
                     (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)
           ≤ (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ m *
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
               riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
                 ((iteratedCovGrad (I := I) g₀ 1 1 k
-                  (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+                  (slotInsertEndoCc (I := I) (M := M) g₀ 0
                     (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) := by
             apply mul_le_mul_of_nonneg_right _ hSFk_nn
             apply mul_le_mul_of_nonneg_right _ hTk_nn
@@ -1286,7 +835,7 @@ private theorem
                 ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x) *
                 riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
                   ((iteratedCovGrad (I := I) g₀ 1 1 k
-                    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+                    (slotInsertEndoCc (I := I) (M := M) g₀ 0
                       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)) := by
             ring
     have hStep : (Module.finrank ℝ E : ℝ) ^ (m + 1) * SF0 *
@@ -1296,7 +845,7 @@ private theorem
                 ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
               riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
                 ((iteratedCovGrad (I := I) g₀ 1 1 k
-                  (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+                  (slotInsertEndoCc (I := I) (M := M) g₀ 0
                     (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x))
         ≤ (Module.finrank ℝ E : ℝ) ^ (m + 1) *
             ((Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2) *
@@ -1315,7 +864,7 @@ private theorem
                   ((iteratedCovGrad (I := I) g₀ 0 2 ((m - k) + 1) T).toSection x)) *
                 riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
                   ((iteratedCovGrad (I := I) g₀ 1 1 k
-                    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+                    (slotInsertEndoCc (I := I) (M := M) g₀ 0
                       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x))
           ≤ (Module.finrank ℝ E : ℝ) ^ (m + 1) *
               ((Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2) *
@@ -1348,7 +897,7 @@ theorem invDiff_zero_uniform
         (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + i) x
             ((iteratedCovGrad (I := I) g₀ 1 1 i
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+              (slotInsertEndoCc (I := I) (M := M) g₀ 0
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) ≤
           C i * ∑ n ∈ Finset.range (i + 1),
             ∑ e ∈ Finset.Nat.antidiagonalTuple n i,
@@ -1372,33 +921,19 @@ theorem invDiff_zero_uniform
     (fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _)
     (fun k => riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + k) x
       ((iteratedCovGrad (I := I) g₀ 1 1 k
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        (slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x))
     A hA B hB hbaseF hstepF
-  have hfg : metricComparisonEndomorphismField (I := I) (M := M) g₁ g₁ =
-      metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀ := by
-    apply ContMDiffSection.ext
-    intro y
-    apply ContinuousLinearMap.ext
-    intro v
-    rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_self,
-      metricComparisonEndomorphism_self]
-  have hid_eq : endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-        (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₁) =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-        (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) := by
-    rw [hfg]
-  have hFULLeq : endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+  have hFULLeq : slotInsertEndoCc (I := I) (M := M) g₀ 0
         (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) =
-      endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+      slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) +
-        endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-          (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₁) := by
-    rw [← slotInsertEndoCc_add_local]
-    congr 1
-    exact metricComparisonEndomorphismField_recovery_decomp (I := I) (M := M) g₁ g₀
+        slotInsertEndoCc (I := I) (M := M) g₀ 0
+          (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) := by
+    rw [metricComparisonEndomorphismField_eq_diff_add_self g₀ g₁ g₀]
+    exact slotInsertEndoCc_add g₀ 0 _ _
   have hE0 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 1 x
-        ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+        ((slotInsertEndoCc (I := I) (M := M) g₀ 0
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)).toSection x) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2 :=
     riemannianFiberNormSq_slotInsertE_zero_le (I := I) (M := M) g₀ hδ₀0 hδ₀ g₁ T
@@ -1418,16 +953,12 @@ theorem invDiff_zero_uniform
     have hrc : 0 ≤ (DifferentialGeometry.Combinatorics.recGridCS A B 0).1 :=
       (DifferentialGeometry.Combinatorics.recGridCS_nonneg A B hA hB 0).1
     linarith
-  · have hzero_id : iteratedCovGrad (I := I) g₀ 1 1 (i' + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-          (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₁)) = 0 := by
-      rw [hid_eq]
-      exact iteratedCovGrad_slotInsert_self_eq_zero (I := I) (M := M) g₀ i'
+  · have hzero_id := iteratedCovGrad_slotInsert_self_eq_zero g₀ i'
     have hbridge : iteratedCovGrad (I := I) g₀ 1 1 (i' + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)) =
         iteratedCovGrad (I := I) g₀ 1 1 (i' + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+          (slotInsertEndoCc (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁)) := by
       rw [hFULLeq, iteratedCovGrad_add, hzero_id, add_zero]
     rw [hbridge]
@@ -1451,7 +982,7 @@ theorem exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
         (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + i) x
             ((iteratedCovGrad (I := I) g₀ 1 1 i
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
+              (slotInsertEndoCc (I := I) (M := M) g₀ 0
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) ≤
           C i * ∑ n ∈ Finset.range (i + 1),
             ∑ e ∈ Finset.Nat.antidiagonalTuple n i,
@@ -1473,7 +1004,7 @@ theorem invDiff_slot_uniform
         (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
             ((iteratedCovGrad (I := I) g₀ 2 2 i
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
+              (slotInsertEndoCc (I := I) (M := M) g₀ 1
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) ≤
           C i * ∑ n ∈ Finset.range (i + 1),
             ∑ e ∈ Finset.Nat.antidiagonalTuple n i,
@@ -1505,7 +1036,7 @@ theorem exists_metricComparisonDifferenceEndomorphismField_slot_covariant_jet_bo
         (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
             ((iteratedCovGrad (I := I) g₀ 2 2 i
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
+              (slotInsertEndoCc (I := I) (M := M) g₀ 1
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection x) ≤
           C i * ∑ n ∈ Finset.range (i + 1),
             ∑ e ∈ Finset.Nat.antidiagonalTuple n i,

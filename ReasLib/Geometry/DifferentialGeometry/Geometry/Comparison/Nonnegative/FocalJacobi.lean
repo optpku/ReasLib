@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShift
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalRiccati
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
@@ -45,11 +51,8 @@ private theorem sq_le_mul_of_quadratic_nonneg {a b c : ℝ}
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem inner_self_nonneg (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · rw [hv]
-    simp
-  · exact (g.pos x v hv).le
+    (v : TangentSpace I x) : 0 ≤ g.inner x v v :=
+  DifferentialGeometry.metric_inner_self_nonneg g x v
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] in

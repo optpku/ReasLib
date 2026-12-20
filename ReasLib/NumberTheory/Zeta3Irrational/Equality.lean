@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/ahhwuhu/zeta_3_irrational
+-/
+
 import ReasLib.NumberTheory.Zeta3Irrational.Integral
 
 open scoped Nat

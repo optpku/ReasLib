@@ -1,8 +1,12 @@
+/-
+Source: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+-/
+
 import Architect
 import Mathlib.Analysis.SpecialFunctions.Stirling
 import Mathlib.NumberTheory.Bertrand
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.Consequences
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.IEANTN.LogTables
+import ReasLib.NumberTheory.PrimeCounting.Asymptotics
+import ReasLib.NumberTheory.ExplicitBounds
 
 namespace Erdos392
 
@@ -1878,7 +1882,7 @@ lemma Params.primeCounting_ge_log (n : ℕ) (hn : n ≥ 2) :
         norm_num at *
         linarith
       · rw [show primeCounting 7 = 4 by rfl]; norm_num
-        linarith [LogTables.log_7_lt]
+        linarith [ExplicitBounds.log_7_lt]
     · grw [h_log_le, log_two_lt_d9, ← h_pi_ge_k]; norm_num
     · grw [h_log_le, log_two_lt_d9, ← h_pi_ge_k]; norm_num
 
@@ -2415,85 +2419,21 @@ theorem Params.initial.bound_score_2 (ε : ℝ) (hε : ε > 0) (M : ℕ) :
       P.L = L → P.n = n → P.M = M →
         ∑ _p ∈ Finset.filter (·.Prime) (Finset.Iic (P.n / P.L)),
         P.M * Real.log P.n ≤ ε * P.n := by
-  have pi_equiv := pi_alt'
-  rw [IsEquivalent, isLittleO_iff] at pi_equiv
-  specialize pi_equiv (by norm_num : (1 : ℝ) / 2 > 0)
-  rw [Filter.eventually_atTop] at pi_equiv
-  obtain ⟨N₀, hN₀⟩ := pi_equiv
-  filter_upwards [Filter.eventually_ge_atTop
-    (max 2 (max (⌈N₀⌉₊ + 1) (⌈4 * M / ε⌉₊ + 1)))] with L hL
-  have hL2 : L ≥ 2 := le_of_max_le_left hL
-  have hLN₀ : (L : ℝ) > N₀ :=
-    (le_ceil N₀).trans_lt (by exact_mod_cast (le_max_left _ _).trans (le_of_max_le_right hL))
-  have hL4Mε : (L : ℝ) > 4 * M / ε :=
-    (le_ceil _).trans_lt (by exact_mod_cast (le_max_right _ _).trans (le_of_max_le_right hL))
-  have hLpos : (L : ℝ) > 0 := by positivity
-  filter_upwards [Filter.eventually_ge_atTop (4 * L ^ 2)] with n hn P hPL hPn hPM
-  simp only [hPM, hPL, hPn]
-  have hnL2 : n ≥ L ^ 2 := (Nat.le_mul_of_pos_left _ (by omega : 0 < 4)).trans hn
-  have hnLge : n / L ≥ L := le_div_iff_mul_le (by omega) |>.mpr (by rw [sq] at hnL2; exact hnL2)
-  have hnLN₀ : ((n / L : ℕ) : ℝ) > N₀ := hLN₀.trans_le (by exact_mod_cast hnLge)
-  conv_lhs => rw [Finset.sum_const, nsmul_eq_mul]
-  have hcard : (filter Prime (Finset.Iic (n / L))).card = primeCounting (n / L) := by
-    simp only [primeCounting, primeCounting', card_filter, count_eq_card_filter_range]
-    congr 1; ext p
-    rw [Finset.mem_Iic, Finset.mem_range, Nat.lt_succ_iff]
-  rw [hcard]
-  rcases eq_or_ne M 0 with rfl | hMne
-  · simp [mul_nonneg (hε.le) (cast_nonneg _)]
-  have hnLgt1 : (1 : ℝ) < (n / L : ℕ) := by exact_mod_cast hL2.trans hnLge
-  have hlogPos : Real.log (n / L : ℕ) > 0 := Real.log_pos hnLgt1
-  have hdivPos : (0 : ℝ) < (n / L : ℕ) / Real.log (n / L : ℕ) := div_pos (by grind) hlogPos
-  have hπ : (primeCounting (n / L) : ℝ) ≤
-      3 / 2 * ((n / L : ℕ) / Real.log (n / L : ℕ)) := by
-    have h := hN₀ ((n / L : ℕ) : ℝ) hnLN₀.le
-    simp only [Pi.sub_apply, floor_natCast, norm_eq_abs, abs_of_pos hdivPos] at h
-    linarith [abs_sub_le_iff.mp h]
-  have hn4 : n ≥ 4 := (Nat.pow_le_pow_left hL2 2).trans hnL2
-  have hnpos : (n : ℝ) > 0 := cast_pos.mpr (by positivity)
-  have hn_gt_1 : (1 : ℝ) < n := by exact_mod_cast (by grind)
-  have hlogN : Real.log (n / L : ℕ) ≥ Real.log n / 2 := by
-    have hsqrt : ((n / L : ℕ) : ℝ) ≥ Real.sqrt n := by
-      have h1 : Real.sqrt n ≤ n / (2 * L) := by
-        rw [sqrt_le_iff]
-        refine ⟨by positivity, ?_⟩
-        rw [div_pow, le_div_iff₀ (by positivity)]
-        have hn4L2 : (4 : ℝ) * L ^ 2 ≤ n := by exact_mod_cast hn
-        have h2L_sq : ((2 : ℝ) * L) ^ 2 = 4 * L ^ 2 := by ring
-        nlinarith [h2L_sq, sq_nonneg ((n : ℝ) - 4 * L ^ 2)]
-      have h2 : (n : ℝ) / L - Real.sqrt n ≥ 1 := by
-        have hL_ne : (L : ℝ) ≠ 0 := by positivity
-        calc (n : ℝ) / L - Real.sqrt n ≥ n / L - n / (2 * L) := by grind
-          _ = n / (2 * L) := by grind
-          _ ≥ 4 * L ^ 2 / (2 * L) := by gcongr; exact_mod_cast hn
-          _ = 2 * L := by grind
-          _ ≥ 4 := by
-            have hL2' : (2 : ℝ) ≤ L := ofNat_le_cast.mpr hL2
-            grind
-          _ ≥ 1 := by grind
-      have h3 : ((n / L : ℕ) : ℝ) ≥ (n : ℝ) / L - 1 := by
-        have hlt := sub_one_lt_floor (a := (n : ℝ) / L)
-        rw [floor_div_eq_div] at hlt
-        grind
-      grind
-    calc
-      Real.log (n / L : ℕ) ≥ Real.log (Real.sqrt n) := log_le_log (sqrt_pos.mpr hnpos) hsqrt
-      _ = Real.log n / 2 := log_sqrt hnpos.le
-  calc
-    (primeCounting (n / L) : ℝ) * (M * Real.log n)
-      ≤ 3 / 2 * ((n / L : ℕ) / Real.log (n / L : ℕ)) * (M * Real.log n) := by gcongr
-    _ ≤ 3 / 2 * ((n : ℝ) / L / Real.log (n / L : ℕ)) * (M * Real.log n) := by
-        have : ((n / L : ℕ) : ℝ) ≤ (n : ℝ) / L := cast_div_le
-        gcongr
-    _ ≤ 3 / 2 * ((n : ℝ) / L / (Real.log n / 2)) * (M * Real.log n) := by
-        have : 0 < Real.log n / 2 := div_pos (log_pos hn_gt_1) (by grind)
-        gcongr
-    _ = 3 * M * n / L := by field_simp [log_ne_zero_of_pos_of_ne_one hnpos <| ne_of_gt hn_gt_1]
-    _ ≤ ε * n := by
-        rw [div_le_iff₀ hLpos]
-        have : 4 * M < ε * L := by linarith [(div_lt_iff₀ hε).mp hL4Mε]
-        calc 3 * M * n ≤ ε * L * n := by nlinarith
-          _ = ε * n * L := by ring
+  have hm := tendsto_const_nhds (x := (M : ℝ)) (f := Filter.atTop (α := ℕ))
+  have hl : Filter.Tendsto (fun L : ℕ ↦ (L : ℝ)⁻¹ * M) .atTop (nhds 0) := by
+    simpa only [zero_mul] using!
+      (tendsto_natCast_atTop_atTop (R := ℝ)).inv_tendsto_atTop.mul hm
+  filter_upwards [Filter.eventually_gt_atTop 0, hl.eventually (gt_mem_nhds hε)] with L hL h
+  have hp := (Chebyshev.tendsto_primeCounting_mul_log_div
+    (inv_pos.mpr (Nat.cast_pos.mpr hL))).comp tendsto_natCast_atTop_atTop
+  filter_upwards [Filter.eventually_gt_atTop 0, (hp.mul_const (M : ℝ)).eventually
+    (gt_mem_nhds h)] with n hn hπ P hPL hPn hPM
+  rw [hPL, hPn, hPM, Finset.sum_const, nsmul_eq_mul, Iic_eq_Icc, Nat.bot_eq_zero,
+    ← primesLE_eq_filter_Icc_zero, primesLE_card_eq_primeCounting]
+  simp only [Function.comp_apply, _root_.pi, inv_mul_eq_div, floor_div_natCast,
+    floor_natCast] at hπ
+  rw [div_mul_eq_mul_div, div_lt_iff₀ (Nat.cast_pos.mpr hn), mul_assoc, mul_comm _ (M : ℝ)] at hπ
+  exact hπ.le
 
 @[blueprint "bound-score-3"
   (statement := /-- If $n$ sufficiently large depending on $M, \varepsilon$, then
@@ -2505,172 +2445,22 @@ theorem Params.initial.bound_score_3 (ε : ℝ) (hε : ε > 0) (M : ℕ) :
     ∀ᶠ n in .atTop, ∀ P : Params,
       P.M = M → P.n = n → ∑ _p ∈ filter (·.Prime) (Finset.Iic ⌊(Real.sqrt P.n)⌋₊),
           P.M * Real.log P.n * Real.log P.n / Real.log 2 ≤ ε * P.n := by
-  have h_littleO : (fun x : ℝ ↦ Real.sqrt x * Real.log x) =o[Filter.atTop] (fun x ↦ x) :=
-    (isLittleO_mul_iff_isLittleO_div (hf := by
-      filter_upwards [Filter.eventually_gt_atTop 0] with x hx; exact sqrt_ne_zero'.mpr hx)).mpr
-      (by simp_rw [div_sqrt, sqrt_eq_rpow]; exact isLittleO_log_rpow_atTop one_half_pos)
-  obtain ⟨N₀, hN₀⟩ := Metric.tendsto_atTop.mp
-    (h_littleO.tendsto_div_nhds_zero.comp tendsto_natCast_atTop_atTop)
-      (ε * Real.log 2 / (8 * (M + 1))) (by positivity)
-  obtain ⟨N₁, hN₁⟩ := Filter.eventually_atTop.mp <| isLittleO_iff.mp pi_alt' one_half_pos
-  filter_upwards [Filter.eventually_ge_atTop
-    (max 16 (max N₀ ((⌈N₁⌉₊ + 1) ^ 2)))] with n hn P hPM hPn
-  simp only [hPM, hPn]; have hn16 : n ≥ 16 := le_of_max_le_left hn
-  have hnpos : (n : ℝ) > 0 := by positivity
-  have hlogn_pos : Real.log n > 0 := log_pos (by exact_mod_cast lt_of_add_left_lt hn16)
-  have hsqrt_pos : Real.sqrt n > 0 := sqrt_pos.mpr hnpos
-  have hn16' : (16 : ℝ) ≤ n := by exact_mod_cast hn16
-  have hsqrt_ge_4 : Real.sqrt n ≥ 4 := by
-    nlinarith [Real.sq_sqrt hnpos.le, sq_nonneg (Real.sqrt n - 4)]
-  have hfloor_gt_1 : (1 : ℝ) < ⌊Real.sqrt n⌋₊ := by
-    exact_mod_cast lt_of_add_left_lt (le_floor (by linarith : (3 : ℝ) ≤ Real.sqrt n))
-  conv_lhs => rw [sum_const, nsmul_eq_mul]
-  rw [show (filter Nat.Prime (Finset.Iic ⌊Real.sqrt n⌋₊)).card =
-    primeCounting ⌊Real.sqrt n⌋₊ by
-    simp only [primeCounting, primeCounting', card_filter, count_eq_card_filter_range]
-    congr 1; ext p; simp only [Finset.mem_Iic, Finset.mem_range, Nat.lt_succ_iff]]
-  rcases eq_or_ne M 0 with rfl | hMne; · simp [mul_nonneg hε.le (cast_nonneg _)]
-  have hsqrt_N₁ : (⌊Real.sqrt n⌋₊ : ℝ) > N₁ := by
-    have hnsq : n ≥ (⌈N₁⌉₊ + 1) ^ 2 := (le_max_right _ _).trans (le_of_max_le_right hn)
-    have : Real.sqrt n ≥ ⌈N₁⌉₊ + 1 := by
-      calc (⌈N₁⌉₊ : ℝ) + 1 = Real.sqrt (((⌈N₁⌉₊ + 1 : ℕ) : ℝ) ^ 2) := by
-            rw [Real.sqrt_sq (cast_nonneg' (⌈N₁⌉₊ + 1))]; simp
-        _ ≤ Real.sqrt n := sqrt_le_sqrt (by exact_mod_cast hnsq)
-    linarith [le_ceil N₁, sub_one_lt_floor (Real.sqrt n)]
-  have hlog_floor_pos : Real.log ⌊Real.sqrt n⌋₊ > 0 := log_pos hfloor_gt_1
-  have hπ : (primeCounting ⌊Real.sqrt n⌋₊ : ℝ) ≤
-      3 / 2 * (⌊Real.sqrt n⌋₊ / Real.log ⌊Real.sqrt n⌋₊) := by
-    have := hN₁ ⌊Real.sqrt n⌋₊ hsqrt_N₁.le
-    simp only [Pi.sub_apply, floor_natCast, norm_eq_abs, abs_of_pos (by positivity :
-      (0 : ℝ) < ⌊Real.sqrt n⌋₊ / Real.log ⌊Real.sqrt n⌋₊)] at this
-    linarith [(abs_le.mp this).2]
-  have hlog_floor_ge : Real.log ⌊Real.sqrt n⌋₊ ≥ Real.log n / 4 := by
-    have hfloor_ge : (⌊Real.sqrt n⌋₊ : ℝ) ≥ Real.sqrt n / 2 := by
-      linarith [sub_one_lt_floor (Real.sqrt n)]
-    calc Real.log ⌊Real.sqrt n⌋₊
-        ≥ log (Real.sqrt n / 2) := log_le_log (by positivity) hfloor_ge
-      _ = Real.log n / 2 - Real.log 2 := by
-          rw [log_div hsqrt_pos.ne' two_ne_zero, log_sqrt hnpos.le]
-      _ ≥ Real.log n / 4 := by
-          have : Real.log n ≥ 4 * Real.log 2 := by
-            calc Real.log n ≥ Real.log 16 := log_le_log ofNat_pos' <| ofNat_le_cast.mpr hn16
-              _ = 4 * Real.log 2 := by rw [show (16 : ℝ) = 2 ^ 4 by norm_num, Real.log_pow]; ring
-          linarith
-  have hbound := hN₀ n ((le_max_left ..).trans (le_of_max_le_right hn))
-  simp only [Function.comp_apply, Real.dist_eq, sub_zero] at hbound
-  have h_sqrt_log : Real.sqrt n * Real.log n < ε * Real.log 2 * n / (8 * (M + 1)) := by
-    have : Real.sqrt n * Real.log n / n < ε * Real.log 2 / (8 * (M + 1)) := by
-      linarith [(abs_lt.mp hbound).2, (by positivity : Real.sqrt n * Real.log n / n ≥ 0)]
-    calc Real.sqrt n * Real.log n = Real.sqrt n * Real.log n / n * n := by field_simp
-      _ < ε * Real.log 2 / (8 * (M + 1)) * n := by gcongr
-      _ = _ := by ring
-  calc (primeCounting ⌊Real.sqrt n⌋₊ : ℝ) * (M * Real.log n * Real.log n / Real.log 2)
-      ≤ 3 / 2 * (⌊Real.sqrt n⌋₊ / Real.log ⌊Real.sqrt n⌋₊) *
-          (M * Real.log n * Real.log n / Real.log 2) := by gcongr
-    _ ≤ 3 / 2 * (Real.sqrt n / (Real.log n / 4)) *
-          (M * Real.log n * Real.log n / Real.log 2) := by gcongr; exact floor_le hsqrt_pos.le
-    _ = 6 * M * Real.sqrt n * Real.log n / Real.log 2 := by field_simp; ring
-    _ ≤ 8 * (M + 1) * Real.sqrt n * Real.log n / Real.log 2 := by
-        have h6le8 : (6 : ℝ) * M ≤ 8 * (M + 1) := by
-          exact_mod_cast (by omega : 6 * M ≤ 8 * (M + 1))
-        have := hlogn_pos; gcongr
-    _ ≤ ε * n := by
-        rw [div_le_iff₀ (log_pos one_lt_two)]
-        calc 8 * (M + 1) * Real.sqrt n * Real.log n
-          ≤ 8 * (M + 1) * (ε * Real.log 2 * n / (8 * (M + 1))) :=
-            le_of_lt (by nlinarith [h_sqrt_log])
-        _ = ε * n * Real.log 2 := by field_simp
-
-/-- The product `∏ p ≤ n, (1 - 1/p)` over primes tends to zero as `n → ∞`. -/
-lemma prod_one_sub_one_div_prime_tendsto_zero :
-    Filter.Tendsto
-      (fun n ↦ ∏ p ∈ filter Prime (range n), (1 - 1 / (p : ℝ)))
-      .atTop (nhds 0) := by
-  have h_exp_neg_sum : Filter.Tendsto
-      (fun n : ℕ ↦ Real.exp
-        (-∑ p ∈ filter Prime (range n), (1 / p : ℝ)))
-      .atTop (nhds 0) := by
-    have h_not_summable : ¬Summable (fun p : ℕ ↦ if p.Prime then (1 / p : ℝ) else 0) := by
-      have h_primes : ¬Summable (fun p : Nat.Primes ↦ (1 / p : ℝ)) := by
-        convert Primes.not_summable_one_div
-      contrapose! h_primes
-      convert! h_primes.comp_injective (fun a b h ↦ Subtype.ext h) using 1
-      ext ⟨p, hp⟩
-      simp [hp]
-    have h_diverge : Filter.Tendsto
-        (fun n : ℕ ↦ ∑ p ∈ range n, if p.Prime then (1 / p : ℝ) else 0) .atTop .atTop :=
-      (not_summable_iff_tendsto_nat_atTop_of_nonneg (fun _ ↦ by positivity)).mp h_not_summable
-    simpa [sum_filter] using h_diverge
-  refine squeeze_zero (fun n ↦ prod_nonneg fun _ hx ↦
-    sub_nonneg.mpr <| div_le_self zero_le_one <| mod_cast (mem_filter.mp hx).2.pos) ?_ h_exp_neg_sum
-  intro n
-  rw [exp_neg, exp_sum, ← prod_inv_distrib]
-  refine prod_le_prod₀ (fun _ hx ↦ sub_nonneg.mpr <| div_le_self zero_le_one <|
-    mod_cast (mem_filter.mp hx).2.pos) fun _ _ ↦ ?_
-  rw [← Real.exp_neg]
-  exact (Real.add_one_le_exp _).trans' (by norm_num)
-
-/-- For any `ε > 0`, there exists `a ≠ 0` with `φ(a)/a < ε`. -/
-lemma exists_phi_div_self_lt {ε : ℝ} (hε : 0 < ε) :
-    ∃ a : ℕ, a ≠ 0 ∧ (a.totient : ℝ) / a < ε := by
-  obtain ⟨n, hn⟩ : ∃ n : ℕ, ∏ p ∈ filter Prime (range n), (1 - 1 / (p : ℝ)) < ε :=
-    (prod_one_sub_one_div_prime_tendsto_zero.eventually (gt_mem_nhds hε)).exists
-  use ∏ p ∈ filter Prime (range n), p
-  rw [totient_eq_div_primeFactors_mul, primeFactors_prod]
-  · rw [Nat.div_self] <;> norm_num
-    · rw [← Finset.prod_div_distrib]
-      refine ⟨prod_ne_zero_iff.mpr fun p hp ↦ (mem_filter.mp hp).2.ne_zero, ?_⟩
-      convert hn using 1
-      exact prod_congr rfl fun x hx ↦ by
-        rw [cast_sub <| succ_le_of_lt (mem_filter.mp hx).2.pos]
-        simp [sub_div, (mem_filter.mp hx).2.ne_zero]
-    · exact fun _ _ hi' ↦ hi'.pos
-  · aesop
-
-@[blueprint
-  "primeCounting-is-o-id"
-  (statement := /-- $$\pi(n) = o(n) \quad \text{as } n \to \infty.$$ -/)
-  (proof := /-- Given $\varepsilon > 0$, choose $a \neq 0$ with $\varphi(a)/a < \varepsilon/2$
-(using $\prod_{p \leq n}(1 - 1/p) \to 0$). For $n \geq a + 2$,
-$$\pi(n) \leq \frac{\varphi(a)}{a} \cdot n + \varphi(a) + \pi(a+1) + 1.$$
-Since $\varphi(a)/a < \varepsilon/2$, for $n$ large enough the constant terms are absorbed,
-giving $\pi(n) < \varepsilon n$. -/)
-  (latexEnv := "lemma")]
-lemma primeCounting_is_o_id :
-    IsLittleO .atTop (fun n ↦ (primeCounting n : ℝ)) (fun n ↦ (n : ℝ)) := by
-  refine isLittleO_iff.mpr fun ε hε ↦ ?_
-  obtain ⟨a, ha_ne_zero, ha_bound⟩ : ∃ a : ℕ, a ≠ 0 ∧ (a.totient : ℝ) / a < ε / 2 :=
-    exists_phi_div_self_lt (half_pos hε)
-  obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ n ≥ N,
-      (primeCounting' n : ℝ) ≤
-        (a.totient : ℝ) / a * n + (a.totient : ℝ) +
-        primeCounting' (a + 1) := by
-    refine ⟨a + 1 + 1, fun n hn ↦ ?_⟩
-    have := primeCounting'_add_le ha_ne_zero (lt_succ_self a) (n - (a + 1))
-    simp only [ne_eq, ge_iff_le, primeCounting'] at *
-    rw [div_mul_eq_mul_div, div_add', div_add', le_div_iff₀] <;> norm_cast <;> try positivity
-    rw [show a + 1 + (n - (a + 1)) = n by rw [add_tsub_cancel_of_le (by linarith)]] at this
-    nlinarith [Nat.zero_le (φ a), Nat.zero_le (count Nat.Prime (a + 1)),
-      Nat.zero_le ((n - (a + 1)) / a), Nat.div_mul_le_self (n - (a + 1)) a,
-      Nat.sub_add_cancel (by linarith : a + 1 ≤ n)]
-  have hN_primeCounting : ∀ᶠ n in .atTop, (primeCounting n : ℝ) ≤
-      (totient a : ℝ) / a * (n : ℝ) + (totient a : ℝ) + primeCounting' (a + 1) + 1 := by
-    simp only [ne_eq, ge_iff_le, primeCounting', primeCounting, Filter.eventually_atTop] at *
-    refine ⟨N + 1, fun b hb ↦ ?_⟩
-    specialize hN (b + 1) (by linarith)
-    simp_all only [count_succ, cast_add, cast_ite, cast_one, CharP.cast_eq_zero]
-    have h_phi_le : (φ a : ℝ) / a ≤ 1 := by
-      rw [div_le_iff₀ (cast_pos.mpr <| pos_of_ne_zero ha_ne_zero)]
-      simp [one_mul, totient_le a]
-    nlinarith
-  norm_num at *
-  obtain ⟨M, hM⟩ := hN_primeCounting
-  let C := (φ a : ℝ) + primeCounting' (a + 1) + 1
-  refine ⟨M + ⌈C / (ε / 2)⌉₊ + 1, fun n hn ↦ ?_⟩
-  have h_ceil := le_ceil (C / (ε / 2))
-  have h_cancel := mul_div_cancel₀ C (by positivity : ε / 2 ≠ 0)
-  have h_n_ge : (n : ℝ) ≥ M + ⌈C / (ε / 2)⌉₊ + 1 := by exact_mod_cast hn
-  nlinarith [hM n (by linarith)]
+  have hl : (fun x : ℝ ↦ log x ^ 2) =o[Filter.atTop] Real.sqrt := by
+    simpa only [← Real.sqrt_eq_rpow, Real.rpow_two] using
+      isLittleO_log_rpow_rpow_atTop 2 (show (0 : ℝ) < 1 / 2 by norm_num)
+  have hb := ((hl.const_mul_left ((M : ℝ) / Real.log 2)).comp_tendsto
+    (tendsto_natCast_atTop_atTop (R := ℝ))).bound hε
+  filter_upwards [hb] with n hn P hM hN
+  rw [hM, hN, Finset.sum_const, nsmul_eq_mul, Iic_eq_Icc, Nat.bot_eq_zero,
+    ← primesLE_eq_filter_Icc_zero, primesLE_card_eq_primeCounting]
+  simp only [Function.comp_apply, Real.norm_eq_abs, abs_of_nonneg (sqrt_nonneg _)] at hn
+  have hc : (primeCounting ⌊Real.sqrt n⌋₊ : ℝ) ≤ Real.sqrt n :=
+    (Nat.cast_le.mpr (primeCounting_le_self _)).trans (Nat.floor_le (sqrt_nonneg n))
+  have ht := mul_le_mul hc ((le_abs_self _).trans hn)
+    (by have : 0 < Real.log 2 := log_pos (by norm_num); positivity) (sqrt_nonneg _)
+  rw [mul_left_comm _ ε, Real.mul_self_sqrt (Nat.cast_nonneg n)] at ht
+  convert! ht using 1
+  ring
 
 lemma large_range_split (n L : ℕ) :
     Finset.Icc (n / L) n = insert (n / L) (Finset.Icc (n / L + 1) n) := by
@@ -2777,7 +2567,7 @@ theorem Params.initial.bound_score_4 (ε : ℝ) (hε : ε > 0) (L : ℕ) :
   have h_tendsto : Filter.Tendsto
       (fun n ↦ (primeCounting n : ℝ) * L * Real.log L / n)
       .atTop (nhds 0) := by
-    have := primeCounting_is_o_id
+    have := Chebyshev.primeCounting_isLittleO
     rw [isLittleO_iff_tendsto] at this
     · convert this.const_mul (L * Real.log L) using 2 <;> ring
     · aesop
@@ -2790,89 +2580,6 @@ theorem Params.initial.bound_score_4 (ε : ℝ) (hε : ε > 0) (L : ℕ) :
   exact le_trans (hn P hP hP') (by simpa [hP'] using hn')
 
 @[blueprint
-  "primeCounting-le-bound"
-  (statement := /-- For all $n \geq 2$, one has
-  $$\pi(n) \leq \sqrt{n} + \frac{2n \log 4}{\log n}.$$ -/)
-  (proof := /-- By Chebyshev's bound, $\prod_{p \leq n} p \leq 4^n$, so
-$\sum_{p \leq n} \log p \leq n \log 4$. The number of primes $p \leq \sqrt{n}$ is trivially
-at most $\sqrt{n}$. For primes $p > \sqrt{n}$, we have $\log p > \frac{1}{2} \log n$, hence
-$$\bigl(\pi(n) - \pi(\sqrt{n})\bigr) \cdot \tfrac{1}{2} \log n
-  < \sum_{\sqrt{n} < p \leq n} \log p \leq n \log 4,$$
-giving $\pi(n) - \pi(\sqrt{n}) < \frac{2n \log 4}{\log n}$. Adding $\pi(\sqrt{n}) \leq \sqrt{n}$
-yields the result. -/)
-  (latexEnv := "sublemma")]
-lemma primeCounting_le_bound (n : ℕ) (hn : 2 ≤ n) :
-    (Nat.primeCounting n : ℝ) ≤ Real.sqrt n + (2 * n * Real.log 4) / Real.log n := by
-  have h_sum_log_bound :
-      (∑ p ∈ filter Prime (Icc 1 n), Real.log p) ≤ n * Real.log 4 := by
-    have h_prod_le : (∏ p ∈ filter Prime (Icc 1 n), p : ℕ) ≤ 4 ^ n := by
-      convert primorial_le_four_pow n using 1; congr 1 with (_ | p) <;> aesop
-    have h_prod_le_real : (∏ p ∈ filter Prime (Icc 1 n), (p : ℝ)) ≤ 4 ^ n := by
-      rw [← cast_prod]; exact_mod_cast h_prod_le
-    rw [← log_prod fun x hx ↦ cast_ne_zero.mpr <| Nat.Prime.ne_zero <| by aesop]
-    have h_prod_pos : 0 < ∏ p ∈ filter Prime (Icc 1 n), (p : ℝ) :=
-      prod_pos fun p hp ↦ cast_pos.mpr <| Prime.pos <| by aesop
-    simpa using log_le_log h_prod_pos h_prod_le_real
-  have h_large_primes :
-      (∑ p ∈ filter Prime (Icc (⌊Real.sqrt n⌋₊ + 1) n), Real.log p) ≥
-      (primeCounting n - primeCounting ⌊Real.sqrt n⌋₊) * Real.log (Real.sqrt n) := by
-    have h_log_lower : ∀ p ∈ Finset.filter Prime (Icc (⌊Real.sqrt n⌋₊ + 1) n),
-        Real.log p ≥ Real.log (Real.sqrt n) := fun p hp ↦ log_le_log (by positivity)
-        (le_trans (lt_floor_add_one _ |> le_of_lt)
-          (mod_cast (Finset.mem_Icc.mp (mem_filter.mp hp).1).1))
-    refine le_trans ?_ (sum_le_sum h_log_lower)
-    norm_num [primeCounting, primeCounting', count_eq_card_filter_range]
-    rw [show Finset.filter Prime (Icc (n.sqrt + 1) n) =
-      Finset.filter Prime (range (n + 1)) \
-        filter Nat.Prime (range (n.sqrt + 1)) from ?_, card_sdiff]
-    · rw [cast_sub]
-      · rw [inter_eq_left.mpr
-          (filter_subset_filter _ <| range_mono <| succ_le_succ <| sqrt_le_self _)]
-      · exact card_mono inter_subset_right
-    · ext
-      simp [Finset.mem_Icc, Finset.mem_range, mem_sdiff]
-      grind
-  have h_combined :
-      (Nat.primeCounting n - Nat.primeCounting ⌊Real.sqrt n⌋₊) * Real.log (Real.sqrt n) ≤
-      n * Real.log 4 := by
-    refine le_trans h_large_primes <| h_sum_log_bound.trans' <| sum_le_sum_of_subset_of_nonneg ?_
-        (fun _ _ _ ↦ log_nonneg <| one_le_cast.mpr <| Prime.pos <| by aesop)
-    exact filter_subset_filter _ <| Icc_subset_Icc (succ_pos _) le_rfl
-  have h_trivial : primeCounting ⌊Real.sqrt n⌋₊ ≤ Real.sqrt n := by
-    have : primeCounting ⌊Real.sqrt n⌋₊ ≤ ⌊Real.sqrt n⌋₊ := by
-      rw [primeCounting, primeCounting', count_eq_card_filter_range]
-      calc (Finset.filter Prime (range (⌊Real.sqrt n⌋₊ + 1))).card
-          ≤ (Finset.Ico 2 (⌊Real.sqrt n⌋₊ + 1)).card :=
-            card_le_card fun x hx ↦ Finset.mem_Ico.mpr
-            ⟨Prime.two_le (mem_filter.mp hx).2, Finset.mem_range.mp (mem_filter.mp hx).1⟩
-        _ ≤ ⌊Real.sqrt n⌋₊ := by simp
-    exact le_trans (cast_le.mpr this) (floor_le (sqrt_nonneg _))
-  rw [log_sqrt (cast_nonneg _)] at h_combined
-  rw [add_div', le_div_iff₀] <;> nlinarith [log_pos <| show (n : ℝ) > 1 by norm_cast,
-    log_le_sub_one_of_pos <| show (n : ℝ) > 0 by positivity]
-
-/-- The ratio `π(n) / n → 0` as `n → ∞`. -/
-lemma tendsto_primeCounting_div_id_zero :
-    Filter.Tendsto (fun n ↦ (Nat.primeCounting n : ℝ) / n) .atTop (nhds 0) := by
-  have h_upper_bound : ∀ n : ℕ, 2 ≤ n →
-      (primeCounting n : ℝ) / n ≤
-        Real.sqrt n / n + (2 * Real.log 4) / Real.log n := by
-    intro n hn
-    rw [div_le_iff₀ (by positivity)]
-    convert! primeCounting_le_bound n hn using 1
-    · ring_nf; norm_num [show n ≠ 0 by positivity]
-  have h_tendsto : Filter.Tendsto
-      (fun n : ℕ ↦ .sqrt n / n + (2 * Real.log 4) / Real.log n)
-      .atTop (nhds 0) := by
-    have h1 : Filter.Tendsto (fun n : ℕ ↦ Real.sqrt n / n) .atTop (nhds 0) := by
-      simpa [sqrt_div_self] using tendsto_inv_atTop_nhds_zero_nat.sqrt
-    have h2 : Filter.Tendsto (fun n : ℕ ↦ (2 * Real.log 4) / Real.log n) .atTop (nhds 0) :=
-      tendsto_const_nhds.div_atTop (tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
-    simpa using h1.add h2
-  exact squeeze_zero_norm' (Filter.eventually_atTop.mpr ⟨2, fun n hn ↦ by
-    rw [norm_of_nonneg (by positivity)]; exact h_upper_bound n hn⟩) h_tendsto
-
-@[blueprint
   "bound-score-5"
   (statement := /-- If $n$ sufficiently large depending on $M, L, \varepsilon$, then
 $\sum_{p \leq L} (M \log n + M L \pi(n)) \log L \leq \varepsilon n$. -/)
@@ -2883,37 +2590,17 @@ theorem Params.initial.bound_score_5 (ε : ℝ) (hε : ε > 0) (M L : ℕ) :
     ∀ᶠ n in Filter.atTop, ∀ P : Params,
       P.M = M → P.L = L → P.n = n → ∑ _p ∈ Finset.filter (·.Prime) (Finset.Iic P.L),
           (P.M * Real.log P.n + P.M * P.L^2 * primeCounting P.n) * Real.log P.L ≤ ε * P.n := by
-  have tendsto_log_div_atTop : Filter.Tendsto
-      (fun n : ℕ ↦ Real.log n / (n : ℝ)) .atTop (nhds 0) := by
-    suffices h : Filter.Tendsto
-        (fun y : ℝ ↦ y * Real.log (1 / y))
-        (.map (1 / ·) .atTop) (nhds 0) by
-      exact (h.comp (Filter.map_mono tendsto_natCast_atTop_atTop)).congr fun _ ↦ by grind
-    norm_num at *
-    exact tendsto_nhdsWithin_of_tendsto_nhds
-      (by simpa using Real.continuous_mul_log.fun_neg.tendsto 0)
-  have h_pi_div_n_zero : Filter.Tendsto (fun n : ℕ ↦ (Nat.primeCounting n : ℝ) / n)
-      .atTop (nhds 0) := tendsto_primeCounting_div_id_zero
-  have h_sum_bound : Filter.Tendsto (fun n : ℕ ↦
-      ((Nat.primeCounting L : ℝ) * (M * Real.log n + M * L ^ 2 * (Nat.primeCounting n : ℝ)) *
-        Real.log L) / n) .atTop (nhds 0) := by
-    convert Filter.Tendsto.const_mul ((primeCounting L : ℝ) * M * Real.log L)
-      ((tendsto_log_div_atTop.const_mul 1).add
-        (h_pi_div_n_zero.const_mul (L ^ 2 : ℝ))) using 2 <;>
-      ring
-  filter_upwards [h_sum_bound.eventually (gt_mem_nhds hε),
-    Filter.eventually_gt_atTop 0] with n hn hn' P hM hL hn''
-  rw [div_lt_iff₀ (by positivity)] at hn
-  simp_all only [gt_iff_lt, mul_comm, mul_left_comm, mul_add, mul_assoc, sum_const]
-  convert! hn.le using 1
-  · norm_num [primeCounting]
-    ring_nf
-    rw [primeCounting', count_eq_card_filter_range]
-    norm_num [add_comm, Finset.sum_range_succ]
-    ring_nf
-    rw [show count Nat.Prime (1 + L) = (Finset.filter Nat.Prime (Iic L)).card from ?_]
-    · ring_nf
-    · rw [count_eq_card_filter_range, add_comm, range_eq_Ico]; rfl
+  have hlog := Real.isLittleO_log_id_atTop.comp_tendsto
+    (tendsto_natCast_atTop_atTop (R := ℝ))
+  have ho := (hlog.const_mul_left (M : ℝ)).add
+    (Chebyshev.primeCounting_isLittleO.const_mul_left ((M : ℝ) * L ^ 2))
+  have hb := ((ho.const_mul_left (Real.log L)).const_mul_left (primeCounting L : ℝ)).bound hε
+  filter_upwards [hb] with n hn P hM hL hN
+  rw [hM, hL, hN, Finset.sum_const, nsmul_eq_mul, Iic_eq_Icc, Nat.bot_eq_zero,
+    ← primesLE_eq_filter_Icc_zero, primesLE_card_eq_primeCounting, mul_comm _ (Real.log L)]
+  simp only [Function.comp_apply, id_eq, Real.norm_eq_abs,
+    abs_of_nonneg (Nat.cast_nonneg n : (0 : ℝ) ≤ n)] at hn
+  exact (le_abs_self _).trans hn
 
 @[blueprint
   "initial-score"
@@ -3006,7 +2693,7 @@ theorem Params.initial.score (ε : ℝ) (hε : ε > 0) :
     _ ≤ ε * P.n / 5 + ε * P.n / 5 + ε * P.n / 5 +
           (ε * P.n / 10 + ε * P.n / 10) + ε * P.n / 5 := by
         gcongr <;> first | exact hM.2 P rfl | exact hn2 P rfl rfl rfl |
-          exact hn3 P rfl rfl | exact h_large | exact hn5 P rfl rfl rfl
+          exact hn3 P rfl rfl | exact hn5 P rfl rfl rfl
     _ = ε * n := by ring
 
 @[blueprint

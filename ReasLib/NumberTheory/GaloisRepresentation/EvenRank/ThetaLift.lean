@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.LocalGL.Tadic.ChainLemma
 import ReasLib.NumberTheory.GaloisRepresentation.LocalGlobal.LocalTranslates
 import ReasLib.RepresentationTheory.Weil.CompactLift.RallisFormula
@@ -54,7 +59,7 @@ lemma exists_theta_lift_heckePoly {E n} [Field E] [CMType E] [WeilData E] [Finty
     erw [weilMatrixCoeff, pairWeil_apply, onHom_fin, omega_finHeisOp, omega_vacElem,
       ← dataInner_finHeisOp _ (-matToVec (z • x))]; simp
     erw [← projOn_vacElem, dataInner_projOn, map_projOn_eq_const _ (projOn _ ⊤ ∘L finHeisOp .. ∘L
-      _), map_zero] <;> simp [rep_apply_apply]; intro u _ q; have q p := q (ρ p)
+      _), map_zero] <;> simp [MonoidHom.apply_apply_eq_mul]; intro u _ q; have q p := q (ρ p)
     simp [*, mulVec_eq_sum, sum_prod_type, mul_add, ← add_assoc] at q
     have K i j := mem_Ô.2 fun w ↦ (Finite.exists_max (v <| D · j w)).rec fun p a ↦ (a i).trans
       (not_lt.1 fun h ↦ h.not_ge (v.map_sub_le ((c w (by simpa [h.pos] using ((((v.comap (evalAt

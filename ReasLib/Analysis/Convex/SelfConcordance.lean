@@ -2,9 +2,12 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
+
+import ReasLib.Analysis.InnerProductSpace.Positive
 
 public import ReasLib.Analysis.Calculus.DiagonalFDeriv
 public import ReasLib.Analysis.Calculus.Gradient.DirectionalSlice
@@ -90,14 +93,10 @@ the product of their Hessian local norms. -/
 theorem abs_inner_hessian_le_localNorm_mul
     {f : E₁ → ℝ} {x u v : E₁} (hH : (hessian f x).IsPositive) :
     |inner ℝ (hessian f x u) v| ≤ ‖u‖[f; x] * ‖v‖[f; x] := by
-  let B : LinearMap.BilinForm ℝ E₁ := ((innerSL ℝ).comp (hessian f x)).toBilinForm
-  have hB_nonneg (a : E₁) : 0 ≤ B a a := hH.inner_nonneg_left a
-  have hB_symm : LinearMap.IsSymm B := by
-    rw [← LinearMap.BilinForm.isSymm_iff]
-    exact ⟨fun a b ↦ (hH.isSymmetric a b).trans (real_inner_comm _ _)⟩
-  have hsq := B.apply_sq_le_of_symm hB_nonneg hB_symm u v
-  change inner ℝ (hessian f x u) v ^ 2 ≤
-    inner ℝ (hessian f x u) u * inner ℝ (hessian f x v) v at hsq
+  have hsq : inner ℝ (hessian f x u) v ^ 2 ≤
+      inner ℝ (hessian f x u) u * inner ℝ (hessian f x v) v := by
+    simpa only [Real.norm_eq_abs, sq_abs, RCLike.re_to_real, ContinuousLinearMap.coe_coe] using
+      hH.toLinearMap.norm_inner_map_sq_le u v
   have hdiag (a : E₁) : ‖a‖[f; x] ^ 2 = inner ℝ (hessian f x a) a := by
     rw [hessianLocalNorm_def, Real.sq_sqrt (hH.inner_nonneg_right a)]
     exact real_inner_comm _ _

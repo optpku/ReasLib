@@ -2,12 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.RingTheory.NoetherNormalization
-public import ReasLib.RingTheory.KrullDimension.FiniteType.Local
+public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+public import Mathlib.RingTheory.Ideal.Height
+public import Mathlib.RingTheory.KrullDimension.LocalRing
+public import Mathlib.RingTheory.DedekindDomain.Basic
+public import ReasLib.RingTheory.LocalRing.ResidueField.Transcendence
+public import ReasLib.Topology.KrullDimension.Equidimensional
+public import ReasLib.Topology.KrullDimension.Local
 
 @[expose] public section
 

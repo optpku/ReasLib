@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.SecondOrderExistence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.Absorption
 
@@ -33,8 +39,8 @@ def IsAdaptedLowRegularitySolution (g₀ : SmoothRiemannianMetric I M)
     (Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ) : Prop :=
   IsLowRegularitySolutionAt (I := I) (M := M) (δ := δ) (Ctop := Ctop) (B0 := B0)
       (B1 := B1) (D := D) (ρ := ρ) (P := P) g₀ hT hT1 fLo Rcap ∧
-    HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ Ctop₂ Kr2 Kr1 Kcap ∧
-    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstants (I := I) (M := M) g₀ A B ∧
+    HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ g₀ Ctop₂ Kr2 Kr1 Kcap ∧
+    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstants (I := I) (M := M) g₀ g₀ A B ∧
       Ctop₂ * Kcap ≤ A ∧ Kr2 + Kr1 ≤ B ∧
       ∃ ε : ℝ, 0 < ε ∧
         A * (δ / (1 - δ) ^ 2) +
@@ -68,7 +74,7 @@ theorem IsAdaptedLowRegularitySolution.toHasGalerkinEnergyThreeBound {g₀ : Smo
     (h : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
       g₀ hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
-    HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ Ctop₂ Kr2 Kr1 Kcap :=
+    HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ g₀ Ctop₂ Kr2 Kr1 Kcap :=
   h.2.1
 
 theorem IsAdaptedLowRegularitySolution.exists_absorption_constants_and_margin {g₀ : SmoothRiemannianMetric I M}
@@ -78,7 +84,7 @@ theorem IsAdaptedLowRegularitySolution.exists_absorption_constants_and_margin {g
     (h : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
       (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
       g₀ hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
-    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstants (I := I) (M := M) g₀ A B ∧
+    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstants (I := I) (M := M) g₀ g₀ A B ∧
       Ctop₂ * Kcap ≤ A ∧ Kr2 + Kr1 ≤ B ∧
       ∃ ε : ℝ, 0 < ε ∧
         A * (δ / (1 - δ) ^ 2) +
@@ -199,7 +205,7 @@ theorem exists_adapted_lowRegularity_solution_parameters_with_contraction_thresh
                 IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
                   (B0 := B0) (B1 := B1) (D := D) (ρ := ρout) (P := P)
                   g hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap := by
-  obtain ⟨A, B, hgate⟩ := exists_energy_ladder_absorption_constants (I := I) (M := M) hDim g
+  obtain ⟨A, B, hgate⟩ := exists_energy_ladder_absorption_constants (I := I) (M := M) hDim g g
   obtain ⟨Ctop₂, Kr2, Kr1, Kcap, hord, hA, hB⟩ := hgate.2.2.1
   obtain ⟨δ, Rabs, ε, hδ, hδ3, hRabs, hε, hbudget⟩ :=
     exists_absorption_radius_and_margin hgate.1 hgate.2.1

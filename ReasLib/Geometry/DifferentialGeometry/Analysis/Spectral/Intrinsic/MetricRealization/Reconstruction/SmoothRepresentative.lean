@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.HeatOutput
 open DifferentialGeometry.Geometry.Curvature
 
@@ -63,15 +69,8 @@ theorem spectralWeighted_summable_of_mem (g : SmoothRiemannianMetric I M)
       tensorSobolevWeight (I := I) (M := M) i σ *
         (spectralCoeff (I := I) (M := M) g r s u i) ^ 2) := by
   obtain ⟨v, hv⟩ := h_mem σ hσ
-  have hsumm := v.weighted_summable
-  have h_eq :
-      (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
-        tensorSobolevWeight (I := I) (M := M) i σ * (v.coeff i) ^ 2) =
-      (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-        (spectralCoeff (I := I) (M := M) g r s u i) ^ 2) := by
-    funext i
-    rw [tensorHs_coeff_eq_spectralCoeff_of_toL2_eq (I := I) (M := M) g r s u hσ v hv i]
-  rwa [h_eq] at hsumm
+  simpa only [tensorHs_coeff_eq_spectralCoeff_of_toL2_eq g r s u hσ v hv] using
+    v.weighted_summable
 
 theorem chosenTensorHs_zero_coeff_eq (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : TensorL2 r s g) (h_mem : MemAllTensorHs (I := I) (M := M) g r s u)
@@ -112,84 +111,20 @@ def EigenvalueTailSummable (g : SmoothRiemannianMetric I M) (r s : ℕ) : Prop :
     Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p))
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma eigenvalueTail_eq_weight
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (p : ℝ)
-    (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) :
-    (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p) =
-      tensorSobolevWeight (I := I) (M := M) i (-p) := rfl
-
-theorem spectralCoeff_weightedPow_summable
+/-- The tail estimate at p gives a summable order-k majorant as soon
+as the field belongs to H^(k+p). -/
+theorem spectralCoeff_frequency_summable
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
-    (h_mem : MemAllTensorHs (I := I) (M := M) g r s u)
-    (h_tail : EigenvalueTailSummable (I := I) (M := M) g r s)
-    (N : ℕ) :
-    Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
-      |spectralCoeff (I := I) (M := M) g r s u i| *
-        tensorSobolevWeight (I := I) (M := M) i (N : ℝ)) := by
-  obtain ⟨p, hp_pos, h_tail_p⟩ := h_tail
-  have hp_nonneg : (0 : ℝ) ≤ p := hp_pos.le
-  have hσ_nonneg : (0 : ℝ) ≤ 2 * (N : ℝ) + p := by positivity
-  have h_spec :
-      Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
-        tensorSobolevWeight (I := I) (M := M) i (2 * (N : ℝ) + p) *
-          (spectralCoeff (I := I) (M := M) g r s u i) ^ 2) :=
-    spectralWeighted_summable_of_mem (I := I) (M := M) g r s u h_mem hσ_nonneg
-  have h_tailp :
-      Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
-        tensorSobolevWeight (I := I) (M := M) i (-p)) := by
-    simpa only [eigenvalueTail_eq_weight] using h_tail_p
-  have h_dom :
-      Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s =>
-        (1 / 2) * (tensorSobolevWeight (I := I) (M := M) i (2 * (N : ℝ) + p) *
-            (spectralCoeff (I := I) (M := M) g r s u i) ^ 2) +
-          (1 / 2) * tensorSobolevWeight (I := I) (M := M) i (-p)) :=
-    (h_spec.mul_left _).add (h_tailp.mul_left _)
-  refine Summable.of_nonneg_of_le ?_ ?_ h_dom
-  · intro i
-    have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (N : ℝ) :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i (N : ℝ)
-    positivity
-  · intro i
-    set c := spectralCoeff (I := I) (M := M) g r s u i with hc_def
-    set wN := tensorSobolevWeight (I := I) (M := M) i (N : ℝ) with hwN_def
-    have hwN_nonneg : 0 ≤ wN := tensorSobolevWeight_nonneg (I := I) (M := M) i (N : ℝ)
-    have hwp_pos : 0 < tensorSobolevWeight (I := I) (M := M) i p :=
-      tensorSobolevWeight_pos (I := I) (M := M) i p
-    have h_split :
-        tensorSobolevWeight (I := I) (M := M) i (2 * (N : ℝ) + p) =
-          wN * wN * tensorSobolevWeight (I := I) (M := M) i p := by
-      rw [hwN_def]
-      rw [show (2 * (N : ℝ) + p) = ((N : ℝ) + (N : ℝ)) + p by ring,
-        TensorHs.tensorSobolevWeight_add (I := I) (M := M) i ((N : ℝ) + (N : ℝ)) p,
-        TensorHs.tensorSobolevWeight_add (I := I) (M := M) i (N : ℝ) (N : ℝ)]
-    have h_neg :
-        tensorSobolevWeight (I := I) (M := M) i (-p) =
-          (tensorSobolevWeight (I := I) (M := M) i p)⁻¹ :=
-      TensorHs.tensorSobolevWeight_neg (I := I) (M := M) i p
-    set wp := tensorSobolevWeight (I := I) (M := M) i p with hwp_def
-    rw [h_split, h_neg]
-    have hwp_ne : wp ≠ 0 := ne_of_gt hwp_pos
-    have key : 2 * (|c| * wN) ≤ wN * wN * wp * c ^ 2 + wp⁻¹ := by
-      set a := Real.sqrt wp with ha_def
-      have hsqrt_sq : a ^ 2 = wp := Real.sq_sqrt (le_of_lt hwp_pos)
-      have hsqrt_pos : 0 < a := Real.sqrt_pos.mpr hwp_pos
-      have hsqrt_ne : a ≠ 0 := ne_of_gt hsqrt_pos
-      have hc_sq : c ^ 2 = |c| ^ 2 := (sq_abs c).symm
-      have h_amgm : 2 * (a * wN * |c|) * a⁻¹ ≤ (a * wN * |c|) ^ 2 + a⁻¹ ^ 2 :=
-        two_mul_le_add_sq (a * wN * |c|) a⁻¹
-      have hinv_mul : a⁻¹ * a = 1 := inv_mul_cancel₀ hsqrt_ne
-      have hinv_sq : a⁻¹ ^ 2 = wp⁻¹ := by rw [inv_pow, hsqrt_sq]
-      have hcross : 2 * (a * wN * |c|) * a⁻¹ = 2 * (|c| * wN) := by
-        have : a * wN * |c| * a⁻¹ = (a⁻¹ * a) * (wN * |c|) := by ring
-        rw [show 2 * (a * wN * |c|) * a⁻¹ = 2 * (a * wN * |c| * a⁻¹) by ring,
-          this, hinv_mul, one_mul]
-        ring
-      have hlead : (a * wN * |c|) ^ 2 = wN * wN * wp * c ^ 2 := by
-        rw [mul_pow, mul_pow, hsqrt_sq, ← hc_sq]; ring
-      rw [hcross, hlead, hinv_sq] at h_amgm
-      exact h_amgm
-    nlinarith [key, hwN_nonneg, abs_nonneg c, hwp_pos.le]
+    {p : ℝ} (hs : Summable (fun i : TensorSpectral.TensorEigenIdx (I := I) g r s =>
+      tensorSobolevWeight i (-p))) (k : ℕ) (hσ : 0 ≤ (k : ℝ) + p)
+    (v : TensorHs g r s ((k : ℝ) + p))
+    (hv : tensorHsToL2 (tensorResolventL2_isCompactOperator g r s) hσ v = u) :
+    Summable (fun i => |spectralCoeff g r s u i| * i.fst.frequency ^ k) := by
+  have H := (v.weighted_abs_summable_and_le hs
+    (t := (k : ℝ) / 2) (by ring)).1
+  exact H.congr fun i => by
+    rw [tensorHs_coeff_eq_spectralCoeff_of_toL2_eq g r s u hσ v hv,
+      tensorSobolevWeight_half_natCast]
 
 def TensorSuperCriticalReconstruct (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     Prop :=
@@ -205,7 +140,7 @@ def SpectralChartRegularity (g : SmoothRiemannianMetric I M) (r s : ℕ) : Prop 
   ∀ u : TensorL2 r s g, MemAllTensorHs (I := I) (M := M) g r s u →
     ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := Module.finrank ℝ E) (2 * k) 2
+        (d := Module.finrank ℝ E) k 2
         (fun y => (tensorL2ChartComponent (I := I) (M := M) g r s u α P₀ y))
         (chartTargetEuclid (I := I) (M := M) α)
 
@@ -215,8 +150,7 @@ theorem spectralSmooth_realizesAsSmooth_of_reduction
     (h_recon : TensorSuperCriticalReconstruct (I := I) (M := M) g r s) :
     SpectralSmoothRealizesAsSmooth (I := I) (M := M) g r s := by
   intro u h_mem
-  have h_memAll : MemAllTensorHs (I := I) (M := M) g r s u := h_mem
-  exact h_recon u (fun k α P₀ => h_regularity u h_memAll k α P₀)
+  exact h_recon u (fun k α P₀ => h_regularity u h_mem (2 * k) α P₀)
 
 end MetricRealization
 end Spectral

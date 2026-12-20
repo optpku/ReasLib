@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.AllOrder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.MixedDerivativeH5Bounds
 
@@ -22,8 +28,8 @@ open DifferentialGeometry.Analysis.Elliptic
   (exists_iteratedCovGrad_pointwiseTensorCurv_l2Norm_le)
 open DifferentialGeometry.Analysis.Spectral
   (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs cc_h1_jet_sq deTurckMetricPrincipalDefectTotal smooth_cc_tensor_h1_norm_sq_eq_covariant_jet hsJet_le
-    iteratedCovGrad_comp_norm norm_ccHs_eq_smoothHs oneMinusConnLapSmooth one_minus_connection_laplacian_squared_pairing_h3_h1_bound
-    smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap)
+    oneMinusConnLapSmooth ccTensorToHs_odd_pair_le
+    ccTensorToHs_add_two_mul_norm_eq_oneMinusIter)
 open DifferentialGeometry.Geometry.Curvature (pointwiseTensorCurv)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -93,13 +99,13 @@ private theorem defect_arg_h1_fixed
         ‖iteratedCovGrad (I := I) g 0 2 1 T‖ := by
     rw [hDT_eq]
     simpa only [Nat.reduceAdd] using
-      (iteratedCovGrad_comp_norm (I := I) (M := M) g 2 1 0 T)
+      (Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 1 0 T)
   have hDT1 :
       ‖iteratedCovGrad (I := I) g 0 3 1 DT‖ =
         ‖iteratedCovGrad (I := I) g 0 2 2 T‖ := by
     rw [hDT_eq]
     simpa only [Nat.reduceAdd] using
-      (iteratedCovGrad_comp_norm (I := I) (M := M) g 2 1 1 T)
+      (Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 1 1 T)
   have hDT0' : ‖DT‖ =
       ‖iteratedCovGrad (I := I) g 0 2 1 T‖ := by
     simpa only [iteratedCovGrad_zero] using hDT0
@@ -108,7 +114,7 @@ private theorem defect_arg_h1_fixed
         ‖iteratedCovGrad (I := I) g 0 2 3 T‖ := by
     rw [hDT_eq]
     simpa only [Nat.reduceAdd] using
-      (iteratedCovGrad_comp_norm (I := I) (M := M) g 2 1 2 T)
+      (Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 1 2 T)
   have hDT2 :
       (∑ j ∈ Finset.range 2,
         ‖iteratedCovGrad (I := I) g 0 3 j DT‖) ≤ S := by
@@ -145,8 +151,7 @@ private theorem defect_arg_h1_fixed
     calc
       _ = ‖iteratedCovGrad (I := I) g 0 3 2 R2‖ := by
         rw [houter, hAeq]
-        simpa only [Nat.reduceAdd] using iteratedCovGrad_comp_norm
-          (I := I) (M := M) g 3 1 1 R2
+        simpa only [Nat.reduceAdd] using Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 3 1 1 R2
       _ ≤ K2 2 * S := by simpa only [R2] using hcurv2 2 T
   have hB0 : ‖B‖ ≤ K3 0 * S := by
     calc
@@ -311,16 +316,10 @@ theorem curvature_commutator_pairing_h5_uniform_bound
       norm_nonneg (⟨Y⟩ : SmoothCcTensorH1 g 0 2)]
   have hshift :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ = z := by
-    dsimp only [z]
-    rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
-    have h := (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-      (I := I) (M := M) g 3 T).symm
-    have hthree : ((3 : ℕ) : ℝ) = (3 : ℝ) := by norm_num
-    have hfive : (((3 + 2 : ℕ) : ℝ)) = (5 : ℝ) := by norm_num
-    rw [hthree, hfive] at h
-    simpa only [W] using h
-  have hpair := one_minus_connection_laplacian_squared_pairing_h3_h1_bound
-    (I := I) (M := M) g W Y
+    exact (ccTensorToHs_add_two_mul_norm_eq_oneMinusIter g 3 1 T).symm
+  have hpair := ccTensorToHs_odd_pair_le g 1 0 W Y
+  rw [show ((1 + 2 * 1 : ℕ) : ℝ) = 3 by norm_num,
+    show ((1 + 2 * 0 : ℕ) : ℝ) = 1 by norm_num] at hpair
   change
     |tensorL2Inner (I := I) (M := M) g 0 2
       (oneMinusConnLapSmooth (I := I) g 0 2

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 
 set_option autoImplicit false
@@ -138,9 +144,7 @@ private theorem metricDerivNorm_eq_sqrt_normSq_iterCov {M : Type*} [TopologicalS
       Real.sqrt (normSq0S R x (2 + q)
         (iterCov R 2 (metricTensorField A - metricTensorField B) q x)) := by
   classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis R x
-  exact metricDerivNorm_eq_iterCov A B R q b
-    (metricInverseInBasis_identity_of_orthonormal R b hb)
+  exact metricDerivNorm_eq_iterCov A B R q
 
 theorem exists_manifold_uniform_metric_deriv_norm_reference_bound
     (p : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B) :

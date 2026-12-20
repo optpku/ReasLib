@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KyFanBarrier
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Barrier
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Boundary.SmoothAnnulus
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.InitialData
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
-import ReasLib.Geometry.DifferentialGeometry.Analysis.FiniteDimensional.Rank
+import ReasLib.Analysis.Normed.Operator.Rank
 import ReasLib.Geometry.DifferentialGeometry.Topology.ConnectedCompactNeighborhood
 import ReasLib.Geometry.DifferentialGeometry.Topology.Order.LevelSetPartition
 import Mathlib.Geometry.Manifold.BumpFunction

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
 open DifferentialGeometry.Geometry.Curvature
 
@@ -77,15 +83,7 @@ theorem chartPushedRaw_chartAtlasPOU_contDiffOn (α : M) :
     ContDiffOn ℝ ∞
       (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ))
       (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hPOU_global : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-    (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff
-  have hPOU_source : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-      ((chartAt H α).source) :=
-    hPOU_global.contMDiffOn
-  exact chartPushedRaw_bump_contDiffOn (I := I) (M := M) α hPOU_source
+  exact contDiffOn_chartPushedRaw α (chartAtlasPOU I M α).contMDiff.contMDiffOn
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem differentiableAt_chartPushedRaw_chartAtlasPOU
@@ -119,6 +117,24 @@ theorem differentiableAt_chartPushedRaw_tensorChartComponentRaw
       g r s S α Idx Jdx y hy).contDiffAt (hopen.mem_nhds hy)
   exact hcontDiffAt.differentiableAt (by decide)
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
+/-- A single product rule for every localized tensor component. Only
+differentiability of the weight at the point under consideration is needed. -/
+theorem euclidPartial_localizedTensorChartComponent
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g r s) (α : M)
+    (χ : M → ℝ) (Idx : Fin r → Fin (Module.finrank ℝ E))
+    (Jdx : Fin s → Fin (Module.finrank ℝ E)) (k : Fin (Module.finrank ℝ E))
+    {y : EuclN E} (hy : y ∈ chartTargetEuclid (I := I) α)
+    (hχ : DifferentiableAt ℝ (chartPushedRaw I α χ) y) :
+    euclidPartial (E := E) k (localizedTensorChartComponent g r s α χ Idx Jdx S) y =
+      euclidPartial (E := E) k (chartPushedRaw I α χ) y *
+        chartPushedRaw I α (tensorChartComponentRaw g r s S α Idx Jdx) y +
+      chartPushedRaw I α χ y * euclidPartial (E := E) k
+        (chartPushedRaw I α (tensorChartComponentRaw g r s S α Idx Jdx)) y := by
+  rw [localizedTensorChartComponent_apply]
+  exact euclidPartial_mul (E := E) k hχ
+    (differentiableAt_chartPushedRaw_tensorChartComponentRaw g r s S α Idx Jdx hy)
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem chartPushedRaw_pou_mul_euclidPartial_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g r s) (α : M)
@@ -139,33 +155,10 @@ theorem chartPushedRaw_pou_mul_euclidPartial_eq
             * chartPushedRaw I α
                 (tensorChartComponentRaw (I := I) (M := M)
                   g r s S α Idx Jdx) y := by
-  classical
-  set P : EuclN E → ℝ :=
-    chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hP_def
-  set R : EuclN E → ℝ :=
-    chartPushedRaw I α
-      (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) with hR_def
-  have h_component_deriv :
-      euclidPartial (E := E) k
-          (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) y =
-        euclidPartial (E := E) k (fun z : EuclN E => P z * R z) y := by
-    rw [euclidPartial_def, euclidPartial_def]
-    congr 1
-    exact Filter.EventuallyEq.fderiv_eq
-      (tensorChartComponent_eventuallyEq_chartPushedRaw_pou_mul_chartPushedRaw
-        (I := I) (M := M) g r s S α Idx Jdx hy)
-  have hP_diff : DifferentiableAt ℝ P y :=
-    differentiableAt_chartPushedRaw_chartAtlasPOU (I := I) (M := M) α hy
-  have hR_diff : DifferentiableAt ℝ R y :=
-    differentiableAt_chartPushedRaw_tensorChartComponentRaw
-      (I := I) (M := M) g r s S α Idx Jdx hy
-  have h_leibniz :
-      euclidPartial (E := E) k (fun z : EuclN E => P z * R z) y =
-        euclidPartial (E := E) k P y * R y +
-          P y * euclidPartial (E := E) k R y :=
-    euclidPartial_mul (E := E) k hP_diff hR_diff
-  rw [h_component_deriv, h_leibniz]
-  ring
+  apply eq_sub_iff_add_eq.mpr
+  rw [add_comm]
+  exact (euclidPartial_localizedTensorChartComponent g r s S α (chartAtlasPOU I M α)
+    Idx Jdx k hy (differentiableAt_chartPushedRaw_chartAtlasPOU α hy)).symm
 
 end TensorSpectral
 end Parabolic

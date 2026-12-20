@@ -1,5 +1,11 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.DeTurckNonlinearity
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Retag
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.DeTurckNonlinearity
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -37,9 +43,8 @@ theorem deTurckRicciRHS_symm
         (smoothRiemannianMetricToInfty (I := I) g_bg)) x v w]
 
 noncomputable def deTurckRHSSectionBackground (g_bg g : SmoothRiemannianMetric I M) :
-    DifferentialGeometry.Integral.L2.SmoothCcTensor g_bg 0 2 where
-  toSection := (deTurckRHSSection (I := I) g_bg g).toSection
-  hasCompactSupport := (deTurckRHSSection (I := I) g_bg g).hasCompactSupport
+    DifferentialGeometry.Integral.L2.SmoothCcTensor g_bg 0 2 :=
+  DifferentialGeometry.Integral.L2.SmoothCcTensor.retagEquiv g g_bg 0 2 (deTurckRHSSection g_bg g)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

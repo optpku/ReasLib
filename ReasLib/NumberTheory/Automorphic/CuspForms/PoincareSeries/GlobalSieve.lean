@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.Adeles.FinitePlaceDensity
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.NearTerms
 import ReasLib.NumberTheory.Adelic.CuspForms.RealConvolution

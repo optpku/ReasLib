@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Convolution.Range
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.BallBoundary
@@ -174,7 +181,7 @@ theorem tendsto_eLpNorm_partial_retracted_convolution_sub_weakGrad_on_ball
         WithLp.toLp 2 (fun i => (hf i).weakGrad x j))
       2 (volume.restrict (Metric.ball c a))) atTop (𝓝 0) := by
   obtain ⟨R, hR, hRc, hReq, C, _, hC⟩ :=
-    Analysis.exists_contDiff_extension_fderiv_bound hK hU hKU r hr
+    hr.exists_extension_fderiv_le hK hU hKU (by simp)
   let S := Metric.closedBall c a
   let B := Metric.ball c a
   have hBΩ : B ⊆ Ω := Metric.ball_subset_closedBall.trans hball
@@ -274,7 +281,7 @@ theorem tendsto_eLpNorm_retracted_convolution_sub_on_compact
         ⋆[lsmul ℝ ℝ, volume] (Ω.indicator f)) x) - f x)
       2 (volume.restrict S)) atTop (𝓝 0) := by
   obtain ⟨R, hR, hRc, hReq, _, _, _⟩ :=
-    Analysis.exists_contDiff_extension_fderiv_bound hK hU hKU r hr
+    hr.exists_extension_fderiv_le hK hU hKU (by simp)
   let φ (n : ℕ) := mollifierBumpEps (d := 2) (hε n)
   let v (n : ℕ) := (φ n).normed volume ⋆[lsmul ℝ ℝ, volume] (Ω.indicator f)
   have hfm : MemLp f 2 (volume.restrict Ω) := MemLp.of_eval_piLp fun i => (hf i).memLp

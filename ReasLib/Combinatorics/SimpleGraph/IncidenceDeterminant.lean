@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -157,7 +159,7 @@ private noncomputable def cycle_edge_equiv (hcycle_len : 3 ≤ n) : Fin n ≃ (c
 private lemma finRotate_castSucc (i : Fin n) : finRotate (n + 1) i.castSucc = i.succ := by
   apply Fin.ext
   have hne_last : i.castSucc ≠ Fin.last n := Fin.ne_last_of_lt i.castSucc_lt_last
-  rw [coe_finRotate, if_neg hne_last]
+  rw [coe_finRotate, ite_eq_right hne_last]
   simp
 
 /-- The standard square cycle-incidence matrix with columns indexed by consecutive edges. -/
@@ -183,7 +185,7 @@ private lemma cycle_square_matrix_first_row_zero_off_endpoints {m : ℕ} {j : Fi
     cycle_square_matrix (m + 2) 0 j = 0 := by
   -- Away from the two endpoint columns, neither defining disjunct for a `1` entry can occur.
   rw [cycle_square_matrix]
-  apply if_neg
+  apply ite_eq_right
   rintro (hdiag | hrotate)
   · exact hj0 hdiag.symm
   · have hval : (0 : ℕ) = (finRotate (m + 2) j : ℕ) := congrArg Fin.val hrotate
@@ -196,7 +198,7 @@ private lemma cycle_square_matrix_minor_zero_lower_entry_vanishes_above_diagonal
     ((cycle_square_matrix (n + 1)).submatrix Fin.succ Fin.succ) i j = 0 := by
   -- Above the diagonal, the lower minor misses both the diagonal and rotated branches.
   rw [Matrix.submatrix_apply, cycle_square_matrix]
-  apply if_neg
+  apply ite_eq_right
   rintro (hdiag | hrotate)
   · exact hij.ne ((Fin.succ_injective _) hdiag)
   · have hval : (i.succ : ℕ) = (finRotate (n + 1) j.succ : ℕ) := congrArg Fin.val hrotate
@@ -212,7 +214,7 @@ private lemma cycle_square_matrix_minor_last_upper_entry_vanishes_below_diagonal
     ((cycle_square_matrix (n + 1)).submatrix Fin.succ Fin.castSucc) i j = 0 := by
 
   rw [Matrix.submatrix_apply, cycle_square_matrix, finRotate_castSucc]
-  apply if_neg
+  apply ite_eq_right
   rintro (hdiag | hrotate)
   · have hval : i.val + 1 = j.val := by
       simpa using congrArg Fin.val hdiag
@@ -244,12 +246,12 @@ private lemma cycle_square_matrix_minor_dets (n : ℕ) :
       ((cycle_square_matrix (n + 1)).submatrix Fin.succ Fin.castSucc).det = 1 := by
   constructor
   · -- The first minor is lower triangular, so its determinant is the product of diagonal ones.
-    rw [Matrix.det_of_lowerTriangular _ (cycle_square_matrix_minor_zero_lower n)]
+    rw [Matrix.det_of_isLowerTriangular _ (cycle_square_matrix_minor_zero_lower n)]
     apply Fintype.prod_eq_one
     intro i
     simp [Matrix.submatrix_apply, cycle_square_matrix]
   · -- The second minor is upper triangular, and its diagonal ones come from the rotated branch.
-    rw [Matrix.det_of_upperTriangular (cycle_square_matrix_minor_last_upper n)]
+    rw [Matrix.det_of_isUpperTriangular (cycle_square_matrix_minor_last_upper n)]
     apply Fintype.prod_eq_one
     intro i
     simp [Matrix.submatrix_apply, cycle_square_matrix]

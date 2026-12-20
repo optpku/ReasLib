@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang, Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long, Zaiwen Wen, ReasBook
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -28,7 +30,8 @@ bound for the corresponding finite sum.
 For a nonnegative decreasing function integrable on compact subintervals
 of a half-line, the sampled series converges exactly when the improper
 integral does. In the convergent case the sample sum exceeds the integral
-by at most the initial sample.
+by at most the initial sample. An upper bound on the partial sums
+of coefficients suffices for the corresponding weighted integral test.
 
 ## References
 
@@ -161,7 +164,7 @@ public lemma rpow_sum_Ico_lower_bound
           ∫ x in (k : ℝ)..(((k + 1 : ℕ) : ℝ)), (((k + 1 : ℕ) : ℝ) ^ δ) :=
         intervalIntegral.integral_mono_on hk_le hfk hgk hmono
       _ = (((k + 1 : ℕ) : ℝ) ^ δ) := by
-        simp [intervalIntegral.integral_const, hk_le]
+        simp [intervalIntegral.integral_const]
   have hPartitionLe :
       ∫ x in (K : ℝ)..(n : ℝ), x ^ δ ≤
         Finset.sum (Finset.Ico K n) (fun k ↦ (((k + 1 : ℕ) : ℝ) ^ δ)) := by
@@ -275,7 +278,91 @@ end Real
 
 open MeasureTheory
 
+
+/-- An antitone nonnegative weight preserves inequalities between partial sums. -/
+theorem Finset.sum_range_mul_le_of_sum_range_le
+    {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
+    {a b w : ℕ → R} (h : ∀ n : ℕ, ∑ i ∈ range n, a i ≤ ∑ i ∈ range n, b i)
+    (hw : Antitone w) (hn : 0 ≤ w) (n : ℕ) :
+    ∑ i ∈ range n, a i * w i ≤ ∑ i ∈ range n, b i * w i := by
+  let d i := a i - b i
+  have hd (m : ℕ) : ∑ i ∈ range m, d i ≤ 0 := by
+    simpa only [d, sum_sub_distrib, sub_nonpos] using h m
+  suffices h' : ∑ i ∈ range n, d i * w i ≤ (∑ i ∈ range n, d i) * w n by
+    simpa only [d, sub_mul, sum_sub_distrib, sub_nonpos] using
+      h'.trans (mul_nonpos_of_nonpos_of_nonneg (hd n) (hn n))
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    refine le_trans ?_ (mul_le_mul_of_nonpos_left (hw (Nat.le_succ n)) (hd (n + 1)))
+    rw [sum_range_succ, sum_range_succ, add_mul]
+    exact add_le_add_left ih _
+
 namespace AntitoneOn
+
+open MeasureTheory
+
+/-- A partial-sum bound controls a weighted series by the integral test,
+even for a weight singular at zero. The initial term uses a separate bound. -/
+theorem summable_mul_of_sum_range_le {φ : ℝ → ℝ} {a : ℕ → ℝ} {C : ℝ}
+    (hφ : AntitoneOn φ (Set.Ioi 0)) (hi : IntegrableOn φ (Set.Ioi 0))
+    (hφ₀ : ∀ x, 0 ≤ x → 0 ≤ φ x)
+    (ha : 0 ≤ a) (h : ∀ n : ℕ, ∑ i ∈ Finset.range n, a i ≤ C * n) :
+    Summable (fun n : ℕ ↦ a n * φ n) ∧
+      ∑' n : ℕ, a n * φ n ≤ C * (max (φ 0) (φ 1) + ∫ t in Set.Ioi 0, φ t) := by
+  have hC : 0 ≤ C := (ha 0).trans (by simpa using h 1)
+  have hnn : ∀ n : ℕ, 0 ≤ a n * φ n :=
+    fun n ↦ mul_nonneg (ha n) (hφ₀ _ (Nat.cast_nonneg _))
+  let w (n : ℕ) := if n = 0 then max (φ 0) (φ 1) else φ n
+  have hw0 : 0 ≤ w := by
+    intro n
+    by_cases hn : n = 0
+    · simp only [w, ite_eq_left hn]
+      exact le_max_of_le_left (hφ₀ 0 le_rfl)
+    · simpa [w, hn] using hφ₀ n (Nat.cast_nonneg _)
+  have hw : Antitone w := by
+    intro i j hij
+    by_cases hj : j = 0
+    · simp [Nat.eq_zero_of_le_zero (hij.trans_eq hj), hj]
+    have hj' : (1 : ℝ) ≤ j := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hj
+    by_cases hi : i = 0
+    · simp only [w, ite_eq_right hj, ite_eq_left hi]
+      exact (hφ (by simp) (by simp [Nat.pos_of_ne_zero hj]) hj').trans (le_max_right _ _)
+    · simp only [w, ite_eq_right hj, ite_eq_right hi]
+      exact hφ (by simp [Nat.pos_of_ne_zero hi]) (by simp [Nat.pos_of_ne_zero hj])
+        (by exact_mod_cast hij)
+  have hc (n : ℕ) : ∑ i ∈ Finset.range n, a i ≤ ∑ _i ∈ Finset.range n, C := by
+    simpa [mul_comm] using h n
+  have hb (n : ℕ) : ∑ i ∈ Finset.range n, a i * φ i ≤
+      C * (max (φ 0) (φ 1) + ∫ t in Set.Ioi 0, φ t) := by
+    refine (Finset.sum_le_sum ?_).trans
+      ((Finset.sum_range_mul_le_of_sum_range_le hc hw hw0 n).trans ?_)
+    · intro i _
+      apply mul_le_mul_of_nonneg_left _ (ha i)
+      by_cases hz : i = 0 <;> simp [w, hz]
+    rw [← Finset.mul_sum]
+    apply mul_le_mul_of_nonneg_left _ hC
+    cases n with
+    | zero =>
+      simp only [Finset.range_zero, Finset.sum_empty]
+      exact add_nonneg (le_max_of_le_left (hφ₀ 0 le_rfl))
+        (setIntegral_nonneg measurableSet_Ioi fun t ht ↦ hφ₀ _ ht.le)
+    | succ n =>
+      rw [Finset.sum_range_succ', add_comm]
+      simp only [w, Nat.succ_ne_zero, ↓reduceIte]
+      apply add_le_add_right
+      have h1 : AntitoneOn φ (Set.Ioc 0 (0 + n)) := hφ.mono Set.Ioc_subset_Ioi_self
+      have h2 : IntegrableOn φ (Set.Icc 0 (0 + n)) :=
+        by rw [integrableOn_Icc_iff_integrableOn_Ioc]; exact hi.mono_set Set.Ioc_subset_Ioi_self
+      have hn := h1.sum_le_integral_of_integrableOn h2
+      simp only [zero_add] at hn
+      refine hn.trans ?_
+      rw [intervalIntegral.integral_of_le (Nat.cast_nonneg _)]
+      exact setIntegral_mono_set hi
+        (ae_restrict_of_forall_mem measurableSet_Ioi fun x hx ↦ hφ₀ _ hx.le)
+        (Set.Ioc_subset_Ioi_self.eventuallyLE)
+  exact ⟨summable_of_sum_range_le hnn hb, Real.tsum_le_of_sum_range_le hnn hb⟩
+
 
 /-- A nonnegative antitone zero-based sampled tail differs from its
 improper integral by at most the zeroth sample. -/

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,11 +13,16 @@ public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.Algebra.Homology.Opposite
 public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.TotalComparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Koszul.Augmentation
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AlternatingCech
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Koszul
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IntegerModules
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.GlobalSections
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
-public import ReasLib.CategoryTheory.Homology.DoubleComplex.Filtration.GradedPieces
+public import ReasLib.Algebra.Homology.HomologicalComplex.DifferentialRescale
+public import ReasLib.CategoryTheory.Filtration.Complex.GradedPieceColumn
+public import ReasLib.CategoryTheory.Filtration.GradedPiece.Comparison
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Filtration
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Total.Projection
 
 /-!
 # Hom-bicomplex comparison from the alternating Čech complex to derived sections

@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -11,7 +13,7 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Limits
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.SetTheory.Ordinal.Basic
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Limits.Colimit.Representable
+public import Mathlib.CategoryTheory.Limits.Types.Filtered
 
 /-!
 # Ordinal-indexed small objects relative to a morphism property

@@ -2,16 +2,25 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Perfect.Relative.BaseChange
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Perfect.StrictlyPerfect
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import Mathlib.RingTheory.FreeRing
+public import Mathlib.CategoryTheory.Sites.Point.Map
+public import ReasLib.Algebra.Category.CommRing.Sheaf.Internal
+public import ReasLib.Algebra.Category.Ring.Sheaf.LocalHom
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Limit.BaseChange.DerivedHom
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Absolute.Relative
 
 /-!
 # Colimits of categories of relatively perfect objects on algebraic spaces

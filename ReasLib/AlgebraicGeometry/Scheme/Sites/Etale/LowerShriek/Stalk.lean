@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,7 +15,7 @@ public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SheafPullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Abelian
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ProperSupport
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.CompactSupport
 
 /-!

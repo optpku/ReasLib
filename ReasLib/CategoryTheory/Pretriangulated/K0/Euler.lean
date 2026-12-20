@@ -2,11 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Abelian.GrothendieckGroup.Additivity
+public import ReasLib.CategoryTheory.Abelian.GrothendieckGroup
 public import ReasLib.CategoryTheory.Pretriangulated.Homological.ShiftVanishing
 public import ReasLib.CategoryTheory.Pretriangulated.K0.GrothendieckGroup
 public import Mathlib.Algebra.BigOperators.Finprod
@@ -48,8 +55,8 @@ variable (H : D ⥤ A) [H.ShiftSequence ℤ]
 /-- The alternating Euler class of `X`, written as a finitely supported sum of shifted values of
 `H`. -/
 @[stacks 0FCR]
-noncomputable def eulerClass (X : D) : AbelianK0 A :=
-  ∑ᶠ i : ℤ, i.negOnePow • K₀[(H.shift i).obj X]
+noncomputable def eulerClass (X : D) : GrothendieckGroup A :=
+  ∑ᶠ i : ℤ, i.negOnePow • GrothendieckGroup.of ((H.shift i).obj X)
 
 end EulerClass
 

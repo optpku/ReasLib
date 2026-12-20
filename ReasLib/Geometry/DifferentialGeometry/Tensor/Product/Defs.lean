@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+/-
 Authors: Yuan Liao, Jack McCarthy
 -/
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Product.HomEquiv

@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarTranslation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarProgramBounds
 
 namespace OAI
@@ -89,7 +94,7 @@ theorem Pulse.translated_spatial (δ : Fin 2 → ℚ) {p : Pulse} (hp : p.Valid)
 theorem Pulse.translated_velocity (δ : Fin 2 → ℚ) {p : Pulse} (hp : p.Valid)
     {x : Plane} (hx : x ∈ p.rectangle.carrier) (t : ℝ) :
     (p.translated δ).velocity t (translatedPoint δ x) = p.velocity t x := by
-  change smoothPulse p.start p.finish t • (p.translated δ).spatial (translatedPoint δ x) = _
+  change Real.smoothPulse p.start p.finish t • (p.translated δ).spatial (translatedPoint δ x) = _
   rw [p.translated_spatial δ hp hx]
   rfl
 

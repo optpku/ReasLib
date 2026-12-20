@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -18,8 +19,20 @@ public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Definition
 public import ReasLib.Topology.Sheaves.Pullback.Composition
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteComponents
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.MeromorphicFunction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.WeaklyAssociatedPoints
+public import ReasLib.Algebra.Category.Ring.Sheaf.Localization
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafificationCoefficients
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtaleFiber
+public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
+public import ReasLib.CategoryTheory.Sites.Point.Construction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Stalk
 
 /-!
 # Associated étale meromorphic-function algebras

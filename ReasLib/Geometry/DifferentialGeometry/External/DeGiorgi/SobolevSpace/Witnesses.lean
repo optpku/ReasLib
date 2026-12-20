@@ -1,7 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
-
+import ReasLib.Analysis.Calculus.Gradient.Add
+import ReasLib.Analysis.Calculus.Gradient.SMul
+import ReasLib.Analysis.Calculus.Gradient.Euclidean
+import ReasLib.MeasureTheory.Function.LpConvergence
 
 /-!
 # Chapter 02: Sobolev Witness Layer
@@ -90,12 +100,12 @@ theorem MemW1pWitness.memW1p
   intro i
   exact ⟨fun x => hw.weakGrad x i, hw.weakGrad_component_memLp i, hw.isWeakGrad i⟩
 
-/-- Add two `W^{1,2}` witnesses on the same domain. -/
-noncomputable def MemW1pWitness.add
+/-- Addition of witnesses is valid whenever Lᵖ implies local integrability. -/
+noncomputable def MemW1pWitness.add_of_one_le {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set E} {u v : E → ℝ}
-    (hu : MemW1pWitness 2 u Ω)
-    (hv : MemW1pWitness 2 v Ω) :
-    MemW1pWitness 2 (fun x => u x + v x) Ω where
+    (hu : MemW1pWitness p u Ω)
+    (hv : MemW1pWitness p v Ω) :
+    MemW1pWitness p (fun x => u x + v x) Ω where
   memLp := hu.memLp.add hv.memLp
   weakGrad := fun x => hu.weakGrad x + hv.weakGrad x
   weakGrad_component_memLp := by
@@ -103,57 +113,19 @@ noncomputable def MemW1pWitness.add
     exact MemLp.ae_eq (Filter.Eventually.of_forall fun _ => rfl)
       ((hu.weakGrad_component_memLp i).add (hv.weakGrad_component_memLp i))
   isWeakGrad := by
-    intro i φ hφ hφ_supp hφ_sub
-    let ei : E := EuclideanSpace.single i (1 : ℝ)
-    have hu_eq := hu.isWeakGrad i φ hφ hφ_supp hφ_sub
-    have hv_eq := hv.isWeakGrad i φ hφ hφ_supp hφ_sub
-    have hderiv_cont : Continuous (fun x => (fderiv ℝ φ x) ei) :=
-      (hφ.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply
-        continuous_const
-    have hderiv_supp : HasCompactSupport (fun x => (fderiv ℝ φ x) ei) :=
-      hφ_supp.fderiv_apply (𝕜 := ℝ) ei
-    have hu_int : Integrable (fun x => u x * (fderiv ℝ φ x) ei) (volume.restrict Ω) := by
-      have hu_loc : LocallyIntegrable u (volume.restrict Ω) :=
-        hu.memLp.locallyIntegrable (by norm_num)
-      simpa [smul_eq_mul] using
-        hu_loc.integrable_smul_right_of_hasCompactSupport hderiv_cont hderiv_supp
-    have hv_int : Integrable (fun x => v x * (fderiv ℝ φ x) ei) (volume.restrict Ω) := by
-      have hv_loc : LocallyIntegrable v (volume.restrict Ω) :=
-        hv.memLp.locallyIntegrable (by norm_num)
-      simpa [smul_eq_mul] using
-        hv_loc.integrable_smul_right_of_hasCompactSupport hderiv_cont hderiv_supp
-    have hgu_int : Integrable (fun x => hu.weakGrad x i * φ x) (volume.restrict Ω) := by
-      have hgu_loc : LocallyIntegrable (fun x => hu.weakGrad x i) (volume.restrict Ω) :=
-        (hu.weakGrad_component_memLp i).locallyIntegrable (by norm_num)
-      simpa [smul_eq_mul] using
-        hgu_loc.integrable_smul_right_of_hasCompactSupport hφ.continuous hφ_supp
-    have hgv_int : Integrable (fun x => hv.weakGrad x i * φ x) (volume.restrict Ω) := by
-      have hgv_loc : LocallyIntegrable (fun x => hv.weakGrad x i) (volume.restrict Ω) :=
-        (hv.weakGrad_component_memLp i).locallyIntegrable (by norm_num)
-      simpa [smul_eq_mul] using
-        hgv_loc.integrable_smul_right_of_hasCompactSupport hφ.continuous hφ_supp
-    have hfun :
-        (fun x => (u x + v x) * (fderiv ℝ φ x) ei) =
-          (fun x => u x * (fderiv ℝ φ x) ei + v x * (fderiv ℝ φ x) ei) := by
-      ext x
-      ring
-    have hgrad :
-        (fun x => (hu.weakGrad x i + hv.weakGrad x i) * φ x) =
-          (fun x => hu.weakGrad x i * φ x + hv.weakGrad x i * φ x) := by
-      ext x
-      ring
-    calc
-      ∫ x in Ω, (u x + v x) * (fderiv ℝ φ x) ei
-          = (-∫ x in Ω, hu.weakGrad x i * φ x) + (-∫ x in Ω, hv.weakGrad x i * φ x) := by
-            rw [hfun, integral_add hu_int hv_int, hu_eq, hv_eq]
-      _ = -((∫ x in Ω, hu.weakGrad x i * φ x) + (∫ x in Ω, hv.weakGrad x i * φ x)) := by
-            ring
-      _ = -∫ x in Ω, (hu.weakGrad x i * φ x + hv.weakGrad x i * φ x) := by
-            rw [integral_add hgu_int hgv_int]
-      _ = -∫ x in Ω, ((fun x => hu.weakGrad x + hv.weakGrad x) x i * φ x) := by
-            congr 2
-            ext x
-            simpa [Pi.add_apply] using (congrFun hgrad x).symm
+    intro i
+    exact (hu.isWeakGrad i).add (hv.isWeakGrad i)
+      (hu.memLp.locallyIntegrable hp) (hv.memLp.locallyIntegrable hp)
+      ((hu.weakGrad_component_memLp i).locallyIntegrable hp)
+      ((hv.weakGrad_component_memLp i).locallyIntegrable hp)
+
+/-- Add two `W^{1,2}` witnesses on the same domain. -/
+noncomputable def MemW1pWitness.add
+    {Ω : Set E} {u v : E → ℝ}
+    (hu : MemW1pWitness 2 u Ω)
+    (hv : MemW1pWitness 2 v Ω) :
+    MemW1pWitness 2 (fun x => u x + v x) Ω :=
+  { hu.add_of_one_le (by norm_num) hv with weakGrad := fun x => hu.weakGrad x + hv.weakGrad x }
 
 noncomputable def MemW1pWitness.restrict
     {p : ℝ≥0∞} {Ω Ω' : Set E} {f : E → ℝ}
@@ -170,52 +142,56 @@ noncomputable def MemW1pWitness.restrict
     intro i
     exact HasWeakPartialDeriv.restrict hΩ' hsub (hw.isWeakGrad i)
 
-/-- Multiply a `W^{1,2}` witness by a scalar. -/
-noncomputable def MemW1pWitness.smul
+/-- Scalar multiplication commutes with each component of the weak gradient. -/
+noncomputable def MemW1pWitness.const_smul {p : ℝ≥0∞}
     {Ω : Set E} {u : E → ℝ}
-    (hu : MemW1pWitness 2 u Ω) (c : ℝ) :
-    MemW1pWitness 2 (fun x => c * u x) Ω where
+    (hu : MemW1pWitness p u Ω) (c : ℝ) :
+    MemW1pWitness p (fun x => c * u x) Ω where
   memLp := hu.memLp.const_mul c
   weakGrad := fun x => c • hu.weakGrad x
   weakGrad_component_memLp := by
     intro i
     simpa [Pi.smul_apply, smul_eq_mul] using (hu.weakGrad_component_memLp i).const_mul c
+  isWeakGrad i := (hu.isWeakGrad i).const_smul c
+
+/-- Multiply a `W^{1,2}` witness by a scalar. -/
+noncomputable def MemW1pWitness.smul
+    {Ω : Set E} {u : E → ℝ}
+    (hu : MemW1pWitness 2 u Ω) (c : ℝ) :
+    MemW1pWitness 2 (fun x => c * u x) Ω :=
+  { hu.const_smul c with weakGrad := fun x => c • hu.weakGrad x }
+
+/-- Subtraction preserves the displayed weak gradient pointwise. -/
+noncomputable def MemW1pWitness.sub_of_one_le {p : ℝ≥0∞} (hp : 1 ≤ p)
+    {Ω : Set E} {u v : E → ℝ} (hu : MemW1pWitness p u Ω) (hv : MemW1pWitness p v Ω) :
+    MemW1pWitness p (fun x => u x - v x) Ω where
+  memLp := hu.memLp.sub hv.memLp
+  weakGrad := fun x => hu.weakGrad x - hv.weakGrad x
+  weakGrad_component_memLp i := (hu.weakGrad_component_memLp i).sub (hv.weakGrad_component_memLp i)
+  isWeakGrad i := (hu.isWeakGrad i).sub (hv.isWeakGrad i)
+    (hu.memLp.locallyIntegrable hp) (hv.memLp.locallyIntegrable hp)
+    ((hu.weakGrad_component_memLp i).locallyIntegrable hp)
+    ((hv.weakGrad_component_memLp i).locallyIntegrable hp)
+
+/-- Subtracting a constant has no effect on the weak gradient. -/
+noncomputable def MemW1pWitness.subConst_of_one_le {p : ℝ≥0∞} (hp : 1 ≤ p)
+    {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)] (hΩ : IsOpen Ω)
+    {u : E → ℝ} (hw : MemW1pWitness p u Ω) (c : ℝ) :
+    MemW1pWitness p (fun x => u x - c) Ω where
+  memLp := hw.memLp.sub (memLp_const c)
+  weakGrad := hw.weakGrad
+  weakGrad_component_memLp := hw.weakGrad_component_memLp
   isWeakGrad := by
-    intro i φ hφ hφ_supp hφ_sub
-    let ei : E := EuclideanSpace.single i (1 : ℝ)
-    have hu_eq := hu.isWeakGrad i φ hφ hφ_supp hφ_sub
-    have hderiv_cont : Continuous (fun x => (fderiv ℝ φ x) ei) :=
-      (hφ.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply
-        continuous_const
-    have hderiv_supp : HasCompactSupport (fun x => (fderiv ℝ φ x) ei) :=
-      hφ_supp.fderiv_apply (𝕜 := ℝ) ei
-    have hu_int : Integrable (fun x => u x * (fderiv ℝ φ x) ei) (volume.restrict Ω) := by
-      have hu_loc : LocallyIntegrable u (volume.restrict Ω) :=
-        hu.memLp.locallyIntegrable (by norm_num)
-      simpa [smul_eq_mul] using
-        hu_loc.integrable_smul_right_of_hasCompactSupport hderiv_cont hderiv_supp
-    have hgu_int : Integrable (fun x => hu.weakGrad x i * φ x) (volume.restrict Ω) := by
-      have hgu_loc : LocallyIntegrable (fun x => hu.weakGrad x i) (volume.restrict Ω) :=
-        (hu.weakGrad_component_memLp i).locallyIntegrable (by norm_num)
-      simpa [smul_eq_mul] using
-        hgu_loc.integrable_smul_right_of_hasCompactSupport hφ.continuous hφ_supp
-    calc
-      ∫ x in Ω, (c * u x) * (fderiv ℝ φ x) ei
-          = ∫ x in Ω, c * (u x * (fderiv ℝ φ x) ei) := by
-              congr with x
-              ring
-      _ = c * ∫ x in Ω, u x * (fderiv ℝ φ x) ei := by
-            rw [integral_const_mul]
-      _ = c * (-∫ x in Ω, hu.weakGrad x i * φ x) := by rw [hu_eq]
-      _ = -(c * ∫ x in Ω, hu.weakGrad x i * φ x) := by ring
-      _ = -∫ x in Ω, c * (hu.weakGrad x i * φ x) := by
-            rw [integral_const_mul]
-      _ = -∫ x in Ω, (c * hu.weakGrad x i) * φ x := by
-            congr 2
-            ext x
-            ring
-      _ = -∫ x in Ω, ((fun x => c • hu.weakGrad x) x i * φ x) := by
-            simp [smul_eq_mul]
+    intro i
+    have h0 : HasWeakPartialDeriv i 0 (fun _ : E => c) Ω := by
+      simpa [Pi.zero_def] using
+        (HasWeakPartialDeriv.of_contDiff (i := i) (f := fun _ => c) hΩ contDiff_const)
+    have h := (hw.isWeakGrad i).sub h0 (hw.memLp.locallyIntegrable hp)
+      ((memLp_const (p := p) c).locallyIntegrable hp)
+      ((hw.weakGrad_component_memLp i).locallyIntegrable hp)
+      ((memLp_const (p := p) (0 : ℝ)).locallyIntegrable hp)
+    rw [sub_zero] at h
+    exact h
 
 /-- Multiply a `W^{1,p}` witness by a bounded smooth scalar factor. -/
 noncomputable def MemW1pWitness.mulSmoothBoundedP
@@ -279,8 +255,8 @@ noncomputable def MemW1pWitness.mulSmoothBoundedP
     exact MemLp.ae_eq (Filter.Eventually.of_forall fun _ => rfl) (hfirst.add hsecond)
   isWeakGrad := by
     intro i
-    simpa using HasWeakPartialDeriv.mul_smooth hΩ
-      (hf := hw.isWeakGrad i) hη
+    simpa using HasWeakDerivOn.mul_contDiffOn hΩ
+      (hw.isWeakGrad i) hη.contDiffOn
       (hw.memLp.locallyIntegrable hp)
       ((hw.weakGrad_component_memLp i).locallyIntegrable hp)
 
@@ -316,12 +292,59 @@ theorem MemW1pWitness.weakGrad_memLp
   intro i
   simpa using hw.weakGrad_component_memLp i
 
+/-- Change the presentation of an exponent, preserving the actual gradient. -/
+def MemW1pWitness.castExponent {p q : ℝ≥0∞} {Ω : Set E} {μ : Measure E} {u : E → ℝ}
+    (hw : MemW1pWitness p u Ω μ) (h : p = q) : MemW1pWitness q u Ω μ where
+  memLp := h ▸ hw.memLp
+  weakGrad := hw.weakGrad
+  weakGrad_component_memLp i := h ▸ hw.weakGrad_component_memLp i
+  isWeakGrad := hw.isWeakGrad
+
+omit [NeZero d] in
+@[simp] theorem MemW1pWitness.castExponent_weakGrad
+    {p q : ℝ≥0∞} {Ω : Set E} {μ : Measure E} {u : E → ℝ}
+    (hw : MemW1pWitness p u Ω μ) (h : p = q) :
+    (hw.castExponent h).weakGrad = hw.weakGrad := rfl
+
+
+/-- Change an a.e. representative without changing the chosen weak gradient. -/
+def MemW1pWitness.congr
+    {p : ℝ≥0∞} {Ω : Set E} {u v : E → ℝ}
+    (hu : MemW1pWitness p u Ω) (huv : u =ᵐ[volume.restrict Ω] v) :
+    MemW1pWitness p v Ω where
+  memLp := MemLp.ae_eq huv hu.memLp
+  weakGrad := hu.weakGrad
+  weakGrad_component_memLp := hu.weakGrad_component_memLp
+  isWeakGrad := fun j => (hu.isWeakGrad j).congr_ae huv Filter.EventuallyEq.rfl
+
+omit [NeZero d] in
+@[simp] theorem MemW1pWitness.congr_weakGrad
+    {p : ℝ≥0∞} {Ω : Set E} {u v : E → ℝ}
+    (hu : MemW1pWitness p u Ω) (huv : u =ᵐ[volume.restrict Ω] v) :
+    (hu.congr huv).weakGrad = hu.weakGrad := rfl
+
+omit [NeZero d] in
+/-- The weak gradient on an open set is independent of the integrability
+exponent and of the choice of its representative. -/
+theorem MemW1pWitness.weakGrad_ae_eq_of_one_le
+    {Ω : Set E} (hΩ : IsOpen Ω) {p q : ℝ≥0∞} (hp : 1 ≤ p) (hq : 1 ≤ q)
+    {f : E → ℝ} (u : MemW1pWitness p f Ω) (v : MemW1pWitness q f Ω) :
+    u.weakGrad =ᵐ[volume.restrict Ω] v.weakGrad := by
+  have hc (i : Fin d) :
+      (fun x => u.weakGrad x i) =ᵐ[volume.restrict Ω] fun x => v.weakGrad x i :=
+    (u.isWeakGrad i).ae_eq hΩ (v.isWeakGrad i)
+      ((u.weakGrad_component_memLp i).locallyIntegrable hp)
+      ((v.weakGrad_component_memLp i).locallyIntegrable hq)
+  filter_upwards [ae_all_iff.2 hc] with x hx
+  ext i
+  exact hx i
+
+omit [NeZero d] in
 /-- The Euclidean norm of the weak gradient lies in `L^p(Ω)`. -/
 theorem MemW1pWitness.weakGrad_norm_memLp
     {p : ℝ≥0∞} {Ω : Set E} {f : E → ℝ} {μ : Measure E}
     (hw : MemW1pWitness p f Ω μ) :
     MemLp (fun x => ‖hw.weakGrad x‖) p (μ.restrict Ω) := by
-  let _ := (inferInstance : NeZero d)
   exact hw.weakGrad_memLp.norm
 
 omit [NeZero d] in
@@ -332,173 +355,186 @@ theorem MemW01p.memW1p
     MemW1p p f Ω μ :=
   hf.1
 
+omit [NeZero d] in
+/-- The coordinatewise approximation yields convergence in both Lᵖ spaces. -/
+theorem MemW1pWitness.tendstoInLp_of_approximation
+    {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Set E} {f : E → ℝ} {μ : Measure E}
+    [IsFiniteMeasureOnCompacts μ] (hw : MemW1pWitness p f Ω μ)
+    {φ : ℕ → E → ℝ} (hs : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n))
+    (hc : ∀ n, HasCompactSupport (φ n))
+    (h : Tendsto (fun n => eLpNorm (fun x => φ n x - f x) p (μ.restrict Ω))
+      atTop (nhds 0))
+    (hg : ∀ i : Fin d,
+      Tendsto (fun n => eLpNorm
+        (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
+        p (μ.restrict Ω))
+        atTop (nhds 0)) :
+    TendstoInLp p (μ.restrict Ω) φ f ∧
+    TendstoInLp p (μ.restrict Ω) (fun n => gradient (φ n)) hw.weakGrad := by
+  refine ⟨tendstoInLp_iff_tendsto_eLpNorm.mpr ⟨fun n =>
+    ((hs n).continuous.memLp_of_hasCompactSupport (hc n)).restrict Ω, hw.memLp, h⟩,
+      TendstoInLp.of_eval_piLp fun i => ?_⟩
+  simp_rw [gradient_apply_eq_fderiv_single]
+  exact tendstoInLp_iff_tendsto_eLpNorm.mpr ⟨fun n =>
+    ((((hs n).continuous_fderiv (by simp)).clm_apply continuous_const).memLp_of_hasCompactSupport
+      ((hc n).fderiv_apply ℝ (EuclideanSpace.single i 1))).restrict Ω,
+      hw.weakGrad_component_memLp i, hg i⟩
+
+omit [NeZero d] in
+/-- Zero boundary values expressed by approximation of a function and its gradient. -/
+theorem memW01p_iff_tendstoInLp {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Set E}
+    {f : E → ℝ} {μ : Measure E} [IsFiniteMeasureOnCompacts μ] :
+    MemW01p p f Ω μ ↔
+  ∃ (hw : MemW1pWitness p f Ω μ) (φ : ℕ → E → ℝ),
+    (∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n)) ∧
+    (∀ n, HasCompactSupport (φ n)) ∧
+    (∀ n, tsupport (φ n) ⊆ Ω) ∧
+    TendstoInLp p (μ.restrict Ω) φ f ∧
+    TendstoInLp p (μ.restrict Ω) (fun n => gradient (φ n)) hw.weakGrad := by
+  constructor
+  · rintro ⟨_, hw, φ, hs, hc, ht, h, hg⟩
+    exact ⟨hw, φ, hs, hc, ht, hw.tendstoInLp_of_approximation hs hc h hg⟩
+  · rintro ⟨hw, φ, hs, hc, ht, h, hg⟩
+    refine ⟨hw.memW1p, hw, φ, hs, hc, ht, h.tendsto_eLpNorm, fun i => ?_⟩
+    simpa only [Pi.sub_apply, gradient_apply_eq_fderiv_single] using!
+      (hg.eval_piLp i).tendsto_eLpNorm
+
+section Extension
+
+variable {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] {Ω U : Set (EuclideanSpace ℝ (Fin d))}
+  {u : EuclideanSpace ℝ (Fin d) → ℝ} {v : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
+  {φ : ℕ → EuclideanSpace ℝ (Fin d) → ℝ}
+
+/-- The graph of the weak gradient is closed for simultaneous strong limits. -/
+noncomputable def MemW1pWitness.of_tendstoInLp
+    {G : ℕ → E → E} (hu : TendstoInLp p (volume.restrict Ω) φ u)
+    (hg : TendstoInLp p (volume.restrict Ω) G v)
+    (hw : ∀ n, HasWeakGrad (G n) (φ n) Ω) :
+    MemW1pWitness p u Ω where
+  memLp := hu.memLp
+  weakGrad := v
+  weakGrad_component_memLp := hg.memLp.eval_piLp
+  isWeakGrad i := HasWeakPartialDeriv.of_tendstoInLp hu (hg.eval_piLp i) fun n => hw n i
+
+/-- A strong limit of smooth functions and their gradients is a Sobolev
+function with the indicated weak gradient, on any domain. -/
+noncomputable def MemW1pWitness.of_tendstoInLp_gradient
+    (hs : ∀ n, ContDiff ℝ 1 (φ n)) (hu : TendstoInLp p (volume.restrict Ω) φ u)
+    (hg : TendstoInLp p (volume.restrict Ω) (fun n => gradient (φ n)) v) :
+    MemW1pWitness p u Ω :=
+  .of_tendstoInLp hu hg fun n i => by
+    simp only [gradient_apply_eq_fderiv_single]
+    exact (HasWeakPartialDeriv.of_contDiff isOpen_univ (hs n)).mono (Set.subset_univ _)
+
+omit [NeZero d] in
+/-- Extend the smooth approximation of a zero-boundary function to the
+whole space. The displayed gradient extends by zero as well. -/
+theorem MemW01p.exists_tendstoInLp_indicator (hu : MemW01p p u Ω)
+    (hΩ : IsOpen Ω) (hw : MemW1pWitness p u Ω) :
+    ∃ φ : ℕ → E → ℝ, (∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n)) ∧
+      (∀ n, HasCompactSupport (φ n)) ∧ (∀ n, tsupport (φ n) ⊆ Ω) ∧
+      TendstoInLp p volume φ (Ω.indicator u) ∧
+      TendstoInLp p volume (fun n => gradient (φ n)) (Ω.indicator hw.weakGrad) := by
+  obtain ⟨w, φ, hs, hc, ht, h, k⟩ := memW01p_iff_tendstoInLp.mp hu
+  have kg := k.congr (fun _ => Filter.EventuallyEq.rfl)
+    (w.weakGrad_ae_eq_of_one_le hΩ hp.out hp.out hw)
+  have hm := hΩ.measurableSet.nullMeasurableSet (μ := volume)
+  exact ⟨φ, hs, hc, ht, h.zeroExtend hm fun n => (subset_tsupport _).trans (ht n),
+    kg.zeroExtend hm fun n => (subset_tsupport _).trans (tsupport_gradient_subset.trans (ht n))⟩
+
+/-- A zero extension restricted to any target set, with the weak gradient given pointwise. -/
+noncomputable def MemW01p.zeroExtend (hu : MemW01p p u Ω)
+    (hΩ : IsOpen Ω) (hw : MemW1pWitness p u Ω) (U : Set E) :
+    MemW1pWitness p (Ω.indicator u) U where
+  memLp := ((memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet).mpr hw.memLp).restrict _
+  weakGrad := Ω.indicator hw.weakGrad
+  weakGrad_component_memLp := (((memLp_indicator_iff_restrict
+    hΩ.measurableSet.nullMeasurableSet).mpr hw.weakGrad_memLp).restrict U).eval_piLp
+  isWeakGrad := by
+    obtain ⟨φ, hs, _, _, h, k⟩ := hu.exists_tendstoInLp_indicator hΩ hw
+    exact (MemW1pWitness.of_tendstoInLp_gradient (fun n => (hs n).of_le (by simp))
+      (h.mono_measure (Measure.restrict_le_self (s := U)))
+      (k.mono_measure (Measure.restrict_le_self (s := U)))).isWeakGrad
+
+omit [NeZero d] in
+@[simp] theorem MemW01p.zeroExtend_weakGrad (hu : MemW01p p u Ω)
+    (hΩ : IsOpen Ω) (hw : MemW1pWitness p u Ω) (U : Set E) :
+    (hu.zeroExtend hΩ hw U).weakGrad = Ω.indicator hw.weakGrad := rfl
+
+omit [NeZero d] in
+theorem MemW01p.zeroExtend_weakGrad_apply (hu : MemW01p p u Ω)
+    (hΩ : IsOpen Ω) (hw : MemW1pWitness p u Ω) (U : Set E) (x : E) (i : Fin d) :
+    (hu.zeroExtend hΩ hw U).weakGrad x i = Ω.indicator (fun y => hw.weakGrad y i) x := by
+  by_cases hx : x ∈ Ω <;> simp [hx]
+
+omit [NeZero d] in
+/-- On a larger domain, extension by zero still has zero boundary data.
+Measurability of the original domain suffices. -/
+theorem MemW01p.indicator (hu : MemW01p p u Ω) (hΩ : MeasurableSet Ω) (hsub : Ω ⊆ U) :
+    MemW01p p (Ω.indicator u) U := by
+  obtain ⟨hw, φ, hs, hc, ht, h, k⟩ := memW01p_iff_tendstoInLp.mp hu
+  have hm := hΩ.nullMeasurableSet (μ := volume)
+  have hle := Measure.restrict_le_self (μ := volume) (s := U)
+  have hv := (h.zeroExtend hm fun n => (subset_tsupport _).trans (ht n)).mono_measure hle
+  have hg := (k.zeroExtend hm fun n =>
+    (subset_tsupport _).trans (tsupport_gradient_subset.trans (ht n))).mono_measure hle
+  exact memW01p_iff_tendstoInLp.mpr
+    ⟨MemW1pWitness.of_tendstoInLp_gradient (fun n => (hs n).of_le (by simp)) hv hg,
+      φ, hs, hc, fun n => (ht n).trans hsub, hv, hg⟩
+
+end Extension
+
+omit [NeZero d] in
+/-- The closure of the smooth tests under addition passes to every exponent at least one. -/
+theorem MemW01p.add_of_one_le {p : ℝ≥0∞} (hp : 1 ≤ p)
+    {Ω : Set E} {u v : E → ℝ} (hu : MemW01p p u Ω) (hv : MemW01p p v Ω) :
+    MemW01p p (fun x => u x + v x) Ω := by
+  let : Fact (1 ≤ p) := ⟨hp⟩
+  obtain ⟨wu, φ, hs, hc, ht, h, hg⟩ := memW01p_iff_tendstoInLp.mp hu
+  obtain ⟨wv, ψ, ks, kc, kt, k, kg⟩ := memW01p_iff_tendstoInLp.mp hv
+  refine memW01p_iff_tendstoInLp.mpr ⟨wu.add_of_one_le hp wv,
+    fun n x => φ n x + ψ n x, fun n => (hs n).add (ks n), fun n => (hc n).add (kc n),
+    fun n => (tsupport_add (φ n) (ψ n)).trans (union_subset (ht n) (kt n)), h.add k, ?_⟩
+  have heq (n : ℕ) : gradient (fun x => φ n x + ψ n x) =
+      gradient (φ n) + gradient (ψ n) := by
+    funext x
+    exact gradient_add ((hs n).differentiable (by simp) x) ((ks n).differentiable (by simp) x)
+  simp_rw [heq]
+  exact hg.add kg
+
+omit [NeZero d] in
+theorem MemW01p.const_smul_of_one_le {p : ℝ≥0∞} (hp : 1 ≤ p)
+    {Ω : Set E} {u : E → ℝ} (hu : MemW01p p u Ω) (c : ℝ) :
+    MemW01p p (fun x => c * u x) Ω := by
+  let : Fact (1 ≤ p) := ⟨hp⟩
+  obtain ⟨wu, φ, hs, hc, ht, h, hg⟩ := memW01p_iff_tendstoInLp.mp hu
+  refine memW01p_iff_tendstoInLp.mpr ⟨wu.const_smul c, fun n x => c * φ n x,
+    fun n => contDiff_const.mul (hs n), fun n => (hc n).mul_left,
+    fun n => (tsupport_smul_subset_right (fun _ : E => c) (φ n)).trans (ht n),
+    h.const_smul c, ?_⟩
+  have heq (n : ℕ) : gradient (fun x => c * φ n x) = c • gradient (φ n) := by
+    funext x
+    exact gradient_const_mul ((hs n).differentiable (by simp) x) c
+  simp_rw [heq]
+  exact hg.const_smul c
+
+omit [NeZero d] in
 /-- `H₀¹(Ω)` is closed under addition. -/
 theorem MemW01p.add
     {Ω : Set E} {u v : E → ℝ}
     (hu : MemW01p 2 u Ω) (hv : MemW01p 2 v Ω) :
     MemW01p 2 (fun x => u x + v x) Ω := by
-  let _ := (inferInstance : NeZero d)
-  rcases hu with ⟨_, hwu, φu, hφu_smooth, hφu_compact, hφu_sub, hφu_fun, hφu_grad⟩
-  rcases hv with ⟨_, hwv, φv, hφv_smooth, hφv_compact, hφv_sub, hφv_fun, hφv_grad⟩
-  refine ⟨(hwu.add hwv).memW1p, hwu.add hwv, fun n x => φu n x + φv n x, ?_, ?_, ?_, ?_, ?_⟩
-  · intro n
-    exact (hφu_smooth n).add (hφv_smooth n)
-  · intro n
-    exact (hφu_compact n).add (hφv_compact n)
-  · intro n
-    exact (tsupport_add (φu n) (φv n)).trans <| union_subset (hφu_sub n) (hφv_sub n)
-  · have hupper :
-        ∀ n,
-          eLpNorm (fun x => (φu n x + φv n x) - (u x + v x)) 2 (volume.restrict Ω) ≤
-            eLpNorm (fun x => φu n x - u x) 2 (volume.restrict Ω) +
-              eLpNorm (fun x => φv n x - v x) 2 (volume.restrict Ω) := by
-      intro n
-      have hEq :
-          (fun x => (φu n x + φv n x) - (u x + v x)) =
-            (fun x => (φu n x - u x) + (φv n x - v x)) := by
-        ext x
-        ring
-      rw [hEq]
-      exact eLpNorm_add_le (by norm_num)
-    have hsum :
-        Tendsto
-          (fun n =>
-            eLpNorm (fun x => φu n x - u x) 2 (volume.restrict Ω) +
-              eLpNorm (fun x => φv n x - v x) 2 (volume.restrict Ω))
-          atTop (nhds (0 + 0)) :=
-      hφu_fun.add hφv_fun
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ => bot_le)
-      hupper
-    simpa using hsum
-  · intro i
-    have hupper :
-        ∀ n,
-          eLpNorm
-              (fun x =>
-                (fderiv ℝ (fun y => φu n y + φv n y) x) (EuclideanSpace.single i 1) -
-                  (hwu.add hwv).weakGrad x i)
-              2 (volume.restrict Ω) ≤
-            eLpNorm
-                (fun x => (fderiv ℝ (φu n) x) (EuclideanSpace.single i 1) - hwu.weakGrad x i)
-                2 (volume.restrict Ω) +
-              eLpNorm
-                (fun x => (fderiv ℝ (φv n) x) (EuclideanSpace.single i 1) - hwv.weakGrad x i)
-                2 (volume.restrict Ω) := by
-      intro n
-      let ei : E := EuclideanSpace.single i (1 : ℝ)
-      have hEq :
-          (fun x =>
-            (fderiv ℝ (fun y => φu n y + φv n y) x) ei - (hwu.add hwv).weakGrad x i) =
-            (fun x =>
-              ((fderiv ℝ (φu n) x) ei - hwu.weakGrad x i) +
-                ((fderiv ℝ (φv n) x) ei - hwv.weakGrad x i)) := by
-        ext x
-        have hfd :
-            fderiv ℝ (fun y => φu n y + φv n y) x =
-              fderiv ℝ (φu n) x + fderiv ℝ (φv n) x := by
-          have hu_diff : DifferentiableAt ℝ (φu n) x :=
-            ((hφu_smooth n).contDiffAt).differentiableAt (by norm_num)
-          have hv_diff : DifferentiableAt ℝ (φv n) x :=
-            ((hφv_smooth n).contDiffAt).differentiableAt (by norm_num)
-          exact fderiv_add hu_diff hv_diff
-        simp [ei, MemW1pWitness.add, hfd]
-        ring
-      rw [hEq]
-      exact eLpNorm_add_le (by norm_num)
-    have hsum :
-        Tendsto
-          (fun n =>
-            eLpNorm
-                (fun x => (fderiv ℝ (φu n) x) (EuclideanSpace.single i 1) - hwu.weakGrad x i)
-                2 (volume.restrict Ω) +
-              eLpNorm
-                (fun x => (fderiv ℝ (φv n) x) (EuclideanSpace.single i 1) - hwv.weakGrad x i)
-                2 (volume.restrict Ω))
-          atTop (nhds (0 + 0)) :=
-      (hφu_grad i).add (hφv_grad i)
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ => bot_le)
-      hupper
-    simpa using hsum
+  exact hu.add_of_one_le (by norm_num) hv
 
+omit [NeZero d] in
 /-- `H₀¹(Ω)` is closed under scalar multiplication. -/
 theorem MemW01p.smul
     {Ω : Set E} {u : E → ℝ} (c : ℝ)
     (hu : MemW01p 2 u Ω) :
     MemW01p 2 (fun x => c * u x) Ω := by
-  let _ := (inferInstance : NeZero d)
-  rcases hu with ⟨_, hwu, φ, hφ_smooth, hφ_compact, hφ_sub, hφ_fun, hφ_grad⟩
-  refine ⟨(hwu.smul c).memW1p, hwu.smul c, fun n x => c * φ n x, ?_, ?_, ?_, ?_, ?_⟩
-  · intro n
-    simpa [smul_eq_mul] using (contDiff_const.mul (hφ_smooth n))
-  · intro n
-    have hsupp := (hφ_compact n).smul_left (f := fun _ : E => c)
-    have heq : (fun _ : E => c) • φ n = fun x => c * φ n x := by
-      funext x
-      rfl
-    rw [heq] at hsupp
-    exact hsupp
-  · intro n
-    simpa [Pi.smul_apply, smul_eq_mul] using
-      (tsupport_smul_subset_right (fun _ : E => c) (φ n)).trans (hφ_sub n)
-  · have hscaled :
-        Tendsto
-          (fun n =>
-            ‖c‖ₑ * eLpNorm (fun x => φ n x - u x) 2 (volume.restrict Ω))
-          atTop (nhds (‖c‖ₑ * 0)) :=
-      ENNReal.Tendsto.const_mul hφ_fun (Or.inr ENNReal.coe_ne_top)
-    have hEq :
-        (fun n => eLpNorm (fun x => c * φ n x - c * u x) 2 (volume.restrict Ω)) =
-          (fun n => ‖c‖ₑ * eLpNorm (fun x => φ n x - u x) 2 (volume.restrict Ω)) := by
-      funext n
-      have hfun :
-          (fun x => c * φ n x - c * u x) = c • (fun x => φ n x - u x) := by
-        ext x
-        simp [Pi.smul_apply, smul_eq_mul]
-        ring
-      rw [hfun, eLpNorm_const_smul]
-    rw [hEq]
-    simpa using hscaled
-  · intro i
-    have hscaled :
-        Tendsto
-          (fun n =>
-            ‖c‖ₑ *
-              eLpNorm
-                (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hwu.weakGrad x i)
-                2 (volume.restrict Ω))
-          atTop (nhds (‖c‖ₑ * 0)) :=
-      ENNReal.Tendsto.const_mul (hφ_grad i) (Or.inr ENNReal.coe_ne_top)
-    have hEq :
-        (fun n =>
-          eLpNorm
-            (fun x =>
-              (fderiv ℝ (fun y => c * φ n y) x) (EuclideanSpace.single i 1) -
-                (hwu.smul c).weakGrad x i)
-            2 (volume.restrict Ω)) =
-          (fun n =>
-            ‖c‖ₑ *
-              eLpNorm
-                (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hwu.weakGrad x i)
-                2 (volume.restrict Ω)) := by
-      funext n
-      have hfun :
-          (fun x =>
-            (fderiv ℝ (fun y => c * φ n y) x) (EuclideanSpace.single i 1) -
-              (hwu.smul c).weakGrad x i) =
-            c • (fun x =>
-              (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hwu.weakGrad x i) := by
-        ext x
-        have hfd : fderiv ℝ (fun y => c * φ n y) x = c • fderiv ℝ (φ n) x := by
-          rw [show (fun y => c * φ n y) = c • φ n by
-            funext y
-            simp [smul_eq_mul]]
-          exact congrFun (fderiv_const_smul_field (𝕜 := ℝ) (f := φ n) c) x
-        simp [MemW1pWitness.smul, Pi.smul_apply, smul_eq_mul, hfd]
-        ring
-      rw [hfun, eLpNorm_const_smul]
-    rw [hEq]
-    simpa using hscaled
+  exact hu.const_smul_of_one_le (by norm_num) c
 
+omit [NeZero d] in
 /-- `H₀¹(Ω)` is closed under subtraction. -/
 theorem MemW01p.sub
     {Ω : Set E} {u v : E → ℝ}
@@ -506,25 +542,17 @@ theorem MemW01p.sub
     MemW01p 2 (fun x => u x - v x) Ω := by
   simpa [sub_eq_add_neg, Pi.smul_apply, smul_eq_mul] using hu.add (hv.smul (-1))
 
-/-- A smooth compactly supported function belongs to `W₀^{1,p}(ℝ^d)`. -/
-theorem memW01p_of_contDiff_hasCompactSupport
-    {p : ℝ≥0∞} {f : E → ℝ}
+omit [NeZero d] in
+/-- Restrict the classical gradient witness to any open set. The support need
+not be contained in that set unless zero boundary values are required. -/
+theorem MemW1p.of_contDiff_hasCompactSupport
+    {p : ℝ≥0∞} {Ω : Set E} (hΩ : IsOpen Ω) {f : E → ℝ}
     (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hf_supp : HasCompactSupport f) :
-    MemW01p p f Set.univ := by
-  let _ := (inferInstance : NeZero d)
-  let hw : MemW1pWitness p f Set.univ :=
-    MemW1pWitness.ofContDiffHasCompactSupport (p := p) hf hf_supp
-  refine ⟨hw.memW1p, hw, fun _ => f, ?_, ?_, ?_, ?_, ?_⟩
-  · intro n
-    exact hf
-  · intro n
-    exact hf_supp
-  · intro n
-    simp
-  · simp
-  · intro i
-    simp [hw, MemW1pWitness.ofContDiffHasCompactSupport]
+    MemW1p p f Ω :=
+  ((MemW1pWitness.ofContDiffHasCompactSupport hf hf_supp).restrict hΩ
+    (Set.subset_univ Ω)).memW1p
 
+omit [NeZero d] in
 /-- A smooth compactly supported function whose support is contained in an open
 set belongs to `W₀^{1,p}` on that set. -/
 theorem memW01p_of_contDiff_hasCompactSupport_subset
@@ -532,32 +560,19 @@ theorem memW01p_of_contDiff_hasCompactSupport_subset
     (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hf_supp : HasCompactSupport f)
     (hf_sub : tsupport f ⊆ Ω) :
     MemW01p p f Ω := by
-  let _ := (inferInstance : NeZero d)
   let hw : MemW1pWitness p f Ω :=
-    { memLp := (hf.continuous.memLp_of_hasCompactSupport hf_supp).restrict Ω
-      weakGrad := fun x =>
-        WithLp.toLp 2 fun i => (fderiv ℝ f x) (EuclideanSpace.single i 1)
-      weakGrad_component_memLp := by
-        intro i
-        have hderiv_smooth : ContDiff ℝ (⊤ : ℕ∞)
-            (fun x => (fderiv ℝ f x) (EuclideanSpace.single i 1)) :=
-          (hf.fderiv_right (m := (⊤ : ℕ∞)) (by norm_cast)).clm_apply contDiff_const
-        exact (hderiv_smooth.continuous.memLp_of_hasCompactSupport
-          (hf_supp.fderiv_apply (𝕜 := ℝ) _)).restrict Ω
-      isWeakGrad := by
-        intro i
-        simpa [PiLp.toLp_apply] using
-          (HasWeakPartialDeriv.of_contDiff (Ω := Ω) (i := i)
-            (f := f) hΩ (hf.of_le (by norm_cast))) }
-  refine ⟨hw.memW1p, hw, fun _ => f, ?_, ?_, ?_, ?_, ?_⟩
-  · intro n
-    exact hf
-  · intro n
-    exact hf_supp
-  · intro n
-    exact hf_sub
+    (MemW1pWitness.ofContDiffHasCompactSupport hf hf_supp).restrict hΩ (Set.subset_univ Ω)
+  refine ⟨hw.memW1p, hw, fun _ => f, fun _ => hf, fun _ => hf_supp, fun _ => hf_sub, ?_, ?_⟩
   · simp
   · intro i
-    simp [hw]
+    simp [hw, MemW1pWitness.restrict, MemW1pWitness.ofContDiffHasCompactSupport]
+
+omit [NeZero d] in
+/-- A smooth compactly supported function belongs to `W₀^{1,p}(ℝ^d)`. -/
+theorem memW01p_of_contDiff_hasCompactSupport
+    {p : ℝ≥0∞} {f : E → ℝ}
+    (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hf_supp : HasCompactSupport f) :
+    MemW01p p f Set.univ := by
+  exact memW01p_of_contDiff_hasCompactSupport_subset isOpen_univ hf hf_supp (subset_univ _)
 
 end DeGiorgi

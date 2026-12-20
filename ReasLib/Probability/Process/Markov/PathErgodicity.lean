@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -163,7 +168,7 @@ private lemma zeroCoordinateSingletonCorrelation_eq_invariantMass_mul_stepMass
           (P x : Measure Ω) (AΩ ∩ BΩ) = (P x : Measure Ω) BΩ := by
         -- Proof comment: the null exceptional set `AΩᶜ` removes the `X 0 = x` constraint under
         -- the start law `P x`.
-        have hsplit := measure_inter_add_diff (μ := (P x : Measure Ω)) BΩ hAΩ_meas
+        have hsplit := MeasureTheory.measure_inter_add_sdiff (μ := (P x : Measure Ω)) BΩ hAΩ_meas
         have hsplit' : (P x : Measure Ω) (AΩ ∩ BΩ) + (P x : Measure Ω) (BΩ \ AΩ) =
             (P x : Measure Ω) BΩ := by
           simpa [Set.inter_comm] using hsplit

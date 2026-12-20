@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
 
@@ -68,7 +74,7 @@ theorem metricPerturbationPath_inverseMetricDifferenceSlotCoefficient_riemannian
         (mul_nonneg ht.1 hβT_nn))
       hδ₀_nn
   have hδc_lt : δc < 1 := lt_of_le_of_lt (min_le_right _ _) hδ₀
-  have htmem : t ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have htmem : t ∈ metricPerturbationPathDomain δ δ' :=
     Icc_subset_metricPerturbationPathDomain (lt_of_le_of_lt hδ_le hδ₀)
       (lt_of_le_of_lt hδ'_le hδ₀) ht
   have htie : ∀ (y : M) (v w : TangentSpace I y),

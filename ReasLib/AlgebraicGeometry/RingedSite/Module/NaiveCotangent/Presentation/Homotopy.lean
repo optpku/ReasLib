@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Presentation.Map
 public import ReasLib.Algebra.Category.ModuleCat.Differentials.CotangentDifference
-public import ReasLib.Algebra.Homology.CochainComplex.MappingCone.NullHomotopy
+public import Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

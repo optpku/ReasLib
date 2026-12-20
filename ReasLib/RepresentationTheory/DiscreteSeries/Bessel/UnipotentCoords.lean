@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.Poincare.MiddleGroupEmbedding
 import ReasLib.RepresentationTheory.DiscreteSeries.Haar.HaarMass
 
@@ -126,7 +131,7 @@ lemma lintegral_bruhat_coords {n f} (hf : Measurable f) : ∫⁻ c : Fin n → �
     ← pi_map_pi, ← (measurePreserving_arrowProdEquivProdArrow ..).symm.2]
   simp [empty_eq]
   apply lintegral_congr_ae ((ae_ne _ 0).mono fun c _ ↦ .symm ?_)
-  erw [lintegral_eq_det_mul (c • 1), lintegral_lintegral_swap, lintegral_eq_det_mul
+  erw [MeasureTheory.Measure.lintegral_eq_det_mul_comp_mulVec (ι := Fin n) volume (c • 1), lintegral_lintegral_swap, MeasureTheory.Measure.lintegral_eq_det_mul_comp_mulVec (ι := Fin n) volume
     (c • 1), lintegral_lintegral, ← funext fun u ↦ lintegral_add_left_eq_self _
     (u.1 · • c • u.2), lintegral_lintegral_swap, ← ih]
   simp [consEquiv, prod_univ_succ, ← lintegral_const_mul']

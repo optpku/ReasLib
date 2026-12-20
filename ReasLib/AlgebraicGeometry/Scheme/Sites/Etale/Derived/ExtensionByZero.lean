@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,8 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import ReasLib.Algebra.Homology.DerivedCategory.Adjunction
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Sheafification
 
 /-!
 # Derived extension by zero along étale open immersions

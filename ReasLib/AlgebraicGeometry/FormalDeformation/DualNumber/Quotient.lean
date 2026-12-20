@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -15,11 +16,14 @@ public import Mathlib.CategoryTheory.Types.Basic
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Basic.Finite.Defs
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation
 public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Schlessinger
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalObject.Versal
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalObject.Orbits
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import ReasLib.RingTheory.Derivation.Action
+public import Mathlib.RingTheory.LocalRing.Pullback
+public import ReasLib.CategoryTheory.Cofibered.Fiber
 
 /-!
 # Orbit quotient of restricted coyoneda of dual numbers

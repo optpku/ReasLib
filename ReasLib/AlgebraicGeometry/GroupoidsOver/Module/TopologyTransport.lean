@@ -2,11 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Associated
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.CommRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Quasicoherent
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Sheafification.Fppf
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Restriction

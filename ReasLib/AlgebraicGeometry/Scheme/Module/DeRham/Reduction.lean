@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DeRham.Terms
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.BaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
 
 /-!
 # Coefficient maps for de Rham reduction

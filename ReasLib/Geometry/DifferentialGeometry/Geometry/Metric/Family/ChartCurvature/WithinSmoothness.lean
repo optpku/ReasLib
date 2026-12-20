@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
 
 noncomputable section
@@ -33,25 +39,7 @@ theorem partialDeriv_joint_contDiffWithinAt
     (hΨ : ContDiffWithinAt ℝ ∞ (fun r : ℝ × E => Ψ r.1 r.2) (S ×ˢ U) (s₀, y₀)) :
     ContDiffWithinAt ℝ ∞
       (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (fun y => Ψ p.1 y) p.2) (S ×ˢ U) (s₀, y₀) := by
-  have hmem : ((s₀, y₀) : ℝ × E) ∈ S ×ˢ U := ⟨hs, hy⟩
-  have hst : S ×ˢ U ⊆ (fun p : ℝ × E => p.2) ⁻¹' U := fun p hp => hp.2
-  have hf : ContDiffWithinAt ℝ ∞
-      (Function.uncurry (fun (p : ℝ × E) (y : E) => Ψ p.1 y))
-      ((S ×ˢ U) ×ˢ U) (((s₀, y₀) : ℝ × E), (fun p : ℝ × E => p.2) (s₀, y₀)) := by
-    have huncurry : (Function.uncurry (fun (p : ℝ × E) (y : E) => Ψ p.1 y)) =
-        (fun r : ℝ × E => Ψ r.1 r.2) ∘ (fun z : (ℝ × E) × E => (z.1.1, z.2)) := by
-      funext z; rfl
-    rw [huncurry]
-    refine hΨ.comp (((s₀, y₀) : ℝ × E), y₀)
-      (((contDiff_fst.comp contDiff_fst).prodMk contDiff_snd).contDiffWithinAt) ?_
-    rintro z ⟨⟨hz1, -⟩, hz2⟩
-    exact ⟨hz1, hz2⟩
-  have hg : ContDiffWithinAt ℝ ∞ (fun p : ℝ × E => p.2) (S ×ˢ U) (s₀, y₀) := contDiffWithinAt_snd
-  have hk : ContDiffWithinAt ℝ ∞ (fun _ : ℝ × E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) q) (S ×ˢ U) (s₀, y₀) :=
-    contDiffWithinAt_const
-  have hfd := hf.fderivWithin_apply hg hk hU.uniqueDiffOn (le_refl _) hmem hst
-  exact hfd.congr (fun p hp => partialDeriv_eq_fderivWithin_of_isOpen hU _ q hp.2)
-    (partialDeriv_eq_fderivWithin_of_isOpen hU _ q hy)
+  exact Tensor.Coordinates.partialDeriv.contDiffWithinAt_prod hΨ ⟨hs, hy⟩ hU (by simp) q
 
 section GenTower
 
@@ -62,6 +50,14 @@ def chartGramFamilySmoothWithinOn (S : Set ℝ) : Prop :=
     y₀ ∈ interior (extChartAt I α).target →
     ContDiffWithinAt ℝ ∞ (fun p : ℝ × E => chartGramOnE (I := I) (gfam p.1) α i j p.2)
       (S ×ˢ interior (extChartAt I α).target) (s₀, y₀)
+
+omit [NeZero (Module.finrank ℝ E)] in
+lemma chartGramFamilySmoothWithinOn.atPoint
+    {g : ℝ → SmoothRiemannianMetric I M} {a : M} {S : Set ℝ} {s : ℝ} {y : E}
+    (hG : chartGramFamilySmoothWithinOn (I := I) g a S)
+    (hs : s ∈ S) (hy : y ∈ interior (extChartAt I a).target) :
+    ChartGramSmoothWithinAt (I := I) g a S (s, y) :=
+  ⟨⟨hs, hy⟩, fun i j => hG i j hs hy⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartGramFamilySmoothWithinOn_of_jointSmoothOn {S : Set ℝ}
@@ -75,85 +71,8 @@ theorem chartInvGramOnE_contDiffWithinAt {S : Set ℝ} (hG : chartGramFamilySmoo
     (hy : y₀ ∈ interior (extChartAt I α).target) :
     ContDiffWithinAt ℝ ∞
       (fun p : ℝ × E => chartInvGramOnE (I := I) (gfam p.1) α k l p.2)
-      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
-  classical
-  have hGentry : ∀ a b : Fin (Module.finrank ℝ E),
-      ContDiffWithinAt ℝ ∞
-        (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-          ((extChartAt I α).symm p.2) a b)
-        (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
-    intro a b
-    have := hG a b hs hy
-    simpa only [chartGramOnE_def] using this
-  have hdet : ContDiffWithinAt ℝ ∞
-      (fun p : ℝ × E => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-        ((extChartAt I α).symm p.2)).det)
-      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
-    have hdet_eq : (fun p : ℝ × E => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-          ((extChartAt I α).symm p.2)).det) =
-        (fun p : ℝ × E => ∑ σ : Equiv.Perm (Fin (Module.finrank ℝ E)),
-          (Equiv.Perm.sign σ : ℝ) *
-            ∏ kk, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-              ((extChartAt I α).symm p.2) (σ kk) kk) := by
-      funext p; rw [Matrix.det_apply]; simp [Units.smul_def]
-    rw [hdet_eq]
-    refine ContDiffWithinAt.sum (fun σ _ => ?_)
-    refine contDiffWithinAt_const.mul ?_
-    exact contDiffWithinAt_prod (fun kk _ => hGentry (σ kk) kk)
-  have hx_base : (extChartAt I α).symm y₀ ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    have hy_t : y₀ ∈ (extChartAt I α).target := interior_subset hy
-    have hsource : (extChartAt I α).symm y₀ ∈ (extChartAt I α).source :=
-      (extChartAt I α).map_target hy_t
-    rw [extChartAt_source_eq_chartAt_source (I := I)] at hsource
-    exact hsource
-  have hdet_ne : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam (s₀, y₀).1) α
-      ((extChartAt I α).symm (s₀, y₀).2)).det ≠ 0 :=
-    ne_of_gt (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (gfam s₀) α hx_base)
-  have hadj : ∀ kk ll : Fin (Module.finrank ℝ E),
-      ContDiffWithinAt ℝ ∞
-        (fun p : ℝ × E => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-          ((extChartAt I α).symm p.2)).adjugate kk ll)
-        (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
-    intro kk ll
-    have hexp : (fun p : ℝ × E => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-          ((extChartAt I α).symm p.2)).adjugate kk ll) =
-        (fun p : ℝ × E => ∑ σ : Equiv.Perm (Fin (Module.finrank ℝ E)),
-          (Equiv.Perm.sign σ : ℝ) *
-            ∏ m, (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-                ((extChartAt I α).symm p.2)).updateRow ll
-                (Pi.single kk (1 : ℝ)) (σ m) m) := by
-      funext p; rw [Matrix.adjugate_apply, Matrix.det_apply]; simp [Units.smul_def]
-    rw [hexp]
-    refine ContDiffWithinAt.sum (fun σ _ => ?_)
-    refine contDiffWithinAt_const.mul ?_
-    refine contDiffWithinAt_prod (fun m _ => ?_)
-    by_cases hσm : σ m = ll
-    · have heq : (fun p : ℝ × E => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-          ((extChartAt I α).symm p.2)).updateRow ll (Pi.single kk (1 : ℝ)) (σ m) m) =
-          (fun _ : ℝ × E => (Pi.single (M := fun _ : Fin (Module.finrank ℝ E) => ℝ) kk
-            (1 : ℝ)) m) := by
-        funext p; rw [hσm, Matrix.updateRow_self]
-      rw [heq]; exact contDiffWithinAt_const
-    · have heq : (fun p : ℝ × E => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-          ((extChartAt I α).symm p.2)).updateRow ll (Pi.single kk (1 : ℝ)) (σ m) m) =
-          (fun p : ℝ × E => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-            ((extChartAt I α).symm p.2) (σ m) m) := by
-        funext p; rw [Matrix.updateRow_ne hσm]
-      rw [heq]; exact hGentry (σ m) m
-  have hcongr : (fun p : ℝ × E => chartInvGramOnE (I := I) (gfam p.1) α k l p.2) =
-      (fun p : ℝ × E => ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-          ((extChartAt I α).symm p.2)).det)⁻¹ *
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α ((extChartAt I α).symm p.2)).adjugate k l) := by
-    funext p
-    rw [chartInvGramOnE_def]
-    change (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α ((extChartAt I α).symm p.2))⁻¹ k l = _
-    rw [Matrix.inv_def]
-    change (Ring.inverse (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α
-            ((extChartAt I α).symm p.2)).det •
-            (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (gfam p.1) α ((extChartAt I α).symm p.2)).adjugate) k l = _
-    rw [Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv]
-  rw [hcongr]
-  exact ((contDiffAt_inv _ hdet_ne).comp_contDiffWithinAt (s₀, y₀) hdet).mul (hadj k l)
+      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) :=
+  (hG.atPoint hs hy).inv k l
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartChristoffelBracket_contDiffWithinAt {S : Set ℝ}
@@ -162,20 +81,8 @@ theorem chartChristoffelBracket_contDiffWithinAt {S : Set ℝ}
     (hy : y₀ ∈ interior (extChartAt I α).target) :
     ContDiffWithinAt ℝ ∞
       (fun r : ℝ × E => chartChristoffelBracket (I := I) (gfam r.1) α i j l r.2)
-      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
-  have heq : (fun r : ℝ × E => chartChristoffelBracket (I := I) (gfam r.1) α i j l r.2) =
-      (fun r : ℝ × E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun y => chartGramOnE (I := I) (gfam r.1) α l j y) r.2 +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (fun y => chartGramOnE (I := I) (gfam r.1) α l i y) r.2 -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (fun y => chartGramOnE (I := I) (gfam r.1) α i j y) r.2) := by
-    funext r; rw [chartChristoffelBracket]
-  rw [heq]
-  exact ((partialDeriv_joint_contDiffWithinAt (fun s y => chartGramOnE (I := I) (gfam s) α l j y) i
-      isOpen_interior hs hy (hG l j hs hy)).add
-    (partialDeriv_joint_contDiffWithinAt (fun s y => chartGramOnE (I := I) (gfam s) α l i y) j
-      isOpen_interior hs hy (hG l i hs hy))).sub
-    (partialDeriv_joint_contDiffWithinAt (fun s y => chartGramOnE (I := I) (gfam s) α i j y) l
-      isOpen_interior hs hy (hG i j hs hy))
+      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) :=
+  (hG.atPoint hs hy).bracket i j l
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartChristoffel_contDiffWithinAt {S : Set ℝ} (hG : chartGramFamilySmoothWithinOn (I := I) gfam α S)
@@ -183,16 +90,8 @@ theorem chartChristoffel_contDiffWithinAt {S : Set ℝ} (hG : chartGramFamilySmo
     (hy : y₀ ∈ interior (extChartAt I α).target) :
     ContDiffWithinAt ℝ ∞
       (fun r : ℝ × E => chartChristoffel (I := I) (gfam r.1) α i j k r.2)
-      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
-  have heq : (fun r : ℝ × E => chartChristoffel (I := I) (gfam r.1) α i j k r.2) =
-      (fun r : ℝ × E => (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) (gfam r.1) α k l r.2 *
-          chartChristoffelBracket (I := I) (gfam r.1) α i j l r.2) := by
-    funext r; rw [chartChristoffel_eq_sum_invGramOnE_chartChristoffelBracket]
-  rw [heq]
-  refine contDiffWithinAt_const.mul (ContDiffWithinAt.sum (fun l _ => ?_))
-  exact (chartInvGramOnE_contDiffWithinAt (I := I) gfam α hG k l hs hy).mul
-    (chartChristoffelBracket_contDiffWithinAt (I := I) gfam α hG i j l hs hy)
+      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) :=
+  (hG.atPoint hs hy).christoffel i j k
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem partial_chartChristoffel_contDiffWithinAt {S : Set ℝ} (hG : chartGramFamilySmoothWithinOn (I := I) gfam α S)
@@ -201,9 +100,9 @@ theorem partial_chartChristoffel_contDiffWithinAt {S : Set ℝ} (hG : chartGramF
     ContDiffWithinAt ℝ ∞
       (fun r : ℝ × E =>
         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (fun y => chartChristoffel (I := I) (gfam r.1) α i j k y) r.2)
-      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) :=
-  partialDeriv_joint_contDiffWithinAt (fun s y => chartChristoffel (I := I) (gfam s) α i j k y) m
-    isOpen_interior hs hy (chartChristoffel_contDiffWithinAt (I := I) gfam α hG i j k hs hy)
+      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
+  have h := hG.atPoint hs hy
+  exact h.spatialPartial (h.christoffel i j k) m
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartRiemannTensor_contDiffWithinAt {S : Set ℝ} (hG : chartGramFamilySmoothWithinOn (I := I) gfam α S)
@@ -211,25 +110,8 @@ theorem chartRiemannTensor_contDiffWithinAt {S : Set ℝ} (hG : chartGramFamilyS
     (hy : y₀ ∈ interior (extChartAt I α).target) :
     ContDiffWithinAt ℝ ∞
       (fun r : ℝ × E => chartRiemannTensor (I := I) (gfam r.1) α i j k l r.2)
-      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
-  have heq : (fun r : ℝ × E => chartRiemannTensor (I := I) (gfam r.1) α i j k l r.2) =
-      (fun r : ℝ × E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (fun y => chartChristoffel (I := I) (gfam r.1) α i k l y) r.2 -
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (fun y => chartChristoffel (I := I) (gfam r.1) α i j l y) r.2 +
-          (∑ m : Fin (Module.finrank ℝ E),
-            (chartChristoffel (I := I) (gfam r.1) α j m l r.2 *
-                chartChristoffel (I := I) (gfam r.1) α i k m r.2 -
-              chartChristoffel (I := I) (gfam r.1) α k m l r.2 *
-                chartChristoffel (I := I) (gfam r.1) α i j m r.2))) := by
-    funext r; rw [chartRiemannTensor_def]
-  rw [heq]
-  refine ((partial_chartChristoffel_contDiffWithinAt (I := I) gfam α hG j i k l hs hy).sub
-    (partial_chartChristoffel_contDiffWithinAt (I := I) gfam α hG k i j l hs hy)).add ?_
-  refine ContDiffWithinAt.sum (fun m _ => ?_)
-  exact ((chartChristoffel_contDiffWithinAt (I := I) gfam α hG j m l hs hy).mul
-      (chartChristoffel_contDiffWithinAt (I := I) gfam α hG i k m hs hy)).sub
-    ((chartChristoffel_contDiffWithinAt (I := I) gfam α hG k m l hs hy).mul
-      (chartChristoffel_contDiffWithinAt (I := I) gfam α hG i j m hs hy))
+      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) :=
+  (hG.atPoint hs hy).riemann i j k l
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartRicciTensor_contDiffWithinAt {S : Set ℝ} (hG : chartGramFamilySmoothWithinOn (I := I) gfam α S)
@@ -237,13 +119,8 @@ theorem chartRicciTensor_contDiffWithinAt {S : Set ℝ} (hG : chartGramFamilySmo
     (hy : y₀ ∈ interior (extChartAt I α).target) :
     ContDiffWithinAt ℝ ∞
       (fun r : ℝ × E => chartRicciTensor (I := I) (gfam r.1) α i k r.2)
-      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
-  have heq : (fun r : ℝ × E => chartRicciTensor (I := I) (gfam r.1) α i k r.2) =
-      (fun r : ℝ × E => ∑ j : Fin (Module.finrank ℝ E),
-        chartRiemannTensor (I := I) (gfam r.1) α i j k j r.2) := by
-    funext r; rw [chartRicciTensor_def]
-  rw [heq]
-  exact ContDiffWithinAt.sum (fun j _ => chartRiemannTensor_contDiffWithinAt (I := I) gfam α hG i j k j hs hy)
+      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) :=
+  (hG.atPoint hs hy).ricci i k
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem partial_chartRiemannTensor_contDiffWithinAt {S : Set ℝ} (hG : chartGramFamilySmoothWithinOn (I := I) gfam α S)
@@ -253,9 +130,9 @@ theorem partial_chartRiemannTensor_contDiffWithinAt {S : Set ℝ} (hG : chartGra
       (fun r : ℝ × E =>
         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
           (fun y => chartRiemannTensor (I := I) (gfam r.1) α i j k l y) r.2)
-      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) :=
-  partialDeriv_joint_contDiffWithinAt (fun s y => chartRiemannTensor (I := I) (gfam s) α i j k l y) m
-    isOpen_interior hs hy (chartRiemannTensor_contDiffWithinAt (I := I) gfam α hG i j k l hs hy)
+      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
+  have h := hG.atPoint hs hy
+  exact h.spatialPartial (h.riemann i j k l) m
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem partial_chartRicciTensor_contDiffWithinAt {S : Set ℝ} (hG : chartGramFamilySmoothWithinOn (I := I) gfam α S)
@@ -264,9 +141,9 @@ theorem partial_chartRicciTensor_contDiffWithinAt {S : Set ℝ} (hG : chartGramF
     ContDiffWithinAt ℝ ∞
       (fun r : ℝ × E =>
         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (fun y => chartRicciTensor (I := I) (gfam r.1) α i k y) r.2)
-      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) :=
-  partialDeriv_joint_contDiffWithinAt (fun s y => chartRicciTensor (I := I) (gfam s) α i k y) m
-    isOpen_interior hs hy (chartRicciTensor_contDiffWithinAt (I := I) gfam α hG i k hs hy)
+      (S ×ˢ interior (extChartAt I α).target) (s₀, y₀) := by
+  have h := hG.atPoint hs hy
+  exact h.spatialPartial (h.ricci i k) m
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartChristoffel_contDiffAt_of_isOpen {S : Set ℝ} (hS : IsOpen S) (hG : chartGramFamilySmoothWithinOn (I := I) gfam α S)

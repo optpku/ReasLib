@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Basic
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Continuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
@@ -10,41 +16,6 @@ open Bundle Manifold Set
 open DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.Geometry.Curvature
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
-  {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
-  [ChartedSpace H M] [IsManifold I ∞ M]
-
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-
-theorem tensor0SFamilyContinuousOnSet.continuousOn_chartGram
-    {g : ℝ → SmoothRiemannianMetric I M} {J : Set ℝ}
-    (hg : tensor0SFamilyContinuousOnSet 2 J (fun t x => metricTensorField (g t) x))
-    (α : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn
-      (fun q : ℝ × M => chartGramMatrix (g q.1) α q.2 i j)
-      (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-  let Q := ↥(J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet)
-  have hframe (l : Fin 2) : Continuous (fun q : Q =>
-      TotalSpace.mk' E q.1.2
-        (chartBasisVecFiber (I := I) α (![i, j] l) q.1.2)) :=
-    (chartBasisVec_contMDiffOn (I := I) α (![i, j] l)).continuousOn.comp_continuous
-      (continuous_snd.comp continuous_subtype_val) (fun q : Q => q.2.2)
-  have heval := hg.eval_continuous (P := Q)
-    (τ := fun q : Q => q.1.1) (b := fun q : Q => q.1.2)
-    (v := fun l (q : Q) => chartBasisVecFiber (I := I) α (![i, j] l) q.1.2)
-    (continuous_fst.comp continuous_subtype_val) (fun q : Q => q.2.1)
-    (continuous_snd.comp continuous_subtype_val) hframe
-  rw [continuousOn_iff_continuous_domRestrict]
-  exact heval.congr (fun q => by
-    simp only [metricTensorField_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      chartGramMatrix_apply]
-    rfl)
-
-end DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.PDE.RicciFlow.SolutionOn
 

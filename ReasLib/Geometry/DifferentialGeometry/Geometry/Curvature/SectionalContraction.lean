@@ -1,7 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentity
-
-
 
 noncomputable section
 
@@ -21,8 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
-
 theorem sectionalCurvatureNumerator_eq_inner_chartRiemann
     (g : SmoothRiemannianMetric I M) (p : M) (v w : TangentSpace I p) :
     sectionalCurvatureNumerator g p v w = g.inner p v (chartRiemannCLM g p v w w) := by
@@ -35,7 +37,7 @@ theorem sectionalCurvatureNumerator_eq_inner_chartRiemann
       chartGramOnE g p l m (extChartAt I p p) = g.inner p (b l) (b m) := by
     rw [chartGramOnE_def, (extChartAt I p).left_inv (mem_extChartAt_source p),
       DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
-      chartBasisVecFiber_self, chartBasisVecFiber_self]
+      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center]
   have hin (m : Fin (Module.finrank ℝ E)) :
       g.inner p v (b m) = ∑ l, b.repr v l * g.inner p (b l) (b m) := by
     conv_lhs => rw [← b.sum_repr v]
@@ -61,9 +63,6 @@ theorem sectionalCurvatureNumerator_eq_inner_chartRiemann
   intro m _
   rw [hgram]
   ring
-
-
-
 
 theorem sectionalCurvature_eq_riemann [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M) (p : M) (v w : TangentSpace I p) :

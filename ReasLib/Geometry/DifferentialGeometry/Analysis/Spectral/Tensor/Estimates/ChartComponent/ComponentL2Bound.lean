@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
@@ -69,40 +75,11 @@ theorem tensorChartComponentScalar_eLpNorm_le_per_section
         (riemannianVolumeMeasure (I := I) (M := M) g) ≤
         ENNReal.ofReal C *
           (ENNReal.ofReal (tensorL2Norm (I := I) (M := M) g r s S.toFun) + 1) := by
-  classical
-  have hlt :=
-    tensorChartComponentScalar_eLpNorm_two_lt_top
-      (I := I) (M := M) g r s S α Idx Jdx
-  have hne : eLpNorm (tensorChartComponentScalar (I := I) (M := M)
-        g r s S α Idx Jdx) 2
-      (riemannianVolumeMeasure (I := I) (M := M) g) ≠ ⊤ := hlt.ne
-  set a : ℝ := (eLpNorm
-      (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) 2
-      (riemannianVolumeMeasure (I := I) (M := M) g)).toReal with ha_def
-  have ha_nn : 0 ≤ a := ENNReal.toReal_nonneg
-  refine ⟨a + 1, by linarith, ?_⟩
-  have h_lhs_eq : eLpNorm
-        (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) 2
-      (riemannianVolumeMeasure (I := I) (M := M) g) = ENNReal.ofReal a := by
-    rw [ha_def, ENNReal.ofReal_toReal hne]
-  rw [h_lhs_eq]
-  have h1 : ENNReal.ofReal a ≤ ENNReal.ofReal (a + 1) := by
-    apply ENNReal.ofReal_le_ofReal; linarith
-  have h_one_le :
-      (1 : ℝ≥0∞) ≤
-        (ENNReal.ofReal
-          (tensorL2Norm (I := I) (M := M) g r s S.toFun) + 1) := le_add_self
-  have h2 : ENNReal.ofReal (a + 1) ≤
-      ENNReal.ofReal (a + 1) *
-        (ENNReal.ofReal
-          (tensorL2Norm (I := I) (M := M) g r s S.toFun) + 1) :=
-    calc ENNReal.ofReal (a + 1)
-        = ENNReal.ofReal (a + 1) * 1 := by rw [mul_one]
-      _ ≤ ENNReal.ofReal (a + 1) *
-            (ENNReal.ofReal
-              (tensorL2Norm (I := I) (M := M) g r s S.toFun) + 1) :=
-            mul_le_mul_of_nonneg_left h_one_le (by exact zero_le)
-  exact h1.trans h2
+  have h := tensorChartComponentScalar_eLpNorm_two_lt_top g r s S α Idx Jdx
+  refine ⟨_, @ENNReal.toReal_nonneg (eLpNorm (tensorChartComponentScalar g r s S α Idx Jdx) 2
+      (riemannianVolumeMeasure I M g)), ?_⟩
+  rw [ENNReal.ofReal_toReal h.ne]
+  exact le_mul_of_one_le_right (by exact zero_le) (le_add_self)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponentScalar_eLpNorm_le_l2

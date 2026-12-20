@@ -2,15 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Adjunction
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.ChangeOfRings
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Localization
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
+public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
+public import ReasLib.CategoryTheory.Functor.Derived.Model
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.IdealMultiple
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.Lift

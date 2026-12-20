@@ -1,3 +1,8 @@
+/-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -481,7 +486,7 @@ def lastIterate {f : NegativeCurvaturePoint n → ℝ}
     A.lastIterate = A.x A.terminalIndex := by
   classical
   rw [lastIterate]
-  exact if_pos hA
+  exact ite_eq_left hA
 
 /-- When the small-gradient stop predicate fails, the last iterate is the post-update iterate. -/
 @[simp] theorem lastIterate_eq_terminalIndex_succ {f : NegativeCurvaturePoint n → ℝ}
@@ -490,7 +495,7 @@ def lastIterate {f : NegativeCurvaturePoint n → ℝ}
     A.lastIterate = A.x (A.terminalIndex + 1) := by
   classical
   rw [lastIterate]
-  exact if_neg hA
+  exact ite_eq_right hA
 
 end NegativeCurvatureDirectionMethodRun
 

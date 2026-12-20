@@ -2,15 +2,23 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
-public import ReasLib.Algebra.Module.Graded.Shift.NatInt
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Associated
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.Functorial
+public import ReasLib.Algebra.Module.Graded.TensorProduct.NatInt
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Stalk.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Sheafification
+public import ReasLib.RingTheory.Localization.TensorProduct
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 
 /-!
 # Twists on weighted polynomial projective spectra

@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MetricDivergenceRegularity
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+import ReasLib.Analysis.Distribution.WeakDerivative.Divergence
 
 noncomputable section
 
@@ -99,7 +105,7 @@ theorem exists_local_weak_gradient_equation_of_metric_divergence_equation
     filter_upwards [hfirst i, hfirst j, hH i j, hH j i,
       (Lp.memLp (H i j)).prodMk_left (by norm_num),
       (Lp.memLp (H j i)).prodMk_left (by norm_num)] with t hi hj hij hji hmij hmji
-    exact Sobolev.ae_eq_of_weak_second_deriv_comm hΩ₀
+    exact MeasureTheory.ae_eq_of_weak_second_deriv_comm hΩ₀
       (ae_restrict_mem hΩ₀.measurableSet) (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
       hi hj hij hji (hmij.locallyIntegrable (by norm_num)) (hmji.locallyIntegrable (by norm_num))
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
@@ -176,7 +182,7 @@ theorem exists_local_weak_gradient_equation_of_metric_divergence_equation
     simp_rw [hres, hresφ] at hw
     simpa only [Fintype.sum_prod_type] using hw
   have hex (k : Fin (Module.finrank ℝ EuN)) :=
-    Sobolev.exists_lp_weak_deriv_weighted_divergence
+    MeasureTheory.exists_lp_weak_deriv_weighted_divergence
       (μ := ν₀) (p := 2) (Finset.univ : Finset (Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN)))
       hV (by norm_num) (0, EuclideanSpace.single k 1) (1, 0)
       (fun ij => (0, EuclideanSpace.single ij.2 1)) hUm ((hKm k).locallyIntegrable (by norm_num))

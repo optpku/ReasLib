@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.OrderedSpectrum
 import ReasLib.NumberTheory.Adelic.Hecke.ClassMean
 import ReasLib.RepresentationTheory.GLn.Branching.BranchingVector
 
@@ -51,15 +57,15 @@ lemma weylNormSq_schur_le (hF : FitsRanks n n' κ) (z : ∀ τ, Matrix (n' τ) (
   Φ → ℕ → NNReal, (∀ τ, (range (rankAt n τ)).sum (ρ τ) ≤ ∑ a, ∑ b, ‖z τ a b‖ ^ 2) ∧ ∀ ξ, weylNormSq
     (schur κ z *ᵥ ξ) ≤
   (∏ τ, ∏ i ∈ range (rankAt n τ), ρ τ i ^ diagramWeight (rankAt n') κ (τ, i)) * weylNormSq ξ := by
-  let := Prop.linearOrder
   have hA τ := (z τ).posSemidef_conjTranspose_mul_self
   choose d h2 using (NNReal.canLift.1 _ <| hA · |>.eigenvalues_nonneg ·)
-  choose ρ hρ P using fun τ ↦ univ.induction_on_max_value (d τ) (motive := fun S ↦ ∃ ρ, (range
-    #S).sum ρ = S.sum (d τ) ∧ ∀ A ⊆ S, A.prod (d τ) ≤ (range #A).prod ρ) (by simp) fun a s h _ ⟨ρ,
-    _⟩ ↦ ⟨(·.casesOn (d τ a) ρ), by simp_all [sum_range_succ', add_comm], (·.induction_on_max_value
-    (Eq a) (by simp) (by simp_all [prod_range_succ', mul_comm]; grind [mul_le_mul']))⟩
-  use ρ, (hρ · ▸ by simpa [← real_le_real, h2, conj_mul'] using
-    (hA _).1.trace_eq_sum_eigenvalues.ge.trans_eq sum_comm)
+  let ρ τ := (hA τ).orderedEigenvalue
+  have P τ (S : Finset (n τ)) (_ : S ⊆ univ) :
+      S.prod (d τ) ≤ (range #S).prod (ρ τ) :=
+    (hA τ).prod_le_prod_orderedEigenvalue (h2 τ) S
+  refine ⟨ρ, fun τ => ?_, ?_⟩
+  · simpa [← real_le_real, conj_mul', ρ] using
+      (hA τ).trace_eq_sum_orderedEigenvalue.ge.trans_eq sum_comm
   have k (M : ℝ) (c : ℂ) h ξ := (Commute.mul_nonneg weylGram_posDef.posSemidef.nonneg (b :=
     M • 1 - c • schur κ fun τ ↦ diagonal (ofReal ∘ (hA τ).1.eigenvalues)) h (by
     simp [commute_iff_eq, mul_sub, sub_mul, weylGram_mul_schur]; simp [schur_diagonal_eq_prod])

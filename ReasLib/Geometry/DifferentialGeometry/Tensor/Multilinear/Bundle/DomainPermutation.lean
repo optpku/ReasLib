@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+/-
 Authors: Jack McCarthy (pattern), extended for slot permutation of smooth sections
 -/
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct

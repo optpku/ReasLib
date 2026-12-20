@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.DualPair.DescentsVanishDef
 
 set_option autoImplicit false
@@ -111,7 +116,7 @@ lemma exists_norm_name_le {f₀} (hf : f₀ ∈ finitePart _) N A Y Z : ∃ C, �
       coordMatrix, Space.ratMap, ← h.mat.mul_assoc, ← mat_mul, S.map_J,
       g⁻¹.mat_preserves_stdForm] using! h₃ (d * vecToMat ξ) _⟩
   clear_value L
-  have e := by simpa using strongIntegral_apply _ (fun _ ↦ L ∘L _) (hp · |>.integrable_out)
+  have e := by simpa using ContinuousLinearMap.strongIntegral_apply _ (fun _ ↦ L ∘L _) (hp · |>.integrable_out)
   refine h₄.elim (fun h₄ k ↦ ?_) (· _ B)
     (((by simpa : (M : E) ≠ 0).isUnit.map toAdele).smul_bijective.2.forall.2 fun d ↦ ?_)
   simpa [quotMean, integral_sub, (hp _).integrable_out, ← e, integrated_name,

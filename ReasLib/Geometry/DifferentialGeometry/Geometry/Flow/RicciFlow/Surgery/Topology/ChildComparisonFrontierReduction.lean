@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Estimates.UniformScaling
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeFrontierReduction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
@@ -21,18 +27,18 @@ theorem scaleMetric_inner_self_le (g : SmoothRiemannianMetric I M) {c : ℝ} (hc
 
 theorem not_scaleMetric_inner_self_le_standardEuclideanMetric :
     ¬ (∀ x : ℝ, ∀ v : TangentSpace 𝓘(ℝ, ℝ) x,
-      (scaleMetric 4 (by norm_num) (standardEuclideanMetric ℝ)).inner x v v ≤
-        (1 : ℝ) ^ 2 * (standardEuclideanMetric ℝ).inner x v v) := by
+      (scaleMetric 4 (by norm_num) (DifferentialGeometry.euclideanMetric (E := ℝ))).inner x v v ≤
+        (1 : ℝ) ^ 2 * (DifferentialGeometry.euclideanMetric (E := ℝ)).inner x v v) := by
   intro h
-  have hle := edistOf_le_of_quad (standardEuclideanMetric ℝ)
-    (scaleMetric 4 (by norm_num) (standardEuclideanMetric ℝ)) one_pos
+  have hle := edistOf_le_of_quad (DifferentialGeometry.euclideanMetric (E := ℝ))
+    (scaleMetric 4 (by norm_num) (DifferentialGeometry.euclideanMetric (E := ℝ))) one_pos
     (fun x v => by simpa using h x v) (0 : ℝ) (1 : ℝ)
-  have hbase : riemannianEDistOf (standardEuclideanMetric ℝ) (0 : ℝ) 1 = 1 := by
-    rw [riemannianEDistOf_standardEuclideanMetric, edist_dist, Real.dist_eq]
+  have hbase : riemannianEDistOf (DifferentialGeometry.euclideanMetric (E := ℝ)) (0 : ℝ) 1 = 1 := by
+    rw [DifferentialGeometry.riemannianEDistOf_euclideanMetric, edist_dist, Real.dist_eq]
     norm_num
   have hsqrt : Real.sqrt 4 = 2 := by
     rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-  have hscaled : riemannianEDistOf (scaleMetric 4 (by norm_num) (standardEuclideanMetric ℝ))
+  have hscaled : riemannianEDistOf (scaleMetric 4 (by norm_num) (DifferentialGeometry.euclideanMetric (E := ℝ)))
       (0 : ℝ) 1 = 2 := by
     rw [edistOf_scale, hbase, mul_one, hsqrt, ENNReal.ofReal_ofNat]
   rw [hscaled, hbase, Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hle
@@ -85,16 +91,16 @@ theorem puncturedLineOpen_isEmpty_path :
   exact (γ c).2 hcv
 
 theorem not_riemannianEDistOf_restrictOpen_le_puncturedLine :
-    ¬ (riemannianEDistOf ((standardEuclideanMetric ℝ).restrictOpen puncturedLineOpen)
+    ¬ (riemannianEDistOf ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen puncturedLineOpen)
         puncturedLineNeg puncturedLinePos ≤
-      riemannianEDistOf (standardEuclideanMetric ℝ) (-1) 1) := by
+      riemannianEDistOf (DifferentialGeometry.euclideanMetric (E := ℝ)) (-1) 1) := by
   intro hbad
-  have htop : riemannianEDistOf ((standardEuclideanMetric ℝ).restrictOpen puncturedLineOpen)
+  have htop : riemannianEDistOf ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen puncturedLineOpen)
       puncturedLineNeg puncturedLinePos = ⊤ :=
     riemannianEDistOf_eq_top_of_isEmpty_path _ puncturedLineOpen_isEmpty_path
-  have hbase : riemannianEDistOf (standardEuclideanMetric ℝ) (-1 : ℝ) 1 =
+  have hbase : riemannianEDistOf (DifferentialGeometry.euclideanMetric (E := ℝ)) (-1 : ℝ) 1 =
       ENNReal.ofReal 2 := by
-    rw [riemannianEDistOf_standardEuclideanMetric, edist_dist, Real.dist_eq]
+    rw [DifferentialGeometry.riemannianEDistOf_euclideanMetric, edist_dist, Real.dist_eq]
     norm_num
   rw [htop, hbase] at hbad
   exact absurd hbad (by simp)

@@ -1,3 +1,11 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.RepresentationTheory.Heisenberg.Fock
+import ReasLib.Analysis.InnerProductSpace.Euclidean.DotProduct
+import ReasLib.Analysis.SpecialFunctions.Gaussian.Matrix
 import ReasLib.RepresentationTheory.DiscreteSeries.Haar.UnitaryNorm
 
 set_option autoImplicit false
@@ -31,7 +39,7 @@ attribute [simp] signMatrix_mul_self
 
 /-- For u in the unitary group U(ε), the complex conjugate of the determinant of the
 negative–negative block d of u. -/
-noncomputable def realMultiplier := starRingEnd _ (principalMinor u (ε · = -1))
+noncomputable def realMultiplier := starRingEnd _ (principalMinor u.1.1 (ε · = -1))
 
 lemma norm_realMultiplier_le : ‖realMultiplier u‖ ≤ ‖u.1.1‖ ^ Fintype.card
   ι := by cases isEmpty_or_nonempty ι <;> simp [realMultiplier, norm_principalMinor_le_pow.trans,
@@ -49,18 +57,18 @@ lemma beta_mul_realVac : (realHeis ε).β y x * realVac (x - y) = realVac x * re
   (star (holCoord ε y) ⬝ᵥ holCoord ε x) := by simp [posProj, dotProduct]; grind [conj_conj]
 
 /-- For every real C, the function u ↦ exp(C‖u‖) exp(−|u|²/2) on ℂ^ι, with ‖u‖ the maximum norm
-and |u| the Euclidean norm, is integrable for the normalised Lebesgue measure `realMeasure`. -/
-lemma integrable_exp_mul_realVac C : Integrable (fun u ↦ (C * ‖u‖).exp * ‖realVac u‖) (realMeasure
-  ι) := .mono (.smul (C * C).exp (.of_integral_ne_zero ((integral_gauss (A := scalar ι 4⁻¹)
+and |u| the Euclidean norm, is integrable for the normalised Lebesgue measure `GaussianFourier.normalizedVolume`. -/
+lemma integrable_exp_mul_realVac C : Integrable (fun u ↦ (C * ‖u‖).exp * ‖realVac u‖) (GaussianFourier.normalizedVolume
+  ι) := .mono (.smul (C * C).exp (.of_integral_ne_zero ((GaussianFourier.integral_cexp_neg_dotProduct_mulVec (A := scalar ι 4⁻¹)
   (by norm_num [IsAccretive]) 0).trans_ne (by simp)))) (by fun_prop [realVac]) (.of_forall (by
-    simp_intro u [← Real.exp_add]; bound [norm_sq_le_re_star_dot u, sq_nonneg (‖u‖ - 2 * C)]))
+    simp_intro u [← Real.exp_add]; bound [show ‖u‖ ^ 2 ≤ (star u ⬝ᵥ u).re from EuclideanSpace.norm_sq_le_re_star_dot u, sq_nonneg (‖u‖ - 2 * C)]))
 
 instance isVacuum_realVac :
-  (realHeis ε).IsVacuum (realMeasure ι) realVac := by refine' ⟨by fun_prop [realVac], _, _, _, fun y
+  (realHeis ε).IsVacuum (GaussianFourier.normalizedVolume ι) realVac := by refine' ⟨by fun_prop [realVac], _, _, _, fun y
   x ↦ by convert congr(realVac y * realVac x * $((integral_add_right_eq_self _ (y - posProj ε *ᵥ
-  (x + y))).trans (integral_gauss PosDef.one.isAccretive (-signMatrix ε *ᵥ (x + y))))) using 1 <;>
+  (x + y))).trans (GaussianFourier.integral_cexp_neg_dotProduct_mulVec PosDef.one.isAccretive (-signMatrix ε *ᵥ (x + y))))) using 1 <;>
   simp [star_mulVec_dotProduct]; grind, (integrable_exp_mul_realVac 0).mono' (by fun_prop [realVac])
-  _⟩ <;> simp [star_dot_self_eq_sum, ← exp_conj, map_ofNat]
+  _⟩ <;> simp [EuclideanSpace.star_dot_self_eq_sum, ← exp_conj, map_ofNat]
 
 @[simp] lemma norm_holCoord : ‖holCoord ε y‖ = ‖y‖ ∧ ∀ i, ‖holCoord ε y i‖ = ‖y i‖ := by simp [norm,
   apply_ite]

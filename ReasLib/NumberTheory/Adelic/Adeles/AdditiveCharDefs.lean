@@ -1,4 +1,11 @@
-import ReasLib.RingTheory.Valuation.ValuationPair
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Function.LocallyIntegrable
+import ReasLib.Topology.Compactness.Image
+import ReasLib.GroupTheory.Unitary.HermitianForm
 import ReasLib.NumberTheory.Adelic.Adeles.AdeleTopology
 
 set_option autoImplicit false

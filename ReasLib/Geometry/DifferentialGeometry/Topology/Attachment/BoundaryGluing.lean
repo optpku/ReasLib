@@ -1,4 +1,10 @@
-import Mathlib.Data.Setoid.Basic
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import Mathlib.Order.Setoid.Basic
 import Mathlib.Topology.Constructions
 import Mathlib.Topology.Homeomorph.Quotient
 import Mathlib.Topology.Separation.Hausdorff

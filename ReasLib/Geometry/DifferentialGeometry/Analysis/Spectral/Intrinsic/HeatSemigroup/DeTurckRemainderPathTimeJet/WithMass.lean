@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.JointSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.PointwiseFlowDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.JointChart
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothness
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.PartitionOfUnityNormComparison
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Hilbert.SmoothSectionMap
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.JointSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.OneMinusConnectionLaplacianNormContinuity
@@ -153,7 +159,7 @@ private theorem deTurckRemainder_pathCoeff_timeContDiff
               (rawTensorConnLapSmooth (I := I) g₀ 0 2 (F t))) i =
           -i.lambda * φ i t := by
       intro t ht
-      rw [tensorL2Coeff_ofCompact_rawTensorConnLapSmooth (I := I) (M := M) g₀ hc (F t) i,
+      rw [rawLap_coeff (I := I) (M := M) g₀ 2 hc (F t) i,
         hcoeff t ht i]
     refine ContDiffOn.congr ?_ (fun t ht => hraw t ht)
     exact contDiffOn_const.mul (hφ_smooth i).contDiffOn
@@ -383,11 +389,8 @@ private theorem reconSec_jointContMDiffOn
         ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) T,
           tensorSobolevWeight (I := I) (M := M) i σ *
               (iteratedDeriv j (φ i) t) ^ 2 ≤ B i) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
-        ((deTurckRHSReconSection (I := I) g₀ g_bg (F p.2) hδ_lt (hδ p.2)).toSection p.1))
-      ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) := by
+    JointlySmoothCcTensorFamily g₀ 0 2 (Set.Icc (0 : ℝ) T)
+      (fun τ => deTurckRHSReconSection (I := I) g₀ g_bg (F τ) hδ_lt (hδ τ)) := by
   classical
   set gfam : ℝ → SmoothRiemannianMetric I M :=
     fun t : ℝ => tensorSectionRealizeMetric (I := I) g₀ (F t) hδ_lt (hδ t) with hgfam
@@ -515,7 +518,7 @@ private theorem vec_iteratedPartialSnd_contMDiffOn_Icc
     intro i
     have hfi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
         (fun p : M × ℝ => A (Vf p.1 p.2) i) ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) :=
-      contMDiffOn_pi_space.1 hAVf i
+      contMDiffOn_pi_module_iff.1 hAVf i
     exact iteratedPartialSnd_contMDiffOn_Icc (fun x s => A (Vf x s) i) hfi j
   have hkey : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, V) ∞
       (fun p : M × ℝ => A.symm
@@ -524,7 +527,7 @@ private theorem vec_iteratedPartialSnd_contMDiffOn_Icc
     have hpi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, (Module.Basis.ofVectorSpaceIndex ℝ V → ℝ)) ∞
         (fun p : M × ℝ => (fun i => iteratedDerivWithin j (fun s => A (Vf p.1 s) i)
           (Set.Icc (0 : ℝ) T) p.2)) ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) :=
-      contMDiffOn_pi_space.2 hcoord
+      contMDiffOn_pi_module_iff.2 hcoord
     exact A.symm.toContinuousLinearMap.contMDiff.comp_contMDiffOn hpi
   refine hkey.congr ?_
   intro p hp
@@ -828,7 +831,7 @@ private theorem vec_iteratedPartialSnd_set_contMDiffOn_Icc
     intro i
     have hfi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
         (fun p : M × ℝ => A (Vf p.1 p.2) i) (U ×ˢ Set.Icc (0 : ℝ) T) :=
-      contMDiffOn_pi_space.1 hAVf i
+      contMDiffOn_pi_module_iff.1 hAVf i
     exact iteratedPartialSnd_set_contMDiffOn_Icc (fun x s => A (Vf x s) i) U hfi j
   have hkey : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, V) ∞
       (fun p : M × ℝ => A.symm
@@ -837,7 +840,7 @@ private theorem vec_iteratedPartialSnd_set_contMDiffOn_Icc
     have hpi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, (Module.Basis.ofVectorSpaceIndex ℝ V → ℝ)) ∞
         (fun p : M × ℝ => (fun i => iteratedDerivWithin j (fun s => A (Vf p.1 s) i)
           (Set.Icc (0 : ℝ) T) p.2)) (U ×ˢ Set.Icc (0 : ℝ) T) :=
-      contMDiffOn_pi_space.2 hcoord
+      contMDiffOn_pi_module_iff.2 hcoord
     exact A.symm.toContinuousLinearMap.contMDiff.comp_contMDiffOn hpi
   refine hkey.congr ?_
   intro p hp
@@ -899,10 +902,7 @@ private theorem deTurckRHSReconSection_timeJet_jointSmooth_section
             tensorL2Coeff (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
               (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rjt t)) i) ∧
-        ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)) ∞
-          (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-            (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1 ((Rjt p.2).toSection p.1))
-          ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) := by
+        JointlySmoothCcTensorFamily g₀ 0 2 (Set.Icc (0 : ℝ) T) Rjt := by
   classical
   let _ : MeasurableSpace M := borel M
   have _ : BorelSpace M := ⟨rfl⟩
@@ -1260,7 +1260,7 @@ private theorem deTurckRHSReconCoeff_pathCoeff_timeJet_evenMass_uniformConst
       (tensorL2Coeff (I := I) (M := M) hc
         (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 k (Rjt t))) i) ^ 2 := by
-    rw [tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter (I := I) (M := M) g₀ hc (Rjt t) i k,
+    rw [oneMinusIter_coeff (I := I) (M := M) g₀ 2 hc (Rjt t) i k,
       mul_pow]
     congr 1
     unfold tensorSobolevWeight
@@ -1434,7 +1434,7 @@ private theorem deTurckRemainder_pathCoeff_timeJet_allOrderMass
       (fun s => -i.lambda * φ i s) (Set.Icc (0 : ℝ) T) := by
     intro i s hs
     simp only [hrawRaw_def]
-    rw [tensorL2Coeff_ofCompact_rawTensorConnLapSmooth (I := I) (M := M) g₀ hc (F s) i,
+    rw [rawLap_coeff (I := I) (M := M) g₀ 2 hc (F s) i,
       hcoeff s hs i]
   have hraw_smooth : ∀ i, ContDiffOn ℝ ∞ (rawRaw i) (Set.Icc (0 : ℝ) T) := by
     intro i

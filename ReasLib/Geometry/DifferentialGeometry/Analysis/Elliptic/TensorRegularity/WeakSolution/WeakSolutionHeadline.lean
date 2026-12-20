@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ContDiff.Support
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionGlobal
 
 open DifferentialGeometry.Geometry.Curvature
@@ -187,10 +193,6 @@ lemma hasCompactSupport_mul_chartTest
     {h φ : EuclN → ℝ} (hφ_cs : HasCompactSupport φ) :
     HasCompactSupport (fun y => h y * φ y) :=
   hφ_cs.mul_left
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-alias euclidPartial_contDiffOn_chartTarget := _root_.DifferentialGeometry.Analysis.Laplacian.TensorRegularity.euclidPartial_contDiffOn_target
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma integrable_of_contDiff_hasCompactSupport

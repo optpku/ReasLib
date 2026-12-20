@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.NumberTheory.NumberField.Different
 import ReasLib.NumberTheory.Adelic.Unitary.SpaceDefs
 import ReasLib.MeasureTheory.FundamentalDomain.Estimates
 
@@ -117,6 +123,7 @@ instance isCovolOneLattice_ratVectors : IsCovolOneLattice (ratVectors E n) :=
 
 variable {m} [Fintype m] in
 instance instLatMatrix𝔸RatM : IsCovolOneLattice (ratMatrices E m n) :=
+  letI : (@volume (n → 𝔸 E) _).IsAddHaarMeasure := inferInstance
   exists_hasFundDomain_toAdele.choose_spec.2.pi.pi.isCovolOneLattice
 
 omit [SecondCountableTopology B] [LocallyCompactSpace B] [(@volume B _).IsAddHaarMeasure] in

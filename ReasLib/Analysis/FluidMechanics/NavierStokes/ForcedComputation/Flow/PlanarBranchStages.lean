@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarBranchStages.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarSchedule
 
 namespace OAI
@@ -99,7 +104,7 @@ theorem scaledStage_eq_route_start (r : Instruction) {a b : ℚ}
   have ht : (slotStart k : ℝ) ∈ slotRegion k := by
     fin_cases k <;> norm_num [slotStart, slotRegion]
   have hc : slotClock k (slotStart k) = 0 :=
-    smoothRamp_before (by exact_mod_cast slot_order k) le_rfl
+    Real.smoothStep.eq_zero (by exact_mod_cast slot_order k) le_rfl
   rw [anisotropicRoute, normalizedOffset_parkedSource,
     route_eq_stage hμ' 0 _ ht]
   simp only [fourShearPath, hc, sub_zero, partial_shear_is_segment hμ',

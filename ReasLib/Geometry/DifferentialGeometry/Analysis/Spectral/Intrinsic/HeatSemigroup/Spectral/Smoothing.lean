@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
@@ -83,34 +89,10 @@ theorem heat_semigroup_into_tensorHs (g : SmoothRiemannianMetric I M) (r s : ℕ
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
         hσ (tensorHeatSemigroupHs (I := I) (M := M) g r s σ ht u₀) =
       tensorHeatSemigroup (I := I) (M := M) g r s t u₀ := by
-  set h_compact :=
-    tensorResolventL2_isCompactOperator (I := I) (M := M) g r s
-    with hcompact_def
-  refine (tensorResolventHilbertEigenbasisSigma
-    (I := I) (M := M) h_compact).repr.injective ?_
-  ext i
-  have hlhs :
-      ((tensorResolventHilbertEigenbasisSigma
-          (I := I) (M := M) h_compact).repr
-        (tensorHsToL2 (I := I) (M := M) (g := g) (r := r) (s := s)
-          h_compact hσ (tensorHeatSemigroupHs (I := I) (M := M) g r s σ ht u₀))) i =
-        Real.exp (-(TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-          tensorL2Coeff (I := I) (M := M) h_compact u₀ i := by
-    have h := tensorHsToL2_tensorL2Coeff
-      (I := I) (M := M) (h_compact := h_compact) hσ
-      (tensorHeatSemigroupHs (I := I) (M := M) g r s σ ht u₀) i
-    rw [tensorHeatSemigroupHs_coeff] at h
-    simpa only [tensorL2Coeff] using h
-  have hrhs :
-      ((tensorResolventHilbertEigenbasisSigma
-          (I := I) (M := M) h_compact).repr
-        (tensorHeatSemigroup (I := I) (M := M) g r s t u₀)) i =
-        Real.exp (-(TensorHeatEquation.TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-          tensorL2Coeff (I := I) (M := M) h_compact u₀ i := by
-    have h := tensorL2Coeff_tensorHeatSemigroup
-      (I := I) (M := M) g r s ht.le u₀ i
-    simpa only [tensorL2Coeff] using h
-  rw [hlhs, hrhs]
+  refine tensorL2_ext_of_tensorL2Coeff
+    (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) fun i => ?_
+  rw [tensorHsToL2_tensorL2Coeff, tensorHeatSemigroupHs_coeff,
+    tensorL2Coeff_tensorHeatSemigroup g r s ht.le]
 
 theorem heat_semigroup_into_all_tensorHs (g : SmoothRiemannianMetric I M)
     (r s : ℕ) {t : ℝ} (ht : 0 < t) (u₀ : TensorL2 r s g) :

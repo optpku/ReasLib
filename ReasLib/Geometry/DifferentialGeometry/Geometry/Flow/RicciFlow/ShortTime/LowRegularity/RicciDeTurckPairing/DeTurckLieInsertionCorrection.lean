@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.MetricCoefficientBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
@@ -22,14 +28,15 @@ open DifferentialGeometry.Analysis.Sobolev
     covariantJetNormSq_rsDomDomCongrSection deTurckLieCovariantDerivativeInsertionField
     domDomCongrSection_sub exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound
     covariantJetNormSq_two_covGrad_le_three reindexCoefficientInputSlots_sub rsDomDomCongrSection
-    rsDomDomCongrSection_sub rsDomDomCongrSection_toSection)
+    rsDomDomCongr_sub rsDomDomCongrSection_toSection)
 open DifferentialGeometry.Analysis.Spectral
-  (ccOperatorFieldComp operatorFieldComposition_sub_left covGrad_sub lieCorrectionZeroInsertion nEndo_diff
-    rsDomDomCongr toModel_rsDomDomCongr_apply)
+  (reindexedPureTrace
+    ccOperatorFieldComp operatorFieldComposition_sub_left covGrad_sub lieCorrectionZeroInsertion nEndo_diff
+    tensorRSDomDomCongr toModel_rsDomDomCongr_apply)
 open DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators
   (lieCorrectionZeroInsertionFib lieCorrectionZeroInsertionFib_toModel lieCorrectionZeroNEndo)
 open DifferentialGeometry.Geometry.Connection
-  (slotInsertEndoCc slotInsertEndoCc_add)
+  (slotInsertEndoCc slotInsertEndoCc_add slotInsertEndoCc_sub)
 open DifferentialGeometry.PDE.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
@@ -55,6 +62,7 @@ private noncomputable def symmetrizedSlotInsertion
       (Equiv.swap (0 : Fin 2) 1) X)
     (Equiv.swap (0 : Fin 2) 1)
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem covariantJetNormSq_symmetrizedSlotInsertion_le
     (g : SmoothRiemannianMetric I M)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -80,7 +88,7 @@ private theorem covariantJetNormSq_symmetrizedSlotInsertion_le
         covariantJetNormSq (I := I) (M := M) g 2
           (slotInsertEndoCc (I := I) (M := M) g 0 Λ) := by
     simpa only [X, pow_one] using
-      RicciDeTurckPairing.covariantJetNormSq_slotInsertEndoCc_le (I := I) (M := M) g 1 2 Λ
+      DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_slotInsertEndoCc_le (I := I) (M := M) g 1 2 Λ
   change covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤ _
   calc
     covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤
@@ -108,7 +116,7 @@ private theorem symmetrizedSlotInsertion_sub
         symmetrizedSlotInsertion (I := I) (M := M) g Γ := by
   unfold symmetrizedSlotInsertion
   dsimp only
-  rw [slotInsertEndoCc_sub, rsDomDomCongrSection_sub, reindexCoefficientInputSlots_sub]
+  rw [slotInsertEndoCc_sub, rsDomDomCongr_sub, reindexCoefficientInputSlots_sub]
   module
 
 private noncomputable def deTurckLieInsertionCorrectionEndomorphism
@@ -216,7 +224,7 @@ private theorem deTurckLieInsertionCorrection_eq_pair
         (rsDomDomCongrSection (I := I) (M := M) g 2 2
           (Equiv.swap (0 : Fin 2) 1) X).toSection x) =
       (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        rsDomDomCongr (I := I) (M := M) (Equiv.swap (0 : Fin 2) 1)
+        tensorRSDomDomCongr (I := I) (M := M) (Equiv.swap (0 : Fin 2) 1)
           (X.toSection x)) from by
         rw [rsDomDomCongrSection_toSection]]
   rw [toModel_rsDomDomCongr_apply,
@@ -315,7 +323,7 @@ private theorem slotInsert_deTurckLieInsertionCorrectionEndomorphism
     deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise_lowered,
     connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise,
     connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise]
-  rw [deTurckVectorFieldCovariantDerivativeLowered, deTurckVectorFieldCovariantDerivativeLowered, cometricRaiseSlot0Field_add, cometricRaiseSlot0Field_add, cometricRaiseSlot0Field_sub]
+  rw [deTurckVectorFieldCovariantDerivativeLowered_eq_add, deTurckVectorFieldCovariantDerivativeLowered_eq_add, cometricRaiseSlot0Field_add, cometricRaiseSlot0Field_add, cometricRaiseSlot0Field_sub]
   module
 
 omit [SigmaCompactSpace M] in
@@ -328,8 +336,8 @@ private theorem deTurckVectorFieldCovector_backgroundDifference_sub
       (deTurckVectorFieldCovector (I := I) (M := M) g gU g_bg -
         deTurckVectorFieldCovector (I := I) (M := M) g gU g) =
       ccOperatorFieldComp (I := I) (M := M) g 0 3 1
-        (reindexedPureTrace (I := I) (M := M) g gT 1 (Equiv.refl _) -
-          reindexedPureTrace (I := I) (M := M) g gU 1 (Equiv.refl _))
+        (reindexedPureTrace g gT 1 (Equiv.refl _) -
+          reindexedPureTrace g gU 1 (Equiv.refl _))
         (metricLoweredConnectionDifferenceCoefficient (I := I) g g -
           metricLoweredConnectionDifferenceCoefficient (I := I) g g_bg) := by
   rw [deTurckVectorFieldCovector_sub_eq_reindexedPureTrace_ccOperatorFieldComp (I := I) (M := M) g gT g_bg g,
@@ -402,8 +410,8 @@ private theorem exists_deTurckVectorFieldCovector_backgroundDifference_covariant
       R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3
     let Q : ℝ := D3 + D2 + A * D2
     let Φ : SmoothCcTensor g 3 1 :=
-      reindexedPureTrace (I := I) (M := M) g gT 1 (Equiv.refl _) -
-        reindexedPureTrace (I := I) (M := M) g gU 1 (Equiv.refl _)
+      reindexedPureTrace g gT 1 (Equiv.refl _) -
+        reindexedPureTrace g gU 1 (Equiv.refl _)
     have hΦ3 : covariantJetNormSq (I := I) (M := M) g 3 Φ ≤
         (Bt R * Q) ^ 2 := by
       dsimp only [Φ, Q]
@@ -450,7 +458,7 @@ private theorem deTurckVectorFieldCovariantDerivativeLoweredBase_backgroundDiffe
         (covGrad (I := I) (M := M) g 0 1
           (deTurckVectorFieldCovector (I := I) (M := M) g gm g_bg -
             deTurckVectorFieldCovector (I := I) (M := M) g gm g)) := by
-  unfold deTurckVectorFieldCovariantDerivativeLoweredBase
+  simp only [deTurckVectorFieldCovariantDerivativeLoweredBase_eq_swap]
   rw [← domDomCongrSection_sub, ← covGrad_sub]
 
 omit [SigmaCompactSpace M] in

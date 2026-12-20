@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.Ultrametric
 import ReasLib.RepresentationTheory.GLn.Dual.MixedCartan
 import ReasLib.LinearAlgebra.Matrix.BlockMatrices
 
@@ -28,7 +34,7 @@ lemma leftInv_mulVec_mixedCartan {η} : (mixedCartan ..).2.choose.map (@Int.cast
   n kp km).1.map (↑) *ᵥ η = η := by simp [↓← map_intCast_mul_mulVec, (mixedCartan ..).2.choose_spec]
 
 lemma norm_schur_mulVec_le (F : FitsRanks N n kp) {A : _ → Matrix n N L} (h : ∀ τ i j, ‖A τ i
-  j‖ ≤ 1) v : ‖schur kp A *ᵥ v‖ ≤ ‖v‖ := one_mul ‖v‖ ▸ norm_mulVec_le (congr($(schur_map F
+  j‖ ≤ 1) v : ‖schur kp A *ᵥ v‖ ≤ ‖v‖ := one_mul ‖v‖ ▸ Matrix.norm_mulVec_le_of_isUltrametricDist (congr($(schur_map F
   (⟨_, h · · ·⟩) NormedField.valuation.integer.subtype) · · ∈ _).ge (Subtype.prop _)) v
 
 /-- The condition that |N| ≤ |n| and that the column multiplicities kp(τ, h) vanish for all τ

@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.BoundedC0Semigroup
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionExistence
 
 noncomputable section
@@ -32,13 +38,7 @@ theorem exists_tensor_quasilinear_heat_mild_solution
         u t = tensorHeatSemigroup g r s t T_0 +
           ∫ τ in (0:ℝ)..t,
             tensorHeatSemigroup g r s (t - τ) (N (u τ)) := by
-  obtain ⟨T, hT_pos, u, hu_cont, hu_zero, hu_eq⟩ :=
-    semilinear_mild_solution_existence
-      (tensorBoundedC0Semigroup (I := I) (M := M) g r s) T_0 hN
-  refine ⟨T, hT_pos, u, hu_cont, hu_zero, ?_⟩
-  intro t ht
-  have h := hu_eq t ht
-  simpa only [tensorBoundedC0Semigroup_apply] using h
+  exact semilinear_mild_solution_existence (tensorHeatSemigroup g r s) T_0 hN
 
 theorem tensor_quasilinear_heat_mild_solution_unique
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -57,12 +57,12 @@ theorem tensor_quasilinear_heat_mild_solution_unique
           tensorHeatSemigroup g r s (t - τ) (N (v τ))) :
     Set.EqOn u v (Set.Icc 0 T) := by
   refine semilinear_mild_solution_unique
-    (tensorBoundedC0Semigroup (I := I) (M := M) g r s) T_0 hN
+    (tensorHeatSemigroup g r s) T_0 hN
     hT hTL hu hv ?_ ?_
   · intro t ht
-    simpa only [tensorBoundedC0Semigroup_apply] using hu_eq t ht
+    exact hu_eq t ht
   · intro t ht
-    simpa only [tensorBoundedC0Semigroup_apply] using hv_eq t ht
+    exact hv_eq t ht
 
 end Spectral
 end Analysis

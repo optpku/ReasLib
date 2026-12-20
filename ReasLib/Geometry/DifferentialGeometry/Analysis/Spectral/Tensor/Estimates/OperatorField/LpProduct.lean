@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
@@ -21,7 +27,7 @@ open DifferentialGeometry.Integral.Measure
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-      [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+      [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
@@ -31,7 +37,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+omit [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem l2_sq_eq_fiber_int
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -48,7 +54,7 @@ private theorem l2_sq_eq_fiber_int
   exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
     (I := I) (M := M) g r s _
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+omit [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem l2_sq_le_integral
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -76,7 +82,7 @@ noncomputable def fiberLpFun
   Real.sqrt
     (riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x))
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 private theorem fiberLpFun_continuous
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -88,14 +94,14 @@ private theorem fiberLpFun_continuous
     (I := I) (M := M) g r s x (S.toSection x),
     ← SmoothCcTensor.toFun_apply (I := I) (M := M) S x]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 private theorem fiberLpFun_nonneg
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (x : M) : 0 ≤ fiberLpFun g r s S x :=
   Real.sqrt_nonneg _
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+omit [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
 private theorem fiber_lp2_eq_l2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -125,7 +131,7 @@ private theorem fiber_lp2_eq_l2
     Real.sqrt_sq (tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun),
     ← SmoothCcTensor.norm_def (I := I) (M := M) S]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+omit [I.Boundaryless]
   [BoundarylessManifold I M] in
 theorem fiber_mul3_l632
     (g : SmoothRiemannianMetric I M)
@@ -222,7 +228,7 @@ theorem fiber_mul3_l632
   rw [fiber_lp2_eq_l2 (I := I) (M := M) g r2 s2 C] at hreal
   simpa only [μ, f6, f3, f2, mul_assoc] using hreal
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+omit [I.Boundaryless]
   [BoundarylessManifold I M] in
 theorem fiber_mul3_linf22
     (g : SmoothRiemannianMetric I M)
@@ -332,7 +338,7 @@ theorem fiberLp_slotExtend
   rw [hfun, lpNorm_const_smul]
   rw [coe_nnnorm, Real.norm_of_nonneg (Real.sqrt_nonneg _)]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem fiberLp3_le_6
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
@@ -366,7 +372,7 @@ theorem fiberLp3_le_6
       (1 / 6 : ℝ) by norm_num] at hreal
   simpa only [μ, mul_comm] using hreal
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem fiberLp3_le_lp6
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g r s,
@@ -401,7 +407,7 @@ theorem fiberLp3_le_lp6
       (1 / 6 : ℝ) by norm_num] at hreal
   simpa only [V, mul_comm] using hreal
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem operatorFieldApplication_l2_right
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (W : SmoothCcTensor g 0 r)
@@ -452,7 +458,7 @@ theorem operatorFieldApplication_l2_right
   rw [mul_pow]
   exact hsq
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem operatorFieldApplication_l6_l3_l2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (W : SmoothCcTensor g 0 r) :

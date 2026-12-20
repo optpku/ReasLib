@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.Landherr.WeakApprox
 import ReasLib.RepresentationTheory.Weil.Fock.OscillatorPair
 import ReasLib.RepresentationTheory.Weil.MixedModel.AdaptedSplitting
@@ -178,7 +183,7 @@ lemma pairWeil_of_mem_Gamma {h} :
     g ∈ S.Γ → h ∈ T.Γ → ∀ f x, pairWeil S T a b (g, h) f x = f (h⁻¹.mat ⊗ₖ g.matᵀ *ᵥ x) := by
   rintro ⟨u, ⟨⟩⟩ ⟨v, ⟨⟩⟩ f x
   rw [← θ_ϱ, ← theta_omega_ratEmbed, (onHom_mem_Gamma S T ⟨u⁻¹, rfl⟩ ⟨v⁻¹, rfl⟩).choose_spec]
-  simp [ω_ϱ, rep_apply_apply, ← map_mul]
+  simp [ω_ϱ, MonoidHom.apply_apply_eq_mul, ← map_mul]
 
 lemma pairTheta_mul f p q : pairTheta S T a b f (p * q) =
   pairTheta S T a b (pairWeil S T a b q f) p := by simp [pairTheta]

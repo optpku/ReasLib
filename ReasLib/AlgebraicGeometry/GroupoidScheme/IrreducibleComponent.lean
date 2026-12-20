@@ -2,21 +2,29 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.FieldPoints
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Fiber
+public import ReasLib.FieldTheory.IsAlgClosed.Cardinality
+public import ReasLib.FieldTheory.Normal.Embeddings
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Field
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.RationalPoint
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Saturation
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
+public import ReasLib.AlgebraicGeometry.Scheme.Over.CartesianMonoidal
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Stabilizer
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Translation
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleComponent
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.IrreducibleComponents.FixedPoints
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.Closeds
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.IrreducibleComponents
 public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleComponent
 public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleComponents
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
-public import ReasLib.Topology.IrreducibleComponents.Equiv
 
 /-!
 # Irreducible components of groupoid schemes over fields

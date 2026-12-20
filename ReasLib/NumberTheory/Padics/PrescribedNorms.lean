@@ -1,3 +1,8 @@
+/-
+Integration reference: https://github.com/lsernau/grh-lean
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 import ReasLib.RingTheory.AdicRingHomExt
 
 set_option autoImplicit false

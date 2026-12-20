@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.BaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.LocalCriterion
 import Mathlib.Tactic.CrossRefAttribute
 

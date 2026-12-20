@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,13 +12,34 @@ public import Mathlib.CategoryTheory.Sites.Sheafification
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
 public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
-public import ReasLib.CategoryTheory.Fibered.Groupoids.YonedaPushforward
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.SliceSection
+public import ReasLib.CategoryTheory.Presheaf.Basic
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.LowerShriek
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.AbelianSheaf.LowerShriek
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.TwoFibreProduct
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Limits
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.HigherDirectImage
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings.Equivalence
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.RingedTopos
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.LowerShriek
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Category.ULift
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.FiberObject.Map
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.FiberObject.Evaluation
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import ReasLib.CategoryTheory.Fibered.InSetoids.Basic
+public import Mathlib.CategoryTheory.Abelian.RightDerived
+public import Mathlib.CategoryTheory.Sites.GlobalSections
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
 
 /-!
 # Fibre-product cohomology on associated τ-sites

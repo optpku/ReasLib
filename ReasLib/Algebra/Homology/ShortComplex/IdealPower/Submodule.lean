@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Functor.OfSequence
-public import ReasLib.Algebra.Homology.ShortComplex.Noetherian
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.RingTheory.Noetherian.Basic
 public import ReasLib.Algebra.Module.IdealPower.Submodule
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import ReasLib.CategoryTheory.Pro.Sequential.Isomorphism

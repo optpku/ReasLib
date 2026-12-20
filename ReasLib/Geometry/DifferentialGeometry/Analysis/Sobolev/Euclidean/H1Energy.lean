@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 import Mathlib.MeasureTheory.Function.L2Space
@@ -9,18 +16,6 @@ open MeasureTheory Set
 open scoped ENNReal
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
-
-private theorem integral_sq_eq_eLpNorm_sq {X : Type*} [MeasurableSpace X]
-    {μ : Measure X} {f : X → ℝ} (hf : MemLp f 2 μ) :
-    (∫ x, f x ^ 2 ∂μ) = (eLpNorm f 2 μ).toReal ^ 2 := by
-  calc
-    (∫ x, f x ^ 2 ∂μ) = ∫ x, inner ℝ (hf.toLp f x) (hf.toLp f x) ∂μ := by
-      apply integral_congr_ae
-      filter_upwards [hf.coeFn_toLp] with x hx
-      simp [hx]
-    _ = inner ℝ (hf.toLp f) (hf.toLp f) := rfl
-    _ = ‖hf.toLp f‖ ^ 2 := real_inner_self_eq_norm_sq _
-    _ = (eLpNorm f 2 μ).toReal ^ 2 := by rw [Lp.norm_toLp]
 
 theorem integral_smooth_h1_energy_le_wkpNorm_sq
     {d : ℕ} {Ω K : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
@@ -54,8 +49,8 @@ theorem integral_smooth_h1_energy_le_wkpNorm_sq
       add_nonneg (sq_nonneg (f x)) (Finset.sum_nonneg fun i _ => sq_nonneg (D i x))) hI
   refine hmono.trans ?_
   rw [integral_add hf1.1.integrable_sq (integrable_finsetSum _ fun i _ => (hD i).integrable_sq),
-    integral_finsetSum _ fun i _ => (hD i).integrable_sq, integral_sq_eq_eLpNorm_sq hf1.1]
-  simp only [integral_sq_eq_eLpNorm_sq (hD _)]
+    integral_finsetSum _ fun i _ => (hD i).integrable_sq, MemLp.integral_sq_eq_eLpNorm_toReal_sq hf1.1]
+  simp only [MemLp.integral_sq_eq_eLpNorm_toReal_sq (hD _)]
   rw [hW]
   have hs := Finset.sum_sq_le_sq_sum_of_nonneg
     (s := Finset.univ) (fun i _ => ENNReal.toReal_nonneg
@@ -72,9 +67,9 @@ theorem integral_smooth_h1_energy_le_wkpNorm_sq_of_tsupport_subset
     (∫ x in K, f x ^ 2 +
       ∑ i, (fderiv ℝ f x (EuclideanSpace.single i 1)) ^ 2) ≤
         (iteratedWeakSobolevNorm 1 2 f Ω).toReal ^ 2 := by
-  have hfW := MemWkp_of_smooth_compactSupport hΩ hf hfc hfs (by norm_num : (1 : ℝ≥0∞) ≤ 2) 1
-  have hfu := hfW.extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hfs hfc
+  have hfW := MemWkp.of_contDiff_hasCompactSupport (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hf hfc 1
+  have hfu := hfW.extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hfs
   have h := integral_smooth_h1_energy_le_wkpNorm_sq isOpen_univ (subset_univ K) hf hfu
-  rwa [wkpNorm_extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hfW hfs hfc] at h
+  rwa [MemWkp.norm_extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hfW hfs] at h
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

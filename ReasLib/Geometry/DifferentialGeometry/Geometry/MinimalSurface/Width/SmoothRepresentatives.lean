@@ -1,7 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Width.Class
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.SmoothFamilyApproximation
-
-
 
 noncomputable section
 
@@ -15,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
   {n : ℕ}
-
-
 
 theorem exists_smoothFamily_maximum_lt (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))
@@ -46,12 +48,7 @@ theorem exists_smoothFamily_maximum_lt (g : SmoothRiemannianMetric 𝓘(ℝ, E) 
   · change LoopFamily.classOf (regularSphereFamilyInclusion e he₁ hemb S) = ξ
     exact ((LoopFamily.classOf_eq_iff _ _).mpr ⟨H.symm⟩).trans hΓclass
   · obtain ⟨k, hk⟩ := regularFamilyMaximum_attained g e he hemb hi S
-    have heq : (⟨Γ₀ k, V, hV k⟩ : lipschitzContractibleLoop g) =
-        regularContractibleToLipschitz g (Γ k) := by
-      apply Subtype.ext
-      rfl
     have ha := harea k
-    rw [heq] at ha
     change |regularLeastArea g (S k) - regularLeastArea g (Γ k)| < ε / 2 at ha
     have hle := regularLeastArea_le_familyMaximum g e he hemb hi Γ k
     have hdiff := (abs_lt.mp ha).2

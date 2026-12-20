@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ContDiff.Matrix
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
 
@@ -34,15 +41,27 @@ lemma chartInvGramOnE_posDef
     (hy : y ∈ (extChartAt I α).target) :
     (Matrix.of fun i j : Fin (Module.finrank ℝ E) =>
       chartInvGramOnE (I := I) g α i j y).PosDef := by
-  have hsource : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
-    (extChartAt I α).map_target hy
-  have hbase : (extChartAt I α).symm y ∈
-      (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)] at hsource
-    rwa [trivializationAt_baseSet_eq_chartAt_source]
-  have hpos := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α hbase
-  change (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α ((extChartAt I α).symm y))⁻¹.PosDef
-  exact hpos.inv
+  exact (Tensor.Coordinates.chartGramMatrix_posDef (I := I) g α
+    (Tensor.Coordinates.extChartAt_symm_mem_trivializationAt_baseSet α hy)).inv
+
+/-- Differentiate the inverse metric along a curve. Both the metric and
+the position in the chart may vary. Only the base point must be in the chart. -/
+lemma hasDerivAt_chartInvGramOnE_of_entries
+    {g : ℝ → SmoothRiemannianMetric I M} {α : M} {y : ℝ → E} {t : ℝ}
+    {B : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ}
+    (hy : y t ∈ (extChartAt I α).target)
+    (h : ∀ i j, HasDerivAt (fun s => chartGramOnE (I := I) (g s) α i j (y s)) (B i j) t)
+    (k l : Fin (Module.finrank ℝ E)) :
+    HasDerivAt (fun s => chartInvGramOnE (I := I) (g s) α k l (y s))
+      (-(∑ q, ∑ p, chartInvGramOnE (I := I) (g t) α k p (y t) * B p q *
+        chartInvGramOnE (I := I) (g t) α q l (y t))) t := by
+  let G (s : ℝ) := Tensor.Coordinates.chartGramMatrix (I := I) (g s) α ((extChartAt I α).symm (y s))
+  have hdet : (G t).det ≠ 0 :=
+    (Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (g t) α
+      (Tensor.Coordinates.extChartAt_symm_mem_trivializationAt_baseSet α hy)).ne'
+  have hinv := Matrix.hasDerivAt_inv_entry (G := G) (B := Matrix.of B) h hdet k l
+  simp only [Matrix.mul_apply, Finset.sum_mul, Matrix.of_apply] at hinv
+  exact hinv
 
 def gradChartCoeffOnE (g : SmoothRiemannianMetric I M) (α : M) (f : M → ℝ)
     (i : Fin (Module.finrank ℝ E)) : E → ℝ :=

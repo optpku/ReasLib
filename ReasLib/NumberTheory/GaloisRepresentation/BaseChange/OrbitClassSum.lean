@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.LinearAlgebra.Matrix.Charpoly.Amitsur
 import ReasLib.NumberTheory.Adelic.Hecke.ClassMean
 import ReasLib.NumberTheory.GaloisRepresentation.Hilbert90.UnitaryHilbert90
 import ReasLib.NumberTheory.Adelic.Adeles.LocalComponents
@@ -88,7 +94,7 @@ lemma isMatchingPair_congruence_level {O R n : Type} [CommRing O] [CommRing R] [
     ← map_aeval_matrix, charpoly_map] using aeval_dvd A (charpoly_dvd_charpoly_aeval_comp (Y :=
     g.1.1) (q r))
   choose y z z' H using exists_twisted_root hO he hc uc hτ sM t.1 rfl (ext fun i ↦ inj (by
-    simp [*]; simp [← coeff_map, ← charpoly_map, *, charpoly_smul_coeff, Polynomial.map_add,
+    simp [*]; simp [← coeff_map, ← charpoly_map, *, Matrix.charpoly_smul_coeff, Polynomial.map_add,
       by simpa using g.1.1.charpoly_sub_scalar 1])) .refl (map_injective inj (by simp [*,
     conjTranspose_map _ hι, Matrix.map_neg, ← inv_val_eq_conjTranspose, ← mul_assoc, smul_sub])) ⟨_,
     hS g hg⟩

@@ -2,12 +2,14 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.Matrix.Normed
+public import ReasLib.Analysis.Matrix.FrobeniusTrace
+public import ReasLib.LinearAlgebra.Matrix.Conjugation
 import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Tactic.NormNum
 
@@ -35,62 +37,20 @@ universe u v
 
 variable {m : Type u} {n : Type v}
 
-/-- Read matrix entries as Euclidean coordinates indexed by row-column pairs. -/
-private def frobeniusEntries (A : Matrix m n ℝ) : EuclideanSpace ℝ (m × n) :=
-  WithLp.toLp 2 (fun ij ↦ A ij.1 ij.2)
-
-/-- Reassemble a matrix from its Euclidean entry coordinates. -/
-private def fromFrobeniusEntries (entries : EuclideanSpace ℝ (m × n)) :
-    Matrix m n ℝ :=
-  Matrix.of (fun row col ↦ entries (row, col))
-
-/-- Reassembling the entry vector recovers the matrix. -/
-private theorem fromFrobeniusEntries_leftInverse :
-    Function.LeftInverse fromFrobeniusEntries (frobeniusEntries : Matrix m n ℝ → _) := by
-  -- The reassembled entry reads the original matrix at the same row and column.
-  intro A
-  exact Matrix.ext fun row col ↦ rfl
-
-/-- Flattening the reassembled matrix recovers the entry vector. -/
-private theorem fromFrobeniusEntries_rightInverse :
-    Function.RightInverse fromFrobeniusEntries (frobeniusEntries : Matrix m n ℝ → _) := by
-  -- At a coordinate pair, flattening reads exactly the entry placed there by reassembly.
-  intro entries
-  refine PiLp.ext fun ⟨row, col⟩ ↦ ?_
-  rfl
-
-/-- Flattening preserves matrix addition. -/
-private theorem frobeniusEntries_add (A B : Matrix m n ℝ) :
-    frobeniusEntries (A + B) = frobeniusEntries A + frobeniusEntries B := by
-  -- Both additions take place entry by entry.
-  refine PiLp.ext fun index ↦ ?_
-  simp only [PiLp.add_apply, frobeniusEntries, PiLp.toLp_apply, Matrix.add_apply]
-
-/-- Flattening preserves real scalar multiplication. -/
-private theorem frobeniusEntries_smul (scalar : ℝ) (A : Matrix m n ℝ) :
-    frobeniusEntries (scalar • A) = scalar • frobeniusEntries A := by
-  -- Both scalar actions multiply each entry by the same real number.
-  refine PiLp.ext fun index ↦ ?_
-  simp only [PiLp.smul_apply, frobeniusEntries, PiLp.toLp_apply, Matrix.smul_apply]
-
 variable [Fintype m] [Fintype n]
-
-/-- The Euclidean norm of the entry vector is the Frobenius norm of the matrix. -/
-private theorem frobeniusEntries_norm (A : Matrix m n ℝ) :
-    ‖frobeniusEntries A‖ = ‖A‖ := by
-  -- The sum over coordinate pairs is the nested Frobenius sum of squared entry norms.
-  simp only [EuclideanSpace.norm_eq, frobeniusEntries,
-    Fintype.sum_prod_type, frobenius_norm_def, ← Real.sqrt_eq_rpow, Real.rpow_two]
 
 /-- The real-linear isometry from Frobenius matrices to the Euclidean space of their entries. -/
 @[expose] noncomputable def frobeniusEuclidean : Matrix m n ℝ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (m × n) where
   toFun A := WithLp.toLp 2 (fun ij ↦ A ij.1 ij.2)
   invFun entries := Matrix.of (fun row col ↦ entries (row, col))
-  left_inv := by exact fromFrobeniusEntries_leftInverse
-  right_inv := by exact fromFrobeniusEntries_rightInverse
-  map_add' := by exact frobeniusEntries_add
-  map_smul' := by exact frobeniusEntries_smul
-  norm_map' := by exact frobeniusEntries_norm
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+  norm_map' A := by
+    rw [EuclideanSpace.norm_eq, Fintype.sum_prod_type]
+    change √(∑ i, ∑ j, ‖A i j‖ ^ 2) = ‖A‖
+    rw [← frobenius_norm_sq_eq_sum, Real.sqrt_sq (norm_nonneg A)]
 
 /-- The forward isometry reads the entry at a row-column pair. -/
 theorem frobeniusEuclidean_apply (A : Matrix m n ℝ) (ij : m × n) :
@@ -132,5 +92,27 @@ theorem frobenius_norm_midpoint_sub_lt
   rw [hMid, ← e.norm_map ((1 / 2 : ℝ) • ((A₁ - B) + (A₂ - B))),
     ← e.norm_map (A₁ - B), e.map_smul, e.map_add]
   exact (norm_midpoint_lt_iff hNormVec).2 hNeVec
+
+/-- Read the Frobenius pairing from one Euclidean coordinate vector. -/
+theorem inner_frobeniusEuclidean (v : EuclideanSpace ℝ (m × n)) (A : Matrix m n ℝ) :
+    inner ℝ v (frobeniusEuclidean A) = ∑ ij : m × n, v ij * A ij.1 ij.2 := by
+  simp [PiLp.inner_apply, RCLike.inner_apply, frobeniusEuclidean_apply, mul_comm]
+
+theorem inner_frobeniusEuclidean_eq_trace (A B : Matrix m n ℝ) :
+    inner ℝ (frobeniusEuclidean A) (frobeniusEuclidean B) = (Aᵀ * B).trace := by
+  rw [inner_frobeniusEuclidean, Fintype.sum_prod_type, trace_transpose_mul_eq_sum_entrywise_mul]
+  rfl
+
+theorem inner_frobeniusEuclidean_diagonal [DecidableEq n] (d : n → ℝ) (A : Matrix n n ℝ) :
+    inner ℝ (frobeniusEuclidean (diagonal d)) (frobeniusEuclidean A) = ∑ i, d i * A i i := by
+  simp [inner_frobeniusEuclidean, Fintype.sum_prod_type, frobeniusEuclidean_apply, diagonal_apply]
+
+theorem inner_frobeniusEuclidean_orthogonal_conj [DecidableEq n] (A B O : Matrix n n ℝ)
+    (h : O * Oᵀ = 1) :
+    inner ℝ (frobeniusEuclidean A) (frobeniusEuclidean B) =
+      inner ℝ (frobeniusEuclidean (Oᵀ * A * O)) (frobeniusEuclidean (Oᵀ * B * O)) := by
+  rw [inner_frobeniusEuclidean_eq_trace, inner_frobeniusEuclidean_eq_trace]
+  have ht : (Oᵀ)ᵀ * Oᵀ = 1 := by simpa using h
+  simpa using (trace_transpose_mul_of_orthogonal ht ht A B).symm
 
 end Matrix

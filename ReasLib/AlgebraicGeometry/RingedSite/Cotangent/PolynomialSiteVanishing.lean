@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,13 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.TensorProduct.Basic
-public import ReasLib.RingTheory.CotangentComplex.AbelianComparison
+public import ReasLib.Algebra.PolynomialSite.AbelianPresheaves
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Construction
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
+public import ReasLib.AlgebraicTopology.SimplicialObject.PolynomialAugmentation
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced
+public import ReasLib.CategoryTheory.Functor.Derived.Model
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

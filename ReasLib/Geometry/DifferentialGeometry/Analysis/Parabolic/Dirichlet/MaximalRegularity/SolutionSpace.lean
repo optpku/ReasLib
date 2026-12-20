@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Homogeneous
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.OperatorEquation
 
 noncomputable section
@@ -25,7 +32,8 @@ private abbrev I_half (n : ℕ) [NeZero n] :
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-  (kernelIntegral_time_le_one)
+  (heatMode heatModeDeriv heatModeDeriv_eq_smul heatMode_norm_sq_le
+    heatTraceFactor heatMode_weighted_norm_sq_le_traceFactor heatModeDeriv_weighted_norm_sq_le)
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Hs
 
@@ -38,18 +46,12 @@ abbrev MaximalRegularitySolutionSpace (a : ℝ) (T : ℝ) : Type _ :=
 def homogeneousModeCoeff
     (u₀ : DirichletHs g (a + 1))
     (i : DirichletLaplacianEigenIndex g) : timeL2 ℝ T :=
-  TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-    (f := fun t => Real.exp (-dirichletLaplacianEigenvalue i * t) *
-      u₀.coeff i)
-    (Continuous.continuousOn (by fun_prop))
+  heatMode T (dirichletLaplacianEigenvalue i) (u₀.coeff i)
 
 def homogeneousDerivModeCoeff
     (u₀ : DirichletHs g (a + 1))
     (i : DirichletLaplacianEigenIndex g) : timeL2 ℝ T :=
-  TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-    (f := fun t => -dirichletLaplacianEigenvalue i *
-      (Real.exp (-dirichletLaplacianEigenvalue i * t) * u₀.coeff i))
-    (Continuous.continuousOn (by fun_prop))
+  heatModeDeriv T (dirichletLaplacianEigenvalue i) (u₀.coeff i)
 
 theorem homogeneousDerivModeCoeff_eq_smul
     (u₀ : DirichletHs g (a + 1))
@@ -57,161 +59,18 @@ theorem homogeneousDerivModeCoeff_eq_smul
     homogeneousDerivModeCoeff (a := a) (T := T) u₀ i =
       (-dirichletLaplacianEigenvalue i) •
         homogeneousModeCoeff (a := a) (T := T) u₀ i := by
-  refine Lp.ext ?_
-  have hderiv : homogeneousDerivModeCoeff (a := a) (T := T) u₀ i
-      =ᵐ[timeMeasure T] fun t => -dirichletLaplacianEigenvalue i *
-        (Real.exp (-dirichletLaplacianEigenvalue i * t) * u₀.coeff i) :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  have hmode : homogeneousModeCoeff (a := a) (T := T) u₀ i
-      =ᵐ[timeMeasure T] fun t =>
-        Real.exp (-dirichletLaplacianEigenvalue i * t) * u₀.coeff i :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  have hsmul := Lp.coeFn_smul (-dirichletLaplacianEigenvalue i)
-    (homogeneousModeCoeff (a := a) (T := T) u₀ i)
-  filter_upwards [hderiv, hmode, hsmul] with t htderiv htmode htsmul
-  rw [htderiv, htsmul, Pi.smul_apply, htmode, smul_eq_mul]
-
-private theorem norm_homogeneousModeCoeff_sq_eq
-    (u₀ : DirichletHs g (a + 1))
-    (i : DirichletLaplacianEigenIndex g) :
-    ‖homogeneousModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 =
-      ∫ t in Set.Icc (0 : ℝ) T,
-        Real.exp (-(2 * dirichletLaplacianEigenvalue i) * t) *
-          (u₀.coeff i) ^ 2 := by
-  rw [TimeSobolev.norm_sq_eq_integral]
-  refine integral_congr_ae ?_
-  filter_upwards [TimeSobolev.coeFn_ofContinuousOn
-    (Continuous.continuousOn (by fun_prop) :
-      ContinuousOn (fun t : ℝ =>
-        Real.exp (-dirichletLaplacianEigenvalue i * t) * u₀.coeff i)
-        (Set.Icc 0 T))] with t ht
-  change ‖(TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-    (f := fun t => Real.exp (-dirichletLaplacianEigenvalue i * t) *
-      u₀.coeff i)
-    (Continuous.continuousOn (by fun_prop)) : timeL2 ℝ T) t‖ ^ 2 = _
-  rw [ht, Real.norm_eq_abs, sq_abs, mul_pow, pow_two, ← Real.exp_add]
-  congr 2
-  ring
-
-private theorem norm_homogeneousModeCoeff_sq_le (hT : 0 ≤ T)
-    (u₀ : DirichletHs g (a + 1))
-    (i : DirichletLaplacianEigenIndex g) :
-    ‖homogeneousModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
-      T * (u₀.coeff i) ^ 2 := by
-  rw [show homogeneousModeCoeff (a := a) (T := T) u₀ i =
-      TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-        (f := fun t => Real.exp (-dirichletLaplacianEigenvalue i * t) *
-          u₀.coeff i)
-        (Continuous.continuousOn (by fun_prop)) from rfl]
-  have hbound : ‖TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-        (f := fun t => Real.exp (-dirichletLaplacianEigenvalue i * t) *
-          u₀.coeff i)
-        (Continuous.continuousOn (by fun_prop))‖ ≤
-      Real.sqrt T * |u₀.coeff i| := by
-    refine TimeSobolev.norm_ofContinuousOn_le_of_bound _ (fun t ht => ?_)
-    have hlam := dirichletLaplacianEigenvalue_nonneg i
-    have hexp_le : Real.exp (-dirichletLaplacianEigenvalue i * t) ≤ 1 :=
-      Real.exp_le_one_iff.mpr (by nlinarith [ht.1])
-    have hexp_pos : 0 < Real.exp (-dirichletLaplacianEigenvalue i * t) :=
-      Real.exp_pos _
-    rw [Real.norm_eq_abs, abs_mul, abs_of_pos hexp_pos]
-    nlinarith [abs_nonneg (u₀.coeff i)]
-  have hrhs_nonneg : 0 ≤ Real.sqrt T * |u₀.coeff i| :=
-    mul_nonneg (Real.sqrt_nonneg _) (abs_nonneg _)
-  have hsq : ‖TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-        (f := fun t => Real.exp (-dirichletLaplacianEigenvalue i * t) *
-          u₀.coeff i)
-        (Continuous.continuousOn (by fun_prop))‖ ^ 2 ≤
-      (Real.sqrt T * |u₀.coeff i|) ^ 2 := by
-    nlinarith [norm_nonneg (TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-      (f := fun t => Real.exp (-dirichletLaplacianEigenvalue i * t) *
-        u₀.coeff i)
-      (Continuous.continuousOn (by fun_prop)))]
-  calc
-    ‖TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-        (f := fun t => Real.exp (-dirichletLaplacianEigenvalue i * t) *
-          u₀.coeff i)
-        (Continuous.continuousOn (by fun_prop))‖ ^ 2
-        ≤ (Real.sqrt T * |u₀.coeff i|) ^ 2 := hsq
-    _ = T * (u₀.coeff i) ^ 2 := by
-      rw [mul_pow, Real.sq_sqrt hT, sq_abs]
-
-private theorem eigenvalue_mul_norm_homogeneousModeCoeff_sq_le
-    (hT : 0 ≤ T)
-    (u₀ : DirichletHs g (a + 1))
-    (i : DirichletLaplacianEigenIndex g) :
-    dirichletLaplacianEigenvalue i *
-        ‖homogeneousModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
-      (1 / 2 : ℝ) * (u₀.coeff i) ^ 2 := by
-  rw [norm_homogeneousModeCoeff_sq_eq]
-  rw [← MeasureTheory.integral_const_mul]
-  have hconvert :
-      ∫ t in Set.Icc (0 : ℝ) T,
-          dirichletLaplacianEigenvalue i *
-            (Real.exp (-(2 * dirichletLaplacianEigenvalue i) * t) *
-              (u₀.coeff i) ^ 2) =
-        (1 / 2 : ℝ) * (u₀.coeff i) ^ 2 *
-          (∫ t in (0 : ℝ)..T,
-            (2 * dirichletLaplacianEigenvalue i) *
-              Real.exp (-((2 * dirichletLaplacianEigenvalue i) *
-                (t - 0)))) := by
-    rw [intervalIntegral.integral_of_le hT,
-      ← MeasureTheory.integral_Icc_eq_integral_Ioc,
-      ← MeasureTheory.integral_const_mul]
-    refine integral_congr_ae (Eventually.of_forall fun t => ?_)
-    ring_nf
-  rw [hconvert]
-  have hkernel := kernelIntegral_time_le_one
-    (2 * dirichletLaplacianEigenvalue i) 0 T
-  have hfactor : 0 ≤ (1 / 2 : ℝ) * (u₀.coeff i) ^ 2 :=
-    mul_nonneg (by norm_num) (sq_nonneg _)
-  nlinarith
-
-private theorem dirichletSobolevWeight_add_one
-    (i : DirichletLaplacianEigenIndex g) (s : ℝ) :
-    dirichletSobolevWeight i (s + 1) =
-      dirichletSobolevWeight i s *
-        (1 + dirichletLaplacianEigenvalue i) := by
-  have hbase_pos : (0 : ℝ) < 1 + dirichletLaplacianEigenvalue i :=
-    lt_of_lt_of_le one_pos (one_le_one_add_dirichletLaplacianEigenvalue i)
-  rw [dirichletSobolevWeight, dirichletSobolevWeight,
-    Real.rpow_add hbase_pos, Real.rpow_one]
+  exact heatModeDeriv_eq_smul T (dirichletLaplacianEigenvalue i) (u₀.coeff i)
 
 private theorem weighted_homogeneousModeCoeff_le (hT : 0 ≤ T)
     (u₀ : DirichletHs g (a + 1))
     (i : DirichletLaplacianEigenIndex g) :
     dirichletSobolevWeight i (a + 2) *
         ‖homogeneousModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
-      (T + 1 / 2) *
+      heatTraceFactor T *
         (dirichletSobolevWeight i (a + 1) * (u₀.coeff i) ^ 2) := by
-  set lam := dirichletLaplacianEigenvalue i with hlam_def
-  set q := ‖homogeneousModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 with hq_def
-  have hlam : 0 ≤ lam := dirichletLaplacianEigenvalue_nonneg i
-  have hq : 0 ≤ q := sq_nonneg _
-  have htime : q ≤ T * (u₀.coeff i) ^ 2 :=
-    norm_homogeneousModeCoeff_sq_le hT u₀ i
-  have heigen : lam * q ≤ (1 / 2 : ℝ) * (u₀.coeff i) ^ 2 :=
-    eigenvalue_mul_norm_homogeneousModeCoeff_sq_le hT u₀ i
-  have hmode : (1 + lam) * q ≤
-      (T + 1 / 2) * (u₀.coeff i) ^ 2 := by
-    calc
-      (1 + lam) * q = q + lam * q := by ring
-      _ ≤ T * (u₀.coeff i) ^ 2 +
-          (1 / 2 : ℝ) * (u₀.coeff i) ^ 2 := add_le_add htime heigen
-      _ = (T + 1 / 2) * (u₀.coeff i) ^ 2 := by ring
-  have hw : 0 ≤ dirichletSobolevWeight i (a + 1) :=
-    dirichletSobolevWeight_nonneg i (a + 1)
-  calc
-    dirichletSobolevWeight i (a + 2) * q =
-        dirichletSobolevWeight i (a + 1) * ((1 + lam) * q) := by
-      rw [show a + 2 = (a + 1) + 1 by ring,
-        dirichletSobolevWeight_add_one, hlam_def]
-      ring
-    _ ≤ dirichletSobolevWeight i (a + 1) *
-        ((T + 1 / 2) * (u₀.coeff i) ^ 2) :=
-      mul_le_mul_of_nonneg_left hmode hw
-    _ = (T + 1 / 2) *
-        (dirichletSobolevWeight i (a + 1) * (u₀.coeff i) ^ 2) := by ring
+  rw [show a + 2 = a + 1 + 1 by ring]
+  simpa only [Real.norm_eq_abs, sq_abs] using!
+    heatMode_weighted_norm_sq_le_traceFactor hT (dirichletLaplacianEigenvalue_nonneg i) (a + 1) (u₀.coeff i)
 
 private theorem weighted_homogeneousDerivModeCoeff_le (hT : 0 ≤ T)
     (u₀ : DirichletHs g (a + 1))
@@ -220,80 +79,42 @@ private theorem weighted_homogeneousDerivModeCoeff_le (hT : 0 ≤ T)
         ‖homogeneousDerivModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
       (1 / 2 : ℝ) *
         (dirichletSobolevWeight i (a + 1) * (u₀.coeff i) ^ 2) := by
-  set lam := dirichletLaplacianEigenvalue i with hlam_def
-  set q := ‖homogeneousModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 with hq_def
-  have hlam : 0 ≤ lam := dirichletLaplacianEigenvalue_nonneg i
-  have heigen : lam * q ≤ (1 / 2 : ℝ) * (u₀.coeff i) ^ 2 :=
-    eigenvalue_mul_norm_homogeneousModeCoeff_sq_le hT u₀ i
-  have hderiv :
-      ‖homogeneousDerivModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 =
-        lam ^ 2 * q := by
-    rw [homogeneousDerivModeCoeff_eq_smul, norm_smul, mul_pow,
-      Real.norm_eq_abs, sq_abs, neg_pow, neg_one_sq, one_mul, hlam_def]
-  have hmode : lam ^ 2 * q ≤
-      (1 + lam) * ((1 / 2 : ℝ) * (u₀.coeff i) ^ 2) := by
-    calc
-      lam ^ 2 * q = lam * (lam * q) := by ring
-      _ ≤ lam * ((1 / 2 : ℝ) * (u₀.coeff i) ^ 2) :=
-        mul_le_mul_of_nonneg_left heigen hlam
-      _ ≤ (1 + lam) * ((1 / 2 : ℝ) * (u₀.coeff i) ^ 2) := by
-        gcongr
-        linarith
-  have hw : 0 ≤ dirichletSobolevWeight i a :=
-    dirichletSobolevWeight_nonneg i a
-  calc
-    dirichletSobolevWeight i a *
-        ‖homogeneousDerivModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 =
-      dirichletSobolevWeight i a * (lam ^ 2 * q) := by rw [hderiv]
-    _ ≤ dirichletSobolevWeight i a *
-        ((1 + lam) * ((1 / 2 : ℝ) * (u₀.coeff i) ^ 2)) :=
-      mul_le_mul_of_nonneg_left hmode hw
-    _ = (1 / 2 : ℝ) *
-        (dirichletSobolevWeight i (a + 1) * (u₀.coeff i) ^ 2) := by
-      rw [dirichletSobolevWeight_add_one, hlam_def]
-      ring
+  simpa only [Real.norm_eq_abs, sq_abs] using!
+    heatModeDeriv_weighted_norm_sq_le hT (dirichletLaplacianEigenvalue_nonneg i) a (u₀.coeff i)
 
 private theorem summable_homogeneousModeCoeff (hT : 0 ≤ T)
     (u₀ : DirichletHs g (a + 1)) :
     Summable (fun i => dirichletSobolevWeight i (a + 2) *
       ‖homogeneousModeCoeff (a := a) (T := T) u₀ i‖ ^ 2) := by
-  have hdom : Summable (fun i => (T + 1 / 2) *
-      (dirichletSobolevWeight i (a + 1) * (u₀.coeff i) ^ 2)) :=
-    u₀.weighted_summable.mul_left _
-  refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
-  · exact mul_nonneg (dirichletSobolevWeight_nonneg i (a + 2)) (sq_nonneg _)
-  · exact weighted_homogeneousModeCoeff_le hT u₀ i
+  exact Summable.of_nonneg_of_le
+    (fun i => mul_nonneg (dirichletSobolevWeight_nonneg i _) (sq_nonneg _))
+    (weighted_homogeneousModeCoeff_le hT u₀) (u₀.weighted_summable.mul_left _)
+
+private theorem weighted_homogeneousModeCoeff_Ha1_le (hT : 0 ≤ T)
+    (u₀ : DirichletHs g (a + 1)) (i : DirichletLaplacianEigenIndex g) :
+    dirichletSobolevWeight i (a + 1) *
+        ‖homogeneousModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
+      T * (dirichletSobolevWeight i (a + 1) * (u₀.coeff i) ^ 2) := by
+  rw [mul_left_comm]
+  apply mul_le_mul_of_nonneg_left _ (dirichletSobolevWeight_nonneg i _)
+  simpa only [Real.norm_eq_abs, sq_abs] using!
+    heatMode_norm_sq_le hT (dirichletLaplacianEigenvalue_nonneg i) (u₀.coeff i)
 
 private theorem summable_homogeneousModeCoeff_Ha1 (hT : 0 ≤ T)
     (u₀ : DirichletHs g (a + 1)) :
     Summable (fun i => dirichletSobolevWeight i (a + 1) *
       ‖homogeneousModeCoeff (a := a) (T := T) u₀ i‖ ^ 2) := by
-  have hdom : Summable (fun i => T *
-      (dirichletSobolevWeight i (a + 1) * (u₀.coeff i) ^ 2)) :=
-    u₀.weighted_summable.mul_left _
-  refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
-  · exact mul_nonneg (dirichletSobolevWeight_nonneg i (a + 1)) (sq_nonneg _)
-  · calc
-      dirichletSobolevWeight i (a + 1) *
-          ‖homogeneousModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
-        dirichletSobolevWeight i (a + 1) *
-          (T * (u₀.coeff i) ^ 2) :=
-        mul_le_mul_of_nonneg_left
-          (norm_homogeneousModeCoeff_sq_le hT u₀ i)
-          (dirichletSobolevWeight_nonneg i (a + 1))
-      _ = T *
-          (dirichletSobolevWeight i (a + 1) * (u₀.coeff i) ^ 2) := by ring
+  refine Summable.of_nonneg_of_le
+    (fun i => mul_nonneg (dirichletSobolevWeight_nonneg i _) (sq_nonneg _))
+    (weighted_homogeneousModeCoeff_Ha1_le hT u₀) (u₀.weighted_summable.mul_left T)
 
 private theorem summable_homogeneousDerivModeCoeff (hT : 0 ≤ T)
     (u₀ : DirichletHs g (a + 1)) :
     Summable (fun i => dirichletSobolevWeight i a *
       ‖homogeneousDerivModeCoeff (a := a) (T := T) u₀ i‖ ^ 2) := by
-  have hdom : Summable (fun i => (1 / 2 : ℝ) *
-      (dirichletSobolevWeight i (a + 1) * (u₀.coeff i) ^ 2)) :=
-    u₀.weighted_summable.mul_left _
-  refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
-  · exact mul_nonneg (dirichletSobolevWeight_nonneg i a) (sq_nonneg _)
-  · exact weighted_homogeneousDerivModeCoeff_le hT u₀ i
+  exact Summable.of_nonneg_of_le
+    (fun i => mul_nonneg (dirichletSobolevWeight_nonneg i _) (sq_nonneg _))
+    (weighted_homogeneousDerivModeCoeff_le hT u₀) (u₀.weighted_summable.mul_left _)
 
 def maximalRegularityHomogeneousSolField (a : ℝ) (T : ℝ)
     (u₀ : DirichletHs g (a + 1)) :
@@ -333,6 +154,36 @@ theorem maximalRegularityHomogeneousDerivField_timeModeCoeff (hT : 0 ≤ T)
       homogeneousDerivModeCoeff (a := a) (T := T) u₀ i :=
   timeL2OfModes_timeModeCoeff _
     (summable_homogeneousDerivModeCoeff hT u₀) i
+
+theorem maximalRegularityHomogeneousSolField_norm_sq_le (hT : 0 ≤ T)
+    (u₀ : DirichletHs g (a + 1)) :
+    ‖maximalRegularityHomogeneousSolField a T u₀‖ ^ 2 ≤ heatTraceFactor T * ‖u₀‖ ^ 2 := by
+  rw [DirichletHs.norm_sq_eq_tsum u₀]
+  refine hasSum_le (fun i => ?_)
+    (hasSum_weight_mul_norm_timeModeCoeff_sq (f := maximalRegularityHomogeneousSolField a T u₀))
+    (u₀.weighted_summable.hasSum.mul_left _)
+  rw [maximalRegularityHomogeneousSolField_timeModeCoeff hT]
+  exact weighted_homogeneousModeCoeff_le hT u₀ i
+
+theorem maximalRegularityHomogeneousDerivField_norm_sq_le (hT : 0 ≤ T)
+    (u₀ : DirichletHs g (a + 1)) :
+    ‖maximalRegularityHomogeneousDerivField a T u₀‖ ^ 2 ≤ 1 / 2 * ‖u₀‖ ^ 2 := by
+  rw [DirichletHs.norm_sq_eq_tsum u₀]
+  refine hasSum_le (fun i => ?_)
+    (hasSum_weight_mul_norm_timeModeCoeff_sq (f := maximalRegularityHomogeneousDerivField a T u₀))
+    (u₀.weighted_summable.hasSum.mul_left _)
+  rw [maximalRegularityHomogeneousDerivField_timeModeCoeff hT]
+  exact weighted_homogeneousDerivModeCoeff_le hT u₀ i
+
+theorem maximalRegularityHomogeneousSolFieldHa1_norm_sq_le (hT : 0 ≤ T)
+    (u₀ : DirichletHs g (a + 1)) :
+    ‖maximalRegularityHomogeneousSolFieldHa1 a T u₀‖ ^ 2 ≤ T * ‖u₀‖ ^ 2 := by
+  rw [DirichletHs.norm_sq_eq_tsum u₀]
+  refine hasSum_le (fun i => ?_)
+    (hasSum_weight_mul_norm_timeModeCoeff_sq (f := maximalRegularityHomogeneousSolFieldHa1 a T u₀))
+    (u₀.weighted_summable.hasSum.mul_left _)
+  rw [maximalRegularityHomogeneousSolFieldHa1_timeModeCoeff hT]
+  exact weighted_homogeneousModeCoeff_Ha1_le hT u₀ i
 
 def maximalRegularityHomogeneous (a : ℝ) (T : ℝ)
     (u₀ : DirichletHs g (a + 1)) :
@@ -387,54 +238,33 @@ theorem maximalRegularityDerivField_add (hT : 0 ≤ T)
     maximalRegularityDerivField a hT (f + f') =
       maximalRegularityDerivField a hT f +
         maximalRegularityDerivField a hT f' := by
-  refine timeModeCoeff_injective (fun i => ?_)
-  rw [maximalRegularityDerivField_timeModeCoeff hT (f + f') i,
-    timeModeCoeff_add,
-    maximalRegularityDerivField_timeModeCoeff hT f i,
-    maximalRegularityDerivField_timeModeCoeff hT f' i]
-  rw [derivModeCoeff, derivModeCoeff, derivModeCoeff,
-    timeModeCoeff_add, map_add]
+  exact map_add (maximalRegularityDerivFieldCLM a hT) f f'
 
 theorem maximalRegularityOp_add (hT : 0 < T)
     (f f' : timeL2 (DirichletHs g a) T) :
     maximalRegularityOp a hT (f + f') =
       maximalRegularityOp a hT f + maximalRegularityOp a hT f' := by
-  refine TimeSobolev.timeH1.ext ?_ ?_
-  · rw [TimeSobolev.timeH1.initial_add]
-    change (0 : DirichletHs g a) = 0 + 0
-    rw [add_zero]
-  · rw [TimeSobolev.timeH1.deriv_add]
-    exact maximalRegularityDerivField_add hT.le f f'
+  exact map_add (maximalRegularityOpCLM a hT) f f'
 
 theorem maximalRegularityOp_sub (hT : 0 < T)
     (f f' : timeL2 (DirichletHs g a) T) :
     maximalRegularityOp a hT (f - f') =
       maximalRegularityOp a hT f - maximalRegularityOp a hT f' := by
-  have hadd := maximalRegularityOp_add hT (f - f') f'
-  rw [sub_add_cancel] at hadd
-  rw [hadd, add_sub_cancel_right]
+  exact map_sub (maximalRegularityOpCLM a hT) f f'
 
 theorem maximalRegularitySolField_add (hT : 0 ≤ T)
     (f f' : timeL2 (DirichletHs g a) T) :
     maximalRegularitySolField a hT (f + f') =
       maximalRegularitySolField a hT f +
         maximalRegularitySolField a hT f' := by
-  refine timeModeCoeff_injective (fun i => ?_)
-  rw [maximalRegularitySolField_timeModeCoeff hT (f + f') i,
-    timeModeCoeff_add,
-    maximalRegularitySolField_timeModeCoeff hT f i,
-    maximalRegularitySolField_timeModeCoeff hT f' i]
-  rw [solModeCoeff, solModeCoeff, solModeCoeff,
-    timeModeCoeff_add, map_add]
+  exact map_add (maximalRegularitySolFieldCLM a hT) f f'
 
 theorem maximalRegularitySolField_sub (hT : 0 ≤ T)
     (f f' : timeL2 (DirichletHs g a) T) :
     maximalRegularitySolField a hT (f - f') =
       maximalRegularitySolField a hT f -
         maximalRegularitySolField a hT f' := by
-  have hadd := maximalRegularitySolField_add hT (f - f') f'
-  rw [sub_add_cancel] at hadd
-  rw [hadd, add_sub_cancel_right]
+  exact map_sub (maximalRegularitySolFieldCLM a hT) f f'
 
 def maximalRegularityDuhamelSolField (a : ℝ) {T : ℝ} (hT : 0 < T)
     (u₀ : DirichletHs g (a + 1))
@@ -499,31 +329,38 @@ theorem maximalRegularityDuhamelMap_timeDeriv_eq (hT : 0 < T)
   rw [hsolve, maximalRegularityDuhamelSolField, map_add]
   abel
 
+theorem maximalRegularityDuhamelMap_norm_sub_le_self (hT : 0 < T)
+    (u₀ : DirichletHs g (a + 1))
+    (f f' : timeL2 (DirichletHs g a) T) :
+    ‖maximalRegularityDuhamelMap a hT u₀ f -
+        maximalRegularityDuhamelMap a hT u₀ f'‖ ≤
+      ‖f - f'‖ := by
+  rw [maximalRegularityDuhamelMap, maximalRegularityDuhamelMap, add_sub_add_left_eq_sub,
+    ← maximalRegularityOp_sub hT f f']
+  exact maximalRegularityOp_norm_le_self hT _
+
 theorem maximalRegularityDuhamelMap_norm_sub_le (hT : 0 < T)
     (u₀ : DirichletHs g (a + 1))
     (f f' : timeL2 (DirichletHs g a) T) :
     ‖maximalRegularityDuhamelMap a hT u₀ f -
         maximalRegularityDuhamelMap a hT u₀ f'‖ ≤
       2 * ‖f - f'‖ := by
-  have hdiff : maximalRegularityDuhamelMap a hT u₀ f -
-        maximalRegularityDuhamelMap a hT u₀ f' =
-      maximalRegularityOp a hT (f - f') := by
-    rw [maximalRegularityOp_sub hT f f']
-    change (maximalRegularityHomogeneous a T u₀ + maximalRegularityOp a hT f) -
-        (maximalRegularityHomogeneous a T u₀ + maximalRegularityOp a hT f') =
-      maximalRegularityOp a hT f - maximalRegularityOp a hT f'
-    abel
-  rw [hdiff]
-  exact maximalRegularityOp_norm_le (a := a) hT (f - f')
+  exact (maximalRegularityDuhamelMap_norm_sub_le_self hT u₀ f f').trans
+    (le_mul_of_one_le_left (norm_nonneg _) (by norm_num))
+
+theorem maximalRegularityDuhamelMap_lipschitzWith_one (hT : 0 < T)
+    (u₀ : DirichletHs g (a + 1)) :
+    LipschitzWith 1 (fun f : timeL2 (DirichletHs g a) T =>
+      maximalRegularityDuhamelMap a hT u₀ f) := by
+  refine LipschitzWith.of_dist_le_mul fun f f' => ?_
+  rw [dist_eq_norm, dist_eq_norm, NNReal.coe_one, one_mul]
+  exact maximalRegularityDuhamelMap_norm_sub_le_self hT u₀ f f'
 
 theorem maximalRegularityDuhamelMap_lipschitzWith (hT : 0 < T)
     (u₀ : DirichletHs g (a + 1)) :
     LipschitzWith 2 (fun f : timeL2 (DirichletHs g a) T =>
       maximalRegularityDuhamelMap a hT u₀ f) := by
-  refine LipschitzWith.of_dist_le_mul (fun f f' => ?_)
-  rw [dist_eq_norm, dist_eq_norm]
-  simpa only [NNReal.coe_ofNat] using
-    maximalRegularityDuhamelMap_norm_sub_le hT u₀ f f'
+  exact (maximalRegularityDuhamelMap_lipschitzWith_one hT u₀).weaken (by norm_num)
 
 theorem maximalRegularityDuhamelSolField_sub (hT : 0 < T)
     (u₀ : DirichletHs g (a + 1))

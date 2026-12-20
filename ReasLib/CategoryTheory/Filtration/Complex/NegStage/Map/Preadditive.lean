@@ -2,66 +2,38 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Complex.NegStage.Map
-public import ReasLib.CategoryTheory.Filtration.Complex.NegStage.Preadditive
 public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.CategoryTheory.Filtration.Complex.NegStage.Map
+public import ReasLib.CategoryTheory.Filtration.Complex.StageSequence
 
-/-!
-# Additive computation for negative-stage maps
-
-This leaf exposes the additive calculations for component and bundled maps of the negative-stage
-facade.  The category-independent identity and composition rules remain in `NegStage.Map`.
--/
+/-! # Additivity of the negative-stage functor -/
 
 @[expose] public section
 
-open CategoryTheory
-
-noncomputable section
-
-universe v u
+open CategoryTheory.HomologicalComplex.Filtered
 
 namespace CategoryTheory.FilteredComplex.NegStage
 
-variable {A : Type u} [Category.{v} A] [Preadditive A]
-variable {K L : FilteredComplex A}
+variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- A negative-stage component map sends zero to zero. -/
-@[simp, stacks 0D8Z "zero computation for negative-stage component maps"]
-theorem mapApp_zero (n : ℕ) : mapApp (0 : K ⟶ L) n = 0 := by
-  exact (FilteredComplex.Stage.functor (index n)).map_zero K L
-
-/-- Negative-stage component maps preserve addition. -/
-@[simp, stacks 0D8Z "addition computation for negative-stage component maps"]
-theorem mapApp_add (f g : K ⟶ L) (n : ℕ) :
-    mapApp (f + g) n = mapApp f n + mapApp g n := by
-  exact (FilteredComplex.Stage.functor (index n)).map_add
-
-/-- Negative-stage component maps preserve negation. -/
-@[simp, stacks 0D8Z "negation computation for negative-stage component maps"]
-theorem mapApp_neg (f : K ⟶ L) (n : ℕ) : mapApp (-f) n = -mapApp f n := by
-  exact (FilteredComplex.Stage.functor (index n)).map_neg
-
-/-- Negative-stage component maps preserve subtraction. -/
-@[simp, stacks 0D8Z "subtraction computation for negative-stage component maps"]
-theorem mapApp_sub (f g : K ⟶ L) (n : ℕ) :
-    mapApp (f - g) n = mapApp f n - mapApp g n := by
-  exact (FilteredComplex.Stage.functor (index n)).map_sub
-
-/-- Negative-stage component maps preserve natural scalar multiplication. -/
-@[simp, stacks 0D8Z "natural-scalar computation for negative-stage component maps"]
-theorem mapApp_nsmul (n : ℕ) (f : K ⟶ L) (i : ℕ) :
-    mapApp (n • f) i = n • mapApp f i := by
-  exact (FilteredComplex.Stage.functor (index i)).map_nsmul
-
-/-- Negative-stage component maps preserve integer scalar multiplication. -/
-@[simp, stacks 0D8Z "integer-scalar computation for negative-stage component maps"]
-theorem mapApp_zsmul (n : ℤ) (f : K ⟶ L) (i : ℕ) :
-    mapApp (n • f) i = n • mapApp f i := by
-  exact (FilteredComplex.Stage.functor (index i)).map_zsmul
+/-- Taking the entire sequence of negative filtration stages is additive. -/
+@[stacks 0D8Z "additivity of the sequence of negative stages"]
+instance : (functor (C := C)).Additive where
+  map_add := by
+    intro K L f g
+    apply NatTrans.ext
+    funext n
+    exact (Stage.functor (-(n : ℤ))).map_add
 
 end CategoryTheory.FilteredComplex.NegStage

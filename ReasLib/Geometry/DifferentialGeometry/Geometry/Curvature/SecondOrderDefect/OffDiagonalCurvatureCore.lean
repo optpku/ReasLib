@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame
 
 open DifferentialGeometry.TensorMetric
@@ -8,7 +14,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
     CovariantDerivative
@@ -103,7 +108,7 @@ theorem riemannOp_gradTensor_offDiag_fiberNormSq_le
             riemannianFiberNormSq (I := I) (M := M) g 0 3 x
               ((covGrad (I := I) (M := M) g 0 2 T₀).toSection x) := by
   obtain ⟨Cx, hCx_nonneg, hbound⟩ :=
-    exists_Cx_riemannianFiberNormSq_riemannOp_tensorCovS_le (I := I) (M := M) g 3 x
+    exists_Cx_riemannianFiberNormSq_riemannOp_tensorCovRS_le (I := I) (M := M) g 0 3 x
   refine ⟨Cx, hCx_nonneg, fun v w => ?_⟩
   exact hbound v w ((covGrad (I := I) (M := M) g 0 2 T₀).toSection x)
 

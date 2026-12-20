@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSpace.Multiplier
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Product
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Pairing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Bilinear
@@ -25,17 +32,6 @@ private theorem norm_double_sum_le {ι E : Type*} [Fintype ι] [SeminormedAddCom
   apply (norm_sum_le _ _).trans
   exact Finset.sum_le_sum fun j _ => hA i j
 
-private def lpMulCLM (c : Lp ℝ ∞ μ) : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ :=
-  LinearMap.mkContinuous
-    { toFun := fun f => c • f
-      map_add' := fun f g => Lp.add_smul c f g
-      map_smul' := fun r f => (Lp.smul_comm r c f).symm }
-    ‖c‖ (fun f => Lp.norm_smul_le c f)
-
-private theorem lpMulCLM_coeFn (c : Lp ℝ ∞ μ) (f : Lp ℝ 2 μ) :
-    (lpMulCLM c f : Z → ℝ) =ᵐ[μ] fun x => c x * f x := by
-  exact Lp.coeFn_lpSMul c f
-
 theorem exists_bilinear_integral_weight_mul_lp
     {ι : Type*} [Fintype ι]
     (D : ι → X →L[ℝ] Lp ℝ 2 μ) (c : ι → ι → Lp ℝ ∞ μ) :
@@ -43,21 +39,21 @@ theorem exists_bilinear_integral_weight_mul_lp
       (∀ u v, F u v = ∑ i, ∑ j, ∫ z, D i u z * c i j z * D j v z ∂μ) ∧
       ‖F‖ ≤ ∑ i, ∑ j, ‖c i j‖ * ‖D i‖ * ‖D j‖ := by
   let A : ι → ι → X →L[ℝ] X →L[ℝ] ℝ :=
-    fun i j => (innerSL ℝ).bilinearComp ((lpMulCLM (c i j)).comp (D i)) (D j)
+    fun i j => (innerSL ℝ).bilinearComp ((Lp.smulL (c i j)).comp (D i)) (D j)
   let F : X →L[ℝ] X →L[ℝ] ℝ := ∑ i, ∑ j, A i j
   have hA (i j) (u v : X) : A i j u v = ∫ z, D i u z * c i j z * D j v z ∂μ := by
-    change inner ℝ (lpMulCLM (c i j) (D i u)) (D j v) = _
+    change inner ℝ (Lp.smulL (c i j) (D i u)) (D j v) = _
     rw [L2.inner_def]
     apply integral_congr_ae
-    filter_upwards [lpMulCLM_coeFn (c i j) (D i u)] with z hz
+    filter_upwards [Lp.coeFn_smulL (c i j) (D i u)] with z hz
     simp only [Real.inner_apply, hz]
     ring
   have hbound (i j) : ‖A i j‖ ≤ ‖c i j‖ * ‖D i‖ * ‖D j‖ := by
     apply ContinuousLinearMap.opNorm_le_bound₂ _ (by positivity)
     intro u v
-    change ‖inner ℝ (lpMulCLM (c i j) (D i u)) (D j v)‖ ≤ _
+    change ‖inner ℝ (Lp.smulL (c i j) (D i u)) (D j v)‖ ≤ _
     calc
-      _ ≤ ‖lpMulCLM (c i j) (D i u)‖ * ‖D j v‖ := norm_inner_le_norm _ _
+      _ ≤ ‖Lp.smulL (c i j) (D i u)‖ * ‖D j v‖ := norm_inner_le_norm _ _
       _ ≤ (‖c i j‖ * ‖D i u‖) * ‖D j v‖ :=
         mul_le_mul_of_nonneg_right (Lp.norm_smul_le (c i j) (D i u)) (norm_nonneg _)
       _ ≤ (‖c i j‖ * (‖D i‖ * ‖u‖)) * (‖D j‖ * ‖v‖) :=

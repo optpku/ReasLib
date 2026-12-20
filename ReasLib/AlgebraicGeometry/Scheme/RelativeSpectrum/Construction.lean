@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.RepresentedBy
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Realization
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Gluing.Basis.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Sections
 
 /-!
 # Chosen models of relative spectra

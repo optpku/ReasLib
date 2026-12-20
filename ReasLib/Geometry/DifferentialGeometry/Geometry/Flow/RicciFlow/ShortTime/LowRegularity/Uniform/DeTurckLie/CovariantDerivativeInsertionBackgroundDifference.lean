@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Normed.Group.Square
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coefficient.L2JetBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.ConnectionInsertionFirstOrderBounds
 
@@ -46,17 +53,9 @@ private theorem connLow_self_zero
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)) by
     funext i
     exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).apply_symm_apply (m i)]
-  rw [connectionDifferenceLoweredCc_unitModel_apply]
+  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceLoweredCc_unitModel_apply_tangent]
   rw [PDE.DeTurck.connectionDifference_self]
   simp
-
-private theorem norm_add_sq_le
-    {V : Type*} [SeminormedAddCommGroup V] (u v : V) :
-    ‖u + v‖ ^ 2 ≤ 2 * ‖u‖ ^ 2 + 2 * ‖v‖ ^ 2 := by
-  have htri : ‖u + v‖ ≤ ‖u‖ + ‖v‖ := norm_add_le u v
-  have hsq : ‖u + v‖ ^ 2 ≤ (‖u‖ + ‖v‖) ^ 2 :=
-    pow_le_pow_left₀ (norm_nonneg _) htri 2
-  nlinarith [hsq, sq_nonneg (‖u‖ - ‖v‖)]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem dom_h1_eq
@@ -108,7 +107,7 @@ private theorem wAlphaB_sub_eq_ccOperatorFieldComp
         (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
         (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gA -
           deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gB) := by
-  unfold deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference
+  simp only [deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference_eq_apply]
   calc
     operatorFieldApply (I := I) (M := M) g₀ 1 2
           (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
@@ -197,7 +196,7 @@ theorem exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_di
   intro g₀ hEq hjet1 hjet2 hjet3 g₁ P htie δ hδ_le hδ_nonneg hbound
     R hR hP
   let Tr : SmoothCcTensor g₀ 3 1 :=
-    reindexedPureTrace (I := I) (M := M) g₀ g₁ 1 (Equiv.refl _)
+    reindexedPureTrace g₀ g₁ 1 (Equiv.refl _)
   let Fix : SmoothCcTensor g₀ 0 3 :=
     metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₀ -
       metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase
@@ -267,7 +266,7 @@ theorem exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_di
       AA = domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
         (covGrad (I := I) (M := M) g₀ 0 1 OD) := by
     dsimp only [AA, OD]
-    unfold deTurckVectorFieldCovariantDerivativeLoweredBase
+    simp only [deTurckVectorFieldCovariantDerivativeLoweredBase_eq_swap]
     rw [covGrad_sub,
       DifferentialGeometry.Analysis.Sobolev.domDomCongrSection_sub]
   have hAA : (∑ i ∈ Finset.range 2,
@@ -300,7 +299,7 @@ theorem exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_di
       iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add] using hsquare
   have hADform : AD = AA + AB := by
     dsimp only [AD, AA, AB]
-    unfold deTurckVectorFieldCovariantDerivativeLowered
+    simp only [deTurckVectorFieldCovariantDerivativeLowered_eq_add]
     abel
   have hAD : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 0 2 i AD‖ ^ 2) ≤
@@ -313,7 +312,7 @@ theorem exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_di
         apply Finset.sum_le_sum
         intro i _
         rw [iteratedCovGrad_add]
-        exact norm_add_sq_le _ _
+        exact norm_add_sq_le_norm_sq_add_norm_sq _ _
       _ = 2 * (∑ i ∈ Finset.range 2,
             ‖iteratedCovGrad (I := I) g₀ 0 2 i AA‖ ^ 2) +
           2 * (∑ i ∈ Finset.range 2,

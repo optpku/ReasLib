@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,8 @@ module
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.PreRelation
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation.CategoricalQuotient
+public import ReasLib.CategoryTheory.Limits.Shapes.Cofork.BaseChange
 
 /-!
 # Invariant base change of groupoids in algebraic spaces

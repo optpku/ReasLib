@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ContDiff.Matrix
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Comp
@@ -45,19 +52,7 @@ theorem hasDerivAt_inv_mul
     (hunit : IsUnit (G t)) :
     HasDerivAt (fun s => (G s)⁻¹ * B s)
       (-((G t)⁻¹ * G' * (G t)⁻¹) * B t + (G t)⁻¹ * B') t := by
-  obtain ⟨u, hu⟩ := hunit
-  have hinvF :
-      HasFDerivAt (Ring.inverse : Matrix n n ℝ → Matrix n n ℝ)
-        (-ContinuousLinearMap.mulLeftRight ℝ (Matrix n n ℝ)
-          (↑u⁻¹ : Matrix n n ℝ) (↑u⁻¹ : Matrix n n ℝ)) (G t) := by
-    rw [← hu]
-    exact hasFDerivAt_ringInverse u
-  have hinv :
-      HasDerivAt (fun s => Ring.inverse (G s))
-        (-((G t)⁻¹ * G' * (G t)⁻¹)) t := by
-    simpa [Function.comp_def, hu, ContinuousLinearMap.mulLeftRight_apply,
-      Matrix.nonsing_inv_eq_ringInverse] using! hinvF.comp_hasDerivAt t hG
-  simpa [Matrix.nonsing_inv_eq_ringInverse, Matrix.mul_assoc] using! hinv.mul hB
+  exact (hG.matrix_inv hunit).mul hB
 
 theorem trace_inv_mul_conj
     (G A : Matrix n n ℝ) (hdet : IsUnit G.det) :

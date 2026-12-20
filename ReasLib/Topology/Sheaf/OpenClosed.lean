@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Topology.Sheaf.ExtensionByInitial
-public import ReasLib.Topology.Sheaf.Subset.Closed
+public import ReasLib.Topology.Sheaf.ExtensionByInitial.Basic
+public import ReasLib.Topology.Sheaf.Pushforward
+public import ReasLib.Topology.Sheaves.Pullback.Forget
+public import ReasLib.Topology.Sheaf.Subset.General
+public import ReasLib.Topology.Sheaf.Support
 public import Mathlib.Algebra.Homology.ShortComplex.FunctorEquivalence
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 import Mathlib.Tactic.CrossRefAttribute

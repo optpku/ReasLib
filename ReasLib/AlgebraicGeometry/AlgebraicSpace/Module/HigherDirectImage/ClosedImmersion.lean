@@ -2,16 +2,36 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.HigherDirectImage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafificationCoefficients
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.RightDerived
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Naturality
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.TStructure
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Degree.InjectiveResolution
 
 /-! Higher direct images across a closed immersion. -/

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,10 +10,10 @@ module
 public import Mathlib.Algebra.Algebra.Prod
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.LinearAlgebra.Prod
-public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.DualNumberPullback
-public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroMap
-public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroPullback
-public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber.Operations
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
+public import Mathlib.RingTheory.LocalRing.Pullback
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZero
+public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber.Section
 
 /-!
 # Square-zero extensions as a functor of finite `k`-modules

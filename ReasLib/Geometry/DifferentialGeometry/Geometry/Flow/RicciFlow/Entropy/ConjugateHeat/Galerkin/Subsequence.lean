@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
@@ -208,30 +214,7 @@ private lemma scalarGalerkinPert_continuousOn_of_parts
 theorem galerkin_subseq_on
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) {tau : Real} (htau : 0 < tau)
-    (hsolve :
-      let q := S.family.metric (T : Real)
-      ∀ (u0 : SmoothCcTensor q 0 0)
-        (Fs : Nat → Finset (TensorEigenIdx (I := I) (M := M) q 0 0)),
-        ∃ V : Nat → Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
-          (∀ N i, i ∈ Fs N →
-            ContinuousOn (fun t => V N t i) (Set.Icc (0 : Real) tau)) ∧
-          (∀ N t, t ∈ Set.Ico (0 : Real) tau → ∀ i, i ∈ Fs N →
-            HasDerivWithinAt (fun r => V N r i)
-              (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
-                (scalarGalerkinPert (I := I) (M := M) S T t
-                  (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i)
-              (Set.Ici t) t) ∧
-          (∀ N i, i ∈ Fs N →
-            V N 0 i =
-              tensorL2Coeff (I := I) (M := M)
-                (tensorResolventL2_isCompactOperator
-                  (I := I) (M := M) q 0 0)
-                (SmoothCcTensor.toL2 u0) i) ∧
-          (∀ N t i, i ∉ Fs N → V N t i = 0) ∧
-          ∀ k : Nat, ∃ Bound : Real, ∀ N t,
-            t ∈ Set.Icc (0 : Real) tau →
-              galerkinEnergy (I := I) (M := M) (Fs N) (V N)
-                (k : Real) t ≤ Bound)
+    (hsolve : HasUniformGalerkinEnergy S T tau)
     (hpert_cont : ContinuousOn
       (fun t : Real ↦ scalarGalerkinPert (I := I) (M := M) S T t)
       (Set.Icc (0 : Real) tau)) :
@@ -242,16 +225,22 @@ theorem galerkin_subseq_on
         ∃ ulim : Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
           IsConjGalerkinSubseq (I := I) (M := M) S T tau u0 V phi ulim := by
   classical
-  dsimp only at hsolve ⊢
+  dsimp only
   let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
   intro u0
   let Fs : Nat → Finset (TensorEigenIdx (I := I) (M := M) q 0 0) :=
     eigenFinset (I := I) (M := M) q 0 0
-  obtain ⟨V, hcontE, hderivE, hinit, hsupp, henergyE⟩ := hsolve u0 Fs
+  obtain ⟨V, hV, henergy⟩ := hsolve u0 Fs
+  have hsupp := fun N => (hV N).support
+  have hinit : ∀ N i, i ∈ Fs N →
+      V N 0 i = tensorL2Coeff (tensorResolventL2_isCompactOperator q 0 0)
+        (SmoothCcTensor.toL2 u0) i := by
+    intro N i hi
+    simpa only [ccTensorToHs_coeff] using (hV N).initial i hi
   have hcont : ∀ N i, i ∈ Fs N →
       ContinuousOn (fun t => V N t i) (Icc (0 : Real) tau) := by
     intro N i hi
-    exact hcontE N i hi
+    exact (hV N).cont i hi
   have hderiv : ∀ N t, t ∈ Ico (0 : Real) tau → ∀ i, i ∈ Fs N →
       HasDerivWithinAt (fun r => V N r i)
         (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
@@ -259,13 +248,7 @@ theorem galerkin_subseq_on
             (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i)
         (Ici t) t := by
     intro N t ht i hi
-    exact hderivE N t ht i hi
-  have henergy : ∀ k : Nat, ∃ Bound : Real, ∀ N t,
-      t ∈ Icc (0 : Real) tau →
-        galerkinEnergy (I := I) (M := M) (Fs N) (V N) (k : Real) t ≤ Bound := by
-    intro k
-    obtain ⟨Bound, hBound⟩ := henergyE k
-    exact ⟨Bound, hBound⟩
+    exact (hV N).deriv t ht i hi
   obtain ⟨B0, hB0⟩ := henergy 0
   obtain ⟨B2, hB2⟩ := henergy 2
   have htau0 : (0 : Real) ∈ Icc (0 : Real) tau := ⟨le_rfl, htau.le⟩
@@ -310,8 +293,7 @@ theorem galerkin_subseq_on
     have hsq :
         ‖scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2‖ ^ 2 ≤ B2 := by
       rw [galerkinVec_norm_sq (I := I) (M := M)]
-      convert hB2 N t ht using 1
-      norm_num [galerkinEnergy]
+      simpa only [galerkinEnergy, Nat.cast_ofNat] using hB2 N t ht
     have hsqrt := Real.sqrt_le_sqrt hsq
     rwa [Real.sqrt_sq (norm_nonneg _)] at hsqrt
   have hpert_apply (t : Real) (ht : t ∈ Icc (0 : Real) tau)
@@ -413,7 +395,6 @@ theorem scalar_galerkin_subseq
   dsimp only
   let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
   have hgal := scalar_galerkin_bound (I := I) (M := M) S hS T
-  dsimp at hgal
   obtain ⟨tauE, htauE, htauE_one, hsolve⟩ := hgal
   obtain ⟨tau2, htau2, _htau2_one, hcont2, _hmeas2, _hbound2,
       _hboundAE2⟩ :=
@@ -431,10 +412,6 @@ theorem scalar_galerkin_subseq
   have htau1' : tau ≤ tau1 :=
     (min_le_right tauE (min tau2 tau1)).trans (min_le_right tau2 tau1)
   have htau_one : tau ≤ 1 := htauE'.trans htauE_one
-  have hIccE : Icc (0 : Real) tau ⊆ Icc (0 : Real) tauE :=
-    fun _ ht => ⟨ht.1, ht.2.trans htauE'⟩
-  have hIcoE : Ico (0 : Real) tau ⊆ Ico (0 : Real) tauE :=
-    fun _ ht => ⟨ht.1, ht.2.trans_le htauE'⟩
   have hIcc2 : Icc (0 : Real) tau ⊆ Icc (0 : Real) tau2 :=
     fun _ ht => ⟨ht.1, ht.2.trans htau2'⟩
   have hIcc1 : Icc (0 : Real) tau ⊆ Icc (0 : Real) tau1 :=
@@ -458,19 +435,7 @@ theorem scalar_galerkin_subseq
     rw [hfun]
     exact (hcont2.mono hIcc2).add hPot
   refine ⟨tau, htau, htau_one, ?_⟩
-  apply galerkin_subseq_on (I := I) (M := M) S T htau
-  · dsimp
-    intro u0 Fs
-    obtain ⟨V, hcont, hderiv, hinit, hsupp, henergy⟩ := hsolve u0 Fs
-    refine ⟨V, ?_, ?_, hinit, hsupp, ?_⟩
-    · intro N i hi
-      exact (hcont N i hi).mono hIccE
-    · intro N t ht i hi
-      exact hderiv N t (hIcoE ht) i hi
-    · intro k
-      obtain ⟨Bound, hBound⟩ := henergy k
-      exact ⟨Bound, fun N t ht => hBound N t (hIccE ht)⟩
-  · exact hpert
+  exact galerkin_subseq_on S T htau (hsolve.mono htauE') hpert
 
 noncomputable def galerkinLimHs
     {D : RealTimeInterval}

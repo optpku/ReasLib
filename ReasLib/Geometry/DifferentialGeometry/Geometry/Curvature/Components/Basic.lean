@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Sections.Connection
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Realization
@@ -5,7 +13,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.RicciIdentity.T
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Coordinates.FieldComponents
 open DifferentialGeometry.Geometry.Curvature
-
 
 set_option autoImplicit false
 
@@ -27,16 +34,32 @@ variable {x : M}
 def slots2 (i j : Idx) : Fin 2 -> Idx :=
   fun a => if a = 0 then i else j
 
-
 def slots4 (i j k l : Idx) : Fin 4 -> Idx :=
   fun a => if a = 0 then i else if a = 1 then j else if a = 2 then k else l
 
+omit [DecidableEq Idx] in
+theorem sum_slots4 {α : Type*} [AddCommMonoid α] (F : (Fin 4 → Idx) → α) :
+    ∑ s, F s = ∑ i, ∑ j, ∑ k, ∑ l, F (slots4 i j k l) := by
+  have h (i j k l : Idx) : slots4 i j k l = ![i, j, k, l] := by
+    funext a
+    fin_cases a <;> rfl
+  simpa only [h] using Fintype.sum_fin_four F
+
+omit [DecidableEq Idx] in
+theorem tensor02_apply_eq_coordinate_sum
+    (basis : Module.Basis Idx Real (TangentSpace I x))
+    (T : Tensor02At (I := I) (M := M) x) (X Y : TangentSpace I x) :
+    T (vec2 X Y) = ∑ a, ∑ b,
+      T (vec2 (basis a) (basis b)) * basis.repr X a * basis.repr Y b := by
+  rw [tensor0S_apply_eq_sum (I := I) basis T (vec2 X Y), Fintype.sum_fin_two]
+  simp only [Matrix.vec_pair_eq_ite, component0S_apply, vec2, Fin.prod_univ_two,
+    Module.Basis.coord_apply, ↓reduceIte, one_ne_zero, apply_ite, mul_assoc]
+  rfl
 
 def ricciCompAt
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Ric : Tensor02At (I := I) (M := M) x) (i j : Idx) : Real :=
   component0S (I := I) basis Ric (slots2 i j)
-
 
 def rm04CompAt
     (basis : Module.Basis Idx Real (TangentSpace I x))

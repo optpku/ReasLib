@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +14,10 @@ public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 /-!
-# Roots of polynomial compositions
+# Roots of split products and polynomial compositions
+
+For an indexed product of linear factors, the roots are the given family
+with its multiplicities, including when distinct indices give the same root.
 
 If a polynomial composition `p.comp q` factors as `r * s`, applying `q` to a root
 of `s` in a field extension gives a root of `p` there. Over an algebraically closed
@@ -27,6 +32,25 @@ root of an irreducible polynomial in the algebraic closure.
 public section
 
 namespace Polynomial
+
+section Products
+
+variable {R ι : Type*} [CommRing R] [IsDomain R]
+
+/-- Roots of a product of powers of linear factors, counted with multiplicity.
+Different indices may describe the same root. -/
+theorem roots_prod_X_sub_C_pow (s : Finset ι) (a : ι → R) (m : ι → ℕ) :
+    (∏ i ∈ s, (X - C (a i)) ^ m i).roots = s.val.bind fun i => m i • ({a i} : Multiset R) := by
+  rw [roots_prod _ _ (Finset.prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (X_sub_C_ne_zero _))]
+  simp only [roots_pow, roots_X_sub_C]
+
+/-- Indexed version of `roots_prod_X_sub_C` with no injectivity assumption. -/
+theorem roots_prod_X_sub_C_map (s : Finset ι) (a : ι → R) :
+    (∏ i ∈ s, (X - C (a i))).roots = s.val.map a := by
+  simpa only [pow_one, one_smul, Multiset.bind_singleton] using
+    roots_prod_X_sub_C_pow s a (fun _ => 1)
+
+end Products
 
 variable {𝕜 : Type*} [Field 𝕜]
 

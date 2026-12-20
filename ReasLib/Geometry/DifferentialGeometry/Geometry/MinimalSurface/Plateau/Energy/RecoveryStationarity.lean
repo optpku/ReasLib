@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.Recovery
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.ExhaustingBalls
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
@@ -18,18 +24,18 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private def radialStress (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : ℂ → M) (ψ : ℝ → ℝ) (z : ℂ) : ℝ :=
   deriv ψ (Complex.arg z / (2 * Real.pi)) *
-    (diskMapDirectionalEnergyDensity g U (fun z => radialDirection z) z -
-      diskMapDirectionalEnergyDensity g U
+    (directionalEnergyDensity g U (fun z => radialDirection z) z -
+      directionalEnergyDensity g U
         (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2
 
 private theorem norm_radialStress_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
     {ψ : ℝ → ℝ} {C : ℝ≥0} (hψ : LipschitzWith C ψ) (z : ℂ) :
     ‖radialStress g U ψ z‖ ≤ (C : ℝ) * diskMapEnergyDensity g U z := by
-  let A := diskMapDirectionalEnergyDensity g U (fun z => radialDirection z) z
-  let B := diskMapDirectionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ)) z
-  have hA : 0 ≤ A := diskMapDirectionalEnergyDensity_nonneg g U _ z
-  have hB : 0 ≤ B := diskMapDirectionalEnergyDensity_nonneg g U _ z
+  let A := directionalEnergyDensity g U (fun z => radialDirection z) z
+  let B := directionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ)) z
+  have hA : 0 ≤ A := directionalEnergyDensity_nonneg g U _ z
+  have hB : 0 ≤ B := directionalEnergyDensity_nonneg g U _ z
   have hsub : |A - B| ≤ A + B := by rw [abs_le]; constructor <;> linarith
   have hd : |deriv ψ (Complex.arg z / (2 * Real.pi))| ≤ (C : ℝ) :=
     norm_deriv_le_of_lipschitz hψ
@@ -47,8 +53,8 @@ private theorem integrable_radialStress
     {μ : Measure ℂ} (hE : Integrable (diskMapEnergyDensity g U) μ)
     {ψ : ℝ → ℝ} {C : ℝ≥0} (hψ : LipschitzWith C ψ) :
     Integrable (radialStress g U ψ) μ := by
-  have hA := measurable_diskMapDirectionalEnergyDensity g hU measurable_coe_radialDirection
-  have hB := measurable_diskMapDirectionalEnergyDensity g hU
+  have hA := measurable_directionalEnergyDensity g hU measurable_coe_radialDirection
+  have hB := measurable_directionalEnergyDensity g hU
     (measurable_coe_radialDirection.const_mul Complex.I)
   have hd := (measurable_deriv ψ).comp (Complex.measurable_arg.div_const (2 * Real.pi))
   exact (hE.const_mul (C : ℝ)).mono' ((hd.mul (hA.sub hB)).div_const 2).aestronglyMeasurable
@@ -88,7 +94,7 @@ theorem tendsto_radialDiskEnergyFirstVariation_of_eqOn_exhausting_closedBall
   have hcoreS (n : ℕ) : radialStress g (diskExtension (qn n)) ψ =ᵐ[μ.restrict (T n)]
       radialStress g (diskExtension q) ψ := by
     filter_upwards [hgerm n] with z hz
-    unfold radialStress diskMapDirectionalEnergyDensity
+    unfold radialStress directionalEnergyDensity
     rw [hz.mfderiv_eq, hz.eq_of_nhds]
     rfl
   have htail : Tendsto (fun n => ∫ z in (T n)ᶜ,

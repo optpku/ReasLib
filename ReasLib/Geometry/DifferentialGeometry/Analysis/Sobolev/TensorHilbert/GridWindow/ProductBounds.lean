@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.PointwiseBounds
 
 open DifferentialGeometry.TensorMetric
@@ -303,17 +309,17 @@ theorem gridIntGrad (g₀ : SmoothRiemannianMetric I M) :
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (1 + d)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (1 + d) P).toSection x) := by
       intro d x
-      rw [hv, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+      rw [hv, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
         (I := I) (M := M) g₀ 0 (2 + 1) d (Λ⁻¹) u,
         SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
         DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 0 ((2 + 1) + d) x (Λ⁻¹) _, hu,
         riemannianFiberNormSq_iteratedCovGrad_comp (I := I) (M := M) g₀ 0 2 1 d P x]
       field_simp
     have htop : Λ ^ 2 * ‖iteratedCovGrad (I := I) g₀ 0 (2 + 1) m v‖ ^ 2 = Rtop ^ 2 := by
-      rw [hv, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+      rw [hv, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
         (I := I) (M := M) g₀ 0 (2 + 1) m (Λ⁻¹) u,
         normSqSmul (I := I) (M := M) g₀ (Λ⁻¹) _, hu,
-        iteratedCovGrad_norm_comp (I := I) (M := M) g₀ 0 2 1 m P, ← hRtop]
+        DifferentialGeometry.Analysis.Sobolev.norm_iteratedCovGrad_comp g₀ 0 2 1 m P, ← hRtop]
       field_simp
     obtain ⟨d₁, rfl⟩ : ∃ d, c₁ = 1 + d := ⟨c₁ - 1, by omega⟩
     obtain ⟨d₂, rfl⟩ : ∃ d, c₂ = 1 + d := ⟨c₂ - 1, by omega⟩
@@ -413,7 +419,7 @@ theorem gradCapLin (hDim : Module.finrank ℝ E = 3)
   rw [hw]
   refine mul_le_mul_of_nonneg_left (le_of_eq ?_) (sq_nonneg C)
   refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [iteratedCovGrad_norm_comp (I := I) (M := M) g₀ 0 2 1 j T]
+  rw [DifferentialGeometry.Analysis.Sobolev.norm_iteratedCovGrad_comp g₀ 0 2 1 j T]
 
 end DifferentialGeometry.Integral.Connection
 

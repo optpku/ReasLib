@@ -2,20 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Exact
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CellReplacement
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
 public import Mathlib.CategoryTheory.Sites.LeftExact
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Complex.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.Algebra.Homology.CochainComplex.Bounded
 public import ReasLib.Algebra.Homology.CochainComplex.KFlat
 public import ReasLib.Algebra.Homology.HomologicalComplex.Flat
 public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.QuasiIso
-public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat.BoundedAbove
 public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat.QuasiIso
 
 /-!

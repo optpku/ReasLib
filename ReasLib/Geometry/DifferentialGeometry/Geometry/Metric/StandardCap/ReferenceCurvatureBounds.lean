@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.ConnectionDifferenceBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Relowering
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.DifferenceJets
@@ -77,9 +83,7 @@ private theorem varying_metric_jet_bound (U : Opens E3)
     Real.sqrt (normSq0S (metric.restrictOpen U) q (2 + s)
       (iterCov (metric.restrictOpen U) 2 (metricTensorField g) s q)) ≤ Real.sqrt 3 + B := by
   let G := metric.restrictOpen U
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis G q
-  have hi := metricInverseInBasis_identity_of_orthonormal G b hb
-  rw [← metricCovDerivNorm_eq_iterCov g G s b hi]
+  rw [← metricCovDerivNorm_eq_iterCov g G s]
   have h := covNorm_le_add s g G G q
   have hs : metricCovDerivNorm s G G q ≤ Real.sqrt 3 := by
     cases s with

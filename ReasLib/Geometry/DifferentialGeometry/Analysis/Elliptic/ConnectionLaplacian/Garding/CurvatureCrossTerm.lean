@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.RemainderDivergenceForm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.IntegratedNullity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTracePairing
@@ -100,7 +106,7 @@ theorem exists_genuineDiffCurvSection_l2Norm_le_self
     ∃ Cd : ℝ, 0 ≤ Cd ∧ ∀ S : SmoothCcTensor g 0 s,
       ‖genuineDiffCurvSection (I := I) (M := M) g s S‖ ≤ Cd * ‖S‖ := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_riemannianFiberNormSq_operatorFieldApplication_le (I := I) (M := M) g
+  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_riemannianFiberNormSq_operatorFieldComposition_le g 0
     (s + 0) (s + 0 + 1)
     (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s))
   refine ⟨Real.sqrt C, Real.sqrt_nonneg _, fun S => ?_⟩

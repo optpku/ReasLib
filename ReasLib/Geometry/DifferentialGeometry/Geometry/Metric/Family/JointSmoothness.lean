@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Continuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Cross
@@ -104,7 +110,7 @@ section NormedParameter
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-private theorem chartGramOnE_contDiffOn_of_chartGram {n : ℕ∞}
+theorem chartGramOnE_contDiffOn_of_chartGram {n : ℕ∞}
     (g : P → SmoothRiemannianMetric I M) (A : Set P) (x : M)
     (i j : Fin (Module.finrank ℝ E))
     (hgram : ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ) n
@@ -112,15 +118,7 @@ private theorem chartGramOnE_contDiffOn_of_chartGram {n : ℕ∞}
       (A ×ˢ (trivializationAt E (TangentSpace I) x).baseSet)) :
     ContDiffOn ℝ n (fun p : P × E => chartGramOnE (g p.1) x i j p.2)
       (A ×ˢ (extChartAt I x).target) := by
-  have harg : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) (𝓘(ℝ, P).prod I) n
-      (fun p : P × E => (p.1, (extChartAt I x).symm p.2))
-      (A ×ˢ (extChartAt I x).target) :=
-    contMDiffOn_fst.prodMk ((contMDiffOn_extChartAt_symm x).comp contMDiffOn_snd
-      (fun p hp => hp.2))
-  have hh := hgram.comp harg (fun p hp =>
-    ⟨hp.1, extChartAt_symm_mem_trivializationAt_baseSet x hp.2⟩)
-  rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hh
-  exact hh.contDiffOn
+  exact contDiffOn_comp_prod_extChartAt_symm x hgram
 
 theorem chartGramOnE_joint_contDiffOn {n : ℕ∞}
     (g : P → SmoothRiemannianMetric I M) (A : Set P)
@@ -133,6 +131,19 @@ theorem chartGramOnE_joint_contDiffOn {n : ℕ∞}
       (A ×ˢ (extChartAt I x).target) :=
   chartGramOnE_contDiffOn_of_chartGram g A x i j
     (chartGramMatrix_joint_contMDiffOn g A hg x i j)
+
+theorem chartGramOnE_contDiffOn_of_contMDiffOn
+    (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
+    (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
+      (fun p : ℝ × M => (⟨p.2, (g p.1).inner p.2⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
+        (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
+      (J ×ˢ (Set.univ : Set M))) (α : M)
+    (i j : Fin (Module.finrank ℝ E)) :
+    ContDiffOn ℝ ∞
+      (fun p : ℝ × E => chartGramOnE (I := I) (g p.1) α i j p.2)
+      (J ×ˢ interior (extChartAt I α).target) := by
+  exact (chartGramOnE_joint_contDiffOn (I := I) g J hg α i j).mono
+    (Set.prod_mono (Set.Subset.refl _) interior_subset)
 
 end NormedParameter
 
@@ -167,7 +178,7 @@ private theorem metric_coeff_contDiffOn {n : ℕ∞ω}
   exact hscalar.contDiffOn
 
 omit [FiniteDimensional ℝ E] in
-private theorem metric_frame_contMDiffOn
+theorem metric_frame_contMDiffOn
     (J : Set ℝ) (g : ℝ → SmoothRiemannianMetric I M)
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun p : ℝ × M => (⟨p.2, (g p.1).inner p.2⟩ : TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -194,6 +205,31 @@ private theorem metric_frame_contMDiffOn
   rw [Bundle.contMDiffWithinAt_totalSpace] at hpt
   exact hpt.2
 
+/-- The two domains in a smooth metric family play different roles. It suffices
+to test smoothness of the Gram entries on the regular times and continuity
+on the entire time interval, including any endpoints. -/
+theorem metricFamilySmoothOn_iff_chartGram
+    (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M) :
+    MetricFamilySmoothOn (I := I) D g ↔
+      (∀ (a : M) (i j : Fin (Module.finrank ℝ E)),
+        ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+          (fun p : ℝ × M => chartGramMatrix (g p.1) a p.2 i j)
+          (D.regular ×ˢ (trivializationAt E (TangentSpace I) a).baseSet)) ∧
+      (∀ (a : M) (i j : Fin (Module.finrank ℝ E)),
+        ContinuousOn (fun p : ℝ × M => chartGramMatrix (g p.1) a p.2 i j)
+          (D.carrier ×ˢ (trivializationAt E (TangentSpace I) a).baseSet)) := by
+  refine ⟨fun h => ⟨h.chartGramMatrix_contMDiffOn (Set.Subset.refl _),
+    h.chartGramMatrix_continuousOn_carrier⟩, ?_⟩
+  rintro ⟨hsmooth, hcont⟩
+  have hmetric := metricCLMSection_jointContMDiffOn_of_chartGram_on g D.regular hsmooth
+  have ht := metricTensorCont_of_chartGram_on g hcont
+  refine ⟨metric_coeff_contDiffOn D.regular g hmetric, ?_, ht, ?_⟩
+  · intro x X Y
+    exact ht.eval₂_continuousOn (b := fun _ => x) (v := fun _ => X) (w := fun _ => Y)
+      continuousOn_id (Set.mapsTo_id _) continuousOn_const continuousOn_const continuousOn_const
+  · intro Idx _ frame u hframe i j
+    exact metric_frame_contMDiffOn D.regular g hmetric frame hframe i j
+
 theorem metricFamilySmoothOn_of_contMDiffOn
     (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -201,22 +237,10 @@ theorem metricFamilySmoothOn_of_contMDiffOn
         (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (D.carrier ×ˢ (Set.univ : Set M))) :
     MetricFamilySmoothOn (I := I) (M := M) D g := by
-  have hcoeff := metric_coeff_contDiffOn D.carrier g hg
-  refine ⟨fun x X Y => (hcoeff x X Y).mono D.regular_subset,
-    fun x X Y => (hcoeff x X Y).continuousOn, ?_, ?_⟩
-  · apply metricTensorCont_of_chartGram (K := D.carrier) g
-    intro x₀ i j
-    have hincl : ContinuousOn
-        (fun q : {t : ℝ // t ∈ D.carrier} × M => ((q.1 : ℝ), q.2))
-        {q : {t : ℝ // t ∈ D.carrier} × M |
-          q.2 ∈ (trivializationAt E (TangentSpace I) x₀).baseSet} :=
-      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
-    have hgram := (chartGramMatrix_joint_contMDiffOn g D.carrier hg x₀ i j).continuousOn
-    have h := hgram.comp hincl (fun q hq => ⟨q.1.2, hq⟩)
-    exact h
-  · intro Idx _ frame u hframe i j
-    exact (metric_frame_contMDiffOn D.carrier g hg frame hframe i j).mono
-      (Set.prod_mono D.regular_subset Set.Subset.rfl)
+  have h := chartGramMatrix_joint_contMDiffOn g D.carrier hg
+  exact (metricFamilySmoothOn_iff_chartGram D g).mpr
+    ⟨fun a i j => (h a i j).mono (Set.prod_mono D.regular_subset (Set.Subset.refl _)),
+      fun a i j => (h a i j).continuousOn⟩
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}

@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
-public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.MapCospan.Projections
-public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Hom.Construction
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Basic
 
 /-!
 # Left-leg diagonal squares in a bicategory

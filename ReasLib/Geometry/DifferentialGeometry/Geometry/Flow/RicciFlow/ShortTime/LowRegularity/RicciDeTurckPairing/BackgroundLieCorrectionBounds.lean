@@ -1,9 +1,20 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.JetBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.DeTurckLieInsertionCorrection
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.ConnectionInsertionFirstOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.ReindexedPureTraceCovariantJet
+
+open DifferentialGeometry.Analysis.Sobolev
+  (exists_operatorFieldComposition_jet_estimates covariantJetNormSq_add_le_sq
+    covariantJetNormSq_slotExtendIter_le covariantJetNormSq_slotExtendIter_le_sq
+    covariantJetNormSq_slotInsertEndoCc_symmRaiseEndo_le)
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -19,22 +30,28 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Sobolev
-  (covariantJetNormSq covariantJetNormSq_add_le
-    covariantJetNormSq_domDomCongrSection covariantJetNormSq_nonneg
-    covariantJetNormSq_reindexCoefficientInputSlots covariantJetNormSq_rsDomDomCongrSection
-    covariantJetNormSq_smul domDomCongrSection_sub rsDomDomCongrSection_sub
-    covariantJetNormSq_zero)
+  (covariantJetNormSq covariantJetNormSq_add_le covariantJetNormSq_domDomCongrSection
+    covariantJetNormSq_nonneg covariantJetNormSq_reindexCoefficientInputSlots
+    covariantJetNormSq_rsDomDomCongrSection covariantJetNormSq_smul domDomCongrSection_sub
+    rsDomDomCongr_sub covariantJetNormSq_zero)
 open DifferentialGeometry.Analysis.Sobolev
-  (deTurckLieConnectionDifferenceDerivCoeffField deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField
-    deTurckLieCovariantDerivativeInsertionField metricConnectionDifferenceLoweredCoefficient rsDomDomCongrSection)
+  (deTurckLieConnectionDifferenceDerivCoeffField
+    deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField
+    deTurckLieCovariantDerivativeInsertionField metricConnectionDifferenceLoweredCoefficient
+    rsDomDomCongrSection bilinearConnectionDifferenceLoweredCoefficient
+    bilinearConnectionDifferenceLoweredCoefficient_sub metricConnectionDifferenceLoweredCoefficient_add
+    covariantJetNormSq_metricConnectionDifferenceLoweredCoefficient_self_le)
 open DifferentialGeometry.Analysis.Spectral
-  (ccOperatorFieldComp operatorFieldComposition_sub_left operatorFieldComposition_sub_right ccTensorToHs ccTensorToHs_smul
-    metricComparisonEndomorphismField hs2_low2 lieCorrectionZeroMixedConnection lieCorrectionZeroInsertion lieCorrectionZeroKappa lieCorrectionZeroPbLow lieCorrectionZeroField
-    lieCorrectionZero_decomp slotExtend slotExtendIter slotExtend_sub
-    ccTensor02Symm_eq_self)
+  (cometricDoublePairTraceCoefficient pairTracePermutation reindexedPureTrace
+    ccOperatorFieldComp operatorFieldComposition_sub_left operatorFieldComposition_sub_right ccTensorToHs
+    ccTensorToHs_smul metricComparisonEndomorphismField hs2_low2 lieCorrectionZeroMixedConnection
+    lieCorrectionZeroInsertion lieCorrectionZeroField lieCorrectionZero_decomp slotExtend slotExtendIter
+    slotExtend_sub ccTensor02Symm_eq_self)
 open DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators
-  (lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
-open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc)
+  (lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
+    lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
+    lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
+open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc slotInsertEndoCc_sub)
 open DifferentialGeometry.PDE.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open LieCorrectionZeroFiberOperators
@@ -52,15 +69,8 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private noncomputable def backgroundConnectionDifferenceLowering
     (g gm gB : SmoothRiemannianMetric I M) : SmoothCcTensor g 0 3 :=
-  lieCorrectionZeroKappa (I := I) (M := M) g gm gB -
-    lieCorrectionZeroKappa (I := I) (M := M) g gm g
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem lieCorrectionZeroKappa_eq_metricConnectionDifferenceLowered
-    (g gm gB : SmoothRiemannianMetric I M) :
-    lieCorrectionZeroKappa (I := I) (M := M) g gm gB =
-      metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm gB := by
-  rfl
+  metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm gB -
+    metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm g
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -75,42 +85,27 @@ private theorem backgroundConnectionDifferenceLowering_sub
         g.inner x u v + ccTensorBilinSymm (I := I) g U x u v) :
     backgroundConnectionDifferenceLowering (I := I) (M := M) g gT gB -
         backgroundConnectionDifferenceLowering (I := I) (M := M) g gU gB =
-      lieCorrectionZeroPbLow (I := I) (M := M) g (T - U) g gB := by
+      bilinearConnectionDifferenceLoweredCoefficient (I := I) (M := M) g (T - U) g gB := by
   unfold backgroundConnectionDifferenceLowering
-  rw [kappa_bg (I := I) (M := M) g gT gB T hTtie,
-    kappa_bg (I := I) (M := M) g gU gB U hUtie,
-    pbLow_sub (I := I) (M := M) g T U g gB]
+  rw [metricConnectionDifferenceLoweredCoefficient_add (I := I) (M := M) g gT gB T hTtie,
+    metricConnectionDifferenceLoweredCoefficient_add (I := I) (M := M) g gU gB U hUtie,
+    bilinearConnectionDifferenceLoweredCoefficient_sub (I := I) (M := M) g T U g gB]
   module
 
 private noncomputable def backgroundMixedConnectionHalf
     (g gm gB : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) : SmoothCcTensor g 2 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-    (reindexedPureTrace (I := I) (M := M) g gm 2 σ)
+    (reindexedPureTrace g gm 2 σ)
     (ccOperatorFieldComp (I := I) (M := M) g 2 6 4
-      (reindexedPureTrace (I := I) (M := M) g gm 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
+      (reindexedPureTrace g gm 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
       (ccOperatorFieldComp (I := I) (M := M) g 2 3 6
         (slotExtendIter (I := I) (M := M) g 0 3 3
           (backgroundConnectionDifferenceLowering (I := I) (M := M) g gm gB))
         (ccOperatorFieldComp (I := I) (M := M) g 2 5 3
-          (reindexedPureTrace (I := I) (M := M) g gm 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
+          (reindexedPureTrace g gm 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
           (slotExtendIter (I := I) (M := M) g 0 3 2
-            (lieCorrectionZeroKappa (I := I) (M := M) g gm g)))))
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem slotExtendIter_sub
-    (g : SmoothRiemannianMetric I M) (r s w : ℕ)
-    (A B : SmoothCcTensor g r s) :
-    slotExtendIter (I := I) (M := M) g r s w (A - B) =
-      slotExtendIter (I := I) (M := M) g r s w A -
-        slotExtendIter (I := I) (M := M) g r s w B := by
-  induction w with
-  | zero => simp only [slotExtendIter]
-  | succ w ih =>
-      change slotExtend (I := I) (M := M) g (r + w) (s + w)
-          (slotExtendIter (I := I) (M := M) g r s w (A - B)) = _
-      rw [ih, slotExtend_sub]
-      rfl
+            (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm g)))))
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -122,10 +117,8 @@ private theorem backgroundMixedConnectionHalf_sub
         lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g gm g σ =
       backgroundMixedConnectionHalf (I := I) (M := M) g gm gB σ := by
   unfold lieCorrectionZeroMixedConnectionHalfExpansion backgroundMixedConnectionHalf backgroundConnectionDifferenceLowering
-  rw [lieCorrectionZeroKappa_eq_metricConnectionDifferenceLowered,
-    lieCorrectionZeroKappa_eq_metricConnectionDifferenceLowered,
-    ← operatorFieldComposition_sub_right, ← operatorFieldComposition_sub_right,
-    ← operatorFieldComposition_sub_left, ← slotExtendIter_sub]
+  rw [← operatorFieldComposition_sub_right, ← operatorFieldComposition_sub_right,
+    ← operatorFieldComposition_sub_left, ← DifferentialGeometry.Analysis.Spectral.slotExtendIter_sub]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -198,14 +191,14 @@ private theorem exists_backgroundConnectionDifferenceLowering_pairing_secondOrde
       simpa only [covariantJetNormSq, Nat.reduceAdd] using hT)
     have heq :
         backgroundConnectionDifferenceLowering (I := I) (M := M) g gT gB =
-          -(lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-            lieCorrectionZeroKappa (I := I) (M := M) g gT gB) := by
+          -(metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT g -
+            metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT gB) := by
       unfold backgroundConnectionDifferenceLowering
       module
-    rw [heq, show -(lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-        lieCorrectionZeroKappa (I := I) (M := M) g gT gB) =
-          (-1 : ℝ) • (lieCorrectionZeroKappa (I := I) (M := M) g gT g -
-            lieCorrectionZeroKappa (I := I) (M := M) g gT gB) by simp,
+    rw [heq, show -(metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT g -
+        metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT gB) =
+          (-1 : ℝ) • (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT g -
+            metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT gB) by simp,
       covariantJetNormSq_smul]
     norm_num
     simpa only [covariantJetNormSq, Nat.reduceAdd] using hraw
@@ -214,29 +207,9 @@ private theorem exists_backgroundConnectionDifferenceLowering_pairing_secondOrde
     exact hpair (T - U) D hD (by
       simpa only [covariantJetNormSq, Nat.reduceAdd] using hTU)
 
-private lemma ten_mul_sq_le_four_mul_sq (x : ℝ) :
-    10 * x ^ 2 ≤ (4 * x) ^ 2 := by
-  nlinarith only [sq_nonneg x]
-
-private lemma pairing_single_stage_factorization (O B a A : ℝ) :
-    O * B * (a * A) = (O * B * a) * A := by
-  ring
-
-private lemma pairing_base_stage_factorization
-    (P c b a d N A D : ℝ) :
-    P * ((c * N) * (a * A) + b * (d * D)) =
-      (P * b * d) * D + (P * c * a) * A * N := by
-  ring
-
-private lemma pairing_difference_stage_factorization
-    (P c b a d0 d1 N A D : ℝ) :
-    P * ((c * N) * (a * A) + b * (d0 * D + d1 * A * N)) =
-      (P * b * d0) * D + (P * (c * a + b * d1)) * A * N := by
-  ring
-
-private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
+private theorem exists_backgroundMixedConnectionHalf_jet_bound
     (hDim : Module.finrank ℝ E = 3)
-    (g gB : SmoothRiemannianMetric I M) :
+    (g gB : SmoothRiemannianMetric I M) {m : ℕ} (hm : m = 1 ∨ m = 2) :
     ∃ ρ B0 B1 : ℝ,
       0 < ρ ∧ 0 ≤ B0 ∧ 0 ≤ B1 ∧
       ∀ (σ : Equiv.Perm (Fin 4))
@@ -250,63 +223,50 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v) →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
-        ∀ (A D3 : ℝ), 0 ≤ A → 0 ≤ D3 →
-        covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 2
+        ∀ (A D : ℝ), 0 ≤ A → 0 ≤ D →
+        covariantJetNormSq (I := I) (M := M) g (m + 1) T ≤ A ^ 2 →
+        covariantJetNormSq (I := I) (M := M) g (m + 1) (T - U) ≤ D ^ 2 →
+        covariantJetNormSq (I := I) (M := M) g m
             (backgroundMixedConnectionHalf (I := I) (M := M) g gT gB σ -
               backgroundMixedConnectionHalf (I := I) (M := M) g gU gB σ) ≤
-          (B0 * D3 + B1 * A *
+          (B0 * D + B1 * A *
             ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖) ^ 2 := by
-  obtain ⟨ρ2p, Ct2, hρ2p, hCt2, hp2⟩ :=
-    RicciDeTurckLowOrder.trace2_pair_h2 (I := I) (M := M) hDim g
-  obtain ⟨ρ2b, Bt2, hρ2b, hBt2, hb2⟩ :=
-    RicciDeTurckLowOrder.trace_two_sobolev_two_bound (I := I) (M := M) hDim g
-  obtain ⟨ρ3p, Ct3, hρ3p, hCt3, hp3⟩ :=
-    RicciDeTurckLowOrder.trace3_pair_h2 (I := I) (M := M) hDim g
-  obtain ⟨ρ3b, Bt3, hρ3b, hBt3, hb3⟩ :=
-    RicciDeTurckLowOrder.trace_three_sobolev_two_bound (I := I) (M := M) hDim g
-  obtain ⟨ρ4p, Ct4, hρ4p, hCt4, hp4⟩ :=
-    RicciDeTurckLowOrder.trace4_pair_h2 (I := I) (M := M) hDim g
-  obtain ⟨ρ4b, Bt4, hρ4b, hBt4, hb4⟩ :=
-    RicciDeTurckLowOrder.trace_four_sobolev_two_bound (I := I) (M := M) hDim g
+  obtain ⟨ρ2p, hρ2p, traceBounds⟩ := pureTrace_h2_bounds hDim g
+  obtain ⟨Ct2, Bt2, hCt2, hBt2, hp2, hb2⟩ := traceBounds 2
+  obtain ⟨Ct3, Bt3, hCt3, hBt3, hp3, hb3⟩ := traceBounds 3
+  obtain ⟨Ct4, Bt4, hCt4, hBt4, hp4, hb4⟩ := traceBounds 4
   obtain ⟨Kb, Cb, hKb, hCb, hkOne, hkPair⟩ :=
     exists_backgroundConnectionDifferenceLowering_pairing_secondOrder_bound (I := I) (M := M) hDim g gB
   obtain ⟨Ch, hCh, hhs⟩ := hs2_low2 (I := I) (M := M) g 2
-  obtain ⟨O2, hO2, hone2⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 2 4 2
-  obtain ⟨P2, hP2, hpair2⟩ := exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 2 4 2
-  obtain ⟨O4, hO4, hone4⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 2 6 4
-  obtain ⟨P4, hP4, hpair4⟩ := exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 2 6 4
-  obtain ⟨Ok, hOk, honek⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 2 3 6
-  obtain ⟨Pk, hPk, hpairk⟩ := exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 2 3 6
-  obtain ⟨O3, hO3, hone3⟩ := exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 2 5 3
-  obtain ⟨P3, hP3, hpair3⟩ := exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 2 5 3
+  obtain ⟨O2, hO2, hone2, hpair2⟩ :=
+    exists_operatorFieldComposition_jet_estimates hDim g 2 4 2 hm
+  obtain ⟨O4, hO4, hone4, hpair4⟩ :=
+    exists_operatorFieldComposition_jet_estimates hDim g 2 6 4 hm
+  obtain ⟨Ok, hOk, honek, hpairk⟩ :=
+    exists_operatorFieldComposition_jet_estimates hDim g 2 3 6 hm
+  obtain ⟨O3, hO3, hone3, hpair3⟩ :=
+    exists_operatorFieldComposition_jet_estimates hDim g 2 5 3 hm
   let sf2 : ℝ := Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 2)
   let sf3 : ℝ := Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 3)
   let BK : ℝ := Kb Ch
   let CK : ℝ := Cb * Ch
-  let A5 : ℝ := sf2 * 4
-  let D5 : ℝ := sf2 * 4
+  let A5 : ℝ := sf2
+  let D5 : ℝ := sf2
   let A4 : ℝ := O3 * Bt3 * A5
-  let D40 : ℝ := P3 * Bt3 * D5
-  let D41 : ℝ := P3 * Ct3 * A5
+  let D40 : ℝ := O3 * Bt3 * D5
+  let D41 : ℝ := O3 * Ct3 * A5
   let AK : ℝ := sf3 * BK
   let DK : ℝ := sf3 * CK
   let A3 : ℝ := Ok * AK * A4
-  let D30 : ℝ := Pk * AK * D40
-  let D31 : ℝ := Pk * (DK * A4 + AK * D41)
+  let D30 : ℝ := Ok * AK * D40
+  let D31 : ℝ := Ok * (DK * A4 + AK * D41)
   let A2 : ℝ := O4 * Bt4 * A3
-  let D20 : ℝ := P4 * Bt4 * D30
-  let D21 : ℝ := P4 * (Ct4 * A3 + Bt4 * D31)
-  let B0 : ℝ := P2 * Bt2 * D20
-  let B1 : ℝ := P2 * (Ct2 * A2 + Bt2 * D21)
-  let ρ : ℝ := min 1
-    (min ρ2p (min ρ2b (min ρ3p (min ρ3b (min ρ4p ρ4b)))))
-  have hρ : 0 < ρ := by
-    dsimp only [ρ]
-    exact lt_min (by norm_num)
-      (lt_min hρ2p (lt_min hρ2b
-        (lt_min hρ3p (lt_min hρ3b (lt_min hρ4p hρ4b)))))
+  let D20 : ℝ := O4 * Bt4 * D30
+  let D21 : ℝ := O4 * (Ct4 * A3 + Bt4 * D31)
+  let B0 : ℝ := O2 * Bt2 * D20
+  let B1 : ℝ := O2 * (Ct2 * A2 + Bt2 * D21)
+  let ρ : ℝ := min 1 ρ2p
+  have hρ : 0 < ρ := lt_min zero_lt_one hρ2p
   have hBK : 0 ≤ BK := hKb Ch hCh
   have hCK : 0 ≤ CK := mul_nonneg hCb hCh
   have hsf2 : 0 ≤ sf2 := Real.sqrt_nonneg _
@@ -327,106 +287,32 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
   have hB0 : 0 ≤ B0 := by dsimp only [B0]; positivity
   have hB1 : 0 ≤ B1 := by dsimp only [B1]; positivity
   refine ⟨ρ, B0, B1, hρ, hB0, hB1, ?_⟩
-  intro σ T U gT gU hTtie hUtie hTHs hUHs A D3 hA hD3 hT3 hTU3
+  intro σ T U gT gU hTtie hUtie hTHs hUHs A D hA hDjet hTjet hTU
   let N : ℝ :=
     ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
   have hN : 0 ≤ N := norm_nonneg _
-  have hρ1 : ρ ≤ 1 := by
-    dsimp only [ρ]
-    exact min_le_left _ _
-  have hρ2p' : ρ ≤ ρ2p := by
-    dsimp only [ρ]
-    exact (min_le_right _ _).trans (min_le_left _ _)
-  have hρ2b' : ρ ≤ ρ2b := by
-    dsimp only [ρ]
-    calc
-      _ ≤ min ρ2p (min ρ2b (min ρ3p (min ρ3b (min ρ4p ρ4b)))) :=
-        min_le_right _ _
-      _ ≤ min ρ2b (min ρ3p (min ρ3b (min ρ4p ρ4b))) := min_le_right _ _
-      _ ≤ ρ2b := min_le_left _ _
-  have hρ3p' : ρ ≤ ρ3p := by
-    dsimp only [ρ]
-    calc
-      _ ≤ min ρ2p (min ρ2b (min ρ3p (min ρ3b (min ρ4p ρ4b)))) :=
-        min_le_right _ _
-      _ ≤ min ρ2b (min ρ3p (min ρ3b (min ρ4p ρ4b))) := min_le_right _ _
-      _ ≤ min ρ3p (min ρ3b (min ρ4p ρ4b)) := min_le_right _ _
-      _ ≤ ρ3p := min_le_left _ _
-  have hρ3b' : ρ ≤ ρ3b := by
-    dsimp only [ρ]
-    calc
-      _ ≤ min ρ2p (min ρ2b (min ρ3p (min ρ3b (min ρ4p ρ4b)))) :=
-        min_le_right _ _
-      _ ≤ min ρ2b (min ρ3p (min ρ3b (min ρ4p ρ4b))) := min_le_right _ _
-      _ ≤ min ρ3p (min ρ3b (min ρ4p ρ4b)) := min_le_right _ _
-      _ ≤ min ρ3b (min ρ4p ρ4b) := min_le_right _ _
-      _ ≤ ρ3b := min_le_left _ _
-  have hρ4p' : ρ ≤ ρ4p := by
-    dsimp only [ρ]
-    calc
-      _ ≤ min ρ2p (min ρ2b (min ρ3p (min ρ3b (min ρ4p ρ4b)))) :=
-        min_le_right _ _
-      _ ≤ min ρ2b (min ρ3p (min ρ3b (min ρ4p ρ4b))) := min_le_right _ _
-      _ ≤ min ρ3p (min ρ3b (min ρ4p ρ4b)) := min_le_right _ _
-      _ ≤ min ρ3b (min ρ4p ρ4b) := min_le_right _ _
-      _ ≤ min ρ4p ρ4b := min_le_right _ _
-      _ ≤ ρ4p := min_le_left _ _
-  have hρ4b' : ρ ≤ ρ4b := by
-    dsimp only [ρ]
-    calc
-      _ ≤ min ρ2p (min ρ2b (min ρ3p (min ρ3b (min ρ4p ρ4b)))) :=
-        min_le_right _ _
-      _ ≤ min ρ2b (min ρ3p (min ρ3b (min ρ4p ρ4b))) := min_le_right _ _
-      _ ≤ min ρ3p (min ρ3b (min ρ4p ρ4b)) := min_le_right _ _
-      _ ≤ min ρ3b (min ρ4p ρ4b) := min_le_right _ _
-      _ ≤ min ρ4p ρ4b := min_le_right _ _
-      _ ≤ ρ4b := min_le_right _ _
-  have hTHs1 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ 1 :=
-    hTHs.trans hρ1
-  have hUHs1 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ 1 :=
-    hUHs.trans hρ1
-  have hT2 : covariantJetNormSq (I := I) (M := M) g 2 T ≤ Ch ^ 2 := by
-    calc
-      _ ≤ (Ch * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2 := by
-        simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs T
-      _ ≤ (Ch * 1) ^ 2 := pow_le_pow_left₀
-        (mul_nonneg hCh (norm_nonneg _))
-        (mul_le_mul_of_nonneg_left hTHs1 hCh) 2
-      _ = Ch ^ 2 := by rw [mul_one]
-  have hU2 : covariantJetNormSq (I := I) (M := M) g 2 U ≤ Ch ^ 2 := by
-    calc
-      _ ≤ (Ch * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖) ^ 2 := by
-        simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs U
-      _ ≤ (Ch * 1) ^ 2 := pow_le_pow_left₀
-        (mul_nonneg hCh (norm_nonneg _))
-        (mul_le_mul_of_nonneg_left hUHs1 hCh) 2
-      _ = Ch ^ 2 := by rw [mul_one]
-  have hTU2 : covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ (Ch * N) ^ 2 := by
-    simpa only [covariantJetNormSq, Nat.reduceAdd, N] using hhs (T - U)
-  have hTHs2p := hTHs.trans hρ2p'
-  have hUHs2p := hUHs.trans hρ2p'
-  have hTHs2b := hTHs.trans hρ2b'
-  have hUHs2b := hUHs.trans hρ2b'
-  have hTHs3p := hTHs.trans hρ3p'
-  have hUHs3p := hUHs.trans hρ3p'
-  have hTHs3b := hTHs.trans hρ3b'
-  have hUHs3b := hUHs.trans hρ3b'
-  have hTHs4p := hTHs.trans hρ4p'
-  have hUHs4p := hUHs.trans hρ4p'
-  have hTHs4b := hTHs.trans hρ4b'
-  have hUHs4b := hUHs.trans hρ4b'
-  let Tr2T : SmoothCcTensor g 4 2 := reindexedPureTrace (I := I) (M := M) g gT 2 σ
-  let Tr2U : SmoothCcTensor g 4 2 := reindexedPureTrace (I := I) (M := M) g gU 2 σ
+  have hρ1 : ρ ≤ 1 := min_le_left _ _
+  have hTtrace := hTHs.trans (min_le_right 1 ρ2p)
+  have hUtrace := hUHs.trans (min_le_right 1 ρ2p)
+  have hsmall (P : SmoothCcTensor g 0 2) (hP : ‖ccTensorToHs g 2 (2 : ℝ) P‖ ≤ ρ) :
+      covariantJetNormSq g 2 P ≤ Ch ^ 2 := by
+    refine (hhs P).trans (pow_le_pow_left₀ (mul_nonneg hCh (norm_nonneg _)) ?_ 2)
+    exact mul_le_of_le_one_right hCh (hP.trans hρ1)
+  have hT2 := hsmall T hTHs
+  have hU2 := hsmall U hUHs
+  have hTU2 : covariantJetNormSq g 2 (T - U) ≤ (Ch * N) ^ 2 := hhs (T - U)
+  let Tr2T : SmoothCcTensor g 4 2 := reindexedPureTrace g gT 2 σ
+  let Tr2U : SmoothCcTensor g 4 2 := reindexedPureTrace g gU 2 σ
   let Tr3T : SmoothCcTensor g 5 3 :=
-    reindexedPureTrace (I := I) (M := M) g gT 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
+    reindexedPureTrace g gT 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
   let Tr3U : SmoothCcTensor g 5 3 :=
-    reindexedPureTrace (I := I) (M := M) g gU 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
+    reindexedPureTrace g gU 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
   let Tr4T : SmoothCcTensor g 6 4 :=
-    reindexedPureTrace (I := I) (M := M) g gT 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
+    reindexedPureTrace g gT 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
   let Tr4U : SmoothCcTensor g 6 4 :=
-    reindexedPureTrace (I := I) (M := M) g gU 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
-  let K0T : SmoothCcTensor g 0 3 := lieCorrectionZeroKappa (I := I) (M := M) g gT g
-  let K0U : SmoothCcTensor g 0 3 := lieCorrectionZeroKappa (I := I) (M := M) g gU g
+    reindexedPureTrace g gU 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
+  let K0T : SmoothCcTensor g 0 3 := metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT g
+  let K0U : SmoothCcTensor g 0 3 := metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gU g
   let KbT : SmoothCcTensor g 0 3 := backgroundConnectionDifferenceLowering (I := I) (M := M) g gT gB
   let KbU : SmoothCcTensor g 0 3 := backgroundConnectionDifferenceLowering (I := I) (M := M) g gU gB
   let S5T : SmoothCcTensor g 2 5 :=
@@ -450,55 +336,45 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
   let S2U : SmoothCcTensor g 2 4 :=
     ccOperatorFieldComp (I := I) (M := M) g 2 6 4 Tr4U S3U
   have hTr2U : covariantJetNormSq (I := I) (M := M) g 2 Tr2U ≤ Bt2 ^ 2 := by
-    rw [show Tr2U = reindexedPureTrace (I := I) (M := M) g gU 2 σ by rfl, covariantJetNormSq_reindexedPureTrace]
-    exact hb2 U gU hUtie hUHs2b
+    rw [show Tr2U = reindexedPureTrace g gU 2 σ by rfl, covariantJetNormSq_reindexedPureTrace]
+    exact hb2 U gU hUtie hUtrace
   have hTr2D : covariantJetNormSq (I := I) (M := M) g 2 (Tr2T - Tr2U) ≤
       (Ct2 * N) ^ 2 := by
-    rw [show Tr2T - Tr2U = reindexedPureTrace (I := I) (M := M) g gT 2 σ -
-        reindexedPureTrace (I := I) (M := M) g gU 2 σ by rfl, reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
-    simpa only [N] using hp2 T U gT gU hTtie hUtie hTHs2p hUHs2p
+    rw [show Tr2T - Tr2U = reindexedPureTrace g gT 2 σ -
+        reindexedPureTrace g gU 2 σ by rfl, reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
+    simpa only [N] using hp2 T U gT gU hTtie hUtie hTtrace hUtrace
   have hTr3T : covariantJetNormSq (I := I) (M := M) g 2 Tr3T ≤ Bt3 ^ 2 := by
-    rw [show Tr3T = reindexedPureTrace (I := I) (M := M) g gT 3
+    rw [show Tr3T = reindexedPureTrace g gT 3
         lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour by rfl, covariantJetNormSq_reindexedPureTrace]
-    exact hb3 T gT hTtie hTHs3b
+    exact hb3 T gT hTtie hTtrace
   have hTr3U : covariantJetNormSq (I := I) (M := M) g 2 Tr3U ≤ Bt3 ^ 2 := by
-    rw [show Tr3U = reindexedPureTrace (I := I) (M := M) g gU 3
+    rw [show Tr3U = reindexedPureTrace g gU 3
         lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour by rfl, covariantJetNormSq_reindexedPureTrace]
-    exact hb3 U gU hUtie hUHs3b
+    exact hb3 U gU hUtie hUtrace
   have hTr3D : covariantJetNormSq (I := I) (M := M) g 2 (Tr3T - Tr3U) ≤
       (Ct3 * N) ^ 2 := by
-    rw [show Tr3T - Tr3U = reindexedPureTrace (I := I) (M := M) g gT 3
-        lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour - reindexedPureTrace (I := I) (M := M) g gU 3
+    rw [show Tr3T - Tr3U = reindexedPureTrace g gT 3
+        lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour - reindexedPureTrace g gU 3
           lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour by rfl, reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
-    simpa only [N] using hp3 T U gT gU hTtie hUtie hTHs3p hUHs3p
+    simpa only [N] using hp3 T U gT gU hTtie hUtie hTtrace hUtrace
   have hTr4T : covariantJetNormSq (I := I) (M := M) g 2 Tr4T ≤ Bt4 ^ 2 := by
-    rw [show Tr4T = reindexedPureTrace (I := I) (M := M) g gT 4
+    rw [show Tr4T = reindexedPureTrace g gT 4
         lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne by rfl, covariantJetNormSq_reindexedPureTrace]
-    exact hb4 T gT hTtie hTHs4b
+    exact hb4 T gT hTtie hTtrace
   have hTr4U : covariantJetNormSq (I := I) (M := M) g 2 Tr4U ≤ Bt4 ^ 2 := by
-    rw [show Tr4U = reindexedPureTrace (I := I) (M := M) g gU 4
+    rw [show Tr4U = reindexedPureTrace g gU 4
         lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne by rfl, covariantJetNormSq_reindexedPureTrace]
-    exact hb4 U gU hUtie hUHs4b
+    exact hb4 U gU hUtie hUtrace
   have hTr4D : covariantJetNormSq (I := I) (M := M) g 2 (Tr4T - Tr4U) ≤
       (Ct4 * N) ^ 2 := by
-    rw [show Tr4T - Tr4U = reindexedPureTrace (I := I) (M := M) g gT 4
-        lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne - reindexedPureTrace (I := I) (M := M) g gU 4
+    rw [show Tr4T - Tr4U = reindexedPureTrace g gT 4
+        lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne - reindexedPureTrace g gU 4
           lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne by rfl, reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
-    simpa only [N] using hp4 T U gT gU hTtie hUtie hTHs4p hUHs4p
-  have hK0T : covariantJetNormSq (I := I) (M := M) g 2 K0T ≤ (4 * A) ^ 2 := by
-    simpa only [K0T, covariantJetNormSq, Nat.reduceAdd] using
-      kappaSelf_h2 (I := I) (M := M) g gT T hTtie A
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hT3)
-  have hK0D : covariantJetNormSq (I := I) (M := M) g 2 (K0T - K0U) ≤
-      (4 * D3) ^ 2 := by
-    have hk := kappa_self_pair_h2 (I := I) (M := M) g gT gU T U hTtie hUtie
-    have hk' : covariantJetNormSq (I := I) (M := M) g 2 (K0T - K0U) ≤
-        10 * covariantJetNormSq (I := I) (M := M) g 3 (T - U) := by
-      simpa only [K0T, K0U, covariantJetNormSq, Nat.reduceAdd] using hk
-    calc
-      _ ≤ 10 * covariantJetNormSq (I := I) (M := M) g 3 (T - U) := hk'
-      _ ≤ 10 * D3 ^ 2 := mul_le_mul_of_nonneg_left hTU3 (by norm_num)
-      _ ≤ (4 * D3) ^ 2 := ten_mul_sq_le_four_mul_sq D3
+    simpa only [N] using hp4 T U gT gU hTtie hUtie hTtrace hUtrace
+  have hK0T : covariantJetNormSq g m K0T ≤ A ^ 2 :=
+    (covariantJetNormSq_metricConnectionDifferenceLoweredCoefficient_self_le g gT m T hTtie).trans hTjet
+  have hK0D : covariantJetNormSq g m (K0T - K0U) ≤ D ^ 2 := by
+    exact (covariantJetNormSq_metricConnectionDifferenceLoweredCoefficient_self_sub_le g gT gU T U hTtie hUtie).trans hTU
   have hKbT : covariantJetNormSq (I := I) (M := M) g 2 KbT ≤ BK ^ 2 := by
     simpa only [KbT, BK] using hkOne gT T hTtie Ch hCh hT2
   have hKbU : covariantJetNormSq (I := I) (M := M) g 2 KbU ≤ BK ^ 2 := by
@@ -508,118 +384,56 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
     have hk := hkPair gT gU T U hTtie hUtie (Ch * N)
       (mul_nonneg hCh hN) hTU2
     simpa only [KbT, KbU, CK, mul_assoc] using hk
-  have hS5T : covariantJetNormSq (I := I) (M := M) g 2 S5T ≤ (A5 * A) ^ 2 := by
-    have hs := slotIter_h2b (I := I) (M := M) g 0 3 2 K0T (4 * A)
-      (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hK0T)
-    simpa only [S5T, covariantJetNormSq, Nat.reduceAdd, A5, sf2, mul_assoc] using hs
-  have hS5D : covariantJetNormSq (I := I) (M := M) g 2 (S5T - S5U) ≤
-      (D5 * D3) ^ 2 := by
-    rw [show S5T - S5U =
-        slotExtendIter (I := I) (M := M) g 0 3 2 (K0T - K0U) by
-      dsimp only [S5T, S5U]
-      rw [slotExtendIter_sub]]
-    have hs := slotIter_h2b (I := I) (M := M) g 0 3 2
-      (K0T - K0U) (4 * D3)
-      (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hK0D)
-    simpa only [covariantJetNormSq, Nat.reduceAdd, D5, sf2, mul_assoc] using hs
-  have hE3T : covariantJetNormSq (I := I) (M := M) g 2 E3T ≤ AK ^ 2 := by
-    simpa only [E3T, AK, sf3, covariantJetNormSq, Nat.reduceAdd] using
-      slotIter_h2b (I := I) (M := M) g 0 3 3 KbT BK
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hKbT)
-  have hE3U : covariantJetNormSq (I := I) (M := M) g 2 E3U ≤ AK ^ 2 := by
-    simpa only [E3U, AK, sf3, covariantJetNormSq, Nat.reduceAdd] using
-      slotIter_h2b (I := I) (M := M) g 0 3 3 KbU BK
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hKbU)
-  have hE3D : covariantJetNormSq (I := I) (M := M) g 2 (E3T - E3U) ≤
-      (DK * N) ^ 2 := by
-    rw [show E3T - E3U =
-        slotExtendIter (I := I) (M := M) g 0 3 3 (KbT - KbU) by
-      dsimp only [E3T, E3U]
-      rw [slotExtendIter_sub]]
-    have hs := slotIter_h2b (I := I) (M := M) g 0 3 3
-      (KbT - KbU) (CK * N)
-      (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hKbD)
-    simpa only [covariantJetNormSq, Nat.reduceAdd, DK, sf3, mul_assoc] using hs
-  have hS4T : covariantJetNormSq (I := I) (M := M) g 2 S4T ≤ (A4 * A) ^ 2 := by
-    have hs := hone3 Tr3T S5T Bt3 (A5 * A) hBt3
-      (mul_nonneg hA5 hA) hTr3T hS5T
-    calc
-      _ ≤ (O3 * Bt3 * (A5 * A)) ^ 2 := by simpa only [S4T] using hs
-      _ = (A4 * A) ^ 2 := by
-        rw [pairing_single_stage_factorization]
-  have hS4D : covariantJetNormSq (I := I) (M := M) g 2 (S4T - S4U) ≤
-      (D40 * D3 + D41 * A * N) ^ 2 := by
-    have hp := hpair3 Tr3T Tr3U S5T S5U (Ct3 * N) Bt3
-      (A5 * A) (D5 * D3) (mul_nonneg hCt3 hN) hBt3
-      (mul_nonneg hA5 hA) (mul_nonneg hD5 hD3)
-      hTr3D hTr3U hS5T hS5D
-    calc
-      _ ≤ (P3 * ((Ct3 * N) * (A5 * A) + Bt3 * (D5 * D3))) ^ 2 := by
-        simpa only [S4T, S4U] using hp
-      _ = (D40 * D3 + D41 * A * N) ^ 2 := by
-        rw [pairing_base_stage_factorization]
-  have hS3T : covariantJetNormSq (I := I) (M := M) g 2 S3T ≤ (A3 * A) ^ 2 := by
-    have hs := honek E3T S4T AK (A4 * A) hAK
-      (mul_nonneg hA4 hA) hE3T hS4T
-    calc
-      _ ≤ (Ok * AK * (A4 * A)) ^ 2 := by simpa only [S3T] using hs
-      _ = (A3 * A) ^ 2 := by
-        rw [pairing_single_stage_factorization]
-  have hS3D : covariantJetNormSq (I := I) (M := M) g 2 (S3T - S3U) ≤
-      (D30 * D3 + D31 * A * N) ^ 2 := by
-    have hp := hpairk E3T E3U S4T S4U (DK * N) AK
-      (A4 * A) (D40 * D3 + D41 * A * N)
-      (mul_nonneg hDK hN) hAK (mul_nonneg hA4 hA)
-      (add_nonneg (mul_nonneg hD40 hD3)
-        (mul_nonneg (mul_nonneg hD41 hA) hN))
-      hE3D hE3U hS4T hS4D
-    calc
-      _ ≤ (Pk * ((DK * N) * (A4 * A) +
-          AK * (D40 * D3 + D41 * A * N))) ^ 2 := by
-        simpa only [S3T, S3U] using hp
-      _ = (D30 * D3 + D31 * A * N) ^ 2 := by
-        rw [pairing_difference_stage_factorization]
-  have hS2T : covariantJetNormSq (I := I) (M := M) g 2 S2T ≤ (A2 * A) ^ 2 := by
-    have hs := hone4 Tr4T S3T Bt4 (A3 * A) hBt4
-      (mul_nonneg hA3 hA) hTr4T hS3T
-    calc
-      _ ≤ (O4 * Bt4 * (A3 * A)) ^ 2 := by simpa only [S2T] using hs
-      _ = (A2 * A) ^ 2 := by
-        rw [pairing_single_stage_factorization]
-  have hS2D : covariantJetNormSq (I := I) (M := M) g 2 (S2T - S2U) ≤
-      (D20 * D3 + D21 * A * N) ^ 2 := by
-    have hp := hpair4 Tr4T Tr4U S3T S3U (Ct4 * N) Bt4
-      (A3 * A) (D30 * D3 + D31 * A * N)
-      (mul_nonneg hCt4 hN) hBt4 (mul_nonneg hA3 hA)
-      (add_nonneg (mul_nonneg hD30 hD3)
-        (mul_nonneg (mul_nonneg hD31 hA) hN))
-      hTr4D hTr4U hS3T hS3D
-    calc
-      _ ≤ (P4 * ((Ct4 * N) * (A3 * A) +
-          Bt4 * (D30 * D3 + D31 * A * N))) ^ 2 := by
-        simpa only [S2T, S2U] using hp
-      _ = (D20 * D3 + D21 * A * N) ^ 2 := by
-        rw [pairing_difference_stage_factorization]
-  have hp := hpair2 Tr2T Tr2U S2T S2U (Ct2 * N) Bt2
-    (A2 * A) (D20 * D3 + D21 * A * N)
-    (mul_nonneg hCt2 hN) hBt2 (mul_nonneg hA2 hA)
-    (add_nonneg (mul_nonneg hD20 hD3)
-      (mul_nonneg (mul_nonneg hD21 hA) hN))
-    hTr2D hTr2U hS2T hS2D
+  have hS5T : covariantJetNormSq g m S5T ≤ (A5 * A) ^ 2 := by
+    simpa only [S5T, A5, sf2, mul_assoc] using
+      covariantJetNormSq_slotExtendIter_le_sq g 0 3 2 K0T A hK0T
+  have hS5D : covariantJetNormSq g m (S5T - S5U) ≤ (D5 * D) ^ 2 := by
+    simpa only [S5T, S5U, DifferentialGeometry.Analysis.Spectral.slotExtendIter_sub,
+      D5, sf2, mul_assoc] using
+      covariantJetNormSq_slotExtendIter_le_sq g 0 3 2 (K0T - K0U) D hK0D
+  have hE3T : covariantJetNormSq g 2 E3T ≤ AK ^ 2 :=
+    covariantJetNormSq_slotExtendIter_le_sq g 0 3 3 KbT BK hKbT
+  have hE3U : covariantJetNormSq g 2 E3U ≤ AK ^ 2 :=
+    covariantJetNormSq_slotExtendIter_le_sq g 0 3 3 KbU BK hKbU
+  have hE3D : covariantJetNormSq g 2 (E3T - E3U) ≤ (DK * N) ^ 2 := by
+    simpa only [E3T, E3U, DifferentialGeometry.Analysis.Spectral.slotExtendIter_sub,
+      DK, sf3, mul_assoc] using
+      covariantJetNormSq_slotExtendIter_le_sq g 0 3 3 (KbT - KbU) (CK * N) hKbD
+  have hS4T : covariantJetNormSq g m S4T ≤ (A4 * A) ^ 2 := by
+    exact (hone3 Tr3T S5T Bt3 (A5 * A) hBt3 (by positivity) hTr3T hS5T).trans_eq
+      (by dsimp only [A4]; ring)
+  have hS4D : covariantJetNormSq g m (S4T - S4U) ≤ (D40 * D + D41 * A * N) ^ 2 := by
+    exact (hpair3 Tr3T Tr3U S5T S5U (Ct3 * N) Bt3 (A5 * A) (D5 * D)
+      (by positivity) hBt3 (by positivity) (by positivity)
+      hTr3D hTr3U hS5T hS5D).trans_eq (by dsimp only [D40, D41]; ring)
+  have hS3T : covariantJetNormSq g m S3T ≤ (A3 * A) ^ 2 := by
+    exact (honek E3T S4T AK (A4 * A) hAK (by positivity) hE3T hS4T).trans_eq
+      (by dsimp only [A3]; ring)
+  have hS3D : covariantJetNormSq g m (S3T - S3U) ≤ (D30 * D + D31 * A * N) ^ 2 := by
+    exact (hpairk E3T E3U S4T S4U (DK * N) AK (A4 * A) (D40 * D + D41 * A * N)
+      (by positivity) hAK (by positivity) (by positivity)
+      hE3D hE3U hS4T hS4D).trans_eq (by dsimp only [D30, D31]; ring)
+  have hS2T : covariantJetNormSq g m S2T ≤ (A2 * A) ^ 2 := by
+    exact (hone4 Tr4T S3T Bt4 (A3 * A) hBt4 (by positivity) hTr4T hS3T).trans_eq
+      (by dsimp only [A2]; ring)
+  have hS2D : covariantJetNormSq g m (S2T - S2U) ≤ (D20 * D + D21 * A * N) ^ 2 := by
+    exact (hpair4 Tr4T Tr4U S3T S3U (Ct4 * N) Bt4 (A3 * A) (D30 * D + D31 * A * N)
+      (by positivity) hBt4 (by positivity) (by positivity)
+      hTr4D hTr4U hS3T hS3D).trans_eq (by dsimp only [D20, D21]; ring)
   have hhalfT : backgroundMixedConnectionHalf (I := I) (M := M) g gT gB σ =
       ccOperatorFieldComp (I := I) (M := M) g 2 4 2 Tr2T S2T := by rfl
   have hhalfU : backgroundMixedConnectionHalf (I := I) (M := M) g gU gB σ =
       ccOperatorFieldComp (I := I) (M := M) g 2 4 2 Tr2U S2U := by rfl
   rw [hhalfT, hhalfU]
-  calc
-    _ ≤ (P2 * ((Ct2 * N) * (A2 * A) +
-        Bt2 * (D20 * D3 + D21 * A * N))) ^ 2 := hp
-    _ = (B0 * D3 + B1 * A * N) ^ 2 := by
-      rw [pairing_difference_stage_factorization]
+  exact (hpair2 Tr2T Tr2U S2T S2U (Ct2 * N) Bt2 (A2 * A) (D20 * D + D21 * A * N)
+    (by positivity) hBt2 (by positivity) (by positivity)
+    hTr2D hTr2U hS2T hS2D).trans_eq (by dsimp only [B0, B1, N]; ring)
 
-theorem exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJetNormSq_two_bound
+/-- The background correction at orders one and two uses the same chain
+of trace compositions. Only the inner connection consumes an extra derivative. -/
+theorem exists_lieCorrectionZeroMixedConnection_backgroundDifference_jet_bound
     (hDim : Module.finrank ℝ E = 3)
-    (g gB : SmoothRiemannianMetric I M) :
+    (g gB : SmoothRiemannianMetric I M) {m : ℕ} (hm : m = 1 ∨ m = 2) :
     ∃ ρ B0 B1 : ℝ,
       0 < ρ ∧ 0 ≤ B0 ∧ 0 ≤ B1 ∧
       ∀ (gT gU : SmoothRiemannianMetric I M)
@@ -632,40 +446,31 @@ theorem exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJe
             g.inner x u v + ccTensorBilinSymm (I := I) g U x u v) →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
-        ∀ (A D3 : ℝ), 0 ≤ A → 0 ≤ D3 →
-        covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 2
+        ∀ (A D : ℝ), 0 ≤ A → 0 ≤ D →
+        covariantJetNormSq (I := I) (M := M) g (m + 1) T ≤ A ^ 2 →
+        covariantJetNormSq (I := I) (M := M) g (m + 1) (T - U) ≤ D ^ 2 →
+        covariantJetNormSq (I := I) (M := M) g m
             ((lieCorrectionZeroMixedConnection (I := I) (M := M) g gT gB -
                 lieCorrectionZeroMixedConnection (I := I) (M := M) g gT g) -
               (lieCorrectionZeroMixedConnection (I := I) (M := M) g gU gB -
                 lieCorrectionZeroMixedConnection (I := I) (M := M) g gU g)) ≤
-          (B0 * D3 +
-            B1 * ‖ccTensorToHs (I := I) (M := M)
-              g 2 (2 : ℝ) (T - U)‖ +
+          (B0 * D +
             B1 * A * ‖ccTensorToHs (I := I) (M := M)
               g 2 (2 : ℝ) (T - U)‖) ^ 2 := by
   obtain ⟨ρ, C0, C1, hρ, hC0, hC1, hhalf⟩ :=
-    exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound (I := I) (M := M) hDim g gB
+    exists_backgroundMixedConnectionHalf_jet_bound hDim g gB hm
   let B0 : ℝ := 4 * C0
   let B1 : ℝ := 4 * C1
   have hB0 : 0 ≤ B0 := mul_nonneg (by norm_num) hC0
   have hB1 : 0 ≤ B1 := mul_nonneg (by norm_num) hC1
   refine ⟨ρ, B0, B1, hρ, hB0, hB1, ?_⟩
-  intro gT gU T U hTtie hUtie hTHs hUHs A D3 hA hD3 hT3 hTU3
+  intro gT gU T U hTtie hUtie hTHs hUHs A D hA hDjet hTjet hTU
   let N : ℝ :=
     ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
-  let Q : ℝ := C0 * D3 + C1 * A * N
-  let Q' : ℝ := C0 * D3 + C1 * N + C1 * A * N
+  let Q : ℝ := C0 * D + C1 * A * N
   have hN : 0 ≤ N := norm_nonneg _
   have hQ : 0 ≤ Q :=
-    add_nonneg (mul_nonneg hC0 hD3) (mul_nonneg (mul_nonneg hC1 hA) hN)
-  have hQ' : 0 ≤ Q' :=
-    add_nonneg (add_nonneg (mul_nonneg hC0 hD3) (mul_nonneg hC1 hN))
-      (mul_nonneg (mul_nonneg hC1 hA) hN)
-  have hQQ' : Q ≤ Q' := by
-    dsimp only [Q, Q']
-    nlinarith [mul_nonneg hC1 hN]
+    add_nonneg (mul_nonneg hC0 hDjet) (mul_nonneg (mul_nonneg hC1 hA) hN)
   let D0 : SmoothCcTensor g 2 2 :=
     backgroundMixedConnectionHalf (I := I) (M := M) g gT gB lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne -
       backgroundMixedConnectionHalf (I := I) (M := M) g gU gB lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
@@ -674,22 +479,14 @@ theorem exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJe
         (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) -
       backgroundMixedConnectionHalf (I := I) (M := M) g gU gB
         (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
-  have hD0 : covariantJetNormSq (I := I) (M := M) g 2 D0 ≤ Q ^ 2 := by
+  have hD0 : covariantJetNormSq (I := I) (M := M) g m D0 ≤ Q ^ 2 := by
     simpa only [D0, Q, N] using hhalf lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne T U gT gU
-      hTtie hUtie hTHs hUHs A D3 hA hD3 hT3 hTU3
-  have hD1 : covariantJetNormSq (I := I) (M := M) g 2 D1 ≤ Q ^ 2 := by
+      hTtie hUtie hTHs hUHs A D hA hDjet hTjet hTU
+  have hD1 : covariantJetNormSq (I := I) (M := M) g m D1 ≤ Q ^ 2 := by
     simpa only [D1, Q, N] using
       hhalf (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) T U gT gU
-        hTtie hUtie hTHs hUHs A D3 hA hD3 hT3 hTU3
-  have hsum : covariantJetNormSq (I := I) (M := M) g 2 (D0 + D1) ≤
-      (2 * Q) ^ 2 := by
-    calc
-      _ ≤ 2 * (covariantJetNormSq (I := I) (M := M) g 2 D0 +
-          covariantJetNormSq (I := I) (M := M) g 2 D1) :=
-        covariantJetNormSq_add_le (I := I) (M := M) g 2 D0 D1
-      _ ≤ 2 * (Q ^ 2 + Q ^ 2) :=
-        mul_le_mul_of_nonneg_left (add_le_add hD0 hD1) (by norm_num)
-      _ = (2 * Q) ^ 2 := by ring
+        hTtie hUtie hTHs hUHs A D hA hDjet hTjet hTU
+  have hsum := covariantJetNormSq_add_le_sq g hQ hQ hD0 hD1
   have heq :
       (lieCorrectionZeroMixedConnection (I := I) (M := M) g gT gB -
           lieCorrectionZeroMixedConnection (I := I) (M := M) g gT g) -
@@ -701,17 +498,8 @@ theorem exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJe
     dsimp only [D0, D1]
     module
   rw [heq, covariantJetNormSq_smul]
-  norm_num
-  calc
-    4 * covariantJetNormSq (I := I) (M := M) g 2 (D0 + D1) ≤
-        4 * (2 * Q) ^ 2 := mul_le_mul_of_nonneg_left hsum (by norm_num)
-    _ = (4 * Q) ^ 2 := by ring
-    _ ≤ (4 * Q') ^ 2 := pow_le_pow_left₀
-      (mul_nonneg (by norm_num) hQ)
-      (mul_le_mul_of_nonneg_left hQQ' (by norm_num)) 2
-    _ = (B0 * D3 + B1 * N + B1 * A * N) ^ 2 := by
-      dsimp only [B0, B1, Q', N]
-      ring
+  exact (mul_le_mul_of_nonneg_left hsum (sq_nonneg (2 : ℝ))).trans_eq
+    (by dsimp only [B0, B1, Q, N]; ring)
 
 private lemma four_six_sq_le_two_three_sq
     (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
@@ -741,8 +529,8 @@ private theorem deTurckLieBackgroundDifferenceLoweredCoefficient_raw_secondOrder
             (deTurckLieBackgroundDifferenceLoweredCoefficient (I := I) (M := M) g gT gB -
               deTurckLieBackgroundDifferenceLoweredCoefficient (I := I) (M := M) g gU gB) ≤
           (P * X + Q * Y) ^ 2 := by
-  obtain ⟨Ca, hCa, happ⟩ :=
-    exists_operatorFieldComposition_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 0 3 4
+  obtain ⟨Ca, hCa, happ, _⟩ :=
+    exists_operatorFieldComposition_jet_estimates hDim g 0 3 4 (Or.inr rfl)
   let JA : ℝ := covariantJetNormSq (I := I) (M := M) g 2
     (deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gB)
   let JC : ℝ := covariantJetNormSq (I := I) (M := M) g 2
@@ -910,7 +698,7 @@ private theorem deTurckLieBackgroundDifferenceLoweredCoefficient_pairing_secondO
             metricLoweredConnectionDifference (I := I) (M := M) g gU g =
           metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
             metricLoweredConnectionDifferenceCoefficient (I := I) g gU := by
-      simp only [metricLoweredConnectionDifference]
+      simp only [metricLoweredConnectionDifference_eq_sub]
       module
     have hconn : covariantJetNormSq (I := I) (M := M) g 2
         (metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
@@ -1045,15 +833,10 @@ private theorem deTurckLieBackgroundDifferenceLoweredCoefficient_secondOrder_bou
         dsimp only [C0, C1, L]
         ring
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem reindexedThirdSlot_pairing_secondOrder_bound
     (g gT gU : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2)
-    (hT : ∀ (x : M) (u v : TangentSpace I x),
-      ccTensorBilin (I := I) g T x u v =
-        ccTensorBilin (I := I) g T x v u)
-    (hU : ∀ (x : M) (u v : TangentSpace I x),
-      ccTensorBilin (I := I) g U x u v =
-        ccTensorBilin (I := I) g U x v u)
     (hTtie : ∀ (x : M) (u v : TangentSpace I x),
       gT.inner x u v =
         g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
@@ -1067,15 +850,12 @@ private theorem reindexedThirdSlot_pairing_secondOrder_bound
             (metricComparisonEndomorphismField (I := I) (M := M) gU g)) ≤
       (Module.finrank ℝ E : ℝ) ^ 3 *
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
-  have hsymm : ccTensor02Symm (I := I) (M := M) g (T - U) = T - U := by
-    rw [ccTensor02Symm_sub,
-      ccTensor02Symm_eq_self (I := I) (M := M) g T hT,
-      ccTensor02Symm_eq_self (I := I) (M := M) g U hU]
   rw [← slotInsertEndoCc_sub,
-    RicciDeTurckLowOrder.fullRev_sub (I := I) (M := M)
+    DifferentialGeometry.Analysis.Sobolev.metricComparisonEndomorphismField_sub_reverse
       g gT gU T U hTtie hUtie]
-  exact covariantJetNormSq_slotInsertEndoCc_symmRaiseEndo_le (I := I) (M := M) g 3 2 (T - U) hsymm
+  exact covariantJetNormSq_slotInsertEndoCc_symmRaiseEndo_le (I := I) (M := M) g 3 2 (T - U)
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem reindexedThirdSlot_secondOrder_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ B : ℝ → ℝ,
@@ -1104,11 +884,6 @@ private theorem reindexedThirdSlot_secondOrder_bound
   have hJ0 : 0 ≤ J0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g A0
   refine ⟨B, fun R => Real.sqrt_nonneg _, ?_⟩
   intro gm P hP htie R hP2
-  have hzero : ∀ (x : M) (u v : TangentSpace I x),
-      ccTensorBilin (I := I) g (0 : SmoothCcTensor g 0 2) x u v =
-        ccTensorBilin (I := I) g (0 : SmoothCcTensor g 0 2) x v u := by
-    intro x u v
-    rw [ccTensorBilin_zero, ccTensorBilin_zero]
   have hzeroTie : ∀ (x : M) (u v : TangentSpace I x),
       g.inner x u v = g.inner x u v +
         ccTensorBilinSymm (I := I) g
@@ -1124,7 +899,7 @@ private theorem reindexedThirdSlot_secondOrder_bound
       fr ^ 3 * covariantJetNormSq (I := I) (M := M) g 2 P := by
     simpa only [A, A0, fr, sub_zero] using
       reindexedThirdSlot_pairing_secondOrder_bound (I := I) (M := M) g gm g P
-        (0 : SmoothCcTensor g 0 2) hP hzero htie hzeroTie
+        (0 : SmoothCcTensor g 0 2) htie hzeroTie
   have hpairR : covariantJetNormSq (I := I) (M := M) g 2 (A - A0) ≤
       fr ^ 3 * R ^ 2 :=
     hpair.trans (mul_le_mul_of_nonneg_left hP2 (by positivity))
@@ -1185,7 +960,8 @@ private theorem deTurckLieBackgroundDifferenceCoefficient_pairing_secondOrder_bo
             deTurckLieBackgroundDifferenceCoefficient (I := I) (M := M) g gU gB) ≤
         (B0 R * D3 + B1 R * D2 + B1 R * A * D2) ^ 2 := by
   obtain ⟨Br, hBr, hrev⟩ := reindexedThirdSlot_secondOrder_bound (I := I) (M := M) g
-  obtain ⟨C, hC, happ⟩ := exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 0 4 4
+  obtain ⟨C, hC, _, happ⟩ :=
+    exists_operatorFieldComposition_jet_estimates hDim g 0 4 4 (Or.inr rfl)
   obtain ⟨P0, P1, hP0, hP1, hlowPair⟩ :=
     deTurckLieBackgroundDifferenceLoweredCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g gB
   obtain ⟨D0, D1, hD0, hD1, hlowBdd⟩ :=
@@ -1239,7 +1015,7 @@ private theorem deTurckLieBackgroundDifferenceCoefficient_pairing_secondOrder_bo
         (mul_nonneg (mul_nonneg (hP1 R hR) hA) hD2)
     have hSD : covariantJetNormSq (I := I) (M := M) g 2 (ST - SU) ≤ FD ^ 2 := by
       refine (reindexedThirdSlot_pairing_secondOrder_bound (I := I) (M := M) g gT gU T U
-        hT hU hTtie hUtie).trans ?_
+        hTtie hUtie).trans ?_
       calc
         fr ^ 3 * covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤
             fr ^ 3 * D2 ^ 2 :=
@@ -1437,7 +1213,7 @@ private theorem deTurckLieBackgroundDifferenceCoefficient_secondOrder_bound
 private noncomputable def deTurckLieConnectionDifferenceDerivativeBackgroundTransfer
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 4) :
     SmoothCcTensor g 2 6 :=
-  rsDomDomCongrSection (I := I) (M := M) g 2 6 deTurckLieCovariantDerivativePairTracePermutation
+  rsDomDomCongrSection (I := I) (M := M) g 2 6 pairTracePermutation
     (slotExtendIter (I := I) (M := M) g 0 4 2 S)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -1447,8 +1223,9 @@ private theorem deTurckLieConnectionDifferenceDerivativeBackgroundTransfer_sub
       deTurckLieConnectionDifferenceDerivativeBackgroundTransfer (I := I) (M := M) g A -
         deTurckLieConnectionDifferenceDerivativeBackgroundTransfer (I := I) (M := M) g B := by
   unfold deTurckLieConnectionDifferenceDerivativeBackgroundTransfer
-  rw [slotExtendIter_sub, rsDomDomCongrSection_sub]
+  rw [DifferentialGeometry.Analysis.Spectral.slotExtendIter_sub, rsDomDomCongr_sub]
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem covariantJetNormSq_two_deTurckLieConnectionDifferenceDerivativeBackgroundTransfer_le
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 4) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -1457,8 +1234,7 @@ private theorem covariantJetNormSq_two_deTurckLieConnectionDifferenceDerivativeB
         covariantJetNormSq (I := I) (M := M) g 2 S := by
   unfold deTurckLieConnectionDifferenceDerivativeBackgroundTransfer
   rw [covariantJetNormSq_rsDomDomCongrSection]
-  simpa only [covariantJetNormSq] using
-    slotIter_h2 (I := I) (M := M) g 0 4 2 S
+  exact covariantJetNormSq_slotExtendIter_le g 0 4 2 S
 
 theorem exists_deTurckLieConnectionDifferenceDerivCoeffField_background_difference_jet_two_difference_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -1503,25 +1279,22 @@ theorem exists_deTurckLieConnectionDifferenceDerivCoeffField_background_differen
               deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g gU g)) ≤
         (B0 R * D3 + B1 R * D2 + B1 R * A * D2 +
           B1 R * N + B1 R * A * N) ^ 2 := by
-  obtain ⟨C, hC, happ⟩ := exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 2 6 2
+  obtain ⟨C, hC, _, happ⟩ :=
+    exists_operatorFieldComposition_jet_estimates hDim g 2 6 2 (Or.inr rfl)
   obtain ⟨Bc0, Bc1, hBc0, hBc1, hcore⟩ :=
     deTurckLieBackgroundDifferenceCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g gB
   obtain ⟨Bt0, Bt1, hBt0, hBt1, hcoreBdd⟩ :=
     deTurckLieBackgroundDifferenceCoefficient_secondOrder_bound (I := I) (M := M) hDim g gB
-  obtain ⟨ρp, Cp, hρp, hCp, htracePair⟩ :=
-    RicciDeTurckLowOrder.pairTrace_pair_h2 (I := I) (M := M) hDim g
-  obtain ⟨ρb, Pb, hρb, hPb, htraceBdd⟩ :=
-    RicciDeTurckLowOrder.pair_trace_sobolev_two_bound (I := I) (M := M) hDim g
+  obtain ⟨ρ, Cp, Pb, hρ, hCp, hPb, htracePair, htraceBdd⟩ :=
+    pairTrace_h2_bounds hDim g
   let fr : ℝ := Module.finrank ℝ E
   let a : ℝ := C * fr
-  let ρ : ℝ := min ρp ρb
   let S : ℝ → ℝ := fun R =>
     Pb * Bc1 R + Cp * Bt0 R + Cp * Bt1 R
   let B0 : ℝ → ℝ := fun R => a * (Pb * Bc0 R)
   let B1 : ℝ → ℝ := fun R => a * S R
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
   have ha : 0 ≤ a := mul_nonneg hC hfr
-  have hρ : 0 < ρ := lt_min hρp hρb
   refine ⟨ρ, B0, B1, hρ, ?_, ?_, ?_⟩
   · intro R hR
     exact mul_nonneg ha (mul_nonneg hPb (hBc0 R hR))
@@ -1537,9 +1310,9 @@ theorem exists_deTurckLieConnectionDifferenceDerivCoeffField_background_differen
     let N : ℝ :=
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
     let PT : SmoothCcTensor g 6 2 :=
-      cometricDoublePairTraceCoefficient (I := I) (M := M) g gT
+      cometricDoublePairTraceCoefficient g gT
     let PU : SmoothCcTensor g 6 2 :=
-      cometricDoublePairTraceCoefficient (I := I) (M := M) g gU
+      cometricDoublePairTraceCoefficient g gU
     let XT : SmoothCcTensor g 2 6 :=
       deTurckLieConnectionDifferenceDerivativeBackgroundTransfer (I := I) (M := M) g
         (deTurckLieBackgroundDifferenceCoefficient (I := I) (M := M) g gT gB)
@@ -1586,11 +1359,11 @@ theorem exists_deTurckLieConnectionDifferenceDerivCoeffField_background_differen
           (deTurckLieBackgroundDifferenceCoefficient (I := I) (M := M) g gT gB)
           (deTurckLieBackgroundDifferenceCoefficient (I := I) (M := M) g gU gB)).symm
     have hTHsp : ‖ccTensorToHs (I := I) (M := M) g 2
-        (2 : ℝ) T‖ ≤ ρp := hTHs.trans (min_le_left _ _)
+        (2 : ℝ) T‖ ≤ ρ := hTHs
     have hUHsp : ‖ccTensorToHs (I := I) (M := M) g 2
-        (2 : ℝ) U‖ ≤ ρp := hUHs.trans (min_le_left _ _)
+        (2 : ℝ) U‖ ≤ ρ := hUHs
     have hUHsb : ‖ccTensorToHs (I := I) (M := M) g 2
-        (2 : ℝ) U‖ ≤ ρb := hUHs.trans (min_le_right _ _)
+        (2 : ℝ) U‖ ≤ ρ := hUHs
     have hPU : covariantJetNormSq (I := I) (M := M) g 2 PU ≤ Pb ^ 2 := by
       simpa only [PU] using htraceBdd U gU hUtie hUHsb
     have hPD : covariantJetNormSq (I := I) (M := M) g 2 (PT - PU) ≤
@@ -1705,7 +1478,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivCoeffField_background_differen
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem deTurckLieCoefficient_backgroundDifference_split_secondOrder_bound
+theorem deTurckLieCoefficient_backgroundDifference_split
     (g gT gU gB : SmoothRiemannianMetric I M) :
     ((deTurckLieCoeffField (I := I) (M := M) g gT gB +
           lieCorrectionZeroField (I := I) (M := M) g gT gB) -
@@ -1744,28 +1517,6 @@ private theorem deTurckLieCoefficient_backgroundDifference_split_secondOrder_bou
     lieCorrectionZero_decomp (I := I) (M := M) g gU gB,
     lieCorrectionZero_decomp (I := I) (M := M) g gU g]
   module
-
-private lemma weighted_three_sq_sum_eq (x y z : ℝ) :
-    2 * (2 * (x ^ 2 + y ^ 2) + z ^ 2) =
-      4 * x ^ 2 + 4 * y ^ 2 + 2 * z ^ 2 := by
-  ring
-
-private lemma weighted_three_sq_le_sum_sq
-    (x y z : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) :
-    4 * x ^ 2 + 4 * y ^ 2 + 2 * z ^ 2 ≤
-      (2 * (x + y + z)) ^ 2 := by
-  nlinarith only [mul_nonneg hx hy, mul_nonneg hx hz,
-    mul_nonneg hy hz, sq_nonneg z]
-
-private lemma deTurckLieCoefficient_envelope_eq
-    (a0 a1 b m0 m1 D3 D2 A N : ℝ) :
-    2 * (a0 + b + m0) * D3 + 2 * (a1 + b + m1) * D2 +
-        2 * (a1 + b + m1) * A * D2 + 2 * (a1 + b + m1) * N +
-        2 * (a1 + b + m1) * A * N =
-      2 * ((a0 * D3 + a1 * D2 + a1 * A * D2 + a1 * N + a1 * A * N) +
-          b * (D3 + D2 + A * D2) + (m0 * D3 + m1 * N + m1 * A * N)) +
-        2 * (m1 * D2 + m1 * A * D2 + b * N + b * A * N) := by
-  ring
 
 theorem exists_deTurckLieCoefficient_backgroundDifference_covariantJetNormSq_two_tame_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -1820,18 +1571,16 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_covariantJetNormSq_two
   obtain ⟨Bb, hBb, hDLb⟩ :=
     exists_deTurckLieInsertionCorrection_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g gB
   obtain ⟨ρm, Bm0, Bm1, hρm, hBm0, hBm1, hAMix⟩ :=
-    exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g gB
+    exists_lieCorrectionZeroMixedConnection_backgroundDifference_jet_bound hDim g gB (Or.inr rfl)
   let ρ : ℝ := min ρa ρm
-  let B0 : ℝ → ℝ := fun R => 2 * (Ba0 R + Bb R + Bm0)
-  let B1 : ℝ → ℝ := fun R => 2 * (Ba1 R + Bb R + Bm1)
+  let B0 : ℝ → ℝ := fun R => Ba0 R + Bb R + Bm0
+  let B1 : ℝ → ℝ := fun R => Ba1 R + Bb R + Bm1
   have hρ : 0 < ρ := lt_min hρa hρm
   refine ⟨ρ, B0, B1, hρ, ?_, ?_, ?_⟩
   · intro R hR
-    exact mul_nonneg (by norm_num)
-      (add_nonneg (add_nonneg (hBa0 R hR) (hBb R hR)) hBm0)
+    exact add_nonneg (add_nonneg (hBa0 R hR) (hBb R hR)) hBm0
   · intro R hR
-    exact mul_nonneg (by norm_num)
-      (add_nonneg (add_nonneg (hBa1 R hR) (hBb R hR)) hBm1)
+    exact add_nonneg (add_nonneg (hBa1 R hR) (hBb R hR)) hBm1
   · intro gT gU T U hT hU hTtie hUtie δ hδ_le hδ0 hδT hδU
       hTHs hUHs R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3
     dsimp only
@@ -1860,29 +1609,14 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_covariantJetNormSq_two
       Ba0 R * D3 + Ba1 R * D2 + Ba1 R * A * D2 +
         Ba1 R * N + Ba1 R * A * N
     let SY : ℝ := Bb R * (D3 + D2 + A * D2)
-    let SZ : ℝ := Bm0 * D3 + Bm1 * N + Bm1 * A * N
+    let SZ : ℝ := Bm0 * D3 + Bm1 * A * N
     have hN : 0 ≤ N := norm_nonneg _
     have hBa0R : 0 ≤ Ba0 R := hBa0 R hR
     have hBa1R : 0 ≤ Ba1 R := hBa1 R hR
     have hBbR : 0 ≤ Bb R := hBb R hR
-    have hSX : 0 ≤ SX := by
-      dsimp only [SX]
-      exact add_nonneg
-        (add_nonneg
-          (add_nonneg
-            (add_nonneg (mul_nonneg hBa0R hD3) (mul_nonneg hBa1R hD2))
-            (mul_nonneg (mul_nonneg hBa1R hA) hD2))
-          (mul_nonneg hBa1R hN))
-        (mul_nonneg (mul_nonneg hBa1R hA) hN)
-    have hSY : 0 ≤ SY := by
-      dsimp only [SY]
-      exact mul_nonneg hBbR
-        (add_nonneg (add_nonneg hD3 hD2) (mul_nonneg hA hD2))
-    have hSZ : 0 ≤ SZ := by
-      dsimp only [SZ]
-      exact add_nonneg
-        (add_nonneg (mul_nonneg hBm0 hD3) (mul_nonneg hBm1 hN))
-        (mul_nonneg (mul_nonneg hBm1 hA) hN)
+    have hSX : 0 ≤ SX := by dsimp only [SX]; positivity
+    have hSY : 0 ≤ SY := by dsimp only [SY]; positivity
+    have hSZ : 0 ≤ SZ := by dsimp only [SZ]; positivity
     have hTHsa : ‖ccTensorToHs (I := I) (M := M) g 2
         (2 : ℝ) T‖ ≤ ρa := hTHs.trans (min_le_left _ _)
     have hUHsa : ‖ccTensorToHs (I := I) (M := M) g 2
@@ -1916,60 +1650,13 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_covariantJetNormSq_two
               lieCorrectionZeroField (I := I) (M := M) g gU g)) =
         (X + Y) + Z := by
       simpa only [X, Y, Z] using
-        deTurckLieCoefficient_backgroundDifference_split_secondOrder_bound (I := I) (M := M) g gT gU gB
-    have hsum : covariantJetNormSq (I := I) (M := M) g 2 ((X + Y) + Z) ≤
-        4 * SX ^ 2 + 4 * SY ^ 2 + 2 * SZ ^ 2 := by
-      calc
-        covariantJetNormSq (I := I) (M := M) g 2 ((X + Y) + Z) ≤
-            2 * (covariantJetNormSq (I := I) (M := M) g 2 (X + Y) +
-              covariantJetNormSq (I := I) (M := M) g 2 Z) :=
-          covariantJetNormSq_add_le (I := I) (M := M) g 2 (X + Y) Z
-        _ ≤ 2 * (2 * (covariantJetNormSq (I := I) (M := M) g 2 X +
-                covariantJetNormSq (I := I) (M := M) g 2 Y) +
-              covariantJetNormSq (I := I) (M := M) g 2 Z) := by
-          exact mul_le_mul_of_nonneg_left
-            (add_le_add (covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y) le_rfl)
-            (by norm_num)
-        _ ≤ 2 * (2 * (SX ^ 2 + SY ^ 2) + SZ ^ 2) := by
-          exact mul_le_mul_of_nonneg_left
-            (add_le_add
-              (mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)) hZ)
-            (by norm_num)
-        _ = 4 * SX ^ 2 + 4 * SY ^ 2 + 2 * SZ ^ 2 :=
-          weighted_three_sq_sum_eq SX SY SZ
-    have hsq : 4 * SX ^ 2 + 4 * SY ^ 2 + 2 * SZ ^ 2 ≤
-        (2 * (SX + SY + SZ)) ^ 2 := by
-      exact weighted_three_sq_le_sum_sq SX SY SZ hSX hSY hSZ
-    let Extra : ℝ :=
-      Bm1 * D2 + Bm1 * A * D2 + Bb R * N + Bb R * A * N
-    have hExtra : 0 ≤ Extra := by
-      dsimp only [Extra]
-      exact add_nonneg
-        (add_nonneg
-          (add_nonneg (mul_nonneg hBm1 hD2)
-            (mul_nonneg (mul_nonneg hBm1 hA) hD2))
-          (mul_nonneg hBbR hN))
-        (mul_nonneg (mul_nonneg hBbR hA) hN)
-    have hlin :
-        B0 R * D3 + B1 R * D2 + B1 R * A * D2 +
-            B1 R * N + B1 R * A * N =
-          2 * (SX + SY + SZ) + 2 * Extra := by
-      simpa only [B0, B1, SX, SY, SZ, Extra] using
-        deTurckLieCoefficient_envelope_eq (Ba0 R) (Ba1 R) (Bb R) Bm0 Bm1 D3 D2 A N
-    have hroot0 : 0 ≤ 2 * (SX + SY + SZ) :=
-      mul_nonneg (by norm_num) (add_nonneg (add_nonneg hSX hSY) hSZ)
-    have hrootLe : 2 * (SX + SY + SZ) ≤
-        B0 R * D3 + B1 R * D2 + B1 R * A * D2 +
-          B1 R * N + B1 R * A * N := by
-      rw [hlin]
-      exact le_add_of_nonneg_right (mul_nonneg (by norm_num) hExtra)
+        deTurckLieCoefficient_backgroundDifference_split (I := I) (M := M) g gT gU gB
     rw [hsplit]
-    calc
-      covariantJetNormSq (I := I) (M := M) g 2 ((X + Y) + Z) ≤
-          4 * SX ^ 2 + 4 * SY ^ 2 + 2 * SZ ^ 2 := hsum
-      _ ≤ (2 * (SX + SY + SZ)) ^ 2 := hsq
-      _ ≤ (B0 R * D3 + B1 R * D2 + B1 R * A * D2 +
-          B1 R * N + B1 R * A * N) ^ 2 :=
-        pow_le_pow_left₀ hroot0 hrootLe 2
+    have hxy := covariantJetNormSq_add_le_sq g hSX hSY hX hY
+    have hxyz := covariantJetNormSq_add_le_sq g (add_nonneg hSX hSY) hSZ hxy hZ
+    refine hxyz.trans (pow_le_pow_left₀ (by positivity) ?_ 2)
+    dsimp only [B0, B1, SX, SY, SZ]
+    linarith only [show 0 ≤ Bm1 * (D2 + A * D2 + N) by positivity,
+      show 0 ≤ Bb R * (N + A * N) by positivity]
 
 end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral

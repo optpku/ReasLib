@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ParametricIntervalIntegral
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
@@ -95,7 +101,7 @@ theorem radialPotential_hasFDerivAt
     have homegaComp : ContDiffOn ℝ 1 (omega ∘ line) (U ×ˢ S) :=
       homega.comp hline.contDiffOn hUS
     simpa only [f, line, Function.comp_apply] using homegaComp.clm_apply hdiff.contDiffOn
-  have hmain := hasFDerivAt_paramInt f U hU 0 1 S hS
+  have hmain := intervalIntegral.hasFDerivAt_of_contDiffOn f U hU 0 1 S hS
     (fun t ht => hIS (by simpa [Set.uIcc_of_le zero_le_one] using ht))
     x (hxU (Set.mem_singleton x)) hf
   have hderiv : (∫ t in (0 : ℝ)..1, fderiv ℝ (fun y : E => f y t) x) =

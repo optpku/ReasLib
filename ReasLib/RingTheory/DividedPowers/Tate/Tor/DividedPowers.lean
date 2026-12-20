@@ -2,15 +2,23 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.Algebra.MvPolynomial.Counit
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Augmentation.Homology
-public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.BaseChange.Homology.Descent
-public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.Transport
-public import ReasLib.RingTheory.DividedPowers.Tate.Tor.BaseChange.RestrictScalars
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Homology
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.RestrictScalars.Composition
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.NatRestriction
+public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.BaseChange.Map
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.HomologyAlgebra.Representative
+public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra.Transport
+public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Tensor.HomologicalComplex
+public import Mathlib.CategoryTheory.Monoidal.Tor
+public import ReasLib.Algebra.Homology.ChainComplex.FreeResolution
+public import ReasLib.RingTheory.DividedPowers.Tate
 
 /-!
 # Divided powers on Tor from a Tate model

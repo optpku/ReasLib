@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/BalancedLoader.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.BalancedActivation
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.BalancedPlanarOrbit
 
@@ -21,8 +26,8 @@ def potential (q : Plane) (x : Plane) : ℝ :=
   rectangleCutoff rectangle 1 x * translationPotential (direction q) x
 
 def spatial (q : Plane) : Plane → Plane := field (potential q)
-def clock : ℝ → ℝ := smoothRamp (1 / 8) (1 / 4)
-def pulse : ℝ → ℝ := smoothPulse (1 / 8) (1 / 4)
+def clock : ℝ → ℝ := Real.smoothStep (1 / 8) (1 / 4)
+def pulse : ℝ → ℝ := Real.smoothPulse (1 / 8) (1 / 4)
 def planarVelocity (q : Plane) (t : ℝ) (x : Plane) : Plane := pulse t • spatial q x
 
 def planarPath (q : Plane) (t : ℝ) : Plane := start + clock t • direction q
@@ -36,7 +41,7 @@ theorem spatial_smooth (q : Plane) : ContDiff ℝ ∞ (spatial q) :=
 
 theorem planarVelocity_smooth (q : Plane) :
     ContDiff ℝ ∞ (fun y : ℝ × Plane => planarVelocity q y.1 y.2) :=
-  ((smoothPulse_smooth _ _).comp contDiff_fst).smul ((spatial_smooth q).comp contDiff_snd)
+  ((Real.smoothPulse.contDiff _ _).comp contDiff_fst).smul ((spatial_smooth q).comp contDiff_snd)
 
 theorem velocity_smooth (q : Plane) : ContDiff ℝ ∞ (velocity q) :=
   BalancedStretch.velocity_smooth
@@ -44,7 +49,7 @@ theorem velocity_smooth (q : Plane) : ContDiff ℝ ∞ (velocity q) :=
 
 theorem planarPath_in_rectangle {q : Plane} (hq : ∀ j, 0 ≤ q j ∧ q j ≤ 1) (t : ℝ) :
     planarPath q t ∈ rectangle.carrier := by
-  have hc := smoothRamp_range (1 / 8) (1 / 4) t
+  have hc := Real.smoothStep.mem_Icc (1 / 8) (1 / 4) t
   obtain ⟨hc0, hc1⟩ := hc
   intro j
   fin_cases j
@@ -70,7 +75,7 @@ theorem spatial_on_rectangle (q : Plane) {x : Plane} (hx : x ∈ rectangle.carri
 theorem planarPath_deriv {q : Plane} (hq : ∀ j, 0 ≤ q j ∧ q j ≤ 1) (t : ℝ) :
     HasDerivAt (planarPath q) (planarVelocity q t (planarPath q t)) t := by
   have hθ : HasDerivAt clock (pulse t) t :=
-    ((smoothRamp_smooth (1 / 8) (1 / 4)).differentiable (by simp) t).hasDerivAt
+    ((Real.smoothStep.contDiff (1 / 8) (1 / 4)).differentiable (by simp) t).hasDerivAt
   have hd := (hθ.smul_const (direction q)).const_add start
   have he : planarVelocity q t (planarPath q t) = pulse t • direction q := by
     rw [planarVelocity, spatial_on_rectangle q (planarPath_in_rectangle hq t)]
@@ -88,20 +93,20 @@ theorem path_deriv {q : Plane} (hq : ∀ j, 0 ≤ q j ∧ q j ≤ 1) (t : ℝ) :
 
 theorem path_before (q : Plane) {t : ℝ} (ht : t ≤ 1 / 8) :
     path q t = ![4, 0, 0] := by
-  have hc : clock t = 0 := smoothRamp_before (by norm_num) ht
+  have hc : clock t = 0 := Real.smoothStep.eq_zero (by norm_num) ht
   ext j
   fin_cases j <;> simp [path, planarPath, hc, start, BalancedStretch.coefficient, atHeight]
 
 theorem path_after (q : Plane) {t : ℝ} (ht : 1 / 4 ≤ t) :
     path q t = BalancedStretch.stretch (atHeight q 0) := by
-  have hc : clock t = 1 := smoothRamp_after (by norm_num) ht
+  have hc : clock t = 1 := Real.smoothStep.eq_one (by norm_num) ht
   rw [path, planarPath, hc, one_smul, direction]
   congr 2
   abel
 
 theorem path_safe {q : Plane} (hq : 4 ≤ q 0 + 16 * q 1) (t : ℝ) :
     path q t ∉ BalancedStretch.observer := by
-  have hc := smoothRamp_range (1 / 8) (1 / 4) t
+  have hc := Real.smoothStep.mem_Icc (1 / 8) (1 / 4) t
   have he : path q t = (1 - clock t) • ![4, 0, 0] +
       clock t • BalancedStretch.stretch (atHeight q 0) := by
     ext j
@@ -114,13 +119,13 @@ theorem path_safe {q : Plane} (hq : 4 ≤ q 0 + 16 * q 1) (t : ℝ) :
 
 theorem velocity_before (q : Plane) {t : ℝ} (ht : t ≤ 1 / 8) (x : Space) :
     velocity q (t, x) = 0 := by
-  have hp : pulse t = 0 := smoothPulse_before (by norm_num) ht
+  have hp : pulse t = 0 := Real.smoothPulse.eq_zero_of_le (by norm_num) ht
   simp [velocity, BalancedStretch.velocity, BalancedStretch.push, raw, CompactLift.velocity,
     CompactLift.spatial, VelocityDetector.triangularLift, planarVelocity, hp]
 
 theorem velocity_after (q : Plane) {t : ℝ} (ht : 1 / 4 ≤ t) (x : Space) :
     velocity q (t, x) = 0 := by
-  have hp : pulse t = 0 := smoothPulse_after (by norm_num) ht
+  have hp : pulse t = 0 := Real.smoothPulse.eq_zero_of_ge (by norm_num) ht
   simp [velocity, BalancedStretch.velocity, BalancedStretch.push, raw, CompactLift.velocity,
     CompactLift.spatial, VelocityDetector.triangularLift, planarVelocity, hp]
 
@@ -153,7 +158,7 @@ theorem raw_support (q : Plane) (t : ℝ) :
       VelocityDetector.horizontalLinear_eq, planarVelocity, hz, smul_zero,
       map_zero, zero_smul, add_zero]
   have hp := spatial_support q (subset_tsupport _ hV)
-  have hz := closedCutoff_support (by norm_num : (-2 : ℝ) < -1)
+  have hz := Real.smoothWindow.support_subset (by norm_num : (-2 : ℝ) < -1)
     (by norm_num : (1 : ℝ) < 2) hχ
   have h₀ := hp (0 : Fin 2)
   have h₁ := hp (1 : Fin 2)

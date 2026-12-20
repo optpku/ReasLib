@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/RecursiveBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.ProfileNames
 
@@ -9,7 +13,7 @@ open scoped BigOperators Topology ContDiff
 open Filter
 
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 lemma nat_sum_range {A : Type*} [Primcodable A] {f : A → ℕ → ℕ} (hf : Computable₂ f) :
     Computable₂ (fun a n => ∑ i ∈ Finset.range n, f a i) := by

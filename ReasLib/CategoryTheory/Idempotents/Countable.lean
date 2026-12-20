@@ -4,296 +4,172 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/CategoryTheory/Idempotents/Countable.lean
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Idempotents.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Kernels
+public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 public import Mathlib.CategoryTheory.Preadditive.Opposite
-public import Mathlib.Combinatorics.Quiver.ReflQuiver
-public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Limits.Countable.Opposite
 
 /-!
-# Countable Criteria for Idempotent Completeness
+# Idempotent completeness from countable (co)powers
 
-This leaf extends Mathlib's canonical owner `IsIdempotentComplete` with the
-countable-product and countable-coproduct criteria used when kernels or
-cokernels are available only for split morphisms.
+A preadditive category in which every object `Z` has a countable power `∏ₙ Z` and in which every
+split epimorphism has a kernel is idempotent complete (Karoubian), and dually a preadditive
+category with countable copowers in which every split monomorphism has a cokernel. This is
+[Stacks, Tag 05QV](https://stacks.math.columbia.edu/tag/05QV).
 
-The hypotheses are deliberately unbundled: they are useful both for concrete
-categories and for subcategories whose split morphisms acquire (co)kernels by
-a separate argument.
+The engine is the **Bökstedt–Neeman telescope** `idempotentTelescope` of an idempotent `p : Z ⟶ Z`:
+an endomorphism of the countable power `∏ₙ Z` that is a split epimorphism whose kernel is a kernel
+of `p`. The copower version is deduced from the power one by passing to the opposite category.
+
+## Main definitions
+
+* `CategoryTheory.Idempotents.idempotentTelescope`: the Bökstedt–Neeman telescope of an idempotent.
+
+## Main results
+
+* `isIdempotentComplete_of_countablePowers` (Stacks 05QV(1)): countable powers together with
+  kernels of split epimorphisms imply idempotent completeness.
+* `isIdempotentComplete_of_countableCopowers` (Stacks 05QV(2)): the dual statement, obtained by
+  applying the previous result to `Cᵒᵖ`.
+
+## Implementation notes
+
+The source assumes all countable products, whereas the telescope of an idempotent `p : Z ⟶ Z` lives
+in the countable power `∏ₙ Z`, so that single power is all either result assumes; the names keep the
+source's phrasing. `HasCountableProducts C` discharges the hypothesis by instance search, as does
+`HasCoproducts.{w} C` for the dual one.
+
+## Tags
+
+idempotent complete, Karoubian, split idempotent, countable products, Bökstedt–Neeman
 -/
 
 @[expose] public section
 
-universe v u
+open CategoryTheory Limits Preadditive Idempotents
+
+variable {C : Type*} [Category* C] [Preadditive C]
 
 namespace CategoryTheory.Idempotents
 
-open CategoryTheory.Limits
+variable {Z : C} (p : Z ⟶ Z) [HasProduct fun _ : ℕ => Z]
 
-variable {C : Type u} [Category.{v} C] [Preadditive C]
+/-- The **Bökstedt–Neeman telescope** of an idempotent `p : Z ⟶ Z`: the endomorphism of the
+countable power `∏ₙ Z` carrying `p` on the diagonal and `𝟙 - p` on the superdiagonal,
+`(aₙ)ₙ ↦ (p aₙ + (𝟙 - p) aₙ₊₁)ₙ`.
 
-/-- The constant countable family on an object. -/
-private abbrev powerFamily (X : C) : ℕ → C := fun _ ↦ X
+When `p` is idempotent it is a split epimorphism (`isSplitEpi_idempotentTelescope`) whose kernel is
+a kernel of `p` (`hasKernel_of_hasKernel_idempotentTelescope`); this is the engine of Stacks
+05QV(1), `isIdempotentComplete_of_countablePowers`. -/
+noncomputable def idempotentTelescope : (∏ᶜ fun _ : ℕ => Z) ⟶ ∏ᶜ fun _ : ℕ => Z :=
+  Pi.lift fun n => Pi.π _ n ≫ p + Pi.π _ (n + 1) ≫ (𝟙 Z - p)
 
-section CountableProducts
+@[reassoc (attr := simp)]
+lemma idempotentTelescope_π (n : ℕ) :
+    idempotentTelescope p ≫ Pi.π _ n = Pi.π _ n ≫ p + Pi.π _ (n + 1) ≫ (𝟙 Z - p) :=
+  Pi.lift_comp_π _ n
 
-variable [HasCountableProducts C]
+/-- Precomposing the telescope with `g` and reading the `n`-th projection. -/
+private lemma comp_idempotentTelescope_π {A : C} (g : A ⟶ ∏ᶜ fun _ : ℕ => Z) (n : ℕ) :
+    (g ≫ idempotentTelescope p) ≫ Pi.π _ n
+      = (g ≫ Pi.π _ n) ≫ p + (g ≫ Pi.π _ (n + 1)) ≫ (𝟙 Z - p) := by
+  rw [Category.assoc, idempotentTelescope_π, Preadditive.comp_add, Category.assoc, Category.assoc]
 
-/-- The countable power used in the idempotent swindle. -/
-private noncomputable abbrev countablePower (X : C) : C :=
-  ∏ᶜ powerFamily X
-
-/-- A coordinate projection from the countable power. -/
-private noncomputable abbrev proj (X : C) (n : ℕ) :
-    countablePower X ⟶ X :=
-  Pi.π (powerFamily X) n
-
-/-- The left shift on a countable power. -/
-private noncomputable def leftShift (X : C) :
-    countablePower X ⟶ countablePower X :=
-  Pi.lift fun n ↦ proj X (n + 1)
-
-/-- The right shift on a countable power, with zero in the first coordinate. -/
-private noncomputable def rightShift (X : C) :
-    countablePower X ⟶ countablePower X :=
-  Pi.lift fun
-    | 0 => (0 : countablePower X ⟶ X)
-    | n + 1 => proj X n
-
-/-- The coordinatewise map between countable powers induced by a morphism. -/
-private noncomputable def coordMap {X Y : C} (f : X ⟶ Y) :
-    countablePower X ⟶ countablePower Y :=
-  Limits.Pi.map (fun _ : ℕ ↦ f)
-
-omit [Preadditive C] in
-/-- A left shift followed by the `n`th projection is the successor projection. -/
-private lemma leftShift_comp_proj (X : C) (n : ℕ) :
-    leftShift X ≫ proj X n = proj X (n + 1) := by
-  rw [leftShift, proj, Pi.lift_comp_π]
-
-/-- The zeroth coordinate of the right shift vanishes. -/
-private lemma rightShift_comp_proj_zero (X : C) :
-    rightShift X ≫ proj X 0 = 0 := by
-  rw [rightShift, proj, Pi.lift_comp_π]
-
-/-- A right shift followed by a successor projection is the preceding projection. -/
-private lemma rightShift_comp_proj_succ (X : C) (n : ℕ) :
-    rightShift X ≫ proj X (n + 1) = proj X n := by
-  rw [rightShift, proj, Pi.lift_comp_π]
-
-omit [Preadditive C] in
-/-- Coordinatewise maps commute with coordinate projections. -/
-private lemma coordMap_comp_proj {X Y : C} (f : X ⟶ Y) (n : ℕ) :
-    coordMap f ≫ proj Y n = proj X n ≫ f := by
-  simp [coordMap, proj]
-
-/-- The Eilenberg-swindle map associated to an endomorphism. -/
-private noncomputable def swindleMap {X : C} (p : X ⟶ X) :
-    countablePower X ⟶ countablePower X :=
-  coordMap p + leftShift X ≫ coordMap (𝟙 X - p)
-
-/-- The candidate section of the swindle map associated to an endomorphism. -/
-private noncomputable def swindleSection {X : C} (p : X ⟶ X) :
-    countablePower X ⟶ countablePower X :=
-  coordMap p + rightShift X ≫ coordMap (𝟙 X - p)
-
-/-- The coordinate formula for the swindle map. -/
-private lemma swindleMap_comp_proj {X : C} (p : X ⟶ X) (n : ℕ) :
-    swindleMap p ≫ proj X n = proj X n ≫ p + proj X (n + 1) ≫ (𝟙 X - p) := by
-  rw [swindleMap, Preadditive.add_comp]
-  rw [coordMap_comp_proj]
-  rw [Category.assoc, coordMap_comp_proj, ← Category.assoc, leftShift_comp_proj]
-
-/-- The zeroth-coordinate formula for the candidate swindle section. -/
-private lemma swindleSection_comp_proj_zero {X : C} (p : X ⟶ X) :
-    swindleSection p ≫ proj X 0 = proj X 0 ≫ p := by
-  rw [swindleSection, Preadditive.add_comp]
-  rw [coordMap_comp_proj]
-  rw [Category.assoc, coordMap_comp_proj, ← Category.assoc, rightShift_comp_proj_zero]
-  simp
-
-/-- The successor-coordinate formula for the candidate swindle section. -/
-private lemma swindleSection_comp_proj_succ {X : C} (p : X ⟶ X) (n : ℕ) :
-    swindleSection p ≫ proj X (n + 1) =
-      proj X (n + 1) ≫ p + proj X n ≫ (𝟙 X - p) := by
-  rw [swindleSection, Preadditive.add_comp]
-  rw [coordMap_comp_proj]
-  rw [Category.assoc, coordMap_comp_proj, ← Category.assoc, rightShift_comp_proj_succ]
-
-/-- For an idempotent, the candidate swindle section is a section. -/
-private lemma swindleSection_comp_swindleMap {X : C} (p : X ⟶ X) (hp : p ≫ p = p) :
-    swindleSection p ≫ swindleMap p = 𝟙 (countablePower X) := by
-  ext n
+/-- The telescope of an idempotent is a split epimorphism; the section carries `𝟙 - p` on the
+subdiagonal and `p` on the diagonal (and is the identity on component `0`). -/
+lemma isSplitEpi_idempotentTelescope (hp : p ≫ p = p) : IsSplitEpi (idempotentTelescope p) := by
+  obtain ⟨σ, hσ0, hσs⟩ : ∃ σ : (∏ᶜ fun _ : ℕ => Z) ⟶ ∏ᶜ fun _ : ℕ => Z,
+      σ ≫ Pi.π _ 0 = Pi.π _ 0 ∧
+      ∀ m, σ ≫ Pi.π _ (m + 1) = Pi.π _ m ≫ (𝟙 Z - p) + Pi.π _ (m + 1) ≫ p :=
+    ⟨Pi.lift fun n => n.casesOn (Pi.π _ 0) fun m => Pi.π _ m ≫ (𝟙 Z - p) + Pi.π _ (m + 1) ≫ p,
+      Pi.lift_comp_π _ 0, fun m => Pi.lift_comp_π _ (m + 1)⟩
+  refine .mk' ⟨σ, Pi.hom_ext _ _ fun n => ?_⟩
+  rw [comp_idempotentTelescope_π, Category.id_comp]
   cases n with
-  | zero =>
-      rw [Category.assoc, swindleMap_comp_proj, Preadditive.comp_add]
-      rw [← Category.assoc, swindleSection_comp_proj_zero]
-      rw [← Category.assoc, swindleSection_comp_proj_succ]
-      simp [hp, Category.assoc, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
-  | succ n =>
-      rw [Category.assoc, swindleMap_comp_proj, Preadditive.comp_add]
-      rw [← Category.assoc, swindleSection_comp_proj_succ]
-      rw [← Category.assoc, swindleSection_comp_proj_succ]
-      simp [hp, Category.assoc, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+  | zero => simp [hσ0, hσs, hp]
+  | succ m => simp [hσs, hp]
 
-/-- The map into a countable power supported in the zeroth coordinate. -/
-private noncomputable def liftToPower {X W : C} (k : W ⟶ X) :
-    W ⟶ countablePower X :=
-  Pi.lift fun
-    | 0 => k
-    | _ + 1 => 0
+section Kernel
 
-/-- The zeroth projection of `liftToPower` recovers the original map. -/
-private lemma liftToPower_comp_proj_zero {X W : C} (k : W ⟶ X) :
-    liftToPower k ≫ proj X 0 = k := by
-  rw [liftToPower, proj, Pi.lift_comp_π]
+variable [HasKernel (idempotentTelescope p)]
 
-/-- Every successor projection of `liftToPower` vanishes. -/
-private lemma liftToPower_comp_proj_succ {X W : C} (k : W ⟶ X) (n : ℕ) :
-    liftToPower k ≫ proj X (n + 1) = 0 := by
-  rw [liftToPower, proj, Pi.lift_comp_π]
+/-- The telescope condition `kernel.ι Φ ≫ Φ = 0` read on the `n`-th projection: writing
+`κ i := kernel.ι Φ ≫ πᵢ`, one has `κ n ≫ p + κ (n+1) ≫ (𝟙 - p) = 0`. -/
+lemma kernelι_idempotentTelescope_condition (n : ℕ) :
+    (kernel.ι (idempotentTelescope p) ≫ Pi.π _ n) ≫ p
+      + (kernel.ι (idempotentTelescope p) ≫ Pi.π _ (n + 1)) ≫ (𝟙 Z - p) = 0 := by
+  rw [← comp_idempotentTelescope_π, kernel.condition, zero_comp]
 
-/-- A map killed by `p` lifts to a map killed by the associated swindle map. -/
-private lemma liftToPower_comp_swindleMap {X W : C} (p : X ⟶ X) (k : W ⟶ X)
-    (hk : k ≫ p = 0) :
-    liftToPower k ≫ swindleMap p = 0 := by
-  ext n
+/-- Every projection of the kernel of the telescope is annihilated by `p`. -/
+lemma kernelι_idempotentTelescope_π_comp (hp : p ≫ p = p) (n : ℕ) :
+    (kernel.ι (idempotentTelescope p) ≫ Pi.π _ n) ≫ p = 0 := by
+  simpa [hp] using congr((· ≫ p) $(kernelι_idempotentTelescope_condition p n))
+
+/-- The kernel of the telescope is concentrated in degree `0`: its inclusion vanishes on every
+projection past the `0`-th. -/
+lemma kernelι_idempotentTelescope_π_succ (hp : p ≫ p = p) (m : ℕ) :
+    kernel.ι (idempotentTelescope p) ≫ Pi.π _ (m + 1) = 0 := by
+  rw [← Category.comp_id (kernel.ι (idempotentTelescope p) ≫ Pi.π _ (m + 1)),
+    ← add_sub_cancel p (𝟙 Z), Preadditive.comp_add, kernelι_idempotentTelescope_π_comp p hp]
+  nth_rw 1 [← kernelι_idempotentTelescope_π_comp p hp m, kernelι_idempotentTelescope_condition]
+
+/-- On component `0`, the kernel inclusion of the telescope is a monomorphism. -/
+lemma mono_kernelι_idempotentTelescope_π_zero (hp : p ≫ p = p) :
+    Mono (kernel.ι (idempotentTelescope p) ≫ Pi.π _ 0) := ⟨fun {A} a b hab => by
+  rw [← cancel_mono (kernel.ι (idempotentTelescope p))]
+  refine Pi.hom_ext _ _ fun n => ?_
   cases n with
-  | zero =>
-      rw [Category.assoc, swindleMap_comp_proj, Preadditive.comp_add]
-      rw [← Category.assoc, liftToPower_comp_proj_zero]
-      rw [← Category.assoc, liftToPower_comp_proj_succ]
-      simp [hk]
-  | succ n =>
-      rw [Category.assoc, swindleMap_comp_proj, Preadditive.comp_add]
-      rw [← Category.assoc, liftToPower_comp_proj_succ]
-      rw [← Category.assoc, liftToPower_comp_proj_succ]
-      simp
+  | zero => simpa
+  | succ m => simp [kernelι_idempotentTelescope_π_succ p hp]⟩
 
-/-- The zeroth coordinate of a map killed by the swindle map is killed by the idempotent. -/
-private lemma firstCoord_comp_p_eq_zero {X W : C} (p : X ⟶ X) (hp : p ≫ p = p)
-    (u : W ⟶ countablePower X)
-    (hu : u ≫ swindleMap p = 0) :
-    (u ≫ proj X 0) ≫ p = 0 := by
-  have h0 : u ≫ swindleMap p ≫ proj X 0 = 0 := by
-    simpa [Category.assoc] using congrArg (fun g ↦ g ≫ proj X 0) hu
-  have h0' : (u ≫ proj X 0) ≫ p + (u ≫ proj X 1) ≫ (𝟙 X - p) = 0 := by
-    simpa [Category.assoc, swindleMap_comp_proj] using h0
-  have hp' := congrArg (fun g ↦ g ≫ p) h0'
-  simpa [hp, Category.assoc, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hp'
+end Kernel
 
-/-- Successor coordinates of a map killed by the swindle map are killed by `𝟙 X - p`. -/
-private lemma succCoord_comp_one_sub_eq_zero {X W : C} (p : X ⟶ X) (hp : p ≫ p = p)
-    (u : W ⟶ countablePower X)
-    (hu : u ≫ swindleMap p = 0) (n : ℕ) :
-    (u ≫ proj X (n + 1)) ≫ (𝟙 X - p) = 0 := by
-  have hn : u ≫ swindleMap p ≫ proj X n = 0 := by
-    simpa [Category.assoc] using congrArg (fun g ↦ g ≫ proj X n) hu
-  have hn' : (u ≫ proj X n) ≫ p + (u ≫ proj X (n + 1)) ≫ (𝟙 X - p) = 0 := by
-    simpa [Category.assoc, swindleMap_comp_proj] using hn
-  have hq := congrArg (fun g ↦ g ≫ (𝟙 X - p)) hn'
-  simpa [hp, Category.assoc, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hq
+/-- The kernel of the telescope of an idempotent `p`, read off on component `0`, is a kernel of `p`;
+so if the telescope has a kernel, then so does `p`. -/
+lemma hasKernel_of_hasKernel_idempotentTelescope (hp : p ≫ p = p)
+    [HasKernel (idempotentTelescope p)] : HasKernel p := by
+  have := mono_kernelι_idempotentTelescope_π_zero p hp
+  refine HasLimit.mk ⟨KernelFork.ofι _ (kernelι_idempotentTelescope_π_comp p hp 0),
+    KernelFork.IsLimit.ofι' _ (kernelι_idempotentTelescope_π_comp p hp 0) fun {A} k hk => ?_⟩
+  -- The map with `k` in component `0` and `0` elsewhere factors through `kernel Φ`.
+  set ψ : A ⟶ ∏ᶜ (fun _ : ℕ => Z) := Pi.lift fun n => n.casesOn k fun _ => 0
+  refine ⟨kernel.lift _ ψ (Pi.hom_ext _ _ fun n => ?_), by simp [ψ]⟩
+  rw [comp_idempotentTelescope_π, zero_comp]
+  cases n with
+  | zero => simpa [ψ, Pi.lift_comp_π]
+  | succ m => simp +zetaDelta
 
-/-- Successor coordinates of a map killed by the swindle map are killed by `p`. -/
-private lemma succCoord_comp_p_eq_zero {X W : C} (p : X ⟶ X) (hp : p ≫ p = p)
-    (u : W ⟶ countablePower X)
-    (hu : u ≫ swindleMap p = 0) (n : ℕ) :
-    (u ≫ proj X (n + 1)) ≫ p = 0 := by
-  have hn : u ≫ swindleMap p ≫ proj X (n + 1) = 0 := by
-    simpa [Category.assoc] using congrArg (fun g ↦ g ≫ proj X (n + 1)) hu
-  have hn' : (u ≫ proj X (n + 1)) ≫ p + (u ≫ proj X (n + 2)) ≫ (𝟙 X - p) = 0 := by
-    simpa [Category.assoc, swindleMap_comp_proj] using hn
-  have hp' := congrArg (fun g ↦ g ≫ p) hn'
-  simpa [hp, Category.assoc, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hp'
+/-- **Stacks 05QV(1)**: a preadditive category in which every object has a countable power, and in
+which every split epimorphism has a kernel, is idempotent complete. A kernel of an idempotent
+`p : Z ⟶ Z` is read off a kernel of its telescope `idempotentTelescope p`, an endomorphism of the
+single countable power `∏ₙ Z`. -/
+@[stacks 05QV "(1)"]
+lemma isIdempotentComplete_of_countablePowers [∀ Z : C, HasProduct fun _ : ℕ => Z]
+    (h : ∀ {X Y : C} (f : X ⟶ Y) [IsSplitEpi f], HasKernel f) : IsIdempotentComplete C :=
+  Idempotents.isIdempotentComplete_iff_idempotents_have_kernels C |>.2 fun _ p hp ↦
+    have : HasKernel (idempotentTelescope p) := @h _ _ _ (isSplitEpi_idempotentTelescope p hp)
+    hasKernel_of_hasKernel_idempotentTelescope p hp
 
-/-- Every successor coordinate of a map killed by the swindle map vanishes. -/
-private lemma succCoord_eq_zero {X W : C} (p : X ⟶ X) (hp : p ≫ p = p)
-    (u : W ⟶ countablePower X)
-    (hu : u ≫ swindleMap p = 0) (n : ℕ) :
-    u ≫ proj X (n + 1) = 0 := by
-  have hp' := succCoord_comp_p_eq_zero p hp u hu n
-  have hq := succCoord_comp_one_sub_eq_zero p hp u hu n
-  calc
-    u ≫ proj X (n + 1) =
-        (u ≫ proj X (n + 1)) ≫ p + (u ≫ proj X (n + 1)) ≫ (𝟙 X - p) := by
-      simp [Category.assoc, sub_eq_add_neg, add_left_comm, add_comm]
-    _ = 0 := by simp [hp', hq]
-
-/-- The countable-product swindle constructs a kernel for an idempotent from kernels of split
-epimorphisms. -/
-private theorem hasKernel_idempotent_of_splitEpiKernels
-    (hkernel : ∀ ⦃X Y : C⦄ (f : X ⟶ Y) [IsSplitEpi f], HasKernel f)
-    (X : C) (p : X ⟶ X) (hp : p ≫ p = p) : HasKernel p := by
-  let f : countablePower X ⟶ countablePower X := swindleMap p
-  let s : countablePower X ⟶ countablePower X := swindleSection p
-  have hs : s ≫ f = 𝟙 (countablePower X) := by
-    simpa [f, s] using swindleSection_comp_swindleMap p hp
-  -- Local instance justification (proof-local temporary data): the explicit swindle section
-  -- supplies the split-epimorphism hypothesis only for the proof-local map `f`.
-  let : IsSplitEpi f := IsSplitEpi.mk' ⟨s, hs⟩
-  -- Local instance justification (proof-local temporary data): the assumed kernel criterion is
-  -- instantiated only at the proof-local swindle map so that the canonical kernel API applies.
-  refine ⟨⟨KernelFork.ofι (kernel.ι f ≫ proj X 0) ?_, ?_⟩⟩
-  · exact firstCoord_comp_p_eq_zero p hp (kernel.ι f) (kernel.condition f)
-  · refine KernelFork.IsLimit.ofι (kernel.ι f ≫ proj X 0)
-        (firstCoord_comp_p_eq_zero p hp (kernel.ι f) (kernel.condition f))
-        (fun {W} k hk ↦ kernel.lift f (liftToPower k)
-          (by simpa [f] using liftToPower_comp_swindleMap p k hk))
-        (fun {W} k hk ↦ by
-          rw [← Category.assoc, kernel.lift_ι, liftToPower_comp_proj_zero])
-        (fun {W} k hk m hm ↦ by
-          apply (cancel_mono (kernel.ι f)).1
-          ext n
-          cases n with
-          | zero =>
-              simpa [Category.assoc, liftToPower_comp_proj_zero] using hm
-          | succ n =>
-              have hm' : (m ≫ kernel.ι f) ≫ f = 0 := by
-                rw [Category.assoc, kernel.condition, comp_zero]
-              simpa [Category.assoc, liftToPower_comp_proj_succ] using
-                succCoord_eq_zero p hp (m ≫ kernel.ι f) hm' n)
-
-end CountableProducts
-
-/-- A preadditive category with countable products is idempotent complete when every split
-epimorphism has a kernel. -/
-@[stacks 05QV]
-theorem isIdempotentComplete_of_countableProducts_of_splitEpiKernels
-    [HasCountableProducts C]
-    (hkernel : ∀ ⦃X Y : C⦄ (f : X ⟶ Y) [IsSplitEpi f], HasKernel f) :
-    IsIdempotentComplete C := by
-  rw [isIdempotentComplete_iff_idempotents_have_kernels]
-  intro X p hp
-  exact hasKernel_idempotent_of_splitEpiKernels hkernel X p hp
-
-/-- A preadditive category with countable coproducts is idempotent complete when every split
-monomorphism has a cokernel. -/
-@[stacks 05QV]
-theorem isIdempotentComplete_of_countableCoproducts_of_splitMonoCokernels
-    [HasCountableCoproducts C]
-    (hcokernel : ∀ ⦃X Y : C⦄ (f : X ⟶ Y) [IsSplitMono f], HasCokernel f) :
-    IsIdempotentComplete C := by
-  have hkernelOp : ∀ ⦃X Y : Cᵒᵖ⦄ (f : X ⟶ Y) [IsSplitEpi f], HasKernel f := by
-    intro X Y f _
-    -- Local instance justification (proof-local temporary data): the chosen section of the
-    -- opposite split epimorphism gives the split-monomorphism witness needed only for `f.unop`.
-    letI : IsSplitMono f.unop := IsSplitMono.mk' {
-      retraction := (section_ f).unop
-      id := by
-        change (section_ f ≫ f).unop = (𝟙 Y).unop
-        exact congrArg Quiver.Hom.unop (IsSplitEpi.id f) }
-    -- Local instance justification (proof-local temporary data): the assumed cokernel criterion
-    -- is instantiated only at `f.unop` to construct the corresponding opposite kernel.
-    refine ⟨⟨KernelFork.ofι (cokernel.π f.unop).op ?_, ?_⟩⟩
-    · have h := congrArg Quiver.Hom.op (cokernel.condition f.unop)
-      change (cokernel.π f.unop).op ≫ f = 0 at h
-      simpa using h
-    · exact CokernelCofork.IsColimit.ofπOp (cokernel.π f.unop) (cokernel.condition f.unop)
-        (cokernelIsCokernel f.unop)
-  exact isIdempotentComplete_of_isIdempotentComplete_opposite <|
-    isIdempotentComplete_of_countableProducts_of_splitEpiKernels hkernelOp
+/-- **Stacks 05QV(2)**: a preadditive category in which every object has a countable copower, and in
+which every split monomorphism has a cokernel, is idempotent complete. This is 05QV(1) in `Cᵒᵖ`,
+where the copowers of `C` are the countable powers. -/
+@[stacks 05QV "(2)"]
+lemma isIdempotentComplete_of_countableCopowers [∀ Z : C, HasCoproduct fun _ : ℕ => Z]
+    (h : ∀ {X Y : C} (f : X ⟶ Y) [IsSplitMono f], HasCokernel f) : IsIdempotentComplete C := by
+  rw [← Idempotents.isIdempotentComplete_iff_opposite]
+  apply isIdempotentComplete_of_countablePowers
+  intro _ _ g _
+  have : IsSplitMono g.unop := ⟨⟨⟨(section_ g).unop, by rw [← unop_comp, IsSplitEpi.id, unop_id]⟩⟩⟩
+  exact HasLimit.mk ⟨_, CokernelCofork.IsColimit.ofπOp (cokernel.π g.unop)
+    (cokernel.condition g.unop) (cokernelIsCokernel g.unop)⟩
 
 end CategoryTheory.Idempotents

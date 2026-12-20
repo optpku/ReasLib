@@ -2,13 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Basic
-public import ReasLib.CategoryTheory.Fibered.CategoryOver.Equivalence
-import ReasLib.CategoryTheory.Fibered.FiberwiseEquivalence
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Definition
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Bicategorical
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.Cleavage
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Sites.Descent.HomPresheaf.StrongTrans
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Pseudofunctor
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

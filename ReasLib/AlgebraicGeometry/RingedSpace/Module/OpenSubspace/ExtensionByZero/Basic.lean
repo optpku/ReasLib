@@ -2,14 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.OpenSubsetExtensionByInitial
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous.Restrict
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.OpenSubsetExtensionByInitial
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.OpenSubset
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous.Restrict
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Restriction
 public import ReasLib.Topology.Sheaves.Ring.Pullback
 import Mathlib.Tactic.CrossRefAttribute

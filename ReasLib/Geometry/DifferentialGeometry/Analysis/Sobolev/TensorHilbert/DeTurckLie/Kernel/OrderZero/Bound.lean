@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.OrderZero.Pointwise
 
 open DifferentialGeometry.TensorMetric
@@ -90,7 +96,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_pointwise_perturbation_bou
   obtain ⟨hs0, hs1⟩ := hs
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hs_mem : s ∈ metricPerturbationPathDomain δ δ' :=
     abs_convex_smallConstant_lt_one hδ_lt hδ'_lt ⟨hs0, hs1⟩
   set g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s with hg₁
   set P : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T T' s with hP_def

@@ -1,5 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.ExponentialIntegrals
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+import ReasLib.Analysis.Calculus.ParametricIntervalIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.IntervalGreenIdentity
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -24,9 +31,7 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space 
 private theorem continuousOn_integral_of_continuousOn {F : ℝ → ℝ → ℝ}
     (hF : ContinuousOn (fun p : ℝ × ℝ => F p.1 p.2) ((univ : Set ℝ) ×ˢ Icc s u)) :
     ContinuousOn (fun t : ℝ => ∫ x in (0 : ℝ)..1, F x t) (Icc s u) := by
-  intro t₀ ht₀
-  refine DifferentialGeometry.Analysis.Calculus.continuousWithinAt_paramIntervalIntegral
-    isCompact_Icc ?_ ht₀
+  apply intervalIntegral.continuousOn (f := fun τ x => F x τ)
   exact hF.comp (ContinuousOn.prodMk continuousOn_snd continuousOn_fst)
     (fun p hp => ⟨mem_univ _, hp.1⟩)
 
@@ -53,13 +58,7 @@ private theorem contDiffOn_paramIntervalIntegral_Icc {s u : ℝ} (hsu : s < u) {
     induction k with
     | zero =>
       intro F hF
-      refine contDiffOn_zero.mpr ?_
-      intro t₀ ht₀
-      refine DifferentialGeometry.Analysis.Calculus.continuousWithinAt_paramIntervalIntegral
-        isCompact_Icc ?_ ht₀
-      exact hF.continuousOn.comp
-        (ContinuousOn.prodMk continuousOn_snd continuousOn_fst)
-        (fun p hp => ⟨mem_univ _, hp.1⟩)
+      exact contDiffOn_zero.mpr (continuousOn_integral_of_continuousOn hF.continuousOn)
     | succ k ih =>
       intro F hF
       have hG : ContDiffOn ℝ ∞
@@ -75,8 +74,8 @@ private theorem contDiffOn_paramIntervalIntegral_Icc {s u : ℝ} (hsu : s < u) {
           exact (hF.contDiffWithinAt ⟨mem_univ x, ht⟩).comp t harg
             (fun τ hτ => ⟨mem_univ x, hτ⟩)
         exact (hx.differentiableWithinAt (by norm_num)).hasDerivWithinAt
-      have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_paramIntervalIntegral
-        hF.continuousOn hG.continuousOn hderiv
+      have hmain := intervalIntegral.hasDerivWithinAt_of_continuousOn (a := 0) (b := 1)
+        (subset_univ _) hF.continuousOn hG.continuousOn (fun x _ => hderiv x)
       rw [Nat.cast_succ, contDiffOn_succ_iff_derivWithin hS]
       refine ⟨fun t ht => (hmain t ht).differentiableWithinAt, ?_, ?_⟩
       · intro hk
@@ -215,8 +214,8 @@ private theorem length_hasDerivWithinAt (B : RicciBackground (I := I) (M := M) D
     (CurveMap.pairingEvolution B hsu hwindow c hc)
   have hv := joint_continuousOn_speed B hwindow c hc
   have hq := CurveMap.q_continuousOn B hsu hwindow c hc
-  have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_paramIntervalIntegral
-    hv (hq.neg.mul hv) (fun x τ hτ => hsp x τ hτ)
+  have hmain := intervalIntegral.hasDerivWithinAt_of_continuousOn (a := 0) (b := 1)
+    (subset_univ _) hv (hq.neg.mul hv) (fun x _ τ hτ => hsp x τ hτ)
   have hfun : c.length B.family.metric =
       fun τ : ℝ => ∫ x in (0 : ℝ)..1, c.speed B.family.metric x τ := by
     funext τ
@@ -389,22 +388,7 @@ omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Compl
   [TopologicalSpace H] [SigmaCompactSpace M] [T2Space M] hBoundary in
 private theorem integral_exp_mul_sub (B : ℝ) (hB : B ≠ 0) (r t : ℝ) :
     (∫ v in r..t, Real.exp (B * (v - r))) = (Real.exp (B * (t - r)) - 1) / B := by
-  have hderiv : ∀ v ∈ uIcc r t,
-      HasDerivAt (fun w : ℝ => Real.exp (B * (w - r)) / B) (Real.exp (B * (v - r))) v := by
-    intro v _
-    have h1 : HasDerivAt (fun w : ℝ => B * (w - r)) B v := by
-      simpa using ((hasDerivAt_id v).sub_const r).const_mul B
-    have h2 : HasDerivAt (fun w : ℝ => Real.exp (B * (w - r))) (Real.exp (B * (v - r)) * B) v :=
-      h1.exp
-    have h3 : HasDerivAt (fun w : ℝ => Real.exp (B * (w - r)) / B)
-        (Real.exp (B * (v - r)) * B / B) v := h2.div_const B
-    simpa [hB] using h3
-  have hint : IntervalIntegrable (fun v : ℝ => Real.exp (B * (v - r))) volume r t :=
-    ((Real.continuous_exp.comp (continuous_const.mul (continuous_id.sub continuous_const)))).intervalIntegrable r t
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint]
-  have hrr : Real.exp (B * (r - r)) = 1 := by simp
-  rw [hrr]
-  field_simp
+  exact intervalIntegral.integral_exp_mul_sub hB r t
 
 omit [SigmaCompactSpace M] hBoundary in
 private theorem length_nonneg (B : RicciBackground (I := I) (M := M) D a b)
@@ -686,9 +670,8 @@ private theorem hasDerivWithinAt_weighted_regularizedTotalCurvature
     exact ((hφt x hx τ hτ).mul
       (hasDerivWithinAt_regularizedCurvature_slice B hsu hwindow c hc ε hε x τ hτ)).mul
       (hsp x τ hτ)
-  have hd := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_paramIntervalIntegral_on_interval
-    hpq ((hφc.mul hRj).mul hvj) hGc hpoint t ht
-  exact hd
+  exact intervalIntegral.hasDerivWithinAt_of_continuousOn (uIcc_of_le hpq).subset
+    ((hφc.mul hRj).mul hvj) hGc hpoint t ht
 
 private theorem hasDerivWithinAt_integral_regularizedCurvature
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -756,8 +739,8 @@ theorem weighted_regularized_total_curvature_derivWithin_le
     exact ((hφt x hx τ hτ).mul
       (hasDerivWithinAt_regularizedCurvature_slice B hsu hwindow c hc ε hε x τ hτ)).mul
       (hsp x τ hτ)
-  have hd := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_paramIntervalIntegral_on_interval
-    hpq ((hφc.mul hRj).mul hvj) hGc hpoint t ht
+  have hd := hasDerivWithinAt_weighted_regularizedTotalCurvature B hsu hwindow c hc ε hε
+    hpq ht hφc hφtc hφt
   rw [hd.derivWithin ((uniqueDiffOn_Icc hsu) t ht)]
   let v := fun x => c.speed B.family.metric x t
   let h := fun x => c.regularizedCurvature B.family.metric ε x t

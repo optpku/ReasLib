@@ -1,4 +1,9 @@
 /-
+Source: https://github.com/ShangtongZhang/rl-theory-in-lean
+See LICENSES/LeanRLTheory.LICENSE for the MIT terms.
+-/
+
+/-
 SPDX-License-Identifier: MIT
 SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
 Authors: Shangtong Zhang
@@ -8,7 +13,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Data.NNReal.Defs
+import Mathlib.Basic.NNReal.Defs
 import Mathlib.Order.Filter.Defs
 import Mathlib.Topology.Defs.Filter
 import Mathlib.Order.Interval.Finset.Defs
@@ -20,7 +25,7 @@ import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 
 import ReasLib.Probability.ReinforcementLearning.Defs
 import ReasLib.Probability.ReinforcementLearning.Data.Real.Basic
-import ReasLib.Probability.ReinforcementLearning.Analysis.Normed.Group.Basic
+import ReasLib.Analysis.Normed.Group.Square
 import ReasLib.Probability.ReinforcementLearning.StochasticApproximation.Lyapunov
 import ReasLib.Probability.ReinforcementLearning.StochasticApproximation.Iterates
 

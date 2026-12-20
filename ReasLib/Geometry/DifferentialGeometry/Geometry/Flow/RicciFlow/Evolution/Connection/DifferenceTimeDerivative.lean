@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
@@ -47,45 +54,6 @@ private theorem vec3_update_two {y : M} (p q r z : TangentSpace I y) :
     Function.update (vec3 (I := I) p q r) 2 z = vec3 (I := I) p q z := by
   funext a
   fin_cases a <;> simp [vec3, Function.update]
-
-
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem inner_eq_sum_repr {Idx : Type} [Fintype Idx] {x : M}
-    (g : SmoothRiemannianMetric I M)
-    (bas : Module.Basis Idx Real (TangentSpace I x)) (X Y : TangentSpace I x) :
-    g.inner x X Y = ∑ m, bas.repr X m * g.inner x (bas m) Y := by
-  classical
-  have hX : (∑ m, bas.repr X m • bas m) = X := bas.sum_repr X
-  calc g.inner x X Y = g.inner x (∑ m, bas.repr X m • bas m) Y := by rw [hX]
-    _ = ∑ m, bas.repr X m * g.inner x (bas m) Y := by
-        rw [map_sum]
-        simp
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem inner_eq_sum_repr_right {Idx : Type} [Fintype Idx] {x : M}
-    (g : SmoothRiemannianMetric I M)
-    (bas : Module.Basis Idx Real (TangentSpace I x)) (X Y : TangentSpace I x) :
-    g.inner x X Y = ∑ m, bas.repr Y m * g.inner x X (bas m) := by
-  classical
-  rw [g.symm x X Y, inner_eq_sum_repr (I := I) g bas Y X]
-  exact Finset.sum_congr rfl fun m _ => by rw [g.symm x (bas m) X]
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem repr_eq_inner_of_orthonormal {Idx : Type} [Finite Idx]
-    [DecidableEq Idx] {x : M}
-    (g : SmoothRiemannianMetric I M)
-    (bas : Module.Basis Idx Real (TangentSpace I x))
-    (hON : ∀ k l, g.inner x (bas k) (bas l) = if k = l then (1 : Real) else 0)
-    (X : TangentSpace I x) (l : Idx) :
-    bas.repr X l = g.inner x X (bas l) := by
-  classical
-  have := Fintype.ofFinite Idx
-  rw [inner_eq_sum_repr (I := I) g bas X (bas l)]
-  simp [hON]
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
@@ -247,7 +215,7 @@ private theorem abs_inner_le_of_gram_close {Idx : Type} [Fintype Idx]
     |gs.inner x X (bas k)| ≤ 2 * ∑ l, |gr.inner x X (bas l)| := by
   classical
   have hrep : ∀ l, bas.repr X l = gs.inner x X (bas l) :=
-    fun l => repr_eq_inner_of_orthonormal (I := I) gs bas hON X l
+    fun l => DifferentialGeometry.Tensor0SBundle.repr_eq_inner_of_orthonormal (I := I) gs bas hON X l
   have hsplit : ∀ l, gs.inner x X (bas l) =
       gr.inner x X (bas l) +
         ∑ m, gs.inner x X (bas m) *
@@ -255,11 +223,11 @@ private theorem abs_inner_le_of_gram_close {Idx : Type} [Fintype Idx]
     intro l
     have h1 : gs.inner x X (bas l) =
         ∑ m, gs.inner x X (bas m) * gs.inner x (bas m) (bas l) := by
-      rw [inner_eq_sum_repr (I := I) gs bas X (bas l)]
+      rw [DifferentialGeometry.Tensor0SBundle.metric_inner_eq_sum_repr (I := I) gs bas X (bas l)]
       exact Finset.sum_congr rfl fun m _ => by rw [hrep m]
     have h2 : gr.inner x X (bas l) =
         ∑ m, gs.inner x X (bas m) * gr.inner x (bas m) (bas l) := by
-      rw [inner_eq_sum_repr (I := I) gr bas X (bas l)]
+      rw [DifferentialGeometry.Tensor0SBundle.metric_inner_eq_sum_repr (I := I) gr bas X (bas l)]
       exact Finset.sum_congr rfl fun m _ => by rw [hrep m]
     have h3 : (∑ m, gs.inner x X (bas m) *
           (gs.inner x (bas m) (bas l) - gr.inner x (bas m) (bas l))) =
@@ -321,9 +289,9 @@ private theorem hasDerivWithinAt_initialMetric_pairing
       (S.base.metric 0).inner x W v =
         ∑ l, mu l * (S.base.metric s).inner x W (bas l) := by
     intro W
-    rw [inner_eq_sum_repr (I := I) (S.base.metric 0) bas W v]
+    rw [DifferentialGeometry.Tensor0SBundle.metric_inner_eq_sum_repr (I := I) (S.base.metric 0) bas W v]
     refine Finset.sum_congr rfl fun l _ => ?_
-    rw [repr_eq_inner_of_orthonormal (I := I) (S.base.metric s) bas hON W l, hmu]
+    rw [DifferentialGeometry.Tensor0SBundle.repr_eq_inner_of_orthonormal (I := I) (S.base.metric s) bas hON W l, hmu]
     ring
   set alpha : Real → Fin (Module.finrank Real (TangentSpace I x)) → Real :=
     fun r k => (S.base.metric s).inner x (V r) (bas k) with halpha
@@ -343,10 +311,10 @@ private theorem hasDerivWithinAt_initialMetric_pairing
             (S.base.metric r).inner x (V r) (bas l) =
           ∑ k, alpha r k * dd r k l := by
       intro l
-      have h1 := inner_eq_sum_repr (I := I) (S.base.metric s) bas (V r) (bas l)
-      have h2 := inner_eq_sum_repr (I := I) (S.base.metric r) bas (V r) (bas l)
+      have h1 := DifferentialGeometry.Tensor0SBundle.metric_inner_eq_sum_repr (I := I) (S.base.metric s) bas (V r) (bas l)
+      have h2 := DifferentialGeometry.Tensor0SBundle.metric_inner_eq_sum_repr (I := I) (S.base.metric r) bas (V r) (bas l)
       have hrep : ∀ k, bas.repr (V r) k = alpha r k := fun k =>
-        repr_eq_inner_of_orthonormal (I := I) (S.base.metric s) bas hON (V r) k
+        DifferentialGeometry.Tensor0SBundle.repr_eq_inner_of_orthonormal (I := I) (S.base.metric s) bas hON (V r) k
       rw [h1, h2, ← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun k _ => ?_
       rw [hrep k, hdd]
@@ -688,7 +656,7 @@ theorem hasDerivWithinAt_connectionDifference_pairing
         (fun j i => connectionDiffVectorInFrame (I := I) S frame s r x i j) P]
       refine Finset.sum_congr rfl fun j _ => ?_
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [inner_eq_sum_repr_right (I := I) (S.base.metric r) bas
+      rw [DifferentialGeometry.Tensor0SBundle.metric_inner_eq_sum_repr_right (I := I) (S.base.metric r) bas
         (connectionDiffVectorInFrame (I := I) S frame s r x i j) P, Finset.mul_sum]
       refine Finset.sum_congr rfl fun l _ => ?_
       have hl : (S.base.metric r).inner x

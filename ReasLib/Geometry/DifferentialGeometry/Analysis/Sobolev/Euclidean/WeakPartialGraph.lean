@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Product
 import Mathlib.Analysis.LocallyConvex.WeakSpace
@@ -208,25 +214,6 @@ variable {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))}
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 local notation "X" => Lp ℝ p (volume.restrict Ω)
-
-theorem isClosed_setOf_hasWeakPartialDeriv (i : Fin d) :
-    IsClosed {w : X × X | DeGiorgi.HasWeakPartialDeriv i w.2 w.1 Ω} := by
-  apply isSeqClosed_iff_isClosed.mp
-  intro w v hw hlim
-  exact hasWeakPartialDeriv_of_tendsto_eLpNorm (Fact.out : 1 ≤ p) i
-    (fun n => Lp.memLp (w n).1) (fun n => Lp.memLp (w n).2)
-    (Lp.memLp v.1) (Lp.memLp v.2) hw
-    ((Lp.tendsto_Lp_iff_tendsto_eLpNorm' (fun n => (w n).1) v.1).mp
-      ((continuous_fst.tendsto v).comp hlim))
-    ((Lp.tendsto_Lp_iff_tendsto_eLpNorm' (fun n => (w n).2) v.2).mp
-      ((continuous_snd.tendsto v).comp hlim))
-
-theorem hasWeakPartialDeriv_of_tendsto_Lp
-    (i : Fin d) {A : Type*} {l : Filter A} [NeBot l] {U V : A → X} {u v : X}
-    (hU : Tendsto U l (𝓝 u)) (hV : Tendsto V l (𝓝 v))
-    (hweak : ∀ᶠ a in l, DeGiorgi.HasWeakPartialDeriv i (V a) (U a) Ω) :
-    DeGiorgi.HasWeakPartialDeriv i v u Ω :=
-  (isClosed_setOf_hasWeakPartialDeriv i).mem_of_tendsto (hU.prodMk_nhds hV) hweak
 
 private theorem mapsTo_of_continuousOn_of_ae_mem
     {A B : Type*} [TopologicalSpace A] [MeasurableSpace A] [TopologicalSpace B]

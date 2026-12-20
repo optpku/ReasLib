@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
 
 
@@ -43,19 +49,8 @@ theorem contDiffOn_timePiece_CLM
     (hΦ_Ck : ContDiffOn ℝ k Φ U) :
     ContDiffOn ℝ k (fun q : E × ℝ =>
       (ContinuousLinearMap.id ℝ ℝ).smulRight (f q.2 (Φ q))) U := by
-  set h : E × ℝ → E := fun q => f q.2 (Φ q) with hh_def
-  have hh : ContDiffOn ℝ k h U := contDiffOn_orbit_composition hf_Ck hΦ_Ck
-  set S : E →L[ℝ] (ℝ →L[ℝ] E) :=
-    ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ) with hS_def
-  have heq : (fun q : E × ℝ => (ContinuousLinearMap.id ℝ ℝ).smulRight (f q.2 (Φ q)))
-      = S ∘ h := by
-    funext q
-    change (ContinuousLinearMap.id ℝ ℝ).smulRight (f q.2 (Φ q))
-      = S (f q.2 (Φ q))
-    ext t
-    simp only [ContinuousLinearMap.smulRight_apply, S, ContinuousLinearMap.smulRightL_apply_apply]
-  rw [heq]
-  exact ContDiffOn.continuousLinearMap_comp S hh
+  exact (ContinuousLinearMap.smulRightL ℝ ℝ E (ContinuousLinearMap.id ℝ ℝ)).contDiff.comp_contDiffOn
+    (contDiffOn_orbit_composition hf_Ck hΦ_Ck)
 
 end TimePieceSmoothness
 
@@ -151,26 +146,8 @@ theorem contDiffOn_succ_of_fderiv_coprod_smooth
     (hLti_Ck : ContDiffOn ℝ k (timePieceFn f Φ) U)
     (h_fderiv_eq : ∀ q ∈ U, fderiv ℝ Φ q = (Lsp q).coprod (timePieceFn f Φ q)) :
     ContDiffOn ℝ (k + 1) Φ U := by
-  set coprodCLM : ((E →L[ℝ] E) × (ℝ →L[ℝ] E)) →L[ℝ] ((E × ℝ) →L[ℝ] E) :=
-    (ContinuousLinearMap.coprodEquivL (𝕜 := ℝ) (E := E) (F := ℝ) (G := E) ℝ
-      : ((E →L[ℝ] E) × (ℝ →L[ℝ] E)) ≃L[ℝ] ((E × ℝ) →L[ℝ] E)).toContinuousLinearMap
-    with hcoprodCLM_def
-  have hcoprod_apply :
-      ∀ (a : E →L[ℝ] E) (b : ℝ →L[ℝ] E), coprodCLM (a, b) = a.coprod b := by
-    intro a b
-    change (ContinuousLinearMap.coprodEquivL ℝ (a, b) : (E × ℝ) →L[ℝ] E) = a.coprod b
-    rfl
-  have hpair_Ck : ContDiffOn ℝ k (fun q : E × ℝ => (Lsp q, timePieceFn f Φ q)) U :=
-    hLsp_Ck.prodMk hLti_Ck
-  have hcomp_Ck : ContDiffOn ℝ k
-      (fun q : E × ℝ => coprodCLM (Lsp q, timePieceFn f Φ q)) U :=
-    hpair_Ck.continuousLinearMap_comp coprodCLM
-  have heq : ∀ q ∈ U, fderiv ℝ Φ q = coprodCLM (Lsp q, timePieceFn f Φ q) := by
-    intro q hq
-    rw [hcoprod_apply]
-    exact h_fderiv_eq q hq
-  have h_fderiv_Ck : ContDiffOn ℝ k (fderiv ℝ Φ) U := hcomp_Ck.congr heq
-  exact contDiffOn_succ_of_contDiffOn_fderiv hU_open hΦ_diff h_fderiv_Ck
+  exact contDiffOn_succ_of_contDiffOn_fderiv hU_open hΦ_diff
+    ((hLsp_Ck.clm_coprod hLti_Ck).congr h_fderiv_eq)
 
 end InductiveStep
 

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Metric
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 import Mathlib.Topology.UniformSpace.Completion
@@ -94,6 +100,12 @@ private lemma covGrad_l2Norm_le_h1Norm
   have h_rhs_nn : 0 ≤ ‖S‖ := norm_nonneg _
   exact (abs_le_of_sq_le_sq' h_sq h_rhs_nn).2
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+theorem norm_covGrad_toCcTensor_le (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensorH1 g r s) :
+    ‖covGrad g r s S.toCcTensor‖ ≤ ‖S‖ := by
+  simpa only [UniformSpace.Completion.norm_coe] using covGrad_l2Norm_le_h1Norm g r s S
+
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma covGrad_l2Norm_le_one_mul_h1Norm
@@ -159,30 +171,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
     tensorCovGradL2 (I := I) (M := M) g r s w =
       ((covGrad (I := I) (M := M) g r s w.toCcTensor :
         SmoothCcTensor g r (s + 1)) : TensorL2 r (s + 1) g) := rfl
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_smoothToTensorH1Compl
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    DenseRange (smoothToTensorH1Compl (I := I) (M := M) g r s) := by
-  rw [show (smoothToTensorH1Compl (I := I) (M := M) g r s :
-        SmoothCcTensorH1 g r s → TensorH1Compl g r s) =
-      ((↑) : SmoothCcTensorH1 g r s →
-        UniformSpace.Completion (SmoothCcTensorH1 g r s)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_smoothToTensorH1Compl
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    IsUniformInducing (smoothToTensorH1Compl (I := I) (M := M) g r s) := by
-  rw [show (smoothToTensorH1Compl (I := I) (M := M) g r s :
-        SmoothCcTensorH1 g r s → TensorH1Compl g r s) =
-      ((↑) : SmoothCcTensorH1 g r s →
-        UniformSpace.Completion (SmoothCcTensorH1 g r s)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.isUniformInducing_coe (SmoothCcTensorH1 g r s)
 
 noncomputable def tensorCovGradL2Compl
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :

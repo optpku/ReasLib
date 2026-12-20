@@ -1,3 +1,7 @@
+/-
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 
 /-
 Copyright (c) 2026 Wanli Ma. All rights reserved.
@@ -10,7 +14,6 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
-public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
 
 /-!
 # Composite mirror-descent iteration

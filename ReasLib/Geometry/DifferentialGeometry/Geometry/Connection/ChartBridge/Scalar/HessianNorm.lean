@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
@@ -5,12 +11,10 @@ open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set FiberBundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -26,7 +30,6 @@ variable [SigmaCompactSpace M] [T2Space M]
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor.Coordinates
-
 
 noncomputable def leviHessSec
     (g : SmoothRiemannianMetric I M)
@@ -113,10 +116,10 @@ private theorem hessSec_chart_comp
   rw [hslots, hessSec_abs (I := I) g hf]
   rw [show chartBasisFamily (I := I) x hx i =
         centeredChartTangentBasis (I := I) x i by
-      simp only [chartBasisFamily_apply, chartBasisVecFiber_self],
+      simp only [chartBasisFamily_apply, chartBasisVecFiber_center],
     show chartBasisFamily (I := I) x hx j =
         centeredChartTangentBasis (I := I) x j by
-      simp only [chartBasisFamily_apply, chartBasisVecFiber_self]]
+      simp only [chartBasisFamily_apply, chartBasisVecFiber_center]]
   exact chartHessianMatrixIdentity_holds (I := I) g hf x i j
 
 omit [NeZero (Module.finrank Real E)] in
@@ -169,7 +172,6 @@ private theorem hessSec_norm_coord
     (chartBasisFamily (I := I) x hx)
     (fun i j => chartInvGramMatrix (I := I) g x x i j)
     hinv (leviHessSec (I := I) g f hf x)
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 theorem chartHessFrobeniusSq_eq_frobeniusSqFun_hessFun_of_orthonormal

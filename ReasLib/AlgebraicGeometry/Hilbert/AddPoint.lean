@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,12 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import ReasLib.AlgebraicGeometry.Hilbert.Functor
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Pullback.Sum
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Relative.Complement
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Sum
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import ReasLib.CategoryTheory.RepresentablePresheaf
 
 /-!

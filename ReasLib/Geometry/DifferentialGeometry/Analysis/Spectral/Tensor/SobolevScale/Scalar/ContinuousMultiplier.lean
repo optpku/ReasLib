@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.RankZero
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import Mathlib.MeasureTheory.Function.Holder
@@ -11,7 +17,7 @@ open scoped ENNReal Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open DifferentialGeometry.Analysis.HeatEquation
+open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Integral.Measure
 
@@ -87,10 +93,7 @@ theorem scalarH0EquivLp_ccTensorToHs (g : SmoothRiemannianMetric I M)
   change (tensor00ScalarL2Equiv g
     (tensorHsZeroEquivL2 (tensorResolventL2_isCompactOperator g 0 0)
       (ccTensorToHs g 0 0 S)) : M → ℝ) =ᵐ[_] _
-  rw [h]
-  change (tensor00ToScalarL2 g
-    (DifferentialGeometry.Integral.L2.SmoothCcTensor.toL2 S) : M → ℝ) =ᵐ[_] _
-  rw [tensor00ToScalarL2_toL2]
+  rw [h, tensor00ScalarL2Equiv_toL2]
   exact (scalar0Cc g S).memLp_two.coeFn_toLp
 
 theorem scalarH0ContinuousMul_ccTensorToHs (g : SmoothRiemannianMetric I M)

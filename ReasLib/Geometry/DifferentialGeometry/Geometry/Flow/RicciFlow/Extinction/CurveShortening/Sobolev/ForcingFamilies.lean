@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
@@ -452,6 +458,7 @@ private theorem reference_exists_initial_high_principal_tendsto_top
     rfl
   exact ⟨aTop₂, haTop₂eq, haTop₂lim⟩
 
+set_option maxHeartbeats 500000 in
 private theorem reference_exists_initial_duhamel_representatives
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -821,6 +828,7 @@ private theorem reference_exists_h2_forcing_of_weak_equation
 
 
 
+set_option maxHeartbeats 500000 in
 private theorem reference_exists_h2_forcing_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

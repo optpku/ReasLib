@@ -1,9 +1,17 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaBridge
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ConformalDiskFromMorrey
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.InteriorConstDiskWitness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassicalExistence
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -21,13 +29,13 @@ def HasMinimizingSpanningConformalDisk (g : SmoothRiemannianMetric I Q)
   ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
     u.IsConformal g ∧ u.IsHarmonic g ∧
       IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
-      IntegrableOn (diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
-      (∀ w : LipschitzDisk g,
+      IntegrableOn (Geometry.riemannianDiskAreaDensity g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
+      (∀ w : Geometry.LipschitzDisk g,
         IsSignedWeaklyMonotoneTrace w.map γ.toContinuousLoop →
-          diskArea g u.map ≤ diskArea g w.map) ∧
+          Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map) ∧
       ∀ w : SmoothDisk (I := I) (Q := Q),
         IsSignedWeaklyMonotoneTrace w.map γ.toContinuousLoop →
-          diskArea g u.map ≤ diskArea g w.map
+          Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map
 
 theorem hasConformalMinimizingInteriorDisk_of_hasMinimizingSpanningConformalDisk
     (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
@@ -68,51 +76,30 @@ theorem interiorSmoothDiskConst_isHarmonic (g : SmoothRiemannianMetric I Q) (q :
 
 omit [FiniteDimensional ℝ E] in
 theorem diskJacobian_const (g : SmoothRiemannianMetric I Q) (q : Q) (z : ℂ) :
-    diskJacobian g (fun _ : Disk => q) z = 0 := by
-  have hconst : diskExtension (fun _ : Disk => q) = fun _ : ℂ => q := by
-    funext w
-    rw [diskExtension]
-    split_ifs <;> rfl
-  rw [diskJacobian, hconst, parametricJacobian]
-  split_ifs with h
-  · have hzero : (fun i j : Fin 2 => g.inner q
-        (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
-          (Metric.closedBall (0 : ℂ) 1) z (diskBasis i))
-        (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
-          (Metric.closedBall (0 : ℂ) 1) z (diskBasis j))) =
-        (0 : Matrix (Fin 2) (Fin 2) ℝ) := by
-      have hzj (j : Fin 2) : (mfderivWithin 𝓘(ℝ, ℂ) I (fun _ : ℂ => q)
-          (Metric.closedBall (0 : ℂ) 1) z (diskBasis j) : E) = 0 :=
-        congrArg (fun L : ℂ →L[ℝ] TangentSpace I q => L (diskBasis j)) mfderivWithin_const
-      funext i j
-      rw [hzj i, hzj j]
-      simp
-    rw [hzero, Matrix.det_zero]
-    simp
-  · rfl
+    Geometry.riemannianDiskAreaDensity g (fun _ : closedDisk => q) z = 0 := by
+  exact Geometry.riemannianDiskAreaDensity_const g q z
 
 theorem hasMinimizingSpanningConformalDisk_constLoops (g : SmoothRiemannianMetric I Q)
     (q : Q) :
     HasMinimizingSpanningConformalDisk (I := I) (Q := Q) g
       (regularLoopConst (I := I) (Q := Q) q) := by
-  have hmap : ⇑(interiorSmoothDiskConst (I := I) (Q := Q) q).map = (fun _ : Disk => q) := rfl
-  have hzero : diskArea g (fun _ : Disk => q) = 0 := by
-    rw [diskArea_eq_riemannianDiskArea]
+  have hmap : ⇑(interiorSmoothDiskConst (I := I) (Q := Q) q).map = (fun _ : closedDisk => q) := rfl
+  have hzero : Geometry.riemannianDiskArea g (fun _ : closedDisk => q) = 0 := by
     exact Geometry.riemannianDiskArea_const g q
   refine ⟨interiorSmoothDiskConst (I := I) (Q := Q) q,
     interiorSmoothDiskConst_isConformal (I := I) (Q := Q) g q,
     interiorSmoothDiskConst_isHarmonic (I := I) (Q := Q) g q, ?_, ?_, ?_, ?_⟩
   · rw [regularLoopConst_toContinuousLoop]
     exact interiorSmoothDiskConst_isSignedWeaklyMonotoneTrace (I := I) (Q := Q) q
-  · have hzeroJ : diskJacobian g (fun _ : Disk => q) = fun _ : ℂ => 0 :=
+  · have hzeroJ : Geometry.riemannianDiskAreaDensity g (fun _ : closedDisk => q) = fun _ : ℂ => 0 :=
       funext (diskJacobian_const g q)
     rw [hmap, hzeroJ]
     exact integrableOn_zero
   · intro w _
     rw [hmap, hzero]
-    exact diskArea_nonneg g w.map
+    exact Geometry.riemannianDiskArea_nonneg g w.map
   · intro w _
     rw [hmap, hzero]
-    exact diskArea_nonneg g w.map
+    exact Geometry.riemannianDiskArea_nonneg g w.map
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Width

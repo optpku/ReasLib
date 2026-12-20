@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/DetectorTiming.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorStirring
 
 namespace OAI
@@ -16,7 +21,7 @@ theorem detectorPhase_before (C L n : ℕ) {t : ℝ}
   have hh : (t - 2 * ((n : ℝ) + 1) - (duration C L n : ℝ)) /
       (duration C L n : ℝ) ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (by linarith) hd.le
-  simp only [detectorPhase, smoothRamp_before (by norm_num : (0 : ℝ) < 1) hh, mul_zero]
+  simp only [detectorPhase, Real.smoothStep.eq_zero (by norm_num : (0 : ℝ) < 1) hh, mul_zero]
 
 theorem detectorPhase_after (C L n : ℕ) {t : ℝ}
     (ht : 2 * ((n : ℝ) + 1) + 2 * (duration C L n : ℝ) ≤ t) :
@@ -26,19 +31,19 @@ theorem detectorPhase_after (C L n : ℕ) {t : ℝ}
       (duration C L n : ℝ) := by
     apply (le_div_iff₀ hd).mpr
     linarith
-  simp only [detectorPhase, smoothRamp_after (by norm_num : (0 : ℝ) < 1) hh, mul_one]
+  simp only [detectorPhase, Real.smoothStep.eq_one (by norm_num : (0 : ℝ) < 1) hh, mul_one]
 
 theorem detectorPhase_hasDerivAt (C L n : ℕ) (t : ℝ) :
     HasDerivAt (detectorPhase C L n) (detectorSpeed C L n t) t := by
-  change HasDerivAt (fun r => ((n : ℝ) + 1) * smoothRamp 0 1
+  change HasDerivAt (fun r => ((n : ℝ) + 1) * Real.smoothStep 0 1
     ((r - 2 * ((n : ℝ) + 1) - (duration C L n : ℝ)) / (duration C L n : ℝ))) _ t
-  have hr := ((smoothRamp_smooth 0 1).differentiable (by simp)
+  have hr := ((Real.smoothStep.contDiff 0 1).differentiable (by simp)
     ((t - 2 * ((n : ℝ) + 1) - (duration C L n : ℝ)) /
       (duration C L n : ℝ))).hasDerivAt
   have ha := (((hasDerivAt_id t).sub_const (2 * ((n : ℝ) + 1))).sub_const
     (duration C L n : ℝ)).div_const (duration C L n : ℝ)
   convert (hr.comp t ha).const_mul ((n : ℝ) + 1) using 1 <;>
-    simp only [detectorSpeed, smoothPulse, Function.comp_def, id_eq,
+    simp only [detectorSpeed, Real.smoothPulse, Function.comp_def, id_eq,
       div_eq_mul_inv, one_mul, mul_assoc, mul_comm]
 
 theorem detectorSourceTerm_after (C L n : ℕ) (y : ℝ × Plane)
@@ -48,7 +53,7 @@ theorem detectorSourceTerm_after (C L n : ℕ) (y : ℝ × Plane)
   have hh : 1 ≤ (y.1 - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ) := by
     apply (le_div_iff₀ hd).mpr
     linarith
-  simp only [detectorSourceTerm, smoothPulse_after (by norm_num : (0 : ℝ) < 1) hh,
+  simp only [detectorSourceTerm, Real.smoothPulse.eq_zero_of_ge (by norm_num : (0 : ℝ) < 1) hh,
     mul_zero, zero_mul]
 
 theorem detector_wait_length (C L n : ℕ) :

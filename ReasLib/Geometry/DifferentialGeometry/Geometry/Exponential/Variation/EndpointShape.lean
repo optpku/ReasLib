@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Jacobi.EndpointPositivity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
@@ -714,7 +720,7 @@ theorem branchEnergy_hess
     intro z hz
     rfl
   obtain ⟨eSmooth, heSmooth, he_eq⟩ :=
-    DifferentialGeometry.exists_contMDiff_eventuallyEq_of_contMDiffOn (I := I) hUopen hqU heU
+    heU.exists_contMDiff_eventuallyEq hUopen hqU
   have hgrad_eq :
       (fun z => gradientFun (I := I) g eSmooth z) =ᶠ[𝓝 q]
         fun z => gradientFun (I := I) g
@@ -901,7 +907,7 @@ theorem branchHess_jacobi
   obtain ⟨U, hUopen, hqU, hrU⟩ :=
     branchRadius_open (I := I) B hu hu_pos
   obtain ⟨rSmooth, hrSmooth, hr_eq⟩ :=
-    DifferentialGeometry.exists_contMDiff_eventuallyEq_of_contMDiffOn (I := I) hUopen hqU hrU
+    hrU.exists_contMDiff_eventuallyEq hUopen hqU
   have hgrad_eq :
       (fun z => gradientFun (I := I) g rSmooth z) =ᶠ[𝓝 q]
         fun z => gradientFun (I := I) g

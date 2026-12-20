@@ -2,14 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Adjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization.Underlying
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.LowerShriek.Basic
-public import ReasLib.CategoryTheory.Sites.Over.Pushforward
+public import ReasLib.CategoryTheory.Sites.AbelianSheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
 public import Mathlib.CategoryTheory.Adjunction.Mates
 import Mathlib.Tactic.CrossRefAttribute

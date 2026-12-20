@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting.Background
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.FirstOrder.Decomposition
@@ -16,7 +22,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral
-  (ccTensorToHs ccToHsLin smoothCcToTensorHs)
+  (ccTensorToHs ccToHsLin )
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -46,7 +52,7 @@ theorem HasLowRegularityBoundsAt.realizeCc
   rw [show (((1 : ℕ) : ℝ) + 1) = 2 by norm_num]
   have heq :
       ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S =
-        smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) S :=
+        ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S :=
     TensorHs.ext (funext fun _ => rfl)
   rw [← heq]
   exact hS

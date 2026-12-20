@@ -2,13 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalProperties.Covers
-import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent.Closure
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Presentation
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+import Mathlib.Algebra.Category.Grp.Abelian
+import Mathlib.Algebra.Category.Grp.EpiMono
+import Mathlib.CategoryTheory.Sites.Abelian
+import ReasLib.CategoryTheory.ObjectProperty.Representatives
+import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

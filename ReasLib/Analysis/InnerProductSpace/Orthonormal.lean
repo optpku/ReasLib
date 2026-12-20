@@ -2,6 +2,7 @@
 Copyright (c) 2026 Wanli Ma. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wanli Ma
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -86,6 +87,20 @@ theorem norm_sq_sum (hv : Orthonormal ℂ v)
         simp [RCLike.conj_mul, pow_two]
   simpa [f] using hReal
 
+section Cofinite
+
+open scoped InnerProductSpace Topology
+
+/-- An orthonormal family converges weakly to zero along the cofinite filter. -/
+theorem tendsto_inner_right_zero_cofinite {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H]
+    [InnerProductSpace 𝕜 H] {f : ι → H} (hf : Orthonormal 𝕜 f) (g : H) :
+    Filter.Tendsto (fun i ↦ inner 𝕜 (f i) g) Filter.cofinite (𝓝 0) := by
+  have h := (hf.inner_products_summable g).tendsto_cofinite_zero
+  apply tendsto_zero_iff_norm_tendsto_zero.mpr
+  simpa only [Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero] using h.sqrt
+
+end Cofinite
+
 section RealSequence
 
 open scoped InnerProductSpace Topology
@@ -96,11 +111,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 vector tend to zero. -/
 theorem tendsto_inner_right_zero {f : ℕ → H} (hf : Orthonormal ℝ f) (g : H) :
     Filter.Tendsto (fun n ↦ ⟪f n, g⟫_ℝ) Filter.atTop (𝓝 0) := by
-  have hsq : Filter.Tendsto (fun n ↦ ‖⟪f n, g⟫_ℝ‖ ^ 2) Filter.atTop (𝓝 0) :=
-    (hf.inner_products_summable g).tendsto_atTop_zero
-  have hnorm : Filter.Tendsto (fun n ↦ ‖⟪f n, g⟫_ℝ‖) Filter.atTop (𝓝 0) := by
-    simpa only [Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero] using hsq.sqrt
-  exact tendsto_zero_iff_norm_tendsto_zero.2 hnorm
+  simpa only [Nat.cofinite_eq_atTop] using hf.tendsto_inner_right_zero_cofinite g
 
 /-- A real orthonormal sequence fails to converge to zero in norm because every term
 has norm one. -/

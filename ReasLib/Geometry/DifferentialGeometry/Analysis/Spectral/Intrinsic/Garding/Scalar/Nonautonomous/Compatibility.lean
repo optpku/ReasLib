@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Nonautonomous.SobolevBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.L2Bound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.LaplacianDifferenceCore
@@ -25,79 +31,74 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-theorem lapDiffHs_eq_A20
+/-- Agreement on the finite spectral core determines the H² → L² operator. -/
+theorem lapHs_A20_of_core
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
-    (T : D.RegularTime) :
-    ∀ᶠ s in 𝓝[Set.Ici (0 : ℝ)] (0 : ℝ),
-      ∀ u : TensorHs (I := I) (M := M) (g_fam (T : ℝ)) 0 0 2,
-        TensorHs.castEquiv (I := I) (M := M)
+    (T : D.RegularTime) (s : ℝ)
+    (hcore : ∀ v : ScalarH2Core (g_fam (T : ℝ)),
+        tensorHsZeroEquivL2
+            (tensorResolventL2_isCompactOperator
+              (g_fam (T : ℝ)) 0 0)
+            (lapDiffA20 g_fam T s v.1) =
+          lapDiffCore (g_fam (T : ℝ))
+            (g_fam ((T : ℝ) - s)) v) :
+      ∀ u : TensorHs (g_fam (T : ℝ)) 0 0 2,
+        TensorHs.castEquiv
             (g := g_fam (T : ℝ)) (r := 0) (s := 0)
             (by norm_num : ((0 : ℕ) : ℝ) = 0)
-            (lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
+            (lapDiffHs (g_fam (T : ℝ))
               (g_fam ((T : ℝ) - s)) 0
-              (TensorHs.castEquiv (I := I) (M := M)
+              (TensorHs.castEquiv
                 (g := g_fam (T : ℝ)) (r := 0) (s := 0)
                 (by norm_num : (2 : ℝ) = ((0 : ℕ) : ℝ) + 2) u)) =
-          lapDiffA20 (I := I) (M := M) g_fam T s u := by
+          lapDiffA20 g_fam T s u := by
   classical
-  obtain ⟨tau, htau, _, _, hHs⟩ :=
-    exists_uniform_lapDiffHs_apply_ccTensorToHs (I := I) (M := M) g_fam hG T
-  have hIcc : Set.Icc (0 : ℝ) tau ∈ 𝓝[Set.Ici (0 : ℝ)] (0 : ℝ) :=
-    Icc_mem_nhdsGE htau
-  have hle : 𝓝[Set.Ici (0 : ℝ)] (0 : ℝ) ≤ 𝓝 (0 : ℝ) :=
-    nhdsWithin_le_nhds
-  have hA20 :=
-    (eventually_lapDiffA20_apply_scalarH2Core (I := I) (M := M) g_fam hG T).filter_mono
-      hle
-  filter_upwards [hIcc, hA20] with s hs hsA20
+  intro u
   let q : SmoothRiemannianMetric I M := g_fam (T : ℝ)
   let h : SmoothRiemannianMetric I M := g_fam ((T : ℝ) - s)
-  let J : TensorHs (I := I) (M := M) q 0 0 2 →L[ℝ]
-      TensorHs (I := I) (M := M) q 0 0 (((0 : ℕ) : ℝ) + 2) :=
-    (TensorHs.castEquiv (I := I) (M := M)
+  let J : TensorHs q 0 0 2 →L[ℝ]
+      TensorHs q 0 0 (((0 : ℕ) : ℝ) + 2) :=
+    (TensorHs.castEquiv
       (g := q) (r := 0) (s := 0)
       (by norm_num : (2 : ℝ) = ((0 : ℕ) : ℝ) + 2)).toContinuousLinearEquiv.toContinuousLinearMap
-  let K : TensorHs (I := I) (M := M) q 0 0 ((0 : ℕ) : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) q 0 0 0 :=
-    (TensorHs.castEquiv (I := I) (M := M)
+  let K : TensorHs q 0 0 ((0 : ℕ) : ℝ) →L[ℝ]
+      TensorHs q 0 0 0 :=
+    (TensorHs.castEquiv
       (g := q) (r := 0) (s := 0)
       (by norm_num : ((0 : ℕ) : ℝ) = 0)).toContinuousLinearEquiv.toContinuousLinearMap
-  let L := K.comp ((lapDiffHs (I := I) (M := M) q h 0).comp J)
-  let R := lapDiffA20 (I := I) (M := M) g_fam T s
-  intro u
+  let L := K.comp ((lapDiffHs q h 0).comp J)
+  let R := lapDiffA20 g_fam T s
   change L u = R u
   have hdense : DenseRange
-      (ScalarH2Core (I := I) (M := M) q).subtype :=
+      (ScalarH2Core q).subtype :=
     (tensorHsFiniteSupportSubmodule_dense
-      (I := I) (M := M) (g := q) (r := 0) (s := 0) (σ := 2)).denseRange_val
+      (g := q) (r := 0) (s := 0) (σ := 2)).denseRange_val
   have heq :
-      L ∘ (ScalarH2Core (I := I) (M := M) q).subtype =
-        R ∘ (ScalarH2Core (I := I) (M := M) q).subtype := by
+      L ∘ (ScalarH2Core q).subtype =
+        R ∘ (ScalarH2Core q).subtype := by
     funext v
     let U : SmoothCcTensor q 0 0 :=
-      tensorHsSmoothRepr (I := I) (M := M) v.1 v.2
+      tensorHsSmoothRepr v.1 v.2
     have hrepr :
-        ccTensorToHs (I := I) (M := M) q 0 2 U = v.1 := by
+        ccTensorToHs q 0 2 U = v.1 := by
       simpa only [U, ccToHsLin_apply] using
-        (ccToHsLin_repr (I := I) (M := M) q 0
+        (ccToHsLin_repr q 0
           (show (0 : ℝ) ≤ 2 by norm_num) v.1 v.2)
     change L v.1 = R v.1
     rw [← hrepr]
     have hJ :
-        J (ccTensorToHs (I := I) (M := M) q 0 2 U) =
-          ccTensorToHs (I := I) (M := M) q 0 (((0 : ℕ) : ℝ) + 2) U := by
+        J (ccTensorToHs q 0 2 U) =
+          ccTensorToHs q 0 (((0 : ℕ) : ℝ) + 2) U := by
       apply TensorHs.ext
       funext i
       rfl
-    rw [show L (ccTensorToHs (I := I) (M := M) q 0 2 U) =
-        ccTensorToHs (I := I) (M := M) q 0 0
-          (scalarLapDiffCc (I := I) q h U) by
-      change K (lapDiffHs (I := I) (M := M) q h 0
-          (J (ccTensorToHs (I := I) (M := M) q 0 2 U))) = _
-      rw [hJ]
-      rw [hHs 0 s hs U]
+    rw [show L (ccTensorToHs q 0 2 U) =
+        ccTensorToHs q 0 0
+          (scalarLapDiffCc q h U) by
+      change K (lapDiffHs q h 0
+          (J (ccTensorToHs q 0 2 U))) = _
+      rw [hJ, lapDiffHs_apply_ccTensorToHs]
       apply TensorHs.ext
       funext i
       rfl]
@@ -106,15 +107,34 @@ theorem lapDiffHs_eq_A20
     rw [ccTensorToHs_coeff]
     have hc := congrArg
       (fun Z : TensorL2 0 0 q =>
-        tensorL2Coeff (I := I) (M := M)
+        tensorL2Coeff
           (tensorResolventL2_isCompactOperator
-            (I := I) (M := M) q 0 0) Z i)
-      (hsA20 v)
+            q 0 0) Z i)
+      (hcore v)
     simp only [tensorHsZeroEquivL2_tensorL2Coeff] at hc
-    rw [lapDiffCore_eq_cc (I := I) (M := M)] at hc
+    rw [lapDiffCore_eq_cc] at hc
     simpa only [R, q, h, U, hrepr] using hc.symm
   have hfun := hdense.equalizer L.continuous R.continuous heq
   exact congr_fun hfun u
+theorem lapDiffHs_eq_A20
+    {D : RealTimeInterval}
+    (g_fam : ℝ → SmoothRiemannianMetric I M)
+    (hG : MetricFamilySmoothOn D g_fam)
+    (T : D.RegularTime) :
+    ∀ᶠ s in 𝓝[Set.Ici (0 : ℝ)] (0 : ℝ),
+      ∀ u : TensorHs (g_fam (T : ℝ)) 0 0 2,
+        TensorHs.castEquiv
+            (g := g_fam (T : ℝ)) (r := 0) (s := 0)
+            (by norm_num : ((0 : ℕ) : ℝ) = 0)
+            (lapDiffHs (g_fam (T : ℝ))
+              (g_fam ((T : ℝ) - s)) 0
+              (TensorHs.castEquiv
+                (g := g_fam (T : ℝ)) (r := 0) (s := 0)
+                (by norm_num : (2 : ℝ) = ((0 : ℕ) : ℝ) + 2) u)) =
+          lapDiffA20 g_fam T s u := by
+  filter_upwards [(eventually_lapDiffA20_apply_scalarH2Core g_fam hG T).filter_mono
+    (nhdsWithin_le_nhds : 𝓝[Set.Ici (0 : ℝ)] (0 : ℝ) ≤ 𝓝 (0 : ℝ))] with s hs
+  exact lapHs_A20_of_core g_fam T s hs
 
 end DifferentialGeometry.Analysis.Spectral
 

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.AffineOrientation
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.BoundaryExtension
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
@@ -6,9 +12,9 @@ import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.ManifoldCo
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 import ReasLib.Geometry.DifferentialGeometry.Topology.SimplicialComplex.Incidence
 import ReasLib.Geometry.DifferentialGeometry.Topology.SphereSeparation.PermutationDeletion
-import Mathlib.Data.Fin.SuccPredOrder
-import Mathlib.Data.Prod.Lex
-import Mathlib.Data.Sum.Order
+import Mathlib.Order.SuccPred.Fin
+import Mathlib.Order.Prod.Lex.Basic
+import Mathlib.Order.Sum.Order
 
 open Set
 

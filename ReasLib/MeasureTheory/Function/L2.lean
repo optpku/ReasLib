@@ -2,6 +2,9 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team, Yifan Bai, Wanli Ma, Zichen Wang
+Integration reference: https://github.com/optpku/ReasBook
+Integration reference: https://github.com/qinz1yang/differential-geometry
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +12,9 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 public import ReasLib.MeasureTheory.Function.LpSeminorm
+public import Mathlib.MeasureTheory.Integral.Average
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -17,7 +22,7 @@ import Mathlib.Tactic.Linarith
 
 The real `L²` inner product is the integral of the pointwise product.
 The squared `L²` norm is the integral of the pointwise square for real
-functions and of the squared pointwise norm for complex functions.
+functions and of the squared pointwise norm for general normed groups.
 These identities give formulas for the distance between classes in terms
 of their representatives and for the seminorm of a representative.
 
@@ -33,16 +38,22 @@ namespace MeasureTheory.L2
 
 open scoped MeasureTheory InnerProductSpace
 
-/-- The square of the norm of a complex-valued L² function equals the integral
-of its pointwise squared norm. -/
-theorem norm_sq_eq_integral_norm_sq {α : Type*} [MeasurableSpace α]
-    {μ : MeasureTheory.Measure α} (g : MeasureTheory.Lp ℂ 2 μ) :
+/-- The squared L² norm is the integral of the pointwise squared norm,
+even when the target group has no inner product. -/
+theorem norm_sq_eq_integral_norm_sq {α E : Type*} [MeasurableSpace α]
+    [NormedAddCommGroup E] {μ : Measure α} (g : Lp E 2 μ) :
     ‖g‖ ^ 2 = ∫ x, ‖g x‖ ^ 2 ∂μ := by
-  have hinner :=
-    congr_arg RCLike.re (MeasureTheory.L2.inner_def (𝕜 := ℂ) g g)
-  rw [← integral_re] at hinner
-  · simpa only [← norm_sq_eq_re_inner] using hinner
-  · exact MeasureTheory.L2.integrable_inner g g
+  rw [(Lp.memLp g).integral_norm_sq_eq_eLpNorm_toReal_sq, Lp.norm_def]
+
+/-- Squared distance computed on any pair of representatives. -/
+theorem norm_sub_sq_eq_integral_norm_sub_sq {α E : Type*} [MeasurableSpace α]
+    [NormedAddCommGroup E] {μ : Measure α} {f g : Lp E 2 μ} {F G : α → E}
+    (hf : f =ᵐ[μ] F) (hg : g =ᵐ[μ] G) :
+    ‖f - g‖ ^ 2 = ∫ x, ‖F x - G x‖ ^ 2 ∂μ := by
+  rw [norm_sq_eq_integral_norm_sq]
+  refine integral_congr_ae ?_
+  filter_upwards [hf, hg, Lp.coeFn_sub f g] with x hfx hgx hx
+  rw [hx, Pi.sub_apply, hfx, hgx]
 
 /-- The canonical inner product of two real-valued L² functions is the integral of
 their pointwise product. -/
@@ -63,20 +74,14 @@ theorem norm_eq_sqrt_integral_sq {α : Type*} [MeasurableSpace α] {μ : Measure
 /-- The squared norm of a real-valued L² function is the integral of its pointwise square. -/
 theorem norm_sq_eq_integral_sq {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure[m0] Ω}
     (f : Lp ℝ 2 μ) : ‖f‖ ^ 2 = ∫ ω, (f ω) ^ 2 ∂μ := by
-  rw [← real_inner_self_eq_norm_sq, inner_eq_integral_mul f f]
-  simp only [pow_two]
+  simpa only [Real.norm_eq_abs, sq_abs] using norm_sq_eq_integral_norm_sq f
 
 /-- The squared L² norm of the difference of two real-valued L² functions is the integral
 of the squared difference of any almost-everywhere representatives `F` and `G`. -/
 theorem norm_sub_sq_eq_integral_sq {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure[m0] Ω}
     {f g : Lp ℝ 2 μ} {F G : Ω → ℝ} (hf : f =ᵐ[μ] F) (hg : g =ᵐ[μ] G) :
     ‖f - g‖ ^ 2 = ∫ ω, (F ω - G ω) ^ 2 ∂μ := by
-  calc
-    ‖f - g‖ ^ 2 = ∫ ω, ((f - g) ω) ^ 2 ∂μ := norm_sq_eq_integral_sq (f - g)
-    _ = ∫ ω, (F ω - G ω) ^ 2 ∂μ := by
-      refine integral_congr_ae ?_
-      filter_upwards [hf, hg, Lp.coeFn_sub f g] with ω hfω hgω hsub
-      rw [hsub, Pi.sub_apply, hfω, hgω]
+  simpa only [Real.norm_eq_abs, sq_abs] using norm_sub_sq_eq_integral_norm_sub_sq hf hg
 
 /-- For a positive endpoint `T` and a real inner product space `H`, the canonical inner
 product on `L²([0, T]; H)` is the Lebesgue integral over `[0, T]` of the pointwise
@@ -240,6 +245,114 @@ theorem MemLp.false_of_constant_pos_orthonormal_secondMoment
     simpa [mul_comm] using hmul
   have hle := hpartial N
   linarith
+
+/-- Subtracting the mean removes exactly the energy of the constant part.
+The formulation with an integral equality includes the zero measure. -/
+theorem MemLp.integral_norm_sub_sq_of_integral_eq_smul {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    {X : Type*} [MeasurableSpace X] {ν : Measure X} [IsFiniteMeasure ν]
+    {f : X → H} (hf : MemLp f 2 ν) {x : H}
+    (hx : ∫ y, f y ∂ν = ν.real Set.univ • x) :
+    ∫ y, ‖f y - x‖ ^ 2 ∂ν = (∫ y, ‖f y‖ ^ 2 ∂ν) - ν.real Set.univ * ‖x‖ ^ 2 := by
+  have hi := hf.integrable (by norm_num)
+  have hi₂ := (memLp_two_iff_integrable_sq_norm hf.aestronglyMeasurable).mp hf
+  have hix := (hi.const_inner (𝕜 := ℝ) x).const_mul 2
+  have hd : Integrable (fun y => ‖f y‖ ^ 2 - 2 * ⟪x, f y⟫_ℝ) ν := hi₂.sub hix
+  simp_rw [norm_sub_sq_real, real_inner_comm x _]
+  rw [integral_add hd (integrable_const _), integral_sub hi₂ hix,
+    integral_const_mul, integral_inner hi, hx, real_inner_smul_right,
+    real_inner_self_eq_norm_sq, integral_const, smul_eq_mul]
+  ring
+
+/-- Orthogonal decomposition into deviation from the average and a constant,
+valid also when the measure is zero. -/
+theorem MemLp.integral_norm_sub_average_sq_eq
+    {X F : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+    {f : X → F} (hf : MemLp f 2 μ) (c : F) :
+    (∫ x, ‖f x - ⨍ y, f y ∂μ‖ ^ 2 ∂μ) =
+      (∫ x, ‖f x - c‖ ^ 2 ∂μ) - μ.real Set.univ * ‖(⨍ y, f y ∂μ) - c‖ ^ 2 := by
+  have he : (∫ x, f x - c ∂μ) = μ.real Set.univ • ((⨍ y, f y ∂μ) - c) := by
+    rw [integral_sub (hf.integrable (by norm_num)) (integrable_const _), smul_sub,
+      ← integral_const, ← integral_const, integral_average]
+  have h : MemLp (fun x => f x - c) 2 μ := hf.sub (memLp_const c)
+  simpa only [sub_sub_sub_cancel_right] using h.integral_norm_sub_sq_of_integral_eq_smul he
+
+theorem MemLp.integral_sub_average_sq_eq {X : Type*} [MeasurableSpace X]
+    {μ : Measure X} [IsFiniteMeasure μ] {f : X → ℝ} (hf : MemLp f 2 μ) :
+    (∫ x, (f x - ⨍ y, f y ∂μ) ^ 2 ∂μ) =
+      (∫ x, f x ^ 2 ∂μ) - μ.real Set.univ * (⨍ y, f y ∂μ) ^ 2 := by
+  simpa only [sub_zero, Real.norm_eq_abs, sq_abs] using hf.integral_norm_sub_average_sq_eq 0
+
+/-- Total pairwise squared distance is twice the mass times the centered energy.
+The identity also holds when the measure vanishes. -/
+theorem MemLp.integral_integral_norm_sub_sq
+    {X H : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    {f : X → H} (hf : MemLp f 2 μ) :
+    (∫ x, ∫ y, ‖f x - f y‖ ^ 2 ∂μ ∂μ) =
+      2 * μ.real Set.univ * ∫ x, ‖f x - ⨍ y, f y ∂μ‖ ^ 2 ∂μ := by
+  let a := ⨍ y, f y ∂μ
+  have ha : MemLp (fun x => f x - a) 2 μ := hf.sub (memLp_const a)
+  have hi := (memLp_two_iff_integrable_sq_norm ha.aestronglyMeasurable).mp ha
+  have he (x : X) : ∫ y, ‖f x - f y‖ ^ 2 ∂μ =
+      (∫ y, ‖f y - a‖ ^ 2 ∂μ) + μ.real Set.univ * ‖f x - a‖ ^ 2 := by
+    simpa only [a, norm_sub_rev (f x)] using
+      (eq_sub_iff_add_eq.mp (hf.integral_norm_sub_average_sq_eq (f x))).symm
+  simp_rw [he]
+  rw [integral_add (integrable_const _) (hi.const_mul _), integral_const, integral_const_mul,
+    smul_eq_mul, two_mul, add_mul]
+
+theorem MemLp.integral_norm_sub_average_sq_le
+    {X F : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+    {f : X → F} (hf : MemLp f 2 μ) (c : F) :
+    (∫ x, ‖f x - ⨍ y, f y ∂μ‖ ^ 2 ∂μ) ≤ ∫ x, ‖f x - c‖ ^ 2 ∂μ := by
+  rw [hf.integral_norm_sub_average_sq_eq c]
+  exact sub_le_self _ (by positivity)
+
+theorem MemLp.integral_norm_sub_sq_le_two_difference_add
+    {X F : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
+    [NormedAddCommGroup F] {f g : X → F}
+    (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (c : F) :
+    (∫ x, ‖f x - c‖ ^ 2 ∂μ) ≤
+      2 * (∫ x, ‖f x - g x‖ ^ 2 ∂μ) + 2 * ∫ x, ‖g x - c‖ ^ 2 ∂μ := by
+  have hdiff : Integrable (fun x => ‖f x - g x‖ ^ 2) μ := (hf.sub hg).norm.integrable_sq
+  have hgc : Integrable (fun x => ‖g x - c‖ ^ 2) μ := (hg.sub (memLp_const c)).norm.integrable_sq
+  rw [← integral_const_mul, ← integral_const_mul,
+    ← integral_add (hdiff.const_mul 2) (hgc.const_mul 2)]
+  apply integral_mono_ae (hf.sub (memLp_const c)).norm.integrable_sq
+    ((hdiff.const_mul 2).add (hgc.const_mul 2))
+  filter_upwards with x
+  have hn : ‖f x - c‖ ≤ ‖f x - g x‖ + ‖g x - c‖ := by
+    simpa only [sub_add_sub_cancel] using norm_add_le (f x - g x) (g x - c)
+  change ‖f x - c‖ ^ 2 ≤ 2 * ‖f x - g x‖ ^ 2 + 2 * ‖g x - c‖ ^ 2
+  nlinarith [sq_nonneg (‖f x - g x‖ - ‖g x - c‖), norm_nonneg (f x - c),
+    norm_nonneg (f x - g x), norm_nonneg (g x - c)]
+
+/-- Transfer a square-integral estimate to a nearby function. The small
+measure can be any measure dominated by the one controlling the error. -/
+theorem MemLp.integral_norm_sub_sq_le_of_comparison
+    {X F : Type*} [MeasurableSpace X] {μ ν : Measure X}
+    [IsFiniteMeasure μ] [IsFiniteMeasure ν] [NormedAddCommGroup F]
+    {f g : X → F} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (hν : ν ≤ μ)
+    {a p : F} {t K : ℝ} (ht : 0 ≤ t) (hK : 4 * t ≤ K)
+    (h : (∫ x, ‖g x - a‖ ^ 2 ∂ν) ≤ t * ∫ x, ‖g x - p‖ ^ 2 ∂μ) :
+    (∫ x, ‖f x - a‖ ^ 2 ∂ν) ≤
+      K * (∫ x, ‖f x - p‖ ^ 2 ∂μ) + (2 + K) * ∫ x, ‖f x - g x‖ ^ 2 ∂μ := by
+  have hd : (∫ x, ‖f x - g x‖ ^ 2 ∂ν) ≤ ∫ x, ‖f x - g x‖ ^ 2 ∂μ :=
+    integral_mono_measure hν (Filter.Eventually.of_forall fun _ => sq_nonneg _)
+      (hf.sub hg).norm.integrable_sq
+  have hr := hg.integral_norm_sub_sq_le_two_difference_add hf p
+  simp_rw [norm_sub_rev (g _) (f _)] at hr
+  refine ((hf.mono_measure hν).integral_norm_sub_sq_le_two_difference_add
+    (hg.mono_measure hν) a).trans ?_
+  have hc := h.trans (mul_le_mul_of_nonneg_left hr ht)
+  have he := mul_le_mul_of_nonneg_right hK
+    (show 0 ≤ ∫ x, ‖f x - p‖ ^ 2 ∂μ from integral_nonneg fun _ => sq_nonneg _)
+  have hf := mul_le_mul_of_nonneg_right hK
+    (show 0 ≤ ∫ x, ‖f x - g x‖ ^ 2 ∂μ from integral_nonneg fun _ => sq_nonneg _)
+  linarith only [hd, hc, he, hf]
 
 end MeasureTheory
 

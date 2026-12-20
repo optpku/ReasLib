@@ -1,8 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.ZeroTraceExtension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.CoordinateBox
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 
 noncomputable section
 open Manifold Set Filter MeasureTheory
@@ -293,10 +299,8 @@ theorem exists_local_harmonic_replacement_metric_comparison_of_minimizing_sequen
           (WithLp.toLp 2 (fun k => (hh k).weakGrad x j))
           (WithLp.toLp 2 (fun k => (hh k).weakGrad x j)) := by
   let K := {y : EuclideanSpace ℝ κ | ∀ k, |y k| ≤ C k}
-  obtain ⟨T, hT, hTc, hTeq⟩ :=
-    exists_contDiff_compactSupport_extension_on_isCompact (isCompact_coordinate_box C) hUc hbox hβ
-  obtain ⟨L, hL⟩ := (hT.continuous_fderiv (by simp)).bounded_above_of_compact_support
-    (hTc.fderiv (𝕜 := ℝ))
+  obtain ⟨T, hT, _, hTeq, L, _, hL⟩ :=
+    hβ.exists_extension_fderiv_le (isCompact_coordinate_box C) hUc hbox (by simp)
   have hTeqAt (y : EuclideanSpace ℝ κ) (hy : y ∈ K) : T =ᶠ[𝓝 y] β :=
     hTeq.filter_mono (nhds_le_nhdsSet hy)
   have hTw : (fun x => T (z x)) =ᵐ[volume.restrict (Metric.ball b a)] w := by

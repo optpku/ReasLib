@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -431,7 +432,7 @@ private lemma mem_interior_nonnegativeIntegerFreeCounterexample_of_strict
       fun_prop
     have hcoord : Continuous fun y : Fin 2 → ℝ ↦ y 0 := by
       fun_prop
-    simpa only [U, Set.setOf_and] using
+    simpa only [U, Set.ofPred_and] using
       (isOpen_lt continuous_const hlinear).inter
         ((isOpen_lt hlinear continuous_const).inter (isOpen_lt hcoord continuous_const))
   have hUSubset : U ⊆ nonnegativeIntegerFreeCounterexample := by
@@ -444,7 +445,7 @@ private lemma mem_interior_nonnegativeIntegerFreeCounterexample_of_strict
 private lemma nonnegativeIntegerFreeCounterexample_convex :
     Convex ℝ nonnegativeIntegerFreeCounterexample := by
   intro x hx y hy a b ha hb hab
-  simp only [nonnegativeIntegerFreeCounterexample, Set.mem_setOf_eq] at hx hy ⊢
+  simp only [nonnegativeIntegerFreeCounterexample, Set.mem_ofPred_eq] at hx hy ⊢
   have hlowerX : 0 ≤ a * (x 0 + 2 * x 1) := mul_nonneg ha hx.1
   have hlowerY : 0 ≤ b * (y 0 + 2 * y 1) := mul_nonneg hb hy.1
   have hupperX : a * (x 0 + 2 * x 1) ≤ a * 2 :=
@@ -592,7 +593,7 @@ lemma nonnegativeIntegerFreeCounterexample_maximal :
           fun_prop
         have hUOpen : IsOpen U := by
           -- The two strict slab inequalities form an open neighborhood of the facet witness.
-          simpa only [U, Set.setOf_and] using
+          simpa only [U, Set.ofPred_and] using
             (isOpen_lt continuous_const hlinear).inter
               (isOpen_lt hlinear continuous_const)
         have hzU : z ∈ U := by
@@ -629,7 +630,7 @@ lemma nonnegativeIntegerFreeCounterexample_maximal :
           fun_prop
         have hUOpen : IsOpen U := by
           -- The lower slab and right-hand inequalities are strict at the upper witness.
-          simpa only [U, Set.setOf_and] using
+          simpa only [U, Set.ofPred_and] using
             (isOpen_lt continuous_const hlinear).inter
               (isOpen_lt hcoord continuous_const)
         have hzU : z ∈ U := by
@@ -666,7 +667,7 @@ lemma nonnegativeIntegerFreeCounterexample_maximal :
         fun_prop
       have hUOpen : IsOpen U := by
         -- The upper slab and right-hand inequalities are strict at the lower witness.
-        simpa only [U, Set.setOf_and] using
+        simpa only [U, Set.ofPred_and] using
           (isOpen_lt hlinear continuous_const).inter
             (isOpen_lt hcoord continuous_const)
       have hzU : z ∈ U := by

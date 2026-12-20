@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRicciAlgebra
 
 set_option autoImplicit false
@@ -11,32 +17,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators
-
-private def surfaceRmSlotsEquiv :
-    (Fin 4 → Fin 2) ≃ (((Fin 2 × Fin 2) × Fin 2) × Fin 2) where
-  toFun f := (((f 0, f 1), f 2), f 3)
-  invFun p := slots4 p.1.1.1 p.1.1.2 p.1.2 p.2
-  left_inv f := by
-    funext a
-    fin_cases a <;> simp [slots4]
-  right_inv p := by
-    rcases p with ⟨⟨⟨i, j⟩, k⟩, l⟩
-    simp [slots4]
-
-private theorem surfaceRm_sum_slots (F : (Fin 4 → Fin 2) → ℝ) :
-    (∑ a : Fin 4 → Fin 2, F a) =
-      ∑ i : Fin 2, ∑ j : Fin 2, ∑ k : Fin 2, ∑ l : Fin 2, F (slots4 i j k l) := by
-  classical
-  rw [Fintype.sum_equiv surfaceRmSlotsEquiv F
-    (fun p : (((Fin 2 × Fin 2) × Fin 2) × Fin 2) =>
-      F (slots4 p.1.1.1 p.1.1.2 p.1.2 p.2))]
-  · repeat rw [Fintype.sum_prod_type]
-  · intro a
-    have hslots :
-        slots4 (surfaceRmSlotsEquiv a).1.1.1 (surfaceRmSlotsEquiv a).1.1.2
-          (surfaceRmSlotsEquiv a).1.2 (surfaceRmSlotsEquiv a).2 = a :=
-      surfaceRmSlotsEquiv.left_inv a
-    rw [hslots]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
@@ -113,7 +93,7 @@ theorem metricRm_normSq_eq_scalar_sq_of_finrank_two
     fin_cases a <;> simp [slots4, vec4]
   have hnorm : normSq0S (I := I) g x 4 Rm = 4 * K ^ 2 := by
     rw [normSq0S_identity_eq_sum_sq (I := I) g x 4 basis hinv Rm,
-      surfaceRm_sum_slots]
+      sum_slots4]
     simp_rw [hcomponent]
     simp only [Fin.sum_univ_two, hfirstZero, hlastZero, h1010, h0101, h0110]
     dsimp only [K]

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.SecondOrder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.Symmetry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nonautonomous.L2.Realization
@@ -282,7 +288,7 @@ theorem low_radial_retractions_fix_maximal_regularity_solution
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ T ρ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2
         (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
@@ -349,7 +355,7 @@ theorem low_radial_retractions_fix_maximal_regularity_solution
 def deTurckRemainderOnSmoothCoreAt (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) {R δ : ℝ}
     (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ) :
     smoothCore (I := I) (M := M) g₀ R →
@@ -361,7 +367,7 @@ def deTurckRemainderOnSmoothCoreAt (g₀ g_bg : SmoothRiemannianMetric I M) (a :
 theorem deTurckRemainderOnSmoothCoreAt_one (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ) :
     deTurckRemainderOnSmoothCoreAt (I := I) (M := M) g₀ g_bg 1 hδ hreal =
@@ -378,12 +384,12 @@ theorem deTurckSmoothN_incl (g₀ g_bg : SmoothRiemannianMetric I M)
       deTurckSmoothN (I := I) (M := M) g₀ g_bg a S hδ_lt hδ := by
   rw [smoothN_eq_embed (I := I) (M := M) g₀ g_bg b S hδ_lt hδ,
     smoothN_eq_embed (I := I) (M := M) g₀ g_bg a S hδ_lt hδ,
-    tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀ hab]
+    tensorHsInclusion_ccTensorToHs (I := I) (M := M) g₀ 2 hab]
 
 theorem coreNAt_incl (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     {a b : ℕ} (hab : (a : ℝ) ≤ (b : ℝ)) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (x : smoothCore (I := I) (M := M) g₀ R) :
@@ -396,7 +402,7 @@ theorem included_high_order_forcing_eq_deTurck_remainder_ae
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ T σ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2
         (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
@@ -420,7 +426,7 @@ theorem high_order_forcing_eq_lifted_deTurck_remainder_ae
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ T σ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2
         (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)

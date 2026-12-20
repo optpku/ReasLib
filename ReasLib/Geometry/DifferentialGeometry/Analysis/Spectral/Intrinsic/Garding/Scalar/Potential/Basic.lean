@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.Core
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
@@ -474,17 +480,7 @@ theorem scalarPotHs_app
     simp only [ccToHsLin_apply]
     rw [scalarPotHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs, app_scalarCc]
 
-private theorem ccHs_inc
-    (q : SmoothRiemannianMetric I M) {τ σ : Real} (hτσ : τ ≤ σ)
-    (U : SmoothCcTensor q 0 0) :
-    tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0) hτσ
-        (ccTensorToHs (I := I) (M := M) q 0 σ U) =
-      ccTensorToHs (I := I) (M := M) q 0 τ U := by
-  apply TensorHs.ext
-  funext i
-  simp only [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
-
-private theorem scalarPotH0_cc
+theorem scalarPotH0_apply_ccTensorToHs
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯)
     (U : SmoothCcTensor q 0 0) :
     scalarPotH0 (I := I) (M := M) q ζ
@@ -526,7 +522,7 @@ private theorem scalarPotH0_cc
               hn1 v.1 =
             ccTensorToHs (I := I) (M := M) q 0 ((1 : ℕ) : Real) S := by
         rw [← hrepr]
-        exact ccHs_inc (I := I) (M := M) q hn1 S
+        exact tensorHsInclusion_ccTensorToHs q 0 hn1 S
       calc
         scalarPotH0 (I := I) (M := M) q ζ v.1 =
             (tensorHsZeroEquivL2 (I := I) (M := M)
@@ -541,7 +537,7 @@ private theorem scalarPotH0_cc
         _ = tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
               h0n
               (ccTensorToHs (I := I) (M := M) q 0 ((1 : ℕ) : Real) W) :=
-          (ccHs_inc (I := I) (M := M) q
+          (tensorHsInclusion_ccTensorToHs q 0
             h0n W).symm
         _ = tensorHsInclusion (I := I) (M := M) (g := q) (r := 0) (s := 0)
               h0n
@@ -567,11 +563,11 @@ private theorem scalarPotH0_cc
         h0n
         (ccTensorToHs (I := I) (M := M) q 0 ((1 : ℕ) : Real)
           (scalarSmul (I := I) (M := M) q 0 0 ζ U)) := by
-      rw [ccHs_inc (I := I) (M := M) q hn1,
+      rw [tensorHsInclusion_ccTensorToHs q 0 hn1,
         scalarPotHs_apply_ccTensorToHs]
     _ = ccTensorToHs (I := I) (M := M) q 0 0
         (scalarSmul (I := I) (M := M) q 0 0 ζ U) :=
-      ccHs_inc (I := I) (M := M) q h0n _
+      tensorHsInclusion_ccTensorToHs q 0 h0n _
 
 theorem scalarPotHs_inc
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯)
@@ -599,9 +595,9 @@ theorem scalarPotHs_inc
   · intro U
     simp only [ccToHsLin_apply]
     rw [scalarPotHs_apply_ccTensorToHs,
-      ccHs_inc (I := I) (M := M) q h0m,
-      ccHs_inc (I := I) (M := M) q hm,
-      scalarPotH0_cc]
+      tensorHsInclusion_ccTensorToHs q 0 h0m,
+      tensorHsInclusion_ccTensorToHs q 0 hm,
+      scalarPotH0_apply_ccTensorToHs]
 
 theorem scalarPotHs_uniform
     (q : SmoothRiemannianMetric I M)

@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Shimura.IntegralModel.UniversalPoints
 
 set_option autoImplicit false
@@ -97,7 +102,7 @@ lemma UniversalFamily.congruence_step {E k d d₀} [Field E] [CMBase E] {D R} [H
   choose ν _ W using fun {A A'} (h : (Φ A').range = _) ↦
     exists_factor_through_isogeny (g A) _ fun B ↦ fun u hu ↦ by
     have H C := (exists_ker_parameter e.fullStructure b₀ hb co _ _ (Y (by
-      simpa using congr(b₀.isGroupBaseChange.pointEquiv $(K hu)))) (nullstellensatz_exists_le_ker
+      simpa using congr(b₀.isGroupBaseChange.pointEquiv $(K hu)))) (Ideal.exists_le_ker_of_finiteType
       bot_ne_top).choose).choose_spec.2 (ψ C) ⟨_, hσ.injOn.injective.codRestrict
       fun x : C ↦ σ₂.le ⟨x, rfl⟩⟩ _ ((F C).1 (specOver k B)) (comp_absFrobenius _ (.mk _) (𝟙 _))
     simpa [← Hg, ← map_smul, ← ModuleObj.comp_smul, κ] using ((H A').2 · <| by erw [← pow_mul, M, h,

@@ -1,6 +1,12 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Distribution.WeakDerivative
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Product
 
 noncomputable section
@@ -43,7 +49,7 @@ theorem exists_lp_product_weakPartial
   filter_upwards [hweak, hAsmooth, hslices u,
     hslices v, Measure.ae_ae_of_ae_prod hF.coeFn_toLp]
     with t ht hAt hut hvt hFt
-  have hw := ht.mul_contDiffOn hΩ hAt (hut.locallyIntegrable hp)
+  have hw := HasWeakDerivOn.mul_contDiffOn hΩ ht hAt (hut.locallyIntegrable hp)
     (hvt.locallyIntegrable hp)
   intro φ hφ hφc hφs
   have he := hw φ hφ hφc hφs

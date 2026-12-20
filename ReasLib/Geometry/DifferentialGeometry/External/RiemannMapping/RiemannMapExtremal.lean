@@ -2,6 +2,8 @@
 Copyright (c) 2026 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/urkud/mathlib4
 -/
 import ReasLib.Geometry.DifferentialGeometry.External.RiemannMapping.RiemannMapIncrease
 import ReasLib.Geometry.DifferentialGeometry.External.RiemannMapping.HurwitzInjectivity

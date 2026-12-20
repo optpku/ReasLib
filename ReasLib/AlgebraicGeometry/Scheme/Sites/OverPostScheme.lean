@@ -2,12 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.InGroupoids
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Fibers
+public import ReasLib.CategoryTheory.Fibered.InheritedTopology
+public import ReasLib.CategoryTheory.Sites.Precoverage.CoverLifting
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 
 /-!
 # Localizing a groupoid fibration at an object

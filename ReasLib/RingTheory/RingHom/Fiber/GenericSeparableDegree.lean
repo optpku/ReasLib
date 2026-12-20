@@ -2,12 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.FieldTheory.SeparableDegree
-public import ReasLib.RingTheory.Henselian.StrictHenselization.BaseChange.AtPrime.QuasiFinite
+public import ReasLib.RingTheory.Henselian.StrictHenselization
+public import ReasLib.RingTheory.Localization.AtPrime.LocalTarget
+public import ReasLib.RingTheory.RingHom.Local.Residue
+public import ReasLib.RingTheory.Henselian.Finite
+public import ReasLib.RingTheory.QuasiFinite.Localization
+public import ReasLib.RingTheory.LocalRing.ResidueField.Map
 
 /-!
 # Generic separable degrees of finite local-ring comparisons

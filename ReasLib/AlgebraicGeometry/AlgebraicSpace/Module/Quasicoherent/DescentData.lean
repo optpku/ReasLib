@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,8 +11,16 @@ public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 public import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
 public import ReasLib.CategoryTheory.Sites.Descent.DescentDataPrime.OfIso
 public import ReasLib.CategoryTheory.Limits.ChosenPullback.Canonical
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Quasicoherent
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pseudofunctor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 
 /-!
 # Quasi-coherent descent data on algebraic spaces

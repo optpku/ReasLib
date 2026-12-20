@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.LinearAlgebra.Determinant.Product
 import ReasLib.Geometry.DifferentialGeometry.Topology.VectorField.Collar.CollarExtension
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Basic.Sign.Basic
@@ -54,18 +61,13 @@ private theorem det_prod_fst_add_snd [FiniteDimensional ℝ E]
     LinearMap.det (((A.comp (fst ℝ E ℝ)).prod
       (ℓ.comp (fst ℝ E ℝ) + c • snd ℝ E ℝ)).toLinearMap) =
       LinearMap.det A.toLinearMap * c := by
-  classical
-  let B := Module.finBasis ℝ E
-  let e := Module.Basis.singleton Unit ℝ
   let L := (A.comp (fst ℝ E ℝ)).prod (ℓ.comp (fst ℝ E ℝ) + c • snd ℝ E ℝ)
-  have hmatrix : LinearMap.toMatrix (B.prod e) (B.prod e) L.toLinearMap =
-      Matrix.fromBlocks (LinearMap.toMatrix B B A.toLinearMap) 0
-        (LinearMap.toMatrix B e ℓ.toLinearMap)
-        (LinearMap.toMatrix e e (LinearMap.mulLeft ℝ c)) := by
-    ext (i | i) (j | j) <;> simp [LinearMap.toMatrix, L]
+  have hs : LinearMap.snd ℝ E ℝ ∘ₗ L.toLinearMap ∘ₗ LinearMap.inr ℝ E ℝ =
+      LinearMap.mulLeft ℝ c := by
+    ext
+    simp [L]
   change LinearMap.det L.toLinearMap = _
-  rw [← LinearMap.det_toMatrix (B.prod e), hmatrix, Matrix.det_fromBlocks_zero₁₂,
-    LinearMap.det_toMatrix, LinearMap.det_toMatrix, LinearMap.det_mulLeft]
+  rw [LinearMap.det_prod_of_fst A.toLinearMap (fun _ => rfl), hs, LinearMap.det_mulLeft]
 
 theorem det_fderiv_collarExtension [FiniteDimensional ℝ E]
     {T : E → E} {b : E → ℝ} {ρ : ℝ → ℝ} {x : E} {t : ℝ}

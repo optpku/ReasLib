@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.Rigidity.KernelFixes
 import ReasLib.Analysis.Matrix.FrobeniusTrace
 
@@ -48,9 +53,13 @@ lemma det_one_add_eq_exp_trace_logOneAdd (h : ‖X‖ ≤ 2⁻¹) :
   refine have := integral_eq_sub_of_hasDerivAt ?_ (i.sub i) (f := fun t ↦
       (1 + t • X).det / exp (∫ s in 0..t, ((1 + s • X)⁻¹ * X).trace)); by simp_all; grind
   simp_intro s hs
-  convert! ((hasDerivAt_det (nonsing_inv_mul ..) ((((hasDerivAt_id s).smul_const X).const_add
-    1).const_mul _)).const_mul (1 + s • X).det).div (integral_hasDerivAt_right (i.mono_set
-    ?_) ⟨⊤, ?_⟩ ?_).cexp _
+  have hs' : IsUnit (1 + s • X).det := (u s hs).1.1.isUnit
+  have hd : HasDerivAt (fun t : ℝ ↦ 1 + t • X) X s :=
+    (((hasDerivAt_id s).smul_const X).const_add 1).congr_deriv (one_smul ℝ X)
+  simp only [Matrix.one_mul] at i
+  refine ((hd.matrix_det_of_isUnit hs').div
+    (integral_hasDerivAt_right (i.mono_set ?_) ⟨⊤, ?_⟩ ?_).cexp
+    (exp_ne_zero _)).congr_deriv ?_
   any_goals simp [field, Set.Icc_subset_Icc, *]
   all_goals simp [Matrix.inv_def]; fun_prop (disch := simp [*])
 

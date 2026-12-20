@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
@@ -109,12 +115,10 @@ theorem exists_contDiff_one_extension_of_norm_laplacian_le
     · have hzr : ‖z‖ < r := (hsχ hz).trans_lt (by linarith)
       have hzd := hd z (hzr.trans hrR) hi
       have hfΔ : ‖Laplacian.laplacian f z‖ ≤ 2 * β * (K : ℝ) ^ 2 := by
-        have hh := (fderiv ℝ f z).hilbertSchmidtInner_self_le_finrank_mul_norm_sq
-        norm_num only [Complex.finrank_real_complex, Nat.cast_ofNat] at hh
-        have hsq := sq_le_sq₀ (norm_nonneg (fderiv ℝ f z)) K.coe_nonneg
-        have hm := mul_le_mul_of_nonneg_left (hh.trans
-          (mul_le_mul_of_nonneg_left (hsq.mpr (hDf z hzr hi)) (by norm_num))) hβ
-        exact (hΔ z (hzr.trans hrR) hi).trans (by nlinarith only [hm])
+        refine (norm_laplacian_le_two_mul_of_hilbertSchmidt hβ
+          (hΔ z (hzr.trans hrR) hi)).trans ?_
+        exact mul_le_mul_of_nonneg_left
+          (pow_le_pow_left₀ (norm_nonneg _) (hDf z hzr hi) 2) (by positivity)
       have hfv : ‖f z‖ ≤ K * r := (hgrowth z hzr.le hi.le).trans
         (mul_le_mul_of_nonneg_left ((Complex.im_le_norm z).trans hzr.le) K.coe_nonneg)
       have hp := hχ.contDiffAt.norm_laplacian_fun_smul_le hzd
@@ -410,24 +414,6 @@ theorem exists_contDiff_two_extension_of_holder_laplacian
     rw [oddReflection_eq_of_im_nonneg w hwaxis hz]
     exact sub_add_cancel _ _
 
-private theorem norm_sq_le_basisEquiv_mul_hilbertSchmidt
-    {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    (A : E →L[ℝ] F) :
-    ‖A‖ ^ 2 ≤ ‖((stdOrthonormalBasis ℝ E).continuousLinearMapEquiv (V := F)).symm.toContinuousLinearMap‖ ^ 2 *
-      A.hilbertSchmidtInner A := by
-  let L := (stdOrthonormalBasis ℝ E).continuousLinearMapEquiv (V := F)
-  have h := L.symm.toContinuousLinearMap.le_opNorm (L A)
-  change ‖L.symm (L A)‖ ≤ ‖L.symm.toContinuousLinearMap‖ * ‖L A‖ at h
-  rw [L.symm_apply_apply] at h
-  have hs := (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _))).mpr h
-  rw [mul_pow] at hs
-  have he : ‖L A‖ ^ 2 = A.hilbertSchmidtInner A := by
-    rw [ContinuousLinearMap.hilbertSchmidtInner_eq_inner (stdOrthonormalBasis ℝ E)]
-    exact (real_inner_self_eq_norm_sq _).symm
-  rw [he] at hs
-  exact hs
-
 private theorem exists_contDiff_one_extension_of_quadratic_growth_equiv
     {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (e : F ≃L[ℝ] E)
@@ -442,9 +428,7 @@ private theorem exists_contDiff_one_extension_of_quadratic_growth_equiv
       ContDiff ℝ 1 u ∧ HolderWith C α (fderiv ℝ u) ∧
         EqOn u f {z : ℂ | ‖z‖ ≤ ρ ∧ 0 ≤ z.im} := by
   let w := e ∘ f
-  let L := (stdOrthonormalBasis ℝ ℂ).continuousLinearMapEquiv (V := E)
-  let B : ℝ := ‖e.toContinuousLinearMap‖ * β * ‖e.symm.toContinuousLinearMap‖ ^ 2 *
-    ‖L.symm.toContinuousLinearMap‖ ^ 2
+  let B : ℝ := ‖e.toContinuousLinearMap‖ * β * ‖e.symm.toContinuousLinearMap‖ ^ 2
   have hB : 0 ≤ B := by dsimp [B]; positivity
   have hwd (z : ℂ) (hz : ‖z‖ < R) (hi : 0 < z.im) : ContDiffAt ℝ 2 w z :=
     e.contDiff.contDiffAt.comp z (hd z hz hi)
@@ -455,12 +439,6 @@ private theorem exists_contDiff_one_extension_of_quadratic_growth_equiv
       have he : e.symm ∘ w = f := by funext x; exact e.symm_apply_apply (f x)
       rw [he] at h
       exact h.fderiv
-    have hn : ‖fderiv ℝ f z‖ ≤ ‖e.symm.toContinuousLinearMap‖ * ‖fderiv ℝ w z‖ := by
-      rw [hde]
-      exact ContinuousLinearMap.opNorm_comp_le _ _
-    have hns := (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _))).mpr hn
-    rw [mul_pow] at hns
-    have hhs := norm_sq_le_basisEquiv_mul_hilbertSchmidt (fderiv ℝ w z)
     have hla : Laplacian.laplacian w z = e (Laplacian.laplacian f z) := by
       exact (hd z hz hi).laplacian_CLM_comp_left (l := e.toContinuousLinearMap)
     rw [hla]
@@ -470,11 +448,14 @@ private theorem exists_contDiff_one_extension_of_quadratic_growth_equiv
       _ ≤ ‖e.toContinuousLinearMap‖ * (β * ‖fderiv ℝ f z‖ ^ 2) :=
         mul_le_mul_of_nonneg_left (hΔ z hz hi) (norm_nonneg _)
       _ ≤ ‖e.toContinuousLinearMap‖ * (β * (‖e.symm.toContinuousLinearMap‖ ^ 2 *
-          (‖L.symm.toContinuousLinearMap‖ ^ 2 *
-            (fderiv ℝ w z).hilbertSchmidtInner (fderiv ℝ w z)))) := by
+            (fderiv ℝ w z).hilbertSchmidtInner (fderiv ℝ w z))) := by
         apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
         apply mul_le_mul_of_nonneg_left _ hβ
-        exact hns.trans (mul_le_mul_of_nonneg_left hhs (sq_nonneg _))
+        rw [hde]
+        refine (pow_le_pow_left₀ (norm_nonneg _) (ContinuousLinearMap.opNorm_comp_le _ _) 2).trans ?_
+        rw [mul_pow]
+        exact mul_le_mul_of_nonneg_left
+          (fderiv ℝ w z).opNorm_sq_le_hilbertSchmidtInner (sq_nonneg _)
       _ = B * (fderiv ℝ w z).hilbertSchmidtInner (fderiv ℝ w z) := by dsimp [B]; ring
   obtain ⟨ρ, hρ, hρR, u, C, hu, hDu, hue⟩ :=
     exists_contDiff_one_extension_of_norm_laplacian_le hR hB

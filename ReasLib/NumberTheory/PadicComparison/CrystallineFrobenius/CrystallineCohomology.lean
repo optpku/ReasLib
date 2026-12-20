@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.PadicComparison.Primitive.PrimitiveComparison
 import ReasLib.NumberTheory.PadicComparison.HodgeTate.GaloisWeight
 import ReasLib.NumberTheory.PadicComparison.CrystallineFrobenius.DenseRelation

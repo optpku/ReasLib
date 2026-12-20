@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/ForceIdentities.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.Calculus.DivergenceTheorem.Periodic
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Regularity
 
 namespace OAI
@@ -11,49 +16,17 @@ open Set MeasureTheory
 open scoped BigOperators ContDiff Topology
 namespace ShearFlows
 
-theorem opposite_faces_translate (L : ℝ) (j : Fin 3) (x : Fin 2 → ℝ) :
-    j.insertNth L x = j.insertNth 0 x + latticeVector L (Pi.single j (1 : ℤ)) := by
-  ext k
-  rcases Fin.eq_self_or_eq_succAbove j k with rfl | ⟨k, rfl⟩
-  · simp [latticeVector]
-  · simp [latticeVector, Fin.succAbove_ne]
+theorem CubePeriodic.periodic {E : Type*} {L : ℝ} {g : Space → E}
+    (hp : CubePeriodic L g) (j : Fin 3) : Function.Periodic g (Pi.single j L) :=
+  Function.Periodic.of_lattice (l := fun _ => L) hp j
 
-theorem integral_periodic_derivative {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [CompleteSpace E] {L : ℝ} (hL : 0 ≤ L)
-    {g : Space → E} (hg : ContDiff ℝ ∞ g) (hp : CubePeriodic L g) (j : Fin 3) :
+theorem CubePeriodic.integral_fderiv_eq_zero {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {L : ℝ} {g : Space → E} (hp : CubePeriodic L g) (hL : 0 ≤ L)
+    (hg : ContDiff ℝ 1 g) (j : Fin 3) :
     (∫ x in fundamentalCube L, fderiv ℝ g x (basis j)) = 0 := by
-  let F : Fin 3 → Space → E := fun k => if k = j then g else fun _ => 0
-  let F' : Fin 3 → Space → Space →L[ℝ] E := fun k x => if k = j then fderiv ℝ g x else 0
-  have he (x : Space) : (∑ k, F' k x (Pi.single k 1)) = fderiv ℝ g x (basis j) := by
-    simp [F', basis, apply_ite, ite_apply]
-  have hc : ∀ k, ContinuousOn (F k) (fundamentalCube L) := by
-    intro k
-    by_cases hk : k = j <;> simp only [F, hk, ite_true, ite_false]
-    · exact hg.continuous.continuousOn
-    · exact continuousOn_const
-  have hd : ∀ x : Space, ∀ k, HasFDerivAt (F k) (F' k x) x := by
-    intro x k
-    by_cases hk : k = j <;> simp only [F, F', hk, ite_true, ite_false]
-    · exact (hg.differentiable (by simp) x).hasFDerivAt
-    · exact hasFDerivAt_const _ _
-  have hi : IntegrableOn (fun x => ∑ k, F' k x (Pi.single k 1)) (fundamentalCube L) := by
-    simp_rw [he]
-    exact ((hg.continuous_fderiv (by simp)).clm_apply continuous_const).integrableOn_Icc
-  have ht := integral_divergence_of_hasFDerivAt_off_countable'
-    (0 : Space) (fun _ => L) (fun _ => hL) F F' ∅ countable_empty hc
-    (fun x _ k => hd x k) hi
-  simp only [he] at ht
-  change (∫ x in Icc (0 : Space) (fun _ => L), fderiv ℝ g x (basis j)) = 0
-  rw [ht]
-  apply Finset.sum_eq_zero
-  intro k _
-  have hf (x : Fin 2 → ℝ) : F k (k.insertNth L x) = F k (k.insertNth 0 x) := by
-    by_cases hk : k = j
-    · simp only [F, hk, ite_true]
-      rw [opposite_faces_translate]
-      exact hp _ _
-    · simp [F, hk]
-  simp only [Pi.zero_apply, hf, sub_self]
+  apply integral_fderiv_single_eq_zero_of_periodic
+    (a := (0 : Space)) (b := fun _ => L) (fun _ => hL) hg j
+  simpa only [Pi.zero_apply, sub_zero] using hp.periodic j
 
 theorem laplacian_mean_zero {L : ℝ} (hL : 0 ≤ L) {V : Velocity}
     (hV : ContDiff ℝ ∞ V) (hp : SpatiallyPeriodic L V) :
@@ -69,8 +42,9 @@ theorem laplacian_mean_zero {L : ℝ} (hL : 0 ≤ L) {V : Velocity}
         fderiv ℝ (fun y => mixedDerivative V [j.succ] (t,y)) x (basis j) :=
       (spatialDerivative_eq_mixed hc t x j).symm
     simp_rw [he]
-    exact integral_periodic_derivative hL (hc.comp (contDiff_const.prodMk contDiff_id))
-      (hp' t) j
+    exact CubePeriodic.integral_fderiv_eq_zero
+      (g := fun y => mixedDerivative V [j.succ] (t, y)) (hp' t) hL
+      ((hc.comp (contDiff_const.prodMk contDiff_id)).of_le (by simp)) j
   · intro j _
     exact ((mixedDerivative_smooth hV [j.succ,j.succ]).continuous.comp
       (continuous_const.prodMk continuous_id)).integrableOn_Icc

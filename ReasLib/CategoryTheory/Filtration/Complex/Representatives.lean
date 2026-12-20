@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -36,20 +43,20 @@ namespace Cohomology.Representative
 /-- The intrinsic boundary representative for the graded piece of `H^n(K)`. -/
 @[stacks 012V "intrinsic cohomology boundary representative"]
 abbrev boundary (K : FilteredComplex C) (n p : ℤ) :
-    Subobject ((K.X n).obj) :=
+    Subobject ((K.X n).X) :=
   (K.d (n - 1) n).imageRepresentative p
 
 /-- The intrinsic cycle representative for the graded piece of `H^n(K)`. -/
 @[stacks 012V "intrinsic cohomology cycle representative"]
 abbrev cycle (K : FilteredComplex C) (n p : ℤ) :
-    Subobject ((K.X n).obj) :=
+    Subobject ((K.X n).X) :=
   (K.d n (n + 1)).kernelRepresentative p
 
 /-- The representative in `K^n` of the `p`-th stage of the filtration induced on cohomology. -/
 @[stacks 012V "induced cohomology filtration representative"]
 def filtration (K : FilteredComplex C) (n p : ℤ) :
-    Subobject ((K.X n).obj) :=
-  Order.Filtration.Subquotient.representative (K.X n).filtration
+    Subobject ((K.X n).X) :=
+  Order.Filtration.Subquotient.representative (K.X n).filtration.toDecreasing
     (imageSubobject ((K.d (n - 1) n).hom)) (kernelSubobject ((K.d n (n + 1)).hom)) p
 
 end Cohomology.Representative

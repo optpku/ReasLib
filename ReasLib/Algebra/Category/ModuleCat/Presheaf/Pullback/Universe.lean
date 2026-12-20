@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pullback
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GrothendieckUniverse
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GrothendieckLarge
 
 /-!
 # Pullback of module presheaves in a bounded section universe

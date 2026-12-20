@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.LinearAlgebra.Matrix.SmoothMatrices
 import ReasLib.RepresentationTheory.Weil.Fock.MixedFockModel
 
@@ -35,7 +40,7 @@ lemma MixedModel.exists_section {ι ι'} [Fintype ι] [Fintype ι'] {ε : ι →
     (realHeisOp (A p.2 p.1.1) vacVector : fockSpace ε') p.1.2) ∧ ContDiff ℝ ∞ q ∧ ∀ r t x,
     q (r • t, x) = q (t, x) * .ofReal r ^ 2 := ⟨_, fun _ ↦ .trans (exp_add ..)
     (heisOp_apply ..).symm, by simp [entrywise]; fun_prop, by simp [star_trivial, field]⟩
-  refine ⟨_, .imp_right (fun hI x ↦ ?_) (isRapidDatum_integral (ν := (realMeasure _).prod volume)
+  refine ⟨_, .imp_right (fun hI x ↦ ?_) (isRapidDatum_integral (ν := (GaussianFourier.normalizedVolume _).prod volume)
     (comp_aestronglyMeasurable₂ (g := (realHeisOp <| k ·.2)) (by fun_prop) aestronglyMeasurable_id
     mF.aestronglyMeasurable) fun N ↦ ?_).symm⟩
   rw [← integral_comp_comm _ hI, integral_prod _ (by fun_prop), integral_congr_ae
@@ -56,10 +61,10 @@ lemma MixedModel.exists_section {ι ι'} [Fintype ι] [Fintype ι'] {ε : ι →
     exists_pow_mul_norm_fourier_le hc (r' + ⌈‖k‖⌉₊ * N) (by
     simp [d, principalMinor, dotProduct, det_apply, toSquareBlockProp]; fun_prop) hq fun _ ↦
     image_eq_zero_of_notMem_tsupport
-  let m := 2 * (r' + ⌈‖k‖⌉₊ * N) + (realMeasure ι').integrablePower + N
+  let m := 2 * (r' + ⌈‖k‖⌉₊ * N) + (GaussianFourier.normalizedVolume ι').integrablePower + N
   have K := ((((integrable_toReal_of_lintegral_ne_top (by fun_prop) (hξ m)).const_mul (rexp (m ^ 2)
     * (1 + |B|) ^ m)).const_mul C).mul_prod J').mul_prod
-    (realMeasure ι').integrable_pow_neg_integrablePower
+    (GaussianFourier.normalizedVolume ι').integrable_pow_neg_integrablePower
   apply (K.2.trans_le' _).ne
   grw [lintegral_prod _ K.1.enorm, weightedNorm_realHeisOp_le, (weightedNorm_eq ..).le,
     lintegral_const_mul_le]

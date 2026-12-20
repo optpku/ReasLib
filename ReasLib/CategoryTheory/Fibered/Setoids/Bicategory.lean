@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -11,9 +13,10 @@ module
 --   `ObjectProperty.IsClosedUnderEquivalences`.
 -- * `Groupoids.Basic` is public because `toGroupoids` exposes its owner.
 -- * `InSetoids` is public because it supplies the intrinsic projection predicate.
-public import ReasLib.CategoryTheory.Bicategory.Equivalence
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Bicategory
-public import ReasLib.CategoryTheory.Fibered.InSetoids
+public import ReasLib.CategoryTheory.Fibered.InSetoids.Basic
+public import ReasLib.CategoryTheory.Fibered.StronglyCartesian.Comparison
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Fibers
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

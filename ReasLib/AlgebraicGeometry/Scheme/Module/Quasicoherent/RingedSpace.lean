@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -151,7 +153,9 @@ end fromRingedSpace
 
 variable (X : Scheme.{u})
 
+#guard_msgs(drop info) in
 #synth (toRingedSpace X).IsEquivalence
+#guard_msgs(drop info) in
 #synth (fromRingedSpace X).IsEquivalence
 
 end AlgebraicGeometry.Scheme.QCoh

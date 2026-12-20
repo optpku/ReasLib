@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.GaloisRepresentation.Main.AvatarCompatibility
 import ReasLib.NumberTheory.GaloisRepresentation.EvenRank.ThetaLift
 
@@ -46,7 +51,7 @@ lemma sphericalCompat_std {ℓ E n} [ThePrime ℓ] [PadicIso ℓ] [Field E] [Emb
   let ρ i := twistByChar ((hμ i).toAlgebraic t t).avatar (σ i)
   have c i : Attached (P * R i) (ρ i) := (s i).imp (fun _ ↦ .of_coeHom_comp (.smul (by fun_prop) (by
     fun_prop))) (.imp (·.twist _) (.imp_right (· · · |>.mp <| N.mono fun y ⟨⟨_, p⟩, a⟩ ↦ by simp [R,
-    θ, ← e' p.1 p, ρ, Units.smul_def, charpoly_smul_coeff, ← (a i).1, ← mul_sub, ((q p.1
+    θ, ← e' p.1 p, ρ, Units.smul_def, Matrix.charpoly_smul_coeff, ← (a i).1, ← mul_sub, ((q p.1
     p).isMonicOfDegree o).1, mul_comm (ιℓ _), norm_eq_one_of_continuous, continuous_avatar])))
   have K {g} i := (ρ i g).1.trace_eq_neg_charpoly_coeff ▸ (((c i).tendsto_charpoly_coeff ..).neg.sub
     (tendsto_mostFrobeniiAt fun g ↦ ∑ l, ((θ i l).avatar g).1)).congr' (mem_inf_of_left (N.mono

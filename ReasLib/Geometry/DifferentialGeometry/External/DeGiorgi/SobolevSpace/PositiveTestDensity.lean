@@ -1,6 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-09-07: Mathlib 4.33 elaboration compatibility
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.PositivePart
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.PositivePart
 
 /-!
 # Nonnegative smooth density in `H₀¹`

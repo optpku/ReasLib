@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.LinearAlgebra.TensorProduct.Separating
 import ReasLib.NumberTheory.PadicHodge.Limit.HodgeTateProjectors
 
 set_option autoImplicit false
@@ -117,5 +123,5 @@ lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : 
     (periodTensorMap_injective (V t₀ none hP v ▸ V θ none hP v) ▸ E ..)
   use (C t₀ none).isPotCrys, (isBaseChange ..).algHom_ext _ _ fun v ↦ ?_
   simpa [D.ne_zero, Algebra.smul_def δ, (NeZero.of_faithfulSMul ℚ_[ℓ] _ ℓ).1,
-    tensor_eq_zero_of_separating c.eq_zero_of_coord _
+    TensorProduct.eq_zero_of_separating c.eq_zero_of_coord _
     fun f ↦ (E ..).trans (Z _ ▸ zero_mulVec v)] using! (V t₀ none hP v).symm

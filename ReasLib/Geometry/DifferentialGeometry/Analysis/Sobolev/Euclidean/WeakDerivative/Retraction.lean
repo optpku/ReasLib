@@ -1,10 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Composition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Compact
+import ReasLib.Analysis.Calculus.ContDiff.Extension
+import ReasLib.MeasureTheory.Function.LpSeminorm.Compact
 
 noncomputable section
 
@@ -140,7 +146,7 @@ theorem weakGrad_fixed_by_fderiv_retraction_on_ball
       =ᵐ[volume.restrict (Metric.ball c a)]
         (fun x => WithLp.toLp 2 (fun i => (hf i).weakGrad x j)) := by
   obtain ⟨R, hR, hRc, hfixR, hDR, C, _, hC⟩ :=
-    exists_contDiff_extension_eq_fixed_on_compact hK hU hKU r hr hfix
+    hr.exists_extension_eq_fixed hK hU hKU hfix
   let S := Metric.closedBall c a
   let B := Metric.ball c a
   have hBΩ : B ⊆ Ω := Metric.ball_subset_closedBall.trans hball

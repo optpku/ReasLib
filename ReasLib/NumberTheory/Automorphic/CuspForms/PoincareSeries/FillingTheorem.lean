@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.Moments
 import ReasLib.RepresentationTheory.Weil.Seesaw.UnfoldingStages
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.RowDimension

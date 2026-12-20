@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
@@ -31,38 +37,6 @@ variable
       [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private theorem grad_jet_norm
-    (g : SmoothRiemannianMetric I M) (s j : ℕ) (T : SmoothCcTensor g 0 s) :
-    ‖iteratedCovGrad (I := I) g 0 (s + 1) j
-        (covGrad (I := I) (M := M) g 0 s T)‖ =
-      ‖iteratedCovGrad (I := I) g 0 s (j + 1) T‖ := by
-  have hsq :
-      ‖iteratedCovGrad (I := I) g 0 (s + 1) j
-          (covGrad (I := I) (M := M) g 0 s T)‖ ^ 2 =
-        ‖iteratedCovGrad (I := I) g 0 s (j + 1) T‖ ^ 2 := by
-    rw [← DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
-        (I := I) (M := M) g
-        (iteratedCovGrad (I := I) g 0 (s + 1) j
-          (covGrad (I := I) (M := M) g 0 s T)),
-      ← DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
-        (I := I) (M := M) g (iteratedCovGrad (I := I) g 0 s (j + 1) T),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
-        (I := I) (M := M) g ((s + 1) + j)
-        (iteratedCovGrad (I := I) g 0 (s + 1) j
-          (covGrad (I := I) (M := M) g 0 s T)),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
-        (I := I) (M := M) g (s + (j + 1))
-        (iteratedCovGrad (I := I) g 0 s (j + 1) T)]
-    refine MeasureTheory.integral_congr_ae
-      (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs
-      (I := I) (M := M) g 0 s j T x
-  nlinarith [norm_nonneg
-    (iteratedCovGrad (I := I) g 0 (s + 1) j
-      (covGrad (I := I) (M := M) g 0 s T)),
-    norm_nonneg (iteratedCovGrad (I := I) g 0 s (j + 1) T)]
 
 theorem hsC0_fiber_sq
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
@@ -253,18 +227,8 @@ theorem hs_grad_low2
           ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2 ≤
         ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 3),
           ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 := by
-    have hreindex :
-        ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-            ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2 =
-          ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-            ‖iteratedCovGrad (I := I) g 0 s (j + 1) T‖ ^ 2 := by
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [show V = covGrad (I := I) (M := M) g 0 s T from rfl,
-        grad_jet_norm (I := I) (M := M) g s j T]
-    rw [hreindex,
-      Finset.sum_range_succ' (fun i => ‖iteratedCovGrad (I := I) g 0 s i T‖ ^ 2)
-        (Module.finrank ℝ E / 2 + 2)]
-    exact le_add_of_nonneg_right (sq_nonneg _)
+    exact Analysis.Sobolev.sum_iteratedCovGrad_comp_le g (Module.finrank ℝ E / 2 + 1) 1 T
+      (fun _ Y => ‖Y‖ ^ 2) (fun _ _ => sq_nonneg _)
   have hsqsum :
       ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 3),
           ‖iteratedCovGrad (I := I) g 0 s j T‖ ^ 2 ≤

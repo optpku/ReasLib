@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.RightLimit
@@ -7,7 +13,8 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBr
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.WeightedIntegrability
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.WeakPartials
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.TensorChartBilinearData
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionDirichlet
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.RotatedTestSection
@@ -141,8 +148,8 @@ theorem eigenvectorChartVariationalIdentity
     chartTargetEuclid_measurableSet (I := I) (M := M) α
   have h_per_n : ∀ n : ℕ,
       (tensorPrincipalForm (I := I) (M := M) g α
-          (chartPouKernel_isCompact (I := I) (M := M) α)
-          (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).bilin
+          (chartCutoffSupport_isCompact (I := I) (M := M) α)
+          (chartCutoffSupport_subset_target (I := I) (M := M) α)).bilin
         (tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀)
@@ -199,8 +206,8 @@ theorem eigenvectorChartVariationalIdentity
     intro n
     rw [tensorComponent_chartBilinIdentity_of_dirichlet (I := I) (M := M) g r s
       (eigenvectorPouApprox (I := I) (M := M) g r s i α n) α
-      (chartPouKernel_isCompact (I := I) (M := M) α)
-      (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α) P₀
+      (chartCutoffSupport_isCompact (I := I) (M := M) α)
+      (chartCutoffSupport_subset_target (I := I) (M := M) α) P₀
       (eigenvectorPouApprox_tsupport_subset_source (I := I) (M := M)
         g r s i α n)
       (eigenvectorPouApprox_component_tsupport_subset (I := I) (M := M)
@@ -295,8 +302,8 @@ theorem eigenvectorChartVariationalIdentity
     rfl
   have h_lhs_tendsto : Filter.Tendsto
       (fun n => (tensorPrincipalForm (I := I) (M := M) g α
-          (chartPouKernel_isCompact (I := I) (M := M) α)
-          (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).bilin
+          (chartCutoffSupport_isCompact (I := I) (M := M) α)
+          (chartCutoffSupport_subset_target (I := I) (M := M) α)).bilin
         (tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀)
@@ -650,37 +657,32 @@ theorem eigenvectorChartVariationalIdentity
       one_mul]]
 
 open DifferentialGeometry.Analysis.Spectral in
-def eigenvectorTensorChartBilinearData
+def eigenvectorChartData
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀ :=
-  ⟨{ uChart := fun y =>
-        ((tensorL2ChartComponent (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M)
-              g r s) i) α P₀ :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-     fChart := eigenvectorChartRHS (I := I) (M := M) g r s i α P₀
-     weakPartial := eigenvectorChartWeakPartial (I := I) (M := M)
-       g r s i α P₀
-     u_chart_memLp_weighted :=
-       tensorL2ChartComponent_memLp_weighted (I := I) (M := M) g r s
-         (tensorResolventEigenbasisVec (I := I) (M := M)
-           (tensorResolventL2_isCompactOperator (I := I) (M := M)
-             g r s) i) α P₀
-     f_chart_memLp_weighted :=
-       eigenvectorChartRHS_memLp_weighted (I := I) (M := M)
-         g r s i α P₀
-     weak_partial_locally_memLp := fun k _K hK hK_in =>
-       eigenvectorChartWeakPartial_locally_memLp (I := I) (M := M)
-         g r s i α P₀ k hK hK_in
-     weak_partial_isWeakPartial := fun k =>
-       eigenvectorChartWeakPartial_hasWeakPartialDeriv (I := I) (M := M)
-         g r s i α P₀ k
-     variational_identity := fun _ψ hψ hψ_cs hψ_support =>
-       eigenvectorChartVariationalIdentity (I := I) (M := M)
-         g r s i α P₀ hψ hψ_cs hψ_support }⟩
+    ChartBilinearH1ComplData (I := I) (M := M) g α where
+  uChart := eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀
+  fChart := eigenvectorChartRHS (I := I) (M := M) g r s i α P₀
+  weakPartial := eigenvectorChartWeakPartial (I := I) (M := M)
+    g r s i α P₀
+  u_chart_memLp_weighted :=
+    tensorL2ChartComponent_memLp_weighted (I := I) (M := M) g r s
+      (tensorResolventEigenbasisVec (I := I) (M := M)
+        (tensorResolventL2_isCompactOperator (I := I) (M := M)
+          g r s) i) α P₀
+  f_chart_memLp_weighted :=
+    eigenvectorChartRHS_memLp_weighted (I := I) (M := M)
+      g r s i α P₀
+  weak_partial_locally_memLp := fun k _K hK hK_in =>
+    eigenvectorChartWeakPartial_locally_memLp (I := I) (M := M)
+      g r s i α P₀ k hK hK_in
+  weak_partial_isWeakPartial := fun k =>
+    eigenvectorChartWeakPartial_hasWeakPartialDeriv (I := I) (M := M)
+      g r s i α P₀ k
+  variational_identity := fun _ψ hψ hψ_cs hψ_support =>
+    eigenvectorChartVariationalIdentity (I := I) (M := M)
+      g r s i α P₀ hψ hψ_cs hψ_support
 
 end TensorSpectral
 end Parabolic

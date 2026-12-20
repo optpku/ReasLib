@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SmoothGerm
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 
 open DifferentialGeometry.Geometry.Curvature
@@ -328,50 +334,6 @@ theorem chartHessianTensor_eq_inner_cov_gradFun_basis_of_matrix_identity
   exact (abstractHessian_eq_inner_cov_gradFun_extend (I := I) g hf x
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)).symm
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
-    [BoundarylessManifold I M] in
-lemma trivToE_self_eq_centeredChartTangentEquiv (x : M) :
-    (trivToE (I := I) x x : TangentSpace I x →L[ℝ] E) =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).toContinuousLinearMap := by
-  classical
-  have htriv : (trivToE (I := I) x x : TangentSpace I x →L[ℝ] E) =
-      (tangentSpaceModelContinuousLinearEquiv (I := I) x).toContinuousLinearMap := by
-    have h := TangentBundle.continuousLinearMapAt_trivializationAt (𝕜 := ℝ) (I := I)
-      (x₀ := x) (x := x) (mem_chart_source H x)
-    rw [show (trivToE (I := I) x x : TangentSpace I x →L[ℝ] E) =
-          (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x from rfl]
-    rw [h]
-    exact mfderiv_extChartAt_self (I := I) (x := x)
-  rw [htriv]
-  ext v
-  exact (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_apply (I := I) x v).symm
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
-    [BoundarylessManifold I M] in
-lemma trivToE_self_apply (x : M) (v : TangentSpace I x) :
-    trivToE (I := I) x x v = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x v := by
-  rw [trivToE_self_eq_centeredChartTangentEquiv (I := I) x]
-  rfl
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
-    [BoundarylessManifold I M] in
-lemma trivFromE_self_apply (x : M) (w : E) :
-    trivFromE (I := I) x x w =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).symm w := by
-  apply (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).injective
-  rw [← trivToE_self_apply (I := I) x]
-  rw [trivToE_trivFromE (I := I) x
-    (FiberBundle.mem_baseSet_trivializationAt' x) w]
-  exact (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv (I := I) x).apply_symm_apply w |>.symm
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-lemma chartBasisVecFiber_self
-    (x : M) (i : Fin (Module.finrank ℝ E)) :
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x =
-      DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i := by
-  unfold DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber
-  rw [trivFromE_self_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma chartE_section_repr_chartBasisVec_apply
@@ -784,7 +746,7 @@ theorem chartHessianMatrixIdentity_holds [I.Boundaryless]
   have hpair := cotangentCov_dualPairing (LeviCivita (I := I) g) hθ_at hY_at
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
   have hYx : Y x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j := by
-    exact chartBasisVecFiber_self (I := I) x j
+    exact DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x j
   rw [hYx] at hpair
   have hLHS := mvfderiv_pairing_chartBasisVec_apply_basis (I := I) hf x i j
   have hRHS_2 := mvfderiv_LeviCivita_chartBasisVec_self_basis (I := I) g hf x i j
@@ -894,7 +856,7 @@ theorem hessFun_eq_cov_local [I.Boundaryless]
       g.inner x ((LeviCivita (I := I) g).toFun
         (fun b => gradFun (I := I) g f b) x v) w := by
   obtain ⟨F, hF, hFf⟩ :=
-    DifferentialGeometry.exists_contMDiff_eventuallyEq_of_contMDiffOn (I := I) hU hx hf
+    hf.exists_contMDiff_eventuallyEq hU hx
   have hgrad : (fun b => gradFun (I := I) g F b) =ᶠ[𝓝 x]
       (fun b => gradFun (I := I) g f b) := by
     filter_upwards [hFf.eventuallyEq_nhds] with y hy
@@ -942,7 +904,7 @@ theorem hessFun_add_const [I.Boundaryless]
     (hx : x ∈ U) :
     hessFun (I := I) g (fun y => c + f y) x = hessFun (I := I) g f x := by
   obtain ⟨F, hF, hFf⟩ :=
-    DifferentialGeometry.exists_contMDiff_eventuallyEq_of_contMDiffOn (I := I) hU hx hf
+    hf.exists_contMDiff_eventuallyEq hU hx
   have hplus : (fun y => c + F y) =ᶠ[nhds x] fun y => c + f y := by
     filter_upwards [hFf] with y hy
     rw [hy]
@@ -1031,7 +993,7 @@ theorem hessFun_sub_eq_neg_mvfderiv_connectionDifference [I.Boundaryless]
         (CovariantDerivative.difference
           (LeviCivita (I := I) g) (LeviCivita (I := I) g') x w v) := by
   obtain ⟨F, hF, hFf⟩ :=
-    DifferentialGeometry.exists_contMDiff_eventuallyEq_of_contMDiffOn (I := I) hU hx hf
+    hf.exists_contMDiff_eventuallyEq hU hx
   have hg := congrArg (fun B => B v w) (hessFun_congr (I := I) g hFf)
   have hg' := congrArg (fun B => B v w) (hessFun_congr (I := I) g' hFf)
   calc
@@ -1467,7 +1429,6 @@ theorem chartAlphaMatrixIdentity_holds [I.Boundaryless]
     mem_chartLeviCivitaGoodSet_iff.mpr ⟨hx_source_ext, hbase, hx_int⟩
   exact chartAlphaMatrixIdentity_holds_on_goodSet
     (I := I) (M := M) g α hf hx_good i j
-
 
 end Connection
 end Geometry

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -100,14 +101,14 @@ theorem apply_left
     {f u : ℝ} (hu0 : 0 ≤ u) (hu1 : u < 1) (hu_break : u ≤ 1 - f) :
     discontinuousTwoSlope f u = u / (1 - f) := by
   -- Evaluate the periodic extension on the fundamental interval and select the left branch.
-  rw [eq_on_Ico f u hu0 hu1, if_pos hu_break]
+  rw [eq_on_Ico f u hu0 hu1, ite_eq_left hu_break]
 
 /-- On `[0, 1)` strictly after the breakpoint, the coefficient is `u / (2 - f)`. -/
 theorem apply_right
     {f u : ℝ} (hu0 : 0 ≤ u) (hu1 : u < 1) (hu_break : 1 - f < u) :
     discontinuousTwoSlope f u = u / (2 - f) := by
   -- The same fundamental-interval formula switches to the right branch after the breakpoint.
-  rw [eq_on_Ico f u hu0 hu1, if_neg (not_le_of_gt hu_break)]
+  rw [eq_on_Ico f u hu0 hu1, ite_eq_right (not_le_of_gt hu_break)]
 
 /-- For a positive breakpoint, the coefficient on `[0, 1)` is bounded below by `u / (2 - f)`. -/
 private theorem rightSlope_le

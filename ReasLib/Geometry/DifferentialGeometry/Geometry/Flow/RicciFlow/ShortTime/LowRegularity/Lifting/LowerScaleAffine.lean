@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.Affine
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.Estimates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
@@ -23,7 +29,7 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic
   (lowerState norm_maximalRegularityDuhamelSolutionField_zero_le zero_mem_lowerState)
 open DifferentialGeometry.Analysis.Spectral
-  (ccTensorToHs ccToHsLin smoothCcToTensorHs tensorResolventL2_isCompactOperator)
+  (ccTensorToHs ccToHsLin  tensorResolventL2_isCompactOperator)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -892,7 +898,7 @@ theorem low_order_forcing_eq_affine_fixed_point
     {R ρ δ T : ℝ} (hR : 0 < R) (hρ : 0 < ρ)
     (hRρ : R ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
@@ -1081,7 +1087,7 @@ theorem exists_affine_forcing_operator_with_bounds
     (hR : 0 < R) (hρ : 0 < ρ) (hRρ : R ≤ ρ)
     (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)

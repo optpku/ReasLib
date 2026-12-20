@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Gronwall
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJet
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.ForceBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.CurvatureOperator
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 
 set_option autoImplicit false
 
@@ -815,16 +822,173 @@ theorem intrinsic_mixed_jacobi_pair_le
           gronwallBound 0 (max K 1) eps t
   exact hbounds
 
+
+/-! A single jet estimate uses curvature bounds only up to order `n + 1`
+on the part of the manifold reached by the geodesic. -/
+
+section
+
+open Geometry.Riemannian Manifold
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
+  Tensor0SBundle.tangentSpaceNormedSpace
+
 omit [CompleteSpace E] in
-theorem intrinsic_jacobi_jet_pair_le_of
+theorem intrinsicGeodesic_riemannianEDistOf_le
+    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : MetricComplete (I := I) P)
+    (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M) :
+    letI : TopologicalSpace P.M := P.topology
+    letI : ChartedSpace H P.M := P.charted
+    letI : IsManifold I ∞ P.M := P.smooth
+    letI : SigmaCompactSpace P.M := P.sigmaCompact
+    letI : T2Space P.M := P.t2
+    letI : T2Space (TangentBundle I P.M) := P.t2TangentBundle
+    letI : RiemannianBundle (fun x : P.M => TangentSpace I x) :=
+      P.riemBundle (I := I)
+    letI : (x : P.M) -> InnerProductSpace Real (TangentSpace I x) :=
+      P.riemInner (I := I)
+    letI : IsContinuousRiemannianBundle E
+        (fun x : P.M => TangentSpace I x) :=
+      P.riemBundle_cont (I := I)
+    letI : EMetricSpace P.M := P.emetricSpace (I := I)
+    letI : CompleteSpace P.M :=
+      MetricComplete.complete (I := I) P hcomplete
+    letI : ConnectedSpace P.M := hconn
+    ∀ (hEnorm : Geometry.Riemannian.IsMetricNorm (I := I) (M := P.M) P.metric)
+      (p : P.M) (v : TangentSpace I p) {U t : Real},
+      Real.sqrt (P.metric.inner p v v) <= U -> 0 <= t -> t <= 1 ->
+      riemannianEDistOf (I := I) P.metric p
+        (intrinsicGeodesic (I := I) P.metric hEnorm p v t) <= ENNReal.ofReal U := by
+  let : TopologicalSpace P.M := P.topology
+  let : ChartedSpace H P.M := P.charted
+  let : IsManifold I ∞ P.M := P.smooth
+  let : SigmaCompactSpace P.M := P.sigmaCompact
+  let : T2Space P.M := P.t2
+  let : T2Space (TangentBundle I P.M) := P.t2TangentBundle
+  let : RiemannianBundle (fun x : P.M => TangentSpace I x) :=
+    P.riemBundle (I := I)
+  let : (x : P.M) -> InnerProductSpace Real (TangentSpace I x) :=
+    P.riemInner (I := I)
+  let : IsContinuousRiemannianBundle E
+      (fun x : P.M => TangentSpace I x) :=
+    P.riemBundle_cont (I := I)
+  let : EMetricSpace P.M := P.emetricSpace (I := I)
+  let : CompleteSpace P.M := MetricComplete.complete (I := I) P hcomplete
+  let : ConnectedSpace P.M := hconn
+  intro hEnorm p v U t hspeed ht0 ht1
+  have hU0 : 0 <= U := (Real.sqrt_nonneg _).trans hspeed
+  have hle : Real.sqrt (P.metric.inner p v v) * t <= U := by
+    calc Real.sqrt (P.metric.inner p v v) * t <= U * 1 :=
+          mul_le_mul hspeed ht1 ht0 hU0
+      _ = U := by ring
+  have hgeo : riemannianEDist I p
+      (intrinsicGeodesic (I := I) P.metric hEnorm p v t) <= ENNReal.ofReal U := by
+    have h := intrinsicGeodesic_riemannianEDist_le (I := I) P.metric hEnorm p v
+      (s := 0) (t := t) ht0
+    rw [intrinsicGeodesic_zero (I := I) P.metric hEnorm p v, sub_zero] at h
+    exact h.trans (ENNReal.ofReal_le_ofReal hle)
+  rw [riemannianEDistOf_eq_riemannianEDist (I := I) P.metric hEnorm]
+  exact hgeo
+
+section
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
+variable [RiemannianBundle fun x : M => TangentSpace I x]
+
+omit [CompleteSpace E] in
+theorem CurvatureJetTerm.eval_le_at_local_order
+    [PseudoEMetricSpace M]
+    [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (p : M) (u a b : E)
+    (N : Nat) (C : Nat -> Real) (hC : forall k, 0 <= C k)
+    (B : IntrinsicJacobiJetAtom -> Real) (P : IntrinsicJacobiJetAtom -> Prop)
+    {A : Real}
+    (hcurv : forall (k : Nat) (x : M)
+      (v : Fin (k + 3) -> TangentSpace I x),
+      k <= N ->
+      riemannianEDistOf (I := I) g p x <= ENNReal.ofReal A ->
+      Real.sqrt
+          (g.inner x (curvOpN (I := I) g k x v)
+            (curvOpN (I := I) g k x v)) <=
+        C k * ∏ i, Real.sqrt (g.inner x (v i) (v i)))
+    (q : Real × Real)
+    (hq : riemannianEDistOf (I := I) g p
+        (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)) <=
+      ENNReal.ofReal A)
+    (hatom : forall (atom : IntrinsicJacobiJetAtom), P atom ->
+        Real.sqrt
+            (g.inner
+              (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2))
+              (atom.eval (I := I) g hEnorm p u a b q)
+              (atom.eval (I := I) g hEnorm p u a b q)) <=
+          B atom) :
+    forall term : CurvatureJetTerm, term.curvOrderAtMost N ->
+        term.allAtoms P ->
+        Real.sqrt
+            (g.inner
+              (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2))
+              (term.eval (I := I) g hEnorm p u a b q)
+              (term.eval (I := I) g hEnorm p u a b q)) <=
+          term.majorant C B := by
+  intro term
+  exact term.eval_le_at_of_curvOrderAtMost g hEnorm p u a b N C hC B P q
+    (fun k hk v => hcurv k _ v hk hq) hatom
+
+omit [CompleteSpace E] in
+theorem CurvatureJetTerm.eval_le_at_local
+    [PseudoEMetricSpace M]
+    [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (p : M) (u a b : E)
+    (C : Nat -> Real) (hC : forall k, 0 <= C k)
+    (B : IntrinsicJacobiJetAtom -> Real) (P : IntrinsicJacobiJetAtom -> Prop)
+    {A : Real}
+    (hcurv : forall (k : Nat) (x : M)
+      (v : Fin (k + 3) -> TangentSpace I x),
+      riemannianEDistOf (I := I) g p x <= ENNReal.ofReal A ->
+      Real.sqrt
+          (g.inner x (curvOpN (I := I) g k x v)
+            (curvOpN (I := I) g k x v)) <=
+        C k * ∏ i, Real.sqrt (g.inner x (v i) (v i)))
+    (q : Real × Real)
+    (hq : riemannianEDistOf (I := I) g p
+        (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2)) <=
+      ENNReal.ofReal A)
+    (hatom : forall (atom : IntrinsicJacobiJetAtom), P atom ->
+        Real.sqrt
+            (g.inner
+              (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2))
+              (atom.eval (I := I) g hEnorm p u a b q)
+              (atom.eval (I := I) g hEnorm p u a b q)) <=
+          B atom) :
+    forall term : CurvatureJetTerm, term.allAtoms P ->
+        Real.sqrt
+            (g.inner
+              (intrinsicLaunch3 (I := I) g hEnorm p u a b ((q.1, 0), q.2))
+              (term.eval (I := I) g hEnorm p u a b q)
+              (term.eval (I := I) g hEnorm p u a b q)) <=
+          term.majorant C B := by
+  intro term
+  obtain ⟨N, hn⟩ := term.exists_curvOrderAtMost
+  exact term.eval_le_at_local_order g hEnorm p u a b N C hC B P
+    (fun k x v _ => hcurv k x v) q hq hatom hn
+
+end
+
+theorem intrinsic_jacobi_jet_pair_le_of_local
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (hcomplete : MetricComplete (I := I) P)
     (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
-    {C0 U eps delta : Real} (hC0 : 0 <= C0)
-    (h0 : HasCurvDerivBound (I := I) P 0 C0)
-    (p : P.M) (u a b : E) (n : Nat) (r : Real) :
+    (p : P.M) {C0 U eps delta A : Real} (hC0 : 0 <= C0) (hAU : U <= A)
+    (h0 : HasLocalCurvDerivBound (I := I) P p A 0 C0)
+    (u a b : E) (n : Nat) (r : Real) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
@@ -985,13 +1149,36 @@ theorem intrinsic_jacobi_jet_pair_le_of
       dsimp only [L]
       rw [hspeedSq]
       simpa only [u0, zero_smul, add_zero] using hspeed
+    have hrt : (0 : Real) <= t := ht.1
+    have ht1 : t <= 1 := ht.2.le
+    have hspeed_u0 : Real.sqrt (P.metric.inner p u0 u0) <= U := by
+      simpa only [u0, zero_smul, add_zero] using hspeed
+    have hdist : riemannianEDist I p (f r t) <= ENNReal.ofReal A := by
+      have hgeo := intrinsicGeodesic_riemannianEDist_le (I := I) P.metric hEnorm p u0
+        (s := 0) (t := t) hrt
+      have hzero : intrinsicGeodesic (I := I) P.metric hEnorm p u0 0 = p :=
+        intrinsicGeodesic_zero (I := I) P.metric hEnorm p u0
+      rw [hzero, sub_zero] at hgeo
+      have hft : f r t = intrinsicGeodesic (I := I) P.metric hEnorm p u0 t := by
+        simp only [f, u0, intrinsicLaunch3]
+      rw [hft]
+      refine hgeo.trans ?_
+      apply ENNReal.ofReal_le_ofReal
+      have hU0 : 0 <= U := (Real.sqrt_nonneg _).trans hspeed_u0
+      calc Real.sqrt (P.metric.inner p u0 u0) * t
+          <= U * 1 := mul_le_mul hspeed_u0 ht1 hrt hU0
+        _ = U := by ring
+        _ <= A := hAU
+    have hfball : riemannianEDistOf (I := I) P.metric p (f r t) <= ENNReal.ofReal A := by
+      rw [riemannianEDistOf_eq_riemannianEDist (I := I) P.metric hEnorm]
+      exact hdist
     have hRraw :=
-      HasCurvDerivBound.curvature_along_le (I := I) P h0
+      HasCurvDerivBound.curvature_along_le_local (I := I) P p h0
         (fun v : Real => f r v) (fun v : Real => W r v)
         (fun v : Real =>
           Geometry.Riemannian.Variation.varSnd (I := I) f r v)
         (fun v : Real =>
-          Geometry.Riemannian.Variation.varSnd (I := I) f r v) t
+          Geometry.Riemannian.Variation.varSnd (I := I) f r v) t hfball
     have hR : L R <= K * L (W r t) := by
       have hmain :
           L R <= C0 * L (W r t) * L T * L T := by
@@ -1077,14 +1264,15 @@ theorem intrinsic_jacobi_jet_pair_le_of
           gronwallBound delta (max K 1) eps t
   exact hbounds
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem intrinsic_jacobi_jets_le
+theorem intrinsic_jacobi_jets_le_local_order
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (hcomplete : MetricComplete (I := I) P)
     (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
-    (hP : BoundedGeometry (I := I) P)
-    (p : P.M) (u : E) {R U D : Real} (hD : 0 <= D) :
+    (p : P.M) {R U D A : Real} (hD : 0 <= D) (hAU : U <= A)
+    (N : Nat) (C : Nat -> Real) (hC : forall k : Nat, 0 <= C k)
+    (hN : forall k : Nat, k <= N ->
+      HasLocalCurvDerivBound (I := I) P p A k (C k))
+    (u : E) :
     letI : TopologicalSpace P.M := P.topology
     letI : ChartedSpace H P.M := P.charted
     letI : IsManifold I ∞ P.M := P.smooth
@@ -1119,16 +1307,16 @@ theorem intrinsic_jacobi_jets_le
             (atom.eval (I := I) P.metric hEnorm p u a b (r, t))
             (atom.eval (I := I) P.metric hEnorm p u a b (r, t)))
     Real.sqrt (P.metric.inner p u u) + R * D <= U ->
-    forall n (a b : E),
+    forall n, n + 1 <= N -> forall (a b : E),
       Real.sqrt (P.metric.inner p a a) <= D ->
       Real.sqrt (P.metric.inner p b b) <= D ->
       forall r, |r| <= R ->
         (forall k, k <= n ->
           forall t, t ∈ Icc (0 : Real) 1 ->
-            leafNorm a b (.bJet k) r t <= jacobiJetBound hP.C U D n) ∧
+            leafNorm a b (.bJet k) r t <= jacobiJetBound C U D n) ∧
         (forall k, k <= n ->
           forall t, t ∈ Icc (0 : Real) 1 ->
-            leafNorm a b (.bTime k) r t <= jacobiJetBound hP.C U D n) := by
+            leafNorm a b (.bTime k) r t <= jacobiJetBound C U D n) := by
   let _ : TopologicalSpace P.M := P.topology
   let _ : ChartedSpace H P.M := P.charted
   let _ : IsManifold I ∞ P.M := P.smooth
@@ -1156,7 +1344,7 @@ theorem intrinsic_jacobi_jets_le
         Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) P.metric x v
   dsimp only
-  intro hu n
+  intro hu n hnN
   induction n with
   | zero =>
       intro a b ha hb r hr
@@ -1169,9 +1357,9 @@ theorem intrinsic_jacobi_jets_le
               (P.metric.inner p (u + r • a) (u + r • a)) <= U :=
         launch_speed_le (I := I) P p u a ha hr hD hu
       have hpair :=
-        intrinsic_jacobi_jet_pair_le_of (I := I) P hcomplete hconn
-          (C0 := hP.C 0) (U := U) (eps := 0) (delta := D)
-          (hP.nonneg 0) (hP.bound 0) p u a b 0 r
+        intrinsic_jacobi_jet_pair_le_of_local (I := I) P hcomplete hconn p
+          (C0 := C 0) (U := U) (eps := 0) (delta := D) (A := A)
+          (hC 0) hAU (hN 0 (by omega)) u a b 0 r
           hU hspeed (by norm_num)
           (by
             intro t ht
@@ -1212,7 +1400,7 @@ theorem intrinsic_jacobi_jets_le
             rw [intrinsicGeodesic_zero
               (I := I) P.metric hEnorm p u0]
             exact hb)
-      have hrate : 0 <= jacobiJetGrowthRate hP.C U := (jacobi_jet_growth_rate_pos hP.C U).le
+      have hrate : 0 <= jacobiJetGrowthRate C U := (jacobi_jet_growth_rate_pos C U).le
       constructor
       · intro k hk
         have hk0 : k = 0 := Nat.eq_zero_of_le_zero hk
@@ -1226,7 +1414,7 @@ theorem intrinsic_jacobi_jets_le
                   (I := I) P.metric hEnorm p u a b (r, t))
                 ((IntrinsicJacobiJetAtom.bJet 0).eval
                   (I := I) P.metric hEnorm p u a b (r, t))) <=
-              gronwallBound D (jacobiJetGrowthRate hP.C U) 0 t := by
+              gronwallBound D (jacobiJetGrowthRate C U) 0 t := by
             change Real.sqrt
               (P.metric.inner
                 (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
@@ -1234,11 +1422,11 @@ theorem intrinsic_jacobi_jets_le
                   (I := I) P.metric hEnorm p u a b 0 (r, t))
                 (intrinsicLaunchJet
                   (I := I) P.metric hEnorm p u a b 0 (r, t))) <=
-                gronwallBound D (jacobiJetGrowthRate hP.C U) 0 t
+                gronwallBound D (jacobiJetGrowthRate C U) 0 t
             simpa only [jacobiJetGrowthRate] using hpair.1 t ht
-          _ <= gronwallBound D (jacobiJetGrowthRate hP.C U) 0 1 :=
+          _ <= gronwallBound D (jacobiJetGrowthRate C U) 0 1 :=
             gronwallBound_mono hD (by norm_num) hrate ht.2
-          _ = jacobiJetBound hP.C U D 0 := rfl
+          _ = jacobiJetBound C U D 0 := rfl
       · intro k hk
         have hk0 : k = 0 := Nat.eq_zero_of_le_zero hk
         subst k
@@ -1251,7 +1439,7 @@ theorem intrinsic_jacobi_jets_le
                   (I := I) P.metric hEnorm p u a b (r, t))
                 ((IntrinsicJacobiJetAtom.bTime 0).eval
                   (I := I) P.metric hEnorm p u a b (r, t))) <=
-              gronwallBound D (jacobiJetGrowthRate hP.C U) 0 t := by
+              gronwallBound D (jacobiJetGrowthRate C U) 0 t := by
             change Real.sqrt
               (P.metric.inner
                 (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
@@ -1267,11 +1455,11 @@ theorem intrinsic_jacobi_jets_le
                     (I := I) P.metric hEnorm p u a b ((s, 0), t))
                   (fun s t => intrinsicLaunchJet
                     (I := I) P.metric hEnorm p u a b 0 (s, t)) r t)) <=
-                gronwallBound D (jacobiJetGrowthRate hP.C U) 0 t
+                gronwallBound D (jacobiJetGrowthRate C U) 0 t
             simpa only [jacobiJetGrowthRate] using hpair.2 t ht
-          _ <= gronwallBound D (jacobiJetGrowthRate hP.C U) 0 1 :=
+          _ <= gronwallBound D (jacobiJetGrowthRate C U) 0 1 :=
             gronwallBound_mono hD (by norm_num) hrate ht.2
-          _ = jacobiJetBound hP.C U D 0 := rfl
+          _ = jacobiJetBound C U D 0 := rfl
   | succ n ih =>
       intro a b ha hb r hr
       have hU : 0 <= U := by
@@ -1282,12 +1470,12 @@ theorem intrinsic_jacobi_jets_le
           Real.sqrt
               (P.metric.inner p (u + r • a) (u + r • a)) <= U :=
         launch_speed_le (I := I) P p u a ha hr hD hu
-      have hprev := ih a b ha hb r hr
-      have hself := ih a a ha ha r hr
-      have hcap : 0 <= jacobiJetBound hP.C U D n :=
-        jacobi_jet_bound_nonneg hP.C hD n
-      have heps : 0 <= jacobiJetForcingBound hP.C U (jacobiJetBound hP.C U D n) n :=
-        jacobi_jet_forcing_bound_nonneg hP.C hP.nonneg hU hcap n
+      have hprev := ih (by omega) a b ha hb r hr
+      have hself := ih (by omega) a a ha ha r hr
+      have hcap : 0 <= jacobiJetBound C U D n :=
+        jacobi_jet_bound_nonneg C hD n
+      have heps : 0 <= jacobiJetForcingBound C U (jacobiJetBound C U D n) n :=
+        jacobi_jet_forcing_bound_nonneg C hC hU hcap n
       have hres : forall t, t ∈ Ico (0 : Real) 1 ->
           Real.sqrt
               (P.metric.inner
@@ -1296,7 +1484,7 @@ theorem intrinsic_jacobi_jets_le
                   (I := I) P.metric hEnorm p u a b (n + 1) (r, t))
                 (intrinsicJetResidual
                   (I := I) P.metric hEnorm p u a b (n + 1) (r, t))) <=
-            jacobiJetForcingBound hP.C U (jacobiJetBound hP.C U D n) n := by
+            jacobiJetForcingBound C U (jacobiJetBound C U D n) n := by
         intro t ht
         rw [show intrinsicJetResidual
               (I := I) P.metric hEnorm p u a b (n + 1) (r, t) =
@@ -1306,14 +1494,27 @@ theorem intrinsic_jacobi_jets_le
             (congrFun
               (intrinsic_jacobi_residual_term_eval
                 (I := I) P.metric hEnorm p u a b (n + 1)) r) t]
-        apply CurvatureJetTerm.eval_le_at
-          (I := I) P.metric hEnorm p u a b hP.C hP.nonneg
-          (jacobiJetAtomBound U (jacobiJetBound hP.C U D n))
-          (fun atom => atom.atMost n)
-          (fun k x v =>
-            HasCurvDerivBound.curv_op_n_le
-              (I := I) P (hP.bound k) x v)
-          (r, t)
+        have hqt : riemannianEDistOf (I := I) P.metric p
+            (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t)) <=
+              ENNReal.ofReal A := by
+          have ht0 : (0 : Real) <= t := ht.1
+          have ht1 : t <= 1 := ht.2.le
+          have hlaunch :
+              intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t) =
+                intrinsicGeodesic (I := I) P.metric hEnorm p (u + r • a) t := by
+            simp only [intrinsicLaunch3, zero_smul, add_zero]
+          rw [hlaunch]
+          exact (intrinsicGeodesic_riemannianEDistOf_le (I := I) P hcomplete hconn
+            hEnorm p (u + r • a) hspeed ht0 ht1).trans
+            (ENNReal.ofReal_le_ofReal hAU)
+        apply CurvatureJetTerm.eval_le_at_local_order
+          (I := I) P.metric hEnorm p u a b N C hC
+          (jacobiJetAtomBound U (jacobiJetBound C U D n))
+          (fun atom => atom.atMost n) (A := A)
+          (fun k x v hk hx =>
+            HasCurvDerivBound.curv_op_n_le_local
+              (I := I) P p (hN k hk) x hx v)
+          (r, t) hqt
         · intro atom hatom
           have hbaseSelf :
               intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t) =
@@ -1376,12 +1577,13 @@ theorem intrinsic_jacobi_jets_le
               simpa only [jacobiJetAtomBound] using hprev.1 k hatom t ⟨ht.1, ht.2.le⟩
           | bTime k =>
               simpa only [jacobiJetAtomBound] using hprev.2 k hatom t ⟨ht.1, ht.2.le⟩
+        · exact (intrinsicJacobiResidualTerm.curvOrderAtMost (n + 1)).mono (by omega)
         · exact intrinsic_jacobi_residual_term_all_atoms n
       have hpair :=
-        intrinsic_jacobi_jet_pair_le_of (I := I) P hcomplete hconn
-          (C0 := hP.C 0) (U := U)
-          (eps := jacobiJetForcingBound hP.C U (jacobiJetBound hP.C U D n) n) (delta := 0)
-          (hP.nonneg 0) (hP.bound 0) p u a b (n + 1) r
+        intrinsic_jacobi_jet_pair_le_of_local (I := I) P hcomplete hconn p
+          (C0 := C 0) (U := U) (A := A)
+          (eps := jacobiJetForcingBound C U (jacobiJetBound C U D n) n) (delta := 0)
+          (hC 0) hAU (hN 0 (by omega)) u a b (n + 1) r
           hU hspeed heps hres
           (by
             change Real.sqrt
@@ -1405,7 +1607,7 @@ theorem intrinsic_jacobi_jets_le
             rw [IntrinsicJacobiJetAtom.b_time_succ_time_zero]
             simpa only [map_zero, Real.sqrt_zero] using
               (le_refl (0 : Real)))
-      have hrate : 0 <= jacobiJetGrowthRate hP.C U := (jacobi_jet_growth_rate_pos hP.C U).le
+      have hrate : 0 <= jacobiJetGrowthRate C U := (jacobi_jet_growth_rate_pos C U).le
       have hnewPos : forall t, t ∈ Icc (0 : Real) 1 ->
           Real.sqrt
               (P.metric.inner
@@ -1414,7 +1616,7 @@ theorem intrinsic_jacobi_jets_le
                   (I := I) P.metric hEnorm p u a b (r, t))
                 ((IntrinsicJacobiJetAtom.bJet (n + 1)).eval
                   (I := I) P.metric hEnorm p u a b (r, t))) <=
-            jacobiJetBound hP.C U D (n + 1) := by
+            jacobiJetBound C U D (n + 1) := by
         intro t ht
         calc
           Real.sqrt
@@ -1424,8 +1626,8 @@ theorem intrinsic_jacobi_jets_le
                   (I := I) P.metric hEnorm p u a b (r, t))
                 ((IntrinsicJacobiJetAtom.bJet (n + 1)).eval
                   (I := I) P.metric hEnorm p u a b (r, t))) <=
-              gronwallBound 0 (jacobiJetGrowthRate hP.C U)
-                (jacobiJetForcingBound hP.C U (jacobiJetBound hP.C U D n) n) t := by
+              gronwallBound 0 (jacobiJetGrowthRate C U)
+                (jacobiJetForcingBound C U (jacobiJetBound C U D n) n) t := by
             change Real.sqrt
               (P.metric.inner
                 (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
@@ -1433,14 +1635,14 @@ theorem intrinsic_jacobi_jets_le
                   (I := I) P.metric hEnorm p u a b (n + 1) (r, t))
                 (intrinsicLaunchJet
                   (I := I) P.metric hEnorm p u a b (n + 1) (r, t))) <=
-                gronwallBound 0 (jacobiJetGrowthRate hP.C U)
-                  (jacobiJetForcingBound hP.C U (jacobiJetBound hP.C U D n) n) t
+                gronwallBound 0 (jacobiJetGrowthRate C U)
+                  (jacobiJetForcingBound C U (jacobiJetBound C U D n) n) t
             simpa only [jacobiJetGrowthRate] using hpair.1 t ht
-          _ <= gronwallBound 0 (jacobiJetGrowthRate hP.C U)
-              (jacobiJetForcingBound hP.C U (jacobiJetBound hP.C U D n) n) 1 :=
+          _ <= gronwallBound 0 (jacobiJetGrowthRate C U)
+              (jacobiJetForcingBound C U (jacobiJetBound C U D n) n) 1 :=
             gronwallBound_mono (by norm_num) heps hrate ht.2
-          _ <= jacobiJetBound hP.C U D (n + 1) :=
-            jacobi_jet_bound_step_le hP.C U D n
+          _ <= jacobiJetBound C U D (n + 1) :=
+            jacobi_jet_bound_step_le C U D n
       have hnewTime : forall t, t ∈ Icc (0 : Real) 1 ->
           Real.sqrt
               (P.metric.inner
@@ -1449,7 +1651,7 @@ theorem intrinsic_jacobi_jets_le
                   (I := I) P.metric hEnorm p u a b (r, t))
                 ((IntrinsicJacobiJetAtom.bTime (n + 1)).eval
                   (I := I) P.metric hEnorm p u a b (r, t))) <=
-            jacobiJetBound hP.C U D (n + 1) := by
+            jacobiJetBound C U D (n + 1) := by
         intro t ht
         calc
           Real.sqrt
@@ -1459,8 +1661,8 @@ theorem intrinsic_jacobi_jets_le
                   (I := I) P.metric hEnorm p u a b (r, t))
                 ((IntrinsicJacobiJetAtom.bTime (n + 1)).eval
                   (I := I) P.metric hEnorm p u a b (r, t))) <=
-              gronwallBound 0 (jacobiJetGrowthRate hP.C U)
-                (jacobiJetForcingBound hP.C U (jacobiJetBound hP.C U D n) n) t := by
+              gronwallBound 0 (jacobiJetGrowthRate C U)
+                (jacobiJetForcingBound C U (jacobiJetBound C U D n) n) t := by
             change Real.sqrt
               (P.metric.inner
                 (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
@@ -1476,25 +1678,201 @@ theorem intrinsic_jacobi_jets_le
                     (I := I) P.metric hEnorm p u a b ((s, 0), t))
                   (fun s t => intrinsicLaunchJet
                     (I := I) P.metric hEnorm p u a b (n + 1) (s, t)) r t)) <=
-                gronwallBound 0 (jacobiJetGrowthRate hP.C U)
-                  (jacobiJetForcingBound hP.C U (jacobiJetBound hP.C U D n) n) t
+                gronwallBound 0 (jacobiJetGrowthRate C U)
+                  (jacobiJetForcingBound C U (jacobiJetBound C U D n) n) t
             simpa only [jacobiJetGrowthRate] using hpair.2 t ht
-          _ <= gronwallBound 0 (jacobiJetGrowthRate hP.C U)
-              (jacobiJetForcingBound hP.C U (jacobiJetBound hP.C U D n) n) 1 :=
+          _ <= gronwallBound 0 (jacobiJetGrowthRate C U)
+              (jacobiJetForcingBound C U (jacobiJetBound C U D n) n) 1 :=
             gronwallBound_mono (by norm_num) heps hrate ht.2
-          _ <= jacobiJetBound hP.C U D (n + 1) :=
-            jacobi_jet_bound_step_le hP.C U D n
+          _ <= jacobiJetBound C U D (n + 1) :=
+            jacobi_jet_bound_step_le C U D n
       constructor
       · intro k hk t ht
         rcases Nat.lt_or_eq_of_le hk with hklt | rfl
         · exact (hprev.1 k (Nat.lt_succ_iff.mp hklt) t ht).trans
-            (jacobi_jet_bound_le_succ hP.C U D n)
+            (jacobi_jet_bound_le_succ C U D n)
         · exact hnewPos t ht
       · intro k hk t ht
         rcases Nat.lt_or_eq_of_le hk with hklt | rfl
         · exact (hprev.2 k (Nat.lt_succ_iff.mp hklt) t ht).trans
-            (jacobi_jet_bound_le_succ hP.C U D n)
+            (jacobi_jet_bound_le_succ C U D n)
         · exact hnewTime t ht
+
+theorem intrinsic_jacobi_jets_le_local
+    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : MetricComplete (I := I) P)
+    (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
+    (p : P.M) {R U D A : Real} (hD : 0 <= D) (hAU : U <= A)
+    (hbnd : LocalBoundedGeometryOn (I := I) P p A)
+    (u : E) :
+    letI : TopologicalSpace P.M := P.topology
+    letI : ChartedSpace H P.M := P.charted
+    letI : IsManifold I ∞ P.M := P.smooth
+    letI : IsManifold I 1 P.M :=
+      IsManifold.of_le (I := I) (M := P.M) (n := ∞) (by decide)
+    letI : SigmaCompactSpace P.M := P.sigmaCompact
+    letI : T2Space P.M := P.t2
+    letI : T2Space (TangentBundle I P.M) := P.t2TangentBundle
+    letI : RiemannianBundle (fun x : P.M => TangentSpace I x) :=
+      P.riemBundle (I := I)
+    letI : (x : P.M) -> InnerProductSpace Real (TangentSpace I x) :=
+      P.riemInner (I := I)
+    letI : IsContinuousRiemannianBundle E
+        (fun x : P.M => TangentSpace I x) :=
+      P.riemBundle_cont (I := I)
+    letI : EMetricSpace P.M := P.emetricSpace (I := I)
+    letI : CompleteSpace P.M :=
+      MetricComplete.complete (I := I) P hcomplete
+    letI : ConnectedSpace P.M := hconn
+    let hEnorm : Geometry.Riemannian.IsMetricNorm
+        (I := I) (M := P.M) P.metric := by
+      intro x v
+      with_unfolding_all
+        exact
+          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+            (I := I) P.metric x v
+    let leafNorm : E -> E -> IntrinsicJacobiJetAtom -> Real -> Real -> Real :=
+      fun a b atom r t =>
+        Real.sqrt
+          (P.metric.inner
+            (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
+            (atom.eval (I := I) P.metric hEnorm p u a b (r, t))
+            (atom.eval (I := I) P.metric hEnorm p u a b (r, t)))
+    Real.sqrt (P.metric.inner p u u) + R * D <= U ->
+    forall n (a b : E),
+      Real.sqrt (P.metric.inner p a a) <= D ->
+      Real.sqrt (P.metric.inner p b b) <= D ->
+      forall r, |r| <= R ->
+        (forall k, k <= n ->
+          forall t, t ∈ Icc (0 : Real) 1 ->
+            leafNorm a b (.bJet k) r t <= jacobiJetBound hbnd.C U D n) ∧
+        (forall k, k <= n ->
+          forall t, t ∈ Icc (0 : Real) 1 ->
+            leafNorm a b (.bTime k) r t <= jacobiJetBound hbnd.C U D n) := by
+  dsimp only
+  intro hu n
+  exact intrinsic_jacobi_jets_le_local_order P hcomplete hconn p hD hAU
+    (n + 1) hbnd.C hbnd.nonneg (fun k _ => hbnd.bound k) u hu n le_rfl
+
+end
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [CompleteSpace E] in
+theorem intrinsic_jacobi_jet_pair_le_of
+    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : MetricComplete (I := I) P)
+    (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
+    {C0 U eps delta : Real} (hC0 : 0 <= C0)
+    (h0 : HasCurvDerivBound (I := I) P 0 C0)
+    (p : P.M) (u a b : E) (n : Nat) (r : Real) :
+    letI : TopologicalSpace P.M := P.topology
+    letI : ChartedSpace H P.M := P.charted
+    letI : IsManifold I ∞ P.M := P.smooth
+    letI : IsManifold I 1 P.M :=
+      IsManifold.of_le (I := I) (M := P.M) (n := ∞) (by decide)
+    letI : SigmaCompactSpace P.M := P.sigmaCompact
+    letI : T2Space P.M := P.t2
+    letI : T2Space (TangentBundle I P.M) := P.t2TangentBundle
+    letI : RiemannianBundle (fun x : P.M => TangentSpace I x) :=
+      P.riemBundle (I := I)
+    letI : (x : P.M) -> InnerProductSpace Real (TangentSpace I x) :=
+      P.riemInner (I := I)
+    letI : IsContinuousRiemannianBundle E
+        (fun x : P.M => TangentSpace I x) :=
+      P.riemBundle_cont (I := I)
+    letI : EMetricSpace P.M := P.emetricSpace (I := I)
+    letI : CompleteSpace P.M :=
+      MetricComplete.complete (I := I) P hcomplete
+    letI : ConnectedSpace P.M := hconn
+    let hEnorm : Geometry.Riemannian.IsMetricNorm
+        (I := I) (M := P.M) P.metric := by
+      intro x v
+      with_unfolding_all
+        exact
+          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+            (I := I) P.metric x v
+    let f : Real -> Real -> P.M := fun s t =>
+      intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((s, 0), t)
+    let W : forall s t : Real, TangentSpace I (f s t) := fun s t =>
+      intrinsicLaunchJet (I := I) P.metric hEnorm p u a b n (s, t)
+    let DW : forall t : Real, TangentSpace I (f r t) := fun t =>
+      Geometry.Riemannian.Variation.covSnd (I := I) P.metric f W r t
+    0 <= U ->
+    Real.sqrt
+        (P.metric.inner p (u + r • a) (u + r • a)) <= U ->
+    0 <= eps ->
+    (forall t, t ∈ Ico (0 : Real) 1 ->
+      Real.sqrt
+          (P.metric.inner (f r t)
+            (intrinsicJetResidual (I := I) P.metric hEnorm p u a b n (r, t))
+            (intrinsicJetResidual (I := I) P.metric hEnorm p u a b n (r, t))) <=
+        eps) ->
+    Real.sqrt (P.metric.inner (f r 0) (W r 0) (W r 0)) <= delta ->
+    Real.sqrt (P.metric.inner (f r 0) (DW 0) (DW 0)) <= delta ->
+    (forall t, t ∈ Icc (0 : Real) 1 ->
+      Real.sqrt (P.metric.inner (f r t) (W r t) (W r t)) <=
+        gronwallBound delta (max (C0 * U ^ 2) 1) eps t) ∧
+    (forall t, t ∈ Icc (0 : Real) 1 ->
+      Real.sqrt (P.metric.inner (f r t) (DW t) (DW t)) <=
+        gronwallBound delta (max (C0 * U ^ 2) 1) eps t) := by
+  exact intrinsic_jacobi_jet_pair_le_of_local P hcomplete hconn p (U := U) (eps := eps)
+    (delta := delta) hC0 le_rfl (fun x _ => h0 x) u a b n r
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem intrinsic_jacobi_jets_le
+    (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
+    (hcomplete : MetricComplete (I := I) P)
+    (hconn : letI : TopologicalSpace P.M := P.topology; ConnectedSpace P.M)
+    (hP : BoundedGeometry (I := I) P)
+    (p : P.M) (u : E) {R U D : Real} (hD : 0 <= D) :
+    letI : TopologicalSpace P.M := P.topology
+    letI : ChartedSpace H P.M := P.charted
+    letI : IsManifold I ∞ P.M := P.smooth
+    letI : IsManifold I 1 P.M :=
+      IsManifold.of_le (I := I) (M := P.M) (n := ∞) (by decide)
+    letI : SigmaCompactSpace P.M := P.sigmaCompact
+    letI : T2Space P.M := P.t2
+    letI : T2Space (TangentBundle I P.M) := P.t2TangentBundle
+    letI : RiemannianBundle (fun x : P.M => TangentSpace I x) :=
+      P.riemBundle (I := I)
+    letI : (x : P.M) -> InnerProductSpace Real (TangentSpace I x) :=
+      P.riemInner (I := I)
+    letI : IsContinuousRiemannianBundle E
+        (fun x : P.M => TangentSpace I x) :=
+      P.riemBundle_cont (I := I)
+    letI : EMetricSpace P.M := P.emetricSpace (I := I)
+    letI : CompleteSpace P.M :=
+      MetricComplete.complete (I := I) P hcomplete
+    letI : ConnectedSpace P.M := hconn
+    let hEnorm : Geometry.Riemannian.IsMetricNorm
+        (I := I) (M := P.M) P.metric := by
+      intro x v
+      with_unfolding_all
+        exact
+          Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+            (I := I) P.metric x v
+    let leafNorm : E -> E -> IntrinsicJacobiJetAtom -> Real -> Real -> Real :=
+      fun a b atom r t =>
+        Real.sqrt
+          (P.metric.inner
+            (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
+            (atom.eval (I := I) P.metric hEnorm p u a b (r, t))
+            (atom.eval (I := I) P.metric hEnorm p u a b (r, t)))
+    Real.sqrt (P.metric.inner p u u) + R * D <= U ->
+    forall n (a b : E),
+      Real.sqrt (P.metric.inner p a a) <= D ->
+      Real.sqrt (P.metric.inner p b b) <= D ->
+      forall r, |r| <= R ->
+        (forall k, k <= n ->
+          forall t, t ∈ Icc (0 : Real) 1 ->
+            leafNorm a b (.bJet k) r t <= jacobiJetBound hP.C U D n) ∧
+        (forall k, k <= n ->
+          forall t, t ∈ Icc (0 : Real) 1 ->
+            leafNorm a b (.bTime k) r t <= jacobiJetBound hP.C U D n) := by
+  exact intrinsic_jacobi_jets_le_local P hcomplete hconn p (R := R) (U := U) hD le_rfl
+    (.ofBoundedGeometry P hP p U) u
 
 end CheegerGromovCompactness
 end DifferentialGeometry

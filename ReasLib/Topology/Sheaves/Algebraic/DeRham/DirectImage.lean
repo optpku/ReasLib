@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Topology.Sheaves.Algebraic.DeRham
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DeRham
+public import ReasLib.Topology.Sheaves.Ring.Definition
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import Mathlib.Algebra.Homology.Additive
 import Mathlib.Tactic.CrossRefAttribute

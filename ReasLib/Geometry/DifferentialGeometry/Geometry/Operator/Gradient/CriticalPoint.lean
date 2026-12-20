@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.CauchyPeak
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
@@ -215,7 +221,7 @@ private lemma partialDeriv_gradChartCoeffOnE_at_critical_of_hessFun_eq_smul_metr
         g.inner p (centeredChartTangentBasis (I := I) p a)
             (centeredChartTangentBasis (I := I) p b) =
           chartGramMatrix (I := I) g p p a b := by
-      rw [chartGramMatrix_apply, chartBasisVecFiber_self, chartBasisVecFiber_self]
+      rw [chartGramMatrix_apply, chartBasisVecFiber_center, chartBasisVecFiber_center]
     rw [hgram] at hab
     simpa only [y, hpartial, mul_zero, Finset.sum_const_zero, sub_zero] using hab
   rw [partialDeriv_gradChartCoeffOnE (I := I) g p f.contMDiff k i hyint]

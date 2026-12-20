@@ -1,4 +1,11 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.Smooth
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.LeibnizSource
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.ArbitraryTest
 import Mathlib.Analysis.Normed.Operator.Extend
 
@@ -127,19 +134,12 @@ private lemma sq_phi_mul_v_le
   rw [h_eq]
   exact mul_le_mul_of_nonneg_right h_phi_sq_le h_v_sq_nn
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [CompactSpace M] in
-private lemma metric_inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v :=
-  SmoothRiemannianMetric_inner_self_nonneg g x v
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
 private lemma inner_grad_self_nonneg
     (g : SmoothRiemannianMetric I M) (φ : M → ℝ) (x : M) :
     0 ≤ g.inner x (gradFun (I := I) g φ x) (gradFun (I := I) g φ x) :=
-  metric_inner_self_nonneg (I := I) (M := M) g x _
+  DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
@@ -178,8 +178,8 @@ private lemma inner_grad_phi_mul_v_le
     have h_abs_CS : |g.inner x A B| ≤
         Real.sqrt (g.inner x A A) * Real.sqrt (g.inner x B B) :=
       abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g x A B
-    have h_AA_nn := metric_inner_self_nonneg (I := I) (M := M) g x A
-    have h_BB_nn := metric_inner_self_nonneg (I := I) (M := M) g x B
+    have h_AA_nn := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x A
+    have h_BB_nn := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x B
     have h_AM : 2 * (Real.sqrt (g.inner x A A) * Real.sqrt (g.inner x B B)) ≤
         (Real.sqrt (g.inner x A A)) ^ 2 + (Real.sqrt (g.inner x B B)) ^ 2 := by
       have : 0 ≤ (Real.sqrt (g.inner x A A) - Real.sqrt (g.inner x B B)) ^ 2 :=
@@ -740,48 +740,6 @@ omit [NeZero (Module.finrank ℝ E)] in
     (I := I) (M := M) g φ
   exact congrArg (fun f => f u) h
 
-noncomputable def smoothLaplacianBundle
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) :
-    C^∞⟮I, M; ℝ⟯ :=
-  ⟨ΔG (I := I) g φ,
-    Δ_g_contMDiff (I := I) g φ⟩
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-@[simp] lemma smoothLaplacianBundle_apply
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (x : M) :
-    (smoothLaplacianBundle (I := I) (M := M) g φ : M → ℝ) x =
-      ΔG (I := I) g φ x := rfl
-
-noncomputable def leibnizCompensatedSourceResidualCLMOfSmoothFactor
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) :
-    H1Compl (I := I) (M := M) g →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  -((2 : ℝ) • gradInnerCLM (I := I) (M := M) g φ) -
-    (smoothMulLp (I := I) (M := M) g
-      (smoothLaplacianBundle (I := I) (M := M) g φ)).comp
-      (H1ComplToLp (I := I) (M := M) g)
-
-omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma leibnizCompensatedSourceResidualCLMOfSmoothFactor_apply
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    (u_h : H1Compl g) :
-    leibnizCompensatedSourceResidualCLMOfSmoothFactor (I := I) (M := M) g φ u_h =
-      -((2 : ℝ) • gradInnerCLM (I := I) (M := M) g φ u_h) -
-        smoothMulLp (I := I) (M := M) g
-          (smoothLaplacianBundle (I := I) (M := M) g φ)
-          (H1ComplToLp (I := I) (M := M) g u_h) := by
-  unfold leibnizCompensatedSourceResidualCLMOfSmoothFactor
-  rfl
-
-noncomputable def leibnizCompensatedSourceOfSmoothFactor
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    (u_h : H1Compl g) (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  smoothMulLp (I := I) (M := M) g φ
-      (H1ComplToLp (I := I) (M := M) g u_h -
-        laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩) +
-    leibnizCompensatedSourceResidualCLMOfSmoothFactor (I := I) (M := M) g φ u_h
-
 private noncomputable def smoothMulH1ComplInnerCLM
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (vT : SmoothScalar g) :
     H1Compl g →L[ℝ] ℝ :=
@@ -885,26 +843,17 @@ private lemma smoothScalarMulFun_oneSubLapClassical_pointwise_leibniz
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem leibnizCompensatedSourceOfSmoothFactor_smoothToH1Compl
+private theorem productSource_smoothToH1Compl
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (uT : SmoothScalar g) :
-    leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ
+    productSource (I := I) (M := M) g φ
         (smoothToH1Compl (I := I) (M := M) g uT)
         (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) uT) =
       smoothToLp (I := I) (M := M) g
         (smoothScalarMulFun (I := I) (M := M) g φ uT).oneSubLapClassical := by
-  unfold leibnizCompensatedSourceOfSmoothFactor
+  unfold productSource
   apply MeasureTheory.Lp.ext
-  have h_oneSubLap_arg :
-      H1ComplToLp (I := I) (M := M) g
-          (smoothToH1Compl (I := I) (M := M) g uT) -
-        laplacianOp (I := I) (M := M) g
-          ⟨smoothToH1Compl (I := I) (M := M) g uT,
-            smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) uT⟩ =
-        smoothToLp (I := I) (M := M) g uT.oneSubLapClassical := by
-    rw [H1ComplToLp_smoothToH1Compl, laplacianOp_smoothToH1Compl]
-    abel
-  rw [h_oneSubLap_arg]
-  rw [leibnizCompensatedSourceResidualCLMOfSmoothFactor_apply, H1ComplToLp_smoothToH1Compl,
+  rw [laplacianDomain_preimage_smoothToH1Compl]
+  rw [oneSubLapCommutator_apply, H1ComplToLp_smoothToH1Compl,
     gradInnerCLM_smoothToH1Compl]
   have h_lhs_aeEq : ((smoothMulLp (I := I) (M := M) g φ
         (smoothToLp (I := I) (M := M) g uT.oneSubLapClassical) +
@@ -985,15 +934,15 @@ private theorem leibnizCompensatedSourceOfSmoothFactor_smoothToH1Compl
     (I := I) (M := M) g φ uT x
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem smoothMulH1Compl_smoothToH1Compl_eq_resolvent_leibnizCompensatedSourceOfSmoothFactor
+private theorem smoothMulH1Compl_smoothToH1Compl_eq_resolvent_productSource
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (uT : SmoothScalar g) :
     smoothMulH1Compl (I := I) (M := M) g φ
         (smoothToH1Compl (I := I) (M := M) g uT) =
       resolvent (I := I) (M := M) g
-        (leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ
+        (productSource (I := I) (M := M) g φ
           (smoothToH1Compl (I := I) (M := M) g uT)
           (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) uT)) := by
-  rw [smoothMulH1Compl_smoothToH1Compl, leibnizCompensatedSourceOfSmoothFactor_smoothToH1Compl]
+  rw [smoothMulH1Compl_smoothToH1Compl, productSource_smoothToH1Compl]
   exact (smoothToH1Compl_eq_resolvent_oneSubLap (I := I) (M := M)
     (smoothScalarMulFun (I := I) (M := M) g φ uT))
 
@@ -1031,7 +980,7 @@ private noncomputable def rewrittenRHSCLM
     ((innerSL ℝ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ]
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ] ℝ)
       (smoothToLp (I := I) (M := M) g vT)).comp
-      (leibnizCompensatedSourceResidualCLMOfSmoothFactor (I := I) (M := M) g φ)
+      (oneSubLapCommutator (I := I) (M := M) g φ)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] private lemma rewrittenRHSCLM_apply
@@ -1041,7 +990,7 @@ omit [NeZero (Module.finrank ℝ E)] in
       ⟪u_h, smoothMulH1Compl (I := I) (M := M) g φ
         (smoothToH1Compl (I := I) (M := M) g vT)⟫_ℝ +
       ⟪smoothToLp (I := I) (M := M) g vT,
-        leibnizCompensatedSourceResidualCLMOfSmoothFactor (I := I) (M := M) g φ u_h⟫_ℝ := by
+        oneSubLapCommutator (I := I) (M := M) g φ u_h⟫_ℝ := by
   unfold rewrittenRHSCLM
   rfl
 
@@ -1055,22 +1004,13 @@ private lemma smoothMulH1ComplInner_eq_rewrittenRHS_smoothToH1Compl
     rewrittenRHSCLM (I := I) (M := M) g φ vT
       (smoothToH1Compl (I := I) (M := M) g uT) := by
   rw [rewrittenRHSCLM_apply]
-  rw [smoothMulH1Compl_smoothToH1Compl_eq_resolvent_leibnizCompensatedSourceOfSmoothFactor
+  rw [smoothMulH1Compl_smoothToH1Compl_eq_resolvent_productSource
     (I := I) (M := M) g φ uT]
   rw [resolvent_inner_eq_lpFunctional]
   rw [H1ComplToLp_smoothToH1Compl]
-  unfold leibnizCompensatedSourceOfSmoothFactor
+  unfold productSource
   rw [inner_add_right]
-  have h_oneSubLap_arg :
-      H1ComplToLp (I := I) (M := M) g
-          (smoothToH1Compl (I := I) (M := M) g uT) -
-        laplacianOp (I := I) (M := M) g
-          ⟨smoothToH1Compl (I := I) (M := M) g uT,
-            smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) uT⟩ =
-        smoothToLp (I := I) (M := M) g uT.oneSubLapClassical := by
-    rw [H1ComplToLp_smoothToH1Compl, laplacianOp_smoothToH1Compl]
-    abel
-  rw [h_oneSubLap_arg]
+  rw [laplacianDomain_preimage_smoothToH1Compl]
   rw [← smoothMulLp_inner_left_eq_inner_right
     (I := I) (M := M) g φ (smoothToLp (I := I) (M := M) g vT)
     (smoothToLp (I := I) (M := M) g uT.oneSubLapClassical)]
@@ -1158,18 +1098,12 @@ private lemma rewrittenRHS_eq_original_RHS_on_laplacianDomain
     rewrittenRHSCLM (I := I) (M := M) g φ vT u_h =
     ⟪H1ComplToLp (I := I) (M := M) g
         (smoothToH1Compl (I := I) (M := M) g vT),
-      leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h⟫_ℝ := by
+      productSource (I := I) (M := M) g φ u_h hu_h⟫_ℝ := by
   rw [rewrittenRHSCLM_apply]
   rw [H1ComplToLp_smoothToH1Compl]
-  unfold leibnizCompensatedSourceOfSmoothFactor
+  unfold productSource
   rw [inner_add_right]
   congr 1
-  have h_preimage_eq :
-      H1ComplToLp (I := I) (M := M) g u_h -
-        laplacianOp (I := I) (M := M) g ⟨u_h, hu_h⟩ =
-        laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_h⟩ := by
-    rw [laplacianOp_apply]; abel
-  rw [h_preimage_eq]
   rw [← smoothMulLp_inner_left_eq_inner_right
     (I := I) (M := M) g φ (smoothToLp (I := I) (M := M) g vT)
     (laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_h⟩)]
@@ -1204,7 +1138,7 @@ private theorem smoothMulH1ComplInner_eq_lpFunctional_smoothToH1Compl
       smoothToH1Compl (I := I) (M := M) g vT⟫_ℝ =
     ⟪H1ComplToLp (I := I) (M := M) g
         (smoothToH1Compl (I := I) (M := M) g vT),
-      leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h⟫_ℝ := by
+      productSource (I := I) (M := M) g φ u_h hu_h⟫_ℝ := by
   rw [smoothMulH1ComplInner_eq_rewrittenRHS (I := I) (M := M) g φ vT u_h]
   exact rewrittenRHS_eq_original_RHS_on_laplacianDomain
     (I := I) (M := M) g φ vT hu_h
@@ -1216,31 +1150,31 @@ private lemma continuous_innerSL_right
   exact ((innerSL ℝ : H1Compl _g →L[ℝ] H1Compl _g →L[ℝ] ℝ).flip x).continuous
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem smoothMulH1Compl_eq_resolvent_leibnizCompensatedSourceOfSmoothFactor
+theorem smoothMulH1Compl_eq_resolvent_productSource
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
     {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
     smoothMulH1Compl (I := I) (M := M) g φ u_h =
       resolvent (I := I) (M := M) g
-        (leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h) := by
+        (productSource (I := I) (M := M) g φ u_h hu_h) := by
   have h_dense := denseRange_smoothToH1Compl (I := I) (M := M) g
   refine ext_inner_left ℝ ?_
   intro w
   refine h_dense.induction_on (p := fun w =>
       ⟪w, smoothMulH1Compl (I := I) (M := M) g φ u_h⟫_ℝ =
         ⟪w, resolvent (I := I) (M := M) g
-          (leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h)⟫_ℝ) w ?_ ?_
+          (productSource (I := I) (M := M) g φ u_h hu_h)⟫_ℝ) w ?_ ?_
   · refine isClosed_eq ?_ ?_
     · exact (continuous_innerSL_right (I := I) (M := M) g
         (smoothMulH1Compl (I := I) (M := M) g φ u_h))
     · exact (continuous_innerSL_right (I := I) (M := M) g
         (resolvent (I := I) (M := M) g
-          (leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h)))
+          (productSource (I := I) (M := M) g φ u_h hu_h)))
   · intro vT
     rw [real_inner_comm (smoothMulH1Compl (I := I) (M := M) g φ u_h)
       (smoothToH1Compl (I := I) (M := M) g vT)]
     rw [real_inner_comm
       (resolvent (I := I) (M := M) g
-        (leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h))
+        (productSource (I := I) (M := M) g φ u_h hu_h))
       (smoothToH1Compl (I := I) (M := M) g vT)]
     rw [smoothMulH1ComplInner_eq_lpFunctional_smoothToH1Compl
       (I := I) (M := M) g φ vT hu_h]
@@ -1253,8 +1187,8 @@ theorem smoothMulH1Compl_mem_laplacianDomain
     smoothMulH1Compl (I := I) (M := M) g φ u_h ∈
       laplacianDomain (I := I) (M := M) g := by
   rw [laplacianDomain_mem_iff]
-  exact ⟨leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h,
-    smoothMulH1Compl_eq_resolvent_leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ hu_h⟩
+  exact ⟨productSource (I := I) (M := M) g φ u_h hu_h,
+    smoothMulH1Compl_eq_resolvent_productSource (I := I) (M := M) g φ hu_h⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem laplacianDomain_preimage_smoothMulH1Compl
@@ -1263,11 +1197,22 @@ theorem laplacianDomain_preimage_smoothMulH1Compl
     laplacianDomain.preimage (I := I) (M := M) g
         ⟨smoothMulH1Compl (I := I) (M := M) g φ u_h,
           smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g φ hu_h⟩ =
-      leibnizCompensatedSourceOfSmoothFactor (I := I) (M := M) g φ u_h hu_h := by
+      productSource (I := I) (M := M) g φ u_h hu_h := by
   apply resolvent_injective (I := I) (M := M) g
   rw [resolvent_laplacianDomain_preimage_eq]
-  exact smoothMulH1Compl_eq_resolvent_leibnizCompensatedSourceOfSmoothFactor
+  exact smoothMulH1Compl_eq_resolvent_productSource
     (I := I) (M := M) g φ hu_h
+
+omit [NeZero (Module.finrank ℝ E)] in
+/-- Computing the commutator as a difference of preimages works for
+arbitrary smooth multipliers, including all partition functions. -/
+theorem oneSubLapCommutator_eq_preimage_sub (g : SmoothRiemannianMetric I M)
+    (φ : C^∞⟮I, M; ℝ⟯) {u : H1Compl g} (hu : u ∈ laplacianDomain g) :
+    oneSubLapCommutator g φ u =
+      laplacianDomain.preimage g
+        ⟨smoothMulH1Compl g φ u, smoothMulH1Compl_mem_laplacianDomain g φ hu⟩ -
+      smoothMulLp g φ (laplacianDomain.preimage g ⟨u, hu⟩) := by
+  rw [laplacianDomain_preimage_smoothMulH1Compl g φ hu, productSource, add_sub_cancel_left]
 
 end LaplacianDomainSmoothMul
 end Laplacian

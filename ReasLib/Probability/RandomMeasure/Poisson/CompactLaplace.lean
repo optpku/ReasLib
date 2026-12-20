@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -59,7 +60,7 @@ private theorem ae_mem_natCastRange_of_hasLawPoissonCount
   let S : Set ENNReal := Set.range (fun n : ℕ ↦ (n : ENNReal))
   have hS_meas : MeasurableSet S := Set.Countable.measurableSet (Set.countable_range _)
   have hS_meas_fun : Measurable fun y : ENNReal ↦ y ∈ S :=
-    measurableSet_setOf.mp hS_meas
+    measurableSet_setOfPred.mp hS_meas
   refine (hZ.ae_iff hS_meas_fun).2 ?_
   rw [MeasureTheory.ae_iff]
   have hCompl :
@@ -151,7 +152,7 @@ private theorem expNeg_lintegral_eq_exp_integral_of_support_lt_top
     _ = PoissonPointProcess.expNeg (ENNReal.ofReal (BoundedlyFiniteMeasure.nonnegativeVagueIntegral f νK)) := by
           rw [hofReal.symm]
     _ = Real.exp (-BoundedlyFiniteMeasure.nonnegativeVagueIntegral f νK) := by
-          rw [PoissonPointProcess.expNeg, if_neg (by simp), ENNReal.toReal_ofReal hnonneg]
+          rw [PoissonPointProcess.expNeg, ite_eq_right (by simp), ENNReal.toReal_ofReal hnonneg]
     _ = Real.exp (-∫ y, (f y : ℝ) ∂ν) := by
           rw [BoundedlyFiniteMeasure.nonnegativeVagueIntegral_apply, hintegral_restrict]
 

@@ -1,4 +1,11 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupContinuity
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.InnerProductSpace.HeatSemigroup.Power
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 open DifferentialGeometry.Geometry.Curvature
@@ -32,127 +39,49 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 private noncomputable def intrinsicEigenbasis
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    HilbertBasis (TensorEigenIdx (I := I) (M := M) g r s) ℝ (TensorL2 r s g) :=
-  tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-    (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
+    HilbertBasis (TensorEigenIdx g r s) ℝ (TensorL2 r s g) :=
+  tensorResolventHilbertEigenbasisSigma
+    (tensorResolventL2_isCompactOperator g r s)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma intrinsic_lambda_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-      0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
-  fun i => tensor_lambda_nonneg (I := I) (M := M) i
+    ∀ i : TensorEigenIdx g r s,
+      0 ≤ TensorEigenIdx.lambda i :=
+  fun i => tensor_lambda_nonneg i
 
-noncomputable def tensorHeatSemigroup
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (t : ℝ) :
-    TensorL2 r s g →L[ℝ] TensorL2 r s g :=
-  abstractSpectralSemigroup (intrinsicEigenbasis (I := I) (M := M) g r s)
-    (intrinsic_lambda_nonneg (I := I) (M := M) g r s) t
-
-theorem tensorHeatSemigroup_apply_zero
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    tensorHeatSemigroup (I := I) (M := M) g r s 0 =
-      ContinuousLinearMap.id ℝ (TensorL2 r s g) :=
-  abstractSpectralSemigroup_apply_zero (intrinsicEigenbasis (I := I) (M := M) g r s)
-    (intrinsic_lambda_nonneg (I := I) (M := M) g r s)
-
-theorem tensorHeatSemigroup_apply_add
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {t s' : ℝ} (ht : 0 ≤ t) (hs : 0 ≤ s') :
-    tensorHeatSemigroup (I := I) (M := M) g r s (t + s') =
-      (tensorHeatSemigroup (I := I) (M := M) g r s t).comp
-        (tensorHeatSemigroup (I := I) (M := M) g r s s') :=
-  abstractSpectralSemigroup_apply_add (intrinsicEigenbasis (I := I) (M := M) g r s)
-    (intrinsic_lambda_nonneg (I := I) (M := M) g r s) ht hs
-
-theorem tensorHeatSemigroup_opNorm_le_one
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (t : ℝ) :
-    ‖tensorHeatSemigroup (I := I) (M := M) g r s t‖ ≤ 1 :=
-  abstractSpectralSemigroup_opNorm_le_one (intrinsicEigenbasis (I := I) (M := M) g r s)
-    (intrinsic_lambda_nonneg (I := I) (M := M) g r s) t
-
-theorem tensorHeatSemigroup_continuousOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : TensorL2 r s g) :
-    ContinuousOn (fun t : ℝ =>
-        tensorHeatSemigroup (I := I) (M := M) g r s t T)
-      (Set.Ici (0 : ℝ)) :=
-  abstractSpectralSemigroup_continuousOn (intrinsicEigenbasis (I := I) (M := M) g r s)
-    (intrinsic_lambda_nonneg (I := I) (M := M) g r s) T
+/-- The heat semigroup on square-integrable tensor fields, of any tensor type. -/
+def tensorHeatSemigroup (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+    QuasiLinear.BoundedC0Semigroup (TensorL2 r s g) :=
+  abstractSpectralBoundedC0Semigroup (intrinsicEigenbasis g r s)
+    (intrinsic_lambda_nonneg g r s)
 
 theorem tensorHeatSemigroup_inner_eigenbasis
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {t : ℝ} (ht : 0 ≤ t) (u₀ : TensorL2 r s g)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    ⟪tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i,
-      tensorHeatSemigroup (I := I) (M := M) g r s t u₀⟫_ℝ =
-      Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-        ⟪tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i,
+    (i : TensorEigenIdx g r s) :
+    ⟪tensorResolventHilbertEigenbasisSigma
+        (tensorResolventL2_isCompactOperator g r s) i,
+      tensorHeatSemigroup g r s t u₀⟫_ℝ =
+      Real.exp (-(TensorEigenIdx.lambda i) * t) *
+        ⟪tensorResolventHilbertEigenbasisSigma
+            (tensorResolventL2_isCompactOperator g r s) i,
           u₀⟫_ℝ := by
-  classical
-  set b := intrinsicEigenbasis (I := I) (M := M) g r s with hb_def
-  change ⟪b i, tensorHeatSemigroup (I := I) (M := M) g r s t u₀⟫_ℝ =
-    Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) * ⟪b i, u₀⟫_ℝ
-  have h_apply :
-      tensorHeatSemigroup (I := I) (M := M) g r s t u₀ =
-        ∑' j, heatCoeff (TensorEigenIdx.lambda (I := I) (M := M)) t j •
-          ⟪b j, u₀⟫_ℝ • b j := by
-    unfold tensorHeatSemigroup
-    rw [abstractSpectralSemigroup_apply_of_nonneg b
-      (intrinsic_lambda_nonneg (I := I) (M := M) g r s) ht u₀]
-  rw [h_apply]
-  have h_summable :=
-    summable_heatTerm b (intrinsic_lambda_nonneg (I := I) (M := M) g r s) ht u₀
-  have h_hsum := h_summable.hasSum
-  have h_inner_hsum := h_hsum.mapL (innerSL ℝ (b i))
-  have h_orthonormal : Orthonormal ℝ b := b.orthonormal
-  have h_inner_eq : ∀ j : TensorEigenIdx (I := I) (M := M) g r s,
-      ⟪b i, b j⟫_ℝ = if j = i then (1 : ℝ) else 0 := by
-    intro j
-    rw [show ⟪b i, b j⟫_ℝ = ⟪b j, b i⟫_ℝ from real_inner_comm _ _]
-    exact (orthonormal_iff_ite (𝕜 := ℝ) (v := b)).mp h_orthonormal j i
-  have h_summand_eq : ∀ j : TensorEigenIdx (I := I) (M := M) g r s,
-      (innerSL ℝ (b i))
-          (heatCoeff (TensorEigenIdx.lambda (I := I) (M := M)) t j •
-            ⟪b j, u₀⟫_ℝ • b j) =
-        if j = i then
-          heatCoeff (TensorEigenIdx.lambda (I := I) (M := M)) t j *
-            ⟪b j, u₀⟫_ℝ
-        else 0 := by
-    intro j
-    change ⟪b i,
-        heatCoeff (TensorEigenIdx.lambda (I := I) (M := M)) t j •
-          ⟪b j, u₀⟫_ℝ • b j⟫_ℝ = _
-    rw [real_inner_smul_right, real_inner_smul_right, h_inner_eq]
-    by_cases hji : j = i
-    · subst hji; simp
-    · simp [hji]
-  have h_inner_hsum' : HasSum (fun j =>
-      if j = i then
-        heatCoeff (TensorEigenIdx.lambda (I := I) (M := M)) t j *
-          ⟪b j, u₀⟫_ℝ
-      else 0)
-      ((innerSL ℝ (b i))
-        (∑' j, heatCoeff (TensorEigenIdx.lambda (I := I) (M := M)) t j •
-          ⟪b j, u₀⟫_ℝ • b j)) :=
-    HasSum.congr_fun h_inner_hsum fun j => (h_summand_eq j).symm
-  have h_tsum_ite :
-      ∑' j : TensorEigenIdx (I := I) (M := M) g r s,
-        (if j = i then
-          heatCoeff (TensorEigenIdx.lambda (I := I) (M := M)) t j *
-            ⟪b j, u₀⟫_ℝ
-        else 0) =
-      heatCoeff (TensorEigenIdx.lambda (I := I) (M := M)) t i *
-        ⟪b i, u₀⟫_ℝ := by
-    rw [tsum_ite_eq i]
-  have h_eq := h_inner_hsum'.tsum_eq
-  rw [h_tsum_ite] at h_eq
-  have h_inner_val :
-      ⟪b i, ∑' j, heatCoeff (TensorEigenIdx.lambda (I := I) (M := M)) t j •
-            ⟪b j, u₀⟫_ℝ • b j⟫_ℝ =
-        heatCoeff (TensorEigenIdx.lambda (I := I) (M := M)) t i *
-          ⟪b i, u₀⟫_ℝ := h_eq.symm
-  rw [h_inner_val, heatCoeff_def]
+  exact (intrinsicEigenbasis g r s).heatSemigroup_inner_apply
+    (intrinsic_lambda_nonneg g r s) ht u₀ i
+
+theorem tensorHeatSemigroup_hasDerivAt
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    {t : ℝ} (ht : 0 < t) (u₀ : TensorL2 r s g) :
+    HasDerivAt
+      (fun u : ℝ => tensorHeatSemigroup g r s u u₀)
+      (HilbertBasis.heatDerivative
+        (tensorResolventHilbertEigenbasisSigma
+          (tensorResolventL2_isCompactOperator g r s))
+        (TensorEigenIdx.lambda (I := I) (M := M)) t u₀) t :=
+  HilbertBasis.hasDerivAt_heatSemigroup_apply
+    (tensorResolventHilbertEigenbasisSigma
+      (tensorResolventL2_isCompactOperator g r s))
+    (fun i => tensor_lambda_nonneg i) ht u₀
 
 end Spectral
 end Analysis

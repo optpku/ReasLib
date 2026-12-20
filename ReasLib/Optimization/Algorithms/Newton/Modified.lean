@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -180,9 +181,9 @@ theorem shift_eq_if_correctionMatrix
     A.ν k = if A.correctionMatrix k = 0 then 0 else
       min (A.shiftUpperBound1 k) (A.shiftUpperBound2 k) := by
   by_cases hE : A.correctionMatrix k = 0
-  · rw [if_pos hE]
+  · rw [ite_eq_left hE]
     exact A.shift_eq_zero_of_correction_eq_zero k hE
-  · rw [if_neg hE]
+  · rw [ite_eq_right hE]
     exact A.shift_eq_min_of_correction_ne_zero k hE
 
 /-- At every step, the modified Newton run records the Hessian, the positive-definite corrected

@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.HeckeStableSubspaces
 
 set_option autoImplicit false
@@ -86,6 +91,6 @@ lemma eventually_heckePoly_eq_string_mul (z : ∀ g i, ‖(normalisedRep O x.gal
   generalize x.heckePolyAt _ = H at *
   by_cases! i ≤ card n <;> simpa [‹_›, cycInv_eq_of_isFrob w l, pow_sub₀, Units.smul_def, ← mul_sub,
     ← by simpa [Polynomial.map_prod, mul_comm _ T] using congr(mapEquiv ιℓ $y), norm_sub_rev,
-    charpoly_smul_coeff, coeff_eq_zero_of_natDegree_lt, mul_assoc, mul_comm (ιℓ _),
+    Matrix.charpoly_smul_coeff, coeff_eq_zero_of_natDegree_lt, mul_assoc, mul_comm (ιℓ _),
     norm_eq_one_of_continuous, AlgHeckeChar.continuous_avatar] using
     (a _ rfl i).trans_lt one_half_lt_one

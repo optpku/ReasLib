@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -198,7 +200,7 @@ private theorem recessionFunction_normPower_toEReal_eq_origin_indicator
             Real.mul_rpow ht_pos.le (norm_nonneg _)]
           ring
         simpa using hinc
-    rw [if_neg hy]
+    rw [ite_eq_right hy]
     exact hsSup
 
 /-- The closed perspective of `x ↦ ‖x‖ ^ p`, defined for every real exponent `p`. -/
@@ -227,7 +229,7 @@ positive height `ξ`, vanishes at the origin, and equals `⊤` elsewhere. -/
     rw [normPowerPerspectiveAtOrigin, closedPerspective_coe,
       closedPerspectiveEReal_apply_of_ne_zero (φ := (fun x : H ↦ ‖x‖ ^ p).toERealIoi)
         (hdom := normPower_toEReal_nonempty (H := H) p) hξ_ne,
-      if_pos hξ_pos]
+      ite_eq_left hξ_pos]
     rw [perspective_apply_of_pos _ hξ_pos, Function.toERealIoi_apply, ← EReal.coe_mul]
     have hnorm_smul : ‖ξ⁻¹ • x‖ = ξ⁻¹ * ‖x‖ := by
       rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hξ_pos.le)]
@@ -293,7 +295,7 @@ private theorem normPowerPerspectiveAtOrigin_nonneg
   -- Every branch of the explicit formula is either a nonnegative real or `+∞`.
   rw [normPowerPerspectiveAtOrigin_apply (H := H) p hp z]
   by_cases hξ : 0 < z.1
-  · rw [if_pos hξ]
+  · rw [ite_eq_left hξ]
     exact_mod_cast div_nonneg
       (Real.rpow_nonneg (norm_nonneg _) _)
       (Real.rpow_nonneg hξ.le _)
@@ -405,7 +407,7 @@ private theorem normPowerPerspectiveAtOrigin_scale_pos
     -- After evaluating both positive branches, the homogeneity is the real identity above.
     rw [normPowerPerspectiveAtOrigin_apply (H := H) p hp (a * ξ, a • x)]
     rw [normPowerPerspectiveAtOrigin_apply (H := H) p hp (ξ, x)]
-    rw [if_pos (mul_pos ha_pos hξ), if_pos hξ]
+    rw [ite_eq_left (mul_pos ha_pos hξ), ite_eq_left hξ]
     exact_mod_cast hreal
 
 /-- On the positive-height slice, the explicit closed perspective agrees
@@ -490,7 +492,7 @@ private theorem lowerSemicontinuousAt_normPowerPerspectiveAtOrigin_zero_slice_no
         ((M : ℝ) : EReal) <
           (((‖z.2‖ ^ p / z.1 ^ (p - 1) : ℝ) : EReal)) := by
       exact_mod_cast hreal_lt
-    rw [normPowerPerspectiveAtOrigin_apply (H := H) p hp z, if_pos hξ]
+    rw [normPowerPerspectiveAtOrigin_apply (H := H) p hp z, ite_eq_left hξ]
     exact lt_trans hβM hM_lt
   · -- Nonpositive nearby heights already land in the `+∞` branch.
     have hz_ne : z ≠ (0, (0 : H)) := by
@@ -498,7 +500,7 @@ private theorem lowerSemicontinuousAt_normPowerPerspectiveAtOrigin_zero_slice_no
       have : ¬ r < ‖(0 : H)‖ := by
         simpa using (not_lt_of_ge hr_pos.le : ¬ r < 0)
       exact this (by simpa [hz_eq] using hzNorm)
-    rw [normPowerPerspectiveAtOrigin_apply (H := H) p hp z, if_neg hξ, if_neg hz_ne]
+    rw [normPowerPerspectiveAtOrigin_apply (H := H) p hp z, ite_eq_right hξ, ite_eq_right hz_ne]
     exact lt_trans hβM (EReal.coe_lt_top M)
 
 /-- The positive-height branch satisfies Jensen's inequality because it
@@ -612,7 +614,7 @@ private theorem lowerSemicontinuous_normPowerPerspectiveAtOrigin
     have hpos_nhds : {w : ℝ × H | 0 < w.1} ∈ 𝓝 (ξ, x) := by
       exact continuous_fst.continuousAt.preimage_mem_nhds (Ioi_mem_nhds hξ_pos)
     filter_upwards [hq_lsc β hβq, hpos_nhds] with w hwQ hwPos
-    rw [normPowerPerspectiveAtOrigin_apply (H := H) p hp w, if_pos hwPos]
+    rw [normPowerPerspectiveAtOrigin_apply (H := H) p hp w, ite_eq_left hwPos]
     exact hwQ
   · by_cases hξ_neg : ξ < 0
     · -- A neighborhood where the first coordinate stays negative keeps the function equal to `⊤`.
@@ -627,7 +629,7 @@ private theorem lowerSemicontinuous_normPowerPerspectiveAtOrigin
       have hw_ne_origin : w ≠ (0, (0 : H)) := by
         intro hw0
         exact hw.ne (by simp [hw0])
-      rw [normPowerPerspectiveAtOrigin_apply (H := H) p hp w, if_neg hw_not_pos, if_neg hw_ne_origin]
+      rw [normPowerPerspectiveAtOrigin_apply (H := H) p hp w, ite_eq_right hw_not_pos, ite_eq_right hw_ne_origin]
       exact hβ_top
     · have hξ_zero : ξ = 0 := by linarith
       subst hξ_zero
@@ -794,7 +796,7 @@ public theorem not_continuousWithinAt_toReal_normPowerPerspectiveAtOrigin
     have hformula :=
       normPowerPerspectiveAtOrigin_apply (H := H) p hp (z n)
     simp only [z] at hformula
-    rw [if_pos (Real.rpow_pos_of_pos hα_pos _)] at hformula
+    rw [ite_eq_left (Real.rpow_pos_of_pos hα_pos _)] at hformula
     have hnorm_alpha_u : ‖α n • u‖ ^ p = α n ^ p := by
       rw [norm_smul, Real.norm_of_nonneg hα_pos.le, hu_norm]
       rw [mul_one]
@@ -881,14 +883,14 @@ public theorem normPowerPerspective_coe_eq_closedPerspective
     (normPowerPerspectiveAtOrigin p (⟪x, u⟫_ℝ - ρ, L x - r) : EReal)
   rw [normPowerPerspective_apply, normPowerPerspectiveAtOrigin_apply p hp]
   by_cases hpos : ρ < ⟪x, u⟫_ℝ
-  · rw [if_pos hpos, if_pos (sub_pos.mpr hpos)]
-  · rw [if_neg hpos, if_neg (fun h ↦ hpos (sub_pos.mp h))]
+  · rw [ite_eq_left hpos, ite_eq_left (sub_pos.mpr hpos)]
+  · rw [ite_eq_right hpos, ite_eq_right (fun h ↦ hpos (sub_pos.mp h))]
     have hzero : (⟪x, u⟫_ℝ - ρ, L x - r) = (0, (0 : K)) ↔
         ⟪x, u⟫_ℝ = ρ ∧ ‖L x - r‖ = 0 := by
       simp only [Prod.mk.injEq, sub_eq_zero, norm_eq_zero]
     by_cases h : ⟪x, u⟫_ℝ = ρ ∧ ‖L x - r‖ = 0
-    · rw [if_pos h, if_pos (hzero.mpr h)]
-    · rw [if_neg h, if_neg (fun hz ↦ h (hzero.mp hz))]
+    · rw [ite_eq_left h, ite_eq_left (hzero.mpr h)]
+    · rw [ite_eq_right h, ite_eq_right (fun hz ↦ h (hzero.mp hz))]
 
 /-- For `p > 1`, the shifted norm-power perspective belongs to `Γ₀(H)` provided
 some point has positive height or has both zero height and zero residual. -/

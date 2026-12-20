@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,9 +11,10 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.ContinuousMap.Defs
 public import Mathlib.Topology.Homeomorph.Defs
-public import ReasLib.Topology.ConnectedComponents.Profinite
-public import ReasLib.Topology.Spectral.Product
-public import ReasLib.Topology.Spectral.Subspace
+public import Mathlib.Topology.Category.Profinite.Basic
+public import ReasLib.Topology.ConnectedComponents.Clopen
+public import Mathlib.Topology.Connected.Separation
+public import Mathlib.Topology.Spectral.ConstructibleTopology
 public import ReasLib.Topology.WLocal
 
 /-!

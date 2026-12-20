@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,11 +11,19 @@ public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import Mathlib.Topology.Clopen
-public import ReasLib.AlgebraicGeometry.ChernClass.ProjectiveBundle
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.AssociatedSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
+public import ReasLib.CategoryTheory.Monoidal.InvertibleQuotient.IsoClass
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.DegreeOne
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricPower
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.Multiplication
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Lift
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.DegreeOneQuotient
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor.Bifunctor
+public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Module.Basic
+public import ReasLib.CategoryTheory.Monoidal.Picard
 
 /-!
 # Clopen complements and imports for Chern class theory

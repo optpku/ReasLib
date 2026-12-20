@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Estimates.UniversalDerivatives
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Product.ScalarCurvature
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-
 
 set_option autoImplicit false
 noncomputable section
@@ -45,7 +50,6 @@ private local instance roundJetSigma {D : RealTimeInterval}
 private local instance roundJetTangentT2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
-
 
 theorem klim_curvDerivNorm_le_of_rmNormSq_bound {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) {kappa : ℝ} (hK : KLim kappa F)
@@ -94,7 +98,6 @@ theorem klim_curvDerivNorm_le_of_rmNormSq_bound {D : RealTimeInterval}
     shiLocalUniformBound 3 m K (Real.sqrt K) * K
   simpa only [hdim, hspan, mul_one, Real.sqrt_one, one_pow, div_one] using hb
 
-
 theorem exists_mixed_jet_bound_of_rmNormSq_bound
     (hdim : Module.finrank ℝ E = 3) {K : ℝ} (hKpos : 0 < K) (p q : ℕ) :
     ∃ C : ℝ, 0 < C ∧
@@ -105,35 +108,16 @@ theorem exists_mixed_jet_bound_of_rmNormSq_bound
           DifferentiableWithinAt ℝ (fun s => mixedCurvatureTensor F.S p q s y) (Set.Iic 0) t ∧
           mixedCurvatureNorm F.S p q t y ≤ C := by
   classical
-  choose P hP using fun j : ℕ => exists_mixed_curvature_jet_polynomials 3 p j
   let B : ℕ → ℝ := fun j => shiLocalUniformBound 3 j K (Real.sqrt K) * K
-  refine ⟨1 + curvatureJetPolynomialNormBound (P q) B, ?_, ?_⟩
+  refine ⟨1 + curvatureJetPolynomialNormBound (mixedJetPolynomial 3 p q) B, ?_, ?_⟩
   · exact add_pos_of_pos_of_nonneg zero_lt_one (Real.sqrt_nonneg _)
   intro kappa D F hK hcurv t ht y
   let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
-  have hdim_y : Module.finrank ℝ (TangentSpace I y) = 3 := hdim
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) (F.S.base.metric t) y hdim_y
-  have hON : ∀ i j, (F.S.base.metric t).inner y (basis i) (basis j) =
-      if i = j then 1 else 0 := horth
-  have hactual : DifferentiableWithinAt ℝ
-        (fun s => mixedCurvatureTensor F.S p q s y) (Set.Iic 0) t ∧
-      ∀ slots, component0S (I := I) basis (mixedCurvatureTensor F.S p q t y) slots =
-        MvPolynomial.eval (curvatureJetPolynomialValues F.S (p + 2 * q) t basis) (P q slots) := by
-    rcases lt_or_eq_of_le ht with htneg | rfl
-    · have htr : t ∈ D.regular := by simpa only [hK.regular_eq, Set.mem_Iio] using htneg
-      obtain ⟨hdiff, hcomp⟩ := hP q F.S F.isSolution t htr y basis
-      exact ⟨hdiff.differentiableWithinAt, hcomp⟩
-    · have hreg : Set.Ioo (-1 : ℝ) 0 ⊆ D.regular := by
-        intro s hs
-        simpa only [hK.regular_eq, Set.mem_Iio] using hs.2
-      exact mixedCurvature_polynomial_terminal_of_regular F.S F.isSolution p
-        (by norm_num : (-1 : ℝ) < 0) hK.carrier_eq hreg P y basis
-        (fun j s hs => hP j F.S F.isSolution s (hreg hs) y basis) q
-  refine ⟨hactual.1, ?_⟩
-  have hbound := norm_le_curvatureJetPolynomialNormBound F.S t basis hON (P q)
-    (mixedCurvatureTensor F.S p q t y) hactual.2 B
+  obtain ⟨hdiff, hbound⟩ := mixedCurvatureNorm_le_of_curvDerivNorm F.S F.isSolution hdim
+    (RealTimeInterval.Iic_subset_regularWithTerminal hK.carrier_eq hK.regular_eq ht) p q y B
     (fun j _ => klim_curvDerivNorm_le_of_rmNormSq_bound F hK hdim hKpos hcurv ht j y)
-  exact hbound.trans (le_add_of_nonneg_left zero_le_one)
+  exact ⟨by simpa only [hK.carrier_eq] using hdiff,
+    hbound.trans (le_add_of_nonneg_left zero_le_one)⟩
 
 end UniformCurvature
 
@@ -157,7 +141,6 @@ private theorem roundThreeSpace_finrank : Module.finrank ℝ ThreeSpace = 3 := b
 private local instance roundThreeSpace_finrank_neZero :
     NeZero (Module.finrank ℝ ThreeSpace) :=
   ⟨by rw [roundThreeSpace_finrank]; norm_num⟩
-
 
 theorem exists_roundSphereQuotient_metricScalarAt_const
     (Dq : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3) :
@@ -188,7 +171,6 @@ theorem exists_roundSphereQuotient_metricScalarAt_const
 
 variable (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
 
-
 theorem sphericalSpaceFormFlow_scalar_eq
     (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) F)
     {t : ℝ} (ht : t ≤ 0) (y z : F.M) :
@@ -206,7 +188,6 @@ theorem sphericalSpaceFormFlow_scalar_eq
     rw [h0, hm, metricScalarAt_scaleMetric, metricScalar_cross, hR (e w)]
   rw [key y, key z]
 
-
 theorem sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F)
     (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) F)
@@ -222,7 +203,6 @@ theorem sphericalSpaceFormFlow_normalized_scalar_terminal_eq_one {kappa : ℝ}
     exact h
   rw [hval, sphericalSpaceFormFlow_scalar_eq F hround ht z x]
   exact inv_mul_cancel₀ hQ.ne'
-
 
 theorem exists_round_mixed_jet_bound (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧ RoundMixedJetBound.{u} a b C := by
@@ -258,12 +238,10 @@ theorem exists_round_mixed_jet_bound (a b : ℕ) :
   have hfinal := (inv_mul_le_iff₀ hw).1 hnorm'
   linarith [hfinal]
 
-
 theorem exists_universal_mixed_jet_bound_unconditional (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧ UniversalMixedJetBound.{u} a b C := by
   obtain ⟨C₁, _, hround⟩ := exists_round_mixed_jet_bound.{u} a b
   exact exists_universal_mixed_jet_bound a b hround
-
 
 end RoundBranch
 

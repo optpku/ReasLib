@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.RampDeformation.GlobalExistence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedFamilies
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Area.ProjectionBounds
@@ -7,9 +13,9 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 
-
-
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -59,7 +65,6 @@ theorem rfs_prepared_family_flow (B : RicciBackground (I := I) (M := Q) D a b)
       prepared (fun p z => congrArg Prod.fst ((hsol p).2.2.2 z))
   exact ⟨solutions, projected, hcont, hsol, hproj, hstart, hsmooth', hclass⟩
 
-
 private def rampThetabar (B₀ C L₀ Θ₀ a b : ℝ) : ℝ :=
   (Θ₀ + L₀) * Real.exp ((C + B₀) * (b - a))
 
@@ -97,13 +102,13 @@ theorem rfs_ramp_uniform_bounds_of_product_bounds
         (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
-        (∀ t ∈ Icc a b, 0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤
+        leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
+        ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
+        (∀ t ∈ Icc a b, 0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+          leastSpanningAreaAlong B.family.metric γ t ≤
             rampAbar B.B₀ B.C L₀ Theta₀ Ainit a b) ∧
         (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
             rampCup B.B₀ B.C L₀ Theta₀ Ainit a b * (t - s))) :
     let delta := b - a
     let Lbar := Real.exp (B.B₀ * delta) * L₀
@@ -118,16 +123,16 @@ theorem rfs_ramp_uniform_bounds_of_product_bounds
         (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+        leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
+        ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
         (∀ t ∈ Icc a b,
           c.length B.family.metric lambda t ≤ Lbar ∧
           c.totalCurvature B.family.metric lambda t ≤ Thetabar ∧
-          0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
+          0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+          leastSpanningAreaAlong B.family.metric γ t ≤ Abar) ∧
         (∫ t in a..b, c.energy B.family.metric lambda t) ≤ Lbar ∧
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
             Cup * (t - s) := by
   dsimp only [rampThetabar, rampAbar, rampCup]
   let _ := hAinit
@@ -413,7 +418,7 @@ theorem rfs_ramp_projected_length (B : RicciBackground (I := I) (M := Q) D a b) 
       intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1),
       MeasureTheory.integral_Icc_eq_integral_Ioc]
     simp
-  rw [Width.loopLength_eq_integral_curveSpeed, hlift, hlen]
+  rw [Width.loopLength, hlift, hlen]
   refine MeasureTheory.integral_mono_of_nonneg
     (Filter.Eventually.of_forall fun t => Real.sqrt_nonneg _)
     (hspeed_cont.continuousOn.integrableOn_Icc) (Filter.Eventually.of_forall fun t => ?_)
@@ -429,14 +434,14 @@ def RampAreaBounds (B : RicciBackground (I := I) (M := Q) D a b) (Ainit : ℝ) :
       ∀ γ : ℝ → DifferentialGeometry.Topology.freeLoop Q,
         (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
         (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
-        (∀ t ∈ Icc a b, 0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤
+        leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
+        ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
+        (∀ t ∈ Icc a b, 0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+          leastSpanningAreaAlong B.family.metric γ t ≤
             Real.exp (2 * B.B₀ * (b - a)) *
               (Ainit + (b - a) * ((Theta + L) * Real.exp ((B.C + B.B₀) * (b - a))))) ∧
         (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
             Real.exp (2 * B.B₀ * (b - a)) *
               (2 * B.B₀ * (Real.exp (2 * B.B₀ * (b - a)) *
                   (Ainit + (b - a) * ((Theta + L) * Real.exp ((B.C + B.B₀) * (b - a))))) +
@@ -461,16 +466,16 @@ theorem rfs_ramp_uniform_bounds_of_frontier
         (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+        leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
+        ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
         (∀ t ∈ Icc a b,
           c.length B.family.metric lambda t ≤ Lbar ∧
           c.totalCurvature B.family.metric lambda t ≤ Thetabar ∧
-          0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
+          0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+          leastSpanningAreaAlong B.family.metric γ t ≤ Abar) ∧
         (∫ t in a..b, c.energy B.family.metric lambda t) ≤ Lbar ∧
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
             Cup * (t - s) := by
   refine rfs_ramp_uniform_bounds_of_product_bounds B L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
     (fun lambda hlambda hlambda_one c hsol hlen hcurv t ht => ?_)
@@ -560,16 +565,16 @@ theorem rfs_ramp_uniform_bounds (B : RicciBackground (I := I) (M := Q) D a b)
         (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+        leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
+        ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
         (∀ t ∈ Icc a b,
           c.length B.family.metric lambda t ≤ Lbar ∧
           c.totalCurvature B.family.metric lambda t ≤ Thetabar ∧
-          0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
+          0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+          leastSpanningAreaAlong B.family.metric γ t ≤ Abar) ∧
         (∫ t in a..b, c.energy B.family.metric lambda t) ≤ Lbar ∧
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
             Cup * (t - s) := by
   have hcurv : curveShorteningTotalCurvatureBound (I := I) (M := Q) B := by
     intro lambda hlambda _ c hc t ht

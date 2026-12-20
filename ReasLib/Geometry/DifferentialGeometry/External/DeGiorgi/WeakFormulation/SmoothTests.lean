@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation.SolutionInterfaces
 
@@ -67,6 +74,29 @@ noncomputable def smoothGradField (u : E → ℝ) : E → E :=
   fun x => WithLp.toLp 2 fun i => (fderiv ℝ u x) (EuclideanSpace.single i 1)
 
 omit [NeZero d] in
+theorem smoothGradField_eq_gradient (u : E → ℝ) : smoothGradField u = gradient u :=
+  (gradient_eq_toLp_fderiv_single u).symm
+
+omit [NeZero d] in
+theorem inner_smoothGradField_eq_sum (y : E) (φ : E → ℝ) (x : E) :
+    inner ℝ y (smoothGradField φ x) =
+      ∑ i, y i * fderiv ℝ φ x (EuclideanSpace.single i 1) := by
+  simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial, smoothGradField, mul_comm]
+
+omit [NeZero d] in
+theorem hasWeakDiv_iff_integral_inner_smoothGradField {Ω : Set E} {f : E → ℝ} {G : E → E} :
+    HasWeakDiv f G Ω ↔ ∀ φ : E → ℝ, IsSmoothTestOn Ω φ →
+      (∫ x in Ω, inner ℝ (G x) (smoothGradField φ x)) = -∫ x in Ω, f x * φ x := by
+  simp only [inner_smoothGradField_eq_sum, HasWeakDiv, IsSmoothTestOn, and_imp]
+
+omit [NeZero d] in
+theorem hasWeakDiv_zero_iff_integral_inner_smoothGradField {Ω : Set E} {G : E → E} :
+    HasWeakDiv 0 G Ω ↔ ∀ φ : E → ℝ, IsSmoothTestOn Ω φ →
+      (∫ x in Ω, inner ℝ (G x) (smoothGradField φ x)) = 0 := by
+  simp only [hasWeakDiv_iff_integral_inner_smoothGradField, Pi.zero_apply, zero_mul,
+    integral_zero, neg_zero]
+
+omit [NeZero d] in
 theorem norm_smoothGradField_eq_smoothGradNorm
     {u : E → ℝ} {x : E} :
     ‖smoothGradField u x‖ = smoothGradNorm u x := by
@@ -84,15 +114,9 @@ theorem smoothGradField_add
     (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hv : ContDiff ℝ (⊤ : ℕ∞) v) :
     smoothGradField (fun x => u x + v x) =
       fun x => smoothGradField u x + smoothGradField v x := by
-  ext x i
-  have hu_diff : DifferentiableAt ℝ u x :=
-    (hu.contDiffAt).differentiableAt (by norm_num)
-  have hv_diff : DifferentiableAt ℝ v x :=
-    (hv.contDiffAt).differentiableAt (by norm_num)
-  change (fderiv ℝ (u + v) x) (EuclideanSpace.single i 1) = _
-  exact
-    congrArg (fun L : E →L[ℝ] ℝ => L (EuclideanSpace.single i 1))
-      (fderiv_add hu_diff hv_diff)
+  simp_rw [smoothGradField_eq_gradient]
+  exact funext fun x =>
+    gradient_add (hu.differentiable (by simp) x) (hv.differentiable (by simp) x)
 
 omit [NeZero d] in
 theorem smoothGradField_smul
@@ -111,23 +135,11 @@ test function supported in `Ω`. -/
 noncomputable def smoothTestWitness
     {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
     (hu : IsSmoothTestOn Ω u) :
-    MemW1pWitness 2 u Ω where
-  memLp := (hu.1.continuous.memLp_of_hasCompactSupport hu.2.1).restrict Ω
-  weakGrad := smoothGradField u
-  weakGrad_component_memLp := by
-    intro i
-    have hderiv_smooth : ContDiff ℝ (⊤ : ℕ∞)
-        (fun x => (fderiv ℝ u x) (EuclideanSpace.single i 1)) :=
-      (hu.1.fderiv_right (m := (⊤ : ℕ∞)) (by norm_cast)).clm_apply contDiff_const
-    exact
-      (hderiv_smooth.continuous.memLp_of_hasCompactSupport
-        (hu.2.1.fderiv_apply (𝕜 := ℝ) _)).restrict Ω
-  isWeakGrad := by
-    intro i
-    simpa [smoothGradField, PiLp.toLp_apply] using
-      (HasWeakPartialDeriv.of_contDiff (Ω := Ω) (i := i) (f := u) hΩ
-        (hu.1.of_le (by norm_cast)))
+    MemW1pWitness 2 u Ω :=
+  { (MemW1pWitness.ofContDiffHasCompactSupport hu.1 hu.2.1).restrict hΩ
+      (Set.subset_univ Ω) with weakGrad := smoothGradField u }
 
+omit [NeZero d] in
 theorem smoothTest_memH01
     {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
     (hu : IsSmoothTestOn Ω u) :

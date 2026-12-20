@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Algebra.Category.Grp.ULiftIntModule
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupport
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.CompactSupport.Compactification
+public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.Coefficients
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.CompactSupport.OpenImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Stalk
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
 public import Mathlib.CategoryTheory.Adjunction.Mates

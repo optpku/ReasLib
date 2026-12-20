@@ -1,11 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.Tensor02
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
 import Mathlib.Logic.Equiv.Fin.Basic
 
 open DifferentialGeometry.TensorMetric
   (coframeS
     coframeS_apply
-    exists_tangent_orthonormalBasis_with_norm_sum
+    exists_tangent_orthonormalBasisRS_with_norm_sum
     fiberNormSqComponent
     riemannianFiberNormSq
     riemannianFiberNormSq_eq_sum_component_sq_of_basis)
@@ -69,7 +75,7 @@ lemma riemannianFiberNormSq_slotInsertEndoFib_le_card_mul_two
       ((Module.finrank ℝ E : ℝ)) ^ 2 * B := by
   classical
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ 2 2 x
     (show TensorRSSpace 2 2 I x from
@@ -255,7 +261,7 @@ lemma riemannianFiberNormSq_slotInsertEndoFib_le_card_mul
       ((Module.finrank ℝ E : ℝ)) ^ s * B := by
   classical
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis (I := I) (M := M) g₀ s s x
     (show TensorRSSpace s s I x from

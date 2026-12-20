@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,8 @@ public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.AffinePullback.Ambient
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.RingedSpace
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Restriction
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.TStructure
 
 /-!
 # Pullback of Derived Modules with Quasicoherent Cohomology

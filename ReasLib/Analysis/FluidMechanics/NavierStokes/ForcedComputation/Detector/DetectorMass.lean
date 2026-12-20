@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/DetectorMass.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorReference
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorDivergence
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.ScalarMassSolution
@@ -42,7 +47,7 @@ theorem detectorPartialMass_zero (C L N : ℕ) : detectorPartialMass C L N 0 = 0
   have hh : (0 - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ) ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (by linarith) hd.le
   simp only [detectorInjectionFraction,
-    smoothRamp_before (by norm_num : (0 : ℝ) < 1) hh, zero_mul]
+    Real.smoothStep.eq_zero (by norm_num : (0 : ℝ) < 1) hh, zero_mul]
 
 theorem detectorSource_mass (C L N : ℕ) {t : ℝ} (hN : t + 1 ≤ (N : ℝ)) :
     scalarMass (detectorSource C L) t =
@@ -72,7 +77,7 @@ theorem detectorPartialMass_bound (C L N : ℕ) (t : ℝ) :
       intro n _
       have hm := detectorBump_mass (by exact_mod_cast width_pos L n)
         (detector_width_small L n)
-      have hθ := smoothRamp_range 0 1
+      have hθ := Real.smoothStep.mem_Icc 0 1
         ((t - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ))
       exact (mul_le_mul_of_nonneg_right hθ.2 hm.1).trans (by simpa using hm.2)
     _ ≤ ∑' n : ℕ, (4 : ℝ) * (width L n : ℝ) ^ 2 :=

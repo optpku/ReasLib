@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,9 +12,13 @@ public import Mathlib.CategoryTheory.Sites.Pullback
 public import ReasLib.Algebra.Category.CommRingCat.Colimits
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.PullbackMixedUniverse
 public import ReasLib.Algebra.Category.CommRingCat.ULift
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Adjunction
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.UniverseLift
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 
 /-! # Commutative structure sheaves and inverse images on small scheme sites -/

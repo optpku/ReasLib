@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.OpenPartialHomeomorph.Composition
 import Mathlib.Analysis.Convex.Topology
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homeomorph.Radial.AngularCompression
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.LocalPower
+import ReasLib.Analysis.Complex.LocalDegree
 import Mathlib.Analysis.Complex.Conformal
 
 section

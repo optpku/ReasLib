@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.OperatorConvergence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.Analysis.Normed.Module.DoubleDual
@@ -32,21 +38,8 @@ private theorem norm_bounded_of_tendsto_dual {Y : Type*}
 def integralBilinearLpRight (B : P → X →L[ℝ] X →L[ℝ] ℝ)
     (hB : ∀ x y, AEStronglyMeasurable (fun t => B t x y) μ)
     {C : ℝ} (hC : ∀ᵐ t ∂μ, ‖B t‖ ≤ C) (u : Lp X 2 μ) :
-    Lp X 2 μ →L[ℝ] ℝ where
-  toFun v := ∫ t, B t (u t) (v t) ∂μ
-  map_add' v w := by
-    rw [← integral_add
-      (integrable_bilinear_of_apply_aestronglyMeasurable B hB hC (Lp.memLp u) (Lp.memLp v))
-      (integrable_bilinear_of_apply_aestronglyMeasurable B hB hC (Lp.memLp u) (Lp.memLp w))]
-    apply integral_congr_ae
-    filter_upwards [Lp.coeFn_add v w] with t ht
-    rw [ht, Pi.add_apply, map_add]
-  map_smul' r v := by
-    rw [← integral_smul]
-    apply integral_congr_ae
-    filter_upwards [Lp.coeFn_smul r v] with t ht
-    simp only [ht, Pi.smul_apply, map_smul, RingHom.id_apply]
-  cont := continuous_integral_bilinear_lp_right B hB hC u
+    Lp X 2 μ →L[ℝ] ℝ :=
+  Lp.integralBilinear B hB hC u
 
 theorem tendsto_integral_bilinear_of_weak
     (B : ℕ → P → X →L[ℝ] X →L[ℝ] ℝ) (B₀ : P → X →L[ℝ] X →L[ℝ] ℝ)
@@ -91,8 +84,7 @@ theorem tendsto_integral_bilinear_of_weak
         dsimp only [δ]
         rw [div_mul_eq_mul_div, div_lt_iff₀ hden]
         nlinarith [mul_nonneg (norm_nonneg v) hD]
-  simpa only [integralBilinearLpRight, ContinuousLinearMap.coe_mk',
-    LinearMap.coe_mk, AddHom.coe_mk, sub_add_cancel, zero_add] using herr.add hfixed
+  simpa only [integralBilinearLpRight, Lp.integralBilinear_apply, sub_add_cancel, zero_add] using herr.add hfixed
 
 
 
@@ -287,8 +279,7 @@ theorem tendsto_integral_bilinear_of_weak_of_ae_tendsto
     rw [heq]
     exact (norm_integral_dual_apply_le (W n) (u n)).trans
       (mul_le_mul_of_nonneg_left (huD n) (norm_nonneg _))
-  simpa only [F, integralBilinearLpRight, ContinuousLinearMap.coe_mk',
-    LinearMap.coe_mk, AddHom.coe_mk,
+  simpa only [F, integralBilinearLpRight, Lp.integralBilinear_apply,
     sub_add_cancel, zero_add] using herr.add hfixed
 
 

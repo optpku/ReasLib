@@ -1,6 +1,11 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ActualEvolution
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Multilinear
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.MultilinearPullback
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Uhlenbeck.Frame
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution.TimeDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.MetricGauge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Laplacian.PullbackTensor
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Laplacian.CovariantTensor
@@ -11,6 +16,7 @@ noncomputable section
 
 namespace DifferentialGeometry.PDE.RicciFlow
 
+open HamiltonHarnack
 open Bundle
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Curvature
@@ -27,57 +33,35 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private theorem hamiltonP_time_differentiableAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (t : D.RegularTime) (x : M) :
-    DifferentiableAt ℝ (fun s =>
-      tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x
-        (hamiltonPAt (S.base.metric s) x)) (t : ℝ) := by
-  apply ContinuousMultilinearMap.differentiableAt_of_basis_eval (coordinateFrameAtToBasis (I := I) x)
-  intro m
-  exact ((hamiltonPAt_hasDerivWithinAt_of_ricci_flow S hS t x
-    (fun q => coordinateFrameAtToBasis (I := I) x (m q))).hasDerivAt
-      (D.regular_mem_nhds t.2)).differentiableAt
-
-private theorem ricciEndAt_metricRicci_eq_ricciSharp
-    (g : SmoothRiemannianMetric I M) (x : M) :
-    (ricciEndAt g (metricRicci g x)).toContinuousLinearMap = ricciSharp g x := by
-  ext v
-  apply ricciSharpVec_unique g x v
-  intro w
-  rw [LinearMap.coe_toContinuousLinearMap', ricciEnd_inner]
-  exact metricRicciAt_apply_eq_ricciTensor g x v w
-
-theorem hamiltonP_pullback_hasDerivWithinAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (t : D.RegularTime) (x : M)
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (ι : ℝ → F →L[ℝ] TangentSpace I x) {J : Set ℝ}
-    (hι : ∀ v, HasDerivWithinAt (fun s => ι s v)
-      (ricciSharp (S.family.metric t) x (ι t v)) J t)
-    (v : Fin 3 → F) :
-    HasDerivWithinAt (fun s => hamiltonPAt (S.base.metric s) x (fun q => ι s (v q)))
-      (deriv (fun s => hamiltonPAt (S.base.metric s) x (fun q => ι t (v q))) t +
-        covariantEndomorphismAction0S (hamiltonPAt (S.base.metric t) x)
-          (ricciSharp (S.family.metric t) x) (fun q => ι t (v q))) J t := by
-  let A := fun s => tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x
-    (hamiltonPAt (S.base.metric s) x)
-  have hA : DifferentiableAt ℝ A (t : ℝ) := hamiltonP_time_differentiableAt S hS t x
-  have heval := hA.hasDerivAt.continuousMultilinearMap_apply
-    (fun q : Fin 3 => hasDerivAt_const (t : ℝ) (ι t (v q)))
-  have heval' : deriv (fun s => hamiltonPAt (S.base.metric s) x (fun q => ι t (v q))) t =
-      deriv A t (fun q => ι t (v q)) := by
-    have hz : ∑ i : Fin 3, A t (Function.update (fun q => ι t (v q)) i 0) = 0 := by
-      apply Finset.sum_eq_zero
-      intro i _
-      exact (A t).map_coord_zero i (Function.update_self i 0 _)
-    have heq := heval.deriv
-    rw [hz, add_zero] at heq
-    simpa only [A, tensor0SSpaceFiberContinuousLinearEquiv_apply_apply] using heq
-  have hd := hA.hasDerivAt.hasDerivWithinAt.continuousMultilinearMap_apply
-    (fun q : Fin 3 => hι (v q))
-  rw [heval', covariantEndomorphismAction0S_apply]
-  exact hd
+/-- A fixed-frame heat equation becomes a moving-frame equation when
+each argument follows the Ricci endomorphism. Only the tensor at the base
+point needs a time derivative. -/
+theorem tensor0S_pullback_hasDerivWithinAt_of_fixed_heat
+    {x : M} {n k : ℕ} {t : ℝ} {J : Set ℝ}
+    (g : SmoothRiemannianMetric I M)
+    (B : Module.Basis (Fin n) ℝ (TangentSpace I x))
+    (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then 1 else 0)
+    (T : ℝ → Tensor0SField (I := I) (M := M) ∞ k)
+    {Tdot : Tensor0SSpace k I x}
+    (hT : HasDerivAt (fun s => T s x) Tdot t)
+    {v : Fin k → ℝ → TangentSpace I x}
+    (hv : ∀ i, HasDerivWithinAt (v i) (ricciSharp g x (v i t)) J t)
+    {Q : ℝ}
+    (hE : Tdot (fun i => v i t) -
+        metricTrace0S2TensorInBasis B (identityInvMetric (Idx := Fin n))
+          (metricNabla0S g (metricNabla0S g (T t)) x) (fun i => v i t) +
+        covariantEndomorphismAction0S (T t x)
+          (ricciEndAt g (metricRicci g x)).toContinuousLinearMap (fun i => v i t) = Q) :
+    HasDerivWithinAt (fun s => T s x (fun i => v i s))
+      (roughLap0SField g (T t) x (fun i => v i t) + Q) J t := by
+  have hd := tensor0S_apply_hasDerivWithinAt (T := fun s => T s x)
+    (Tdot := Tdot) hT.hasFDerivAt.hasFDerivWithinAt hv
+  apply hd.congr_deriv
+  rw [← roughLap0STensor_eq_metricTrace0S2TensorInBasis_orthonormal g B hB,
+    ricciEndAt_metricRicci_eq_ricciSharp, covariantEndomorphismAction0S_apply] at hE
+  exact (show ∀ d l r e : ℝ, d - l + r = e → d + r = l + e by
+    intro d l r e heq
+    linarith only [heq]) _ _ _ _ hE
 
 theorem hamiltonP_pullback_components_hasDerivWithinAt_of_ricci_ode
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -108,69 +92,18 @@ theorem hamiltonP_pullback_components_hasDerivWithinAt_of_ricci_ode
       if i = j then 1 else 0 := horth
   have hevol := hamiltonP_fixed_heat_component_of_ricci_flow S hS t x B hB a b c
   dsimp only at hevol
-  rw [ricciEndAt_metricRicci_eq_ricciSharp] at hevol
-  have hlap : metricTrace0S2TensorInBasis B (identityInvMetric (Idx := Fin n))
-      ((CanonicalSpatialDerivs0S.ofSmoothConnection (metricCov (S.base.metric t))
-        (metricCov_smooth (S.base.metric t)) (hamiltonPField (S.base.metric t))).nabla2A x) =
-      roughLap0SField (S.base.metric t) (hamiltonPField (S.base.metric t)) x := by
-    ext tail
-    rw [roughLap0SField_apply, roughLap0STensor_apply,
-      metricTraceFirstTwo0SAt_eq_sum_basis (S.base.metric t) B
-        (identityInvMetric (Idx := Fin n))
-        (metricInverseInBasis_identity_of_orthonormal (S.base.metric t) B hB),
-      metricTrace0S2TensorInBasis_apply]
-    rfl
-  rw [hlap] at hevol
-  have hd := hamiltonP_pullback_hasDerivWithinAt S hS t x
-    (fun s => (ι s).toContinuousLinearMap) hι
-    (![basis a, basis b, basis c])
+  have hT := hamiltonPField_hasDerivAt S hS t x
+  rw [(tensor0S_eval_hasDerivAt hT (vec3 (B a) (B b) (B c))).deriv] at hevol
   have hslots (s : ℝ) : (fun q => ι s (![basis a, basis b, basis c] q)) =
       vec3 (ι s (basis a)) (ι s (basis b)) (ι s (basis c)) := by
     funext q
     fin_cases q <;> rfl
-  simp only [ContinuousLinearEquiv.coe_coe, hslots] at hd
-  apply hd.congr_deriv
-  have hresult := (show ∀ d l r e : ℝ, d - l + r = e → d + r = l + e by
-    intro d l r e heq
-    linarith only [heq]) _ _ _ _ hevol
-  convert hresult using 1 <;> rfl
-
-private theorem hamiltonMOrigin_time_differentiableAt
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn S) (clock : HarnackClock) (ht : clock.time ∈ D.regular)
-    {n : ℕ} (x : M) (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))
-    (horth : ∀ i j, (S.base.metric clock.time).inner x (basis i) (basis j) =
-      if i = j then 1 else 0) :
-    DifferentiableAt ℝ (fun s =>
-      tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x
-        (hamiltonMOriginField clock.origin s (S.base.metric s) x)) clock.time := by
-  let T := fun s => tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x
-    (hamiltonMOriginField clock.origin s (S.base.metric s) x)
-  let R := (ricciEndAt (S.base.metric clock.time)
-    (metricRicci (S.base.metric clock.time) x)).toContinuousLinearMap
-  let A := fun s : ℝ => ContinuousLinearMap.id ℝ (TangentSpace I x) + (s - clock.time) • R
-  have hA : DifferentiableAt ℝ A clock.time := by
-    dsimp only [A]
-    fun_prop
-  have hTA := ContinuousMultilinearMap.differentiableAt_of_basis_eval basis
-    (f := fun s => (T s).compContinuousLinearMap (fun _ => A s)) (x := clock.time)
-    (fun m => by
-    have hm := (hamiltonMAt_hasDerivWithinAt_of_ricci_flow S hS clock ht x basis
-      horth (m 0) (m 1)).hasDerivAt (D.regular_mem_nhds ht)
-    convert hm.differentiableAt using 1; try rfl
-    funext s
-    change hamiltonMOriginField clock.origin s (S.base.metric s) x
-      (fun q => A s (basis (m q))) = _
-    rw [hamiltonMOriginField_apply, Tensor0SSpace.add_apply,
-      Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
-    have hslots : (fun q => A s (basis (m q))) =
-        vec2 (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (basis (m 0)))
-          (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (basis (m 1))) := by
-      funext q
-      fin_cases q <;> rfl
-    rw [hslots])
-  exact ContinuousMultilinearMap.differentiableAt_of_compContinuousLinearMap
-    (ContinuousLinearEquiv.refl ℝ (TangentSpace I x)) (by simp [A]) hA hTA
+  have hd := tensor0S_pullback_hasDerivWithinAt_of_fixed_heat
+    (S.base.metric t) B hB (fun s => hamiltonPField (S.base.metric s)) hT
+    (v := fun q s => ι s (![basis a, basis b, basis c] q))
+    (fun q => hι _) (Q := _) (by simp only [hslots]; exact hevol)
+  simp only [hslots] at hd
+  exact hd
 
 theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_of_ricci_ode
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -204,90 +137,20 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_of_ricci_ode
   let B := basis.map (ι clock.time).toLinearEquiv
   have hB : ∀ i j, (S.base.metric clock.time).inner x (B i) (B j) =
       if i = j then 1 else 0 := horth
-  let T := fun s => tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x
-    (hamiltonMOriginField clock.origin s (S.base.metric s) x)
-  have hT : DifferentiableAt ℝ T clock.time :=
-    hamiltonMOrigin_time_differentiableAt S hS clock ht x B hB
-  let v : Fin 2 → F := ![basis a, basis b]
-  have hd := hT.hasDerivAt.hasDerivWithinAt.continuousMultilinearMap_apply
-    (fun q : Fin 2 => hι (v q))
-  have hslot (s : ℝ) : (fun q => ι s (v q)) =
+  have hT := hamiltonMOriginField_hasDerivAt S hS clock ht x B hB
+  have hevol := hamiltonM_fixedHeat_component S hS clock ht x B hB a b
+  dsimp only at hevol
+  rw [Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply] at hevol
+  have hslots (s : ℝ) : (fun q => ι s (![basis a, basis b] q)) =
       vec2 (ι s (basis a)) (ι s (basis b)) := by
     funext q
     fin_cases q <;> rfl
-  have hfun : (fun s => T s (fun q => ι s (v q))) =
-      fun s => hamiltonMOriginField clock.origin s (S.base.metric s) x
-        (vec2 (ι s (basis a)) (ι s (basis b))) := by
-    funext s
-    change hamiltonMOriginField clock.origin s (S.base.metric s) x _ = _
-    rw [hslot]
-  rw [hfun] at hd
-  apply hd.congr_deriv
-  let R := (ricciEndAt (S.base.metric clock.time)
-    (metricRicci (S.base.metric clock.time) x)).toContinuousLinearMap
-  have hjet (q : Fin 2) : HasDerivAt
-      (fun s => oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s
-        (B (![a, b] q))) (R (B (![a, b] q))) clock.time := by
-    convert (hasDerivAt_const clock.time (B (![a, b] q))).add
-      (((hasDerivAt_id clock.time).sub_const clock.time).smul_const (R (B (![a, b] q)))) using 1 <;>
-      (try simp only [zero_add, one_smul]); rfl
-  have hjetT := hT.hasDerivAt.continuousMultilinearMap_apply hjet
-  have hm := (hamiltonMAt_hasDerivWithinAt_of_ricci_flow S hS clock ht x B hB a b).hasDerivAt
-    (D.regular_mem_nhds ht)
-  have hjetfun : (fun s => T s
-      (fun q => oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s
-        (B (![a, b] q)))) =
-      fun s => hamiltonDivPAt (S.base.metric s) x
-          (vec2 (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (B a))
-            (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (B b))) +
-        hamiltonCurvatureRicciAt (S.base.metric s) x
-          (vec2 (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (B a))
-            (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (B b))) +
-        (1 / (2 * (s - clock.origin))) * metricRicci (S.base.metric s) x
-          (vec2 (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (B a))
-            (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (B b))) := by
-    funext s
-    change hamiltonMOriginField clock.origin s (S.base.metric s) x _ = _
-    rw [hamiltonMOriginField_apply, Tensor0SSpace.add_apply, Tensor0SSpace.add_apply,
-      Tensor0SSpace.smul_apply, smul_eq_mul]
-    have hv : (fun q : Fin 2 => oneTimeUhlenbeckVector (S.base.metric clock.time)
-        clock.time s (B (![a, b] q))) =
-        vec2 (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (B a))
-          (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (B b)) := by
-      funext q
-      fin_cases q <;> rfl
-    rw [hv]
-  rw [hjetfun] at hjetT
-  have hderiv := hjetT.unique hm
-  have hlap := hamiltonMOriginField_rough_laplacian_component clock.origin clock.time
-    (S.base.metric clock.time) x B hB a b
-  dsimp only at hlap
-  have htrace : metricTrace0S2TensorInBasis B (identityInvMetric (Idx := Fin n))
-      ((CanonicalSpatialDerivs0S.ofSmoothConnection (metricCov (S.base.metric clock.time))
-        (metricCov_smooth (S.base.metric clock.time))
-        (hamiltonMOriginField clock.origin clock.time (S.base.metric clock.time))).nabla2A x) =
-      roughLap0SField (S.base.metric clock.time)
-        (hamiltonMOriginField clock.origin clock.time (S.base.metric clock.time)) x := by
-    ext tail
-    rw [roughLap0SField_apply, roughLap0STensor_apply,
-      metricTraceFirstTwo0SAt_eq_sum_basis (S.base.metric clock.time) B
-        (identityInvMetric (Idx := Fin n))
-        (metricInverseInBasis_identity_of_orthonormal (S.base.metric clock.time) B hB),
-      metricTrace0S2TensorInBasis_apply]
-    rfl
-  rw [htrace] at hlap
-  change _ = _ + _ at hderiv
-  rw [show clock.elapsed = clock.time - clock.origin from rfl, ← hlap] at hderiv
-  have hR : R = ricciSharp (S.family.metric clock.time) x :=
-    ricciEndAt_metricRicci_eq_ricciSharp (S.base.metric clock.time) x
-  simp only [oneTimeUhlenbeckVector, sub_self, zero_smul, add_zero] at hderiv
-  rw [hR] at hderiv
-  have hBv (i : Fin 2) : B (![a, b] i) = ι clock.time (v i) := by
-    fin_cases i <;> rfl
-  simp_rw [hBv] at hderiv
-  convert hderiv using 1
-  rfl
-
+  have hd := tensor0S_pullback_hasDerivWithinAt_of_fixed_heat
+    (S.base.metric clock.time) B hB (fun s => hamiltonMOriginField clock.origin s (S.base.metric s)) hT
+    (v := fun q s => ι s (![basis a, basis b] q))
+    (fun q => hι _) (Q := _) (by simp only [hslots]; exact hevol)
+  simp only [hslots] at hd
+  exact hd
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 variable {V : M → Type*} [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace ℝ (V x)]

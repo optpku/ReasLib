@@ -2,17 +2,28 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.Divisor
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.MorphismProperties
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections.RelativeRepresentability
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FunctionField.Units
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.FunctionField
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Section
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Restrict
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
 public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary
 
 /-!

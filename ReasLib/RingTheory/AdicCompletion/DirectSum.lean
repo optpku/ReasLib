@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,8 +12,12 @@ public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.LinearAlgebra.UniversallyInjective
-public import ReasLib.RingTheory.Flatness.MittagLeffler.Pi
-import ReasLib.RingTheory.Flatness.MittagLeffler.Exact
+public import ReasLib.RingTheory.Coherent.Basic
+public import ReasLib.RingTheory.Flatness.MittagLeffler
+import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact
+import Mathlib.LinearAlgebra.TensorProduct.Pi
+import ReasLib.RingTheory.Flatness.MittagLeffler.Properties
 
 /-!
 # Adic completions of free modules of arbitrary rank

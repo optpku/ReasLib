@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.Accretive
 import ReasLib.RepresentationTheory.DiscreteSeries.Haar.LogDerivative
 
 set_option autoImplicit false
@@ -153,8 +159,10 @@ lemma Haar.lintegral_chart_rotate_le [FiniteDimensional ℝ V] [MeasureSpace V] 
     HasFDerivAt (cayleyChartInv <| circleScalar t * Φ ·) _ p := have := (hΦ p (h p u).1).1
     (skewCoords.toContinuousLinearMap.differentiableAt.comp p (by
                     simp [nonsing_inv_eq_ringInverse]; fun_prop (disch := aesop))).hasFDerivAt
-  grw [lintegral_eq_cayleyChart, ← he.setLIntegral_comp_preimage_emb (he.1.measurableEmbedding
-    e.injective), restrict_mono_ae (s := A) (ae_imp_of_ae_restrict o), setLIntegral_congr_fun m,
+  rw [lintegral_eq_cayleyChart]
+  erw [← he.setLIntegral_comp_preimage_emb (he.1.measurableEmbedding
+    e.injective)]
+  grw [restrict_mono_ae (s := A) (ae_imp_of_ae_restrict o), setLIntegral_congr_fun m,
     ← lintegral_image_eq_lintegral_abs_det_fderiv_mul _ m (D · · |> (e.symm.toContinuousLinearEquiv
     ).hasFDerivAt.comp _ |>.hasFDerivWithinAt) (.of_comp (g := cayleyChart J ∘ e) (by aesop))]
   gcongr; aesop

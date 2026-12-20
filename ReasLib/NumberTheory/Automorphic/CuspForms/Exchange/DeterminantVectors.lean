@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.MixedModel.EquivariantCoefficients
 
 set_option autoImplicit false
@@ -107,7 +112,7 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
     simp [detVectorFn, pow_add, hn, zpow_sub₀, two_mul k, (by
       simpa [hn, two_mul, ← add_assoc] using negCount_neg_add s' :), fun w σ ↦ show
       eval f (rename (↑) (d w σ)) =
-      principalMinor (posCoordMatrix s' t' G u w)ᴴ (t' · = σ) * principalMinor (g w) (t' · = σ) by
+      principalMinor (posCoordMatrix s' t' G u w)ᴴ (t' · = σ) * principalMinor (𝕜 := ℂ) (g w) (t' · = σ) by
       rw [← principalMinor_mul (by clear * - h; grind [mem_blockDiagAlg])]
       simp [f, principalMinor, eval_rename, RingHom.map_det, d]; congr!; ext
       simp +contextual [posProj, mul_apply, vecToMat, toSquareBlockProp, apply_dite (eval _),
@@ -128,7 +133,7 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
     IsVacuum.smul_apply, a₃, H]
   have a w σ : principalMinor (posCoordMatrix s' t' G (y u) w) (t' · = σ) =
     q.2.1 w * principalMinor (posCoordMatrix s t F u w) (t · = σ) := ?_
-  simp [*, ← (by simpa [star_dot_self_eq_sum] using a₃ u 1 :), ← Complex.coe_smul, detVectorFn,
+  simp [*, ← (by simpa [EuclideanSpace.star_dot_self_eq_sum] using a₃ u 1 :), ← Complex.coe_smul, detVectorFn,
     pow_add, ← conj_mul',
     normSq_eq_conj_mul_self, _root_.zpow_mul, prod_pow, pow_right_comm _ 2, prod_eq_zero_iff]; ring
   have := frameAt_real_unitary (by simp [IsAdapted, IsBaseAdapted.isOrthoIntegral] :

@@ -2,18 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeHom.MorphismFunctor
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Hilbert.Functor
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Graph
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Proper.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Quot.Functor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Ideal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Closed.InverseImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
 
 /-!
 # Graph of a relative morphism as a Hilbert point

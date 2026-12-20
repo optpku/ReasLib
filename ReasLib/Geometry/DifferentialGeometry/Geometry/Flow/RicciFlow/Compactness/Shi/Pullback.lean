@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
@@ -21,20 +27,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] in
-theorem covDerivOfField_apply_eq_iterCov
-    [T2Space M]
-    [IsManifold I 1 M]
-    (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
-      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (m : ℕ) (x : M) (slots : Fin (m + 2) → TangentSpace I x) :
-    covDerivOfField (I := I) gRef A0 m x slots
-      = iterCov (I := I) gRef 2 A0 m x (slots ∘ ⇑(acEquiv m)) := by
-  rw [covDerivOfField_eq_iterCov]
-  rfl
-
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricCovTower_pullback
@@ -56,15 +48,9 @@ theorem ricCovTower_pullback
     (CovariantDerivative.ricciSection (I := I)
       (leviCivitaConnectionOfMetric (I := I) g)
       (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g))
-    (ricciSection_pullback (I := I) g Φ) s x (slots ∘ (acEquiv s).symm)
-  rw [covDerivOfField_apply_eq_iterCov, covDerivOfField_apply_eq_iterCov] at hpb
-  have e1 : (slots ∘ ⇑(acEquiv s).symm) ∘ ⇑(acEquiv s) = slots := by
-    funext i; simp [Function.comp, Equiv.symm_apply_apply]
-  have e2 : (fun q => mfderiv I I (Φ : M → N) x ((slots ∘ ⇑(acEquiv s).symm) q))
-        ∘ ⇑(acEquiv s)
-      = fun q => mfderiv I I (Φ : M → N) x (slots q) := by
-    funext i; simp [Function.comp, Equiv.symm_apply_apply]
-  rw [e1, e2] at hpb
+    (ricciSection_pullback (I := I) g Φ) s x (slots ∘ (finCongr (Nat.add_comm 2 s)).symm)
+  simp only [covDerivOfField_eq_iterCov, Tensor0SBundle.Tensor0SField.domDomCongr_apply] at hpb
+  simp [Function.comp] at hpb
   exact hpb
 
 omit [I.Boundaryless] in

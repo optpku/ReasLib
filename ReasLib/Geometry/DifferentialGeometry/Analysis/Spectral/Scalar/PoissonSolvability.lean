@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.Enumeration
 
 set_option autoImplicit false
@@ -23,6 +29,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Laplacian.Spectral
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem laplacianEigenvalueOf_pos_of_ne_zero
@@ -49,8 +56,7 @@ theorem summable_norm_sq_coeff_div_laplacianEigenvalueOf
     (g : SmoothRiemannianMetric I M) {c₀ : ℝ} (hc₀ : 0 < c₀)
     (hgap : ∀ lam ∈ nonzeroLaplacianEigenvalueSet (I := I) (M := M) g, c₀ ≤ lam)
     (w : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
-    Summable (fun i : Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-        Fin (Module.finrank ℝ (resolventEigenspace (I := I) (M := M) g μ.val)) =>
+    Summable (fun i : EigenIdx g =>
       ‖if laplacianEigenvalueOf i.1.val = 0 then 0
         else -(⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i, w⟫_ℝ) /
           laplacianEigenvalueOf i.1.val‖ ^ 2) := by
@@ -88,16 +94,14 @@ theorem exists_laplacianDomain_laplacianOp_eq_of_inner_eigenbasis_eq_zero
     (g : SmoothRiemannianMetric I M) {c₀ : ℝ} (hc₀ : 0 < c₀)
     (hgap : ∀ lam ∈ nonzeroLaplacianEigenvalueSet (I := I) (M := M) g, c₀ ≤ lam)
     (w : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (hw : ∀ i : Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-        Fin (Module.finrank ℝ (resolventEigenspace (I := I) (M := M) g μ.val)),
+    (hw : ∀ i : EigenIdx g,
         laplacianEigenvalueOf i.1.val = 0 →
         ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i, w⟫_ℝ = 0) :
     ∃ u_h : laplacianDomain (I := I) (M := M) g,
       laplacianOp (I := I) (M := M) g u_h = w := by
   classical
   set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g with hb
-  set c : (Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-      Fin (Module.finrank ℝ (resolventEigenspace (I := I) (M := M) g μ.val))) → ℝ :=
+  set c : (EigenIdx g) → ℝ :=
     fun i => if laplacianEigenvalueOf i.1.val = 0 then 0
       else -(⟪b i, w⟫_ℝ) / laplacianEigenvalueOf i.1.val with hc
   have hsum_c : Summable (fun i => ‖c i‖ ^ 2) := by

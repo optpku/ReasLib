@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,6 @@ public import ReasLib.RingTheory.LocalRing.TameSymbol.Determinant
 public import ReasLib.RingTheory.LocalRing.TameSymbol.Factorization
 public import ReasLib.RingTheory.Excellent
 public import ReasLib.RingTheory.Localization.FractionRing.IntegralClosure
-public import ReasLib.RingTheory.Localization.FractionRing.IntegralClosure.AtPrime
 public import Mathlib.Algebra.BigOperators.Finprod
 
 /-!

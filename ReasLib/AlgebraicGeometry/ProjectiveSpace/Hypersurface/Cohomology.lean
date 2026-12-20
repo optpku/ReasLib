@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,10 +11,21 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Hypersurface
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.CanonicalAlgebra
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.TwistCohomology.Naturality
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Delta
-public import ReasLib.AlgebraicGeometry.Scheme.Module.ClosedImmersion.Exact
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.BaseChange
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.GradedPieces
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.Functorial
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.FMap
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections
+public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
+public import ReasLib.CategoryTheory.Pretriangulated.DeltaFunctor.Composition
+public import ReasLib.CategoryTheory.Pretriangulated.DeltaFunctor.Cohomological
+public import ReasLib.AlgebraicGeometry.Scheme.Immersion
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
 
 /-!

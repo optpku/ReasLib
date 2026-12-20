@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.HomFieldActionL2JetBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
 
@@ -9,7 +15,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -24,7 +29,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -64,10 +69,9 @@ theorem app_jet_sq_le
             (operatorFieldApply (I := I) (M := M) g b c Φ W)).toSection x) ≤ F x := by
     intro x
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
-        (I := I) (M := M) g b c Φ W j x) ?_
+      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le g j 0 b c Φ W x) ?_
     rw [hF_def]
-    refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) j)
+    refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) j)
     refine Finset.sum_le_sum (fun i hi => ?_)
     have hij : i ≤ j := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
     exact mul_le_mul (hΦ i hij x) le_rfl
@@ -143,10 +147,9 @@ theorem app_jet_sq_head
             (operatorFieldApply (I := I) (M := M) g b c Φ W)).toSection x) ≤ F x := by
     intro x
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
-        (I := I) (M := M) g b c Φ W j x) ?_
+      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le g j 0 b c Φ W x) ?_
     rw [hF_def]
-    refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) j)
+    refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) j)
     have hsplit : Finset.range (j + 1) = insert 0 (Finset.Icc 1 j) := by
       ext i
       simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Icc]
@@ -243,10 +246,9 @@ theorem app_jet_sq_split
             (operatorFieldApply (I := I) (M := M) g b c Φ W)).toSection x) ≤ F x := by
     intro x
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
-        (I := I) (M := M) g b c Φ W j x) ?_
+      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le g j 0 b c Φ W x) ?_
     rw [hF_def]
-    refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) j)
+    refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) j)
     rw [← Finset.sum_sdiff hS]
     have hdiff : (∑ i ∈ Finset.range (j + 1) \ S,
         riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
@@ -328,7 +330,7 @@ theorem app_jet_of_bdd
     diagonalGridGrowthFactor (E := E) j * (∑ i ∈ Finset.range (j + 1), B i) + 1
   refine ⟨C, fun j => ?_, ?_⟩
   · exact add_nonneg
-      (mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j)
+      (mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) j)
         (Finset.sum_nonneg fun i _ => hB_nn i)) zero_le_one
   · intro t ht W j
     have hsq := app_jet_sq_le (I := I) (M := M) g b c j (Φ t) W B
@@ -342,7 +344,7 @@ theorem app_jet_of_bdd
       exact Finset.sum_nonneg fun l _ => norm_nonneg _
     have hA_nn : 0 ≤ A := by
       rw [hA_def]
-      exact mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j)
+      exact mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) j)
         (Finset.sum_nonneg fun i _ => hB_nn i)
     have hinner : ∀ i ∈ Finset.range (j + 1),
         (∑ l ∈ Finset.range (j + 1 - i),
@@ -385,7 +387,7 @@ theorem app_jet_of_bdd
       rw [hA_def]
       simpa only [mul_assoc] using
         (mul_le_mul_of_nonneg_left hgrid
-          (operatorFieldApplicationGdiag_nonneg (E := E) j))
+          (diagonalGridGrowthFactor_nonneg (E := E) j))
     have hA_le : A ≤ (A + 1) ^ 2 := by
       nlinarith [sq_nonneg A]
     have htarget :
@@ -405,12 +407,7 @@ theorem param_app_jet
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S K : Set ℝ}
     (hK : IsCompact K) (hKS : K ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun z : M => TensorRSSpace b c I z) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
       ∀ t, t ∈ K → ∀ (W : SmoothCcTensor g 0 b) (j : ℕ),
         ‖iteratedCovGrad (I := I) g 0 c j

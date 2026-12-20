@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -10,7 +17,6 @@ public import Mathlib.Algebra.Homology.HomotopyCategory.KInjective
 public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain
 public import ReasLib.CategoryTheory.Functor.Derived.Naturality.Right
-public import ReasLib.CategoryTheory.Filtration.Complex.SpectralSequence.PageZeroMorphism
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.ProductFiltration
 public import ReasLib.CategoryTheory.Sites.Grothendieck.SpectralSequence
 

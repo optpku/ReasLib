@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.LabelledColumns
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.OnePlaceDefect
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.RowBalanced

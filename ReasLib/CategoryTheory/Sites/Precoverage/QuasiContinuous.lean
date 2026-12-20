@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Sites.AlgebraicSheaf
+public import Mathlib.Algebra.Category.Ring.Limits
 public import ReasLib.CategoryTheory.Sites.Family.Covering
-public import ReasLib.CategoryTheory.Sites.MorphismOfSites.Criteria
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 public import ReasLib.CategoryTheory.Sites.PrecoverageStability
 
 /-!

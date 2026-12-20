@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,10 +12,18 @@ public import Mathlib.FieldTheory.SeparableDegree
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleComponent
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Intersection
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Lattice
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion.Complement
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.LocalRing.Completion
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
+public import ReasLib.RingTheory.PowerSeries.Multicross
 
 /-!
 # Component intersections for rational bridges

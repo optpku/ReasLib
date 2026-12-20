@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -43,7 +45,7 @@ theorem lagrangianInfimum_eq_of_isMinOn (L : X → Λ → ℝ) {x : X} {lam : Λ
     lagrangianInfimum L lam = ((L x lam : ℝ) : WithBot ℝ) := by
   refine le_antisymm (lagrangianInfimum_le L x lam) ?_
   unfold lagrangianInfimum
-  refine (le_csInf_iff'' ?_).2 ?_
+  refine (le_csInf_iff' ?_).2 ?_
   · exact ⟨_, ⟨x, rfl⟩⟩
   rintro _ ⟨y, rfl⟩
   change ((L x lam : ℝ) : WithBot ℝ) ≤ ((L y lam : ℝ) : WithBot ℝ)

@@ -2,12 +2,16 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang, ReasBook Team
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import ReasLib.MeasureTheory.Function.LpSeminorm.Power
+public import ReasLib.MeasureTheory.Function.LpSeminorm.Restriction
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -188,6 +192,26 @@ theorem tendsto_eLpNorm_sub_of_tendstoUniformlyOn
   refine (tendsto_eLpNorm'_sub_of_tendstoUniformlyOn hμ hfg hs).congr' (h_meas.mono ?_)
   intro i hi
   simpa using (eLpNorm_eq_eLpNorm' (p := 2) (by norm_num) (by simp) hi).symm
+
+/-- Uniform convergence on a measurable set of finite measure gives local L² convergence.
+Values outside the set play no role. -/
+theorem tendsto_eLpNorm_restrict_sub_of_tendstoUniformlyOn
+    {ι F : Type*} [NormedAddCommGroup F] {l : Filter ι}
+    {f : ι → α → F} {g : α → F} {s : Set α} (hs : MeasurableSet s) (hμ : μ s < ⊤)
+    (hfg : TendstoUniformlyOn f g l s)
+    (hm : ∀ᶠ i in l, AEStronglyMeasurable (f i - g) (μ.restrict s)) :
+    Tendsto (fun i => eLpNorm (f i - g) 2 (μ.restrict s)) l (𝓝 0) := by
+  have hu : TendstoUniformlyOn (fun i => s.indicator (f i - g)) 0 l s := by
+    refine Metric.tendstoUniformlyOn_iff.mpr fun ε hε => ?_
+    filter_upwards [Metric.tendstoUniformlyOn_iff.mp hfg ε hε] with i hi x hx
+    simpa only [Set.indicator_of_mem hx, Pi.sub_apply, Pi.zero_apply, dist_zero_left,
+      dist_eq_norm_sub, sub_zero, norm_sub_rev] using hi x hx
+  have ht := tendsto_eLpNorm_sub_of_tendstoUniformlyOn hμ hu
+    (Eventually.of_forall fun i => by
+      rw [sub_zero]
+      exact Set.support_indicator_subset)
+    (hm.mono fun i hi => by simpa only [sub_zero, aestronglyMeasurable_indicator_iff hs] using hi)
+  simpa only [sub_zero, eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet] using ht
 
 /-- At a positive finite exponent, the extended `Lᵖ` seminorm tends to zero along a
 countably generated filter if the functions converge to zero almost everywhere, are eventually

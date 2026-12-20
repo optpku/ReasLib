@@ -1,4 +1,9 @@
 /-
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
+Integration reference: https://github.com/optpku/ReasBook
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Copyright (c) 2026 Terence Tao. All rights reserved.
@@ -13,6 +18,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Data.PNat.Defs
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import ReasLib.Analysis.Calculus.DerivativeSign
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -138,6 +145,25 @@ theorem exists_unique_log_function :
   exact logAxioms_eq_log_on_pos hL' hx
 
 namespace Real
+
+/-- The quadratic estimate from the rational lower bound for log(1+x). -/
+theorem sub_half_sq_lt_log_one_add {x : ℝ} (hx : 0 < x) :
+    x - x ^ 2 / 2 < log (1 + x) := by
+  refine lt_of_le_of_lt ?_ (lt_log_one_add_of_pos hx)
+  rw [le_div_iff₀ (by positivity)]
+  nlinarith [pow_pos hx 3]
+
+/-- The chord between 0 and b gives a lower bound for x ↦ log(1-x). -/
+theorem mul_log_one_sub_le_log_one_sub {x b : ℝ} (hx : 0 ≤ x) (hxb : x ≤ b) (hb : b < 1) :
+    x / b * log (1 - b) ≤ log (1 - x) := by
+  rcases (hx.trans hxb).eq_or_lt with rfl | hb'
+  · simp [show x = 0 by linarith]
+  have h := strictConcaveOn_log_Ioi.concaveOn.2
+    (show 1 - b ∈ Set.Ioi (0 : ℝ) from sub_pos.mpr hb)
+    (show (1 : ℝ) ∈ Set.Ioi (0 : ℝ) from zero_lt_one)
+    (div_nonneg hx hb'.le) (sub_nonneg.mpr ((div_le_one hb').mpr hxb)) (by ring)
+  simpa only [smul_eq_mul, log_one, mul_zero, add_zero, mul_one,
+    show x / b * (1 - b) + (1 - x / b) = 1 - x by field_simp; ring] using h
 
 open scoped Topology in
 /-- If `f` tends to zero along `l` and is eventually positive, its negative
@@ -315,6 +341,51 @@ lemma exists_pos_eventually_le_pnat_pow_of_mul_one_sub_le
     exact pow_le_pow_left₀ hbase_nonneg hbase_le (n : ℕ)
   -- Proof comment: the explicit exponential model transfers to `rₙ^n` through monotonicity.
   exact le_trans (le_of_lt hmodeln) hpow_le
+
+
+/-- Cancellation between the two reciprocal logarithms gives a sharp
+lower bound, approached as t tends to zero from the right. -/
+theorem one_lt_symmetric_inv_log {t : ℝ} (ht : 0 < t) (ht' : t < 1) :
+    1 < 1 / log (1 + t) + 1 / log (1 - t) := by
+  let G (x : ℝ) := 2*x + (1-x) * log (1-x) - (1+x) * log (1+x)
+  have hG (u : ℝ) (hu : 0 < u) (hu' : u < 1) : 0 < G u := by
+    apply pos_of_pos_deriv (g := fun x ↦ -log (1-x^2)) hu (by simp [G])
+    · intro x hx
+      have hp : 0 < 1+x := by linarith [hx.1]
+      have hm := sub_pos.mpr (hx.2.trans_lt hu')
+      have h := hasDerivAt_id' x
+      have hp' := h.const_add 1
+      have hm' := h.const_sub 1
+      convert! ((h.const_mul 2).add (hm'.mul (hm'.log hm.ne'))).sub
+        (hp'.mul (hp'.log hp.ne')) using 1
+      rw [show 1 - x^2 = (1-x)*(1+x) by ring, log_mul hm.ne' hp.ne']
+      field_simp
+      ring
+    · intro x hx
+      have hx' := hx.2.trans hu'
+      have h0 := hx.1
+      exact neg_pos.mpr (log_neg (by nlinarith) (by nlinarith))
+  let F (x : ℝ) := log (1+x) * log (1-x) - (log (1+x) + log (1-x))
+  have hF : 0 < F t := by
+    apply pos_of_pos_deriv (g := fun x ↦ G x / ((1+x)*(1-x))) ht (by simp [F])
+    · intro x hx
+      have hp : 0 < 1+x := by linarith [hx.1]
+      have hm := sub_pos.mpr (hx.2.trans_lt ht')
+      have h := hasDerivAt_id' x
+      have hp' := (h.const_add 1).log hp.ne'
+      have hm' := (h.const_sub 1).log hm.ne'
+      convert! (hp'.mul hm').sub (hp'.add hm') using 1
+      unfold G
+      field_simp
+      ring
+    · intro x hx
+      have hx' := hx.2.trans ht'
+      exact div_pos (hG x hx.1 hx') (mul_pos (by linarith [hx.1]) (sub_pos.mpr hx'))
+  have hp := log_pos (show 1 < 1+t by linarith)
+  have hm := log_neg (sub_pos.mpr ht') (show 1-t < 1 by linarith)
+  rw [div_add_div _ _ hp.ne' hm.ne, one_mul, mul_one, lt_div_iff_of_neg
+    (mul_neg_of_pos_of_neg hp hm), one_mul, add_comm (log (1 - t))]
+  exact sub_pos.mp hF
 
 end Real
 

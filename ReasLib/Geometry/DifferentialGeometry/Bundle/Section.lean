@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+/-
 Authors: Jack McCarthy
 -/
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
@@ -236,6 +240,18 @@ theorem ContMDiffOn.add_bundle
     ContMDiffOn IM (IB.prod 𝓘(𝕜, F)) n
       (fun y => TotalSpace.mk' F (b y) (s y + t y)) U :=
   fun x hx => (hs x hx).add_bundle (ht x hx)
+
+/-- Subtract smooth families of sections over a common base map. -/
+theorem ContMDiffOn.sub_bundle
+    {b : M → B} {s t : ∀ x, V (b x)} {U : Set M}
+    (hs : ContMDiffOn IM (IB.prod 𝓘(𝕜, F)) n
+      (fun y => TotalSpace.mk' F (b y) (s y)) U)
+    (ht : ContMDiffOn IM (IB.prod 𝓘(𝕜, F)) n
+      (fun y => TotalSpace.mk' F (b y) (t y)) U) :
+    ContMDiffOn IM (IB.prod 𝓘(𝕜, F)) n
+      (fun y => TotalSpace.mk' F (b y) (s y - t y)) U := by
+  simpa only [sub_eq_add_neg, neg_one_smul] using
+    hs.add_bundle (ContMDiffOn.smul_bundle (f := fun _ => (-1 : 𝕜)) contMDiffOn_const ht)
 
 theorem ContMDiff.add_bundle
     {b : M → B} {s t : ∀ x, V (b x)}

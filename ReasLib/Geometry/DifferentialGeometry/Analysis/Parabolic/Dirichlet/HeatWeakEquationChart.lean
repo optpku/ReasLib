@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.Prod
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
@@ -332,7 +338,7 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
         apply integral_congr_ae
         filter_upwards [hvt i] with z hz
         simp only [Q, A, hz, weightedInvGramOnEuclid, densityOnEuclid, invGramOnEuclid,
-          chartInvGramOnE, chartDensityOnE,
+          chartInvGramOnE, chartDensityOnEuclidean, chartInverseEuclidean, chartDensityOnE,
           hsp, Finset.mul_sum, Finset.sum_mul]
         apply Finset.sum_congr rfl
         intro j _

@@ -1,5 +1,10 @@
+/-
+Source: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+-/
+
 import Architect
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.IEANTN.LogTables
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Rat.Cast.OfScientific
 
 blueprint_comment /--
 \section{Numerical content of FKS}

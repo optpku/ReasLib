@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.CategoryTheory.Sites.Limits
-public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.Derived.SheafCompleteness
+public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.Derived.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Constant.AdicCompletion
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 public import ReasLib.CategoryTheory.Sites.WeaklyContractible

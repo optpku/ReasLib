@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -132,9 +133,9 @@ private lemma sourceIncidenceSum_matching_eq_indicator
       if v ∈ M.verts then 1 else 0 := by
   -- Covered vertices contribute one matching edge, while uncovered vertices contribute none.
   by_cases hv : v ∈ M.verts
-  · rw [sourceIncidenceSum, if_pos hv]
+  · rw [sourceIncidenceSum, ite_eq_left hv]
     exact matchingIncidenceSum_eq_one_of_mem_verts (G := G) hM hv
-  · rw [sourceIncidenceSum, if_neg hv]
+  · rw [sourceIncidenceSum, ite_eq_right hv]
     exact Subgraph.edgeIncidenceSum_eq_zero_of_notMem_verts (G := G) (M := M) hv
 
 /-- The lower horizontal copy of a source edge is an edge of the doubled

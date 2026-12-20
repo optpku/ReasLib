@@ -1,8 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ScalarEvaluation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.IteratedCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInclusion
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
 import ReasLib.Geometry.DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.PiLp
 
 section
@@ -134,9 +140,7 @@ def parameterDerivativeHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
     TensorHs g 0 0 ((n : ℝ) + 1) →L[ℝ] TensorHs g 0 0 (n : ℝ) :=
   (appHs g 1 0 n (parameterTangentCcTensor g)).comp
-    ((iterCovGradHs g 0 1 n).comp
-      (TensorHs.castEquiv (g := g) (r := 0) (s := 0)
-        (by norm_num : (n : ℝ) + 1 = (n : ℝ) + ((1 : ℕ) : ℝ))).toContinuousLinearEquiv.toContinuousLinearMap)
+    (iterCovGradHs g 0 1 n (by norm_num))
 
 theorem parameterDerivativeHs_apply_ccTensorToHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
@@ -144,20 +148,8 @@ theorem parameterDerivativeHs_apply_ccTensorToHs
     parameterDerivativeHs g n (ccTensorToHs g 0 ((n : ℝ) + 1) W) =
       ccTensorToHs g 0 (n : ℝ)
         (parameterDerivativeCcTensor g W) := by
-  have hcast :
-      (TensorHs.castEquiv (g := g) (r := 0) (s := 0)
-        (by norm_num : (n : ℝ) + 1 = (n : ℝ) + ((1 : ℕ) : ℝ)))
-        (ccTensorToHs g 0 ((n : ℝ) + 1) W) =
-      ccTensorToHs g 0 ((n : ℝ) + ((1 : ℕ) : ℝ)) W := by
-    apply TensorHs.ext
-    funext i
-    simp only [TensorHs.castEquiv_coeff, ccTensorToHs_coeff]
-  change (appHs g 1 0 n (parameterTangentCcTensor g))
-    ((iterCovGradHs g 0 1 n)
-      ((TensorHs.castEquiv (g := g) (r := 0) (s := 0)
-        (by norm_num : (n : ℝ) + 1 = (n : ℝ) + ((1 : ℕ) : ℝ)))
-        (ccTensorToHs g 0 ((n : ℝ) + 1) W))) = _
-  rw [hcast, iterCovGradHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs]
+  rw [parameterDerivativeHs, ContinuousLinearMap.comp_apply,
+    iterCovGradHs_apply_ccTensorToHs, appHs_apply_ccTensorToHs]
   rfl
 
 end AddCircle

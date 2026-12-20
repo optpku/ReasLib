@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -1168,7 +1169,7 @@ private theorem tailVectorDecompose
     have hsucc : ¬ j.succ.1 ≤ r.1 := by
       intro hle
       exact hrj.not_ge (Nat.le_trans (Nat.le_succ j.1) hle)
-    rw [tailVector, if_neg hcurr, tailVector, if_neg hsucc, hLzero]
+    rw [tailVector, ite_eq_right hcurr, tailVector, ite_eq_right hsucc, hLzero]
     ring
   · by_cases hEq : r = j
     · subst r
@@ -1178,7 +1179,7 @@ private theorem tailVectorDecompose
       have hcurr : (Fin.castSucc j).1 ≤ j.1 := by simp
       have hsucc : ¬ j.succ.1 ≤ j.1 := by
         simpa using Nat.not_succ_le_self j.1
-      rw [tailVector, if_pos hcurr, tailVector, if_neg hsucc, hdiag]
+      rw [tailVector, ite_eq_left hcurr, tailVector, ite_eq_right hsucc, hdiag]
       simp [hL.apply_diag]
     · have hjr : j < r := lt_of_not_ge <| by
           intro hle
@@ -1190,7 +1191,7 @@ private theorem tailVectorDecompose
         exact Nat.succ_le_of_lt hjr
       have hcurr : (Fin.castSucc j).1 ≤ r.1 := by
         exact le_of_lt hjr
-      rw [tailVector, if_pos hcurr, tailVector, if_pos hsucc, hstep]
+      rw [tailVector, ite_eq_left hcurr, tailVector, ite_eq_left hsucc, hstep]
       ring
 
 /-- The processed pivot column in the mixed lower factor
@@ -1208,12 +1209,12 @@ private theorem sweepLowerSuccColumn
       simpa [mul_assoc] using barL_apply L d y α r j hjr
     have htail : j.succ.1 ≤ r.1 := by
       exact Nat.succ_le_of_lt hjr
-    rw [sweepLower, if_pos (by simpa using j.is_lt), hbar, tailVector, if_pos htail]
+    rw [sweepLower, ite_eq_left (by simpa using j.is_lt), hbar, tailVector, ite_eq_left htail]
   · have hle : r ≤ j := le_of_not_gt hjr
     have hbar : barL L d y α r j = L r j := barL_apply_of_not_lt L d y α r j hjr
     have htail : tailVector L d y α j.succ r = 0 :=
       tailVector_succ_eq_zero_of_le L d y α j r hle
-    rw [sweepLower, if_pos (by simpa using j.is_lt), hbar, htail]
+    rw [sweepLower, ite_eq_left (by simpa using j.is_lt), hbar, htail]
     ring
 
 /-- The pivot-local rank-one algebra closes after

@@ -1,7 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.OrderZero.ConnectionDifferenceBounds
 
+open DifferentialGeometry.TensorMetric (riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+
 open DifferentialGeometry.TensorMetric
-  (coframeS exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent
+  (coframeS exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent
     riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -22,10 +30,8 @@ open DifferentialGeometry.PDE.RicciFlow
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (connectionDifferenceCovDerivBiContrFib deTurckLieConnectionDifferenceDerivativeBiContrFib_contMDiff deTurckLieCovariantDerivativeInsertionFib deTurckLieCovariantDerivativeInsertionFib_contMDiff
-    deTurckLieFib deTurckLieCoeffField deTurckLieCoeffField_toSection
-    deTurckConnectionDifferenceCovDeriv connectionDifference_pairing_mdiffAt connectionDifferenceCovDerivOp deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend
-    deTurckLieConnectionDifferenceDerivativeBiContrFibFixedFrame_toModel)
+  (connectionDifferenceCovDerivBiContrFib connectionDifferenceCovDerivOp
+   deTurckLieConnectionDifferenceDerivativeBiContrFibFixedFrame_toModel)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -384,14 +390,14 @@ private theorem deTurckLieConnectionDifferenceDerivCoeffField_fiberNormSq_le_of_
         ((Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) *
           (4 * CK * (κ * κ)))) ^ 2 := by
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr, _hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := hn
   have hunit : ∀ i : Fin n, g₀.inner x (e i) (e i) = 1 := by
     intro i
     have h := horth i i
     rw [ite_eq_left rfl] at h
     exact h
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 2 2 x
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 2 2 x
     ((deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ g₁ g_bg).toSection x) e bse hnE hbse horth]
   have heach : ∀ (K : Fin 2 → Fin n) (J : Fin 2 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
@@ -507,7 +513,7 @@ private theorem connectionDifference_background_sqrt_le
   have hcocy : PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x u v =
       PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v -
         PDE.DeTurck.connectionDifference (I := I) g_bg g₀ x u v :=
-    eq_sub_of_add_eq (connectionDifference_cocycle (I := I) g₁ g_bg g₀ x u v)
+    eq_sub_of_add_eq (PDE.DeTurck.connectionDifference_cocycle (I := I) g_bg g₁ g₀ x u v).symm
   rw [hcocy]
   refine le_trans (sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x _ _) ?_
   calc Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x u v)

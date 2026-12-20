@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.WeakTests
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.HarmonicMap.ChartMetric
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension
 
@@ -59,11 +65,8 @@ theorem integral_weak_chart_gradient_test_eq_christoffel
     exact (PiLp.continuousLinearEquiv 2 ℝ
       (fun _ : Fin (Module.finrank ℝ E) => ℝ)).symm.contDiff.comp_contDiffOn
       (contDiffOn_pi.mpr fun i => invGramOnEuclid_contDiffOn g p i k)
-  obtain ⟨L, hL, hLc, hLeq⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_compactSupport_extension_on_isCompact
-      hK hU hKU hL₀
-  obtain ⟨C, hC⟩ := (hL.continuous_fderiv (by simp)).bounded_above_of_compact_support
-    (hLc.fderiv (𝕜 := ℝ))
+  obtain ⟨L, hL, _, hLeq, C, _, hC⟩ :=
+    hL₀.exists_extension_fderiv_le hK hU hKU (by simp)
   have hnear := hLeq.and (hU.mem_nhdsSet.mpr hKU)
   obtain ⟨W, hW, hKW, hWprop⟩ := eventually_nhdsSet_iff_exists.mp hnear
   have hWU : W ⊆ U := fun y hy => (hWprop y hy).2

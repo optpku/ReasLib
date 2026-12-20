@@ -2,14 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Data.List.TFAE
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.EtaleCover
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Representable.Fppf
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Affine
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
 
 /-!
 # Local tests for monomorphisms of formal algebraic spaces

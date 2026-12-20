@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeDerivativeHessian
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
+import ReasLib.Analysis.Distribution.WeakDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
 
 noncomputable section
@@ -213,7 +219,7 @@ theorem exists_second_weak_time_derivative_of_heat_timeH1
     change (ρ p)⁻¹ * (∑ i, ∑ j, (A i j p * H i j p +
       fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single j 1) * V i p)) + F p = _
     simp only [P, Q, Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_mul, mul_add, mul_assoc, add_assoc]
-  obtain ⟨Rt, _, hRt⟩ := DifferentialGeometry.Analysis.Sobolev.exists_lp_weak_deriv_of_ae_eq_finite_sum
+  obtain ⟨Rt, _, hRt⟩ := MeasureTheory.exists_lp_weak_deriv_of_ae_eq_finite_sum
     Finset.univ (isOpen_Ioo.prod hΩ₀) (by norm_num : (1 : ℝ≥0∞) ≤ 2) (1, 0) R Y DY B
     (fun i _ => hbound _ (hBreg i)) (fun i _ => hbound _ (hDBreg i)) (fun i _ => hBs i)
     (fun i _ => hY i) hRsum

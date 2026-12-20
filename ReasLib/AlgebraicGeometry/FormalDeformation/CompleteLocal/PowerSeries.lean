@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalHomotopy
+public import Mathlib.RingTheory.MvPowerSeries.Rename
+public import Mathlib.RingTheory.PowerSeries.Ideal
 public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Instances
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TypesCompletion
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import ReasLib.RingTheory.LocalRing.IdealQuotient
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.Order.Disjoint

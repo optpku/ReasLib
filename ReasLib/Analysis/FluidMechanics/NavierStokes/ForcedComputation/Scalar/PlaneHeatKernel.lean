@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/openai/math
+-/
+
+import ReasLib.Analysis.SpecialFunctions.Gaussian.Product
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Scalar/PlaneHeatKernel.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Model
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
@@ -25,14 +30,15 @@ theorem oneDim_nonneg (t x : ℝ) : 0 ≤ oneDim t x := by
   positivity
 
 theorem oneDim_integrable {t : ℝ} (ht : 0 < t) : Integrable (oneDim t) :=
-  (integrable_exp_neg_mul_sq (by positivity : 0 < (4 * t)⁻¹)).const_mul _
+  (IsGaussianVolume.realSq.integrable
+    (by positivity : 0 < (4 * t)⁻¹)).const_mul _
 
 theorem oneDim_integral {t : ℝ} (ht : 0 < t) : (∫ x, oneDim t x) = 1 := by
-  unfold oneDim
-  rw [integral_const_mul, integral_gaussian]
-  have he : Real.pi / (4 * t)⁻¹ = 4 * Real.pi * t := by rw [div_inv_eq_mul]; ring
-  rw [he, inv_mul_cancel₀]
-  exact ne_of_gt (Real.sqrt_pos.2 (by positivity))
+  have h := IsGaussianVolume.realSq.integral_normalized
+    (by positivity : 0 < (4 * t)⁻¹)
+  rw [show Real.pi / (4 * t)⁻¹ = 4 * Real.pi * t by rw [div_inv_eq_mul]; ring,
+    ← Real.sqrt_eq_rpow] at h
+  exact h
 
 theorem oneDim_hasDerivAt {t : ℝ} (ht : 0 < t) (x : ℝ) :
     HasDerivAt (oneDim t) (oneDimDerivative t x) x := by

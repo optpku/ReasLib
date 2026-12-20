@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+/-
 Authors: Yuan Liao, Jack McCarthy
 -/
 import Mathlib.LinearAlgebra.Dual.Defs
@@ -12,7 +16,10 @@ import Mathlib.LinearAlgebra.Contraction
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Topology.Algebra.Module.Equiv
+import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import Mathlib.Topology.Algebra.Module.Equiv.Pi
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
+import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent

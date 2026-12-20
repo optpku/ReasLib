@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -475,7 +476,7 @@ theorem symmetrizedLimit_isUniqueWeightedMinimizer_of_posDef
         {Bnext | (Bnext - B).IsSymm ∧ Bnext.mulVec s = y}
         (symmetrizedBroydenLimit B s y v) := by
     -- Pull back the zero-base minimizer along `Bnext ↦ Bnext - B`.
-    convert hMinZero.comp_mapsTo hMapsTo hDeltaEq using 1
+    convert hMinZero.comp_of_mapsTo hMapsTo hDeltaEq using 1
     ext Bnext
     rfl
   refine ⟨hBbarMem, hMinTarget, ?_⟩

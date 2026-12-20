@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.EigenBasis
 import Mathlib.Analysis.SpecialFunctions.Exp
 open DifferentialGeometry.Geometry.Curvature
@@ -29,9 +35,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 abbrev TensorEigenIdx (g : SmoothRiemannianMetric I M) (r s : ℕ) : Type _ :=
-  Σ μ : TensorNonzeroResolventEigenvalue (I := I) (M := M) g r s,
-    Fin (Module.finrank ℝ
-      (tensorResolventEigenspace (I := I) (M := M) g r s μ.val))
+  TensorResolventEigenIndex (I := I) (M := M) g r s
 
 noncomputable abbrev TensorEigenIdx.lambda
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
@@ -43,13 +47,7 @@ theorem tensor_lambda_nonneg
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i := by
-  obtain ⟨u, hu_mem, hu_ne⟩ := i.fst.hasEigenvalue.exists_hasEigenvector
-  have hu_in : u ∈ tensorResolventEigenspace
-      (I := I) (M := M) g r s i.fst.val := hu_mem
-  have h_mem_unit : i.fst.val ∈ Set.Ioc (0 : ℝ) 1 :=
-    tensorResolvent_eigenvalue_mem_unit_interval
-      (I := I) (M := M) g r s hu_in hu_ne
-  exact tensorLaplacianEigenvalueOf_nonneg_of_resolventEigenvalue h_mem_unit
+  exact tensorLaplacianEigenvalueOf_nonneg_of_resolventEigenvalue i.fst.mem_unit_interval
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor_heat_coeff_mem_unit_interval

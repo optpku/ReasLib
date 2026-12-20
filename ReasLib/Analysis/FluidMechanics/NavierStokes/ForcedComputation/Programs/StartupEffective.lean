@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/StartupEffective.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.ResidualExpressions
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.ForceGerm
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.StationaryBounds
@@ -34,19 +39,19 @@ theorem startupTransition_valid : startupTransition.Valid :=
 
 theorem startupTransition_val {t : ℝ} (ht : t ∈ Ioo 0 (3/2)) :
     startupTransition.val t = startupRamp t := by
-  have he : startupTransition.val t = closedCutoff (1/2) 1 (3/2) 2 t := by
+  have he : startupTransition.val t = Real.smoothWindow (1/2) 1 (3/2) 2 t := by
     rw [startupTransition, PeriodicExpr.cutoff_val]
     norm_num only [Rat.cast_ofNat, Rat.cast_div]
     unfold circleCutoff
     apply periodize_eq_in_chart (A := 0) (B := 2) (by norm_num) (by norm_num)
     · intro z hz
-      have hs := closedCutoff_support (by norm_num : (1/2 : ℝ) < 1)
+      have hs := Real.smoothWindow.support_subset (by norm_num : (1/2 : ℝ) < 1)
         (by norm_num : (3/2 : ℝ) < 2) hz
       exact ⟨by linarith [hs.1], hs.2⟩
     · exact ⟨ht.1.le, by linarith [ht.2]⟩
-  rw [he, closedCutoff, smoothRamp_after (by norm_num : (-2 : ℝ) < -(3/2))
+  rw [he, Real.smoothWindow, Real.smoothStep.eq_one (by norm_num : (-2 : ℝ) < -(3/2))
     (by linarith [ht.2]), mul_one]
-  unfold smoothRamp startupRamp
+  unfold Real.smoothStep startupRamp
   congr 1
   ring
 

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.SmoothCoreIdentification
 
@@ -53,87 +59,76 @@ noncomputable def principalResidual
 noncomputable def principalResidualSobolev
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
+    (hδ : gFibreOpBound g
+      (ccTensorBilinSymm g T) δ)
+    (hδZ : gFibreOpBound g
+      (ccTensorBilinSymm g
         (0 : SmoothCcTensor g 0 2)) δ) :
-    TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) :=
-  ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-      (deTurckSmoothRemainder (I := I) g g T hδ_lt hδ -
-        deTurckSmoothRemainder (I := I) g g
+    TensorHs g 0 2 (2 : ℝ) :=
+  ccTensorToHs g 2 (2 : ℝ)
+      (deTurckSmoothRemainder g g T hδ_lt hδ -
+        deTurckSmoothRemainder g g
           (0 : SmoothCcTensor g 0 2) hδ_lt hδZ) -
-    lowRegularityPrincipalOperatorH2 (I := I) (M := M) g
-      (ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T)
-      (ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T)
+    lowRegularityPrincipalOperator g 2 2
+      (ccTensorToHs g 2 (2 : ℝ) T)
+      (ccTensorToHs g 2 (4 : ℝ) T)
 
 noncomputable def lowerScaleResidual
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
+    (hδ : gFibreOpBound g
+      (ccTensorBilinSymm g T) δ)
+    (hδZ : gFibreOpBound g
+      (ccTensorBilinSymm g
         (0 : SmoothCcTensor g 0 2)) δ) :
     SmoothCcTensor g 0 2 :=
-  deTurckSmoothRemainder (I := I) g g T hδ_lt hδ -
-    deTurckSmoothRemainder (I := I) g g
+  deTurckSmoothRemainder g g T hδ_lt hδ -
+    deTurckSmoothRemainder g g
       (0 : SmoothCcTensor g 0 2) hδ_lt hδZ -
-    (lowerScaleActionCoefficients (I := I) (M := M) g g T hδ_lt hδ hδZ).secondOrderAction
-      (I := I) (M := M) T
+    (lowerScaleActionCoefficients g g T hδ_lt hδ hδZ).secondOrderAction
+      T
 
 noncomputable def lowerScaleResidualSobolev
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
+    (hδ : gFibreOpBound g
+      (ccTensorBilinSymm g T) δ)
+    (hδZ : gFibreOpBound g
+      (ccTensorBilinSymm g
         (0 : SmoothCcTensor g 0 2)) δ) :
-    TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) :=
-  ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-    (lowerScaleResidual (I := I) (M := M) g T hδ_lt hδ hδZ)
+    TensorHs g 0 2 (2 : ℝ) :=
+  ccTensorToHs g 2 (2 : ℝ)
+    (lowerScaleResidual g T hδ_lt hδ hδZ)
 
 theorem principalResidualSobolev_eq
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (0 : SmoothCcTensor g 0 2)) δ)
-    (hsmall : ‖metricPerturbationOperatorH2 (I := I) (M := M) g
-      (ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T)‖ < 1) :
-    principalResidualSobolev (I := I) (M := M) g T hδ_lt hδ hδZ =
-      ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-        (principalResidual (I := I) (M := M) g T hδ_lt hδ hδZ) := by
+    (hδ : gFibreOpBound g
+      (ccTensorBilinSymm g T) δ)
+    (hδZ : gFibreOpBound g
+      (ccTensorBilinSymm g
+        (0 : SmoothCcTensor g 0 2)) δ) :
+    principalResidualSobolev g T hδ_lt hδ hδZ =
+      ccTensorToHs g 2 (2 : ℝ)
+        (principalResidual g T hδ_lt hδ hδZ) := by
   let gm : SmoothRiemannianMetric I M :=
-    tensorSectionRealizeMetric (I := I) g T hδ_lt hδ
+    tensorSectionRealizeMetric g T hδ_lt hδ
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       gm.inner y v w =
-        g.inner y v w + ccTensorBilinSymm (I := I) g T y v w := by
+        g.inner y v w + ccTensorBilinSymm g T y v w := by
     intro y v w
     exact tensorSectionRealizeMetric_inner
-      (I := I) g T hδ_lt hδ y v w
+      g T hδ_lt hδ y v w
   have hprincipal :
-      lowRegularityPrincipalOperatorH2 (I := I) (M := M) g
-          (ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T)
-          (ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T) =
-        ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-          (deTurckPrincipalCometricTerm (I := I) (M := M) g gm T) := by
-    rw [lowRegularityPrincipalOperatorH2_apply_smoothCore (I := I) (M := M)
-      hDim g gm T htie hsmall]
-    exact principalCometricOperatorH2_apply_smoothCore (I := I) (M := M) hDim g gm T
-  have hsub (S U : SmoothCcTensor g 0 2) :
-      ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (S - U) =
-        ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S -
-          ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U := by
-    simpa only [ccToHsLin_apply] using
-      map_sub (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)) S U
-  simp only [principalResidualSobolev, principalResidual]
-  rw [hsub, hsub, hprincipal]
-  rw [hsub]
+      lowRegularityPrincipalOperator g 2 2
+          (ccTensorToHs g 2 (2 : ℝ) T)
+          (ccTensorToHs g 2 (4 : ℝ) T) =
+        ccTensorToHs g 2 (2 : ℝ)
+          (deTurckPrincipalCometricTerm g gm T) := by
+    rw [lowRegularityPrincipalOperator_apply_smoothCore hDim g gm 2 le_rfl T htie]
+    exact principalCometricOperator_apply_smoothCore g gm 2 T
+  simp only [principalResidualSobolev, principalResidual, ccTensorToHs_sub, hprincipal, gm]
 
 theorem exists_principalResidual_decomposition_secondOrder_bound
     (hDim : Module.finrank ℝ E = 3)

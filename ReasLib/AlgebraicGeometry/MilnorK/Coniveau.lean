@@ -2,14 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Algebra.KTheory.Milnor.Norm
-public import ReasLib.AlgebraicGeometry.Scheme.Excellent.Stalk
+public import ReasLib.AlgebraicGeometry.Scheme.Excellent
 public import ReasLib.Topology.Specialization.Dimension
-public import ReasLib.RingTheory.LocalRing.TameSymbol.Reciprocity
+public import ReasLib.RingTheory.Localization.FractionRing.HeightOne.Unit
+import Mathlib.RingTheory.KrullDimension.Regular
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Regular
+import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
+import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Multiplicity
 public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.ResidueField

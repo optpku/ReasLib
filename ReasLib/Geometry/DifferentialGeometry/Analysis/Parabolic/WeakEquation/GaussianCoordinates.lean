@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.QuadraticForm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
@@ -87,7 +93,7 @@ theorem integral_chartGaussianResidual_eq_toEuclidean
   have hgrad := chartGradientBilin_fderiv_toEuclidean (g z.1) α
     (fun y => f (z.1, y)) (fun y => φ (z.1, y)) z.2
   simpa only [T, ContinuousLinearEquiv.prodCongr_apply, ContinuousLinearEquiv.refl_apply,
-    densityOnEuclid, ContinuousLinearEquiv.symm_apply_apply,
+    densityOnEuclid, chartDensityOnEuclidean_toEuclidean, ContinuousLinearEquiv.symm_apply_apply,
     ψ, fV, uV, Function.comp_def] using
       congrArg (fun r => chartDensity (g z.1) α ((extChartAt I α).symm z.2) * u z *
         (deriv (fun t => φ (t, (toEuclidean (E := E)) z.2)) z.1 + r)) hgrad

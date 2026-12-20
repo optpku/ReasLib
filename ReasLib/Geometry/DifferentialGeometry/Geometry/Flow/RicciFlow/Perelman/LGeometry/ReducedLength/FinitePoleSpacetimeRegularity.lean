@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.CurveRegularity
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.EndpointVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.FinitePoleRegularity
 
 
@@ -90,7 +96,8 @@ theorem lCost_joint_contMDiffAt_of_rm
   have hp0 : p y = (Z, tau) := hloc.localInverse_left_inv hloc.localInverse_mem_target
   have hp : ContMDiffAt K J ∞ p y := hloc.contMDiffAt_localInverse
   have hA : ContMDiffAt J 𝓘(ℝ) ∞ A (Z, tau) := by
-    have h := contDiffAt_lRegularizedAction_lRegularizedCurve_sqrt S hS T x hdom
+    have h := (contDiffOn_lRegularizedAction_lRegularizedCurve_sqrt S hS T x).contDiffAt
+      ((lExpPosDom_open S hS T x).mem_nhds hdom)
     rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod,
       ← chartedSpaceSelf_prod] at h
     exact h

@@ -2,110 +2,101 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Indexed
-public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.CategoryTheory.Filtration.Exhaustive
+public import ReasLib.CategoryTheory.Filtration.Finite
 
-/-!
-# Filtered Objects
-
-A filtered object in a category `C` is an object equipped with a decreasing `ℤ`-indexed filtration
-by subobjects.
--/
+/-! # Decreasing subobject families and filtered objects -/
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-
-universe v u
-
 namespace CategoryTheory
 
-variable (C : Type u) [Category.{v} C]
+open Opposite Limits
 
-/-- An object of `C` equipped with an explicit decreasing `ℤ`-indexed filtration. -/
-structure DecreasingFilteredObject.Data where
-  /-- The underlying object. -/
-  obj : C
-  /-- The decreasing filtration on the underlying object. -/
-  filtration : DecreasingFiltration obj
+variable {C : Type*} [Category* C] {X : C}
 
-/-- Construct filtration data from an ambient object and a decreasing filtration. -/
-def DecreasingFilteredObject.Data.ofFiltration (obj : C) (filtration : DecreasingFiltration obj) :
-    DecreasingFilteredObject.Data C :=
-  ⟨obj, filtration⟩
+/-- The decreasing family of subobjects determined by a filtered object. -/
+noncomputable def Filtration.toDecreasing (F : Filtration X ℤᵒᵖ) : DecreasingFiltration X :=
+  ⟨fun i => F.subobject (op (OrderDual.ofDual i)), fun _ _ h => F.antitone h⟩
 
-/-- The category-facing type of objects equipped with decreasing integer-indexed filtrations. -/
-@[stacks 0121]
-def DecreasingFilteredObject := DecreasingFilteredObject.Data C
+/-- Realize a family of subobjects using their chosen monomorphisms. -/
+noncomputable def DecreasingFiltration.toFilteredObject (F : DecreasingFiltration X) :
+    FilteredObject C ℤᵒᵖ :=
+  ⟨X, Filtration.ofAntitone F.stage F.antitone⟩
 
-/-- Notation for the type of filtered objects. -/
-scoped notation "Fil(" C ")" => DecreasingFilteredObject C
+@[simp]
+lemma DecreasingFiltration.toFilteredObject_subobject (F : DecreasingFiltration X) (p : ℤ) :
+    F.toFilteredObject.subobject (op p) = F.stage p :=
+  Filtration.subobject_ofAntitone F.stage F.antitone p
 
-variable {C}
+@[simp]
+lemma DecreasingFiltration.toDecreasing_ofAntitone (F : DecreasingFiltration X) :
+    (Filtration.ofAntitone F.stage F.antitone).toDecreasing = F := by
+  ext1
+  funext i
+  exact Filtration.subobject_ofAntitone F.stage F.antitone (OrderDual.ofDual i)
 
-namespace DecreasingFilteredObject
+/-- Replacing the given monomorphisms by chosen representatives preserves the
+filtered object up to an isomorphism over the identity of its underlying object. -/
+noncomputable def FilteredObject.toDecreasingIso (A : FilteredObject C ℤᵒᵖ) :
+    A.filtration.toDecreasing.toFilteredObject ≅ A :=
+  isoMk (Iso.refl _) (fun i => Subobject.underlyingIso (A.filtration.ι.app i)) fun i => by
+    exact (Subobject.underlyingIso_hom_comp_eq_mk (A.filtration.ι.app i)).trans
+      (Category.comp_id _).symm
 
-/-- View explicit filtration data as a filtered object. -/
-def fromData (A : Data C) : DecreasingFilteredObject C := A
+@[simp]
+lemma FilteredObject.toDecreasingIso_hom_hom (A : FilteredObject C ℤᵒᵖ) :
+    A.toDecreasingIso.hom.hom = 𝟙 A.X := rfl
 
-/-- Recover the explicit ambient object and filtration of a filtered object. -/
-def toData (A : DecreasingFilteredObject C) : Data C := A
+/-- Rebuild a filtered object using the chosen representatives of its subobjects. -/
+noncomputable def FilteredObject.chooseRepresentatives :
+    FilteredObject C ℤᵒᵖ ⥤ FilteredObject C ℤᵒᵖ where
+  obj A := A.filtration.toDecreasing.toFilteredObject
+  map {A B} f := A.toDecreasingIso.hom ≫ f ≫ B.toDecreasingIso.inv
+  map_id A := by simp
+  map_comp f g := by simp
 
-/-- Recovering the data of its categorical view returns the original data. -/
-@[simp] theorem toData_fromData (A : Data C) : (fromData A).toData = A := rfl
+/-- The comparison over the underlying object is natural in filtered morphisms. -/
+noncomputable def FilteredObject.chooseRepresentativesIso :
+    chooseRepresentatives (C := C) ≅ 𝟭 _ :=
+  NatIso.ofComponents toDecreasingIso (fun {A B} f => by
+    change (A.toDecreasingIso.hom ≫ f ≫ B.toDecreasingIso.inv) ≫ B.toDecreasingIso.hom =
+      A.toDecreasingIso.hom ≫ f
+    simp)
 
-/-- The categorical view of a filtered object's data is the original filtered object. -/
-@[simp] theorem fromData_toData (A : DecreasingFilteredObject C) : fromData A.toData = A := rfl
+@[simp]
+lemma FilteredObject.chooseRepresentatives_map_hom {A B : FilteredObject C ℤᵒᵖ} (f : A ⟶ B) :
+    (chooseRepresentatives.map f).hom = f.hom := by
+  change 𝟙 A.X ≫ f.hom ≫ 𝟙 B.X = _
+  simp
 
-/-- The ambient object underlying a filtered object. -/
-abbrev obj (A : DecreasingFilteredObject C) : C := A.toData.obj
+lemma Filtration.isFinite_iff_toDecreasing [HasZeroObject C] (F : Filtration X ℤᵒᵖ) :
+    F.IsFinite ↔ F.toDecreasing.IsFinite := by
+  rw [F.isFinite_iff_subobject]
+  exact ⟨fun ⟨⟨i, hi⟩, j, hj⟩ => ⟨i.unop, j.unop, hi, hj⟩,
+    fun ⟨i, j, hi, hj⟩ => ⟨⟨op i, hi⟩, op j, hj⟩⟩
 
-/-- The decreasing filtration underlying a filtered object. -/
-abbrev filtration (A : DecreasingFilteredObject C) : DecreasingFiltration A.obj :=
-  A.toData.filtration
+lemma Filtration.isExhaustive_iff_toDecreasing (F : Filtration X ℤᵒᵖ) :
+    F.IsExhaustive ↔ F.toDecreasing.IsExhaustive := by
+  refine ⟨fun h Y hY => h.2 fun _ ⟨i, e⟩ => e ▸ hY i.unop, fun h => ⟨?_, ?_⟩⟩
+  · exact fun _ _ => le_top
+  · exact fun Y hY => h Y fun i => hY ⟨op i, rfl⟩
 
-/-- Construct a filtered object from its ambient object and filtration. -/
-def mk (obj : C) (filtration : DecreasingFiltration obj) : DecreasingFilteredObject C :=
-  fromData (Data.ofFiltration C obj filtration)
-
-/-- Construct a filtered object from an object and a decreasing filtration on it. -/
-def ofFiltration (C : Type u) [Category.{v} C] (obj : C)
-    (filtration : DecreasingFiltration obj) : DecreasingFilteredObject C :=
-  mk obj filtration
-
-namespace Data
-
-/-- The ambient object of a stage of explicit filtration data. -/
-noncomputable abbrev stage (A : Data C) (p : ℤ) : C := A.filtration.stage p
-
-/-- Consecutive stages of explicit filtration data are decreasing. -/
-theorem succ_le (A : Data C) (p : ℤ) : A.filtration.stage (p + 1) ≤ A.filtration.stage p :=
-  A.filtration.succ_le p
-
-/-- The canonical inclusion between consecutive stages of explicit filtration data. -/
-noncomputable abbrev succInclusion (A : Data C) (p : ℤ) : A.stage (p + 1) ⟶ A.stage p :=
-  A.filtration.succInclusion p
-
-end Data
-
-variable (A : DecreasingFilteredObject C)
-
-/-- The underlying object of the `p`-th filtration stage. -/
-noncomputable abbrev stage (p : ℤ) : C := A.filtration.stage p
-
-/-- Consecutive filtration stages satisfy
-`A.filtration.stage (p + 1) ≤ A.filtration.stage p`. -/
-theorem succ_le (p : ℤ) : A.filtration.stage (p + 1) ≤ A.filtration.stage p :=
-  A.filtration.succ_le p
-
-/-- The canonical inclusion from stage `p + 1` to stage `p`. -/
-noncomputable abbrev succInclusion (p : ℤ) : A.stage (p + 1) ⟶ A.stage p :=
-  A.filtration.succInclusion p
-
-end DecreasingFilteredObject
+lemma Filtration.isSeparated_iff_toDecreasing [HasZeroObject C] (F : Filtration X ℤᵒᵖ) :
+    F.IsSeparated ↔ F.toDecreasing.IsSeparated := by
+  refine ⟨fun h Y hY => h.2 fun _ ⟨i, e⟩ => e ▸ hY i.unop, fun h => ⟨?_, ?_⟩⟩
+  · exact fun _ _ => bot_le
+  · exact fun Y hY => h Y fun i => hY ⟨op i, rfl⟩
 
 end CategoryTheory

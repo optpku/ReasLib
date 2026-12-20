@@ -2,13 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.Functor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Sections.AffineBaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Sections
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Basis.SectionFamilies
 
 /-!
@@ -31,7 +31,7 @@ universe u
 
 namespace ActualDeterminantPullback
 
-open ActualAffineRestriction ActualGlobalDeterminant
+open ActualAffineRestriction
 
 variable {X Y : Scheme.{u}}
 

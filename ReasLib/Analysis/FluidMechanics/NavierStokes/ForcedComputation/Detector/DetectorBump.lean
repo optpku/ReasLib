@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/DetectorBump.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.TorusScalarInput
 
 namespace OAI
@@ -27,7 +32,7 @@ theorem detectorProfile_periodic (b : ℝ) : Function.Periodic (detectorProfile 
 theorem detectorProfile_in_chart {b x : ℝ} (hb : 0 < b) (hb₁ : b ≤ 1 / 16)
     (hx : x ∈ Icc 0 1) :
     detectorProfile b x =
-      closedCutoff (1 / 4 - b) (1 / 4 - b / 2) (1 / 4 + b / 2) (1 / 4 + b) x := by
+      Real.smoothWindow (1 / 4 - b) (1 / 4 - b / 2) (1 / 4 + b / 2) (1 / 4 + b) x := by
   exact circleCutoff_eq_in_chart (A := 0) (B := 1) (by norm_num) (by norm_num)
     (by linarith) (by linarith) (by linarith) (by linarith) hx
 
@@ -37,12 +42,12 @@ theorem detectorProfile_range {b : ℝ} (hb : 0 < b) (hb₁ : b ≤ 1 / 16) (x :
     simpa only [Int.fract, mul_one] using
       (detectorProfile_periodic b).sub_int_mul_eq (x := x) ⌊x⌋
   rw [← he, detectorProfile_in_chart hb hb₁ ⟨Int.fract_nonneg x, (Int.fract_lt_one x).le⟩]
-  exact closedCutoff_range _ _ _ _ _
+  exact Real.smoothWindow.mem_Icc _ _ _ _ _
 
 theorem detectorProfile_center {b : ℝ} (hb : 0 < b) (hb₁ : b ≤ 1 / 16) :
     detectorProfile b (1 / 4) = 1 := by
   rw [detectorProfile_in_chart hb hb₁ (by norm_num)]
-  exact closedCutoff_plateau (by linarith) (by linarith) ⟨by linarith, by linarith⟩
+  exact Real.smoothWindow.eq_one (by linarith) (by linarith) ⟨by linarith, by linarith⟩
 
 theorem detectorBump_smooth {b : ℝ} (hb : 0 < b) :
     ContDiff ℝ ∞ (detectorBump b) :=
@@ -77,7 +82,7 @@ theorem detectorBump_support_in_chart {b : ℝ} (hb : 0 < b) (hb₁ : b ≤ 1 / 
     · exact hprod.1
     · exact hprod.2
   rw [detectorProfile_in_chart hb hb₁ (hx j)] at hj
-  have hs := closedCutoff_support (a := 1 / 4 - b) (b := 1 / 4 - b / 2)
+  have hs := Real.smoothWindow.support_subset (a := 1 / 4 - b) (b := 1 / 4 - b / 2)
     (c := 1 / 4 + b / 2) (d := 1 / 4 + b) (by linarith) (by linarith) hj
   exact abs_lt.mpr ⟨by linarith [hs.1], by linarith [hs.2]⟩
 

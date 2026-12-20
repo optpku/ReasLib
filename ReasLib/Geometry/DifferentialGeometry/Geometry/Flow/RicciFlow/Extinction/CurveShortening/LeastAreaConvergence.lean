@@ -1,8 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
 import Mathlib.Topology.Sequences
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
@@ -58,7 +66,7 @@ theorem uniform_loopFamilyLeastArea_of_uniform_c1
             (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : Surgery.Topology.Circle)))
             (univ ×ˢ Icc a b) p‖ < ε) :
     ∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
-      |loopFamilyLeastArea g (γseq j) t - loopFamilyLeastArea g γ t| < ε := by
+      |leastSpanningAreaAlong g (γseq j) t - leastSpanningAreaAlong g γ t| < ε := by
   classical
   let _ : Nonempty M := ⟨γ a 0⟩
   obtain ⟨Γ, hΓ, hΓeq⟩ := exists_continuousOn_contractibleRegularLoop_family γ hγ hctr
@@ -102,8 +110,8 @@ theorem uniform_loopFamilyLeastArea_of_uniform_c1
   intro ε hε
   obtain ⟨j₀, hj₀⟩ := harea ε hε
   refine ⟨j₀, fun j hj t ht => ?_⟩
-  simpa only [Width.regularLeastArea, Width.leastArea, hΓseqeq j t ht, hΓeq t ht,
-    loopFamilyLeastArea] using hj₀ j hj t ht
+  simpa only [Width.regularLeastArea, hΓseqeq j t ht, hΓeq t ht,
+    leastSpanningAreaAlong] using hj₀ j hj t ht
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
 

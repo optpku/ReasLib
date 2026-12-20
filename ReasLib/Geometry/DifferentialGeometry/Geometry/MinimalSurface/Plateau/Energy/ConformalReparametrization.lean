@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.RingTheory.Complex
@@ -132,7 +138,7 @@ theorem integral_diskMapEnergyDensity_reparametrize
     exact hhol z hz
   rw [hext, integral_diskMapEnergyDensity_comp_of_lipschitz g hΦ hΨ
     measurableSet_closedBall hi hΦhol
-    (ae_mdifferentiableAt_of_riemannian_lipschitz g (diskExtension_riemannian_lipschitz g hu)),
+    (ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g (diskExtension_riemannian_lipschitz g hu)),
     himage]
 
 end DifferentialGeometry.Geometry

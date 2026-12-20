@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Dense
 
 noncomputable section
@@ -156,11 +162,11 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 theorem lowRegularityMetricRealization (g₀ : SmoothRiemannianMetric I M) {δ Ctop B1 ρ P : ℝ}
     (hP : 0 ≤ P)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ) :
     ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤
           lowRegularityStateRadius Ctop B1 ρ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ :=
@@ -169,7 +175,7 @@ theorem lowRegularityMetricRealization (g₀ : SmoothRiemannianMetric I M) {δ C
 theorem realize_h2_bound (g₀ : SmoothRiemannianMetric I M) {δ P : ℝ}
     (hP : 0 < P) (hδ : δ ≤ 1)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2
           (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ) :
@@ -177,34 +183,34 @@ theorem realize_h2_bound (g₀ : SmoothRiemannianMetric I M) {δ P : ℝ}
       (∀ T : SmoothCcTensor g₀ 0 2,
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T)
-          (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀
+          (C * ‖ccTensorToHs (I := I) (M := M) g₀ 2
             (((1 : ℕ) : ℝ) + 1) T‖)) ∧
       P / 4 ≤ 1 / (2 * C) := by
   let C : ℝ := 1 / P
   refine ⟨C, one_div_pos.mpr hP, ?_, ?_⟩
   · intro T
-    let n : ℝ := ‖smoothCcToTensorHs (I := I) (M := M) g₀
+    let n : ℝ := ‖ccTensorToHs (I := I) (M := M) g₀ 2
       (((1 : ℕ) : ℝ) + 1) T‖
     by_cases hn : n = 0
-    · have hTemb : smoothCcToTensorHs (I := I) (M := M) g₀
+    · have hTemb : ccTensorToHs (I := I) (M := M) g₀ 2
           (((1 : ℕ) : ℝ) + 1) T = 0 := norm_eq_zero.mp hn
-      have hzero : smoothCcToTensorHs (I := I) (M := M) g₀
+      have hzero : ccTensorToHs (I := I) (M := M) g₀ 2
           (((1 : ℕ) : ℝ) + 1) (0 : SmoothCcTensor g₀ 0 2) = 0 := by
         simpa only [zero_smul] using
-          (smoothCcToTensorHs_smul (I := I) (M := M) g₀
+          (ccTensorToHs_smul (I := I) (M := M) g₀ 2
             (((1 : ℕ) : ℝ) + 1) (0 : ℝ) (0 : SmoothCcTensor g₀ 0 2))
       have hT0 : T = 0 :=
-        smoothHs_inj (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1)
+        ccToHs_injective g₀ 2 (((1 : ℕ) : ℝ) + 1)
           (hTemb.trans hzero.symm)
       subst T
       simpa only [C, hzero, norm_zero, mul_zero] using
         gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g₀
     · have hnpos : 0 < n := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hn)
       let T₀ : SmoothCcTensor g₀ 0 2 := (P / n) • T
-      have hT₀norm : ‖smoothCcToTensorHs (I := I) (M := M) g₀
+      have hT₀norm : ‖ccTensorToHs (I := I) (M := M) g₀ 2
           (((1 : ℕ) : ℝ) + 1) T₀‖ = P := by
         dsimp only [T₀]
-        rw [smoothCcToTensorHs_smul, tensorHs_norm_smul,
+        rw [ccTensorToHs_smul, norm_smul, Real.norm_eq_abs,
           abs_of_pos (div_pos hP hnpos)]
         exact div_mul_cancel₀ P hn
       have hb₀ := hreal T₀ hT₀norm.le
@@ -236,7 +242,7 @@ theorem realize_h2_bound (g₀ : SmoothRiemannianMetric I M) {δ P : ℝ}
         _ ≤ (C * n) * (Real.sqrt (g₀.inner x v v) *
               Real.sqrt (g₀.inner x w w)) :=
           mul_le_mul_of_nonneg_right hcoeff hnn
-        _ = (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀
+        _ = (C * ‖ccTensorToHs (I := I) (M := M) g₀ 2
               (((1 : ℕ) : ℝ) + 1) T‖) *
               Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
           simp only [n]
@@ -249,7 +255,7 @@ theorem realize_h2_bound (g₀ : SmoothRiemannianMetric I M) {δ P : ℝ}
 def boundedDeTurckRemainderOnLowerState (g₀ g_bg : SmoothRiemannianMetric I M) {δ Ctop B1 ρ P : ℝ}
     (hδ : δ < 1) (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ) :
     lowerState (I := I) (M := M) g₀ 1 (lowRegularityStateRadius Ctop B1 ρ P) →
@@ -262,7 +268,7 @@ theorem exists_lowRegularity_solution_of_remainder_bounds (g₀ g_bg : SmoothRie
     {δ Ctop B0 B1 D ρ P : ℝ} (hδ : δ < 1) (hCtop : 0 ≤ Ctop) (hB0 : 0 ≤ B0)
     (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ)
     (hcont : Continuous
@@ -382,7 +388,7 @@ structure IsLowRegularitySolutionAt (g₀ : SmoothRiemannianMetric I M)
   outer_pos : 0 < ρ
   realize_pos : 0 < P
   metric_realization : ∀ S : SmoothCcTensor g₀ 0 2,
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
       gFibreOpBound (I := I) (M := M) g₀
         (ccTensorBilinSymm (I := I) g₀ S) δ
   threshold_nonneg : 0 ≤ δ
@@ -433,7 +439,7 @@ def IsLowRegularitySolution (g₀ : SmoothRiemannianMetric I M) {T : ℝ} (hT : 
   ∃ (δ Ctop B0 B1 D ρ P : ℝ) (hδ : δ < 1)
     (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ),
     0 ≤ δ ∧ δ ≤ 1 / 3 ∧
@@ -481,7 +487,7 @@ theorem isLowRegularitySolution_of_remainder_bounds (g₀ : SmoothRiemannianMetr
     {δ Ctop B0 B1 D ρ P : ℝ} (hδ : δ < 1) (hCtop : 0 ≤ Ctop) (hB0 : 0 ≤ B0)
     (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hδ0 : 0 ≤ δ) (hδ3 : δ ≤ 1 / 3)
@@ -532,7 +538,7 @@ theorem isLowRegularitySolutionAt_of_remainder_bounds (g₀ : SmoothRiemannianMe
     {δ Ctop B0 B1 D ρ P : ℝ} (hδ : δ < 1) (hCtop : 0 ≤ Ctop) (hB0 : 0 ≤ B0)
     (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hδ0 : 0 ≤ δ) (hδ3 : δ ≤ 1 / 3)
@@ -596,7 +602,7 @@ theorem exists_lowRegularity_remainder_bounds (hDim : Module.finrank ℝ E = 3)
     (g₀ g_bg : SmoothRiemannianMetric I M) {δ P : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ < 1)
     (hP : 0 < P)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ) :
     ∃ (Ctop B0 B1 D ρ : ℝ) (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1) (hρ : 0 < ρ),
@@ -642,7 +648,7 @@ theorem exists_lowRegularity_remainder_bounds (hDim : Module.finrank ℝ E = 3)
       (B1 := B1f (lowRegularityOuterRadius Ctop ρ P)) (ρ := ρ) (P := P)
     linarith
   have hrealQ : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤
           lowRegularityOuterRadius Ctop ρ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ := by
@@ -727,7 +733,7 @@ structure HasLowRegularityBoundsAt (g₀ g_bg : SmoothRiemannianMetric I M)
   threshold_nonneg : 0 ≤ K.threshold
   threshold_le_third : K.threshold ≤ 1 / 3
   metric_realization : ∀ S : SmoothCcTensor g₀ 0 2,
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ K.realize →
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ K.realize →
       gFibreOpBound (I := I) (M := M) g₀
         (ccTensorBilinSymm (I := I) g₀ S) K.threshold
   remainder_continuous : Continuous

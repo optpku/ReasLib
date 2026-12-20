@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.SiegelWeil.SingularForms.SingularForms
 
 set_option autoImplicit false
@@ -31,11 +36,13 @@ lemma IsAutFunction.apply_eq_apply_one {E n m : Type} [Field E] [CMType E] [Weil
     a = b * closurePart S (b⁻¹ * a))).trans (on _ componentOn_mem_supportedOn b)
   -- strong approximation in the radical
   have N (H : W.Splitting W₀ Unit) c z g : D (H.radicalElt c z * g) = D g :=
-    ((denseRange_rat_matrix_add hS.inl W₀.x).prodMap (denseRange_rat_matrix_add hS.inl 1)).eq (f :=
-    fun q ↦ D (H.radicalElt q.1 q.2 * g)) (fun ⟨⟨Y, _⟩, A, _⟩ ↦ (o _ _ (by
-    rw [← conjClosure]; simp [radicalElt, smul_sub, mul_left_comm (idemAdele S.conjClosure)]
-    module)).trans
-    (hD.2 _ (H.radicalElt_mem_Gamma Y ⟨A, rfl⟩) g)) (hD.rec (by fun_prop)) continuous_const (c, z)
+    (denseRange_rat_matrix_add hS.inl W₀.x).eq₂ (denseRange_rat_matrix_add hS.inl 1)
+      (f := fun c z ↦ D (H.radicalElt c z * g)) (g := fun _ _ ↦ D g)
+      (fun ⟨Y, _⟩ ⟨A, _⟩ ↦ (o _ _ (by
+        rw [← conjClosure]
+        simp [radicalElt, smul_sub, mul_left_comm (idemAdele S.conjClosure)]
+        module)).trans (hD.2 _ (H.radicalElt_mem_Gamma Y ⟨A, rfl⟩) g))
+      (by unfold Function.uncurry; exact hD.rec (by fun_prop)) continuous_const c z
   (W.weak_approximation finite_empty).eq (fun ⟨γ, k, _⟩ ↦ by
   obtain ⟨⟨κ, hκ, t, -, -, c, z, x, e⟩, ⟨F, h⟩, T, τ, θ⟩ := H.iwasawa k, h (N H),
     k.eventually_atPlace_mem_Kw.exists_mem

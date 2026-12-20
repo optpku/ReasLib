@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.GaloisRepresentation.Division.MultiplicityFreeSum
 import ReasLib.NumberTheory.Shimura.Transfer.PELDataExistence
 import ReasLib.AlgebraicGeometry.Cohomology.PointClass.GaloisRep

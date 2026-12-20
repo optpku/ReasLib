@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -210,7 +215,7 @@ private lemma proxEstimateMinimizer_isMinOn_of_exists {E : Type*} [SeminormedAdd
         IsMinOn (proxEstimateObjective Q f d L σ α xSeq k) Q (z : E)) :
     IsMinOn (proxEstimateObjective Q f d L σ α xSeq k) Q (proxEstimateMinimizer Q f d L σ α xSeq k : E) := by
   classical
-  simpa only [proxEstimateMinimizer, dif_pos h] using (Classical.choose_spec h)
+  simpa only [proxEstimateMinimizer, dite_eq_left h] using (Classical.choose_spec h)
 
 /-- On a closed feasible set in a finite-dimensional real normed space, a continuous
 strongly convex regularizer with a normalized center makes the proximal estimate objective

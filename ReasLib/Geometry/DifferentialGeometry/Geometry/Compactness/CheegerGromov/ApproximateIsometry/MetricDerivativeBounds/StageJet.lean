@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.LocalPullbackBounds.StageJet
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseCovariantDerivativeComponents.StageJet
@@ -90,21 +96,7 @@ private theorem metricNorm_le_basis_comp
       (y : V) → TangentSpace 𝓘(Real, E) y := fun i _ ↦ e i
   let hframe : IsLocalFrameOn 𝓘(Real, E) E (1 : WithTop ℕ∞)
       frame Set.univ := constantBasis_isLocalFrameOn V e
-  obtain ⟨b, hbON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
-      (I := 𝓘(Real, E)) g z
-  have hbinv : Tensor0SBundle.MetricInverseInBasis
-      (I := 𝓘(Real, E)) g z b
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace 𝓘(Real, E) z)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := 𝓘(Real, E)) g b hbON
-    with_unfolding_all
-      change Tensor0SBundle.MetricInverseInBasis
-        (I := modelWithCornersSelf Real E) g z b
-          (fun a k => if a = k then 1 else 0)
-    exact h
-  rw [metricDerivNorm_eq_iterCov (I := 𝓘(Real, E)) G g g a b hbinv]
+  rw [metricDerivNorm_eq_iterCov (I := 𝓘(Real, E)) G g g a]
   apply Tensor0SBundle.sqrt_normSq0S_le_of_component_bound_of_coercive
     (I := 𝓘(Real, E)) g z (2 + a) e
       (c := (1 / 2 : Real)) (B := B) (by norm_num) hlow _ hB
@@ -681,7 +673,6 @@ private theorem local_norm_le
     _ = |iterCovComp (I := 𝓘(Real, E)) (fun i _ ↦ e i)
         Gamma base a (z : E) slots| := congrArg abs hres
     _ ≤ bnd := by simpa only [B, Gamma, base] using hcomp slots
-
 
 theorem HasStageJetConvergence.cov_comp_tail
     (inp : MetricCompactnessAssumptions (I := I) X)

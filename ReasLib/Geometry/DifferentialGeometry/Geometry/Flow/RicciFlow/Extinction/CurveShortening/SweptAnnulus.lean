@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.Within
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Lipschitz.CompactConvexSource
 import ReasLib.Geometry.DifferentialGeometry.Topology.Circle.Lipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SweptAreaEstimates
@@ -7,6 +14,8 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal NNReal
@@ -191,10 +200,8 @@ theorem CurveMap.annulusArea_sweptAnnulus_self (c : CurveMap M)
     Width.annulusArea g (c.sweptAnnulus g hc hs ⟨le_rfl, hs.2⟩).map = 0 := by
   let A := c.sweptAnnulus g hc hs ⟨le_rfl, hs.2⟩
   let U : ℂ → M := fun z => c.lift z.im s
-  have hconv : Convex ℝ Width.annulusRectangle :=
-    ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.reLm).inter
-      ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.imLm)
-  have hext : EqOn (Width.annulusExtension A.map) U Width.annulusRectangle := by
+  have hconv := Analysis.convex_unitSquare
+  have hext : EqOn (Width.annulusExtension A.map) U Analysis.unitSquare := by
     intro z hz
     rw [Width.annulusExtension_agrees _ hz]
     simp [A, CurveMap.sweptAnnulus, U, CurveMap.lift]
@@ -205,31 +212,11 @@ theorem CurveMap.annulusArea_sweptAnnulus_self (c : CurveMap M)
       (c.smooth_slice hc hs).mdifferentiableAt (by simp)
     have hp : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) phase z :=
       Complex.imCLM.mdifferentiableAt
-    have hcomp : U = f ∘ phase := by rfl
-    have hd := mfderiv_comp z hf hp
-    let A : ℝ →L[ℝ] TangentSpace I (f (phase z)) := mfderiv 𝓘(ℝ, ℝ) I f (phase z)
-    let B : ℂ →L[ℝ] ℝ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) phase z
-    have hcol (w : ℂ) :
-        mfderiv 𝓘(ℝ, ℂ) I (f ∘ phase) z w = B w • A 1 := by
-      have he := congrArg (fun L : ℂ →L[ℝ] TangentSpace I (f (phase z)) => L w) hd
-      change mfderiv 𝓘(ℝ, ℂ) I (f ∘ phase) z w = A (B w) at he
-      calc
-        _ = A (B w) := he
-        _ = A (B w • (1 : ℝ)) := congrArg A (by simp)
-        _ = B w • A 1 := A.map_smul _ _
-    rw [hcomp]
-    unfold Geometry.riemannianAreaDensity Geometry.tangentTwoJacobian
-    rw [hcol, hcol]
-    simp only [map_smul, smul_apply, smul_eq_mul]
-    apply Real.sqrt_eq_zero_of_nonpos
-    exact le_of_eq (by ring)
+    exact Geometry.riemannianAreaDensity_comp_real g hf hp
   unfold Width.annulusArea
   apply integral_eq_zero_of_ae
-  filter_upwards [ae_restrict_mem (show MeasurableSet Width.annulusRectangle by
-      unfold Width.annulusRectangle; measurability),
-    Width.parametricJacobian_ae_eq_riemannianAreaDensity_of_convex g U hconv]
-    with z hz hzdensity
-  exact ((Width.parametricJacobian_congr_on g hext hz).trans hzdensity).trans (hzero z)
+  filter_upwards [Geometry.riemannianAreaDensity_ae_eq_of_eqOn g hconv hext] with z hz
+  exact hz.trans (hzero z)
 
 end
 
@@ -297,21 +284,14 @@ private theorem CurveMap.annulusArea_sweptAnnulus_le_of_lt
     constructor
     · nlinarith [hv.1, hs.1]
     · nlinarith [hv.2, ht.2]
-  have hconv : Convex ℝ Width.annulusRectangle :=
-    ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.reLm).inter
-      ((convex_Icc (0 : ℝ) 1).linear_preimage Complex.imLm)
-  have hext : EqOn (Width.annulusExtension A.map) U Width.annulusRectangle := by
+  have hconv := Analysis.convex_unitSquare
+  have hext : EqOn (Width.annulusExtension A.map) U Analysis.unitSquare := by
     intro z hz
     rw [Width.annulusExtension_agrees _ hz]
     rfl
-  have hjac : Width.parametricJacobian (B.family.metric t)
-      (Width.annulusExtension A.map) Width.annulusRectangle =ᵐ[volume.restrict Width.annulusRectangle]
-        f := by
-    filter_upwards [ae_restrict_mem (show MeasurableSet Width.annulusRectangle by
-        unfold Width.annulusRectangle; measurability),
-      Width.parametricJacobian_ae_eq_riemannianAreaDensity_of_convex
-        (B.family.metric t) U hconv] with z hz hzdensity
-    exact (Width.parametricJacobian_congr_on (B.family.metric t) hext hz).trans hzdensity
+  have hjac : Geometry.riemannianAreaDensity (B.family.metric t)
+      (Width.annulusExtension A.map) =ᵐ[volume.restrict Analysis.unitSquare] f :=
+    Geometry.riemannianAreaDensity_ae_eq_of_eqOn (B.family.metric t) hconv hext
   have hf : IntegrableOn f Analysis.unitSquare := A.integrable_jacobian.congr hjac
   have harea : Width.annulusArea (B.family.metric t) A.map =
       ∫ z in Analysis.unitSquare, f z := integral_congr_ae hjac
@@ -398,13 +378,6 @@ theorem loopFamily_homotopic_of_smoothOn
   · intro θ
     simp
 
-theorem loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop
-    (g : ℝ → SmoothRiemannianMetric I M) (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
-    (t : ℝ) (hγ : ¬ ContinuousMap.Nullhomotopic (γ t)) :
-    loopFamilyLeastArea g γ t = 0 := by
-  rw [loopFamilyLeastArea, Width.competitorAreas_eq_empty_of_not_isContractibleLoop _ _ hγ,
-    Real.sInf_empty]
-
 variable [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M]
     [I.Boundaryless] {D : RealTimeInterval} {a b : ℝ}
 
@@ -413,17 +386,12 @@ theorem loopFamilyLeastArea_le_add_annulusArea
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop M) {s t : ℝ}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc s b) :
-    loopFamilyLeastArea (fun _ => g) γ t ≤ loopFamilyLeastArea (fun _ => g) γ s +
+    leastSpanningAreaAlong (fun _ => g) γ t ≤ leastSpanningAreaAlong (fun _ => g) γ s +
       Width.annulusArea g ((curveOfLoopFamily γ).sweptAnnulus g hγ hs ht).map := by
   by_cases hctr : ContinuousMap.Nullhomotopic (γ s)
-  · have htt : t ∈ Icc a b := ⟨hs.1.trans ht.1, ht.2⟩
-    have hctr' : ContinuousMap.Nullhomotopic (γ t) := by
-      obtain ⟨q, hq⟩ := hctr
-      exact ⟨q, (loopFamily_homotopic_of_smoothOn γ hγ hs ht).symm.trans hq⟩
-    let A := (curveOfLoopFamily γ).sweptAnnulus g hγ hs ht
-    refine Width.leastArea_le_add_of_disk_attachment g (γ s) (γ t) hctr hctr'
-      ((regularLoopSlice γ hγ s hs).isLipschitz g)
-      ((regularLoopSlice γ hγ t htt).isLipschitz g) A ?_
+  · let A := (curveOfLoopFamily γ).sweptAnnulus g hγ hs ht
+    refine Width.leastArea_le_add_of_disk_attachment g (γ s) (γ t) hctr
+      ((regularLoopSlice γ hγ s hs).isLipschitz g) A ?_
     intro u
     refine Width.disk_annulus_gluing g (γ s) (γ t) u A ?_ ?_
     · intro θ
@@ -433,8 +401,9 @@ theorem loopFamilyLeastArea_le_add_annulusArea
   · have hctr' : ¬ ContinuousMap.Nullhomotopic (γ t) := by
       rintro ⟨q, hq⟩
       exact hctr ⟨q, (loopFamily_homotopic_of_smoothOn γ hγ hs ht).trans hq⟩
-    rw [loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop _ γ s hctr,
-      loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop _ γ t hctr', zero_add]
+    change Geometry.leastSpanningArea g (γ t) ≤ Geometry.leastSpanningArea g (γ s) + _
+    rw [Geometry.leastSpanningArea_eq_zero_of_not_nullhomotopic _ hctr,
+      Geometry.leastSpanningArea_eq_zero_of_not_nullhomotopic _ hctr', zero_add]
     exact Width.annulusArea_nonneg g _
 
 end
@@ -453,27 +422,22 @@ theorem loopFamilyLeastArea_le_exp_mul_add_integral_sweptDensity
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop M) {s t : ℝ}
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc s b) :
-    loopFamilyLeastArea B.family.metric γ t ≤ Real.exp (2 * B.B₀ * (t - s)) *
-      (loopFamilyLeastArea B.family.metric γ s +
+    leastSpanningAreaAlong B.family.metric γ t ≤ Real.exp (2 * B.B₀ * (t - s)) *
+      (leastSpanningAreaAlong B.family.metric γ s +
         ∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   have htt : t ∈ Icc a b := ⟨hs.1.trans ht.1, ht.2⟩
-  have hmetric : loopFamilyLeastArea (fun _ => B.family.metric t) γ s ≤
-      Real.exp (2 * B.B₀ * (t - s)) * loopFamilyLeastArea B.family.metric γ s := by
-    by_cases hctr : ContinuousMap.Nullhomotopic (γ s)
-    · exact B.leastArea_le_exp_mul_leastArea_of_le hs htt ht.1 (γ s) hctr
-        ((regularLoopSlice γ hγ s hs).isLipschitz (B.family.metric s))
-        ((regularLoopSlice γ hγ s hs).isLipschitz (B.family.metric t))
-    · rw [loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop _ γ s hctr,
-        loopFamilyLeastArea_eq_zero_of_not_isContractibleLoop _ γ s hctr, mul_zero]
+  have hmetric : leastSpanningAreaAlong (fun _ => B.family.metric t) γ s ≤
+      Real.exp (2 * B.B₀ * (t - s)) * leastSpanningAreaAlong B.family.metric γ s := by
+    exact B.leastArea_le_exp_mul_leastArea_of_le hs htt ht.1 (γ s)
   have hattach := loopFamilyLeastArea_le_add_annulusArea (B.family.metric t) γ hγ hs ht
   have harea := (curveOfLoopFamily γ).annulusArea_sweptAnnulus_le B hγ hs ht
   calc
-    loopFamilyLeastArea B.family.metric γ t ≤
-        loopFamilyLeastArea (fun _ => B.family.metric t) γ s +
+    leastSpanningAreaAlong B.family.metric γ t ≤
+        leastSpanningAreaAlong (fun _ => B.family.metric t) γ s +
           Width.annulusArea (B.family.metric t)
             ((curveOfLoopFamily γ).sweptAnnulus (B.family.metric t) hγ hs ht).map := hattach
-    _ ≤ Real.exp (2 * B.B₀ * (t - s)) * loopFamilyLeastArea B.family.metric γ s +
+    _ ≤ Real.exp (2 * B.B₀ * (t - s)) * leastSpanningAreaAlong B.family.metric γ s +
         Real.exp (2 * B.B₀ * (t - s)) *
           ∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v :=
       add_le_add hmetric harea

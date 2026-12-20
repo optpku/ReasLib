@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.WeightedEnergy
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ExponentialWeight
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.RiemannianExhaustion

@@ -1,10 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Positive
+import ReasLib.Analysis.InnerProductSpace.Positive
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
@@ -69,46 +75,15 @@ theorem inner_nonneg (D : MetricFiberData V) (v : V) :
 
 theorem inner_self_eq_zero_iff (D : MetricFiberData V) (v : V) :
     D.inner v v = 0 ↔ v = 0 := by
-  constructor
-  · intro hv
-    have hvw : forall w : V, D.inner v w = 0 := by
-      intro w
-      by_contra hne
-      let a := D.inner v w
-      let b := D.inner w w
-      let t := -((b + 1) / (2 * a))
-      have ha : a ≠ 0 := hne
-      have hquad : 0 <= D.inner (w + t • v) (w + t • v) :=
-        D.inner_nonneg (w + t • v)
-      have hcalc : D.inner (w + t • v) (w + t • v) = -1 := by
-        have hexpand :
-            D.inner (w + t • v) (w + t • v) =
-              b + 2 * t * a + t * t * D.inner v v := by
-          unfold inner a b
-          simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
-            smul_eq_mul]
-          rw [D.symm w v]
-          simp [inner]
-          ring_nf
-        rw [hexpand, hv]
-        unfold t b a
-        field_simp [ha]
-        ring
-      linarith
-    have hflat : D.flat v = 0 := by
-      ext w
-      exact hvw w
-    exact D.flat.injective (by simpa using hflat)
-  · intro hv
-    simp [hv, inner]
+  let B : LinearMap.BilinForm ℝ V := D.flat.toLinearMap
+  have h : B v v = 0 ↔ v ∈ B.ker :=
+    B.apply_apply_same_eq_zero_iff D.nonneg ⟨D.symm⟩
+  exact h.trans D.flat.map_eq_zero_iff
 
 theorem inner_pos_of_ne_zero (D : MetricFiberData V) {v : V} (hv : v ≠ 0) :
     0 < D.inner v v := by
-  have hnonneg := D.inner_nonneg v
-  have hne : D.inner v v ≠ 0 := by
-    intro hzero
-    exact hv ((D.inner_self_eq_zero_iff v).1 hzero)
-  exact lt_of_le_of_ne' hnonneg hne
+  exact lt_of_le_of_ne' (D.inner_nonneg v) (mt (D.inner_self_eq_zero_iff v).mp hv)
+
 
 @[reducible] def toCore (D : MetricFiberData V) : InnerProductSpace.Core Real V where
   inner := fun v w => D.inner v w
@@ -148,30 +123,47 @@ def orthogonal (D : MetricFiberData V) (W : Submodule Real V) : Submodule Real V
 def IsSymmetric (D : MetricFiberData V) (A : V →ₗ[Real] V) : Prop :=
   ∀ v w, D.inner (A v) w = D.inner v (A w)
 
+
+/-- For a nonnegative symmetric endomorphism a null vector for the form
+is exactly a vector in the kernel. -/
+theorem IsSymmetric.inner_apply_self_eq_zero_iff
+    {D : MetricFiberData V} {A : V →ₗ[ℝ] V} (hA : D.IsSymmetric A)
+    (hn : ∀ v, 0 ≤ D.inner (A v) v) (v : V) :
+    D.inner (A v) v = 0 ↔ A v = 0 := by
+  let : InnerProductSpace.Core ℝ V := D.toCore
+  let : NormedAddCommGroup V := @InnerProductSpace.Core.toNormedAddCommGroup ℝ V _ _ _ D.toCore
+  let : InnerProductSpace ℝ V := @InnerProductSpace.ofCore ℝ V _ _ _ D.toCore.toCore
+  have hp : A.IsPositive := ⟨hA, hn⟩
+  exact hp.re_inner_map_self_eq_zero_iff
+
+theorem IsSymmetric.finrank_range_lt_of_null
+    {D : MetricFiberData V} {A : V →ₗ[ℝ] V} (hA : D.IsSymmetric A)
+    (hn : ∀ v, 0 ≤ D.inner (A v) v) {v : V} (hv : v ≠ 0)
+    (hz : D.inner (A v) v = 0) : Module.finrank ℝ A.range < Module.finrank ℝ V := by
+  have hker : v ∈ A.ker := (hA.inner_apply_self_eq_zero_iff hn v).mp hz
+  have hkerpos : 0 < Module.finrank ℝ A.ker := by
+    refine Module.finrank_pos_iff_exists_ne_zero.mpr ⟨⟨v, hker⟩, ?_⟩
+    simpa using hv
+  have hsum := A.finrank_range_add_finrank_ker
+  omega
+
+theorem IsSymmetric.inner_pos_of_nonnegative_of_finrank_range_eq
+    {D : MetricFiberData V} {A : V →ₗ[ℝ] V} (hA : D.IsSymmetric A)
+    (hn : ∀ v, 0 ≤ D.inner (A v) v)
+    (hr : Module.finrank ℝ A.range = Module.finrank ℝ V) {v : V} (hv : v ≠ 0) :
+    0 < D.inner (A v) v :=
+  lt_of_le_of_ne' (hn v) (fun hz => hr.not_lt (hA.finrank_range_lt_of_null hn hv hz))
+
 theorem trace_pos_of_isSymmetric_of_nonneg_of_ne_zero
     (D : MetricFiberData V) (A : V →ₗ[Real] V)
     (hAsymm : D.IsSymmetric A)
     (hAnonneg : ∀ v : V, 0 ≤ D.inner (A v) v)
     (hAne : A ≠ 0) :
     0 < LinearMap.trace Real V A := by
-  let addV : AddCommGroup V := inferInstance
-  let modV : Module Real V := inferInstance
-  let _ : InnerProductSpace.Core Real V := D.toCore
-  let _ : NormedAddCommGroup V :=
-    @InnerProductSpace.Core.toNormedAddCommGroup Real V _ addV modV D.toCore
-  let _ : AddCommGroup V := addV
-  let _ : Module Real V := modV
-  let _ : InnerProductSpace Real V :=
-    @InnerProductSpace.ofCore Real V _ _ _ D.toCore.toCore
-  have hApos : A.IsPositive := by
-    rw [LinearMap.isPositive_iff]
-    constructor
-    · intro x y
-      rw [MetricFiberData.toCore_inner D, MetricFiberData.toCore_inner D]
-      exact hAsymm x y
-    · intro x
-      rw [MetricFiberData.toCore_inner D]
-      exact hAnonneg x
+  let : InnerProductSpace.Core ℝ V := D.toCore
+  let : NormedAddCommGroup V := @InnerProductSpace.Core.toNormedAddCommGroup ℝ V _ _ _ D.toCore
+  let : InnerProductSpace ℝ V := @InnerProductSpace.ofCore ℝ V _ _ _ D.toCore.toCore
+  have hApos : A.IsPositive := ⟨hAsymm, hAnonneg⟩
   let B : OrthonormalBasis (Fin (Module.finrank Real V)) Real V :=
     stdOrthonormalBasis Real V
   let mat : Matrix (Fin (Module.finrank Real V)) (Fin (Module.finrank Real V)) Real :=
@@ -195,32 +187,13 @@ theorem trace_pos_of_isSymmetric_of_nonneg_of_ne_zero
 theorem IsSymmetric.range_eq_orthogonal_ker
     {D : MetricFiberData V} {A : V →ₗ[Real] V} (hA : D.IsSymmetric A) :
     A.range = D.orthogonal A.ker := by
-  let addV : AddCommGroup V := inferInstance
-  let modV : Module Real V := inferInstance
-  let : InnerProductSpace.Core Real V := D.toCore
-  let : NormedAddCommGroup V :=
-    @InnerProductSpace.Core.toNormedAddCommGroup Real V _ addV modV D.toCore
-  let : AddCommGroup V := addV
-  let : Module Real V := modV
-  let : InnerProductSpace Real V :=
-    @InnerProductSpace.ofCore Real V _ _ _ D.toCore.toCore
-  have hInner (v w : V) : (Inner.inner Real v w : Real) = D.inner v w := by
-    exact D.toCore_inner v w
-  have hSymmetric : A.IsSymmetric := by
-    intro v w
-    change D.inner (A v) w = D.inner v (A w)
-    exact hA v w
-  have hOrthogonal : D.orthogonal A.ker = Submodule.orthogonal A.ker := by
-    ext v
-    simp only [mem_orthogonal, Submodule.mem_orthogonal]
-    constructor
-    · intro hv w hw
-      rw [hInner]
-      exact hv w hw
-    · intro hv w hw
-      rw [← hInner]
-      exact hv w hw
-  rw [hOrthogonal, ← hSymmetric.orthogonal_range]
+  let : InnerProductSpace.Core ℝ V := D.toCore
+  let : NormedAddCommGroup V := @InnerProductSpace.Core.toNormedAddCommGroup ℝ V _ _ _ D.toCore
+  let : InnerProductSpace ℝ V := @InnerProductSpace.ofCore ℝ V _ _ _ D.toCore.toCore
+  have hs : A.IsSymmetric := hA
+  have ho : D.orthogonal A.ker = A.kerᗮ := by
+    rfl
+  rw [ho, ← hs.orthogonal_range]
   exact A.range.orthogonal_orthogonal.symm
 
 variable {W : Type*} [AddCommGroup W] [Module Real W] [FiniteDimensional Real W]

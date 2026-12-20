@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.HamiltonIveyRegion
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
@@ -5,7 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.C
 set_option autoImplicit false
 noncomputable section
 open Set
-open DifferentialGeometry.Analysis.Convex
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
@@ -26,11 +31,11 @@ theorem mem_fixedHamiltonIveyRegion_of_leastCurvatureOperator_lower_bound
   let ν := 2 * leastCurvatureOperatorEigenvalueAt g x (metricAlgebraicCurvatureTensorAt g x)
   let B := traceNormalizedMetricCurvatureOperatorMatrixAt g x basis
   have hB : B.IsHermitian := traceNormalizedCurvatureOperatorMatrixAt_isHermitian x basis _
-  have hmin : minimumRayleighQuotient3 B = ν := by
-    rw [minimumRayleighQuotient3_eq_min_eigenvalue hB]
+  have hmin : Matrix.rayleighInf B = ν := by
+    rw [Matrix.IsHermitian.rayleighInf_eq_last (n := 2) hB]
     exact traceNormalizedCurvatureOperatorMatrixAt_least_eigenvalue g x basis horth _
   have htrace : 3 * ν ≤ metricScalarAt g x := by
-    have hh := three_mul_minimumRayleighQuotient3_le_trace hB
+    have hh : 3 * B.rayleighInf ≤ B.trace := by simpa using B.card_mul_rayleighInf_le_trace
     rw [hmin,
       traceNormalizedMetricCurvatureOperatorMatrixAt_trace_eq_metricScalarAt g x basis horth] at hh
     exact hh

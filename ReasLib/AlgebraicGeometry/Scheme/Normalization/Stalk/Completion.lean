@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,10 +10,12 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.LinearAlgebra.Quotient.Defs
-public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Stalk.Nagata
+public import ReasLib.AlgebraicGeometry.Scheme.Normal.Nagata.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Stalk.Quotient
 public import ReasLib.RingTheory.AdicCompletion.AlgebraMap
-public import ReasLib.RingTheory.Normalization.BaseChange.Henselian
+public import ReasLib.RingTheory.Henselian.Henselization
+public import ReasLib.RingTheory.Henselian.StrictHenselization
+public import ReasLib.RingTheory.Normalization.Basic
 
 @[expose] public section
 

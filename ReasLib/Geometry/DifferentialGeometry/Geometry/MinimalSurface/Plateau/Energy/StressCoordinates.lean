@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.RadialVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Retraction
@@ -122,16 +128,16 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_pullback
     (hP i j).bdd_mul (measurable_radialDiskStressCoefficient ψ i j).aestronglyMeasurable
       (Eventually.of_forall fun z => norm_radialDiskStressCoefficient_le hψ z i j)
   have heq (z : ℂ) : deriv ψ (Complex.arg z / (2 * Real.pi)) *
-      (diskMapDirectionalEnergyDensity g U (fun z => radialDirection z) z -
-        diskMapDirectionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2 =
+      (directionalEnergyDensity g U (fun z => radialDirection z) z -
+        directionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2 =
       ∑ i : Fin 2, ∑ j : Fin 2, radialDiskStressCoefficient ψ z i j * P i j z :=
     radial_quadratic_variation_eq_sum ψ z
       ((g.inner (U z)).bilinearComp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)
         (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z))
   unfold radialDiskEnergyFirstVariation
   change (∫ z in Metric.closedBall (0 : ℂ) 1, deriv ψ (Complex.arg z / (2 * Real.pi)) *
-    (diskMapDirectionalEnergyDensity g U (fun z => radialDirection z) z -
-      diskMapDirectionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2) = _
+    (directionalEnergyDensity g U (fun z => radialDirection z) z -
+      directionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2) = _
   simp_rw [heq]
   rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hint i j))]
   apply Finset.sum_congr rfl

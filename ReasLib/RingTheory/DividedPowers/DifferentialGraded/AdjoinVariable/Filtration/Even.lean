@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -10,15 +17,14 @@ public import ReasLib.Algebra.Category.ModuleCat.Filtration.HomologicalComplex
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.NatRestriction
 public import ReasLib.CategoryTheory.Filtration.Complex.Convergence
 public import ReasLib.CategoryTheory.Filtration.GradedPiece.Comparison
-public import ReasLib.CategoryTheory.Filtration.ZeroObject
-public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.AdjoinVariable.Model.Even
+public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.AdjoinVariable.Predifferential.Even
 
 /-!
 # The exponent filtration on an even divided-power cell
 
 An even cell has homogeneous coefficient pieces
 `A_m T^[0] ⊕ A_{m-d} T^[1] ⊕ ⋯`.  This file filters those pieces by an upper bound
-on the divided-monomial exponent.  Since `DecreasingFilteredObject` uses decreasing integer filtrations,
+on the divided-monomial exponent.  Since `FilteredObject` uses decreasing integer filtrations,
 the stage indexed by `p : ℤ` consists of the terms with exponent `i ≤ -p`.
 
 The construction is made on the natural-degree restriction of the actual chain DGA and is then

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Retraction.Ball
 import ReasLib.Geometry.DifferentialGeometry.Analysis.FunctionalAnalysis.DenseExtensionBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Retraction.LowScaleCutoff
@@ -124,7 +130,7 @@ private theorem symmCore_lip
       ‖(x : TensorHs (I := I) (M := M) g 0 2 σ) -
         (y : TensorHs (I := I) (M := M) g 0 2 σ)‖
   rw [← ccToHs_sub, ← ccTensor02Symm_sub, ← hx, ← hy, ← ccToHs_sub]
-  exact norm_smoothCcToTensorHs_ccTensor02Symm_le
+  exact norm_ccTensorToHs_ccTensor02Symm_le
     (I := I) (M := M) g σ
       (symmRep (I := I) (M := M) g σ x -
         symmRep (I := I) (M := M) g σ y)
@@ -546,7 +552,7 @@ theorem lowRadial_lip
       rw [ccTensor02Symm_sub, ccToHs_sub]
     _ ≤
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ := by
-      exact norm_smoothCcToTensorHs_ccTensor02Symm_le
+      exact norm_ccTensorToHs_ccTensor02Symm_le
         (I := I) (M := M) g (2 : ℝ) (T - U)
     _ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
@@ -620,18 +626,18 @@ theorem lowRadial_h3_sub
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ)
           (ccTensor02Symm (I := I) (M := M) g (T - U))‖ ≤
           ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) (T - U)‖ :=
-        norm_smoothCcToTensorHs_ccTensor02Symm_le
+        norm_ccTensorToHs_ccTensor02Symm_le
           (I := I) (M := M) g (3 : ℝ) (T - U)
       _ = ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T -
           ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) U‖ := by
         rw [ccToHs_sub]
   have hT3 :
       ‖T3‖ ≤ ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ :=
-    norm_smoothCcToTensorHs_ccTensor02Symm_le
+    norm_ccTensorToHs_ccTensor02Symm_le
       (I := I) (M := M) g (3 : ℝ) T
   have hU3 :
       ‖U3‖ ≤ ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) U‖ :=
-    norm_smoothCcToTensorHs_ccTensor02Symm_le
+    norm_ccTensorToHs_ccTensor02Symm_le
       (I := I) (M := M) g (3 : ℝ) U
   have h2diff :
       ‖incl32 (I := I) (M := M) g T3 -
@@ -647,7 +653,7 @@ theorem lowRadial_h3_sub
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (ccTensor02Symm (I := I) (M := M) g (T - U))‖ ≤
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ :=
-        norm_smoothCcToTensorHs_ccTensor02Symm_le
+        norm_ccTensorToHs_ccTensor02Symm_le
           (I := I) (M := M) g (2 : ℝ) (T - U)
       _ = ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
           ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
@@ -956,7 +962,7 @@ theorem lowRadialH3_le
           ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ)
             (ccTensor02Symm (I := I) (M := M) g T)‖ := one_mul _
       _ ≤ ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ :=
-        norm_smoothCcToTensorHs_ccTensor02Symm_le
+        norm_ccTensorToHs_ccTensor02Symm_le
           (I := I) (M := M) g (3 : ℝ) T
   have hD : Dense D :=
     ccToHsLin_dense (I := I) (M := M) g 2 (by positivity)

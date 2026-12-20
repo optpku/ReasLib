@@ -2,11 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Hypercohomology.InverseSystem
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseSystem
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Pullback
+public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
+public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 
 /-!

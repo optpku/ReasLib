@@ -2,11 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.GlobalEtaComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.GlobalRankLocus
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.CellSheafification
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Ideal.Eta
 public import ReasLib.AlgebraicGeometry.LocalizedChern.ClosedCover.Constructed
 public import ReasLib.AlgebraicGeometry.LocalizedChern.DerivedEnvelopeCaps
 public import ReasLib.AlgebraicGeometry.LocalizedChern.Situation

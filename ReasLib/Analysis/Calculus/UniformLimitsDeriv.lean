@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -297,8 +299,8 @@ theorem exists_contDiffOn_tendstoUniformlyOn_of_derivWithin
     have hcont_g : ContinuousOn g (Set.Icc a b) :=
       hderiv.continuousOn ((Filter.Eventually.of_forall fun n =>
         (hcont n).continuousOn_derivWithin h_unique (by simp)).frequently)
-    let G := Set.IccExtend hab ((Set.Icc a b).restrict g)
-    have hG : Continuous G := continuous_IccExtend_iff.mpr hcont_g.restrict
+    let G := Set.IccExtend hab ((Set.Icc a b).domRestrict g)
+    have hG : Continuous G := continuous_IccExtend_iff.mpr hcont_g.domRestrict
     have hGeq : Set.EqOn G g (Set.Icc a b) := fun x hx =>
       Set.IccExtend_of_mem (h := hab) _ hx
     let f : ℝ → ℝ := fun x => l + ∫ t in c..x, G t

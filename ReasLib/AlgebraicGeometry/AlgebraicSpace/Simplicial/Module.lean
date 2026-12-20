@@ -2,15 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.ModuleAdjunction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.RingedComparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.Module.EtaleGrothendieck
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
-public import ReasLib.CategoryTheory.Sites.Topos.InternalCommRing
+public import ReasLib.Algebra.Category.CommRing.Sheaf.Internal
 public import Mathlib.Algebra.Category.Ring.Adjunctions
 public import Mathlib.RingTheory.FreeRing
 
@@ -23,7 +22,7 @@ set_option backward.isDefEq.respectTransparency false
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.ObjectProperty
 open Functor
-open RingedSite RingedSite.ToposHom
+open RingedSite
 open scoped Simplicial
 
 noncomputable section

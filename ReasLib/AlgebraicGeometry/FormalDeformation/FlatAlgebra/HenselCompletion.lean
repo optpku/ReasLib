@@ -2,11 +2,11 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.Henselization
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.AdicCompletion
 public import ReasLib.RingTheory.Henselian.Pair.Completion
 public import Mathlib.RingTheory.AdicCompletion.LocalRing

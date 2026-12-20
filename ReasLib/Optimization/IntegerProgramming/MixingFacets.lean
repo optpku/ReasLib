@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -534,7 +535,7 @@ private lemma adjacentSliceStep_succSum_eq_of_offSupportZero
       (curr :: suffix).IsChain (fun i j ↦ mixingFractionalPart b i < mixingFractionalPart b j) := by
     exact hprevCurrChain.tail
   have hprev_lt_curr : mixingFractionalPart b prev < mixingFractionalPart b curr := by
-    simpa using hprevCurrChain.rel_head
+    simpa using hprevCurrChain.rel
   -- Only the later selected coordinate `curr.succ` survives in the successor sum.
   rw [Fintype.sum_eq_single curr]
   · have hcurr_diff :

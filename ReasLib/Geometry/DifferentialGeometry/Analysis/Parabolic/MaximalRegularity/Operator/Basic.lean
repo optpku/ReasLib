@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Normed.Operator.Separating
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Map
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
 open DifferentialGeometry.Geometry.Curvature
@@ -53,9 +61,7 @@ theorem norm_solutionModeCoeff_le (hT : 0 ≤ T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ≤
       T * ‖timeModeCoeff (I := I) (M := M) f i‖ := by
-  rw [solutionModeCoeff, perModeConvolutionL2_apply]
-  exact norm_perModeConvolutionL2Fun_le (TensorEigenIdx.lambda (I := I) (M := M) i)
-    (tensor_lambda_nonneg (I := I) (M := M) i) hT _
+  exact norm_perModeConvolutionL2Fun_le _ (tensor_lambda_nonneg i) hT (timeModeCoeff f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
@@ -64,12 +70,7 @@ theorem lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
     TensorEigenIdx.lambda (I := I) (M := M) i *
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ≤
       ‖timeModeCoeff (I := I) (M := M) f i‖ := by
-  have hbase := perModeConvolutionL2_sq_le (TensorEigenIdx.lambda (I := I) (M := M) i)
-    (tensor_lambda_nonneg (I := I) (M := M) i) hT
-    (timeModeCoeff (I := I) (M := M) f i)
-  rw [norm_smul, Real.norm_eq_abs,
-    abs_of_nonneg (tensor_lambda_nonneg (I := I) (M := M) i)] at hbase
-  exact hbase
+  exact lambda_mul_norm_perModeConvolutionL2_le _ (tensor_lambda_nonneg i) hT (timeModeCoeff f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem one_add_lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
@@ -78,20 +79,7 @@ theorem one_add_lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
     (1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ≤
       (1 + T) * ‖timeModeCoeff (I := I) (M := M) f i‖ := by
-  have h1 := norm_solutionModeCoeff_le (I := I) (M := M) (a := a) hT f i
-  have h2 := lambda_mul_norm_solutionModeCoeff_le (I := I) (M := M) (a := a) hT f i
-  have hexpand : (1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
-        ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖
-      = ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ +
-        TensorEigenIdx.lambda (I := I) (M := M) i *
-          ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ := by ring
-  rw [hexpand]
-  calc ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ +
-        TensorEigenIdx.lambda (I := I) (M := M) i *
-          ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖
-      ≤ T * ‖timeModeCoeff (I := I) (M := M) f i‖ +
-          ‖timeModeCoeff (I := I) (M := M) f i‖ := by gcongr
-    _ = (1 + T) * ‖timeModeCoeff (I := I) (M := M) f i‖ := by ring
+  exact one_add_lambda_mul_norm_perModeConvolutionL2_le _ (tensor_lambda_nonneg i) hT (timeModeCoeff f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem sqrt_lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
@@ -100,29 +88,7 @@ theorem sqrt_lambda_mul_norm_solutionModeCoeff_le (hT : 0 ≤ T)
     Real.sqrt (TensorEigenIdx.lambda (I := I) (M := M) i) *
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ≤
       Real.sqrt T * ‖timeModeCoeff (I := I) (M := M) f i‖ := by
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-  have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
-  set φ := ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ with hφ_def
-  set ff := ‖timeModeCoeff (I := I) (M := M) f i‖ with hff_def
-  have hφ_nn : 0 ≤ φ := norm_nonneg _
-  have hff_nn : 0 ≤ ff := norm_nonneg _
-  have h1 : φ ≤ T * ff := norm_solutionModeCoeff_le (I := I) (M := M) (a := a) hT f i
-  have h2 : lam * φ ≤ ff :=
-    lambda_mul_norm_solutionModeCoeff_le (I := I) (M := M) (a := a) hT f i
-  have hlhs_nn : 0 ≤ Real.sqrt lam * φ :=
-    mul_nonneg (Real.sqrt_nonneg _) hφ_nn
-  have hrhs_nn : 0 ≤ Real.sqrt T * ff :=
-    mul_nonneg (Real.sqrt_nonneg _) hff_nn
-  have hsqL : (Real.sqrt lam * φ) ^ 2 = lam * φ * φ := by
-    rw [mul_pow, Real.sq_sqrt hlam_nn]; ring
-  have hsqR : (Real.sqrt T * ff) ^ 2 = T * ff * ff := by
-    rw [mul_pow, Real.sq_sqrt hT]; ring
-  have hsq_le : (Real.sqrt lam * φ) ^ 2 ≤ (Real.sqrt T * ff) ^ 2 := by
-    rw [hsqL, hsqR]
-    calc lam * φ * φ ≤ ff * φ := mul_le_mul_of_nonneg_right h2 hφ_nn
-      _ ≤ ff * (T * ff) := mul_le_mul_of_nonneg_left h1 hff_nn
-      _ = T * ff * ff := by ring
-  nlinarith [hsq_le, hlhs_nn, hrhs_nn]
+  exact sqrt_lambda_mul_norm_perModeConvolutionL2_le _ (tensor_lambda_nonneg i) hT (timeModeCoeff f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem one_add_lambda_sqrt_mul_norm_solutionModeCoeff_le (hT : 0 < T) (hT1 : T ≤ 1)
@@ -131,39 +97,10 @@ theorem one_add_lambda_sqrt_mul_norm_solutionModeCoeff_le (hT : 0 < T) (hT1 : T 
     (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (1 / 2 : ℝ) *
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ ≤
       2 * Real.sqrt T * ‖timeModeCoeff (I := I) (M := M) f i‖ := by
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-  have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
-  have hbase_nn : (0 : ℝ) ≤ 1 + lam := by linarith
-  set φ := ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ with hφ_def
-  set ff := ‖timeModeCoeff (I := I) (M := M) f i‖ with hff_def
-  have hφ_nn : 0 ≤ φ := norm_nonneg _
-  have hff_nn : 0 ≤ ff := norm_nonneg _
-  have hsqrt_le : (1 + lam) ^ (1 / 2 : ℝ) ≤ 1 + Real.sqrt lam := by
-    have hrw : (1 + lam) ^ (1 / 2 : ℝ) = Real.sqrt (1 + lam) := by
-      rw [Real.sqrt_eq_rpow]
-    rw [hrw]
-    have hsl_nn : 0 ≤ Real.sqrt lam := Real.sqrt_nonneg _
-    have hrhs_nn : 0 ≤ 1 + Real.sqrt lam := by linarith
-    have hsl_sq : Real.sqrt lam ^ 2 = lam := Real.sq_sqrt hlam_nn
-    rw [show (1 + Real.sqrt lam) = Real.sqrt ((1 + Real.sqrt lam) ^ 2) from
-      (Real.sqrt_sq hrhs_nn).symm]
-    refine Real.sqrt_le_sqrt ?_
-    nlinarith [hsl_nn, hsl_sq]
-  have hconv : φ ≤ Real.sqrt T * ff := by
-    have hTle : T ≤ Real.sqrt T := by
-      have hsqrt_ge : Real.sqrt T * Real.sqrt T = T := Real.mul_self_sqrt hT.le
-      have hsqrt_le_one : Real.sqrt T ≤ 1 :=
-        Real.sqrt_le_one.mpr hT1
-      nlinarith [Real.sqrt_nonneg T, hsqrt_ge, hsqrt_le_one]
-    calc φ ≤ T * ff := norm_solutionModeCoeff_le (I := I) (M := M) (a := a) hT.le f i
-      _ ≤ Real.sqrt T * ff := mul_le_mul_of_nonneg_right hTle hff_nn
-  have hhalf : Real.sqrt lam * φ ≤ Real.sqrt T * ff :=
-    sqrt_lambda_mul_norm_solutionModeCoeff_le (I := I) (M := M) (a := a) hT.le f i
-  calc (1 + lam) ^ (1 / 2 : ℝ) * φ
-      ≤ (1 + Real.sqrt lam) * φ := mul_le_mul_of_nonneg_right hsqrt_le hφ_nn
-    _ = φ + Real.sqrt lam * φ := by ring
-    _ ≤ Real.sqrt T * ff + Real.sqrt T * ff := by gcongr
-    _ = 2 * Real.sqrt T * ff := by ring
+  rw [← Real.sqrt_eq_rpow]
+  exact (sqrt_one_add_lambda_mul_norm_perModeConvolutionL2_le _ (tensor_lambda_nonneg i) hT.le
+    (timeModeCoeff f i)).trans (mul_le_mul_of_nonneg_right
+      (sqrt_mul_one_add_le_two_mul_sqrt hT.le hT1) (norm_nonneg _))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_derivModeCoeff_le (hT : 0 ≤ T)
@@ -176,17 +113,6 @@ theorem norm_derivModeCoeff_le (hT : 0 ≤ T)
     (timeModeCoeff (I := I) (M := M) f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem tensorSobolevWeight_add_two
-    (i : TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
-    tensorSobolevWeight (I := I) (M := M) i (σ + 2) =
-      tensorSobolevWeight (I := I) (M := M) i σ *
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 := by
-  have hbase_pos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
-    lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-  rw [tensorSobolevWeight, tensorSobolevWeight, Real.rpow_add hbase_pos,
-    show ((2 : ℝ)) = ((2 : ℕ) : ℝ) from by norm_num, Real.rpow_natCast]
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_solutionModeCoeff_le (hT : 0 ≤ T)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
@@ -194,45 +120,17 @@ theorem weighted_solutionModeCoeff_le (hT : 0 ≤ T)
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2 ≤
       (1 + T) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by
-  have hperMode := one_add_lambda_mul_norm_solutionModeCoeff_le (I := I) (M := M)
-    (a := a) hT f i
-  have hwa_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i a
-  have hlam_nonneg : 0 ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
-    have := tensor_lambda_nonneg (I := I) (M := M) i; linarith
-  have hsol_nonneg : 0 ≤ ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ :=
-    norm_nonneg _
-  have hsq : ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
-        ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖) ^ 2 ≤
-      ((1 + T) * ‖timeModeCoeff (I := I) (M := M) f i‖) ^ 2 := by
-    have hrhs_nonneg : 0 ≤ (1 + T) * ‖timeModeCoeff (I := I) (M := M) f i‖ :=
-      mul_nonneg (by linarith) (norm_nonneg _)
-    have hlhs_nonneg : 0 ≤ (1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
-        ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ :=
-      mul_nonneg hlam_nonneg hsol_nonneg
-    nlinarith [hperMode, hlhs_nonneg, hrhs_nonneg]
-  calc tensorSobolevWeight (I := I) (M := M) i (a + 2) *
-          ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2
-      = tensorSobolevWeight (I := I) (M := M) i a *
-          (((1 + TensorEigenIdx.lambda (I := I) (M := M) i) *
-            ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖) ^ 2) := by
-        rw [tensorSobolevWeight_add_two (I := I) (M := M) i a]; ring
-    _ ≤ tensorSobolevWeight (I := I) (M := M) i a *
-          (((1 + T) * ‖timeModeCoeff (I := I) (M := M) f i‖) ^ 2) :=
-        mul_le_mul_of_nonneg_left hsq hwa_nonneg
-    _ = (1 + T) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
-          ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by ring
+  exact weighted_perModeConvolutionL2_add_two_le a _ (tensor_lambda_nonneg i) hT (timeModeCoeff f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem tensorSobolevWeight_add_one
-    (i : TensorEigenIdx (I := I) (M := M) g r s) (σ : ℝ) :
-    tensorSobolevWeight (I := I) (M := M) i (σ + 1) =
-      tensorSobolevWeight (I := I) (M := M) i σ *
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) := by
-  have hbase_pos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
-    lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-  rw [tensorSobolevWeight, tensorSobolevWeight, Real.rpow_add hbase_pos,
-    Real.rpow_one]
+theorem weighted_solutionModeCoeff_Ha1_le_of_nonneg (hT : 0 ≤ T)
+    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (i : TensorEigenIdx (I := I) (M := M) g r s) :
+    tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+        ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2 ≤
+      Real.sqrt (T * (1 + T)) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
+        ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by
+  exact weighted_perModeConvolutionL2_add_one_le a _ (tensor_lambda_nonneg i) hT (timeModeCoeff f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_solutionModeCoeff_Ha1_le (hT : 0 < T) (hT1 : T ≤ 1)
@@ -242,59 +140,31 @@ theorem weighted_solutionModeCoeff_Ha1_le (hT : 0 < T) (hT1 : T ≤ 1)
         ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ ^ 2 ≤
       (2 * Real.sqrt T) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-  have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
-  have hbase_nn : (0 : ℝ) ≤ 1 + lam := by linarith
-  have hperMode := one_add_lambda_sqrt_mul_norm_solutionModeCoeff_le (I := I) (M := M)
-    (a := a) hT hT1 f i
-  have hwa_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i a
-  have hsol_nonneg : 0 ≤ ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ :=
-    norm_nonneg _
-  have hweight_sq : (1 + lam) = ((1 + lam) ^ (1 / 2 : ℝ)) ^ 2 := by
-    rw [← Real.rpow_natCast ((1 + lam) ^ (1 / 2 : ℝ)) 2, ← Real.rpow_mul hbase_nn]
-    norm_num
-  have hsq : ((1 + lam) ^ (1 / 2 : ℝ) *
-        ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖) ^ 2 ≤
-      (2 * Real.sqrt T * ‖timeModeCoeff (I := I) (M := M) f i‖) ^ 2 := by
-    have hlhs_nonneg : 0 ≤ (1 + lam) ^ (1 / 2 : ℝ) *
-        ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ :=
-      mul_nonneg (Real.rpow_nonneg hbase_nn _) hsol_nonneg
-    have hrhs_nonneg : 0 ≤ 2 * Real.sqrt T *
-        ‖timeModeCoeff (I := I) (M := M) f i‖ :=
-      mul_nonneg (by positivity) (norm_nonneg _)
-    nlinarith [hperMode, hlhs_nonneg, hrhs_nonneg]
-  calc tensorSobolevWeight (I := I) (M := M) i (a + 1) *
-          ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ ^ 2
-      = tensorSobolevWeight (I := I) (M := M) i a *
-          (((1 + lam) ^ (1 / 2 : ℝ) *
-            ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖) ^ 2) := by
-        rw [tensorSobolevWeight_add_one (I := I) (M := M) i a, hlam_def]
-        rw [mul_pow]
-        rw [← hweight_sq]; ring
-    _ ≤ tensorSobolevWeight (I := I) (M := M) i a *
-          ((2 * Real.sqrt T *
-            ‖timeModeCoeff (I := I) (M := M) f i‖) ^ 2) :=
-        mul_le_mul_of_nonneg_left hsq hwa_nonneg
-    _ = (2 * Real.sqrt T) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
-          ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by ring
+  exact (weighted_solutionModeCoeff_Ha1_le_of_nonneg hT.le f i).trans
+    (mul_le_mul_of_nonneg_right
+      (pow_le_pow_left₀ (Real.sqrt_nonneg _) (sqrt_mul_one_add_le_two_mul_sqrt hT.le hT1) _)
+      (mul_nonneg (tensorSobolevWeight_nonneg i a) (sq_nonneg _)))
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem summable_solutionModeCoeff_Ha1 (hT : 0 < T) (hT1 : T ≤ 1)
+theorem summable_solutionModeCoeff_Ha1_of_nonneg (hT : 0 ≤ T)
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    Summable (fun i => tensorSobolevWeight (I := I) (M := M) i (a + 1) *
+      ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2) := by
+  exact Summable.of_nonneg_of_le (fun i => mul_nonneg (tensorSobolevWeight_nonneg i (a + 1)) (sq_nonneg _))
+    (weighted_solutionModeCoeff_Ha1_le_of_nonneg hT f)
+    ((summable_weight_mul_norm_timeModeCoeff_sq h_compact (f := f)).mul_left (Real.sqrt (T * (1 + T)) ^ 2))
+
+omit [NeZero (Module.finrank ℝ E)] in
+@[deprecated_arg hT1 _hT1 (since := "2026-12-15")]
+theorem summable_solutionModeCoeff_Ha1 (hT : 0 < T) (_hT1 : T ≤ 1)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
     Summable (fun i => tensorSobolevWeight (I := I) (M := M) i (a + 1) *
       ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ ^ 2) := by
-  have hdom : Summable (fun i => (2 * Real.sqrt T) ^ 2 *
-      (tensorSobolevWeight (I := I) (M := M) i a *
-        ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2)) :=
-    (summable_weight_mul_norm_timeModeCoeff_sq
-      (I := I) (M := M) h_compact (f := f)).mul_left _
-  refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
-  · exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 1))
-      (sq_nonneg _)
-  · exact weighted_solutionModeCoeff_Ha1_le (I := I) (M := M) (a := a) hT hT1 f i
+  exact summable_solutionModeCoeff_Ha1_of_nonneg hT.le h_compact f
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_solutionModeCoeff (hT : 0 ≤ T)
@@ -303,15 +173,21 @@ theorem summable_solutionModeCoeff (hT : 0 ≤ T)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
     Summable (fun i => tensorSobolevWeight (I := I) (M := M) i (a + 2) *
       ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2) := by
-  have hdom : Summable (fun i => (1 + T) ^ 2 *
-      (tensorSobolevWeight (I := I) (M := M) i a *
-        ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2)) :=
-    (summable_weight_mul_norm_timeModeCoeff_sq
-      (I := I) (M := M) h_compact (f := f)).mul_left _
-  refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
-  · exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2))
-      (sq_nonneg _)
-  · exact weighted_solutionModeCoeff_le (I := I) (M := M) (a := a) hT f i
+  exact Summable.of_nonneg_of_le (fun i => mul_nonneg (tensorSobolevWeight_nonneg i (a + 2)) (sq_nonneg _))
+    (weighted_solutionModeCoeff_le hT f)
+    ((summable_weight_mul_norm_timeModeCoeff_sq h_compact (f := f)).mul_left ((1 + T) ^ 2))
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem weighted_derivModeCoeff_le_self (hT : 0 ≤ T)
+    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (i : TensorEigenIdx (I := I) (M := M) g r s) :
+    tensorSobolevWeight (I := I) (M := M) i a *
+        ‖derivModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2 ≤
+      tensorSobolevWeight (I := I) (M := M) i a *
+        ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2 := by
+  exact mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (norm_nonneg _) (norm_perModeConvolutionDerivL2_le _ (tensor_lambda_nonneg i) hT (timeModeCoeff f i)) _)
+    (tensorSobolevWeight_nonneg i a)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_derivModeCoeff_le (hT : 0 ≤ T)
@@ -321,20 +197,8 @@ theorem weighted_derivModeCoeff_le (hT : 0 ≤ T)
         ‖derivModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2 ≤
       2 ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
         ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by
-  have hbase := norm_derivModeCoeff_le (I := I) (M := M) (a := a) hT f i
-  have hwa_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i a
-  have hsq : ‖derivModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2 ≤
-      2 ^ 2 * ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2 := by
-    nlinarith [hbase, norm_nonneg (derivModeCoeff (I := I) (M := M) (a := a) hT f i),
-      norm_nonneg (timeModeCoeff (I := I) (M := M) f i)]
-  calc tensorSobolevWeight (I := I) (M := M) i a *
-          ‖derivModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2
-      ≤ tensorSobolevWeight (I := I) (M := M) i a *
-          (2 ^ 2 * ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) :=
-        mul_le_mul_of_nonneg_left hsq hwa_nonneg
-    _ = 2 ^ 2 * (tensorSobolevWeight (I := I) (M := M) i a *
-          ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by ring
+  exact (weighted_derivModeCoeff_le_self hT f i).trans
+    (le_mul_of_one_le_left (mul_nonneg (tensorSobolevWeight_nonneg i a) (sq_nonneg _)) (by norm_num))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_derivModeCoeff (hT : 0 ≤ T)
@@ -343,15 +207,9 @@ theorem summable_derivModeCoeff (hT : 0 ≤ T)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
     Summable (fun i => tensorSobolevWeight (I := I) (M := M) i a *
       ‖derivModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2) := by
-  have hdom : Summable (fun i => 2 ^ 2 *
-      (tensorSobolevWeight (I := I) (M := M) i a *
-        ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2)) :=
-    (summable_weight_mul_norm_timeModeCoeff_sq
-      (I := I) (M := M) h_compact (f := f)).mul_left _
-  refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
-  · exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i a)
-      (sq_nonneg _)
-  · exact weighted_derivModeCoeff_le (I := I) (M := M) (a := a) hT f i
+  exact Summable.of_nonneg_of_le (fun i => mul_nonneg (tensorSobolevWeight_nonneg i a) (sq_nonneg _))
+    (weighted_derivModeCoeff_le_self hT f)
+    (summable_weight_mul_norm_timeModeCoeff_sq h_compact (f := f))
 
 def maximalRegularityDerivField (a : ℝ) {T : ℝ} (hT : 0 ≤ T)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
@@ -396,8 +254,7 @@ def maximalRegularitySolutionFieldHa1 (a : ℝ) {T : ℝ} (hT : 0 < T)
     (fun i => solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem maximalRegularitySolutionFieldHa1_timeModeCoeff (hT : 0 < T)
-    (hT1 : T ≤ 1)
+theorem maximalRegularitySolutionFieldHa1_timeModeCoeff_of_pos (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
@@ -406,8 +263,49 @@ theorem maximalRegularitySolutionFieldHa1_timeModeCoeff (hT : 0 < T)
         (maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f) i =
       solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i :=
   timeL2OfModes_timeModeCoeff (I := I) (M := M) (σ := a + 1) _
-    (summable_solutionModeCoeff_Ha1 (I := I) (M := M) (a := a) hT hT1
+    (summable_solutionModeCoeff_Ha1_of_nonneg (I := I) (M := M) (a := a) hT.le
       h_compact f) i
+
+omit [NeZero (Module.finrank ℝ E)] in
+@[deprecated_arg hT1 _hT1 (since := "2026-12-15")]
+theorem maximalRegularitySolutionFieldHa1_timeModeCoeff (hT : 0 < T)
+    (_hT1 : T ≤ 1)
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
+    (i : TensorEigenIdx (I := I) (M := M) g r s) :
+    timeModeCoeff (I := I) (M := M)
+        (maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f) i =
+      solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i :=
+  maximalRegularitySolutionFieldHa1_timeModeCoeff_of_pos hT h_compact f i
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem maximalRegularitySolutionFieldHa1_norm_le_smoothingFactor
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 < T)
+    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    ‖maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f‖ ≤
+      Real.sqrt (heatSmoothingFactor T) * ‖f‖ := by
+  refine norm_le_of_weighted_perMode_le h_compact (C := Real.sqrt (heatSmoothingFactor T))
+    (by positivity) _ f (fun i => ?_)
+  rw [maximalRegularitySolutionFieldHa1_timeModeCoeff_of_pos hT h_compact f i]
+  rw [Real.sq_sqrt (heatSmoothingFactor_nonneg hT.le)]
+  exact weighted_perModeConvolutionL2_add_one_le_smoothingFactor a _
+    (tensor_lambda_nonneg i) hT.le (timeModeCoeff f i)
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem maximalRegularitySolutionFieldHa1_norm_le_of_pos
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 < T)
+    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    ‖maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f‖ ≤
+      Real.sqrt (T * (1 + T)) * ‖f‖ := by
+  exact (maximalRegularitySolutionFieldHa1_norm_le_smoothingFactor h_compact hT f).trans
+    (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt
+      (by linarith [heatSmoothingFactor_le hT.le, heatSmoothingFactor_nonneg hT.le]))
+      (norm_nonneg _))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularitySolutionFieldHa1_norm_le
@@ -417,45 +315,8 @@ theorem maximalRegularitySolutionFieldHa1_norm_le
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
     ‖maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f‖ ≤
       2 * Real.sqrt T * ‖f‖ := by
-  refine norm_le_of_weighted_perMode_le (I := I) (M := M) (b := a + 1)
-    h_compact (C := 2 * Real.sqrt T)
-    (by positivity) _ f (fun i => ?_)
-  rw [maximalRegularitySolutionFieldHa1_timeModeCoeff (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT hT1 f i]
-  exact weighted_solutionModeCoeff_Ha1_le (I := I) (M := M) (a := a) hT hT1 f i
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem maximalRegularitySolutionFieldHa1_add (hT : 0 < T) (hT1 : T ≤ 1)
-    (h_compact : IsCompactOperator (tensorResolventL2
-      (I := I) (M := M) g r s))
-    (f f' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT (f + f') =
-      maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f +
-        maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f' := by
-  refine timeModeCoeff_injective (I := I) (M := M) h_compact
-    (fun i => ?_)
-  rw [maximalRegularitySolutionFieldHa1_timeModeCoeff (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT hT1 (f + f') i,
-    timeModeCoeff_add (I := I) (M := M),
-    maximalRegularitySolutionFieldHa1_timeModeCoeff (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT hT1 f i,
-    maximalRegularitySolutionFieldHa1_timeModeCoeff (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT hT1 f' i]
-  rw [solutionModeCoeff, solutionModeCoeff, solutionModeCoeff,
-    timeModeCoeff_add (I := I) (M := M), map_add]
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem maximalRegularitySolutionFieldHa1_sub (hT : 0 < T) (hT1 : T ≤ 1)
-    (h_compact : IsCompactOperator (tensorResolventL2
-      (I := I) (M := M) g r s))
-    (f f' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT (f - f') =
-      maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f -
-        maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f' := by
-  have hadd := maximalRegularitySolutionFieldHa1_add (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT hT1 (f - f') f'
-  rw [sub_add_cancel] at hadd
-  rw [hadd, add_sub_cancel_right]
+  exact (maximalRegularitySolutionFieldHa1_norm_le_of_pos h_compact hT f).trans
+    (mul_le_mul_of_nonneg_right (sqrt_mul_one_add_le_two_mul_sqrt hT.le hT1) (norm_nonneg _))
 
 def maximalRegularityOp (a : ℝ) {T : ℝ} (hT : 0 < T)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
@@ -484,6 +345,20 @@ theorem maximalRegularityOp_timeDeriv
 alias maximalRegularityOp_trace0 := _root_.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.maximalRegularityOp_trace0_eq
 
 omit [NeZero (Module.finrank ℝ E)] in
+theorem maximalRegularityOp_norm_Ha2_le_of_nonneg
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 ≤ T)
+    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    ‖maximalRegularitySolutionField (I := I) (M := M) a hT f‖ ≤
+      (1 + T) * ‖f‖ := by
+  refine norm_le_of_weighted_perMode_le (I := I) (M := M) (b := a + 2)
+    h_compact (C := 1 + T) (by linarith [hT]) _ f (fun i => ?_)
+  rw [maximalRegularitySolutionField_timeModeCoeff (I := I) (M := M)
+    (h_compact := h_compact) (a := a) hT f i]
+  exact weighted_solutionModeCoeff_le (I := I) (M := M) (a := a) hT f i
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_norm_Ha2_le
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
@@ -491,11 +366,41 @@ theorem maximalRegularityOp_norm_Ha2_le
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
     ‖maximalRegularitySolutionField (I := I) (M := M) a hT.le f‖ ≤
       (1 + T) * ‖f‖ := by
-  refine norm_le_of_weighted_perMode_le (I := I) (M := M) (b := a + 2)
-    h_compact (C := 1 + T) (by linarith [hT.le]) _ f (fun i => ?_)
-  rw [maximalRegularitySolutionField_timeModeCoeff (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT.le f i]
-  exact weighted_solutionModeCoeff_le (I := I) (M := M) (a := a) hT.le f i
+  exact maximalRegularityOp_norm_Ha2_le_of_nonneg h_compact hT.le f
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem maximalRegularityDerivField_firmlyNonexpansive
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 ≤ T) :
+    SubtypeFirmness.FirmlyNonexpansive (maximalRegularityDerivField (I := I) (M := M) (g := g) (r := r) (s := s) a hT) := by
+  refine SubtypeFirmness.FirmlyNonexpansive.of_hasSum
+    (fun i => tensorSobolevWeight_nonneg i a)
+    (fun i => (tensorHsCoeffL (a := a) i).compLpL 2 (timeMeasure T))
+    (fun f => hasSum_weight_mul_norm_timeModeCoeff_sq h_compact (f := f))
+    (fun i => firmlyNonexpansive_perModeConvolutionDerivL2 _ (tensor_lambda_nonneg i) hT)
+    (fun f i => maximalRegularityDerivField_timeModeCoeff hT h_compact f i)
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem maximalRegularityDerivField_zero
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 ≤ T) :
+    maximalRegularityDerivField a hT (0 : timeL2 (TensorHs g r s a) T) = 0 := by
+  refine timeModeCoeff_injective h_compact fun i => ?_
+  rw [maximalRegularityDerivField_timeModeCoeff hT h_compact 0 i]
+  simp only [derivModeCoeff, timeModeCoeff, map_zero]
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem maximalRegularityOp_norm_deriv_le_self
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 < T)
+    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    ‖maximalRegularityDerivField (I := I) (M := M) a hT.le f‖ ≤
+      ‖f‖ := by
+  exact (maximalRegularityDerivField_firmlyNonexpansive h_compact hT.le).norm_le
+    (maximalRegularityDerivField_zero h_compact hT.le) f
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_norm_deriv_le
@@ -505,11 +410,31 @@ theorem maximalRegularityOp_norm_deriv_le
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
     ‖maximalRegularityDerivField (I := I) (M := M) a hT.le f‖ ≤
       2 * ‖f‖ := by
-  refine norm_le_of_weighted_perMode_le (I := I) (M := M) (b := a)
-    h_compact (C := 2) (by norm_num) _ f (fun i => ?_)
-  rw [maximalRegularityDerivField_timeModeCoeff (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT.le f i]
-  exact weighted_derivModeCoeff_le (I := I) (M := M) (a := a) hT.le f i
+  exact (maximalRegularityOp_norm_deriv_le_self h_compact hT f).trans
+    (le_mul_of_one_le_left (norm_nonneg _) (by norm_num))
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem maximalRegularityOp_norm_le_self
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 < T)
+    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    ‖maximalRegularityOp (I := I) (M := M) a hT f‖ ≤ ‖f‖ := by
+  rw [maximalRegularityOp, timeH1.norm_mk_zero_left]
+  exact maximalRegularityOp_norm_deriv_le_self h_compact hT f
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem maximalRegularityOp_energy_le
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 < T)
+    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    ‖maximalRegularityOp (I := I) (M := M) a hT f‖ ^ 2 +
+      ‖maximalRegularityDerivField a hT.le f - f‖ ^ 2 ≤ ‖f‖ ^ 2 := by
+  rw [maximalRegularityOp, timeH1.norm_mk_zero_left]
+  simpa only [sub_zero] using
+    (maximalRegularityDerivField_firmlyNonexpansive h_compact hT.le).norm_sq_add_residual_le
+      (x := f) (maximalRegularityDerivField_zero h_compact hT.le)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_norm_le
@@ -518,23 +443,92 @@ theorem maximalRegularityOp_norm_le
     (hT : 0 < T)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
     ‖maximalRegularityOp (I := I) (M := M) a hT f‖ ≤ 2 * ‖f‖ := by
-  have hnormsq := TimeSobolev.timeH1.norm_sq_eq
-    (maximalRegularityOp (I := I) (M := M) a hT f)
-  have hinit : (maximalRegularityOp (I := I) (M := M) a hT f).initial = 0 :=
-    rfl
-  have hderiv : (maximalRegularityOp (I := I) (M := M) a hT f).deriv =
-      maximalRegularityDerivField (I := I) (M := M) a hT.le f := rfl
-  have hderiv_le := maximalRegularityOp_norm_deriv_le (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT f
-  have hsq : ‖maximalRegularityOp (I := I) (M := M) a hT f‖ ^ 2 ≤
-      (2 * ‖f‖) ^ 2 := by
-    rw [hnormsq, hinit, hderiv, norm_zero]
-    have h2f_nonneg : 0 ≤ 2 * ‖f‖ := mul_nonneg (by norm_num) (norm_nonneg _)
-    nlinarith [hderiv_le, norm_nonneg
-      (maximalRegularityDerivField (I := I) (M := M) a hT.le f)]
-  have h := Real.sqrt_le_sqrt hsq
-  rwa [Real.sqrt_sq (norm_nonneg _),
-    Real.sqrt_sq (mul_nonneg (by norm_num) (norm_nonneg _))] at h
+  exact (maximalRegularityOp_norm_le_self h_compact hT f).trans
+    (le_mul_of_one_le_left (norm_nonneg _) (by norm_num))
+
+def maximalRegularityDerivFieldCLM (a : ℝ)
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 ≤ T) : timeL2 (TensorHs g r s a) T →L[ℝ] timeL2 (TensorHs g r s a) T :=
+  ContinuousLinearMap.ofSeparating (maximalRegularityDerivField a hT)
+    (fun i => (tensorHsCoeffL (a := a) i).compLpL 2 (timeMeasure T))
+    (fun h => timeModeCoeff_injective h_compact h)
+    (fun i => (perModeConvolutionDerivL2 _ (tensor_lambda_nonneg i) hT).comp
+      ((tensorHsCoeffL (a := a) i).compLpL 2 (timeMeasure T)))
+    (fun f i => maximalRegularityDerivField_timeModeCoeff hT h_compact f i)
+    1 (fun f => by
+      rw [one_mul]
+      exact (maximalRegularityDerivField_firmlyNonexpansive h_compact hT).norm_le
+        (maximalRegularityDerivField_zero h_compact hT) f)
+
+def maximalRegularitySolutionFieldCLM (a : ℝ)
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 ≤ T) : timeL2 (TensorHs g r s a) T →L[ℝ] timeL2 (TensorHs g r s (a + 2)) T :=
+  ContinuousLinearMap.ofSeparating (maximalRegularitySolutionField a hT)
+    (fun i => (tensorHsCoeffL (a := (a + 2)) i).compLpL 2 (timeMeasure T))
+    (fun h => timeModeCoeff_injective h_compact h)
+    (fun i => (perModeConvolutionL2 _ (tensor_lambda_nonneg i) hT).comp
+      ((tensorHsCoeffL (a := a) i).compLpL 2 (timeMeasure T)))
+    (fun f i => maximalRegularitySolutionField_timeModeCoeff hT h_compact f i)
+    (1 + T) (maximalRegularityOp_norm_Ha2_le_of_nonneg h_compact hT)
+
+def maximalRegularitySolutionFieldHa1CLM (a : ℝ)
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 < T) : timeL2 (TensorHs g r s a) T →L[ℝ] timeL2 (TensorHs g r s (a + 1)) T :=
+  ContinuousLinearMap.ofSeparating (maximalRegularitySolutionFieldHa1 a hT)
+    (fun i => (tensorHsCoeffL (a := (a + 1)) i).compLpL 2 (timeMeasure T))
+    (fun h => timeModeCoeff_injective h_compact h)
+    (fun i => (perModeConvolutionL2 _ (tensor_lambda_nonneg i) hT.le).comp
+      ((tensorHsCoeffL (a := a) i).compLpL 2 (timeMeasure T)))
+    (fun f i => maximalRegularitySolutionFieldHa1_timeModeCoeff_of_pos hT h_compact f i)
+    (Real.sqrt (heatSmoothingFactor T)) (maximalRegularitySolutionFieldHa1_norm_le_smoothingFactor h_compact hT)
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem maximalRegularitySolutionFieldHa1CLM_norm_le (a : ℝ)
+    (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
+    (hT : 0 < T) :
+    ‖maximalRegularitySolutionFieldHa1CLM a h_compact hT‖ ≤ Real.sqrt (heatSmoothingFactor T) :=
+  ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _)
+    (maximalRegularitySolutionFieldHa1_norm_le_smoothingFactor h_compact hT)
+
+def maximalRegularityOpCLM (a : ℝ)
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 < T) : timeL2 (TensorHs g r s a) T →L[ℝ] timeH1 (TensorHs g r s a) T :=
+  timeH1.ofDeriv.toContinuousLinearMap.comp (maximalRegularityDerivFieldCLM a h_compact hT.le)
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem norm_maximalRegularityOpCLM_le
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (hT : 0 < T) : ‖maximalRegularityOpCLM (g := g) (r := r) (s := s) a h_compact hT‖ ≤ 1 := by
+  refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f => ?_
+  rw [one_mul]
+  exact maximalRegularityOp_norm_le_self h_compact hT f
+
+omit [NeZero (Module.finrank ℝ E)] in
+@[deprecated_arg hT1 _hT1 (since := "2026-12-15")]
+theorem maximalRegularitySolutionFieldHa1_add (hT : 0 < T) (_hT1 : T ≤ 1)
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (f f' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT (f + f') =
+      maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f +
+        maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f' := by
+  exact map_add (maximalRegularitySolutionFieldHa1CLM a h_compact hT) f f'
+
+omit [NeZero (Module.finrank ℝ E)] in
+@[deprecated_arg hT1 _hT1 (since := "2026-12-15")]
+theorem maximalRegularitySolutionFieldHa1_sub (hT : 0 < T) (_hT1 : T ≤ 1)
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (f f' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT (f - f') =
+      maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f -
+        maximalRegularitySolutionFieldHa1 (I := I) (M := M) a hT f' := by
+  exact map_sub (maximalRegularitySolutionFieldHa1CLM a h_compact hT) f f'
 
 end MaximalRegularity
 end Parabolic

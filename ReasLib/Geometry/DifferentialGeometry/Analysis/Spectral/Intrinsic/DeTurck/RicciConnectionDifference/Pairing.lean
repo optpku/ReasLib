@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderZero.KernelJetGrid
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderZero.Coefficients
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Algebra
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.OperatorField.Composition
@@ -42,36 +48,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
-private def ricciQuadraticPermutationCycleZeroThreeOneTwo : Equiv.Perm (Fin 4) :=
-  ⟨![3, 2, 0, 1], ![2, 3, 1, 0], by decide, by decide⟩
-
-private def ricciQuadraticPermutationSwapBlocks : Equiv.Perm (Fin 4) :=
-  ⟨![2, 3, 0, 1], ![2, 3, 0, 1], by decide, by decide⟩
-
-private def ricciQuadraticPermutationCycleZeroThreeTwo : Equiv.Perm (Fin 4) :=
-  ⟨![3, 1, 0, 2], ![2, 1, 3, 0], by decide, by decide⟩
-
-private def ricciQuadraticPermutationCycleZeroOneThreeTwo : Equiv.Perm (Fin 4) :=
-  ⟨![1, 3, 0, 2], ![2, 0, 3, 1], by decide, by decide⟩
-
-private def ricciQuadraticPermutationCycleZeroOneTwo : Equiv.Perm (Fin 4) :=
-  ⟨![1, 2, 0, 3], ![2, 0, 1, 3], by decide, by decide⟩
-
-private def ricciQuadraticPermutationSwapZeroTwo : Equiv.Perm (Fin 4) :=
-  ⟨![2, 1, 0, 3], ![2, 1, 0, 3], by decide, by decide⟩
-
-private def ricPerm3012 : Equiv.Perm (Fin 4) :=
-  ⟨![3, 0, 1, 2], ![1, 2, 3, 0], by decide, by decide⟩
-
-private def ricPerm2013 : Equiv.Perm (Fin 4) :=
-  ⟨![2, 0, 1, 3], ![1, 2, 0, 3], by decide, by decide⟩
-
-private def ricciQuadraticPermutationSwapZeroOne : Equiv.Perm (Fin 3) :=
-  ⟨![1, 0, 2], ![1, 0, 2], by decide, by decide⟩
-
-private def ricciQuadraticPermutationRotateInputs : Equiv.Perm (Fin 3) :=
-  ⟨![1, 2, 0], ![2, 0, 1], by decide, by decide⟩
-
 omit [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] in
 private lemma ricUpdate2Zero (a b c : E) :
@@ -79,218 +55,12 @@ private lemma ricUpdate2Zero (a b c : E) :
   funext i
   fin_cases i <;> simp [Function.update]
 
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem permCoeff_smooth (_g : SmoothRiemannianMetric I M) {d : Nat}
-    (rho : Equiv.Perm (Fin d)) :
-    ContMDiff I (I.prod 𝓘(Real, Tensor0SBundle.TensorRSModel d d Real E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SBundle.TensorRSModel d d Real E)
-        (E := fun z : M => Tensor0SBundle.TensorRSSpace d d I z) x
-        (show Tensor0SBundle.TensorRSSpace d d I x from
-          slotPermCLM (I := I) rho x)) := by
-  apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
-    (F₁ := Tensor0SBundle.Tensor0SModel d Real E)
-    (V₁ := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)
-    (F₂ := Tensor0SBundle.Tensor0SModel d Real E)
-    (V₂ := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)
-    (φ := fun x : M => slotPermCLM (I := I) rho x)
-  intro Y
-  have h := slotPermCLM_field_contMDiff (I := I) rho
-    (fun x => Y x) Y.contMDiff
-  refine h.congr (fun x => ?_)
-  exact congrArg (fun t => TotalSpace.mk'
-    (Tensor0SBundle.Tensor0SModel d Real E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x t) rfl
-
-def permCoeff (g : SmoothRiemannianMetric I M) {d : Nat}
-    (rho : Equiv.Perm (Fin d)) : SmoothCcTensor g d d where
-  toSection :=
-    { toFun := fun x : M =>
-        (show Tensor0SBundle.TensorRSSpace d d I x from
-          slotPermCLM (I := I) rho x)
-      contMDiff_toFun := permCoeff_smooth (I := I) (M := M) g rho }
-  hasCompactSupport := HasCompactSupport.of_compactSpace _
-
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] in
-private theorem permCoeff_toSection (g : SmoothRiemannianMetric I M) {d : Nat}
-    (rho : Equiv.Perm (Fin d)) (x : M) :
-    (permCoeff (I := I) (M := M) g rho).toSection x =
-      (show Tensor0SSpace d I x →L[Real] Tensor0SSpace d I x from
-        slotPermCLM (I := I) rho x) := rfl
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-  [FiniteDimensional Real E] in
-private theorem reindexCoefficientInputSlotsFiber_innerContractionSwapPerm_eq_comp
-    {s : ℕ} (x : M)
-    (A : Tensor0SSpace 2 I x →L[Real] Tensor0SSpace s I x) :
-    reindexCoefficientInputSlotsFiber (I := I) 2 s innerContractionSwapPerm x A =
-      A.comp (slotPermCLM (I := I) perm210 x) := by
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [reindexCoefficientInputSlotsFiber_apply, ContinuousLinearMap.comp_apply, slotPermCLM_apply]
-  rfl
-
-private def ricQuad0 (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 4 :=
-  ccOperatorFieldComp (I := I) (M := M) g 2 4 4
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeOneTwo)
-    (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-      (connectionDifferenceContravariantInsertionField (I := I) g gm)
-      (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
-        (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
-        (connectionDifferenceContrInsertionInnerField (I := I) g gm)))
-
-private def ricQuad1 (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 4 :=
-  reindexCoefficientInputSlots (I := I) (M := M) g 2 4
-    (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks)
-      (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-        (connectionDifferenceContravariantInsertionField (I := I) g gm)
-        (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
-          (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
-          (connectionDifferenceContrInsertionInnerField (I := I) g gm))))
-    innerContractionSwapPerm
-
-private def ricQuad2 (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 4 :=
-  ccOperatorFieldComp (I := I) (M := M) g 2 4 4
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeTwo)
-    (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-      (connectionDifferenceContravariantInsertionField (I := I) g gm)
-      (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
-        (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
-        (connectionDifferenceContrInsertionInnerField (I := I) g gm)))
-
-private def ricQuad3 (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 4 :=
-  reindexCoefficientInputSlots (I := I) (M := M) g 2 4
-    (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneThreeTwo)
-      (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-        (connectionDifferenceContravariantInsertionField (I := I) g gm)
-        (connectionDifferenceContrInsertionInnerField (I := I) g gm)))
-    innerContractionSwapPerm
-
-private def ricQuad4 (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 4 :=
-  ccOperatorFieldComp (I := I) (M := M) g 2 4 4
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneTwo)
-    (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-      (connectionDifferenceContravariantInsertionField (I := I) g gm)
-      (connectionDifferenceContrInsertionInnerField (I := I) g gm))
-
-private def ricQuad5 (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 4 :=
-  reindexCoefficientInputSlots (I := I) (M := M) g 2 4
-    (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
-      (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroTwo)
-      (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
-        (connectionDifferenceContravariantInsertionField (I := I) g gm)
-        (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
-          (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
-          (connectionDifferenceContrInsertionInnerField (I := I) g gm))))
-    innerContractionSwapPerm
-
-private def ricDer0 (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 4 :=
-  ccOperatorFieldComp (I := I) (M := M) g 2 4 4
-    (permCoeff (I := I) (M := M) g ricPerm3012)
-    (connectionDifferenceGradContrInsertionField (I := I) g gm)
-
-private def ricDer1 (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 4 :=
-  reindexCoefficientInputSlots (I := I) (M := M) g 2 4
-    (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
-      (permCoeff (I := I) (M := M) g ricPerm2013)
-      (connectionDifferenceGradContrInsertionField (I := I) g gm))
-    innerContractionSwapPerm
-
-def ricciConnectionDifferenceQuadraticKernel (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 4 :=
-  ricQuad0 (I := I) (M := M) g gm +
-    ricQuad1 (I := I) (M := M) g gm +
-    ricQuad2 (I := I) (M := M) g gm +
-    ricQuad3 (I := I) (M := M) g gm +
-    ricQuad4 (I := I) (M := M) g gm +
-    ricQuad5 (I := I) (M := M) g gm
-
-def ricciCovariantDerivativeConnectionDifferenceKernel (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 4 :=
-  -ricDer0 (I := I) (M := M) g gm -
-    ricDer1 (I := I) (M := M) g gm
-
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank Real E)] in
-theorem ricciKer_split (g gm : SmoothRiemannianMetric I M) :
-    linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g gm =
-      ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gm +
-        ricciCovariantDerivativeConnectionDifferenceKernel (I := I) (M := M) g gm := by
-  have hraw :
-      linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g gm =
-        ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gm -
-          ricDer0 (I := I) (M := M) g gm -
-          ricDer1 (I := I) (M := M) g gm := by
-    apply SmoothCcTensor.ext
-    apply ContMDiffSection.ext
-    intro x
-    rw [linearizedRicciConnectionDifferenceOrder0KernelField_toSection]
-    unfold linearizedRicciConnectionDifferenceOrder0KernelFib
-    simp only [ricciConnectionDifferenceQuadraticKernel, ricQuad0, ricQuad1,
-      ricQuad2, ricQuad3, ricQuad4, ricQuad5, SmoothCcTensor.toSection_add,
-      SmoothCcTensor.toSection_sub, ContMDiffSection.coe_add,
-      ContMDiffSection.coe_sub, Pi.add_apply, Pi.sub_apply,
-      operatorFieldComposition_toSection, reindexCoefficientInputSlots_toSection,
-      connectionDifferenceContravariantInsertionField_toSection,
-      connectionDifferenceContrInsertionInnerField_toSection,
-      connectionDifferenceGradContrInsertionField_toSection, ricDer0, ricDer1,
-      permCoeff_toSection]
-    simp only [reindexCoefficientInputSlotsFiber_innerContractionSwapPerm_eq_comp]
-    rw [show ricciQuadraticPermutationCycleZeroThreeOneTwo = perm43201 from rfl,
-      show ricciQuadraticPermutationSwapBlocks = perm42301 from rfl,
-      show ricciQuadraticPermutationCycleZeroThreeTwo = perm43102 from rfl,
-      show ricciQuadraticPermutationCycleZeroOneThreeTwo = perm41302 from rfl,
-      show ricciQuadraticPermutationCycleZeroOneTwo = perm41203 from rfl,
-      show ricciQuadraticPermutationSwapZeroTwo = perm42103 from rfl,
-      show ricPerm3012 = perm43012 from rfl,
-      show ricPerm2013 = perm42013 from rfl,
-      show ricciQuadraticPermutationSwapZeroOne = perm3102 from rfl,
-      show ricciQuadraticPermutationRotateInputs = perm3120 from rfl]
-    unfold linearizedRicciConnectionDifferenceOrder0CLM
-    simp only [ContinuousLinearMap.comp_assoc]
-  rw [hraw, ricciCovariantDerivativeConnectionDifferenceKernel]
-  module
-
-def ricciConnectionDifferenceQuadraticTerm (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 2 :=
-  ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-    (ricciCometricFourTraceCastG0 (I := I) g gm)
-    (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g gm)
-
-def ricciCovariantDerivativeConnectionDifferenceTerm (g gm : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g 2 2 :=
-  ccOperatorFieldComp (I := I) (M := M) g 2 4 2
-    (ricciCometricFourTraceCastG0 (I := I) g gm)
-    (ricciCovariantDerivativeConnectionDifferenceKernel (I := I) (M := M) g gm)
-
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank Real E)] in
-theorem ricciCoeff_split (g gm : SmoothRiemannianMetric I M) :
-    linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g gm =
-      ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gm +
-        ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm := by
-  rw [linearizedRicciConnectionDifferenceOrder0CoeffField_eq_ricciCometricFourTrace_comp_kernelField,
-    ricciKer_split, operatorFieldComposition_add_right]
-  rfl
-
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 private lemma ricPerm3012_eval (x : M) (D : Tensor0SSpace 4 I x)
     (a b c d : E) :
-    Tensor0SSpace.toModel (slotPermCLM (I := I) ricPerm3012 x D)
+    Tensor0SSpace.toModel (slotPermCLM (I := I) perm43012 x D)
         ![a, b, c, d] =
       Tensor0SSpace.toModel D ![d, a, b, c] := by
   rw [slotPermCLM_apply, Tensor0SSpace.toModel_ofModel,
@@ -302,7 +72,7 @@ omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [T2Space M] [SigmaCompactSpace M] in
 private lemma ricPerm2013_eval (x : M) (D : Tensor0SSpace 4 I x)
     (a b c d : E) :
-    Tensor0SSpace.toModel (slotPermCLM (I := I) ricPerm2013 x D)
+    Tensor0SSpace.toModel (slotPermCLM (I := I) perm42013 x D)
         ![a, b, c, d] =
       Tensor0SSpace.toModel D ![c, a, b, d] := by
   rw [slotPermCLM_apply, Tensor0SSpace.toModel_ofModel,
@@ -314,7 +84,7 @@ omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
   [T2Space M] [SigmaCompactSpace M] in
 private lemma ricPerm2_eval (x : M) (D : Tensor0SSpace 2 I x)
     (a b : E) :
-    Tensor0SSpace.toModel (slotPermCLM (I := I) innerContractionSwapPerm x D)
+    Tensor0SSpace.toModel (slotPermCLM (I := I) perm210 x D)
         ![a, b] =
       Tensor0SSpace.toModel D ![b, a] := by
   rw [slotPermCLM_apply, Tensor0SSpace.toModel_ofModel,
@@ -346,11 +116,11 @@ theorem ricciCovariantDerivativeConnectionDifferenceKernel_fiber_apply (g gm : S
     (covGrad (I := I) (M := M) g 1 2
       (connectionDifferenceSection (I := I) gm g)).toSection x
   change Tensor0SSpace.toModel
-      (((-(slotPermCLM (I := I) ricPerm3012 x).comp
+      (((-(slotPermCLM (I := I) perm43012 x).comp
           (connContrCLM (I := I) 1 2 x DA) -
-        (slotPermCLM (I := I) ricPerm2013 x).comp
+        (slotPermCLM (I := I) perm42013 x).comp
           ((connContrCLM (I := I) 1 2 x DA).comp
-            (slotPermCLM (I := I) innerContractionSwapPerm x))) T))
+            (slotPermCLM (I := I) perm210 x))) T))
         v = _
   simp only [sub_apply, neg_apply,
     ContinuousLinearMap.comp_apply, Tensor0SSpace.toModel_sub,
@@ -371,7 +141,7 @@ theorem ricTrace_eval (g gm : SmoothRiemannianMetric I M)
     (Z : SmoothCcTensor g 0 4) (x : M) (v : Fin 2 → E) :
     unitModel (I := I) (M := M) g 2
         (operatorFieldApply (I := I) (M := M) g 4 2
-          (cometricDoubleTraceCoefficient (I := I) (M := M) g gm) Z) x v =
+          (pureTrace g gm 2) Z) x v =
       ∑ i : Fin (Module.finrank Real E),
         unitModel (I := I) (M := M) g 4 Z x
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x
@@ -381,16 +151,16 @@ theorem ricTrace_eval (g gm : SmoothRiemannianMetric I M)
               (smoothOrthoFrame (I := I) g x i x),
             v 0, v 1] := by
   classical
-  rw [show cometricDoubleTraceCoefficient (I := I) (M := M) g gm =
-      secondMetricCometricDoubleTraceField (I := I) (M := M) g gm 2 from rfl]
+  rw [show pureTrace g gm 2 =
+      pureTrace g gm 2 from rfl]
   rw [pairTrace_decomposition (I := I) (M := M) g gm 2]
   rw [← operatorFieldApplication_assoc (I := I) (M := M) g 4 4 2]
   rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply]
   rw [show ((show Tensor0SSpace 4 I x →L[Real] Tensor0SSpace 2 I x from
-        (cometricDoubleTraceField (I := I) g 2).toSection x)
+        (pureTrace g g 2).toSection x)
       ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 4 I x from
         (operatorFieldApply (I := I) (M := M) g 4 4
-          (endoSlotZeroCcTensor (I := I) (M := M) g 3
+          (slotInsertEndoCc (I := I) (M := M) g 3
             (metricComparisonEndomorphismField (I := I) (M := M) g gm)) Z).toSection x)
         (unitTensor (I := I) (M := M) x))) =
       cometricDoubleTraceFib (I := I) g 2 x
@@ -398,7 +168,7 @@ theorem ricTrace_eval (g gm : SmoothRiemannianMetric I M)
           (metricComparisonEndomorphismField (I := I) (M := M) g gm x)
           ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 4 I x from
             Z.toSection x) (unitTensor (I := I) (M := M) x))) from by
-      rw [cometricDoubleTraceField_toSection, operatorFieldApplication_toSection]
+      rw [pureTrace_toSection, operatorFieldApplication_toSection]
       rfl]
   rw [cometricDoubleTraceFib_toModel,
     modelDoubleTrace_apply (E := E) 2 (cometricLmodel (I := I) g x)]
@@ -473,7 +243,7 @@ def ricciCovariantDerivativeConnectionDifferenceFlux (g gm : SmoothRiemannianMet
       (metricComparisonEndomorphismField (I := I) (M := M) g gm) 0 W
   let P : SmoothCcTensor g 0 4 :=
     pairProd4 (I := I) (M := M) g W WR
-  P - domDomCongrSection (I := I) g ricciQuadraticPermutationCycleZeroOneTwo P
+  P - domDomCongrSection (I := I) g perm41203 P
 
 omit [NeZero (Module.finrank Real E)] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
@@ -500,10 +270,10 @@ theorem ricciCovariantDerivativeConnectionDifferenceFlux_unitModel (g gm : Smoot
   rw [ricciCovariantDerivativeConnectionDifferenceFlux, ricUnit_sub]
   change unitModel (I := I) (M := M) g 4 P x v -
       unitModel (I := I) (M := M) g 4
-        (domDomCongrSection (I := I) g ricciQuadraticPermutationCycleZeroOneTwo P) x v = _
+        (domDomCongrSection (I := I) g perm41203 P) x v = _
   rw [domDomCongrSection_unitModel,
     ContinuousMultilinearMap.domDomCongr_apply]
-  have hv : (fun i => v (ricciQuadraticPermutationCycleZeroOneTwo i)) = ![v 1, v 2, v 0, v 3] := by
+  have hv : (fun i => v (perm41203 i)) = ![v 1, v 2, v 0, v 3] := by
     funext i
     fin_cases i <;> rfl
   rw [hv]
@@ -520,7 +290,7 @@ def ricciConnectionDifferenceCovariantDerivativeTensor (g gm : SmoothRiemannianM
 
 def ricciCovariantDerivativeConnectionDifferenceFluxReindex (g gm : SmoothRiemannianMetric I M)
     (W : SmoothCcTensor g 0 2) : SmoothCcTensor g 0 4 :=
-  domDomCongrSection (I := I) g ricPerm3012.symm
+  domDomCongrSection (I := I) g perm43012.symm
     (ricciCovariantDerivativeConnectionDifferenceFlux (I := I) (M := M) g gm W)
 
 omit [SigmaCompactSpace M] in
@@ -543,22 +313,22 @@ theorem ricciFlux_riemannianFiberNormSq (g gm : SmoothRiemannianMetric I M)
   rw [ricciCovariantDerivativeConnectionDifferenceFlux]
   change riemannianFiberNormSq (I := I) (M := M) g 0 (4 + j) x
       ((iteratedCovGrad (I := I) g 0 4 j
-        (Q - domDomCongrSection (I := I) g ricciQuadraticPermutationCycleZeroOneTwo Q)).toSection x) ≤ _
+        (Q - domDomCongrSection (I := I) g perm41203 Q)).toSection x) ≤ _
   rw [iteratedCovGrad_sub, SmoothCcTensor.toSection_sub]
   have hadd := riemannianFiberNormSq_sub_le
     (I := I) (M := M) g 0 (4 + j) x
     ((iteratedCovGrad (I := I) g 0 4 j Q).toSection x)
     ((iteratedCovGrad (I := I) g 0 4 j
-      (domDomCongrSection (I := I) g ricciQuadraticPermutationCycleZeroOneTwo Q)).toSection x)
+      (domDomCongrSection (I := I) g perm41203 Q)).toSection x)
   have hperm :=
     riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
-      (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneTwo Q j x
+      (I := I) (M := M) g perm41203 Q j x
   calc
     _ ≤ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 (4 + j) x
           ((iteratedCovGrad (I := I) g 0 4 j Q).toSection x) +
         2 * riemannianFiberNormSq (I := I) (M := M) g 0 (4 + j) x
           ((iteratedCovGrad (I := I) g 0 4 j
-            (domDomCongrSection (I := I) g ricciQuadraticPermutationCycleZeroOneTwo Q)).toSection x) := hadd
+            (domDomCongrSection (I := I) g perm41203 Q)).toSection x) := hadd
     _ = 4 * riemannianFiberNormSq (I := I) (M := M) g 0 (4 + j) x
           ((iteratedCovGrad (I := I) g 0 4 j Q).toSection x) := by
       rw [hperm]
@@ -577,7 +347,7 @@ theorem ricciPart_riemannianFiberNormSq (g gm : SmoothRiemannianMetric I M)
           (ricciCovariantDerivativeConnectionDifferenceFlux (I := I) (M := M) g gm W)).toSection x) := by
   rw [ricciCovariantDerivativeConnectionDifferenceFluxReindex]
   exact riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
-    (I := I) (M := M) g ricPerm3012.symm
+    (I := I) (M := M) g perm43012.symm
       (ricciCovariantDerivativeConnectionDifferenceFlux (I := I) (M := M) g gm W) j x
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
@@ -748,88 +518,8 @@ theorem connRaise_eq (g gm : SmoothRiemannianMetric I M) :
     connectionDifferenceSection (I := I) gm g =
       cometricRaiseSlot0Field (I := I) (M := M) g 1
         (domDomCongrSection (I := I) g (finRotate 3)
-          (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)) := by
-  apply Integral.L2.SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [connectionDifferenceSection_toSection, cometricRaiseSlot0Field_toSection]
-  apply tensorRSSpace_ext 1 2 x
-  intro om
-  apply ContinuousMultilinearMap.ext
-  intro YZ
-  set u : TangentSpace I x := inverseMetricSharpFib (I := I) g x om with hu
-  set D : Tensor0SSpace 3 I x :=
-    (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 3 I x from
-      (domDomCongrSection (I := I) g (finRotate 3)
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)).toSection x)
-      (unitTensor (I := I) (M := M) x) with hDdef
-  have hLHS :
-      (show Tensor0SSpace 1 I x →L[Real] Tensor0SSpace 2 I x from
-        connectionDifferenceFib (I := I) gm g x) om YZ =
-      g.inner x u (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) := by
-    rw [connectionDifferenceFib_apply_eval]
-    rw [show om
-          (fun _ : Fin 1 =>
-            PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
-        cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from
-      (cotangentToDual_apply (I := I) om _).symm]
-    rw [show cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) =
-        cotangentToDualLinear (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)) from rfl]
-    rw [← inverseMetricSharpFib_inner (I := I) g x om
-      (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1)), ← hu]
-  have hRHS :
-      (show Tensor0SSpace 1 I x →L[Real] Tensor0SSpace 2 I x from
-        cometricRaiseSlot0Fib (I := I) g 1 x D) om YZ =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k))) := by
-    rw [cometricRaiseSlot0Fib_clm_apply (I := I) g 1 x D om]
-    rw [show (Tensor0SBundle.interiorProduct (𝕜 := Real) (I := I)
-            (1 + 1) x (inverseMetricSharpFib (I := I) g x om) D YZ :
-          Real) =
-        Tensor0SSpace.toModel
-          (Tensor0SBundle.interiorProduct (𝕜 := Real) (I := I)
-            (1 + 1) x (inverseMetricSharpFib (I := I) g x om) D) YZ from
-      rfl]
-    rw [ricInterior_eval (I := I) (M := M) (1 + 1) x
-      (inverseMetricSharpFib (I := I) g x om) D YZ, ← hu]
-  refine hLHS.trans (Eq.trans ?_ hRHS.symm)
-  have hum : unitModel (I := I) (M := M) g 3
-      (domDomCongrSection (I := I) g (finRotate 3)
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)) x =
-      Tensor0SSpace.toModel D := rfl
-  rw [show Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x u)
-          (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ k))) =
-      unitModel (I := I) (M := M) g 3
-        (domDomCongrSection (I := I) g (finRotate 3)
-          (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)) x
-            ![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
-              tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 0),
-              tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 1)] from by
-    rw [hum]
-    congr 1
-    funext k
-    fin_cases k <;> rfl]
-  rw [domDomCongrSection_unitModel,
-    ContinuousMultilinearMap.domDomCongr_apply]
-  rw [show (fun i =>
-      (![tangentSpaceModelContinuousLinearEquiv (I := I) x u,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 0),
-          tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 1)] : Fin 3 → E)
-        ((finRotate 3) i)) =
-      ![tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 0),
-        tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ 1),
-        tangentSpaceModelContinuousLinearEquiv (I := I) x u] from by
-    funext i
-    fin_cases i <;> rfl]
-  rw [g.symm x u
-    (PDE.DeTurck.connectionDifference (I := I) gm g x (YZ 0) (YZ 1))]
-  refine (ricLow_eval (I := I) (M := M) g gm x ![YZ 0, YZ 1, u]).symm.trans ?_
-  congr 1
+          (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)) :=
+  Analysis.Parabolic.TensorSpectral.connectionDifferenceSection_eq_cometricRaiseSlot0Field g gm
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank Real E)] in
@@ -1077,7 +767,7 @@ private lemma ricW_expand (g : SmoothRiemannianMetric I M)
             tangentSpaceModelContinuousLinearEquiv (I := I) x b] =
         smoothCcTensorBilinForm (I := I) g W x a b := by
     simpa only [tangentSpaceModelContinuousLinearEquiv_apply] using
-      unitModel_eq_ccTensorBilin_local (I := I) (M := M) g W x a b
+      unitModel_eq_ccTensorBilin (I := I) (M := M) g W x a b
   rw [hunit]
   conv_lhs => rw [hy]
   rw [map_sum, sum_apply]
@@ -1395,7 +1085,7 @@ theorem ricciCovariantDerivativeConnectionDifferenceFluxReindex_unitModel (g gm 
               v 0] := by
   rw [ricciCovariantDerivativeConnectionDifferenceFluxReindex, domDomCongrSection_unitModel,
     ContinuousMultilinearMap.domDomCongr_apply]
-  have hv : (fun i => v (ricPerm3012.symm i)) =
+  have hv : (fun i => v (perm43012.symm i)) =
       ![v 1, v 2, v 3, v 0] := by
     funext i
     fin_cases i <;> rfl
@@ -1414,41 +1104,41 @@ theorem ricFour_eval (g gm : SmoothRiemannianMetric I M)
       (1 / 2 : Real) *
         (unitModel (I := I) (M := M) g 2
             (operatorFieldApply (I := I) (M := M) g 4 2
-              (cometricDoubleTraceCoefficient (I := I) (M := M) g gm)
-              (domDomCongrSection (I := I) g fourTraceCyclePerm123 Z)) x v +
+              (pureTrace g gm 2)
+              (domDomCongrSection (I := I) g perm40231 Z)) x v +
           unitModel (I := I) (M := M) g 2
             (operatorFieldApply (I := I) (M := M) g 4 2
-              (cometricDoubleTraceCoefficient (I := I) (M := M) g gm)
-              (domDomCongrSection (I := I) g fourTraceSwap13Perm Z)) x v -
+              (pureTrace g gm 2)
+              (domDomCongrSection (I := I) g perm40321 Z)) x v -
           unitModel (I := I) (M := M) g 2
             (operatorFieldApply (I := I) (M := M) g 4 2
-              (cometricDoubleTraceCoefficient (I := I) (M := M) g gm) Z) x v -
+              (pureTrace g gm 2) Z) x v -
           unitModel (I := I) (M := M) g 2
             (operatorFieldApply (I := I) (M := M) g 4 2
-              (cometricDoubleTraceCoefficient (I := I) (M := M) g gm)
-              (domDomCongrSection (I := I) g fourTraceDoubleTranspositionPerm Z)) x v) := by
+              (pureTrace g gm 2)
+              (domDomCongrSection (I := I) g perm42301 Z)) x v) := by
   let Z1 : SmoothCcTensor g 0 4 :=
-    domDomCongrSection (I := I) g fourTraceCyclePerm123 Z
+    domDomCongrSection (I := I) g perm40231 Z
   let Z2 : SmoothCcTensor g 0 4 :=
-    domDomCongrSection (I := I) g fourTraceSwap13Perm Z
+    domDomCongrSection (I := I) g perm40321 Z
   let Z3 : SmoothCcTensor g 0 4 :=
-    domDomCongrSection (I := I) g fourTraceDoubleTranspositionPerm Z
+    domDomCongrSection (I := I) g perm42301 Z
   have h1 := reindexCoefficientInputSlots_operatorFieldApplication_eq (I := I) (M := M) g 4
-    (cometricDoubleTraceCoefficient (I := I) (M := M) g gm)
-    fourTraceCyclePerm123 Z Z1
+    (pureTrace g gm 2)
+    perm40231 Z Z1
     (fun y => domDomCongrSection_unitModel (I := I) g
-      fourTraceCyclePerm123 Z y) x
+      perm40231 Z y) x
   have h2 := reindexCoefficientInputSlots_operatorFieldApplication_eq (I := I) (M := M) g 4
-    (cometricDoubleTraceCoefficient (I := I) (M := M) g gm)
-    fourTraceSwap13Perm Z Z2
+    (pureTrace g gm 2)
+    perm40321 Z Z2
     (fun y => domDomCongrSection_unitModel (I := I) g
-      fourTraceSwap13Perm Z y) x
+      perm40321 Z y) x
   have h3 := reindexCoefficientInputSlots_operatorFieldApplication_eq (I := I) (M := M) g 4
-    (cometricDoubleTraceCoefficient (I := I) (M := M) g gm)
-    fourTraceDoubleTranspositionPerm Z Z3
+    (pureTrace g gm 2)
+    perm42301 Z Z3
     (fun y => domDomCongrSection_unitModel (I := I) g
-      fourTraceDoubleTranspositionPerm Z y) x
-  rw [ricciCometricFourTraceCastG0_eq_reindex_combination]
+      perm42301 Z y) x
+  rw [ricciCometricFourTraceCastG0, ricciFourTraceCombination]
   simp only [operatorFieldApplication_smul_left, operatorFieldApplication_add_left, operatorFieldApplication_sub_left]
   rw [ricUnit_smul, ricUnit_sub, ricUnit_sub, ricUnit_add]
   simp only [smul_apply,
@@ -1457,16 +1147,16 @@ theorem ricFour_eval (g gm : SmoothRiemannianMetric I M)
   change _ = (1 / 2 : Real) *
     (unitModel (I := I) (M := M) g 2
         (operatorFieldApply (I := I) (M := M) g 4 2
-          (cometricDoubleTraceCoefficient (I := I) (M := M) g gm) Z1) x v +
+          (pureTrace g gm 2) Z1) x v +
       unitModel (I := I) (M := M) g 2
         (operatorFieldApply (I := I) (M := M) g 4 2
-          (cometricDoubleTraceCoefficient (I := I) (M := M) g gm) Z2) x v -
+          (pureTrace g gm 2) Z2) x v -
       unitModel (I := I) (M := M) g 2
         (operatorFieldApply (I := I) (M := M) g 4 2
-          (cometricDoubleTraceCoefficient (I := I) (M := M) g gm) Z) x v -
+          (pureTrace g gm 2) Z) x v -
       unitModel (I := I) (M := M) g 2
         (operatorFieldApply (I := I) (M := M) g 4 2
-          (cometricDoubleTraceCoefficient (I := I) (M := M) g gm) Z3) x v)
+          (pureTrace g gm 2) Z3) x v)
   rw [h1, h2, h3]
 
 omit [SigmaCompactSpace M] in
@@ -1531,7 +1221,7 @@ theorem ricciCovariantDerivativeConnectionDifference_raw_expansion (g gm : Smoot
             tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g x i x),
             v 0, v 1] : Fin 4 → E)
-          (fourTraceCyclePerm123 k)) =
+          (perm40231 k)) =
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
             (metricComparisonEndomorphismField (I := I) (M := M) g gm x
               (smoothOrthoFrame (I := I) g x i x)),
@@ -1548,7 +1238,7 @@ theorem ricciCovariantDerivativeConnectionDifference_raw_expansion (g gm : Smoot
             tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g x i x),
             v 0, v 1] : Fin 4 → E)
-          (fourTraceSwap13Perm k)) =
+          (perm40321 k)) =
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x
             (metricComparisonEndomorphismField (I := I) (M := M) g gm x
               (smoothOrthoFrame (I := I) g x i x)),
@@ -1565,7 +1255,7 @@ theorem ricciCovariantDerivativeConnectionDifference_raw_expansion (g gm : Smoot
             tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g x i x),
             v 0, v 1] : Fin 4 → E)
-          (fourTraceDoubleTranspositionPerm k)) =
+          (perm42301 k)) =
         ![v 0, v 1,
           tangentSpaceModelContinuousLinearEquiv (I := I) x
             (metricComparisonEndomorphismField (I := I) (M := M) g gm x
@@ -1599,8 +1289,8 @@ private lemma ricW_symm (g : SmoothRiemannianMetric I M)
       unitModel (I := I) (M := M) g 2 W x
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x v,
           tangentSpaceModelContinuousLinearEquiv (I := I) x u] := by
-  have huv := unitModel_eq_ccTensorBilin_local (I := I) (M := M) g W x u v
-  have hvu := unitModel_eq_ccTensorBilin_local (I := I) (M := M) g W x v u
+  have huv := unitModel_eq_ccTensorBilin (I := I) (M := M) g W x u v
+  have hvu := unitModel_eq_ccTensorBilin (I := I) (M := M) g W x v u
   simpa only [tangentSpaceModelContinuousLinearEquiv_apply] using
     huv.trans ((hWsymm x u v).trans hvu.symm)
 
@@ -1743,7 +1433,7 @@ private lemma ricMove2 (g gm : SmoothRiemannianMetric I M)
     Wm.curryLeft r
   let Bm : ContinuousMultilinearMap Real
       (fun _ : Fin 1 => TangentSpace I x) Real :=
-    (((Dm.domDomCongr fourTraceDoubleTranspositionPerm).curryLeft u).curryLeft v).curryLeft r
+    (((Dm.domDomCongr perm42301).curryLeft u).curryLeft v).curryLeft r
   have horth : ∀ i j, g.inner x (e i) (e j) =
       if i = j then (1 : Real) else 0 :=
     fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
@@ -1754,7 +1444,7 @@ private lemma ricMove2 (g gm : SmoothRiemannianMetric I M)
   have hAm (q : TangentSpace I x) : Am ![q] = Wm ![r, q] := by
     rfl
   have hBm (q : TangentSpace I x) : Bm ![q] = Dm ![r, q, u, v] := by
-    change Dm (fun i => ![u, v, r, q] (fourTraceDoubleTranspositionPerm i)) =
+    change Dm (fun i => ![u, v, r, q] (perm42301 i)) =
       Dm ![r, q, u, v]
     congr 1
     funext k

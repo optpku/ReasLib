@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.PrincipalDefect
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.CurvatureBounds
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.TopDeviationBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
 
 set_option autoImplicit false
@@ -67,7 +73,7 @@ theorem top_path_h1_uniform
                 Clow *
                   ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
   obtain ⟨ρ, Cdev, hρ, hCdev, hdev⟩ :=
-    top_path_dev_uniform (I := I) (M := M) hDim gBase hΛ
+    principalDefect_average_h2_uniform (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldApplication_h23_uniform (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Clow, hClow, hlow⟩ :=

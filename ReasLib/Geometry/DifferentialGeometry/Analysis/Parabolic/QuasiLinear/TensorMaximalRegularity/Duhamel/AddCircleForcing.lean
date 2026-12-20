@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleMultiplication
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivativeComposition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleDifferentiation
@@ -370,6 +376,7 @@ private theorem compLpL_add_apply_ae
     with t ha hA hB
   rw [ha, Pi.add_apply, hA, hB]
 
+set_option maxHeartbeats 300000 in
 private theorem parameterDerivativeDuhamelForcing_apply_ae
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
@@ -434,6 +441,7 @@ private theorem parameterDerivative_duhamel_vector_field_apply_ae
   rw [hV] at h
   exact h.symm
 
+set_option maxHeartbeats 300000 in
 theorem parameterDerivativeDuhamelForcing_ae_eq
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

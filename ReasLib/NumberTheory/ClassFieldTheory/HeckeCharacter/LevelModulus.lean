@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.CuspForms.LevelForms
 import ReasLib.RepresentationTheory.Weil.CompactLift.BranchingPeriod
 import ReasLib.RepresentationTheory.Weil.DualPair.ModularDataDecay

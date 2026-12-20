@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -105,13 +107,13 @@ private lemma reindexedEdgeIncMatrix_apply_eq_indicator (v : V) (j : Fin (Nat.ca
   · have hinc :
         (((Finite.equivFin G.edgeSet).symm j : G.edgeSet) : Sym2 V) ∈ G.incidenceSet v := by
       simpa [SimpleGraph.edge_mem_incidenceSet_iff] using h
-    rw [if_pos h]
+    rw [ite_eq_left h]
     simpa [SimpleGraph.edgeIncMatrix, Matrix.submatrix_apply] using
       G.incMatrix_of_mem_incidenceSet (R := ℤ) hinc
   · have hinc :
         (((Finite.equivFin G.edgeSet).symm j : G.edgeSet) : Sym2 V) ∉ G.incidenceSet v := by
       simpa [SimpleGraph.edge_mem_incidenceSet_iff] using h
-    rw [if_neg h]
+    rw [ite_eq_right h]
     simpa [SimpleGraph.edgeIncMatrix, Matrix.submatrix_apply] using
       G.incMatrix_of_notMem_incidenceSet (R := ℤ) hinc
 

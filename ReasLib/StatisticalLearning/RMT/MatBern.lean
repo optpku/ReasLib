@@ -2,6 +2,7 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 import ReasLib.StatisticalLearning.RMT.Lieb
 import ReasLib.MeasureTheory.Measure.Measurability
@@ -1287,7 +1288,7 @@ lemma matrixLargestEigenvalue_of_isHermitian {n : ℕ} (hn : 0 < n)
     matrixLargestEigenvalue hn A =
       hA.eigenvalues₀ ⟨0, by simpa using hn⟩ := by
   unfold matrixLargestEigenvalue
-  rw [dif_pos hA]
+  rw [dite_eq_left hA]
 
 omit [MeasurableSpace Ω] in
 /-- The trace exponential dominates the exponential of the largest eigenvalue. -/

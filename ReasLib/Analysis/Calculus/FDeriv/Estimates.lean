@@ -2,6 +2,7 @@
 Copyright (c) 2023 Chenyi Li. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Ziyu Wang, Zaiwen Wen, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 module
 
@@ -12,7 +13,10 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.LinearAlgebra.Basis.Defs
-public import Mathlib.Topology.Algebra.Module.Equiv
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic

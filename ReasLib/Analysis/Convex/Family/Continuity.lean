@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Guangxuan Pan, Siyuan Shao, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -427,7 +428,7 @@ theorem continuousOn_prod_of_intrinsicInterior_eq_of_dense {T : Type*}
       ((continuous_fst.comp continuous_subtype_val).subtype_mk
         (fun q : (C ×ˢ (univ : Set T)) => subset_affineSpan ℝ C q.2.1))).prodMk
       (continuous_snd.comp continuous_subtype_val)
-  rw [continuousOn_iff_continuous_restrict]
+  rw [continuousOn_iff_continuous_domRestrict]
   have hcomp := hmodel.comp_continuous hlift (fun q => by
     refine ⟨?_, mem_univ _⟩
     change g (φ ⟨q.1.1, subset_affineSpan ℝ C q.2.1⟩) ∈ C

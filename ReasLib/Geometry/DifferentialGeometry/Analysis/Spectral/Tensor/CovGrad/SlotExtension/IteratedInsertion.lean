@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
 open DifferentialGeometry.Analysis.Spectral
@@ -51,7 +57,7 @@ theorem slotExtIter_apply (g : SmoothRiemannianMetric I M) (s w : ℕ)
     (show Tensor0SSpace ((s + 1) + w) I x →L[ℝ]
         Tensor0SSpace ((s + 1) + w) I x from
       (slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) w
-        (endoSlotZeroCcTensor (I := I) (M := M) g s Λ)).toSection x) A =
+        (slotInsertEndoCc (I := I) (M := M) g s Λ)).toSection x) A =
       slotInsertEndomorphism (I := I) (M := M) ((s + 1) + w) ⟨w, by omega⟩ x (Λ x) A := by
   induction w with
   | zero =>
@@ -61,7 +67,7 @@ theorem slotExtIter_apply (g : SmoothRiemannianMetric I M) (s w : ℕ)
           (show Tensor0SSpace ((s + 1) + w) I x →L[ℝ]
               Tensor0SSpace ((s + 1) + w) I x from
             (slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) w
-              (endoSlotZeroCcTensor (I := I) (M := M) g s Λ)).toSection x) A = _
+              (slotInsertEndoCc (I := I) (M := M) g s Λ)).toSection x) A = _
       change _ =
         (slotInsertEndomorphism (I := I) (M := M) (((s + 1) + w) + 1)
           (⟨w, by omega⟩ : Fin ((s + 1) + w)).succ x (Λ x)) A
@@ -83,7 +89,7 @@ theorem app_slotExt_apply (g : SmoothRiemannianMetric I M) (s w : ℕ)
     (W : SmoothCcTensor g 0 ((s + 1) + w)) (x : M) (d : Tensor0SSpace 0 I x) :
     (ccOperatorFieldComp (I := I) (M := M) g 0 ((s + 1) + w) ((s + 1) + w)
       (slotExtendIter (I := I) (M := M) g (s + 1) (s + 1) w
-        (endoSlotZeroCcTensor (I := I) (M := M) g s Λ)) W).toSection x d =
+        (slotInsertEndoCc (I := I) (M := M) g s Λ)) W).toSection x d =
       slotInsertEndomorphism (I := I) (M := M) ((s + 1) + w) ⟨w, by omega⟩ x (Λ x)
         (W.toSection x d) := by
   rw [operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply]

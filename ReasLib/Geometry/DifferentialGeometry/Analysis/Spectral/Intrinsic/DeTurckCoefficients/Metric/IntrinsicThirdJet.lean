@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RawComponentIdentification
@@ -677,7 +683,7 @@ theorem metricJet2_intrinsic
     chartImage_pouTsupport_subset_interior_target (I := I) (M := M) α
       ⟨b, hb, rfl⟩
   have hyK : toEuclidean (E := E) (extChartAt I α b) ∈
-      chartPouKernel (I := I) (M := M) α := by
+      chartCutoffSupport (I := I) (M := M) α := by
     exact ⟨extChartAt I α b, ⟨b, hb, rfl⟩, rfl⟩
   have hb_pre :
       (extChartAt I α).symm
@@ -760,7 +766,7 @@ theorem metricJet3_intrinsic
     chartImage_pouTsupport_subset_interior_target (I := I) (M := M) α
       ⟨b, hb, rfl⟩
   have hyK : toEuclidean (E := E) (extChartAt I α b) ∈
-      chartPouKernel (I := I) (M := M) α := by
+      chartCutoffSupport (I := I) (M := M) α := by
     exact ⟨extChartAt I α b, ⟨b, hb, rfl⟩, rfl⟩
   have hb_pre :
       (extChartAt I α).symm

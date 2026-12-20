@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,11 +12,6 @@ public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
-public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence.Flat
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension.BaseChange.InternalHom
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension.Composition
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Coextension.Shift
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Equivalence
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.UpperShriek.BaseChange
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Composition

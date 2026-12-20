@@ -2,18 +2,22 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Triangulated
+public import ReasLib.CategoryTheory.ShortComplex.Admissible
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialGraded.TensorWithObject
-public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.Homotopy
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Shift.Category
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Shift.GradedHom
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Triangulated
+public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.Homotopy.Comparison
+public import Mathlib.Algebra.Homology.DerivedCategory.Fractions
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import Mathlib.Algebra.Homology.DerivedCategory.Linear
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Biproduct
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
 
 /-!

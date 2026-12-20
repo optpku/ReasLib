@@ -1,12 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.Application
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredTrilinear
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -34,112 +38,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem jointTotalSpace0S_add_local {d : ℕ} {S : Set ℝ}
-    (A B : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace d I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (A p)) ((Set.univ : Set M) ×ˢ S))
-    (hB : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (B p))
-          ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (A p + B p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SBundle.Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.add hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_add (A p) (B p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_add
-      (A p₀) (B p₀)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem jointTotalSpace0S_sub_local {d : ℕ} {S : Set ℝ}
-    (A B : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace d I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (A p)) ((Set.univ : Set M) ×ˢ S))
-    (hB : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (B p))
-          ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (A p - B p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SBundle.Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hB' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hB p₀ hp₀)
-  refine (hA'.2.sub hB'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_sub (A p) (B p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_sub
-      (A p₀) (B p₀)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem jointTotalSpace0S_smulFun_local {d : ℕ} {S : Set ℝ}
-    {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f)
-    (A : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace d I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (A p))
-          ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel d ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel d ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z) p.1 (f p.2 • A p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) d
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (Tensor0SBundle.Tensor0SModel d ℝ E)
-    (fun z : M => Tensor0SBundle.Tensor0SSpace d I z) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace (F := Tensor0SBundle.Tensor0SModel d ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace d I z)).mp (hA p₀ hp₀)
-  have hfm : ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ (fun p : M × ℝ => f p.2) :=
-    hf.contMDiff.comp contMDiff_snd
-  have hfj : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
-      (fun p : M × ℝ => f p.2) ((Set.univ : Set M) ×ˢ S) p₀ :=
-    (hfm.contMDiffAt).contMDiffWithinAt
-  refine (hfj.smul hA'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by rw [he]; exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hx
-    exact (e.linear ℝ hx).map_smul (f p.2) (A p)
-  · exact (e.linear ℝ (by rw [he, ← hx₀]; exact mem_baseSet_trivializationAt _ _ x₀)).map_smul
-      (f p₀.2) (A p₀)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -236,11 +134,11 @@ private theorem metricPerturbationPath_chartDeTurckVFComp_jointContMDiffOn
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg α k (extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
   have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' α
   have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
       (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     refine ContMDiffOn.prodMk contMDiffOn_snd ?_
     exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_fst (fun p hp => hp.1)
   intro p hp
@@ -257,7 +155,7 @@ private theorem metricPerturbationPath_chartDeTurckVFComp_jointContMDiffOn
     hentry.contMDiffAt
   have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ × E)) ∞
       (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) p := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') p := by
     have hm := hmove p ⟨hx, hs⟩
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
     exact hm
@@ -279,16 +177,16 @@ private theorem deTurckVFChartLocal_metricPerturbationPath_jointContMDiffOn
           PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg α k (extChartAt I α p.1) •
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
   classical
   have hcoeff : ∀ k : Fin (Module.finrank ℝ E),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
         (fun p : M × ℝ => PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg α k (extChartAt I α p.1))
-        ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
+        ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') :=
     fun k => metricPerturbationPath_chartDeTurckVFComp_jointContMDiffOn (I := I) g₀ T T' hδ hδ' g_bg α k
   set e := trivializationAt E (TangentSpace I) α with he
-  have hcoord_eq : ∀ q ∈ (chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ'),
+  have hcoord_eq : ∀ q ∈ (chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ',
       (e ⟨q.1, ∑ k : Fin (Module.finrank ℝ E),
           PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg α k (extChartAt I α q.1) •
@@ -314,7 +212,7 @@ private theorem deTurckVFChartLocal_metricPerturbationPath_jointContMDiffOn
           PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg α k (extChartAt I α q.1) •
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k q.1⟩).2)
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     refine ContMDiffOn.congr ?_ hcoord_eq
     refine contMDiffOn_finsetSum (fun k _ => ?_)
     exact (hcoeff k).smul contMDiffOn_const
@@ -337,11 +235,11 @@ theorem deTurckVF_metricPerturbationPath_jointContMDiffOn
       (fun p : M × ℝ => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) p.1
         ((PDE.DeTurck.deTurckVF (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg :
           Π b : M, TangentSpace I b) p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') := by
   intro p hp
   obtain ⟨_, hps⟩ := hp
   have hlocal := deTurckVFChartLocal_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' g_bg p.1
-  have heqOn : ∀ q ∈ (chartAt H p.1).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ'),
+  have heqOn : ∀ q ∈ (chartAt H p.1).source ×ˢ metricPerturbationPathDomain δ δ',
       TotalSpace.mk' E (E := fun z : M => TangentSpace I z) q.1
           (∑ k : Fin (Module.finrank ℝ E),
             PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
@@ -356,11 +254,11 @@ theorem deTurckVF_metricPerturbationPath_jointContMDiffOn
       exact hqx
     rw [PDE.DeTurck.deTurckVF_apply_eq_chartDeTurckVFComp_sum (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg p.1 hqgood]
-  have hpmem : p ∈ (chartAt H p.1).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hpmem : p ∈ (chartAt H p.1).source ×ˢ metricPerturbationPathDomain δ δ' :=
     ⟨mem_chart_source H p.1, hps⟩
-  have hnhd : (chartAt H p.1).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ') ∈
-      nhdsWithin p ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
-    refine mem_nhdsWithin.mpr ⟨(chartAt H p.1).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ'),
+  have hnhd : (chartAt H p.1).source ×ˢ metricPerturbationPathDomain δ δ' ∈
+      nhdsWithin p ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') := by
+    refine mem_nhdsWithin.mpr ⟨(chartAt H p.1).source ×ˢ metricPerturbationPathDomain δ δ',
       (chartAt H p.1).open_source.prod metricPerturbationPathDomain_isOpen, hpmem, fun q hq => hq.1⟩
   have hlocalAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : M × ℝ => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) q.1
@@ -368,7 +266,7 @@ theorem deTurckVF_metricPerturbationPath_jointContMDiffOn
           PDE.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' q.2) g_bg p.1 k (extChartAt I p.1 q.1) •
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p.1 k q.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) p :=
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') p :=
     (hlocal p hpmem).mono_of_mem_nhdsWithin hnhd
   refine hlocalAt.congr_of_eventuallyEq ?_ (heqOn p hpmem).symm
   filter_upwards [hnhd] with q hq using (heqOn q hq).symm
@@ -385,7 +283,6 @@ private noncomputable def covGradCcTensor02SymmValue (g₀ : SmoothRiemannianMet
     (covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ V)).toSection x)
     (unitTensor (I := I) (M := M) x)
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem covGradCcTensor02SymmValue_contMDiff (g₀ : SmoothRiemannianMetric I M)
@@ -399,7 +296,6 @@ private theorem covGradCcTensor02SymmValue_contMDiff (g₀ : SmoothRiemannianMet
     (unitZeroSec (I := I) (M := M)).contMDiff
   refine h.congr (fun x => ?_)
   rfl
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -418,7 +314,6 @@ private theorem covGradCcTensor02SymmValue_convexPerturbation (g₀ : SmoothRiem
     SmoothCcTensor.toSection_smul]
   rfl
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem covGradCcTensor02SymmValueFam_jointContMDiffOn (g₀ : SmoothRiemannianMetric I M)
@@ -431,31 +326,23 @@ private theorem covGradCcTensor02SymmValueFam_jointContMDiffOn (g₀ : SmoothRie
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 3 ℝ E)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1
         (covGradCcTensor02SymmValue (I := I) g₀ (convexPerturbation (I := I) g₀ T T' p.2) p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') := by
   have hP' : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 3 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 3 ℝ E)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1
         (covGradCcTensor02SymmValue (I := I) g₀ T' p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') :=
     (covGradCcTensor02SymmValue_contMDiff (I := I) g₀ T').comp_contMDiffOn contMDiffOn_fst
   have hP : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 3 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 3 ℝ E)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1
         (covGradCcTensor02SymmValue (I := I) g₀ T p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') :=
     (covGradCcTensor02SymmValue_contMDiff (I := I) g₀ T).comp_contMDiffOn contMDiffOn_fst
-  have hone : ContDiff ℝ ∞ (fun s : ℝ => 1 - s) := contDiff_const.sub contDiff_id
-  have hids : ContDiff ℝ ∞ (fun s : ℝ => s) := contDiff_id
-  have h1 := jointTotalSpace0S_smulFun_local (I := I) (d := 3)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) hone
-    (fun p : M × ℝ => covGradCcTensor02SymmValue (I := I) g₀ T' p.1) hP'
-  have h2 := jointTotalSpace0S_smulFun_local (I := I) (d := 3)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) hids
-    (fun p : M × ℝ => covGradCcTensor02SymmValue (I := I) g₀ T p.1) hP
-  have hsum := jointTotalSpace0S_add_local (I := I) (d := 3)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (fun p : M × ℝ => (1 - p.2) • covGradCcTensor02SymmValue (I := I) g₀ T' p.1)
-    (fun p : M × ℝ => p.2 • covGradCcTensor02SymmValue (I := I) g₀ T p.1) h1 h2
+  have h1 := ContMDiffOn.smul_bundle (b := Prod.fst)
+    ((contMDiffOn_const (c := (1 : ℝ))).sub contMDiffOn_snd) hP'
+  have h2 := ContMDiffOn.smul_bundle (b := Prod.fst) contMDiffOn_snd hP
+  have hsum := ContMDiffOn.add_bundle (b := Prod.fst) h1 h2
   refine hsum.congr (fun p _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 3 ℝ E)
     (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1 t) ?_
@@ -481,7 +368,6 @@ private theorem connectionDifference_split_middle (gA gC gB : SmoothRiemannianMe
   rw [hσx] at h1 h2 h3
   rw [h1, h2, h3]
   exact (sub_add_sub_cancel _ _ _).symm
-
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -509,7 +395,7 @@ private theorem metricConnectionDifferenceLowered_fixedPair_affine (g₀ : Smoot
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
     (gB : SmoothRiemannianMetric I M) {s : ℝ}
-    (hs : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) (x : M) :
+    (hs : s ∈ metricPerturbationPathDomain δ δ') (x : M) :
     metricConnectionDifferenceLoweredFib (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ gB x =
       metricConnectionDifferenceLoweredFib (I := I) g₀ g₀ gB x
         + (1 - s) • ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T' g₀ gB x
@@ -540,7 +426,7 @@ theorem metricConnectionDifferenceLowered_selfFam_jointContMDiffOn
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1
         (metricConnectionDifferenceLoweredFib (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') := by
   classical
   set Vfam : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace 3 I p.1 :=
     fun p => covGradCcTensor02SymmValue (I := I) g₀ (convexPerturbation (I := I) g₀ T T' p.2) p.1
@@ -548,38 +434,16 @@ theorem metricConnectionDifferenceLowered_selfFam_jointContMDiffOn
   have hV : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 3 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 3 ℝ E)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1 (Vfam p))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') :=
     covGradCcTensor02SymmValueFam_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
   have hU1 := domDomCongrField_jointContMDiffOn (I := I) firstOrderLowerSwapPermA
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) Vfam hV
+    (S := metricPerturbationPathDomain δ δ') Vfam hV
   have hU3 := domDomCongrField_jointContMDiffOn (I := I) firstOrderLowerSwapPermC
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) Vfam hV
-  have hsum := jointTotalSpace0S_add_local (I := I) (d := 3)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (fun p : M × ℝ => Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := p.1)
-      (ContinuousMultilinearMap.domDomCongr firstOrderLowerSwapPermA
-        (Tensor0SBundle.Tensor0SSpace.toModel (Vfam p))))
-    Vfam hU1 hV
-  have hsub := jointTotalSpace0S_sub_local (I := I) (d := 3)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (fun p : M × ℝ =>
-      Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := p.1)
-        (ContinuousMultilinearMap.domDomCongr firstOrderLowerSwapPermA
-          (Tensor0SBundle.Tensor0SSpace.toModel (Vfam p))) + Vfam p)
-    (fun p : M × ℝ => Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := p.1)
-      (ContinuousMultilinearMap.domDomCongr firstOrderLowerSwapPermC
-        (Tensor0SBundle.Tensor0SSpace.toModel (Vfam p))))
+    (S := metricPerturbationPathDomain δ δ') Vfam hV
+  have hsum := ContMDiffOn.add_bundle (b := Prod.fst) hU1 hV
+  have hsub := ContMDiffOn.sub_bundle (b := Prod.fst)
     hsum hU3
-  have hhalf := jointTotalSpace0S_smulFun_local (I := I) (d := 3)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (f := fun _ : ℝ => (1 / 2 : ℝ)) contDiff_const
-    (fun p : M × ℝ =>
-      (Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := p.1)
-          (ContinuousMultilinearMap.domDomCongr firstOrderLowerSwapPermA
-            (Tensor0SBundle.Tensor0SSpace.toModel (Vfam p))) + Vfam p) -
-        Tensor0SBundle.Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := p.1)
-          (ContinuousMultilinearMap.domDomCongr firstOrderLowerSwapPermC
-            (Tensor0SBundle.Tensor0SSpace.toModel (Vfam p))))
+  have hhalf := ContMDiffOn.smul_bundle (b := Prod.fst) (f := fun _ => (1 / 2 : ℝ)) contMDiffOn_const
     hsub
   refine hhalf.congr (fun p hp => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 3 ℝ E)
@@ -652,53 +516,35 @@ theorem metricConnectionDifferenceLowered_bgFam_jointContMDiffOn
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1
         (metricConnectionDifferenceLoweredFib (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g_bg p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') := by
   classical
   have hself := metricConnectionDifferenceLowered_selfFam_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
   have hfix0 : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 3 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 3 ℝ E)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1
         (metricConnectionDifferenceLoweredFib (I := I) g₀ g₀ g_bg p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') :=
     (metricConnectionDifferenceLoweredFib_contMDiff (I := I) g₀ g₀ g_bg).comp_contMDiffOn contMDiffOn_fst
   have hfixT' : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 3 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 3 ℝ E)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1
         (ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T' g₀ g_bg p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') :=
     (ccBilinConnectionDifferenceLoweredFib_contMDiff (I := I) g₀ T' g₀ g_bg).comp_contMDiffOn contMDiffOn_fst
   have hfixT : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 3 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 3 ℝ E)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace 3 I z) p.1
         (ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T g₀ g_bg p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :=
+      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain δ δ') :=
     (ccBilinConnectionDifferenceLoweredFib_contMDiff (I := I) g₀ T g₀ g_bg).comp_contMDiffOn contMDiffOn_fst
-  have hone : ContDiff ℝ ∞ (fun s : ℝ => 1 - s) := contDiff_const.sub contDiff_id
-  have hids : ContDiff ℝ ∞ (fun s : ℝ => s) := contDiff_id
-  have h1 := jointTotalSpace0S_smulFun_local (I := I) (d := 3)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) hone
-    (fun p : M × ℝ => ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T' g₀ g_bg p.1) hfixT'
-  have h2 := jointTotalSpace0S_smulFun_local (I := I) (d := 3)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) hids
-    (fun p : M × ℝ => ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T g₀ g_bg p.1) hfixT
-  have hsum1 := jointTotalSpace0S_add_local (I := I) (d := 3)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (fun p : M × ℝ => metricConnectionDifferenceLoweredFib (I := I) g₀ g₀ g_bg p.1)
-    (fun p : M × ℝ => (1 - p.2) • ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T' g₀ g_bg p.1)
+  have h1 := ContMDiffOn.smul_bundle (b := Prod.fst)
+    ((contMDiffOn_const (c := (1 : ℝ))).sub contMDiffOn_snd) hfixT'
+  have h2 := ContMDiffOn.smul_bundle (b := Prod.fst) contMDiffOn_snd hfixT
+  have hsum1 := ContMDiffOn.add_bundle (b := Prod.fst)
     hfix0 h1
-  have hsum2 := jointTotalSpace0S_add_local (I := I) (d := 3)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (fun p : M × ℝ => metricConnectionDifferenceLoweredFib (I := I) g₀ g₀ g_bg p.1 +
-      (1 - p.2) • ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T' g₀ g_bg p.1)
-    (fun p : M × ℝ => p.2 • ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T g₀ g_bg p.1)
+  have hsum2 := ContMDiffOn.add_bundle (b := Prod.fst)
     hsum1 h2
-  have hsum3 := jointTotalSpace0S_add_local (I := I) (d := 3)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
-    (fun p : M × ℝ => metricConnectionDifferenceLoweredFib (I := I)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) g₀ p.1)
-    (fun p : M × ℝ => metricConnectionDifferenceLoweredFib (I := I) g₀ g₀ g_bg p.1 +
-        (1 - p.2) • ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T' g₀ g_bg p.1 +
-      p.2 • ccBilinConnectionDifferenceLoweredFib (I := I) g₀ T g₀ g_bg p.1)
+  have hsum3 := ContMDiffOn.add_bundle (b := Prod.fst)
     hself hsum2
   refine hsum3.congr (fun p hp => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 3 ℝ E)

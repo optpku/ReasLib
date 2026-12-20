@@ -1,5 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
+import ReasLib.MeasureTheory.Measure.Haar.Average
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Oscillation.BMO
 
 /-!
@@ -293,76 +301,8 @@ lemma abs_subballAverage_sub_ballAverage_le
     |⨍ z in Metric.ball c s, u z ∂volume - ⨍ z in Metric.ball x r, u z ∂volume| ≤
       (r / s) ^ d * (⨍ z in Metric.ball x r, ‖u z - ⨍ w in Metric.ball x r, u w ∂volume‖
         ∂volume) := by
-  let S : Set E := Metric.ball c s
-  let B : Set E := Metric.ball x r
-  let avg : ℝ := ⨍ w in B, u w ∂volume
-  have hSfin : volume S ≠ ∞ := measure_ball_lt_top.ne
-  have hBfin : volume B ≠ ∞ := measure_ball_lt_top.ne
-  have hS0 : volume S ≠ 0 := (measure_ball_pos volume c hs).ne'
-  have hB0 : volume B ≠ 0 := (measure_ball_pos volume x hr).ne'
-  have hSreal0 : volume.real S ≠ 0 := (MeasureTheory.measureReal_ne_zero_iff hSfin).2 hS0
-  have hBreal0 : volume.real B ≠ 0 := (MeasureTheory.measureReal_ne_zero_iff hBfin).2 hB0
-  have hSreal_pos : 0 < volume.real S := by
-    rwa [lt_iff_le_and_ne, and_iff_right MeasureTheory.measureReal_nonneg, ne_eq, eq_comm]
-  have huS_int : IntegrableOn u S volume := hu_int.mono_set hsub
-  have hdiff :
-      (⨍ z in S, u z ∂volume) - avg = ⨍ z in S, (u z - avg) ∂volume := by
-    rw [MeasureTheory.setAverage_eq (μ := volume) (f := u) (s := S),
-      MeasureTheory.setAverage_eq (μ := volume) (f := fun z => u z - avg) (s := S)]
-    rw [integral_sub huS_int (integrableOn_const hSfin),
-      MeasureTheory.setIntegral_const avg]
-    simp [smul_eq_mul]
-    field_simp [hSreal0]
-  have hnorm :
-      |⨍ z in S, (u z - avg) ∂volume|
-        ≤ ⨍ z in S, |u z - avg| ∂volume := by
-    have hnorm' :
-        |∫ z in S, (u z - avg) ∂volume| ≤ ∫ z in S, |u z - avg| ∂volume := by
-      simpa [Real.norm_eq_abs, avg] using
-        (norm_integral_le_integral_norm (fun z => u z - avg) :
-          ‖∫ z in S, (u z - avg) ∂volume‖ ≤ ∫ z in S, ‖u z - avg‖ ∂volume)
-    have hSreal_inv_nonneg : 0 ≤ (volume.real S)⁻¹ := by positivity
-    have hnorm'' := mul_le_mul_of_nonneg_left hnorm' hSreal_inv_nonneg
-    calc
-      |⨍ z in S, (u z - avg) ∂volume|
-          = (volume.real S)⁻¹ * |∫ z in S, (u z - avg) ∂volume| := by
-              rw [MeasureTheory.setAverage_eq, smul_eq_mul, abs_mul, abs_inv,
-                abs_of_nonneg MeasureTheory.measureReal_nonneg]
-      _ ≤ (volume.real S)⁻¹ * ∫ z in S, |u z - avg| ∂volume := hnorm''
-      _ = ⨍ z in S, |u z - avg| ∂volume := by
-            rw [MeasureTheory.setAverage_eq, smul_eq_mul]
-  have habsB_int : IntegrableOn (fun z => |u z - avg|) B volume := by
-    change Integrable (fun z => ‖u z - avg‖) (volume.restrict B)
-    exact (hu_int.sub (integrableOn_const hBfin)).norm
-  have hmono :
-      ∫ z in S, |u z - avg| ∂volume ≤ ∫ z in B, |u z - avg| ∂volume := by
-    exact MeasureTheory.setIntegral_mono_set habsB_int
-      (Filter.Eventually.of_forall fun z => abs_nonneg (u z - avg))
-      (Filter.Eventually.of_forall hsub)
-  have hvol :
-      volume.real B = (r / s) ^ d * volume.real S := by
-    rw [show B = Metric.ball x r by rfl, show S = Metric.ball c s by rfl]
-    rw [volumeReal_ball_eq x hr, volumeReal_ball_eq c hs]
-    rw [div_pow]
-    field_simp [pow_ne_zero _ (ne_of_gt hs)]
-  calc
-    |⨍ z in S, u z ∂volume - avg|
-        = |⨍ z in S, (u z - avg) ∂volume| := by rw [hdiff]
-    _ ≤ ⨍ z in S, |u z - avg| ∂volume := hnorm
-    _ = (volume.real S)⁻¹ * ∫ z in S, |u z - avg| ∂volume := by
-      rw [MeasureTheory.setAverage_eq (μ := volume) (f := fun z => |u z - avg|) (s := S),
-        smul_eq_mul]
-    _ ≤ (volume.real S)⁻¹ * ∫ z in B, |u z - avg| ∂volume := by
-      gcongr
-    _ = (r / s) ^ d * ⨍ z in Metric.ball x r, ‖u z - ⨍ w in Metric.ball x r, u w ∂volume‖
-      ∂volume := by
-      have havg_eq : ⨍ z in Metric.ball x r, ‖u z - ⨍ w in Metric.ball x r, u w ∂volume‖ ∂volume =
-        (volume.real B)⁻¹ * ∫ z in B, |u z - avg| ∂volume := by
-        rw [MeasureTheory.setAverage_eq, smul_eq_mul]
-        congr 1 with z
-      rw [havg_eq, hvol, mul_inv]
-      have hrs : (r / s) ^ d ≠ 0 := pow_ne_zero d (div_ne_zero (ne_of_gt hr) (ne_of_gt hs))
-      field_simp [hSreal0, hrs]
+  simpa only [finrank_euclideanSpace_fin, Real.norm_eq_abs] using
+    hu_int.norm_setAverage_sub_setAverage_ball_le hr hs hsub
 
 /-- The average shift estimate: `|(u)_B - (u)_{6B}| ≤ 6^d * M`. -/
 lemma abs_ballAverage_sub_sixBallAverage_le
@@ -1442,143 +1382,20 @@ private lemma assigned_union_half_measure_real
   unfold Measure.real
   simpa only [UMu, ULam] using hreal
 
-private lemma closedBall_ae_eq_ball_of_pos_aux (x : E) {r : ℝ} (hr : 0 < r) :
-    Metric.closedBall x r =ᵐ[volume] Metric.ball x r := by
-  by_cases hd : d = 0
-  · subst hd
-    have hball : Metric.ball x r = Set.univ := by
-      ext y
-      have hyx : y = x := Subsingleton.elim _ _
-      simp [Metric.mem_ball, hyx, hr]
-    have hclosed : Metric.closedBall x r = Set.univ := by
-      ext y
-      have hyx : y = x := Subsingleton.elim _ _
-      simp [Metric.mem_closedBall, hyx, hr.le]
-    simp [hball, hclosed]
-  · have hdpos : 0 < d := Nat.pos_of_ne_zero hd
-    have : Nontrivial E := Module.nontrivial_of_finrank_pos (R := ℝ) (M := E) <| by
-      simpa [finrank_euclideanSpace] using hdpos
-    refine (ae_eq_of_subset_of_measure_ge Metric.ball_subset_closedBall ?_
-      measurableSet_ball.nullMeasurableSet measure_closedBall_lt_top.ne).symm
-    simpa using le_of_eq (Measure.addHaar_closedBall_eq_addHaar_ball (μ := volume) x r)
-
-private lemma setAverage_closedBall_eq_ball_of_pos_aux
-    {u : E → ℝ} (x : E) {r : ℝ} (hr : 0 < r) :
-    ⨍ z in Metric.closedBall x r, u z ∂volume =
-      ⨍ z in Metric.ball x r, u z ∂volume := by
-  exact MeasureTheory.setAverage_congr (closedBall_ae_eq_ball_of_pos_aux x hr)
-
-private lemma tendsto_dyadic_radius_nhdsWithin_zero_aux {ρ : ℝ} (hρ : 0 < ρ) :
-    Tendsto (fun n : ℕ => ρ / (2 : ℝ) ^ n) atTop (𝓝[>] 0) := by
-  refine (tendsto_nhdsWithin_iff).2 ?_
-  refine ⟨?_, Eventually.of_forall ?_⟩
-  · have hpow :
-        Tendsto (fun n : ℕ => ((1 / 2 : ℝ) ^ n)) atTop (𝓝 (0 : ℝ)) :=
-      tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
-    simpa [div_eq_mul_inv, one_div, inv_pow, mul_assoc, mul_left_comm, mul_comm] using
-      hpow.const_mul ρ
-  · intro n
-    show ρ / (2 : ℝ) ^ n ∈ Set.Ioi (0 : ℝ)
-    simpa [Set.mem_Ioi] using (show 0 < ρ / (2 : ℝ) ^ n by positivity)
-
-private lemma closedBall_subset_ball_of_mem_ball_half_aux
-    {x₀ x : E} {R r : ℝ}
-    (hx : x ∈ Metric.ball x₀ (R / 2)) (_hr : 0 ≤ r) (hrR : r ≤ R / 2) :
-    Metric.closedBall x r ⊆ Metric.ball x₀ R := by
-  intro z hz
-  have hx' : dist x x₀ < R / 2 := by simpa using hx
-  have hz' : dist z x ≤ r := by simpa using hz
-  refine Metric.mem_ball.mpr ?_
-  calc
-    dist z x₀ ≤ dist z x + dist x x₀ := dist_triangle _ _ _
-    _ < r + R / 2 := by linarith
-    _ ≤ R := by linarith
-
 private lemma ae_pointwise_gt_subset_badCenter
     {w : E → ℝ} {x₀ : E} {R lam : ℝ}
     (hR : 0 < R)
     (hw_int : IntegrableOn w (Metric.ball x₀ (6 * R)) volume) :
     {x ∈ Metric.ball x₀ R | w x > lam} ≤ᵐ[volume] JNBadCenterSet w x₀ R lam := by
-  let B : Set E := Metric.ball x₀ R
-  let outer : Set E := Metric.ball x₀ (6 * R)
-  let ρ : ℝ := R / 2
-  let f : E → ℝ := outer.indicator w
-  have hρ : 0 < ρ := by
-    dsimp [ρ]
-    positivity
-  have hB_meas : MeasurableSet B := measurableSet_ball
-  have hB_sub_outer : B ⊆ outer := by
-    simpa [B, outer] using
-      (Metric.ball_subset_ball (show R ≤ 6 * R by linarith) :
-        Metric.ball x₀ R ⊆ Metric.ball x₀ (6 * R))
-  have hf_int : Integrable f volume := by
-    exact hw_int.integrable_indicator measurableSet_ball
-  have hdiff_ae :
-      ∀ᵐ x ∂volume,
-        Tendsto (fun n : ℕ => ⨍ y in Metric.closedBall x (ρ / (2 : ℝ) ^ n), f y ∂volume)
-          atTop (𝓝 (f x)) := by
-    filter_upwards
-        [((IsUnifLocDoublingMeasure.vitaliFamily (μ := volume) (K := 0)).ae_tendsto_average
-          hf_int.locallyIntegrable)] with x hdx
-    exact Tendsto.comp hdx <|
-      IsUnifLocDoublingMeasure.tendsto_closedBall_filterAt (μ := volume) (K := 0)
-        (fun _ : ℕ => x) (fun n : ℕ => ρ / (2 : ℝ) ^ n)
-        (tendsto_dyadic_radius_nhdsWithin_zero_aux hρ)
-        (Eventually.of_forall fun n => by
-          exact Metric.mem_closedBall_self (x := x)
-            (by positivity : 0 ≤ 0 * (ρ / (2 : ℝ) ^ n)))
-  filter_upwards [hdiff_ae] with x hdx
-  intro hx_point
-  rcases hx_point with ⟨hxB, hx_gt⟩
-  have hx_outer : x ∈ outer := hB_sub_outer hxB
-  have hclosed_to_w :
-      Tendsto (fun n : ℕ => ⨍ y in Metric.closedBall x (ρ / (2 : ℝ) ^ n), f y ∂volume)
-        atTop (𝓝 (w x)) := by
-    simpa [f, outer, hx_outer] using hdx
-  have hevent :
-      ∀ᶠ n : ℕ in atTop,
-        lam < ⨍ y in Metric.closedBall x (ρ / (2 : ℝ) ^ n), f y ∂volume := by
-    exact hclosed_to_w.eventually (Ioi_mem_nhds hx_gt)
-  rcases hevent.exists with ⟨n, hn⟩
-  let r : ℝ := ρ / (2 : ℝ) ^ n
-  have hr_pos : 0 < r := by
-    dsimp [r]
-    positivity
-  have hr_le_R : r ≤ R := by
-    calc
-      r ≤ ρ := by
-        dsimp [r]
-        exact div_le_self hρ.le (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 2))
-      _ = R / 2 := by rfl
-      _ ≤ R := by linarith
-  have hx_threeR : x ∈ Metric.ball x₀ ((6 * R) / 2) := by
-    rw [Metric.mem_ball] at hxB ⊢
-    linarith
-  have hr_threeR : r ≤ (6 * R) / 2 := by
-    have hRhalf : R / 2 ≤ (6 * R) / 2 := by linarith
-    calc
-      r ≤ R / 2 := by
-        calc
-          r ≤ ρ := by
-            dsimp [r]
-            exact div_le_self hρ.le (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 2))
-          _ = R / 2 := by rfl
-      _ ≤ (6 * R) / 2 := hRhalf
-  have hclosedsub : Metric.closedBall x r ⊆ outer :=
-    closedBall_subset_ball_of_mem_ball_half_aux hx_threeR (by positivity) hr_threeR
-  have havg_eq :
-      ⨍ y in Metric.closedBall x r, f y ∂volume =
-        ⨍ y in Metric.ball x r, w y ∂volume := by
-    calc
-      ⨍ y in Metric.closedBall x r, f y ∂volume
-          = ⨍ y in Metric.closedBall x r, w y ∂volume := by
-              apply MeasureTheory.setAverage_congr_fun Metric.isClosed_closedBall.measurableSet
-              exact Eventually.of_forall fun z hz => by
-                simp [f, outer, hclosedsub hz]
-      _ = ⨍ y in Metric.ball x r, w y ∂volume := by
-            exact setAverage_closedBall_eq_ball_of_pos_aux x hr_pos
-  refine ⟨hxB, r, hr_pos, hr_le_R, ?_⟩
-  simpa [r] using hn.trans_eq havg_eq
+  have h := hw_int.ae_tendsto_setAverage_ball isOpen_ball
+  rw [ae_restrict_iff' measurableSet_ball] at h
+  filter_upwards [h] with x hx
+  rintro ⟨hxB, hgt⟩
+  have hx' := hx (ball_subset_ball (by linarith : R ≤ 6 * R) hxB)
+  have hev := hx'.eventually (Ioi_mem_nhds hgt)
+  have hevR : ∀ᶠ r in 𝓝[>] (0 : ℝ), r ∈ Ioc 0 R := Ioc_mem_nhdsGT hR
+  obtain ⟨r, hr, hval⟩ := (hevR.and hev).exists
+  exact ⟨hxB, r, hr.1, hr.2, hval⟩
 
 /-- The full local John-Nirenberg inequality: if `u` has BMO seminorm at most `M`
 on all sub-balls of `ball(x₀, 6R)`, then the level sets of `|u - (u)_B|` on `B = ball(x₀, R)`

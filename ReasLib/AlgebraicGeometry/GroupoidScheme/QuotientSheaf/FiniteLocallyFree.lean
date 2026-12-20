@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.AffineOpen
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Invariant
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.QuotientSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.QuotientSheaf.Representability

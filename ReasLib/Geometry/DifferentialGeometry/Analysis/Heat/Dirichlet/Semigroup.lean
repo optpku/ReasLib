@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
@@ -41,7 +47,7 @@ def dirichletHeatSemigroup
 @[simp] theorem dirichletHeatSemigroup_apply
     (g : SmoothRiemannianMetric (I_half n) M) (t : ℝ) :
     dirichletHeatSemigroup g t =
-      abstractSpectralSemigroup (dirichletLaplacianHilbertBasis g)
+      HilbertBasis.heatSemigroup (dirichletLaplacianHilbertBasis g)
         (fun i => dirichletLaplacianEigenvalue_nonneg i) t :=
   rfl
 

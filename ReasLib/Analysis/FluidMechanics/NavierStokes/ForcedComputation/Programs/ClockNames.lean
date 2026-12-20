@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/ClockNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.LogarithmName
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.Reparametrization
@@ -43,22 +47,22 @@ theorem reciprocalClockName_spec {y : SpaceTime} (b : ℕ → RationalSpaceTime)
     (hy : (1 / 2 : ℝ) ≤ 1 + y.1) (hb : IsFastName b y) :
     IsFastRealName (reciprocalClockName b) ((1 + y.1)⁻¹) := by
   intro n
-  have h : (QBall.mk (1 + (b (n + 2)).1) ((2 : ℚ) ^ (-((n + 2 : ℕ) : ℤ)))).Contains
+  have h : (RatBall.mk (1 + (b (n + 2)).1) ((2 : ℚ) ^ (-((n + 2 : ℕ) : ℤ)))).Contains
       (1 + y.1) := by
     have h := shiftedTimeName_spec hb (n + 2)
-    simpa only [QBall.Contains, shiftedTimeName, Rat.cast_zpow, Rat.cast_ofNat,
+    simpa only [RatBall.Contains, shiftedTimeName, Rat.cast_zpow, Rat.cast_ofNat,
       zpow_neg, zpow_natCast, Rat.cast_inv, Rat.cast_pow, errorTolerance] using h
   have hy' : ((1 / 2 : ℚ) : ℝ) ≤ 1 + y.1 := by
     norm_num only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat]
     exact hy
-  have hInv := QBall.contains_invLower h (show (0 : ℚ) < 1 / 2 by norm_num) hy'
+  have hInv := RatBall.Contains.invLower h (show (0 : ℚ) < 1 / 2 by norm_num) hy'
   change |(1 + y.1)⁻¹ - (reciprocalClockName b n : ℝ)| ≤ errorTolerance n
   have he : ((((2 : ℚ) ^ (-((n + 2 : ℕ) : ℤ))) / (1 / 2) ^ 2 : ℚ) : ℝ) =
       errorTolerance n := by
     simp only [Rat.cast_div, Rat.cast_pow, Rat.cast_one, Rat.cast_ofNat,
       zpow_neg, zpow_natCast, errorTolerance, pow_add, mul_inv_rev]
     norm_num
-  simpa only [QBall.Contains, QBall.invLower, reciprocalClockName, he] using hInv
+  simpa only [RatBall.Contains, RatBall.invLower, reciprocalClockName, he] using hInv
 
 end ForcedComputation
 

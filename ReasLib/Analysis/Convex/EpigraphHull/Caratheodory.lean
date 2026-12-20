@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Yunfei Zhang, Yunxi Duan, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -15,7 +16,11 @@ import ReasLib.Data.EReal.FiniteSum
 import ReasLib.Data.EReal.RealBounds
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Set.Lattice
+import Mathlib.Data.Set.Lattice.Bounded
+import Mathlib.Data.Set.Lattice.Disjoint
+import Mathlib.Data.Set.Lattice.Image
+import Mathlib.Data.Set.Lattice.Indexed
+import Mathlib.Data.Set.Lattice.Order
 import ReasLib.Data.EReal.PositiveScaling
 import ReasLib.LinearAlgebra.Matrix.DotProduct
 

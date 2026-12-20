@@ -1,6 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -16,13 +24,13 @@ def HasConformalMinimizingInteriorDisk (g : SmoothRiemannianMetric I Q)
   ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
     u.IsConformal g ∧ u.IsHarmonic g ∧
       IsSignedWeaklyMonotoneTrace u.map γ.toContinuousLoop ∧
-      IntegrableOn (diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
-      (∀ w : LipschitzDisk g,
+      IntegrableOn (Geometry.riemannianDiskAreaDensity g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
+      (∀ w : Geometry.LipschitzDisk g,
         (∀ theta, w.map (diskBoundary theta) = γ theta) →
-          diskArea g u.map ≤ diskArea g w.map) ∧
+          Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map) ∧
       ∀ w : SmoothDisk (I := I) (Q := Q),
         (∀ theta, w.map (diskBoundary theta) = γ theta) →
-          diskArea g u.map ≤ diskArea g w.map
+          Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map
 
 theorem conformal_disk_producer_of_hasConformalMinimizingInteriorDisk
     [I.Boundaryless] [T2Space Q] [CompactSpace Q]
@@ -35,7 +43,7 @@ theorem conformal_disk_producer_of_hasConformalMinimizingInteriorDisk
       (∀ θ, u.map (diskBoundary θ) = γ (σ.map θ)) ∧ u.IsConformal g ∧ u.IsHarmonic g ∧
       ∀ v : SmoothDisk (I := I) (Q := Q),
         (∀ θ, v.map (diskBoundary θ) = γ θ) →
-          diskArea g u.map ≤ diskArea g v.map := by
+          Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map := by
   obtain ⟨u, hconf, hharm, htrace, hfinite, _, hmin⟩ := h
   obtain ⟨w, hwmap, hwconf, hwharm⟩ :=
     classical_plateau_boundary_regularity g hdim γ hγ hemb himm u hconf hharm htrace hfinite hmin
@@ -48,7 +56,7 @@ theorem conformal_disk_producer_of_hasConformalMinimizingInteriorDisk
   rw [hvare]
   simpa only [hwmap] using hmin v' hv'
 
-theorem isSignedWeaklyMonotoneTrace_of_weaklyMonotoneCircleMap {u : Disk → Q}
+theorem isSignedWeaklyMonotoneTrace_of_weaklyMonotoneCircleMap {u : closedDisk → Q}
     {γ : DifferentialGeometry.Topology.freeLoop Q} (σ : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ θ, u (diskBoundary θ) = γ (σ.map θ)) :
     IsSignedWeaklyMonotoneTrace u γ :=

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.PiLp
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Time.Bochner.AffineMajorant
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeComposition
@@ -8,6 +14,10 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Boch
 noncomputable section
 open scoped Manifold ContDiff ENNReal BigOperators Topology
 open MeasureTheory Filter Set
+
+attribute [local irreducible]
+  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorResolventL2
+  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorH1ComplToTensorL2
 
 namespace AddCircle
 
@@ -239,12 +249,12 @@ theorem exists_timeL2_scalarH2_composition_firstJet_norm_le
           (add_le_add le_rfl (hsum.trans (mul_le_mul_of_nonneg_left hV hc₀))) hC₀
       _ ≤ C * (1 + ‖u t‖) := by
         dsimp only [C]
-        nlinarith [mul_nonneg hC₀ (norm_nonneg (u t))]
+        linarith only [mul_nonneg hC₀ (norm_nonneg (u t))]
   calc
     ‖a₂‖ ≤ C * ‖u‖ + Real.sqrt T * C := by
       apply timeL2_norm_le_of_ae_affine_bound a₂ u hC hC
       filter_upwards [hpoint] with t htt
-      nlinarith [htt]
+      linarith only [htt]
     _ = C * (Real.sqrt T + ‖u‖) := by ring
 
 theorem scalarHsTimeCoordinate_firstJetHs_inclusion_ae_eq

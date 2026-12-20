@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,7 +14,6 @@ public import ReasLib.AlgebraicGeometry.ProjectiveSpace.FieldPoint
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Coincidence
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.PointSum
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheaf.Inclusion
-public import ReasLib.AlgebraicGeometry.Scheme.Module.NegTwist
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 

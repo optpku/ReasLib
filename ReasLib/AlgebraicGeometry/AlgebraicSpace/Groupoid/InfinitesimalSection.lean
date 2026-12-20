@@ -2,14 +2,29 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.SourceSection
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Thickening.FirstOrder
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Deformation.Difference
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Differentials.Pullback
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SheafificationCoefficients
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AdditiveComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KernelIdeal
+public import ReasLib.LinearAlgebra.TensorProduct.Annihilated
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials
+public import Mathlib.RingTheory.FreeRing
+public import Mathlib.CategoryTheory.Sites.Point.Map
+public import ReasLib.Algebra.Category.CommRing.Sheaf.Internal
+public import ReasLib.Algebra.Category.Ring.Sheaf.LocalHom
 public import ReasLib.CategoryTheory.Subobject.Invariant
 
 /-!

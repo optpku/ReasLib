@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification.WeakDerivative
 
@@ -12,279 +19,6 @@ namespace DifferentialGeometry.Analysis.Sobolev
 variable {d : ℕ} [NeZero d]
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-private lemma lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_partialDeriv_local
-    {v : EuclN → ℝ} (hv : ContDiff ℝ 1 v) (k : Fin d) {h : ℝ} (hh : h ≠ 0)
-    {Ω' Ω'' : Set EuclN}
-    (hΩ' : MeasurableSet Ω') (hΩ'' : MeasurableSet Ω'')
-    (h_admissible : ∀ x ∈ Ω'', ∀ s ∈ Set.Ioc (0 : ℝ) 1,
-      x + (s * h) • EuclideanSpace.single k 1 ∈ Ω') :
-    ∫⁻ x in Ω'',
-      (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 ∂(volume : Measure EuclN) ≤
-    ∫⁻ y in Ω',
-      (‖(fderiv ℝ v y) (EuclideanSpace.single k 1)‖ₑ : ℝ≥0∞) ^ 2
-      ∂(volume : Measure EuclN) := by
-  classical
-  set e : EuclN := EuclideanSpace.single k (1 : ℝ) with he
-  have hfd_cont : Continuous (fun y : EuclN => fderiv ℝ v y) :=
-    hv.continuous_fderiv one_ne_zero
-  have h_partial_cont : Continuous (fun y : EuclN => (fderiv ℝ v y) e) :=
-    hfd_cont.clm_apply continuous_const
-  set FF : EuclN → ℝ≥0∞ := fun y =>
-    (‖(fderiv ℝ v y) e‖ₑ : ℝ≥0∞) ^ 2 with hFF_def
-  have hFF_meas : Measurable FF := by
-    rw [hFF_def]
-    exact h_partial_cont.measurable.enorm.pow_const 2
-  have hFF_indicator_meas : Measurable (Ω'.indicator FF) :=
-    hFF_meas.indicator hΩ'
-  have hPoint_lint : ∀ x ∈ Ω'',
-      (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 ≤
-        ∫⁻ s in Set.Ioc (0 : ℝ) 1,
-          Ω'.indicator FF (x + (s * h) • e) := by
-    intro x hx
-    have hreal :
-        (diffQuot k h v x) ^ 2 ≤
-          ∫ s in Set.Ioc (0 : ℝ) 1,
-            ((fderiv ℝ v (x + (s * h) • e)) e) ^ 2 :=
-      sq_diffQuot_le_integral_sq_partialDeriv (d := d) hv k hh x
-    have hLHS_eq :
-        (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 =
-          ENNReal.ofReal ((diffQuot k h v x) ^ 2) := by
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
-        sq_abs]
-    have hgam_cont : Continuous (fun s : ℝ => x + (s * h) • e) :=
-      continuous_const.add
-        ((continuous_id.mul continuous_const).smul continuous_const)
-    have h_int_real :
-        Integrable (fun s : ℝ =>
-          ((fderiv ℝ v (x + (s * h) • e)) e) ^ 2)
-          ((volume : Measure ℝ).restrict (Set.Ioc (0 : ℝ) 1)) := by
-      have h_bd_cont : Continuous (fun s : ℝ =>
-          ((fderiv ℝ v (x + (s * h) • e)) e) ^ 2) :=
-        ((h_partial_cont.comp hgam_cont)).pow 2
-      exact h_bd_cont.integrableOn_Ioc (a := 0) (b := 1)
-    have h_real_to_lint :
-        ENNReal.ofReal (∫ s in Set.Ioc (0 : ℝ) 1,
-          ((fderiv ℝ v (x + (s * h) • e)) e) ^ 2) =
-        ∫⁻ s in Set.Ioc (0 : ℝ) 1,
-          (‖((fderiv ℝ v (x + (s * h) • e)) e)‖ₑ : ℝ≥0∞) ^ 2 := by
-      rw [ofReal_integral_eq_lintegral_ofReal h_int_real
-        (Filter.Eventually.of_forall fun _ => sq_nonneg _)]
-      refine lintegral_congr_ae ?_
-      filter_upwards with s
-      rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
-        sq_abs]
-    have h_indicator_eq :
-        ∫⁻ s in Set.Ioc (0 : ℝ) 1,
-          (‖((fderiv ℝ v (x + (s * h) • e)) e)‖ₑ : ℝ≥0∞) ^ 2 =
-        ∫⁻ s in Set.Ioc (0 : ℝ) 1,
-          Ω'.indicator FF (x + (s * h) • e) := by
-      refine lintegral_congr_ae ?_
-      refine (ae_restrict_iff' measurableSet_Ioc).mpr ?_
-      refine Filter.Eventually.of_forall ?_
-      intro s hs
-      have hin : x + (s * h) • e ∈ Ω' := h_admissible x hx s hs
-      simp only [Set.indicator_of_mem hin, hFF_def]
-    calc (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2
-        = ENNReal.ofReal ((diffQuot k h v x) ^ 2) := hLHS_eq
-      _ ≤ ENNReal.ofReal (∫ s in Set.Ioc (0 : ℝ) 1,
-            ((fderiv ℝ v (x + (s * h) • e)) e) ^ 2) :=
-            ENNReal.ofReal_le_ofReal hreal
-      _ = ∫⁻ s in Set.Ioc (0 : ℝ) 1,
-            (‖((fderiv ℝ v (x + (s * h) • e)) e)‖ₑ : ℝ≥0∞) ^ 2 :=
-            h_real_to_lint
-      _ = ∫⁻ s in Set.Ioc (0 : ℝ) 1,
-            Ω'.indicator FF (x + (s * h) • e) := h_indicator_eq
-  have h_step1 :
-      ∫⁻ x in Ω'', (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2
-        ∂(volume : Measure EuclN) ≤
-        ∫⁻ x in Ω'',
-          (∫⁻ s in Set.Ioc (0 : ℝ) 1,
-            Ω'.indicator FF (x + (s * h) • e))
-          ∂(volume : Measure EuclN) := by
-    refine lintegral_mono_ae ?_
-    rw [ae_restrict_iff' hΩ'']
-    refine Filter.Eventually.of_forall ?_
-    intro x hx
-    exact hPoint_lint x hx
-  have h_step2 :
-      ∫⁻ x in Ω'',
-          (∫⁻ s in Set.Ioc (0 : ℝ) 1,
-            Ω'.indicator FF (x + (s * h) • e))
-          ∂(volume : Measure EuclN) ≤
-        ∫⁻ x : EuclN,
-          (∫⁻ s in Set.Ioc (0 : ℝ) 1,
-            Ω'.indicator FF (x + (s * h) • e))
-          ∂(volume : Measure EuclN) :=
-    lintegral_mono' Measure.restrict_le_self (le_refl _)
-  have h_pair_meas : Measurable (fun p : EuclN × ℝ =>
-      Ω'.indicator FF (p.1 + (p.2 * h) • e)) := by
-    have hpt : Measurable (fun p : EuclN × ℝ => p.1 + (p.2 * h) • e) := by
-      have h1 : Measurable (fun p : EuclN × ℝ => p.1) := measurable_fst
-      have h2 : Measurable (fun p : EuclN × ℝ => p.2) := measurable_snd
-      have h3 : Measurable (fun p : EuclN × ℝ => p.2 * h) :=
-        h2.mul measurable_const
-      have h4 : Measurable (fun p : EuclN × ℝ => (p.2 * h) • e) :=
-        h3.smul measurable_const
-      exact h1.add h4
-    exact hFF_indicator_meas.comp hpt
-  have h_swap :
-      ∫⁻ x : EuclN,
-          (∫⁻ s in Set.Ioc (0 : ℝ) 1,
-            Ω'.indicator FF (x + (s * h) • e))
-          ∂(volume : Measure EuclN) =
-        ∫⁻ s in Set.Ioc (0 : ℝ) 1,
-          (∫⁻ x : EuclN, Ω'.indicator FF (x + (s * h) • e)
-            ∂(volume : Measure EuclN)) := by
-    change ∫⁻ x : EuclN,
-          (∫⁻ s in Set.Ioc (0 : ℝ) 1,
-            (Function.uncurry (fun (x : EuclN) (s : ℝ) =>
-              Ω'.indicator FF (x + (s * h) • e))) (x, s)) =
-          ∫⁻ s in Set.Ioc (0 : ℝ) 1,
-            (∫⁻ x : EuclN,
-              (Function.uncurry (fun (x : EuclN) (s : ℝ) =>
-                Ω'.indicator FF (x + (s * h) • e))) (x, s))
-    exact lintegral_lintegral_swap h_pair_meas.aemeasurable
-  have h_trans : ∀ s : ℝ,
-      ∫⁻ x : EuclN, Ω'.indicator FF (x + (s * h) • e)
-          ∂(volume : Measure EuclN) =
-        ∫⁻ y : EuclN, Ω'.indicator FF y ∂(volume : Measure EuclN) := by
-    intro s
-    have hMP : MeasurePreserving (fun x : EuclN => x + (s * h) • e)
-        (volume : Measure EuclN) (volume : Measure EuclN) :=
-      measurePreserving_add_right (volume : Measure EuclN) _
-    exact hMP.lintegral_comp hFF_indicator_meas
-  have h_inner_const : (fun s : ℝ =>
-        ∫⁻ x : EuclN, Ω'.indicator FF (x + (s * h) • e)
-          ∂(volume : Measure EuclN)) =
-      fun _ : ℝ => ∫⁻ y : EuclN, Ω'.indicator FF y
-        ∂(volume : Measure EuclN) := by
-    funext s; exact h_trans s
-  have h_vol_unit :
-      ((volume : Measure ℝ)) (Set.Ioc (0 : ℝ) 1) = 1 := by
-    simp [Real.volume_Ioc]
-  have h_outer_const :
-      ∫⁻ s in Set.Ioc (0 : ℝ) 1,
-          ∫⁻ x : EuclN, Ω'.indicator FF (x + (s * h) • e)
-            ∂(volume : Measure EuclN) =
-        ∫⁻ y : EuclN, Ω'.indicator FF y ∂(volume : Measure EuclN) := by
-    rw [h_inner_const, lintegral_const,
-      Measure.restrict_apply MeasurableSet.univ]
-    simp [h_vol_unit]
-  have h_indicator_to_restrict :
-      ∫⁻ y : EuclN, Ω'.indicator FF y ∂(volume : Measure EuclN) =
-        ∫⁻ y in Ω', FF y ∂(volume : Measure EuclN) := by
-    rw [lintegral_indicator hΩ']
-  calc ∫⁻ x in Ω'', (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2
-          ∂(volume : Measure EuclN)
-      ≤ ∫⁻ x in Ω'',
-            (∫⁻ s in Set.Ioc (0 : ℝ) 1,
-              Ω'.indicator FF (x + (s * h) • e))
-            ∂(volume : Measure EuclN) := h_step1
-    _ ≤ ∫⁻ x : EuclN,
-            (∫⁻ s in Set.Ioc (0 : ℝ) 1,
-              Ω'.indicator FF (x + (s * h) • e))
-            ∂(volume : Measure EuclN) := h_step2
-    _ = ∫⁻ s in Set.Ioc (0 : ℝ) 1,
-            ∫⁻ x : EuclN, Ω'.indicator FF (x + (s * h) • e)
-              ∂(volume : Measure EuclN) := h_swap
-    _ = ∫⁻ y : EuclN, Ω'.indicator FF y
-            ∂(volume : Measure EuclN) := h_outer_const
-    _ = ∫⁻ y in Ω', FF y ∂(volume : Measure EuclN) := h_indicator_to_restrict
-
-omit [NeZero d] in
-private lemma eLpNorm_two_restrict_le_of_sup_bound
-    {K : Set EuclN} (hK_meas : MeasurableSet K)
-    {f : EuclN → ℝ} {C : ℝ}
-    (hfm : AEStronglyMeasurable f ((volume : Measure EuclN).restrict K))
-    (hf : ∀ x ∈ K, ‖f x‖ ≤ C) :
-    eLpNorm f 2 ((volume : Measure EuclN).restrict K) ≤
-      ((volume : Measure EuclN) K) ^ (1 / 2 : ℝ) * ENNReal.ofReal C := by
-  classical
-  have hae : ∀ᵐ x ∂((volume : Measure EuclN).restrict K), ‖f x‖ ≤ C := by
-    rw [ae_restrict_iff' hK_meas]
-    exact Filter.Eventually.of_forall fun x hx => hf x hx
-  have h_bound : eLpNorm f 2 ((volume : Measure EuclN).restrict K) ≤
-      (((volume : Measure EuclN).restrict K) Set.univ) ^ (2 : ℝ≥0∞).toReal⁻¹ *
-        ENNReal.ofReal C :=
-    eLpNorm_le_of_ae_bound (μ := (volume : Measure EuclN).restrict K) (p := 2) hfm hae
-  have h_meas_univ : ((volume : Measure EuclN).restrict K) Set.univ =
-      (volume : Measure EuclN) K := by
-    rw [Measure.restrict_apply MeasurableSet.univ]
-    simp
-  rw [h_meas_univ] at h_bound
-  have h_pow_eq : ((2 : ℝ≥0∞).toReal)⁻¹ = (1/2 : ℝ) := by
-    have h2 : ((2 : ℝ≥0∞).toReal) = 2 := by
-      show ENNReal.toReal 2 = 2; rfl
-    rw [h2]; norm_num
-  rw [h_pow_eq] at h_bound
-  exact h_bound
-
-omit [NeZero d] in
-private lemma tendsto_eLpNorm_restrict_of_tendstoUniformlyOn
-    {ι : Type*} {l : Filter ι}
-    {K : Set EuclN} (hK_meas : MeasurableSet K)
-    (hK_volume_finite : (volume : Measure EuclN) K < ∞)
-    {fSeq : ι → EuclN → ℝ} {f : EuclN → ℝ}
-    (hfSeq : ∀ i, AEStronglyMeasurable (fSeq i) ((volume : Measure EuclN).restrict K))
-    (hf : AEStronglyMeasurable f ((volume : Measure EuclN).restrict K))
-    (h_uniform : TendstoUniformlyOn fSeq f l K) :
-    Tendsto (fun i => eLpNorm (fun x => fSeq i x - f x) 2
-      ((volume : Measure EuclN).restrict K)) l (𝓝 0) := by
-  classical
-  have hK_volume_ne_top : (volume : Measure EuclN) K ≠ ∞ := hK_volume_finite.ne
-  have h_uniform_metric : ∀ ε : ℝ, 0 < ε →
-      ∀ᶠ i in l, ∀ x ∈ K, dist (f x) (fSeq i x) < ε :=
-    Metric.tendstoUniformlyOn_iff.mp h_uniform
-  have h_uniform_real : ∀ ε : ℝ, 0 < ε →
-      ∀ᶠ i in l, ∀ x ∈ K, ‖fSeq i x - f x‖ ≤ ε := by
-    intro ε hε
-    have := h_uniform_metric ε hε
-    filter_upwards [this] with i hi
-    intro x hx
-    have h := hi x hx
-    rw [dist_comm, Real.dist_eq] at h
-    rw [Real.norm_eq_abs]
-    exact h.le
-  set V : ℝ≥0∞ := ((volume : Measure EuclN) K) ^ (1/2 : ℝ) with hV_def
-  have hV_lt_top : V < ∞ := by
-    rw [hV_def]
-    refine ENNReal.rpow_lt_top_of_nonneg ?_ hK_volume_ne_top
-    norm_num
-  have hV_ne_top : V ≠ ∞ := hV_lt_top.ne
-  have h_eventual_bound : ∀ ε : ℝ, 0 < ε →
-      ∀ᶠ i in l, eLpNorm (fun x => fSeq i x - f x) 2
-        ((volume : Measure EuclN).restrict K) ≤ V * ENNReal.ofReal ε := by
-    intro ε hε
-    filter_upwards [h_uniform_real ε hε] with i hi
-    exact eLpNorm_two_restrict_le_of_sup_bound hK_meas ((hfSeq i).sub hf) hi
-  rw [ENNReal.tendsto_nhds_zero]
-  intro δ hδ_pos
-  by_cases hδ_top : δ = ∞
-  · refine Filter.Eventually.of_forall fun i => ?_
-    rw [hδ_top]; exact le_top
-  have hδ_real : δ.toReal > 0 := ENNReal.toReal_pos hδ_pos.ne' hδ_top
-  have h_ε_exists : ∃ ε₀ : ℝ, 0 < ε₀ ∧ V * ENNReal.ofReal ε₀ ≤ δ := by
-    by_cases hV_zero : V = 0
-    · refine ⟨1, by norm_num, ?_⟩
-      rw [hV_zero]; simp
-    · have hV_pos : 0 < V := pos_iff_ne_zero.mpr hV_zero
-      have hV_real_pos : 0 < V.toReal := ENNReal.toReal_pos hV_zero hV_ne_top
-      set ε₀ : ℝ := δ.toReal / (V.toReal + 1) with hε₀_def
-      have hε₀_pos : 0 < ε₀ := by
-        rw [hε₀_def]; apply div_pos hδ_real; linarith
-      refine ⟨ε₀, hε₀_pos, ?_⟩
-      have hV_eq : V = ENNReal.ofReal V.toReal := (ENNReal.ofReal_toReal hV_ne_top).symm
-      rw [hV_eq, ← ENNReal.ofReal_mul ENNReal.toReal_nonneg]
-      rw [show δ = ENNReal.ofReal δ.toReal from (ENNReal.ofReal_toReal hδ_top).symm]
-      refine ENNReal.ofReal_le_ofReal ?_
-      rw [hε₀_def, mul_div_assoc']
-      rw [div_le_iff₀ (by linarith : (0 : ℝ) < V.toReal + 1)]
-      nlinarith [hV_real_pos.le, hδ_real.le]
-  rcases h_ε_exists with ⟨ε₀, hε₀_pos, hε₀_le⟩
-  filter_upwards [h_eventual_bound ε₀ hε₀_pos] with i hi
-  exact hi.trans hε₀_le
 
 omit [NeZero d] in
 private lemma tendstoUniformlyOn_mollifyEps_of_uniformContinuous
@@ -356,10 +90,11 @@ private lemma tendsto_eLpNorm_restrict_sub_mollifyEps_of_continuous_compactSuppo
       (fun i => mollifyEps (d := d) (hε_pos i) φ) φ l K :=
     tendstoUniformlyOn_mollifyEps_of_uniformContinuous hε_pos hε_tendsto
       hφ_cont hφ_uc
-  exact tendsto_eLpNorm_restrict_of_tendstoUniformlyOn hK_meas hK_volume_finite
-    (fun i => (mollifyEps_continuous (hε_pos i)
-      (hφ_cont.integrable_of_hasCompactSupport hφ_compactSupport).locallyIntegrable).aestronglyMeasurable)
-    hφ_cont.aestronglyMeasurable h_uniform
+  refine tendsto_eLpNorm_restrict_sub_of_tendstoUniformlyOn hK_meas hK_volume_finite h_uniform ?_
+  exact Eventually.of_forall fun i =>
+    ((mollifyEps_continuous (hε_pos i)
+      (hφ_cont.integrable_of_hasCompactSupport hφ_compactSupport).locallyIntegrable).sub
+      hφ_cont).aestronglyMeasurable
 
 omit [NeZero d] in
 private lemma mollifyEps_sub_eq_mollifyEps_sub
@@ -526,32 +261,13 @@ private lemma eLpNorm_sq_le_of_eLpNorm_sub_le
   pow_le_pow_left' (eLpNorm_le_of_eLpNorm_sub_le h_le) 2
 
 omit [NeZero d] in
-private lemma lintegral_enorm_sq_eq_eLpNorm_sq
-    {μ : Measure EuclN} (f : EuclN → ℝ) (hf : AEStronglyMeasurable f μ) :
-    ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ = (eLpNorm f 2 μ) ^ 2 := by
-  classical
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ)
-    (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf]
-  have h2 : (2 : ℝ≥0∞).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-  rw [h2]
-  have h_inner_eq : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
-      ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    refine lintegral_congr_ae ?_
-    filter_upwards with x
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-  rw [h_inner_eq]
-  rw [← ENNReal.rpow_natCast _ 2]
-  rw [← ENNReal.rpow_mul]
-  norm_num
-
-omit [NeZero d] in
 private theorem lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_weakPartial
     {u g_k : EuclN → ℝ}
     (hu_l2 : MemLp u 2 (volume : Measure EuclN))
     (hg_k_l2 : MemLp g_k 2 (volume : Measure EuclN))
     (k : Fin d) (hwp : DeGiorgi.HasWeakPartialDeriv (d := d) k g_k u Set.univ)
     {Ω' Ω'' : Set EuclN}
-    (_hΩ'_meas : MeasurableSet Ω') (hΩ''_meas : MeasurableSet Ω'')
+    (_hΩ'_meas : MeasurableSet Ω') (_hΩ''_meas : MeasurableSet Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
     {h₀ : ℝ} (_hh₀_pos : 0 < h₀)
     (h_thick : Metric.cthickening h₀ (closure Ω'') ⊆ Ω')
@@ -616,7 +332,7 @@ private theorem lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_weakPartial
         (‖(fderiv ℝ (u_n n) y) (EuclideanSpace.single k 1)‖ₑ : ℝ≥0∞) ^ 2
         ∂(volume : Measure EuclN) := fun n =>
     lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_partialDeriv_local
-      (hu_n_C1 n) k hh hK_meas hΩ''_meas h_admissible
+      (hu_n_C1 n) k hh hK_meas h_admissible
   have h_partial_substitute : ∀ n,
       ∫⁻ y in K,
         (‖(fderiv ℝ (u_n n) y) (EuclideanSpace.single k 1)‖ₑ : ℝ≥0∞) ^ 2
@@ -727,14 +443,12 @@ private theorem lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_weakPartial
       (eLpNorm (mollifyEps (d := d) (hε_pos n) g_k) 2
         ((volume : Measure EuclN).restrict K)) ^ 2 := by
     intro n
-    rw [← lintegral_enorm_sq_eq_eLpNorm_sq (mollifyEps (d := d) (hε_pos n) g_k)
-      (μ := (volume : Measure EuclN).restrict K)
-      (mollifyEps_continuous (hε_pos n) hg_k_local).aestronglyMeasurable]
+    exact (eLpNorm_two_pow_two
+      (mollifyEps_continuous (hε_pos n) hg_k_local).aestronglyMeasurable).symm
   have h_lint_eq_eLpNorm_sq_g : ∫⁻ y in K, (‖g_k y‖ₑ : ℝ≥0∞) ^ 2
         ∂(volume : Measure EuclN) =
       (eLpNorm g_k 2 ((volume : Measure EuclN).restrict K)) ^ 2 := by
-    rw [← lintegral_enorm_sq_eq_eLpNorm_sq g_k
-      (μ := (volume : Measure EuclN).restrict K) hg_k_l2.aestronglyMeasurable.restrict]
+    exact (eLpNorm_two_pow_two hg_k_l2.aestronglyMeasurable.restrict).symm
   have h_eventual_sq_bound : ∀ δ : ℝ≥0∞, 0 < δ →
       ∀ᶠ n in Filter.atTop,
         (eLpNorm (mollifyEps (d := d) (hε_pos n) g_k) 2
@@ -840,24 +554,9 @@ theorem eLpNorm_diffQuot_le_eLpNorm_weakPartial
     lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_weakPartial
       hu_l2 hg_k_l2 k hwp hΩ'_open.measurableSet hΩ''_open.measurableSet
       hΩ''_compact_closure hh₀_pos h_thick hh hh_le
-  have h_LHS_sq : (eLpNorm (diffQuot k h u) 2
-      ((volume : Measure EuclN).restrict Ω''))^2 =
-        ∫⁻ x in Ω'', (‖diffQuot k h u x‖ₑ : ℝ≥0∞) ^ 2
-          ∂(volume : Measure EuclN) := by
-    rw [lintegral_enorm_sq_eq_eLpNorm_sq (diffQuot k h u)
-      (μ := (volume : Measure EuclN).restrict Ω'')
-      (aestronglyMeasurable_diffQuot k h hu_l2.aestronglyMeasurable).restrict]
-  have h_RHS_sq : (eLpNorm g_k 2
-      ((volume : Measure EuclN).restrict Ω'))^2 =
-        ∫⁻ y in Ω', (‖g_k y‖ₑ : ℝ≥0∞) ^ 2
-          ∂(volume : Measure EuclN) := by
-    rw [lintegral_enorm_sq_eq_eLpNorm_sq g_k
-      (μ := (volume : Measure EuclN).restrict Ω') hg_k_l2.aestronglyMeasurable.restrict]
-  have h_sq_le : (eLpNorm (diffQuot k h u) 2
-      ((volume : Measure EuclN).restrict Ω''))^2 ≤
-        (eLpNorm g_k 2 ((volume : Measure EuclN).restrict Ω'))^2 := by
-    rw [h_LHS_sq, h_RHS_sq]; exact h_lint
-  exact (ENNReal.pow_le_pow_left_iff (by norm_num : 2 ≠ 0)).mp h_sq_le
+  exact (eLpNorm_two_le_iff_lintegral
+    (aestronglyMeasurable_diffQuot k h hu_l2.aestronglyMeasurable).restrict
+    hg_k_l2.aestronglyMeasurable.restrict).mpr h_lint
 
 omit [NeZero d] in
 theorem integral_sq_diffQuot_le_integral_sq_weakPartial_meas
@@ -878,52 +577,8 @@ theorem integral_sq_diffQuot_le_integral_sq_weakPartial_meas
     lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_weakPartial
       hu_l2 hg_k_l2 k hwp hΩ'_meas hΩ''_meas
       hΩ''_compact_closure hh₀_pos h_thick hh hh_le
-  have h_RHS_lint_lt_top :
-      ∫⁻ y in Ω', (‖g_k y‖ₑ : ℝ≥0∞) ^ 2 ∂(volume : Measure EuclN) < ∞ := by
-    rw [lintegral_enorm_sq_eq_eLpNorm_sq g_k
-      (μ := (volume : Measure EuclN).restrict Ω') hg_k_l2.aestronglyMeasurable.restrict]
-    have h_lt_top : eLpNorm g_k 2 ((volume : Measure EuclN).restrict Ω') < ∞ :=
-      lt_of_le_of_lt (eLpNorm_mono_measure g_k Measure.restrict_le_self)
-        hg_k_l2.eLpNorm_lt_top
-    exact ENNReal.pow_lt_top h_lt_top
-  have h_LHS_lint_lt_top :
-      ∫⁻ x in Ω'', (‖diffQuot k h u x‖ₑ : ℝ≥0∞) ^ 2 ∂(volume : Measure EuclN) < ∞ :=
-    lt_of_le_of_lt h_lint h_RHS_lint_lt_top
-  have hu_aestron : AEStronglyMeasurable u (volume : Measure EuclN) :=
-    hu_l2.aestronglyMeasurable
-  have hg_k_aestron : AEStronglyMeasurable g_k (volume : Measure EuclN) :=
-    hg_k_l2.aestronglyMeasurable
-  have hd_aestron : AEStronglyMeasurable (diffQuot k h u) (volume : Measure EuclN) :=
-    aestronglyMeasurable_diffQuot (d := d) k h hu_aestron
-  have h_LHS_aestron :
-      AEStronglyMeasurable (fun x => (diffQuot k h u x) ^ 2)
-        ((volume : Measure EuclN).restrict Ω'') := by
-    refine ((hd_aestron.pow 2)).restrict
-  have h_RHS_aestron :
-      AEStronglyMeasurable (fun x => (g_k x) ^ 2)
-        ((volume : Measure EuclN).restrict Ω') := by
-    refine ((hg_k_aestron.pow 2)).restrict
-  have h_LHS_eq :
-      ∫ x in Ω'', (diffQuot k h u x) ^ 2 ∂(volume : Measure EuclN) =
-        (∫⁻ x in Ω'', (‖diffQuot k h u x‖ₑ : ℝ≥0∞) ^ 2
-          ∂(volume : Measure EuclN)).toReal := by
-    rw [integral_eq_lintegral_of_nonneg_ae
-      (Filter.Eventually.of_forall fun x => sq_nonneg _) h_LHS_aestron]
-    refine congrArg ENNReal.toReal ?_
-    refine lintegral_congr_ae ?_
-    filter_upwards with x
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
-  have h_RHS_eq :
-      ∫ x in Ω', (g_k x) ^ 2 ∂(volume : Measure EuclN) =
-        (∫⁻ y in Ω', (‖g_k y‖ₑ : ℝ≥0∞) ^ 2 ∂(volume : Measure EuclN)).toReal := by
-    rw [integral_eq_lintegral_of_nonneg_ae
-      (Filter.Eventually.of_forall fun x => sq_nonneg _) h_RHS_aestron]
-    refine congrArg ENNReal.toReal ?_
-    refine lintegral_congr_ae ?_
-    filter_upwards with y
-    rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2, sq_abs]
-  rw [h_LHS_eq, h_RHS_eq]
-  exact ENNReal.toReal_mono h_RHS_lint_lt_top.ne h_lint
+  exact ((memLp_diffQuot k h hu_l2).restrict Ω'').integral_sq_le_of_lintegral_enorm_sq_le
+    (hg_k_l2.restrict Ω') h_lint
 
 omit [NeZero d] in
 theorem integral_sq_diffQuot_le_integral_sq_weakPartial

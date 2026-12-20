@@ -2,14 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso
-public import ReasLib.CategoryTheory.DerivedCategory.Limit.Sequential.DerivedFunctor.Grothendieck
-public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.KInjective.Global
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.Sequential.DerivedFunctor
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
 public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.TriangulatedStructure
 

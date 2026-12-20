@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -228,7 +233,7 @@ lemma martingale_stoppedProcess_of_countable_range
   have hCover : Set.univ = ⋃ i ∈ Set.range τs, {ω : Ω | τs ω = i} := by
     ext ω
     simp only [Set.mem_univ, Set.mem_range, Set.iUnion_exists, Set.iUnion_iUnion_eq',
-      Set.mem_iUnion, Set.mem_setOf_eq, exists_apply_eq_apply']
+      Set.mem_iUnion, Set.mem_ofPred_eq, exists_apply_eq_apply']
   have hStoppedEq :
       μ[stoppedValue X τt | ℱ s] =ᵐ[μ] stoppedValue X τs := by
     -- Proof comment: instead of rewriting the stopping-time sigma-algebra globally, split

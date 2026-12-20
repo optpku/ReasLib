@@ -2,15 +2,25 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Locality.Criteria
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal.FiniteType
+import Mathlib.RingTheory.Finiteness.Descent
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+public import ReasLib.AlgebraicGeometry.AffineScheme.StandardMorphisms
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.AffineDescent
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardFpqc
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardSmooth
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardSyntomic.Basic
+import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ZariskiCover.Basic
 public import Mathlib.Data.List.TFAE
 

@@ -1,3 +1,7 @@
+/-
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -11,7 +15,7 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.Trace
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RestartCost
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-public import Mathlib.Data.Real.ENatENNReal
+public import Mathlib.Basic.Real.ENatENNReal
 public import ReasLib.Data.ENat.PrefixSum
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.RestartBounds
 import Mathlib.Tactic.Linarith

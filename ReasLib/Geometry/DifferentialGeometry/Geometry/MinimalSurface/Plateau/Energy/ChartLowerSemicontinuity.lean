@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.WeightedLowerSemicontinuity
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.PartitionOfUnity

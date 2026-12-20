@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.TimeDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Trace
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
@@ -51,7 +57,6 @@ private theorem tensor02_expand_eval {Idx : Type*} [Fintype Idx] {x : M}
       Tensor0SSpace.eval q (fun a : Fin 2 => if a = 0 then b k else Z) at h
   exact h
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem repr_inner {Idx : Type*} [Finite Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
@@ -75,53 +80,7 @@ private theorem repr_inner {Idx : Type*} [Finite Idx] [DecidableEq Idx]
     simpa using hON l k
   simp only [hbb, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem normSq0S_reindex (g : SmoothRiemannianMetric I M) {x : M} {s s' : ℕ}
-    (e : Fin s ≃ Fin s')
-    (N : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x) :
-    normSq0S (I := I) g x s' (N.domDomCongr e) = normSq0S (I := I) g x s N := by
-  classical
-  obtain ⟨b, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  exact normSq0S_domDomCongr (I := I) g x b (onFrame_inv (I := I) g b hON) e N
-
 end Frame
-
-section SlotSums
-
-private def slotEq2 {Idx : Type*} : (Fin 2 -> Idx) ≃ Idx × Idx where
-  toFun s := (s 0, s 1)
-  invFun p := fun a => if a = 0 then p.1 else p.2
-  left_inv := by intro s; funext a; fin_cases a <;> simp
-  right_inv := by intro p; simp
-
-private def slotEq3 {Idx : Type*} : (Fin 3 -> Idx) ≃ Idx × Idx × Idx where
-  toFun s := (s 0, s 1, s 2)
-  invFun p := fun a => if a = 0 then p.1 else if a = 1 then p.2.1 else p.2.2
-  left_inv := by intro s; funext a; fin_cases a <;> simp
-  right_inv := by intro p; simp
-
-private theorem sumSlots2 {Idx : Type*} [Fintype Idx] (F : (Fin 2 -> Idx) -> Real) :
-    ∑ s : Fin 2 -> Idx, F s =
-      ∑ i : Idx, ∑ j : Idx, F (fun a : Fin 2 => if a = 0 then i else j) := by
-  classical
-  have h := Equiv.sum_comp (slotEq2 (Idx := Idx)) (fun p => F (slotEq2.symm p))
-  simp only [Equiv.symm_apply_apply] at h
-  rw [h, Fintype.sum_prod_type]
-  rfl
-
-private theorem sumSlots3 {Idx : Type*} [Fintype Idx] (F : (Fin 3 -> Idx) -> Real) :
-    ∑ s : Fin 3 -> Idx, F s =
-      ∑ i : Idx, ∑ j : Idx, ∑ k : Idx,
-        F (fun a : Fin 3 => if a = 0 then i else if a = 1 then j else k) := by
-  classical
-  have h := Equiv.sum_comp (slotEq3 (Idx := Idx)) (fun p => F (slotEq3.symm p))
-  simp only [Equiv.symm_apply_apply] at h
-  rw [h, Fintype.sum_prod_type]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Fintype.sum_prod_type]
-  rfl
-
-end SlotSums
 
 section Contraction
 
@@ -140,7 +99,6 @@ theorem connectionDifferenceLow_eq_lower (g₁ g₂ : SmoothRiemannianMetric I M
   rw [connectionDifferenceLowAt_apply, lowerBilin_apply, metricTensorField_eval]
   simp
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem comp_lowerBilin {Idx : Type*} {x : M}
     (b : Module.Basis Idx Real (TangentSpace I x))
@@ -148,15 +106,13 @@ private theorem comp_lowerBilin {Idx : Type*} {x : M}
     (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x)
     (i j k : Idx) :
     component0S (I := I) b (lowerBilin (I := I) q A)
-        (fun a : Fin 3 => if a = 0 then i else if a = 1 then j else k) =
+        ![i, j, k] =
       Tensor0SSpace.eval q
         (fun a : Fin 2 => if a = 0 then (A (b j)) (b i) else b k) := by
   classical
-  change Tensor0SSpace.eval (lowerBilin (I := I) q A)
-      (fun a : Fin 3 => b (if a = 0 then i else if a = 1 then j else k)) = _
+  change Tensor0SSpace.eval (lowerBilin (I := I) q A) (fun a : Fin 3 => b (![i, j, k] a)) = _
   rw [lowerBilin_apply]
   congr 1
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem lowerBilin_normSq_le (g : SmoothRiemannianMetric I M) (x : M)
@@ -173,20 +129,20 @@ theorem lowerBilin_normSq_le (g : SmoothRiemannianMetric I M) (x : M)
       ∑ l : Fin (Module.finrank Real (TangentSpace I x)),
         ∑ k : Fin (Module.finrank Real (TangentSpace I x)),
           (Tensor0SSpace.eval q (fun a : Fin 2 => if a = 0 then b l else b k)) ^ 2 := by
-    rw [normSq0S_identity_eq_sum_sq (I := I) g x 2 b hinv, sumSlots2]
+    rw [normSq0S_identity_eq_sum_sq (I := I) g x 2 b hinv, Fintype.sum_fin_two]
     refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun k _ => ?_
     congr 1
     rw [component0S_apply]
     congr 1
     funext a
-    by_cases ha : a = 0 <;> simp [ha]
+    fin_cases a <;> rfl
   have href : normSq0S (I := I) g x 3
       (lowerBilin (I := I) (metricTensorField (I := I) g x) A) =
       ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
         ∑ j : Fin (Module.finrank Real (TangentSpace I x)),
           ∑ l : Fin (Module.finrank Real (TangentSpace I x)),
             (b.repr ((A (b j)) (b i)) l) ^ 2 := by
-    rw [normSq0S_identity_eq_sum_sq (I := I) g x 3 b hinv, sumSlots3]
+    rw [normSq0S_identity_eq_sum_sq (I := I) g x 3 b hinv, Fintype.sum_fin_three]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
       Finset.sum_congr rfl fun l _ => ?_
     congr 1
@@ -201,7 +157,7 @@ theorem lowerBilin_normSq_le (g : SmoothRiemannianMetric I M) (x : M)
               b.repr ((A (b j)) (b i)) l *
                 Tensor0SSpace.eval q
                   (fun a : Fin 2 => if a = 0 then b l else b k)) ^ 2 := by
-    rw [normSq0S_identity_eq_sum_sq (I := I) g x 3 b hinv, sumSlots3]
+    rw [normSq0S_identity_eq_sum_sq (I := I) g x 3 b hinv, Fintype.sum_fin_three]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
       Finset.sum_congr rfl fun k _ => ?_
     congr 1
@@ -370,7 +326,7 @@ private theorem traceShuffle_normSq_le {s : ℕ}
           (E := TangentSpace I) (∞ : WithTop ℕ∞)
           (DifferentialGeometry.Tensor.RSTensor.traceNablaShuffle s) N) x) =
       normSq0S (I := I) g x (s + 2 + 1) (N x) :=
-    normSq0S_reindex (I := I) g _ (N x)
+    normSq0S_domDomCongr (I := I) g x _ (N x)
   rwa [hiso] at hle
 
 omit [SigmaCompactSpace M] in
@@ -397,7 +353,7 @@ private theorem nablaTracePerm_normSq_le {s : ℕ}
             (E := TangentSpace I) (∞ : WithTop ℕ∞) e A) x) =
       normSq0S (I := I) g x (s + 2 + 1) (metricNabla0S (I := I) g A x) := by
     rw [hna]
-    exact normSq0S_reindex (I := I) g _ (metricNabla0S (I := I) g A x)
+    exact normSq0S_domDomCongr (I := I) g x _ (metricNabla0S (I := I) g A x)
   rw [nabla_trace_field (I := I) g
     (MultilinearSection.domDomCongr (𝕜 := Real) (F := E) (IB := I)
       (E := TangentSpace I) (∞ : WithTop ℕ∞) e A)]
@@ -543,7 +499,6 @@ theorem lower_raise_cancel [DecidableEq Idx]
   rw [Finset.sum_congr rfl fun l _ => hcol l]
   simp
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem lowerBilin_basis
     (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
@@ -553,7 +508,6 @@ private theorem lowerBilin_basis
       ∑ m : Idx, b.repr ((A (b (v 1))) (b (v 0))) m *
         Tensor0SSpace.eval q (fun a : Fin 2 => if a = 0 then b m else b (v 2)) := by
   rw [lowerBilin_apply, tensor02_expand_eval (I := I) q b _ (b (v 2))]
-
 
 omit [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
 private theorem repr_bilinOfComp
@@ -650,7 +604,6 @@ theorem connSpeedLow_eq
   simp only []
   ring
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem lowerHamRHS_comp [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M)
@@ -664,6 +617,8 @@ theorem lowerHamRHS_comp [DecidableEq Idx]
         (fun s : Fin 3 => if s = 0 then i else if s = 1 then j else k) =
       L i j k := by
   classical
+  rw [show (fun s : Fin 3 => if s = 0 then i else if s = 1 then j else k) = ![i, j, k] by
+    funext a; fin_cases a <;> rfl]
   rw [comp_lowerBilin (I := I) b _ (bilinOfComp (I := I) b
       (fun i' j' m => ∑ l : Idx, gInv m l * L i' j' l)) i j k,
     tensor02_expand_eval (I := I) (metricTensorField (I := I) g x) b _ (b k)]
@@ -700,12 +655,6 @@ omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
     Tensor0SSpace.eval (reindexCovariantThreeTensor (I := I) e N) v =
       Tensor0SSpace.eval N (fun a : Fin 3 => v (e a)) :=
   Tensor0SSpace.eval_domDomCongr N e v
-
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem normSq0S_reindexCovariantThreeTensor (g : SmoothRiemannianMetric I M) (e : Equiv.Perm (Fin 3))
-    (N : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    normSq0S (I := I) g x 3 (reindexCovariantThreeTensor (I := I) e N) = normSq0S (I := I) g x 3 N :=
-  normSq0S_reindex (I := I) g e N
 
 def hamiltonConnectionDifferenceCombination (N : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x :=
@@ -811,9 +760,9 @@ theorem hamiltonConnectionDifferenceCombination_norm_sq_le (g : SmoothRiemannian
     (N : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
     normSq0S (I := I) g x 3 (hamiltonConnectionDifferenceCombination (I := I) N) ≤ 10 * normSq0S (I := I) g x 3 N := by
   have hp1 : normSq0S (I := I) g x 3 (reindexCovariantThreeTensor (I := I) (Equiv.swap (0 : Fin 3) 1) N) =
-      normSq0S (I := I) g x 3 N := normSq0S_reindexCovariantThreeTensor (I := I) g _ N
+      normSq0S (I := I) g x 3 N := normSq0S_domDomCongr (I := I) g x _ N
   have hp2 : normSq0S (I := I) g x 3 (reindexCovariantThreeTensor (I := I) hamiltonConnectionDifferencePermutation N) =
-      normSq0S (I := I) g x 3 N := normSq0S_reindexCovariantThreeTensor (I := I) g _ N
+      normSq0S (I := I) g x 3 N := normSq0S_domDomCongr (I := I) g x _ N
   have hs1 : normSq0S (I := I) g x 3 ((-1 : Real) • N) = normSq0S (I := I) g x 3 N := by
     rw [normSq0S_smul]; norm_num
   have hs2 : normSq0S (I := I) g x 3
@@ -832,7 +781,6 @@ theorem hamiltonConnectionDifferenceCombination_norm_sq_le (g : SmoothRiemannian
 end Hamilton
 
 section MetricCompare
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem inner_le_sum_sq {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -895,7 +843,7 @@ theorem lowerBilin_metric_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
               (Tensor0SSpace.eval q
                 (fun a : Fin 2 => if a = 0 then (A (b j)) (b i) else b k)) ^ 2 := by
     intro q
-    rw [normSq0S_identity_eq_sum_sq (I := I) g₁ x 3 b hinv, sumSlots3]
+    rw [normSq0S_identity_eq_sum_sq (I := I) g₁ x 3 b hinv, Fintype.sum_fin_three]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
       Finset.sum_congr rfl fun k _ => ?_
     congr 1

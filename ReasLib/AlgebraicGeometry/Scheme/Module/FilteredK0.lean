@@ -2,12 +2,12 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent.SupportDimension.Inclusion
-public import ReasLib.AlgebraicGeometry.Scheme.Module.GradedK0.Equivalence
+public import ReasLib.AlgebraicGeometry.Scheme.Module.GradedK0
 
 /-!
 # Grothendieck groups of intervals in the coherent support filtration

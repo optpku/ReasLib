@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Parametric
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
@@ -176,23 +182,23 @@ theorem deTurckRemainder_path_timeJet_section
   have hσ'_nn : (0 : ℝ) ≤ σ' := by rw [hσ'_def]; positivity
   obtain ⟨B, hB_sum, hBle⟩ := hmass j σ' hσ'_nn
   obtain ⟨Csum, hCsum_nn, hCsum⟩ :=
-    exists_iteratedCovGrad_sum_le_smoothCcToTensorHs (I := I) (M := M) g₀ (2 * k)
+    hsJet_le (I := I) (M := M) g₀ 2 (2 * k)
   have hBtsum_nn : 0 ≤ ∑' i, B i :=
     tsum_nonneg (fun i =>
       le_trans (mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i σ') (sq_nonneg _))
         (hBle i 0 ⟨le_rfl, hT.le⟩))
   refine ⟨Csum * Real.sqrt (∑' i, B i), by positivity, ?_⟩
   intro t ht
-  set N : ℝ := ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ' (Rjet j t)‖ with hN_def
+  set N : ℝ := ‖ccTensorToHs (I := I) (M := M) g₀ 2 σ' (Rjet j t)‖ with hN_def
   have hN_nn : 0 ≤ N := norm_nonneg _
   have hNsq_le : N ^ 2 ≤ ∑' i, B i := by
     have heq : N ^ 2 = ∑' i, tensorSobolevWeight (I := I) (M := M) i σ' *
-        ((smoothCcToTensorHs (I := I) (M := M) g₀ σ' (Rjet j t)).coeff i) ^ 2 := by
+        ((ccTensorToHs (I := I) (M := M) g₀ 2 σ' (Rjet j t)).coeff i) ^ 2 := by
       rw [hN_def, TensorHs.norm_sq_eq_tsum]
     rw [heq]
     refine Summable.tsum_le_tsum (fun i => ?_)
-      ((smoothCcToTensorHs (I := I) (M := M) g₀ σ' (Rjet j t)).weighted_summable) hB_sum
-    rw [smoothCcToTensorHs_coeff]
+      ((ccTensorToHs (I := I) (M := M) g₀ 2 σ' (Rjet j t)).weighted_summable) hB_sum
+    rw [ccTensorToHs_coeff]
     exact hBle i t ht
   have hN_le : N ≤ Real.sqrt (∑' i, B i) := by
     rw [← Real.sqrt_sq hN_nn]
@@ -263,9 +269,9 @@ private theorem deTurckSmoothN_path_coeff_jetSpectralMass
     have hσσ' : ((weylSobolevExp (E := E) : ℕ) : ℝ) < σ' - σ := by
       rw [hσ'_def]; linarith
     obtain ⟨C, hC_nn, hCle⟩ :=
-      exists_smoothCcToTensorHs_even_le_iteratedCovGrad_sum (I := I) (M := M) g₀ k
+      hs_le_jet (I := I) (M := M) g₀ 2 (2 * k)
     have hcovsum_bnd : ∃ K : ℝ, 0 ≤ K ∧ ∀ t ∈ Set.Icc (0 : ℝ) T,
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ' (Rjet j t)‖ ≤ K := by
+        ‖ccTensorToHs (I := I) (M := M) g₀ 2 σ' (Rjet j t)‖ ≤ K := by
       have hbnds : ∀ q ∈ Finset.range (2 * k + 1), ∃ Kq : ℝ, 0 ≤ Kq ∧
           ∀ t ∈ Set.Icc (0 : ℝ) T,
             ‖iteratedCovGrad (I := I) g₀ 0 2 q (Rjet j t)‖ ≤ Kq :=
@@ -286,8 +292,8 @@ private theorem deTurckSmoothN_path_coeff_jetSpectralMass
       rw [hjetEq j i t ht, hjet j i t ht]
       set u : ℝ := tensorL2Coeff (I := I) (M := M) hc
         (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rjet j t)) i with hu_def
-      have hcoeff_eq : (smoothCcToTensorHs (I := I) (M := M) g₀ σ' (Rjet j t)).coeff i = u := by
-        rw [smoothCcToTensorHs_coeff]
+      have hcoeff_eq : (ccTensorToHs (I := I) (M := M) g₀ 2 σ' (Rjet j t)).coeff i = u := by
+        rw [ccTensorToHs_coeff]
       have hbase : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
         lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
       have hsplit : tensorSobolevWeight (I := I) (M := M) i σ =
@@ -297,16 +303,16 @@ private theorem deTurckSmoothN_path_coeff_jetSpectralMass
         rw [← Real.rpow_add hbase, show -(σ' - σ) + σ' = σ from by ring]
       have hterm_le : tensorSobolevWeight (I := I) (M := M) i σ' * u ^ 2 ≤ K ^ 2 := by
         have hmass : tensorSobolevWeight (I := I) (M := M) i σ' * u ^ 2 ≤
-            ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ' (Rjet j t)‖ ^ 2 := by
+            ‖ccTensorToHs (I := I) (M := M) g₀ 2 σ' (Rjet j t)‖ ^ 2 := by
           rw [TensorHs.norm_sq_eq_tsum]
-          have hsummable := (smoothCcToTensorHs (I := I) (M := M) g₀ σ'
+          have hsummable := (ccTensorToHs (I := I) (M := M) g₀ 2 σ'
             (Rjet j t)).weighted_summable
           have hle := hsummable.le_tsum i (fun i' _ =>
             mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i' σ') (sq_nonneg _))
           rw [hcoeff_eq] at hle
           exact hle
         refine le_trans hmass ?_
-        have hnn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ' (Rjet j t)‖ := norm_nonneg _
+        have hnn : 0 ≤ ‖ccTensorToHs (I := I) (M := M) g₀ 2 σ' (Rjet j t)‖ := norm_nonneg _
         have := hKle t ht
         nlinarith only [this, hnn, hK_nn]
       calc tensorSobolevWeight (I := I) (M := M) i σ * u ^ 2
@@ -404,12 +410,12 @@ theorem deTurckSobolevNHa2_jetSpectralMass_preserving
     simp only [hF_def, ht, ite_eq_left]
     exact hS₀ t ht i
   have hF_smoothCc_coeff : ∀ t ∈ Set.Icc (0 : ℝ) d₂, ∀ i,
-      (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F t)).coeff i = φ i t := by
+      (ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F t)).coeff i = φ i t := by
     intro t ht i
-    rw [smoothCcToTensorHs_coeff]
+    rw [ccTensorToHs_coeff]
     exact hF_coeff t ht i
   have hfield_cont : ContinuousOn
-      (fun t => smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F t))
+      (fun t => ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F t))
       (Set.Icc (0 : ℝ) d₂) := by
     set σ : ℝ := (a : ℝ) + 2 with hσ_def
     set σ' : ℝ := σ + (((weylSobolevExp (E := E) : ℕ) : ℝ) + 1) with hσ'_def
@@ -417,13 +423,13 @@ theorem deTurckSobolevNHa2_jetSpectralMass_preserving
       rw [hσ'_def, hσ_def]; positivity)
     refine tensorHs_continuousOn_of_coeff_of_higher_mass (I := I) (M := M) g₀
       (σ := σ) (σ' := σ') ?_ (s := Set.Icc (0 : ℝ) d₂)
-      (fun t => smoothCcToTensorHs (I := I) (M := M) g₀ σ (F t)) φ
+      (fun t => ccTensorToHs (I := I) (M := M) g₀ 2 σ (F t)) φ
       hF_smoothCc_coeff (fun i => (hφ_smooth i).continuous.continuousOn) hCmaj_sum
       (fun i t ht => hCmaj_le i t ht)
     have : σ' - σ = ((weylSobolevExp (E := E) : ℕ) : ℝ) + 1 := by rw [hσ'_def]; ring
     rw [this]; linarith
   have hball_ae : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)),
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F t)‖ ≤ R₀ := by
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F t)‖ ≤ R₀ := by
     have hae_all : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)),
         ∀ i, (w t).coeff i = φ i t := by
       rw [MeasureTheory.ae_all_iff]
@@ -432,42 +438,42 @@ theorem deTurckSobolevNHa2_jetSpectralMass_preserving
     have hae_mem : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)),
         t ∈ Set.Icc (0 : ℝ) d₂ := MeasureTheory.ae_restrict_mem measurableSet_Icc
     filter_upwards [hw_ball, hae_all, hae_mem] with t hwball_t htall htmem
-    have heq : smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F t) = w t := by
+    have heq : ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F t) = w t := by
       refine TensorHs.ext (funext fun i => ?_)
       rw [hF_smoothCc_coeff t htmem i, ← htall i]
     rw [heq]; exact hwball_t
   have hcont_norm : ContinuousOn
-      (fun t => ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F t)‖)
+      (fun t => ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F t)‖)
       (Set.Icc (0 : ℝ) d₂) := continuous_norm.comp_continuousOn hfield_cont
   have hball_pt : ∀ t ∈ Set.Icc (0 : ℝ) d₂,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F t)‖ ≤ R₀ := by
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F t)‖ ≤ R₀ := by
     have hae_le : ∀ᵐ s ∂((MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict
           (Set.Icc (0 : ℝ) d₂)),
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F s)‖ ≤ R₀ := hball_ae
+        ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F s)‖ ≤ R₀ := hball_ae
     have hg_cont : ContinuousOn
-        (fun s => ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F s)‖ ⊓ R₀)
+        (fun s => ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F s)‖ ⊓ R₀)
         (Set.Icc (0 : ℝ) d₂) := hcont_norm.inf continuousOn_const
-    have hfg : (fun s => ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F s)‖)
+    have hfg : (fun s => ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F s)‖)
         =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict (Set.Icc (0 : ℝ) d₂)]
-        (fun s => ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F s)‖ ⊓ R₀) := by
+        (fun s => ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F s)‖ ⊓ R₀) := by
       filter_upwards [hae_le] with s hs
       exact (min_eq_left hs).symm
     have heq := MeasureTheory.Measure.eqOn_Icc_of_ae_eq
       (MeasureTheory.volume : MeasureTheory.Measure ℝ) (ne_of_lt hd₂_pos) hfg hcont_norm hg_cont
     intro t ht
-    have hmin : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F t)‖ =
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F t)‖ ⊓ R₀ := heq ht
+    have hmin : ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F t)‖ =
+        ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F t)‖ ⊓ R₀ := heq ht
     rw [hmin]; exact inf_le_right
   obtain ⟨δ, hδ_lt, hδ_all⟩ :
       ∃ δ : ℝ, δ < 1 ∧ ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
         (ccTensorBilinSymm (I := I) g₀ (F t)) δ := by
     obtain ⟨hp_pos, hp_lt, hp_ball⟩ := Classical.choose_spec
       (exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical (I := I) (M := M) g₀ a ha_super)
-    have hsmoothZero : smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
+    have hsmoothZero : ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2)
         (0 : SmoothCcTensor g₀ 0 2) = 0 := by
       have h0 : (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2) :=
         (zero_smul ℝ _).symm
-      rw [h0, smoothCcToTensorHs_smul, zero_smul]
+      rw [h0, ccTensorToHs_smul, zero_smul]
     refine ⟨(Classical.choose (exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical
       (I := I) (M := M) g₀ a ha_super)).2,
       lt_of_le_of_lt hp_lt (de_turck_remainder_contraction_threshold_lt_one_of_ne_zero (Module.finrank ℝ E)), fun t
@@ -491,13 +497,13 @@ theorem deTurckSobolevNHa2_jetSpectralMass_preserving
   have hae_mem : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)),
       t ∈ Set.Icc (0 : ℝ) d₂ := MeasureTheory.ae_restrict_mem measurableSet_Icc
   filter_upwards [hae_all, hae_mem] with t htall htmem
-  have hwF : w t = smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F t) := by
+  have hwF : w t = ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F t) := by
     refine TensorHs.ext (funext fun j => ?_)
     rw [htall j, ← hF_smoothCc_coeff t htmem j]
   rw [hwF,
     deTurckSobolevNHa2_eq_smoothN (I := I) (M := M) g₀ g_bg a ha_super
       (F t) hδ_lt (hδ_all t) (by
-        have hle : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (F t)‖ ≤ R₀ :=
+        have hle : ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F t)‖ ≤ R₀ :=
           hball_pt t htmem
         have hpf : (Classical.choose (exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical
             (I := I) (M := M) g₀ a ha_super)).1 = R₀ := rfl

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.GalerkinSobolevFourBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Solution.FatouLimitBounds
 
@@ -22,7 +28,7 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic (lowerState zero_mem_lowerState)
 open DifferentialGeometry.Analysis.Spectral
   (eigenIdxFinset finiteEigenComboHs galerkinEnergy galerkinEnergy_continuousOn
-    galerkinEnergy_nonneg smoothCcToTensorHs)
+    galerkinEnergy_nonneg ccTensorToHs)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -40,7 +46,7 @@ theorem exists_uniform_galerkin_energy_four_dissipation_five_bound_at_background
     (hCtop : 0 ≤ Ctop) (hB0 : 0 ≤ B0) (hB1 : 0 ≤ B1)
     (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ
@@ -70,7 +76,7 @@ theorem exists_uniform_galerkin_energy_four_dissipation_five_bound_at_background
           (finiteEigenComboHs (I := I) (M := M) g F c
             (((1 : ℕ) : ℝ) + 2))‖ ≤ lowRegularityStateRadius Ctop B1 ρ P →
       2 * |∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) *
-          (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+          (c i * (galerkinActionVector (I := I) (M := M) g gBase
             (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le hδ
             (lowRegularityMetricRealization (I := I) (M := M) g (Ctop := Ctop) (B1 := B1)
               (ρ := ρ) hP.le hreal) F c).coeff i)| ≤
@@ -272,7 +278,7 @@ theorem exists_uniform_galerkin_energy_four_dissipation_five_bound_at_background
           G * Φ3 ^ 2 := by
     intro N t ht
     let F := eigenIdxFinset (I := I) (M := M) g N
-    let arm := galerkinActionVectorBackground (I := I) (M := M) g gBase hRpos.le hδ hrealR F (U N t)
+    let arm := galerkinActionVector (I := I) (M := M) g gBase hRpos.le hδ hrealR F (U N t)
     let seed := boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase hδ hCtop hB1 hρ hP hreal
       ⟨0, zero_mem_lowerState (I := I) (M := M) g 1 hRpos.le⟩
     let force := galerkinTameForce (I := I) (M := M) g 1 hRpos.le
@@ -281,10 +287,9 @@ theorem exists_uniform_galerkin_energy_four_dissipation_five_bound_at_background
     have hsplit : ∀ i ∈ F, force i = arm.coeff i + seed.coeff i := by
       intro i hi
       dsimp only [force, arm, seed]
-      rw [galerkinForceTermBackground (I := I) (M := M) g gBase hδ hδ0 hδ3 hCtop hB1 hρ hP
+      rw [galerkinForceTerm (I := I) (M := M) g gBase hδ hδ0 hδ3 hCtop hB1 hρ hP
         hreal hcore F (U N t) i, ite_eq_left hi]
-      simp only [galerkinActionVectorBackground]
-      module
+
     have harm := hpair F (U N t) (by
       simpa only [F] using hstate N t ⟨ht.1, ht.2.le⟩)
     have hstat : ∑ i ∈ F,

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseGeometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Models.Cylinder.AxialDistance
@@ -45,7 +51,7 @@ theorem exists_strict_axial_endpoint_sides_of_cylinder_ray_cluster
     rw [← hmark, e.symm_apply_apply]
   have hdist (z w : P.M) : metricDistance (P.S.base.metric 0) z w =
       (riemannianEDistOf (cylinderReference.metric 0) (e.symm z) (e.symm w)).toReal := by
-    have hh := edistOf_pullbackMetricCross (P.S.base.metric 0) e (e.symm z) (e.symm w)
+    have hh := DifferentialGeometry.riemannianEDistOf_pullbackMetricCross (P.S.base.metric 0) e (e.symm z) (e.symm w)
     rw [hmetric, e.apply_symm_apply, e.apply_symm_apply] at hh
     exact congrArg ENNReal.toReal hh.symm
   have hraderr (j : Fin 2) : |R - (|(e.symm (rays (j, r))).2|)| ≤ D := by

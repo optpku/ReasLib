@@ -1,5 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.Witt.SpaceOperations
-import ReasLib.Analysis.Matrix.ExpSurjective
+import ReasLib.RepresentationTheory.DiscreteSeries.Haar.PolarDecomposition
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

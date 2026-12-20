@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,7 +15,6 @@ public import Mathlib.CategoryTheory.Sites.Sheafification
 public import ReasLib.Algebra.Homology.DerivedCategory.AddCommGrpCat
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.ULift
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
 public import ReasLib.AlgebraicGeometry.Crystalline.Module
 
@@ -28,7 +28,6 @@ morphism and then applying the comparison.
 -/
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.Scheme.Crystalline
 open AlgebraicGeometry.Scheme.Modules
 open CrystallineModuleSheaf
 

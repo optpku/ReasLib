@@ -2,14 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek
+public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pushforward.RightAdjoint.PlusModel
 public import ReasLib.CategoryTheory.Adjunction.BaseChange.HorizontalComposition
-public import ReasLib.CategoryTheory.Adjunction.BaseChange.VerticalComposition
 
 /-!
 # Proper ambient maps for composition of compactifications

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Second
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.UniformBochner
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
@@ -37,16 +43,6 @@ private theorem norm_iterCovGrad_comp_three
           (covGrad (I := I) (M := M) g 0 2 S))‖ =
       ‖iteratedCovGrad (I := I) g 0 2 3 S‖ := by
   rfl
-
-private theorem norm_ccHs_eq_smoothHs_three
-    (g : SmoothRiemannianMetric I M) (σ : ℝ)
-    (S : SmoothCcTensor g 0 2) :
-    ‖ccTensorToHs (I := I) (M := M) g 2 σ S‖ =
-      ‖smoothCcToTensorHs (I := I) (M := M) g σ S‖ := by
-  have h : ccTensorToHs (I := I) (M := M) g 2 σ S =
-      smoothCcToTensorHs (I := I) (M := M) g σ S :=
-    TensorHs.ext (funext fun _ => rfl)
-  rw [h]
 
 theorem hs_three_le_jet
     (g : SmoothRiemannianMetric I M) {K : ℝ}
@@ -130,12 +126,12 @@ theorem hs_three_le_jet
     have hgrad : ‖covGrad (I := I) (M := M) g 0 2 S‖ ≤ J := by
       simpa only [iteratedCovGrad_succ, iteratedCovGrad_zero] using hpick 1 (by norm_num)
     linarith
-  have hodd := smoothCcToTensorHs_odd_norm_sq_eq_toL2_iter_add_covGrad
+  have hodd := ccTensorToHs_odd_norm_sq_eq_toL2_iter_add_covGrad
     (I := I) (M := M) g 1 S
   have hsq : N ^ 2 = ‖L‖ ^ 2 +
       ‖covGrad (I := I) (M := M) g 0 2 L‖ ^ 2 := by
     simpa only [N, L, Nat.reduceMul, Nat.reduceAdd, Nat.cast_ofNat,
-      norm_ccHs_eq_smoothHs_three, oneMinusConnLapSmoothIter_succ,
+      oneMinusConnLapSmoothIter_succ,
       oneMinusConnLapSmoothIter_zero, SmoothCcTensor.norm_toL2] using hodd
   have hroot : N ≤ ‖L‖ +
       ‖covGrad (I := I) (M := M) g 0 2 L‖ := by

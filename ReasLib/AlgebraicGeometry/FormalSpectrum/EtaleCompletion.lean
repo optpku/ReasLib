@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,8 +15,8 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
 public import Mathlib.Topology.Category.TopCommRingCat
 public import ReasLib.RingTheory.Etale.Category
 public import ReasLib.RingTheory.Topology.WeakIdealCompletion.Map
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.AffineEtaleOver
-public import ReasLib.AlgebraicGeometry.FormalSpectrum.Morphism
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Basic
+public import ReasLib.AlgebraicGeometry.FormalSpectrum.QuotientDiagram
 
 /-!
 # Étale completions and formal spectra

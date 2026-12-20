@@ -2,6 +2,14 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/SetTheory/Cardinal/Basic.lean
 -/
 
 module
@@ -28,6 +36,14 @@ universe u v w
 variable {α : Type u} {β : Type v} {γ : Type w}
 
 namespace Cardinal
+
+/-- A type has cardinality at least one precisely when it is inhabited. -/
+@[simp] theorem one_le_iff_nonempty (α : Type*) : 1 ≤ #α ↔ Nonempty α :=
+  Cardinal.one_le_iff_ne_zero.trans Cardinal.mk_ne_zero_iff
+
+/-- The cardinality of an inhabited type is at least one. -/
+theorem one_le (α : Type*) [Nonempty α] : 1 ≤ #α :=
+  (one_le_iff_nonempty α).mpr inferInstance
 
 /-- There is an injection from one type to another, but no equivalence between them,
 if and only if their lifted cardinalities are strictly ordered. -/
@@ -93,11 +109,6 @@ theorem sameCardinality_iff_cardinal_eq {A : Type u} {B : Type v} :
 
 def cardinalityClass (A : Type u) : Set (Type u) :=
   {B | sameCardinality A B}
-
-/-- The cardinality of a type is its mathlib cardinal. -/
-
-abbrev cardinality (A : Type u) : Cardinal :=
-  Cardinal.mk A
 
 /-- A set has cardinality `n` when its subtype is equivalent to `Fin n`. -/
 
@@ -260,10 +271,5 @@ theorem uncountableElementCollection_iff_not_setCountable {A : Set α} :
 /-- Cantor's theorem: every type has strictly smaller cardinality than its powerset. -/
 theorem cantor_cardinal_lt (A : Type u) : Cardinal.mk A < Cardinal.mk (Set A) := by
   simpa [Cardinal.mk_set] using (Cardinal.cantor (Cardinal.mk A))
-
-/-- No function from a type onto its powerset can be surjective. -/
-theorem no_surjection_to_powerSet (A : Type u) (f : A → Set A) :
-    ¬ Function.Surjective f := by
-  simpa using (Function.cantor_surjective f)
 
 end

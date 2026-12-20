@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
@@ -76,41 +82,99 @@ lemma g0FlatCLM_inverseMetricSharpFib
     (inverseMetricSharpFib (I := I) g₀ x θ) w]
   rw [inverseMetricSharpFib_inner (I := I) g₀ x θ w]
   rw [cotangentToDualLinear_apply]
+
+/-- Use the old metric to lower an index and the new one to raise it. -/
+def metricComparisonEndomorphism (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
+    TangentSpace I x →L[ℝ] TangentSpace I x :=
+  (inverseMetricSharpFib g₁ x).comp (g0FlatCLM g₀ x)
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
+    [T2Space M] [SigmaCompactSpace M] in
+@[simp] lemma metricComparisonEndomorphism_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+    (v : TangentSpace I x) :
+    metricComparisonEndomorphism g₀ g₁ x v =
+      inverseMetricSharpFib g₁ x (g0FlatCLM g₀ x v) := by
+  rw [metricComparisonEndomorphism, ContinuousLinearMap.comp_apply]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+    [T2Space M] [SigmaCompactSpace M] in
+lemma metricComparisonEndomorphism_self (g₀ : SmoothRiemannianMetric I M) (x : M) :
+    metricComparisonEndomorphism g₀ g₀ x =
+      ContinuousLinearMap.id ℝ (TangentSpace I x) := by
+  apply ContinuousLinearMap.ext
+  intro v
+  rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM, ContinuousLinearMap.id_apply]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
+    [T2Space M] [SigmaCompactSpace M] in
+/-- Index changes through an intermediate metric compose exactly. -/
+lemma metricComparisonEndomorphism_comp (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
+    (metricComparisonEndomorphism g₁ g₂ x).comp (metricComparisonEndomorphism g₀ g₁ x) =
+      metricComparisonEndomorphism g₀ g₂ x := by
+  apply ContinuousLinearMap.ext
+  intro v
+  simp only [ContinuousLinearMap.comp_apply, metricComparisonEndomorphism_apply,
+    g0FlatCLM_inverseMetricSharpFib]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+lemma inner_metricComparisonEndomorphism (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+    (v w : TangentSpace I x) :
+    g₁.inner x (metricComparisonEndomorphism g₀ g₁ x v) w = g₀.inner x v w := by
+  rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_inner,
+    cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
+    [T2Space M] [SigmaCompactSpace M] in
+lemma inner_sharp_mixed (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+    (om : Tensor0SSpace 1 I x) (v : TangentSpace I x) :
+    g₀.inner x (inverseMetricSharpFib g₁ x om) v =
+      cotangentToDual (x := x) om (metricComparisonEndomorphism g₀ g₁ x v) := by
+  rw [g₀.symm x _ v, ← inner_metricComparisonEndomorphism g₀ g₁,
+    g₁.symm, inverseMetricSharpFib_inner, cotangentToDualLinear_apply]
+
 def metricComparisonDifferenceEndomorphism (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=
-  (inverseMetricSharpFib (I := I) g₁ x).comp (g0FlatCLM (I := I) g₀ x)
-    - ContinuousLinearMap.id ℝ (TangentSpace I x)
+  metricComparisonEndomorphism g₀ g₁ x - ContinuousLinearMap.id ℝ (TangentSpace I x)
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 @[simp] lemma metricComparisonDifferenceEndomorphism_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) :
-    metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v =
-      inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x v) - v := by
-  rw [metricComparisonDifferenceEndomorphism]
-  rw [sub_apply, ContinuousLinearMap.comp_apply,
+    metricComparisonDifferenceEndomorphism g₀ g₁ x v =
+      inverseMetricSharpFib g₁ x (g0FlatCLM g₀ x v) - v := by
+  rw [metricComparisonDifferenceEndomorphism, sub_apply, metricComparisonEndomorphism_apply,
     ContinuousLinearMap.id_apply]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
+    [T2Space M] [SigmaCompactSpace M] in
+lemma metricComparisonEndomorphism_eq_diff_add_id (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+    (v : TangentSpace I x) :
+    metricComparisonEndomorphism g₀ g₁ x v = metricComparisonDifferenceEndomorphism g₀ g₁ x v + v := by
+  rw [metricComparisonEndomorphism_apply, metricComparisonDifferenceEndomorphism_apply, sub_add_cancel]
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 lemma metricComparisonDifferenceEndomorphism_self (g₀ : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) :
-    metricComparisonDifferenceEndomorphism (I := I) g₀ g₀ x v = 0 := by
+    metricComparisonDifferenceEndomorphism g₀ g₀ x v = 0 := by
   rw [metricComparisonDifferenceEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM, sub_self]
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 lemma metricComparisonDifferenceEndomorphism_eq_sharp_sub (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) :
-    metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v =
-      inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x v)
-        - inverseMetricSharpFib (I := I) g₀ x (g0FlatCLM (I := I) g₀ x v) := by
+    metricComparisonDifferenceEndomorphism g₀ g₁ x v =
+      inverseMetricSharpFib g₁ x (g0FlatCLM g₀ x v)
+        - inverseMetricSharpFib g₀ x (g0FlatCLM g₀ x v) := by
   rw [metricComparisonDifferenceEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM]
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 lemma inner_g1_metricComparisonDifferenceEndomorphism (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
-    g₁.inner x (metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v) w =
+    g₁.inner x (metricComparisonDifferenceEndomorphism g₀ g₁ x v) w =
       g₀.inner x v w - g₁.inner x v w := by
-  rw [metricComparisonDifferenceEndomorphism_apply, map_sub, sub_apply]
-  rw [inverseMetricSharpFib_inner, cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
+  rw [metricComparisonDifferenceEndomorphism, sub_apply, ContinuousLinearMap.id_apply,
+    map_sub, sub_apply, inner_metricComparisonEndomorphism]
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 omit [FiniteDimensional ℝ E] in

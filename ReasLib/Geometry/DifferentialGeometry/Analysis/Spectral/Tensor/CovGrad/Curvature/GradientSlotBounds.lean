@@ -1,9 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.GradientSlot
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 
+open DifferentialGeometry.TensorMetric (riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
-  exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq)
+  exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent riemannianFiberNormSq)
 
 set_option autoImplicit false
 
@@ -242,9 +250,9 @@ theorem gradSlot_riemannianFiberNormSq_zero
   classical
   intro x
   obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hexpand, _hrepr⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [riemannianFiberNormSq_rs_eq_sum_componentSq_of_basis (I := I) (M := M) g 2 4 x
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g 2 4 x
     (show TensorRSSpace 2 4 I x from
       (gradSlotCurvCoeff (I := I) (M := M) g).toSection x)
     e bse hnE hbse horth]
@@ -288,9 +296,9 @@ theorem gradSlot_riemannianFiberNormSq_one
   classical
   intro x
   obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hexpand, _hrepr⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
-  rw [riemannianFiberNormSq_rs_eq_sum_componentSq_of_basis (I := I) (M := M) g 2 5 x
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g 2 5 x
     (show TensorRSSpace 2 5 I x from
       (covGrad (I := I) (M := M) g 2 4
         (gradSlotCurvCoeff (I := I) (M := M) g)).toSection x)

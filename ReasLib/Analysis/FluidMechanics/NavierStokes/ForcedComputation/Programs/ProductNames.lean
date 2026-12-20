@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/ProductNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.FastVectorArithmetic
 
@@ -10,38 +14,38 @@ namespace ForcedComputation
 open ShearFlows Filter
 open scoped Topology
 
-def scalarBallReady (b : ℕ → QBall) (ε : ℚ) (n : ℕ) : Prop := (b n).radius ≤ ε
+def scalarBallReady (b : ℕ → RatBall) (ε : ℚ) (n : ℕ) : Prop := (b n).radius ≤ ε
 
-instance (b : ℕ → QBall) (ε : ℚ) (n : ℕ) : Decidable (scalarBallReady b ε n) :=
+instance (b : ℕ → RatBall) (ε : ℚ) (n : ℕ) : Decidable (scalarBallReady b ε n) :=
   inferInstanceAs (Decidable ((b n).radius ≤ ε))
 
-theorem scalarBallReady_exists {b : ℕ → QBall} {x : ℝ}
-    (hb : QBall.Converges b x) {ε : ℚ} (hε : 0 < ε) :
+theorem scalarBallReady_exists {b : ℕ → RatBall} {x : ℝ}
+    (hb : RatBall.Converges b x) {ε : ℚ} (hε : 0 < ε) :
     ∃ n, scalarBallReady b ε n := by
   have he : (0 : ℝ) < ε := by exact_mod_cast hε
   obtain ⟨n, hn⟩ := (hb.2.eventually_lt_const he).exists
   exact ⟨n, by exact_mod_cast hn.le⟩
 
-def scalarBallApprox (b : ℕ → QBall) (ε : ℚ)
+def scalarBallApprox (b : ℕ → RatBall) (ε : ℚ)
     (h : ∃ n, scalarBallReady b ε n) : ℚ := (b (Nat.find h)).center
 
-theorem scalarBallApprox_spec {b : ℕ → QBall} {x : ℝ}
-    (hb : QBall.Converges b x) (hc : ∀ n, (b n).Contains x)
+theorem scalarBallApprox_spec {b : ℕ → RatBall} {x : ℝ}
+    (hb : RatBall.Converges b x) (hc : ∀ n, (b n).Contains x)
     (ε : ℚ) (hε : 0 < ε) :
     |x - (scalarBallApprox b ε (scalarBallReady_exists hb hε) : ℝ)| ≤ (ε : ℝ) := by
   exact (hc _).trans (by exact_mod_cast Nat.find_spec (scalarBallReady_exists hb hε))
 
-def mulNameBalls (a b : ℕ → ℚ) (n : ℕ) : QBall :=
+def mulNameBalls (a b : ℕ → ℚ) (n : ℕ) : RatBall :=
   (realNameBall a n).mul (realNameBall b n)
 
 theorem mulNameBalls_contains {a b : ℕ → ℚ} {x y : ℝ}
     (ha : IsFastRealName a x) (hb : IsFastRealName b y) (n : ℕ) :
     (mulNameBalls a b n).Contains (x * y) :=
-  QBall.contains_mul (realNameBall_contains ha n) (realNameBall_contains hb n)
+  RatBall.Contains.mul (realNameBall_contains ha n) (realNameBall_contains hb n)
 
 theorem mulNameBalls_converges {a b : ℕ → ℚ} {x y : ℝ}
     (ha : IsFastRealName a x) (hb : IsFastRealName b y) :
-    QBall.Converges (mulNameBalls a b) (x * y) :=
+    RatBall.Converges (mulNameBalls a b) (x * y) :=
   (realNameBall_converges ha).mul (realNameBall_converges hb)
 
 def mulFastName {x y : ℝ} (a b : ℕ → ℚ)

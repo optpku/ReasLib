@@ -1,3 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
+import ReasLib.Analysis.InnerProductSpace.HilbertSchmidt
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.CoefficientReindexing
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Algebra.Contraction
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Coordinates.CoordinateBasis
@@ -5,9 +15,11 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Realization.Smo
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.ParallelNaturality
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.TensorRS
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.DifferentiatedTower
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
 open DifferentialGeometry.Geometry.Connection.Realization
+open DifferentialGeometry.TensorMetric (fiberNormSqComponent coframeS coframeS_apply
+  riemannianFiberNormSq riemannianFiberNormSq_eq_sum_component_sq_of_basis)
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -286,6 +298,64 @@ theorem cometricLmodel_covectorOfCLM_inner (g₁ : SmoothRiemannianMetric I M) (
     φ (tangentSpaceModelContinuousLinearEquiv (I := I) y u)
   rw [Tensor0SBundle.model_covectorOfCLM_apply]
 
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private theorem cometricLmodel_dualBasis_inner (g₀ : SmoothRiemannianMetric I M) (y : M)
+    (k : Fin (Module.finrank ℝ E)) (u : TangentSpace I y) :
+    g₀.inner y ((tangentSpaceModelContinuousLinearEquiv (I := I) y).symm
+      (cometricLmodel (I := I) g₀ y
+        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          ((Module.finBasis ℝ E).cDualBasis k)))) u =
+      (Module.finBasis ℝ E).repr
+        (tangentSpaceModelContinuousLinearEquiv (I := I) y u) k := by
+  refine (cometricLmodel_covectorOfCLM_inner (I := I) g₀ y
+    ((Module.finBasis ℝ E).cDualBasis k) u).trans ?_
+  rw [show ((Module.finBasis ℝ E).cDualBasis k) =
+      LinearMap.toContinuousLinearMap ((Module.finBasis ℝ E).coord k) from by
+    rw [Module.Basis.cDualBasis, Module.Basis.map_apply]
+    congr 1
+    exact congrFun (Module.Basis.coe_dualBasis (Module.finBasis ℝ E)) k]
+  rw [LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply]
+
+
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+/-- Raising a covector in the model basis is the weighted sum of the
+vectors obtained by raising the dual basis. -/
+theorem sum_smul_cometricLmodel_dualBasis (g : SmoothRiemannianMetric I M) (x : M)
+    (θ : TangentSpace I x →ₗ[ℝ] ℝ) :
+    ∑ k : Fin (Module.finrank ℝ E),
+      θ ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)) •
+        (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
+          (cometricLmodel (I := I) g x (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+            ((Module.finBasis ℝ E).cDualBasis k))) =
+      Geometry.Operator.metricSharp (I := I) g x θ := by
+  apply Geometry.Operator.metricFlatLinear_injective g x
+  apply LinearMap.ext
+  intro w
+  rw [Geometry.Operator.metricFlatLinear_apply, Geometry.Operator.metricFlatLinear_apply,
+    Geometry.Operator.inner_metricSharp, map_sum, sum_apply]
+  let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
+  have hw := congrArg (fun z => θ (e.symm z)) ((Module.finBasis ℝ E).sum_repr (e w))
+  simp only [map_sum, map_smul, smul_eq_mul, ContinuousLinearEquiv.symm_apply_apply] at hw
+  refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) hw
+  rw [map_smul, smul_apply, smul_eq_mul, cometricLmodel_dualBasis_inner, mul_comm]
+
+
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+/-- Pair two covectors using the inverse metric, in model coordinates. -/
+theorem sum_mul_cometricLmodel_dualBasis (g : SmoothRiemannianMetric I M) (x : M)
+    (α β : TangentSpace I x →L[ℝ] ℝ) :
+    ∑ k : Fin (Module.finrank ℝ E),
+      α ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)) *
+      β ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
+        (cometricLmodel (I := I) g x (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+          ((Module.finBasis ℝ E).cDualBasis k)))) =
+      β (Geometry.Operator.metricSharp (I := I) g x α.toLinearMap) := by
+  rw [← sum_smul_cometricLmodel_dualBasis, map_sum]
+  simp only [map_smul, smul_eq_mul, ContinuousLinearMap.coe_coe]
+
 noncomputable def modelDoubleTrace (s : ℕ) (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E) :
     Tensor0SBundle.Tensor0SModel (s + 2) ℝ E →L[ℝ] Tensor0SBundle.Tensor0SModel s ℝ E :=
   ∑ k : Fin (Module.finrank ℝ E),
@@ -529,6 +599,127 @@ omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Bound
       (modelRankCast (E := E) (rfl : (p + 2) = p + 2) (Tensor0SBundle.Tensor0SSpace.toModel D)) = _
   rw [modelRankCast_refl]
 
+
+
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+/-- In a frame, tracing the first two slots pairs their covectors through
+the inverse metric. All remaining slots are evaluated independently. -/
+theorem fiberNormSqComponent_cometricDoubleTraceFib
+    (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ) (x : M)
+    {n : ℕ} (e : Fin n → TangentSpace I x) (K : Fin (p + 2) → Fin n) (J : Fin p → Fin n) :
+    fiberNormSqComponent g₀ x (p + 2) p
+        (show TensorRSSpace (p + 2) p I x from cometricDoubleTraceFib g₁ p x) n e K J =
+      (∏ i : Fin p, g₀.inner x (e (K i.succ.succ)) (e (J i))) *
+        g₀.inner x (e (K 0))
+          (Geometry.Operator.metricSharp (I := I) g₁ x (g₀.inner x (e (K (Fin.succ 0)))).toLinearMap) := by
+  let T := tangentSpaceModelContinuousLinearEquiv (I := I) x
+  change Tensor0SSpace.toModel
+    (cometricDoubleTraceFib g₁ p x (coframeS g₀ x (p + 2) e K)) (fun i => T (e (J i))) = _
+  rw [cometricDoubleTraceFib_toModel, modelDoubleTrace_apply, ← sum_mul_cometricLmodel_dualBasis, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Tensor0SSpace.toModel_apply_model_vector, coframeS_apply, Fin.prod_univ_succ, Fin.prod_univ_succ]
+  simp only [T, Fin.cons_zero, Fin.cons_succ, ContinuousLinearEquiv.symm_apply_apply]
+  ring
+
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+theorem fiberNormSqComponent_cometricDoubleTraceFib_orthonormal
+    (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ) (x : M)
+    {n : ℕ} (e : Fin n → TangentSpace I x)
+    (horth : ∀ i j, g₀.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
+    (a b : Fin n) (K J : Fin p → Fin n) :
+    fiberNormSqComponent g₀ x (p + 2) p
+        (show TensorRSSpace (p + 2) p I x from cometricDoubleTraceFib g₁ p x)
+        n e (Fin.cons a (Fin.cons b K)) J =
+      if K = J then g₀.inner x (e a)
+        (Geometry.Operator.metricSharp (I := I) g₁ x (g₀.inner x (e b)).toLinearMap) else 0 := by
+  rw [fiberNormSqComponent_cometricDoubleTraceFib]
+  split
+  · subst J
+    simp [horth]
+  · next h =>
+      obtain ⟨i, hi⟩ := Function.ne_iff.mp h
+      rw [Finset.prod_eq_zero (Finset.mem_univ i) (by simp [horth, hi]), zero_mul]
+
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+/-- The squared Hilbert–Schmidt norm of a cometric trace receives a
+factor of the dimension for each uncontracted slot. -/
+theorem riemannianFiberNormSq_cometricDoubleTraceFib_eq
+    (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ) (x : M)
+    {n : ℕ} (e : Fin n → TangentSpace I x)
+    (bse : Module.Basis (Fin n) ℝ (TangentSpace I x))
+    (hn : n = Module.finrank ℝ E) (hbse : ∀ i, bse i = e i)
+    (horth : ∀ i j, g₀.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0) :
+    riemannianFiberNormSq g₀ (p + 2) p x
+        (show TensorRSSpace (p + 2) p I x from cometricDoubleTraceFib g₁ p x) =
+      (n : ℝ) ^ p * ∑ a, ∑ b, (g₀.inner x (e a)
+        (Geometry.Operator.metricSharp (I := I) g₁ x (g₀.inner x (e b)).toLinearMap)) ^ 2 := by
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ (p + 2) p x _ e bse hn hbse horth,
+    Fintype.sum_fin_cons, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [Fintype.sum_fin_cons, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  simp [fiberNormSqComponent_cometricDoubleTraceFib_orthonormal g₀ g₁ p x e horth,
+    ite_pow]
+
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+/-- Taking the trace with the metric that defines the norm gives exactly
+one dimension factor for the contracted pair. -/
+theorem riemannianFiberNormSq_cometricDoubleTraceFib_self
+    (g : SmoothRiemannianMetric I M) (p : ℕ) (x : M) :
+    riemannianFiberNormSq g (p + 2) p x
+        (show TensorRSSpace (p + 2) p I x from cometricDoubleTraceFib g p x) =
+      (Module.finrank ℝ E : ℝ) ^ (p + 1) := by
+  obtain ⟨n, e, bse, hn, hbse, horth, _, _, _⟩ :=
+    DifferentialGeometry.TensorMetric.exists_tangent_orthonormalBasisRS_with_norm_sum g (p + 2) p x
+  rw [riemannianFiberNormSq_cometricDoubleTraceFib_eq g g p x e bse hn hbse horth]
+  have hid (b : Fin n) :
+      Geometry.Operator.metricSharp (I := I) g x (g.inner x (e b)).toLinearMap = e b := by
+    apply Geometry.Operator.metricFlatLinear_injective g x
+    apply LinearMap.ext
+    intro w
+    rw [Geometry.Operator.metricFlatLinear_apply, Geometry.Operator.inner_metricSharp]
+    rfl
+  have hdim : n = Module.finrank ℝ E := hn
+  simp only [hid, horth, ite_pow]
+  simp [hdim, pow_succ]
+
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+/-- In an orthonormal frame for the background metric, tracing through a
+second metric costs only the squared Hilbert–Schmidt norm of the inverse
+metric matrix, independently of the number of remaining slots. -/
+theorem sum_sq_cometricDoubleTraceFib_le (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ) (x : M)
+    {n : ℕ} (e : Fin n → TangentSpace I x)
+    (horth : ∀ a b, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
+    (V : (Fin (p + 2) → Fin n) → ℝ) :
+    (∑ L, (∑ Q, V Q * fiberNormSqComponent g₀ x (p + 2) p
+      (show TensorRSSpace (p + 2) p I x from cometricDoubleTraceFib g₁ p x) n e Q L) ^ 2) ≤
+    (∑ a, ∑ b, (g₀.inner x (e a)
+      (Geometry.Operator.metricSharp (I := I) g₁ x (g₀.inner x (e b)).toLinearMap)) ^ 2) *
+      ∑ Q, (V Q) ^ 2 := by
+  let m := fun a b => g₀.inner x (e a)
+    (Geometry.Operator.metricSharp (I := I) g₁ x (g₀.inner x (e b)).toLinearMap)
+  let A := fun (k : Fin n × Fin n) (L : Fin p → Fin n) => V (Fin.cons k.1 (Fin.cons k.2 L))
+  have hrow (L : Fin p → Fin n) :
+      (∑ Q, V Q * fiberNormSqComponent g₀ x (p + 2) p
+        (show TensorRSSpace (p + 2) p I x from cometricDoubleTraceFib g₁ p x) n e Q L) =
+      ∑ k : Fin n × Fin n, m k.1 k.2 * A k L := by
+    rw [Fintype.sum_fin_cons, Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [Fintype.sum_fin_cons]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    simp [fiberNormSqComponent_cometricDoubleTraceFib_orthonormal g₀ g₁ p x e horth, m, A, mul_comm]
+  simp_rw [hrow]
+  rw [Fintype.sum_fin_cons (n := p + 1)]
+  simp_rw [Fintype.sum_fin_cons (n := p)]
+  rw [mul_comm]
+  simpa only [Real.norm_eq_abs, sq_abs, Fintype.sum_prod_type, A, m] using
+    sum_norm_sq_matrix_action_le (fun k : Fin n × Fin n => m k.1 k.2) A
+
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -567,34 +758,52 @@ theorem cometricDoubleTraceFib_contMDiff (g₀ : SmoothRiemannianMetric I M) (p 
     (cometricRaiseSlot0Fib (I := I) g₀ p x (Y x))]
   congr 1
 
-noncomputable def cometricDoubleTraceField (g₀ : SmoothRiemannianMetric I M) (p : ℕ) :
+end DeTurck
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M]
+
+open DeTurck
+
+/-- Trace the first two covariant slots against the inverse of g₁.
+The section norm and its covariant derivatives use g₀. -/
+noncomputable def pureTrace (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ) :
     Integral.L2.SmoothCcTensor g₀ (p + 2) p where
   toSection :=
     { toFun := fun x : M =>
         (show Tensor0SBundle.TensorRSSpace (p + 2) p I x from
-          cometricDoubleTraceFib (I := I) g₀ p x)
-      contMDiff_toFun := cometricDoubleTraceFib_contMDiff (I := I) g₀ p }
+          cometricDoubleTraceFib g₁ p x)
+      contMDiff_toFun := cometricDoubleTraceFib_contMDiff g₁ p }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-noncomputable def secondMetricCometricDoubleTraceField
-    (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ) :
-    Integral.L2.SmoothCcTensor g₀ (p + 2) p where
-  toSection :=
-    { toFun := fun x : M =>
-        (show Tensor0SBundle.TensorRSSpace (p + 2) p I x from
-          cometricDoubleTraceFib (I := I) g₁ p x)
-      contMDiff_toFun := cometricDoubleTraceFib_contMDiff (I := I) g₁ p }
-  hasCompactSupport := HasCompactSupport.of_compactSpace _
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [BoundarylessManifold I M]
+    [I.Boundaryless] [SigmaCompactSpace M] in
+@[simp] theorem pureTrace_toSection (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ) (x : M) :
+    (pureTrace g₀ g₁ p).toSection x =
+      (show Tensor0SBundle.TensorRSSpace (p + 2) p I x from cometricDoubleTraceFib g₁ p x) :=
+  rfl
 
+/-- Reorder the arguments before taking the trace. -/
+noncomputable def reindexedPureTrace (g₀ g₁ : SmoothRiemannianMetric I M) (p : ℕ)
+    (σ : Equiv.Perm (Fin (p + 2))) : Integral.L2.SmoothCcTensor g₀ (p + 2) p :=
+  Parabolic.TensorSpectral.reindexCoefficientInputSlots g₀ (p + 2) p (pureTrace g₀ g₁ p) σ
 
-omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
-omit [BoundarylessManifold I M] [I.Boundaryless] [SigmaCompactSpace M] in
-@[simp] theorem cometricDoubleTraceField_toSection (g₀ : SmoothRiemannianMetric I M) (p : ℕ)
-    (x : M) :
-    (cometricDoubleTraceField (I := I) g₀ p).toSection x =
-      (show Tensor0SBundle.TensorRSSpace (p + 2) p I x from
-        cometricDoubleTraceFib (I := I) g₀ p x) := rfl
+/-- Contract a six-tensor twice, leaving two free slots. -/
+noncomputable def cometricDoublePairTraceCoefficient
+    (g₀ g₁ : SmoothRiemannianMetric I M) : Integral.L2.SmoothCcTensor g₀ 6 2 :=
+  ccOperatorFieldComp g₀ 6 4 2 (pureTrace g₀ g₁ 2) (pureTrace g₀ g₁ 4)
 
+/-- Interleave the contracted slots of a four-tensor and a two-tensor. -/
+def pairTracePermutation : Equiv.Perm (Fin 6) :=
+  ⟨fun i => (![1, 3, 4, 5, 0, 2] : Fin 6 → Fin 6) i,
+   fun i => (![4, 0, 5, 1, 2, 3] : Fin 6 → Fin 6) i,
+   by decide, by decide⟩
+
+namespace DeTurck
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 private theorem model_cons_slot0_sum {s : ℕ} {ι : Type*} (fs : Finset ι)
@@ -686,47 +895,6 @@ private theorem smoothOrthoFrame_expansion_at (g₀ : SmoothRiemannianMetric I M
           smoothOrthoFrame (I := I) g₀ x i y := by
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [hcoeff i, hbse i]
-
-
-omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem cometricLmodel_dualBasis_inner (g₀ : SmoothRiemannianMetric I M) (y : M)
-    (k : Fin (Module.finrank ℝ E)) (u : TangentSpace I y) :
-    g₀.inner y ((tangentSpaceModelContinuousLinearEquiv (I := I) y).symm
-      (cometricLmodel (I := I) g₀ y
-        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-          ((Module.finBasis ℝ E).cDualBasis k)))) u =
-      (Module.finBasis ℝ E).repr
-        (tangentSpaceModelContinuousLinearEquiv (I := I) y u) k := by
-  have h1 : (tangentSpaceModelContinuousLinearEquiv (I := I) y).symm
-      (cometricLmodel (I := I) g₀ y
-        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-          ((Module.finBasis ℝ E).cDualBasis k))) =
-      inverseMetricSharpFib (I := I) g₀ y
-        ((Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (𝕜 := ℝ) (I := I) 1 y).symm
-          (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-            ((Module.finBasis ℝ E).cDualBasis k))) := rfl
-  rw [h1, inverseMetricSharpFib_inner (I := I) g₀ y _ u, cotangentToDualLinear_apply,
-    cotangentToDual_apply]
-  change Tensor0SBundle.Tensor0SSpace.eval
-      ((Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (𝕜 := ℝ) (I := I) 1 y).symm
-        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-          ((Module.finBasis ℝ E).cDualBasis k))) (fun _ : Fin 1 => u) = _
-  have h2 : Tensor0SBundle.Tensor0SSpace.eval
-      ((Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (𝕜 := ℝ) (I := I) 1 y).symm
-        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-          ((Module.finBasis ℝ E).cDualBasis k))) (fun _ : Fin 1 => u) =
-      Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-        ((Module.finBasis ℝ E).cDualBasis k)
-          (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) y u) := by
-    exact Tensor0SBundle.Tensor0SSpace.eval_ofModel _ _
-  rw [h2, Tensor0SBundle.model_covectorOfCLM_apply]
-  rw [show ((Module.finBasis ℝ E).cDualBasis k) =
-      LinearMap.toContinuousLinearMap ((Module.finBasis ℝ E).coord k) from by
-    rw [Module.Basis.cDualBasis, Module.Basis.map_apply]
-    congr 1
-    exact congrFun (Module.Basis.coe_dualBasis (Module.finBasis ℝ E)) k]
-  rw [LinearMap.coe_toContinuousLinearMap', Module.Basis.coord_apply]
 
 
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
@@ -1215,13 +1383,13 @@ private theorem covDeriv_doubleInsert_leibniz (g₀ : SmoothRiemannianMetric I M
     add_apply]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
-theorem cometricDoubleTraceField_covGrad_eq_zero (g₀ : SmoothRiemannianMetric I M) (p : ℕ) :
+theorem _root_.DifferentialGeometry.Analysis.Spectral.pureTrace_self_covGrad_eq_zero (g₀ : SmoothRiemannianMetric I M) (p : ℕ) :
     Analysis.Parabolic.TensorSpectral.covGrad (I := I) (M := M) g₀ (p + 2) p
-        (cometricDoubleTraceField (I := I) g₀ p) = 0 := by
+        (pureTrace g₀ g₀ p) = 0 := by
   classical
   have hdir : ∀ (x : M) (v : E),
       Analysis.Parabolic.TensorSpectral.tensorCovDerivAt (I := I) (M := M) g₀ (p + 2) p
-        (cometricDoubleTraceField (I := I) g₀ p) x v = 0 := by
+        (pureTrace g₀ g₀ p) x v = 0 := by
     intro x vModel
     let v : TangentSpace I x :=
       (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm vModel
@@ -1231,9 +1399,9 @@ theorem cometricDoubleTraceField_covGrad_eq_zero (g₀ : SmoothRiemannianMetric 
       (F := Tensor0SBundle.Tensor0SModel (p + 2) ℝ E)
       (V := fun y : M => Tensor0SBundle.Tensor0SSpace (p + 2) I y) (n := (⊤ : ℕ∞)) x D
     have hPR := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) (p + 2) p
-      (LeviCivita (I := I) g₀) (cometricDoubleTraceField (I := I) g₀ p).toSection w x v
+      (LeviCivita (I := I) g₀) (pureTrace g₀ g₀ p).toSection w x v
     rw [Analysis.Parabolic.TensorSpectral.tensorCovDerivAt_def (I := I) (M := M) g₀ (p + 2) p
-      (cometricDoubleTraceField (I := I) g₀ p) x vModel, zero_apply, ← hw]
+      (pureTrace g₀ g₀ p) x vModel, zero_apply, ← hw]
     refine Eq.trans hPR ?_
     rw [sub_eq_zero]
     have hCi_smooth : ∀ i : Fin (Module.finrank ℝ E),
@@ -1287,9 +1455,9 @@ theorem cometricDoubleTraceField_covGrad_eq_zero (g₀ : SmoothRiemannianMetric 
           (E := fun z : M => Tensor0SBundle.Tensor0SSpace p I z) y
           ((show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I
             y from
-            (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y))) :=
+            (pureTrace g₀ g₀ p).toSection y) (w y))) :=
       ContMDiff.clm_bundle_apply (b := id)
-        (cometricDoubleTraceField (I := I) g₀ p).toSection.contMDiff w.contMDiff
+        (pureTrace g₀ g₀ p).toSection.contMDiff w.contMDiff
     set Q : Cₛ^∞⟮I; Tensor0SBundle.Tensor0SModel p ℝ E,
         (fun y : M => Tensor0SBundle.Tensor0SSpace p I y)⟯ :=
       ∑ i : Fin (Module.finrank ℝ E), ti i with hQ_def
@@ -1298,12 +1466,12 @@ theorem cometricDoubleTraceField_covGrad_eq_zero (g₀ : SmoothRiemannianMetric 
       rw [hQ_def, ContMDiffSection.finset_sum_apply]
     have hagree : ∀ᶠ y in nhds x,
         (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I y from
-          (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y) = Q y := by
+          (pureTrace g₀ g₀ p).toSection y) (w y) = Q y := by
       filter_upwards [smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) x] with y hy
       rw [hQ_coe y]
       rw [show (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ]
             Tensor0SBundle.Tensor0SSpace p I y from
-          (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y) =
+          (pureTrace g₀ g₀ p).toSection y) (w y) =
         cometricDoubleTraceFib (I := I) g₀ p y (w y) from rfl]
       rw [cometricDoubleTraceFib_eq_orthoFrame_diag (I := I) g₀ p x hy (w y)]
       rfl
@@ -1311,7 +1479,7 @@ theorem cometricDoubleTraceField_covGrad_eq_zero (g₀ : SmoothRiemannianMetric 
         (LeviCivita (I := I) g₀)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       (σ := fun y : M =>
         (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I y from
-          (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y))
+          (pureTrace g₀ g₀ p).toSection y) (w y))
       (σ' := fun y : M => Q y) (x := x)
       ((hP_smooth x).mdifferentiableAt (by norm_num))
       ((Q.contMDiff x).mdifferentiableAt (by norm_num)) Filter.univ_mem hagree
@@ -1320,16 +1488,16 @@ theorem cometricDoubleTraceField_covGrad_eq_zero (g₀ : SmoothRiemannianMetric 
           (fun y : M =>
             (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I
               y from
-              (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y)) x v =
+              (pureTrace g₀ g₀ p).toSection y) (w y)) x v =
         (show Tensor0SBundle.Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SBundle.Tensor0SSpace p I x from
-          (cometricDoubleTraceField (I := I) g₀ p).toSection x)
+          (pureTrace g₀ g₀ p).toSection x)
           ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
             (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v) := by
       calc (Tensor0SNabla.tensor0SCovariantDerivative I M p (LeviCivita (I := I) g₀)).toFun
             (fun y : M =>
               (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ]
                   Tensor0SBundle.Tensor0SSpace p I y from
-                (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y)) x v
+                (pureTrace g₀ g₀ p).toSection y) (w y)) x v
           = (Tensor0SNabla.tensor0SCovariantDerivative I M p (LeviCivita (I := I) g₀)).toFun
               (fun y : M => Q y) x v := by rw [hcongr]
         _ = ((Tensor0SNabla.tensor0SCovariantDerivative I M p
@@ -1375,7 +1543,7 @@ theorem cometricDoubleTraceField_covGrad_eq_zero (g₀ : SmoothRiemannianMetric 
               orthoFrame_corrections_sum_eq_zero (I := I) g₀ p x v (w x), add_zero]
         _ = (show Tensor0SBundle.Tensor0SSpace (p + 2) I x →L[ℝ]
                 Tensor0SBundle.Tensor0SSpace p I x from
-              (cometricDoubleTraceField (I := I) g₀ p).toSection x)
+              (pureTrace g₀ g₀ p).toSection x)
               ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
                 (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v) :=
             (cometricDoubleTraceFib_eq_orthoFrame_diag (I := I) g₀ p x
@@ -1395,7 +1563,7 @@ theorem cometricDoubleTraceField_covGrad_eq_zero (g₀ : SmoothRiemannianMetric 
     zero_apply, Tensor0SBundle.Tensor0SSpace.toModel_zero,
     zero_apply,
     Analysis.Parabolic.TensorSpectral.covGrad_toSection_apply_eval
-      (I := I) (M := M) g₀ (p + 2) p (cometricDoubleTraceField (I := I) g₀ p) x D m,
+      (I := I) (M := M) g₀ (p + 2) p (pureTrace g₀ g₀ p) x D m,
     hdir x (m 0), zero_apply,
     Tensor0SBundle.Tensor0SSpace.toModel_zero,
     zero_apply]

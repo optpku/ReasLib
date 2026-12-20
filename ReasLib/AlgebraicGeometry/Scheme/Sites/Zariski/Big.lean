@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,6 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
 public import Mathlib.CategoryTheory.Sites.Over
 public import ReasLib.CategoryTheory.Limits.Over.FiniteConnected
-public import ReasLib.CategoryTheory.Sites.Pullback.FiniteConnectedLimits
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 

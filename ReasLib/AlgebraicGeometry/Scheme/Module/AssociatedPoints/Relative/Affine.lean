@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.AssociatedPoints.Relative
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import Mathlib.AlgebraicGeometry.Fiber
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import ReasLib.RingTheory.Ideal.AssociatedPrime.Relative
 

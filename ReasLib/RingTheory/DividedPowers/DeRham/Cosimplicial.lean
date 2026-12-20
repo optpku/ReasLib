@@ -2,15 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.RingTheory.MvPolynomial.TensorPower
-public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
+public import ReasLib.RingTheory.DividedPowers.Envelope
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers
 public import ReasLib.Algebra.Category.ModuleCat.Cosimplicial.AdicCompletion
-public import ReasLib.Algebra.Category.ModuleCat.Cosimplicial.Homotopy.Operations
+public import ReasLib.Algebra.Category.ModuleCat.Cosimplicial.Homotopy
+public import ReasLib.Algebra.Category.ModuleCat.Cosimplicial.ChangeOfRings
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricPower
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.RingTheory.Ideal.Int
 public import Mathlib.RingTheory.Localization.AtPrime.Basic

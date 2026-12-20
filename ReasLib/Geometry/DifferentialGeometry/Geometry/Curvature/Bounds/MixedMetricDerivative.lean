@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifferenceBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Relowering
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringNorm
@@ -39,12 +45,10 @@ private theorem relower_norm_sq_le (g₁ g₂ : SmoothRiemannianMetric I M) {s :
       (Module.finrank ℝ E : ℝ) ^ (s + 3) *
         (normSq0S (I := I) g₂ x (s + 1) (T x) *
           normSq0S (I := I) g₂ x 2 (metricTensorField (I := I) g₁ x)) := by
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g₂ x
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g₂ basis hON
   let V := (Tensor0SSpace.product (T x) (metricTensorField (I := I) g₁ x)).domDomCongr
     (reLowerPermutationWithTwoInputs s)
-  have hprod := normSq0S_prod (I := I) g₂ x basis hinv (T x) (metricTensorField (I := I) g₁ x)
-  have hperm := normSq0S_domDomCongr (I := I) g₂ x basis hinv
+  have hprod := normSq0S_prod (I := I) g₂ x (T x) (metricTensorField (I := I) g₁ x)
+  have hperm := normSq0S_domDomCongr (I := I) g₂ x
     (reLowerPermutationWithTwoInputs s)
     (Tensor0SSpace.product (T x) (metricTensorField (I := I) g₁ x))
   have htr := traceNormSq_le (I := I) (s := s + 1) g₂ x V

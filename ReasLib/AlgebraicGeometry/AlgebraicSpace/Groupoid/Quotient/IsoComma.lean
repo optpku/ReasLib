@@ -2,21 +2,29 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.IsoComma
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Functoriality
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Atlas
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StackInSets
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Points
+public import ReasLib.CategoryTheory.Fibered.CoGrothendieck.Presheaf
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Sites.Sheafification.Map
+public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.LocalConditions
+public import ReasLib.CategoryTheory.Sites.TypeSheafification
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Precomposition
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.CategoryTheory.Fibered.Setoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Setoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Over
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.FiberObject.Basic
 public import ReasLib.CategoryTheory.Category.ULift
 public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Cone
-public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.PseudoCone.Bilimit
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Associator
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Postcomposition
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom
-public import ReasLib.CategoryTheory.Fibered.Stack.InGroupoidsOver.Hom.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
 
 /-!
 # 2-commutative square of the iso-comma groupoid
@@ -34,7 +42,6 @@ set_option backward.privateInPublic true
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 open AlgebraicGeometry.GroupoidAlgebraicSpace CategoryTheory.Limits Opposite
 open CategoryTheory.CategoryOfElements CategoryTheory.Bicategory
-open Functor.IsFibered.InGroupoids.Stackification
 open CategoryTheory.Pseudofunctor.CoGrothendieck
 open scoped CategoryTheory.Bicategory CategoryTheory.Pseudofunctor.StrongTrans
 

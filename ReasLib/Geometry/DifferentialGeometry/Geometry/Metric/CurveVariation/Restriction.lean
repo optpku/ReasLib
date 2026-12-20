@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Restriction.Distance
-import ReasLib.Geometry.DifferentialGeometry.Topology.LocalLipschitzVariation
+import ReasLib.Topology.EMetricSpace.LocalLipschitz
 
 noncomputable section
 open Set Filter MeasureTheory Bundle Manifold
@@ -39,7 +45,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
       simp [f, (γ t).property]
     have hbound : eVariationOn (f ∘ (Subtype.val ∘ γ)) (Icc a b) ≤
         (1 : ℝ≥0) * eVariationOn (Subtype.val ∘ γ) (Icc a b) := by
-      apply DifferentialGeometry.Topology.eVariationOn_comp_le_of_locally_lipschitzOn
+      apply eVariationOn.comp_le_of_locally_lipschitzOn
         (continuous_subtype_val.comp_continuousOn hγ)
       intro x hx
       obtain ⟨t, ht, rfl⟩ := hx
@@ -112,7 +118,6 @@ theorem riemannianEDistOf_restrictOpen_le_of_lipschitz
     ring
   rw [he, ← hδa, ← hδb]
   exact hupper.trans hvar
-
 
 end DifferentialGeometry.Geometry
 

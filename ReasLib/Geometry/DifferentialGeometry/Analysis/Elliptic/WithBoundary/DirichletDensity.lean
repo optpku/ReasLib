@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Boundary
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.CompactSupport
@@ -187,13 +193,8 @@ theorem denseRange_H1ComplDirichletToLp
 theorem resolventDirichlet_injective
     (g : SmoothRiemannianMetric (I_half n) M) :
     Function.Injective (resolventDirichlet g) := by
-  intro f h hfh
-  apply sub_eq_zero.mp
-  apply (denseRange_H1ComplDirichletToLp g).eq_zero_of_inner_right (𝕜 := ℝ)
-  intro v
-  have hvar := resolventDirichlet_inner_eq_lpFunctional g (f - h) v
-  rw [(resolventDirichlet g).map_sub, hfh, sub_self, inner_zero_left] at hvar
-  exact hvar.symm
+  rw [← ContinuousLinearMap.denseRange_adjoint_iff, adjoint_resolventDirichlet]
+  exact denseRange_H1ComplDirichletToLp g
 
 end Dirichlet
 end WithBoundary

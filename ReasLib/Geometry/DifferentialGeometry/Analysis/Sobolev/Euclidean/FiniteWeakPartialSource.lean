@@ -1,8 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.SmoothCoefWeakPartialIBP
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
+import ReasLib.Analysis.Distribution.WeakDerivative
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
 noncomputable section
 
@@ -51,7 +57,7 @@ theorem memWkp_mul_of_finite_weak_partial_trees
             (ih n (m + 1) α (Fin.cons i β) (by omega) (by omega))
             (ih (n + 1) m (Fin.cons i α) β (by omega) (by omega))
         · intro i
-          have hw := (hYweak m hmK β i).mul_contDiffOn hΩ (hAsmooth n hnK α)
+          have hw := HasWeakDerivOn.mul_contDiffOn hΩ (hYweak m hmK β i) (hAsmooth n hnK α)
             ((hY m (by omega) β).locallyIntegrable hp)
             ((hY (m + 1) (by omega) (Fin.cons i β)).locallyIntegrable hp)
           intro φ hφ hφc hφs
@@ -207,7 +213,7 @@ theorem exists_lp_weak_partial_tree_of_finite_sum
             hslices (hY j 1 (by omega) (Fin.cons i e)),
             Measure.ae_ae_of_ae_prod (hDA j 0 (by omega) e i)]
             with t hAt hwt hYt hDYt hDAt
-          have hw := hwt.mul_contDiffOn hΩ hAt
+          have hw := HasWeakDerivOn.mul_contDiffOn hΩ hwt hAt
             (hYt.locallyIntegrable hp) (hDYt.locallyIntegrable hp)
           intro φ hφ hφc hφs
           refine (hw φ hφ hφc hφs).trans ?_

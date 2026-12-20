@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -96,13 +97,13 @@ theorem fenchelConjugate_infDist_submodule {n : ℕ} (L : Submodule ℝ (Fin n �
   · by_cases ho : p ∈ orthogonalComplement n L
     · have hp' : p ∈ {q : Fin n → ℝ | l1Norm q ≤ 1} ∩
           (orthogonalComplement n L : Set (Fin n → ℝ)) := ⟨hp, ho⟩
-      rw [if_pos hp, extendedIndicator_of_mem ho, extendedIndicator_of_mem hp']
+      rw [ite_eq_left hp, extendedIndicator_of_mem ho, extendedIndicator_of_mem hp']
     · have hp' : p ∉ {q : Fin n → ℝ | l1Norm q ≤ 1} ∩
           (orthogonalComplement n L : Set (Fin n → ℝ)) := fun h => ho h.2
-      rw [if_pos hp, extendedIndicator_of_not_mem ho, extendedIndicator_of_not_mem hp']
+      rw [ite_eq_left hp, extendedIndicator_of_not_mem ho, extendedIndicator_of_not_mem hp']
   · have hp' : p ∉ {q : Fin n → ℝ | l1Norm q ≤ 1} ∩
         (orthogonalComplement n L : Set (Fin n → ℝ)) := fun h => hp h.1
-    rw [if_neg hp, extendedIndicator_of_not_mem hp']
+    rw [ite_eq_right hp, extendedIndicator_of_not_mem hp']
 
 end ERealConvex
 

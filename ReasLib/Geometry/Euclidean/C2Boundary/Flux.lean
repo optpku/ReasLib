@@ -1,4 +1,9 @@
 /-
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 -/
@@ -1387,7 +1392,7 @@ theorem regularNeighborhoodFlux_eq_boundary
           let ψbase : C a.1 → ℝ := fun z ↦ ψ a.1 z
           have hψbase_meas : Measurable ψbase := by
             -- Restrict the chart graph to the compact base before extending it measurably.
-            exact (hψ_cont a.1).continuousOn.restrict.measurable
+            exact (hψ_cont a.1).continuousOn.domRestrict.measurable
           obtain ⟨ψext, hψext_meas, hψext_comp⟩ :=
             (MeasurableEmbedding.subtype_coe hC_meas).exists_measurable_extend hψbase_meas
               (fun _ ↦ ⟨(0 : ℝ)⟩)
@@ -2003,7 +2008,7 @@ theorem regularNeighborhoodFlux_eq_boundary
                           apply (AEMeasurable.map_map_of_aemeasurable _
                             measurable_subtype_coe.aemeasurable).symm
                           rw [map_comap_subtype_coe (hC_compact a.1).measurableSet, hν_restrict]
-                          exact (hγ_cont.aemeasurable (hC_compact a.1).measurableSet).mono'
+                          exact (hγ_cont.aemeasurable (hC_compact a.1).measurableSet).mono_ac
                             (withDensity_absolutelyContinuous _ _)
               _ = Measure.map γ (ν.restrict (C a.1)) := by
                     rw [map_comap_subtype_coe (hC_compact a.1).measurableSet]

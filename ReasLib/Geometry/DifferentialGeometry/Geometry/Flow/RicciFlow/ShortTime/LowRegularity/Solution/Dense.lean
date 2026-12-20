@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.TameEstimates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.SobolevRadius
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.TameForcing
@@ -33,7 +39,7 @@ private theorem realize_at_thr
     (g : SmoothRiemannianMetric I M) :
     ∃ R : ℝ, 0 < R ∧
       ∀ T : SmoothCcTensor g 0 2,
-        ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
+        ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
           metricCauchySchwarzBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g T)
               (deTurckRemainderContractionThreshold (Module.finrank ℝ E)) := by
@@ -45,11 +51,8 @@ private theorem realize_at_thr
   have horder2 : ((1 : ℕ) : ℝ) + 1 = 2 := by norm_num
   have hT_num := hT
   rw [horder2] at hT_num
-  have htwo : ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T =
-      smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) T :=
-    TensorHs.ext (funext (fun _ ↦ rfl))
   have hT' : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ θ / C := by
-    simpa only [htwo] using hT_num
+    exact hT_num
   have hdelta : C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ θ := by
     calc
       C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖
@@ -65,11 +68,11 @@ private theorem realize_at_thr
 theorem realizeOfLE
     (g₀ : SmoothRiemannianMetric I M) {δ R Q : ℝ} (hRQ : R ≤ Q)
     (hrealQ : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
         metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ) :
     ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ :=
   fun T hT => hrealQ T (hT.trans hRQ)
@@ -78,7 +81,7 @@ def deTurckRemainderOnLowerState
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ} (hR : 0 < R)
     (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ) :
     lowerState (I := I) (M := M) g₀ 1 R →
@@ -97,7 +100,7 @@ theorem deTurckRemainderOnSmoothCore_outer_bound
       ∀ {Q R : ℝ} (_hQ : 0 ≤ Q) (_hQρ : Q ≤ ρ)
         (_hR : 0 ≤ R) (hRQ : R ≤ Q)
         (hrealQ : ∀ T : SmoothCcTensor g₀ 0 2,
-          ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
+          ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
             metricCauchySchwarzBound (I := I) (M := M) g₀
               (ccTensorBilinSymm (I := I) g₀ T) δ₀)
         (x y : smoothCore (I := I) (M := M) g₀ R),
@@ -134,24 +137,24 @@ theorem deTurckRemainderOnSmoothCore_outer_bound
   let xQ : smoothCore (I := I) (M := M) g₀ Q := ⟨xQ0, x.2⟩
   let yQ : smoothCore (I := I) (M := M) g₀ Q := ⟨yQ0, y.2⟩
   have hxrep : coreRep g₀ xQ = coreRep g₀ x := by
-    apply smoothHs_inj (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2)
+    apply ccToHs_injective g₀ 2 (((1 : ℕ) : ℝ) + 2)
     rw [coreRep_spec, coreRep_spec]
   have hyrep : coreRep g₀ yQ = coreRep g₀ y := by
-    apply smoothHs_inj (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 2)
+    apply ccToHs_injective g₀ 2 (((1 : ℕ) : ℝ) + 2)
     rw [coreRep_spec, coreRep_spec]
   have hxN :
       deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ₀_lt hrealQ xQ =
         deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ₀_lt
           (realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ) x := by
     unfold deTurckRemainderOnSmoothCore
-    apply deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g₀ g_bg (1 : ℕ)
+    apply deTurckSmoothRemainderTensorHs_eq_of_ccTensorToHs_eq (I := I) (M := M) g₀ g_bg (1 : ℕ)
     rw [hxrep]
   have hyN :
       deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ₀_lt hrealQ yQ =
         deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ₀_lt
           (realizeOfLE (I := I) (M := M) g₀ hRQ hrealQ) y := by
     unfold deTurckRemainderOnSmoothCore
-    apply deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g₀ g_bg (1 : ℕ)
+    apply deTurckSmoothRemainderTensorHs_eq_of_ccTensorToHs_eq (I := I) (M := M) g₀ g_bg (1 : ℕ)
     rw [hyrep]
   have hbound := hcore hQ hQρ hrealQ xQ yQ
   rw [hxN, hyN] at hbound
@@ -168,7 +171,7 @@ theorem deTurckRemainderOnLowerState_outer_bound
       ∀ {Q R : ℝ} (_hQ : 0 ≤ Q) (_hQρ : Q ≤ ρ)
         (hR : 0 < R) (hRQ : R ≤ Q)
         (hrealQ : ∀ T : SmoothCcTensor g₀ 0 2,
-          ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
+          ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
             metricCauchySchwarzBound (I := I) (M := M) g₀
               (ccTensorBilinSymm (I := I) g₀ T) δ₀),
         Continuous (deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ₀_lt
@@ -267,7 +270,7 @@ structure LowRegularityTimeSolution
     (g₀ g_bg : SmoothRiemannianMetric I M) (R δ T : ℝ)
     (hR : 0 < R) (hδ : δ < 1)
     (hrealR : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hT : 0 < T) (hT1 : T ≤ 1) where
@@ -306,7 +309,7 @@ structure LowRegularityPartialSolution (g₀ g_bg : SmoothRiemannianMetric I M) 
   radius_pos : 0 < R
   contraction_lt_one : δ < 1
   metric_bound : ∀ S : SmoothCcTensor g₀ 0 2,
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
       metricCauchySchwarzBound (I := I) (M := M) g₀
         (ccTensorBilinSymm (I := I) g₀ S) δ
   continuous_nonlinearity :
@@ -355,7 +358,7 @@ theorem exists_lowRegularity_partial_solution
       _ = 1 / 32 := by field_simp [ne_of_gt hCtop1]
       _ ≤ 1 / 16 := by norm_num
   have hrealQ : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
         metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) θ := by
     intro T hT

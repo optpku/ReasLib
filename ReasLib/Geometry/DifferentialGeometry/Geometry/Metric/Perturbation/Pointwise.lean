@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
@@ -19,6 +25,24 @@ def metricCauchySchwarzBound
     (δ : ℝ) : Prop :=
   ∀ (x : M) (v w : TangentSpace I x),
     |h x v w| ≤ δ * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)
+
+omit [Module.Finite ℝ E] in
+/-- Test on any nonzero tangent vector to recover the sign of the bound.
+There is no such implication on an empty or zero-dimensional manifold. -/
+theorem metricCauchySchwarzBound.nonneg [NeZero (Module.finrank ℝ E)]
+    {g : SmoothRiemannianMetric I M}
+    {h : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
+    {δ : ℝ} (hδ : metricCauchySchwarzBound g h δ) (x : M) : 0 ≤ δ := by
+  have : Nontrivial (TangentSpace I x) :=
+    show Nontrivial E from Module.nontrivial_of_finrank_pos (R := ℝ)
+      (show 0 < Module.finrank ℝ E from Nat.pos_of_ne_zero (NeZero.ne _))
+  obtain ⟨v, hv⟩ := exists_ne (0 : TangentSpace I x)
+  have hp := Real.sqrt_pos.mpr (g.pos x v hv)
+  apply le_of_mul_le_mul_right _ hp
+  apply le_of_mul_le_mul_right _ hp
+  rw [zero_mul, zero_mul]
+  exact (abs_nonneg _).trans (hδ x v v)
+
 omit [Module.Finite ℝ E] in
 theorem metricCauchySchwarzBound_mono
     (g : SmoothRiemannianMetric I M)
@@ -26,14 +50,9 @@ theorem metricCauchySchwarzBound_mono
     {δ δ' : ℝ} (hle : δ ≤ δ') (hb : metricCauchySchwarzBound g h δ) :
     metricCauchySchwarzBound g h δ' := by
   intro x v w
-  refine (hb x v w).trans ?_
-  have hnonneg : 0 ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) :=
-    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  calc δ * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)
-      = δ * (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) := by ring
-    _ ≤ δ' * (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) :=
-      mul_le_mul_of_nonneg_right hle hnonneg
-    _ = δ' * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by ring
+  exact (hb x v w).trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right hle (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
+
 omit [Module.Finite ℝ E] in
 theorem metricCauchySchwarzBound_min
     (g : SmoothRiemannianMetric I M)

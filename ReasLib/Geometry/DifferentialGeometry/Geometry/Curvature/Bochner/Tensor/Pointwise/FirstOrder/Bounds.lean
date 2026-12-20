@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.FixedFieldThirdOrder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
@@ -18,7 +24,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperato
 
 open DifferentialGeometry.TensorMetric
   (embedRS
-    exists_tangent_orthonormalBasisS_with_norm_sum
+    exists_tangent_orthonormalBasisRS_with_norm_sum
     fiberNormSqComponent
     fiberNormSqComponent_embedRS
     fiberNormSqComponent_smul
@@ -46,9 +52,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Integral.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -750,7 +754,7 @@ private lemma riemannianFiberNormSq_eq_embedRS_unitEval
             (unitZeroSec (I := I) (M := M) x))) := by
   classical
   obtain ⟨n, e, _bse, _hn, _hbse, _horth, _hpars, _hexpand, hreprS⟩ :=
-    exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g 0 s x
   set K₀ : Fin 0 → Fin n := fun k => k.elim0 with hK₀
   rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS T K₀]
   rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS
@@ -1008,14 +1012,6 @@ private theorem exists_frameSummed_nablaTensorCurvSec_fiberNormSq_le
   exact riemannianFiberNormSq_slotSub_le (I := I) (M := M) g x s (A x) W Kw hKw_nn
     (fun u => hKw x a u)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] in
-private lemma metric_inner_self_nonneg' (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv0 | hv0
-  · rw [hv0]; simp
-  · exact (g.pos x v hv0).le
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma riemannianFiberNormSq_tensorCovDerivAt_frame_le
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
@@ -1064,9 +1060,9 @@ private lemma riemannianFiberNormSq_tensorCovDerivAt_direction_le
           ((covGrad (I := I) (M := M) g 0 s S).toSection x) := by
   classical
   obtain ⟨n, e, _bse, hn, _hbse, horth, hpars, hexpand, hreprS⟩ :=
-    exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g s x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g 0 s x
   obtain ⟨n', e', _bse', hn', _hbse', _horth', _hpars', _hexpand', hreprSucc'⟩ :=
-    exists_tangent_orthonormalBasisS_with_norm_sum (I := I) (M := M) g (s + 1) x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g 0 (s + 1) x
   have hreprSucc : ∀ U : TensorRSSpace 0 (s + 1) I x,
       riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x U =
         ∑ K : Fin 0 → Fin n, ∑ J : Fin (s + 1) → Fin n,
@@ -1128,7 +1124,7 @@ private lemma riemannianFiberNormSq_tensorCovDerivAt_direction_le
         rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x s e hreprS (Tj j) K₀]
     _ ≤ g.inner x w w * ∑ _j : Fin n, grad := by
         refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun j _ => ?_))
-          (metric_inner_self_nonneg' (I := I) (M := M) g x w)
+          (DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x w)
         rw [hTj]
         exact riemannianFiberNormSq_tensorCovDerivAt_frame_le (I := I) (M := M) g s S x e K₀ hreprS
           hreprSucc j
@@ -1184,7 +1180,7 @@ private theorem exists_frameSummed_curvDirCovDeriv_fiberNormSq_le
     refine le_trans (riemannianFiberNormSq_tensorCovDerivAt_direction_le (I := I) (M := M) g s S x
       (w i)) ?_
     rw [← hn]
-    have hwi_nn : 0 ≤ g.inner x (w i) (w i) := metric_inner_self_nonneg' (I := I) (M := M) g x (w i)
+    have hwi_nn : 0 ≤ g.inner x (w i) (w i) := DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x (w i)
     have hstep : (n : ℝ) * g.inner x (w i) (w i) * grad ≤ (n : ℝ) * Kbase * grad := by
       have hle : (n : ℝ) * g.inner x (w i) (w i) ≤ (n : ℝ) * Kbase :=
         mul_le_mul_of_nonneg_left (hw_bd i) (Nat.cast_nonneg n)
@@ -1554,8 +1550,8 @@ private theorem tensorCurv_le_of
   have hKw_nn : 0 ≤ Kw := by
     rw [hKw]
     exact mul_nonneg
-      (mul_nonneg (sq_nonneg C0) (metric_inner_self_nonneg' (I := I) (M := M) g x v))
-      (metric_inner_self_nonneg' (I := I) (M := M) g x w)
+      (mul_nonneg (sq_nonneg C0) (DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x v))
+      (DifferentialGeometry.metric_inner_self_nonneg (I := I) (M := M) g x w)
   have hW_bound : ∀ u : TangentSpace I x,
       g.inner x (W u) (W u) ≤ Kw * g.inner x u u := by
     intro u

@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.GaloisAction
-public import ReasLib.FieldTheory.Galois.Closure
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.FiniteGaloisFiber
+public import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
 public import Mathlib.FieldTheory.Galois.Profinite
 public import Mathlib.RingTheory.Etale.Field
 

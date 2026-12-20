@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -172,7 +173,7 @@ theorem dense_nullComplement_continuous_packedRealGradientAt
       have hxBall' : x ∈ Metric.ball (centers k) (1 / (m0 + 1 : ℝ)) := by
         simpa [c, r] using hxBall
       dsimp [A]
-      rw [if_pos hClosedSub']
+      rw [ite_eq_left hClosedSub']
       exact hxBall'
     have hSubset :
         (C ×ˢ D) \ E ⊆ ⋃ p : Nat × Nat, A p \ E := by

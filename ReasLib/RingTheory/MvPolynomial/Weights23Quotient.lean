@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
-public import ReasLib.Algebra.Module.Graded.Hilbert.Rank
+public import ReasLib.Algebra.Module.Graded.Hilbert
+public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Rank
+public import ReasLib.LinearAlgebra.Dimension.FractionRing
 public import ReasLib.Algebra.Module.Graded.LocallyFinite
 public import ReasLib.Algebra.Module.Graded.NatToInt
 public import ReasLib.RingTheory.GradedAlgebra.Quotient

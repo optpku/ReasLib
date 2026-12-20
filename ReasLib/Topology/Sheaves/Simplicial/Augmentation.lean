@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Topology.Category.TopCat.DiagramOpens.ConstantTopos
-public import ReasLib.Topology.Sheaves.Simplicial.Functoriality
-public import ReasLib.CategoryTheory.Functor.LeftKanExtension.Flat
+public import ReasLib.Topology.Category.TopCat.DiagramOpens.Constant
+public import ReasLib.Topology.Sheaves.Simplicial.FiberRightAdjoint
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 public import Mathlib.CategoryTheory.Sites.LeftExact
 public import Mathlib.Topology.Sheaves.SheafCondition.Sites
 

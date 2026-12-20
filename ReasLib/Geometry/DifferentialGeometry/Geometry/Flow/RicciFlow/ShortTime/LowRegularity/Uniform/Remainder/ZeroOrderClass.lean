@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHSFirstDerivative
 
@@ -44,7 +50,7 @@ structure HasUniformZeroOrderNonlinearityBound
       MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
     ∀ {R δ : ℝ} (hR : 0 < R) (hδ : δ < 1)
       (hreal : ∀ T : SmoothCcTensor g 0 2,
-        ‖smoothCcToTensorHs (I := I) (M := M) g
+        ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
           gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g T) δ)
@@ -108,7 +114,7 @@ theorem zero_order_nonlinearity_bound_of_uniform_parameters
     {δ Ctop B1 ρ P : ℝ} (hδ : δ < 1) (hCtop : 0 ≤ Ctop)
     (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ

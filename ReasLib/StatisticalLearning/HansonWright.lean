@@ -2,6 +2,7 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 import ReasLib.MeasureTheory.Measure.Prod
 import ReasLib.Probability.Concentration.Chernoff
@@ -1264,7 +1265,7 @@ lemma quadraticForm_eq_diag_add_offDiagonal {n : ℕ}
                   by_cases hij : i = j
                   · subst j
                     simp
-                  · rw [if_neg hij, if_neg hij]
+                  · rw [ite_eq_right hij, ite_eq_right hij]
                     ring
             _ = A i i * x i ^ 2 +
                     ∑ j, (if i = j then 0 else A i j) * x i * x j := by

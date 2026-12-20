@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,9 +10,11 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.AdicCompletion.Functoriality
 public import Mathlib.RingTheory.FiniteType
-public import ReasLib.RingTheory.AdicCompletion.Exactness.ShortComplex
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.RingTheory.AdicCompletion.Exactness
 public import ReasLib.RingTheory.AdicCompletion.FilteredAdditive
-public import ReasLib.RingTheory.AdicCompletion.Map
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import ReasLib.RingTheory.Topology.Adic.Continuity
 public import ReasLib.RingTheory.Extension.SquareZero
 public import Mathlib.RingTheory.Smooth.Locus
 

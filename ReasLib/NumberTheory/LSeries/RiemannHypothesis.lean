@@ -1,4 +1,12 @@
+/-
+Source formalization adapted from `lsernau/grh-lean`, the `grh-compact` tree
+at revision `72fead102f663d5c7a407964a13dc0cf9d977207`.
+Source repository: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.LSeries.ZeroFreeHalfPlane
+import ReasLib.NumberTheory.LSeries.RiemannXi
 import ReasLib.NumberTheory.PrimeNumberTheoremAnd.PrimeErrorBound
 
 open DirichletCharacter Real Finset Filter Data Parameters ZMod Module
@@ -34,13 +42,20 @@ theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := f
 /-! The Riemann hypothesis and the critical-line theorem for Dirichlet L-functions.
 The proof is Levent Alpöge's, with Claude. -/
 
-theorem riemannHypothesis : RiemannHypothesis :=
-  DirichletLNonvanishingRightOfHalf.riemannHypothesis LFunction_ne_zero_of_half_lt_re
-
-alias riemannZeta_eq_zero_re := riemannHypothesis
-
 theorem LFunction_eq_zero_re : DirichletLZerosOnLine :=
   DirichletLNonvanishingRightOfHalf.zerosOnLine LFunction_ne_zero_of_half_lt_re
 
 theorem LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine :=
   DirichletLZerosOnLine.primitive LFunction_eq_zero_re
+
+theorem riemannHypothesis : RiemannHypothesis :=
+  DirichletLZerosOnLine.riemannHypothesis LFunction_eq_zero_re
+
+/-- Explicit form of the critical-line statement, requiring only that the zero is nontrivial. -/
+theorem riemannZeta_eq_zero_re (s : ℂ) (hz : riemannZeta s = 0)
+    (ht : ¬ ∃ n : ℕ, s = -2 * (n + 1)) : s.re = 1 / 2 :=
+  riemannHypothesis s hz ht (riemannZeta.ne_one_of_zero hz)
+
+/-- The entire xi function has no exceptional zeros. -/
+theorem riemannXi_eq_zero_re (s : ℂ) (hs : Complex.riemannXi s = 0) : s.re = 1 / 2 :=
+  riemannHypothesis_iff_riemannXi.mp riemannHypothesis s hs

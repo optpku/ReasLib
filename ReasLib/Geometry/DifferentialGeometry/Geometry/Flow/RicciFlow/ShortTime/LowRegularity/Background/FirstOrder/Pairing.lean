@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.MetricPath
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceFirstOrderPairingBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundLieCorrectionBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceFirstDerivativePairingBounds
@@ -77,10 +84,9 @@ private theorem bg0Fam_joint
     (hδZ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g
         (0 : SmoothCcTensor g 0 2)) δ) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2
-      (bg0Fam (I := I) (M := M) g gB T hδ hδZ)
-      (δ := δ) (δ' := δ) := by
-  exact covariantJetJoint_sub (I := I) (M := M) g _ _
+    JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain δ δ)
+      (bg0Fam (I := I) (M := M) g gB T hδ hδZ) := by
+  exact JointlySmoothCcTensorFamily.sub g
     (RicciDeTurckLowOrder.selfLow_joint
       (I := I) (M := M) g gB T hδ hδZ)
     (RicciDeTurckLowOrder.selfLow_joint
@@ -102,12 +108,12 @@ private noncomputable def bg0PairInt
     (fun s =>
       bg0Fam (I := I) (M := M) g gB T hδT hδZ s -
         bg0Fam (I := I) (M := M) g gB U hδU hδZ s)
-    (metricPerturbationPathDomain (δ := δ) (δ' := δ))
+    (metricPerturbationPathDomain δ δ)
     metricPerturbationPathDomain_isOpen
     (by
       rw [Set.uIcc_of_le zero_le_one]
       exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt)
-    (covariantJetJoint_sub (I := I) (M := M) g _ _
+    (JointlySmoothCcTensorFamily.sub g
       (bg0Fam_joint (I := I) (M := M) g gB T hδT hδZ)
       (bg0Fam_joint (I := I) (M := M) g gB U hδU hδZ))
 
@@ -160,35 +166,35 @@ private theorem bg0_int_eq
   intro x
   apply TensorRSSpace.toModel_injective
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆
-      metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
+      metricPerturbationPathDomain δ δ := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
   have hBT := jointContMDiff_toModel_continuous_slice
     (I := I) g 2 2
     (RicciDeTurckLowOrder.pathIntegrand
       (I := I) (M := M) g gB T hδT hδZ)
-    (metricPerturbationPathDomain (δ := δ) (δ' := δ))
+    (metricPerturbationPathDomain δ δ)
     (RicciDeTurckLowOrder.selfLow_joint
       (I := I) (M := M) g gB T hδT hδZ) x
   have h0T := jointContMDiff_toModel_continuous_slice
     (I := I) g 2 2
     (RicciDeTurckLowOrder.pathIntegrand
       (I := I) (M := M) g g T hδT hδZ)
-    (metricPerturbationPathDomain (δ := δ) (δ' := δ))
+    (metricPerturbationPathDomain δ δ)
     (RicciDeTurckLowOrder.selfLow_joint
       (I := I) (M := M) g g T hδT hδZ) x
   have hBU := jointContMDiff_toModel_continuous_slice
     (I := I) g 2 2
     (RicciDeTurckLowOrder.pathIntegrand
       (I := I) (M := M) g gB U hδU hδZ)
-    (metricPerturbationPathDomain (δ := δ) (δ' := δ))
+    (metricPerturbationPathDomain δ δ)
     (RicciDeTurckLowOrder.selfLow_joint
       (I := I) (M := M) g gB U hδU hδZ) x
   have h0U := jointContMDiff_toModel_continuous_slice
     (I := I) g 2 2
     (RicciDeTurckLowOrder.pathIntegrand
       (I := I) (M := M) g g U hδU hδZ)
-    (metricPerturbationPathDomain (δ := δ) (δ' := δ))
+    (metricPerturbationPathDomain δ δ)
     (RicciDeTurckLowOrder.selfLow_joint
       (I := I) (M := M) g g U hδU hδZ) x
   have hBTi : IntervalIntegrable
@@ -334,14 +340,13 @@ theorem bg0_pair_h1
   let Φ : ℝ → SmoothCcTensor g 2 2 := fun s =>
     bg0Fam (I := I) (M := M) g gB T hδT hδZ s -
       bg0Fam (I := I) (M := M) g gB U hδU hδZ s
-  let S : Set ℝ := metricPerturbationPathDomain (δ := δ) (δ' := δ)
+  let S : Set ℝ := metricPerturbationPathDomain δ δ
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆ S := by
     dsimp only [S]
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
-  have hjoint : linearizedRicciCovariantJetJointSmoothness
-      (I := I) (M := M) g 2 Φ (δ := δ) (δ' := δ) :=
-    covariantJetJoint_sub (I := I) (M := M) g _ _
+  have hjoint : JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain δ δ) Φ :=
+    JointlySmoothCcTensorFamily.sub g
       (bg0Fam_joint (I := I) (M := M) g gB T hδT hδZ)
       (bg0Fam_joint (I := I) (M := M) g gB U hδU hδZ)
   let B : ℝ := B0 R A * D2 + B1 A * N
@@ -357,87 +362,15 @@ theorem bg0_pair_h1
       metricPerturbationPath (I := I) g U 0 hδU hδZ s with hgmU
     set P : SmoothCcTensor g 0 2 := s • T with hP
     set Q : SmoothCcTensor g 0 2 := s • U with hQ
-    have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
-      Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
-    have hs2 : s ^ 2 ≤ (1 : ℝ) := by
-      nlinarith [hs.1, hs.2]
-    have hsabs : ‖s‖ ≤ (1 : ℝ) := by
-      rw [Real.norm_eq_abs, abs_of_nonneg hs.1]
-      exact hs.2
-    have hPsymm : ∀ (x : M) (u v : TangentSpace I x),
-        ccTensorBilin (I := I) g P x u v =
-          ccTensorBilin (I := I) g P x v u := by
-      intro x u v
-      simp only [hP, ccTensorBilin_apply, ccTensorModel_smul,
-        smul_apply, smul_eq_mul]
-      apply congrArg (fun z : ℝ => s * z)
-      simpa only [ccTensorBilin_apply] using hT x u v
-    have hQsymm : ∀ (x : M) (u v : TangentSpace I x),
-        ccTensorBilin (I := I) g Q x u v =
-          ccTensorBilin (I := I) g Q x v u := by
-      intro x u v
-      simp only [hQ, ccTensorBilin_apply, ccTensorModel_smul,
-        smul_apply, smul_eq_mul]
-      apply congrArg (fun z : ℝ => s * z)
-      simpa only [ccTensorBilin_apply] using hU x u v
-    have hPtie : ∀ (x : M) (u v : TangentSpace I x),
-        gmT.inner x u v =
-          g.inner x u v + ccTensorBilinSymm (I := I) g P x u v := by
-      intro x u v
-      simpa only [hgmT, hP, convexPerturbation, smul_zero, zero_add] using
-        metricPerturbationPath_inner_of_mem (I := I) g T 0 hδT hδZ hs_mem x u v
-    have hQtie : ∀ (x : M) (u v : TangentSpace I x),
-        gmU.inner x u v =
-          g.inner x u v + ccTensorBilinSymm (I := I) g Q x u v := by
-      intro x u v
-      simpa only [hgmU, hQ, convexPerturbation, smul_zero, zero_add] using
-        metricPerturbationPath_inner_of_mem (I := I) g U 0 hδU hδZ hs_mem x u v
-    have hδP : gFibreOpBound (I := I) (M := M) g
-        (ccTensorBilinSymm (I := I) g P) δ := by
-      intro x u v
-      have hraw := convexPerturbation_gFibreOpBound_abs
-        (I := I) g T 0 hδT hδZ s x u v
-      have heq : |1 - s| * δ + |s| * δ = δ := by
-        rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
-          abs_of_nonneg hs.1]
-        ring
-      simpa only [hP, convexPerturbation, smul_zero, zero_add, heq] using hraw
-    have hδQ : gFibreOpBound (I := I) (M := M) g
-        (ccTensorBilinSymm (I := I) g Q) δ := by
-      intro x u v
-      have hraw := convexPerturbation_gFibreOpBound_abs
-        (I := I) g U 0 hδU hδZ s x u v
-      have heq : |1 - s| * δ + |s| * δ = δ := by
-        rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
-          abs_of_nonneg hs.1]
-        ring
-      simpa only [hQ, convexPerturbation, smul_zero, zero_add, heq] using hraw
-    have hPn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ := by
-      rw [hP, ccTensorToHs_smul, norm_smul]
-      exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
-        (by simpa using hTHs)
-    have hQn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρ := by
-      rw [hQ, ccTensorToHs_smul, norm_smul]
-      exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
-        (by simpa using hUHs)
-    have hQ2 : covariantJetNormSq (I := I) (M := M) g 2 Q ≤ R ^ 2 := by
-      rw [hQ, covariantJetNormSq_smul]
-      exact (mul_le_of_le_one_left
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
-    have hP3 : covariantJetNormSq (I := I) (M := M) g 3 P ≤ A ^ 2 := by
-      rw [hP, covariantJetNormSq_smul]
-      exact (mul_le_of_le_one_left
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T) hs2).trans hT3
-    have hPQ : P - Q = s • (T - U) := by
-      rw [hP, hQ, smul_sub]
-    have hPQ2 : covariantJetNormSq (I := I) (M := M) g 2 (P - Q) ≤ D2 ^ 2 := by
-      rw [hPQ, covariantJetNormSq_smul]
-      exact (mul_le_of_le_one_left
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (T - U)) hs2).trans hTU2
-    have hPQn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (P - Q)‖ ≤ N := by
-      rw [hPQ, ccTensorToHs_smul, norm_smul]
-      exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
-        (by simpa using hTUn)
+    obtain ⟨hPsymm, hPtie, hδP⟩ :=
+      MetricPathCoefficient.radial_geometry g T hT hδ_lt hδT hδZ hs
+    obtain ⟨hQsymm, hQtie, hδQ⟩ :=
+      MetricPathCoefficient.radial_geometry g U hU hδ_lt hδU hδZ hs
+    have hPn := MetricPathCoefficient.radial_sobolev_le hs hTHs
+    have hQn := MetricPathCoefficient.radial_sobolev_le hs hUHs
+    have hP3 := MetricPathCoefficient.radial_jet_le hs hT3
+    have hQ2 := MetricPathCoefficient.radial_jet_le hs hU2
+    obtain ⟨hPQ2, hPQn⟩ := MetricPathCoefficient.radial_sub_bounds hs hTU2 hTUn
     have hp := hpair gmT gmU P Q hPsymm hQsymm hPtie hQtie
       hδ_le hδ0 hδP hδ_le hδ0 hδQ hPn hQn
       R A D2 hR hA hD2 hQ2 hP3 hPQ2
@@ -465,9 +398,9 @@ theorem bg0_pair_h1
       exact add_le_add le_rfl
         (mul_le_mul_of_nonneg_left hPQn (hB1 A))
     exact hp.trans (pow_le_pow_left₀ hactual0 hlin 2)
-  have hpath := path_jetL2_le (I := I) (M := M)
-    g 2 2 1 Φ S metricPerturbationPathDomain_isOpen hSI hjoint
-    (B := B)
+  have hpath := pathIntegralCoeffField_jetL2_le
+    g 2 2 (Finset.range (1 + 1)) Φ S metricPerturbationPathDomain_isOpen hSI hjoint
+    (B := B ^ 2)
     (by
       intro s hs
       simpa only [covariantJetNormSq, Nat.reduceAdd] using hpoint s hs)
@@ -521,14 +454,13 @@ theorem bg0_pair_h2
   let Φ : ℝ → SmoothCcTensor g 2 2 := fun s =>
     bg0Fam (I := I) (M := M) g gB T hδT hδZ s -
       bg0Fam (I := I) (M := M) g gB U hδU hδZ s
-  let S : Set ℝ := metricPerturbationPathDomain (δ := δ) (δ' := δ)
+  let S : Set ℝ := metricPerturbationPathDomain δ δ
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆ S := by
     dsimp only [S]
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
-  have hjoint : linearizedRicciCovariantJetJointSmoothness
-      (I := I) (M := M) g 2 Φ (δ := δ) (δ' := δ) :=
-    covariantJetJoint_sub (I := I) (M := M) g _ _
+  have hjoint : JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain δ δ) Φ :=
+    JointlySmoothCcTensorFamily.sub g
       (bg0Fam_joint (I := I) (M := M) g gB T hδT hδZ)
       (bg0Fam_joint (I := I) (M := M) g gB U hδU hδZ)
   let B : ℝ :=
@@ -554,100 +486,12 @@ theorem bg0_pair_h2
       metricPerturbationPath (I := I) g U 0 hδU hδZ s with hgmU
     set P : SmoothCcTensor g 0 2 := s • T with hP
     set Q : SmoothCcTensor g 0 2 := s • U with hQ
-    have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
-      Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
-    have hs2 : s ^ 2 ≤ (1 : ℝ) := by
-      nlinarith [hs.1, hs.2]
-    have hsabs : ‖s‖ ≤ (1 : ℝ) := by
-      rw [Real.norm_eq_abs, abs_of_nonneg hs.1]
-      exact hs.2
-    have hPsymm : ∀ (x : M) (u v : TangentSpace I x),
-        ccTensorBilin (I := I) g P x u v =
-          ccTensorBilin (I := I) g P x v u := by
-      intro x u v
-      simp only [hP, ccTensorBilin_apply, ccTensorModel_smul,
-        smul_apply, smul_eq_mul]
-      apply congrArg (fun z : ℝ => s * z)
-      simpa only [ccTensorBilin_apply] using hT x u v
-    have hQsymm : ∀ (x : M) (u v : TangentSpace I x),
-        ccTensorBilin (I := I) g Q x u v =
-          ccTensorBilin (I := I) g Q x v u := by
-      intro x u v
-      simp only [hQ, ccTensorBilin_apply, ccTensorModel_smul,
-        smul_apply, smul_eq_mul]
-      apply congrArg (fun z : ℝ => s * z)
-      simpa only [ccTensorBilin_apply] using hU x u v
-    have hPtie : ∀ (x : M) (u v : TangentSpace I x),
-        gmT.inner x u v =
-          g.inner x u v + ccTensorBilinSymm (I := I) g P x u v := by
-      intro x u v
-      simpa only [hgmT, hP, convexPerturbation, smul_zero, zero_add] using
-        metricPerturbationPath_inner_of_mem (I := I) g T 0 hδT hδZ hs_mem x u v
-    have hQtie : ∀ (x : M) (u v : TangentSpace I x),
-        gmU.inner x u v =
-          g.inner x u v + ccTensorBilinSymm (I := I) g Q x u v := by
-      intro x u v
-      simpa only [hgmU, hQ, convexPerturbation, smul_zero, zero_add] using
-        metricPerturbationPath_inner_of_mem (I := I) g U 0 hδU hδZ hs_mem x u v
-    have hδP : gFibreOpBound (I := I) (M := M) g
-        (ccTensorBilinSymm (I := I) g P) δ := by
-      intro x u v
-      have hraw := convexPerturbation_gFibreOpBound_abs
-        (I := I) g T 0 hδT hδZ s x u v
-      have heq : |1 - s| * δ + |s| * δ = δ := by
-        rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
-          abs_of_nonneg hs.1]
-        ring
-      simpa only [hP, convexPerturbation, smul_zero, zero_add, heq] using hraw
-    have hδQ : gFibreOpBound (I := I) (M := M) g
-        (ccTensorBilinSymm (I := I) g Q) δ := by
-      intro x u v
-      have hraw := convexPerturbation_gFibreOpBound_abs
-        (I := I) g U 0 hδU hδZ s x u v
-      have heq : |1 - s| * δ + |s| * δ = δ := by
-        rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
-          abs_of_nonneg hs.1]
-        ring
-      simpa only [hQ, convexPerturbation, smul_zero, zero_add, heq] using hraw
-    have hPn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ := by
-      rw [hP, ccTensorToHs_smul, norm_smul]
-      exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
-        (by simpa using hTHs)
-    have hQn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρ := by
-      rw [hQ, ccTensorToHs_smul, norm_smul]
-      exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
-        (by simpa using hUHs)
-    have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 := by
-      rw [hP, covariantJetNormSq_smul]
-      exact (mul_le_of_le_one_left
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
-    have hQ2 : covariantJetNormSq (I := I) (M := M) g 2 Q ≤ R ^ 2 := by
-      rw [hQ, covariantJetNormSq_smul]
-      exact (mul_le_of_le_one_left
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
-    have hP3 : covariantJetNormSq (I := I) (M := M) g 3 P ≤ A ^ 2 := by
-      rw [hP, covariantJetNormSq_smul]
-      exact (mul_le_of_le_one_left
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T) hs2).trans hT3
-    have hQ3 : covariantJetNormSq (I := I) (M := M) g 3 Q ≤ A ^ 2 := by
-      rw [hQ, covariantJetNormSq_smul]
-      exact (mul_le_of_le_one_left
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g U) hs2).trans hU3
-    have hPQ : P - Q = s • (T - U) := by
-      rw [hP, hQ, smul_sub]
-    have hPQ2 : covariantJetNormSq (I := I) (M := M) g 2 (P - Q) ≤ D2 ^ 2 := by
-      rw [hPQ, covariantJetNormSq_smul]
-      exact (mul_le_of_le_one_left
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (T - U)) hs2).trans hTU2
-    have hPQ3 : covariantJetNormSq (I := I) (M := M) g 3 (P - Q) ≤ D3 ^ 2 := by
-      rw [hPQ, covariantJetNormSq_smul]
-      exact (mul_le_of_le_one_left
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
-    have hPQn : ‖ccTensorToHs (I := I) (M := M)
-        g 2 (2 : ℝ) (P - Q)‖ ≤ N := by
-      rw [hPQ, ccTensorToHs_smul, norm_smul]
-      exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
-        (by simpa using hTUn)
+    obtain ⟨hPsymm, hPtie, hδP, hP2, hP3, hPn⟩ :=
+      MetricPathCoefficient.radial_bounds g T hT hδ_lt hδT hδZ hT2 hT3 hTHs hs
+    obtain ⟨hQsymm, hQtie, hδQ, hQ2, hQ3, hQn⟩ :=
+      MetricPathCoefficient.radial_bounds g U hU hδ_lt hδU hδZ hU2 hU3 hUHs hs
+    obtain ⟨hPQ2, hPQn⟩ := MetricPathCoefficient.radial_sub_bounds hs hTU2 hTUn
+    have hPQ3 := MetricPathCoefficient.radial_sub_jet_le hs hTU3
     have hp := hpair gmT gmU P Q hPsymm hQsymm hPtie hQtie
       hδ_le hδ0 hδP hδQ hPn hQn
       R A D2 D3 hR hA hD2 hD3 hP2 hQ2 hP3 hQ3 hPQ2 hPQ3
@@ -692,9 +536,9 @@ theorem bg0_pair_h2
           (mul_le_mul_of_nonneg_left hPQn hB1R))
         (mul_le_mul_of_nonneg_left hPQn (mul_nonneg hB1R hA))
     exact hp.trans (pow_le_pow_left₀ hactual0 hlin 2)
-  have hpath := path_jetL2_le (I := I) (M := M)
-    g 2 2 2 Φ S metricPerturbationPathDomain_isOpen hSI hjoint
-    (B := B)
+  have hpath := pathIntegralCoeffField_jetL2_le
+    g 2 2 (Finset.range (2 + 1)) Φ S metricPerturbationPathDomain_isOpen hSI hjoint
+    (B := B ^ 2)
     (by
       intro s hs
       simpa only [covariantJetNormSq, Nat.reduceAdd] using hpoint s hs)
@@ -838,12 +682,12 @@ private noncomputable def firstOrderBackgroundCoefficientDifference
     (fun s =>
       ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g gB T 0 hδT hδZ s -
         ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g gB U 0 hδU hδZ s)
-    (metricPerturbationPathDomain (δ := δ) (δ' := δ))
+    (metricPerturbationPathDomain δ δ)
     metricPerturbationPathDomain_isOpen
     (by
       rw [Set.uIcc_of_le zero_le_one]
       exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt)
-    (covariantJetJoint_sub (I := I) (M := M) g _ _
+    (JointlySmoothCcTensorFamily.sub g
       (ricciDeTurckRemainderFirstOrderCoefficient_path_joint (I := I) (M := M) g gB T 0 hδT hδZ)
       (ricciDeTurckRemainderFirstOrderCoefficient_path_joint (I := I) (M := M) g gB U 0 hδU hδZ))
 
@@ -891,7 +735,7 @@ private theorem firstOrderBackgroundCoefficient_sub
   intro x
   apply TensorRSSpace.toModel_injective
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆
-      metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
+      metricPerturbationPathDomain δ δ := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
   have hTcont :=
@@ -899,14 +743,14 @@ private theorem firstOrderBackgroundCoefficient_sub
       (I := I) g 3 2
       (fun s => ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g gB
         T 0 hδT hδZ s)
-      (metricPerturbationPathDomain (δ := δ) (δ' := δ))
+      (metricPerturbationPathDomain δ δ)
       (ricciDeTurckRemainderFirstOrderCoefficient_path_joint (I := I) (M := M) g gB T 0 hδT hδZ) x
   have hUcont :=
     jointContMDiff_toModel_continuous_slice
       (I := I) g 3 2
       (fun s => ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g gB
         U 0 hδU hδZ s)
-      (metricPerturbationPathDomain (δ := δ) (δ' := δ))
+      (metricPerturbationPathDomain δ δ)
       (ricciDeTurckRemainderFirstOrderCoefficient_path_joint (I := I) (M := M) g gB U 0 hδU hδZ) x
   have hTint : IntervalIntegrable
       (fun s : ℝ => TensorRSSpace.toModel
@@ -1121,7 +965,7 @@ theorem firstOrderBackgroundCoefficient_pairing_h2_bound
   let Φ : ℝ → SmoothCcTensor g 3 2 := fun s =>
     ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g gB T 0 hδT hδZ s -
       ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g gB U 0 hδU hδZ s
-  let S : Set ℝ := metricPerturbationPathDomain (δ := δ) (δ' := δ)
+  let S : Set ℝ := metricPerturbationPathDomain δ δ
   let N : ℝ :=
     ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
   let B : ℝ := B0 * D3 + B1 * N + B1 * A * N
@@ -1135,10 +979,9 @@ theorem firstOrderBackgroundCoefficient_pairing_h2_bound
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
   have hjoint :
-      linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 3 Φ
-        (δ := δ) (δ' := δ) := by
+      JointlySmoothCcTensorFamily g 3 2 (metricPerturbationPathDomain δ δ) Φ := by
     dsimp only [Φ]
-    exact covariantJetJoint_sub (I := I) (M := M) g _ _
+    exact JointlySmoothCcTensorFamily.sub g
       (ricciDeTurckRemainderFirstOrderCoefficient_path_joint (I := I) (M := M) g gB T 0 hδT hδZ)
       (ricciDeTurckRemainderFirstOrderCoefficient_path_joint (I := I) (M := M) g gB U 0 hδU hδZ)
   have hpoint : ∀ s ∈ Set.Icc (0 : ℝ) 1,
@@ -1150,85 +993,15 @@ theorem firstOrderBackgroundCoefficient_pairing_h2_bound
       metricPerturbationPath (I := I) g U 0 hδU hδZ s with hgmU
     set P : SmoothCcTensor g 0 2 := s • T with hP
     set Q : SmoothCcTensor g 0 2 := s • U with hQ
-    have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
-      Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
-    have hsabs : ‖s‖ ≤ (1 : ℝ) := by
-      rw [Real.norm_eq_abs, abs_of_nonneg hs.1]
-      exact hs.2
-    have hs2 : s ^ 2 ≤ (1 : ℝ) := by
-      nlinarith [hs.1, hs.2]
-    have hPsymm : ∀ (x : M) (u v : TangentSpace I x),
-        ccTensorBilin (I := I) g P x u v =
-          ccTensorBilin (I := I) g P x v u := by
-      intro x u v
-      simp only [hP, ccTensorBilin_apply, ccTensorModel_smul,
-        smul_apply, smul_eq_mul]
-      apply congrArg (fun z : ℝ => s * z)
-      simpa only [ccTensorBilin_apply] using hT x u v
-    have hQsymm : ∀ (x : M) (u v : TangentSpace I x),
-        ccTensorBilin (I := I) g Q x u v =
-          ccTensorBilin (I := I) g Q x v u := by
-      intro x u v
-      simp only [hQ, ccTensorBilin_apply, ccTensorModel_smul,
-        smul_apply, smul_eq_mul]
-      apply congrArg (fun z : ℝ => s * z)
-      simpa only [ccTensorBilin_apply] using hU x u v
-    have hPtie : ∀ (x : M) (u v : TangentSpace I x),
-        gmT.inner x u v =
-          g.inner x u v + ccTensorBilinSymm (I := I) g P x u v := by
-      intro x u v
-      simpa only [hgmT, hP, convexPerturbation, smul_zero, zero_add] using
-        metricPerturbationPath_inner_of_mem (I := I) g T 0 hδT hδZ hs_mem x u v
-    have hQtie : ∀ (x : M) (u v : TangentSpace I x),
-        gmU.inner x u v =
-          g.inner x u v + ccTensorBilinSymm (I := I) g Q x u v := by
-      intro x u v
-      simpa only [hgmU, hQ, convexPerturbation, smul_zero, zero_add] using
-        metricPerturbationPath_inner_of_mem (I := I) g U 0 hδU hδZ hs_mem x u v
-    have hδP : gFibreOpBound (I := I) (M := M) g
-        (ccTensorBilinSymm (I := I) g P) δ := by
-      intro x u v
-      have hraw := convexPerturbation_gFibreOpBound_abs
-        (I := I) g T 0 hδT hδZ s x u v
-      have heq : |1 - s| * δ + |s| * δ = δ := by
-        rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
-          abs_of_nonneg hs.1]
-        ring
-      simpa only [hP, convexPerturbation, smul_zero, zero_add, heq] using hraw
-    have hδQ : gFibreOpBound (I := I) (M := M) g
-        (ccTensorBilinSymm (I := I) g Q) δ := by
-      intro x u v
-      have hraw := convexPerturbation_gFibreOpBound_abs
-        (I := I) g U 0 hδU hδZ s x u v
-      have heq : |1 - s| * δ + |s| * δ = δ := by
-        rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
-          abs_of_nonneg hs.1]
-        ring
-      simpa only [hQ, convexPerturbation, smul_zero, zero_add, heq] using hraw
-    have hPnorm :
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ := by
-      rw [hP, ccTensorToHs_smul, norm_smul]
-      exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
-        (by simpa using hTHs)
-    have hQnorm :
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρ := by
-      rw [hQ, ccTensorToHs_smul, norm_smul]
-      exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
-        (by simpa using hUHs)
-    have hP3 : covariantJetNormSq (I := I) (M := M) g 3 P ≤ A ^ 2 := by
-      rw [hP, covariantJetNormSq_smul]
-      exact (mul_le_of_le_one_left
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T) hs2).trans hT3
-    have hPQ : P - Q = s • (T - U) := by
-      rw [hP, hQ, smul_sub]
-    have hPQ3 : covariantJetNormSq (I := I) (M := M) g 3 (P - Q) ≤ D3 ^ 2 := by
-      rw [hPQ, covariantJetNormSq_smul]
-      exact (mul_le_of_le_one_left
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
-    have hPQn :
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (P - Q)‖ ≤ N := by
-      rw [hPQ, ccTensorToHs_smul, norm_smul]
-      exact (mul_le_mul_of_nonneg_right hsabs hN).trans (by simp)
+    obtain ⟨hPsymm, hPtie, hδP⟩ :=
+      MetricPathCoefficient.radial_geometry g T hT hδ_lt hδT hδZ hs
+    obtain ⟨hQsymm, hQtie, hδQ⟩ :=
+      MetricPathCoefficient.radial_geometry g U hU hδ_lt hδU hδZ hs
+    have hPnorm := MetricPathCoefficient.radial_sobolev_le hs hTHs
+    have hQnorm := MetricPathCoefficient.radial_sobolev_le hs hUHs
+    have hP3 := MetricPathCoefficient.radial_jet_le hs hT3
+    obtain ⟨hPQ3, hPQn⟩ := MetricPathCoefficient.radial_sub_bounds
+      (σ := 2) hs hTU3 (le_refl N)
     have hraw := hkernel gmT gmU P Q hPsymm hQsymm hPtie hQtie
       hδ_le hδ0 hδP hδQ hδZ hPnorm hQnorm
       A D3 hA hD3 hP3 hPQ3
@@ -1267,9 +1040,9 @@ theorem firstOrderBackgroundCoefficient_pairing_h2_bound
       rfl
     rw [hΦeq]
     exact hraw.trans (pow_le_pow_left₀ hbase0 hbase 2)
-  have hpath := path_jetL2_le (I := I) (M := M)
-    g 3 2 2 Φ S metricPerturbationPathDomain_isOpen hSI hjoint
-    (B := B) hpoint
+  have hpath := pathIntegralCoeffField_jetL2_le
+    g 3 2 (Finset.range (2 + 1)) Φ S metricPerturbationPathDomain_isOpen hSI hjoint
+    (B := B ^ 2) hpoint
   simpa only [covariantJetNormSq, firstOrderBackgroundCoefficientDifference, Φ, S, N, B, Nat.reduceAdd,
     hδ_lt] using hpath
 

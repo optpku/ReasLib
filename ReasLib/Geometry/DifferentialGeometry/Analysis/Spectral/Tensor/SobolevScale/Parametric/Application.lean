@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
@@ -188,7 +194,7 @@ theorem app_hs_const
       refine hsq.trans ?_
       simpa only [mul_assoc] using
         (mul_le_mul_of_nonneg_left hgrid
-          (operatorFieldApplicationGdiag_nonneg (E := E) j))
+          (diagonalGridGrowthFactor_nonneg (E := E) j))
     have htarget :
         ‖iteratedCovGrad (I := I) g 0 c j
             (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ^ 2 ≤
@@ -197,10 +203,10 @@ theorem app_hs_const
         _ ≤ (diagonalGridGrowthFactor (E := E) j * Bsum) * Jin ^ 2 := hsquare
         _ = (Real.sqrt (diagonalGridGrowthFactor (E := E) j * Bsum) * Jin) ^ 2 := by
           rw [mul_pow, Real.sq_sqrt]
-          exact mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j) hBsum_nn
+          exact mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) j) hBsum_nn
     have hroot := le_of_sq_le_sq htarget
       (mul_nonneg (Real.sqrt_nonneg _) hJin_nn)
-    rw [Real.sqrt_mul (operatorFieldApplicationGdiag_nonneg (E := E) j)] at hroot
+    rw [Real.sqrt_mul (diagonalGridGrowthFactor_nonneg (E := E) j)] at hroot
     exact hroot
   have hsum :
       (∑ j ∈ Finset.range (n + 1),

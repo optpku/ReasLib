@@ -1,5 +1,10 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingCenterBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
-import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingClockBounds
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
+import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingGateClock
 
 namespace OAI
 
@@ -12,7 +17,7 @@ open ShearFlows
 open scoped ContDiff
 
 theorem weight_derivative_bounds {C : ℝ} {m n : ℕ}
-    (hC : ∀ i ≤ m, ∀ t, |iteratedDeriv i (smoothRamp 0 1) t| ≤ C)
+    (hC : ∀ i ≤ m, ∀ t, |iteratedDeriv i (Real.smoothStep 0 1) t| ≤ C)
     (hn : n ≤ m) (a T t : ℝ) :
     |iteratedDeriv n (firstWeight a T) t| ≤ |(T / 6)⁻¹| ^ n * C ∧
     |iteratedDeriv n (secondWeight a T) t| ≤ |(T / 6)⁻¹| ^ n * C ∧
@@ -22,11 +27,11 @@ theorem weight_derivative_bounds {C : ℝ} {m n : ℕ}
   have h₃ : a + 11 * T / 12 - (a + 3 * T / 4) = T / 6 := by ring
   refine ⟨?_, ?_, ?_⟩
   · simpa only [firstWeight, h₁] using
-      smoothRamp_derivative_bound hC (a + T / 12) (a + T / 4) t hn
+      Real.smoothStep.abs_iteratedDeriv_le hC (a + T / 12) (a + T / 4) t hn
   · simpa only [secondWeight, h₂] using
-      smoothRamp_derivative_bound hC (a + 5 * T / 12) (a + 7 * T / 12) t hn
+      Real.smoothStep.abs_iteratedDeriv_le hC (a + 5 * T / 12) (a + 7 * T / 12) t hn
   · simpa only [thirdWeight, h₃] using
-      smoothRamp_derivative_bound hC (a + 3 * T / 4) (a + 11 * T / 12) t hn
+      Real.smoothStep.abs_iteratedDeriv_le hC (a + 3 * T / 4) (a + 11 * T / 12) t hn
 
 theorem affine_clock_derivative_bound {f g : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
@@ -54,7 +59,7 @@ theorem affine_clock_derivative_bound {f g : ℝ → ℝ}
     _ = _ := by ring
 
 theorem scheduledCenter_horizontal_jet {C : ℝ} {m n : ℕ}
-    (hC : ∀ i ≤ m, ∀ t, |iteratedDeriv i (smoothRamp 0 1) t| ≤ C)
+    (hC : ∀ i ≤ m, ∀ t, |iteratedDeriv i (Real.smoothStep 0 1) t| ≤ C)
     (hn : 0 < n) (hnm : n ≤ m) (a T S S' t : ℝ)
     (k target : ℕ) (terminal : Bool) :
     |iteratedDeriv n (fun s => scheduledCenter a T S S' k target terminal s 0) t| ≤
@@ -69,7 +74,7 @@ theorem scheduledCenter_horizontal_jet {C : ℝ} {m n : ℕ}
     (weight_derivative_bounds hC hnm a T t).2.1 (abs_nonneg _)
 
 theorem scheduledCenter_vertical_jet {C : ℝ} {m n : ℕ}
-    (hC : ∀ i ≤ m, ∀ t, |iteratedDeriv i (smoothRamp 0 1) t| ≤ C)
+    (hC : ∀ i ≤ m, ∀ t, |iteratedDeriv i (Real.smoothStep 0 1) t| ≤ C)
     (hn : 0 < n) (hnm : n ≤ m) (a T S S' t : ℝ)
     (k target : ℕ) (terminal : Bool) :
     |iteratedDeriv n (fun s => scheduledCenter a T S S' k target terminal s 1) t| ≤

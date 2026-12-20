@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Horn.Coordinates.BaseScalarBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Horn.Selection.FirstScalarLevel
 import Mathlib.Data.Finset.Lattice.Fold
@@ -779,142 +785,15 @@ theorem exists_horn_cut_metricCutCapEvent_of_base_scalar_bound :
     ∃ (c : ℝ) (hc : 4 ≤ c), ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧
       ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧
       ∀ Dcap : ℝ, 0 < Dcap → ∀ m : ℕ, ∀ accuracy : ℝ, 0 < accuracy →
-      ∃ δ : ℝ, 0 < δ ∧ ∃ hquarter : δ < 1 / 4, ∃ ε₀ : ℝ, 0 < ε₀ ∧
+      ∃ δ : ℝ, 0 < δ ∧ ∃ _hquarter : δ < 1 / 4, ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
       ε ≤ ε₀ → ∀ Q : ℝ, 2 * Λ * (P.coreRadius ^ 2)⁻¹ < Q → ∀ y : Sphere 2,
         ∃ (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
           (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius)
           (lambda : ℝ) (hlambda : 0 < lambda),
         let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda;
-          ∃ (F : ∀ c, Padapt.hornIndex c →
-              NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
-            (K : ∀ c, Padapt.hornIndex c → Set NeckCylinder)
-            (hK : ∀ c e, IsCompact (K c e))
-            (hfix : ∀ c e (q : NeckCylinder),
-              q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
-            (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
-            let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
-            P'.core = Padapt.core ∧
-            ∃ e : Fin (Nat.card P'.HornCutIndex) ≃ P'.HornCutIndex,
-              ∃ (t a : Fin (Nat.card P'.HornCutIndex) → ℝ)
-                (ν : Fin (Nat.card P'.HornCutIndex) → Sphere 2 ≃ Sphere 2)
-                (x₀ : Fin (Nat.card P'.HornCutIndex) → D.slab.terminalRegularOpen)
-                (d : ∀ j : Fin (Nat.card P'.HornCutIndex),
-                  normalizedDatum D.terminal.metric (x₀ j) δ (m + 6)),
-                (∀ j, 0 < t j ∧ x₀ j = Padapt.horn (e j).1.val (e j).2 (y, t j) ∧
-                  metricScalarAt D.terminal.metric (x₀ j) = Q) ∧
-                (∀ j, δ⁻¹ + 1 < a j) ∧
-                (∀ j, (d j).retainedSide = true) ∧
-                (∀ j (q : bufferedCylinder δ),
-                  (d j).map q = P'.horn (e j).1.val (e j).2
-                    (ν j q.val.1, a j - q.val.2)) ∧
-                let f := fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)
-                ∃ (hf : ∀ j, _root_.Topology.IsOpenEmbedding (f j))
-                  (hd : Pairwise fun i j => Disjoint (range (f i)) (range (f j))),
-                  ∃ hlocal : ∀ j, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (f j),
-                  ∃ hRet : MapsTo (Subtype.val : cutCore f → D.stage.Carrier)
-                    (retainedCore f (scalarSublevelComponents D.slab.terminalRegularOpen
-                      D.terminal.metric f (P'.coreRadius ^ 2)⁻¹))
-                    D.slab.terminalRegularOpen,
-                  (∀ j side, cuttingSphereComponent (fun j => (d j).precision_pos) f hf hd
-                    (j, side) ∈ scalarSublevelComponents D.slab.terminalRegularOpen
-                      D.terminal.metric f (P'.coreRadius ^ 2)⁻¹ ↔ side = true) ∧
-                  (∃ (δOriginal : Fin (Nat.card P'.HornCutIndex) → ℝ)
-                    (kOriginal : Fin (Nat.card P'.HornCutIndex) → ℕ)
-                    (NOriginal : ∀ j, NormalizedNeck D.terminal.metric
-                      (δOriginal j) (kOriginal j))
-                    (hδOriginal : ∀ j, δOriginal j ≤ δ)
-                    (rotation : Fin (Nat.card P'.HornCutIndex) →
-                      ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-                    (hmark : ∀ j,
-                      DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (rotation j) spherePoint =
-                      ((NOriginal j).monoDelta (hδOriginal j)
-                        (hquarter.trans (by norm_num))).sphereMark)
-                    (side : Fin (Nat.card P'.HornCutIndex) → Bool)
-                    (horder : ∀ j, m + 6 ≤ kOriginal j),
-                    (∀ j, (NOriginal j).center = x₀ j ∧
-                      (NOriginal j).scale = Q ∧ δOriginal j ≤ 2 * ε ∧
-                      ⌊ε⁻¹⌋₊ + 1 ≤ kOriginal j) ∧
-                    (∀ j, LinearMap.det (rotation j).toLinearMap = 1) ∧
-                    ∀ j, HEq (d j)
-                      ((((NOriginal j).monoDelta (hδOriginal j)
-                        (hquarter.trans (by norm_num))).rotatedDatum
-                        (rotation j) (hmark j) (side j)).oriented.lowerOrder (horder j))) ∧
-                  let R := scalarSublevelComponents D.slab.terminalRegularOpen
-                    D.terminal.metric f (P'.coreRadius ^ 2)⁻¹
-      let hnontrivial :=
-        D.slab.nonempty_cut_or_discardedCore_of_singularEndpoint D.singular f R hRet
-      let Bidx := {b : Fin (Nat.card P'.HornCutIndex) × Bool //
-        cuttingSphereComponent (fun j => (d j).precision_pos) f hf hd b ∈ R}
-      let Qcap := FiniteCapQuotient transitionEnd_pos (fun j => (d j).precision_pos)
-        f (fun i => (hf i).injective) hd
-      letI : SecondCountableTopology D.stage.Carrier :=
-        ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace D.stage.Carrier
-      letI : SigmaCompactSpace D.slab.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      D.slab.terminalRegularOpen.isOpen)
-      letI : LocallyPathConnectedSpace D.stage.Carrier :=
-        originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-      let Ret := finiteCapRetained transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-      let Disc := finiteCapDiscarded transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-      letI : ChartedSpace ThreeSpace Qcap :=
-        finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
-          (fun j => (d j).precision_pos) f hf hd
-      letI : IsManifold ThreeModel ∞ Qcap :=
-        finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos
-          (fun j => (d j).precision_pos) f hf hd hlocal
-      letI : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos
-        (fun j => (d j).precision_pos) f hf hd
-      letI : CompactSpace Qcap := finiteCapQuotient_compactSpace transitionEnd_pos
-        (fun j => (d j).precision_pos) f hf hd
-      letI : CompactSpace Ret :=
-        (finiteCapRetained_discarded_compactSpace transitionEnd_pos
-          (fun j => (d j).precision_pos) f hf hd R).1
-      letI : CompactSpace Disc :=
-        (finiteCapRetained_discarded_compactSpace transitionEnd_pos
-          (fun j => (d j).precision_pos) f hf hd R).2
-      ∃ (oQ : SmoothOrientation ThreeModel Qcap) (oRet : SmoothOrientation ThreeModel Ret)
-        (oDisc : SmoothOrientation ThreeModel Disc)
-        (B : (Fin (Nat.card P'.HornCutIndex) × Bool) → ThreeBall ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ThreeBall)
-        (aCap : (Fin (Nat.card P'.HornCutIndex) × Bool) → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2)
-        (hboundary : ∀ b y, B b (sphereToThreeBall y) = sphereToThreeBall (aCap b y)),
-      ∃ E : MetricCutCapEvent D.stage
-        (DifferentialGeometry.Topology.ClosedOrientedManifold.ofSmoothOrientation Ret oRet) D.startTime D.endTime,
-        E.discarded = DifferentialGeometry.Topology.ClosedOrientedManifold.ofSmoothOrientation Disc oDisc ∧
-        E.capped = DifferentialGeometry.Topology.ClosedOrientedManifold.ofSmoothOrientation Qcap oQ ∧
-        HEq E.transition.trace
-          ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos (fun j => (d j).precision_pos)
-            (fun i => (d i).precision_lt_one) f hf hd R hnontrivial).reparametrizeCaps
-              (fun b => (B b).toHomeomorph) (fun b => (aCap b).toHomeomorph) hboundary) ∧
-        E.transition.trace.tubes = TubeSystem.ofBufferedCharts (fun j => (d j).precision_pos)
-          (fun i => (d i).precision_lt_one) f hf hd ∧
-        E.incoming = D.slab ∧ HEq E.terminal D.terminal ∧
-        E.old = E.transition.trace.retainedCore ∧ E.transition.boundaryFrameReversing ∧
-        (∀ a : ℝ, 0 < a →
-          (∀ x : E.incoming.terminalRegularOpen, InFixedHamiltonIveyRegion E.terminal.metric a x) →
-          ∀ x : Ret, InFixedHamiltonIveyRegion E.outputMetric a x) ∧
-        (∀ L₀ : ℝ, L₀ ≤ 0 →
-          (∀ x : E.incoming.terminalRegularOpen, L₀ ≤ metricScalarAt E.terminal.metric x) →
-          ∀ x : Ret, L₀ ≤ metricScalarAt E.outputMetric x) ∧
-        (∃ Kvol : Set D.slab.terminalRegularOpen, IsCompact Kvol ∧
-          riemannianVolumeMeasure ThreeModel
-            (DifferentialGeometry.Topology.ClosedOrientedManifold.ofSmoothOrientation Ret oRet).Carrier
-            E.outputMetric univ + ENNReal.ofReal
-              ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
-          riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
-      ∃ hrec : ∀ _ : Bidx, (c * δ)⁻¹ + 1 ≤ (δ)⁻¹,
-      ∃ dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-        ((d b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * δ) (m + 4),
-      ∃ hmap : ∀ b : Bidx, (dCap b).map =
-        (d b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b),
-      ∃ hside : ∀ b : Bidx, (dCap b).retainedSide = true,
-      ∃ w : ∀ b : Bidx, CanonicalStaticInsertionWitness (dCap b) A hA Dcap m accuracy,
-        E.outputMetric = finiteFullPreparedMetric ThreeModel
-          (fun j => (d j).precision_pos) f hf hd hlocal
-          D.slab.terminalRegularOpen D.terminal.metric R hRet c hc x₀ (fun _ => m + 6) d
-          (fun _ => rfl) hrec dCap hmap hside w ∧
-        (∀ b : Bidx, StaticInsertionAdditionalProperties C (w b)) ∧
-        ∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q := by
+          Padapt.HasHornCutEvent c hc C A hA Dcap m accuracy δ Q y
+            (some (2 * ε)) [Q / 4] := by
   classical
   choose c hc C hC A hA hsmall hfactory using
     exists_uniform_metricCutCapEvent_volume_debit_with_cap_precision.{u}
@@ -1006,7 +885,7 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
     ∃ (c : ℝ) (hc : 4 ≤ c), ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧
       ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧
       ∀ Dcap : ℝ, 0 < Dcap → ∀ m : ℕ, ∀ accuracy : ℝ, 0 < accuracy →
-      ∃ δ : ℝ, 0 < δ ∧ ∃ hquarter : δ < 1 / 4, ∃ ε₀ : ℝ, 0 < ε₀ ∧
+      ∃ δ : ℝ, 0 < δ ∧ ∃ _hquarter : δ < 1 / 4, ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ BaseBound Qtarget : ℝ,
       let Q := max (2 * BaseBound) (8 * Qtarget) + 1
       ∀ {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCorePresentation D ε Λ),
@@ -1015,136 +894,8 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
           (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius)
           (lambda : ℝ) (hlambda : 0 < lambda),
         let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda;
-          ∃ (F : ∀ c, Padapt.hornIndex c →
-              NeckCylinder ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ NeckCylinder)
-            (K : ∀ c, Padapt.hornIndex c → Set NeckCylinder)
-            (hK : ∀ c e, IsCompact (K c e))
-            (hfix : ∀ c e (q : NeckCylinder),
-              q.2 ≤ (Padapt.hornCollar c e).radius → F c e q = q)
-            (hF : ∀ c e, EqOn (F c e) id (K c e)ᶜ),
-            let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
-            P'.core = Padapt.core ∧
-            ∃ e : Fin (Nat.card P'.HornCutIndex) ≃ P'.HornCutIndex,
-              ∃ (t a : Fin (Nat.card P'.HornCutIndex) → ℝ)
-                (ν : Fin (Nat.card P'.HornCutIndex) → Sphere 2 ≃ Sphere 2)
-                (x₀ : Fin (Nat.card P'.HornCutIndex) → D.slab.terminalRegularOpen)
-                (d : ∀ j : Fin (Nat.card P'.HornCutIndex),
-                  normalizedDatum D.terminal.metric (x₀ j) δ (m + 6)),
-                (∀ j, 0 < t j ∧ x₀ j = Padapt.horn (e j).1.val (e j).2 (y, t j) ∧
-                  metricScalarAt D.terminal.metric (x₀ j) = Q) ∧
-                (∀ j, δ⁻¹ + 1 < a j) ∧
-                (∀ j, (d j).retainedSide = true) ∧
-                (∀ j (q : bufferedCylinder δ),
-                  (d j).map q = P'.horn (e j).1.val (e j).2
-                    (ν j q.val.1, a j - q.val.2)) ∧
-                let f := fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)
-                ∃ (hf : ∀ j, _root_.Topology.IsOpenEmbedding (f j))
-                  (hd : Pairwise fun i j => Disjoint (range (f i)) (range (f j))),
-                  ∃ hlocal : ∀ j, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (f j),
-                  ∃ hRet : MapsTo (Subtype.val : cutCore f → D.stage.Carrier)
-                    (retainedCore f (scalarSublevelComponents D.slab.terminalRegularOpen
-                      D.terminal.metric f (P'.coreRadius ^ 2)⁻¹))
-                    D.slab.terminalRegularOpen,
-                  (∀ j side, cuttingSphereComponent (fun j => (d j).precision_pos) f hf hd
-                    (j, side) ∈ scalarSublevelComponents D.slab.terminalRegularOpen
-                      D.terminal.metric f (P'.coreRadius ^ 2)⁻¹ ↔ side = true) ∧
-                  (∃ (δOriginal : Fin (Nat.card P'.HornCutIndex) → ℝ)
-                    (kOriginal : Fin (Nat.card P'.HornCutIndex) → ℕ)
-                    (NOriginal : ∀ j, NormalizedNeck D.terminal.metric
-                      (δOriginal j) (kOriginal j))
-                    (hδOriginal : ∀ j, δOriginal j ≤ δ)
-                    (rotation : Fin (Nat.card P'.HornCutIndex) →
-                      ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
-                    (hmark : ∀ j,
-                      DifferentialGeometry.Geometry.sphereDiffeo (n := 2) (rotation j) spherePoint =
-                      ((NOriginal j).monoDelta (hδOriginal j)
-                        (hquarter.trans (by norm_num))).sphereMark)
-                    (side : Fin (Nat.card P'.HornCutIndex) → Bool)
-                    (horder : ∀ j, m + 6 ≤ kOriginal j),
-                    (∀ j, (NOriginal j).center = x₀ j ∧
-                      (NOriginal j).scale = Q ∧ δOriginal j ≤ 2 * ε ∧
-                      ⌊ε⁻¹⌋₊ + 1 ≤ kOriginal j) ∧
-                    (∀ j, LinearMap.det (rotation j).toLinearMap = 1) ∧
-                    ∀ j, HEq (d j)
-                      ((((NOriginal j).monoDelta (hδOriginal j)
-                        (hquarter.trans (by norm_num))).rotatedDatum
-                        (rotation j) (hmark j) (side j)).oriented.lowerOrder (horder j))) ∧
-                  let R := scalarSublevelComponents D.slab.terminalRegularOpen
-                    D.terminal.metric f (P'.coreRadius ^ 2)⁻¹
-      let hnontrivial :=
-        D.slab.nonempty_cut_or_discardedCore_of_singularEndpoint D.singular f R hRet
-      let Bidx := {b : Fin (Nat.card P'.HornCutIndex) × Bool //
-        cuttingSphereComponent (fun j => (d j).precision_pos) f hf hd b ∈ R}
-      let Qcap := FiniteCapQuotient transitionEnd_pos (fun j => (d j).precision_pos)
-        f (fun i => (hf i).injective) hd
-      letI : SecondCountableTopology D.stage.Carrier :=
-        ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace D.stage.Carrier
-      letI : SigmaCompactSpace D.slab.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-        (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      D.slab.terminalRegularOpen.isOpen)
-      letI : LocallyPathConnectedSpace D.stage.Carrier :=
-        originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-      let Ret := finiteCapRetained transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-      let Disc := finiteCapDiscarded transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-      letI : ChartedSpace ThreeSpace Qcap :=
-        finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
-          (fun j => (d j).precision_pos) f hf hd
-      letI : IsManifold ThreeModel ∞ Qcap :=
-        finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos
-          (fun j => (d j).precision_pos) f hf hd hlocal
-      letI : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos
-        (fun j => (d j).precision_pos) f hf hd
-      letI : CompactSpace Qcap := finiteCapQuotient_compactSpace transitionEnd_pos
-        (fun j => (d j).precision_pos) f hf hd
-      letI : CompactSpace Ret :=
-        (finiteCapRetained_discarded_compactSpace transitionEnd_pos
-          (fun j => (d j).precision_pos) f hf hd R).1
-      letI : CompactSpace Disc :=
-        (finiteCapRetained_discarded_compactSpace transitionEnd_pos
-          (fun j => (d j).precision_pos) f hf hd R).2
-      ∃ (oQ : SmoothOrientation ThreeModel Qcap) (oRet : SmoothOrientation ThreeModel Ret)
-        (oDisc : SmoothOrientation ThreeModel Disc)
-        (B : (Fin (Nat.card P'.HornCutIndex) × Bool) → ThreeBall ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ThreeBall)
-        (aCap : (Fin (Nat.card P'.HornCutIndex) × Bool) → Sphere 2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Sphere 2)
-        (hboundary : ∀ b y, B b (sphereToThreeBall y) = sphereToThreeBall (aCap b y)),
-      ∃ E : MetricCutCapEvent D.stage
-        (DifferentialGeometry.Topology.ClosedOrientedManifold.ofSmoothOrientation Ret oRet) D.startTime D.endTime,
-        E.discarded = DifferentialGeometry.Topology.ClosedOrientedManifold.ofSmoothOrientation Disc oDisc ∧
-        E.capped = DifferentialGeometry.Topology.ClosedOrientedManifold.ofSmoothOrientation Qcap oQ ∧
-        HEq E.transition.trace
-          ((CutCapTopology.ofBufferedFiniteCaps transitionEnd_pos (fun j => (d j).precision_pos)
-            (fun i => (d i).precision_lt_one) f hf hd R hnontrivial).reparametrizeCaps
-              (fun b => (B b).toHomeomorph) (fun b => (aCap b).toHomeomorph) hboundary) ∧
-        E.transition.trace.tubes = TubeSystem.ofBufferedCharts (fun j => (d j).precision_pos)
-          (fun i => (d i).precision_lt_one) f hf hd ∧
-        E.incoming = D.slab ∧ HEq E.terminal D.terminal ∧
-        E.old = E.transition.trace.retainedCore ∧ E.transition.boundaryFrameReversing ∧
-        (∀ a : ℝ, 0 < a →
-          (∀ x : E.incoming.terminalRegularOpen, InFixedHamiltonIveyRegion E.terminal.metric a x) →
-          ∀ x : Ret, InFixedHamiltonIveyRegion E.outputMetric a x) ∧
-        (∀ L₀ : ℝ, L₀ ≤ 0 →
-          (∀ x : E.incoming.terminalRegularOpen, L₀ ≤ metricScalarAt E.terminal.metric x) →
-          ∀ x : Ret, L₀ ≤ metricScalarAt E.outputMetric x) ∧
-        (∃ Kvol : Set D.slab.terminalRegularOpen, IsCompact Kvol ∧
-          riemannianVolumeMeasure ThreeModel
-            (DifferentialGeometry.Topology.ClosedOrientedManifold.ofSmoothOrientation Ret oRet).Carrier
-            E.outputMetric univ + ENNReal.ofReal
-              ((Nat.card E.transition.trace.tubes.Index : ℝ) * Q ^ (-3 / 2 : ℝ)) ≤
-          riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
-      ∃ hrec : ∀ _ : Bidx, (c * δ)⁻¹ + 1 ≤ (δ)⁻¹,
-      ∃ dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-        ((d b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * δ) (m + 4),
-      ∃ hmap : ∀ b : Bidx, (dCap b).map =
-        (d b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b),
-      ∃ hside : ∀ b : Bidx, (dCap b).retainedSide = true,
-      ∃ w : ∀ b : Bidx, CanonicalStaticInsertionWitness (dCap b) A hA Dcap m accuracy,
-        E.outputMetric = finiteFullPreparedMetric ThreeModel
-          (fun j => (d j).precision_pos) f hf hd hlocal
-          D.slab.terminalRegularOpen D.terminal.metric R hRet c hc x₀ (fun _ => m + 6) d
-          (fun _ => rfl) hrec dCap hmap hside w ∧
-        (∀ b : Bidx, StaticInsertionAdditionalProperties C (w b)) ∧
-        (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) ∧
-        ∀ q ∈ E.capRegion, 2 * Qtarget ≤ metricScalarAt E.outputMetric q := by
+          Padapt.HasHornCutEvent c hc C A hA Dcap m accuracy δ Q y
+            (some (2 * ε)) [Q / 4, 2 * Qtarget] := by
   classical
   choose c hc C hC A hA hsmall hfamily using
     exists_horn_cut_metricCutCapEvent_of_base_scalar_bound.{u}
@@ -1162,44 +913,12 @@ theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :
     have hmax := le_max_left (2 * BaseBound) (8 * Qtarget)
     dsimp only [Q]
     linarith only [hbound,hmax]
-  choose r hr hle lambda hlambda F K hK hfix hF hcore e t a ν x₀ d hcenter ha hside hmap
-    hf hd hlocal hRet hfaces horiginal hevent using hmake P hε Q hQ y
-  let Padapt := (P.restrictHornCollars r hr hle).rescaleHornParameters lambda hlambda
-  let P' := Padapt.reparametrizeHornsOfCompactSupport F hfix K hK hF
-  let f := fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)
-  let R := scalarSublevelComponents D.slab.terminalRegularOpen D.terminal.metric f
-    (P'.coreRadius ^ 2)⁻¹
-  let hnontrivial := D.slab.nonempty_cut_or_discardedCore_of_singularEndpoint D.singular f R hRet
-  let Bidx := {b : Fin (Nat.card P'.HornCutIndex) × Bool //
-    cuttingSphereComponent (fun j => (d j).precision_pos) f hf hd b ∈ R}
-  let Qcap := FiniteCapQuotient transitionEnd_pos (fun j => (d j).precision_pos)
-    f (fun j => (hf j).injective) hd
-  let : LocallyPathConnectedSpace D.stage.Carrier :=
-    originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-  let Ret := finiteCapRetained transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-  let Disc := finiteCapDiscarded transitionEnd_pos (fun j => (d j).precision_pos) f hf hd R
-  let : ChartedSpace ThreeSpace Qcap := finiteCapChartedSpace ThreeModel
-    finrank_threeSpace_eq_three transitionEnd_pos (fun j => (d j).precision_pos) f hf hd
-  let : IsManifold ThreeModel ∞ Qcap := finiteCapQuotient_isManifold
-    finrank_threeSpace_eq_three transitionEnd_pos (fun j => (d j).precision_pos) f hf hd hlocal
-  let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos
-    (fun j => (d j).precision_pos) f hf hd
-  let : CompactSpace Qcap := finiteCapQuotient_compactSpace transitionEnd_pos
-    (fun j => (d j).precision_pos) f hf hd
-  let : CompactSpace Ret := (finiteCapRetained_discarded_compactSpace transitionEnd_pos
-    (fun j => (d j).precision_pos) f hf hd R).1
-  let : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos
-    (fun j => (d j).precision_pos) f hf hd R).2
-  choose oQ oRet oDisc B aCap hboundary E hDisc hCap htrace htubes hG hL hOld hBoundary
-    hpin hfloor hvol hrec dCap hcapMap hcapSide w hOutput hw hcapLower using hevent
-  refine ⟨r,hr,hle,lambda,hlambda,F,K,hK,hfix,hF,hcore,e,t,a,ν,x₀,d,hcenter,ha,hside,hmap,
-    hf,hd,hlocal,hRet,hfaces,horiginal,?_⟩
-  refine ⟨oQ,oRet,oDisc,B,aCap,hboundary,E,hDisc,hCap,htrace,htubes,hG,hL,hOld,hBoundary,
-    hpin,hfloor,hvol,hrec,dCap,hcapMap,hcapSide,w,hOutput,hw,hcapLower,?_⟩
-  intro q hq
-  have hscale : 8 * Qtarget ≤ Q := (le_max_right _ _).trans (le_add_of_nonneg_right zero_le_one)
-  have hb := hcapLower q hq
-  linarith only [hscale,hb]
+  obtain ⟨r, hr, hle, lambda, hlambda, hevent⟩ := hmake P hε Q hQ y
+  refine ⟨r, hr, hle, lambda, hlambda, hevent.mono_capBounds ?_⟩
+  have hscale : 8 * Qtarget ≤ Q :=
+    (le_max_right _ _).trans (le_add_of_nonneg_right zero_le_one)
+  simp only [List.mem_cons, List.not_mem_nil, or_false]
+  rintro r (rfl | rfl) <;> exact ⟨Q / 4, rfl, by linarith only [hscale]⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 

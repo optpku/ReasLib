@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.AllOrder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.RicciTopOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDerivativePairing.ZeroOrderCoefficient
@@ -127,7 +133,7 @@ theorem curvature_commutator_pairing_h4_uniform_bound
   let y3 : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
   let z : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le (by norm_num)
-  have hsmall : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
+  have hsmall : s ∈ metricPerturbationPathDomain δ δ :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
   have htie : ∀ (x : M) (u v : TangentSpace I x),
       gm.inner x u v =
@@ -223,12 +229,12 @@ theorem curvature_commutator_pairing_h4_uniform_bound
         dsimp only [D]
         ring
   have hVnorm : ‖V‖ = z := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 2 T
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (4 : ℝ) T‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ =
       ‖SmoothCcTensor.toL2 V‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
+    simpa only [z] using heven.symm
   have hy23 : y2 ≤ y3 := by
     simpa only [y2, y3] using
       ccToHs_norm_mono (I := I) (M := M) g 2 (by norm_num) T

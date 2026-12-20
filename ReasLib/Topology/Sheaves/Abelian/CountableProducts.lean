@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Topology.UniformSpace.Real
-public import ReasLib.CategoryTheory.Abelian.GrothendieckAxioms.Opposite
+public import ReasLib.CategoryTheory.Limits.Countable.Opposite
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 
 /-!

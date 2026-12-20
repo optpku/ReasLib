@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -15,9 +16,8 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Kernels
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.WeaklyEtale.Point
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ProEtaleComparison
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Proetale.Cohomology.ZeroDimensional
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
 /-!
 # Function sheaves on the small pro-étale site

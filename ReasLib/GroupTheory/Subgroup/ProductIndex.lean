@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import Mathlib.GroupTheory.Index
 
 /-! Indices of products of subgroups with varying ambient groups. -/

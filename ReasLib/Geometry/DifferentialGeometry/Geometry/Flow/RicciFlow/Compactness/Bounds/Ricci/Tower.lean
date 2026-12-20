@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.AllTimes
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
@@ -22,7 +28,6 @@ namespace CheegerGromovCompactness
 open scoped Manifold ContDiff Topology
 open Bundle DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.Coordinates
-
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -66,14 +71,7 @@ private theorem mcdNorm_eq_at
         (iterCov (I := I) gRef 2
           (Tensor0SBundle.metricTensorField (I := I) h) N x)) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gRef x
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gRef x basis
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) gRef basis hON
-    intro i j
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h' i j
-  exact metricCovDerivNorm_eq_iterCov (I := I) h gRef N basis hinv
+  exact metricCovDerivNorm_eq_iterCov (I := I) h gRef N
 
 noncomputable def ricCovTower
     (g gRef : SmoothRiemannianMetric I M) (s : Nat) :
@@ -987,7 +985,7 @@ noncomputable def nablaRicReal
       Tensor0SBundle.Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := M) (p + 2) x :=
   fun i s x =>
-    (ricCovTower (I := I) (gSeq i s) gRef p x).domDomCongr (acEquiv p)
+    (ricCovTower (I := I) (gSeq i s) gRef p x).domDomCongr (finCongr (Nat.add_comm 2 p))
 
 omit [Module.Finite ℝ E] [I.Boundaryless]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
@@ -1002,14 +1000,7 @@ theorem nablaRicReal_normSq
       Tensor0SBundle.normSq0S (I := I) gRef x (2 + p)
         (ricCovTower (I := I) (gSeq i s) gRef p x) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gRef x
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gRef x basis
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) gRef basis hON
-    intro i' j'
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h' i' j'
-  exact Tensor0SBundle.normSq0S_domDomCongr (I := I) gRef x basis hinv (acEquiv p)
+  exact Tensor0SBundle.normSq0S_domDomCongr (I := I) gRef x (finCongr (Nat.add_comm 2 p))
     (ricCovTower (I := I) (gSeq i s) gRef p x)
 
 omit [Module.Finite ℝ E] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -1322,12 +1313,12 @@ theorem hevComp_of_solutions
   have hsec : (covDerivOfField (I := I) gRef (solutionRicField (I := I) (S i) s) N) x
       = nablaRicReal (I := I) gSeq gRef N i s x := by
     rw [hsolng, covDerivOfField_eq_iterCov, ← hric]
-    change ContinuousMultilinearMap.domDomCongr (acEquiv N)
+    change ContinuousMultilinearMap.domDomCongr (finCongr (Nat.add_comm 2 N))
         (ricCovTower (I := I) (gSeq i s) gRef N x)
       = nablaRicReal (I := I) gSeq gRef N i s x
     change
-      (ricCovTower (I := I) (gSeq i s) gRef N x).domDomCongr (acEquiv N) =
-        (ricCovTower (I := I) (gSeq i s) gRef N x).domDomCongr (acEquiv N)
+      (ricCovTower (I := I) (gSeq i s) gRef N x).domDomCongr (finCongr (Nat.add_comm 2 N)) =
+        (ricCovTower (I := I) (gSeq i s) gRef N x).domDomCongr (finCongr (Nat.add_comm 2 N))
     rfl
   have hval : (covDerivOfField (I := I) gRef (solutionEvolutionField (I := I) (S i) s) N) x v
       = ((-2 : Real) • nablaRicReal (I := I) gSeq gRef N i s x) v := by

@@ -1,6 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryGrowth
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.LogarithmicGradient
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicGradient
+import ReasLib.Analysis.Complex.Disc.Derivative
 import ReasLib.Geometry.DifferentialGeometry.Topology.MetricSpace.FrontierBall
 import Mathlib.Topology.UniformSpace.UniformEmbedding
 import Mathlib.Topology.ContinuousMap.Basic
@@ -44,7 +49,7 @@ theorem exists_deriv_bound_of_buffered_disk
   have hη : 0 < η := half_pos (lt_min hε hδ)
   have hηε : 2 * η ≤ ε := by dsimp only [η]; linarith [min_le_left ε δ]
   have hηδ : 2 * η ≤ δ := by dsimp only [η]; linarith [min_le_right ε δ]
-  have hnear (z : ℂ) (hz : z ∈ U) (hzη : infDist z K < η) : ‖deriv f z‖ ≤ 32 * C := by
+  have hnear (z : ℂ) (hz : z ∈ U) (hzη : infDist z K < η) : ‖deriv f z‖ ≤ 2 * C := by
     let d := infDist z K
     have hzK : z ∉ K := by
       change z ∉ frontier f.source
@@ -52,38 +57,29 @@ theorem exists_deriv_bound_of_buffered_disk
       exact fun h => h.2 hz
     have hd : 0 < d := (isClosed_frontier.notMem_iff_infDist_pos hKne).mp hzK
     obtain ⟨p, hp, hdp⟩ := hKcompact.exists_infDist_eq_dist hKne z
-    have hballU : ball z (d / 2) ⊆ U :=
-      (ball_subset_ball (by linarith : d / 2 ≤ d)).trans
-        (ball_infDist_frontier_subset_of_isOpen f.open_source hz hKne)
-    have hynear (y : ℂ) (hy : y ∈ ball z (d / 2)) : dist y p < 2 * d := by
-      have h := dist_triangle y z p
-      change d = dist z p at hdp
-      rw [← hdp] at h
-      have hdist := mem_ball.mp hy
-      linarith
-    have hyδ (y : ℂ) (hy : y ∈ ball z (d / 2)) : y ∈ cthickening δ K := by
-      apply mem_cthickening_of_dist_le y p δ K hp
-      exact (hynear y hy).le.trans (by change 2 * d ≤ δ; linarith)
-    have hne (y : ℂ) (hy : y ∈ ball z (d / 2)) : f y ≠ 0 :=
-      norm_pos_iff.mp ((by norm_num : (0 : ℝ) < 1 / 2).trans
-        (hnorm y (hyδ y hy) (hballU hy)))
-    have hu : HarmonicOnNhd (fun y => Real.log ‖f y‖) (ball z (d / 2)) := fun y hy =>
-      (hf.analyticOnNhd f.open_source y (hballU hy)).harmonicAt_log_norm (hne y hy)
-    have huBound : ∀ y ∈ ball z (d / 2), |Real.log ‖f y‖| ≤ 2 * C * d := by
-      intro y hy
-      have h := hgrowth p hp y ⟨hballU hy, mem_ball.mpr ((hynear y hy).trans_le (by linarith))⟩
-      exact h.trans ((mul_le_mul_of_nonneg_left (hynear y hy).le hC).trans_eq (by ring))
-    have hgrad := norm_gradient_le_of_harmonicOnNhd_ball (half_pos hd) hu huBound
-    have hgrad' : ‖gradient (fun y => Real.log ‖f y‖) z‖ ≤ 32 * C := by
-      convert hgrad using 1
-      field_simp
-      ring
-    rw [norm_deriv_eq_norm_mul_norm_gradient_log_norm
-      ((hf z hz).differentiableAt (f.open_source.mem_nhds hz))
-      (hne z (mem_ball_self (half_pos hd)))]
-    have hn : ‖f z‖ ≤ 1 := (mem_ball_zero_iff.mp (hftarget ▸ f.map_source hz)).le
-    exact (mul_le_mul_of_nonneg_right hn (norm_nonneg _)).trans (by simpa
-      only [one_mul] using hgrad')
+    have hballU : ball z d ⊆ U := ball_infDist_frontier_subset_of_isOpen f.open_source hz hKne
+    have hne (y : ℂ) (hy : y ∈ ball z d) : f y ≠ 0 := by
+      have hyt : y ∈ cthickening δ K := by
+        apply mem_cthickening_of_dist_le y p δ K hp
+        change d = dist z p at hdp
+        change d < η at hzη
+        linarith [dist_triangle y z p, mem_ball.mp hy]
+      exact norm_pos_iff.mp ((by norm_num : (0 : ℝ) < 1 / 2).trans
+        (hnorm y hyt (hballU hy)))
+    have hn := norm_pos_iff.mpr (hne z (mem_ball_self hd))
+    have hu (y : ℂ) (hy : y ∈ U) : ‖f y‖ ≤ 1 :=
+      (mem_ball_zero_iff.mp (hftarget ▸ f.map_source hy)).le
+    have hh := Disc.norm_logDeriv_le ((hf.analyticOnNhd f.open_source).mono hballU) hne
+      (B := ‖f z‖⁻¹) (fun y hy ↦ by rw [inv_mul_cancel₀ hn.ne']; exact hu y (hballU hy))
+      hd (mem_closedBall_self le_rfl)
+    have hb := hgrowth p hp z ⟨hz, mem_ball.mpr (by rw [← hdp]; linarith)⟩
+    rw [← hdp] at hb
+    rw [logDeriv_apply, norm_div, Real.log_inv, sub_zero] at hh
+    have he : ‖deriv f z‖ / ‖f z‖ ≤ 2 * C := by
+      refine hh.trans ?_
+      rw [div_le_iff₀ (by positivity : 0 < d ^ 2)]
+      nlinarith only [mul_le_mul_of_nonneg_left ((neg_le_abs _).trans hb) hd.le]
+    exact ((div_le_iff₀ hn).mp he).trans (mul_le_of_le_one_right (by positivity) (hu z hz))
   let L := closure U ∩ {z : ℂ | η ≤ infDist z K}
   have hLcompact : IsCompact L := by
     have hclosed : IsClosed {z : ℂ | η ≤ infDist z K} :=
@@ -106,7 +102,7 @@ theorem exists_deriv_bound_of_buffered_disk
   have hcont : ContinuousOn (deriv f) L :=
     (hf.analyticOnNhd f.open_source).deriv.continuousOn.mono hLU
   obtain ⟨B, hB⟩ := hLcompact.exists_bound_of_continuousOn hcont
-  refine ⟨max (32 * C) B, (by positivity), ?_⟩
+  refine ⟨max (2 * C) B, (by positivity), ?_⟩
   intro z hz
   by_cases hn : infDist z K < η
   · exact (hnear z hz hn).trans (le_max_left _ _)

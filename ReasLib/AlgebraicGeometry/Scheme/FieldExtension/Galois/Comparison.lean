@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,8 +12,8 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.FieldTheory.Galois.Notation
 public import Mathlib.FieldTheory.IsSepClosed
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Comparison
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.ConnectedComponents
-public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.IrreducibleComponents
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Galois.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.IrreducibleComponents
 
 /-!
 # Comparisons between separable-closure base changes

@@ -1,6 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace
+import ReasLib.Analysis.Calculus.RadialCutoff
+import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.PositivePartPrelude
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
@@ -21,64 +30,18 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-open Real in
-private lemma smoothTransition_differentiable' :
-    Differentiable ℝ smoothTransition :=
-  smoothTransition.contDiff.differentiable_one
-
-open Real in
-private lemma smoothTransition_deriv_continuous' :
-    Continuous (deriv smoothTransition) := by
-  exact smoothTransition.contDiff.continuous_deriv_one
-
-open Real in
-private lemma st_deriv_zero_neg {x : ℝ} (hx : x < 0) :
-    deriv smoothTransition x = 0 := by
-  have h : smoothTransition =ᶠ[𝓝 x] fun _ => (0 : ℝ) := by
-    filter_upwards [Iio_mem_nhds hx] with y hy
-    exact smoothTransition.zero_of_nonpos hy.le
-  exact h.deriv_eq.trans (deriv_const x (0 : ℝ))
-
-open Real in
-private lemma st_deriv_zero_gt {x : ℝ} (hx : 1 < x) :
-    deriv smoothTransition x = 0 := by
-  have h : smoothTransition =ᶠ[𝓝 x] fun _ => (1 : ℝ) := by
-    filter_upwards [Ioi_mem_nhds hx] with y hy
-    exact smoothTransition.one_of_one_le hy.le
-  exact h.deriv_eq.trans (deriv_const x (1 : ℝ))
-
-open Real in
-private lemma smoothTransition_nnnorm_deriv_bounded :
-    ∃ C : ℝ≥0, ∀ x : ℝ, ‖deriv smoothTransition x‖₊ ≤ C := by
-  have h1 : ContDiff ℝ 1 smoothTransition := smoothTransition.contDiff
-  have h_cont : Continuous (deriv smoothTransition) := h1.continuous_deriv_one
-  obtain ⟨M, -, hM_max⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_isMaxOn
-    (nonempty_Icc.2 zero_le_one) h_cont.norm.continuousOn
-  have hbound : ∀ x : ℝ, ‖deriv smoothTransition x‖ ≤ ‖deriv smoothTransition M‖ := by
-    intro x
-    by_cases hx0 : x < 0
-    · rw [st_deriv_zero_neg hx0, norm_zero]
-      exact norm_nonneg _
-    · by_cases hx1 : 1 < x
-      · rw [st_deriv_zero_gt hx1, norm_zero]
-        exact norm_nonneg _
-      · push Not at hx0 hx1
-        exact Filter.eventually_principal.mp hM_max x (Set.mem_Icc.2 ⟨hx0, hx1⟩)
-  refine ⟨‖deriv smoothTransition M‖₊, fun x => ?_⟩
-  exact NNReal.coe_le_coe.mp (by simpa using hbound x)
-
-/-- Universal derivative bound for smooth cutoff profiles. -/
-noncomputable def Mst : ℝ≥0 := smoothTransition_nnnorm_deriv_bounded.choose
+/-- Sharp derivative bound for the smooth cutoff profiles. -/
+noncomputable def Mst : ℝ≥0 := 2
 
 open Real in
 lemma smoothTransition_nnnorm_deriv_le :
     ∀ x : ℝ, ‖deriv smoothTransition x‖₊ ≤ Mst :=
-  smoothTransition_nnnorm_deriv_bounded.choose_spec
+  fun x => NNReal.coe_le_coe.mp (by
+    simpa [Mst] using Real.smoothTransition.abs_deriv_le_two x)
 
 open Real in
 lemma smoothTransition_lipschitz : LipschitzWith Mst Real.smoothTransition :=
-  lipschitzWith_of_nnnorm_deriv_le smoothTransition_differentiable'
-    smoothTransition_nnnorm_deriv_le
+  Real.smoothTransition.lipschitzWith
 
 def myCutoff (x₀ : E) (r R : ℝ) (x : E) : ℝ :=
   Real.smoothTransition ((R - ‖x - x₀‖) / (R - r))
@@ -123,57 +86,22 @@ lemma myCutoff_support_subset (x₀ : E) {r R : ℝ} (hrR : r < R) :
 omit [NeZero d] in
 lemma myCutoff_contDiff {x₀ : E} {r R : ℝ} (hr : 0 < r) (hrR : r < R) :
     ContDiff ℝ (⊤ : ℕ∞) (myCutoff x₀ r R) := by
-  have hRr : (0 : ℝ) < R - r := sub_pos.2 hrR
-  rw [contDiff_iff_contDiffAt]
-  intro x
-  unfold myCutoff
-  rcases eq_or_ne (x - x₀) 0 with hx | hx
-  · have hxx : x = x₀ := sub_eq_zero.mp hx
-    subst x
-    have harg : ContinuousAt (fun y : E => (R - ‖y - x₀‖) / (R - r)) x₀ := by
-      apply ContinuousAt.div
-      · exact continuousAt_const.sub (continuous_norm.continuousAt.comp
-          (continuousAt_id.sub continuousAt_const))
-      · exact continuousAt_const
-      · exact hRr.ne'
-    have hgt : 1 < (fun y : E => (R - ‖y - x₀‖) / (R - r)) x₀ := by
-      simp only [sub_self, norm_zero, sub_zero]
-      rw [one_lt_div hRr]
-      linarith
-    have hge1 : ∀ᶠ y in 𝓝 x₀, 1 ≤ (R - ‖y - x₀‖) / (R - r) :=
-      harg.eventually (Ioi_mem_nhds hgt) |>.mono fun y hy => le_of_lt hy
-    have hconst : ContDiffAt ℝ (⊤ : ℕ∞) (fun _ : E => (1 : ℝ)) x₀ := contDiffAt_const
-    exact hconst.congr_of_eventuallyEq
-      (hge1.mono fun y hy => Real.smoothTransition.one_of_one_le hy)
-  · have hnorm : ContDiffAt ℝ (⊤ : ℕ∞) (fun y : E => ‖y - x₀‖) x :=
-      (contDiffAt_norm ℝ hx).comp x (contDiffAt_id.sub contDiffAt_const)
-    have harg : ContDiffAt ℝ (⊤ : ℕ∞) (fun y : E => (R - ‖y - x₀‖) / (R - r)) x := by
-      exact ((contDiffAt_const.sub hnorm).div contDiffAt_const hRr.ne').congr_of_eventuallyEq <|
-        Filter.Eventually.of_forall fun _ => rfl
-    have hsmooth : ContDiffAt ℝ (⊤ : ℕ∞) Real.smoothTransition
-        ((R - ‖x - x₀‖) / (R - r)) := Real.smoothTransition.contDiffAt
-    exact ContDiffAt.comp
-      (f := fun y : E => (R - ‖y - x₀‖) / (R - r))
-      (g := Real.smoothTransition) x hsmooth harg
+  have hf : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => Real.smoothTransition ((R - t) / (R - r))) :=
+    Real.smoothTransition.contDiff.comp ((contDiff_const.sub contDiff_id).div_const _)
+  refine hf.comp_norm_sub_of_constant x₀ hr (v := 1) fun t _ ht => ?_
+  exact Real.smoothTransition.one_of_one_le
+    ((one_le_div (sub_pos.mpr hrR)).mpr (by linarith))
 
 omit [NeZero d] in
 private lemma radial_lipschitz (x₀ : E) {r R : ℝ} (hrR : r < R) :
     LipschitzWith ⟨(R - r)⁻¹, inv_nonneg.mpr (sub_pos.2 hrR).le⟩
-      (fun x : E => (R - ‖x - x₀‖) / (R - r)) :=
-  LipschitzWith.of_dist_le_mul fun x y => by
-    simp only [dist_eq_norm, Real.norm_eq_abs]
-    have hpos : (0 : ℝ) < R - r := sub_pos.2 hrR
-    have key : abs (‖y - x₀‖ - ‖x - x₀‖) ≤ ‖x - y‖ := calc
-      abs (‖y - x₀‖ - ‖x - x₀‖) ≤ ‖(y - x₀) - (x - x₀)‖ := by
-        exact abs_norm_sub_norm_le (y - x₀) (x - x₀)
-      _ = ‖y - x‖ := by congr 1; abel
-      _ = ‖x - y‖ := by exact norm_sub_rev y x
-    have hsub : (R - ‖x - x₀‖) / (R - r) - (R - ‖y - x₀‖) / (R - r) =
-        (‖y - x₀‖ - ‖x - x₀‖) / (R - r) := by ring
-    rw [hsub, abs_div, abs_of_pos hpos]
-    change |‖y - x₀‖ - ‖x - x₀‖| / (R - r) ≤ (R - r)⁻¹ * ‖x - y‖
-    rw [inv_mul_eq_div]
-    exact div_le_div_of_nonneg_right key hpos.le
+      (fun x : E => (R - ‖x - x₀‖) / (R - r)) := by
+  have hl : LipschitzWith ⟨(R - r)⁻¹, inv_nonneg.mpr (sub_pos.mpr hrR).le⟩
+      (fun t : ℝ => t / (R - r)) := by
+    refine LipschitzWith.of_dist_le_mul fun a b => ?_
+    change dist (a / (R - r)) (b / (R - r)) ≤ (R - r)⁻¹ * dist a b
+    rw [Real.dist_eq, Real.dist_eq, ← sub_div, abs_div, abs_of_pos (sub_pos.mpr hrR), inv_mul_eq_div]
+  exact hl.comp_const_sub_norm x₀ R
 
 omit [NeZero d] in
 lemma myCutoff_lipschitz (x₀ : E) {r R : ℝ} (hrR : r < R) :

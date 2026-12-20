@@ -1,12 +1,19 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.OriginalVolumeSplit
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+import ReasLib.Analysis.SpecialFunctions.Gaussian.HeatKernel
+
+open Gaussian
 
 set_option autoImplicit false
 
 noncomputable section
 
 open Filter MeasureTheory Set
-open DifferentialGeometry.Analysis.Parabolic.Euclidean
 open scoped ENNReal Topology
 
 namespace DifferentialGeometry.PDE.RicciFlow

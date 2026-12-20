@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.FDeriv.Taylor
+import ReasLib.Analysis.Calculus.FDeriv.Quadratic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Taylor
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Rademacher
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -201,7 +209,7 @@ theorem second_order_le_zero_of_upper_tests_of_isLittleO
       simp only [ContinuousLinearMap.flip_apply, add_apply, smul_apply, smul_eq_mul]
       rw [show B w v = B v w from congrArg (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v w) hB,
         show Q w v = Q v w from congrArg (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v w) hQ]
-    obtain ⟨hφ, hφx, hφd⟩ := DifferentialGeometry.Analysis.second_order_polynomial_derivatives
+    obtain ⟨hφ, hφx, hφd⟩ := ContinuousLinearMap.second_order_polynomial_derivatives
       x (u x) p (B + (2 * ε) • Q) hsym
     simp only [smul_eq_mul] at hφ hφx hφd
     have hφD := (hφd x).1
@@ -257,7 +265,7 @@ theorem second_order_le_zero_of_upper_tests_of_differentiableAt_fderiv
     exact (second_derivative_symmetric_of_eventually_of_real hu' hdu.hasFDerivAt v w).symm
   apply second_order_le_zero_of_upper_tests_of_isLittleO hB ?_ hsub hH
   simpa only [smul_eq_mul] using
-    DifferentialGeometry.Analysis.second_order_taylor_isLittleO hu' hdu.hasFDerivAt
+    hdu.hasFDerivAt.second_order_taylor_isLittleO hu'
 
 theorem ae_second_order_le_zero_of_upper_tests_of_locallyLipschitzOn_fderiv
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

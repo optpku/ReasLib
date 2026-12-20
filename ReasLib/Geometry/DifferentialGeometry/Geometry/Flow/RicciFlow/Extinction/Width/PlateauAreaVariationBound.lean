@@ -1,6 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundaryFlux
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology RealInnerProductSpace
 open DifferentialGeometry.Geometry
@@ -36,13 +45,13 @@ theorem SmoothDisk.boundaryCurvatureDensity_sub_boundaryFluxDensity_le
     (gamma : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
     {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U)
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ)
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z)) (x : ℝ)
     (hconf : DiskMapConformalAt g U (circleMap 0 1 (2 * Real.pi * x))) :
     u.boundaryCurvatureDensity g gamma sigma htrace x - u.boundaryFluxDensity g V x ≤
       Real.sqrt (g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
         (u.boundaryNormalVelocityError g gamma sigma htrace V x)
         (u.boundaryNormalVelocityError g gamma sigma htrace V x)) * u.boundarySpeed g x := by
-  set z : Disk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
+  set z : closedDisk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
   have hz : (z : ℂ) = circleMap 0 1 (2 * Real.pi * x) := by
     have h := diskBoundary_angle (2 * Real.pi * x)
     have hθ : 2 * Real.pi * x / (2 * Real.pi) = x := by field_simp
@@ -94,7 +103,7 @@ theorem SmoothDisk.integral_boundaryCurvatureDensity_sub_boundaryFlux_le_areaErr
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
     {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U)
     (hconf : ∀ x ∈ Icc (0 : ℝ) 1, DiskMapConformalAt g U (circleMap 0 1 (2 * Real.pi * x)))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z))
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z))
     (hintFlux : IntervalIntegrable (u.boundaryFluxDensity g V) volume (0 : ℝ) 1)
     (hintCurv : IntervalIntegrable (u.boundaryCurvatureDensity g gamma sigma htrace)
       volume (0 : ℝ) 1)
@@ -127,14 +136,13 @@ theorem not_variation_le_of_curvatureFlux_of_reversed_flux :
     (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]) (by norm_num)
   linarith [Real.pi_pos]
 
-
 theorem SmoothDisk.transportedAreaVariation_le
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (gamma : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
     {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U)
     (hconf : ∀ x ∈ Icc (0 : ℝ) 1, DiskMapConformalAt g U (circleMap 0 1 (2 * Real.pi * x)))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z))
+    (V : ∀ z : closedDisk, TangentSpace 𝓘(ℝ, E) (u.map z))
     (hintFlux : IntervalIntegrable (u.boundaryFluxDensity g V) volume (0 : ℝ) 1)
     (hintCurv : IntervalIntegrable (u.boundaryCurvatureDensity g gamma sigma htrace)
       volume (0 : ℝ) 1)
@@ -145,13 +153,13 @@ theorem SmoothDisk.transportedAreaVariation_le
       volume (0 : ℝ) 1)
     (C S Mv : ℝ)
     (hMv : Mv = -2 *
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension (u.sectionalDensity g) z) - C)
+      (∫ z in Metric.closedBall (0 : ℂ) 1, Geometry.diskExtension (u.sectionalDensity g) z) - C)
     (hcurv : 2 * Real.pi ≤
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension (u.sectionalDensity g) z) +
+      (∫ z in Metric.closedBall (0 : ℂ) 1, Geometry.diskExtension (u.sectionalDensity g) z) +
         ∫ x in (0 : ℝ)..1, u.boundaryCurvatureDensity g gamma sigma htrace x)
-    (hscal : S * diskArea g u.map ≤ C) :
+    (hscal : S * Geometry.riemannianDiskArea g u.map ≤ C) :
     (1 / 2 : ℝ) * Mv - u.boundaryFlux g V ≤
-      -2 * Real.pi - S * diskArea g u.map / 2 +
+      -2 * Real.pi - S * Geometry.riemannianDiskArea g u.map / 2 +
         u.boundaryAreaError g gamma sigma htrace V := by
   have hflux := SmoothDisk.integral_boundaryCurvatureDensity_sub_boundaryFlux_le_areaError
     u g gamma sigma htrace hU hconf V hintFlux hintCurv hintError

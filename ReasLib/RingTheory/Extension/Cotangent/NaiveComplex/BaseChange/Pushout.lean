@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.RingTheory.Flat.Basic
 public import ReasLib.Algebra.Homology.DerivedCategory.TensorProduct
-public import ReasLib.Algebra.Homology.DerivedCategory.TorAmplitude
 public import ReasLib.Algebra.Homology.Embedding.Functor
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.BaseChange.Derived
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.ExtendScalars

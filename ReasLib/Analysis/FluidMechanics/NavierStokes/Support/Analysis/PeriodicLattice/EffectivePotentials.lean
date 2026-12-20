@@ -1,5 +1,11 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/EffectivePotentials.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.EffectiveProfiles
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -14,7 +20,6 @@ noncomputable section
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus RecursiveArithmetic
 open scoped ContDiff
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 attribute [local instance] OAI.PeriodicLattice.validInputDec
 
@@ -122,7 +127,6 @@ end EffectiveFields
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus RecursiveArithmetic
 open scoped ContDiff
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 attribute [local instance] OAI.PeriodicLattice.validInputDec
 
@@ -143,14 +147,14 @@ def fieldShift (i : Option (Fin 3)) (p : RationalPoint) (n : ℕ) : RationalPoin
   have he : Primrec (fun p : Option (Fin 3) × RationalPoint × ℕ => qerror p.2.2) :=
     qerror_primrec.comp (Primrec.snd.comp Primrec.snd)
   have hn : Primrec (fun p : Option (Fin 3) × RationalPoint × ℕ => (max p.2.1.1 0 + qerror p.2.2,p.2.1.2)) :=
-    (rat_add.comp ((ratMax.comp (ht.pair (Primrec.const 0))).pair he)).pair hx
+    (Primrec.rat_add_pair.comp ((Primrec.rat_max_pair.comp (ht.pair (Primrec.const 0))).pair he)).pair hx
   have hs : Primrec (fun p : (Option (Fin 3) × RationalPoint × ℕ) × Fin 3 =>
       (p.1.2.1.1,fun k => if k = p.2 then p.1.2.1.2 k + qerror p.1.2.2 else p.1.2.1.2 k)) := by
     refine (ht.comp Primrec.fst).pair (Primrec.fin_curry.mpr ?_)
     have hv : Primrec (fun p : ((Option (Fin 3) × RationalPoint × ℕ) × Fin 3) × Fin 3 => p.1.1.2.1.2 p.2) :=
       Primrec.fin_app.comp (hx.comp (Primrec.fst.comp Primrec.fst)) Primrec.snd
     exact Primrec.ite (Primrec.eq.comp Primrec.snd (Primrec.snd.comp Primrec.fst))
-      (rat_add.comp (hv.pair (he.comp (Primrec.fst.comp Primrec.fst)))) hv
+      (Primrec.rat_add_pair.comp (hv.pair (he.comp (Primrec.fst.comp Primrec.fst)))) hv
   exact (Primrec.option_casesOn Primrec.fst hn hs.to₂).of_eq (fun p => by cases p.1 <;> rfl)
 
 def fieldLine (i : Option (Fin 3)) (t : ℝ) (q : Torus) (s : ℝ) : ℝ × Torus :=

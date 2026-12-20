@@ -2,15 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.CanonicalElement
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.InfinitesimalDeformation.Functoriality
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.KaehlerSquareZero
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.InfinitesimalDeformation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
-public import ReasLib.CategoryTheory.Fibered.YonedaEvaluation.Groupoids
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Slice.Chosen
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Slice.Basic
 public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
 public import Mathlib.RingTheory.FiniteType
 

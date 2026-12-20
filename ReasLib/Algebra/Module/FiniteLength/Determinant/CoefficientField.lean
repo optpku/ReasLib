@@ -2,15 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact.ExteriorPower
+public import ReasLib.Algebra.Module.FiniteLength.Determinant.ExteriorPower
 public import ReasLib.Algebra.Module.FiniteLength.Determinant.Restriction
 public import ReasLib.RingTheory.Completion.CoefficientRing
 public import ReasLib.RingTheory.LocalRing.Quotient
-public import ReasLib.RingTheory.LocalRing.ResidueField.Quotient
+public import ReasLib.RingTheory.LocalRing.ResidueField.Map
+public import ReasLib.RingTheory.RingHom.Local.Quotient
 
 /-!
 # Coefficient-field comparisons for finite-length determinants

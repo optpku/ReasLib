@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Analytic.Submersion
 import ReasLib.AlgebraicGeometry.SeparatingPoints
 
 set_option autoImplicit false
@@ -59,7 +65,7 @@ lemma smooth_of_immersion {d X R b u k} {φ : (Fin d → ℂ) → _} {V : Valuat
   algebraize [β.1, β.1.comp (algebraMap A _)]
   have hx := (G.hasMap.map π).map (algHom _ _ V)
   with_unfolding_all have := (faithfulSMul_iff_algebraMap_injective A V).2 (.of_ker _ fun Q hQ ↦
-   map_injective _ hi (funext (eq_zero_of_submersion (.eval_mvPolynomial _)
+   map_injective _ hi (funext (AnalyticOnNhd.eq_zero_of_submersion (.eval_mvPolynomial _)
    (hasStrictFDerivAt_pi.2 (z · |> r |>.2.hasStrictFDerivAt)) (ker_eq_bot_iff_range_eq_top.1
    (bot_unique fun v h0 ↦ h.2 v ((h.1.exists_isJet _).elim fun τ hτ ↦ by
    convert hτ

@@ -1,4 +1,8 @@
 /-
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -12,14 +16,15 @@ import Mathlib.Algebra.Module.TransferInstance
 import Mathlib.Algebra.Ring.TransferInstance
 import Mathlib.Analysis.Normed.Group.Seminorm
 import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.SpecificLimits.Normed
+import ReasLib.Analysis.Normed.Ring.InverseBounds
 
 /-!
 # Matrix Neumann series and inverse perturbations
 
-If a submultiplicative matrix norm `N` satisfies `N 1 = 1` and `N E < 1`,
-the inverse of `1 - E` is the sum of the geometric series in `E` and has
-norm at most `1 / (1 - N E)`. For an invertible matrix `A`, applying the series
+A submultiplicative matrix norm `N` with `N E < 1` makes the geometric
+series in `E` sum to the inverse of `1 - E`. The normalization `N 1 = 1`
+gives the additional bound `N ((1 - E)⁻¹) ≤ 1 / (1 - N E)`. For an invertible
+matrix `A`, applying the series
 to `1 - A⁻¹ * B` gives an invertibility criterion, a series for `B⁻¹`, and
 an upper bound on its norm. The criterion also has a version using bounds on
 `N A⁻¹` and `N (B - A)`.
@@ -115,9 +120,9 @@ private theorem finiteDimensional (n : ℕ) (N : Matrix (Fin n) (Fin n) ℝ → 
     @FiniteDimensional ℝ (NeumannCarrier n N) _ (addCommGroup n N)
       (realModule n N) := by
   -- Local instance justification (defeq pin): the finite-dimensionality theorem uses the transported additive group.
-  letI : AddCommGroup (NeumannCarrier n N) := addCommGroup n N
+  let : AddCommGroup (NeumannCarrier n N) := addCommGroup n N
   -- Local instance justification (defeq pin): the linear equivalence uses the transported scalar action.
-  letI : Module ℝ (NeumannCarrier n N) := realModule n N
+  let : Module ℝ (NeumannCarrier n N) := realModule n N
   exact (linearEquiv n N).symm.finiteDimensional
 
 /-- A matrix norm `N` induces the ambient norm `A ↦ N A.val` on the carrier. -/
@@ -166,37 +171,30 @@ private abbrev normedRing (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultipli
 
 end NeumannCarrier
 
-/-- Under the wrapped ambient norm, the
-geometric series for `E` gives both the inverse formula for `1 - E` and the
-standard Neumann-series norm bound. -/
+/-- Transfer the geometric sum back to matrices once. Normalization at
+the identity is needed only for the numerical inverse estimate. -/
 private theorem oneSubGeometricCore
     (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultiplicative N)
-    (hN_one : N 1 = 1) (E : Matrix (Fin n) (Fin n) ℝ) (hE : N E < 1) :
-    IsUnit (1 - E) ∧ (1 - E)⁻¹ = (∑' k : ℕ, E ^ k) ∧
-      N ((1 - E)⁻¹) ≤ 1 / (1 - N E) := by
+    (E : Matrix (Fin n) (Fin n) ℝ) (hE : N E < 1) :
+    IsUnit (1 - E) ∧ HasSum (fun k : ℕ ↦ E ^ k) ((1 - E)⁻¹) ∧
+      (N 1 ≤ 1 → N ((1 - E)⁻¹) ≤ 1 / (1 - N E)) := by
   -- Local instance justification (defeq pin): the geometric-series API uses the ring with ambient norm N, whose metric is also used for finite-dimensional transport.
-  letI : NormedRing (NeumannCarrier n N) := NeumannCarrier.normedRing hNorm hSub
+  let : NormedRing (NeumannCarrier n N) := NeumannCarrier.normedRing hNorm hSub
   -- Local instance justification (defeq pin): continuity and completeness use the scalar action transported to this normed matrix space.
-  letI : NormedSpace ℝ (NeumannCarrier n N) := NeumannCarrier.normedSpace hNorm
+  let : NormedSpace ℝ (NeumannCarrier n N) := NeumannCarrier.normedSpace hNorm
   -- Local instance justification (defeq pin): the continuity and completeness theorems require finite dimensionality for the transported module.
-  letI : FiniteDimensional ℝ (NeumannCarrier n N) := NeumannCarrier.finiteDimensional n N
+  let : FiniteDimensional ℝ (NeumannCarrier n N) := NeumannCarrier.finiteDimensional n N
   -- Local instance justification (defeq pin): geometric-series summability requires completeness of the metric induced by N.
-  letI : CompleteSpace (NeumannCarrier n N) :=
+  let : CompleteSpace (NeumannCarrier n N) :=
     FiniteDimensional.complete ℝ (NeumannCarrier n N)
   let Ew : NeumannCarrier n N := wrapNeumannMatrix E
   let e := NeumannCarrier.linearEquiv (n := n) (N := N)
   -- Transport infinite sums through the linear equivalence between wrapped and
   -- ordinary matrices.
   have hcont_e : Continuous e := LinearMap.continuous_of_finiteDimensional e.toLinearMap
-  have hcont_esymm : Continuous e.symm :=
-    LinearMap.continuous_of_finiteDimensional e.symm.toLinearMap
   have hEw : ‖Ew‖ < 1 := by
     change N Ew.val < 1
     simpa only [Ew, wrapNeumannMatrix, NeumannCarrier.val] using hE
-  have htsum_map : e (∑' k : ℕ, Ew ^ k) = ∑' k : ℕ, e (Ew ^ k) := by
-    simpa using
-      Function.LeftInverse.map_tsum (fun k : ℕ ↦ Ew ^ k)
-        (g := e) hcont_e hcont_esymm e.left_inv
   have hpow_apply : ∀ k : ℕ, e (Ew ^ k) = E ^ k := by
     intro k
     change (Ew ^ k).val = E ^ k
@@ -209,36 +207,19 @@ private theorem oneSubGeometricCore
         change ((NeumannCarrier.ring n N).mul (Ew ^ k) Ew).val = E ^ k * E
         rw [NeumannCarrier.val_mul, hk]
         rfl
-  have hval_tsum : (∑' k : ℕ, Ew ^ k).val = ∑' k : ℕ, E ^ k := by
-    change e (∑' k : ℕ, Ew ^ k) = ∑' k : ℕ, E ^ k
-    simpa [hpow_apply] using htsum_map
-  have hrightw : (1 - Ew) * ∑' k : ℕ, Ew ^ k = 1 := mul_neg_geom_series Ew hEw
-  have hright : (1 - E) * ∑' k : ℕ, E ^ k = 1 := by
-    -- Read the wrapped right-inverse identity back in the ordinary matrix ring.
-    have h := congrArg NeumannCarrier.val hrightw
-    change (1 - E) * (∑' k : ℕ, Ew ^ k).val = 1 at h
-    simpa only [hval_tsum] using h
-  have hUnit : IsUnit (1 - E) := isUnit_iff_exists_inv.mpr ⟨∑' k : ℕ, E ^ k, hright⟩
-  have hInv : (1 - E)⁻¹ = ∑' k : ℕ, E ^ k := Matrix.inv_eq_right_inv hright
-  have hboundw :
-      ‖∑' k : ℕ, Ew ^ k‖ ≤ ‖(1 : NeumannCarrier n N)‖ - 1 + (1 - ‖Ew‖)⁻¹ :=
-    tsum_geometric_le_of_norm_lt_one Ew hEw
-  have hnorm_tsum : ‖∑' k : ℕ, Ew ^ k‖ = N (∑' k : ℕ, E ^ k) := by
-    -- Apply `N` to the transported sum identity to convert the wrapped norm
-    -- bound back to the original matrix norm.
-    change N (∑' k : ℕ, Ew ^ k).val = N (∑' k : ℕ, E ^ k)
-    simpa using congrArg N hval_tsum
-  have hnorm_one : ‖(1 : NeumannCarrier n N)‖ = 1 := by
-    change N (1 : Matrix (Fin n) (Fin n) ℝ) = 1
-    simpa using hN_one
-  have hnorm_Ew : ‖Ew‖ = N E := by
-    change N Ew.val = N E
-    rfl
-  have hbound : N (∑' k : ℕ, E ^ k) ≤ 1 / (1 - N E) := by
-    rw [← hnorm_tsum]
-    rw [hnorm_one, hnorm_Ew] at hboundw
-    simpa [div_eq_mul_inv] using hboundw
-  exact ⟨hUnit, hInv, by simpa [hInv] using hbound⟩
+  have hsum : HasSum (fun k : ℕ ↦ E ^ k) (∑' k : ℕ, Ew ^ k).val := by
+    have h := (summable_geometric_of_norm_lt_one hEw).hasSum.map e hcont_e
+    change HasSum (fun k : ℕ ↦ E ^ k) (e (∑' k : ℕ, Ew ^ k))
+    simpa only [Function.comp_def, hpow_apply] using h
+  have hright : (1 - E) * (∑' k : ℕ, Ew ^ k).val = 1 :=
+    congrArg NeumannCarrier.val (mul_neg_geom_series Ew hEw)
+  have hInv := Matrix.inv_eq_right_inv hright
+  refine ⟨isUnit_iff_exists_inv.mpr ⟨_, hright⟩, hInv.symm ▸ hsum, fun h₁ => ?_⟩
+  rw [hInv, one_div]
+  change ‖∑' k : ℕ, Ew ^ k‖ ≤ (1 - ‖Ew‖)⁻¹
+  rw [geom_series_eq_inverse _ hEw]
+  exact Ring.norm_inverse_le_of_norm_sub_one_le h₁ hEw (by
+    rw [sub_right_comm, sub_self, zero_sub, norm_neg])
 
 /-- If `N` is a submultiplicative matrix norm and `N E < 1`, the geometric series
 `∑ E^k` is summable in the ordinary matrix topology. -/
@@ -246,38 +227,7 @@ theorem summable_pow_of_matrixNorm_lt_one
     (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultiplicative N)
     (E : Matrix (Fin n) (Fin n) ℝ) (hE : N E < 1) :
     Summable (fun k : ℕ ↦ E ^ k) := by
-  -- Local instance justification (defeq pin): the geometric-series API uses the ring with ambient norm N, whose metric is also used for finite-dimensional transport.
-  letI : NormedRing (NeumannCarrier n N) := NeumannCarrier.normedRing hNorm hSub
-  -- Local instance justification (defeq pin): continuity and completeness use the scalar action transported to this normed matrix space.
-  letI : NormedSpace ℝ (NeumannCarrier n N) := NeumannCarrier.normedSpace hNorm
-  -- Local instance justification (defeq pin): the continuity and completeness theorems require finite dimensionality for the transported module.
-  letI : FiniteDimensional ℝ (NeumannCarrier n N) := NeumannCarrier.finiteDimensional n N
-  -- Local instance justification (defeq pin): geometric-series summability requires completeness of the metric induced by N.
-  letI : CompleteSpace (NeumannCarrier n N) :=
-    FiniteDimensional.complete ℝ (NeumannCarrier n N)
-  let Ew : NeumannCarrier n N := wrapNeumannMatrix E
-  let e := NeumannCarrier.linearEquiv (n := n) (N := N)
-  have hcont_e : Continuous e := LinearMap.continuous_of_finiteDimensional e.toLinearMap
-  have hEw : ‖Ew‖ < 1 := by
-    change N Ew.val < 1
-    simpa only [Ew, wrapNeumannMatrix, NeumannCarrier.val] using hE
-  have hpow_apply : ∀ k : ℕ, e (Ew ^ k) = E ^ k := by
-    intro k
-    change (Ew ^ k).val = E ^ k
-    induction k with
-    | zero =>
-        rw [_root_.pow_zero, _root_.pow_zero]
-        exact NeumannCarrier.val_one
-    | succ k hk =>
-        rw [_root_.pow_succ, _root_.pow_succ]
-        change ((NeumannCarrier.ring n N).mul (Ew ^ k) Ew).val = E ^ k * E
-        rw [NeumannCarrier.val_mul, hk]
-        rfl
-  -- Map the wrapped geometric series to the standard matrix topology.
-  have hsumMap : Summable (fun k : ℕ ↦ e (Ew ^ k)) := by
-    change Summable (e ∘ fun k : ℕ ↦ Ew ^ k)
-    exact (summable_geometric_of_norm_lt_one hEw).map e hcont_e
-  simpa [hpow_apply] using hsumMap
+  exact (oneSubGeometricCore hNorm hSub E hE).2.1.summable
 
 /-- For a nonsingular matrix `A`, the perturbation term `1 - A⁻¹ * B` is
 the negation of `A⁻¹ * (B - A)`, so both expressions have the same `N`-norm. -/
@@ -297,24 +247,23 @@ private theorem perturbationErrorNorm_eq
   simpa using hNorm.smul (-1) (A⁻¹ * (B - A))
 
 /-- If `N` is a submultiplicative matrix norm on
-`Matrix (Fin n) (Fin n) ℝ`, with `N 1 = 1` and `N E < 1`, then `1 - E` is
+`Matrix (Fin n) (Fin n) ℝ`, with `N E < 1`, then `1 - E` is
 nonsingular. -/
 theorem isUnit_one_sub_of_matrixNorm_lt_one
     (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultiplicative N)
-    (hN_one : N 1 = 1) (E : Matrix (Fin n) (Fin n) ℝ) (hE : N E < 1) :
+    (E : Matrix (Fin n) (Fin n) ℝ) (hE : N E < 1) :
     IsUnit (1 - E) := by
   -- Extract the invertibility component from the wrapped Neumann-series core.
-  exact (oneSubGeometricCore hNorm hSub hN_one E hE).1
+  exact (oneSubGeometricCore hNorm hSub E hE).1
 
 /-- If `N` is a submultiplicative matrix norm on
-`Matrix (Fin n) (Fin n) ℝ`, with `N 1 = 1` and `N E < 1`, then
+`Matrix (Fin n) (Fin n) ℝ`, with `N E < 1`, then
 `(1 - E)⁻¹ = ∑' k : ℕ, E ^ k`. -/
 theorem inv_one_sub_eq_tsum_pow
     (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultiplicative N)
-    (hN_one : N 1 = 1) (E : Matrix (Fin n) (Fin n) ℝ) (hE : N E < 1) :
+    (E : Matrix (Fin n) (Fin n) ℝ) (hE : N E < 1) :
     (1 - E)⁻¹ = ∑' k : ℕ, E ^ k := by
-  -- Extract the inverse formula from the wrapped Neumann-series core.
-  exact (oneSubGeometricCore hNorm hSub hN_one E hE).2.1
+  exact (oneSubGeometricCore hNorm hSub E hE).2.1.tsum_eq.symm
 
 /-- If `N` is a submultiplicative matrix norm on
 `Matrix (Fin n) (Fin n) ℝ`, with `N 1 = 1` and `N E < 1`, then
@@ -323,14 +272,13 @@ theorem matrixNorm_inv_one_sub_le
     (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultiplicative N)
     (hN_one : N 1 = 1) (E : Matrix (Fin n) (Fin n) ℝ) (hE : N E < 1) :
     N ((1 - E)⁻¹) ≤ 1 / (1 - N E) := by
-  -- Extract the norm estimate from the wrapped Neumann-series core.
-  exact (oneSubGeometricCore hNorm hSub hN_one E hE).2.2
+  exact (oneSubGeometricCore hNorm hSub E hE).2.2 hN_one.le
 
 /-- If `N` is a submultiplicative matrix norm on
-`Matrix (Fin n) (Fin n) ℝ`, with `N 1 = 1`, if `A` is nonsingular, and if
+`Matrix (Fin n) (Fin n) ℝ`, if `A` is nonsingular, and if
 `N (A⁻¹ * (B - A)) < 1`, then `B` is nonsingular. -/
 theorem isUnit_of_matrixNorm_inv_mul_sub_lt_one
-    (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultiplicative N) (hN_one : N 1 = 1)
+    (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultiplicative N)
     (A B : Matrix (Fin n) (Fin n) ℝ) (hA : IsUnit A) (hBA : N (A⁻¹ * (B - A)) < 1) :
     IsUnit B := by
   have hA_det : IsUnit A.det := (Matrix.isUnit_iff_isUnit_det A).mp hA
@@ -339,16 +287,16 @@ theorem isUnit_of_matrixNorm_inv_mul_sub_lt_one
   have hAinvB : IsUnit (A⁻¹ * B) := by
     -- Apply the Neumann lemma to the normalized perturbation `1 - A⁻¹ * B`.
     simpa using
-      isUnit_one_sub_of_matrixNorm_lt_one hNorm hSub hN_one (1 - A⁻¹ * B) hE
+      isUnit_one_sub_of_matrixNorm_lt_one hNorm hSub (1 - A⁻¹ * B) hE
   -- Reassemble `B` as `A * (A⁻¹ * B)` and multiply the two unit factors.
   simpa [Matrix.mul_nonsing_inv_cancel_left A B hA_det] using IsUnit.mul hA hAinvB
 
 /-- If `N` is a submultiplicative matrix norm on
-`Matrix (Fin n) (Fin n) ℝ`, with `N 1 = 1`, if `A` is nonsingular, and if
+`Matrix (Fin n) (Fin n) ℝ`, if `A` is nonsingular, and if
 `N (A⁻¹ * (B - A)) < 1`, then
 `B⁻¹ = ∑' k : ℕ, (1 - A⁻¹ * B) ^ k * A⁻¹`. -/
 theorem inv_eq_tsum_pow_mul_inv_of_perturbation
-    (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultiplicative N) (hN_one : N 1 = 1)
+    (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultiplicative N)
     (A B : Matrix (Fin n) (Fin n) ℝ) (hA : IsUnit A) (hBA : N (A⁻¹ * (B - A)) < 1) :
     B⁻¹ = ∑' k : ℕ, (1 - A⁻¹ * B) ^ k * A⁻¹ := by
   have hA_det : IsUnit A.det := (Matrix.isUnit_iff_isUnit_det A).mp hA
@@ -359,7 +307,7 @@ theorem inv_eq_tsum_pow_mul_inv_of_perturbation
     -- The normalized perturbation has the same inverse formula as the basic
     -- `1 - E` case.
     simpa using
-      inv_one_sub_eq_tsum_pow hNorm hSub hN_one (1 - A⁻¹ * B) hE
+      inv_one_sub_eq_tsum_pow hNorm hSub (1 - A⁻¹ * B) hE
   -- Rewrite `B` as `A * (A⁻¹ * B)` and pull the fixed right factor through the
   -- infinite sum.
   calc
@@ -421,14 +369,14 @@ theorem neumannSeries_and_perturbation
   · intro E hE
     -- The basic Neumann-series conclusions are exactly the first three component theorems.
     exact ⟨
-      isUnit_one_sub_of_matrixNorm_lt_one hNorm hSub hN_one E hE,
-      inv_one_sub_eq_tsum_pow hNorm hSub hN_one E hE,
+      isUnit_one_sub_of_matrixNorm_lt_one hNorm hSub E hE,
+      inv_one_sub_eq_tsum_pow hNorm hSub E hE,
       matrixNorm_inv_one_sub_le hNorm hSub hN_one E hE⟩
   · intro A B hA hBA
     -- The perturbation conclusions are exactly the last three component theorems.
     exact ⟨
-      isUnit_of_matrixNorm_inv_mul_sub_lt_one hNorm hSub hN_one A B hA hBA,
-      inv_eq_tsum_pow_mul_inv_of_perturbation hNorm hSub hN_one A B hA hBA,
+      isUnit_of_matrixNorm_inv_mul_sub_lt_one hNorm hSub A B hA hBA,
+      inv_eq_tsum_pow_mul_inv_of_perturbation hNorm hSub A B hA hBA,
       matrixNorm_inv_le_of_perturbation hNorm hSub hN_one A B hA hBA⟩
 
 /-- For a submultiplicative matrix norm `N`, the bounds `N A⁻¹ ≤ α` and
@@ -471,21 +419,22 @@ theorem isUnit_and_matrixNorm_inv_le_of_sub_le
     IsUnit B ∧ N B⁻¹ ≤ α / (1 - α * β) := by
   have hPert_le := matrixNorm_inv_mul_sub_le_of_bounds hNorm hSub hAinv hAB
   have hPert := hPert_le.trans_lt hαβ
-  refine ⟨isUnit_of_matrixNorm_inv_mul_sub_lt_one hNorm hSub hN_one A B hA hPert, ?_⟩
+  refine ⟨isUnit_of_matrixNorm_inv_mul_sub_lt_one hNorm hSub A B hA hPert, ?_⟩
   calc
     N B⁻¹ ≤ N A⁻¹ / (1 - N (A⁻¹ * (B - A))) :=
       matrixNorm_inv_le_of_perturbation hNorm hSub hN_one A B hA hPert
     _ ≤ α / (1 - α * β) :=
       div_one_sub_le_of_perturbation_bounds (hNorm.nonneg A⁻¹) hAinv hPert_le hαβ
 
-/-- For a submultiplicative matrix norm `N` with `N 1 = 1`, a perturbation `B`
+/-- For a submultiplicative matrix norm `N` a perturbation `B`
 of an invertible `A` is invertible if `N A⁻¹ ≤ α`, `N (A - B) ≤ β`, and `α * β < 1`. -/
 theorem isUnit_of_matrixNorm_sub_le
-    (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultiplicative N) (hN_one : N 1 = 1)
+    (hNorm : IsMatrixNorm N) (hSub : MatrixNormSubmultiplicative N)
     {A B : Matrix (Fin n) (Fin n) ℝ} {α β : ℝ}
     (hA : IsUnit A) (hAinv : N A⁻¹ ≤ α) (hAB : N (A - B) ≤ β) (hαβ : α * β < 1) :
     IsUnit B :=
-  (isUnit_and_matrixNorm_inv_le_of_sub_le hNorm hSub hN_one hA hAinv hAB hαβ).1
+  isUnit_of_matrixNorm_inv_mul_sub_lt_one hNorm hSub A B hA
+    (matrixNorm_inv_mul_sub_lt_one_of_bounds hNorm hSub hAinv hAB hαβ)
 
 /-- For a submultiplicative matrix norm `N` with `N 1 = 1`, the inverse of a perturbation
 `B` of an invertible `A` satisfies `N B⁻¹ ≤ α / (1 - α * β)` if `N A⁻¹ ≤ α`,

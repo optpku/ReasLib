@@ -2,13 +2,15 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 import ReasLib.MeasureTheory.Function.Integrable
 import ReasLib.Order.ConditionallyCompleteLattice.Finset
 import ReasLib.Probability.Concentration.Chernoff
 import ReasLib.Probability.Moments.MGF
 import ReasLib.Probability.Moments.SubGaussian
-import ReasLib.StatisticalLearning.MeasureInfrastructure
+import ReasLib.MeasureTheory.Measure.FinsetSup
+import ReasLib.Probability.Concentration.ExpectedMaximum
 import Mathlib.Probability.Moments.SubGaussian
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Topology.Order.OrderClosed

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,10 +10,13 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.Etale.Family
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fppf
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation.Standard
-public import ReasLib.CategoryTheory.Fibered.Representable.Slice.Map
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Flat
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.LocallyOfFinitePresentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
 
 /-!
 # Covering lifts of 1-morphisms of groupoid fibrations

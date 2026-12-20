@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -595,7 +596,7 @@ private lemma exists_nonbipartite_connectedComponent
     exact h ⟨c, hc⟩
   exact hG (by
     simpa using
-      (SimpleGraph.colorable_iff_forall_connectedComponents (G := G) (n := 2)).2 hcomp)
+      (SimpleGraph.colorable_iff_forall_connectedComponent (G := G) (n := 2)).2 hcomp)
 
 /-- A nonbipartite finite graph contains an odd cycle walk. -/
 private lemma existsOddCycleWalk_of_not_isBipartite

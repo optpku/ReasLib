@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ParametricIntervalIntegral
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Variation.CurveEnergy
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SmoothInterval
 
@@ -55,23 +62,7 @@ theorem curveEnergyDensity_contDiff (g : SmoothRiemannianMetric I M)
 theorem curveEnergy_contDiff (g : SmoothRiemannianMetric I M)
     (f : ℝ × ℝ → M) (hf : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ f) (L : ℝ) :
     ContDiff ℝ ∞ (fun s => curveEnergy (I := I) g (fun t => f (s, t)) 0 L) := by
-  by_cases hL : L = 0
-  · subst L
-    simpa [curveEnergy] using (contDiff_const : ContDiff ℝ ∞ (fun _ : ℝ => (0 : ℝ)))
-  let D := fun p : ℝ × ℝ => g.inner (f p)
-      (mfderiv 𝓘(ℝ, ℝ) I (fun t => f (p.1, t)) p.2 1)
-      (mfderiv 𝓘(ℝ, ℝ) I (fun t => f (p.1, t)) p.2 1)
-  have hD : ContDiff ℝ ∞ D := curveEnergyDensity_contDiff g f hf
-  have hrescale : ContDiff ℝ ∞ (fun p : ℝ × ℝ => D (p.1, L * p.2)) :=
-    hD.comp (contDiff_fst.prodMk (contDiff_const.mul contDiff_snd))
-  have hInt := DifferentialGeometry.Analysis.Calculus.contDiffOn_paramIntervalIntegral
-    (fun s t : ℝ => D (s, L * t)) hrescale.contDiffOn
-  have hsmooth := (contDiffOn_univ.mp hInt).const_smul L
-  convert hsmooth using 1
-  ext s
-  rw [intervalIntegral.integral_comp_mul_left (fun t => D (s, t)) hL]
-  simp only [mul_zero, mul_one, smul_smul, mul_inv_cancel₀ hL, one_smul]
-  rfl
+  exact intervalIntegral.contDiff (curveEnergyDensity_contDiff g f hf) 0 L
 
 theorem curveEnergy_contDiffOn_of_smooth_near_strip (g : SmoothRiemannianMetric I M)
     (f : ℝ × ℝ → M) {L ε : ℝ} (hL : 0 ≤ L)

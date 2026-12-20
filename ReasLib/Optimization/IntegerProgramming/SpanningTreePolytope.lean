@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -1730,7 +1731,7 @@ private theorem integralSupportSubgraph_isSpanningTree
                         have hTop (e : T.spanningCoe.edgeSet) :
                             (⊤ : T.spanningCoe.Subgraph).edgeIncidenceVector ℝ e = 1 := by
                           rw [SimpleGraph.Subgraph.edgeIncidenceVector_apply]
-                          exact if_pos (show e.1 ∈ (⊤ : T.spanningCoe.Subgraph).edgeSet from e.2)
+                          exact ite_eq_left (show e.1 ∈ (⊤ : T.spanningCoe.Subgraph).edgeSet from e.2)
                         simpa only [y, hTop] using
                           (⊤ : T.spanningCoe.Subgraph).sum_edgeIncidenceVector_induced S
                   _ = Fintype.card ((T.induce (S : Set V)).edgeSet) := by

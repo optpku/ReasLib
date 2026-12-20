@@ -2,16 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Kummer.Pairs
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.StructureSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.CommRing
-public import ReasLib.Algebra.Category.Ring.Sheaf.Kummer
-public import ReasLib.Algebra.Category.Ring.Sheaf.Units.Map
-public import ReasLib.CategoryTheory.Sites.Torsor
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Scalar
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
+public import ReasLib.Algebra.Category.CommRingCat.ULift
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.Algebra.Category.Ring.Sheaf.Units
+public import ReasLib.CategoryTheory.Sites.Torsor.IsoClasses
 
 /-!
 # Topologies for Kummer torsors

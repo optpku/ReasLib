@@ -2,15 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.SpaceRestriction
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.SmallEtaleComparison
 
 /-!
 # Geometry of the represented big-versus-small étale comparison

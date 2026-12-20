@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/UniformForceBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.UniformJetBounds
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingGlobalBounds
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.TriangularForce
@@ -71,10 +76,10 @@ theorem unitImpulse_compactSupport (p : Plane) :
   by_cases ht : t ∈ Icc (0 : ℝ) 1
   · have hz : spatialImpulse p x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hx ⟨ht,h⟩)
     simp only [Function.uncurry_apply_pair, unitImpulse, hz, mul_zero]
-  · have hz : smoothPulse 0 1 t = 0 := by
+  · have hz : Real.smoothPulse 0 1 t = 0 := by
       by_cases ht0 : t ≤ 0
-      · exact smoothPulse_before (by norm_num) ht0
-      · exact smoothPulse_after (by norm_num) (by
+      · exact Real.smoothPulse.eq_zero_of_le (by norm_num) ht0
+      · exact Real.smoothPulse.eq_zero_of_ge (by norm_num) (by
           have ht0' : 0 ≤ t := le_of_lt (lt_of_not_ge ht0)
           by_contra hn
           exact ht ⟨ht0',le_of_lt (lt_of_not_ge hn)⟩)

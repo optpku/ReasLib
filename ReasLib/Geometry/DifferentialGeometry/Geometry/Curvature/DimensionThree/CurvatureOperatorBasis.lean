@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Bilinear
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
 
 set_option autoImplicit false
@@ -7,7 +14,6 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open Bundle
-open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators
 
@@ -372,18 +378,7 @@ theorem fiberOperatorTensor_mem_algebraic
           (∑ p : Fin 3, ∑ q : Fin 3, Rmat p q * D p q) = 0 := by
         have hswap : (∑ p : Fin 3, ∑ q : Fin 3, Rmat p q * D p q) =
             ∑ p : Fin 3, ∑ q : Fin 3, Rmat q p * D q p := by
-          have h1 : (∑ p : Fin 3, ∑ q : Fin 3, Rmat p q * D p q) =
-              ∑ ij : Fin 3 × Fin 3, Rmat ij.1 ij.2 * D ij.1 ij.2 := by
-            rw [Fintype.sum_prod_type]
-          have h2 : (∑ p : Fin 3, ∑ q : Fin 3, Rmat q p * D q p) =
-              ∑ ij : Fin 3 × Fin 3, Rmat ij.2 ij.1 * D ij.2 ij.1 := by
-            rw [Fintype.sum_prod_type]
-          calc
-            (∑ p : Fin 3, ∑ q : Fin 3, Rmat p q * D p q)
-                = ∑ ij : Fin 3 × Fin 3, Rmat ij.1 ij.2 * D ij.1 ij.2 := h1
-            _ = ∑ ij : Fin 3 × Fin 3, Rmat ij.2 ij.1 * D ij.2 ij.1 := by
-                rw [sum_pair_swap (fun ij : Fin 3 × Fin 3 => Rmat ij.1 ij.2 * D ij.1 ij.2)]
-            _ = ∑ p : Fin 3, ∑ q : Fin 3, Rmat q p * D q p := h2.symm
+          exact Finset.sum_comm
         nth_rewrite 2 [hswap]
         rw [← Finset.sum_add_distrib]
         apply Finset.sum_eq_zero; intro p hp
@@ -402,29 +397,7 @@ private lemma inner_basis_eq_repr3
     (horth : OrthonormalBasisAt (I := I) g x basis)
     (X : TangentSpace I x) (k : Fin 3) :
     g.inner x X (basis k) = basis.repr X k := by
-  classical
-  rw [inner_eq_sum_repr3 (I := I) horth X (basis k)]
-  have hsingle : ∀ i : Fin 3, basis.repr (basis k) i = if i = k then 1 else 0 := by
-    intro i
-    rw [basis.repr_self k, Finsupp.single_apply]
-    by_cases h : k = i
-    · rw [ite_eq_left h, ite_eq_left h.symm]
-    · rw [ite_eq_right h, ite_eq_right (fun hi => h hi.symm)]
-  calc
-    (∑ i : Fin 3, basis.repr X i * basis.repr (basis k) i) =
-        ∑ i : Fin 3, basis.repr X i * (if i = k then 1 else 0) := by
-      apply Finset.sum_congr rfl
-      intro i hi
-      rw [hsingle i]
-    _ = basis.repr X k := by
-      rw [Finset.sum_eq_single k]
-      · rw [ite_eq_left rfl]
-        simp
-      · intro i _ hik
-        rw [ite_eq_right hik]
-        simp
-      · intro hk
-        exact absurd (Finset.mem_univ k) hk
+  exact (repr_eq_inner_of_orthonormal g basis horth X k).symm
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
     [SigmaCompactSpace M] [T2Space M] in
@@ -452,14 +425,11 @@ private lemma bivectorSum_prod_eq
           (c (bivectorIndex3 p).1 * d (bivectorIndex3 p).2 - c (bivectorIndex3 p).2 * d (bivectorIndex3 p).1)) =
       (∑ k : Fin 3, a k * c k) * (∑ k : Fin 3, b k * d k) -
         (∑ k : Fin 3, a k * d k) * (∑ k : Fin 3, b k * c k) := by
-  classical
-  rw [Fin.sum_univ_three]
-  rw [show (∑ k : Fin 3, a k * c k) = a 0 * c 0 + a 1 * c 1 + a 2 * c 2 by rw [Fin.sum_univ_three]]
-  rw [show (∑ k : Fin 3, b k * d k) = b 0 * d 0 + b 1 * d 1 + b 2 * d 2 by rw [Fin.sum_univ_three]]
-  rw [show (∑ k : Fin 3, a k * d k) = a 0 * d 0 + a 1 * d 1 + a 2 * d 2 by rw [Fin.sum_univ_three]]
-  rw [show (∑ k : Fin 3, b k * c k) = b 0 * c 0 + b 1 * c 1 + b 2 * c 2 by rw [Fin.sum_univ_three]]
-  simp [bivectorIndex3]
-  ring
+  have h := Fintype.two_mul_sum_mul_sum_sub a b c d
+  rw [sum_skew_mul_skew
+    (F := fun i j => a i * b j - a j * b i) (G := fun i j => c i * d j - c j * d i)
+    (fun i j => (neg_sub _ _).symm) (fun i j => (neg_sub _ _).symm)] at h
+  exact mul_left_cancel₀ (by norm_num : (2 : ℝ) ≠ 0) h.symm
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
     [SigmaCompactSpace M] [T2Space M] in
@@ -522,7 +492,7 @@ theorem bivectorFrameChangeMatrix_mul_transpose_of_orthonormal
     rw [hb' (bivectorIndex3 i).1 (bivectorIndex3 j).1, hb' (bivectorIndex3 i).2 (bivectorIndex3 j).2,
       hb' (bivectorIndex3 i).1 (bivectorIndex3 j).2, hb' (bivectorIndex3 i).2 (bivectorIndex3 j).1]
     simpa [delta3] using delta3_bivector_mul i j
-  exact matrixTransposeMul_orthogonal (O := O.transpose) (by simpa [Matrix.transpose_transpose] using hOtO)
+  exact mul_eq_one_comm.mp hOtO
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M]
     [SigmaCompactSpace M] [T2Space M] in

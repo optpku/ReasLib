@@ -4,24 +4,103 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
-module
-
-public import Mathlib.RingTheory.Localization.Basic
-public import Mathlib.RingTheory.Localization.Algebra
-public import Mathlib.RingTheory.Localization.Ideal
-public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Algebra.Quotient.BaseIdeal
-
-/-!
-# Quotients by ideals in localizations
-
-This module gives the normal form for a quotient by an ideal of an arbitrary
-localization: contract the ideal to the source ring, then localize the source
-quotient.  Mathlib owns the underlying localization instance; this leaf only
-packages the transport from the mapped contraction back to the original ideal.
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/RingTheory/Localization/Ideal.lean
 -/
 
+module
+
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
+import Mathlib.RingTheory.LocalProperties.Basic
+public import Mathlib.RingTheory.Localization.Algebra
+public import Mathlib.RingTheory.Localization.Ideal
+public import ReasLib.LinearAlgebra.QuotientByIdeal.Mapped
+public import ReasLib.RingTheory.Ideal.Avoidance
+public import ReasLib.RingTheory.Jacobson.Ideal
+import ReasLib.Tactic.StacksAttribute
+
+/-! # Localization and quotients of rings -/
+
+add_to_stacks 00CT "(1)" Ideal.localized'_eq_map
+add_to_stacks 02C9 IsLocalization.map_under
+add_to_stacks 00E3 IsLocalization.primeSpectrumOrderIso
+
 @[expose] public section
+
+section
+
+variable {A : Type*} [CommRing A] (S : Submonoid A) (I : Ideal A)
+variable (A_S : Type*) [CommRing A_S] [Algebra A A_S] [IsLocalization S A_S]
+
+namespace IsLocalization
+
+variable (Q : Type*) [CommRing Q] [Algebra (A ⧸ I) Q]
+variable [IsLocalization (Algebra.algebraMapSubmonoid (A ⧸ I) S) Q]
+
+/-- Localization commutes with quotients: for any localization
+`Q` of `A/I` at the image `S̄` of `S`, there is a canonical algebra (in particular ring)
+isomorphism `S̄⁻¹(A/I) ≅ S⁻¹A/S⁻¹I`. -/
+@[stacks 00CT "(2)"]
+noncomputable def quotientEquiv : Q ≃ₐ[A ⧸ I] A_S ⧸ I.map (algebraMap A A_S) :=
+  algEquiv (Algebra.algebraMapSubmonoid (A ⧸ I) S) Q (A_S ⧸ I.map (algebraMap A A_S))
+
+end IsLocalization
+
+add_to_stacks 087P "base-ring quotient and localization" IsLocalization.quotientEquiv
+
+/-- If a submonoid `S` absorbs an ideal `I` under addition, then `I` lands in the Jacobson
+radical after localizing at `S`.
+
+The hypothesis is exactly what makes every `1 + i/t` a unit downstairs: an element of
+`I.map (algebraMap A A_S)` is `i/t` with `i ∈ I` and `t ∈ S`, so `(1 + i/t) * t = t + i`, which
+`h` places back in `S` and which therefore becomes a unit. Note the proof never needs `i/t`
+itself to be well-behaved — it only multiplies up by `t` and reads off
+`isUnit_of_mul_isUnit_left`.
+
+The motivating instance is `S.addIdeal I`, which absorbs `I` by construction; see
+`Ideal.map_addIdeal_le_ringJacobson`. -/
+theorem Ideal.map_le_ringJacobson_of_add_mem (h : ∀ s ∈ S, ∀ i ∈ I, s + i ∈ S) :
+    I.map (algebraMap A A_S) ≤ Ring.jacobson A_S := by
+  rw [Ideal.le_ringJacobson_iff_isUnit_one_add]
+  rintro z hz
+  obtain ⟨⟨i, t⟩, hit⟩ := (IsLocalization.mem_map_algebraMap_iff S A_S).1 hz
+  refine isUnit_of_mul_isUnit_left (y := algebraMap A A_S t) ?_
+  rw [add_mul, one_mul, hit, ← map_add]
+  exact IsLocalization.map_units A_S ⟨(t : A) + (i : A), h t t.2 i i.2⟩
+
+/-- Localizing the submodule `I • ⊤` gives the extended ideal acting on the localized module.
+
+Three Mathlib rewrites in one place — `Submodule.localized'_smul`, `Ideal.localized'_eq_map`,
+`Submodule.localized'_top` — which is the idiom Mathlib itself uses at
+`RingTheory/Support.lean`'s `Module.support_quotient`. -/
+theorem Submodule.localized'_smul_top {X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
+    [Module A X] [Module A Y] [Module A_S Y] [IsScalarTower A A_S Y]
+    (φ : X →ₗ[A] Y) [IsLocalizedModule S φ] :
+    (I • (⊤ : Submodule A X)).localized' A_S S φ = I.map (algebraMap A A_S) • ⊤ := by
+  rw [Submodule.localized'_smul, Ideal.localized'_eq_map, Submodule.localized'_top]
+
+section AddIdeal
+
+variable {B : Type*} [CommRing B] (T : Submonoid B) (J : Ideal B)
+variable (B_T : Type*) [CommRing B_T] [Algebra B B_T] [hT : IsLocalization (T.addIdeal J) B_T]
+
+-- `hT` is what pins down `T`; the conclusion alone does not mention it.
+include hT in
+/-- Localizing at `T + J` sends `J` into the Jacobson radical.
+
+This is the reason `T + J` is the submonoid Stacks 0GLX localizes at: it is the smallest
+enlargement of `T` for which Nakayama's lemma applies to `J` downstairs. -/
+theorem Ideal.map_addIdeal_le_ringJacobson :
+    J.map (algebraMap B B_T) ≤ Ring.jacobson B_T :=
+  Ideal.map_le_ringJacobson_of_add_mem (T.addIdeal J) J B_T
+    fun _ ht _ hi => Submonoid.add_mem_addIdeal ht hi
+
+end AddIdeal
+
+end
 
 universe u v
 
@@ -40,33 +119,19 @@ noncomputable def quotientAlgEquivOfUnder (K : Ideal S) :
       S ⧸ K := by
   let J : Ideal R := K.under R
   let Kmap : Ideal S := Ideal.map (algebraMap R S) J
-  -- Local instance justification (defeq pin): select mathlib's canonical quotient algebra.
   letI : Algebra (R ⧸ J) (S ⧸ Kmap) :=
     Ideal.Quotient.algebraQuotientMapQuotient
   have hKmap : Kmap = K := IsLocalization.map_under M S K
-  -- Local instance justification (proof-local temporary data): transport the lying-over proof.
   letI : Kmap.LiesOver J := ⟨by
-    simpa [Ideal.under_def, J, hKmap]⟩
-  -- Local instance justification (defeq pin): `K` lies over its canonical contraction.
+    simp [Ideal.under_def, J, hKmap]⟩
   letI : K.LiesOver J := ⟨by
-    simpa [Ideal.under_def, J]⟩
-  let eLoc :
-      Localization (Algebra.algebraMapSubmonoid (R ⧸ J) M) ≃ₐ[R ⧸ J] (S ⧸ Kmap) :=
-    Localization.algEquiv (Algebra.algebraMapSubmonoid (R ⧸ J) M) (S ⧸ Kmap)
-  let eQuot : (S ⧸ Kmap) ≃ₐ[R ⧸ J] (S ⧸ K) := by
-    have hmap_refl (L : Ideal S) :
-        Ideal.map (AlgEquiv.refl : S ≃ₐ[R] S) L = L := by
-      change Ideal.map (RingHom.id S) L = L
-      simpa using (Ideal.map_id (I := L))
-    have hKmap' : K = Ideal.map (AlgEquiv.refl : S ≃ₐ[R] S) Kmap := by
-      calc
-        K = Ideal.map (AlgEquiv.refl : S ≃ₐ[R] S) K := (hmap_refl K).symm
-        _ = Ideal.map (AlgEquiv.refl : S ≃ₐ[R] S) Kmap := by
-          simpa using
-            congrArg (fun L : Ideal S ↦ Ideal.map (AlgEquiv.refl : S ≃ₐ[R] S) L) hKmap.symm
-    exact Ideal.Quotient.algEquivOfEqMap
-      (p := J) (P := Kmap) (Q := K) (σ := (AlgEquiv.refl : S ≃ₐ[R] S)) hKmap'
-  exact eLoc.trans eQuot
+    simp [Ideal.under_def, J]⟩
+  let eLoc := IsLocalization.quotientEquiv M J S
+    (Localization (Algebra.algebraMapSubmonoid (R ⧸ J) M))
+  exact eLoc.trans (Ideal.Quotient.algEquivOfEqMap
+    (p := J) (P := Kmap) (Q := K) (σ := (AlgEquiv.refl : S ≃ₐ[R] S)) (by
+      change K = Ideal.map (RingHom.id S) Kmap
+      rw [Ideal.map_id, hKmap]))
 
 end IsLocalization
 
@@ -75,8 +140,7 @@ namespace Ideal
 variable {R : Type u} [CommSemiring R]
 
 /-- The canonical `R`-linear comparison between the localization of an ideal and its ideal map
-to the localized ring.  This is the arbitrary-submonoid owner; prime-local and principal-open
-views are thin specializations of it. -/
+to the localized ring.  This works for an arbitrary submonoid. -/
 @[stacks 0523 "localized ideal comparison"]
 noncomputable def localizationMapEquiv (T : Submonoid R) (I : Ideal R) :
     LocalizedModule T I ≃ₗ[R]
@@ -87,56 +151,22 @@ noncomputable def localizationMapEquiv (T : Submonoid R) (I : Ideal R) :
 
 end Ideal
 
-namespace Localization.BaseIdeal
+namespace IsLocalization
 
-section
-
-universe w
-
-variable {R : Type u} [CommRing R]
-variable {A : Type v} [CommRing A] [Algebra R A]
+variable {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A]
 variable (M : Submonoid A) (I : Ideal R)
-variable (Aₘ : Type w) [CommRing Aₘ] [Algebra A Aₘ] [Algebra R Aₘ]
-variable [IsScalarTower R A Aₘ] [IsLocalization M Aₘ]
+variable (T : Type*) [CommRing T] [Algebra A T] [Algebra R T] [IsScalarTower R A T]
+  [IsLocalization M T]
 
-/-- Tag `087P`: the canonical comparison from the localization of an algebra quotient to the
-quotient of the localized algebra.  The owner keeps the base ideal `I : Ideal R` explicit, rather
-than replacing it by a saturation or a contracted ideal. -/
-@[stacks 087P "base-ideal quotient-localization ring equivalence"]
-noncomputable def ringEquiv :
-    Localization
-        (Algebra.algebraMapSubmonoid
-          (A ⧸ Ideal.map (algebraMap R A) I) M) ≃+*
-      Aₘ ⧸ Ideal.map (algebraMap R Aₘ) I :=
-  (Localization.algEquiv
-      (Algebra.algebraMapSubmonoid
-        (A ⧸ Ideal.map (algebraMap R A) I) M)
-      (Aₘ ⧸ Ideal.map (algebraMap A Aₘ) (Ideal.map (algebraMap R A) I))).toRingEquiv.trans
-    (Ideal.quotEquivOfEq (by
-      rw [Ideal.map_map]
-      congr 1
-      simpa only [IsScalarTower.algebraMap_eq R A Aₘ]))
+/-- For an ideal of the base ring, localizing the quotient of an algebra by the
+extended ideal gives the quotient of the localization by the same base ideal.
+The ring `Q` can be any model of the localization of the quotient. -/
+@[stacks 087P]
+noncomputable def quotientEquivOfTower (Q : Type*) [CommRing Q]
+    [Algebra (A ⧸ I.map (algebraMap R A)) Q]
+    [IsLocalization (Algebra.algebraMapSubmonoid (A ⧸ I.map (algebraMap R A)) M) Q] :
+    Q ≃+* T ⧸ I.map (algebraMap R T) :=
+  (quotientEquiv M (I.map (algebraMap R A)) T Q).toRingEquiv.trans <|
+    Ideal.quotEquivOfEq (by rw [Ideal.map_map, ← IsScalarTower.algebraMap_eq])
 
-end
-
-section Self
-
-variable {R : Type u} [CommRing R]
-variable (M : Submonoid R) (I : Ideal R)
-variable (Rₘ : Type v) [CommRing Rₘ] [Algebra R Rₘ]
-variable [IsLocalization M Rₘ]
-
-/-- The base-ideal quotient-localization comparison for a localization of the base ring itself.
-This specialization normalizes `map (algebraMap R R) I` to `I`, so consumers can work with the
-canonical quotient `R ⧸ I` directly. -/
-@[stacks 087P "base-ring quotient-localization algebra equivalence"]
-noncomputable def selfAlgEquiv :
-    Localization (Algebra.algebraMapSubmonoid (R ⧸ I) M) ≃ₐ[R ⧸ I]
-      Rₘ ⧸ Ideal.map (algebraMap R Rₘ) I := by
-  exact Localization.algEquiv
-    (Algebra.algebraMapSubmonoid (R ⧸ I) M)
-    (Rₘ ⧸ Ideal.map (algebraMap R Rₘ) I)
-
-end Self
-
-end Localization.BaseIdeal
+end IsLocalization

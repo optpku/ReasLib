@@ -4,43 +4,114 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/CategoryTheory/Monoidal/Rigid/Biproducts.lean
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
-public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.CategoryTheory.Monoidal.Duality.Composition
 
-/-!
-# Duality and binary biproducts
+/-! # Duals and biproducts
 
-Binary biproducts of explicit exact pairings are exact pairings.  The construction records the
-diagonal coevaluation and evaluation maps directly; no adjunction or chosen comparison
-isomorphism is part of the public data.
+Exact pairings assemble into a pairing on a binary biproduct or on a finite indexed
+biproduct. The individual biproducts in the statement suffice.
 -/
 
 @[expose] public section
-
-noncomputable section
-
-universe v u
 
 namespace CategoryTheory
 
 open Limits MonoidalCategory
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
-variable [HasBinaryBiproducts C]
+variable {C : Type*} [Category C] [MonoidalCategory C]
 
-namespace ExactPairing
+variable [Preadditive C] [MonoidalPreadditive C]
 
-end ExactPairing
+omit [MonoidalCategory C] [MonoidalPreadditive C] in
+/-- Reassemble a sum of the two biproduct legs sandwiched between fixed maps. -/
+private lemma comp_biprod_total_comp {W Z Y₁ Y₂ : C} [HasBinaryBiproduct Y₁ Y₂]
+    (f : W ⟶ Y₁ ⊞ Y₂) (g : Y₁ ⊞ Y₂ ⟶ Z) :
+    f ≫ biprod.fst ≫ biprod.inl ≫ g + f ≫ biprod.snd ≫ biprod.inr ≫ g = f ≫ g := by
+  rw [← Preadditive.comp_add, ← Category.assoc biprod.fst, ← Category.assoc biprod.snd,
+    ← Preadditive.add_comp, biprod.total, Category.id_comp]
 
-namespace HasLeftDual
+section Binary
 
-end HasLeftDual
+variable {X₁ X₂ Y₁ Y₂ : C} [HasBinaryBiproduct X₁ X₂] [HasBinaryBiproduct Y₁ Y₂]
+  [ExactPairing X₁ Y₁] [ExactPairing X₂ Y₂]
 
-namespace HasRightDual
+/-- **Stacks 0FFT**: the biproduct of two exact pairings is an exact pairing. In Stacks'
+language, if `Yᵢ` is a left dual of `Xᵢ` for `i = 1, 2` then `Y₁ ⊕ Y₂` is a left dual of
+`X₁ ⊕ X₂`. Note that, unlike `ExactPairing.tensor`, the factors are not reversed. -/
+@[stacks 0FFT]
+noncomputable instance ExactPairing.biprod : ExactPairing (X₁ ⊞ X₂) (Y₁ ⊞ Y₂) where
+  coevaluation' :=
+    η_ X₁ Y₁ ≫ (biprod.inl ⊗ₘ biprod.inl) + η_ X₂ Y₂ ≫ (biprod.inr ⊗ₘ biprod.inr)
+  evaluation' :=
+    (biprod.fst ⊗ₘ biprod.fst) ≫ ε_ X₁ Y₁ + (biprod.snd ⊗ₘ biprod.snd) ≫ ε_ X₂ Y₂
+  coevaluation_evaluation' := by
+    simp [-whiskerLeft_comp, coevaluation_evaluation_comp, -comp_whiskerRight,
+      whiskerRight_coevaluation_evaluation, comp_biprod_total_comp]
+  evaluation_coevaluation' := by
+    simp [-comp_whiskerRight, evaluation_coevaluation_comp, -whiskerLeft_comp,
+      whiskerLeft_evaluation_coevaluation, comp_biprod_total_comp]
 
-end HasRightDual
+lemma ExactPairing.biprod_coevaluation :
+    η_ (X₁ ⊞ X₂) (Y₁ ⊞ Y₂)
+      = η_ X₁ Y₁ ≫ (biprod.inl ⊗ₘ biprod.inl) + η_ X₂ Y₂ ≫ (biprod.inr ⊗ₘ biprod.inr) :=
+  rfl
+
+lemma ExactPairing.biprod_evaluation :
+    ε_ (X₁ ⊞ X₂) (Y₁ ⊞ Y₂)
+      = (biprod.fst ⊗ₘ biprod.fst) ≫ ε_ X₁ Y₁ + (biprod.snd ⊗ₘ biprod.snd) ≫ ε_ X₂ Y₂ :=
+  rfl
+
+end Binary
+
+section Family
+
+variable {J : Type*} [Fintype J] {X Y : J → C} [HasBiproduct X] [HasBiproduct Y]
+  [∀ j, ExactPairing (X j) (Y j)]
+
+omit [MonoidalCategory C] [MonoidalPreadditive C] in
+/-- The finite-family analogue of `comp_biprod_total_comp`. -/
+private lemma comp_biproduct_total_comp {W Z : C} (f : W ⟶ ⨁ Y) (g : ⨁ Y ⟶ Z) :
+    (∑ j : J, f ≫ biproduct.π Y j ≫ biproduct.ι Y j ≫ g) = f ≫ g := by
+  simp [← Category.assoc, ← Preadditive.sum_comp]
+  simp [← Preadditive.comp_sum]
+
+/-- **Stacks 0FFT** for a finite family: `⨁ Y` is a left dual of `⨁ X` as soon as each `Y j`
+is a left dual of `X j`. -/
+@[stacks 0FFT "for an arbitrary finite family"]
+noncomputable instance ExactPairing.biproduct : ExactPairing (⨁ X) (⨁ Y) where
+  coevaluation' :=
+    ∑ j : J, η_ (X j) (Y j) ≫ (biproduct.ι X j ⊗ₘ biproduct.ι Y j)
+  evaluation' :=
+    ∑ j : J, (biproduct.π Y j ⊗ₘ biproduct.π X j) ≫ ε_ (X j) (Y j)
+  coevaluation_evaluation' := by
+    simp only [whiskerLeft_sum, sum_whiskerRight, Preadditive.sum_comp, Preadditive.comp_sum,
+      coevaluation_evaluation_comp,  ← comp_biproduct_total_comp (ρ_ (⨁ Y)).hom (λ_ (⨁ Y)).inv]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [Finset.sum_eq_single a]
+    all_goals simp +contextual [-comp_whiskerRight, whiskerRight_coevaluation_evaluation]
+  evaluation_coevaluation' := by
+    simp only [whiskerLeft_sum, sum_whiskerRight, Preadditive.sum_comp, Preadditive.comp_sum,
+      evaluation_coevaluation_comp, ← comp_biproduct_total_comp (λ_ (⨁ X)).hom (ρ_ (⨁ X)).inv]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [Finset.sum_eq_single a]
+    all_goals simp +contextual [-whiskerLeft_comp, whiskerLeft_evaluation_coevaluation]
+
+end Family
+
+/-- **Stacks 0FFT**, packaged: a biproduct of objects with right duals has a right dual. -/
+@[stacks 0FFT, implicit_reducible]
+noncomputable def hasRightDualBiprod {X₁ X₂ : C} [HasRightDual X₁] [HasRightDual X₂]
+    [HasBinaryBiproduct X₁ X₂] [HasBinaryBiproduct (X₁ᘁ) (X₂ᘁ)] : HasRightDual (X₁ ⊞ X₂) where
+  rightDual := X₁ᘁ ⊞ X₂ᘁ
 
 end CategoryTheory

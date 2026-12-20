@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Iterates
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
@@ -121,7 +127,7 @@ theorem rawTensorConnLapSmooth_eq_operatorFieldApplication_cometricDoubleTrace
         (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j)) =
       unitModel (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₀)
+          (pureTrace g₀ g₀ 2)
           (iteratedCovGrad (I := I) g₀ 0 2 2 S)) x
         (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j)) := by
   classical

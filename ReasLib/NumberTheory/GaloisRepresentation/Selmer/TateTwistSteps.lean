@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.CrystallineRank
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.RibetFirstOrder
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.TiltingLemma

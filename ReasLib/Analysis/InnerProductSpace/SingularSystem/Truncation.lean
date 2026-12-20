@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -177,7 +179,7 @@ theorem eventually_truncatedRangeInverse_approx
       simpa [h_length] using j.2
     have hj_eq : S.natIndex h_length ((j : ℕ∞).toNat) = j := by
       apply Subtype.ext
-      simp [ENat.coe_toNat (ne_of_lt hj_lt)]
+      simp [ENat.natCast_toNat (ne_of_lt hj_lt)]
     refine ⟨(j : ℕ∞).toNat + 1, Finset.mem_image.2 ?_⟩
     exact ⟨(j : ℕ∞).toNat, Finset.mem_range.2 (Nat.lt_succ_self _), hj_eq⟩
   have hFtendsto : Tendsto F atTop atTop := by

@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingGateProfile.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingGates
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarCutoff
 
@@ -18,8 +23,8 @@ def gateCutoff (R : ℝ) (x : Plane) : ℝ :=
   PlanarHamiltonian.rectangleCutoff unitGateBox 1 (fun j => x j / R)
 
 theorem gateCutoff_eq_profiles (R : ℝ) (x : Plane) :
-    gateCutoff R x = closedCutoff (-3) (-2) 2 3 (x 0 / R) *
-      closedCutoff (-3) (-2) 2 3 (x 1 / R) := by
+    gateCutoff R x = Real.smoothWindow (-3) (-2) 2 3 (x 0 / R) *
+      Real.smoothWindow (-3) (-2) 2 3 (x 1 / R) := by
   norm_num [gateCutoff, PlanarHamiltonian.rectangleCutoff, unitGateBox]
 
 theorem gateCutoff_smooth (R : ℝ) : ContDiff ℝ ∞ (gateCutoff R) := by
@@ -29,16 +34,16 @@ theorem gateCutoff_smooth (R : ℝ) : ContDiff ℝ ∞ (gateCutoff R) := by
   exact (contDiff_apply ℝ (fun _ => ℝ) j).div_const R
 
 theorem gateCutoff_range (R : ℝ) (x : Plane) : gateCutoff R x ∈ Icc (0 : ℝ) 1 := by
-  have h₀ := closedCutoff_range (-3) (-2) 2 3 (x 0 / R)
-  have h₁ := closedCutoff_range (-3) (-2) 2 3 (x 1 / R)
+  have h₀ := Real.smoothWindow.mem_Icc (-3) (-2) 2 3 (x 0 / R)
+  have h₁ := Real.smoothWindow.mem_Icc (-3) (-2) 2 3 (x 1 / R)
   change 0 ≤ _ ∧ _ ≤ 1
-  have he : gateCutoff R x = closedCutoff (-3) (-2) 2 3 (x 0 / R) *
-      closedCutoff (-3) (-2) 2 3 (x 1 / R) := by
+  have he : gateCutoff R x = Real.smoothWindow (-3) (-2) 2 3 (x 0 / R) *
+      Real.smoothWindow (-3) (-2) 2 3 (x 1 / R) := by
     norm_num [gateCutoff, PlanarHamiltonian.rectangleCutoff, unitGateBox]
   rw [he]
   refine ⟨mul_nonneg h₀.1 h₁.1, ?_⟩
   calc
-    _ ≤ 1 * closedCutoff (-3) (-2) 2 3 (x 1 / R) := mul_le_mul_of_nonneg_right h₀.2 h₁.1
+    _ ≤ 1 * Real.smoothWindow (-3) (-2) 2 3 (x 1 / R) := mul_le_mul_of_nonneg_right h₀.2 h₁.1
     _ ≤ 1 := by simpa only [one_mul] using h₁.2
 
 theorem gateCutoff_one_near {R : ℝ} (hR : 0 < R) {x : Plane}

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
@@ -73,6 +79,32 @@ theorem metricCovDerivNorm_bddOn {K : Set M} (hK : IsCompact K)
   obtain ⟨z₀, _, hmax⟩ := hK.exists_isMaxOn hne
     ((metricCovDerivNorm_cont (I := I) a h gRef).continuousOn)
   exact ⟨metricCovDerivNorm (I := I) a h gRef z₀, fun z hz => hmax hz⟩
+
+omit [SigmaCompactSpace M] in
+/-- One constant controls every covariant derivative through order `p`
+on a compact set, including order zero. -/
+theorem metricCovDerivNorm_bddOn_le {K : Set M} (hK : IsCompact K)
+    (p : ℕ) (g gRef : SmoothRiemannianMetric I M) :
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ q ≤ p, MetricCovDerivOrderBoundOn K q g gRef C := by
+  choose C hC using fun q => metricCovDerivNorm_bddOn hK q g gRef
+  refine ⟨max 1 (metricCovCumulativeConstant C p), le_max_left _ _, ?_⟩
+  intro q hq x hx
+  have hmem : q ∈ Finset.range (p + 1) := Finset.mem_range.mpr (Nat.lt_succ_of_le hq)
+  exact (hC q x hx).trans ((Finset.le_sup' C hmem).trans (le_max_right _ _))
+
+omit [SigmaCompactSpace M] in
+/-- Adjoining the reference metric preserves a uniform derivative bound
+after increasing the common constant. -/
+theorem exists_metricCovDerivOrderBoundOn_with_reference
+    {ι : Type*} {K : Set M} (hK : IsCompact K) {p : ℕ}
+    (gRef : SmoothRiemannianMetric I M) (G : ι → SmoothRiemannianMetric I M)
+    {B : ℝ} (hG : ∀ i, ∀ q ≤ p, MetricCovDerivOrderBoundOn K q (G i) gRef B) :
+    ∃ C : ℝ, ∀ i : Option ι, ∀ q ≤ p, MetricCovDerivOrderBoundOn K q (i.elim gRef G) gRef C := by
+  obtain ⟨C, _, hC⟩ := metricCovDerivNorm_bddOn_le hK p gRef gRef
+  refine ⟨max C B, ?_⟩
+  rintro (_ | i) q hq x hx
+  · exact (hC q hq x hx).trans (le_max_left _ _)
+  · exact (hG i q hq x hx).trans (le_max_right _ _)
 
 omit [SigmaCompactSpace M] in
 theorem cov_bdd_of_eventual {K : Set M} (hK : IsCompact K)

@@ -2,14 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.CochainDGAlgebra.Free.Presentation
-public import ReasLib.Algebra.Homology.CochainDGAlgebra.Hom.QuasiIso.Basic
+public import ReasLib.Algebra.Homology.CochainDGAlgebra.Free.Words
+public import ReasLib.Algebra.Category.ModuleCat.Flat
+public import ReasLib.Algebra.Homology.HomologicalComplex.Flat
+public import ReasLib.Algebra.Homology.HomologicalComplex.Termwise
+public import Mathlib.Algebra.Homology.QuasiIso
 public import ReasLib.Algebra.Homology.CochainDGAlgebra.Ulift
-public import ReasLib.Algebra.Homology.CochainDGAlgebra.KFlat
+public import ReasLib.Algebra.Homology.CochainComplex.KFlat.Relative
+public import ReasLib.Algebra.Category.ModuleCat.TensorProduct
 public import Mathlib.Logic.Small.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 

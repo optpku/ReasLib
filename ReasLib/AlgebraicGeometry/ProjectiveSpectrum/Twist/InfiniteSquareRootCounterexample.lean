@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,12 +12,25 @@ public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 public import ReasLib.RingTheory.GradedAlgebra.Quotient
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.BasicOpen
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.DegreeOneCover
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Sections
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.InvertiblePower.Comparison
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.Relative.Characterization
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.RelativeVery.FiniteType
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Power
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.Relative
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.DegreeOpenSections
+public import ReasLib.Algebra.DirectSum.InternalGrading
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Reindex
+public import Mathlib.CategoryTheory.GradedObject.Braiding
+public import ReasLib.CategoryTheory.GradedObject.Monoid
+public import Mathlib.CategoryTheory.RepresentedBy
+public import Mathlib.AlgebraicGeometry.Sites.Representability
+public import ReasLib.CategoryTheory.Monoidal.InvertibleQuotient.IsoClass
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.DegreeOne
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricPower
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.Multiplication
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Lift
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.DegreeOneQuotient
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 
 /-!
 # An infinite square-root counterexample for twists on projective spectra

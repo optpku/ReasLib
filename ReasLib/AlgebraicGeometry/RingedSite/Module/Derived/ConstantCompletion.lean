@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,9 +11,21 @@ public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.RingTheory.Noetherian.Defs
 public import ReasLib.RingTheory.Ideal.FiniteGeneration.Family
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExtendedCech
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.PowerQuotient.Module
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Completion
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Tensor
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SectionAction
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.CategoryTheory.ObjectProperty.Reflector
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KFlatResolution
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntMonoidal
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Subset.Left
 
 /-!
 # Constant ideal sheaves for derived completion

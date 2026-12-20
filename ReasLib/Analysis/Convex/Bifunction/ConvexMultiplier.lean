@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -38,7 +39,7 @@ variable {m n : ℕ} {F : (Fin m → ℝ) → (Fin n → ℝ) → EReal}
 theorem marginalDomain_eq :
     effectiveDomain Set.univ (marginalValue F) = primalDom F := by
   ext u
-  simp only [effectiveDomain_eq, Set.mem_setOf_eq, Set.mem_univ, true_and, marginalValue, primalDom]
+  simp only [effectiveDomain_eq, Set.mem_ofPred_eq, Set.mem_univ, true_and, marginalValue, primalDom]
   change (⨅ x, F u x) < ⊤ ↔ ∃ x, F u x ≠ ⊤
   simp [lt_top_iff_ne_top, iInf_eq_top]
 

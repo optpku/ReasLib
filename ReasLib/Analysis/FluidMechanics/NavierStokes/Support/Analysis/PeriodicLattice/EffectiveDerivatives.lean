@@ -1,5 +1,11 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/EffectiveDerivatives.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.Trigonometry
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -13,7 +19,6 @@ noncomputable section
 
 namespace CertifiedReal
 open Encodable Filter Topology
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 section StencilBounds
 variable {A B I : Type*} [Primcodable A] [Primcodable B] [Primcodable I]
@@ -110,20 +115,9 @@ theorem quotient_error {f f' f'' : ℝ → ℝ} {h K : ℝ} (hh : 0 < h)
   rw [heq, abs_div, abs_neg, abs_of_pos hh]
   exact (div_le_iff₀ hh).mpr (by simpa only [Real.norm_eq_abs, sub_zero] using hr)
 end CertifiedReal
-namespace RecursiveArithmetic
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
-
-@[fun_prop] theorem ratMax : Primrec (fun p : ℚ × ℚ => max p.1 p.2) := by
-  exact (Primrec.ite ratLE Primrec.snd Primrec.fst).of_eq (fun p => by
-    split_ifs with h
-    · exact (max_eq_right h).symm
-    · exact (max_eq_left (le_of_not_ge h)).symm)
-end RecursiveArithmetic
-
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus
 open scoped ContDiff
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 attribute [local instance] OAI.PeriodicLattice.validInputDec
 
@@ -197,7 +191,6 @@ theorem bi_words {F : Input → ℝ → ℝ → ℝ} (hF : BiCertificate F)
 end EffectiveFields
 namespace CertifiedReal
 open Filter Topology RecursiveArithmetic
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 variable {A : Type*} [Primcodable A]
 
@@ -256,19 +249,19 @@ theorem integral {f : A → ℝ → ℝ} (hv : Effective (fun p : A × ℚ => f 
     v ((p.1,(i:ℚ)/(p.2+1)),p.2))/(p.2+1)
   let e : A × ℕ → ℚ := fun p => ((K p.1:ℚ)+1)*qerror p.2
   have hq : Computable q := by
-    have hden := rat_add.to_comp.comp ((ratNat.to_comp.comp (Computable.snd.comp
+    have hden := Primrec.rat_add_pair.to_comp.comp ((Primrec.rat_nat.to_comp.comp (Computable.snd.comp
       (Computable.fst : Computable (Prod.fst : (A×ℕ)×ℕ → A×ℕ)))).pair (Computable.const 1))
-    have hrat := rat_div.to_comp.comp ((ratNat.to_comp.comp Computable.snd).pair hden)
+    have hrat := Primrec.rat_div_pair.to_comp.comp ((Primrec.rat_nat.to_comp.comp Computable.snd).pair hden)
     have ha : Computable (fun p : (A×ℕ)×ℕ => ((p.1.1,(p.2:ℚ)/(p.1.2+1)),p.1.2)) :=
       (((Computable.fst.comp Computable.fst).pair hrat).pair (Computable.snd.comp Computable.fst)).of_eq (fun _ => rfl)
     have hsum := computable_sum (Computable.succ.comp (Computable.snd : Computable (Prod.snd : A × ℕ → ℕ))) (hv.comp ha).to₂
     have hn : Computable (fun p : A × ℕ => (p.2:ℚ)+1) :=
-      (rat_add.to_comp.comp ((ratNat.to_comp.comp (Computable.snd : Computable (Prod.snd : A × ℕ → ℕ))).pair (Computable.const (1 : ℚ)))).of_eq (fun p => rfl)
-    exact (rat_div.to_comp.comp (hsum.pair hn)).of_eq (fun p => by rfl)
+      (Primrec.rat_add_pair.to_comp.comp ((Primrec.rat_nat.to_comp.comp (Computable.snd : Computable (Prod.snd : A × ℕ → ℕ))).pair (Computable.const (1 : ℚ)))).of_eq (fun p => rfl)
+    exact (Primrec.rat_div_pair.to_comp.comp (hsum.pair hn)).of_eq (fun p => by rfl)
   have he : Computable e := by
     unfold e
-    have hb := rat_add.to_comp.comp ((ratNat.to_comp.comp (hK.comp (Computable.fst : Computable (Prod.fst : A × ℕ → A)))).pair (Computable.const 1))
-    exact (rat_mul.to_comp.comp (hb.pair (qerror_primrec.to_comp.comp Computable.snd))).of_eq (fun p => rfl)
+    have hb := Primrec.rat_add_pair.to_comp.comp ((Primrec.rat_nat.to_comp.comp (hK.comp (Computable.fst : Computable (Prod.fst : A × ℕ → A)))).pair (Computable.const 1))
+    exact (Primrec.rat_mul_pair.to_comp.comp (hb.pair (qerror_primrec.to_comp.comp Computable.snd))).of_eq (fun p => rfl)
   apply of_enclosures hq he
   · intro a n
     let S : ℝ := (∑ i ∈ Finset.range (n+1), f a ((i:ℝ)/(n+1)))/(n+1)

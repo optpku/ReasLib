@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Hs.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Hs.Inclusion
 
@@ -76,30 +82,8 @@ omit [NeZero (Module.finrank ℝ E)] in
       (if j = i then (1 : ℝ) else 0) := rfl
 
 def finiteSupportSubmodule (g : SmoothRiemannianMetric I M) (σ : ℝ) :
-    Submodule ℝ (ScalarHs (I := I) (M := M) g σ) where
-  carrier := {T | (Function.support T.coeff).Finite}
-  add_mem' := by
-    intro S T hS hT
-    refine Set.Finite.subset (hS.union hT) ?_
-    intro i hi
-    simp only [Function.mem_support, add_coeff, ne_eq] at hi
-    by_contra hcon
-    simp only [Set.mem_union, Function.mem_support, ne_eq, not_or,
-      not_not] at hcon
-    exact hi (by rw [hcon.1, hcon.2, add_zero])
-  zero_mem' := by
-    simp only [Set.mem_ofPred_eq, zero_coeff]
-    refine Set.finite_empty.subset ?_
-    intro i hi
-    simp only [Function.mem_support, ne_eq, not_true_eq_false] at hi
-  smul_mem' := by
-    intro c T hT
-    refine Set.Finite.subset hT ?_
-    intro i hi
-    simp only [Function.mem_support, smul_coeff, ne_eq] at hi
-    simp only [Function.mem_support, ne_eq]
-    intro hcon
-    exact hi (by rw [hcon, mul_zero])
+    Submodule ℝ (ScalarHs (I := I) (M := M) g σ) :=
+  (ScalarHs.coordinates (I := I) (M := M) (g := g) (σ := σ)).finiteSupport
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -116,30 +100,8 @@ theorem hasSum_smul_basisVec_of_finite
     T = ∑ i ∈ ((mem_finiteSupportSubmodule (I := I) (M := M) T).mp hT).toFinset,
       T.coeff i • basisVec (I := I) (M := M) g σ i := by
   classical
-  set hT' := (mem_finiteSupportSubmodule (I := I) (M := M) T).mp hT
-  refine ScalarHs.ext ?_
-  funext j
-  have h_sum : (∑ i ∈ hT'.toFinset,
-        T.coeff i • basisVec (I := I) (M := M) g σ i).coeff j =
-      ∑ i ∈ hT'.toFinset,
-        (if j = i then T.coeff i else 0) := by
-    induction hT'.toFinset using Finset.induction with
-    | empty => simp
-    | insert a t ha ih =>
-        rw [Finset.sum_insert ha, Finset.sum_insert ha, ← ih,
-          ScalarHs.add_coeff]
-        simp only [ScalarHs.smul_coeff, basisVec_coeff,
-          mul_ite, mul_one, mul_zero]
-  rw [h_sum]
-  rw [Finset.sum_eq_single j]
-  · simp
-  · intro i _ hij
-    simp [Ne.symm hij]
-  · intro hj
-    have hzero : T.coeff j = 0 := by
-      by_contra hne
-      exact hj (hT'.mem_toFinset.mpr (Function.mem_support.mpr hne))
-    simp [hzero]
+  exact (ScalarHs.coordinates (I := I) (M := M) (g := g) (σ := σ)).eq_sum_of_finiteSupport
+    (b := ScalarHs.basisVec (I := I) (M := M) g σ) (ScalarHs.basisVec_coeff (I := I) (M := M) g σ) T hT
 
 open scoped Classical in
 omit [SigmaCompactSpace M] in
@@ -152,14 +114,8 @@ lemma rescaleEquivL2_smul_basisVec
       lp.single 2 i
         (Real.sqrt (scalarSobolevWeight (I := I) (M := M) i σ) *
           T.coeff i) := by
-  classical
-  apply lp.ext
-  funext j
-  rw [rescaleEquivL2_apply, lp.single_apply]
-  simp only [smul_coeff, basisVec_coeff]
-  by_cases h : j = i
-  · subst h; simp
-  · simp [h]
+  exact (ScalarHs.coordinates (I := I) (M := M) (g := g) (σ := σ)).rescale_smul_single
+    (b := ScalarHs.basisVec (I := I) (M := M) g σ) (ScalarHs.basisVec_coeff (I := I) (M := M) g σ) (T.coeff i) i
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -168,25 +124,9 @@ theorem hasSum_smul_basisVec
     HasSum (fun i : EigenIdx (I := I) (M := M) g =>
       T.coeff i • basisVec (I := I) (M := M) g σ i) T := by
   classical
-  rw [← ContinuousLinearEquiv.hasSum'
-    (e := (rescaleEquivL2 (I := I) (M := M)
-      (g := g) (σ := σ)).toContinuousLinearEquiv)]
-  have h_l2 : HasSum
-      (fun i : EigenIdx (I := I) (M := M) g =>
-        lp.single 2 i
-          (Real.sqrt (scalarSobolevWeight (I := I) (M := M) i σ) *
-            T.coeff i))
-      (rescaleEquivL2 (I := I) (M := M)
-        (g := g) (σ := σ) T) := by
-    have h := lp.hasSum_single (α := EigenIdx (I := I) (M := M) g)
-      (E := fun _ => ℝ) (p := 2) (by norm_num)
-      (rescaleEquivL2 (I := I) (M := M)
-        (g := g) (σ := σ) T)
-    refine h.congr_fun (fun i => ?_)
-    rw [rescaleEquivL2_apply]
-  refine h_l2.congr_fun (fun i => ?_)
-  rw [LinearIsometryEquiv.coe_toContinuousLinearEquiv,
-    rescaleEquivL2_smul_basisVec]
+  exact (ScalarHs.coordinates (I := I) (M := M) (g := g) (σ := σ)).hasSum_smul
+    (ScalarHs.norm_sq_eq_tsum (I := I) (M := M)) (b := ScalarHs.basisVec (I := I) (M := M) g σ)
+    (ScalarHs.basisVec_coeff (I := I) (M := M) g σ) T
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -196,17 +136,9 @@ theorem mem_closure_finiteSupportSubmodule
       (finiteSupportSubmodule (I := I) (M := M) g σ :
         Set (ScalarHs (I := I) (M := M) g σ)) := by
   classical
-  refine mem_closure_of_tendsto
-    (hasSum_smul_basisVec (I := I) (M := M) T) ?_
-  refine Filter.Eventually.of_forall (fun u => ?_)
-  refine Submodule.sum_mem _ (fun i _ => ?_)
-  refine Submodule.smul_mem _ _ ?_
-  rw [mem_finiteSupportSubmodule]
-  refine Set.Finite.subset (Set.finite_singleton i) ?_
-  intro j hj
-  simp only [Function.mem_support, basisVec_coeff, ne_eq,
-    ite_eq_right_iff, one_ne_zero, imp_false, not_not] at hj
-  simpa using hj
+  exact (ScalarHs.coordinates (I := I) (M := M) (g := g) (σ := σ)).dense_finiteSupport
+    (ScalarHs.norm_sq_eq_tsum (I := I) (M := M)) (b := ScalarHs.basisVec (I := I) (M := M) g σ)
+    (ScalarHs.basisVec_coeff (I := I) (M := M) g σ) T
 
 end ScalarHs
 

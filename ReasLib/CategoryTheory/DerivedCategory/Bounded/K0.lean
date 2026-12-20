@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -53,9 +60,9 @@ theorem hasFiniteSupport (X : DerivedCategory.Bounded A) :
 /-- The Euler class of a bounded derived object, expressed as the finite alternating sum of its
 cohomology classes. -/
 @[stacks 0FCP]
-noncomputable def value (X : DerivedCategory.Bounded A) : AbelianK0 A :=
+noncomputable def value (X : DerivedCategory.Bounded A) : GrothendieckGroup A :=
   ∑ᶠ i : ℤ, i.negOnePow •
-    AbelianK0.of
+    GrothendieckGroup.of
       ((DerivedCategory.Bounded.homologyFunctor A i).obj X)
 
 end Euler

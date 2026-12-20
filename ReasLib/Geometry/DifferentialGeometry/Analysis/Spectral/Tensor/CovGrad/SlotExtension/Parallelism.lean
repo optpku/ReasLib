@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.CovariantCompatibility
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -16,14 +22,12 @@ namespace Spectral
 open DifferentialGeometry.Integral.L2
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
+  [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M]
+  [T2Space M]
 
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem core_curry_reading (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : Integral.L2.SmoothCcTensor g₀ r s) (x : M) (v : E)
     (D : Tensor0SBundle.Tensor0SSpace (r + 1) I x) (v0 : E) :
@@ -138,8 +142,6 @@ private theorem core_curry_reading (g₀ : SmoothRiemannianMetric I M) (r s : �
   rw [hcurU_op, ContinuousLinearMap.comp_apply]
   abel
 
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem tensorCovDerivAt_slotExtend_eq (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : Integral.L2.SmoothCcTensor g₀ r s) (x : M) (v : E) :
     Analysis.Parabolic.TensorSpectral.tensorCovDerivAt (I := I) (M := M) g₀ (r + 1) (s + 1)
@@ -169,8 +171,6 @@ theorem tensorCovDerivAt_slotExtend_eq (g₀ : SmoothRiemannianMetric I M) (r s 
   congr 1
   exact core_curry_reading (I := I) (M := M) g₀ r s Φ x v D (m 0)
 
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem covGrad_slotExtend_eq_zero_of_covGrad_eq_zero (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : Integral.L2.SmoothCcTensor g₀ r s)
     (hΦ : Analysis.Parabolic.TensorSpectral.covGrad (I := I) (M := M) g₀ r s Φ = 0) :
@@ -222,6 +222,16 @@ theorem covGrad_slotExtend_eq_zero_of_covGrad_eq_zero (g₀ : SmoothRiemannianMe
     x D m, tensorCovDerivAt_slotExtend_eq (I := I) (M := M) g₀ r s Φ x (m 0), hdir x (m 0),
     hslotZero x, zero_apply, Tensor0SBundle.Tensor0SSpace.toModel_zero,
     zero_apply]
+
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+
+/-- Extending a parallel operator by any number of tensor slots preserves parallelism. -/
+theorem slotExtendIter_parallel (g : SmoothRiemannianMetric I M) (b c : ℕ)
+    (Φ : SmoothCcTensor g b c) (hΦ : covGrad g b c Φ = 0) (j : ℕ) :
+    covGrad g (b + j) (c + j) (slotExtendIter g b c j Φ) = 0 := by
+  induction j with
+  | zero => exact hΦ
+  | succ j ih => exact covGrad_slotExtend_eq_zero_of_covGrad_eq_zero g _ _ _ ih
 
 end Spectral
 end Analysis

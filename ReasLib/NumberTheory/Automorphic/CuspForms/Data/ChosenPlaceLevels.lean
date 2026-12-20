@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Shimura.IntegralModel.NeatLevel
 import ReasLib.RepresentationTheory.Weil.Seesaw.IndexTypes
 import ReasLib.NumberTheory.SiegelWeil.Formula.SiegelWeilFormula
@@ -70,7 +75,7 @@ lemma principalLevel_le_chosenLevel {a} (h : D.piGBar ∣ a) : principalLevel n 
 for I_n: the stabiliser of each point gK in the rational unitary group is trivial. -/
 lemma classAut_eq_bot_of_le_chosenLevel (hK : K ≤ chosenLevel) (h : Fintype.card n ≤ 2 * D.n D.m) :
   ∀ g, classAut stdRatPoints K g = ⊥ := classAut_eq_bot D.isConjApart_chosen.1
-  (by grw [prod_q_chosenPlace, h, finrank_eq_two_mul_card_infinitePlace,
+  (by grw [prod_q_chosenPlace, h, NumberField.finrank_eq_two_mul_card_infinitePlace,
   pow_mul]; gcongr; use D.nat_lt_of_hasLogBound) hK
 
 /-- Minkowski's lemma: for the standard definite hermitian space of rank at most 2n_m, a

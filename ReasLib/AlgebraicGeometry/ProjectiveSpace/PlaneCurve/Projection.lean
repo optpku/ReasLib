@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,23 @@ module
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 public import Mathlib.Topology.JacobsonSpace
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.PlaneCurve.Cohomology
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.FunctionField
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Hypersurface.Cohomology
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.DegreeOpen
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Principal
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.Chart
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.RingTheory.Catenary.Universally
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RamificationIndex

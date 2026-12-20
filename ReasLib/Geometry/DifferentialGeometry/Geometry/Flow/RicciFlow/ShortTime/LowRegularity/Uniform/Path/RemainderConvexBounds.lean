@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.LowOrderTameBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
@@ -117,8 +123,8 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_uniform_bound
   let D1 : ℝ → ℝ := fun R => Bd1 (C.secondOrder * R) * C.thirdOrder
   let T0 : ℝ → ℝ := fun R => Bt0 (C.secondOrder * R)
   let T1 : ℝ → ℝ := fun R => Bt1 (C.secondOrder * R) * C.thirdOrder
-  let B0 : ℝ → ℝ := fun R => 4 * (R0 R + D0 R + T0 R)
-  let B1 : ℝ → ℝ := fun R => 4 * (R1 R + D1 R + T1 R)
+  let B0 : ℝ → ℝ := fun R => 2 * R0 R + D0 R + T0 R
+  let B1 : ℝ → ℝ := fun R => 2 * R1 R + D1 R + T1 R
   have hCR : ∀ R : ℝ, 0 ≤ R → 0 ≤ C.secondOrder * R := fun R hR =>
     mul_nonneg hC.secondOrder_nonneg hR
   have hR0 : ∀ R : ℝ, 0 ≤ R → 0 ≤ R0 R := fun R hR =>
@@ -133,10 +139,10 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_uniform_bound
     hBt0 (C.secondOrder * R) (hCR R hR)
   have hT1 : ∀ R : ℝ, 0 ≤ R → 0 ≤ T1 R := fun R hR =>
     mul_nonneg (hBt1 (C.secondOrder * R) (hCR R hR)) hC.thirdOrder_nonneg
-  refine ⟨B0, B1, fun R hR => mul_nonneg (by norm_num)
-      (add_nonneg (add_nonneg (hR0 R hR) (hD0 R hR)) (hT0 R hR)),
-    fun R hR => mul_nonneg (by norm_num)
-      (add_nonneg (add_nonneg (hR1 R hR) (hD1 R hR)) (hT1 R hR)), ?_⟩
+  refine ⟨B0, B1, fun R hR =>
+      add_nonneg (add_nonneg (mul_nonneg (by norm_num) (hR0 R hR)) (hD0 R hR)) (hT0 R hR),
+    fun R hR =>
+      add_nonneg (add_nonneg (mul_nonneg (by norm_num) (hR1 R hR)) (hD1 R hR)) (hT1 R hR), ?_⟩
   intro g hEq hjet T T' hδ hδ' R A hR hA hT2 hT2' hT3 hT3' s hs
   have hjet1 := hjet 1 (by norm_num)
   have hjet2 := hjet 2 (by norm_num)
@@ -211,17 +217,10 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_uniform_bound
   have hraw := ricciDeTurckRemainderZeroOrderCoefficient_h1_bound_of_component_bounds (I := I) (M := M) g gBase T T' hδ hδ'
     s RB DB TB (by simpa only [g₁] using hRic)
     (by simpa only [g₁] using hDla) (by simpa only [g₁] using hTail)
-  have hinside : 0 ≤ 4 * (4 * RB ^ 2 + DB ^ 2 + TB ^ 2) := by
-    positivity
-  have hbound : (Real.sqrt (4 * (4 * RB ^ 2 + DB ^ 2 + TB ^ 2))) ^ 2 ≤
-      (4 * (RB + DB + TB)) ^ 2 := by
-    rw [Real.sq_sqrt hinside]
-    nlinarith [sq_nonneg RB, sq_nonneg DB, sq_nonneg TB,
-      mul_nonneg hRB hDB, mul_nonneg hRB hTB, mul_nonneg hDB hTB]
-  have hfactor : 4 * (RB + DB + TB) = B0 R + B1 R * A := by
-    dsimp only [RB, DB, TB, B0, B1]
-    ring
-  exact hraw.trans (hbound.trans_eq (by rw [hfactor]))
+  rw [abs_of_nonneg hRB, abs_of_nonneg hDB, abs_of_nonneg hTB] at hraw
+  refine hraw.trans_eq ?_
+  dsimp only [RB, DB, TB, B0, B1]
+  ring
 
 theorem ricciDeTurckRemainderZeroOrderPathIntegral_h1_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -253,14 +252,14 @@ theorem ricciDeTurckRemainderZeroOrderPathIntegral_h1_uniform_bound
     ricciDeTurckRemainderZeroOrderCoefficient_h1_uniform_bound (I := I) (M := M) hDim gBase hΛ hδ₀_nonneg hδ₀_lt
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro g hEq hjet T T' hδ hδ' R A hR hA hT2 hT2' hT3 hT3'
-  have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ₀) (δ' := δ₀) := by
+  have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain δ₀ δ₀ := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ₀_lt hδ₀_lt
   have hBA : 0 ≤ B0 R + B1 R * A :=
     add_nonneg (hB0 R hR) (mul_nonneg (hB1 R hR) hA)
-  have hpath := path_jetL2_le (I := I) (M := M) g 2 2 1
+  have hpath := pathIntegralCoeffField_jetL2_le g 2 2 (Finset.range (1 + 1))
     (fun s => ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g gBase T T' hδ hδ' s)
-    (metricPerturbationPathDomain (δ := δ₀) (δ' := δ₀)) metricPerturbationPathDomain_isOpen hSI
+    (metricPerturbationPathDomain δ₀ δ₀) metricPerturbationPathDomain_isOpen hSI
     (ricciDeTurckRemainderZeroOrderCoefficient_path_joint (I := I) (M := M) g gBase T T' hδ hδ')
     (hcoeff g hEq hjet T T' hδ hδ' R A hR hA hT2 hT2' hT3 hT3')
   simpa only [ricciDeTurckRemainderZeroOrderPathIntegral] using hpath
@@ -444,14 +443,14 @@ theorem ricciDeTurckRemainderFirstOrderPathIntegral_h2_uniform_bound
     ricciDeTurckRemainderFirstOrderCoefficient_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ hδ₀_nonneg hδ₀_lt
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro g hEq hjet T T' hδ hδ' R A hR hA hT2 hT2' hT3 hT3'
-  have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ₀) (δ' := δ₀) := by
+  have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain δ₀ δ₀ := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ₀_lt hδ₀_lt
   have hBA : 0 ≤ B0 R + B1 R * A :=
     add_nonneg (hB0 R hR) (mul_nonneg (hB1 R hR) hA)
-  have hpath := path_jetL2_le (I := I) (M := M) g 3 2 2
+  have hpath := pathIntegralCoeffField_jetL2_le g 3 2 (Finset.range (2 + 1))
     (fun s => ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g gBase T T' hδ hδ' s)
-    (metricPerturbationPathDomain (δ := δ₀) (δ' := δ₀)) metricPerturbationPathDomain_isOpen hSI
+    (metricPerturbationPathDomain δ₀ δ₀) metricPerturbationPathDomain_isOpen hSI
     (ricciDeTurckRemainderFirstOrderCoefficient_path_joint (I := I) (M := M) g gBase T T' hδ hδ')
     (hcoeff g hEq hjet T T' hδ hδ' R A hR hA hT2 hT2' hT3 hT3')
   simpa only [ricciDeTurckRemainderFirstOrderPathIntegral] using hpath

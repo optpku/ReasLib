@@ -1,8 +1,0 @@
-/- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/Main.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
-import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.ObservationMeasurableUpperHalfPlane
-import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.ParabolicTails
-import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailCompleteness
-import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.ExpandingArrayDriftData
-import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicLifts
-import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicMildTimeDerivative
-import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.MainResult

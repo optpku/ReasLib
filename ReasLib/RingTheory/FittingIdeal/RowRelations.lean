@@ -1,3 +1,8 @@
+/-
+Integration reference: https://github.com/lsernau/grh-lean
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 import ReasLib.RingTheory.FittingIdeal.Basic
 import ReasLib.LinearAlgebra.Matrix.MinorIdeal.Operations
 import ReasLib.RingTheory.FittingIdeal.RowIdeal

@@ -2,16 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Relocalization
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesPullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
 public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
 public import ReasLib.CategoryTheory.Sites.MorphismOfSites
-public import ReasLib.CategoryTheory.Sites.FullyFaithful
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 
 /-! # Identity-base relocalization of étale sites

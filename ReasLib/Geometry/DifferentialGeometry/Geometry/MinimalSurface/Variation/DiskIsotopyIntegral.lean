@@ -1,8 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskMetricIntegral
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Pullback.Smoothness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.Pullback
-
-
 
 noncomputable section
 
@@ -16,10 +20,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T2Space M]
-
-
-
-
 
 theorem SmoothDiskExtension.hasDerivAt_area_isotopy
     {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
@@ -58,7 +58,8 @@ theorem SmoothDiskExtension.hasDerivAt_area_isotopy
       (fun t => riemannianDiskArea (G t)
         ((⟨Φ t, (Φ t).contMDiff.continuous⟩ : C(M, M)).comp u)) := by
     funext t
-    exact hu.area_pullback (G t) (Φ t)
+    simpa only [H, Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using!
+      riemannianDiskArea_pullbackMetricCross (G t) (Φ t) u
   rw [he] at h
   exact h.2
 
@@ -110,7 +111,8 @@ theorem SmoothDiskExtension.hasDerivWithinAt_area_isotopy_on_Icc
       (fun t => riemannianDiskArea (G t)
         ((⟨Phi t, (Phi t).contMDiff.continuous⟩ : C(M, M)).comp u)) := by
     funext t
-    exact hu.area_pullback (G t) (Phi t)
+    simpa only [H, Diffeomorph.pullbackMetricCross_eq_pullbackMetric] using!
+      riemannianDiskArea_pullbackMetricCross (G t) (Phi t) u
   rw [he] at h
   exact h.2
 

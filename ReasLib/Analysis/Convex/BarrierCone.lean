@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -93,5 +94,5 @@ theorem Set.coordinateBarrierCone_eq_effectiveDomain_support {n : ℕ}
     Set.coordinateBarrierCone n C = effectiveDomain Set.univ (SupportFunction.coordinate C) := by
   rw [effectiveDomain_eq]
   ext p
-  simp only [Set.mem_setOf_eq, Set.mem_univ, true_and, Set.mem_coordinateBarrierCone_iff]
+  simp only [Set.mem_ofPred_eq, Set.mem_univ, true_and, Set.mem_coordinateBarrierCone_iff]
   exact (SupportFunction.coordinate_lt_top_iff C p).symm

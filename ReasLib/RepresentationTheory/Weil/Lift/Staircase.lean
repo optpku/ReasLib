@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Lift.Edge
 import ReasLib.NumberTheory.ClassFieldTheory.HeckeCharacter.LevelModulus
 
@@ -78,13 +83,13 @@ lemma mem_holomorphicData_of_highestVector {κ e' l ξ} (f : _ →ₗ[ℂ] _) (h
   (h : f (highestVector κ l) ∈ holomorphicData s 1 o u γ e) : f ξ ∈ holomorphicData s 1 o u γ e :=
   (Finsupp.mem_span_range_iff_exists_finsupp.1 (Not.imp_symm Submodule.exists_le_ker_of_notMem
   fun ⟨φ, a, k⟩ ↦ a (highestVector_cyclic hl e' φ (star ξ) (.inr (Submodule.span_le.1 k ⟨·,
-  rfl⟩))))).elim fun c q ℓ ↦ by simpa [eq_star_of_eq_star q, Finsupp.sum, ← law, rep_apply_apply,
+  rfl⟩))))).elim fun c q ℓ ↦ by simpa [eq_star_of_eq_star q, Finsupp.sum, ← law, MonoidHom.apply_apply_eq_mul,
   star_highestVector] using (IsHolOfWeight.sum _ (h <| ℓ ∘L realPairWeil γ e ⟨1, ·⟩))
 
 lemma isAdelicHol_pairTheta {s' : n' → _} [WeilData E] {S T a b φ ψ v f k} [AutChar.HasWeight a γ φ]
     (h : v ∈ holomorphicData s s' o u γ e) [AutChar.HasWeight b e ψ] :
   IsAdelicHol o u (pairTheta S T a b (integrated _ v f) ⟨·, k⟩) := (by
-  simpa [← pairWeil_integrated S T a b, rep_apply_apply] using! h <|
+  simpa [← pairWeil_integrated S T a b, MonoidHom.apply_apply_eq_mul] using! h <|
     θ _ ∘L pairWeil _ _ a b ⟨·, k⟩ ∘L (integrated _).flip f)
 
 open Matrix.Norms.L2Operator in

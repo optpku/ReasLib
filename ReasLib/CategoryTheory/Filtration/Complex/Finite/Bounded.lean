@@ -2,12 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Filtration.Complex.FiniteCategory
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Quotient
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Basic
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -27,7 +35,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.DecreasingFilteredObject.Finite.Plus
+namespace CategoryTheory.FilteredObject.Finite.Plus
 
 namespace GradedPiece
 
@@ -38,24 +46,16 @@ variable (C : Type u) [_root_.CategoryTheory.Category.{v} C]
 finite filtered objects. -/
 @[stacks 05RZ "bounded-below finite filtered graded-piece cochain functor"]
 noncomputable abbrev cochain (p : ℤ) :
-    CochainComplex.Plus (DecreasingFilteredObject.Finite.category C) ⥤ CochainComplex.Plus C :=
-  (DecreasingFilteredObject.Finite.AssociatedGraded.functor C ⋙
+    CochainComplex.Plus (FilteredObject.Finite C ℤᵒᵖ) ⥤ CochainComplex.Plus C :=
+  (FilteredObject.Finite.AssociatedGraded.functor C ⋙
     GradedObject.eval p).mapCochainComplexPlus
-
-namespace cochain
-
-end cochain
 
 /-- Take the `p`-th associated-graded piece of a bounded-below finite filtered complex and pass
 it to the bounded-below homotopy category. -/
 @[stacks 05RZ "bounded-below finite filtered graded-piece homotopy functor"]
 noncomputable abbrev homotopy (p : ℤ) :
-    CochainComplex.Plus (DecreasingFilteredObject.Finite.category C) ⥤ HomotopyCategory.Plus C :=
+    CochainComplex.Plus (FilteredObject.Finite C ℤᵒᵖ) ⥤ HomotopyCategory.Plus C :=
   cochain C p ⋙ HomotopyCategory.Plus.quotient C
-
-namespace homotopy
-
-end homotopy
 
 end GradedPiece
 
@@ -67,24 +67,16 @@ variable (C : Type u) [_root_.CategoryTheory.Category.{v} C]
 /-- Forget finite filtrations degreewise on bounded-below cochain complexes. -/
 @[stacks 05RZ "bounded-below finite filtered forgetful cochain functor"]
 noncomputable abbrev cochain :
-    CochainComplex.Plus (DecreasingFilteredObject.Finite.category C) ⥤ CochainComplex.Plus C :=
-  (DecreasingFilteredObject.Finite.Forget.functor C).mapCochainComplexPlus
-
-namespace cochain
-
-end cochain
+    CochainComplex.Plus (FilteredObject.Finite C ℤᵒᵖ) ⥤ CochainComplex.Plus C :=
+  (FilteredObject.Finite.forget C ℤᵒᵖ).mapCochainComplexPlus
 
 /-- Forget finite filtrations on bounded-below cochain complexes and pass to the bounded-below
 homotopy category. -/
 @[stacks 05RZ "bounded-below finite filtered forgetful homotopy functor"]
 noncomputable abbrev homotopy :
-    CochainComplex.Plus (DecreasingFilteredObject.Finite.category C) ⥤ HomotopyCategory.Plus C :=
+    CochainComplex.Plus (FilteredObject.Finite C ℤᵒᵖ) ⥤ HomotopyCategory.Plus C :=
   cochain C ⋙ HomotopyCategory.Plus.quotient C
-
-namespace homotopy
-
-end homotopy
 
 end Forget
 
-end CategoryTheory.DecreasingFilteredObject.Finite.Plus
+end CategoryTheory.FilteredObject.Finite.Plus

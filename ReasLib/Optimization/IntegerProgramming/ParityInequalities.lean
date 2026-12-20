@@ -1,3 +1,8 @@
+/-
+Project credit: https://github.com/TropicalFatFish/ReasBook-integer-programming
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -50,8 +55,8 @@ private lemma zeroOneIndicator_spec {r : ℕ} (S : Finset (Fin r)) :
     rw [mem_zero_one_cube_iff]
     intro i
     by_cases hi : i ∈ S
-    · exact Or.inr (if_pos hi)
-    · exact Or.inl (if_neg hi)
+    · exact Or.inr (ite_eq_left hi)
+    · exact Or.inl (ite_eq_right hi)
   · constructor
     · -- Filtering the coordinates equal to one recovers exactly the support.
       ext i
@@ -73,14 +78,14 @@ private lemma oddParityCompletion_odd {k : ℕ} (S : Finset (Fin k)) :
     Odd (oddParityCompletion S).card := by
   by_cases hEven : Even S.card
   · -- In the even case, adjoining the new last coordinate flips parity.
-    rw [oddParityCompletion, if_pos hEven,
+    rw [oddParityCompletion, ite_eq_left hEven,
       Finset.card_insert_of_notMem, Finset.card_map]
     · exact hEven.add_one
     · intro hlast
       rcases Finset.mem_map.mp hlast with ⟨i, _, hi⟩
       exact i.castSucc_ne_last hi
   · -- In the odd case, the embedding preserves cardinality.
-    rw [oddParityCompletion, if_neg hEven, Finset.card_map]
+    rw [oddParityCompletion, ite_eq_right hEven, Finset.card_map]
     exact Nat.not_even_iff_odd.mp hEven
 
 /-- Odd-parity completion preserves membership at each embedded coordinate. -/

@@ -1,7 +1,11 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/EffectiveProfiles.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.DerivativeBounds
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Effective
-import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Quantitative
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.IteratedDeriv
 import ReasLib.Computability.PrimrecNat
 
 namespace OAI
@@ -36,14 +40,13 @@ lemma choose : Primrec₂ Nat.choose := by
   · exact (Nat.choose_eq_factorial_div_factorial h).symm
   · exact (Nat.choose_eq_zero_of_lt (by omega)).symm
 
-lemma rhoBound : Primrec Quantitative.rhoBound := by
-  exact Primrec.nat_mul.comp (Primrec.nat_factorial.comp (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id))
-    (Primrec.nat_pow.comp (Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id)
-      (Primrec.const 1)) Primrec.id)
+lemma rhoBound : Primrec expNegInvGlue.derivBound :=
+  Primrec.nat_mul.comp (Primrec.nat_pow.comp (Primrec.const 2) Primrec.id)
+    (Primrec.nat_factorial.comp (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id))
 
 lemma reciprocalBound {A : Type*} [Primcodable A] {q : A → ℕ} {B : A → ℕ → ℕ}
     (hq : Primrec q) (hB : Primrec₂ B) :
-    Primrec₂ (fun a r => Quantitative.reciprocalBound (q a) (B a) r) := by
+    Primrec₂ (fun a r => Real.reciprocalDerivBound (q a) (B a) r) := by
   let hr : Primrec (fun z : A × ℕ => z.2) := Primrec.snd
   let hfac := Primrec.nat_factorial.comp hr
   exact Primrec.nat_mul.comp
@@ -52,29 +55,29 @@ lemma reciprocalBound {A : Type*} [Primcodable A] {q : A → ℕ} {B : A → ℕ
     (Primrec.nat_pow.comp (Primrec.nat_add.comp (Primrec.const 1)
       ((sum_range hB).comp Primrec.fst (Primrec.succ.comp hr))) hr)
 
-lemma transitionInvBound : Primrec Quantitative.transitionInvBound := by
-  have hs : Primrec₂ (fun _ : ℕ => fun r : ℕ => 2 * Quantitative.rhoBound r) :=
+lemma transitionInvBound : Primrec expNegInvGlue.invDenomDerivBound := by
+  have hs : Primrec₂ (fun _ : ℕ => fun r : ℕ => 2 * expNegInvGlue.derivBound r) :=
     Primrec.nat_mul.comp (Primrec.const 2) (rhoBound.comp Primrec.snd)
   exact (reciprocalBound (Primrec.const 9 : Primrec (fun _ : ℕ => (9 : ℕ))) hs).comp
     Primrec.id Primrec.id
 
-lemma transitionBound : Primrec Quantitative.transitionBound := by
-  have hs : Primrec₂ (fun r i : ℕ => r.choose i * Quantitative.rhoBound i *
-      Quantitative.transitionInvBound (r - i)) :=
+lemma transitionBound : Primrec Real.smoothTransition.derivBound := by
+  have hs : Primrec₂ (fun r i : ℕ => r.choose i * expNegInvGlue.derivBound i *
+      expNegInvGlue.invDenomDerivBound (r - i)) :=
     Primrec.nat_mul.comp (Primrec.nat_mul.comp choose (rhoBound.comp Primrec.snd))
       (transitionInvBound.comp (Primrec.nat_sub.comp Primrec.fst Primrec.snd))
   exact (sum_range hs).comp Primrec.id Primrec.succ
 
 theorem profile_bound_programs :
     ∃ cρ cH : Program,
-      (∀ r : ℕ, Returns cρ r (Quantitative.rhoBound r) ∧
-        ∀ x : ℝ, ‖iteratedFDeriv ℝ r expNegInvGlue x‖ ≤ Quantitative.rhoBound r) ∧
-      (∀ r : ℕ, Returns cH r (Quantitative.transitionBound r) ∧
-        ∀ x : ℝ, ‖iteratedFDeriv ℝ r Real.smoothTransition x‖ ≤ Quantitative.transitionBound r) := by
-  obtain ⟨cρ, hρ⟩ := program_of_computable Quantitative.rhoBound rhoBound.to_comp
-  obtain ⟨cH, hH⟩ := program_of_computable Quantitative.transitionBound transitionBound.to_comp
-  exact ⟨cρ, cH, fun r => ⟨hρ r, Quantitative.rho_jet_bound r⟩,
-    fun r => ⟨hH r, Quantitative.transition_jet_bound r⟩⟩
+      (∀ r : ℕ, Returns cρ r (expNegInvGlue.derivBound r) ∧
+        ∀ x : ℝ, ‖iteratedFDeriv ℝ r expNegInvGlue x‖ ≤ expNegInvGlue.derivBound r) ∧
+      (∀ r : ℕ, Returns cH r (Real.smoothTransition.derivBound r) ∧
+        ∀ x : ℝ, ‖iteratedFDeriv ℝ r Real.smoothTransition x‖ ≤ Real.smoothTransition.derivBound r) := by
+  obtain ⟨cρ, hρ⟩ := program_of_computable expNegInvGlue.derivBound rhoBound.to_comp
+  obtain ⟨cH, hH⟩ := program_of_computable Real.smoothTransition.derivBound transitionBound.to_comp
+  exact ⟨cρ, cH, fun r => ⟨hρ r, expNegInvGlue.norm_iteratedFDeriv_le r⟩,
+    fun r => ⟨hH r, Real.smoothTransition.norm_iteratedFDeriv_le r⟩⟩
 
 end Effective
 end AlternatingNS

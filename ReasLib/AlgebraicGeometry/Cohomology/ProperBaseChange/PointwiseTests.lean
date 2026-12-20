@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.AlgebraicGeometry.Cohomology.ProjectiveLine.LineChernClass
 import ReasLib.AlgebraicGeometry.Cohomology.ProperBaseChange.FieldExtension
 

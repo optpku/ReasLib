@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FreeLoopClass
 
@@ -12,7 +18,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
 open Surgery.Topology Width
 
 variable {Q : Type*} [TopologicalSpace Q]
-
 
 def constantContractibleLoops : C(Q, DifferentialGeometry.Topology.contractibleLoop Q) :=
   ⟨fun q => ⟨DifferentialGeometry.Topology.FreeLoop.constants q, ContinuousMap.nullhomotopic_of_constant q⟩,
@@ -89,8 +94,7 @@ theorem rfs_essential_short_family (g : SmoothRiemannianMetric I Q) :
       (hshort.trans_le hellsigma)
     have hsq : loopLength g γ.1.toContinuousLoop ^ 2 ≤ ell ^ 2 := by
       nlinarith [loopLength_nonneg g γ.1.toContinuousLoop]
-    exact (leastArea_le_competitor g γ.1.toContinuousLoop γ.2
-      (γ.1.isLipschitz g) u).trans
+    exact (Geometry.DiskCompetitor.leastSpanningArea_le u).trans
       (hu.trans (mul_le_mul_of_nonneg_left hsq hK))
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Families

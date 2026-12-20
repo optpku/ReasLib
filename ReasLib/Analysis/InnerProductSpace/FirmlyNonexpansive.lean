@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -120,43 +121,43 @@ theorem _root_.lipschitzWith_one_of_firmlyNonexpansive {T : H → H} (hT : Firml
       exact sub_ne_zero.mpr hxy
     exact le_of_mul_le_mul_left hmul hnorm_pos
 
+/-- The two-point energy inequality characterizes firm nonexpansiveness. -/
+theorem firmlyNonexpansive_iff_norm_sq_add_residual_le {T : H → H} :
+    FirmlyNonexpansive T ↔ ∀ x y : H,
+      ‖T x - T y‖ ^ 2 + ‖(x - y) - (T x - T y)‖ ^ 2 ≤ ‖x - y‖ ^ 2 := by
+  rw [firmlyNonexpansive_iff_norm_sq_le_inner]
+  refine forall_congr' fun x => forall_congr' fun y => ?_
+  rw [norm_sub_sq_real (x - y), real_inner_comm (x - y)]
+  constructor <;> intro h <;> linarith
+
+/-- Firm nonexpansiveness lifts from component maps through any weighted
+Parseval identity. The coordinates need not be onto. -/
+theorem FirmlyNonexpansive.of_hasSum {ι : Type*} {K : Type v}
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K]
+    {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i) (p : ι → H →L[ℝ] K)
+    (hs : ∀ x, HasSum (fun i => w i * ‖p i x‖ ^ 2) (‖x‖ ^ 2))
+    {F : H → H} {A : ι → K → K} (hA : ∀ i, FirmlyNonexpansive (A i))
+    (hF : ∀ x i, p i (F x) = A i (p i x)) :
+    FirmlyNonexpansive F := by
+  refine firmlyNonexpansive_iff_norm_sq_add_residual_le.mpr fun x y => ?_
+  refine hasSum_le (fun i => ?_)
+    ((hs (F x - F y)).add (hs ((x - y) - (F x - F y)))) (hs (x - y))
+  simp only [map_sub, hF, ← mul_add]
+  exact mul_le_mul_of_nonneg_left
+    (firmlyNonexpansive_iff_norm_sq_add_residual_le.mp (hA i) _ _) (hw i)
+
+theorem FirmlyNonexpansive.norm_le {F : H → H}
+    (hF : FirmlyNonexpansive F) (h0 : F 0 = 0) (x : H) : ‖F x‖ ≤ ‖x‖ := by
+  simpa only [h0, sub_zero, NNReal.coe_one, one_mul] using
+    (lipschitzWith_one_of_firmlyNonexpansive hF).norm_sub_le x 0
+
 /-- For a firmly nonexpansive map, the squared distance to a fixed point decreases by at least
 the squared norm of the residual in one step. -/
 theorem FirmlyNonexpansive.norm_sq_add_residual_le
     {T : H → H} (hT : FirmlyNonexpansive T) {x z : H} (hz : T z = z) :
     ‖T x - z‖ ^ 2 + ‖T x - x‖ ^ 2 ≤ ‖x - z‖ ^ 2 := by
-  -- Rewrite the firm inequality against the fixed point `z` into a nonnegative cross term.
-  have hfirm : ‖T x - z‖ ^ 2 ≤ inner ℝ (T x - z) (x - z) := by
-    simpa [hz] using (firmlyNonexpansive_iff_norm_sq_le_inner.mp hT) x z
-  have hcross_nonneg : 0 ≤ inner ℝ (T x - z) (x - T x) := by
-    have hsplit :
-        inner ℝ (T x - z) (x - z) =
-          ‖T x - z‖ ^ 2 + inner ℝ (T x - z) (x - T x) := by
-      calc
-        inner ℝ (T x - z) (x - z) =
-            inner ℝ (T x - z) ((T x - z) + (x - T x)) := by
-              congr 2
-              abel_nf
-        _ = inner ℝ (T x - z) (T x - z) + inner ℝ (T x - z) (x - T x) := by
-              rw [inner_add_right]
-        _ = ‖T x - z‖ ^ 2 + inner ℝ (T x - z) (x - T x) := by
-              rw [real_inner_self_eq_norm_sq]
-    nlinarith [hfirm, hsplit]
-  -- Expanding `x - z = (x - T x) + (T x - z)` turns the cross-term sign into the distance drop.
-  have hexpand :
-      ‖x - z‖ ^ 2 =
-        ‖x - T x‖ ^ 2 + 2 * inner ℝ (x - T x) (T x - z) + ‖T x - z‖ ^ 2 := by
-    calc
-      ‖x - z‖ ^ 2 = ‖(x - T x) + (T x - z)‖ ^ 2 := by
-        congr 1
-        abel_nf
-      _ = ‖x - T x‖ ^ 2 + 2 * inner ℝ (x - T x) (T x - z) + ‖T x - z‖ ^ 2 := by
-        exact norm_add_sq_real (x - T x) (T x - z)
-  have hres : ‖x - T x‖ ^ 2 = ‖T x - x‖ ^ 2 := by
-    rw [norm_sub_rev]
-  have hcross_nonneg' : 0 ≤ inner ℝ (x - T x) (T x - z) := by
-    simpa [real_inner_comm] using hcross_nonneg
-  nlinarith [hcross_nonneg', hexpand, hres]
+  simpa only [hz, sub_sub_sub_cancel_right, norm_sub_rev (T x) x] using
+    firmlyNonexpansive_iff_norm_sq_add_residual_le.mp hT x z
 
 /-- The orthogonal projector onto a submodule admitting orthogonal projection in a real
 inner product space is firmly nonexpansive. -/
@@ -613,6 +614,28 @@ theorem firmlyNonexpansive_iff_norm_sq_le_inner_apply (T : H →L[ℝ] H) :
   · intro hT x y
     -- Applying the quadratic bound to `x - y` recovers the difference inequality.
     simpa [map_sub, real_inner_comm] using hT (x - y)
+
+/-- The spectrum on real eigenvectors of a firmly nonexpansive linear map
+lies in the closed unit interval. No completeness or symmetry is required. -/
+theorem FirmlyNonexpansive.eigenvalue_mem_Icc {T : H →L[ℝ] H}
+    (h : FirmlyNonexpansive T) {x : H} {μ : ℝ} (hx : T x = μ • x) (hne : x ≠ 0) :
+    μ ∈ Set.Icc (0 : ℝ) 1 := by
+  have hq := (firmlyNonexpansive_iff_norm_sq_le_inner_apply T).mp h x
+  rw [hx, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, real_inner_smul_right,
+    real_inner_self_eq_norm_sq] at hq
+  have hμ := (mul_le_mul_iff_of_pos_right (pow_pos (norm_pos_iff.mpr hne) 2)).mp hq
+  exact ⟨(sq_nonneg μ).trans hμ, by nlinarith [sq_nonneg (μ - 1)]⟩
+
+/-- The Gram operator of a contraction is firmly nonexpansive.
+It suffices to check the contraction estimate on the adjoint. -/
+theorem firmlyNonexpansive_adjoint_comp_self {K : Type v}
+    [NormedAddCommGroup K] [InnerProductSpace ℝ K] [CompleteSpace H] [CompleteSpace K]
+    (A : H →L[ℝ] K) (hA : ∀ y, ‖A.adjoint y‖ ≤ ‖y‖) :
+    FirmlyNonexpansive (A.adjoint.comp A) := by
+  refine (firmlyNonexpansive_iff_norm_sq_le_inner_apply _).mpr fun x => ?_
+  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.adjoint_inner_right,
+    real_inner_self_eq_norm_sq]
+  exact pow_le_pow_left₀ (norm_nonneg _) (hA (A x)) 2
 
 /-- The operator norm of `2T - Id` is at most one if and only if
 `‖T x‖² ≤ ⟪x, T x⟫` for every vector `x`. -/

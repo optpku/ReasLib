@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/VelocityNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.BaseNames
 
@@ -7,7 +11,7 @@ section VelocityNamesDevelopment
 
 open scoped BigOperators Topology ContDiff
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 variable {A : Type*} [Primcodable A]
 
@@ -85,11 +89,11 @@ lemma velocity_named : Named (fun z : ((Machine × List ℕ) × Fin 3) × Ration
   let P := ((Machine × List ℕ) × Fin 3) × RationalPoint
   have hq : Computable (fun z : P => z.2.1) := Computable.fst.comp Computable.snd
   let N : P → ℕ := fun z => z.2.1.num.natAbs+1
-  have hN : Computable N := Computable.succ.comp (Primrec.int_natAbs.to_comp.comp (Arithmetic.rat_num.to_comp.comp hq))
+  have hN : Computable N := Computable.succ.comp (Primrec.int_natAbs.to_comp.comp (Primrec.rat_num.to_comp.comp hq))
   have hterm : Named (fun z : P × ℕ => Profiles.pulse ((rationalPoint z.1.2).1 - z.2) *
       Construction.piece z.1.1.1.1 z.1.1.1.2 z.2 (rationalPoint z.1.2).2 z.1.1.2) := by
-    have hh := pulse_rational_named.comp (Arithmetic.rat_sub.to_comp.comp
-      (hq.comp Computable.fst) (Arithmetic.rat_natCast.to_comp.comp Computable.snd))
+    have hh := pulse_rational_named.comp (Primrec.rat_sub.to_comp.comp
+      (hq.comp Computable.fst) (Primrec.rat_nat.to_comp.comp Computable.snd))
     have hp := piece_named.comp
       ((((Computable.fst.comp (Computable.fst.comp Computable.fst)).pair Computable.snd).pair
         (Computable.snd.comp (Computable.fst.comp Computable.fst))).pair

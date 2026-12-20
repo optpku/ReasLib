@@ -2,12 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.Algebra.Homology.CochainComplex.Filtration.Stupid.Functor
+public import ReasLib.Algebra.Homology.CochainComplex.Filtration.Stupid
 public import ReasLib.CategoryTheory.Filtration.Complex.NegStage
 
 /-!
@@ -37,44 +44,32 @@ namespace Stage
 stupid filtration. -/
 @[stacks 0D8Z]
 abbrev obj (K : CochainComplex A ℤ) (p : ℤ) : CochainComplex A ℤ :=
-  K.stupidFiltration.stage p
+  HomologicalComplex.Filtered.Stage.complex K.stupidFiltration p
 
 /-- The canonical map from the `q`-stage to the `p`-stage for `p ≤ q`. -/
 @[stacks 0D8Z]
 noncomputable abbrev comparison (K : CochainComplex A ℤ) {p q : ℤ} (hpq : p ≤ q) :
     obj K q ⟶ obj K p :=
-  K.stupidFiltration.stageComparison hpq
+  HomologicalComplex.Filtered.Stage.comparison K.stupidFiltration hpq
 
 /-- The canonical inclusion of a brutal stage into the original cochain complex. -/
 @[stacks 0D8Z]
 noncomputable abbrev ι (K : CochainComplex A ℤ) (p : ℤ) : obj K p ⟶ K :=
-  K.stupidFiltration.stageInclusion p
-
-/-- The canonical identification of an active stage term with the corresponding term of `K`. -/
-noncomputable abbrev xIso (K : CochainComplex A ℤ) (p i : ℤ) (hpi : p ≤ i) :
-    (obj K p).X i ≅ K.X i :=
-  StupidFiltration.stageActiveIso K p i hpi
+  HomologicalComplex.Filtered.Stage.inclusion K.stupidFiltration p
 
 end Stage
 
 namespace Tower
 
-/-- The cutoff of the `n`th brutal truncation stage. -/
-abbrev index (n : ℕ) : ℤ := FilteredComplex.NegStage.index n
-
 /-- The `n`th brutal truncation stage, retaining degrees at least `-n`. -/
 @[stacks 0D8Z]
 abbrev obj (K : CochainComplex A ℤ) (n : ℕ) : CochainComplex A ℤ :=
-  FilteredComplex.NegStage.obj K.stupidFiltration n
+  (FilteredComplex.NegStage.functor.obj K.stupidFiltration).obj n
 
 /-- The inclusion of a brutal tower stage into the original complex. -/
 @[stacks 0D8Z]
 noncomputable abbrev ι (K : CochainComplex A ℤ) (n : ℕ) : obj K n ⟶ K :=
-  FilteredComplex.NegStage.ι K.stupidFiltration n
-
-namespace ToConst
-
-end ToConst
+  (FilteredComplex.NegStage.toUnderlying K.stupidFiltration).app n
 
 end Tower
 

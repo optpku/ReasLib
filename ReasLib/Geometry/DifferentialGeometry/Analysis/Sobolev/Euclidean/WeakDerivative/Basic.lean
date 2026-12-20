@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Restriction
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 
 noncomputable section
@@ -11,114 +18,42 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-theorem HasWeakPartialDeriv.congr_ae
-    {j : Fin d} {g f g' f' : E → ℝ} {Ω : Set E}
-    (h : HasWeakPartialDeriv (d := d) j g f Ω)
-    (hf : f =ᵐ[(volume : Measure E).restrict Ω] f')
-    (hg : g =ᵐ[(volume : Measure E).restrict Ω] g') :
-    HasWeakPartialDeriv (d := d) j g' f' Ω := by
-  intro φ hφ hφ_support hφ_sub
-  have h_lhs :
-      ∫ x in Ω, f' x * (fderiv ℝ φ x) (EuclideanSpace.single j 1) =
-        ∫ x in Ω, f x * (fderiv ℝ φ x) (EuclideanSpace.single j 1) := by
-    refine integral_congr_ae ?_
-    filter_upwards [hf] with x hx
-    rw [hx]
-  have h_rhs :
-      ∫ x in Ω, g' x * φ x = ∫ x in Ω, g x * φ x := by
-    refine integral_congr_ae ?_
-    filter_upwards [hg] with x hx
-    rw [hx]
-  rw [h_lhs, h_rhs]
-  exact h φ hφ hφ_support hφ_sub
+/-- Locality of weak derivatives. Local integrability on the smaller open set
+suffices, including when the derivative is singular near its boundary. -/
+theorem HasWeakPartialDeriv.ae_zero_on {Ω V : Set E} (hV : IsOpen V) (hVΩ : V ⊆ Ω)
+    {i : Fin d} {g u : E → ℝ} (hw : HasWeakPartialDeriv i g u Ω)
+    (hg : LocallyIntegrableOn g V volume) (hu : u =ᵐ[volume.restrict V] (fun _ => 0)) :
+    g =ᵐ[volume.restrict V] (fun _ => 0) := by
+  rw [Filter.EventuallyEq, ae_restrict_iff' hV.measurableSet]
+  apply hV.ae_eq_zero_of_integral_contDiff_smul_eq_zero hg
+  intro φ hφ hc hs
+  have h := hw.restrict hV hVΩ φ hφ hc hs
+  have hz : (fun x => u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1))
+      =ᵐ[volume.restrict V] (fun _ => 0) := by
+    filter_upwards [hu] with x hx
+    rw [hx, zero_mul]
+  rw [integral_congr_ae hz, integral_zero, eq_neg_iff_add_eq_zero, zero_add] at h
+  have hoff : ∀ x ∉ V, φ x • g x = 0 := fun x hx => by
+    rw [image_eq_zero_of_notMem_tsupport (fun h => hx (hs h)), zero_smul]
+  rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hoff]
+  simpa only [smul_eq_mul, mul_comm] using h
 
 omit [NeZero d] in
-theorem HasWeakPartialDeriv.const_smul
-    {j : Fin d} {g f : E → ℝ} {Ω : Set E}
-    (h : HasWeakPartialDeriv (d := d) j g f Ω) (c : ℝ) :
-    HasWeakPartialDeriv (d := d) j
-      (fun x => c • g x) (fun x => c • f x) Ω := by
-  intro φ hφ hφ_support hφ_sub
-  have h_base := h φ hφ hφ_support hφ_sub
-  have h_lhs :
-      ∫ x in Ω, (c • f x) * (fderiv ℝ φ x) (EuclideanSpace.single j 1) =
-        c * ∫ x in Ω, f x * (fderiv ℝ φ x) (EuclideanSpace.single j 1) := by
-    rw [← integral_const_mul]
-    refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    simp only [smul_eq_mul]
-    ring
-  have h_rhs :
-      ∫ x in Ω, (c • g x) * φ x = c * ∫ x in Ω, g x * φ x := by
-    rw [← integral_const_mul]
-    refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    simp only [smul_eq_mul]
-    ring
-  rw [h_lhs, h_rhs, h_base, mul_neg]
+theorem HasWeakPartialDeriv.ae_zero_off {Ω K : Set E} (hΩ : IsOpen Ω) (hK : IsClosed K)
+    {i : Fin d} {g u : E → ℝ} (hw : HasWeakPartialDeriv i g u Ω)
+    (hg : LocallyIntegrable g (volume.restrict Ω))
+    (hu : ∀ᵐ x ∂volume.restrict Ω, x ∉ K → u x = 0) :
+    ∀ᵐ x ∂volume.restrict Ω, x ∉ K → g x = 0 := by
+  rw [← ae_restrict_sdiff_iff hK.measurableSet] at hu ⊢
+  exact hw.ae_zero_on (hΩ.sdiff hK) Set.sdiff_subset
+    ((locallyIntegrableOn_of_locallyIntegrable_restrict hg).mono_set Set.sdiff_subset) hu
 
 omit [NeZero d] in
-theorem HasWeakPartialDeriv.add
-    {j : Fin d} {f₁ f₂ g₁ g₂ : E → ℝ} {Ω : Set E}
-    (h₁ : HasWeakPartialDeriv (d := d) j g₁ f₁ Ω)
-    (h₂ : HasWeakPartialDeriv (d := d) j g₂ f₂ Ω)
-    (hf₁ : LocallyIntegrable f₁ ((volume : Measure E).restrict Ω))
-    (hf₂ : LocallyIntegrable f₂ ((volume : Measure E).restrict Ω))
-    (hg₁ : LocallyIntegrable g₁ ((volume : Measure E).restrict Ω))
-    (hg₂ : LocallyIntegrable g₂ ((volume : Measure E).restrict Ω)) :
-    HasWeakPartialDeriv (d := d) j (g₁ + g₂) (f₁ + f₂) Ω := by
-  intro φ hφ_smooth hφ_support hφ_sub
-  have heq₁ := h₁ φ hφ_smooth hφ_support hφ_sub
-  have heq₂ := h₂ φ hφ_smooth hφ_support hφ_sub
-  have hint_f₁ : Integrable
-      (fun x => f₁ x * (fderiv ℝ φ x) (EuclideanSpace.single j 1))
-      ((volume : Measure E).restrict Ω) := by
-    have h := hf₁.integrable_smul_right_of_hasCompactSupport
-      (hg := (hφ_smooth.continuous_fderiv (by simp)).clm_apply
-        continuous_const)
-      (h'g := hφ_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1))
-    simpa [smul_eq_mul] using h
-  have hint_f₂ : Integrable
-      (fun x => f₂ x * (fderiv ℝ φ x) (EuclideanSpace.single j 1))
-      ((volume : Measure E).restrict Ω) := by
-    have h := hf₂.integrable_smul_right_of_hasCompactSupport
-      (hg := (hφ_smooth.continuous_fderiv (by simp)).clm_apply
-        continuous_const)
-      (h'g := hφ_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1))
-    simpa [smul_eq_mul] using h
-  have hint_g₁ : Integrable (fun x => g₁ x * φ x)
-      ((volume : Measure E).restrict Ω) := by
-    have h := hg₁.integrable_smul_right_of_hasCompactSupport
-      (hg := hφ_smooth.continuous) (h'g := hφ_support)
-    simpa [smul_eq_mul] using h
-  have hint_g₂ : Integrable (fun x => g₂ x * φ x)
-      ((volume : Measure E).restrict Ω) := by
-    have h := hg₂.integrable_smul_right_of_hasCompactSupport
-      (hg := hφ_smooth.continuous) (h'g := hφ_support)
-    simpa [smul_eq_mul] using h
-  have h_lhs :
-      ∫ x in Ω, (f₁ + f₂) x * (fderiv ℝ φ x) (EuclideanSpace.single j 1) =
-        (∫ x in Ω, f₁ x * (fderiv ℝ φ x) (EuclideanSpace.single j 1)) +
-          ∫ x in Ω, f₂ x * (fderiv ℝ φ x) (EuclideanSpace.single j 1) := by
-    have h_eq : (fun x => (f₁ + f₂) x *
-        (fderiv ℝ φ x) (EuclideanSpace.single j 1)) =
-      fun x => f₁ x * (fderiv ℝ φ x) (EuclideanSpace.single j 1) +
-        f₂ x * (fderiv ℝ φ x) (EuclideanSpace.single j 1) := by
-      ext x
-      change (f₁ x + f₂ x) * (fderiv ℝ φ x) (EuclideanSpace.single j 1) =
-        f₁ x * (fderiv ℝ φ x) (EuclideanSpace.single j 1) +
-          f₂ x * (fderiv ℝ φ x) (EuclideanSpace.single j 1)
-      ring
-    rw [h_eq, integral_add hint_f₁ hint_f₂]
-  rw [h_lhs]
-  have h_rhs :
-      ∫ x in Ω, (g₁ + g₂) x * φ x =
-        (∫ x in Ω, g₁ x * φ x) + ∫ x in Ω, g₂ x * φ x := by
-    have h_eq : (fun x => (g₁ + g₂) x * φ x) =
-      fun x => g₁ x * φ x + g₂ x * φ x := by
-      ext x
-      change (g₁ x + g₂ x) * φ x = g₁ x * φ x + g₂ x * φ x
-      ring
-    rw [h_eq, integral_add hint_g₁ hint_g₂]
-  rw [h_rhs, neg_add]
-  linarith
+theorem HasWeakPartialDeriv.lp_const_smul {j : Fin d} {Ω : Set E} {p q : ENNReal}
+    {g : Lp ℝ p (volume.restrict Ω)} {f : Lp ℝ q (volume.restrict Ω)}
+    (h : HasWeakPartialDeriv j g f Ω) (c : ℝ) :
+    HasWeakPartialDeriv j (c • g : Lp ℝ p (volume.restrict Ω))
+      (c • f : Lp ℝ q (volume.restrict Ω)) Ω :=
+  (h.const_smul c).congr_ae (Lp.coeFn_smul c f).symm (Lp.coeFn_smul c g).symm
 
 end DeGiorgi

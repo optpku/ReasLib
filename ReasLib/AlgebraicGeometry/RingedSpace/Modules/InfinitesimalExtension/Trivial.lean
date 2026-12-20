@@ -2,15 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.UnderlyingSheaf
 public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Trivialization
-public import ReasLib.AlgebraicGeometry.RingedSpace.Modules.InfinitesimalExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
 
 /-!
 # Trivial infinitesimal extensions along a chosen trivialization

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.H5
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.RemainderLadder
 
@@ -38,29 +44,29 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-def HasEnergyLadderAbsorptionConstants (g : SmoothRiemannianMetric I M) (A B : ℝ) : Prop :=
+def HasEnergyLadderAbsorptionConstants (g g_bg : SmoothRiemannianMetric I M) (A B : ℝ) : Prop :=
   0 ≤ A ∧ 0 ≤ B ∧
     (∃ C2 Kr23 Kr13 K2 : ℝ,
-      HasGalerkinEnergyThreeBound (I := I) (M := M) g C2 Kr23 Kr13 K2 ∧
+      HasGalerkinEnergyThreeBound (I := I) (M := M) g g_bg C2 Kr23 Kr13 K2 ∧
         C2 * K2 ≤ A ∧ Kr23 + Kr13 ≤ B) ∧
     (∃ C3 Kr24 Kr14 K3 : ℝ,
-      HasGalerkinEnergyFourBound (I := I) (M := M) g C3 Kr24 Kr14 K3 ∧
+      HasGalerkinEnergyFourBound (I := I) (M := M) g g_bg C3 Kr24 Kr14 K3 ∧
         C3 * K3 ≤ A ∧ Kr24 + Kr14 ≤ B) ∧
     (∃ C4 Kr25 Kr15 K4 : ℝ,
-      HasGalerkinEnergyFiveBound (I := I) (M := M) g C4 Kr25 Kr15 K4 ∧
+      HasGalerkinEnergyFiveBound (I := I) (M := M) g g_bg C4 Kr25 Kr15 K4 ∧
         C4 * K4 ≤ A ∧ Kr25 + Kr15 ≤ B) ∧
-    ∃ κ : ℝ, HasDeTurckRemainderAllOrderLadderBound (I := I) (M := M) g κ ∧ κ ≤ A
+    ∃ κ : ℝ, HasDeTurckRemainderAllOrderLadderBound (I := I) (M := M) g g_bg κ ∧ κ ≤ A
 
 theorem exists_energy_ladder_absorption_constants (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstants (I := I) (M := M) g A B := by
+    (g g_bg : SmoothRiemannianMetric I M) :
+    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstants (I := I) (M := M) g g_bg A B := by
   obtain ⟨C2, Kr23, Kr13, K2, h2⟩ :=
-    exists_galerkin_energy_three_bound_parameters (I := I) (M := M) hDim g
+    exists_galerkin_energy_three_bound_parameters (I := I) (M := M) hDim g g_bg
   obtain ⟨C3, Kr24, Kr14, K3, h3⟩ :=
-    exists_galerkin_energy_four_bound_parameters (I := I) (M := M) hDim g
+    exists_galerkin_energy_four_bound_parameters (I := I) (M := M) hDim g g_bg
   obtain ⟨C4, Kr25, Kr15, K4, h4⟩ :=
-    exists_galerkin_energy_five_bound_parameters (I := I) (M := M) hDim g
-  obtain ⟨κ, hκ⟩ := exists_deTurck_remainder_all_order_ladder_bound_parameters (I := I) (M := M) hDim g
+    exists_galerkin_energy_five_bound_parameters (I := I) (M := M) hDim g g_bg
+  obtain ⟨κ, hκ⟩ := exists_deTurck_remainder_all_order_ladder_bound_parameters (I := I) (M := M) hDim g g_bg
   let A : ℝ := C2 * K2 + C3 * K3 + C4 * K4 + κ
   let B : ℝ := (Kr23 + Kr13) + (Kr24 + Kr14) + (Kr25 + Kr15)
   have hC2K2 : 0 ≤ C2 * K2 := mul_nonneg h2.1 h2.2.2.2.1

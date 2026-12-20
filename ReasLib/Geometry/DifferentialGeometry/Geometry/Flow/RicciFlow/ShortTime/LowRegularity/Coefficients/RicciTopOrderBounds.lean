@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.LowerScale
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
 
@@ -58,7 +64,7 @@ private theorem operatorFieldComposition_permutation_eq_reindexCoefficient
       Φ.toSection x) (slotPermCLM (I := I) ρ x D) = _
   rw [slotPermCLM_apply]
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem riemannianFiberNormSq_permutation_left
     (g : SmoothRiemannianMetric I M) {d : ℕ}
     (ρ : Equiv.Perm (Fin d)) (S : SmoothCcTensor g d d) (x : M) :
@@ -96,7 +102,7 @@ private theorem connectionDifferenceLowOrderOperator_decomposition
               permCoeff (I := I) (M := M) g
                 (Equiv.swap (1 : Fin 3) 2)))) := rfl
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_uniform_riemannianFiberNormSq_ricciConnectionPrincipalCoefficient_le :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ (g gm : SmoothRiemannianMetric I M)
@@ -124,10 +130,10 @@ theorem exists_uniform_riemannianFiberNormSq_ricciConnectionPrincipalCoefficient
     (metricComparisonEndomorphismField (I := I) (M := M) g gm) 0 x
   simp only [iteratedCovGrad_zero, Nat.add_zero, Nat.reduceAdd] at hslot
   have hbase :
-      endoSlotZeroCcTensor (I := I) (M := M) g 0
+      slotInsertEndoCc (I := I) (M := M) g 0
           (metricComparisonEndomorphismField (I := I) (M := M) g gm) =
         sharpFlatEndoCc (I := I) g gm :=
-    (sharpFlatEndoCc_eq_slotInsert_fullRaised
+    (sharpFlatEndoCc_eq_slotInsert
       (I := I) (M := M) g gm).symm
   rw [hbase] at hslot
   have hE :
@@ -278,7 +284,7 @@ theorem exists_ricciConnectionDifferenceTopOrderCoefficient_path_riemannianFiber
   let gm := metricPerturbationPath (I := I) g T 0 hTδ hδZ s
   let P := convexPerturbation (I := I) g T 0 s
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le (by norm_num)
-  have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
+  have hsmem : s ∈ metricPerturbationPathDomain δ δ :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       gm.inner y v w =

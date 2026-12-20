@@ -1,6 +1,12 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/EffectiveProfiles.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.EffectiveDerivatives
 import ReasLib.Computability.Primrec.IntArithmetic
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -14,28 +20,27 @@ noncomputable section
 
 namespace EffectiveProfiles
 open CertifiedReal RecursiveArithmetic ProfileJets
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 theorem rho : Effective (fun q : ℚ => expNegInvGlue (q : ℝ)) := by
   have h := (rational (q := fun q : ℚ => -q⁻¹) (by fun_prop)).exp
-  exact ((constant 0).ite h (ratLE.comp Primrec.id (Primrec.const 0))).congr
+  exact ((constant 0).ite h (Primrec.rat_le.comp Primrec.id (Primrec.const 0))).congr
     (fun q => by simp [expNegInvGlue])
 
-theorem rhoTerm (k : ℕ) : Effective (fun q : ℚ => ProfileJets.rhoTerm k (q : ℝ)) := by
+theorem invPowMul (k : ℕ) : Effective (fun q : ℚ => expNegInvGlue.invPowMul k (q : ℝ)) := by
   have h := (rational (q := fun q : ℚ => q⁻¹^k) (by fun_prop)).mul rho
-  exact h.congr (fun q => by simp [ProfileJets.rhoTerm])
+  exact h.congr (fun q => by simp [expNegInvGlue.invPowMul])
 
-theorem denomInv (k : ℕ) : Effective (fun q : ℚ => ProfileJets.denomInv k (q : ℝ)) := by
+theorem invDenomPow (k : ℕ) : Effective (fun q : ℚ => expNegInvGlue.invDenomPow k (q : ℝ)) := by
   have h := rho.add (rho.comp (g := fun q : ℚ => 1-q) (by fun_prop))
   have h' := h.inv (fun q => by
     simpa only [Rat.cast_sub,Rat.cast_one] using (Real.smoothTransition.pos_denom (q : ℝ)).ne')
-  exact (h'.pow (Computable.const k)).congr (fun q => by simp [ProfileJets.denomInv])
+  exact (h'.pow (Computable.const k)).congr (fun q => by simp [expNegInvGlue.invDenomPow, expNegInvGlue.denom])
 
 theorem factor (f : Factor) : Effective (fun q : ℚ => evalFactor f (q : ℝ)) := by
   have ha : Computable (fun q : ℚ => (f.2.1 : ℚ)*q+f.2.2.1) := by fun_prop
   cases hf : f.1
-  · exact ((rhoTerm f.2.2.2).comp ha).congr (fun q => by simp [evalFactor,hf])
-  · exact ((denomInv f.2.2.2).comp ha).congr (fun q => by simp [evalFactor,hf])
+  · exact ((invPowMul f.2.2.2).comp ha).congr (fun q => by simp [evalFactor,hf])
+  · exact ((invDenomPow f.2.2.2).comp ha).congr (fun q => by simp [evalFactor,hf])
 
 theorem product (l : List Factor) : Effective (fun q : ℚ => evalProduct l (q : ℝ)) := by
   induction l with
@@ -161,14 +166,10 @@ end CompilerPlanar
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus RecursiveArithmetic CompilerPlanar
 open scoped ContDiff
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 attribute [local instance] OAI.PeriodicLattice.validInputDec
 
 attribute [local instance] OAI.PeriodicLattice.validInputCode
-
-@[fun_prop] theorem rat_natFloor : Primrec (fun q : ℚ => ⌊q⌋₊) :=
-  (Primrec.int_toNat.comp rat_floor).of_eq (fun q => Int.floor_toNat q)
 
 def qepsilon (d : Input) (n : ℕ) : ℚ := ((radix d : ℚ)^Scales.exponent d.word.length n)⁻¹
 def qbeta (d : Input) (n : ℕ) : ℚ := if n=0 then 1/4 else qepsilon d n
@@ -177,9 +178,9 @@ def qbeta (d : Input) (n : ℕ) : ℚ := if n=0 then 1/4 else qepsilon d n
 @[simp] theorem cast_qbeta (d : Input) (n : ℕ) :
     (qbeta d n : ℝ) = Scales.beta (radix d) d.word.length n := by simp [qbeta,Scales.beta]; split_ifs <;> simp
 @[fun_prop] theorem qepsilon_recursive : Primrec (fun p : Input × ℕ => qepsilon p.1 p.2) := by
-  have hb := ratNat.comp (radix_primrec.comp (Primrec.fst : Primrec (Prod.fst : Input × ℕ → Input)))
-  have he := Scales.exponent_primrec.comp ((listLength.comp (inputWord.comp (Primrec.fst : Primrec (Prod.fst : Input × ℕ → Input)))).pair Primrec.snd)
-  exact (ratInv.comp (rat_pow.comp (hb.pair he))).of_eq (fun _ => rfl)
+  have hb := Primrec.rat_nat.comp (radix_primrec.comp (Primrec.fst : Primrec (Prod.fst : Input × ℕ → Input)))
+  have he := Scales.exponent_primrec.comp ((Primrec.list_length.comp (inputWord.comp (Primrec.fst : Primrec (Prod.fst : Input × ℕ → Input)))).pair Primrec.snd)
+  exact (Primrec.rat_inv.comp (Primrec.rat_pow_pair.comp (hb.pair he))).of_eq (fun _ => rfl)
 @[fun_prop] theorem qbeta_recursive : Primrec (fun p : Input × ℕ => qbeta p.1 p.2) := by
   exact Primrec.ite (Primrec.eq.comp Primrec.snd (Primrec.const 0)) (Primrec.const (1/4)) qepsilon_recursive
 
@@ -188,14 +189,14 @@ theorem selector_effective {A : Type*} [Primcodable A] {e : A → ℚ} {c : A ×
     Effective (fun p : A × ℚ => Profiles.selector (e p.1) (fun j => (c (p.1,j):ℝ)) p.2) := by
   let z : A × ℚ → ℚ := fun p => (p.2-1/2)/(e p.1)
   have hz : Computable z := by
-    have hs := rat_sub.to_comp.comp ((Computable.snd : Computable (Prod.snd : A × ℚ → ℚ)).pair (Computable.const (1/2 : ℚ)))
-    exact (rat_div.to_comp.comp (hs.pair (he.comp Computable.fst))).of_eq (fun _ => rfl)
+    have hs := Primrec.rat_sub_pair.to_comp.comp ((Computable.snd : Computable (Prod.snd : A × ℚ → ℚ)).pair (Computable.const (1/2 : ℚ)))
+    exact (Primrec.rat_div_pair.to_comp.comp (hs.pair (he.comp Computable.fst))).of_eq (fun _ => rfl)
   let j : A × ℚ → ℤ := fun p => ⌊z p+1/2⌋
   have hj : Computable j := by
-    exact (rat_floor.to_comp.comp (rat_add.to_comp.comp (hz.pair (Computable.const (1/2 : ℚ))))).of_eq (fun _ => rfl)
+    exact (Primrec.rat_floor.to_comp.comp (Primrec.rat_add_pair.to_comp.comp (hz.pair (Computable.const (1/2 : ℚ))))).of_eq (fun _ => rfl)
   have hcoeff := rational (hc.comp (Computable.fst.pair hj))
   have hb : Computable (fun p : A × ℚ => z p - j p) := by
-    exact (rat_sub.to_comp.comp (hz.pair (ratInt.to_comp.comp hj))).of_eq (fun _ => rfl)
+    exact (Primrec.rat_sub_pair.to_comp.comp (hz.pair (Primrec.rat_int.to_comp.comp hj))).of_eq (fun _ => rfl)
   exact (hcoeff.mul (EffectiveProfiles.bump.comp hb)).congr (fun p => by
     have hl : (j p : ℝ) ≤ (z p : ℝ)+1/2 := by
       dsimp only [j]
@@ -238,7 +239,7 @@ theorem next_selector : Effective (fun p : SlotPoint => Profiles.selector
   have hc : Computable (fun p : (Input × ℕ) × ℤ => (nextTable p.1.1 p.1.2 p.2 : ℚ)) := by
     have ha : Primrec (fun p : (Input × ℕ) × ℤ => (p.1.1,p.1.2,p.2)) :=
       (Primrec.fst.comp Primrec.fst).pair ((Primrec.snd.comp Primrec.fst).pair Primrec.snd)
-    exact ((ratNat.comp (nextTable_recursive.comp ha)).of_eq (fun _ => rfl)).to_comp
+    exact ((Primrec.rat_nat.comp (nextTable_recursive.comp ha)).of_eq (fun _ => rfl)).to_comp
   have h := selector_effective qepsilon_recursive.to_comp hc
   exact (h.comp (g := fun p : SlotPoint => ((p.1,p.2.1),p.2.2)) (by fun_prop)).congr (fun p => by simp)
 
@@ -254,7 +255,7 @@ theorem coeff_a : Effective (fun p : SlotPoint => (Planar.coefficients (radix p.
 theorem coeff_b : Effective (fun p : SlotPoint => (Planar.coefficients (radix p.1) p.1.word.length (loadingCode p.1)
     (fun n j => nextTable p.1 n j) (fun n j => if haltTable p.1 n j then 1 else 0) p.2.1 p.2.2).2) := by
   have hload := (rational ((qepsilon_recursive.comp (Primrec.fst.pair (Primrec.const 0) : Primrec (fun p : SlotPoint => (p.1,0)))).to_comp)).mul
-    (rational ((ratNat.comp (loadingCode_primrec.comp (Primrec.fst : Primrec (Prod.fst : SlotPoint → Input)))).to_comp))
+    (rational ((Primrec.rat_nat.comp (loadingCode_primrec.comp (Primrec.fst : Primrec (Prod.fst : SlotPoint → Input)))).to_comp))
   have he := rational (q := fun p : SlotPoint => qepsilon p.1 (p.2.1+1)) (qepsilon_recursive.comp slotNext_recursive).to_comp
   have hslot := he.mul next_selector
   have h := hload.ite (hslot.comp (g := fun p : SlotPoint => (p.1,p.2.1-1,p.2.2)) slotPrev_recursive.to_comp)
@@ -270,11 +271,11 @@ private theorem slot_value (d : Input) (p : BiPoint) :
   · dsimp only [time]; exact_mod_cast (Nat.lt_floor_add_one (max p.1 0)).le
 
 private theorem pointSlot_recursive : Computable (fun p : ValidInput × BiPoint => (p.1.1,⌊max p.2.1 0⌋₊,p.2.2)) := by
-  have ht := ratMax.comp ((Primrec.fst.comp (Primrec.snd : Primrec (Prod.snd : ValidInput × BiPoint → BiPoint))).pair (Primrec.const 0))
-  exact ((validData_recursive.comp Primrec.fst).pair ((rat_natFloor.comp ht).pair (Primrec.snd.comp Primrec.snd))).to_comp
+  have ht := Primrec.rat_max_pair.comp ((Primrec.fst.comp (Primrec.snd : Primrec (Prod.snd : ValidInput × BiPoint → BiPoint))).pair (Primrec.const 0))
+  exact ((validData_recursive.comp Primrec.fst).pair ((Primrec.rat_natFloor.comp ht).pair (Primrec.snd.comp Primrec.snd))).to_comp
 private theorem pointPulse_recursive : Computable (fun p : ValidInput × BiPoint => max p.2.1 0 - (⌊max p.2.1 0⌋₊:ℚ)) := by
-  have ht := ratMax.comp ((Primrec.fst.comp (Primrec.snd : Primrec (Prod.snd : ValidInput × BiPoint → BiPoint))).pair (Primrec.const 0))
-  exact ((rat_sub.comp (ht.pair (ratNat.comp (rat_natFloor.comp ht)))).of_eq (fun _ => rfl)).to_comp
+  have ht := Primrec.rat_max_pair.comp ((Primrec.fst.comp (Primrec.snd : Primrec (Prod.snd : ValidInput × BiPoint → BiPoint))).pair (Primrec.const 0))
+  exact ((Primrec.rat_sub_pair.comp (ht.pair (Primrec.rat_nat.comp (Primrec.rat_natFloor.comp ht)))).of_eq (fun _ => rfl)).to_comp
 
 theorem a_base : Effective (fun p : ValidInput × BiPoint => biValue (FluidLift.a p.1.1) p.2) := by
   have ha := pointSlot_recursive

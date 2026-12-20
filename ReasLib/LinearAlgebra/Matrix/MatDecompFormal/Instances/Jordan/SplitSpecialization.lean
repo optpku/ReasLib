@@ -2,8 +2,9 @@
 Copyright (c) 2026 Zichen Wang, Wanli Ma. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
+Source: https://github.com/wl-ma/MatDecompFormal
 -/
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Jordan.Generalized
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Jordan.GeneralizedExistence
 

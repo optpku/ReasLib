@@ -2,12 +2,13 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
-public import Mathlib.Data.Sign.Basic
+public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.Ring
 
@@ -212,11 +213,11 @@ lemma parityBalance_Icc_mem_signTypeRange
       _ = (-1 : ℤ) ^ (a : ℕ) * (if Even ((b : ℕ) + 1 - (a : ℕ)) then 0 else 1) := hnat
   rcases Nat.even_or_odd ((b : ℕ) + 1 - (a : ℕ)) with hlenEven | hlenOdd
   · -- Even-length intervals contribute total sum `0`.
-    rw [if_pos hlenEven] at hbalance
+    rw [ite_eq_left hlenEven] at hbalance
     refine ⟨0, ?_⟩
     simp [hbalance]
   · -- Odd-length intervals contribute the sign of the starting parity.
-    rw [if_neg (Nat.not_even_iff_odd.2 hlenOdd)] at hbalance
+    rw [ite_eq_right (Nat.not_even_iff_odd.2 hlenOdd)] at hbalance
     rcases Nat.even_or_odd (a : ℕ) with haEven | haOdd
     · refine ⟨1, ?_⟩
       rw [haEven.neg_one_pow] at hbalance

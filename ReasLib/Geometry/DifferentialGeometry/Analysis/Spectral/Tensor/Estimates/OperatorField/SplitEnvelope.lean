@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.ApplicationJetWindow
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
@@ -47,7 +53,7 @@ private theorem iteratedCovGrad2_jet_le
         = ∑ l ∈ Finset.range n,
             ‖iteratedCovGrad (I := I) g 0 s (2 + l) U‖ :=
       Finset.sum_congr rfl
-        (fun l _ => iteratedCovGrad_comp_norm (I := I) (M := M) g s 2 l U)
+        (fun l _ => Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 s 2 l U)
     _ ≤ ∑ i ∈ Finset.range (2 + n),
             ‖iteratedCovGrad (I := I) g 0 s i U‖ := by
       rw [Finset.sum_range_add
@@ -86,7 +92,7 @@ theorem operatorFieldApplication_split_env
       (I := I) (M := M) g (s + 2) 0 c (s + 2) j
   refine ⟨fun k => Csp k *
     (∑ j ∈ Finset.range (k + 2),
-      Real.sqrt (operatorFieldApplicationGdiag (E := E) j * Cg j)) * (Cin (k + 3) + 1), ?_, ?_⟩
+      Real.sqrt (diagonalGridGrowthFactor (E := E) j * Cg j)) * (Cin (k + 3) + 1), ?_, ?_⟩
   · intro k
     refine mul_nonneg (mul_nonneg (hCsp k)
       (Finset.sum_nonneg (fun _ _ => Real.sqrt_nonneg _))) ?_
@@ -113,7 +119,7 @@ theorem operatorFieldApplication_split_env
   have hterm : ∀ j ∈ Finset.range (k + 2),
       ‖iteratedCovGrad (I := I) g 0 c j
           (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ≤
-        Real.sqrt (operatorFieldApplicationGdiag (E := E) j * Cg j) *
+        Real.sqrt (diagonalGridGrowthFactor (E := E) j * Cg j) *
           (A * (Cin (k + 3) * N) + B * Λ) := by
     intro j hj
     have hjk : j + 1 ≤ k + 2 := Nat.succ_le_of_lt (Finset.mem_range.mp hj)
@@ -145,29 +151,28 @@ theorem operatorFieldApplication_split_env
     have hquad :
         ‖iteratedCovGrad (I := I) g 0 c j
             (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ^ 2 ≤
-          (operatorFieldApplicationGdiag (E := E) j * Cg j) *
+          (diagonalGridGrowthFactor (E := E) j * Cg j) *
             (A * (Cin (k + 3) * N) + B * Λ) ^ 2 := by
       refine le_trans ?_ (le_of_eq (by ring :
-        operatorFieldApplicationGdiag (E := E) j * (Cg j * (A * (Cin (k + 3) * N) + B * Λ) ^ 2) =
-          (operatorFieldApplicationGdiag (E := E) j * Cg j) *
+        diagonalGridGrowthFactor (E := E) j * (Cg j * (A * (Cin (k + 3) * N) + B * Λ) ^ 2) =
+          (diagonalGridGrowthFactor (E := E) j * Cg j) *
             (A * (Cin (k + 3) * N) + B * Λ) ^ 2))
       refine le_trans ?_ (mul_le_mul_of_nonneg_left (hbnd.trans hinner)
-        (operatorFieldApplicationGdiag_nonneg (E := E) j))
+        (diagonalGridGrowthFactor_nonneg (E := E) j))
       rw [← MeasureTheory.integral_const_mul]
       exact normSq_le_integral_of_pointwise_fiberNormSq_le_rs
         (I := I) (M := M) g 0 (c + j) _ _ (hint.const_mul _)
-        (fun x => operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le
-          (I := I) (M := M) g (s + 2) c Φ W j x)
+        (fun x => riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le g j 0 (s + 2) c Φ W x)
     refine le_of_sq_le_sq ?_ (mul_nonneg (Real.sqrt_nonneg _) hXnn)
     rw [mul_pow, Real.sq_sqrt
-      (mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j) (hCg j))]
+      (mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) j) (hCg j))]
     exact hquad
   have hsum :
       ∑ j ∈ Finset.range (k + 2),
           ‖iteratedCovGrad (I := I) g 0 c j
             (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ ≤
         (∑ j ∈ Finset.range (k + 2),
-          Real.sqrt (operatorFieldApplicationGdiag (E := E) j * Cg j)) *
+          Real.sqrt (diagonalGridGrowthFactor (E := E) j * Cg j)) *
           (A * (Cin (k + 3) * N) + B * Λ) := by
     rw [Finset.sum_mul]
     exact Finset.sum_le_sum hterm
@@ -182,14 +187,14 @@ theorem operatorFieldApplication_split_env
     exact h
   have hSnn : (0 : ℝ) ≤
       ∑ j ∈ Finset.range (k + 2),
-        Real.sqrt (operatorFieldApplicationGdiag (E := E) j * Cg j) :=
+        Real.sqrt (diagonalGridGrowthFactor (E := E) j * Cg j) :=
     Finset.sum_nonneg (fun _ _ => Real.sqrt_nonneg _)
   have hfin :
       (∑ j ∈ Finset.range (k + 2),
-          Real.sqrt (operatorFieldApplicationGdiag (E := E) j * Cg j)) *
+          Real.sqrt (diagonalGridGrowthFactor (E := E) j * Cg j)) *
         (A * (Cin (k + 3) * N) + B * Λ) ≤
       (∑ j ∈ Finset.range (k + 2),
-          Real.sqrt (operatorFieldApplicationGdiag (E := E) j * Cg j)) *
+          Real.sqrt (diagonalGridGrowthFactor (E := E) j * Cg j)) *
         ((Cin (k + 3) + 1) * (A * N + B * Λ)) := by
     refine mul_le_mul_of_nonneg_left ?_ hSnn
     nlinarith only [mul_nonneg hA hNnn,
@@ -201,15 +206,15 @@ theorem operatorFieldApplication_split_env
             ‖iteratedCovGrad (I := I) g 0 c j
               (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ W)‖ := hspY
     _ ≤ Csp k * ((∑ j ∈ Finset.range (k + 2),
-          Real.sqrt (operatorFieldApplicationGdiag (E := E) j * Cg j)) *
+          Real.sqrt (diagonalGridGrowthFactor (E := E) j * Cg j)) *
         (A * (Cin (k + 3) * N) + B * Λ)) :=
       mul_le_mul_of_nonneg_left hsum (hCsp k)
     _ ≤ Csp k * ((∑ j ∈ Finset.range (k + 2),
-          Real.sqrt (operatorFieldApplicationGdiag (E := E) j * Cg j)) *
+          Real.sqrt (diagonalGridGrowthFactor (E := E) j * Cg j)) *
         ((Cin (k + 3) + 1) * (A * N + B * Λ))) :=
       mul_le_mul_of_nonneg_left hfin (hCsp k)
     _ = Csp k * (∑ j ∈ Finset.range (k + 2),
-          Real.sqrt (operatorFieldApplicationGdiag (E := E) j * Cg j)) * (Cin (k + 3) + 1) *
+          Real.sqrt (diagonalGridGrowthFactor (E := E) j * Cg j)) * (Cin (k + 3) + 1) *
         (A * N + B * Λ) := by ring
 
 theorem operatorFieldApplication_split_hs

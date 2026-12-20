@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.MorphismProperty.Localization.RightFractionColimit.Comparison
+public import Mathlib.CategoryTheory.Localization.HomEquiv
+public import ReasLib.CategoryTheory.MorphismProperty.Localization.RightFractionColimit.Basic
 
 /-!
 # Representatives in the abstract right-fraction Hom-colimit

@@ -1,6 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SweptAreaEstimates
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -17,15 +25,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
 variable {D : RealTimeInterval} {a b : ℝ}
 
-
 def curveShorteningLeastAreaSlope (B : RicciBackground (I := I) (M := M) D a b) : Prop :=
   ∀ (γ : ℝ → DifferentialGeometry.Topology.freeLoop M),
     (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) →
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) →
+    ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) →
     ∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric γ (t + h) -
-          loopFamilyLeastArea B.family.metric γ t) / h ≤
-        2 * B.B₀ * loopFamilyLeastArea B.family.metric γ t +
+      (leastSpanningAreaAlong B.family.metric γ (t + h) -
+          leastSpanningAreaAlong B.family.metric γ t) / h ≤
+        2 * B.B₀ * leastSpanningAreaAlong B.family.metric γ t +
           (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) t + ε
 
 def curveShorteningTotalCurvatureBound (B : RicciBackground (I := I) (M := M) D a b) : Prop :=

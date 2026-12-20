@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.IntegratedNullity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTracePairing
@@ -330,7 +336,8 @@ theorem tensor0SCov_riemannSec_metric_skew_section
           (riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
             (fun b => X b) (fun b => W b) U x)) = 0 := by
   classical
-  obtain ⟨n, e, hn, horth, _hpar, hexp, _⟩ := tangent_frame_expansion (I := I) (M := M) g x
+  obtain ⟨n, e, _, hn, _, horth, _hpar, hexp, _⟩ :=
+    DifferentialGeometry.TensorMetric.exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g 0 2 x
   have hn' : n = Module.finrank ℝ E := hn
   subst hn'
   have he_li : LinearIndependent ℝ e := by

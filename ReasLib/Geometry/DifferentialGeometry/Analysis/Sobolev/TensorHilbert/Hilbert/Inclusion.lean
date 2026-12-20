@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
@@ -66,11 +72,11 @@ private lemma tensorPouSobolevNorm_inner_integral_lt_top
           Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) < ⊤ := by
   classical
   set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    chartImagePOUTsupport (I := I) (M := M) α with hK_def
+    chartCutoffSupport (I := I) (M := M) α with hK_def
   have hK_compact : IsCompact K :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
+    chartCutoffSupport_isCompact (I := I) (M := M) α
   have hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    chartImagePOUTsupport_subset_target (I := I) (M := M) α
+    chartCutoffSupport_subset_target (I := I) (M := M) α
   set f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ≥0∞ :=
     fun y =>
       ENNReal.ofReal
@@ -87,7 +93,7 @@ private lemma tensorPouSobolevNorm_inner_integral_lt_top
         chartPushed (I := I) (M := M)
           (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
           α (fun _ : M => (1 : ℝ)) y = 0 :=
-      chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M)
+      chartPushed_eq_zero_off_chartCutoffSupport (I := I) (M := M)
         α (fun _ => 1) hy_target hy_off
     have hpush_unfold :
         chartPushed (I := I) (M := M)
@@ -392,221 +398,6 @@ private lemma tensorChartComponentRaw_euclidPull_contDiffOn
     h_toEucl_symm_smooth.contDiffOn h_maps
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma tensorPouSobolevHsNorm_inner_integral_lt_top
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    (j : ℕ) (basisIdx : Fin j → Fin (Module.finrank ℝ E)) :
-    (∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-        ENNReal.ofReal
-          (((chartAtlasPOU I M α : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-            |(iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ∘ (extChartAt I α).symm
-                    ∘ (toEuclidean (E := E)).symm)
-                  y)
-                (fun i => EuclideanSpace.basisFun
-                  (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)
-        ∂(volume :
-          Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) < ⊤ := by
-  classical
-  set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    chartImagePOUTsupport (I := I) (M := M) α with hK_def
-  have hK_compact : IsCompact K :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
-  have hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    chartImagePOUTsupport_subset_target (I := I) (M := M) α
-  set f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ≥0∞ :=
-    fun y =>
-      ENNReal.ofReal
-        (((chartAtlasPOU I M α : M → ℝ)
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-          |(iteratedFDeriv ℝ j
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                  ∘ (extChartAt I α).symm
-                  ∘ (toEuclidean (E := E)).symm)
-                y)
-              (fun i => EuclideanSpace.basisFun
-                (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2) with hf_def
-  have hf_zero_off_K : ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
-      y ∉ K → f y = 0 := by
-    intro y hy_target hy_off
-    have hpush_zero :
-        chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-          α (fun _ : M => (1 : ℝ)) y = 0 :=
-      chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M)
-        α (fun _ => 1) hy_target hy_off
-    have hpush_unfold :
-        chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-            α (fun _ : M => (1 : ℝ)) y =
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-            : M → ℝ)
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
-      simp [chartPushed]
-    have hPOU_y : (chartAtlasPOU I M α : M → ℝ)
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) = 0 := by
-      rw [← hpush_unfold]; exact hpush_zero
-    change ENNReal.ofReal (((chartAtlasPOU I M α : M → ℝ)
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) * _) = 0
-    rw [hPOU_y, zero_mul, ENNReal.ofReal_zero]
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have hT_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
-    (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-  have hsplit :
-      (∫⁻ y in chartTargetEuclid (I := I) (M := M) α, f y
-        ∂(volume :
-          Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) =
-      ∫⁻ y in K, f y
-        ∂(volume :
-          Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) := by
-    rw [← MeasureTheory.lintegral_indicator hT_meas,
-        ← MeasureTheory.lintegral_indicator hK_meas]
-    refine MeasureTheory.lintegral_congr (fun y => ?_)
-    by_cases hyK : y ∈ K
-    · have hyT : y ∈ chartTargetEuclid (I := I) (M := M) α := hK_sub hyK
-      simp [Set.indicator_of_mem, hyK, hyT]
-    · by_cases hyT : y ∈ chartTargetEuclid (I := I) (M := M) α
-      · have hf0 : f y = 0 := hf_zero_off_K y hyT hyK
-        rw [Set.indicator_of_mem hyT, Set.indicator_of_notMem hyK, hf0]
-      · simp [Set.indicator_of_notMem, hyK, hyT]
-  rw [hsplit]
-  have hK_vol : (volume :
-      Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) K < ⊤ :=
-    hK_compact.measure_lt_top
-  set ψ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ := fun y =>
-    ((chartAtlasPOU I M α : M → ℝ)
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-      |(iteratedFDeriv ℝ j
-            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-              ∘ (extChartAt I α).symm
-              ∘ (toEuclidean (E := E)).symm)
-            y)
-          (fun i => EuclideanSpace.basisFun
-            (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2 with hψ_def
-  have hψ_contOn :
-      ContinuousOn ψ (chartTargetEuclid (I := I) (M := M) α) := by
-    have hPOU_smooth :
-        ContMDiff I (𝓘(ℝ, ℝ)) ∞
-          (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x) :=
-      (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff
-    have hPOU_pull_cont :
-        ContinuousOn (fun y : EuclideanSpace ℝ
-              (Fin (Module.finrank ℝ E)) =>
-            (chartAtlasPOU I M α : M → ℝ)
-              ((extChartAt I α).symm
-                ((toEuclidean (E := E)).symm y)))
-          (chartTargetEuclid (I := I) (M := M) α) := by
-      have hPOU_cont :
-          Continuous fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
-        hPOU_smooth.continuous
-      have hSymmCont : ContinuousOn ((extChartAt I α).symm)
-          (extChartAt I α).target :=
-        continuousOn_extChartAt_symm α
-      have h_toEucl_cont : Continuous
-          ((toEuclidean (E := E)).symm : _ → _) :=
-        (toEuclidean (E := E)).symm.continuous
-      have h_inner : ContinuousOn
-          (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-            (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-          (chartTargetEuclid (I := I) (M := M) α) := by
-        refine hSymmCont.comp h_toEucl_cont.continuousOn ?_
-        intro y hy
-        unfold chartTargetEuclid at hy
-        obtain ⟨z, hz_target, hz_eq⟩ := hy
-        rw [← hz_eq]
-        change (toEuclidean (E := E)).symm
-            ((toEuclidean (E := E)) z) ∈ (extChartAt I α).target
-        rw [(toEuclidean (E := E)).symm_apply_apply]
-        exact hz_target
-      exact hPOU_cont.comp_continuousOn' h_inner
-    have h_iter_contOn : ContinuousOn
-        (iteratedFDeriv ℝ j
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-            ∘ (extChartAt I α).symm
-            ∘ (toEuclidean (E := E)).symm))
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-        chartTargetEuclid_isOpen (I := I) (M := M) α
-      have h_cdOn :
-          ContDiffOn ℝ ∞
-            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-              ∘ (extChartAt I α).symm
-              ∘ (toEuclidean (E := E)).symm)
-            (chartTargetEuclid (I := I) (M := M) α) :=
-        tensorChartComponentRaw_euclidPull_contDiffOn
-          (I := I) (M := M) g r s T α Idx Jdx
-      intro y hy
-      have h_cd : ContDiffAt ℝ ∞
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-            ∘ (extChartAt I α).symm
-            ∘ (toEuclidean (E := E)).symm) y :=
-        h_cdOn.contDiffAt (h_open.mem_nhds hy)
-      have h_cont_iter : ContinuousAt
-          (iteratedFDeriv ℝ j
-            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-              ∘ (extChartAt I α).symm
-              ∘ (toEuclidean (E := E)).symm)) y :=
-        h_cd.continuousAt_iteratedFDeriv (k := j) (by exact_mod_cast le_top)
-      exact h_cont_iter.continuousWithinAt
-    have h_eval_contOn : ContinuousOn
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          (iteratedFDeriv ℝ j
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                ∘ (extChartAt I α).symm
-                ∘ (toEuclidean (E := E)).symm)
-              y)
-            (fun i => EuclideanSpace.basisFun
-              (Fin (Module.finrank ℝ E)) ℝ (basisIdx i)))
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      have h_apply : Continuous
-          fun A : ContinuousMultilinearMap ℝ
-              (fun _ : Fin j => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) ℝ =>
-            A (fun i => EuclideanSpace.basisFun
-              (Fin (Module.finrank ℝ E)) ℝ (basisIdx i)) :=
-        continuous_eval_const _
-      exact h_apply.comp_continuousOn h_iter_contOn
-    have h_abs_sq_contOn : ContinuousOn
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          |(iteratedFDeriv ℝ j
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                  ∘ (extChartAt I α).symm
-                  ∘ (toEuclidean (E := E)).symm)
-                y)
-              (fun i => EuclideanSpace.basisFun
-                (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      have h_abs : ContinuousOn
-          (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-            |(iteratedFDeriv ℝ j
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-                    ∘ (extChartAt I α).symm
-                    ∘ (toEuclidean (E := E)).symm)
-                  y)
-                (fun i => EuclideanSpace.basisFun
-                  (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))|)
-          (chartTargetEuclid (I := I) (M := M) α) :=
-        h_eval_contOn.abs
-      exact h_abs.pow 2
-    exact hPOU_pull_cont.mul h_abs_sq_contOn
-  have hψ_contOn_K : ContinuousOn ψ K := hψ_contOn.mono hK_sub
-  have hψ_bdd : ∃ M : ℝ, ∀ y ∈ K, ψ y ≤ M := by
-    obtain ⟨M, hM⟩ := (hK_compact.image_of_continuousOn hψ_contOn_K).bddAbove
-    refine ⟨M, fun y hy => ?_⟩
-    exact hM ⟨y, hy, rfl⟩
-  obtain ⟨B, hB⟩ := hψ_bdd
-  refine MeasureTheory.setLIntegral_lt_top_of_le_nnreal hK_vol.ne ?_
-  refine ⟨B.toNNReal, fun y hy => ?_⟩
-  rw [hf_def]
-  refine ENNReal.ofReal_le_of_le_toReal ?_
-  change ψ y ≤ (B.toNNReal : ℝ≥0∞).toReal
-  rw [ENNReal.coe_toReal, Real.coe_toNNReal']
-  exact (hB y hy).trans (le_max_left _ _)
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorPouSobolevHsNorm_ne_top
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (k : ℕ) (T : SmoothCcTensor g r s) :
@@ -694,7 +485,7 @@ private lemma tensorPouSobolevHsNorm_ne_top
   intro j _
   refine ENNReal.sum_lt_top.mpr ?_
   intro basisIdx _
-  exact tensorPouSobolevHsNorm_inner_integral_lt_top
+  exact Analysis.Sobolev.Tensor.tensorPouSobolevHsNorm_chartComponent_integral_lt_top
     (I := I) (M := M) g r s T α IJ.1 IJ.2 j basisIdx
 
 

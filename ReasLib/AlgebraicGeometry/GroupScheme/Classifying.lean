@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,14 @@ public import Mathlib.CategoryTheory.Sites.Over
 public import ReasLib.AlgebraicGeometry.GroupScheme
 public import ReasLib.AlgebraicGeometry.GroupScheme.RepresentableTorsor
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Bicategory
-public import ReasLib.CategoryTheory.Fibered.Stack.InGroupoidsOver.Basic
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.LocalProperties
+public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Restriction
 public import ReasLib.CategoryTheory.Sites.Torsor.Basic
 
 /-!

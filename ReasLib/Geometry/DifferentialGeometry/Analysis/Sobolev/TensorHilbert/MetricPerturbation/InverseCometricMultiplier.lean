@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
@@ -492,25 +498,6 @@ theorem exists_metricComparisonDifferenceFibreEndo_neumannFibreBound
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x v :=
         mul_le_mul_of_nonneg_right hslot_le' hv_nn
 
-def metricComparisonEndomorphism (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    TangentSpace I x →L[ℝ] TangentSpace I x :=
-  (inverseMetricSharpFib (I := I) g₁ x).comp (g0FlatCLM (I := I) g₀ x)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-@[simp] lemma metricComparisonEndomorphism_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) :
-    metricComparisonEndomorphism (I := I) g₀ g₁ x v =
-      inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x v) := by
-  rw [metricComparisonEndomorphism, ContinuousLinearMap.comp_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma metricComparisonEndomorphism_eq_diff_add_id (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) :
-    metricComparisonEndomorphism (I := I) g₀ g₁ x v = metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x v + v := by
-  rw [metricComparisonEndomorphism_apply, metricComparisonDifferenceEndomorphism_apply, sub_add_cancel]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 theorem sqrt_inner_metricComparisonEndomorphism_le
@@ -654,24 +641,6 @@ theorem riemannianFiberNormSq_gInvSlotEndo_le
   calc (n : ℝ) * (∑ a : Fin n, g₀.inner x (Λ (e a)) (Λ (e a)))
       ≤ (n : ℝ) * ((n : ℝ) * r ^ 2) := mul_le_mul_of_nonneg_left hsum_le hn_nn
     _ = ((Module.finrank ℝ E : ℝ) * r) ^ 2 := by rw [← hnE]; ring
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma inner_sharp_mixed (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
-    (om : Tensor0SSpace 1 I x) (v : TangentSpace I x) :
-    g₀.inner x (inverseMetricSharpFib (I := I) g₁ x om) v =
-      cotangentToDual (I := I) (x := x) om (metricComparisonEndomorphism (I := I) g₀ g₁ x v) := by
-  rw [show cotangentToDual (I := I) (x := x) om (metricComparisonEndomorphism (I := I) g₀ g₁ x v) =
-      cotangentToDualLinear (I := I) (x := x) om
-        (metricComparisonEndomorphism (I := I) g₀ g₁ x v) from rfl]
-  rw [← inverseMetricSharpFib_inner (I := I) g₁ x om
-    (metricComparisonEndomorphism (I := I) g₀ g₁ x v)]
-  rw [g₁.symm x (inverseMetricSharpFib (I := I) g₁ x om)
-    (metricComparisonEndomorphism (I := I) g₀ g₁ x v)]
-  rw [metricComparisonEndomorphism_apply]
-  rw [inverseMetricSharpFib_inner (I := I) g₁ x
-    (g0FlatCLM (I := I) g₀ x v) (inverseMetricSharpFib (I := I) g₁ x om)]
-  rw [cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
-  rw [g₀.symm x v (inverseMetricSharpFib (I := I) g₁ x om)]
 
 end DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 

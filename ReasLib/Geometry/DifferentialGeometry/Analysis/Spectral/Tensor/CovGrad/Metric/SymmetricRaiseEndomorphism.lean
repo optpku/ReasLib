@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.CometricRaise
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
 
@@ -258,16 +264,6 @@ private lemma unitModel_eq_bilin (g : SmoothRiemannianMetric I M)
   funext k
   fin_cases k <;> rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma interior_product_toModel_eval (s : ℕ) (x : M)
-    (v : TangentSpace I x) (D : Tensor0SSpace (s + 1) I x)
-    (w : Fin s → E) :
-    Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) w =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) w) := by
-  rfl
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma toModel_om_single (x : M) (om : Tensor0SSpace 1 I x)
     (m : Fin 1 → E) :
@@ -346,7 +342,7 @@ lemma insert_symmRaise_eq (g : SmoothRiemannianMetric I M)
               (ccTensor02Symm (I := I) (M := M) g T)).toSection x)
             (unitTensor (I := I) (M := M) x))) om) from rfl]
   rw [cometricRaiseSlot0Fib_clm_apply (I := I) g 0 x _ om]
-  rw [interior_product_toModel_eval (I := I) (M := M) 1 x
+  rw [Tensor0SBundle.toModel_interiorProduct_apply (I := I) (M := M) 1 x
     (inverseMetricSharpFib (I := I) g x om) _ w]
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from

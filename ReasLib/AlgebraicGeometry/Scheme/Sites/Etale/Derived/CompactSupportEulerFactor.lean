@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,22 @@ module
 public import ReasLib.LinearAlgebra.Determinant.EulerFactor
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupportTrace
 public import ReasLib.AlgebraicGeometry.Scheme.AffineStratification
-public import ReasLib.AlgebraicGeometry.Scheme.Compactification.Nagata
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.ExtensionByZero.Exactness
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.IsoOverOpen
+import ReasLib.AlgebraicGeometry.Scheme.StrictTransform
+import Mathlib.AlgebraicGeometry.Geometrically.Integral
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+import Mathlib.RingTheory.Finiteness.Descent
+import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.CohenMacaulay.Locus
+import ReasLib.AlgebraicGeometry.Scheme.Blowup.Rees
+import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction.Pullback
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Sum
+import ReasLib.RingTheory.Flatness.LocallyFree.Finite
 public import Mathlib.AlgebraicGeometry.Noetherian
 
 /-!

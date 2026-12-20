@@ -1,15 +1,12 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldMeasurable
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
-
-
-
-
-
-
-
-
-
 
 noncomputable section
 
@@ -22,7 +19,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 def riemannianArea (g : SmoothRiemannianMetric I M) (u : ℂ → M) (s : Set ℂ) : ℝ :=
   ∫ z in s, riemannianAreaDensity g u z
@@ -40,21 +36,31 @@ theorem riemannianArea_scaleMetric (g : SmoothRiemannianMetric I M)
     riemannianArea (scaleMetric c hc g) u s = c * riemannianArea g u s := by
   simp only [riemannianArea, riemannianAreaDensity_scaleMetric, integral_const_mul]
 
+/-- Area density of a map from the closed unit disk, using the nearest-point extension. -/
+def riemannianDiskAreaDensity (g : SmoothRiemannianMetric I M) (u : closedDisk → M) : ℂ → ℝ :=
+  riemannianAreaDensity g (diskExtension u)
+
+@[simp] theorem riemannianDiskAreaDensity_const (g : SmoothRiemannianMetric I M) (q : M) (z : ℂ) :
+    riemannianDiskAreaDensity g (fun _ ↦ q) z = 0 :=
+  riemannianAreaDensity_const g q z
 
 def riemannianDiskArea (g : SmoothRiemannianMetric I M) (u : closedDisk → M) : ℝ :=
   riemannianArea g (diskExtension u) (Metric.closedBall 0 1)
 
-
+theorem riemannianDiskAreaDensity_eq_of_extension (g : SmoothRiemannianMetric I M)
+    {u : closedDisk → M} {U : ℂ → M} (hU : ∀ z : closedDisk, U z = u z)
+    {z : ℂ} (hz : z ∈ Metric.ball (0 : ℂ) 1) :
+    riemannianDiskAreaDensity g u z = riemannianAreaDensity g U z := by
+  apply riemannianAreaDensity_congr
+  filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
+  exact (diskExtension_of_mem u (Metric.ball_subset_closedBall hw)).trans (hU _).symm
 
 theorem riemannianDiskArea_eq_of_extension (g : SmoothRiemannianMetric I M)
     (u : closedDisk → M) (U : ℂ → M) (hU : ∀ z : closedDisk, U z = u z) :
     riemannianDiskArea g u = riemannianArea g U (Metric.closedBall 0 1) := by
   apply integral_congr_ae
   filter_upwards [ae_disk_interior] with z hz
-  apply riemannianAreaDensity_congr
-  filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
-  have hw' := Metric.ball_subset_closedBall hw
-  exact (diskExtension_coe u ⟨w, hw'⟩).trans (hU ⟨w, hw'⟩).symm
+  exact riemannianDiskAreaDensity_eq_of_extension g hU hz
 
 theorem riemannianDiskArea_nonneg (g : SmoothRiemannianMetric I M)
     (u : closedDisk → M) : 0 ≤ riemannianDiskArea g u := riemannianArea_nonneg _ _ _
@@ -85,14 +91,22 @@ theorem continuousOn_riemannianAreaDensity (g : SmoothRiemannianMetric I M)
     rw [mfderivWithin_of_mem_nhds (hs.mem_nhds hz)]
   exact continuousOn_tangentTwoJacobian g (hv 1) (hv Complex.I)
 
-
-
 theorem integrableOn_riemannianAreaDensity_of_contMDiffOn
     (g : SmoothRiemannianMetric I M) {u : ℂ → M} {s K : Set ℂ}
     (hs : IsOpen s) (hu : ContMDiffOn 𝓘(ℝ, ℂ) I 1 u s)
     (hK : IsCompact K) (hKs : K ⊆ s) : IntegrableOn (riemannianAreaDensity g u) K :=
   ((continuousOn_riemannianAreaDensity g hs hu).mono hKs).integrableOn_compact hK
 
+/-- Integration over a finite partition up to sets of area zero. -/
+theorem riemannianArea_iUnion (g : SmoothRiemannianMetric I M) {u : ℂ → M}
+    {s : Set ℂ} (hi : IntegrableOn (riemannianAreaDensity g u) s)
+    {ι : Type*} [Fintype ι] (parts : ι → Set ℂ) (hm : ∀ i, MeasurableSet (parts i))
+    (hc : s = ⋃ i, parts i) (hd : ∀ i j, i ≠ j → volume (parts i ∩ parts j) = 0) :
+    riemannianArea g u s = ∑ i, riemannianArea g u (parts i) := by
+  subst s
+  unfold riemannianArea
+  rw [integral_iUnion_ae (fun i ↦ (hm i).nullMeasurableSet) (fun i j hij ↦ hd i j hij) hi]
+  exact tsum_fintype _
 
 theorem riemannianArea_union (g : SmoothRiemannianMetric I M)
     (u : ℂ → M) {s t : Set ℂ} (hs : IntegrableOn (riemannianAreaDensity g u) s)

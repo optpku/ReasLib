@@ -2,12 +2,16 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Wanli Ma, Suwan Wu, Yunxi Duan
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.Semicontinuity.Defs
+public import Mathlib.Topology.MetricSpace.ProperSpace
+import Mathlib.Topology.Maps.Proper.Basic
 
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -156,11 +160,11 @@ private lemma image2_norm_sub_eq_image_dist_sub {E : Type*} [SeminormedAddCommGr
   · rintro ⟨x₁, hx₁, x₂, hx₂, rfl⟩
     refine ⟨x₁ - x₂, ?_, ?_⟩
     · exact ⟨x₁, hx₁, x₂, hx₂, rfl⟩
-    · simpa using (dist_zero_left (x₁ - x₂))
+    · simp
   · rintro ⟨z, hz, rfl⟩
     rcases hz with ⟨x₁, hx₁, x₂, hx₂, rfl⟩
     refine ⟨x₁, hx₁, x₂, hx₂, ?_⟩
-    simpa using (dist_zero_left (x₁ - x₂)).symm
+    simp
 
 /-- Positivity of the infimum distance-set is equivalent to `0 ∉ closure (C₁ - C₂)`. -/
 lemma sInf_norm_sub_pos_iff_zero_not_mem_closure_sub {E : Type*} [SeminormedAddCommGroup E]
@@ -194,3 +198,62 @@ lemma sInf_norm_sub_pos_iff_zero_not_mem_closure_sub {E : Type*} [SeminormedAddC
   -- `x ∉ closure s ↔ 0 < infDist x s`.
   simpa [hEq] using
     (Metric.infDist_pos_iff_notMem_closure (x := (0 : E)) (s := (C₁ - C₂)) hsub_ne).symm
+
+open Filter Topology
+
+/-- A lower hemicontinuous family of nonempty subsets of a proper space with
+closed graph has jointly continuous distance. The fibers need not be compact
+or convex. The lower bound only uses compactness of a closed ball. -/
+theorem LowerHemicontinuousOn.continuousOn_infDist
+    {T X : Type*} [TopologicalSpace T] [MetricSpace X] [ProperSpace X]
+    {C : T → Set X} {s : Set T} (hC : LowerHemicontinuousOn C s)
+    (hne : ∀ t ∈ s, (C t).Nonempty)
+    (hg : IsClosed {p : T × X | p.1 ∈ s ∧ p.2 ∈ C p.1}) :
+    ContinuousOn (fun p : T × X => Metric.infDist p.2 (C p.1)) (s ×ˢ Set.univ) := by
+  rintro ⟨t,x⟩ ⟨ht, _⟩
+  have hx : Tendsto (fun u => Metric.infDist x (C u)) (𝓝[s] t)
+      (𝓝 (Metric.infDist x (C t))) := by
+    refine tendsto_order.2 ⟨fun a ha => ?_, fun b hb => ?_⟩
+    · obtain ⟨r, har, hr⟩ := exists_between ha
+      let B := Metric.closedBall x r
+      let : CompactSpace B := isCompact_iff_compactSpace.mp (isCompact_closedBall x r)
+      let F : T × B → T × X := fun p => (p.1, p.2.val)
+      have hcl := isClosedMap_fst_of_compactSpace _
+        (hg.preimage (show Continuous F from continuous_fst.prodMk continuous_snd.subtype_val))
+      have ht' : t ∈ (Prod.fst '' (F ⁻¹' {p : T × X | p.1 ∈ s ∧ p.2 ∈ C p.1}))ᶜ := by
+        rintro ⟨⟨u,y⟩, ⟨_,hy⟩, rfl⟩
+        exact hr.not_ge ((Metric.infDist_le_dist_of_mem hy).trans
+          (by simpa [dist_comm] using (Metric.mem_closedBall.mp y.property)))
+      filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds
+        (hcl.isOpen_compl.mem_nhds ht')] with u hu hout
+      refine har.trans_le ((Metric.le_infDist (hne u hu)).2 fun y hy => ?_)
+      by_contra! h
+      exact hout ⟨(u, ⟨y, Metric.mem_closedBall.mpr (by simpa [dist_comm] using h.le)⟩),
+        ⟨hu, hy⟩, rfl⟩
+    · obtain ⟨y, hy, hxy⟩ := (Metric.infDist_lt_iff (hne t ht)).mp hb
+      have hmeet : (C t ∩ Metric.ball x b).Nonempty :=
+        ⟨y, hy, Metric.mem_ball.mpr (by rwa [dist_comm])⟩
+      filter_upwards [lowerHemicontinuousWithinAt_iff.mp (hC t ht) _ Metric.isOpen_ball hmeet]
+        with u hu
+      obtain ⟨z, hz, hxz⟩ := hu
+      exact (Metric.infDist_le_dist_of_mem hz).trans_lt (by rwa [dist_comm, ← Metric.mem_ball])
+  have htend : Tendsto Prod.fst (𝓝[s ×ˢ (Set.univ : Set X)] (t,x)) (𝓝[s] t) :=
+    tendsto_nhdsWithin_iff.mpr ⟨continuousWithinAt_fst, eventually_mem_nhdsWithin.mono
+      fun _ hp => hp.1⟩
+  have hd : Tendsto (fun p : T × X => dist p.2 x) (𝓝[s ×ˢ Set.univ] (t,x)) (𝓝 0) := by
+    simpa using (continuous_snd.dist (continuous_const (y := x))).continuousWithinAt
+      (x := (t,x)) (s := s ×ˢ Set.univ) |>.tendsto
+  have h := hx.comp htend
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le
+    (by simpa only [sub_zero] using h.sub hd)
+    (by simpa only [add_zero] using h.add hd) ?_ ?_
+  · intro p
+    exact sub_le_iff_le_add.mpr (by rw [dist_comm]; exact Metric.infDist_le_infDist_add_dist)
+  · intro p
+    exact Metric.infDist_le_infDist_add_dist
+
+/-- Pull the distance to a set back along a surjective isometry. -/
+theorem Isometry.infDist_preimage_of_surjective {X Y : Type*} [PseudoMetricSpace X]
+    [PseudoMetricSpace Y] {f : X → Y} (hf : Isometry f) (hs : Function.Surjective f)
+    (x : X) (s : Set Y) : Metric.infDist x (f ⁻¹' s) = Metric.infDist (f x) s := by
+  rw [← Metric.infDist_image hf, Set.image_preimage_eq _ hs]

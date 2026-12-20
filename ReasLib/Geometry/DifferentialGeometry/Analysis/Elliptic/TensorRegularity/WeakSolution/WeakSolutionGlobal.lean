@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartWeakIdentity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.SourcePairing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.ChartIntegrationByParts
@@ -361,37 +367,7 @@ theorem covLowerOrderIntegrand_rotated_collapse
       rw [Finset.mul_sum, Finset.sum_mul]
     rw [hLHS, hRHS]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma euclidPartial_contDiffOn_target
-    (α : M) (l : Fin (Module.finrank ℝ E))
-    {u : EuclN → ℝ}
-    (hu : ContDiffOn ℝ ∞ u (chartTargetEuclid (I := I) (M := M) α)) :
-    ContDiffOn ℝ ∞ (euclidPartial (E := E) l u)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-      (I := I) (M := M) α
-  have hfderiv : ContDiffOn ℝ ∞ (fun z => fderiv ℝ u z)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    have hsucc : ContDiffOn ℝ ((∞ : WithTop ℕ∞) + 1) u
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl]; exact hu
-    have hfw : ContDiffOn ℝ ∞ (fderivWithin ℝ u
-        (chartTargetEuclid (I := I) (M := M) α))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      ((contDiffOn_succ_iff_fderivWithin hopen.uniqueDiffOn).mp hsucc).2.2
-    refine hfw.congr (fun z hz => ?_)
-    exact (fderivWithin_of_isOpen (f := u) (𝕜 := ℝ) hopen hz).symm
-  have hcomp : ContDiffOn ℝ ∞
-      ((fun L : EuclN →L[ℝ] ℝ => L (EuclideanSpace.single l 1)) ∘
-        (fun z => fderiv ℝ u z))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    (ContinuousLinearMap.apply ℝ ℝ
-      (EuclideanSpace.single l 1)).contDiff.comp_contDiffOn hfderiv
-  refine hcomp.congr (fun z _ => ?_)
-  rfl
+alias euclidPartial_contDiffOn_target := euclidPartial_contDiffOn_chartTarget
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

@@ -1,3 +1,7 @@
+/-
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita
 

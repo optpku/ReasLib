@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.DenseRange.Pointwise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Operator.DirichletForm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Operator.Variational
@@ -201,26 +208,20 @@ theorem smoothToH1Compl_bilin_eq_lpFunctional
         (smoothToH1Compl (I := I) (M := M) g u) w =
       lpFunctionalCLM (I := I) (M := M) g
         (smoothToLp (I := I) (M := M) g u.oneSubLapClassical) w := by
-  let L : H1Compl g → ℝ := fun w =>
-    H1ComplBilin (I := I) (M := M) g (smoothToH1Compl (I := I) (M := M) g u) w
-  let R : H1Compl g → ℝ := fun w =>
-    lpFunctionalCLM (I := I) (M := M) g
-      (smoothToLp (I := I) (M := M) g u.oneSubLapClassical) w
-  change L w = R w
-  have hL_cont : Continuous L :=
-    (H1ComplBilin (I := I) (M := M) g
-      (smoothToH1Compl (I := I) (M := M) g u)).continuous
-  have hR_cont : Continuous R :=
-    (lpFunctionalCLM (I := I) (M := M) g
-      (smoothToLp (I := I) (M := M) g u.oneSubLapClassical)).continuous
-  have hLR_smooth :
-      L ∘ (smoothToH1Compl (I := I) (M := M) g) =
-        R ∘ (smoothToH1Compl (I := I) (M := M) g) := by
-    funext v
-    exact smoothScalar_bilin_eq_lpFunctional_smooth u v
-  exact congrFun
-    ((denseRange_smoothToH1Compl (I := I) (M := M) g).equalizer
-      hL_cont hR_cont hLR_smooth) w
+  exact (denseRange_smoothToH1Compl (I := I) (M := M) g).eq
+    (smoothScalar_bilin_eq_lpFunctional_smooth u)
+    (H1ComplBilin g (smoothToH1Compl g u)).continuous
+    (lpFunctionalCLM g (smoothToLp g u.oneSubLapClassical)).continuous w
+
+/-- Smooth resolvent preimages separate points in the H¹ completion. -/
+theorem H1ComplToLp_injective (g : SmoothRiemannianMetric I M) :
+    Function.Injective (H1ComplToLp g) := by
+  intro u v huv
+  apply (denseRange_smoothToH1Compl g).eq_of_inner_right ℝ
+  intro f
+  change H1ComplBilin g (smoothToH1Compl g f) u = H1ComplBilin g (smoothToH1Compl g f) v
+  rw [smoothToH1Compl_bilin_eq_lpFunctional, smoothToH1Compl_bilin_eq_lpFunctional,
+    lpFunctionalCLM_apply, lpFunctionalCLM_apply, huv]
 
 theorem smoothToH1Compl_eq_resolvent_oneSubLap
     {g : SmoothRiemannianMetric I M}

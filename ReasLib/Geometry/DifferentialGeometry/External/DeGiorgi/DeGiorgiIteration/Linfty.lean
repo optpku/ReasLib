@@ -1,7 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
 -- Modified 2026-08-20: made the pre-iteration energy coefficient nonnegative explicitly
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.Recurrence
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Localization
+import ReasLib.Analysis.Calculus.RadialCutoff
 
 /-!
 # De Giorgi Iteration: Linfty Assembly
@@ -318,62 +327,54 @@ theorem deGiorgi_exact_height_threshold_on_unitBall
     (C_DeGiorgiSmallness_pos (d := d) hK)
     (Real.sqrt_pos.2 hI₀_pos)
 
-omit [NeZero d] in
-private lemma setIntegral_ball_eq_of_zero_off_innerBall
-    {f : E → ℝ} {x₀ : E} {r s : ℝ}
-    (hrs : r < s)
-    (_hf_int : IntegrableOn f (Metric.ball x₀ s) volume)
-    (hzero :
-      ∀ x ∈ Metric.ball x₀ s, x ∉ Metric.ball x₀ r → f x = 0) :
-    ∫ x in Metric.ball x₀ s, f x ∂volume =
-      ∫ x in Metric.ball x₀ r, f x ∂volume := by
-  let Ω : Set E := Metric.ball x₀ s
-  let B : Set E := Metric.ball x₀ r
-  have hsub : B ⊆ Ω := Metric.ball_subset_ball (le_of_lt hrs)
-  have hB_meas : MeasurableSet B := by
-    simpa [B] using measurableSet_ball
-  have h_eq :
-      (fun x => f x) =ᵐ[volume.restrict Ω] B.indicator f := by
-    refine (ae_restrict_iff' (μ := volume) isOpen_ball.measurableSet).2 ?_
-    filter_upwards with x hxΩ
-    by_cases hxB : x ∈ B
-    · simp [B, hxB]
-    · simp [B, hxB, hzero x hxΩ hxB]
-  calc
-    ∫ x in Ω, f x ∂volume = ∫ x, B.indicator f x ∂(volume.restrict Ω) := by
-      exact integral_congr_ae h_eq
-    _ = ∫ x in B, f x ∂(volume.restrict Ω) := by
-      simpa using
-        (integral_indicator (μ := volume.restrict Ω) (s := B) (f := f) hB_meas)
-    _ = ∫ x in B, f x ∂volume := by
-      rw [Measure.restrict_restrict_of_subset hsub]
+/-- One step on arbitrary concentric balls. Taking the limit in the cutoff
+bound keeps the full radius gap. Neither a smooth approximation nor a
+prior choice of weak gradients is required. -/
+theorem IsSubsolution.integral_positivePartSub_step
+    {x₀ : E} {r s θ lam : ℝ} {u : E → ℝ} {A : EllipticCoeff d (Metric.ball x₀ s)}
+    (hd : 2 < (d : ℝ)) (hr : 0 < r) (hrs : r < s) (hl : θ < lam)
+    (h : IsSubsolution A u) :
+    (∫ x in Metric.ball x₀ r, |positivePartSub u lam x| ^ 2) ≤
+      (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1)) /
+        ((s - r) ^ 2 * (lam - θ) ^ (4 / (d : ℝ))) *
+        (∫ x in Metric.ball x₀ s, |positivePartSub u θ x| ^ 2) ^ (1 + 2 / (d : ℝ)) := by
+  let I := ∫ x in Metric.ball x₀ s, |positivePartSub u θ x| ^ 2
+  have hi : 0 ≤ I := integral_nonneg fun _ => sq_nonneg _
+  have hg := sub_pos.mpr hl
+  let g (C : ℝ) := (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1) * C ^ 2) *
+    ((((lam - θ) ^ 2)⁻¹ * I) ^ (2 / (d : ℝ))) * I
+  have hstep : (∫ x in Metric.ball x₀ r, |positivePartSub u lam x| ^ 2) ≤ g (s - r)⁻¹ := by
+    refine SmoothCutoff.le_of_forall_contDiff_on_concentric_balls x₀ hr hrs
+      (g := g) (by unfold g; fun_prop) ?_
+    intro η C hs hn h1 hb hc hdη ht
+    exact deGiorgi_preiter_on_concentricBalls hd A hr hrs h h.1.someWitness
+      hl hs hn h1 hb hc hdη ht
+  have he : (((lam - θ) ^ 2)⁻¹) ^ (2 / (d : ℝ)) = ((lam - θ) ^ (4 / (d : ℝ)))⁻¹ := by
+    rw [Real.inv_rpow (sq_nonneg _), ← Real.rpow_natCast_mul hg.le]
+    congr 2
+    push_cast
+    ring
+  refine hstep.trans_eq ?_
+  change g (s - r)⁻¹ = _ * I ^ (1 + 2 / (d : ℝ))
+  unfold g
+  rw [Real.mul_rpow (inv_nonneg.mpr (sq_nonneg _)) hi, he, Real.rpow_one_add' hi (by positivity),
+    inv_pow]
+  simp only [div_eq_mul_inv, mul_inv_rev]
+  ring
 
-/-- Dimension-only coefficient in the unit-ball De Giorgi iteration package.
-
-It packages the assembly step from `IsSubsolution` to the concrete
-De Giorgi recurrence data used by the closeout layer: a positive one-step
-coefficient `K`, integrability of the truncated energies on the canonical balls,
-and the nonlinear recurrence itself. -/
+/-- Coefficient for the canonical sequence. The additive one ensures strict
+positivity also in dimensions outside the embedding range. -/
 noncomputable def KDeGiorgiSubsolution
     (d : ℕ) [NeZero d]
     (A : EllipticCoeff d (Metric.ball (0 : AmbientSpace d) 1)) : ℝ :=
-  (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1) * (2 * (Mst : ℝ)) ^ 2) + 1
+  (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1)) + 1
 
 theorem K_DeGiorgi_subsolution_pos
     (A : EllipticCoeff d (Metric.ball (0 : E) 1)) :
     0 < KDeGiorgiSubsolution d A := by
   rw [KDeGiorgiSubsolution]
-  have hnonneg :
-      0 ≤ (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1) * (2 * (Mst : ℝ)) ^ 2) := by
-    have hratio_nonneg : 0 ≤ ellipticityRatio A + 1 := by
-      linarith [A.ellipticityRatio_nonneg]
-    have htmp_nonneg : 0 ≤ (ellipticityRatio A + 1) * (2 * (Mst : ℝ)) ^ 2 := by
-      exact mul_nonneg hratio_nonneg (sq_nonneg _)
-    have hfactor_nonneg : 0 ≤ 8 * (ellipticityRatio A + 1) * (2 * (Mst : ℝ)) ^ 2 := by
-      have h8_nonneg : (0 : ℝ) ≤ 8 := by norm_num
-      simpa [mul_assoc] using mul_nonneg h8_nonneg htmp_nonneg
-    exact mul_nonneg (sq_nonneg _) hfactor_nonneg
-  linarith
+  have := A.ellipticityRatio_nonneg
+  positivity
 
 noncomputable def CDeGiorgiSubsolution
     (d : ℕ) [NeZero d]
@@ -406,491 +407,27 @@ theorem deGiorgi_iteration_package_on_unitBall_of_subsolution
               deGiorgiEnergySeq u (0 : E) lamStar n ^ (1 + 2 / (d : ℝ))) := by
   let hu1 : MemW1pWitness 2 u (Metric.ball (0 : E) 1) :=
     DeGiorgi.MemW1p.someWitness (isSubsolution_memW1p hsub)
-  have : IsFiniteMeasure (volume.restrict (Metric.ball (0 : E) 1)) := by
-    rw [isFiniteMeasure_restrict]
-    exact measure_ball_lt_top.ne
-  have happroxUnit :
-      ∀ θ : ℝ,
-        ∃ ψ : ℕ → E → ℝ,
-          (∀ n, ContDiff ℝ 1 (ψ n)) ∧
-          (∀ n, HasCompactSupport (ψ n)) ∧
-          Tendsto
-            (fun n =>
-              eLpNorm (fun x => ψ n x - (u x - θ)) 2
-                (volume.restrict (Metric.ball (0 : E) 1)))
-            atTop (nhds 0) ∧
-          (∀ i : Fin d,
-            Tendsto
-              (fun n =>
-                eLpNorm
-                  (fun x =>
-                    (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hu1.weakGrad x i)
-                  2 (volume.restrict (Metric.ball (0 : E) 1)))
-              atTop (nhds 0)) := by
-    intro θ
-    let huShift : MemW1pWitness 2 (fun x => u x - θ) (Metric.ball (0 : E) 1) :=
-      hu1.subConst isOpen_ball θ
-    rcases exists_smooth_W12_approx_on_unitBall (d := d) huShift with
-      ⟨ψ, hψ_smooth, hψ_compact, hψ_fun, hψ_grad⟩
-    refine ⟨ψ, ?_, hψ_compact, hψ_fun, ?_⟩
-    · intro n
-      exact (hψ_smooth n).of_le (by norm_num)
-    · intro i
-      simpa [huShift] using hψ_grad i
-  let Kraw : ℝ :=
-    (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1) * (2 * (Mst : ℝ)) ^ 2)
-  let K : ℝ := KDeGiorgiSubsolution d A
-  have hK_eq : K = Kraw + 1 := by
-    dsimp [K, Kraw, KDeGiorgiSubsolution]
-  have hKraw_nonneg : 0 ≤ Kraw := by
-    dsimp [Kraw]
-    have hratio_nonneg : 0 ≤ ellipticityRatio A + 1 := by
-      linarith [A.ellipticityRatio_nonneg]
-    have htmp_nonneg : 0 ≤ (ellipticityRatio A + 1) * (2 * (Mst : ℝ)) ^ 2 := by
-      exact mul_nonneg hratio_nonneg (sq_nonneg _)
-    have hfactor_nonneg : 0 ≤ 8 * (ellipticityRatio A + 1) * (2 * (Mst : ℝ)) ^ 2 := by
-      have h8_nonneg : (0 : ℝ) ≤ 8 := by norm_num
-      simpa [mul_assoc] using mul_nonneg h8_nonneg htmp_nonneg
-    exact mul_nonneg (sq_nonneg _) hfactor_nonneg
-  have hKraw_le_K : Kraw ≤ K := by
-    rw [hK_eq]
-    linarith
-  have hK : 0 < K := by
-    rw [hK_eq]
-    linarith
-  refine ⟨by simpa [K] using hK, ?_⟩
+  refine ⟨K_DeGiorgi_subsolution_pos A, ?_⟩
   intro lamStar hLamStar
-  have hStarInt :
-      IntegrableOn (fun x => |positivePartSub u lamStar x| ^ 2)
-        (Metric.ball (0 : E) (1 / 2 : ℝ)) volume := by
-    let hwStar1 : MemW1pWitness 2 (positivePartSub u lamStar) (Metric.ball (0 : E) 1) :=
-      positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := 1)
-        zero_lt_one hu1 lamStar (happroxUnit lamStar)
-    have hStarInt1 :
-        IntegrableOn (fun x => |positivePartSub u lamStar x| ^ 2)
-          (Metric.ball (0 : E) 1) volume := by
-      change Integrable (fun x => |positivePartSub u lamStar x| ^ 2)
-        (volume.restrict (Metric.ball (0 : E) 1))
-      simpa [pow_two] using hwStar1.memLp.integrable_sq
-    exact hStarInt1.mono_set (Metric.ball_subset_ball (by norm_num : (1 / 2 : ℝ) ≤ 1))
-  have hAint :
-      ∀ n,
-        IntegrableOn (fun x => |positivePartSub u (deGiorgiLevel lamStar n) x| ^ 2)
-          (Metric.ball (0 : E) (deGiorgiRadius n)) volume := by
-    intro n
-    let θ : ℝ := deGiorgiLevel lamStar n
-    let hwθ1 : MemW1pWitness 2 (positivePartSub u θ) (Metric.ball (0 : E) 1) :=
-      positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := 1)
-        zero_lt_one hu1 θ (happroxUnit θ)
-    have hθInt1 :
-        IntegrableOn (fun x => |positivePartSub u θ x| ^ 2)
-          (Metric.ball (0 : E) 1) volume := by
-      change Integrable (fun x => |positivePartSub u θ x| ^ 2)
-        (volume.restrict (Metric.ball (0 : E) 1))
-      simpa [θ, pow_two] using hwθ1.memLp.integrable_sq
-    exact hθInt1.mono_set (Metric.ball_subset_ball (le_of_lt (deGiorgiRadius_lt_one n)))
-  have hpre :
-      ∀ n,
-        deGiorgiEnergySeq u (0 : E) lamStar (n + 1) ≤
-          K / ((deGiorgiRadius n - deGiorgiRadius (n + 1)) ^ 2 *
-            (deGiorgiLevel lamStar (n + 1) - deGiorgiLevel lamStar n) ^ (4 / (d : ℝ))) *
-          deGiorgiEnergySeq u (0 : E) lamStar n ^ (1 + 2 / (d : ℝ)) := by
-    intro n
-    let r : ℝ := deGiorgiRadius (n + 1)
-    let s : ℝ := deGiorgiRadius n
-    let θ : ℝ := deGiorgiLevel lamStar n
-    let lam : ℝ := deGiorgiLevel lamStar (n + 1)
-    have hr : 0 < r := by
-      dsimp [r]
-      linarith [deGiorgiRadius_gt_half (n + 1)]
-    have hs : 0 < s := by
-      dsimp [s]
-      linarith [deGiorgiRadius_gt_half n]
-    have hrs : r < s := by
-      have hgap : 0 < s - r := by
-        dsimp [s, r]
-        rw [deGiorgiRadius_gap]
-        positivity
-      linarith
-    have hs_lt_one : s < 1 := by
-      dsimp [s]
-      exact deGiorgiRadius_lt_one n
-    have hθl : θ < lam := by
-      have hgap : 0 < lam - θ := by
-        dsimp [lam, θ]
-        rw [deGiorgiLevel_gap]
-        positivity
-      linarith
-    have hsr_pos : 0 < s - r := sub_pos.mpr hrs
-    let huS : MemW1pWitness 2 u (Metric.ball (0 : E) s) :=
-      hu1.restrict isOpen_ball (Metric.ball_subset_ball (le_of_lt hs_lt_one))
-    have happroxBallTheta :
-        ∃ ψ : ℕ → E → ℝ,
-          (∀ n, ContDiff ℝ 1 (ψ n)) ∧
-          (∀ n, HasCompactSupport (ψ n)) ∧
-          Tendsto
-            (fun n =>
-              eLpNorm (fun x => ψ n x - (u x - θ)) 2
-                (volume.restrict (Metric.ball (0 : E) s)))
-            atTop (nhds 0) ∧
-          (∀ i : Fin d,
-            Tendsto
-              (fun n =>
-                eLpNorm
-                  (fun x =>
-                    (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - huS.weakGrad x i)
-                  2 (volume.restrict (Metric.ball (0 : E) s)))
-              atTop (nhds 0)) := by
-      rcases happroxUnit θ with ⟨ψ, hψ_smooth, hψ_compact, hψ_fun, hψ_grad⟩
-      refine ⟨ψ, hψ_smooth, hψ_compact, ?_, ?_⟩
-      · refine ENNReal.tendsto_nhds_zero.2 ?_
-        intro ε hε
-        filter_upwards [ENNReal.tendsto_nhds_zero.1 hψ_fun ε hε] with m hm
-        exact le_trans
-          (eLpNorm_mono_measure (fun x => ψ m x - (u x - θ))
-            (Measure.restrict_mono_set volume
-              (Metric.ball_subset_ball (le_of_lt hs_lt_one))))
-          hm
-      · intro i
-        refine ENNReal.tendsto_nhds_zero.2 ?_
-        intro ε hε
-        filter_upwards [ENNReal.tendsto_nhds_zero.1 (hψ_grad i) ε hε] with m hm
-        have hmono :
-            eLpNorm
-              (fun x =>
-                (fderiv ℝ (ψ m) x) (EuclideanSpace.single i 1) - huS.weakGrad x i)
-              2 (volume.restrict (Metric.ball (0 : E) s)) ≤
-              eLpNorm
-                (fun x =>
-                  (fderiv ℝ (ψ m) x) (EuclideanSpace.single i 1) - hu1.weakGrad x i)
-                2 (volume.restrict (Metric.ball (0 : E) 1)) := by
-          simpa [huS, MemW1pWitness.restrict] using
-            (eLpNorm_mono_measure
-              (fun x =>
-                (fderiv ℝ (ψ m) x) (EuclideanSpace.single i 1) - hu1.weakGrad x i)
-              (Measure.restrict_mono_set volume
-                (Metric.ball_subset_ball (le_of_lt hs_lt_one))))
-        exact le_trans hmono hm
-    let R : ℝ := (r + s) / 2
-    have hR : r < R := by
-      dsimp [R]
-      linarith
-    have hR_lt_s : R < s := by
-      dsimp [R]
-      linarith
-    obtain ⟨ηCut, _⟩ := Cutoff.exists (d := d) (0 : E) (r := r) (R := R) hr hR
-    let η : E → ℝ := ηCut.toFun
-    let Cη : ℝ := 2 * (Mst : ℝ) * (s - r)⁻¹
-    have hη : ContDiff ℝ (⊤ : ℕ∞) η := ηCut.smooth
-    have hη_nonneg : ∀ x, 0 ≤ η x := ηCut.nonneg
-    have hη_eq_one : ∀ x ∈ Metric.ball (0 : E) r, η x = 1 := ηCut.eq_one
-    have hη_bound : ∀ x, |η x| ≤ 1 := by
-      intro x
-      rw [abs_of_nonneg (ηCut.nonneg x)]
-      exact ηCut.le_one x
-    have hη_sub_ball_s : tsupport η ⊆ Metric.ball (0 : E) s := by
-      exact ηCut.support_subset.trans (Metric.closedBall_subset_ball hR_lt_s)
-    have hη_sub_ball1 : tsupport η ⊆ Metric.ball (0 : E) 1 := by
-      exact hη_sub_ball_s.trans (Metric.ball_subset_ball (le_of_lt hs_lt_one))
-    have hCη : 0 ≤ Cη := by
-      dsimp [Cη]
-      positivity
-    have hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ Cη := by
-      intro x
-      have hmid :
-          (((r + s) / 2 : ℝ) - r) = (s - r) / 2 := by
-        ring
-      have h_inv : ((((r + s) / 2 : ℝ) - r)⁻¹) = 2 * (s - r)⁻¹ := by
-        rw [hmid]
-        field_simp [hsr_pos.ne']
-      calc
-        ‖fderiv ℝ η x‖ ≤ ↑Mst * ((((r + s) / 2 : ℝ) - r)⁻¹) := by
-          simpa [η, R] using ηCut.grad_bound x
-        _ = 2 * (Mst : ℝ) * (s - r)⁻¹ := by
-          rw [h_inv]
-          ring
-        _ = Cη := by
-          rfl
-    obtain ⟨hwηθ, hsob⟩ :=
-      deGiorgi_cutoffSobolev_on_concentricBalls_of_posPartApprox
-        (d := d) hd hs hr hrs huS happroxBallTheta hθl hη hη_nonneg
-        hη_eq_one hη_bound hη_sub_ball_s
-    let hwθ1 : MemW1pWitness 2 (positivePartSub u θ) (Metric.ball (0 : E) 1) :=
-      positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := 1)
-        zero_lt_one hu1 θ (happroxUnit θ)
-    let hwθs : MemW1pWitness 2 (positivePartSub u θ) (Metric.ball (0 : E) s) :=
-      hwθ1.restrict isOpen_ball (Metric.ball_subset_ball (le_of_lt hs_lt_one))
-    have hweighted_unit :
-        ∫ x in Metric.ball (0 : E) 1, η x ^ 2 * ‖hwθ1.weakGrad x‖ ^ 2 ∂volume ≤
-          4 * ellipticityRatio A *
-            ∫ x in Metric.ball (0 : E) 1,
-              ‖fderiv ℝ η x‖ ^ 2 * |positivePartSub u θ x| ^ 2 ∂volume := by
-      simpa [hwθ1] using
-        caccioppoli_weighted_on_ball_of_posPartApprox
-          (d := d) (x₀ := (0 : E)) (s := 1) (u := u) (η := η) (Cη := Cη) (k := θ)
-          A zero_lt_one hsub hu1 (happroxUnit θ) hη hη_nonneg hη_bound
-          hCη hη_grad_bound hη_sub_ball1
-    have hleft_int_unit :
-        IntegrableOn (fun x => η x ^ 2 * ‖hwθ1.weakGrad x‖ ^ 2)
-          (Metric.ball (0 : E) 1) volume := by
-      have hgradSqInt :
-          Integrable (fun x => ‖hwθ1.weakGrad x‖ ^ 2)
-            (volume.restrict (Metric.ball (0 : E) 1)) := by
-        simpa [pow_two] using hwθ1.weakGrad_norm_memLp.integrable_sq
-      refine Integrable.mono' hgradSqInt ?_ ?_
-      · exact
-          (((hη.continuous.pow 2).aemeasurable).mul
-            hgradSqInt.aestronglyMeasurable.aemeasurable).aestronglyMeasurable
-      · filter_upwards with x
-        have hηx_nonneg : 0 ≤ η x := hη_nonneg x
-        have hηx_le_one : η x ≤ 1 := by
-          simpa [abs_of_nonneg hηx_nonneg] using hη_bound x
-        have hηx_sq_le_one : η x ^ 2 ≤ 1 := by
-          nlinarith
-        have hgw_nonneg : 0 ≤ ‖hwθ1.weakGrad x‖ ^ 2 := by positivity
-        have hprod_nonneg : 0 ≤ η x ^ 2 * ‖hwθ1.weakGrad x‖ ^ 2 := by positivity
-        have hle :
-            η x ^ 2 * ‖hwθ1.weakGrad x‖ ^ 2 ≤ ‖hwθ1.weakGrad x‖ ^ 2 := by
-          nlinarith
-        simpa [Real.norm_eq_abs, abs_of_nonneg hprod_nonneg, abs_of_nonneg hgw_nonneg] using hle
-    have hright_int_unit :
-        IntegrableOn (fun x => ‖fderiv ℝ η x‖ ^ 2 * |positivePartSub u θ x| ^ 2)
-          (Metric.ball (0 : E) 1) volume := by
-      have hposSqInt :
-          Integrable (fun x => |positivePartSub u θ x| ^ 2)
-            (volume.restrict (Metric.ball (0 : E) 1)) := by
-        simpa [pow_two] using hwθ1.memLp.integrable_sq
-      refine Integrable.mono' (hposSqInt.const_mul (Cη ^ 2)) ?_ ?_
-      · exact
-          ((((hη.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).norm.pow
-            2).aemeasurable).mul
-            hposSqInt.aestronglyMeasurable.aemeasurable).aestronglyMeasurable
-      · filter_upwards with x
-        have hfd_sq_le : ‖fderiv ℝ η x‖ ^ 2 ≤ Cη ^ 2 := by
-          exact sq_le_sq.mpr (by
-            simpa [abs_of_nonneg (norm_nonneg _), abs_of_nonneg hCη] using hη_grad_bound x)
-        have hpos_nonneg : 0 ≤ |positivePartSub u θ x| ^ 2 := by positivity
-        have hterm_nonneg :
-            0 ≤ ‖fderiv ℝ η x‖ ^ 2 * |positivePartSub u θ x| ^ 2 := by positivity
-        have hle :
-            ‖fderiv ℝ η x‖ ^ 2 * |positivePartSub u θ x| ^ 2 ≤
-              Cη ^ 2 * |positivePartSub u θ x| ^ 2 :=
-          mul_le_mul_of_nonneg_right hfd_sq_le hpos_nonneg
-        simpa [Real.norm_eq_abs, abs_of_nonneg hterm_nonneg] using hle
-    have hleft_eq :
-        ∫ x in Metric.ball (0 : E) 1, η x ^ 2 * ‖hwθ1.weakGrad x‖ ^ 2 ∂volume =
-          ∫ x in Metric.ball (0 : E) s, η x ^ 2 * ‖hwθs.weakGrad x‖ ^ 2 ∂volume := by
-      calc
-        ∫ x in Metric.ball (0 : E) 1, η x ^ 2 * ‖hwθ1.weakGrad x‖ ^ 2 ∂volume
-            = ∫ x in Metric.ball (0 : E) s, η x ^ 2 * ‖hwθ1.weakGrad x‖ ^ 2 ∂volume := by
-                refine setIntegral_ball_eq_of_zero_off_innerBall (x₀ := (0 : E)) hs_lt_one
-                  hleft_int_unit ?_
-                intro x hx1 hxs
-                have hηx : η x = 0 := by
-                  exact zero_outside_of_tsupport_subset
-                    (Ω := Metric.ball (0 : E) s) hη_sub_ball_s hxs
-                simp [hηx]
-        _ = ∫ x in Metric.ball (0 : E) s, η x ^ 2 * ‖hwθs.weakGrad x‖ ^ 2 ∂volume := by
-              rfl
-    have hright_eq :
-        ∫ x in Metric.ball (0 : E) 1, ‖fderiv ℝ η x‖ ^ 2 * |positivePartSub u θ x| ^ 2 ∂volume =
-          ∫ x in Metric.ball (0 : E) s, ‖fderiv ℝ η x‖ ^ 2 * |positivePartSub u θ x| ^ 2
-            ∂volume := by
-      refine setIntegral_ball_eq_of_zero_off_innerBall (x₀ := (0 : E)) hs_lt_one
-        hright_int_unit ?_
-      intro x hx1 hxs
-      have hfdv_zero : deGiorgiFderivVec η x = 0 := by
-        ext i
-        rw [deGiorgiFderivVec_apply]
-        exact fderiv_apply_zero_outside_of_tsupport_subset
-          (Ω := Metric.ball (0 : E) s) (hf := hη) hη_sub_ball_s hxs i
-      have hfd_zero : ‖fderiv ℝ η x‖ = 0 := by
-        rw [← deGiorgi_norm_fderivVec_eq_norm_fderiv (η := η) (x := x), hfdv_zero, norm_zero]
-      simp [hfd_zero]
-    have hweighted_small :
-        ∫ x in Metric.ball (0 : E) s, η x ^ 2 * ‖hwθs.weakGrad x‖ ^ 2 ∂volume ≤
-          4 * ellipticityRatio A *
-            ∫ x in Metric.ball (0 : E) s,
-              ‖fderiv ℝ η x‖ ^ 2 * |positivePartSub u θ x| ^ 2 ∂volume := by
-      rw [← hleft_eq, ← hright_eq]
-      exact hweighted_unit
-    let Iθ : ℝ := deGiorgiEnergySeq u (0 : E) lamStar n
-    let Ilam : ℝ := deGiorgiEnergySeq u (0 : E) lamStar (n + 1)
-    let hwφ : MemW1pWitness 2 (deGiorgiCutoffTestGeneral η u θ) (Metric.ball (0 : E) s) :=
-      deGiorgiCutoffTestWitnessWeighted
-        isOpen_ball hwθs hη (by norm_num) hCη hη_bound hη_grad_bound
-    have hgrad_bound_phi :
-        ∫ x in Metric.ball (0 : E) s, ‖hwφ.weakGrad x‖ ^ 2 ∂volume ≤
-          (8 * (ellipticityRatio A + 1) * Cη ^ 2) * Iθ := by
-      simpa [Iθ, deGiorgiEnergySeq, hwφ, s, θ] using
-        deGiorgi_cutoff_gradient_bound_of_weighted
-          (x₀ := (0 : E)) (s := s) (u := u) (η := η) (k := θ)
-          (Cη := Cη) (Cw := ellipticityRatio A)
-          A.ellipticityRatio_nonneg hwθs hη hη_nonneg hη_bound hCη hη_grad_bound
-          hweighted_small
-    have hgrad_ae :
-        hwηθ.weakGrad =ᵐ[volume.restrict (Metric.ball (0 : E) s)] hwφ.weakGrad :=
-      MemW1pWitness.ae_eq isOpen_ball hwηθ hwφ
-    have henergy :
-        ∫ x in Metric.ball (0 : E) s, ‖hwηθ.weakGrad x‖ ^ 2 ∂volume ≤
-          (8 * (ellipticityRatio A + 1) * Cη ^ 2) * Iθ := by
-      have hgrad_eq :
-          ∫ x in Metric.ball (0 : E) s, ‖hwηθ.weakGrad x‖ ^ 2 ∂volume =
-            ∫ x in Metric.ball (0 : E) s, ‖hwφ.weakGrad x‖ ^ 2 ∂volume := by
-        refine integral_congr_ae ?_
-        filter_upwards [hgrad_ae] with x hx
-        simp [hx]
-      rw [hgrad_eq]
-      exact hgrad_bound_phi
-    have hθ_int :
-        Integrable (fun x => |positivePartSub u θ x| ^ 2)
-          (volume.restrict (Metric.ball (0 : E) s)) := by
-      simpa [pow_two] using hwθs.memLp.integrable_sq
-    have hIθ_nonneg : 0 ≤ Iθ := by
-      dsimp [Iθ, deGiorgiEnergySeq]
-      refine integral_nonneg ?_
-      intro x
-      positivity
-    have hd_pos : 0 < (d : ℝ) := by
-      linarith
-    have hCenergy_nonneg : 0 ≤ 8 * (ellipticityRatio A + 1) * Cη ^ 2 := by
-      exact mul_nonneg
-        (mul_nonneg (by norm_num) (add_nonneg A.ellipticityRatio_nonneg zero_le_one))
-        (sq_nonneg Cη)
-    have : IsFiniteMeasure (volume.restrict (Metric.ball (0 : E) s)) := by
-      rw [isFiniteMeasure_restrict]
-      exact measure_ball_lt_top.ne
-    have hpre_raw :
-        Ilam ≤
-          (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1) * Cη ^ 2) *
-            ((((lam - θ) ^ 2)⁻¹ * Iθ) ^ (2 / (d : ℝ))) * Iθ := by
-      have hsob' :
-          Ilam ≤
-            (CGns d 2) ^ 2 *
-              (∫ x in Metric.ball (0 : E) s, ‖hwηθ.weakGrad x‖ ^ 2 ∂volume) *
-              ((volume.restrict (Metric.ball (0 : E) s)).real {x | lam < u x}) ^ (2 / (d : ℝ)) := by
-        simpa [Ilam, deGiorgiEnergySeq, r, lam] using hsob
-      exact
-        deGiorgi_preiter_of_energy
-          (μ := volume.restrict (Metric.ball (0 : E) s))
-          (d := d) hd_pos (u := u) (θ := θ) (lam := lam)
-          (Ilam := Ilam)
-          (Iθ := Iθ)
-          (G := ∫ x in Metric.ball (0 : E) s, ‖hwηθ.weakGrad x‖ ^ 2 ∂volume)
-          (Csob := (CGns d 2) ^ 2)
-          (Cenergy := 8 * (ellipticityRatio A + 1) * Cη ^ 2)
-          hθl (sq_nonneg _) hCenergy_nonneg hIθ_nonneg hθ_int hsob'
-          henergy (by simp [Iθ, deGiorgiEnergySeq, s, θ])
-    have hgap_pos : 0 < lam - θ := sub_pos.mpr hθl
-    have hCη_sq :
-        Cη ^ 2 = (2 * (Mst : ℝ)) ^ 2 * (((s - r) ^ 2)⁻¹) := by
-      dsimp [Cη]
-      rw [mul_pow, inv_pow]
-    have hpow_gap :
-        ((((lam - θ) ^ 2)⁻¹) ^ (2 / (d : ℝ))) = (lam - θ) ^ (-(4 / (d : ℝ))) := by
-      calc
-        ((((lam - θ) ^ 2)⁻¹) ^ (2 / (d : ℝ)))
-            = ((((lam - θ) ^ 2) ^ (-(1 : ℝ))) ^ (2 / (d : ℝ))) := by
-                rw [Real.rpow_neg (by positivity), Real.rpow_one]
-        _ = ((lam - θ) ^ 2) ^ ((-(1 : ℝ)) * (2 / (d : ℝ))) := by
-              rw [← Real.rpow_mul (by positivity : 0 ≤ (lam - θ) ^ 2)]
-        _ = ((lam - θ) ^ 2) ^ (-(2 / (d : ℝ))) := by
-              congr 1
-              ring
-        _ = ((lam - θ) ^ (2 : ℝ)) ^ (-(2 / (d : ℝ))) := by
-              congr 1
-              exact (Real.rpow_natCast (lam - θ) 2).symm
-        _ = (lam - θ) ^ (-(4 / (d : ℝ))) := by
-              rw [← Real.rpow_mul hgap_pos.le]
-              congr 1
-              ring
-    have hIθ_pow :
-        Iθ ^ (2 / (d : ℝ)) * Iθ = Iθ ^ (1 + 2 / (d : ℝ)) := by
-      by_cases hIθ_zero : Iθ = 0
-      · have hexp1_pos : 0 < 2 / (d : ℝ) := by positivity
-        have hexp2_pos : 0 < 1 + 2 / (d : ℝ) := by linarith
-        simp [hIθ_zero, Real.zero_rpow hexp1_pos.ne', Real.zero_rpow hexp2_pos.ne']
-      · have hIθ_pos : 0 < Iθ := lt_of_le_of_ne hIθ_nonneg (by simpa [eq_comm] using hIθ_zero)
-        have hmul_one :
-            Iθ ^ (2 / (d : ℝ)) * Iθ = Iθ ^ (2 / (d : ℝ)) * Iθ ^ (1 : ℝ) := by
-          rw [Real.rpow_one]
-        calc
-          Iθ ^ (2 / (d : ℝ)) * Iθ = Iθ ^ (2 / (d : ℝ)) * Iθ ^ (1 : ℝ) := hmul_one
-          _ = Iθ ^ ((2 / (d : ℝ)) + 1) := by
-            rw [← Real.rpow_add hIθ_pos]
-          _ = Iθ ^ (1 + 2 / (d : ℝ)) := by
-            congr 1
-            ring
-    have hcoeff_eq :
-        (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1) *
-            ((2 * (Mst : ℝ)) ^ 2 * ((s - r) ^ 2)⁻¹)) *
-            ((lam - θ) ^ (4 / (d : ℝ)))⁻¹ =
-          Kraw * ((s - r) ^ 2 * (lam - θ) ^ (4 / (d : ℝ)))⁻¹ := by
-      dsimp [Kraw]
-      conv_rhs =>
-        rw [_root_.mul_inv_rev]
-        rw [mul_comm]
-      ring
-    have hrewrite :
-        (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1) * Cη ^ 2) *
-            ((((lam - θ) ^ 2)⁻¹ * Iθ) ^ (2 / (d : ℝ))) * Iθ =
-          Kraw / ((s - r) ^ 2 * (lam - θ) ^ (4 / (d : ℝ))) * Iθ ^ (1 + 2 / (d : ℝ)) := by
-      rw [hCη_sq]
-      rw [Real.mul_rpow (by positivity) hIθ_nonneg]
-      rw [hpow_gap]
-      have hstep :
-          (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1) *
-            ((2 * (Mst : ℝ)) ^ 2 * (((s - r) ^ 2)⁻¹))) *
-              ((lam - θ) ^ (-(4 / (d : ℝ))) * Iθ ^ (2 / (d : ℝ))) * Iθ =
-            (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1) *
-              ((2 * (Mst : ℝ)) ^ 2 * (((s - r) ^ 2)⁻¹))) *
-              (lam - θ) ^ (-(4 / (d : ℝ))) * (Iθ ^ (2 / (d : ℝ)) * Iθ) := by
-        ring
-      rw [hstep, hIθ_pow]
-      rw [Real.rpow_neg hgap_pos.le, div_eq_mul_inv]
-      have hcoeff_mul :
-          ((CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1) *
-              ((2 * (Mst : ℝ)) ^ 2 * ((s - r) ^ 2)⁻¹)) *
-              ((lam - θ) ^ (4 / (d : ℝ)))⁻¹) *
-              Iθ ^ (1 + 2 / (d : ℝ)) =
-            (Kraw * ((s - r) ^ 2 * (lam - θ) ^ (4 / (d : ℝ)))⁻¹) *
-              Iθ ^ (1 + 2 / (d : ℝ)) := by
-        exact congrArg (fun t : ℝ => t * Iθ ^ (1 + 2 / (d : ℝ))) hcoeff_eq
-      simpa [div_eq_mul_inv, mul_assoc] using hcoeff_mul
-    have hIθ_pow_nonneg : 0 ≤ Iθ ^ (1 + 2 / (d : ℝ)) := by
-      exact Real.rpow_nonneg hIθ_nonneg _
-    have hden_pos : 0 < (s - r) ^ 2 * (lam - θ) ^ (4 / (d : ℝ)) := by
-      have hpow_pos : 0 < (lam - θ) ^ (4 / (d : ℝ)) := by
-        exact Real.rpow_pos_of_pos hgap_pos _
-      positivity
-    have hden_inv_nonneg : 0 ≤ ((s - r) ^ 2 * (lam - θ) ^ (4 / (d : ℝ)))⁻¹ := by
-      exact inv_nonneg.mpr (le_of_lt hden_pos)
-    calc
-      deGiorgiEnergySeq u (0 : E) lamStar (n + 1) = Ilam := by
-          rfl
-      _ ≤ (CGns d 2) ^ 2 * (8 * (ellipticityRatio A + 1) * Cη ^ 2) *
-            ((((lam - θ) ^ 2)⁻¹ * Iθ) ^ (2 / (d : ℝ))) * Iθ := hpre_raw
-      _ = Kraw / ((s - r) ^ 2 * (lam - θ) ^ (4 / (d : ℝ))) * Iθ ^ (1 + 2 / (d : ℝ)) := hrewrite
-      _ ≤ K / ((s - r) ^ 2 * (lam - θ) ^ (4 / (d : ℝ))) * Iθ ^ (1 + 2 / (d : ℝ)) := by
-            let D : ℝ := ((s - r) ^ 2 * (lam - θ) ^ (4 / (d : ℝ)))⁻¹
-            let P : ℝ := Iθ ^ (1 + 2 / (d : ℝ))
-            have hD_nonneg : 0 ≤ D := by
-              dsimp [D]
-              exact hden_inv_nonneg
-            have hP_nonneg : 0 ≤ P := by
-              dsimp [P]
-              exact hIθ_pow_nonneg
-            have hKD : Kraw * D ≤ K * D :=
-              mul_le_mul_of_nonneg_right hKraw_le_K hD_nonneg
-            have hKDP : Kraw * D * P ≤ K * D * P :=
-              mul_le_mul_of_nonneg_right hKD hP_nonneg
-            simpa [D, P, div_eq_mul_inv, mul_assoc]
-              using hKDP
-      _ = K / ((deGiorgiRadius n - deGiorgiRadius (n + 1)) ^ 2 *
-            (deGiorgiLevel lamStar (n + 1) - deGiorgiLevel lamStar n) ^ (4 / (d : ℝ))) *
-            deGiorgiEnergySeq u (0 : E) lamStar n ^ (1 + 2 / (d : ℝ)) := by
-            simp [Iθ, deGiorgiEnergySeq, r, s, θ, lam]
-  exact ⟨hStarInt, hAint, hpre⟩
+  have hi (k : ℝ) {r : ℝ} (hr : r ≤ 1) :
+      IntegrableOn (fun x => |positivePartSub u k x| ^ 2) (Metric.ball (0 : E) r) := by
+    refine IntegrableOn.mono_set ?_ (Metric.ball_subset_ball hr)
+    simpa [IntegrableOn] using (hu1.posPartSubOnBall k).memLp.integrable_sq
+  refine ⟨hi _ (by norm_num), fun n => hi _ (deGiorgiRadius_lt_one n).le, fun n => ?_⟩
+  have hr : 0 < deGiorgiRadius (n + 1) := lt_trans (by norm_num) (deGiorgiRadius_gt_half _)
+  have hrs : deGiorgiRadius (n + 1) < deGiorgiRadius n := by
+    rw [← sub_pos, deGiorgiRadius_gap]
+    positivity
+  have hl : deGiorgiLevel lamStar n < deGiorgiLevel lamStar (n + 1) := by
+    rw [← sub_pos, deGiorgiLevel_gap]
+    positivity
+  have h := hsub.restrict Metric.isOpen_ball (Metric.ball_subset_ball (deGiorgiRadius_lt_one n).le)
+  refine (h.integral_positivePartSub_step hd hr hrs hl).trans ?_
+  have hI : 0 ≤ deGiorgiEnergySeq u (0 : E) lamStar n := integral_nonneg fun _ => sq_nonneg _
+  refine mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right ?_ ?_) (Real.rpow_nonneg hI _)
+  · exact le_add_of_nonneg_right zero_le_one
+  · exact mul_nonneg (sq_nonneg _) (Real.rpow_nonneg (sub_nonneg.mpr hl.le) _)
+
 
 theorem deGiorgi_initial_energy_small_of_height_bound
     {K lamStar I₀ : ℝ}
@@ -1304,7 +841,7 @@ theorem linfty_subsolution_DeGiorgi_exists_threshold
 
 noncomputable def KDeGiorgiSubsolutionNormalized
     (d : ℕ) [NeZero d] : ℝ :=
-  2 * (CGns d 2) ^ 2 * (8 * (2 * (Mst : ℝ)) ^ 2) + 1
+  2 * (CGns d 2) ^ 2 * 8 + 1
 
 theorem K_DeGiorgi_subsolution_normalized_pos :
     0 < KDeGiorgiSubsolutionNormalized d := by
@@ -1319,7 +856,7 @@ theorem C_DeGiorgi_subsolution_le_normalized
     (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1)) :
     CDeGiorgiSubsolution d A.1 ≤
       CDeGiorgiSubsolutionNormalized d * A.1.Λ ^ ((d : ℝ) / 4) := by
-  let c : ℝ := (CGns d 2) ^ 2 * (8 * (2 * (Mst : ℝ)) ^ 2)
+  let c : ℝ := (CGns d 2) ^ 2 * 8
   have hc_nonneg : 0 ≤ c := by
     dsimp [c]
     positivity

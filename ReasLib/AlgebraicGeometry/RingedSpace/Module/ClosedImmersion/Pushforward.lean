@@ -2,13 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion.Topos
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.KernelAnnihilation
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.CategoryTheory.Sites.Topos.ClosedImmersion.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion
+public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite.Basic
 public import ReasLib.CategoryTheory.Adjunction.FullyFaithful
 
 /-!

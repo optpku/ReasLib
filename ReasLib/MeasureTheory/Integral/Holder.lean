@@ -2,11 +2,13 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import ReasLib.MeasureTheory.Integral.Holder.Weighted
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.Analysis.Complex.Basic
@@ -104,6 +106,7 @@ lemma cutoffSignedPower_measurable_bound {p : ℝ} (hp : 1 < p) {X : Ω → ℝ}
     _ ≤ (n : ℝ) ^ (p - 1) := by
       exact Real.rpow_le_rpow hmin_nonneg hmin_le (sub_nonneg.2 hp.le)
 
+omit [MeasurableSpace Ω] in
 /-- For Hölder-conjugate `p` and `q`, the absolute `q`-power of the signed cutoff
 equals the truncated absolute `p`-power pointwise. -/
 lemma cutoffSignedPower_abs_rpow_eq_cutoffPower {p q : ℝ} (hpq : p.HolderConjugate q)
@@ -124,6 +127,7 @@ lemma cutoffSignedPower_abs_rpow_eq_cutoffPower {p q : ℝ} (hpq : p.HolderConju
     _ = (min |X ω| (n : ℝ)) ^ p := by rw [hpq.sub_one_mul_conj]
     _ = cutoffPower p X n ω := rfl
 
+omit [MeasurableSpace Ω] in
 /-- For `p > 1`, multiplying a real function by its signed power cutoff dominates
 the truncated absolute `p`-power pointwise. -/
 lemma cutoffPower_le_mul_cutoffSignedPower {p : ℝ} (hp : 1 < p) {X : Ω → ℝ} (n : ℕ) (ω : Ω) :
@@ -158,6 +162,7 @@ lemma cutoffPower_le_mul_cutoffSignedPower {p : ℝ} (hp : 1 < p) {X : Ω → �
       · have hω' : X ω < 0 := lt_of_not_ge hω
         simp [cutoffSignedPower, hω, abs_of_neg hω']
 
+omit [MeasurableSpace Ω] in
 /-- For `p ≥ 0`, the supremum of the truncated absolute `p`-powers over natural
 cutoff levels equals the full absolute `p`-power in `ℝ≥0∞`. -/
 lemma iSup_cutoffPower_eq {p : ℝ} (hp_nonneg : 0 ≤ p) {X : Ω → ℝ} (ω : Ω) :

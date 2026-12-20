@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.GaloisRepresentation.BaseChange.BaseChangePlaces
 import ReasLib.NumberTheory.ClassFieldTheory.Global.CMNorms
 import ReasLib.NumberTheory.Shimura.IntegralModel.NeatLevel

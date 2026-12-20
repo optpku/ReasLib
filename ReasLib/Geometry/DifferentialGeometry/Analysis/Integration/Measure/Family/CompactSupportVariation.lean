@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
+import ReasLib.Analysis.Calculus.ParametricIntegral
 
 noncomputable section
 
@@ -60,7 +66,8 @@ theorem hasDerivAt_integral_riemannianMeasureFamily_of_compact_support
         (fun q : ℝ × M => deriv (fun s => F s q.2) q.1) p :=
       DifferentialGeometry.contMDiffAt_partial_deriv_fst hat (by simp)
     exact hdAt.continuousAt.continuousWithinAt
-  have hd := DifferentialGeometry.Analysis.hasDerivAt_integral_of_compact_support
+  have hd := hasDerivAt_integral_of_compact_support
+    (f := F) (f' := fun s x => deriv (fun r => F r x) s)
     (μ := riemannianVolumeMeasure (I := I) (M := M) (g t)) hJ hK
     (fun s x hs hx => by simp only [F, hzero s hs x hx, mul_zero])
     hF.continuousOn hdF (hslice hF) ht

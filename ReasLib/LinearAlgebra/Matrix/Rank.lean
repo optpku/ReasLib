@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -30,6 +31,13 @@ rows annihilate only the zero vector.
 public section
 
 namespace Matrix
+
+/-- A matrix over a field has rank zero precisely when all its columns vanish. -/
+theorem rank_eq_zero_iff {K ι κ : Type*} [Field K] [Fintype κ] {A : Matrix ι κ K} :
+    A.rank = 0 ↔ A = 0 := by
+  rw [rank, Submodule.finrank_eq_zero, LinearMap.range_eq_bot]
+  classical
+  rw [← Matrix.toLin'_apply', map_eq_zero_iff _ Matrix.toLin'.injective]
 
 /-- Multiplication by a matrix over a field is injective on column vectors exactly when
 the matrix has full column rank. -/
@@ -65,9 +73,7 @@ lemma rank_submatrix_rows_eq_of_zero_outside {K : Type*} [Field K] {m n : Type*}
       by_cases hi : i ∈ S
       · exact Submodule.subset_span ⟨⟨i, hi⟩, rfl⟩
       · have hrow_zero : A.row i = 0 := hzero i hi
-        simpa [hrow_zero] using
-          (Submodule.zero_mem
-            (Submodule.span K (Set.range (A.submatrix (Subtype.val : ↥S → m) id).row)))
+        simp [hrow_zero]
   -- Once the row spans agree, the two rank computations are literally the same finrank.
   rw [Matrix.rank_eq_finrank_span_row, Matrix.rank_eq_finrank_span_row, hspan_eq]
 

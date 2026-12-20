@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Ramps
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SweptAreaEstimates
@@ -5,6 +11,8 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -205,7 +213,6 @@ theorem projection_speed_eq {J : Set ℝ} (hlambda : 0 < lambda)
   · have hnonneg : 0 ≤ h * sp := mul_nonneg (Real.sqrt_nonneg _) hsp_nonneg
     have hzero : h * sp = 0 := by nlinarith
     rw [hcase, hzero, neg_zero]
-
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem speed_pos {J : Set ℝ}
@@ -892,10 +899,10 @@ theorem rfs_csf_swept_annulus (B : RicciBackground (I := I) (M := M) D a b)
     (hslope : curveShorteningLeastAreaSlope (I := I) (M := M) B)
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
-    (hcont : ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b))
+    (hcont : ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b))
     (s t : ℝ) (hs : s ∈ Icc a b) (ht : t ∈ Icc s b) :
-    loopFamilyLeastArea B.family.metric γ t ≤ Real.exp (2 * B.B₀ * (t - s)) *
-      (loopFamilyLeastArea B.family.metric γ s +
+    leastSpanningAreaAlong B.family.metric γ t ≤ Real.exp (2 * B.B₀ * (t - s)) *
+      (leastSpanningAreaAlong B.family.metric γ s +
         ∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) := by
   have hst : s ≤ t := ht.1
   have hsub : Icc s t ⊆ Icc a b := Icc_subset_Icc hs.1 ht.2
@@ -904,9 +911,9 @@ theorem rfs_csf_swept_annulus (B : RicciBackground (I := I) (M := M) D a b)
       (Icc s t) := hS.mono hsub
   have hDini : ∀ v ∈ Ico s t, v ∉ (∅ : Finset ℝ) → ∀ ε > 0, ∃ δ > 0,
       ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ t →
-        (loopFamilyLeastArea B.family.metric γ (v + h) -
-            loopFamilyLeastArea B.family.metric γ v) / h ≤
-          -(-(2 * B.B₀)) * loopFamilyLeastArea B.family.metric γ v +
+        (leastSpanningAreaAlong B.family.metric γ (v + h) -
+            leastSpanningAreaAlong B.family.metric γ v) / h ≤
+          -(-(2 * B.B₀)) * leastSpanningAreaAlong B.family.metric γ v +
             (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v + ε := by
     intro v hv _ ε hε
     obtain ⟨δ, hδpos, hδ⟩ := hslope γ hγ hcont v
@@ -914,7 +921,7 @@ theorem rfs_csf_swept_annulus (B : RicciBackground (I := I) (M := M) D a b)
     exact ⟨δ, hδpos, fun h hh hb => by
       simpa only [neg_mul, neg_neg] using hδ h hh (le_trans hb ht.2)⟩
   have hmain := rfs_csf_area_comparison_ode
-    (fun x => loopFamilyLeastArea B.family.metric γ x)
+    (fun x => leastSpanningAreaAlong B.family.metric γ x)
     (fun _ : ℝ => -(2 * B.B₀))
     (fun v => (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v)
     s t hst (hcont.mono hsub) continuousOn_const hS' ∅ hDini
@@ -938,9 +945,9 @@ theorem rfs_csf_swept_annulus (B : RicciBackground (I := I) (M := M) D a b)
     rw [← mul_assoc, ← Real.exp_add]
     have hzero : 2 * B.B₀ * (t - s) + -(2 * B.B₀) * (t - s) = 0 := by ring
     rw [hzero, Real.exp_zero, one_mul]
-  have hstep1 : loopFamilyLeastArea B.family.metric γ t ≤
+  have hstep1 : leastSpanningAreaAlong B.family.metric γ t ≤
       Real.exp (2 * B.B₀ * (t - s)) *
-        (loopFamilyLeastArea B.family.metric γ s +
+        (leastSpanningAreaAlong B.family.metric γ s +
           ∫ v in s..t, Real.exp (-(2 * B.B₀) * (v - s)) *
             (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) := by
     have hpos : 0 < Real.exp (2 * B.B₀ * (t - s)) := Real.exp_pos _
@@ -974,11 +981,11 @@ theorem rfs_csf_swept_annulus (B : RicciBackground (I := I) (M := M) D a b)
       ∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v :=
     intervalIntegral.integral_mono_on hst hint1 hint2 hle1
   have hstep2 : Real.exp (2 * B.B₀ * (t - s)) *
-        (loopFamilyLeastArea B.family.metric γ s +
+        (leastSpanningAreaAlong B.family.metric γ s +
           ∫ v in s..t, Real.exp (-(2 * B.B₀) * (v - s)) *
             (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) ≤
       Real.exp (2 * B.B₀ * (t - s)) *
-        (loopFamilyLeastArea B.family.metric γ s +
+        (leastSpanningAreaAlong B.family.metric γ s +
           ∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) := by
     refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
     exact add_le_add le_rfl hfinal

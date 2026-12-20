@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.StableSpaces
 import ReasLib.RepresentationTheory.Weil.DualPair.ThetaIntegralLaws
 
@@ -60,5 +65,5 @@ lemma exists_isEquivariantLift σ (hn : 2 ∣ card n) {v v'} (hv : IsRapidDatum 
   ext x; obtain ⟨⟨k, _, rfl⟩, d, _⟩ := 𝔠.exists_atPlaces_eq g, r.isTargetBounded hv hΦ,
     r.isSchwartzBruhat hΦ
   erw [H d, ← mul_one x, ← thetaIntegral_pairWeil (1, ↑k⁻¹),
-    ← H (Exists₂.imp (by simp_all [pairTheta, pairWeil, rep_apply_apply, ← map_mul]) d),
+    ← H (Exists₂.imp (by simp_all [pairTheta, pairWeil, MonoidHom.apply_apply_eq_mul, ← map_mul]) d),
     pairWeil_integrated_fin, pairWeil_name_on] <;> simp_all [r.1, spaceChar_rankTwist]

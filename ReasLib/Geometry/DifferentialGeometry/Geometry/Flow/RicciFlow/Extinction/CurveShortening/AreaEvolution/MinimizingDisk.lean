@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Boundary
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ConformalAreaDensity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonEndpoint
@@ -6,7 +12,11 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Diffeomorphism
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Diffeomorphism
 
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
+
 section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 noncomputable section
 
@@ -25,7 +35,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem SmoothDisk.integrableOn_scalar_mul_conformalFactor
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) :
-    IntegrableOn (diskExtension (fun z : Disk =>
+    IntegrableOn (Geometry.diskExtension (fun z : closedDisk =>
       metricScalarAt (I := 𝓘(ℝ, E)) g (u.map z) * u.conformalFactor g z))
       (Metric.closedBall (0 : ℂ) 1) := by
   obtain ⟨U, hU⟩ := SmoothDisk.exists_smoothDiskExtension u
@@ -36,12 +46,9 @@ theorem SmoothDisk.integrableOn_scalar_mul_conformalFactor
       ((contDiffOn_diskMapConformalCoefficient g hN hUN).continuousOn.mono hDN)
   refine (hcont.integrableOn_compact (isCompact_closedBall (0 : ℂ) 1)).congr_fun_ae ?_
   filter_upwards [ae_restrict_mem measurableSet_closedBall] with z hz
-  rw [show diskExtension (fun w : Disk => metricScalarAt (I := 𝓘(ℝ, E)) g (u.map w) *
-      u.conformalFactor g w) z = metricScalarAt (I := 𝓘(ℝ, E)) g (u.map ⟨z, hz⟩) *
-      u.conformalFactor g ⟨z, hz⟩ from dite_eq_left hz]
+  rw [Geometry.diskExtension_of_mem _ hz]
   rw [SmoothDisk.conformalFactor_eq_diskMapConformalCoefficient u g ⟨hUeq, N, hN, hDN, hUN⟩,
     hUeq ⟨z, hz⟩]
-
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ Q] [T2Space Q] [CompactSpace Q] in
 theorem SmoothDisk.nonconstant_of_embedded_trace
@@ -49,7 +56,7 @@ theorem SmoothDisk.nonconstant_of_embedded_trace
     (gamma : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma (sigma.map theta))
     (hemb : Topology.IsEmbedding (gamma : Surgery.Topology.Circle → Q)) :
-    ¬ ∃ q : Q, ∀ z : Disk, u.map z = q := by
+    ¬ ∃ q : Q, ∀ z : closedDisk, u.map z = q := by
   have hσ : DifferentialGeometry.Geometry.IsWeaklyMonotoneOnce sigma.map :=
     ⟨sigma.lift, sigma.smooth_lift.continuous,
       fun t => (sigma.lift_eq t).symm, Or.inl ⟨sigma.monotone_lift, sigma.increment⟩⟩
@@ -108,6 +115,7 @@ theorem SmoothDisk.intervalIntegrable_boundaryNormalVelocityError_isotopy
         by
     have hdensity := CurveMap.continuousOn_normalVelocityError_density G hG hJ hJuniq
       (curveOfLoopFamily γ) hγ hi
+      (CurveMap.Field.smoothOn_curvatureVector G hG hJ hJuniq (curveOfLoopFamily γ) hγ hi)
     exact continuousOn_univ.mp (hdensity.comp
       (continuous_id.prodMk continuous_const).continuousOn
       (show MapsTo (fun y : ℝ => (y, t)) univ (univ ×ˢ J) from fun y _ => ⟨mem_univ y, ht⟩))
@@ -122,7 +130,6 @@ theorem SmoothDisk.intervalIntegrable_boundaryNormalVelocityError_isotopy
   rw [heq]
   exact ((hcont.comp sigma.smooth_lift.continuous).mul
     (sigma.smooth_lift.continuous_deriv (by simp))).intervalIntegrable 0 1
-
 
 variable [SigmaCompactSpace Q]
 
@@ -143,33 +150,31 @@ private theorem leastArea_slope_le_of_minimizingDisk_and_boundaryIsotopy
     (hconformal : u.IsConformal (B.family.metric t)) (hharmonic : u.IsHarmonic (B.family.metric t))
     (hmin : ∀ v : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = gamma t theta) →
-        diskArea (B.family.metric t) u.map ≤ diskArea (B.family.metric t) v.map)
+        Geometry.riemannianDiskArea (B.family.metric t) u.map ≤ Geometry.riemannianDiskArea (B.family.metric t) v.map)
     (Phi : ℝ → Diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) Q Q ∞)
     (hPhi : ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, E) ∞
       (fun p : Q × ℝ => Phi p.2 p.1) (univ ×ˢ Icc a b))
     (hid : ∀ q, Phi t q = q)
     (hboundary : ∀ s ∈ Icc a b, ∀ theta, Phi s (gamma t theta) = gamma s theta) :
     ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric (fun s => (gamma s).toContinuousLoop) (t + h) -
-        loopFamilyLeastArea B.family.metric (fun s => (gamma s).toContinuousLoop) t) / h ≤
+      (leastSpanningAreaAlong B.family.metric (fun s => (gamma s).toContinuousLoop) (t + h) -
+        leastSpanningAreaAlong B.family.metric (fun s => (gamma s).toContinuousLoop) t) / h ≤
       -2 * Real.pi - scalarMinimum B.family t *
-        loopFamilyLeastArea B.family.metric (fun s => (gamma s).toContinuousLoop) t / 2 +
+        leastSpanningAreaAlong B.family.metric (fun s => (gamma s).toContinuousLoop) t / 2 +
       (curveOfLoopFamily (fun s => (gamma s).toContinuousLoop)).areaError
         B.family.metric (Icc a b) t + ε := by
   have htcc : t ∈ Icc a b := ⟨ht.1, ht.2.le⟩
-  have himm : ∀ s ∈ Icc a b, ∀ x,
-      loopVelocity (I := 𝓘(ℝ, E)) (gamma s).toContinuousLoop x ≠ 0 :=
-    fun s hs x => hi x s hs
-  obtain ⟨_, hflux, _, hcontact, _, hslope⟩ := rfs_plateau_upper_comparison
-    B.toSmoothMetricWindow t ht gamma hgamma hemb himm hctr u sigma htrace
+  have comparison := PlateauUpperComparison.of_minimizingDisk
+    B.toSmoothMetricWindow t ht gamma hgamma hctr u sigma htrace
     hconformal hharmonic hmin Phi hPhi hid hboundary
-  have harea : diskArea (B.family.metric t) u.map =
-      loopFamilyLeastArea B.family.metric (fun s => (gamma s).toContinuousLoop) t := by
+  have harea : Geometry.riemannianDiskArea (B.family.metric t) u.map =
+      leastSpanningAreaAlong B.family.metric (fun s => (gamma s).toContinuousLoop) t := by
+    have hcontact := comparison.contact
     rw [SmoothDisk.transportedArea] at hcontact
-    have heq : (fun z : Disk => Phi t (u.map z)) = u.map := funext fun z => hid (u.map z)
+    have heq : (fun z : closedDisk => Phi t (u.map z)) = u.map := funext fun z => hid (u.map z)
     rw [heq] at hcontact
     exact hcontact.symm
-  have hmetric : ∀ z : Disk, ∀ X Y : E,
+  have hmetric : ∀ z : closedDisk, ∀ X Y : E,
       HasDerivAt (fun r : ℝ => (B.family.metric r).inner (u.map z) X Y)
         (-2 * ricciTensor (I := 𝓘(ℝ, E)) (B.family.metric t) (u.map z) X Y) t := by
     intro z X Y
@@ -192,18 +197,17 @@ private theorem leastArea_slope_le_of_minimizingDisk_and_boundaryIsotopy
     SmoothDisk.transportedAreaVariation_le_of_isConformal_isHarmonic_of_uniqueDiffWithinAt
     hdim B.family u ((uniqueDiffOn_Icc B.lt) t htcc) (gamma t) sigma htrace
     (u.nonconstant_of_embedded_trace (gamma t) sigma htrace (hemb t htcc))
-    hconformal hharmonic hslice (himm t htcc) hmetric (u.isotopyVelocity Phi (Icc a b) t hid)
-    hflux herr (u.integrableOn_scalar_mul_conformalFactor (B.family.metric t)) hbdd
+    hconformal hharmonic hslice (fun x => hi x t htcc) hmetric (u.isotopyVelocity Phi (Icc a b) t hid)
+    comparison.flux_integrable herr (u.integrableOn_scalar_mul_conformalFactor (B.family.metric t)) hbdd
   have herrEq := SmoothDisk.boundaryAreaError_isotopy_eq_areaError B.family.metric
     B.smooth B.regular (uniqueDiffOn_Icc B.lt) (fun s => (gamma s).toContinuousLoop)
     hgamma hi htcc u (gamma t) rfl sigma htrace Phi hid hboundary
   rw [harea, herrEq] at hvar
   intro ε hε
-  obtain ⟨δ, hδ, hbound⟩ := hslope ε hε
+  obtain ⟨δ, hδ, hbound⟩ := comparison.slope_le ht ε hε
+  unfold SmoothDisk.areaVariation at hbound
   refine ⟨δ, hδ, fun h hh hb => ?_⟩
   linarith [hbound h hh hb]
-
-
 
 private theorem leastArea_slope_le_of_minimizingDisk
     {D : RealTimeInterval} {a b : ℝ}
@@ -222,12 +226,12 @@ private theorem leastArea_slope_le_of_minimizingDisk
     (hconformal : u.IsConformal (B.family.metric t)) (hharmonic : u.IsHarmonic (B.family.metric t))
     (hmin : ∀ v : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = gamma t theta) →
-        diskArea (B.family.metric t) u.map ≤ diskArea (B.family.metric t) v.map) :
+        Geometry.riemannianDiskArea (B.family.metric t) u.map ≤ Geometry.riemannianDiskArea (B.family.metric t) v.map) :
     ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric (fun s => (gamma s).toContinuousLoop) (t + h) -
-        loopFamilyLeastArea B.family.metric (fun s => (gamma s).toContinuousLoop) t) / h ≤
+      (leastSpanningAreaAlong B.family.metric (fun s => (gamma s).toContinuousLoop) (t + h) -
+        leastSpanningAreaAlong B.family.metric (fun s => (gamma s).toContinuousLoop) t) / h ≤
       -2 * Real.pi - scalarMinimum B.family t *
-        loopFamilyLeastArea B.family.metric (fun s => (gamma s).toContinuousLoop) t / 2 +
+        leastSpanningAreaAlong B.family.metric (fun s => (gamma s).toContinuousLoop) t / 2 +
       (curveOfLoopFamily (fun s => (gamma s).toContinuousLoop)).areaError
         B.family.metric (Icc a b) t + ε := by
   let : Nonempty Q := ⟨u.map diskCenter⟩
@@ -276,7 +280,7 @@ private theorem leastArea_slope_le_of_minimizingDisk
     linarith
   have hres := hbound h ⟨hh.1, hhδ⟩ hb'
   change _ ≤ -2 * Real.pi - scalarMinimum B.family t *
-    loopFamilyLeastArea B.family.metric (fun s => (gamma s).toContinuousLoop) t / 2 +
+    leastSpanningAreaAlong B.family.metric (fun s => (gamma s).toContinuousLoop) t / 2 +
     (curveOfLoopFamily (fun s => (gamma s).toContinuousLoop)).areaError
       B.family.metric (Icc t b') t + ε at hres
   rw [herr] at hres
@@ -314,15 +318,15 @@ private theorem leastArea_slope_le_of_conformal_minimizing_disk_standardModel
     (t : ℝ) (ht : t ∈ Ico a b) (hctr : ContinuousMap.Nullhomotopic (γ t))
     (u : Width.SmoothDisk (I := 𝓘(ℝ, E)) (Q := M))
     (sigma : Width.SmoothWeaklyMonotoneCircleMap)
-    (htrace : ∀ theta, u.map (Width.diskBoundary theta) = γ t (sigma.map theta))
+    (htrace : ∀ theta, u.map (diskBoundary theta) = γ t (sigma.map theta))
     (hconformal : u.IsConformal (B.family.metric t)) (hharmonic : u.IsHarmonic (B.family.metric t))
     (hmin : ∀ v : Width.SmoothDisk (I := 𝓘(ℝ, E)) (Q := M),
-      (∀ theta, v.map (Width.diskBoundary theta) = γ t theta) →
-        Width.diskArea (B.family.metric t) u.map ≤ Width.diskArea (B.family.metric t) v.map) :
+      (∀ theta, v.map (diskBoundary theta) = γ t theta) →
+        Geometry.riemannianDiskArea (B.family.metric t) u.map ≤ Geometry.riemannianDiskArea (B.family.metric t) v.map) :
     ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric γ (t + h) - loopFamilyLeastArea B.family.metric γ t) / h
+      (leastSpanningAreaAlong B.family.metric γ (t + h) - leastSpanningAreaAlong B.family.metric γ t) / h
         ≤
-        -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+        -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by
   classical
   have htcc : t ∈ Icc a b := ⟨ht.1, ht.2.le⟩
@@ -349,18 +353,18 @@ private theorem leastArea_slope_le_of_conformal_minimizing_disk_standardModel
     rw [hGamma s hs]
     exact hemb s hs
   have hctr' : ContinuousMap.Nullhomotopic (gamma t).toContinuousLoop := by rw [hGamma t htcc]; exact hctr
-  have htrace' : ∀ theta, u.map (Width.diskBoundary theta) = gamma t (sigma.map theta) := by
+  have htrace' : ∀ theta, u.map (diskBoundary theta) = gamma t (sigma.map theta) := by
     intro theta
     rw [hGamma t htcc]
     exact htrace theta
   have hmin' : ∀ v : Width.SmoothDisk (I := 𝓘(ℝ, E)) (Q := M),
-      (∀ theta, v.map (Width.diskBoundary theta) = gamma t theta) →
-        Width.diskArea (B.family.metric t) u.map ≤ Width.diskArea (B.family.metric t) v.map := by
+      (∀ theta, v.map (diskBoundary theta) = gamma t theta) →
+        Geometry.riemannianDiskArea (B.family.metric t) u.map ≤ Geometry.riemannianDiskArea (B.family.metric t) v.map := by
     intro v hv
     apply hmin v
     intro theta
     have h := hv theta
-    change v.map (Width.diskBoundary theta) = (gamma t).toContinuousLoop theta at h
+    change v.map (diskBoundary theta) = (gamma t).toContinuousLoop theta at h
     rwa [hGamma t htcc] at h
   have hest := Width.leastArea_slope_le_of_minimizingDisk B hdim gamma hgamma hi' hemb' t ht hctr'
     u sigma htrace' hconformal hharmonic hmin'
@@ -369,9 +373,9 @@ private theorem leastArea_slope_le_of_conformal_minimizing_disk_standardModel
     CurveMap.areaError_eq_of_eqOn B.family.metric
       (fun s hs theta => congrArg (fun f : DifferentialGeometry.Topology.freeLoop M => f theta) (hGamma s hs)) htcc
   have hA (s : ℝ) (hs : s ∈ Icc a b) :
-      loopFamilyLeastArea B.family.metric (fun s => (gamma s).toContinuousLoop) s =
-        loopFamilyLeastArea B.family.metric γ s := by
-    simp only [loopFamilyLeastArea, hGamma s hs]
+      leastSpanningAreaAlong B.family.metric (fun s => (gamma s).toContinuousLoop) s =
+        leastSpanningAreaAlong B.family.metric γ s := by
+    simp only [leastSpanningAreaAlong, hGamma s hs]
   intro ε hε
   obtain ⟨δ, hδ, hbound⟩ := hest ε hε
   refine ⟨δ, hδ, fun h hh hb => ?_⟩
@@ -411,28 +415,27 @@ private theorem minimizing_comp_diffeomorph
     (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
     (γ : DifferentialGeometry.Topology.freeLoop M) (u : Width.SmoothDisk (I := I) (Q := M))
     (hmin : ∀ v : Width.SmoothDisk (I := I) (Q := M),
-      (∀ theta, v.map (Width.diskBoundary theta) = γ theta) →
-        Width.diskArea g u.map ≤ Width.diskArea g v.map) :
+      (∀ theta, v.map (diskBoundary theta) = γ theta) →
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map) :
     ∀ v : Width.SmoothDisk (I := 𝓘(ℝ, E)) (Q := A),
-      (∀ theta, v.map (Width.diskBoundary theta) = Φ (γ theta)) →
-        Width.diskArea (Diffeomorph.pullbackMetricCross g Φ.symm)
+      (∀ theta, v.map (diskBoundary theta) = Φ (γ theta)) →
+        Geometry.riemannianDiskArea (Diffeomorph.pullbackMetricCross g Φ.symm)
           (Width.SmoothDisk.compDiffeomorph Φ u).map ≤
-        Width.diskArea (Diffeomorph.pullbackMetricCross g Φ.symm) v.map := by
+        Geometry.riemannianDiskArea (Diffeomorph.pullbackMetricCross g Φ.symm) v.map := by
   intro v hv
   have htr : ∀ theta, (Width.SmoothDisk.compDiffeomorph Φ.symm v).map
-      (Width.diskBoundary theta) = γ theta := by
+      (diskBoundary theta) = γ theta := by
     intro theta
-    change Φ.symm (v.map (Width.diskBoundary theta)) = γ theta
+    change Φ.symm (v.map (diskBoundary theta)) = γ theta
     rw [hv, Φ.symm_apply_apply]
   have hm := hmin (Width.SmoothDisk.compDiffeomorph Φ.symm v) htr
-  rw [Width.diskArea_pullbackMetricCross, Width.diskArea_pullbackMetricCross]
-  have hu : (fun z : Width.Disk => Φ.symm ((Width.SmoothDisk.compDiffeomorph Φ u).map z)) =
+  rw [Geometry.riemannianDiskArea_pullbackMetricCross, Geometry.riemannianDiskArea_pullbackMetricCross]
+  have hu : (fun z : closedDisk => Φ.symm ((Width.SmoothDisk.compDiffeomorph Φ u).map z)) =
       u.map := by
     funext z
     exact Φ.symm_apply_apply (u.map z)
   rw [hu]
   exact hm
-
 
 omit [T2Space A] [CompactSpace A] [SigmaCompactSpace A] [IsManifold 𝓘(ℝ, E) ∞ A] in
 theorem leastArea_slope_le_of_conformal_minimizing_disk
@@ -445,15 +448,15 @@ theorem leastArea_slope_le_of_conformal_minimizing_disk
     (t : ℝ) (ht : t ∈ Ico a b) (hctr : ContinuousMap.Nullhomotopic (γ t))
     (u : Width.SmoothDisk (I := I) (Q := M))
     (sigma : Width.SmoothWeaklyMonotoneCircleMap)
-    (htrace : ∀ theta, u.map (Width.diskBoundary theta) = γ t (sigma.map theta))
+    (htrace : ∀ theta, u.map (diskBoundary theta) = γ t (sigma.map theta))
     (hconformal : u.IsConformal (B.family.metric t)) (hharmonic : u.IsHarmonic (B.family.metric t))
     (hmin : ∀ v : Width.SmoothDisk (I := I) (Q := M),
-      (∀ theta, v.map (Width.diskBoundary theta) = γ t theta) →
-        Width.diskArea (B.family.metric t) u.map ≤ Width.diskArea (B.family.metric t) v.map) :
+      (∀ theta, v.map (diskBoundary theta) = γ t theta) →
+        Geometry.riemannianDiskArea (B.family.metric t) u.map ≤ Geometry.riemannianDiskArea (B.family.metric t) v.map) :
     ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric γ (t + h) - loopFamilyLeastArea B.family.metric γ t) / h
+      (leastSpanningAreaAlong B.family.metric γ (t + h) - leastSpanningAreaAlong B.family.metric γ t) / h
         ≤
-        -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+        -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by
   let c := DifferentialGeometry.Geometry.Topology.standardModelCopy (I := I) (M := M)
     (ContinuousLinearEquiv.refl ℝ E)
@@ -475,9 +478,9 @@ theorem leastArea_slope_le_of_conformal_minimizing_disk
     intro s hs
     exact Φ.toHomeomorph.isEmbedding.comp (hemb s hs)
   have hctr' : ContinuousMap.Nullhomotopic (γ' t) := hctr.comp_right ⟨Φ, Φ.continuous⟩
-  have htrace' : ∀ theta, u'.map (Width.diskBoundary theta) = γ' t (sigma.map theta) := by
+  have htrace' : ∀ theta, u'.map (diskBoundary theta) = γ' t (sigma.map theta) := by
     intro theta
-    change Φ (u.map (Width.diskBoundary theta)) = Φ (γ t (sigma.map theta))
+    change Φ (u.map (diskBoundary theta)) = Φ (γ t (sigma.map theta))
     rw [htrace]
   have hconf' : u'.IsConformal (B'.family.metric t) := by
     rw [hm]
@@ -486,14 +489,14 @@ theorem leastArea_slope_le_of_conformal_minimizing_disk
     rw [hm]
     exact Width.SmoothDisk.isHarmonic_comp_diffeomorph Φ (B.family.metric t) u hharmonic
   have hmin' : ∀ v : Width.SmoothDisk (I := 𝓘(ℝ, E)) (Q := c.Q),
-      (∀ theta, v.map (Width.diskBoundary theta) = γ' t theta) →
-        Width.diskArea (B'.family.metric t) u'.map ≤ Width.diskArea (B'.family.metric t) v.map := by
+      (∀ theta, v.map (diskBoundary theta) = γ' t theta) →
+        Geometry.riemannianDiskArea (B'.family.metric t) u'.map ≤ Geometry.riemannianDiskArea (B'.family.metric t) v.map := by
     rw [hm]
     exact minimizing_comp_diffeomorph (B.family.metric t) Φ (γ t) u hmin
   have hslope := leastArea_slope_le_of_conformal_minimizing_disk_standardModel B' hdim γ'
     hγ' hi' hemb' t ht hctr' u' sigma htrace' hconf' hharm' hmin'
-  have hA (s : ℝ) : loopFamilyLeastArea B'.family.metric γ' s =
-      loopFamilyLeastArea B.family.metric γ s := by
+  have hA (s : ℝ) : leastSpanningAreaAlong B'.family.metric γ' s =
+      leastSpanningAreaAlong B.family.metric γ s := by
     rw [hB']
     exact loopFamilyLeastArea_postcomposeDiffeomorph B.family.metric Φ γ s
   have hscalar : scalarMinimum B'.family t = scalarMinimum B.family t := by

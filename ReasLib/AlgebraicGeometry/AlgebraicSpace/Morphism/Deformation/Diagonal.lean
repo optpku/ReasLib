@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Deformation.Parameters
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Deformation.Sections
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Deformation.Perturbation.Construction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Deformation.DifferenceConstruction
 
 /-!
 # Recovering the parameter of an actual infinitesimal automorphism section

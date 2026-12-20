@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney
 
 set_option autoImplicit false
@@ -2116,7 +2122,7 @@ theorem exists_arcFrame {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientL
     · exact ⟨Matrix.of w2, h, fun j _ => rfl⟩
   obtain ⟨Lp, hLpc, hLp0, hLp1, hLpdet⟩ : ∃ Lp : ℝ → Matrix (Fin m) (Fin m) ℝ, Continuous Lp ∧
       Lp 0 = L1 ∧ Lp 1 = L2 ∧ ∀ s, 0 < (Lp s).det := by
-    have hJ := joinedIn_det_pos hL1pos hL2pos
+    have hJ := Matrix.joinedIn_det_pos hL1pos hL2pos
     exact ⟨hJ.somePath.extend, hJ.somePath.extend.continuous, hJ.somePath.extend_zero,
       hJ.somePath.extend_one, fun s => hJ.somePath_mem _⟩
   set z1 : Fin m → ℝ := fun j => if h : (j : ℕ) < ℓ then zα ⟨j, h⟩ else 0 with hz1def

@@ -1,7 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Euclidean
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
-import ReasLib.Geometry.DifferentialGeometry.Topology.LocalLipschitzVariation
+import ReasLib.Topology.EMetricSpace.LocalLipschitz
 
 set_option autoImplicit false
 noncomputable section
@@ -78,7 +84,7 @@ theorem eVariationOn_comp_le_of_ae_mfderiv
   let : PseudoEMetricSpace N := .ofRiemannianMetric J N
   have hK (K : ℝ≥0) (hK : 1 < K) :
       eVariationOn (f ∘ γ) (Icc a b) ≤ (K ^ 4 : ℝ≥0) * eVariationOn γ (Icc a b) := by
-    apply DifferentialGeometry.Topology.eVariationOn_comp_le_of_locally_lipschitzOn hγ
+    apply eVariationOn.comp_le_of_locally_lipschitzOn hγ
     intro x _hx
     obtain ⟨U, hUo, hxU, hbound⟩ :=
       exists_open_riemannianEDistOf_le_of_ae_mfderiv g h f hf hdf x hK

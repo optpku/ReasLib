@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nonautonomous.L2.CrossEstimate
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.FirstOrder
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.Pairing
@@ -692,7 +698,7 @@ theorem lowRegularitySecondOrderActionTotal_measurable_and_bounded
               ‖lowRegularitySecondOrderActionTotal (I := I) (M := M)
                 g hρ0 hδ0 hδ_le hreal' hT f hR hball t‖ ≤ C * ρ) := by
   obtain ⟨ρP, CP, hρP, hdataP⟩ :=
-    lowRegularityPrincipalSecondOrderActionTime_measurable_bounded_and_ae_eq (I := I) (M := M) hDim g
+    lowRegularityPrincipalSecondOrderActionTime_measurable_bounded_and_ae_eq g
   have hρ₁ : 0 < min ρ₀ ρP := lt_min hρ₀ hρP
   have hreal₁ : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ min ρ₀ ρP →
@@ -737,23 +743,21 @@ theorem lowRegularitySecondOrderActionTotal_measurable_and_bounded
 def lowRegularitySecondOrderActionLowerScaleTime
     (g : SmoothRiemannianMetric I M) {T R : ℝ}
     (hT : 0 < T)
-    (f : timeL2 (metricH1 (I := I) (M := M) g) T)
+    (f : timeL2 (metricH1 g) T)
     (hR : 0 ≤ R)
     (hball : ∀ᵐ t ∂timeMeasure T,
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖tensorHsInclusion
         (g := g) (r := 0) (s := 2)
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
-        (maximalRegularityDuhamelSolutionField (I := I) (M := M)
+        (maximalRegularityDuhamelSolutionField
           (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t)‖ ≤ R) :
-    ℝ → (TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
-      TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)) :=
+          (0 : solutionH3 g) f t)‖ ≤ R) :
+    ℝ → (TensorHs g 0 2 (3 : ℝ) →L[ℝ]
+      TensorHs g 0 2 (1 : ℝ)) :=
   fun t =>
-    (tensorHsCongrL (I := I) (M := M) g 0 2
+    (tensorHsCongrL g 0 2
         (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num)).comp
-      (lowRegularityPrincipalOperatorH1 (I := I) (M := M) g
-        (aeSetLift (principalOperatorDomainBall_zero (I := I) (M := M) g hR)
-          (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball) t).1)
+      (timeDependentPrincipalOperator g 2 1 hR (lowRegularityStateL2 g hT f hR hball) t)
 
 theorem lowRegularitySecondOrderActionLowerScaleTime_measurable_bounded_and_compatible
     (hDim : Module.finrank ℝ E = 3)
@@ -761,92 +765,55 @@ theorem lowRegularitySecondOrderActionLowerScaleTime_measurable_bounded_and_comp
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
       ∀ {R : ℝ} (hR : 0 ≤ R), R ≤ ρ →
         ∀ {T : ℝ} (hT : 0 < T)
-          (f : timeL2 (metricH1 (I := I) (M := M) g) T)
+          (f : timeL2 (metricH1 g) T)
     (hball : ∀ᵐ t ∂timeMeasure T,
-      ‖tensorHsInclusion (I := I) (M := M)
+      ‖tensorHsInclusion
         (g := g) (r := 0) (s := 2)
         (show (1 : ℝ) + 1 ≤ (1 : ℝ) + 2 by linarith)
-        (maximalRegularityDuhamelSolutionField (I := I) (M := M)
+        (maximalRegularityDuhamelSolutionField
           (1 : ℝ) hT
-          (0 : solutionH3 (I := I) (M := M) g) f t)‖ ≤ R),
+          (0 : solutionH3 g) f t)‖ ≤ R),
           AEStronglyMeasurable
-              (lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball)
+              (lowRegularitySecondOrderActionLowerScaleTime g hT f hR hball)
               (timeMeasure T) ∧
             (∀ t : ℝ,
-              ‖show a2LoOp (I := I) (M := M) g from
-                lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball t‖ ≤
+              ‖show a2LoOp g from
+                lowRegularitySecondOrderActionLowerScaleTime g hT f hR hball t‖ ≤
                   C * R) ∧
             (∀ t : ℝ,
-              (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+              (tensorHsInclusion (g := g) (r := 0) (s := 2)
                   (show (1 : ℝ) ≤ 2 by norm_num)).comp
-                    (lowRegularityPrincipalSecondOrderActionTime (I := I) (M := M) g hT f hR hball t) =
-                (lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball t).comp
-                  (tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
+                    (lowRegularityPrincipalSecondOrderActionTime g hT f hR hball t) =
+                (lowRegularitySecondOrderActionLowerScaleTime g hT f hR hball t).comp
+                  (tensorHsInclusion (g := g) (r := 0) (s := 2)
                     (show (3 : ℝ) ≤ 4 by norm_num))) := by
-  obtain ⟨ρc, hρc, hcomm⟩ := lowRegularityPrincipalOperators_commute (I := I) (M := M) hDim g
-  obtain ⟨ρn, C42, C31, hρn, hC42, hC31, hnorm⟩ :=
-    lowRegularityPrincipalOperators_pairing_bound (I := I) (M := M) hDim g
-  obtain ⟨ρk, hρk, hcontOn⟩ := lowRegularityPrincipalOperatorH1_continuousOn (I := I) (M := M) hDim g
-  refine ⟨min ρc (min ρn ρk), C31, lt_min hρc (lt_min hρn hρk), hC31, ?_⟩
+  obtain ⟨ρc, hρc, hcomm⟩ := lowRegularityPrincipalOperators_commute hDim g 2
+    (by decide : 1 ≤ 2) le_rfl
+  obtain ⟨ρn, C, hρn, hdata⟩ := exists_timeDependentPrincipalOperator_bounds g 2 1
+  refine ⟨min ρc ρn, C, lt_min hρc hρn, C.coe_nonneg, ?_⟩
   intro R hR hRρ T hT f hball
-  have hRc : R ≤ ρc := hRρ.trans (min_le_left _ _)
-  have hRn : R ≤ ρn :=
-    hRρ.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hRk : R ≤ ρk :=
-    hRρ.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hmem : ∀ᵐ t ∂timeMeasure T,
-      lowRegularityStateL2 (I := I) (M := M) g hT f hR hball t ∈
-        principalOperatorDomainBall (I := I) (M := M) g R := by
-    simpa only [principalOperatorDomainBall, Set.mem_ofPred_eq] using
-      lowRegularityState_ae_le (I := I) (M := M) g hT f hR hball
-  have hsub : principalOperatorDomainBall (I := I) (M := M) g R ⊆
-      {S : TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) | ‖S‖ ≤ ρk} :=
-    fun _ hS => le_trans hS hRk
-  have hres : Continuous
-      (Set.domRestrict (principalOperatorDomainBall (I := I) (M := M) g R)
-        (lowRegularityPrincipalOperatorH1 (I := I) (M := M) g)) :=
-    (hcontOn.mono hsub).domRestrict
-  have hΦ : Continuous fun x : principalOperatorDomainBall (I := I) (M := M) g R =>
-      (tensorHsCongrL (I := I) (M := M) g 0 2
-          (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num)).comp
-        (lowRegularityPrincipalOperatorH1 (I := I) (M := M) g x.1) :=
-    (ContinuousLinearMap.compL ℝ
-      (TensorHs (I := I) (M := M) g 0 2 (3 : ℝ))
-      (TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ))
-      (TensorHs (I := I) (M := M) g 0 2 (1 : ℝ))).continuous₂.comp
-        (continuous_const.prodMk hres)
-  refine ⟨hΦ.comp_aestronglyMeasurable
-      (aeSetLift_aesm (principalOperatorDomainBall_zero (I := I) (M := M) g hR)
-        (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball) hmem),
-    ?_, ?_⟩
+  let F := lowRegularityStateL2 g hT f hR hball
+  obtain ⟨hmeas, hnorm⟩ := hdata hR (hRρ.trans (min_le_right _ _)) F
+    (lowRegularityState_ae_le g hT f hR hball)
+  let J := tensorHsCongrL g 0 2 (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num)
+  have hΦ : Continuous fun L : pLoOp g => J.comp L :=
+    (ContinuousLinearMap.compL ℝ (TensorHs g 0 2 (3 : ℝ))
+      (TensorHs g 0 2 ((1 : ℕ) : ℝ)) (TensorHs g 0 2 (1 : ℝ))).continuous₂.comp
+        (continuous_const.prodMk continuous_id)
+  refine ⟨hΦ.comp_aestronglyMeasurable hmeas, ?_, ?_⟩
   · intro t
-    have hxR : ‖(aeSetLift (principalOperatorDomainBall_zero (I := I) (M := M) g hR)
-          (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball) t).1‖ ≤ R :=
-      (aeSetLift (principalOperatorDomainBall_zero (I := I) (M := M) g hR)
-        (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball) t).2
-    have heq : ‖show a2LoOp (I := I) (M := M) g from
-          lowRegularitySecondOrderActionLowerScaleTime (I := I) (M := M) g hT f hR hball t‖ =
-        ‖show pLoOp (I := I) (M := M) g from
-          lowRegularityPrincipalOperatorH1 (I := I) (M := M) g
-            (aeSetLift (principalOperatorDomainBall_zero (I := I) (M := M) g hR)
-              (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball) t).1‖ :=
-      norm_congr_comp (I := I) (M := M) _ _
-    rw [heq]
-    exact ((hnorm _ (hxR.trans hRn)).2).trans
-      (mul_le_mul_of_nonneg_left hxR hC31)
+    change ‖J.comp (timeDependentPrincipalOperator g 2 1 hR F t)‖ ≤ _
+    exact (norm_congr_comp _ _).trans_le (hnorm t)
   · intro t
-    have hxR : ‖(aeSetLift (principalOperatorDomainBall_zero (I := I) (M := M) g hR)
-          (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball) t).1‖ ≤ R :=
-      (aeSetLift (principalOperatorDomainBall_zero (I := I) (M := M) g hR)
-        (lowRegularityStateL2 (I := I) (M := M) g hT f hR hball) t).2
-    have hsq := hcomm _ (hxR.trans hRc)
+    let U := aeSetLift (principalOperatorDomainBall_zero g hR) F t
+    have hsq := hcomm U.1 (le_trans U.2 (hRρ.trans (min_le_left _ _)))
     have hstep := congrArg
-      (fun L : TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) →L[ℝ]
-          TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) =>
-        (tensorHsCongrL (I := I) (M := M) g 0 2
+      (fun L : TensorHs g 0 2 (4 : ℝ) →L[ℝ]
+          TensorHs g 0 2 ((1 : ℕ) : ℝ) =>
+        (tensorHsCongrL g 0 2
           (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num)).comp L) hsq
     simp only [← ContinuousLinearMap.comp_assoc] at hstep
-    rw [tensorHsCongrL_incl (I := I) (M := M) (g := g) (r := 0) (s := 2)
+    rw [tensorHsCongrL_incl (g := g) (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) = (1 : ℝ) by norm_num) (rfl : (2 : ℝ) = (2 : ℝ))
         (show ((1 : ℕ) : ℝ) ≤ (2 : ℝ) by norm_num)
         (show (1 : ℝ) ≤ (2 : ℝ) by norm_num),

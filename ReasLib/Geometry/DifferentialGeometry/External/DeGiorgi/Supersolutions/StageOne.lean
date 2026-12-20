@@ -1,6 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-08-20: made exponent and coefficient comparisons explicit
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Supersolutions.ForwardIteration
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Supersolutions.ForwardIteration.Iteration
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Supersolutions.InverseIteration
 
 /-!

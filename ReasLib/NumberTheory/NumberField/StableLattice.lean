@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.Witt.FrameAction
 import ReasLib.NumberTheory.PadicHodge.PeriodRings.CpIntegers
 import ReasLib.RingTheory.FittingIdeal.Duality

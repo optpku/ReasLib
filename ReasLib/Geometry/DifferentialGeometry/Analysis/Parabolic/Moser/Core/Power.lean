@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Energy.Supersolution
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Moser.Core.Sobolev
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
@@ -1126,7 +1133,7 @@ theorem rpow_moser_step_homogeneous_le
           (gradFun (I := I) g cutoff.toFun x)
           (gradFun (I := I) g cutoff.toFun x) ≤
         K * outer.toFun x ^ 2)
-    (hderiv_le : ∀ s ∈ Icc a t₁, timeCutoffDeriv a t₀ s ≤ D)
+    (hderiv_le : ∀ s ∈ Icc a t₁, Real.smoothPulse a t₀ s ≤ D)
     (houterMass_le :
       (∫ t in a..t₁,
         localizedL2Mass (I := I) (M := M) outer
@@ -1145,9 +1152,9 @@ theorem rpow_moser_step_homogeneous_le
       (fun p : ℝ × M => zeroSource p.1 p.2) := contMDiff_const
   have hrhs_le : ∀ t ∈ Icc t₀ t₁,
       (∫ s in a..t,
-        timeCutoffDeriv a t₀ s * localizedL2Mass (I := I) (M := M) cutoff
+        Real.smoothPulse a t₀ s * localizedL2Mass (I := I) (M := M) cutoff
             (smoothScalarSlice (I := I) g (fun r x => u r x ^ q) huq s) +
-          timeCutoff a t₀ s *
+          Real.smoothStep a t₀ s *
             (4 * cutoffGradientError (I := I) (M := M) cutoff
                 (smoothScalarSlice (I := I) g (fun r x => u r x ^ q) huq s) +
               ∫ x, 2 * cutoff.toFun x ^ 2 * u s x ^ q *
@@ -1185,11 +1192,11 @@ theorem rpow_moser_step_homogeneous_le
   apply rpow_moser_step_le (I := I) (M := M) g hdim cutoff outer u zeroSource
     hu hzeroSource hpos hq hat₀.le ht₀t₁
     (mul_nonneg (add_nonneg hD (mul_nonneg (by norm_num) hK)) hL) hK
-    (contDiff_timeCutoffDeriv a t₀).continuous.continuousOn
-    (fun t _ => hasDerivAt_timeCutoff a t₀ t)
-    (fun t _ => (timeCutoff_mem_Icc a t₀ t).1)
-    (timeCutoff_eq_zero a hat₀)
-    (fun t ht => timeCutoff_eq_one_of_le hat₀ ht.1)
+    (Real.smoothPulse.contDiff a t₀).continuous.continuousOn
+    (fun t _ => Real.smoothStep.hasDerivAt a t₀ t)
+    (fun t _ => (Real.smoothStep.mem_Icc a t₀ t).1)
+    (Real.smoothStep.eq_zero hat₀ le_rfl)
+    (fun t ht => Real.smoothStep.eq_one hat₀ ht.1)
   · intro t ht x
     simpa only [zeroSource, add_zero] using hpde t ht x
   · simpa only [huq, zeroSource] using hrhs_le
@@ -1217,7 +1224,7 @@ theorem rpow_moser_step_homogeneous
           (gradFun (I := I) g cutoff.toFun x)
           (gradFun (I := I) g cutoff.toFun x) ≤
         K * outer.toFun x ^ 2)
-    (hderiv_le : ∀ s ∈ Icc a t₁, timeCutoffDeriv a t₀ s ≤ D)
+    (hderiv_le : ∀ s ∈ Icc a t₁, Real.smoothPulse a t₀ s ≤ D)
     (houterMass_le :
       (∫ t in a..t₁,
         localizedL2Mass (I := I) (M := M) outer

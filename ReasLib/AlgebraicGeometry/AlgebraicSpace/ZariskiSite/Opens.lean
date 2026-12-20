@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,8 +13,10 @@ public import Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
 public import Mathlib.CategoryTheory.Sites.Spaces
 public import Mathlib.Topology.Sets.Opens
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ZariskiSite
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Correspondence
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ZariskiCover.Points
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ZariskiCover.Basic
 
 /-! # The small Zariski site and the opens of the point space -/
 

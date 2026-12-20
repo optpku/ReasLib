@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
 public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.MorphismProperty
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt
 
 /-!
@@ -22,8 +25,6 @@ residue object at a finite-type point.
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Functor
-open AlgebraicGeometry.Groupoids
-open AlgebraicGeometry.Groupoids.Hom
 open scoped Bicategory
 
 noncomputable section

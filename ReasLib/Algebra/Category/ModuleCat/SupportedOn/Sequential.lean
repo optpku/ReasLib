@@ -2,15 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.CategoryTheory.InverseSystem.Sequential
 public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.Derived
-public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.NonminimalPrimeSequence
 public import ReasLib.Algebra.Category.ModuleCat.SupportedOn.PointTerms
-public import ReasLib.RingTheory.KrullDimension.Finite
 public import Mathlib.Logic.Function.Iterate
 public import Mathlib.Topology.KrullDimension
 

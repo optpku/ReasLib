@@ -1,6 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.ThreeManifold.Orientation
 import ReasLib.Geometry.DifferentialGeometry.Topology.LoopSpace.Continuous
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinearOrientation
+import ReasLib.Analysis.InnerProductSpace.OrientationPath
+import Mathlib.LinearAlgebra.Orientation
 import ReasLib.Geometry.DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
@@ -644,8 +651,9 @@ theorem OrientedChartSimplex.exists_positiveCharts_simplexFamily
       (∃ i : Fin 4, q.weights i = 0) → H (t, q) ≠ x := by
   classical
   obtain ⟨ε, hε, hblend⟩ := chartSimplex_exists_blend_radius S T
-  obtain ⟨H, hHne, C, hC⟩ := positive_linear_homotopy (EuclideanSpace.basisFun (Fin 3) ℝ)
-    (simplexDerivativeTransition S T) (simplexDerivativeTransition_det_pos S T)
+  obtain ⟨H, hHne, C, hC⟩ :=
+    (simplexDerivativeTransition S T).toContinuousLinearMap.exists_homotopy_of_det_pos
+      (simplexDerivativeTransition_det_pos S T)
   obtain ⟨R, hRpos, hR⟩ :=
     (isCompact_range positiveTetrahedron.continuous).isBounded.exists_pos_norm_le
   obtain ⟨δ, hδ, hδsub⟩ := Metric.mem_nhds_iff.mp

@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -51,19 +56,19 @@ theorem attemptCount_tail_eq_failureInter
     {omega | (t : ℕ∞) < attemptCount restart omega} =
       ⋂ i ∈ Finset.range t, (successEvent restart i)ᶜ := by
   ext omega
-  simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_range,
+  simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_range,
     Set.mem_compl_iff]
   cases hfirst : firstAccepted restart omega using ENat.recTopCoe with
   | top =>
       have hall := (firstAccepted_eq_top_iff restart omega).mp hfirst
-      simp only [attemptCount, hfirst, top_add, ENat.coe_lt_top, true_iff]
+      simp only [attemptCount, hfirst, top_add, ENat.natCast_lt_top, true_iff]
       intro i _hi hsuccess
       exact hall i ((completionIndicator_eq_true restart i omega).mpr hsuccess)
   | coe accepted =>
       have hcharacterization :=
         (firstAccepted_eq_coe_iff restart accepted omega).mp hfirst
-      simp only [attemptCount, hfirst, ← ENat.coe_one, ← ENat.coe_add,
-        ENat.coe_lt_coe]
+      simp only [attemptCount, hfirst, ← ENat.natCast_one, ← ENat.natCast_add,
+        ENat.natCast_lt_natCast]
       constructor
       · intro ht i hit hsuccess
         apply hcharacterization.2 i
@@ -136,7 +141,7 @@ theorem attemptCount_tail_le
         ∏ i ∈ Finset.range t, P (successEvent restart i)ᶜ := by
       simpa only [failureRecordWithSelector_preimage] using hfactor
     _ ≤ ∏ _i ∈ Finset.range t, ENNReal.ofReal confidence :=
-      Finset.prod_le_prod' fun i _hi ↦ hfailure i
+      Finset.prod_le_prod fun i _hi ↦ hfailure i
     _ = ENNReal.ofReal confidence ^ t := by simp
 
 /-- For independent stopped attempts with success probabilities at least one minus
@@ -162,7 +167,7 @@ theorem terminatesAE
       intro omega homega
       have hcount : attemptCount restart omega = ⊤ :=
         (attemptCount_eq_top_iff restart omega).2 homega
-      simp only [Set.mem_setOf_eq, hcount, ENat.coe_lt_top]
+      simp only [Set.mem_ofPred_eq, hcount, ENat.natCast_lt_top]
     _ ≤ ENNReal.ofReal confidence ^ t :=
       attemptCount_tail_le restart confidence_pos confidence_lt_one
         successProbability_lower t

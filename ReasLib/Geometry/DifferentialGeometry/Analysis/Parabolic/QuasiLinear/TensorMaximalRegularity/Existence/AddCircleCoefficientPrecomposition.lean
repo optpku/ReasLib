@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.CoefficientPrecomposition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.PiLp
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.ExponentCongruence
@@ -146,6 +152,7 @@ theorem circle_shifted_equation_ae
   rw [ht]
   exact circle_laplacian_add_shifted_remainder g k hk f (field t) alpha reaction t
 
+set_option maxHeartbeats 300000 in
 theorem exists_uniform_time_precomposed_circle_solutions
     {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

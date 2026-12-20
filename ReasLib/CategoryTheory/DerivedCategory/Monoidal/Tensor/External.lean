@@ -2,11 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Presheaf.Tensor
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Abelian
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
 public import ReasLib.CategoryTheory.Sites.Presheaf.InverseImage
 public import ReasLib.CategoryTheory.Monoidal.ExternalProduct.Presheaf
 import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor

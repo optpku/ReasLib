@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.ConnectionInsertionFirstOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
@@ -53,7 +59,7 @@ private theorem connLow_self_zero
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)) by
     funext i
     exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).apply_symm_apply (m i)]
-  rw [connectionDifferenceLoweredCc_unitModel_apply]
+  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceLoweredCc_unitModel_apply_tangent]
   rw [PDE.DeTurck.connectionDifference_self]
   simp
 
@@ -149,7 +155,7 @@ theorem insert_h1_uniform
   intro g₀ hEq hjet1 hjet2 hjet3 g₁ P htie δ hδ_le hδ_nonneg hbound
     R hR hP
   let Tr : SmoothCcTensor g₀ 3 1 :=
-    reindexedPureTrace (I := I) (M := M) g₀ g₁ 1 (Equiv.refl _)
+    reindexedPureTrace g₀ g₁ 1 (Equiv.refl _)
   let Fix : SmoothCcTensor g₀ 0 3 :=
     metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase -
       metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₀
@@ -208,7 +214,7 @@ theorem insert_h1_uniform
       AD = ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
         (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁) OD := by
     dsimp only [AD, OD]
-    unfold deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference
+    simp only [deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference_eq_apply]
     calc
       operatorFieldApply (I := I) (M := M) g₀ 1 2 (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
             (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀) -

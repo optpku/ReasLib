@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSpace.Nemytskii
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.LocallyLipschitzTruncation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.TimeL2Limit
@@ -91,97 +98,19 @@ theorem nemytskii_time_mixed_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
         (C₂ : ℝ) *
           ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
               (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f')‖ := by
-  have hNf := nemytskii_coeFn (I := I) (M := M) hLip f
-  have hNf' := nemytskii_coeFn (I := I) (M := M) hLip f'
-  have hsub := Lp.coeFn_sub
-    (nemytskii (I := I) (M := M) hLip f) (nemytskii (I := I) (M := M) hLip f')
-  have hsubff' := Lp.coeFn_sub f f'
-  have hinclf :
-      ⇑(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) f) =ᵐ[timeMeasure T]
-        fun t => tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f t) :=
-    (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-      (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)).coeFn_compLpL
-      (p := 2) (μ := timeMeasure T) f
-  have hinclf' :
-      ⇑(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) f') =ᵐ[timeMeasure T]
-        fun t => tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f' t) :=
-    (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-      (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)).coeFn_compLpL
-      (p := 2) (μ := timeMeasure T) f'
-  have hincldiff :
-      ⇑(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f')) =ᵐ[timeMeasure T]
-        fun t => tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((f - f') t) :=
-    (tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-      (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)).coeFn_compLpL
-      (p := 2) (μ := timeMeasure T) (f - f')
-  have hbound : ∀ᵐ t ∂(timeMeasure T),
-      ‖(nemytskii (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (a := (a : ℝ)) (T := T) hLip f -
-        nemytskii (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-          (a := (a : ℝ)) (T := T) hLip f') t‖ ≤
-        (C₁ : ℝ) * R * ‖(f - f') t‖ +
-          (C₂ : ℝ) *
-            ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f')) t‖ := by
-    filter_upwards [hsub, hNf, hNf', hsubff', hfR, hf'R, hinclf, hinclf', hincldiff]
-      with t ht htf htf' htsubff' htfR htf'R htinclf htinclf' htincldiff
-    rw [ht, Pi.sub_apply, htf, htf']
-    have hsg := hsingle (f t) (f' t)
-    have hmax_le :
-        max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                  (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f t)‖
-               ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                  (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f' t)‖ ≤ R := by
-      refine max_le ?_ ?_
-      · rw [← htinclf]; exact htfR
-      · rw [← htinclf']; exact htf'R
-    have hstep1 :
-        (C₁ : ℝ) * max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f t)‖
-                       ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f' t)‖
-            * ‖(f t) - (f' t)‖ ≤ (C₁ : ℝ) * R * ‖(f t) - (f' t)‖ := by
-      have hnn : (0 : ℝ) ≤ ‖(f t) - (f' t)‖ := norm_nonneg _
-      have hmul : (C₁ : ℝ) * max _ _ ≤ (C₁ : ℝ) * R :=
-        mul_le_mul_of_nonneg_left hmax_le C₁.coe_nonneg
-      exact mul_le_mul_of_nonneg_right hmul hnn
-    have hff'eq : ‖(f t) - (f' t)‖ = ‖(f - f') t‖ := by
-      rw [htsubff', Pi.sub_apply]
-    have hstep2 :
-        (C₂ : ℝ) * ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                      (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((f t) - (f' t))‖
-          = (C₂ : ℝ) * ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f')) t‖ := by
-      rw [htincldiff, htsubff', Pi.sub_apply]
-    calc ‖Nfun (f t) - Nfun (f' t)‖
-        ≤ (C₁ : ℝ) * max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                            (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f t)‖
-                         ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                            (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f' t)‖
-            * ‖(f t) - (f' t)‖ +
-          (C₂ : ℝ) * ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                        (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) ((f t) - (f' t))‖ := hsg
-      _ ≤ (C₁ : ℝ) * R * ‖(f - f') t‖ +
-            (C₂ : ℝ) * ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f')) t‖ := by
-          refine add_le_add ?_ (le_of_eq hstep2)
-          rw [← hff'eq]
-          exact hstep1
-  exact timeL2_norm_le_of_ae_mixed_bound (T := T)
-    (nemytskii (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-        (a := (a : ℝ)) (T := T) hLip f -
-      nemytskii (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-        (a := (a : ℝ)) (T := T) hLip f')
-    (f - f')
-    (timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-      (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f'))
-    (mul_nonneg C₁.coe_nonneg hR) C₂.coe_nonneg hbound
+  let A := tensorHsInclusion (g := g₀) (r := 0) (s := 2)
+    (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)
+  refine hLip.norm_sub_nemytskii_le_of_ae A (mul_nonneg C₁.coe_nonneg hR) C₂.coe_nonneg
+    (f := f) (g := f') ?_
+  filter_upwards [hfR, hf'R, A.coeFn_compLpL f,
+    A.coeFn_compLpL f'] with t ht ht' h h'
+  change ‖A.compLpL 2 (timeMeasure T) f t‖ ≤ R at ht
+  change ‖A.compLpL 2 (timeMeasure T) f' t‖ ≤ R at ht'
+  rw [h] at ht
+  rw [h'] at ht'
+  exact (hsingle (f t) (f' t)).trans
+    (add_le_add_left (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (max_le ht ht') C₁.coe_nonneg) (norm_nonneg _)) _)
 
 def nemytskiiMixedForcingMap (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
     {Nfun : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) →

@@ -1,4 +1,10 @@
-import ReasLib.Analysis.Calculus.PartialDerivComm
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Measure.Haar.RelativeIndex
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -9,10 +15,10 @@ set_option pp.unicode.fun true
 Part of: Invariant integration on a quotient (Weil's formula), unfolding, unimodularity (known
 result; see ReasLib.NumberTheory.Adelic.QuotientMeasure.Unimodular).
 
-This file: Quotient measure defined by a cutoff weight of mass one on each orbit. Haar integrals
-over subgroups: translation, character orthogonality, sums over finite quotients. -/
+This file defines cocompact subgroups, cutoff functions and orbit measures.
+Integral formulas for compact open subgroups are in MeasureTheory.Measure.Haar.RelativeIndex. -/
 
-open AddSubgroup MeasureTheory Set
+open MeasureTheory Set
 
 attribute [simp] lintegral_count withDensity_smul_measure ENNReal.tsum_prod' ENNReal.tsum_mul_left
   ENNReal.tsum_mul_right
@@ -49,31 +55,3 @@ weight with integral one over each orbit. -/
 a chosen cutoff, computing integrals over N\G. -/
 @[to_additive] noncomputable abbrev Subgroup.qms [MeasurableSpace G]
     (μ : Measure G := by volume_tac) := orbitMeasure (@Measure.count N _) μ
-
-variable {V} {X : Type*} [AddCommGroup V] [MeasurableSpace V] {ν : Measure V} [ν.IsAddLeftInvariant]
-  {M L : AddSubgroup V} [NormedAddCommGroup X] [NormedSpace ℝ X] [TopologicalSpace V]
-  [IsTopologicalAddGroup V] [BorelSpace V]
-
-lemma setIntegral_add_mem (F : V → X) {m} : m ∈ M → ∫ x in M, F (m + x) ∂ν = ∫ x in M, F x ∂ν := by
-    simp_all [← (measurePreserving_add_left ..).setIntegral_image_emb
-  (measurableEmbedding_addLeft m), preimage, add_mem_cancel_left]
-
-/-- Orthogonality of characters: let ν be a translation-invariant Borel measure on V, M an open
-subgroup, and χ(x+y) = χ(x)χ(y) for all x, y in V. Then ∫_M χ dν is ν(M) (read as 0 if
-infinite) if χ = 1 on M, and 0 otherwise. -/
-lemma setIntegral_char (ho : @IsOpen V _ M) {χ : V → ℂ} (h : ∀ x y, χ (x + y) = χ x * χ y) :
-    ∫ x in M, χ x ∂ν = ite (∀ x ∈ M, χ x = 1) ↑(ν.real M) 0 := by
-  split; simp [setIntegral_congr_fun ho.measurableSet ‹_›]; by_contra
-  simp_all [← mul_eq_right₀ this, ← integral_const_mul, ← h, setIntegral_add_mem]
-
-lemma setIntegral_eq_finsum [IsFiniteMeasureOnCompacts ν] [CompleteSpace X] [T2Space V] (hc :
-    @IsCompact V _ M) (hL : @IsOpen V _ L) {F : V → X} (hF : ∀ x y : M, -x.1 + y ∈ L → F y = F x) :
-    ∫ x in M, F x ∂ν = ν.real (L ∩ M) • ∑ᶠ q : M ⧸ L.addSubgroupOf M, F q.out := by
-  have := fintypeOfIndexNeZero (hc.relIndex_ne_zero_add hL)
-  rw [setIntegral_congr_fun hc.measurableSet, integral_finsetSum]
-  simpa [Finset.smul_sum, hL.measurableSet] using this.sum_congr _ _
-    fun q ↦ setIntegral_add_mem (indicator L fun _ ↦ F q.out) (-q.out).2
-  all_goals intro x h
-  exact (integrableOn_const hc.measure_ne_top).indicator (measurable_const_add _ hL.measurableSet)
-  have := (@QuotientAddGroup.eq _ _ (L.addSubgroupOf M) · ⟨x, h⟩ |>.symm)
-  simp_all [indicator, mem_addSubgroupOf, ← hF _ ⟨x, h⟩]

@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/openai/math
+-/
+
+/-
 Adapted from the OpenAI Navier–Stokes formalization under Apache 2.0.
 Source: lean/OAI/MathematicalPhysics/NavierStokes/HomogeneousDatum.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a.
 -/
@@ -9,7 +13,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import ReasLib.Analysis.SpecialFunctions.Pow.LocalIntegrability
 public import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
@@ -253,20 +257,8 @@ open MeasureTheory in
 /-- Local square integrability, including the singular point. -/
 theorem homogeneousDatum_sq_locallyIntegrable :
     LocallyIntegrable (fun x : Space => ‖homogeneousDatum x‖ ^ 2) := by
-  have hdim : Module.finrank ℝ Space = 3 := by simp [Space]
-  apply locallyIntegrable_of_norm_le_rpow (by rw [hdim]; norm_num)
-    (C := 260 ^ 2) (α := 2) (by rw [hdim]; norm_num)
-  · apply Filter.Eventually.of_forall
-    intro x
-    calc
-      ‖‖homogeneousDatum x‖ ^ 2‖ = ‖homogeneousDatum x‖ ^ 2 := by
-        rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
-      _ ≤ (260 / ‖x‖) ^ 2 := by
-        exact pow_le_pow_left₀ (norm_nonneg _) (homogeneousDatum_norm x) 2
-      _ = 260 ^ 2 * ‖x‖ ^ (-(2 : ℝ)) := by
-        rw [Real.rpow_neg (norm_nonneg _), Real.rpow_two]
-        ring
-  · exact (homogeneousDatum_measurable.norm.pow_const 2).aestronglyMeasurable
+  exact locallyIntegrable_norm_pow_of_le_div_norm (by simp [Space])
+    homogeneousDatum_measurable.aestronglyMeasurable (Filter.Eventually.of_forall homogeneousDatum_norm)
 
 open MeasureTheory in
 /-- The datum belongs to `L²` on every compact subset of three-dimensional space. -/

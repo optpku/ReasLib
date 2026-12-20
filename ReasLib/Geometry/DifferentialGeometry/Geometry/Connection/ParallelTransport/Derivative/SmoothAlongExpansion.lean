@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SmoothGerm
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
@@ -123,8 +129,7 @@ theorem exists_frame_exp
   have hc : forall i, exists f : Real -> Real,
       ContMDiff 𝓘(Real, Real) 𝓘(Real, Real) ∞ f /\
         f =ᶠ[𝓝 t] cLocal i :=
-    fun i => exists_contMDiff_eventuallyEq_of_contMDiffOn (I := 𝓘(Real, Real))
-      hUopen htU (hcLocalOn i)
+    fun i => (hcLocalOn i).exists_contMDiff_eventuallyEq hUopen htU
   choose c hcsm hceq using hc
   have hgammaCont : ContinuousAt gamma t := hgamma.continuous.continuousAt
   have hBcurve :

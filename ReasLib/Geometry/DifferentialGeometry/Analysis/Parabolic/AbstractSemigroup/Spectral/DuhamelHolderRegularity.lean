@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
+import ReasLib.Analysis.InnerProductSpace.HeatSemigroup.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -25,14 +31,14 @@ def abstractSpectralDuhamelHolderCorrection
     (b : HilbertBasis ι ℝ X) (lam : ι → ℝ) (F : ℝ → X) (t : ℝ) : X :=
   ∫ s in (0 : ℝ)..t,
     if s < t then
-      abstractSpectralSemigroupDeriv b lam (t - s) (F s - F t)
+      HilbertBasis.heatDerivative b lam (t - s) (F s - F t)
     else 0
 
 private def abstractSpectralDuhamelHolderKernel
     (b : HilbertBasis ι ℝ X) (lam : ι → ℝ) (F : ℝ → X)
     (t τ : ℝ) : X :=
   if 0 < τ then
-    abstractSpectralSemigroupDeriv b lam τ (F (t - τ) - F t)
+    HilbertBasis.heatDerivative b lam τ (F (t - τ) - F t)
   else 0
 
 omit [CompleteSpace X] in
@@ -45,14 +51,14 @@ private theorem abstractSpectralDuhamelHolderCorrection_eq_kernel_integral
   calc
     (∫ s in (0 : ℝ)..t,
         if s < t then
-          abstractSpectralSemigroupDeriv b lam (t - s) (F s - F t)
+          HilbertBasis.heatDerivative b lam (t - s) (F s - F t)
         else 0) =
         ∫ s in (0 : ℝ)..t,
           abstractSpectralDuhamelHolderKernel b lam F t (t - s) := by
       apply intervalIntegral.integral_congr
       intro s _
       change (if s < t then
-          abstractSpectralSemigroupDeriv b lam (t - s) (F s - F t)
+          HilbertBasis.heatDerivative b lam (t - s) (F s - F t)
         else 0) =
         abstractSpectralDuhamelHolderKernel b lam F t (t - s)
       by_cases hs : s < t
@@ -70,26 +76,27 @@ private theorem abstractSpectralDuhamelHolderCorrection_eq_kernel_integral
     _ = ∫ τ in (0 : ℝ)..t,
         abstractSpectralDuhamelHolderKernel b lam F t τ := by ring_nf
 
+omit [CompleteSpace X] in
 theorem abstractSpectralDuhamelHolderCorrection_intervalIntegrable
     (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
     {F : ℝ → X} {K α : NNReal} (hα : 0 < α) (hF : HolderWith K α F)
     {t : ℝ} (ht : 0 < t) :
     IntervalIntegrable
       (fun s : ℝ => if s < t then
-        abstractSpectralSemigroupDeriv b lam (t - s) (F s - F t)
+        HilbertBasis.heatDerivative b lam (t - s) (F s - F t)
         else 0) volume 0 t := by
   let G : ℝ → X := fun s =>
     if s < t then
-      abstractSpectralSemigroupDeriv b lam (t - s) (F s - F t)
+      HilbertBasis.heatDerivative b lam (t - s) (F s - F t)
     else 0
   let Graw : ℝ → X := fun s =>
-    abstractSpectralSemigroupDeriv b lam (t - s) (F s - F t)
+    HilbertBasis.heatDerivative b lam (t - s) (F s - F t)
   have hFcont : Continuous F := hF.continuous hα
   have hinner : Continuous (fun s : ℝ => (t - s, F s - F t)) :=
     (continuous_const.sub continuous_id).prodMk
       (hFcont.sub continuous_const)
   have hGraw : ContinuousOn Graw (Set.Iio t) := by
-    have h := (abstractSpectralSemigroupDeriv_continuousOn_uncurry b hlam).comp
+    have h := (HilbertBasis.heatDerivative_continuousOn_uncurry b hlam).comp
         hinner.continuousOn
         (fun s hs => ⟨by
           simpa using sub_pos.mpr (Set.mem_Iio.mp hs), Set.mem_univ _⟩)
@@ -126,13 +133,13 @@ theorem abstractSpectralDuhamelHolderCorrection_intervalIntegrable
       ring
     rw [dist_eq_norm, hdist] at hholder
     simp only [ite_eq_left hst]
-    change ‖abstractSpectralSemigroupDeriv b lam (t - s) (F s - F t)‖ ≤
+    change ‖HilbertBasis.heatDerivative b lam (t - s) (F s - F t)‖ ≤
       ((K : ℝ) / Real.exp 1) *
       (t - s) ^ ((α : ℝ) - 1)
     calc
-      ‖abstractSpectralSemigroupDeriv b lam (t - s) (F s - F t)‖ ≤
+      ‖HilbertBasis.heatDerivative b lam (t - s) (F s - F t)‖ ≤
           (1 / (Real.exp 1 * (t - s))) * ‖F s - F t‖ :=
-        norm_abstractSpectralSemigroupDeriv_le b hlam hτ (F s - F t)
+        HilbertBasis.norm_heatDerivative_le b hlam hτ (F s - F t)
       _ ≤ (1 / (Real.exp 1 * (t - s))) *
           ((K : ℝ) * (t - s) ^ (α : ℝ)) :=
         mul_le_mul_of_nonneg_left hholder (by positivity)
@@ -146,6 +153,7 @@ theorem abstractSpectralDuhamelHolderCorrection_intervalIntegrable
     exact mul_nonneg (div_nonneg K.coe_nonneg (Real.exp_pos 1).le)
       (Real.rpow_nonneg (sub_nonneg.mpr le_rfl) _)
 
+omit [CompleteSpace X] in
 theorem abstractSpectralDuhamelHolderCorrection_continuousOn
     (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
     {F : ℝ → X} {K α : NNReal} (hα : 0 < α) (hF : HolderWith K α F) :
@@ -166,12 +174,12 @@ theorem abstractSpectralDuhamelHolderCorrection_continuousOn
         (volume.restrict (Set.uIoc (-1 : ℝ) (2 * t))) := by
     intro q
     let Graw : ℝ → X := fun τ =>
-      abstractSpectralSemigroupDeriv b lam τ (F (q - τ) - F q)
+      HilbertBasis.heatDerivative b lam τ (F (q - τ) - F q)
     have hinner : Continuous (fun τ : ℝ => (τ, F (q - τ) - F q)) :=
       continuous_id.prodMk
         ((hFcont.comp (continuous_const.sub continuous_id)).sub continuous_const)
     have hGraw : ContinuousOn Graw (Set.Ioi 0) := by
-      have h := (abstractSpectralSemigroupDeriv_continuousOn_uncurry b hlam).comp
+      have h := (HilbertBasis.heatDerivative_continuousOn_uncurry b hlam).comp
           hinner.continuousOn
           (fun τ hτ => ⟨hτ, Set.mem_univ _⟩)
       exact h.congr fun _ _ => rfl
@@ -200,9 +208,9 @@ theorem abstractSpectralDuhamelHolderCorrection_continuousOn
         rw [dist_eq_norm, hdist] at hholder
         simp only [G, abstractSpectralDuhamelHolderKernel, ite_eq_left hτ, bound]
         calc
-          ‖abstractSpectralSemigroupDeriv b lam τ (F (q - τ) - F q)‖ ≤
+          ‖HilbertBasis.heatDerivative b lam τ (F (q - τ) - F q)‖ ≤
               (1 / (Real.exp 1 * τ)) * ‖F (q - τ) - F q‖ :=
-            norm_abstractSpectralSemigroupDeriv_le b hlam hτ _
+            HilbertBasis.norm_heatDerivative_le b hlam hτ _
           _ ≤ (1 / (Real.exp 1 * τ)) * ((K : ℝ) * τ ^ (α : ℝ)) :=
             mul_le_mul_of_nonneg_left hholder (by positivity)
           _ = ((K : ℝ) / Real.exp 1) * τ ^ ((α : ℝ) - 1) := by
@@ -236,10 +244,10 @@ theorem abstractSpectralDuhamelHolderCorrection_continuousOn
       by_cases hτ : 0 < τ
       · have harg : Continuous (fun q : ℝ => F (q - τ) - F q) :=
           (hFcont.comp (continuous_id.sub continuous_const)).sub hFcont
-        have h := (abstractSpectralSemigroupDerivCLM b hlam τ hτ).continuous.comp harg
+        have h := (-b.heatPower hlam 1 τ).continuous.comp harg
         have h' : Continuous
-            (fun q : ℝ => abstractSpectralSemigroupDeriv b lam τ (F (q - τ) - F q)) :=
-          h.congr fun _ => rfl
+            (fun q : ℝ => HilbertBasis.heatDerivative b lam τ (F (q - τ) - F q)) :=
+          h.congr fun q => (b.heatDerivative_eq_neg_heatPower hlam hτ (F (q - τ) - F q)).symm
         simpa only [G, abstractSpectralDuhamelHolderKernel, ite_eq_left hτ] using h'.continuousAt
       · simpa only [G, abstractSpectralDuhamelHolderKernel, ite_eq_right hτ] using
           (continuousAt_const : ContinuousAt (fun _ : ℝ => (0 : X)) t)
@@ -277,9 +285,9 @@ theorem abstractSpectralDuhamelHolderCorrection_repr_apply
   rw [Set.uIcc_of_le ht.le] at hs
   by_cases hst : s < t
   · simp only [ite_eq_left hst]
-    change ℓ (abstractSpectralSemigroupDeriv b lam (t - s) (F s - F t)) = _
+    change ℓ (HilbertBasis.heatDerivative b lam (t - s) (F s - F t)) = _
     simp only [ℓ, innerSL_apply_apply, ← b.repr_apply_apply]
-    rw [abstractSpectralSemigroupDeriv_repr_apply b hlam (sub_pos.mpr hst), map_sub]
+    rw [HilbertBasis.heatDerivative_repr_apply b hlam (sub_pos.mpr hst), map_sub]
     rfl
   · have hst' : s = t := le_antisymm hs.2 (le_of_not_gt hst)
     subst s
@@ -288,8 +296,8 @@ theorem abstractSpectralDuhamelHolderCorrection_repr_apply
 def abstractSpectralDuhamelHolderDeriv
     (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
     (u₀ : X) (F : ℝ → X) (t : ℝ) : X :=
-  abstractSpectralSemigroupDeriv b lam t u₀ +
-    abstractSpectralSemigroup b hlam t (F t) +
+  HilbertBasis.heatDerivative b lam t u₀ +
+    HilbertBasis.heatSemigroup b hlam t (F t) +
     abstractSpectralDuhamelHolderCorrection b lam F t
 
 theorem abstractSpectralDuhamelHolderDeriv_repr_apply
@@ -312,12 +320,11 @@ theorem abstractSpectralDuhamelHolderDeriv_repr_apply
   simp only [abstractSpectralDuhamelHolderDeriv]
   rw [map_add, map_add]
   change
-    (b.repr (abstractSpectralSemigroupDeriv b lam t u₀) : ι → ℝ) i +
-        (b.repr (abstractSpectralSemigroup b hlam t (F t)) : ι → ℝ) i +
+    (b.repr (HilbertBasis.heatDerivative b lam t u₀) : ι → ℝ) i +
+        (b.repr (HilbertBasis.heatSemigroup b hlam t (F t)) : ι → ℝ) i +
         (b.repr (abstractSpectralDuhamelHolderCorrection b lam F t) : ι → ℝ) i = _
-  rw [abstractSpectralSemigroupDeriv_repr_apply b hlam ht,
-    abstractSpectralSemigroup_repr_apply b hlam ht.le, hcorrection, hduhamel]
-  simp only [heatDerivCoeff_def, heatCoeff_def]
+  rw [HilbertBasis.heatDerivative_repr_apply b hlam ht,
+    HilbertBasis.heatSemigroup_repr_apply b hlam ht.le, hcorrection, hduhamel]
   have hsplit :
       (∫ s in (0 : ℝ)..t,
         -(lam i) * Real.exp (-(lam i) * (t - s)) *
@@ -345,6 +352,7 @@ theorem abstractSpectralDuhamelHolderDeriv_repr_apply
   rw [hsplit]
   ring
 
+omit [CompleteSpace X] in
 theorem abstractSpectralDuhamelHolderDeriv_continuousOn
     (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
     (u₀ : X) {F : ℝ → X} {K α : NNReal} (hα : 0 < α)
@@ -354,14 +362,14 @@ theorem abstractSpectralDuhamelHolderDeriv_continuousOn
       (Set.Ioi 0) := by
   have hFcont : Continuous F := hF.continuous hα
   have hsemigroup : ContinuousOn
-      (fun t : ℝ => abstractSpectralSemigroup b hlam t (F t))
+      (fun t : ℝ => HilbertBasis.heatSemigroup b hlam t (F t))
       (Set.Ioi 0) := by
     exact ((abstractSpectralBoundedC0Semigroup b hlam).continuousOn_uncurry).comp
       (continuousOn_id.prodMk hFcont.continuousOn)
       (fun t ht => by
         change (t, F t) ∈ Set.Ici 0 ×ˢ Set.univ
         exact ⟨Set.mem_Ici.mpr (Set.mem_Ioi.mp ht).le, Set.mem_univ _⟩)
-  exact ((abstractSpectralSemigroupDeriv_continuousOn b hlam u₀).add
+  exact ((HilbertBasis.heatDerivative_continuousOn b hlam u₀).add
     hsemigroup).add
       (abstractSpectralDuhamelHolderCorrection_continuousOn b hlam hα hF)
 
@@ -444,6 +452,7 @@ private theorem holderIccExtension_apply
   simp only [holderIccExtension]
   rw [Set.projIcc_of_mem hT ht]
 
+omit [CompleteSpace X] in
 private theorem abstractSpectralDuhamel_eq_holderIccExtension
     (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
     (u₀ : X) (F : ℝ → X) {T : ℝ} (hT : 0 ≤ T) {t : ℝ}
@@ -476,6 +485,7 @@ private theorem abstractSpectralDuhamelHolderCorrection_eq_holderIccExtension
       holderIccExtension_apply F hT ht]
   · simp only [ite_eq_right hst]
 
+omit [CompleteSpace X] in
 private theorem abstractSpectralDuhamelHolderDeriv_eq_holderIccExtension
     (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
     (u₀ : X) (F : ℝ → X) {T : ℝ} (hT : 0 ≤ T) {t : ℝ}
@@ -538,6 +548,7 @@ theorem abstractSpectralDuhamel_hasDerivAt_of_holderOn
       b hlam u₀ F hT ⟨ht.1.le, ht.2.le⟩
   exact (hext.congr_of_eventuallyEq hfunctions).congr_deriv hderiv.symm
 
+omit [CompleteSpace X] in
 theorem abstractSpectralDuhamelHolderDeriv_continuousOn_of_holderOn
     (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
     (u₀ : X) {F : ℝ → X} {T : ℝ} {K α : NNReal}

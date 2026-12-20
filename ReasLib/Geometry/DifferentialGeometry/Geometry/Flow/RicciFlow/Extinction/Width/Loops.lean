@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CurveVariation.Length
 import ReasLib.Geometry.DifferentialGeometry.Topology.LoopSpace.Continuous
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
@@ -37,7 +44,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   (Q : Type*) [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-
 structure RegularLoop where
   toContinuousLoop : DifferentialGeometry.Topology.freeLoop Q
   contMDiff_lift : ContMDiff 𝓘(ℝ, ℝ) I 1
@@ -48,13 +54,10 @@ variable {I Q}
 instance : CoeFun (RegularLoop I Q) (fun _ => Surgery.Topology.Circle → Q) :=
   ⟨fun γ => γ.toContinuousLoop⟩
 
-
 def loopLift (γ : DifferentialGeometry.Topology.freeLoop Q) (t : ℝ) : Q := γ (t : Surgery.Topology.Circle)
-
 
 def loopVelocity (γ : DifferentialGeometry.Topology.freeLoop Q) (t : ℝ) : TangentSpace I (loopLift γ t) :=
   mfderiv 𝓘(ℝ, ℝ) I (loopLift γ) t (1 : ℝ)
-
 
 def RegularLoop.firstJet (γ : RegularLoop I Q) (t : Icc (0 : ℝ) 1) :
     TangentBundle I Q :=
@@ -66,11 +69,9 @@ theorem RegularLoop.continuous_firstJet (γ : RegularLoop I Q) :
     ((tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℝ)).symm.continuous.comp
       (continuous_subtype_val.prodMk continuous_const))
 
-
 def RegularLoop.firstJetMap (γ : RegularLoop I Q) :
     C(Icc (0 : ℝ) 1, TangentBundle I Q) :=
   ⟨γ.firstJet, γ.continuous_firstJet⟩
-
 
 instance regularLoopTopologicalSpace : TopologicalSpace (RegularLoop I Q) :=
   TopologicalSpace.induced
@@ -80,38 +81,30 @@ theorem RegularLoop.continuous_value_jet :
     Continuous (fun γ : RegularLoop I Q => (γ.toContinuousLoop, γ.firstJetMap)) :=
   continuous_induced_dom
 
-
 def regularLoopInclusion : C(RegularLoop I Q, DifferentialGeometry.Topology.freeLoop Q) :=
   ⟨RegularLoop.toContinuousLoop, continuous_fst.comp RegularLoop.continuous_value_jet⟩
 
-
 abbrev ContractibleRegularLoop :=
   {γ : RegularLoop I Q // ContinuousMap.Nullhomotopic γ.toContinuousLoop}
-
 
 def contractibleRegularLoopInclusion :
     C(ContractibleRegularLoop (I := I) (Q := Q), DifferentialGeometry.Topology.contractibleLoop Q) :=
   ⟨fun γ => ⟨γ.1.toContinuousLoop, γ.2⟩,
     (regularLoopInclusion.continuous.comp continuous_subtype_val).subtype_mk _⟩
 
-
 abbrev RegularFamily (K : Type*) [TopologicalSpace K] :=
   C(K, ContractibleRegularLoop (I := I) (Q := Q))
-
 
 abbrev RegularRepresentative (ξ : FreeContractibleSphereClass Q) :=
   {Γ : RegularFamily (I := I) (Q := Q) (Sphere 2) //
     DifferentialGeometry.Topology.FreeHomotopyClass.mk (contractibleRegularLoopInclusion.comp Γ) = ξ}
 
-
 def constantRegularLoop (q : Q) : RegularLoop I Q :=
   ⟨DifferentialGeometry.Topology.FreeLoop.constants q, contMDiff_const⟩
-
 
 def constantContractibleRegularLoop (q : Q) :
     ContractibleRegularLoop (I := I) (Q := Q) :=
   ⟨constantRegularLoop q, ContinuousMap.nullhomotopic_of_constant q⟩
-
 
 def regularGenLoopInclusion (q : Q)
     (u : GenLoop (Fin 2) (ContractibleRegularLoop (I := I) (Q := Q))
@@ -120,7 +113,6 @@ def regularGenLoopInclusion (q : Q)
       (contractibleRegularLoopInclusion (constantContractibleRegularLoop (I := I) q)) :=
   ⟨contractibleRegularLoopInclusion.comp u.1,
     fun p hp => congrArg contractibleRegularLoopInclusion (u.2 p hp)⟩
-
 
 structure SmoothLoopEmbedding (N : ℕ) where
   map : Q → EuclideanSpace ℝ (Fin N)
@@ -136,7 +128,6 @@ structure SmoothTubularRetraction {N : ℕ} (e : SmoothLoopEmbedding (I := I) (Q
   retract : EuclideanSpace ℝ (Fin N) → Q
   smoothOn : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) I ∞ retract neighborhood
   leftInverse : Function.LeftInverse retract e.map
-
 
 def embeddingFirstJet {N : ℕ} (e : SmoothLoopEmbedding (I := I) (Q := Q) N)
     (γ : RegularLoop I Q) :
@@ -295,33 +286,62 @@ def HasContinuousSmoothLoopJets {K : Type*} [TopologicalSpace K] {N : ℕ}
   ∀ r : ℕ, Continuous (fun p : K × ℝ =>
     iteratedDeriv r (e.map ∘ loopLift (Γ p.1).1.toContinuousLoop) p.2)
 
-
 def HasContinuousSmoothJets {K : Type*} [TopologicalSpace K] {N : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) N) (Γ : C(K, RegularLoop I Q)) : Prop :=
   (∀ k, ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift (Γ k).toContinuousLoop)) ∧
   ∀ r : ℕ, Continuous (fun p : K × ℝ =>
     iteratedDeriv r (e.map ∘ loopLift (Γ p.1).toContinuousLoop) p.2)
 
-
 def IsLipschitzLoop (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.freeLoop Q) : Prop :=
   ∃ L : ℝ≥0, ∀ x y : Surgery.Topology.Circle,
     riemannianEDistOf g (γ x) (γ y) ≤ (L : ℝ≥0∞) * edist x y
 
+theorem IsLipschitzLoop.edist_loopLift_le {g : SmoothRiemannianMetric I Q}
+    {γ : DifferentialGeometry.Topology.freeLoop Q} (h : IsLipschitzLoop g γ) (x y : ℝ) :
+    riemannianEDistOf g (loopLift γ x) (loopLift γ y) ≤
+      (h.choose : ℝ≥0∞) * edist x y :=
+  (h.choose_spec _ _).trans (mul_le_mul_right (by
+    simpa using DifferentialGeometry.Topology.loopCircle_projection_lipschitz x y) _)
 
 def loopLength (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.freeLoop Q) : ℝ :=
-  ∫ t in Icc (0 : ℝ) 1,
-    Real.sqrt (g.inner (loopLift γ t)
-      (loopVelocity (I := I) γ t) (loopVelocity (I := I) γ t))
+  ∫ t in Icc (0 : ℝ) 1, Geometry.riemannianCurveSpeed g (loopLift γ) t
 
 theorem loopLength_nonneg (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.freeLoop Q) :
     0 ≤ loopLength g γ := by
   exact integral_nonneg fun _ => Real.sqrt_nonneg _
 
+theorem loopLength_pullbackMetricCross
+    {F G A : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [TopologicalSpace A] [ChartedSpace G A]
+    [IsManifold J ∞ A] [T2Space A] (g : SmoothRiemannianMetric I Q) (Φ : A ≃ₘ⟮J, I⟯ Q)
+    (γ : DifferentialGeometry.Topology.freeLoop A) :
+    loopLength (Diffeomorph.pullbackMetricCross g Φ) γ =
+      loopLength g ((⟨Φ, Φ.continuous⟩ : C(A, Q)).comp γ) := by
+  simp only [loopLength, Geometry.riemannianCurveSpeed_pullbackMetricCross]
+  rfl
+
+section
+
+variable [FiniteDimensional ℝ E] [I.Boundaryless] [T3Space Q]
+
+theorem loopLength_eq_riemannianCurveLength (g : SmoothRiemannianMetric I Q)
+    (γ : DifferentialGeometry.Topology.freeLoop Q) (h : IsLipschitzLoop g γ) :
+    loopLength g γ = Geometry.riemannianCurveLength g (loopLift γ) 0 1 :=
+  (Geometry.riemannianCurveLength_eq_integral g h.edist_loopLift_le 0 1).symm
+
+theorem ofReal_loopLength_eq_variation (g : SmoothRiemannianMetric I Q)
+    (γ : DifferentialGeometry.Topology.freeLoop Q) (h : IsLipschitzLoop g γ) :
+    ENNReal.ofReal (loopLength g γ) = Geometry.riemannianCurveVariation g (loopLift γ) 0 1 := by
+  rw [loopLength_eq_riemannianCurveLength g γ h, Geometry.riemannianCurveLength,
+    Geometry.riemannianCurveVariation_eq_elength g h.edist_loopLift_le,
+    ENNReal.ofReal_toReal (Geometry.riemannianCurveELength_ne_top_of_lipschitz
+      g h.edist_loopLift_le _ _)]
+
+end
 
 theorem continuous_tangentMetricSpeed (g : SmoothRiemannianMetric I Q) :
     Continuous (fun v : TangentBundle I Q => Real.sqrt (g.inner v.proj v.2 v.2)) := by
   exact (DifferentialGeometry.metricQuad_cont g).sqrt
-
 
 theorem RegularLoop.integrable_speed (g : SmoothRiemannianMetric I Q)
     (γ : RegularLoop I Q) :
@@ -335,7 +355,6 @@ theorem RegularLoop.integrable_speed (g : SmoothRiemannianMetric I Q)
         (loopVelocity (I := I) γ.toContinuousLoop t))) (Icc (0 : ℝ) 1) :=
     continuousOn_iff_continuous_domRestrict.mpr hc
   exact hc'.integrableOn_Icc
-
 
 theorem regularFamily_continuous_firstJet {K : Type*} [TopologicalSpace K]
     (Γ : RegularFamily (I := I) (Q := Q) K) :
@@ -362,38 +381,6 @@ theorem isLipschitzLoop_constant (g : SmoothRiemannianMetric I Q) (q : Q) :
   change riemannianEDistOf g q q ≤ _
   rw [riemannianEDistOf_self]
   exact bot_le
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem riemannianEDistOf_comm (g : SmoothRiemannianMetric I Q) (x y : Q) :
-    riemannianEDistOf g x y = riemannianEDistOf g y x := by
-  let : RiemannianBundle (TangentSpace I : Q → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem riemannianEDistOf_le_speed_bound (g : SmoothRiemannianMetric I Q)
-    (γ : ℝ → Q) (hγ : ContMDiff 𝓘(ℝ, ℝ) I 1 γ) {a b V : ℝ} (hab : a ≤ b)
-    (hV : ∀ t ∈ Icc a b, Real.sqrt (g.inner (γ t)
-      (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))) ≤ V) :
-    riemannianEDistOf g (γ a) (γ b) ≤ ENNReal.ofReal V * ENNReal.ofReal (b - a) := by
-  let : RiemannianBundle (TangentSpace I : Q → Type _) := ⟨g.toRiemannianMetric⟩
-  have hp := Manifold.riemannianEDist_le_pathELength (I := I) hγ.contMDiffOn rfl rfl hab
-  change riemannianEDistOf g (γ a) (γ b) ≤ pathELength I γ a b at hp
-  apply hp.trans
-  calc
-    pathELength I γ a b = ∫⁻ t in Icc a b, ENNReal.ofReal (Real.sqrt (g.inner (γ t)
-      (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))) := by
-      rw [pathELength_eq_lintegral_mfderiv_Icc]
-      apply lintegral_congr
-      intro t
-      rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-      congr 2
-    _ ≤ ∫⁻ _t in Icc a b, ENNReal.ofReal V :=
-      setLIntegral_mono' measurableSet_Icc (fun t ht => ENNReal.ofReal_le_ofReal (hV t ht))
-    _ = ENNReal.ofReal V * ENNReal.ofReal (b - a) := by
-      rw [setLIntegral_const, Real.volume_Icc]
-
 
 private theorem regularLoop_lipschitz_of_speed_bound
     (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q) {V : ℝ} (hV : 0 ≤ V)
@@ -423,14 +410,14 @@ private theorem regularLoop_lipschitz_of_speed_bound
       ENNReal.ofReal V * ENNReal.ofReal |d| := by
     by_cases hd : 0 ≤ d
     · have hab : a ≤ a + d := by linarith
-      have hp := riemannianEDistOf_le_speed_bound g (loopLift γ.toContinuousLoop)
-        γ.contMDiff_lift hab (fun t ht => hbound t (by
+      have hp := Geometry.riemannianEDistOf_le_of_curveSpeed_le g (loopLift γ.toContinuousLoop)
+        γ.contMDiff_lift.contMDiffOn hab (fun t ht => hbound t (by
           simpa only [min_eq_left hab, max_eq_right hab] using ht))
-      rw [riemannianEDistOf_comm g (γ.toContinuousLoop x) (γ.toContinuousLoop y)]
+      rw [DifferentialGeometry.riemannianEDistOf_comm g (γ.toContinuousLoop x) (γ.toContinuousLoop y)]
       simpa only [loopLift, hay, hadx, add_sub_cancel_left, abs_of_nonneg hd] using hp
     · have hab : a + d ≤ a := by linarith
-      have hp := riemannianEDistOf_le_speed_bound g (loopLift γ.toContinuousLoop)
-        γ.contMDiff_lift hab (fun t ht => hbound t (by
+      have hp := Geometry.riemannianEDistOf_le_of_curveSpeed_le g (loopLift γ.toContinuousLoop)
+        γ.contMDiff_lift.contMDiffOn hab (fun t ht => hbound t (by
           simpa only [min_eq_right hab, max_eq_left hab] using ht))
       have hdiff : a - (a + d) = -d := by ring
       simpa only [loopLift, hay, hadx, hdiff, abs_of_neg (lt_of_not_ge hd)] using hp
@@ -1654,7 +1641,6 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
               _ = (((Cr * Ce + 1) * V : ℝ≥0) : ℝ) := by rw [NNReal.coe_mul]
     exact regularLoop_lipschitz_of_speed_bound g (S ε k) (by positivity) hspeed x y
 
-
 theorem rfs_regular_class_correspondence :
     Function.Bijective
       (DifferentialGeometry.Topology.FreeHomotopyClass.map (X := Sphere 2)
@@ -1680,7 +1666,6 @@ theorem rfs_regular_class_correspondence :
     refine ⟨DifferentialGeometry.Topology.FreeHomotopyClass.mk S, ?_⟩
     rw [DifferentialGeometry.Topology.FreeHomotopyClass.map_mk]
     exact (DifferentialGeometry.Topology.FreeHomotopyClass.mk_eq_mk_iff _ _).mpr ⟨H.symm⟩
-
 
 theorem regularRepresentative_nonempty (ξ : FreeContractibleSphereClass Q) :
     Nonempty (RegularRepresentative (I := I) ξ) := by
@@ -1743,7 +1728,6 @@ section TargetMaps
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {P : Type*} [TopologicalSpace P] [ChartedSpace G P] [IsManifold J ∞ P]
-
 
 def RegularLoop.postcompose (f : C(Q, P)) (hf : ContMDiff I J ∞ f)
     (γ : RegularLoop I Q) : RegularLoop J P :=

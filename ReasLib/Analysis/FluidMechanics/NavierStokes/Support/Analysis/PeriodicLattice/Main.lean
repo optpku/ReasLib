@@ -1,5 +1,11 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/Main.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.EffectiveForcing
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -14,7 +20,6 @@ noncomputable section
 namespace EffectiveFields
 open CertifiedReal Quantitative RapidCalculus TorusCalculus RecursiveArithmetic
 open scoped ContDiff
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 attribute [local instance] OAI.PeriodicLattice.validInputDec
 

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.IntrinsicL2Bridge
@@ -172,50 +179,6 @@ lemma tensorChartComponentSqrtPou_sq_le_const_mul_tensorInner
       linarith [heq.le, heq.symm.le]
     exact h_RHS_nn
 
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {β : Type*} [MeasurableSpace β] (μ : Measure β) (f : β → ℝ)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-  classical
-  have h2_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
-  have h2_ne_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) h2_ne_zero h2_ne_top hf]
-  have h2_toReal : ((2 : ℝ≥0∞)).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-  rw [h2_toReal]
-  have h_inner_eq : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
-      ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    refine lintegral_congr_ae ?_
-    filter_upwards with x
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-  rw [h_inner_eq, ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
-
-private lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
-    x ≤ y ^ ((1 : ℝ) / 2) := by
-  have h_xpow : x = (x ^ 2) ^ ((1 : ℝ) / 2) := by
-    rw [← ENNReal.rpow_natCast x 2, ← ENNReal.rpow_mul]
-    norm_num
-  conv_lhs => rw [h_xpow]
-  exact ENNReal.rpow_le_rpow h (by norm_num)
-
-private lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
-    (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt S) := by
-  rw [show S = Real.sqrt S * Real.sqrt S from (Real.mul_self_sqrt hS).symm,
-    ENNReal.ofReal_mul (Real.sqrt_nonneg _),
-    show (ENNReal.ofReal (Real.sqrt S)) * (ENNReal.ofReal (Real.sqrt S)) =
-      (ENNReal.ofReal (Real.sqrt S)) ^ 2 from by ring,
-    ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
-
-private lemma eLpNorm_two_le_ofReal_sqrt
-    {β : Type*} [MeasurableSpace β] {μ : Measure β} {f : β → ℝ}
-    {S : ℝ} (hS : 0 ≤ S)
-    (h_sq : (eLpNorm f 2 μ) ^ 2 ≤ ENNReal.ofReal S) :
-    eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt S) := by
-  have h_pow := le_sqrt_of_sq_le h_sq
-  rw [sqrt_ofReal_eq_ofReal_sqrt hS] at h_pow
-  exact h_pow
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma support_sqrt_pou_eq
     (α : M) :
@@ -355,7 +318,7 @@ private lemma sq_eLpNorm_tensorChartComponentSqrtPou_le_const_mul_tensorL2Inner
     intro b
     exact mul_nonneg hC_nn
       (tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _)
-  rw [sq_eLpNorm_two_eq_lintegral_enorm_sq μ f
+  rw [eLpNorm_two_pow_two
     (measurable_tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx).aestronglyMeasurable]
   have h_lint_le :
       ∫⁻ b, (‖f b‖ₑ : ℝ≥0∞) ^ 2 ∂μ ≤
@@ -414,7 +377,7 @@ theorem eLpNorm_tensorChartComponentSqrtPou_le_uniform
     tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun with hS_total_def
   have hS_total_nn : 0 ≤ S_total := mul_nonneg hC_nn h_inner_nn
   have h_eLpNorm_le :=
-    eLpNorm_two_le_ofReal_sqrt hS_total_nn (h_sq S Idx Jdx)
+    ENNReal.le_ofReal_sqrt_of_sq_le hS_total_nn (h_sq S Idx Jdx)
   have h_sqrt_factor :
       Real.sqrt S_total = Real.sqrt C *
         tensorL2Norm (I := I) (M := M) g r s S.toFun := by
@@ -456,11 +419,9 @@ private lemma hsNorm_zero_integrand_eq_sq_eLpNorm_chartPushedRaw
               Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
             (chartTargetEuclid (I := I) (M := M) α))) ^ 2 := by
   classical
-  rw [sq_eLpNorm_two_eq_lintegral_enorm_sq
-    ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
-      (chartTargetEuclid (I := I) (M := M) α))
-    (chartPushedRaw I α
-      (tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx))
+  rw [eLpNorm_two_pow_two (f := (chartPushedRaw I α
+      (tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx))) (μ := ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
+      (chartTargetEuclid (I := I) (M := M) α)))
     (chartPushedRaw_measurable (I := I) (M := M) α
       (measurable_tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx)).aestronglyMeasurable]
   rw [← MeasureTheory.lintegral_indicator

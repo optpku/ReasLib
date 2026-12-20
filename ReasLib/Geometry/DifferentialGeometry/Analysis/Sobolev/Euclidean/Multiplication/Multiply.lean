@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 
 noncomputable section
@@ -117,7 +123,7 @@ theorem MemW1p.mulSmoothBounded
         hu.1.locallyIntegrable hp
       have hg_local : LocallyIntegrable g (volume.restrict Ω) :=
         hg_memLp.locallyIntegrable hp
-      exact DeGiorgi.HasWeakPartialDeriv.mul_smooth hΩ hg_weak hη hu_local hg_local
+      exact HasWeakDerivOn.mul_contDiffOn hΩ hg_weak hη.contDiffOn hu_local hg_local
 
 theorem chosenWeakPartialOrZero_smul_smooth_bounded_ae
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -148,7 +154,7 @@ theorem chosenWeakPartialOrZero_smul_smooth_bounded_ae
       (fun x => η x * chosenWeakPartialOrZero p i u Ω x +
         (fderiv ℝ η x) (EuclideanSpace.single i 1) * u x)
       (fun x => η x * u x) Ω :=
-    DeGiorgi.HasWeakPartialDeriv.mul_smooth hΩ hcwp_weak hη hu_local hcwp_local
+    HasWeakDerivOn.mul_contDiffOn hΩ hcwp_weak hη.contDiffOn hu_local hcwp_local
   have hLHS_local : LocallyIntegrable
       (chosenWeakPartialOrZero p i (fun x => η x * u x) Ω) (volume.restrict Ω) :=
     (chosenWeakPartialOrZero_memLp_of_mem hηu i).locallyIntegrable hp

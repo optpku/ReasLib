@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.Matrix.PosDef
@@ -86,30 +93,6 @@ theorem sum_posSemidef_mul_posSemidef_nonneg
 section KroneckerPow
 
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-
-omit [DecidableEq Idx] in
-private lemma sum_fin_succ_fun {R : Type*} [AddCommMonoid R] (s : ℕ)
-    (f : (Fin (s + 1) → Idx) → R) :
-    (∑ I : Fin (s + 1) → Idx, f I)
-      = ∑ k : Idx, ∑ I : Fin s → Idx, f (Fin.cons k I) := by
-  classical
-  calc (∑ I : Fin (s + 1) → Idx, f I)
-      = ∑ p : Idx × (Fin s → Idx),
-          f ((Fin.consEquiv (fun _ : Fin (s + 1) => Idx)) p) :=
-        ((Fin.consEquiv (fun _ : Fin (s + 1) => Idx)).sum_comp f).symm
-    _ = ∑ k : Idx, ∑ I : Fin s → Idx, f (Fin.cons k I) := by
-        rw [Fintype.sum_prod_type]
-        rfl
-
-omit [DecidableEq Idx] in
-private lemma sum_fin_succ_fun₂ {R : Type*} [AddCommMonoid R] (s : ℕ)
-    (f : (Fin (s + 1) → Idx) → (Fin (s + 1) → Idx) → R) :
-    (∑ I : Fin (s + 1) → Idx, ∑ J : Fin (s + 1) → Idx, f I J)
-      = ∑ k : Idx, ∑ I : Fin s → Idx, ∑ l : Idx, ∑ J : Fin s → Idx,
-          f (Fin.cons k I) (Fin.cons l J) := by
-  rw [sum_fin_succ_fun (s := s) (f := fun I => ∑ J, f I J)]
-  exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun I _ =>
-    sum_fin_succ_fun (s := s) (f := fun J => f (Fin.cons k I) J)
 
 omit [Fintype Idx] [DecidableEq Idx] in
 private lemma prod_fin_succ_Q (s : ℕ) (Q : Idx → Idx → ℝ)
@@ -300,12 +283,11 @@ theorem quadForm_id_le_pow
         exact Finset.sum_le_sum fun k _ => hdiagIH k
       have hNorm : (∑ I0 : Fin (s + 1) → Idx, c I0 ^ 2)
           = ∑ k : Idx, ∑ I : Fin s → Idx, c (Fin.cons k I) ^ 2 :=
-        sum_fin_succ_fun s (fun I0 => c I0 ^ 2)
+        Fintype.sum_fin_cons (fun I0 => c I0 ^ 2)
       have hRHS : (∑ I0 : Fin (s + 1) → Idx, ∑ J0 : Fin (s + 1) → Idx,
             (∏ a, Q (I0 a) (J0 a)) * (c I0 * c J0))
           = ∑ k : Idx, ∑ l : Idx, Q k l * S k l := by
-        rw [sum_fin_succ_fun₂ s
-          (f := fun I0 J0 => (∏ a, Q (I0 a) (J0 a)) * (c I0 * c J0))]
+        simp_rw [Fintype.sum_fin_cons]
         refine Finset.sum_congr rfl fun k _ => ?_
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun l _ => ?_

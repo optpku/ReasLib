@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplyConnected
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.OrientationDegree
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CanonicalClass
@@ -152,7 +158,6 @@ def componentDiffeomorph (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     exact codRestr_contMDiffAt (V := P.componentOpen c)
       (f := id) (fun _ => Subsingleton.elim _ _) contMDiffAt_id
 
-
 theorem componentDiffeomorph_metric (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     (g : P.Metric) (c : ConnectedComponents P.Carrier)
     (x : (P.component c).toClosedOrientedManifold.Carrier) (v w : TangentSpace ThreeModel x) :
@@ -164,7 +169,6 @@ theorem componentDiffeomorph_metric (P : OrientedThreeStage.{u}) [ConnectedSpace
   have hw := mfderiv_subtype_val_apply (I := ThreeModel) (P.componentOpen c) x w
   exact congrArg₂ (fun a b : ThreeSpace =>
     (g.inner x.1 : ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ) a b) hv hw
-
 
 theorem componentDiffeomorph_positive (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     (c : ConnectedComponents P.Carrier) :
@@ -357,7 +361,6 @@ def historyStageAt (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
     refine ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩⟩
     simpa only [H.time_zero] using t.2.1)
 
-
 def historyStageTime (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) :
     Icc (0 : ℝ) H.horizon :=
   ⟨H.time j, by
@@ -443,7 +446,7 @@ theorem familyMaximum_scale (g : SmoothRiemannianMetric ThreeModel M)
     familyMaximum (scaleMetric c hc g) Γ = c * familyMaximum g Γ := by
   have hpoint (k : Sphere 2) :
       regularLeastArea (scaleMetric c hc g) (Γ k) = c * regularLeastArea g (Γ k) :=
-    leastArea_scale g hc (Γ k).1.toContinuousLoop (Γ k).2 ((Γ k).1.isLipschitz g)
+    Geometry.leastSpanningArea_scale g c hc (Γ k).1.toContinuousLoop
   apply le_antisymm
   · exact familyMaximum_le_mul g (scaleMetric c hc g) hc.le Γ (fun k => (hpoint k).le)
   · obtain ⟨k, hk⟩ := familyMaximum_attained g Γ

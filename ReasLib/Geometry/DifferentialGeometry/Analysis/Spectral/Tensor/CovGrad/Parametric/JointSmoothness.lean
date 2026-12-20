@@ -1,12 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.ChartRepresentation
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Interval
@@ -44,11 +48,7 @@ private theorem covApply_chartRepr_euclid_jointContDiffWithinAt
     (F : ℝ → SmoothCcTensor g₀ r s)
     (S : Set ℝ) (α : M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((F p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hF : JointlySmoothCcTensorFamily g₀ r s S F)
     {t₀ : ℝ} {b : M} (ht₀ : t₀ ∈ S)
     (hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α) :
     ContDiffWithinAt ℝ ∞
@@ -274,11 +274,7 @@ private theorem covApply_chartRepr_manifold_jointContMDiffOn
     (F : ℝ → SmoothCcTensor g₀ r s)
     (S : Set ℝ) (α : M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((F p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hF : JointlySmoothCcTensorFamily g₀ r s S F) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, TensorRSModel r s ℝ E) ∞
       (fun p : M × ℝ =>
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
@@ -337,11 +333,7 @@ theorem covApply_section_jointContMDiffOn
     (F : ℝ → SmoothCcTensor g₀ r s)
     (S : Set ℝ)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((F p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hF : JointlySmoothCcTensorFamily g₀ r s S F) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun z : M => TensorRSSpace r s I z) p.1
@@ -435,15 +427,9 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem covGrad_step_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (r sIdx : ℕ)
     (Ψ : ℝ → SmoothCcTensor g₀ r sIdx) (S : Set ℝ)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r sIdx ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r sIdx ℝ E)
-        (E := fun z : M => TensorRSSpace r sIdx I z) q.1 ((Ψ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r (sIdx + 1) ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r (sIdx + 1) ℝ E)
-        (E := fun z : M => TensorRSSpace r (sIdx + 1) I z) q.1
-        ((covGrad (I := I) (M := M) g₀ r sIdx (Ψ q.2)).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S) := by
+    (hjoint : JointlySmoothCcTensorFamily g₀ r sIdx S Ψ) :
+    JointlySmoothCcTensorFamily g₀ r (sIdx + 1) S
+      (fun τ => covGrad (I := I) (M := M) g₀ r sIdx (Ψ τ)) := by
   classical
   set φfield : ∀ p : M × ℝ, TangentSpace I p.1 →L[ℝ] TensorRSSpace r sIdx I p.1 :=
     fun p => tensorRSCovariantDerivative I M r sIdx (LeviCivita (I := I) g₀)
@@ -470,7 +456,6 @@ theorem covGrad_step_jointContMDiffOn
   rw [Function.comp_apply,
     covariantSlotBundleSmoothEquiv_toDiffeomorph_apply (I := I) (M := M) r sIdx x (φfield (x, t))]
   rw [covGrad_toSection_apply]
-
 
 end TensorSpectral
 end Parabolic

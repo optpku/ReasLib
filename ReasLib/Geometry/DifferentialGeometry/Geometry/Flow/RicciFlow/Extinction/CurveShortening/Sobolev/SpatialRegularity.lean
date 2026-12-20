@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.AddCircleClassicalRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
@@ -33,6 +39,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ}
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
+set_option maxHeartbeats 600000 in
 private theorem ambient_coefficients_h2_norm_le_of_forcing_bound
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
@@ -310,7 +317,6 @@ private theorem parameterDerivative_forcing_lift_of_contraction :
 
 end
 
-
 section
 
 variable (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -390,7 +396,6 @@ private theorem exists_pos_parameterDerivative_low_contraction_radius :
   intro ρ T hT hTρ hρδ a₂ hclose hnorm
   obtain ⟨C₂l, hC₂l, hsmalll⟩ := hl hT hTρ hρδ a₂ hclose hnorm
   exact parameterDerivative_normalizedLowContraction_of_raw g₀ a₂ ⟨C₂l, hC₂l, hsmalll⟩
-
 
 private def parameterDerivativeContractionRadiusStatement : Prop :=
     let H := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
@@ -573,7 +578,6 @@ private def ambientParameterDerivativeLiftAtRadius (δ : ℝ) : Prop :=
               (by norm_num : ((0 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ)))).compLpL
                 2 (timeMeasure T) FH
 
-
 private def ambientParameterDerivativeLiftAtControlRadius
     (C : ScalarVectorTimeCoefficients (c₀.pullbackMetric (g 0))
       (curveShorteningChartDiffusionCoefficient (fun t => Geometry.Riemannian.retractionMetric (g t) he hr) β ∘ firstJetCoordinates n)
@@ -614,6 +618,7 @@ private def ambientParameterDerivativeLiftAtControlRadius
               (by norm_num : ((0 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ)))).compLpL
                 2 (timeMeasure T) FH
 
+set_option maxHeartbeats 600000 in
 private def ambientParameterDerivativeLiftOfOperatorBounds : Prop :=
     let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
     let g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)) := c₀.pullbackMetric (g 0)
@@ -820,8 +825,6 @@ private theorem ambient_parameterDerivative_forcing_lift_at_small_state :
   exact ambient_parameterDerivative_forcing_lift_for_coefficients c₀ g ht he hr hEU hleft β hG
     hT hTρ hρδ gforce w a₂ b₂ hpa hpb hanorm hbound hJ heq'
 
-
-
 private def ambientParameterDerivativeLiftOfSmallState : Prop :=
   let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
   ∃ δ : ℝ, 0 < δ ∧ δ ≤ (ScalarVectorTimeCoefficients.radius C) ∧ δ ≤ 1 ∧
@@ -965,7 +968,6 @@ private def ambientSobolevSolutionOfCoefficientsWithRadiusLe
     (ScalarVectorTimeCoefficients.diffusion_lipschitz C) (ScalarVectorTimeCoefficients.reaction_lipschitz C)
     (initial_diffusion_coefficients c₀ g he hr hEU hleft β C)
 
-
 private abbrev ambientCappedSobolevSolutionSpec {δ : ℝ} (hδ : 0 < δ) :=
   let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
   let g₀ := c₀.pullbackMetric (g 0)
@@ -996,6 +998,7 @@ private def parameterDerivativeForcingFieldLift
               (heatDuhamelVectorField (g := g₀) (r := 0) (s := 0)
                 (a := ((1 : ℕ) : ℝ)) hT 0 FH)
 
+set_option maxHeartbeats 600000 in
 private def ambientSobolevSolutionFacts (ρ : ℝ) {T : ℝ} (hT : 0 < T)
     (u : timeH1 (CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) ((1 : ℕ) : ℝ)) T)
     (gforce : timeL2 (CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) ((1 : ℕ) : ℝ)) T) : Prop :=
@@ -1090,7 +1093,6 @@ private theorem ambient_parameterDerivative_lift_of_solution_facts
   exact ⟨FH, hFH, parameterDerivative_field_lift_of_forcing_lift
     (c₀.pullbackMetric (g 0)) hT gforce FH hFH⟩
 
-
 private theorem ambient_sobolev_solution_exists_with_parameterDerivative_lift_of_radius
     {δ : ℝ} (hδ : 0 < δ)
     (hlift : ambientParameterDerivativeLiftAtRadius c₀ g ht he hr hEU hleft β hG δ) :
@@ -1102,7 +1104,6 @@ private theorem ambient_sobolev_solution_exists_with_parameterDerivative_lift_of
   refine ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hpacket, ?_⟩
   exact ambient_parameterDerivative_lift_of_solution_facts c₀ g ht he hr hEU hleft β hG
     hT hTρ hρδ u gforce hpacket hlift
-
 
 private theorem ambient_sobolev_solution_exists_with_parameterDerivative_lift :
     ambientSobolevSolutionWithParameterDerivativeLift c₀ g ht he hr hEU hleft β hG := by
@@ -1220,7 +1221,6 @@ private theorem ambient_sobolev_solution_exists_with_contDiff_two :
   refine ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, hfour, ?_⟩
   rw [hfacts.1]
   exact ambient_spatial_contDiff_two_of_parameterDerivative_forcing_lift g₀ hT f₀ gforce hlift
-
 
 private theorem circleHsPi_eq_of_inclusion_eq
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1626,6 +1626,7 @@ private theorem ambient_classical_time_equation_of_parameterDerivative_lift
     (by simpa only [C, g₀, J] using hJ)
     (by simpa only [C, g₀, f₀, J] using heq)
 
+set_option maxHeartbeats 600000 in
 private theorem ambient_chart_equation_of_parameterDerivative_lift
     {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
     (hρC : ρ ≤ ScalarVectorTimeCoefficients.radius
@@ -1797,7 +1798,6 @@ private theorem ambient_sobolev_solution_exists_with_mem_range [I.Boundaryless] 
   refine ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, hfour, hc, hd, ?_⟩
   exact ambient_mem_range_of_parameterDerivative_lift
     c₀ g ht he hr hEU hleft β hG hT hTρ hρC u gforce hfacts hlift
-
 
 private theorem ambient_retraction_contMDiff_two_and_immersed_of_parameterDerivative_lift
     [I.Boundaryless] {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
@@ -2466,6 +2466,7 @@ private theorem exists_normalized_timeL2_h2_coefficients
   · exact (SP.norm_compLp_le b₂).trans
       (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hSP (norm_nonneg b₂))
 
+set_option maxHeartbeats 600000 in
 private theorem ambient_coefficients_h2_norm_le_of_translated_state
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
@@ -2575,7 +2576,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ}
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-
 private theorem exists_pos_parameterDerivative_translated_margin_radius
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (A Cα : ℝ≥0) {R r : ℝ} (hR : 0 < R) (hr : 0 < r)
@@ -2612,6 +2612,7 @@ private theorem translated_state_norm_bounds
   exact (J.le_opNorm _).trans ((mul_le_mul_of_nonneg_left (hnorm t ht) (norm_nonneg J)).trans
     (by nlinarith only [hJ]))
 
+set_option maxHeartbeats 600000 in
 private theorem ambient_translated_coefficients_h2_and_margin
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)

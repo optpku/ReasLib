@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -80,9 +85,9 @@ private lemma measurableSet_attemptFailureRecords
     induction Finset.Icc 1 K using Finset.induction with
     | empty =>
         simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true,
-          Set.setOf_true, MeasurableSet.univ]
+          Set.ofPred_true, MeasurableSet.univ]
     | insert a s ha hs =>
-        simpa only [Finset.forall_mem_insert, Set.setOf_and] using
+        simpa only [Finset.forall_mem_insert, Set.ofPred_and] using
           (hcoordinate a).inter hs
   exact hsuccess.compl
 
@@ -103,7 +108,7 @@ private lemma attemptFailureRecords_preimage
   -- Both sides are the negation of the public corrected completion criterion.
   ext omega
   simp only [Set.mem_preimage, attemptFailureRecords, Set.mem_compl_iff,
-    Set.mem_setOf_eq]
+    Set.mem_ofPred_eq]
   rw [restart.successEvent_eq_survivalEvent, mem_survivalEvent]
   simp only [Finset.mem_Icc, Set.mem_Icc]
 
@@ -151,7 +156,7 @@ theorem attemptCount_tail_le
         ∏ i ∈ Finset.range t, ℙ (restart.successEvent i)ᶜ := by
       simpa only [attemptFailureRecords_preimage] using hfactor
     _ ≤ ∏ _i ∈ Finset.range t, ENNReal.ofReal confidence :=
-      Finset.prod_le_prod' fun i _hi ↦ hfailure i
+      Finset.prod_le_prod fun i _hi ↦ hfailure i
     _ = ENNReal.ofReal confidence ^ t := by simp
 
 /-- Independent corrected safeguarded restarts
@@ -177,7 +182,7 @@ theorem terminatesAE
       intro omega homega
       have hcount : restart.attemptCount omega = ⊤ :=
         (restart.attemptCount_eq_top_iff omega).2 homega
-      simp only [Set.mem_setOf_eq, hcount, ENat.coe_lt_top]
+      simp only [Set.mem_ofPred_eq, hcount, ENat.natCast_lt_top]
     _ ≤ ENNReal.ofReal confidence ^ t :=
       restart.attemptCount_tail_le confidence confidence_pos confidence_lt_one
         hX initial_mem h_region t

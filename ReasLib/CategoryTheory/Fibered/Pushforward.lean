@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -15,7 +17,11 @@ public import ReasLib.CategoryTheory.Fibered.CategoricalPullback.Cleavage
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.Bicategory
 public import ReasLib.CategoryTheory.Fibered.StronglyCartesian.Property
 public import ReasLib.CategoryTheory.Fibered.VerticalMorphism
-public import ReasLib.CategoryTheory.Limits.FiniteNonempty
+public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Products
+public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+public import Mathlib.CategoryTheory.Limits.Constructions.Pullbacks
+import Mathlib.CategoryTheory.Adjunction.Limits
+public import ReasLib.CategoryTheory.Limits.FiniteNonempty.Preserves
 
 /-!
 # Pushforward of fibered categories

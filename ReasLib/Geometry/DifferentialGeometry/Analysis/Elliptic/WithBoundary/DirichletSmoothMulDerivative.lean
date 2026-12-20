@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakDerivative
@@ -88,8 +94,8 @@ theorem dirichletLocalWeakPartialLp_smoothMulH1ComplDirichlet
     (((hψ.continuous.memLp_of_hasCompactSupport hψc : MemLp ψ ∞ volume).restrict Ω).fun_mul hg).add
       (((hdψ.memLp_of_hasCompactSupport (hψc.fderiv_apply (𝕜 := ℝ)
         (EuclideanSpace.single j 1)) : MemLp _ ∞ volume).restrict Ω).fun_mul hu)
-  have hp := (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j u).mul_smooth
-    hΩ hψ (hu.locallyIntegrable (by norm_num)) (hg.locallyIntegrable (by norm_num))
+  have hp := HasWeakDerivOn.mul_contDiffOn hΩ
+    (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j u) hψ.contDiffOn (hu.locallyIntegrable (by norm_num)) (hg.locallyIntegrable (by norm_num))
   have hval : (fun z => H1ComplDirichletToLp q (smoothMulH1ComplDirichlet q φ u)
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))) =ᵐ[volume.restrict Ω]
       fun z => ψ z * U z := by

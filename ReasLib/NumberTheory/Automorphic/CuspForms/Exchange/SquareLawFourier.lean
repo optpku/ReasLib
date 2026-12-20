@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.BlockPartners
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.DeterminantVectors
 
@@ -58,7 +63,7 @@ lemma thetaLarge_move [WeilData E] (c : GL n E) (k : G E s) (hk : W.x =
     ((pairThetaKer ..).swap.theta_rat_mul _ ·.2)).integral_eq, ← integral_const_mul]
   congr!; simp [← Prod.mk_mul_mk, pairTheta, pairWeil, -θ_apply]
   rw [← ext_of_vacElem _ a (T := (W₁.hom V₁).θ ∘L ω _ (onHom (k, k'))) fun z ↦
-    (congrArg _ (rep_apply_apply ..)).trans ((theta_vacElem_eq_prod_lineTheta (fun y h ↦ ?_)
+    (congrArg _ (MonoidHom.apply_apply_eq_mul ..)).trans ((theta_vacElem_eq_prod_lineTheta (fun y h ↦ ?_)
     z).trans (theta_vacElem_eq_prod_lineTheta q z).symm)]
   simp [field]; rfl
   rw [mul_smul, smul_eq_mat_mulVec, onHom_mulVec, mem_ratVectors_hom]

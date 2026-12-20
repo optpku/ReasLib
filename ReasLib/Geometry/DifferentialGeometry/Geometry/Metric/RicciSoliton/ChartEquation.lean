@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.ChartRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.LinearAlgebra.Basis.Bilinear
-
 
 noncomputable section
 
@@ -137,13 +142,13 @@ theorem exists_gradientRicciSoliton_of_local_chart_equation
           (centeredChartTangentBasis (I := I) x i)
           (centeredChartTangentBasis (I := I) x j) =
         chartRicciTensor g x i j (extChartAt I x x) := by
-    simpa only [chartBasisVecFiber_self] using
+    simpa only [chartBasisVecFiber_center] using
       (ricciTensor_chartBasisVec_alpha_eq g x i j hgood)
   have hgram : chartGramOnE g x i j (extChartAt I x x) =
       g.inner x (centeredChartTangentBasis (I := I) x i)
         (centeredChartTangentBasis (I := I) x j) := by
     rw [chartGramOnE_def, extChartAt_to_inv, chartGramMatrix_apply,
-      chartBasisVecFiber_self, chartBasisVecFiber_self]
+      chartBasisVecFiber_center, chartBasisVecFiber_center]
   have h := heq (extChartAt I x x) hcenter i j
   rw [hgram, ← hric] at h
   exact h

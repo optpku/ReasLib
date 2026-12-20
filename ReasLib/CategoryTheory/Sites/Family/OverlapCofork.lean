@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Augmentation
+public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Over
+public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Presheaf
 public import ReasLib.CategoryTheory.Limits.ChosenPullback.Canonical
 
 /-!

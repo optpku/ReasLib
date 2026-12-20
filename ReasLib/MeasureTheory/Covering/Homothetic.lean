@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Xuanzhi Ren
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -10,7 +15,7 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Data.Set.FiniteExhaustion
 public import Mathlib.MeasureTheory.Covering.Vitali
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import ReasLib.MeasureTheory.Measure.Haar.LinearEquiv
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 public import Mathlib.Topology.Bornology.Basic
 public import Mathlib.Topology.Bases
@@ -103,46 +108,15 @@ private lemma zero_mem_of_nonempty_of_convex_of_originSymmetric {d : ℕ}
 theorem translatedSmul_volume {d : ℕ} {C : Set (Fin d → ℝ)}
     (x : Fin d → ℝ) {r : ℝ} (hr : 0 ≤ r) :
     volume (({x} : Set (Fin d → ℝ)) + r • C) = ENNReal.ofReal (r ^ d) * volume C := by
-  -- translation invariance removes the center, and Haar scaling computes the
-  -- remaining positive homothety in `ENNReal`.
-  calc
-    volume (({x} : Set (Fin d → ℝ)) + r • C)
-        = volume (r • C) := by
-            have h :=
-              measure_preimage_add_right volume x
-                ((fun y : Fin d → ℝ ↦ x + y) '' (r • C))
-            rw [singleton_add]
-            have hpreimage :
-                (fun z : Fin d → ℝ ↦ z + x) ⁻¹' ((fun y : Fin d → ℝ ↦ x + y) '' (r • C)) =
-                  r • C := by
-              ext z
-              constructor
-              · rintro ⟨y, hy, hyz⟩
-                have hz : z = y := by simpa [add_comm] using hyz.symm
-                simpa [hz] using hy
-              · intro hz
-                exact ⟨z, hz, by simp [add_comm]⟩
-            calc
-              volume ((fun y : Fin d → ℝ ↦ x + y) '' (r • C)) =
-                  volume
-                    ((fun z : Fin d → ℝ ↦ z + x) ⁻¹' ((fun y : Fin d → ℝ ↦ x + y) '' (r • C))) :=
-                    h.symm
-              _ = volume (r • C) := by rw [hpreimage]
-    _ = ENNReal.ofReal (r ^ d) * volume C := by
-      convert Measure.addHaar_smul_of_nonneg volume hr C using 1
-      simp
+  simpa only [Module.finrank_fin_fun] using
+    volume.addHaar_singleton_add_smul x hr C
 
 /-- Translated dilates have the expected Lebesgue volume. -/
 theorem translatedSmul_volumeReal {d : ℕ} {C : Set (Fin d → ℝ)}
     (_hC_meas : MeasurableSet C) (x : Fin d → ℝ) {r : ℝ} (hr : 0 < r) :
     volume.real (({x} : Set (Fin d → ℝ)) + r • C) = r ^ d * volume.real C := by
-  -- translation invariance removes the center, then the Haar scaling law handles
-  -- the positive homothety factor.
-  have hvol : volume (({x} : Set (Fin d → ℝ)) + r • C) =
-      ENNReal.ofReal (r ^ d) * volume C :=
-    @translatedSmul_volume d C x r hr.le
-  rw [measureReal_def, hvol, ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg hr.le _),
-    measureReal_def]
+  simpa only [Module.finrank_fin_fun] using
+    volume.addHaar_real_singleton_add_smul x hr.le C
 
 /-- An open bounded set containing `0` has positive Lebesgue volume. -/
 private lemma volumeReal_pos_of_open_of_mem_zero {d : ℕ} {C : Set (Fin d → ℝ)}

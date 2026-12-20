@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Data.Nat.Choose.Basic
-public import ReasLib.Algebra.Category.ModuleCat.GrothendieckGroup.Length.Finrank
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import Mathlib.RingTheory.Length
 public import ReasLib.Algebra.Module.Graded.Hilbert
 public import ReasLib.Algebra.Module.Graded.NatToInt
 public import ReasLib.RingTheory.GradedAlgebra.Quotient

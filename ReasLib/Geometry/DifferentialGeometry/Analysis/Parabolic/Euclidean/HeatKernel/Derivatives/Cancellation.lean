@@ -1,6 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Topology.MetricSpace.HolderNorm
+
+open Gaussian
 
 noncomputable section
 

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.DenseRange.Pointwise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
@@ -571,15 +578,10 @@ private lemma H1ComplDirichletToLp_smoothMulH1ComplDirichlet_on_smooth
     (φ : C^∞⟮I_half n, M; ℝ⟯) (u : H1ComplDirichlet g) :
     H1ComplDirichletToLp g (smoothMulH1ComplDirichlet g φ u) =
       smoothMulLp g φ (H1ComplDirichletToLp g u) := by
-  have hmaps :
-      (fun w => H1ComplDirichletToLp g (smoothMulH1ComplDirichlet g φ w)) =
-        fun w => smoothMulLp g φ (H1ComplDirichletToLp g w) := by
-    apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet g)
-      ((H1ComplDirichletToLp g).comp (smoothMulH1ComplDirichlet g φ)).continuous
-      ((smoothMulLp g φ).comp (H1ComplDirichletToLp g)).continuous
-    funext v
-    exact H1ComplDirichletToLp_smoothMulH1ComplDirichlet_on_smooth g φ v
-  exact congrFun hmaps u
+  exact (denseRange_smoothToH1ComplDirichlet g).eq
+    (H1ComplDirichletToLp_smoothMulH1ComplDirichlet_on_smooth g φ)
+    ((H1ComplDirichletToLp g).comp (smoothMulH1ComplDirichlet g φ)).continuous
+    ((smoothMulLp g φ).comp (H1ComplDirichletToLp g)).continuous u
 
 theorem smoothMulH1ComplDirichlet_mul
     (g : SmoothRiemannianMetric (I_half n) M)
@@ -588,45 +590,36 @@ theorem smoothMulH1ComplDirichlet_mul
       smoothMulH1ComplDirichlet g (φ * ψ) := by
   apply ContinuousLinearMap.ext
   intro u
-  have hmaps :
-      (fun w => ((smoothMulH1ComplDirichlet g φ).comp
-        (smoothMulH1ComplDirichlet g ψ)) w) =
-        fun w => smoothMulH1ComplDirichlet g (φ * ψ) w := by
-    apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet g)
-      ((smoothMulH1ComplDirichlet g φ).comp
+  refine (denseRange_smoothToH1ComplDirichlet g).eq ?_
+    ((smoothMulH1ComplDirichlet g φ).comp
         (smoothMulH1ComplDirichlet g ψ)).continuous
-      (smoothMulH1ComplDirichlet g (φ * ψ)).continuous
-    funext v
-    simp only [Function.comp_apply, ContinuousLinearMap.comp_apply,
-      smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet]
-    congr 1
-    apply InteriorSmoothScalar.ext
-    funext x
-    simp only [smoothScalarDirichletMul_toFun, ContMDiffMap.coe_mul, Pi.mul_apply]
-    ring
-  exact congrFun hmaps u
+      (smoothMulH1ComplDirichlet g (φ * ψ)).continuous u
+  intro v
+  simp only [ContinuousLinearMap.comp_apply,
+    smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet]
+  congr 1
+  apply InteriorSmoothScalar.ext
+  funext x
+  simp only [smoothScalarDirichletMul_toFun, ContMDiffMap.coe_mul, Pi.mul_apply]
+  ring
 
 @[simp] theorem smoothMulH1ComplDirichlet_one
     (g : SmoothRiemannianMetric (I_half n) M) :
     smoothMulH1ComplDirichlet g 1 = ContinuousLinearMap.id ℝ (H1ComplDirichlet g) := by
   apply ContinuousLinearMap.ext
   intro u
-  have hmaps : (fun w => smoothMulH1ComplDirichlet g 1 w) =
-      fun w => ContinuousLinearMap.id ℝ (H1ComplDirichlet g) w := by
-    apply DenseRange.equalizer (denseRange_smoothToH1ComplDirichlet g)
-      (smoothMulH1ComplDirichlet g 1).continuous
-      (ContinuousLinearMap.id ℝ (H1ComplDirichlet g)).continuous
-    funext v
-    simp only [Function.comp_apply]
-    rw [smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet]
-    change smoothToH1ComplDirichlet g (smoothScalarDirichletMul g 1 v) =
-      smoothToH1ComplDirichlet g v
-    congr 1
-    apply InteriorSmoothScalar.ext
-    funext x
-    simp only [smoothScalarDirichletMul_toFun, ContMDiffMap.coe_one,
-      Pi.one_apply, one_mul]
-  exact congrFun hmaps u
+  refine (denseRange_smoothToH1ComplDirichlet g).eq ?_
+    (smoothMulH1ComplDirichlet g 1).continuous
+      (ContinuousLinearMap.id ℝ (H1ComplDirichlet g)).continuous u
+  intro v
+  rw [smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet]
+  change smoothToH1ComplDirichlet g (smoothScalarDirichletMul g 1 v) =
+    smoothToH1ComplDirichlet g v
+  congr 1
+  apply InteriorSmoothScalar.ext
+  funext x
+  simp only [smoothScalarDirichletMul_toFun, ContMDiffMap.coe_one,
+    Pi.one_apply, one_mul]
 
 end Dirichlet
 end WithBoundary

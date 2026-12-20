@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.Analysis.Matrix.MinorExpansion
 import ReasLib.RepresentationTheory.DiscreteSeries.FlenstedJensen.TailBounds
 
@@ -38,7 +43,7 @@ lemma norm_weightMinors_sq_le_exp (k : maxCompactU ε) : ‖weightMinors w k‖ 
     ← det_conjTranspose, ← det_mul, (isHermitian_conjTranspose_mul_self _).det_eq_prod_eigenvalues]
   grw [norm_prod, (Real.add_one_le_exp _).trans_eq' (sub_add_cancel ‖_‖ 1)]
   simp [← Real.exp_sum, abs_of_nonneg (eigenvalues_conjTranspose_mul_self_nonneg ..),
-    ← real_le_real, ↓← (show ∀ B : Matrix n n ℂ, (Bᴴ * B).trace = ↑(‖B‖ ^ 2) from fun B ↦ Matrix.trace_star_mul_self_eq_norm_sq), -conjTranspose_sub]
+    ← real_le_real, ↓← Matrix.trace_conjTranspose_mul_self_complex, -conjTranspose_sub]
   erw [← (isHermitian_conjTranspose_mul_self _).trace_eq_sum_eigenvalues]
   simp [lie_def, b.isHermitian.eq, mul_sub, sub_mul, mul_assoc, ← maxCompactU.coe_inv, a.eq,
     (coordProj _).trace_mul_comm, trace_mul_comm _⁻¹ (_ * _)]
@@ -79,10 +84,10 @@ lemma dsCoeff_gaussian_shape [Nonempty n]
     grw [norm_sub_le, norm_sum_le, norm_sum_le, i, ← mul_sum, norm_mul_le_of_le (r₁ := card n)
       (mod_cast abs_twoRho_le ..)
       ((norm_logOneAdd_le (hZ.trans (by nlinarith))).trans' (by grw [← sq_le_sq₀,
-      Matrix.frobenius_norm_sq_eq_sum, ← single_le_sum, ← single_le_sum] <;> simp [sum_nonneg'])), hZ,
+      Matrix.frobenius_norm_sq_eq_sum, ← single_le_sum, ← single_le_sum] <;> simp [Finset.sum_nonneg])), hZ,
       sum_add_distrib, (sum_norm_lie_coordProj_sq ..).1, (sum_norm_lie_coordProj_sq ..).1.trans_le
       (c := gapWeightedNormSq l.lowestKType k + 2 * card n * re (k.1.1.1ᴴ *
-      k).trace) (by simp [gapWeightedNormSq, (show ∀ B : Matrix n n ℂ, (Bᴴ * B).trace = ↑(‖B‖ ^ 2) from fun B ↦ Matrix.trace_star_mul_self_eq_norm_sq),
+      k).trace) (by simp [gapWeightedNormSq, Matrix.trace_conjTranspose_mul_self_complex,
                       Matrix.frobenius_norm_sq_eq_sum, mul_sum, ← sum_add_distrib, ← add_mul, -ofReal_pow]
                     gcongr; norm_cast; grind [lowestKType, twoRho])]
     simp [q, ← sub_nonneg, ← maxCompactU.coe_inv]; ring; positivity

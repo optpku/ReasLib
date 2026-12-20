@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -11,7 +13,8 @@ public import Mathlib.CategoryTheory.Limits.Cones
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import ReasLib.RingTheory.AdicCompletion.Quotient
 public import ReasLib.RingTheory.DividedPowers.Category
-public import ReasLib.RingTheory.DividedPowers.Quotient
+public import Mathlib.RingTheory.DividedPowers.SubDPIdeal
+public import ReasLib.RingTheory.DividedPowers.Extension
 public import ReasLib.RingTheory.Localization.AtPrime.Int
 
 @[expose] public section

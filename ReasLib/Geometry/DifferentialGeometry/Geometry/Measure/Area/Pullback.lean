@@ -1,48 +1,57 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Basic
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.Manifold
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Cross
 
+/-!
+# Riemannian area under a change of target
+
+A pullback preserves the density pointwise, including at points of
+non-differentiability. The integral identity holds for every parametrization.
+-/
 
 noncomputable section
 
-open Set Function Bundle Manifold DifferentialGeometry MeasureTheory
+open Set Manifold DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Topology
-open scoped Topology ContDiff Bundle Manifold
+open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-  [T2Space M]
+variable {E F H G M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H] [TopologicalSpace G]
+  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+  [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
+theorem riemannianAreaDensity_pullbackMetricCross
+    (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (u : ℂ → M) (z : ℂ) :
+    riemannianAreaDensity (Diffeomorph.pullbackMetricCross g Φ) u z =
+      riemannianAreaDensity g (fun w ↦ Φ (u w)) z := by
+  have h (v w : ℂ) := Diffeomorph.pullbackMetricCross_inner_mfderiv (K := 𝓘(ℝ, ℂ)) g Φ u z v w
+  simp only [riemannianAreaDensity, tangentTwoJacobian]
+  rw [h 1 1, h Complex.I Complex.I, h 1 Complex.I]
 
+theorem riemannianArea_pullbackMetricCross
+    (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (u : ℂ → M) (s : Set ℂ) :
+    riemannianArea (Diffeomorph.pullbackMetricCross g Φ) u s =
+      riemannianArea g (fun w ↦ Φ (u w)) s := by
+  simp only [riemannianArea, riemannianAreaDensity_pullbackMetricCross]
 
-theorem riemannianAreaDensity_pullback
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (Φ : M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M) {U : ℂ → M} {z : ℂ}
-    (hU : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) :
-    riemannianAreaDensity (Diffeomorph.pullbackMetric g Φ) U z =
-      riemannianAreaDensity g (Φ ∘ U) z := by
-  have hd := mfderiv_comp z (Φ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) hU
-  simp only [riemannianAreaDensity, tangentTwoJacobian, Diffeomorph.pullbackMetric_inner,
-    hd]
-  rfl
+theorem riemannianDiskAreaDensity_pullbackMetricCross
+    (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (u : closedDisk → M) :
+    riemannianDiskAreaDensity (Diffeomorph.pullbackMetricCross g Φ) u =
+      riemannianDiskAreaDensity g (fun z ↦ Φ (u z)) :=
+  funext (riemannianAreaDensity_pullbackMetricCross g Φ (diskExtension u))
 
-
-
-theorem SmoothDiskExtension.area_pullback
-    {u : C(closedDisk, M)} {U : ℂ → M} (hu : SmoothDiskExtension (E := E) u U)
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (Φ : M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M) :
-    riemannianDiskArea (Diffeomorph.pullbackMetric g Φ) u =
-      riemannianDiskArea g ((⟨Φ, Φ.contMDiff.continuous⟩ : C(M, M)).comp u) := by
-  obtain ⟨heq, s, hs, hDs, hU⟩ := hu
-  rw [riemannianDiskArea_eq_of_extension (Diffeomorph.pullbackMetric g Φ) u U heq,
-    riemannianDiskArea_eq_of_extension g ((⟨Φ, Φ.contMDiff.continuous⟩ : C(M, M)).comp u) (Φ ∘ U)
-      (fun z => congrArg Φ (heq z))]
-  apply setIntegral_congr_fun measurableSet_closedBall
-  intro z hz
-  exact riemannianAreaDensity_pullback g Φ
-    (((hU z (hDs hz)).contMDiffAt (hs.mem_nhds (hDs hz))).mdifferentiableAt (by simp))
+theorem riemannianDiskArea_pullbackMetricCross
+    (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (u : closedDisk → M) :
+    riemannianDiskArea (Diffeomorph.pullbackMetricCross g Φ) u =
+      riemannianDiskArea g (fun z ↦ Φ (u z)) := by
+  exact riemannianArea_pullbackMetricCross g Φ (diskExtension u) _
 
 end DifferentialGeometry.Geometry

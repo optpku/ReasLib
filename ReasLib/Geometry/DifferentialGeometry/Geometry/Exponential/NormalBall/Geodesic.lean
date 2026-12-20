@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross

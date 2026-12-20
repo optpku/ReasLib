@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,7 +14,7 @@ public import Mathlib.RingTheory.RingHom.Etale
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import ReasLib.RingTheory.RingHom.FaithfullyFlat.Approximation
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 
 /-!
 # Coefficient models and faithfully flat descent of finite presentation

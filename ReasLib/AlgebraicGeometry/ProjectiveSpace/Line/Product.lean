@@ -2,14 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist
-public import ReasLib.AlgebraicGeometry.Scheme.Module.ExternalTensor
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
 
 /-!
 # Products of projective lines

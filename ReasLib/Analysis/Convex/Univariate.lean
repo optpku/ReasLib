@@ -1,3 +1,8 @@
+/-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -686,7 +691,7 @@ noncomputable def inverseSqrtOneSubSqFunction : ℝ → Set.Ioi (⊥ : EReal) :=
   have hone : (1 : EReal) = ((1 : ℝ) : EReal) := by
     norm_num
   rw [inverseSqrtOneSubSqFunction, oneSidedLimitExtension_coe, oneSidedLimitExtensionEReal]
-  rw [if_neg hmem, if_neg hleft, if_pos hone]
+  rw [ite_eq_right hmem, ite_eq_right hleft, ite_eq_left hone]
   exact hliminf
 
 /-- On `(-∞,-1)`, `inverseSqrtOneSubSqFunction` takes the value `+∞`. -/
@@ -926,7 +931,7 @@ noncomputable def negSqrtOneSubSqFunction : ℝ → Set.Ioi (⊥ : EReal) :=
   have hone : (1 : EReal) = ((1 : ℝ) : EReal) := by
     norm_num
   rw [negSqrtOneSubSqFunction, oneSidedLimitExtension_coe, oneSidedLimitExtensionEReal]
-  rw [if_neg hmem, if_neg hleft, if_pos hone]
+  rw [ite_eq_right hmem, ite_eq_right hleft, ite_eq_left hone]
   exact hliminf
 
 /-- On `(-∞,-1)`, `negSqrtOneSubSqFunction` takes the value `+∞`. -/

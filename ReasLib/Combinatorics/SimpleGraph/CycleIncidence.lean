@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -46,7 +48,7 @@ private lemma cycleIncidence_firstRow_eq_zero {m : ℕ} {j : Fin (m + 2)}
     cycleIncidence (m + 2) 0 j = 0 := by
   -- Away from the two endpoint columns, neither defining disjunct for a `1` entry can occur.
   rw [cycleIncidence]
-  apply if_neg
+  apply ite_eq_right
   rintro (hdiag | hrotate)
   · exact hj0 hdiag.symm
   · have hval : (0 : ℕ) = (finRotate (m + 2) j : ℕ) := congrArg Fin.val hrotate
@@ -59,7 +61,7 @@ private lemma cycleIncidence_minorFirst_eq_zero_of_lt
     ((cycleIncidence (n + 1)).submatrix Fin.succ Fin.succ) i j = 0 := by
   -- Above the diagonal, the lower minor misses both the diagonal and rotated branches.
   rw [Matrix.submatrix_apply, cycleIncidence]
-  apply if_neg
+  apply ite_eq_right
   rintro (hdiag | hrotate)
   · exact hij.ne ((Fin.succ_injective _) hdiag)
   · have hval : (i.succ : ℕ) = (finRotate (n + 1) j.succ : ℕ) := congrArg Fin.val hrotate
@@ -75,7 +77,7 @@ private lemma cycleIncidence_minorLast_eq_zero_of_lt
     ((cycleIncidence (n + 1)).submatrix Fin.succ Fin.castSucc) i j = 0 := by
   -- Rotation sends the column index to its successor.
   rw [Matrix.submatrix_apply, cycleIncidence, finRotate_castSucc]
-  apply if_neg
+  apply ite_eq_right
   rintro (hdiag | hrotate)
   · have hval : i.val + 1 = j.val := by
       simpa using congrArg Fin.val hdiag
@@ -104,12 +106,12 @@ private lemma cycleIncidence_minor_dets (n : ℕ) :
       ((cycleIncidence (n + 1)).submatrix Fin.succ Fin.castSucc).det = 1 := by
   constructor
   · -- The first minor is lower triangular, so its determinant is the product of diagonal ones.
-    rw [Matrix.det_of_lowerTriangular _ (cycleIncidence_minorFirst_lowerTriangular n)]
+    rw [Matrix.det_of_isLowerTriangular _ (cycleIncidence_minorFirst_lowerTriangular n)]
     apply Fintype.prod_eq_one
     intro i
     simp [Matrix.submatrix_apply, cycleIncidence]
   · -- The second minor is upper triangular, and its diagonal ones come from the rotated branch.
-    rw [Matrix.det_of_upperTriangular (cycleIncidence_minorLast_upperTriangular n)]
+    rw [Matrix.det_of_isUpperTriangular (cycleIncidence_minorLast_upperTriangular n)]
     apply Fintype.prod_eq_one
     intro i
     simp [Matrix.submatrix_apply, cycleIncidence]

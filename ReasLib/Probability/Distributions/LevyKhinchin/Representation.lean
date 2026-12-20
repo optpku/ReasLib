@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -1114,11 +1115,11 @@ private lemma sigma2_levyMeasure_eq_of_sameRepresentation
           τ₂.ν.withDensity (fun x ↦ ENNReal.ofReal (gaussianRecoveryKernel x))).restrict
           ({0}ᶜ : Set ℝ))) at hRestrict
     rw [Measure.restrict_add, Measure.restrict_smul,
-      restrict_dirac' ((measurableSet_singleton (0 : ℝ)).compl), if_neg (by simp),
+      restrict_dirac' ((measurableSet_singleton (0 : ℝ)).compl), ite_eq_right (by simp),
       smul_zero, zero_add, MeasureTheory.restrict_withDensity
         ((measurableSet_singleton (0 : ℝ)).compl),
       Measure.restrict_add, Measure.restrict_smul,
-      restrict_dirac' ((measurableSet_singleton (0 : ℝ)).compl), if_neg (by simp),
+      restrict_dirac' ((measurableSet_singleton (0 : ℝ)).compl), ite_eq_right (by simp),
       smul_zero, zero_add, MeasureTheory.restrict_withDensity
         ((measurableSet_singleton (0 : ℝ)).compl)] at hRestrict
     exact hRestrict
@@ -2558,7 +2559,7 @@ private lemma compactAverageInverseWeightBound_bridge_local (x : ℝ) :
         · exfalso
           have hNot : ¬ 1 < |x| := by simp [hxzero]
           exact hNot hxgt
-        · rw [Real.sinc, if_neg hxzero]
+        · rw [Real.sinc, ite_eq_right hxzero]
           have hsinLe : |Real.sin x| ≤ 1 := by
             exact abs_le.2 ⟨Real.neg_one_le_sin x, Real.sin_le_one x⟩
           have hInv : 1 / |x| ≤ 1 / (2 : ℝ) := by

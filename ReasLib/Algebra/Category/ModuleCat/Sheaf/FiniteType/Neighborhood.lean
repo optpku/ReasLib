@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Exact
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk
 import ReasLib.Algebra.Category.ModuleCat.Sheaf.OverSections
 public import ReasLib.Topology.Sheaves.Abelian.Over
 import Mathlib.Tactic.CrossRefAttribute

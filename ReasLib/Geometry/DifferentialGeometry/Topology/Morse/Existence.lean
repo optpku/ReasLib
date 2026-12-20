@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Perturbation
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Stability
 import Mathlib.Geometry.Manifold.PartitionOfUnity
@@ -56,8 +62,7 @@ private theorem dense_cutoff_linear_perturbations_on_compact
     Dense {a : E →L[ℝ] ℝ | ∀ x ∈ K,
       IsCriticalPointAt 𝓘(ℝ, E) (fun y => f y - χ y * a y) x →
         IsNondegenerateCriticalPointAt 𝓘(ℝ, E) (fun y => f y - χ y * a y) x} := by
-  obtain ⟨g, hg, _, hgeq⟩ := exists_contDiff_compactSupport_extension_on_isCompact
-    hK hU hKU hf
+  obtain ⟨g, hg, _, _, hgeq⟩ := hf.exists_compactSupport_extension hK hU hKU
   apply (dense_linear_perturbations_isNondegenerateCriticalPointAt hg).mono
   intro a ha x hx hcrit
   have heq : (fun y => f y - χ y * a y) =ᶠ[𝓝 x] (fun y => g y - a y) := by
@@ -244,8 +249,8 @@ private theorem exists_finite_compact_chart_cutoffs [T2Space M] [CompactSpace M]
     intro x
     exact mem_iUnion.mpr ⟨fs.ind x (mem_univ x), fs.apply_ind x (mem_univ x)⟩
   choose χ hχsmooth hχcompact hχone hχsupport hχrange using
-    fun i => DifferentialGeometry.Analysis.exists_mfd_bump (I := I)
-      (hK i) (isOpen_extChartAt_source (I := I) (fs.c i)) (hKU i)
+    fun i => (hK i).exists_contMDiff_cutoff (I := I) (n := ⊤)
+      (isOpen_extChartAt_source (I := I) (fs.c i)) (hKU i)
   exact ⟨ι, inferInstance, fs.c, K, χ, hK, hcover, hKU,
     hχsmooth, hχcompact, hχone, hχsupport⟩
 

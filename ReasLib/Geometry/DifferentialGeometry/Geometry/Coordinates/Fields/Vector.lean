@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
@@ -94,18 +100,6 @@ lemma chartCoeffOnE_contDiffOn (x₀ : M)
     (i : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (chartCoeffOnE (I := I) x₀ X i)
       (extChartAt I x₀).target := by
-  have hbase : ContMDiffOn I 𝓘(ℝ) ∞ (chartCoeff (I := I) x₀ X i)
-      (trivializationAt E (TangentSpace I) x₀).baseSet :=
-    chartCoeff_contMDiffOn (I := I) x₀ X i
-  have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I x₀).symm
-      (extChartAt I x₀).target := contMDiffOn_extChartAt_symm (I := I) x₀
-  have hsubset : (extChartAt I x₀).target ⊆
-      (extChartAt I x₀).symm ⁻¹'
-        (trivializationAt E (TangentSpace I) x₀).baseSet :=
-    fun _ hy => extChartAt_symm_mem_trivializationAt_baseSet (I := I) x₀ hy
-  have hcomp : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      ((chartCoeff (I := I) x₀ X i) ∘ (extChartAt I x₀).symm)
-      (extChartAt I x₀).target := hbase.comp hsymm hsubset
-  exact hcomp.contDiffOn
+  exact contDiffOn_comp_extChartAt_symm x₀ (chartCoeff_contMDiffOn (I := I) x₀ X i)
 
 end DifferentialGeometry.Tensor.Coordinates

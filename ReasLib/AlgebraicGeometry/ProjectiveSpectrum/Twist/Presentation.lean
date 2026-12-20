@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,8 +12,7 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Algebra
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Map.Basic
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.CanonicalAlgebra
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.GradedPullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.GradedAlgebra
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 
 /-!

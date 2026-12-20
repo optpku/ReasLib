@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.Deriv.Periodic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantSubmanifold
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Retraction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicPersistence
@@ -465,7 +472,7 @@ private theorem periodic_mem_range_of_retraction_equation
     simpa only [DifferentialGeometry.extChartAt_opens_target, O.isOpen.interior_eq] using hq.2.1
   let K := (fun p : ℝ × ℝ => (p.2, u p.1 p.2, deriv (fun y => u y p.2) p.1)) ''
     (univ ×ˢ Icc 0 T)
-  have hK : IsCompact K := isCompact_image_firstJet_of_periodic hper hcont hDu
+  have hK : IsCompact K := Function.Periodic.isCompact_image_firstJet zero_lt_one hper hcont hDu
   have hKU : K ⊆ U := by
     rintro q ⟨⟨x, t⟩, hxt, rfl⟩
     exact hjet x t hxt.2
@@ -641,7 +648,7 @@ theorem periodic_mem_range_of_retraction_equation_of_firstJet_mem
   have ha : ContinuousOn a U := (contDiffOn_curveShorteningChartDiffusionCoefficient hG β).continuousOn
   let K := (fun p : ℝ × ℝ => (p.2, u p.1 p.2, deriv (fun y => u y p.2) p.1)) ''
     (univ ×ˢ Icc 0 T)
-  have hK : IsCompact K := isCompact_image_firstJet_of_periodic hper hcont hDu
+  have hK : IsCompact K := Function.Periodic.isCompact_image_firstJet zero_lt_one hper hcont hDu
   have hKU : K ⊆ U := by
     rintro q ⟨⟨x, t⟩, hxt, rfl⟩
     exact hjet x t hxt.2

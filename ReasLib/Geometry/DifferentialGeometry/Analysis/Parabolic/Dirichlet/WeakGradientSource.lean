@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialLinearSource
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.SourceFormula
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialLowerSource
@@ -612,7 +618,7 @@ theorem IsWeakEvolutionSolution.weak_gradient_source_eq
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀ ht ht'
       (hm.locallyIntegrable (by norm_num)) (hm'.locallyIntegrable (by norm_num))
   have hFeq : F = F' k := by
-    apply Sobolev.lp_eq_of_integral_contDiff_mul_eq_on (isOpen_Ioo.prod hΩ₀)
+    apply MeasureTheory.lp_eq_of_integral_contDiff_mul_eq_on (isOpen_Ioo.prod hΩ₀)
       (ae_mem_interior_time_prod hΩ₀.measurableSet) (by norm_num)
     intro φ hφ hφc hφs
     have h := hF φ hφ hφc hφs

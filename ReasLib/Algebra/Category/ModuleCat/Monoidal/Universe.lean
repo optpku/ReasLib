@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -18,8 +25,9 @@ ordinary tensor product over `R`, and the unit is the regular module lifted by
 `ULift` to the carrier universe. The unitors use the linear equivalence between
 the lifted module and `R`.
 
-The file proves the naturality and coherence identities for these data and
-shows that tensoring is additive in each variable.
+These instances have low priority because at equal universes Mathlib already supplies the
+monoidal structure with unit `R`. Its braiding and closed structure use that choice of unit.
+For a larger carrier universe the unit is `ULift R`.
 -/
 
 @[expose] public section
@@ -34,7 +42,7 @@ variable (R : Type uR) [CommRing R]
 
 /-- The tensor product and ULift unit give the usual monoidal data on modules
 whose universe is at least the universe of the coefficient ring. -/
-instance instMonoidalCategoryStructMax :
+instance (priority := 100) instMonoidalCategoryStructMax :
     MonoidalCategoryStruct (ModuleCat.{max uR uM} R) where
   tensorObj M N := of R (TensorProduct R M N)
   whiskerLeft M _ _ f := ofHom <| f.hom.lTensor M
@@ -135,7 +143,7 @@ end MonoidalCategoryMax
 
 /-- Modules at the maximum of the ring and carrier universes form a monoidal category
 with ordinary tensor products and a universe-lifted regular module as unit. -/
-instance instMonoidalCategoryMax : MonoidalCategory (ModuleCat.{max uR uM} R) where
+instance (priority := 100) instMonoidalCategoryMax : MonoidalCategory (ModuleCat.{max uR uM} R) where
   tensorHom_def := MonoidalCategoryMax.tensorHom_def R
   id_tensorHom_id := MonoidalCategoryMax.id_tensorHom_id R
   tensorHom_comp_tensorHom := MonoidalCategoryMax.tensorHom_comp_tensorHom R
@@ -173,7 +181,7 @@ theorem hom_whiskerRight {M N : ModuleCat.{max uR uM} R}
     (f ▷ P).hom = f.hom.rTensor P := rfl
 
 /-- Tensoring modules is additive in both variables. -/
-instance monoidalPreadditive : MonoidalPreadditive (ModuleCat.{max uR uM} R) := by
+instance (priority := 100) monoidalPreadditive : MonoidalPreadditive (ModuleCat.{max uR uM} R) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   all_goals
     intros

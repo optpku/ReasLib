@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.SobolevOneLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.PathLowerBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalPath.Decomposition
@@ -8,7 +14,6 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral
     DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
     DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
@@ -22,9 +27,6 @@ namespace DifferentialGeometry.PDE.RicciFlow
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -59,7 +61,7 @@ theorem rem_h0_lip {ι : Type*}
   have hrhs' : ‖ccTensorToHs (I := I) (M := M) gBase 2 (0 : ℝ) S‖ ≤
       Crhs * ‖ccTensorToHs (I := I) (M := M) gBase 2 (2 : ℝ) U‖ := by
     simpa only [S, U] using hrhs k₁ k₂
-  have hlap := smoothCcToTensorHs_rawTensorConnLapSmooth_le
+  have hlap := ccTensorToHs_rawTensorConnLapSmooth_le
     (I := I) (M := M) gBase (0 : ℝ) U
   change ‖ccTensorToHs (I := I) (M := M) gBase 2 (0 : ℝ)
       (rawTensorConnLapSmooth (I := I) gBase 0 2 U)‖ ≤
@@ -102,137 +104,6 @@ theorem rem_h0_lip {ι : Type*}
     _ = (Crhs + 1) *
           ‖ccTensorToHs (I := I) (M := M) gBase 2 (2 : ℝ) U‖ := by ring
 
-theorem rem_h1_of_bounds
-    (hDim : Module.finrank ℝ E = 3)
-    (g₀ g_bg : SmoothRiemannianMetric I M) :
-    ∃ ρ Ctop Clow Ccoef : ℝ,
-      0 < ρ ∧ 0 ≤ Ctop ∧ 0 ≤ Clow ∧ 0 ≤ Ccoef ∧
-      ∀ (T T' : SmoothCcTensor g₀ 0 2)
-        (_hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g₀ T x v w =
-            smoothCcTensorBilinForm (I := I) g₀ T x w v)
-        (_hT'symm : ∀ (x : M) (v w : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g₀ T' x v w =
-            smoothCcTensorBilinForm (I := I) g₀ T' x w v)
-        {δ : ℝ} (hδ_lt : δ < 1)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ)
-        {δ' : ℝ} (hδ'_lt : δ' < 1)
-        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T') δ')
-        {R : ℝ} (_hR : 0 ≤ R) (_hRρ : R ≤ ρ)
-        (_hT : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ R)
-        (_hT' : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ ≤ R)
-        (B₀ B₀' B₁ : ℝ) (_hB₀ : 0 ≤ B₀) (_hB₀' : 0 ≤ B₀') (_hB₁ : 0 ≤ B₁)
-        (_hΦ₀ : ∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-            ((ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g₀ g_bg T T'
-              hδ_lt hδ hδ'_lt hδ').toSection x) ≤ B₀ ^ 2)
-        (_hΦ₀' : ‖covGrad (I := I) (M := M) g₀ 2 2
-          (ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g₀ g_bg T T'
-            hδ_lt hδ hδ'_lt hδ')‖ ≤ B₀')
-        (_hΦ₁ : ∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x
-            ((ricciDeTurckRemainderFirstOrderPathIntegral (I := I) (M := M) g₀ g_bg T T'
-              hδ_lt hδ hδ'_lt hδ').toSection x) ≤ B₁ ^ 2)
-        (_hΦ₁' : (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 3 2 j
-            (ricciDeTurckRemainderFirstOrderPathIntegral (I := I) (M := M) g₀ g_bg T T'
-              hδ_lt hδ hδ'_lt hδ')‖ ^ 2) ≤ B₁ ^ 2),
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
-          ((deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T
-                hδ_lt hδ -
-              deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T'
-                hδ'_lt hδ') -
-            rawTensorConnLapSmooth (I := I) g₀ 0 2 (T - T'))‖ ≤
-          Ctop * R * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) (T - T')‖ +
-            (Clow + Ccoef * (B₀ + B₀' + B₁)) *
-              ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) (T - T')‖ := by
-  obtain ⟨ρ, Ctop, Clow, hρ, hCtop, hClow, htop⟩ :=
-    top_path_ball_h1 (I := I) (M := M) hDim g₀
-  obtain ⟨Ccoef, hCcoef, hlower⟩ := lower_coeff_h1 (I := I) (M := M) hDim g₀
-  refine ⟨ρ, Ctop, Clow, Ccoef, hρ, hCtop, hClow, hCcoef, ?_⟩
-  intro T T' hTsymm hT'symm δ hδ_lt hδ δ' hδ'_lt hδ' R hR hRρ hT hT'
-    B₀ B₀' B₁ hB₀ hB₀' hB₁ hΦ₀ hΦ₀' hΦ₁ hΦ₁'
-  let U : SmoothCcTensor g₀ 0 2 := T - T'
-  let Φ₀ : SmoothCcTensor g₀ 2 2 :=
-    ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ'
-  let Φ₁ : SmoothCcTensor g₀ 3 2 :=
-    ricciDeTurckRemainderFirstOrderPathIntegral (I := I) (M := M) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ'
-  let Φ₂ : SmoothCcTensor g₀ 4 2 :=
-    rhsTopPathIntegral (I := I) (M := M) g₀ T T' hδ_lt hδ hδ'_lt hδ'
-  have hpath :
-      deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T hδ_lt hδ -
-          deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T' hδ'_lt hδ' =
-        operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ₀
-            (iteratedCovGrad (I := I) g₀ 0 2 0 U) +
-          operatorFieldApply (I := I) (M := M) g₀ 3 2 Φ₁
-            (iteratedCovGrad (I := I) g₀ 0 2 1 U) +
-          operatorFieldApply (I := I) (M := M) g₀ 4 2 Φ₂
-            (iteratedCovGrad (I := I) g₀ 0 2 2 U) := by
-    simpa only [U, Φ₀, Φ₁, Φ₂] using
-      de_turck_rhs_at_metric_perturbation_sub_eq_path_integrals (I := I) (M := M) g₀ g_bg T T'
-        hTsymm hT'symm hδ_lt hδ hδ'_lt hδ'
-  have hiter₀ : iteratedCovGrad (I := I) g₀ 0 2 0 U = U := by
-    rw [iteratedCovGrad_zero]
-  have hiter₁ : iteratedCovGrad (I := I) g₀ 0 2 1 U =
-      covGrad (I := I) (M := M) g₀ 0 2 U := by
-    rw [iteratedCovGrad_succ, iteratedCovGrad_zero]
-  rw [hiter₀, hiter₁] at hpath
-  have hlower' :
-      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ₀ U +
-          operatorFieldApply (I := I) (M := M) g₀ 3 2 Φ₁
-            (covGrad (I := I) (M := M) g₀ 0 2 U))‖ ≤
-        Ccoef * (B₀ + B₀' + B₁) *
-          ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) U‖ := by
-    apply hlower Φ₀ Φ₁ U B₀ B₀' B₁ hB₀ hB₀' hB₁
-    · simpa only [Φ₀] using hΦ₀
-    · simpa only [Φ₀] using hΦ₀'
-    · simpa only [Φ₁] using hΦ₁
-    · simpa only [Φ₁] using hΦ₁'
-  have htop' :
-      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2 Φ₂
-            (iteratedCovGrad (I := I) g₀ 0 2 2 U) -
-          rawTensorConnLapSmooth (I := I) g₀ 0 2 U)‖ ≤
-        Ctop * R * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) U‖ +
-          Clow * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) U‖ := by
-    simpa only [U, Φ₂] using
-      htop T T' hδ_lt hδ hδ'_lt hδ' hR hRρ hT hT' U
-  rw [hpath]
-  let Slow : SmoothCcTensor g₀ 0 2 :=
-    operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ₀ U +
-      operatorFieldApply (I := I) (M := M) g₀ 3 2 Φ₁
-        (covGrad (I := I) (M := M) g₀ 0 2 U)
-  let Stop : SmoothCcTensor g₀ 0 2 :=
-    operatorFieldApply (I := I) (M := M) g₀ 4 2 Φ₂
-        (iteratedCovGrad (I := I) g₀ 0 2 2 U) -
-      rawTensorConnLapSmooth (I := I) g₀ 0 2 U
-  have hsplit :
-      (operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ₀ U +
-          operatorFieldApply (I := I) (M := M) g₀ 3 2 Φ₁
-            (covGrad (I := I) (M := M) g₀ 0 2 U) +
-        operatorFieldApply (I := I) (M := M) g₀ 4 2 Φ₂
-            (iteratedCovGrad (I := I) g₀ 0 2 2 U)) -
-          rawTensorConnLapSmooth (I := I) g₀ 0 2 U = Slow + Stop := by
-    simp only [Slow, Stop]
-    abel
-  rw [hsplit, ccTensorToHs_add]
-  calc
-    _ ≤ ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ) Slow‖ +
-          ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ) Stop‖ := norm_add_le _ _
-    _ ≤ Ccoef * (B₀ + B₀' + B₁) *
-          ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) U‖ +
-        (Ctop * R * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) U‖ +
-          Clow * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) U‖) := by
-      apply add_le_add
-      · simpa only [Slow] using hlower'
-      · simpa only [Stop] using htop'
-    _ = Ctop * R * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) U‖ +
-          (Clow + Ccoef * (B₀ + B₀' + B₁)) *
-            ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) U‖ := by ring
-
 theorem rem_h1_of_jets
     (hDim : Module.finrank ℝ E = 3)
     (g₀ g_bg : SmoothRiemannianMetric I M) :
@@ -240,117 +111,125 @@ theorem rem_h1_of_jets
       0 < ρ ∧ 0 ≤ Ctop ∧ 0 ≤ Clow ∧ 0 ≤ Ccoef ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2)
         (_hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g₀ T x v w =
-            smoothCcTensorBilinForm (I := I) g₀ T x w v)
+          smoothCcTensorBilinForm g₀ T x v w =
+            smoothCcTensorBilinForm g₀ T x w v)
         (_hT'symm : ∀ (x : M) (v w : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g₀ T' x v w =
-            smoothCcTensorBilinForm (I := I) g₀ T' x w v)
+          smoothCcTensorBilinForm g₀ T' x v w =
+            smoothCcTensorBilinForm g₀ T' x w v)
         {δ : ℝ} (hδ_lt : δ < 1)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T) δ)
+        (hδ : metricCauchySchwarzBound g₀
+          (ccTensorBilinSymm g₀ T) δ)
         {δ' : ℝ} (hδ'_lt : δ' < 1)
-        (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ T') δ')
+        (hδ' : metricCauchySchwarzBound g₀
+          (ccTensorBilinSymm g₀ T') δ')
         {R : ℝ} (_hR : 0 ≤ R) (_hRρ : R ≤ ρ)
-        (_hT : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ R)
-        (_hT' : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ ≤ R)
+        (_hT : ‖ccTensorToHs g₀ 2 (2 : ℝ) T‖ ≤ R)
+        (_hT' : ‖ccTensorToHs g₀ 2 (2 : ℝ) T'‖ ≤ R)
         (A₀ A₁ : ℝ) (_hA₀ : 0 ≤ A₀) (_hA₁ : 0 ≤ A₁)
-        (_hΦ₀ : (∑ j ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 j
-            (ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g₀ g_bg T T'
-              hδ_lt hδ hδ'_lt hδ')‖ ^ 2) ≤ A₀ ^ 2)
-        (_hΦ₁ : (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 3 2 j
-            (ricciDeTurckRemainderFirstOrderPathIntegral (I := I) (M := M) g₀ g_bg T T'
-              hδ_lt hδ hδ'_lt hδ')‖ ^ 2) ≤ A₁ ^ 2),
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
-          ((deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T hδ_lt hδ -
-              deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T' hδ'_lt hδ') -
-            rawTensorConnLapSmooth (I := I) g₀ 0 2 (T - T'))‖ ≤
-          Ctop * R * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) (T - T')‖ +
+        (_hΦ₀ : covariantJetNormSq g₀ 1
+          (ricciDeTurckRemainderZeroOrderPathIntegral g₀ g_bg T T'
+            hδ_lt hδ hδ'_lt hδ') ≤ A₀ ^ 2)
+        (_hΦ₁ : covariantJetNormSq g₀ 2
+          (ricciDeTurckRemainderFirstOrderPathIntegral g₀ g_bg T T'
+            hδ_lt hδ hδ'_lt hδ') ≤ A₁ ^ 2),
+        ‖ccTensorToHs g₀ 2 (1 : ℝ)
+          ((deTurckRHSAtMetricPerturbation g₀ g_bg T hδ_lt hδ -
+              deTurckRHSAtMetricPerturbation g₀ g_bg T' hδ'_lt hδ') -
+            rawTensorConnLapSmooth g₀ 0 2 (T - T'))‖ ≤
+          Ctop * R * ‖ccTensorToHs g₀ 2 (3 : ℝ) (T - T')‖ +
             (Clow + Ccoef * (A₀ + A₁)) *
-              ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) (T - T')‖ := by
+              ‖ccTensorToHs g₀ 2 (2 : ℝ) (T - T')‖ := by
   obtain ⟨ρ, Ctop, Clow, hρ, hCtop, hClow, htop⟩ :=
-    top_path_ball_h1 (I := I) (M := M) hDim g₀
-  obtain ⟨Ccoef, hCcoef, hlower⟩ := lower_jet_h1 (I := I) (M := M) hDim g₀
+    top_path_ball_h1 hDim g₀
+  obtain ⟨Ccoef, hCcoef, hlower⟩ := lower_jet_h1 hDim g₀
   refine ⟨ρ, Ctop, Clow, Ccoef, hρ, hCtop, hClow, hCcoef, ?_⟩
   intro T T' hTsymm hT'symm δ hδ_lt hδ δ' hδ'_lt hδ' R hR hRρ hT hT'
     A₀ A₁ hA₀ hA₁ hΦ₀ hΦ₁
   let U : SmoothCcTensor g₀ 0 2 := T - T'
   let Φ₀ : SmoothCcTensor g₀ 2 2 :=
-    ricciDeTurckRemainderZeroOrderPathIntegral (I := I) (M := M) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ'
+    ricciDeTurckRemainderZeroOrderPathIntegral g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ'
   let Φ₁ : SmoothCcTensor g₀ 3 2 :=
-    ricciDeTurckRemainderFirstOrderPathIntegral (I := I) (M := M) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ'
+    ricciDeTurckRemainderFirstOrderPathIntegral g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ'
   let Φ₂ : SmoothCcTensor g₀ 4 2 :=
-    rhsTopPathIntegral (I := I) (M := M) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+    rhsTopPathIntegral g₀ T T' hδ_lt hδ hδ'_lt hδ'
   have hpath :
-      deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T hδ_lt hδ -
-          deTurckRHSAtMetricPerturbation (I := I) g₀ g_bg T' hδ'_lt hδ' =
-        operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ₀
-            (iteratedCovGrad (I := I) g₀ 0 2 0 U) +
-          operatorFieldApply (I := I) (M := M) g₀ 3 2 Φ₁
-            (iteratedCovGrad (I := I) g₀ 0 2 1 U) +
-          operatorFieldApply (I := I) (M := M) g₀ 4 2 Φ₂
-            (iteratedCovGrad (I := I) g₀ 0 2 2 U) := by
+      deTurckRHSAtMetricPerturbation g₀ g_bg T hδ_lt hδ -
+          deTurckRHSAtMetricPerturbation g₀ g_bg T' hδ'_lt hδ' =
+        operatorFieldApply g₀ 2 2 Φ₀
+            (iteratedCovGrad g₀ 0 2 0 U) +
+          operatorFieldApply g₀ 3 2 Φ₁
+            (iteratedCovGrad g₀ 0 2 1 U) +
+          operatorFieldApply g₀ 4 2 Φ₂
+            (iteratedCovGrad g₀ 0 2 2 U) := by
     simpa only [U, Φ₀, Φ₁, Φ₂] using
-      de_turck_rhs_at_metric_perturbation_sub_eq_path_integrals (I := I) (M := M) g₀ g_bg T T'
+      de_turck_rhs_at_metric_perturbation_sub_eq_path_integrals g₀ g_bg T T'
         hTsymm hT'symm hδ_lt hδ hδ'_lt hδ'
-  have hiter₀ : iteratedCovGrad (I := I) g₀ 0 2 0 U = U := by
-    rw [iteratedCovGrad_zero]
-  have hiter₁ : iteratedCovGrad (I := I) g₀ 0 2 1 U =
-      covGrad (I := I) (M := M) g₀ 0 2 U := by
-    rw [iteratedCovGrad_succ, iteratedCovGrad_zero]
-  rw [hiter₀, hiter₁] at hpath
-  have hlower' :
-      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
-        (operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ₀ U +
-          operatorFieldApply (I := I) (M := M) g₀ 3 2 Φ₁
-            (covGrad (I := I) (M := M) g₀ 0 2 U))‖ ≤
-        Ccoef * (A₀ + A₁) *
-          ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) U‖ := by
-    apply hlower Φ₀ Φ₁ U A₀ A₁ hA₀ hA₁
-    · simpa only [Φ₀] using hΦ₀
-    · simpa only [Φ₁] using hΦ₁
-  have htop' :
-      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2 Φ₂
-            (iteratedCovGrad (I := I) g₀ 0 2 2 U) -
-          rawTensorConnLapSmooth (I := I) g₀ 0 2 U)‖ ≤
-        Ctop * R * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) U‖ +
-          Clow * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) U‖ := by
-    simpa only [U, Φ₂] using
-      htop T T' hδ_lt hδ hδ'_lt hδ' hR hRρ hT hT' U
-  rw [hpath]
-  let Slow : SmoothCcTensor g₀ 0 2 :=
-    operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ₀ U +
-      operatorFieldApply (I := I) (M := M) g₀ 3 2 Φ₁
-        (covGrad (I := I) (M := M) g₀ 0 2 U)
-  let Stop : SmoothCcTensor g₀ 0 2 :=
-    operatorFieldApply (I := I) (M := M) g₀ 4 2 Φ₂
-        (iteratedCovGrad (I := I) g₀ 0 2 2 U) -
-      rawTensorConnLapSmooth (I := I) g₀ 0 2 U
-  have hsplit :
-      (operatorFieldApply (I := I) (M := M) g₀ 2 2 Φ₀ U +
-          operatorFieldApply (I := I) (M := M) g₀ 3 2 Φ₁
-            (covGrad (I := I) (M := M) g₀ 0 2 U) +
-        operatorFieldApply (I := I) (M := M) g₀ 4 2 Φ₂
-            (iteratedCovGrad (I := I) g₀ 0 2 2 U)) -
-          rawTensorConnLapSmooth (I := I) g₀ 0 2 U = Slow + Stop := by
-    simp only [Slow, Stop]
-    abel
-  rw [hsplit, ccTensorToHs_add]
-  calc
-    _ ≤ ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ) Slow‖ +
-          ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ) Stop‖ := norm_add_le _ _
-    _ ≤ Ccoef * (A₀ + A₁) *
-          ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) U‖ +
-        (Ctop * R * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) U‖ +
-          Clow * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) U‖) := by
-      apply add_le_add
-      · simpa only [Slow] using hlower'
-      · simpa only [Stop] using htop'
-    _ = Ctop * R * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) U‖ +
-          (Clow + Ccoef * (A₀ + A₁)) *
-            ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) U‖ := by ring
+  simp only [iteratedCovGrad_succ, iteratedCovGrad_zero] at hpath
+  have hlow := hlower Φ₀ Φ₁ U A₀ A₁ hA₀ hA₁ hΦ₀ hΦ₁
+  have hhigh := htop T T' hδ_lt hδ hδ'_lt hδ' hR hRρ hT hT' U
+  rw [hpath, add_sub_assoc, ccTensorToHs_add]
+  refine (norm_add_le _ _).trans ((add_le_add hlow hhigh).trans ?_)
+  change Ccoef * (A₀ + A₁) * ‖ccTensorToHs g₀ 2 2 U‖ +
+    (Ctop * R * ‖ccTensorToHs g₀ 2 3 U‖ + Clow * ‖ccTensorToHs g₀ 2 2 U‖) ≤
+      Ctop * R * ‖ccTensorToHs g₀ 2 3 U‖ +
+      (Clow + Ccoef * (A₀ + A₁)) * ‖ccTensorToHs g₀ 2 2 U‖
+  exact le_of_eq (by ring)
+
+open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)
+
+theorem rem_h1_of_bounds
+    (hDim : Module.finrank ℝ E = 3)
+    (g₀ g_bg : SmoothRiemannianMetric I M) :
+    ∃ ρ Ctop Clow Ccoef : ℝ,
+      0 < ρ ∧ 0 ≤ Ctop ∧ 0 ≤ Clow ∧ 0 ≤ Ccoef ∧
+      ∀ (T T' : SmoothCcTensor g₀ 0 2)
+        (_hTsymm : ∀ (x : M) (v w : TangentSpace I x),
+          smoothCcTensorBilinForm g₀ T x v w =
+            smoothCcTensorBilinForm g₀ T x w v)
+        (_hT'symm : ∀ (x : M) (v w : TangentSpace I x),
+          smoothCcTensorBilinForm g₀ T' x v w =
+            smoothCcTensorBilinForm g₀ T' x w v)
+        {δ : ℝ} (hδ_lt : δ < 1)
+        (hδ : metricCauchySchwarzBound g₀
+          (ccTensorBilinSymm g₀ T) δ)
+        {δ' : ℝ} (hδ'_lt : δ' < 1)
+        (hδ' : metricCauchySchwarzBound g₀
+          (ccTensorBilinSymm g₀ T') δ')
+        {R : ℝ} (_hR : 0 ≤ R) (_hRρ : R ≤ ρ)
+        (_hT : ‖ccTensorToHs g₀ 2 (2 : ℝ) T‖ ≤ R)
+        (_hT' : ‖ccTensorToHs g₀ 2 (2 : ℝ) T'‖ ≤ R)
+        (B₀ B₀' B₁ : ℝ) (_hB₀ : 0 ≤ B₀) (_hB₀' : 0 ≤ B₀') (_hB₁ : 0 ≤ B₁)
+        (_hΦ₀ : ∀ x : M,
+          riemannianFiberNormSq g₀ 2 2 x
+            ((ricciDeTurckRemainderZeroOrderPathIntegral g₀ g_bg T T'
+              hδ_lt hδ hδ'_lt hδ').toSection x) ≤ B₀ ^ 2)
+        (_hΦ₀' : ‖covGrad g₀ 2 2
+          (ricciDeTurckRemainderZeroOrderPathIntegral g₀ g_bg T T'
+            hδ_lt hδ hδ'_lt hδ')‖ ≤ B₀')
+        (_hΦ₁ : covariantJetNormSq g₀ 2
+          (ricciDeTurckRemainderFirstOrderPathIntegral g₀ g_bg T T'
+            hδ_lt hδ hδ'_lt hδ') ≤ B₁ ^ 2),
+        ‖ccTensorToHs g₀ 2 (1 : ℝ)
+          ((deTurckRHSAtMetricPerturbation g₀ g_bg T
+                hδ_lt hδ -
+              deTurckRHSAtMetricPerturbation g₀ g_bg T'
+                hδ'_lt hδ') -
+            rawTensorConnLapSmooth g₀ 0 2 (T - T'))‖ ≤
+          Ctop * R * ‖ccTensorToHs g₀ 2 (3 : ℝ) (T - T')‖ +
+            (Clow + Ccoef * (B₀ + B₀' + B₁)) *
+              ‖ccTensorToHs g₀ 2 (2 : ℝ) (T - T')‖ := by
+  obtain ⟨ρ, Ct, Cl, C, hρ, hCt, hCl, hC, h⟩ := rem_h1_of_jets hDim g₀ g_bg
+  let v := Real.sqrt (riemannianVolumeMeasure I M g₀ Set.univ).toReal
+  have hv : 0 ≤ v := Real.sqrt_nonneg _
+  refine ⟨ρ, Ct, Cl, C * (v + 1), hρ, hCt, hCl, by positivity, ?_⟩
+  intro T T' hT₀ hT₁ δ hδ₀ hδ δ' hδ₁ hδ' R hR hRρ hT hT'
+    B₀ B₀' B₁ hB₀ hB₀' hB₁ hΦ₀ hgrad hΦ₁
+  refine (h T T' hT₀ hT₁ hδ₀ hδ hδ₁ hδ' hR hRρ hT hT' (B₀ * v + B₀') B₁
+    (by positivity) hB₁
+    (covariantJetNormSq_one_le_of_fiberNorm g₀ _ hB₀ hB₀' hΦ₀ hgrad) hΦ₁).trans ?_
+  gcongr _ + (_ + ?_) * _
+  rw [mul_assoc]
+  exact mul_le_mul_of_nonneg_left (by
+    nlinarith [mul_nonneg hv hB₀', mul_nonneg hv hB₁]) hC
 
 end DifferentialGeometry.PDE.RicciFlow

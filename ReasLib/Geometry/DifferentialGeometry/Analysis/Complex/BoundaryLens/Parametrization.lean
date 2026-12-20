@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Complex.Phase
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.Argument
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.CircleArc
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -355,16 +362,6 @@ private theorem lens_arc_endpoints {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) :
   · convert (circleMap_neg_one_neg_arccos (by linarith : -2 ≤ ρ)
       (by linarith : ρ ≤ 2)).symm using 1 <;> congr 1 <;> ring
 
-private theorem exp_arg_eq_normalize {z : ℂ} (hz : z ≠ 0) :
-    (Circle.exp z.arg : ℂ) = NormedSpace.normalize z := by
-  have hn : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr hz
-  rw [Circle.coe_exp, NormedSpace.normalize, Complex.real_smul, Complex.ofReal_inv]
-  calc
-    Complex.exp (↑z.arg * Complex.I) =
-        (‖z‖ : ℂ)⁻¹ * ((‖z‖ : ℂ) * Complex.exp (↑z.arg * Complex.I)) := by
-      rw [← mul_assoc, inv_mul_cancel₀ hn, one_mul]
-    _ = (‖z‖ : ℂ)⁻¹ * z := by rw [Complex.norm_mul_exp_arg_mul_I]
-
 private theorem inner_circle_offset_ne_zero {ρ : ℝ} (hρ : 0 < ρ) (t : ℝ) :
     circleMap (-1) ρ t - ((-1 + ρ / 2 : ℝ) : ℂ) ≠ 0 := by
   have heq : circleMap (-1) ρ t - ((-1 + ρ / 2 : ℝ) : ℂ) =
@@ -401,7 +398,7 @@ theorem exp_lensAngleProfile_eq_normalize {ρ t : ℝ} (hρ : 0 < ρ) (hρ1 : ρ
       (show t ∈ Icc (0 : ℝ) (1 / 2) from ⟨ht.1, hhalf⟩)
     change lensBoundaryLoop ρ t = circleMap (-1) ρ (-a + 2 * a * (2 * t)) at hj
     rw [hj, show -a + 2 * a * (2 * t) = -a + 4 * a * t by ring]
-    exact exp_arg_eq_normalize (inner_circle_offset_ne_zero hρ _)
+    exact Complex.coe_exp_arg_eq_normalize (inner_circle_offset_ne_zero hρ _)
   · rw [lensAngleProfile, ite_eq_right hhalf]
     have hj := joinedLoop_second (a := α) (b := β) he.1 he.2
       (show t ∈ Icc (1 / 2 : ℝ) 1 from ⟨le_of_not_ge hhalf, ht.2⟩)
@@ -415,7 +412,7 @@ theorem exp_lensAngleProfile_eq_normalize {ρ t : ℝ} (hρ : 0 < ρ) (hρ1 : ρ
     rw [show c - circleMap 0 1 (2 * a + (2 * Real.pi - 4 * a) * (2 * t - 1)) = -z by
       dsimp only [z]; ring]
     have hz : z ≠ 0 := outer_circle_offset_ne_zero hρ hρ1 _
-    rw [Circle.exp_add, Circle.coe_mul, exp_arg_eq_normalize (neg_ne_zero.mpr hz),
+    rw [Circle.exp_add, Circle.coe_mul, Complex.coe_exp_arg_eq_normalize (neg_ne_zero.mpr hz),
       NormedSpace.normalize_neg, Circle.coe_exp, Complex.exp_pi_mul_I]
     ring
 

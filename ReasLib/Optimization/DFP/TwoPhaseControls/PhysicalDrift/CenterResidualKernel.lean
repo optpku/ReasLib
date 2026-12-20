@@ -292,7 +292,7 @@ theorem centerResidual_eq_cubicWeight_smul_zeroFilledQuotient_on
         exact centerResidual_zeroRadius θ
     have hquot_zero :
         centerBracketZeroFilledQuotient physicalCenterResidual θ r = 0 := by
-      simp only [centerBracketZeroFilledQuotient, hweight', if_pos]
+      simp only [centerBracketZeroFilledQuotient, hweight', ite_eq_left]
     rw [hres, hquot_zero]
     simp [hweight]
   · have hweight' : θ.1 * r ^ (3 : ℕ) ≠ 0 := by
@@ -302,7 +302,7 @@ theorem centerResidual_eq_cubicWeight_smul_zeroFilledQuotient_on
     have hquot :
         centerBracketZeroFilledQuotient physicalCenterResidual θ r =
           physicalCenterResidual θ r / (θ.1 * r ^ (3 : ℕ)) := by
-      simp only [centerBracketZeroFilledQuotient, hweight', if_false]
+      simp only [centerBracketZeroFilledQuotient, hweight', ite_false]
     rw [hquot, smul_eq_mul]
     exact (mul_div_cancel₀ (physicalCenterResidual θ r) hweight').symm
 
@@ -424,9 +424,9 @@ theorem centerResidual_eq_cubicWeight_smul_kernelFilledQuotient_of_scaleZero
   by_cases hweight : physicalCenterCubicWeight θ r = 0
   · have hres : physicalCenterResidual θ r = 0 := by
       simpa only [hweight, zero_smul] using hzero
-    simp only [centerResidualKernelFilledQuotient, hweight, if_pos,
+    simp only [centerResidualKernelFilledQuotient, hweight, ite_eq_left,
       hres, zero_smul]
-  · simpa only [centerResidualKernelFilledQuotient, hweight, if_false] using hzero
+  · simpa only [centerResidualKernelFilledQuotient, hweight, ite_false] using hzero
 
 /-- Global zero-scale vanishing expresses the full displacement minus quadratic drift as
 the cubic weight times the kernel-filled quotient. -/
@@ -489,7 +489,7 @@ theorem centerResidual_eq_cubicWeight_smul_zeroFilledQuotient_on_radius
         simpa only [physicalCenterResidual] using centerResidual_zeroRadius θ
     have hquot_zero :
         centerBracketZeroFilledQuotient physicalCenterResidual θ r = 0 := by
-      simp only [centerBracketZeroFilledQuotient, hweight', if_pos]
+      simp only [centerBracketZeroFilledQuotient, hweight', ite_eq_left]
     rw [hres, hquot_zero]
     simp [hweight]
   · have hweight' : θ.1 * r ^ (3 : ℕ) ≠ 0 := by
@@ -499,7 +499,7 @@ theorem centerResidual_eq_cubicWeight_smul_zeroFilledQuotient_on_radius
     have hquot :
         centerBracketZeroFilledQuotient physicalCenterResidual θ r =
           physicalCenterResidual θ r / (θ.1 * r ^ (3 : ℕ)) := by
-      simp only [centerBracketZeroFilledQuotient, hweight', if_false]
+      simp only [centerBracketZeroFilledQuotient, hweight', ite_false]
     rw [hquot, smul_eq_mul]
     exact (mul_div_cancel₀ (physicalCenterResidual θ r) hweight').symm
 

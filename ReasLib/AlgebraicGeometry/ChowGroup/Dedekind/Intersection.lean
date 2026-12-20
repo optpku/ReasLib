@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,12 +10,10 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Products
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Assoc
-public import ReasLib.AlgebraicGeometry.BivariantClass.Restriction
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
 public import ReasLib.AlgebraicGeometry.ChowGroup.Dedekind.ExteriorProduct
-public import ReasLib.AlgebraicGeometry.ChowGroup.Relative
 public import ReasLib.AlgebraicGeometry.BivariantClass.RegularImmersion
-public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.Commutation
-public import ReasLib.AlgebraicGeometry.ChowGroup.Dedekind.ExteriorProduct.Cap
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.ChowGroup.Intersection.Over
 
 /-!

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Zhiyan Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -38,30 +39,30 @@ theorem conjugate_negLog_sub_const (c s : ℝ) :
   change (⨆ x : ℝ, ((x * s : ℝ) : EReal) -
     (if 0 < x then ((-Real.log x - c : ℝ) : EReal) else ⊤)) = _
   by_cases hs : s < 0
-  · rw [if_pos hs]
+  · rw [ite_eq_left hs]
     have hneg : 0 < -s := neg_pos.mpr hs
     refine le_antisymm (iSup_le fun x => ?_) ?_
     · by_cases hx : 0 < x
-      · rw [if_pos hx, ← EReal.coe_sub, EReal.coe_le_coe_iff]
+      · rw [ite_eq_left hx, ← EReal.coe_sub, EReal.coe_le_coe_iff]
         have hlog := Real.log_le_sub_one_of_pos (mul_pos hneg hx)
         rw [Real.log_mul hneg.ne' hx.ne'] at hlog
         linarith
-      · rw [if_neg hx, EReal.sub_top]
+      · rw [ite_eq_right hx, EReal.sub_top]
         exact bot_le
     · apply le_iSup_of_le (1 / (-s))
-      rw [if_pos (one_div_pos.mpr hneg), ← EReal.coe_sub, EReal.coe_le_coe_iff]
+      rw [ite_eq_left (one_div_pos.mpr hneg), ← EReal.coe_sub, EReal.coe_le_coe_iff]
       have hmul : (1 / (-s)) * s = -1 := by
         field_simp [hs.ne]
       rw [hmul, one_div, Real.log_inv]
       linarith
-  · rw [if_neg hs]
+  · rw [ite_eq_right hs]
     apply (EReal.eq_top_iff_forall_lt _).2
     intro μ
     let x := Real.exp (μ - c + 1)
     have hx : 0 < x := Real.exp_pos _
     apply lt_of_lt_of_le _ (le_iSup (fun x : ℝ => ((x * s : ℝ) : EReal) -
       (if 0 < x then ((-Real.log x - c : ℝ) : EReal) else ⊤)) x)
-    rw [if_pos hx, ← EReal.coe_sub, EReal.coe_lt_coe_iff]
+    rw [ite_eq_left hx, ← EReal.coe_sub, EReal.coe_lt_coe_iff]
     have hmul := mul_nonneg hx.le (le_of_not_gt hs)
     have hlog : Real.log x = μ - c + 1 := Real.log_exp _
     linarith

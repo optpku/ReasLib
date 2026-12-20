@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,10 @@ module
 public import Mathlib.Data.PNat.Basic
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Finite
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Saturation
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Hom
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Point
+public import ReasLib.Topology.CompactOpen.Neighborhood
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Invariant
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Operations

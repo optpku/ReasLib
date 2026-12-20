@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension.Family.Smoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
@@ -110,7 +116,7 @@ theorem exists_lp_weak_gradient_commutator_of_heat_timeH1
       (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t))
     have hk := DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub
       (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t))
-    exact Sobolev.ae_eq_of_weak_second_deriv_comm hΩ₀
+    exact MeasureTheory.ae_eq_of_weak_second_deriv_comm hΩ₀
       (ae_restrict_mem hΩ₀.measurableSet) (EuclideanSpace.single i 1) (EuclideanSpace.single k 1)
       hi hk hik hki (hikLp.locallyIntegrable (by norm_num)) (hkiLp.locallyIntegrable (by norm_num))
   refine ⟨R, H, hR, hH, hHsym, ?_⟩
@@ -174,7 +180,7 @@ theorem exists_lp_weak_gradient_commutator_of_heat_timeH1
       hψ hψc (hψs.trans (prod_mono (fun _ ht => ⟨ha.trans ht.1, ht.2.trans hb⟩) hsub))
       (hψs.trans (prod_mono Ioo_subset_Icc_self Subset.rfl))
     simpa only [Fintype.sum_prod_type] using hb
-  have hcomm := Sobolev.integral_weak_deriv_weighted_divergence Finset.univ
+  have hcomm := MeasureTheory.integral_weak_deriv_weighted_divergence Finset.univ
     (isOpen_Ioo.prod hΩ₀) (0, EuclideanSpace.single k 1) (1, 0)
     (fun ij : Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN) =>
       (0, EuclideanSpace.single ij.2 1)) hU (hV k)
@@ -348,12 +354,10 @@ theorem exists_lp_weak_gradient_equation_of_heat_timeH1
         -∫ p, DL k p * ψ p ∂ν := by
     intro ψ hψ hψc hψs
     let v : ℝ × EuStd := (0, EuclideanSpace.single k 1)
-    have hleft := Sobolev.integral_weak_product_deriv hS v
-      (hU.locallyIntegrable (by norm_num)) ((hV k).locallyIntegrable (by norm_num))
-      (hc.mono hSO) (hspace k) hψ hψc hψs
-    have hright := Sobolev.integral_weak_product_deriv hS v
-      (hF.locallyIntegrable (by norm_num)) ((Lp.memLp (Df k)).locallyIntegrable (by norm_num))
-      (hρ.mono hSO) (hforcing k) hψ hψc hψs
+    have hleft := HasWeakDerivOn.mul_contDiffOn hS (v := v) (hspace k) (hc.mono hSO)
+      (hU.locallyIntegrable (by norm_num)) ((hV k).locallyIntegrable (by norm_num)) ψ hψ hψc hψs
+    have hright := HasWeakDerivOn.mul_contDiffOn hS (v := v) (hforcing k) (hρ.mono hSO)
+      (hF.locallyIntegrable (by norm_num)) ((Lp.memLp (Df k)).locallyIntegrable (by norm_num)) ψ hψ hψc hψs
     have hint (Y : ℝ × EuStd → ℝ) (hY : MemLp Y 2 ν) : Integrable (fun p => Y p * ψ p) ν :=
       (hY.locallyIntegrable (by norm_num)).integrable_smul_right_of_hasCompactSupport
         hψ.continuous hψc
@@ -384,7 +388,7 @@ theorem exists_lp_weak_gradient_equation_of_heat_timeH1
     rw [hLsplit, hDLsplit]
     linarith
   have hex (k : Fin (Module.finrank ℝ EuN)) :=
-    Sobolev.exists_lp_weak_deriv_weighted_divergence Finset.univ hS (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    MeasureTheory.exists_lp_weak_deriv_weighted_divergence Finset.univ hS (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (0, EuclideanSpace.single k 1) (1, 0)
       (fun ij : Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN) =>
         (0, EuclideanSpace.single ij.2 1)) hU ((hV k).locallyIntegrable (by norm_num))
@@ -394,7 +398,7 @@ theorem exists_lp_weak_gradient_equation_of_heat_timeH1
       (fun ij _ => hlift (hdiff (hA ij.1 ij.2) _))
       (fun ij _ => hlift (hdiff (hdiff (hA ij.1 ij.2) _) _))
       (hlift (hdiff hρ _)) (hlift (hdiff (hdiff hρ _) _)) (hspace k) hR
-      (fun ij _ => by simpa only [hHsym] using hflux ij.1 k)
+      (fun ij _ => by simpa only [HasWeakDerivOn, hHsym] using hflux ij.1 k)
       (fun ij _ => hflux ij.1 ij.2) (hLweak k) hbase
   choose Q hQval hQweak using hex
   refine ⟨R, H, Q, hR, hH, hHsym, ?_, ?_⟩

@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Stalk
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 
 /-!
 # Derived categories of modules on ringed spaces

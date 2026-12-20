@@ -2,23 +2,31 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Ring.Basic
+import ReasLib.Analysis.Real.FiniteSum
 
 /-!
-# Norm bounds for finite sums with one omitted term
+# Norm and energy bounds for finite sums
 
 If each summand outside a distinguished index has norm at most `δ`, then
 their sum has norm at most `δ` times the number of remaining indices. The module
 also bounds the sum with a separate principal term by assigning half the allowed
 error to that term and half to the other summands. The same estimate holds
 uniformly when the bounds hold pointwise on a set.
+
+Weighted Cauchy–Schwarz gives the second set of bounds. They also apply
+to seminormed groups, with no scalar multiplication on the target.
 -/
 
 public section
@@ -106,3 +114,98 @@ theorem norm_add_sum_if_eq_zero_le_on
     (fun i hi ↦ hbranch i hi u hu t) hbudget
 
 end LocalCutoff.GraphTransform
+
+namespace Finset
+
+variable {ι κ X : Type*} [SeminormedAddCommGroup X]
+
+/-- Minkowski's inequality for finite families with possibly different
+seminormed target groups at each index. -/
+theorem sum_norm_add_sq_le {E : ι → Type*} [∀ i, SeminormedAddCommGroup (E i)]
+    (s : Finset ι) (x y : ∀ i, E i) {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (hx : ∑ i ∈ s, ‖x i‖ ^ 2 ≤ A ^ 2) (hy : ∑ i ∈ s, ‖y i‖ ^ 2 ≤ B ^ 2) :
+    ∑ i ∈ s, ‖x i + y i‖ ^ 2 ≤ (A + B) ^ 2 := by
+  refine (sum_le_sum (s := s) fun i _ =>
+    pow_le_pow_left₀ (norm_nonneg _) (norm_add_le (x i) (y i)) 2).trans ?_
+  exact (Real.sum_add_sq_le_rhs_sq s (fun i => ‖x i‖) (fun i => ‖y i‖)).trans
+    (pow_le_pow_left₀ (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+      (add_le_add (Real.sqrt_le_iff.mpr ⟨hA, hx⟩) (Real.sqrt_le_iff.mpr ⟨hB, hy⟩)) 2)
+
+/-- Minkowski's inequality for a finite sum of families. Both the outer
+index set and the summation set can be empty. Each outer index may carry
+its own seminormed group. -/
+theorem sum_norm_sum_sq_le {E : ι → Type*} [∀ i, SeminormedAddCommGroup (E i)]
+    (s : Finset ι) (t : Finset κ) (x : κ → ∀ i, E i) (b : κ → ℝ)
+    (hb : ∀ j ∈ t, 0 ≤ b j)
+    (hx : ∀ j ∈ t, ∑ i ∈ s, ‖x j i‖ ^ 2 ≤ b j ^ 2) :
+    ∑ i ∈ s, ‖∑ j ∈ t, x j i‖ ^ 2 ≤ (∑ j ∈ t, b j) ^ 2 := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => simp
+  | @insert j t hj ih =>
+    have hbt : ∀ k ∈ t, 0 ≤ b k := fun k hk => hb k (mem_insert_of_mem hk)
+    simp only [sum_insert hj]
+    exact s.sum_norm_add_sq_le (x j) (fun i => ∑ k ∈ t, x k i)
+      (hb j (mem_insert_self _ _)) (sum_nonneg hbt)
+      (hx j (mem_insert_self _ _)) (ih hbt fun k hk => hx k (mem_insert_of_mem hk))
+
+/-- Weighted Cauchy–Schwarz for the norm of a sum. The weights need
+only be positive on the summation set. -/
+theorem norm_sum_sq_le_sum_mul_sum_div (s : Finset ι) (x : ι → X)
+    (w : ι → ℝ) (hw : ∀ i ∈ s, 0 < w i) :
+    ‖∑ i ∈ s, x i‖ ^ 2 ≤ (∑ i ∈ s, w i) * ∑ i ∈ s, ‖x i‖ ^ 2 / w i := by
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · simp
+  refine (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le s x) 2).trans ?_
+  rw [mul_comm]
+  exact (div_le_iff₀ (sum_pos hw hs)).mp
+    (sq_sum_div_le_sum_sq_div s (fun i => ‖x i‖) (g := w) hw)
+
+/-- The uniform-weight estimate, including the empty sum. -/
+theorem norm_sum_sq_le_card_mul_sum_norm_sq (s : Finset ι) (x : ι → X) :
+    ‖∑ i ∈ s, x i‖ ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, ‖x i‖ ^ 2 := by
+  simpa using s.norm_sum_sq_le_sum_mul_sum_div x (fun _ => 1) fun _ _ => one_pos
+
+/-- Sum the uniform-weight estimate over a family of seminorms. -/
+theorem sum_norm_sum_sq_le_card_mul_sum {E : ι → Type*} [∀ i, SeminormedAddCommGroup (E i)]
+    (s : Finset ι) (t : Finset κ) (x : κ → ∀ i, E i) :
+    ∑ i ∈ s, ‖∑ j ∈ t, x j i‖ ^ 2 ≤
+      (t.card : ℝ) * ∑ j ∈ t, ∑ i ∈ s, ‖x j i‖ ^ 2 := by
+  rw [sum_comm (s := t), mul_sum]
+  exact sum_le_sum fun i _ => t.norm_sum_sq_le_card_mul_sum_norm_sq (fun j => x j i)
+
+/-- The sum of the norms is bounded by the square root of the size
+of the summation set times its total squared norm. -/
+theorem sum_norm_le_sqrt_card_mul_sum_norm_sq (s : Finset ι) (x : ι → X) :
+    ∑ i ∈ s, ‖x i‖ ≤ Real.sqrt ((s.card : ℝ) * ∑ i ∈ s, ‖x i‖ ^ 2) := by
+  apply Real.le_sqrt_of_sq_le
+  simpa only [Real.norm_eq_abs, sq_abs] using
+    s.norm_sum_sq_le_card_mul_sum_norm_sq (fun i => ‖x i‖)
+
+/-- Bound two sums together, without a separate triangle estimate. -/
+theorem norm_neg_sum_add_sum_sq_le_card
+    (s : Finset ι) (t : Finset κ) (x : ι → X) (y : κ → X) :
+    ‖- (∑ i ∈ s, x i) + (∑ j ∈ t, y j)‖ ^ 2 ≤
+      ((s.card : ℝ) + t.card) *
+        ((∑ i ∈ s, ‖x i‖ ^ 2) + ∑ j ∈ t, ‖y j‖ ^ 2) := by
+  simpa [sum_disjSum] using (s.disjSum t).norm_sum_sq_le_card_mul_sum_norm_sq
+    (Sum.elim (fun i => -x i) y)
+
+/-- A common bound on the individual terms gives a bound on a signed sum.
+Both summation sets may be empty. -/
+theorem norm_neg_sum_add_sum_sq_le_of_norm_le
+    (s : Finset ι) (t : Finset κ) (x : ι → X) (y : κ → X) {B : ℝ}
+    (hx : ∀ i ∈ s, ‖x i‖ ≤ B) (hy : ∀ j ∈ t, ‖y j‖ ≤ B) :
+    ‖- (∑ i ∈ s, x i) + (∑ j ∈ t, y j)‖ ^ 2 ≤
+      ((s.card : ℝ) + t.card) ^ 2 * B ^ 2 := by
+  refine (norm_neg_sum_add_sum_sq_le_card s t x y).trans ?_
+  rw [sq, mul_assoc]
+  refine mul_le_mul_of_nonneg_left ?_ (add_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
+  rw [add_mul]
+  exact add_le_add
+    ((sum_le_sum (fun i hi => pow_le_pow_left₀ (norm_nonneg _) (hx i hi) 2)).trans_eq
+      (by rw [sum_const, nsmul_eq_mul]))
+    ((sum_le_sum (fun j hj => pow_le_pow_left₀ (norm_nonneg _) (hy j hj) 2)).trans_eq
+      (by rw [sum_const, nsmul_eq_mul]))
+
+end Finset

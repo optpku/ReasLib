@@ -2,11 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.SerreQuotient
+public import ReasLib.CategoryTheory.Abelian.SerreQuotient
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import ReasLib.CategoryTheory.Pretriangulated.Functor.Localization.Lift
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
 
 /-!

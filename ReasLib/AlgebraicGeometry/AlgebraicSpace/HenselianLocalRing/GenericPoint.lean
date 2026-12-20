@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,9 +12,11 @@ public import Mathlib.Algebra.Field.ULift
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
 public import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
 public import ReasLib.Algebra.Category.CommRingCat.ULift
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.HenselianLocalRing.Defs
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Integral
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Monomorphism.Field
+public import Mathlib.RingTheory.Henselian
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Reduced
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PuncturedSpectrum
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Point.GenericPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RationalMap.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ResidueField

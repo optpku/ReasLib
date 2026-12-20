@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -221,7 +223,7 @@ private lemma pairing_sub_primal_inverseGradient
           (inverseGradient xStar) =
         (((s / (2 * d ^ 2) - 2 / d : ℝ)) : EReal) := by
     -- On the inverse point we are back in the real branch of the primal function.
-    rw [primal, if_pos ⟨hmem.1, hmem.2.le⟩]
+    rw [primal, ite_eq_left ⟨hmem.1, hmem.2.le⟩]
     unfold interiorValue
     have hvalueReal :
         ((inverseGradient xStar) 1 ^ 2 /

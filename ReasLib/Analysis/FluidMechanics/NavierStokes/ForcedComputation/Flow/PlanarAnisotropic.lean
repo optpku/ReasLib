@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarAnisotropic.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.FourShearSchedule
 
 namespace OAI
@@ -104,7 +109,7 @@ theorem anisotropicVelocity_smooth (a b μ : ℝ) (c : Plane) {χ : Plane → �
   unfold anisotropicVelocity
   apply ContDiff.sum
   intro k _
-  exact ((smoothPulse_smooth (slotStart k) (slotFinish k)).comp contDiff_fst).smul
+  exact ((Real.smoothPulse.contDiff (slotStart k) (slotFinish k)).comp contDiff_fst).smul
     ((field_smooth (hχ.mul (anisotropicPotential_smooth a b μ c k))).comp contDiff_snd)
 
 theorem anisotropicVelocity_compactSupport (a b μ : ℝ) (c : Plane) {χ : Plane → ℝ}

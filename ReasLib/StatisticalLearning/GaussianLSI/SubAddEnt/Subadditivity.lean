@@ -2,10 +2,11 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 import ReasLib.MeasureTheory.Integral.CoordinateAverage
 import ReasLib.StatisticalLearning.GaussianLSI.SubAddEnt.Decomposition
-import ReasLib.StatisticalLearning.GaussianLSI.DualEntApp
+import ReasLib.Probability.Entropy.Duality
 
 /-!
 # Tensorization of function entropy
@@ -405,13 +406,13 @@ private lemma condExpFirstK_pos_on_slice_ae (i : Fin n) (f : (Fin n → Ω) → 
       simp only [hφ_def]
       congr 1 with j
       by_cases hj : j.val < i.succ.val
-      · rw [if_pos hj, if_pos hj, if_pos hj]
-      · rw [if_neg hj, if_neg hj]
+      · rw [ite_eq_left hj, ite_eq_left hj, ite_eq_left hj]
+      · rw [ite_eq_right hj, ite_eq_right hj]
 
     have hφ_preimage : φ ⁻¹' S = {p : (Fin n → Ω) × (Fin n → Ω) |
         condExpFirstK (μs := μs) i.succ f p.1 = 0 ∧ f (φ p) > 0} := by
       ext ⟨x, y⟩
-      simp only [S, Set.mem_preimage, Set.mem_setOf_eq, hT_φ x y]
+      simp only [S, Set.mem_preimage, Set.mem_ofPred_eq, hT_φ x y]
 
     have h_meas_eq : (Measure.pi μs) S = ((Measure.pi μs).prod (Measure.pi μs)) (φ ⁻¹' S) := by
       rw [← Measure.map_apply hφ_meas hS_meas]
@@ -475,7 +476,7 @@ private lemma condExpFirstK_pos_on_slice_ae (i : Fin n) (f : (Fin n → Ω) → 
       exact ne_of_gt hpos
     · have h_empty : {y | condExpFirstK (μs := μs) i.succ f x = 0 ∧ f (φ (x, y)) > 0} = ∅ := by
         ext y
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         intro ⟨hTeq, _⟩
         exact hT hTeq
       rw [h_empty, measure_empty]

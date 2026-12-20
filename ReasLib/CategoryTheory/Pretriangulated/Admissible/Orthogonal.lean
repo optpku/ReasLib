@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Pretriangulated.Admissible.Decomposition
-public import ReasLib.CategoryTheory.ObjectProperty.Orthogonal.Retract
+public import ReasLib.CategoryTheory.Pretriangulated.Admissible
+public import ReasLib.CategoryTheory.Pretriangulated.Extension
+public import Mathlib.CategoryTheory.Adjunction.PartialAdjoint
+public import Mathlib.CategoryTheory.Triangulated.Orthogonal
 public import Mathlib.CategoryTheory.ObjectProperty.Retract
 public import Mathlib.Tactic.CrossRefAttribute
 

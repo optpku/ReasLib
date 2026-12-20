@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.AlgebraicGeometry.Curve.Theta.ConjugatesOfJets
 import ReasLib.NumberTheory.Automorphic.Hecke.Columns.ColumnDefs
 
@@ -110,10 +115,10 @@ def Data.lowColumns j τ := ∑ h ∈ range (D.n (j + 1)), ite (h = 1) 0 (D.κ �
 def Data.lowBoxes j τ := ∑ h ∈ range (D.n (j + 1)), h * ite (h = 1) 0 (D.κ τ h)
 
 attribute [local simp↓] absNorm_span_natCast NumberField.RingOfIntegers.rank
-  finrank_eq_two_mul_card_infinitePlace pow_mul
+  NumberField.finrank_eq_two_mul_card_infinitePlace pow_mul
 
 lemma Modulus.card_resRing_le {k : ℕ} (h : ↑k ∈ 𝔪.ideal) (p : 0 < k) : .card 𝔪.ResRing ≤
-  k ^ (2 * numInfPlaces (P.E s)) :=
+  k ^ (2 * NumberField.numInfPlaces (P.E s)) :=
   Nat.le_of_dvd (by bound) ((map_dvd absNorm (dvd_span_singleton.2 h)).trans (by simp))
 
 variable {n n' : Type} [Fintype n] [Fintype n'] {𝔪 : Modulus (Parameters.E P s)} {Ψ :
@@ -124,7 +129,7 @@ variable {n n' : Type} [Fintype n] [Fintype n'] {𝔪 : Modulus (Parameters.E P 
 κ₀^(nn′). -/
 lemma Parameters.smul_vacuumDatum_mem_standardData {N q l : ℕ} [Fact l.Prime] [PadicPlace l] (hd :
   ↑(q * N) ∈ 𝔪.ideal) (hΨ : ∀ x, Ψ x ∈ integralAway q) (hl : l.Coprime q) :
-  ((N ^ (2 * numInfPlaces (P.E s) * Fintype.card (n' × n)) : ℕ) : ℂ) • P.vacuumScale s ^
+  ((N ^ (2 * NumberField.numInfPlaces (P.E s) * Fintype.card (n' × n)) : ℕ) : ℂ) • P.vacuumScale s ^
   Fintype.card (n' × n) • (vacuumDatum (stdSpace ..) (stdSpace ..) 𝔪 Ψ).1 ∈ standardData _ N := by
   simpa [intVacuum, comp_def, vacuumDatum] using (isAdmissibleComb_name (g := N) (u :=
     intVacuum _) _ _ (by grind [mul_comm]) (hΨ <| vecToMat ·) le_ciSup rfl).smul_mem (M :=

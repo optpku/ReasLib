@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Criterion
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Trace
@@ -288,12 +294,10 @@ theorem ricciSq_le_rm04 (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
           (CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
             (metricCov_smooth (I := I) g₂) x) := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
-  have hinv := onFrame_inv (I := I) g₁ basis hON
   have htr := traceNormSq_le (I := I) (s := 2) g₁ x
     ((CovariantDerivative.riemannCurvature04At (I := I) g₁ (metricCov (I := I) g₂)
       (metricCov_smooth (I := I) g₂) x).domDomCongr rm04TraceSlots)
-  rw [normSq0S_domDomCongr (I := I) g₁ x basis hinv rm04TraceSlots _] at htr
+  rw [normSq0S_domDomCongr (I := I) g₁ x rm04TraceSlots _] at htr
   rw [metricRicci_eq_trace_cross (I := I) g₁ g₂ x]
   exact htr
 
@@ -778,7 +782,6 @@ theorem movingReactAbs_le {s : Nat} {x : M} {t : Real}
         Real.sqrt (normSq0S (I := I) (g t) x 2 Q) * normSq0S (I := I) (g t) x s W := by
   classical
   obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) (g t) x
-  have hinv := onFrame_inv (I := I) (g t) basis hON
   set NQ : Real := Real.sqrt (normSq0S (I := I) (g t) x 2 Q) with hNQ
   set NW : Real := Real.sqrt (normSq0S (I := I) (g t) x s W) with hNW
   have hNQ0 : 0 ≤ NQ := Real.sqrt_nonneg _

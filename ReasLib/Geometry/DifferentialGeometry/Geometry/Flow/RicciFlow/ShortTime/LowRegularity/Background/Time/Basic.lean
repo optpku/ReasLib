@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.SecondOrder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.FirstOrder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.FirstOrderCommutator
@@ -1651,7 +1657,7 @@ theorem radialSecondOrderActionBackground_lipschitz
   refine hdense.induction_on v (isClosed_eq hleft hright) ?_
   intro T
   rw [hHiCore T, hLoCore T]
-  exact secondOrderAction_sobolev_extensions_commute (I := I) (M := M) hDim g
+  exact secondOrderAction_sobolev_extensions_commute g
     (lowCoreActionCoefficientsBackground (I := I) (M := M)
       g gB hr0 hδ0 hδ_le hreal' T)
 

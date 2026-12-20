@@ -1,5 +1,11 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Topology.Compactness.Parameter
 import ReasLib.NumberTheory.Adelic.Adeles.CoprimeValuation
-import ReasLib.Analysis.Matrix.OstrowskiTaussky
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

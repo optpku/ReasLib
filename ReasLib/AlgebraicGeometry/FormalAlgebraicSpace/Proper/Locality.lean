@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,8 +12,8 @@ public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Basic
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Morphism.Etale
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Proper
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
+public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.QuasiCompact
 
 /-!
 # Local tests for proper morphisms of formal algebraic spaces

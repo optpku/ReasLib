@@ -1,4 +1,9 @@
 /-
+Source: https://github.com/ShangtongZhang/rl-theory-in-lean
+See LICENSES/LeanRLTheory.LICENSE for the MIT terms.
+-/
+
+/-
 SPDX-License-Identifier: MIT
 SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
 Authors: Shangtong Zhang
@@ -11,10 +16,10 @@ import Mathlib.LinearAlgebra.LinearIndependent.Defs
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 
 import ReasLib.Probability.ReinforcementLearning.Defs
-import ReasLib.Probability.ReinforcementLearning.MeasureTheory.MeasurableSpace.Constructions
+import ReasLib.MeasureTheory.MeasurableSpace.Prod
 import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Defs
 import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Finite.Defs
 import ReasLib.Probability.ReinforcementLearning.Probability.MarkovChain.Trajectory

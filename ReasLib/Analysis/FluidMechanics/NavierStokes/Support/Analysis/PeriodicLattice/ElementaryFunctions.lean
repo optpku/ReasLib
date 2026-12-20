@@ -1,5 +1,11 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/ElementaryFunctions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.EffectiveReals
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -13,7 +19,6 @@ noncomputable section
 
 namespace CertifiedReal
 open Encodable Filter Topology
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 section
 variable {A : Type*} [Primcodable A]
@@ -50,8 +55,8 @@ theorem Effective.inv {f : A → ℝ} (hf : Effective f) (hzero : ∀ a, f a ≠
   have htest : Computable (fun p : (A × ℕ) × ℕ => decide (test p.1 p.2)) := by
     simp only [test, Bool.decide_and]
     apply (Primrec.and.to_comp.comp _ _)
-    · exact RecursiveArithmetic.ratLT.decide.to_comp.comp (by fun_prop) (by fun_prop)
-    · exact RecursiveArithmetic.ratLE.decide.to_comp.comp (by fun_prop) (by fun_prop)
+    · exact Primrec.rat_lt.decide.to_comp.comp (by fun_prop) (by fun_prop)
+    · exact Primrec.rat_le.decide.to_comp.comp (by fun_prop) (by fun_prop)
   let pick (an : A × ℕ) := Nat.find (existsGood an)
   have hpick := computable_find (A := A × ℕ) (p := test) htest existsGood
   refine ⟨fun an => (q (an.1,pick an))⁻¹, by fun_prop, ?_⟩
@@ -107,7 +112,6 @@ end
 end CertifiedReal
 namespace CertifiedReal
 open Encodable Filter Topology
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 section
 variable {A B : Type*} [Primcodable A] [Primcodable B]
@@ -117,7 +121,7 @@ variable {A B : Type*} [Primcodable A] [Primcodable B]
     Computable (fun a => ∑ i ∈ Finset.range (m a), f a i) := by
   have hv := hf.comp (g := fun p : A × (ℕ × ℚ) => p.1)
     (h := fun p => p.2.1) Computable.fst (Computable.fst.comp Computable.snd)
-  have hstep := RecursiveArithmetic.rat_add.to_comp.comp
+  have hstep := Primrec.rat_add_pair.to_comp.comp
     (g := fun p : A × (ℕ × ℚ) => (p.2.2, f p.1 p.2.1))
     ((Computable.snd.comp Computable.snd).pair hv)
   exact (Computable.nat_rec hm (Computable.const 0) hstep.to₂).of_eq (fun a => by
@@ -208,22 +212,21 @@ end CertifiedReal
 
 namespace CertifiedReal
 open Encodable Filter Topology Finset
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 section
 variable {A : Type*} [Primcodable A]
 
 @[fun_prop] theorem piTerm_recursive : Primrec (fun i : ℕ => (-1 : ℚ)^i / (2 * (i : ℚ) + 1)) := by
-  have ht := RecursiveArithmetic.rat_pow.comp ((Primrec.const (-1)).pair Primrec.id)
-  have hd := RecursiveArithmetic.rat_add.comp
-    ((RecursiveArithmetic.rat_mul.comp ((Primrec.const 2).pair RecursiveArithmetic.ratNat)).pair (Primrec.const 1))
-  exact RecursiveArithmetic.rat_div.comp (ht.pair hd)
+  have ht := Primrec.rat_pow_pair.comp ((Primrec.const (-1)).pair Primrec.id)
+  have hd := Primrec.rat_add_pair.comp
+    ((Primrec.rat_mul_pair.comp ((Primrec.const 2).pair Primrec.rat_nat)).pair (Primrec.const 1))
+  exact Primrec.rat_div_pair.comp (ht.pair hd)
 
 @[fun_prop] theorem piApprox_recursive : Primrec (fun n : ℕ =>
     4 * ∑ i ∈ range (2*n), (-1 : ℚ)^i / (2*i+1)) := by
   have hm : Primrec (fun n : ℕ => 2*n) := Primrec.nat_mul.comp (Primrec.const 2) Primrec.id
   have hs := RecursiveArithmetic.sumRangeRat hm (piTerm_recursive.comp Primrec.snd).to₂
-  exact RecursiveArithmetic.rat_mul.comp ((Primrec.const 4).pair hs)
+  exact Primrec.rat_mul_pair.comp ((Primrec.const 4).pair hs)
 
 theorem pi : Effective (fun _ : A => Real.pi) := by
   refine of_enclosures

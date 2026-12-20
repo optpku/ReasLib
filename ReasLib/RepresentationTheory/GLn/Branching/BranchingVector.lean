@@ -1,4 +1,10 @@
-import ReasLib.Analysis.Calculus.SubmersionZero
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Analytic.Submersion
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 import ReasLib.NumberTheory.Adelic.Witt.FrameAction
 import ReasLib.RepresentationTheory.GLn.SchurModule.Gram
 
@@ -43,7 +49,7 @@ lemma analyticOnNhd_evalMat {P} : AnalyticOnNhd ℂ (@evalMat Φ ℂ _ n · P) �
 /-- Zariski density of ∏_τ U(n_τ): a complex polynomial P in the entries of a tuple of square
 matrices that vanishes at all tuples of unitary matrices vanishes at every tuple x. -/
 lemma zariski_dense_unitary x P (h : ∀ g, (∀ τ, (g τ)ᴴ * g τ = 1) → @evalMat Φ ℂ _ n g P = 0) :
-  evalMat x P = 0 := eq_zero_of_submersion analyticOnNhd_evalMat hasStrictFDerivAt_exp_zero
+  evalMat x P = 0 := AnalyticOnNhd.eq_zero_of_submersion analyticOnNhd_evalMat hasStrictFDerivAt_exp_zero
   (by bound) (.of_forall fun x ↦ by simpa [smul_smul,
   realPart_add_I_smul_imaginaryPart] using congrFun ((analyticOnNhd_evalMat.comp (fun _ _ ↦ .comp
   (exp_analytic _) (f := I • (· • (-ℜ x).1 + ℑ x)) (by fun_prop)) (by simp)).eq_of_frequently_eq

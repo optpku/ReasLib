@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.SiegelWeil.Tower.LargeSideConstantTerm
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.StandardCoefficients
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.NonnegativeVanishing
@@ -59,7 +64,7 @@ lemma thetaTerm_stdDatum_spec {P A π} [Nontrivial (@LocProd E _ _ P)] (h : Read
   erw [Matrix.mul_assoc, G.mat, map_inv, coe_units_inv, inv_mul_eq_iff_eq_mul_of_invertible]
   simp [p, G.ofMat, radicalElt, Splitting.levi, ↓mul_fromCols]
   simp [kAdelic, iAdelic, Space.ratMap]; ac_rfl
-  rw [hβ, ← one_mul k, ← mk_mul_mk, ← rep_apply_apply, sourceTerm_radicalElt, gram_at_point_eq_map,
+  rw [hβ, ← one_mul k, ← mk_mul_mk, ← MonoidHom.apply_apply_eq_mul, sourceTerm_radicalElt, gram_at_point_eq_map,
     hx, sourceTerm_levi, k⁻¹.mat.mul_assoc, hY,
     Matrix.mul_smul, h.sourceTerm_localDatum D V hΦ _ _ (imp_intro congr($e ·))]
   simp_rw [one_mul, map_smul, Matrix.map_mul]; rfl
@@ -163,7 +168,7 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
   let B := y⁻¹.toUnitary * Y
   let x := y.2⁻¹ * Y.map (.snd ..)
   conv_lhs => enter [2, l']; rw [show (_, _ * _) = ((_ : G ..), G.sum (y, l') * (_, 1)) * (1, 1, _)
-    by simp [mul_assoc]; trivial, ← rep_apply_apply, pairWeil_stdRowDatum_eq_self σ' L ‹_›,
+    by simp [mul_assoc]; trivial, ← MonoidHom.apply_apply_eq_mul, pairWeil_stdRowDatum_eq_self σ' L ‹_›,
     O, show _ * Matrix.map _ _ =
     fromRows x 0 by simp [G.sum, U.sum, x], (by simp : IsIntMatrix .. ↔ IsIntMatrix (Ô E) x.1)]
   simp_rw [O' 1 _ Y rfl (by simp), show _ * Y.1.map snd = x by rfl, integral_const_mul]

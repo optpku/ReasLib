@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 import Mathlib.Topology.Instances.Matrix
@@ -58,31 +65,8 @@ theorem basis_repr_eq_sum_inverse_inner {n : ℕ} {x : M}
     (v : TangentSpace I x) (j : Fin n) :
     basis.repr v j = ∑ k : Fin n,
       basisInvMetric (I := I) g x basis j k * g.inner x v (basis k) := by
-  have hex (k : Fin n) : g.inner x v (basis k) =
-      ∑ l : Fin n, basis.repr v l * g.inner x (basis l) (basis k) := by
-    calc
-      g.inner x v (basis k) =
-          g.inner x (∑ l : Fin n, basis.repr v l • basis l) (basis k) :=
-        congrArg (fun w => g.inner x w (basis k)) (basis.sum_repr v).symm
-      _ = _ := by
-        simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul]
-  symm
-  calc
-    (∑ k : Fin n, basisInvMetric (I := I) g x basis j k * g.inner x v (basis k)) =
-        ∑ l : Fin n, basis.repr v l *
-          (∑ k : Fin n, basisInvMetric (I := I) g x basis j k *
-            g.inner x (basis k) (basis l)) := by
-      simp_rw [hex, Finset.mul_sum]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun l _ => ?_
-      refine Finset.sum_congr rfl fun k _ => ?_
-      rw [g.symm x (basis l) (basis k)]
-      ring
-    _ = ∑ l : Fin n, basis.repr v l * (if j = l then 1 else 0) := by
-      exact Finset.sum_congr rfl fun l _ =>
-        congrArg (fun c => basis.repr v l * c)
-          (basisInvMetric_isInverse (I := I) g x basis j l).1
-    _ = basis.repr v j := by simp
+  exact DifferentialGeometry.Tensor0SBundle.basis_repr_eq_sum_inv_inner g x basis _
+    (basisInvMetric_isInverse g x basis) v j
 
 section Ricci
 

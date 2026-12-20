@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.RingTheory.ZMod.UnitsCyclic

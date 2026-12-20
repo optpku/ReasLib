@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/SlowEvaluationBalls.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.SlowForceBalls
 
@@ -16,7 +20,7 @@ theorem slowClockTime_pos {y : SpaceTime} (hy : -(1 / 2 : ℝ) < y.1) :
 def slowEvaluationBalls {y : SpaceTime} (loader body : Input)
     (hl : ValidInput loader) (hb : ValidInput body) (a : ℕ → ℚ)
     (b : ℕ → RationalSpaceTime) (hy : -(1 / (2 : ℕ) : ℝ) < y.1)
-    (hname : IsFastName b y) (α : List (Fin 4)) (N : ℕ) (j : Fin 3) : QBall :=
+    (hname : IsFastName b y) (α : List (Fin 4)) (N : ℕ) (j : Fin 3) : RatBall :=
   letI := ShearFlows.twoAtLeastTwo
   let c := clockPointName b (slowClockTime_pos hy) hname
   let n := (timeSpaceWord α).1
@@ -25,7 +29,7 @@ def slowEvaluationBalls {y : SpaceTime} (loader body : Input)
   let q := phaseBalls 2 (quadraticPhaseBalls loader body hl hb c β) n 0 N j
   let d := phaseBalls 1 (viscousPhaseBalls loader body hl hb c β) n 0 N j
   ((speed.pow (2 + n)).mul q).add
-    ((QBall.exact (-1)).mul
+    ((RatBall.point (-1)).mul
       ((realNameBall a N).mul ((speed.pow (1 + n)).mul d)))
 
 theorem slowEvaluationBalls_contains {y : SpaceTime} {loader body : Input}
@@ -52,10 +56,10 @@ theorem slowEvaluationBalls_contains {y : SpaceTime} {loader body : Input}
   have hd := phaseBalls_contains 1 hD (logClock y.1)
     (viscousPhaseBalls_contains hl hb hc β) n 0 N j
   have hv := realNameBall_contains (reciprocalClockName_spec b (by linarith) hname) N
-  have h := QBall.contains_add (QBall.contains_mul (QBall.contains_pow hv (2 + n)) hq)
-    (QBall.contains_mul (QBall.contains_exact (-1))
-      (QBall.contains_mul (realNameBall_contains ha N)
-        (QBall.contains_mul (QBall.contains_pow hv (1 + n)) hd)))
+  have h := RatBall.Contains.add (RatBall.Contains.mul (RatBall.Contains.pow hv (2 + n)) hq)
+    (RatBall.Contains.mul (RatBall.contains_point (-1))
+      (RatBall.Contains.mul (realNameBall_contains ha N)
+        (RatBall.Contains.mul (RatBall.Contains.pow hv (1 + n)) hd)))
   rw [mixedDerivative_perm (force_smooth (slowFromRest_smooth hs hz) ν)
     (timeSpaceWord_perm α)]
   rw [slowFromRest_mixed_formula hs hz (initializedProgram_zero_advection hl hb) ν _ _ hy]
@@ -68,7 +72,7 @@ theorem slowEvaluationBalls_converges {y : SpaceTime} {loader body : Input}
     (ha : IsFastRealName a ν) (b : ℕ → RationalSpaceTime)
     (hy : -(1 / 2 : ℝ) < y.1) (hname : IsFastName b y)
     (α : List (Fin 4)) (j : Fin 3) :
-    QBall.Converges (fun N => slowEvaluationBalls loader body hl hb a b hy hname α N j)
+    RatBall.Converges (fun N => slowEvaluationBalls loader body hl hb a b hy hname α N j)
       (mixedDerivative (force ν (slowFromRest (initializedProgram loader body))) α y j) := by
   let V := initializedProgram loader body
   let n := (timeSpaceWord α).1
@@ -88,7 +92,7 @@ theorem slowEvaluationBalls_converges {y : SpaceTime} {loader body : Input}
     (viscousPhaseBalls_converges hl hb hc β) n 0 j
   have hv := realNameBall_converges (reciprocalClockName_spec b (by linarith) hname)
   have h := ((hv.pow (2 + n)).mul hq).add
-    ((QBall.converges_exact (-1)).mul
+    ((RatBall.converges_point (-1)).mul
       ((realNameBall_converges ha).mul ((hv.pow (1 + n)).mul hd)))
   rw [mixedDerivative_perm (force_smooth (slowFromRest_smooth hs hz) ν)
     (timeSpaceWord_perm α)]

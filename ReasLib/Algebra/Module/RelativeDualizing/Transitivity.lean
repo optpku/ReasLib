@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -22,7 +23,7 @@ functional to `A` before composing.
 @[expose] public section
 
 open AlgebraicGeometry
-open scoped Algebra.DualModule Algebra.RelativeDual TensorProduct TensorProduct.Right
+open scoped Algebra.RelativeDual TensorProduct TensorProduct.Right
 
 universe u v w z
 

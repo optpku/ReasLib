@@ -2,14 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import Mathlib.GroupTheory.MonoidLocalization.Maps
-public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.ScalarQuotient.Determinant.Multiplicativity
-public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.ScalarQuotient.Determinant.Swap
+public import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Determinant
+public import Mathlib.RingTheory.KrullDimension.Module
+public import ReasLib.LinearAlgebra.Quotient.Map
+public import ReasLib.Algebra.Module.Length
+import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Swap
 
 @[expose] public section
 

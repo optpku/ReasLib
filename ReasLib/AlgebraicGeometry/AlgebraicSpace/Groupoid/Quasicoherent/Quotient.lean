@@ -2,13 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Quasicoherent.PullbackCoherence
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quasicoherent.Reconstruction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Small.Comparison
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.Quasicoherent.SpaceComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.RestrictToScheme.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quasicoherent
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.FunctorPoints
+public import ReasLib.CategoryTheory.Fibered.CoGrothendieck.Presheaf
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Precomposition
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Stackification.HomSize
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.LocalEquivalence.Extension
 
 /-! # Equivariant quasi-coherent modules and quotient stacks -/
 
@@ -16,7 +22,6 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Small.C
 set_option backward.privateInPublic true
 open AlgebraicGeometry CategoryTheory Opposite
 open AlgebraicGeometry.GroupoidsOver AlgebraicGeometry.GroupoidAlgebraicSpace
-open AlgebraicGeometry.GroupoidAlgebraicSpace.QuotientQCoh
 open AlgebraicGeometry.AlgebraicSpace
 open CategoryTheory.ObjectProperty CategoryTheory.Sheaf.InternalModule CategoryTheory.Functor
 open FiberedCategoryOver.Groupoids

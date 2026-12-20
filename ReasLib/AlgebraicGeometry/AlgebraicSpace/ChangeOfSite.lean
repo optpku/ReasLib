@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,8 @@ public import Mathlib.CategoryTheory.Limits.Presheaf
 public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FunctorOfPoints
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ChosenFppf
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardFppf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Pullback
 
 /-!

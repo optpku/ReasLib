@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -145,10 +147,8 @@ theorem matrix_spectral_conjugate_formula
         add_le_add_left hdotE (-f xCanon)
     have htrace :
         Matrix.trace (Zᵀ * Y) = dotProduct xCanon (singular_value_function Y) := by
-      -- Pair the canonical witness matrix with the ordered singular-value decomposition of `Y`.
-      simpa [Z] using
-        Matrix.trace_orthogonalRectangularDiagonal_pair
-          U V Y hY xCanon hxCanon_nonneg hxCanon_antitone
+      conv_lhs => rw [hY]
+      exact Matrix.trace_orthogonalRectangularDiagonal_pair U V xCanon (singular_value_function Y)
     have hspec :
         singular_value_function Z = xCanon := by
       -- The witness matrix has singular-value profile exactly `|x|↓`.

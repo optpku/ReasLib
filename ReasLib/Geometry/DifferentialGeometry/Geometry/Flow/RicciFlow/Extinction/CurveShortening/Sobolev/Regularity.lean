@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
@@ -903,7 +909,7 @@ private theorem scalarVectorTimeCoefficients_reindex
     rw [hbt]
     exact hb₂proj t htt
 
-
+set_option maxHeartbeats 600000 in
 private theorem scalarVectorTimeCoefficients_successor_order
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
@@ -1033,6 +1039,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
+set_option maxHeartbeats 600000 in
 private theorem ambient_coefficients_successor_order
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
@@ -1605,6 +1612,7 @@ private theorem ambient_original_forcing_successor_order
   dsimp only [g₀, VN, aN, bN, N₂, N₂V, N₄, JN]
   exact hresult
 
+set_option maxHeartbeats 600000 in
 private theorem ambient_sobolev_regularity_successor
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
@@ -2062,7 +2070,6 @@ variable (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
 variable (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
 variable (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr))
 
-
 omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem tensorHsInclusion_ambientSobolev
     (gM : SmoothRiemannianMetric I M) {a b : ℝ} (hab : a ≤ b) (i : Fin n) :
@@ -2113,6 +2120,7 @@ private theorem ambient_exists_forcing_h2_of_weak_equation
       (c₀ := c₀) (he := he) (gM := gM) (by norm_num) i)
     a₂ b₂ ha₂ hb₂ hweak
 
+set_option maxHeartbeats 600000 in
 private theorem ambient_original_coefficients_h2_weak_equation
     {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
     (hρC : ρ ≤ ScalarVectorTimeCoefficients.radius
@@ -2476,6 +2484,7 @@ private theorem ambient_parameter_principal_bounds_of_sobolev_solution
         (mul_nonneg (Real.sqrt_nonneg (1 + T)) ENNReal.toReal_nonneg)).trans_lt hsmalll)
   exact ⟨C2h, C2l, hhigh, hlow, hC2hlt, hC2llt⟩
 
+set_option maxHeartbeats 600000 in
 private theorem ambient_sobolev_solution_h2_forcing
     {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
     (hρC : ρ ≤ ScalarVectorTimeCoefficients.radius
@@ -2605,7 +2614,6 @@ private theorem ambient_sobolev_solution_h2_forcing
     hprincipal Wraw a₂ hWrawfield haRaw
   exact ⟨F₂, hF₂, W, a₂, b₂, C2h, C2l, hW, hWfield, hWU₂,
     hJW, ha₂, hb₂, haactual, hbactual, hPDE, hhigh, hlow, hC2hlt, hC2llt⟩
-
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 

@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.HomotopyCofiber
 public import ReasLib.CategoryTheory.Homology.DegreewiseSplit.Chain
-public import ReasLib.CategoryTheory.Homology.DegreewiseSplit.ShortExact
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

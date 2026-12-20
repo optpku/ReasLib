@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/Compilers.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.MixedPrograms
 
@@ -7,7 +11,7 @@ section CompilersDevelopment
 
 open scoped BigOperators Topology ContDiff
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 variable {A : Type*} [Primcodable A]
 
@@ -102,7 +106,7 @@ lemma Certified.programs {f : A → Velocity}
     refine ⟨values b a (l,α,q,k),?_,fun ht => ?_⟩
     · have hh := he a (l,α,q,k)
       rcases q with ⟨t,x,y,z⟩
-      simpa only [Returns, values, Encodable.encode_prod_val, Arithmetic.rationalCoding_encode] using hh
+      simpa only [Returns, values, Encodable.encode_prod_val] using hh
     · rw [mixed_eq_wordJet (f a) (sf a) l α _ (by change 0 ≤ (q.1 : ℝ); exact_mod_cast ht)]
       apply rationalVector_error
       intro i

@@ -1,4 +1,9 @@
 /-
+Source: https://github.com/ShangtongZhang/rl-theory-in-lean
+See LICENSES/LeanRLTheory.LICENSE for the MIT terms.
+-/
+
+/-
 SPDX-License-Identifier: MIT
 SPDX-FileCopyrightText: 2025 Shangtong Zhang <shangtong.zhang.cs@gmail.com>
 Authors: Shangtong Zhang
@@ -11,7 +16,6 @@ import ReasLib.Probability.ReinforcementLearning.StochasticApproximation.StepSiz
 import ReasLib.Probability.ReinforcementLearning.Probability.Martingale.Convergence
 import ReasLib.Probability.ReinforcementLearning.MeasureTheory.Function.ConditionalExpectation.Basic
 import ReasLib.Probability.ReinforcementLearning.MeasureTheory.Function.L1Space.Integrable
-import ReasLib.Probability.ReinforcementLearning.Order.Filter.Basic
 
 /-!
 Almost-sure convergence with martingale-difference noise.

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,9 @@ public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.Order.DirectedInverseSystem
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
-public import ReasLib.AlgebraicGeometry.RelativeCycle.Transport
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Effective
+public import ReasLib.AlgebraicGeometry.RelativeCycle.Operations
 public import ReasLib.Order.DirectLimit.Tail
 
 /-!

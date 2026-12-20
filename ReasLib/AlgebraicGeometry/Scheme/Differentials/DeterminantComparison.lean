@@ -2,17 +2,28 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.ExteriorPower.BaseChange
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Multiplication
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Differentials
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
-public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.BaseChange.Derived
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
+public import ReasLib.Algebra.Homology.CochainComplex.Determinant.CanonicalElement
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Subcategory
+public import ReasLib.RingTheory.PicardGroup.Invertible
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Sections
+public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
+public import ReasLib.CategoryTheory.Adjunction.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.TorIndependence
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CohomologyBaseChange.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent.BaseChange
+public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.BaseChange.Pushout
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Sections
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
@@ -44,7 +55,6 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.RelativeDifferentials
 
-open PerfectDerived.TorNegOneZero.Determinant
 open Scheme.Hom.NaiveCotangent.BaseChange
 
 /-- The canonical comparison between the two iterated pullbacks around a commutative square. -/

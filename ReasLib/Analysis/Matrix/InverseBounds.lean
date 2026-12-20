@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -9,7 +14,7 @@ module
 public import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.SpecificLimits.Normed
+import ReasLib.Analysis.Normed.Ring.InverseBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.NoncommRing
@@ -124,11 +129,7 @@ theorem nonsing_inv_mem_Icc_of_norm_sub_one_le
       0 ≤ (1 - θ) • (1 : Matrix ι ι ℝ) :=
     smul_nonneg h_one_sub_pos.le zero_le_one
   have h_A_nonneg : 0 ≤ A := h_lower_nonneg.trans h_A_lower
-  have h_A_unit : IsUnit A := by
-    have h_one_sub_norm : ‖1 - A‖ < 1 := by
-      rw [← norm_neg (1 - A), neg_sub]
-      exact hA_close.trans_lt hθ_lt
-    simpa only [sub_sub_cancel] using isUnit_one_sub_of_norm_lt_one h_one_sub_norm
+  have h_A_unit : IsUnit A := Ring.isUnit_of_norm_sub_one_lt_one (hA_close.trans_lt hθ_lt)
   have h_A_mul_inverse : A * A⁻¹ = 1 :=
     Matrix.mul_nonsing_inv A (A.isUnit_iff_isUnit_det.mp h_A_unit)
   have h_mul_scalar (r : ℝ) :
@@ -200,102 +201,28 @@ theorem nonsing_inv_mem_Icc_of_norm_sub_one_le
     exact h_conjugate.symm ▸ h_scaled_product_posSemidef
   exact ⟨h_inverse_lower, h_inverse_upper⟩
 
-/-- The inverse of a matrix less than one from the identity satisfies the expected
-pointwise norm estimate. -/
-private lemma norm_toEuclideanCLM_nonsing_inv_apply_le
-    (A : Matrix ι ι ℝ) (hθ_lt : θ < 1)
-    (hA_close : ‖A - 1‖ ≤ θ) (v : EuclideanSpace ℝ ι) :
-    ‖(Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A⁻¹ v‖ ≤
-      (1 / (1 - θ)) * ‖v‖ := by
-  have h_one_sub_pos : 0 < 1 - θ := sub_pos.mpr hθ_lt
-  have h_A_unit : IsUnit A := by
-    have h_one_sub_norm : ‖1 - A‖ < 1 := by
-      rw [← norm_neg (1 - A), neg_sub]
-      exact hA_close.trans_lt hθ_lt
-    simpa only [sub_sub_cancel] using isUnit_one_sub_of_norm_lt_one h_one_sub_norm
-  have h_A_mul_inverse : A * A⁻¹ = 1 :=
-    Matrix.mul_nonsing_inv A (A.isUnit_iff_isUnit_det.mp h_A_unit)
-  let u := (Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A⁻¹ v
-  have h_A_u :
-      (Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A u = v := by
-    dsimp only [u]
-    change (((Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A) *
-      ((Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A⁻¹)) v = v
-    rw [← map_mul, h_A_mul_inverse, map_one, one_apply_eq_self]
-  have h_error_u :
-      ‖u - (Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A u‖ ≤
-        θ * ‖u‖ := by
-    calc
-      ‖u - (Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A u‖ =
-          ‖(Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) (1 - A) u‖ := by
-        rw [map_sub, map_one, _root_.sub_apply, one_apply_eq_self]
-      _ ≤ ‖1 - A‖ * ‖u‖ :=
-        ((Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) (1 - A)).le_opNorm u
-      _ = ‖A - 1‖ * ‖u‖ := by rw [← norm_neg (A - 1), neg_sub]
-      _ ≤ θ * ‖u‖ := mul_le_mul_of_nonneg_right hA_close (norm_nonneg u)
-  have h_u_bound : (1 - θ) * ‖u‖ ≤ ‖v‖ := by
-    have h_triangle : ‖u‖ ≤ ‖u - (Matrix.toEuclideanCLM :
-        Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A u‖ +
-        ‖(Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A u‖ := by
-      simpa only [sub_add_cancel] using norm_add_le (u -
-        (Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A u)
-        ((Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A u)
-    calc
-      (1 - θ) * ‖u‖ ≤
-          ‖(Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A u‖ := by
-        linarith
-      _ = ‖v‖ := congrArg norm h_A_u
-  change ‖u‖ ≤ (1 / (1 - θ)) * ‖v‖
-  have h_reciprocal_nonneg : 0 ≤ 1 / (1 - θ) := by
-    positivity
-  calc
-    ‖u‖ = (1 / (1 - θ)) * ((1 - θ) * ‖u‖) := by field_simp
-    _ ≤ (1 / (1 - θ)) * ‖v‖ :=
-      mul_le_mul_of_nonneg_left h_u_bound h_reciprocal_nonneg
+private theorem matrix_l2_opNorm_one_le {𝕜 : Type*} [RCLike 𝕜] :
+    ‖(1 : Matrix ι ι 𝕜)‖ ≤ 1 := by
+  rw [← Matrix.l2_opNorm_toEuclideanCLM, map_one]
+  exact ContinuousLinearMap.norm_id_le
 
 /-- The inverse matrix map has operator norm at most `(1 - θ)⁻¹` when the matrix is within
 `θ < 1` of the identity. -/
 theorem norm_nonsing_inv_le_of_norm_sub_one_le
-    (A : Matrix ι ι ℝ) (hθ_lt : θ < 1)
+    {𝕜 : Type*} [RCLike 𝕜] (A : Matrix ι ι 𝕜) (hθ_lt : θ < 1)
     (hA_close : ‖A - 1‖ ≤ θ) :
     ‖A⁻¹‖ ≤
       1 / (1 - θ) := by
-  -- Transport the pointwise bound to the Euclidean operator norm.
-  rw [← Matrix.l2_opNorm_toEuclideanCLM]
-  have h_reciprocal_nonneg : 0 ≤ 1 / (1 - θ) := by
-    positivity
-  exact ((Matrix.toEuclideanCLM : Matrix ι ι ℝ ≃⋆ₐ[ℝ] _) A⁻¹).opNorm_le_bound
-    h_reciprocal_nonneg (norm_toEuclideanCLM_nonsing_inv_apply_le (θ := θ) A hθ_lt hA_close)
+  rw [Matrix.nonsing_inv_eq_ringInverse, one_div]
+  exact Ring.norm_inverse_le_of_norm_sub_one_le matrix_l2_opNorm_one_le hθ_lt hA_close
 
 /-- The inverse of a matrix within `θ < 1` of the identity differs from the identity by
 norm at most `θ / (1 - θ)`. -/
 theorem norm_nonsing_inv_sub_one_le
-    (A : Matrix ι ι ℝ) (hθ_lt : θ < 1)
+    {𝕜 : Type*} [RCLike 𝕜] (A : Matrix ι ι 𝕜) (hθ_lt : θ < 1)
     (hA_close : ‖A - 1‖ ≤ θ) : ‖A⁻¹ - 1‖ ≤ θ / (1 - θ) := by
-  have h_one_sub_pos : 0 < 1 - θ := sub_pos.mpr hθ_lt
-  have h_A_unit : IsUnit A := by
-    have h_one_sub_norm : ‖1 - A‖ < 1 := by
-      rw [← norm_neg (1 - A), neg_sub]
-      exact hA_close.trans_lt hθ_lt
-    simpa only [sub_sub_cancel] using isUnit_one_sub_of_norm_lt_one h_one_sub_norm
-  have h_inverse_norm : ‖A⁻¹‖ ≤ 1 / (1 - θ) :=
-    norm_nonsing_inv_le_of_norm_sub_one_le (θ := θ) A hθ_lt hA_close
-  have h_reciprocal_nonneg : 0 ≤ 1 / (1 - θ) := by
-    positivity
-  -- Factor the inverse error and apply submultiplicativity.
-  have h_inverse_mul : A⁻¹ * A = 1 :=
-    Matrix.nonsing_inv_mul A (A.isUnit_iff_isUnit_det.mp h_A_unit)
-  have h_error_factor : A⁻¹ - 1 = A⁻¹ * (1 - A) := by
-    calc
-      A⁻¹ - 1 = A⁻¹ - A⁻¹ * A := by rw [h_inverse_mul]
-      _ = A⁻¹ * (1 - A) := by noncomm_ring
-  rw [h_error_factor]
-  calc
-    ‖A⁻¹ * (1 - A)‖ ≤ ‖A⁻¹‖ * ‖1 - A‖ := Matrix.l2_opNorm_mul _ _
-    _ = ‖A⁻¹‖ * ‖A - 1‖ := by rw [← norm_neg (A - 1), neg_sub]
-    _ ≤ (1 / (1 - θ)) * θ :=
-      mul_le_mul h_inverse_norm hA_close (norm_nonneg _) h_reciprocal_nonneg
-    _ = θ / (1 - θ) := by ring
+  rw [Matrix.nonsing_inv_eq_ringInverse]
+  exact Ring.norm_inverse_sub_one_le_of_norm_sub_one_le matrix_l2_opNorm_one_le hθ_lt hA_close
 
 /-- If the Euclidean quadratic form of a real square matrix `A` is bounded below by
 `μ * ‖u‖²` for every vector `u` and `μ > 0`, then `A` is a unit and its inverse has
@@ -327,7 +254,7 @@ theorem isUnit_and_inv_opNorm_le_of_quadratic_lower
     intro x y hxy
     apply sub_eq_zero.mp
     apply hKernelZero
-    simpa [Matrix.mulVec_sub, hxy]
+    simp [Matrix.mulVec_sub, hxy]
   have hAUnit : IsUnit A := (Matrix.mulVec_injective_iff_isUnit).mp hInjective
   have hdet : IsUnit A.det := (Matrix.isUnit_iff_isUnit_det A).mp hAUnit
   have hInvApply :
@@ -335,7 +262,7 @@ theorem isUnit_and_inv_opNorm_le_of_quadratic_lower
     intro v
     let u : EuclideanSpace ℝ ι := Matrix.toEuclideanLin (A⁻¹) v
     by_cases hu : u = 0
-    · simp [u, hu, hμ.le]
+    · simp [u, hu]
       positivity
     have hu_norm_pos : 0 < ‖u‖ := norm_pos_iff.mpr hu
     have hAu : Matrix.toEuclideanLin A u = v := by

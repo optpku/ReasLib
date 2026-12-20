@@ -1,7 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.MinimizingDisk
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauExistence
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
@@ -24,7 +32,6 @@ variable {D : RealTimeInterval} {a b : ℝ}
 
 include hBoundary hT2 hCompact hNonempty
 
-
 theorem rfs_csf_embedded_area (B : RicciBackground (I := I) (M := M) D a b)
     (hdim : Module.finrank ℝ E = 3) (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
@@ -32,9 +39,9 @@ theorem rfs_csf_embedded_area (B : RicciBackground (I := I) (M := M) D a b)
     (hctr : ∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t))
     (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (γ t)) :
     ∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric γ (t + h) -
-          loopFamilyLeastArea B.family.metric γ t) / h ≤
-        -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+      (leastSpanningAreaAlong B.family.metric γ (t + h) -
+          leastSpanningAreaAlong B.family.metric γ t) / h ≤
+        -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by
   let _ := hNonempty
   intro t ht
@@ -48,6 +55,5 @@ theorem rfs_csf_embedded_area (B : RicciBackground (I := I) (M := M) D a b)
     (B.family.metric t) hdim gamma hslice (hemb t htcc) himm (hctr t htcc)
   exact leastArea_slope_le_of_conformal_minimizing_disk B hdim γ hγ hi hemb t ht
     (hctr t htcc) u sigma htrace hconf hharm hmin
-
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening

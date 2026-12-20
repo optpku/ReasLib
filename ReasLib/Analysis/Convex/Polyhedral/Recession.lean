@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Xinyi Guo, Siyuan Shao, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -67,5 +68,5 @@ theorem IsPolyhedralConvexSet.smul_or_recessionCone {n : ℕ} {C : Set (Fin n �
     (hC : IsPolyhedralConvexSet n C) (hCne : C.Nonempty) (a : ℝ) :
     IsPolyhedralConvexSet n (if a = 0 then Set.rayRecessionCone ℝ C else a • C) := by
   by_cases ha : a = 0
-  · simpa only [if_pos ha] using hC.recessionCone hCne
-  · simpa only [if_neg ha] using hC.smul a
+  · simpa only [ite_eq_left ha] using hC.recessionCone hCne
+  · simpa only [ite_eq_right ha] using hC.smul a

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
@@ -5,7 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Sca
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-
 
 noncomputable section
 
@@ -185,7 +190,7 @@ private theorem hessianTrace_chart_norm_of_boundaryless
     intro i
     rw [show cbasis i = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x by
       exact DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) x hbase i]
-    exact chartBasisVecFiber_self (I := I) x i
+    exact DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x i
   have hvecb : ∀ (i j : Fin (Module.finrank ℝ E)),
       (fun a : Fin 2 => cbasis (if a = 0 then i else j)) = vec2 (cbasis i) (cbasis j) := by
     intro i j

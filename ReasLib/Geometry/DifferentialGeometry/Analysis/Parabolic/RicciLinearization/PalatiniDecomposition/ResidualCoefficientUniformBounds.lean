@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.JetBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.PointwiseBounds
@@ -22,7 +29,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
@@ -61,26 +67,7 @@ private lemma real_sixteen_K_bound {S S12 S34 W1 W2 W3 W4 K : ℝ}
     (hs : S ≤ 2 * S12 + 2 * S34) : S ≤ 16 * K := by
   linarith
 
-private lemma real_ten_R2_bound {S AB A B C R2 : ℝ}
-    (h1 : S ≤ 2 * AB + 2 * C) (h2 : AB ≤ 2 * A + 2 * B)
-    (hA : A ≤ R2) (hB : B ≤ R2) (hC : C ≤ R2) : S ≤ 10 * R2 := by
-  linarith
-
-private lemma real_quarter_ten_bound {S R2 : ℝ} (hS : S ≤ 10 * R2) (hS0 : 0 ≤ S) :
-    (1 / 2 : ℝ) ^ 2 * S ≤ 10 * R2 := by
-  nlinarith [hS, hS0]
-
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma palatiniRiemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_le (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) (i : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 i (koszulCovecCc (I := I) g₀ T)).toSection x) ≤
-      10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T).toSection x) :=
-  _root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_pointwise g₀ T i x
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -89,136 +76,31 @@ lemma riemannianFiberNormSq_iteratedCovGrad_bdKRaw_le (g₀ : SmoothRiemannianMe
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x
         ((iteratedCovGrad (I := I) g₀ 0 3 i (koszulCovGradRaw (I := I) (M := M) g₀ T)).toSection x)
           ≤
-      10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
+      (9 / 4) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
         ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T).toSection x) := by
-  classical
-  set W : SmoothCcTensor g₀ 0 3 := covGrad (I := I) (M := M) g₀ 0 2 T with hW
-  set DA : SmoothCcTensor g₀ 0 3 :=
-    domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 3) 2) W with hDA
-  set DB : SmoothCcTensor g₀ 0 3 := domDomCongrSection (I := I) g₀ (finRotate 3) W with hDB
-  set DC : SmoothCcTensor g₀ 0 3 :=
-    domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2) W with hDC
-  have hpermW : ∀ σ : Equiv.Perm (Fin 3),
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 i
-          (domDomCongrSection (I := I) g₀ σ W)).toSection x) ≤
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T).toSection x) := by
-    intro σ
-    rw [riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀ σ W i x]
-    rw [hW]
-    have hcomm := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 0 2 i T x
-    rw [hcomm]
-  have hkos : koszulCovGradRaw (I := I) (M := M) g₀ T = (1 / 2 : ℝ) • (DA + DB - DC) := by
-    rw [koszulCovGradRaw, hDA, hDB, hDC, hW]
-  have hsub : iteratedCovGrad (I := I) g₀ 0 3 i (DA + DB - DC) =
-      iteratedCovGrad (I := I) g₀ 0 3 i DA + iteratedCovGrad (I := I) g₀ 0 3 i DB -
-        iteratedCovGrad (I := I) g₀ 0 3 i DC := by
-    rw [sub_eq_add_neg, sub_eq_add_neg, iteratedCovGrad_add, iteratedCovGrad_add,
-      iteratedCovGrad_neg]
-  have htoSec : ((iteratedCovGrad (I := I) g₀ 0 3 i
-        (koszulCovGradRaw (I := I) (M := M) g₀ T)).toSection x :
-        TensorRSSpace 0 (3 + i) I x) =
-      (1 / 2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 0 3 i DA).toSection x +
-        (iteratedCovGrad (I := I) g₀ 0 3 i DB).toSection x -
-        (iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x) := by
-    rw [hkos, iteratedCovGrad_smul_real, hsub]
-    rw [show (((1 / 2 : ℝ) • (iteratedCovGrad (I := I) g₀ 0 3 i DA +
-          iteratedCovGrad (I := I) g₀ 0 3 i DB -
-          iteratedCovGrad (I := I) g₀ 0 3 i DC)).toSection x) =
-        (1 / 2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 0 3 i DA +
-          iteratedCovGrad (I := I) g₀ 0 3 i DB -
-          iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x) from by
-      rw [SmoothCcTensor.toSection_smul]; rfl]
-    rw [show ((iteratedCovGrad (I := I) g₀ 0 3 i DA +
-          iteratedCovGrad (I := I) g₀ 0 3 i DB -
-          iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x) =
-        (iteratedCovGrad (I := I) g₀ 0 3 i DA).toSection x +
-          (iteratedCovGrad (I := I) g₀ 0 3 i DB).toSection x -
-          (iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x from by
-      rw [SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add]; rfl]
-  set PA := (iteratedCovGrad (I := I) g₀ 0 3 i DA).toSection x with hPA
-  set PB := (iteratedCovGrad (I := I) g₀ 0 3 i DB).toSection x with hPB
-  set PC := (iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x with hPC
-  set R2 : ℝ := riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
-    ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T).toSection x) with hR2
-  have hbA : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x PA ≤ R2 :=
-    hpermW (Equiv.swap (0 : Fin 3) 2)
-  have hbB : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x PB ≤ R2 :=
-    hpermW (finRotate 3)
-  have hbC : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x PC ≤ R2 :=
-    hpermW (Equiv.swap (1 : Fin 3) 2)
-  rw [htoSec, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 0 (3 + i) x]
-  have hnegC : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x (-PC) =
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x PC :=
-    palatiniRiemannianFiberNormSq_neg (I := I) (M := M) g₀ 0 (3 + i) x PC
-  have hR2_nn : 0 ≤ R2 := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + (i + 1)) x _
-  have hsum : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + i) x (PA + PB - PC) ≤
-      10 * R2 := by
-    have h1 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (3 + i) x (PA + PB) (-PC)
-    have h2 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (3 + i) x PA PB
-    rw [hnegC] at h1
-    rw [show PA + PB - PC = (PA + PB) + (-PC) from sub_eq_add_neg _ _]
-    exact real_ten_R2_bound h1 h2 hbA hbB hbC
-  exact real_quarter_ten_bound hsum
-    (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (3 + i) x (PA + PB - PC))
-
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [BoundarylessManifold I M] in
-theorem exists_sobolevConst_riemannianFiberNormSq_covGrad_T_le_sq (g₀ : SmoothRiemannianMetric I M)
-    (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) :
-    ∃ Csob : ℝ, 0 ≤ Csob ∧
-      ∀ (T : SmoothCcTensor g₀ 0 2) {R : ℝ} (_hR : 0 ≤ R),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        ∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) ≤
-            (Csob * R) ^ 2 := by
-  classical
-  obtain ⟨Csob, hCsob_nn, hCsob⟩ :=
-    exists_Csob_convexPerturbation_pointwise_C2_le (I := I) (M := M) (E := E) g₀ a ha_super
-  refine ⟨Csob, hCsob_nn, ?_⟩
-  intro T R hR hball x
-  have hball0 : ∀ j : ℕ, j ≤ a + 2 →
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
-    intro j hj
-    rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • T from (zero_smul ℝ T).symm,
-      iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, abs_zero, zero_mul]
-    exact hR
-  have hsum := hCsob T 0 hR hball hball0 1 ⟨by norm_num, le_refl 1⟩ x
-  have hterms : ∀ k ∈ Finset.range 3, 0 ≤
-      (letI : Bundle.RiemannianBundle
-          (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
-      ‖(iteratedCovGrad (I := I) g₀ 0 2 k
-          (convexPerturbation (I := I) g₀ T 0 1)).toSection x‖) := by
-    intro k _
-    let : Bundle.RiemannianBundle
-        (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
-    exact norm_nonneg _
-  have h0 := le_trans (Finset.single_le_sum hterms
-    (show (1 : ℕ) ∈ Finset.range 3 from Finset.mem_range.mpr (by norm_num))) hsum
-  have hcp1 : convexPerturbation (I := I) g₀ T 0 1 = T := by
-    rw [convexPerturbation, smul_zero, zero_add, one_smul]
-  rw [hcp1] at h0
-  let : Bundle.RiemannianBundle (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + 1) I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + 1)
-  have h0' : ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 (2 + 1) I x)‖ ≤ Csob * R := h0
-  have hb : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) =
-      ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-        Tensor0SBundle.TensorRSSpace 0 (2 + 1) I x)‖ ^ 2 :=
-    riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 (2 + 1) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x)
-  have hnn : (0 : ℝ) ≤ ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
-      Tensor0SBundle.TensorRSSpace 0 (2 + 1) I x)‖ :=
-    norm_nonneg _
-  nlinarith [h0', hb, hnn, mul_nonneg hCsob_nn hR]
-
+  let W := covGrad g₀ 0 2 T
+  let F := fun σ : Equiv.Perm (Fin 3) =>
+    (iteratedCovGrad g₀ 0 3 i (domDomCongrSection g₀ σ W)).toSection x
+  let a := F (Equiv.swap 0 2)
+  let b := F (finRotate 3)
+  let c := F (Equiv.swap 1 2)
+  have he : (iteratedCovGrad g₀ 0 3 i (koszulCovGradRaw g₀ T)).toSection x =
+      (1 / 2 : ℝ) • (a + b - c) := by
+    rw [koszulCovGradRaw, iteratedCovGrad_smul, iteratedCovGrad_sub, iteratedCovGrad_add]
+    rfl
+  have h := DifferentialGeometry.TensorMetric.riemannianFiberNormSq_sum_le_card_mul
+    g₀ 0 (3 + i) x Finset.univ ![a, b, -c]
+  rw [Fin.sum_univ_three, Fin.sum_univ_three, Finset.card_univ, Fintype.card_fin] at h
+  change riemannianFiberNormSq g₀ 0 (3 + i) x (a + b + -c) ≤
+    ((3 : ℕ) : ℝ) * (riemannianFiberNormSq g₀ 0 (3 + i) x a +
+      riemannianFiberNormSq g₀ 0 (3 + i) x b + riemannianFiberNormSq g₀ 0 (3 + i) x (-c)) at h
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_neg] at h
+  rw [he, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul, sub_eq_add_neg]
+  refine (mul_le_mul_of_nonneg_left h (sq_nonneg _)).trans_eq ?_
+  unfold a b c F W
+  simp only [riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection,
+    riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs]
+  ring
 
 theorem koszul_residual_uniform_bound_on_metric_path
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -241,11 +123,11 @@ theorem koszul_residual_uniform_bound_on_metric_path
   obtain ⟨CP, hCP_nn, hCP⟩ := palatiniPairTraceOp_tgrid (I := I) (M := M) g₀ hδ₁_lt
   obtain ⟨C4, hC4_nn, hC4⟩ := palatiniPureDT_tgrid (I := I) (M := M) g₀ 4 hδ₁_lt
   obtain ⟨Csob1, hCsob1_nn, hcap1⟩ :=
-    exists_sobolevConst_riemannianFiberNormSq_covGrad_T_le_sq (I := I) (M := M) (E := E) g₀ a ha_super
+    exists_fiberNormSq_iteratedCovGrad_le_of_l2_bounds g₀ 0 2 1 (a + 2) (by omega)
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : 0 ≤ fr := Nat.cast_nonneg _
   set ZB : ℝ := fr * (fr * (fr *
-    ((10 * (Csob1 * R) ^ 2) * (10 * (Csob1 * R) ^ 2)))) with hZB_def
+    (((9 / 4) * (Csob1 * R) ^ 2) * (Csob1 * R) ^ 2))) with hZB_def
   have hZB_nn : 0 ≤ ZB := by positivity
   refine ⟨4 * (CP 0 * (fr * (fr * (16 * (C4 0 * ZB))))),
     mul_nonneg (by norm_num) (mul_nonneg (hCP_nn 0) (mul_nonneg hfr_nn (mul_nonneg hfr_nn
@@ -255,10 +137,10 @@ theorem koszul_residual_uniform_bound_on_metric_path
   swap
   · exact ((not_nonempty_iff.mp hM).false x).elim
   obtain ⟨x₀⟩ := hM
-  have hδ0 : 0 ≤ δ := metricCauchySchwarzBound_nonneg (I := I) (M := M) g₀ x₀ T hδ
+  have hδ0 : 0 ≤ δ := hδ.nonneg x₀
   have hδ_le' : δ ≤ δ₁ := le_trans hδ_le (le_max_left _ _)
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
+  have hs_mem : s ∈ metricPerturbationPathDomain δ δ :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
   obtain ⟨hs0, hs1⟩ := hs
   have htie0 : ∀ (y : M) (v w : TangentSpace I y),
@@ -285,8 +167,8 @@ theorem koszul_residual_uniform_bound_on_metric_path
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T) =
       ((2 : ℝ) * (s * s)) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -300,8 +182,8 @@ theorem koszul_residual_uniform_bound_on_metric_path
       (s • T) (s • T) htie]
     rw [sharpGradKoszulDecomposition_smul (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) T s]
     rw [operatorFieldComposition_smul_right (I := I) (M := M) g₀ 2 6 2 (s * s)
-      (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -315,8 +197,8 @@ theorem koszul_residual_uniform_bound_on_metric_path
   rw [hfield]
   rw [show ((((2 : ℝ) * (s * s)) •
       ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -328,8 +210,8 @@ theorem koszul_residual_uniform_bound_on_metric_path
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))).toSection x) =
       ((2 : ℝ) * (s * s)) •
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -346,8 +228,8 @@ theorem koszul_residual_uniform_bound_on_metric_path
   have hsq1 : ((2 : ℝ) * (s * s)) ^ 2 ≤ 4 := by nlinarith [hss, hs2]
   have hcomp : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -358,10 +240,10 @@ theorem koszul_residual_uniform_bound_on_metric_path
       sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))).toSection x) ≤
       riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-          ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection
+          ((cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection
             x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -374,7 +256,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
     rw [operatorFieldComposition_toSection]
     exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 2 6 2 x _ _
   have hPTO : riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-      ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) ≤
+      ((cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) ≤
         CP 0 := by
     have h := hCP (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
       (convexPerturbation (I := I) g₀ T 0 s) htie0 hδ_le' hδ0 hδP 0 x
@@ -383,7 +265,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
     rw [Combinatorics.antidiagonalTupleGridWindow, Finset.sum_range_one,
       Combinatorics.antidiagonalTupleGrid_zero, mul_one]
   have hDT4cap : riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-      ((cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+      ((pureTrace g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
         4).toSection x) ≤ C4 0 := by
     have h := hC4 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
       (convexPerturbation (I := I) g₀ T 0 s) htie0 hδ_le' hδ0 hδP 0 x
@@ -393,27 +275,23 @@ theorem koszul_residual_uniform_bound_on_metric_path
       Combinatorics.antidiagonalTupleGrid_zero, mul_one]
   have hcapT1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
       ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) ≤ (Csob1 * R) ^ 2 :=
-    hcap1 T hR hball x
+    hcap1 T hR hball 1 le_rfl x
   have hKRawcap : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
       ((koszulCovGradRaw (I := I) (M := M) g₀ T).toSection x) ≤
-      10 * (Csob1 * R) ^ 2 := by
+      (9 / 4) * (Csob1 * R) ^ 2 := by
     have h := riemannianFiberNormSq_iteratedCovGrad_bdKRaw_le (I := I) (M := M) g₀ T 0 x
     rw [iteratedCovGrad_zero] at h
-    refine le_trans h ?_
-    have h10 : (0 : ℝ) ≤ 10 := by norm_num
-    exact mul_le_mul_of_nonneg_left hcapT1 h10
+    exact h.trans (mul_le_mul_of_nonneg_left hcapT1 (by norm_num))
   have hKcap : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
       ((koszulCovecCc (I := I) g₀ T).toSection x) ≤
-      10 * (Csob1 * R) ^ 2 := by
-    have h := palatiniRiemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_le (I := I) (M := M) g₀ T 0 x
+      (Csob1 * R) ^ 2 := by
+    have h := riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_le_succ g₀ T 0 x
     rw [iteratedCovGrad_zero] at h
-    refine le_trans h ?_
-    have h10 : (0 : ℝ) ≤ 10 := by norm_num
-    exact mul_le_mul_of_nonneg_left hcapT1 h10
+    exact h.trans hcapT1
   have hslotK : riemannianFiberNormSq (I := I) (M := M) g₀ 3 6 x
       ((slotExtendIter (I := I) (M := M) g₀ 0 3 3
         (koszulCovGradRaw (I := I) (M := M) g₀ T)).toSection x) ≤
-      fr * (fr * (fr * (10 * (Csob1 * R) ^ 2))) := by
+      fr * (fr * (fr * ((9 / 4) * (Csob1 * R) ^ 2))) := by
     have h3 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 2 5
       (slotExtendIter (I := I) (M := M) g₀ 0 3 2 (koszulCovGradRaw (I := I) (M := M) g₀ T)) 0 x
     rw [iteratedCovGrad_zero, iteratedCovGrad_zero] at h3
@@ -480,7 +358,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
     have hknn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
         ((koszulCovecCc (I := I) g₀ T).toSection x) :=
       riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 3 x _
-    have hslnn : (0 : ℝ) ≤ fr * (fr * (fr * (10 * (Csob1 * R) ^ 2))) := by positivity
+    have hslnn : (0 : ℝ) ≤ fr * (fr * (fr * ((9 / 4) * (Csob1 * R) ^ 2))) := by positivity
     refine le_trans (mul_le_mul hslotK hKcap hknn hslnn) (le_of_eq (by ring))
   have hW1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
       ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
@@ -489,7 +367,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
         ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T).toSection x) ≤
         riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-            ((cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+            ((pureTrace g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
               4).toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
             ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
@@ -499,7 +377,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
       rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T =
           ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
+            (pureTrace g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
             (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
         (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
           (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
@@ -523,7 +401,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
         ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T).toSection x) ≤
         riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-            ((cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+            ((pureTrace g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
               4).toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
             ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
@@ -533,7 +411,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
       rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T =
           ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
+            (pureTrace g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
             (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
         (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
           (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
@@ -557,7 +435,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
         ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T).toSection x) ≤
         riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-            ((cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+            ((pureTrace g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
               4).toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
             ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
@@ -567,7 +445,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
       rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T =
           ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
+            (pureTrace g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
             (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
         (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
           (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
@@ -591,7 +469,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
         ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T).toSection x) ≤
         riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-            ((cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+            ((pureTrace g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
               4).toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
             ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
@@ -601,7 +479,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
       rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T =
           ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
+            (pureTrace g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
             (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
         (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
           (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
@@ -668,7 +546,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T).toSection x)
     exact real_sixteen_K_bound hW1 hW2 hW3 hW4 hadd12 hadd34 hsub
   have hperm6 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -689,7 +567,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
       sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))).toSection x) := by
     have h := riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M)
-      g₀ 2 6 termPairTraceSlotPerm6
+      g₀ 2 6 pairTracePermutation
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -699,7 +577,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
       sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T)))
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -756,7 +634,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
     refine mul_le_mul_of_nonneg_left ?_ hfr_nn
     exact h1
   have hXi : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -772,7 +650,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
     refine mul_le_mul_of_nonneg_left ?_ hfr_nn
     exact mul_le_mul_of_nonneg_left hXval hfr_nn
   have hcompnn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -785,8 +663,8 @@ theorem koszul_residual_uniform_bound_on_metric_path
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 6 x _
   have hfnn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -802,8 +680,8 @@ theorem koszul_residual_uniform_bound_on_metric_path
       (mul_nonneg (hC4_nn 0) hZB_nn)))
   calc ((2 : ℝ) * (s * s)) ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -815,8 +693,8 @@ theorem koszul_residual_uniform_bound_on_metric_path
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))).toSection x)
       ≤ 4 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -828,10 +706,10 @@ theorem koszul_residual_uniform_bound_on_metric_path
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))).toSection x) :=
         mul_le_mul_of_nonneg_right hsq1 hfnn
     _ ≤ 4 * (riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-            ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
+            ((cometricDoublePairTraceCoefficient g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-            ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
@@ -845,56 +723,6 @@ theorem koszul_residual_uniform_bound_on_metric_path
     _ ≤ 4 * (CP 0 * (fr * (fr * (16 * (C4 0 * ZB))))) := by
         refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
         exact mul_le_mul hPTO hXi hcompnn (hCP_nn 0)
-
-attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [BoundarylessManifold I M] in
-theorem exists_sobolevConst_riemannianFiberNormSq_T_le_sq (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) :
-    ∃ Csob : ℝ, 0 ≤ Csob ∧
-      ∀ (T : SmoothCcTensor g₀ 0 2) {R : ℝ} (_hR : 0 ≤ R),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        ∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x (T.toSection x) ≤
-            (Csob * R) ^ 2 := by
-  classical
-  obtain ⟨Csob, hCsob_nn, hCsob⟩ :=
-    exists_Csob_convexPerturbation_pointwise_C2_le (I := I) (M := M) (E := E) g₀ a ha_super
-  refine ⟨Csob, hCsob_nn, ?_⟩
-  intro T R hR hball x
-  have hball0 : ∀ j : ℕ, j ≤ a + 2 →
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
-    intro j hj
-    rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • T from (zero_smul ℝ T).symm,
-      iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, abs_zero, zero_mul]
-    exact hR
-  have hsum := hCsob T 0 hR hball hball0 1 ⟨by norm_num, le_refl 1⟩ x
-  have hterms : ∀ k ∈ Finset.range 3, 0 ≤
-      (letI : Bundle.RiemannianBundle
-          (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
-      ‖(iteratedCovGrad (I := I) g₀ 0 2 k
-          (convexPerturbation (I := I) g₀ T 0 1)).toSection x‖) := by
-    intro k _
-    let : Bundle.RiemannianBundle
-        (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
-      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + k)
-    exact norm_nonneg _
-  have h0 := le_trans (Finset.single_le_sum hterms
-    (show (0 : ℕ) ∈ Finset.range 3 from Finset.mem_range.mpr (by norm_num))) hsum
-  have hcp1 : convexPerturbation (I := I) g₀ T 0 1 = T := by
-    rw [convexPerturbation, smul_zero, zero_add, one_smul]
-  rw [hcp1, iteratedCovGrad_zero] at h0
-  let : Bundle.RiemannianBundle (fun b : M => Tensor0SBundle.TensorRSSpace 0 2 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
-  have h0' : ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ≤ Csob * R := h0
-  have hb : riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x (T.toSection x) =
-      ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ ^ 2 :=
-    riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 2 x (T.toSection x)
-  have hnn : (0 : ℝ) ≤ ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ :=
-    norm_nonneg _
-  nlinarith [h0', hb, hnn, mul_nonneg hCsob_nn hR]
-
 
 theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianFiberNormSq_uniformBound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -916,10 +744,10 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ one_pos
   obtain ⟨CP, hCP_nn, hCP⟩ := palatiniPairTraceOp_tgrid (I := I) (M := M) g₀ hδ₁_lt
   obtain ⟨Csob, hCsob_nn, hTcapAll⟩ :=
-    exists_sobolevConst_riemannianFiberNormSq_T_le_sq (I := I) (M := M) (E := E) g₀ a ha_super
+    exists_fiberNormSq_iteratedCovGrad_le_of_l2_bounds g₀ 0 2 0 (a + 2) (by omega)
   obtain ⟨KD4, hKD4_nn, hKD4⟩ :=
     exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 6 4
-      (cometricDoubleTraceField (I := I) g₀ 4)
+      (pureTrace g₀ g₀ 4)
   obtain ⟨KsR, hKsR_nn, hKsR⟩ :=
     exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 2 6
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
@@ -934,10 +762,10 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
   swap
   · exact ((not_nonempty_iff.mp hM).false x).elim
   obtain ⟨x₀⟩ := hM
-  have hδ0 : 0 ≤ δ := metricCauchySchwarzBound_nonneg (I := I) (M := M) g₀ x₀ T hδ
+  have hδ0 : 0 ≤ δ := hδ.nonneg x₀
   have hδ_le' : δ ≤ δ₁ := le_trans hδ_le (le_max_left _ _)
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
+  have hs_mem : s ∈ metricPerturbationPathDomain δ δ :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
   obtain ⟨hs0, hs1⟩ := hs
   have htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -957,8 +785,8 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T) =
       ((-(1 / 2) : ℝ) * s) •
         ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))) := by
@@ -966,8 +794,8 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)]
     rw [palatiniRicciContractionXi_smul (I := I) (M := M) g₀ T s]
     rw [operatorFieldComposition_smul_right (I := I) (M := M) g₀ 2 6 2 s
-      (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))]
@@ -975,15 +803,15 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
   rw [hfield]
   rw [show (((((-(1 / 2) : ℝ) * s) •
       ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x)) =
       ((-(1 / 2) : ℝ) * s) •
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) from by
@@ -992,29 +820,29 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
   have hsq1 : ((-(1 / 2) : ℝ) * s) ^ 2 ≤ 1 := by nlinarith
   have hcomp : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) ≤
       riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-          ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
+          ((cometricDoublePairTraceCoefficient g₀
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) := by
     rw [operatorFieldComposition_toSection]
     exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 2 6 2 x
-      ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
+      ((cometricDoublePairTraceCoefficient g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x)
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x)
   have hPTO : riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-      ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
+      ((cometricDoublePairTraceCoefficient g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) ≤ CP 0 := by
     have h := hCP (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
       (convexPerturbation (I := I) g₀ T 0 s) htie hδ_le' hδ0 hδP 0 x
@@ -1023,16 +851,17 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
     rw [Combinatorics.antidiagonalTupleGridWindow, Finset.sum_range_one,
       Combinatorics.antidiagonalTupleGrid_zero, mul_one]
   have hTcap : riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
-      (T.toSection x) ≤ (Csob * R) ^ 2 := hTcapAll T hR hball x
+      (T.toSection x) ≤ (Csob * R) ^ 2 := by
+    simpa only [iteratedCovGrad_zero, Nat.add_zero] using hTcapAll T hR hball 0 le_rfl x
   have hXi : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) ≤
       fr * (fr * (4 * (KD4 * (KsR * (Csob * R) ^ 2)))) := by
     have hWgen : ∀ σw : Equiv.Perm (Fin 6),
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-          ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
+          ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (pureTrace g₀ g₀ 4)
             (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σw
               (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
@@ -1040,13 +869,13 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
         KD4 * (KsR * (Csob * R) ^ 2) := by
       intro σw
       have hc1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-          ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
+          ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (pureTrace g₀ g₀ 4)
             (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σw
               (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) T))).toSection x) ≤
           riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-              ((cometricDoubleTraceField (I := I) g₀ 4).toSection x) *
+              ((pureTrace g₀ g₀ 4).toSection x) *
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
               ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σw
                 (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
@@ -1102,17 +931,17 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
             (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)).toSection x) :=
         riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 6 x _
       have hD4nn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-          ((cometricDoubleTraceField (I := I) g₀ 4).toSection x) :=
+          ((pureTrace g₀ g₀ 4).toSection x) :=
         riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 6 4 x _
       calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
             ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-              (cometricDoubleTraceField (I := I) g₀ 4)
+              (pureTrace g₀ g₀ 4)
               (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σw
                 (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
                   (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                     (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) T))).toSection x)
           ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-                ((cometricDoubleTraceField (I := I) g₀ 4).toSection x) *
+                ((pureTrace g₀ g₀ 4).toSection x) *
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
                 ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σw
                   (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
@@ -1138,7 +967,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
             refine mul_le_mul_of_nonneg_left ?_ hKD4_nn
             exact mul_le_mul hKsRx hTcap hTnn hKsR_nn
     have hperm6 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-        ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) =
@@ -1147,11 +976,11 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)).toSection x) := by
       have h := riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M)
-        g₀ 2 6 termPairTraceSlotPerm6
+        g₀ 2 6 pairTracePermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))
@@ -1206,7 +1035,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
           KD4 * (KsR * (Csob * R) ^ 2) := hWB
       linarith
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x)
@@ -1225,19 +1054,19 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
       _ ≤ fr * (fr * (4 * (KD4 * (KsR * (Csob * R) ^ 2)))) := by
           refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hW4 hfr_nn) hfr_nn
   have hPTOnn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-      ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
+      ((cometricDoublePairTraceCoefficient g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) :=
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 6 2 x _
   have hXinn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
             palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) :=
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 6 x _
   have hcompnn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) :=
@@ -1245,31 +1074,31 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
   calc (((-(1 / 2) : ℝ) * s) ^ 2) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                   palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x)
       ≤ 1 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                   palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) :=
         mul_le_mul_of_nonneg_right hsq1 hcompnn
     _ = riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+            (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                   palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) := one_mul _
     _ ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-          ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
+          ((cometricDoublePairTraceCoefficient g₀
             (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T))).toSection x) := hcomp

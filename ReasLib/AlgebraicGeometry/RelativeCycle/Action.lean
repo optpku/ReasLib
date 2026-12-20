@@ -2,12 +2,46 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Limits
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CyclesOnFibers.Gysin
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CyclesOnFibers
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Specialization
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree
+import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.GenericPoints
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ClassGroup
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.OrderOfVanishing.MeromorphicSection
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.MeromorphicSection
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Composition
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Sections
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Localization
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Dominant.Integral
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.ZeroDivisor
+import ReasLib.RingTheory.Localization.TotalQuotient
+public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleComponent
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Spectral.ConstructibleTopology
+import ReasLib.AlgebraicGeometry.Scheme.Topology.Valuation
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Fundamental
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Lattice
+public import ReasLib.AlgebraicGeometry.Scheme.Module.ZeroScheme
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily.Operations
 
 /-!

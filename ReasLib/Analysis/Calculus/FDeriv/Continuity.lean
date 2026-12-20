@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file and Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
+Project credit: https://github.com/optpku/ReasBook
 -/
 
 module

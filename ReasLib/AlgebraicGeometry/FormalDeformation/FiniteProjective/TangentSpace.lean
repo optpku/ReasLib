@@ -2,14 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace
 
 public import Mathlib.CategoryTheory.IsomorphismClasses
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FiniteProjective.Deformation
-public import ReasLib.AlgebraicGeometry.FormalDeformation.InfinitesimalAutomorphisms
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
+public import Mathlib.CategoryTheory.Bicategory.Grothendieck
+public import ReasLib.Algebra.Category.ModuleCat.FiniteProjective
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber.Section
+public import ReasLib.CategoryTheory.Fibered.InfinitesimalAutomorphisms
 
 /-!
 # Tangent space of a finite-projective deformation category

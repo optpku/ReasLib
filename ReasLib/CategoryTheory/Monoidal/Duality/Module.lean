@@ -4,11 +4,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/Algebra/Category/ModuleCat/Dualizable.lean
+-/
+
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.Contraction
+public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import Mathlib.Tactic.CrossRefAttribute
@@ -82,3 +91,61 @@ def evaluationLinear (p : ExactPairing M N) : N →ₗ[F] M →ₗ[F] F :=
   TensorProduct.curry p.evaluation'.hom
 
 end CategoryTheory.ExactPairing
+
+namespace ModuleCat
+
+open CategoryTheory Category MonoidalCategory
+open scoped TensorProduct
+
+universe uF
+
+section CommRing
+
+variable {R : Type uF} [CommRing R] (X Y : ModuleCat.{uF} R) [pair : ExactPairing X Y]
+
+/-- Expansion of the identity of `X` coming from the `X`-triangle. -/
+lemma sum_evaluation_smul_left (s : Finset (X × Y)) (hs : ((η_ X Y).hom (1 : R)) = ∑ x ∈ s, x.1 ⊗ₜ[R] x.2)
+    (v : X) : ∑ x ∈ s, ((ε_ X Y).hom (x.2 ⊗ₜ[R] v)) • x.1 = v := by
+  simpa [-ExactPairing.evaluation_coevaluation, hs, TensorProduct.sum_tmul,
+    MonoidalCategory.whiskerLeft_apply X (ε_ X Y)] using congrArg (TensorProduct.rid R X)
+    congr($(ExactPairing.evaluation_coevaluation X Y).hom ((1 : R) ⊗ₜ[R] v))
+
+/-- Expansion of the identity of `Y` coming from the `Y`-triangle. -/
+lemma sum_evaluation_smul_right (s : Finset (X × Y)) (hs : ((η_ X Y).hom (1 : R)) = ∑ x ∈ s, x.1 ⊗ₜ[R] x.2)
+    (y : Y) : ∑ x ∈ s, ((ε_ X Y).hom (y ⊗ₜ[R] x.1)) • x.2 = y := by
+  simpa [-ExactPairing.coevaluation_evaluation, hs, TensorProduct.tmul_sum,
+    MonoidalCategory.whiskerRight_apply (ε_ X Y) Y] using congrArg (TensorProduct.lid R Y)
+    congr($(ExactPairing.coevaluation_evaluation X Y).hom (y ⊗ₜ[R] (1 : R)))
+
+include pair in
+/-- A dualizable module is finitely generated. -/
+theorem finite_of_exactPairing : Module.Finite R X := by
+  obtain ⟨s, hs⟩ := TensorProduct.exists_finset ((η_ X Y).hom (1 : R))
+  refine Module.Finite.of_one_mem_range_dualTensorHom (R := R) (M := X) ⟨
+    ∑ x ∈ s, ((ε_ X Y).hom ∘ₗ TensorProduct.mk R Y X x.2) ⊗ₜ[R] x.1, ?_⟩
+  ext v
+  rw [map_sum, LinearMap.sum_apply, show (1 : X →ₗ[R] X) v = v from rfl]
+  exact .trans (Finset.sum_congr rfl fun _ _ => rfl) (sum_evaluation_smul_left X Y s hs v)
+
+end CommRing
+
+section Field
+
+variable {F : Type uF} [Field F] (X Y : ModuleCat.{uF} F) [p : ExactPairing X Y]
+
+lemma evaluationLinear_apply (y : Y) (x : X) : p.evaluationLinear y x = (ε_ X Y).hom (y ⊗ₜ[F] x) := rfl
+
+/-- The evaluation of an exact pairing of `F`-modules is perfect. -/
+theorem isPerfPair_evaluationLinear : (p.evaluationLinear).IsPerfPair := by
+  obtain ⟨s, hs⟩ := TensorProduct.exists_finset ((η_ X Y).hom (1 : F))
+  have : FiniteDimensional F X := finite_of_exactPairing X Y
+  refine LinearMap.IsPerfPair.of_injective' ?_ ?_ <;>
+    refine (injective_iff_map_eq_zero _).2 fun v hv => ?_
+  · rw [← sum_evaluation_smul_right X Y s hs v]
+    exact Finset.sum_eq_zero fun x _ => by simp [← evaluationLinear_apply, hv]
+  · rw [← sum_evaluation_smul_left X Y s hs v]
+    exact Finset.sum_eq_zero fun z _ => by simp [← evaluationLinear_apply, ← LinearMap.flip_apply, hv]
+
+end Field
+
+end ModuleCat

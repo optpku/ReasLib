@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DistancePullback
 import Mathlib.Topology.MetricSpace.Isometry
@@ -59,7 +65,7 @@ theorem riemannianMetricComplete_pullback_of_emetricSpace
   apply riemannianMetricComplete_of_emetricSpace _ d' _ hcomplete'
   intro p q
   change @edist Q d.toEDist (Φ.symm p) (Φ.symm q) = _
-  rw [hdist, Metric.edistOf_pullbackMetricCross]
+  rw [hdist, DifferentialGeometry.riemannianEDistOf_pullbackMetricCross]
 
 end DifferentialGeometry.Geometry
 

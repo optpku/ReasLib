@@ -2,13 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.DeRham.RationalCohomology
-public import ReasLib.AlgebraicGeometry.Scheme.DeRham.FirstChern
-public import ReasLib.AlgebraicGeometry.Scheme.K0.VectorBundle.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.OverField
+public import Mathlib.Algebra.Field.ULift
+public import ReasLib.AlgebraicGeometry.Scheme.DeRham.ClassRepresentative
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Picard
+public import ReasLib.CategoryTheory.Sites.Torsor.Cohomology
+public import Mathlib.CategoryTheory.Sites.Point.Conservative
+public import ReasLib.Algebra.Category.Ring.Sheaf.Point
 public import ReasLib.AlgebraicGeometry.ChernClass.ChernCharacter
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory

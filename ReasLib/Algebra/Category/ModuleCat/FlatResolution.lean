@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,10 +11,12 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RingTheory.Flat.Basic
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
-public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.TorAmplitude
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
 import Mathlib.Tactic.CrossRefAttribute
-import ReasLib.Algebra.Homology.DerivedCategory.TorAmplitude.FlatCokernel
-import ReasLib.Algebra.Homology.DerivedCategory.TorAmplitude.FlatRepresentative
+import ReasLib.Algebra.Homology.CochainComplex.Bounded
+import ReasLib.Algebra.Homology.CochainComplex.Cokernel.Opcycles
+import ReasLib.CategoryTheory.Monoidal.Flat.Exact
+import ReasLib.CategoryTheory.DerivedCategory.Monoidal.FlatRepresentative.LowerBounded
 
 /-!
 # Finite flat resolutions of modules

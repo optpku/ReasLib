@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension.Family.Smoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+import ReasLib.Analysis.Distribution.WeakDerivative.Divergence
 
 noncomputable section
 
@@ -181,11 +187,11 @@ theorem ae_hasWeakPartialDeriv_time_derivative_of_weighted_source
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ Ω) :
       (∫ p, R p * fderiv ℝ φ p (0, EuclideanSpace.single k 1) ∂ν) =
         -∫ p, T k p * φ p ∂ν := by
-    have he := Sobolev.integral_weak_deriv_fderiv_comm
+    have he := MeasureTheory.integral_weak_deriv_fderiv_comm
       (0, EuclideanSpace.single k 1) (1, 0)
       (hliftWeak U (K k) k (hspatial k)) htime hφ hφc hφs
     exact he.symm.trans (hKtime k φ hφ hφc hφs)
-  have heq : DR k = T k := Sobolev.lp_eq_of_weak_deriv_integral
+  have heq : DR k = T k := MeasureTheory.lp_eq_of_weak_deriv_integral
     (isOpen_Ioo.prod hΩ) hmem (by norm_num) (0, EuclideanSpace.single k 1)
     (hliftWeak R (DR k) k (hDR k)) hRwithT
   simpa only [heq] using hDR k

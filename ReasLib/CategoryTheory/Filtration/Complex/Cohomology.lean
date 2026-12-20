@@ -2,11 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Complex.Functors
+public import ReasLib.CategoryTheory.Filtration.Complex.Definition
+public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Functors
 public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Homology
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 
@@ -20,6 +28,7 @@ used by filtered cochain-complex consumers without reimplementing the constructi
 
 @[expose] public section
 
+open CategoryTheory.HomologicalComplex.Filtered
 open CategoryTheory CategoryTheory.Limits
 
 universe v u
@@ -36,10 +45,10 @@ section Cohomology
 
 variable [CategoryWithHomology 𝒜]
 
-/-- The map on degree-`n` cohomology induced by `K.stageInclusion p`. -/
+/-- The map on degree-`n` cohomology induced by `Stage.inclusion K p`. -/
 @[stacks 012P "stagewise cohomology map"]
 noncomputable abbrev cohomologyMap (K : FilteredComplex 𝒜) (p n : ℤ) :
-    (K.stage p).homology n ⟶ K.underlying.homology n :=
+    (Stage.complex K p).homology n ⟶ (underlying K).homology n :=
   HomologicalComplex.Filtered.Homology.map K p n
 
 end Cohomology

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.IntrinsicComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Recurrence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
@@ -175,37 +181,12 @@ theorem metric_deriv_norm_change_le
   classical
   obtain ⟨bBase, hBaseON⟩ :=
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gBase x
-  have hBaseInv : Tensor0SBundle.MetricInverseInBasis (I := I) gBase x bBase
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) gBase bBase hBaseON
-    intro i j
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h i j
-  obtain ⟨bInf, hInfON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gInf x
-  have hInfInv : Tensor0SBundle.MetricInverseInBasis (I := I) gInf x bInf
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-      (I := I) gInf bInf hInfON
-    intro i j
-    simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h i j
   have hInfIter : ∀ y ∈ u, ∀ j, 1 ≤ j → j ≤ p →
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) gBase y (2 + j)
         (iterCov (I := I) gBase 2
           (Tensor0SBundle.metricTensorField (I := I) gInf) j y)) ≤ eps := by
     intro y hy j hj1 hjp
-    obtain ⟨b, hON⟩ :=
-      DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gBase y
-    have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gBase y b
-        (Tensor0SBundle.identityInvMetric
-          (Idx := Fin (Module.finrank Real (TangentSpace I y)))) := by
-      have h := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal
-        (I := I) gBase b hON
-      intro i k
-      simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric] using h i k
-    have heq := metricDerivNorm_eq_iterCov (I := I) gInf gBase gBase j b hinv
+    have heq := metricDerivNorm_eq_iterCov (I := I) gInf gBase gBase j (x := y)
     have hiter : iterCov (I := I) gBase 2
         (Tensor0SBundle.metricTensorField (I := I) gInf -
           Tensor0SBundle.metricTensorField (I := I) gBase) j y =
@@ -223,13 +204,13 @@ theorem metric_deriv_norm_change_le
   have hcor := iterated_covariant_derivative_norm_comparison_bound (I := I) hu gInf gBase T
     p eps heps0 heps1 hequiv hInfIter x hx r hr0 hrp
   dsimp only [T] at hcor
-  have hleft := metricDerivNorm_eq_iterCov (I := I) A B gInf r bInf hInfInv
+  have hleft := metricDerivNorm_eq_iterCov (I := I) A B gInf r (x := x)
   have hright : ∀ k, Real.sqrt (Tensor0SBundle.normSq0S (I := I) gBase x (2 + k)
       (iterCov (I := I) gBase 2
         (Tensor0SBundle.metricTensorField (I := I) A -
           Tensor0SBundle.metricTensorField (I := I) B) k x)) =
       metricDerivNorm (I := I) k A B gBase x :=
-    fun k => (metricDerivNorm_eq_iterCov (I := I) A B gBase k bBase hBaseInv).symm
+    fun k => (metricDerivNorm_eq_iterCov (I := I) A B gBase k).symm
   rw [← hleft] at hcor
   simp_rw [hright] at hcor
   exact hcor

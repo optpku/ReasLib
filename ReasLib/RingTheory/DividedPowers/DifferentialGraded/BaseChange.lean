@@ -2,14 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.RingTheory.DividedPowers.Derivation
 public import ReasLib.RingTheory.DividedPowers.Extension
-public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.ChainAlgebra
-public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.BaseChange
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Commutative.Category
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Nonnegative
+public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra.Chain
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.Tactic.CrossRefAttribute
 

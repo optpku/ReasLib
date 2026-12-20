@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -147,12 +148,12 @@ lemma sum_columnsFromAssignment
           exact Subtype.ext hEq
         simp [columnsFromAssignment, hsNe]
       · simp
-    rw [if_pos hj]
+    rw [ite_eq_left hj]
     calc
       ∑ s, columnsFromAssignment y j s = columnsFromAssignment y j s0 := hs0
       _ = 1 := by simp [columnsFromAssignment, s0]
   · -- If no nonempty subset matches `assignedClients y j`, every column coefficient is zero.
-    rw [if_neg hj]
+    rw [ite_eq_right hj]
     refine Finset.sum_eq_zero ?_
     intro s hs
     have hsNe : s.1 ≠ assignedClients y j := by

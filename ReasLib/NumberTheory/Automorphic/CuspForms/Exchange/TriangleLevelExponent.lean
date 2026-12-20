@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.ExchangeTheorem
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.CharacterLiftNorm
 import ReasLib.NumberTheory.Automorphic.CuspForms.Rows.LineArithmetic
@@ -75,7 +80,7 @@ lemma trivialLift_apply h : trivialLift H ϑ h = ∑ c : StdClasses (n :=
   h := by erw [apply_eq_evalForm, map_smul, map_classSum, classSum,
   funext (D.classAut_eq_bot_of_le_chosenLevel
   le_rfl (by simpa using D.nat_le_of_hasLogBound))]; simp [smul_sum, kernelValue, pointDatum,
-  schurJet_jetSeries_eq_smul (isLiftWeight _) (_ * _), sum_prod_type, smul_smul, rep_apply_apply,
+  schurJet_jetSeries_eq_smul (isLiftWeight _) (_ * _), sum_prod_type, smul_smul, MonoidHom.apply_apply_eq_mul,
   kernelForm, Matrix.sum_mulVec, boxes, AuxPair.upsilon_eq_sum,
   ↓← apply_eq_evalForm]; simp [AuxPair.κ, mixedWeight, (lValueData H ϑ).one_lt_card]; rfl
 

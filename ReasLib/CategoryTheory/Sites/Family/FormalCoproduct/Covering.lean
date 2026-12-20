@@ -2,14 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Sites.Grothendieck
-public import ReasLib.CategoryTheory.MorphismProperty.Limits
-public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Products
-public import ReasLib.CategoryTheory.Limits.Over.Products
+public import Mathlib.CategoryTheory.MorphismProperty.Limits
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct
 import Mathlib.Tactic.CrossRefAttribute
 

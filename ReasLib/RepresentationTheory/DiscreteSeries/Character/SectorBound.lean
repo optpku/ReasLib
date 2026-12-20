@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.Character.KTypeMultiplicity
 
 set_option autoImplicit false
@@ -150,7 +155,7 @@ lemma le_norm_weightMinors_twoPowDiagConj i j m (hu : uᴴ = u.1⁻¹) (k : ∀ 
   (‖u i j‖ ^ 2 * 2 ^ m) ^ h ≤ ‖weightMinors l (twoPowDiagConj u f)‖ := by
   have P {f g p} [DecidablePred p] (h : f ≤
     g) : ‖principalMinor (twoPowDiagConj u f) p‖ ≤ ‖principalMinor (twoPowDiagConj u g) p‖ :=
-    norm_det_le_norm_det_of_posSemidef (.submatrix (by simp) _) (.submatrix (M :=
+    Matrix.PosSemidef.norm_det_le_of_sub_posSemidef (.submatrix (by simp) _) (.submatrix (M :=
     twoPowDiagConj u g - twoPowDiagConj u f) (by simp [← sub_mul, ← mul_sub, h _]) _)
   have V f : (twoPowDiagConj u f)⁻¹ = twoPowDiagConj u (-f) :=
     inv_eq_left_inv (by simp [mul_assoc, hu, ← mul_assoc (diagonal _)])
@@ -163,7 +168,7 @@ lemma le_norm_weightMinors_twoPowDiagConj i j m (hu : uᴴ = u.1⁻¹) (k : ∀ 
   gcongr with t; have ⟨c, _⟩ := exists_min_image {k | l k < t} f ⟨a, by grind⟩
   let q k := t ∈ Ioc (l i - h) (l i) ∧ k = j; have := (k · c)
   grw [(?_ : ite .. ≤ ‖principalMinor (twoPowDiagConj 1 (f c)) q‖ * ‖principalMinor (twoPowDiagConj
-    u (f ⊓ f c))⁻¹ q‖), jacobi_complementary_minor (by simp), norm_div, fischer_inequality (r :=
+    u (f ⊓ f c))⁻¹ q‖), jacobi_complementary_minor (by simp), norm_div, norm_principalMinor_le_mul (r :=
     (¬q ·)) (by simp) (fun i ↦ l i < t ∧ ¬q i) (t ≤ l ·), P inf_le_right, P inf_le_left]
   simp [principalMinor_eq_det, ← diagonal_one, ← smul_eq_mul_diagonal, hu, ← diagonal_smul, field,
     sub_ite, ← prod_mul_distrib, apply_ite norm]

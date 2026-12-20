@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
@@ -7,7 +13,10 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.Topology.Algebra.Module.Equiv
+import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import Mathlib.Topology.Algebra.Module.Equiv.Pi
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
+import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -72,21 +81,8 @@ lemma chartDensityOnE_contDiffOn
     (g : SmoothRiemannianMetric I M) (x₀ : M) :
     ContDiffOn ℝ ∞ (chartDensityOnE (I := I) g x₀)
       (extChartAt I x₀).target := by
-  have hbase : ContMDiffOn I 𝓘(ℝ) ∞ (chartDensity (I := I) g x₀)
-      (trivializationAt E (TangentSpace I) x₀).baseSet :=
-    chartDensity_contMDiffOn (I := I) g x₀
-  have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I x₀).symm
-      (extChartAt I x₀).target := contMDiffOn_extChartAt_symm (I := I) x₀
-  have hsubset : (extChartAt I x₀).target ⊆
-      (extChartAt I x₀).symm ⁻¹'
-        (trivializationAt E (TangentSpace I) x₀).baseSet :=
-    fun _ hy =>
-      DifferentialGeometry.Tensor.Coordinates.extChartAt_symm_mem_trivializationAt_baseSet
-        (I := I) x₀ hy
-  have hcomp : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) ∞
-      ((chartDensity (I := I) g x₀) ∘ (extChartAt I x₀).symm)
-      (extChartAt I x₀).target := hbase.comp hsymm hsubset
-  exact hcomp.contDiffOn
+  exact DifferentialGeometry.Tensor.Coordinates.contDiffOn_comp_extChartAt_symm x₀
+    (chartDensity_contMDiffOn (I := I) g x₀)
 
 noncomputable def modelHaar : MeasureTheory.Measure E := (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).addHaar
 
@@ -101,30 +97,24 @@ theorem map_toEuclidean_modelHaar_eq_volume :
         MeasureTheory.Measure
           (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) := by
   classical
-  let : MeasurableSpace E := borel E
-  have : BorelSpace E := ⟨rfl⟩
-  have h₁ :
-      MeasureTheory.Measure.map (toEuclidean (E := E))
-          (modelHaar (E := E)) =
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).map
-            (toEuclidean (E := E)).toLinearEquiv).addHaar := by
-    unfold modelHaar
-    exact Module.Basis.map_addHaar (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
-      (toEuclidean (E := E))
-  rw [h₁]
-  have hcancel :
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).map (toEuclidean (E := E)).toLinearEquiv
-        = (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).toBasis := by
-    refine Module.Basis.eq_of_apply_eq ?_
+  let b := EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ
+  have hb :
+      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).map
+        (toEuclidean (E := E)).toLinearEquiv = b.toBasis := by
+    apply Module.Basis.eq_of_apply_eq
     intro i
-    have hb_i : (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).toBasis i
-        = EuclideanSpace.single i (1 : ℝ) := by
-      simp [OrthonormalBasis.coe_toBasis,
-        EuclideanSpace.basisFun_apply (𝕜 := ℝ) (ι := Fin (Module.finrank ℝ E))]
-    rw [Module.Basis.map_apply, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply, hb_i]
-    simp
-  rw [hcancel]
-  exact (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).addHaar_eq_volume
+    simp [b]
+  exact (Module.Basis.map_addHaar (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
+    (toEuclidean (E := E))).trans (hb ▸ b.addHaar_eq_volume)
+
+theorem measurePreserving_toEuclidean_modelHaar :
+    MeasurePreserving (toEuclidean (E := E)) (modelHaar (E := E)) volume :=
+  ⟨(toEuclidean (E := E)).continuous.measurable, map_toEuclidean_modelHaar_eq_volume⟩
+
+theorem measurePreserving_toEuclidean_symm_modelHaar :
+    MeasurePreserving (toEuclidean (E := E)).symm volume (modelHaar (E := E)) :=
+  MeasurePreserving.symm (toEuclidean (E := E)).toHomeomorph.toMeasurableEquiv
+    measurePreserving_toEuclidean_modelHaar
 
 def chartLocalMeasure
     (g : SmoothRiemannianMetric I M) (x₀ : M) : MeasureTheory.Measure M :=

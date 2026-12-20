@@ -2,15 +2,22 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-import Mathlib.Tactic.FieldSimp
+public import ReasLib.Analysis.InnerProductSpace.Orthogonal
 
 /-!
 # Gram–Schmidt orthogonalization
+
+The diagonal pairing and contraction estimates hold for arbitrary real or
+complex families, including dependent ones. In finite dimension a linearly
+independent family has positive real diagonal coordinates in its normalized
+basis.
 
 Adding to each vector of a finite real basis a combination of its predecessors
 preserves the spans of all initial segments and the Gram–Schmidt vectors.
@@ -26,6 +33,65 @@ the absolute determinant of the input basis in any orthonormal reference basis.
 open InnerProductSpace Module Set Submodule
 
 universe u
+
+namespace InnerProductSpace
+
+variable (𝕜 : Type*) [RCLike 𝕜] {E ι : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+    [LinearOrder ι] [LocallyFiniteOrderBot ι]
+
+theorem sub_gramSchmidt_mem_span_Iio (f : ι → E) (j : ι) :
+    f j - gramSchmidt 𝕜 f j ∈ span 𝕜 (f '' Iio j) := by
+  rw [← span_gramSchmidt_Iio 𝕜 f j, gramSchmidt_def 𝕜 f j, sub_sub_cancel]
+  refine Submodule.sum_mem _ fun i hi => ?_
+  have hv : gramSchmidt 𝕜 f i ∈ span 𝕜 (gramSchmidt 𝕜 f '' Iio j) :=
+    subset_span ⟨i, Finset.mem_Iio.mp hi, rfl⟩
+  exact (Submodule.span_singleton_le_iff_mem _ _).mpr hv (Submodule.starProjection_apply_mem _ _)
+
+theorem gramSchmidt_mem_orthogonal_span_Iio (f : ι → E) (j : ι) :
+    gramSchmidt 𝕜 f j ∈ (span 𝕜 (f '' Iio j))ᗮ := by
+  apply mem_orthogonal_span_iff_inner_eq_zero.mpr
+  rintro _ ⟨i, hij, rfl⟩
+  exact inner_eq_zero_symm.mpr (gramSchmidt_inv_triangular 𝕜 f hij)
+
+/-- The diagonal inner product records exactly the energy left after projection. -/
+theorem gramSchmidt_inner_eq_norm_sq (f : ι → E) (i : ι) :
+    inner 𝕜 (gramSchmidt 𝕜 f i) (f i) = (‖gramSchmidt 𝕜 f i‖ : 𝕜) ^ 2 := by
+  have h := (mem_orthogonal' _ _).mp (gramSchmidt_mem_orthogonal_span_Iio 𝕜 f i) _
+    (sub_gramSchmidt_mem_span_Iio 𝕜 f i)
+  rwa [inner_sub_right, inner_self_eq_norm_sq_to_K, sub_eq_zero] at h
+
+theorem norm_gramSchmidt_le (f : ι → E) (i : ι) :
+    ‖gramSchmidt 𝕜 f i‖ ≤ ‖f i‖ := by
+  rcases (norm_nonneg (gramSchmidt 𝕜 f i)).eq_or_lt with h | h
+  · exact h.symm.trans_le (norm_nonneg _)
+  have he := norm_inner_le_norm (𝕜 := 𝕜) (gramSchmidt 𝕜 f i) (f i)
+  rw [gramSchmidt_inner_eq_norm_sq, norm_pow, RCLike.norm_ofReal, abs_norm, sq] at he
+  exact le_of_mul_le_mul_left he h
+
+theorem gramSchmidtNormed_inner_eq_norm (f : ι → E) (i : ι) :
+    inner 𝕜 (gramSchmidtNormed 𝕜 f i) (f i) = (‖gramSchmidt 𝕜 f i‖ : 𝕜) := by
+  rw [gramSchmidtNormed, inner_smul_left, gramSchmidt_inner_eq_norm_sq,
+    map_inv₀, RCLike.conj_ofReal, sq]
+  by_cases h : (‖gramSchmidt 𝕜 f i‖ : 𝕜) = 0
+  · simp [h]
+  exact inv_mul_cancel_left₀ h _
+
+variable {𝕜} [Fintype ι] [FiniteDimensional 𝕜 E] (h : finrank 𝕜 E = Fintype.card ι)
+
+theorem gramSchmidtOrthonormalBasis_inner_eq_norm {f : ι → E}
+    (hf : LinearIndependent 𝕜 f) (i : ι) :
+    inner 𝕜 (gramSchmidtOrthonormalBasis h f i) (f i) = (‖gramSchmidt 𝕜 f i‖ : 𝕜) := by
+  have hn : gramSchmidtNormed 𝕜 f i ≠ 0 := by
+    simp [gramSchmidtNormed, gramSchmidt_ne_zero i hf]
+  rw [gramSchmidtOrthonormalBasis_apply h hn, gramSchmidtNormed_inner_eq_norm]
+
+theorem gramSchmidtOrthonormalBasis_det_eq_prod_norm [DecidableEq ι] {f : ι → E}
+    (hf : LinearIndependent 𝕜 f) :
+    (gramSchmidtOrthonormalBasis h f).toBasis.det f = ∏ i, (‖gramSchmidt 𝕜 f i‖ : 𝕜) := by
+  rw [gramSchmidtOrthonormalBasis_det]
+  exact Finset.prod_congr rfl fun i _ => gramSchmidtOrthonormalBasis_inner_eq_norm h hf i
+
+end InnerProductSpace
 
 namespace ReasLib.GramSchmidt
 
@@ -82,41 +148,13 @@ lemma prefixSpanEqOfStepOneUpdate
 lemma basisVectorSubGramSchmidtMemPrefixSpan
     (C : Basis (Fin n) ℝ E) (j : Fin n) :
     C j - gramSchmidt ℝ C j ∈ span ℝ (C '' Iio j) := by
-  have hsum :
-      ∑ i ∈ Iio j, (ℝ ∙ gramSchmidt ℝ C i).starProjection (C j) ∈
-        span ℝ (gramSchmidt ℝ C '' Iio j) := by
-    refine Submodule.sum_mem _ ?_
-    intro i hi
-    have hgen : gramSchmidt ℝ C i ∈ span ℝ (gramSchmidt ℝ C '' Iio j) := by
-      exact subset_span ⟨i, by simpa using hi, rfl⟩
-    have hle : ℝ ∙ gramSchmidt ℝ C i ≤ span ℝ (gramSchmidt ℝ C '' Iio j) := by
-      exact (Submodule.span_singleton_le_iff_mem _ _).2 hgen
-    exact hle <| Submodule.starProjection_apply_mem (ℝ ∙ gramSchmidt ℝ C i) (C j)
-  have hdecomp :
-      C j - gramSchmidt ℝ C j =
-        ∑ i ∈ Iio j, (ℝ ∙ gramSchmidt ℝ C i).starProjection (C j) := by
-    rw [sub_eq_iff_eq_add']
-    simpa [add_comm, add_left_comm, add_assoc] using gramSchmidt_def' ℝ C j
-  have hmem : C j - gramSchmidt ℝ C j ∈ span ℝ (gramSchmidt ℝ C '' Iio j) := by
-    rw [hdecomp]
-    exact hsum
-  rwa [span_gramSchmidt_Iio ℝ C j] at hmem
+  exact sub_gramSchmidt_mem_span_Iio ℝ C j
 
 /-- Each Gram–Schmidt vector is orthogonal to the span of the earlier input basis vectors. -/
 lemma gramSchmidtMemPrefixOrthogonal
     (C : Basis (Fin n) ℝ E) (j : Fin n) :
     gramSchmidt ℝ C j ∈ (span ℝ (C '' Iio j))ᗮ := by
-  rw [Submodule.mem_orthogonal']
-  intro u hu
-  rw [← span_gramSchmidt_Iio ℝ C j] at hu
-  induction hu using Submodule.span_induction with
-  | mem x hx =>
-      rcases hx with ⟨i, hi, rfl⟩
-      rw [inner_eq_zero_symm]
-      exact gramSchmidt_orthogonal ℝ C hi.ne
-  | zero => simp
-  | add x y hx hy hx0 hy0 => simp [inner_add_right, hx0, hy0]
-  | smul a x hx hx0 => simp [inner_smul_right, hx0]
+  exact gramSchmidt_mem_orthogonal_span_Iio ℝ C j
 
 /-- A lower-triangular basis update preserves the Gram–Schmidt basis. -/
 theorem basisReductionStepOnePreservesGramSchmidtBasis
@@ -169,18 +207,7 @@ theorem gramSchmidtEqOfStepOne
 lemma inner_basis_eq_norm_sq
     (b : Basis (Fin n) ℝ E) (j : Fin n) :
     ⟪gramSchmidt ℝ b j, b j⟫_ℝ = ‖gramSchmidt ℝ b j‖ ^ 2 := by
-  -- Expand `b j` into its Gram-Schmidt part plus earlier orthogonal directions.
-  rw [gramSchmidt_def'' ℝ b j]
-  simp only [inner_add_right, inner_sum, inner_smul_right]
-  have hsum :
-      ∑ i ∈ Finset.Iio j,
-        (⟪gramSchmidt ℝ b i, b j⟫_ℝ / ‖gramSchmidt ℝ b i‖ ^ 2) *
-          ⟪gramSchmidt ℝ b j, gramSchmidt ℝ b i⟫_ℝ = 0 := by
-    apply Finset.sum_eq_zero
-    intro i hi
-    have hij : i < j := Finset.mem_Iio.mp hi
-    simp [gramSchmidt_orthogonal ℝ b hij.ne']
-  simp [hsum]
+  exact gramSchmidt_inner_eq_norm_sq ℝ b j
 
 /-- The normalized Gram-Schmidt vector at index `i` pairs with `B i` by the
 norm of the unnormalized Gram-Schmidt vector. -/
@@ -189,19 +216,7 @@ lemma normed_inner_basis_self_eq_norm
     (B : Basis (Fin n) ℝ E)
     (i : Fin n) :
     ⟪gramSchmidtNormed ℝ B i, B i⟫_ℝ = ‖gramSchmidt ℝ B i‖ := by
-  have hg_ne : gramSchmidt ℝ B i ≠ 0 :=
-    InnerProductSpace.gramSchmidt_ne_zero (𝕜 := ℝ) (f := B) i B.linearIndependent
-  have hnorm_ne : ‖gramSchmidt ℝ B i‖ ≠ 0 := norm_ne_zero_iff.mpr hg_ne
-  -- Normalize the diagonal Gram-Schmidt pairing by the norm of the Gram-Schmidt vector.
-  calc
-    ⟪gramSchmidtNormed ℝ B i, B i⟫_ℝ
-        = (‖gramSchmidt ℝ B i‖ : ℝ)⁻¹ * ⟪gramSchmidt ℝ B i, B i⟫_ℝ := by
-            simp [gramSchmidtNormed, inner_smul_left]
-    _ = (‖gramSchmidt ℝ B i‖ : ℝ)⁻¹ * ‖gramSchmidt ℝ B i‖ ^ 2 := by
-          rw [ReasLib.GramSchmidt.inner_basis_eq_norm_sq B i]
-    _ = ‖gramSchmidt ℝ B i‖ := by
-          rw [pow_two]
-          field_simp [hnorm_ne]
+  exact gramSchmidtNormed_inner_eq_norm ℝ B i
 
 open scoped BigOperators
 
@@ -212,10 +227,8 @@ lemma orthonormalBasis_inner_self_eq_norm [FiniteDimensional ℝ E]
     let ob := gramSchmidtOrthonormalBasis (Module.finrank_eq_card_basis b) b
     ⟪ob i, b i⟫_ℝ = ‖gramSchmidtBasis b i‖ := by
   dsimp only
-  have hne : gramSchmidt ℝ b i ≠ 0 := gramSchmidt_ne_zero i b.linearIndependent
-  have hnormed : gramSchmidtNormed ℝ b i ≠ 0 := by simp [gramSchmidtNormed, hne]
-  rw [gramSchmidtOrthonormalBasis_apply _ hnormed]
-  simpa only [coe_gramSchmidtBasis] using normed_inner_basis_self_eq_norm b i
+  rw [coe_gramSchmidtBasis]
+  exact gramSchmidtOrthonormalBasis_inner_eq_norm _ b.linearIndependent i
 
 /-- The absolute determinant of a basis in any orthonormal reference basis equals the
 product of the norms of its unnormalized Gram–Schmidt vectors. -/
@@ -230,11 +243,9 @@ theorem abs_det_eq_prod_norm [FiniteDimensional ℝ E]
     have h := congrArg (fun f : (E [⋀^Fin n]→ₗ[ℝ] ℝ) ↦ f b)
       (e.toBasis.det.eq_smul_basis_det ob.toBasis)
     simpa only [smul_apply, smul_eq_mul, OrthonormalBasis.coe_toBasis] using h
-  have hdiag : ∀ i, ⟪ob i, b i⟫_ℝ = ‖gramSchmidtBasis b i‖ :=
-    orthonormalBasis_inner_self_eq_norm b
-  rw [hdet, abs_mul, hchange, one_mul, show ob.toBasis.det b = ∏ i, ⟪ob i, b i⟫_ℝ from
-    gramSchmidtOrthonormalBasis_det hdim b]
-  simp_rw [hdiag]
+  rw [hdet, abs_mul, hchange, one_mul,
+    gramSchmidtOrthonormalBasis_det_eq_prod_norm hdim b.linearIndependent, coe_gramSchmidtBasis]
+  simp only [RCLike.ofReal_real_eq_id, id_eq]
   exact abs_of_nonneg (Finset.prod_nonneg fun i _ ↦ norm_nonneg _)
 
 /-- Restricting a finite family to a closed initial interval commutes with Gram–Schmidt. -/

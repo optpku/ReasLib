@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Coordinates.Expansion
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.MatrixRayleigh
+import ReasLib.Analysis.Matrix.Rayleigh
+import ReasLib.Analysis.Matrix.SymmetricPart
 
 
 noncomputable section
@@ -10,7 +17,6 @@ open Bundle Manifold Filter Set
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Convex
 open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -82,13 +88,13 @@ theorem leastCurvatureOperatorEigenvalueAt_tendsto_of_components
       · exact hB _
       · exact hB _
       · exact hB _)
-  have hmin := continuous_minimumRayleighQuotient3.continuousAt.tendsto.comp hmatrix
+  have hmin := Matrix.continuous_rayleighInf.continuousAt.tendsto.comp hmatrix
   have heq (h : SmoothRiemannianMetric I M)
       (T : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
-      minimumRayleighQuotient3 (curvatureOperatorMatrixAt x (B h) T) =
+      Matrix.rayleighInf (curvatureOperatorMatrixAt x (B h) T) =
         leastCurvatureOperatorEigenvalueAt h x T := by
     rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin h x (B h) (horth h)]
-    exact minimumRayleighQuotient3_eq_min_eigenvalue (curvatureOperatorMatrixAt_isHermitian x (B h) T)
+    exact Matrix.IsHermitian.rayleighInf_eq_last (n := 2) (curvatureOperatorMatrixAt_isHermitian x (B h) T)
   simpa only [Function.comp_def, heq] using hmin
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

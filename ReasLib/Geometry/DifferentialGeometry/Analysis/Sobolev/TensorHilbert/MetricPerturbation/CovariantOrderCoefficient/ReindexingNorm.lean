@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
 
 open DifferentialGeometry.TensorMetric
@@ -31,7 +37,7 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 section NormedReindexingNorm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -59,18 +65,18 @@ theorem riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq
       rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) i x
 
 set_option backward.isDefEq.respectTransparency false in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+omit [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-private lemma slotInsertEndoCc_succ_eq_reindex_slotExtend
+lemma slotInsertEndoCc_succ_eq_reindex_slotExtend
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1) Λ =
+    slotInsertEndoCc (I := I) (M := M) g₀ (s + 1) Λ =
       reindexCoefficientInputSlots (I := I) (M := M) g₀ (s + 1 + 1) (s + 1 + 1)
         (rsDomDomCongrSection (I := I) (M := M) g₀ (s + 1 + 1) (s + 1 + 1)
           (Equiv.swap (0 : Fin (s + 1 + 1)) 1)
           (slotExtend (I := I) (M := M) g₀ (s + 1) (s + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ)))
+            (slotInsertEndoCc (I := I) (M := M) g₀ s Λ)))
         (Equiv.swap (0 : Fin (s + 1 + 1)) 1) := by
   classical
   apply SmoothCcTensor.ext
@@ -83,14 +89,14 @@ private lemma slotInsertEndoCc_succ_eq_reindex_slotExtend
   intro m
   change Tensor0SSpace.toModel
       ((show Tensor0SSpace (s + 1 + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1) Λ).toSection x) D) m =
+        (slotInsertEndoCc (I := I) (M := M) g₀ (s + 1) Λ).toSection x) D) m =
     Tensor0SSpace.toModel
       ((show Tensor0SSpace (s + 1 + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ (s + 1 + 1) (s + 1 + 1)
           (rsDomDomCongrSection (I := I) (M := M) g₀ (s + 1 + 1) (s + 1 + 1)
             (Equiv.swap (0 : Fin (s + 1 + 1)) 1)
             (slotExtend (I := I) (M := M) g₀ (s + 1) (s + 1)
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ)))
+              (slotInsertEndoCc (I := I) (M := M) g₀ s Λ)))
           (Equiv.swap (0 : Fin (s + 1 + 1)) 1)).toSection x) D) m
   rw [slotInsertEndoCc_toSection, slotInsertEndomorphism_apply_eval]
   rw [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply, rsDomDomCongrSection_toSection,
@@ -131,6 +137,41 @@ private lemma slotInsertEndoCc_succ_eq_reindex_slotExtend
       rw [Equiv.swap_apply_of_ne_of_ne hne0 hne1]
 
 omit [SigmaCompactSpace M] in
+theorem riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_succ_le
+    (g : SmoothRiemannianMetric I M) (s : ℕ)
+    (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
+      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
+    (i : ℕ) (x : M) :
+    riemannianFiberNormSq g (s + 2) ((s + 2) + i) x
+        ((iteratedCovGrad g (s + 2) (s + 2) i
+          (slotInsertEndoCc g (s + 1) Λ)).toSection x) ≤
+      (Module.finrank ℝ E : ℝ) * riemannianFiberNormSq g (s + 1) ((s + 1) + i) x
+        ((iteratedCovGrad g (s + 1) (s + 1) i (slotInsertEndoCc g s Λ)).toSection x) := by
+  rw [slotInsertEndoCc_succ_eq_reindex_slotExtend,
+    riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq]
+  exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le g (s + 1) (s + 1) _ i x
+
+omit [SigmaCompactSpace M] in
+/-- Extra identity slots cost a power of the dimension, independently of
+the number of slots already present and the derivative order. -/
+theorem riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_add_le
+    (g : SmoothRiemannianMetric I M) (s k : ℕ)
+    (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
+      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
+    (i : ℕ) (x : M) :
+    riemannianFiberNormSq g (s + k + 1) (s + k + 1 + i) x
+        ((iteratedCovGrad g (s + k + 1) (s + k + 1) i
+          (slotInsertEndoCc g (s + k) Λ)).toSection x) ≤
+      (Module.finrank ℝ E : ℝ) ^ k * riemannianFiberNormSq g (s + 1) ((s + 1) + i) x
+        ((iteratedCovGrad g (s + 1) (s + 1) i (slotInsertEndoCc g s Λ)).toSection x) := by
+  induction k with
+  | zero => simp only [Nat.add_zero, pow_zero, one_mul, le_refl]
+  | succ k ih =>
+    rw [pow_succ' (Module.finrank ℝ E : ℝ) k, mul_assoc]
+    exact (riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_succ_le
+      g (s + k) Λ i x).trans (mul_le_mul_of_nonneg_left ih (Nat.cast_nonneg _))
+
+omit [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -138,46 +179,14 @@ theorem riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
     (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ (s + 1) ((s + 1) + i) x
         ((iteratedCovGrad (I := I) g₀ (s + 1) (s + 1) i
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ)).toSection x) ≤
+          (slotInsertEndoCc (I := I) (M := M) g₀ s Λ)).toSection x) ≤
       (Module.finrank ℝ E : ℝ) ^ s *
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + i) x
           ((iteratedCovGrad (I := I) g₀ 1 1 i
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x) := by
-  induction s with
-  | zero =>
-    rw [pow_zero, one_mul]
-  | succ s ih =>
-    have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
-    have hA : riemannianFiberNormSq (I := I) (M := M) g₀ (s + 1 + 1) ((s + 1 + 1) + i) x
-          ((iteratedCovGrad (I := I) g₀ (s + 1 + 1) (s + 1 + 1) i
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ (s + 1) Λ)).toSection x) =
-        riemannianFiberNormSq (I := I) (M := M) g₀ (s + 1 + 1) ((s + 1 + 1) + i) x
-          ((iteratedCovGrad (I := I) g₀ (s + 1 + 1) (s + 1 + 1) i
-            (slotExtend (I := I) (M := M) g₀ (s + 1) (s + 1)
-              (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ))).toSection x) := by
-      rw [slotInsertEndoCc_succ_eq_reindex_slotExtend (I := I) (M := M) g₀ s Λ]
-      exact riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq (I := I) (M := M) g₀ (s + 1 + 1) (s + 1 + 1)
-        (Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Equiv.swap (0 : Fin (s + 1 + 1)) 1)
-        (slotExtend (I := I) (M := M) g₀ (s + 1) (s + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ)) i x
-    rw [hA]
-    refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ (s + 1) (s + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ) i x) ?_
-    calc (Module.finrank ℝ E : ℝ) *
-            riemannianFiberNormSq (I := I) (M := M) g₀ (s + 1) ((s + 1) + i) x
-              ((iteratedCovGrad (I := I) g₀ (s + 1) (s + 1) i
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ)).toSection x)
-        ≤ (Module.finrank ℝ E : ℝ) *
-            ((Module.finrank ℝ E : ℝ) ^ s *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + i) x
-                ((iteratedCovGrad (I := I) g₀ 1 1 i
-                  (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x)) :=
-          mul_le_mul_of_nonneg_left ih hfr
-      _ = (Module.finrank ℝ E : ℝ) ^ (s + 1) *
-            riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + i) x
-              ((iteratedCovGrad (I := I) g₀ 1 1 i
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x) := by
-          rw [pow_succ]; ring
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0 Λ)).toSection x) := by
+  have h := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_add_le g₀ 0 s Λ i x
+  rw [Nat.zero_add s] at h
+  exact h
 
 end NormedReindexingNorm
 

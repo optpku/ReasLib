@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
 open DifferentialGeometry.Geometry.Curvature
 
@@ -98,66 +104,6 @@ end TensorHs
 namespace TensorHs
 
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma tensorSobolevWeight_add (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (σ τ : ℝ) :
-    tensorSobolevWeight (I := I) (M := M) i (σ + τ) =
-      tensorSobolevWeight (I := I) (M := M) i σ *
-        tensorSobolevWeight (I := I) (M := M) i τ := by
-  unfold tensorSobolevWeight
-  exact Real.rpow_add
-    (lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)) σ τ
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma tensorSobolevWeight_neg (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (σ : ℝ) :
-    tensorSobolevWeight (I := I) (M := M) i (-σ) =
-      (tensorSobolevWeight (I := I) (M := M) i σ)⁻¹ := by
-  unfold tensorSobolevWeight
-  exact Real.rpow_neg
-    (le_trans zero_le_one (one_le_one_add_lambda (I := I) (M := M) i)) σ
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma tensorSobolevWeight_sub (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (σ τ : ℝ) :
-    tensorSobolevWeight (I := I) (M := M) i (σ - τ) =
-      tensorSobolevWeight (I := I) (M := M) i σ *
-        (tensorSobolevWeight (I := I) (M := M) i τ)⁻¹ := by
-  rw [sub_eq_add_neg, tensorSobolevWeight_add (I := I) (M := M),
-    tensorSobolevWeight_neg (I := I) (M := M)]
-
-end TensorHs
-
-namespace TensorHs
-
-variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma fractionalPower_weight_term (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (θ σ : ℝ) (c : ℝ) :
-    tensorSobolevWeight (I := I) (M := M) i (σ - 2 * θ) *
-        (tensorSobolevWeight (I := I) (M := M) i θ * c) ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i σ * c ^ 2 := by
-  have hw_pos : 0 < tensorSobolevWeight (I := I) (M := M) i θ :=
-    tensorSobolevWeight_pos (I := I) (M := M) i θ
-  have hsum : (σ - 2 * θ) + (θ + θ) = σ := by ring
-  calc
-    tensorSobolevWeight (I := I) (M := M) i (σ - 2 * θ) *
-          (tensorSobolevWeight (I := I) (M := M) i θ * c) ^ 2
-        = tensorSobolevWeight (I := I) (M := M) i (σ - 2 * θ) *
-            (tensorSobolevWeight (I := I) (M := M) i θ *
-              tensorSobolevWeight (I := I) (M := M) i θ) * c ^ 2 := by
-          ring
-    _ = tensorSobolevWeight (I := I) (M := M) i (σ - 2 * θ) *
-            tensorSobolevWeight (I := I) (M := M) i (θ + θ) * c ^ 2 := by
-          rw [tensorSobolevWeight_add (I := I) (M := M) i θ θ]
-    _ = tensorSobolevWeight (I := I) (M := M) i
-            ((σ - 2 * θ) + (θ + θ)) * c ^ 2 := by
-          rw [tensorSobolevWeight_add (I := I) (M := M) i (σ - 2 * θ)
-            (θ + θ)]
-    _ = tensorSobolevWeight (I := I) (M := M) i σ * c ^ 2 := by
-          rw [hsum]
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma fractionalPower_weighted_summable {σ : ℝ} (θ : ℝ)

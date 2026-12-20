@@ -2,12 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Sites.ConstantSheaf.IdealPower
-public import ReasLib.CategoryTheory.Sites.LocallyConstant.DerivedTensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Inclusion
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.ToUnbounded
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Homology
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Homology.Plus
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Homology.Minus
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Homology.Bounded
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite.RestrictScalars
 import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.Tactic.CrossRefAttribute

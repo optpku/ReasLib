@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -35,7 +42,7 @@ variable [AddCommGroup M] [Module A M]
 variable [AddCommGroup N] [Module A N]
 
 /-- Any two simple left `A`-modules are isomorphic. -/
-@[stacks 074E]
+@[stacks 074E "(1)"]
 theorem nonempty_linearEquiv
     {A : Type v} [Ring A] [IsSimpleRing A] [IsArtinianRing A] {M : Type w} {N : Type w'}
     [AddCommGroup M] [Module A M]

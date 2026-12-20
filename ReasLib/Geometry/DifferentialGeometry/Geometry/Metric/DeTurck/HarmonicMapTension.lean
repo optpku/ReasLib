@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.Naturality
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Basic
 import ReasLib.Geometry.DifferentialGeometry.Bundle.VectorField.Pushforward
@@ -12,7 +18,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.PDE.RicciFlow.Pullback
 
-
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.PDE.DeTurck
 
@@ -23,15 +28,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
   [BoundarylessManifold I M]
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
-  [BoundarylessManifold I M] in
-theorem connectionDifference_neg (g h : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    connectionDifference (I := I) h g x u v = -connectionDifference (I := I) g h x u v := by
-  have hcycle := connectionDifference_cocycle (I := I) g h h x u v
-  rw [connectionDifference_self] at hcycle
-  exact eq_neg_of_add_eq_zero_left hcycle.symm
 
 def idTension (g h : SmoothRiemannianMetric I M) :
     ∀ x : M, TangentSpace I x := fun x =>
@@ -50,7 +46,7 @@ theorem idTension_eq (g h : SmoothRiemannianMetric I M) (x : M) :
   rw [idTension, ← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro i _hi
-  exact connectionDifference_neg (I := I) g h x
+  exact connectionDifference_antisymm h g x
     (smoothOrthoFrame (I := I) g x i x)
     (smoothOrthoFrame (I := I) g x i x)
 

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -203,7 +204,7 @@ theorem diagonallyRegularizedNormalExtendedConditionNumber_of_posDef
     (hμ : (diagonallyRegularizedNormal J μ.1).PosDef) :
     diagonallyRegularizedNormalExtendedConditionNumber J hn μ =
       (posDefSpectralConditionNumber hμ hn : WithTop ℝ) := by
-  rw [diagonallyRegularizedNormalExtendedConditionNumber, dif_pos hμ]
+  rw [diagonallyRegularizedNormalExtendedConditionNumber, dite_eq_left hμ]
 
 /-- At a positive damping parameter where the regularized normal matrix fails to be
 positive definite, the extended condition number is `⊤`. -/
@@ -211,7 +212,7 @@ theorem diagonallyRegularizedNormalExtendedConditionNumber_of_not_posDef
     (J : Matrix (Fin m) (Fin n) ℝ) (hn : 0 < n) (μ : Set.Ioi (0 : ℝ))
     (hμ : ¬ (diagonallyRegularizedNormal J μ.1).PosDef) :
     diagonallyRegularizedNormalExtendedConditionNumber J hn μ = ⊤ := by
-  rw [diagonallyRegularizedNormalExtendedConditionNumber, dif_neg hμ]
+  rw [diagonallyRegularizedNormalExtendedConditionNumber, dite_eq_right hμ]
 
 /-- Evaluating the quadratic form on a unit eigenvector gives its eigenvalue. -/
 private theorem eigenvectorInner_eq_eigenvalue

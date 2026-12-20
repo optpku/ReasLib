@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -66,7 +67,7 @@ theorem shiftedTriangle_eq_halfspaces
   -- Translate each of the three facet inequalities coordinatewise.
   ext r
   rw [shiftedTriangle, axisTriangle_eq_halfspaces]
-  simp only [Set.mem_setOf_eq, Pi.add_apply]
+  simp only [Set.mem_ofPred_eq, Pi.add_apply]
   constructor
   · rintro ⟨h0, h1, hsum⟩
     refine ⟨?_, ?_, ?_⟩
@@ -189,7 +190,7 @@ lemma shiftedTriangle_eq_unitSublevel
     linarith
   rw [shiftedTriangle_eq_halfspaces]
   ext r
-  simp only [Set.mem_setOf_eq, sublinear_unit_sublevel_set, facetMax,
+  simp only [Set.mem_ofPred_eq, sublinear_unit_sublevel_set, facetMax,
     max_le_iff]
   -- Clearing the three positive denominators recovers the translated facet inequalities.
   constructor

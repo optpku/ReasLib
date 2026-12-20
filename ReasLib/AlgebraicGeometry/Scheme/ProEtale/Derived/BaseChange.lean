@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,19 +10,25 @@ module
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Completion
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.ModuleAdjunction
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.CategoryTheory.ObjectProperty.Reflector
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Homology.CochainComplex.KFlat
+public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.QuasiIso
+public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat.QuasiIso
+public import ReasLib.CategoryTheory.MorphismProperty.IsPreservedBy
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
-public import ReasLib.CategoryTheory.Adjunction.HomotopyCategory
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Adjunction
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived.Composition
 public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
 public import ReasLib.CategoryTheory.Functor.Derived.Naturality.Left
-public import ReasLib.CategoryTheory.Sites.GlobalSections.ToposMorphism
+public import ReasLib.CategoryTheory.Sites.GlobalSections.Terminal
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.ModulePullback
 public import ReasLib.AlgebraicGeometry.Scheme.ProEtale.Derived.Basic
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Adjunction
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -44,8 +51,6 @@ open AlgebraicGeometry.Scheme
 open AlgebraicGeometry.Scheme.ProetaleDerived
 open RingedSite
 open RingedSite.Hom
-open RingedSite.Hom.ModuleDerived
-open RingedSite.ToposHom
 open SheafOfModules.RingedSite
 open CategoryTheory.Sheaf.InternalModule
 

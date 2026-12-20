@@ -2,11 +2,12 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Limit.Uniqueness
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.MilnorTriangle
 public import ReasLib.CategoryTheory.InverseSystem.Milnor.Transport
 public import Mathlib.Tactic.CrossRefAttribute
 

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.Balanced
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
@@ -32,12 +38,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 theorem iterL_pair_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (Φ : ℝ → SmoothCcTensor g (s + 1) s) {S K : Set ℝ}
     (hK : IsCompact K) (hKS : K ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel (s + 1) s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel (s + 1) s ℝ E)
-        (E := fun z : M => TensorRSSpace (s + 1) s I z) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g (s + 1) s S Φ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t, t ∈ K → ∀ U : SmoothCcTensor g 0 s,
       |tensorL2Inner (I := I) (M := M) g 0 s
           (oneMinusConnLapSmoothIter (I := I) g 0 s n U).toFun

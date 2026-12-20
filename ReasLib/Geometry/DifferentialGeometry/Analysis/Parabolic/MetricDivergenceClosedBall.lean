@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedBall
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
+import ReasLib.MeasureTheory.Function.LocallyIntegrable
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Product
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MetricDivergenceMixedRegularity
@@ -228,14 +234,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ (Euclidean
 local instance : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 local instance : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) := closedCellIsManifold m
-
-private theorem chartModelBasis_repr_apply
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    (x : E) (i : Fin (Module.finrank ℝ E)) :
-    (chartModelBasis E).repr x i = toEuclidean x i := by
-  rw [chartModelBasis, Module.Basis.map_repr]
-  change (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).toBasis.repr (toEuclidean x) i = _
-  simp only [OrthonormalBasis.coe_toBasis_repr_apply, EuclideanSpace.basisFun_repr]
 
 private def closedCellCoordinateEquiv
     (e : EuclideanSpace ℝ (Fin (m + 1)) ≃ᴬ[ℝ] EuclideanSpace ℝ (Fin (m + 1))) :

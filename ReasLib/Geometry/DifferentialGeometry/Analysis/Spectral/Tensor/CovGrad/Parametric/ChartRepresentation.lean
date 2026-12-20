@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.CoefficientIntegral
@@ -5,9 +11,7 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Interval
@@ -43,11 +47,7 @@ private theorem chartRepr_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℝ → SmoothCcTensor g₀ r s)
     (S : Set ℝ) (α : M)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((F p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hF : JointlySmoothCcTensorFamily g₀ r s S F) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, TensorRSModel r s ℝ E) ∞
       (fun p : M × ℝ =>
         DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
@@ -108,11 +108,7 @@ theorem chartRepr_euclid_jointContDiffWithinAt
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : ℝ → SmoothCcTensor g₀ r s)
     (S : Set ℝ) (α : M)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((F p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hF : JointlySmoothCcTensorFamily g₀ r s S F)
     {t₀ : ℝ} {y₀ : E} (ht₀ : t₀ ∈ S)
     (hy₀ : y₀ ∈ (extChartAt I α).target) :
     ContDiffWithinAt ℝ ∞
@@ -174,7 +170,6 @@ theorem chartRepr_euclid_jointContDiffWithinAt
     exact hcomp
   rw [contMDiffWithinAt_iff_contDiffWithinAt] at hself
   exact hself
-
 
 end TensorSpectral
 end Parabolic

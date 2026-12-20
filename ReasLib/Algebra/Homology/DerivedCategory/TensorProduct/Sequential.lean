@@ -2,15 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.DerivedCategory.TensorProduct.Sequential.Basic
-public import ReasLib.CategoryTheory.DerivedCategory.Limit.Sequential.Grothendieck
-public import ReasLib.CategoryTheory.DerivedCategory.Limit.Tensor.Pro
-public import ReasLib.CategoryTheory.DerivedCategory.Limit.Tensor.Triangulated
-public import ReasLib.CategoryTheory.DerivedCategory.Limit.Sequential.Pro
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Sequential
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.MilnorTriangle
+public import ReasLib.CategoryTheory.DerivedCategory.FunctorCategory.DerivedEvaluation.Map
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.Sequential.Stage
+public import ReasLib.CategoryTheory.MorphismProperty.IsPreservedBy
+public import ReasLib.CategoryTheory.Functor.Additive.Constant
+public import ReasLib.CategoryTheory.DerivedCategory.Limit.Sequential.DerivedFunctor.Triangulated
 public import ReasLib.CategoryTheory.Pro.Sequential.Isomorphism
 import Mathlib.Tactic.CrossRefAttribute
 
@@ -42,6 +47,7 @@ section
 
 variable {R : Type u} [CommRing R]
 
+#guard_msgs(drop info) in
 #synth HasDerivedCategory (SequentialInverseSystem (ModuleCat R))
 
 end

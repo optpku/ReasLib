@@ -1,19 +1,28 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.SpectralIdentification
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.ClosedManifold
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting.Weyl
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ScalarPath
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Bundle.PartialMfderiv.Basic
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
+import ReasLib.Analysis.Calculus.ParametricIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.Mass
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Semigroup
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.Eigenfunction
+import ReasLib.Analysis.InnerProductSpace.HeatSemigroup.Power
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.TensorBasis
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Comparison
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Strong
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.MildSolution
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Harnack.LiYauHarnack
+import ReasLib.MeasureTheory.Integral.Countable
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
@@ -42,10 +51,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Laplacian.Spectral
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral hiding TensorEigenIdx
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Tensor.TensorRSRiemannianBundle
 
@@ -73,7 +84,7 @@ private local instance tensorRSBundleFiberLocal (r s : ℕ) :
 
 noncomputable def scalarHeatCoeff
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
-    (i : TensorEigenIdx00 g) (t : ℝ) : ℝ :=
+    (i : TensorEigenIdx g 0 0) (t : ℝ) : ℝ :=
   Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
     tensorL2Coeff (I := I) (M := M)
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0) u₀ i
@@ -83,275 +94,13 @@ noncomputable def scalarHeatFlowTensor
   fun t x => scalarSpecSum (I := I) (M := M) g
     (fun i s => scalarHeatCoeff (I := I) (M := M) g u₀ i s) t x
 
-noncomputable def scalar0Cc
-    (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 0) : SmoothScalar g :=
-  ⟨TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection,
-    TensorRSField.scalar0_smooth (n := (∞ : WithTop ℕ∞)) S.toSection⟩
-
-private noncomputable def scalar0CcLinear
-    (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 0 0 →ₗ[ℝ] SmoothScalar g where
-  toFun := scalar0Cc g
-  map_add' := by
-    intro S T
-    apply SmoothScalar.ext
-    funext x
-    simp [scalar0Cc]
-  map_smul' := by
-    intro c S
-    apply SmoothScalar.ext
-    funext x
-    simp [scalar0Cc]
-
-noncomputable def scalar0ToLpLin
-    (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 0 0 →ₗ[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  (smoothToLp (I := I) (M := M) g).toLinearMap.comp (scalar0CcLinear g)
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem scalar0ToLpLin_inner_eq_toL2_inner
-    (g : SmoothRiemannianMetric I M) (S T : SmoothCcTensor g 0 0) :
-    ⟪scalar0ToLpLin (I := I) (M := M) g S, scalar0ToLpLin (I := I) (M := M) g T⟫_ℝ =
-      ⟪SmoothCcTensor.toL2 S, SmoothCcTensor.toL2 T⟫_ℝ := by
-  calc
-    ⟪scalar0ToLpLin (I := I) (M := M) g S, scalar0ToLpLin (I := I) (M := M) g T⟫_ℝ
-        = ⟪smoothToLp (I := I) (M := M) g (scalar0Cc g S),
-            smoothToLp (I := I) (M := M) g (scalar0Cc g T)⟫_ℝ := rfl
-    _ = ∫ x, (scalar0Cc g S).toFun x * (scalar0Cc g T).toFun x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-        smoothToLp_inner_eq_integral_mul (I := I) (M := M) g (scalar0Cc g S) (scalar0Cc g T)
-    _ = ∫ x,
-          TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection x *
-            TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) T.toSection x
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := rfl
-    _ = tensorL2Inner (I := I) (M := M) g 0 0 S.toFun T.toFun :=
-        (tensorL2Inner_zero_zero_eq_integral_scalar0_mul (I := I) (M := M) g S T).symm
-    _ = ⟪S, T⟫_ℝ := rfl
-    _ = ⟪SmoothCcTensor.toL2 S, SmoothCcTensor.toL2 T⟫_ℝ :=
-        (Integral.L2.SmoothCcTensor.inner_toL2 S T).symm
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem scalar0ToLpLin_norm_eq
-    (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 0) :
-    ‖scalar0ToLpLin (I := I) (M := M) g S‖ = ‖S‖ := by
-  have hsq : ‖scalar0ToLpLin (I := I) (M := M) g S‖ ^ 2 = ‖S‖ ^ 2 := by
-    rw [← real_inner_self_eq_norm_sq (scalar0ToLpLin (I := I) (M := M) g S),
-      ← real_inner_self_eq_norm_sq S]
-    rw [← (Integral.L2.SmoothCcTensor.inner_toL2 S S)]
-    exact scalar0ToLpLin_inner_eq_toL2_inner (I := I) (M := M) g S S
-  have hnorm : |‖scalar0ToLpLin (I := I) (M := M) g S‖| = |‖S‖| :=
-    (sq_eq_sq_iff_abs_eq_abs ‖scalar0ToLpLin (I := I) (M := M) g S‖ ‖S‖).mp hsq
-  rw [abs_of_nonneg (norm_nonneg _), abs_of_nonneg (norm_nonneg _)] at hnorm
-  exact hnorm
-
-noncomputable def scalar0ToLp
-    (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 0 0 →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  (scalar0ToLpLin (I := I) (M := M) g).mkContinuous 1 (fun S => by
-    rw [scalar0ToLpLin_norm_eq (I := I) (M := M) g S]
-    simp)
-
-noncomputable def tensor00ToScalarL2
-    (g : SmoothRiemannianMetric I M) : TensorL2 0 0 g →
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  UniformSpace.Completion.extension
-    (fun S : SmoothCcTensor g 0 0 => scalar0ToLp (I := I) (M := M) g S)
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensor00ToScalarL2_toL2
-    (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 0) :
-    tensor00ToScalarL2 g (SmoothCcTensor.toL2 S) =
-      scalar0ToLp (I := I) (M := M) g S := by
-  unfold tensor00ToScalarL2
-  exact UniformSpace.Completion.extension_coe
-    (f := fun S : SmoothCcTensor g 0 0 => scalar0ToLp (I := I) (M := M) g S)
-    (scalar0ToLp (I := I) (M := M) g).uniformContinuous S
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensor00ToScalarL2_add
-    (g : SmoothRiemannianMetric I M) (x y : TensorL2 0 0 g) :
-    tensor00ToScalarL2 g (x + y) =
-      tensor00ToScalarL2 g x + tensor00ToScalarL2 g y := by
-  have hcont : Continuous (tensor00ToScalarL2 g) :=
-    UniformSpace.Completion.continuous_extension
-      (f := fun S : SmoothCcTensor g 0 0 => scalar0ToLp (I := I) (M := M) g S)
-  refine UniformSpace.Completion.induction_on (α := SmoothCcTensor g 0 0)
-    (p := fun z : TensorL2 0 0 g =>
-      tensor00ToScalarL2 g (z + y) = tensor00ToScalarL2 g z + tensor00ToScalarL2 g y)
-    x ?_ ?_
-  · have hcont_lhs : Continuous (fun x : TensorL2 0 0 g =>
-        tensor00ToScalarL2 g (x + y)) :=
-      hcont.comp (continuous_add_const y)
-    have hcont_rhs : Continuous (fun x : TensorL2 0 0 g =>
-        tensor00ToScalarL2 g x + tensor00ToScalarL2 g y) :=
-      hcont.add continuous_const
-    exact isClosed_eq hcont_lhs hcont_rhs
-  · intro S
-    refine UniformSpace.Completion.induction_on (α := SmoothCcTensor g 0 0)
-      (p := fun w : TensorL2 0 0 g =>
-        tensor00ToScalarL2 g (SmoothCcTensor.toL2 S + w) =
-          tensor00ToScalarL2 g (SmoothCcTensor.toL2 S) + tensor00ToScalarL2 g w)
-      y ?_ ?_
-    · have hcont_lhs : Continuous (fun y : TensorL2 0 0 g =>
-          tensor00ToScalarL2 g (SmoothCcTensor.toL2 S + y)) :=
-        hcont.comp ((continuous_const : Continuous
-          fun _ : TensorL2 0 0 g => SmoothCcTensor.toL2 S).add continuous_id)
-      have hcont_rhs : Continuous (fun y : TensorL2 0 0 g =>
-          tensor00ToScalarL2 g (SmoothCcTensor.toL2 S) + tensor00ToScalarL2 g y) :=
-        hcont.const_add (tensor00ToScalarL2 g (SmoothCcTensor.toL2 S))
-      exact isClosed_eq hcont_lhs hcont_rhs
-    · intro T
-      change tensor00ToScalarL2 g (SmoothCcTensor.toL2 S + SmoothCcTensor.toL2 T) =
-        tensor00ToScalarL2 g (SmoothCcTensor.toL2 S) + tensor00ToScalarL2 g (SmoothCcTensor.toL2 T)
-      rw [← (SmoothCcTensor.toL2 : SmoothCcTensor g 0 0 →L[ℝ] TensorL2 0 0 g).map_add S T]
-      rw [tensor00ToScalarL2_toL2, tensor00ToScalarL2_toL2, tensor00ToScalarL2_toL2]
-      exact (scalar0ToLp (I := I) (M := M) g).map_add S T
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensor00ToScalarL2_smul
-    (g : SmoothRiemannianMetric I M) (c : ℝ) (x : TensorL2 0 0 g) :
-    tensor00ToScalarL2 g (c • x) = c • tensor00ToScalarL2 g x := by
-  have hcont : Continuous (tensor00ToScalarL2 g) :=
-    UniformSpace.Completion.continuous_extension
-      (f := fun S : SmoothCcTensor g 0 0 => scalar0ToLp (I := I) (M := M) g S)
-  refine UniformSpace.Completion.induction_on (α := SmoothCcTensor g 0 0)
-    (p := fun z : TensorL2 0 0 g =>
-      tensor00ToScalarL2 g (c • z) = c • tensor00ToScalarL2 g z)
-    x ?_ ?_
-  · have hcont_lhs : Continuous (fun x : TensorL2 0 0 g =>
-        tensor00ToScalarL2 g (c • x)) :=
-      hcont.comp (continuous_const_smul c)
-    have hcont_rhs : Continuous (fun x : TensorL2 0 0 g =>
-        c • tensor00ToScalarL2 g x) :=
-      hcont.const_smul c
-    exact isClosed_eq hcont_lhs hcont_rhs
-  · intro S
-    change tensor00ToScalarL2 g (c • SmoothCcTensor.toL2 S) =
-      c • tensor00ToScalarL2 g (SmoothCcTensor.toL2 S)
-    rw [← (SmoothCcTensor.toL2 : SmoothCcTensor g 0 0 →L[ℝ] TensorL2 0 0 g).map_smul c S]
-    rw [tensor00ToScalarL2_toL2, tensor00ToScalarL2_toL2]
-    exact (scalar0ToLp (I := I) (M := M) g).map_smul c S
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensor00ToScalarL2_norm
-    (g : SmoothRiemannianMetric I M) (x : TensorL2 0 0 g) :
-    ‖tensor00ToScalarL2 g x‖ = ‖x‖ := by
-  have hcont : Continuous (tensor00ToScalarL2 g) :=
-    UniformSpace.Completion.continuous_extension
-      (f := fun S : SmoothCcTensor g 0 0 => scalar0ToLp (I := I) (M := M) g S)
-  refine UniformSpace.Completion.induction_on (α := SmoothCcTensor g 0 0)
-    (p := fun z : TensorL2 0 0 g => ‖tensor00ToScalarL2 g z‖ = ‖z‖)
-    x ?_ ?_
-  · have hcont_lhs : Continuous (fun x : TensorL2 0 0 g =>
-        ‖tensor00ToScalarL2 g x‖) :=
-      hcont.norm
-    have hcont_rhs : Continuous (fun x : TensorL2 0 0 g => ‖x‖) := continuous_norm
-    exact isClosed_eq hcont_lhs hcont_rhs
-  · intro S
-    change ‖tensor00ToScalarL2 g (SmoothCcTensor.toL2 S)‖ = ‖SmoothCcTensor.toL2 S‖
-    rw [tensor00ToScalarL2_toL2]
-    change ‖scalar0ToLpLin (I := I) (M := M) g S‖ = ‖SmoothCcTensor.toL2 S‖
-    rw [scalar0ToLpLin_norm_eq, Integral.L2.SmoothCcTensor.norm_toL2]
-
-noncomputable def tensor00ToScalarL2LI
-    (g : SmoothRiemannianMetric I M) : TensorL2 0 0 g →ₗᵢ[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) where
-  toFun := tensor00ToScalarL2 g
-  map_add' := tensor00ToScalarL2_add g
-  map_smul' := tensor00ToScalarL2_smul g
-  norm_map' := tensor00ToScalarL2_norm g
-
-noncomputable def scalarCcLift
-    (g : SmoothRiemannianMetric I M) (f : SmoothScalar g) : SmoothCcTensor g 0 0 where
-  toSection := (Tensor0SField.fromScalarField (∞ : WithTop ℕ∞) f.toFun f.smooth).toTensorRSField ∞
-  hasCompactSupport := IsCompact.of_isClosed_subset isCompact_univ (isClosed_tsupport _) (subset_univ _)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem scalar0Cc_scalarCcLift
-    (g : SmoothRiemannianMetric I M) (f : SmoothScalar g) :
-    scalar0Cc g (scalarCcLift g f) = f := by
-  apply SmoothScalar.ext
-  funext x
-  have h : TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-      ((Tensor0SField.fromScalarField ∞ f.toFun f.smooth).toTensorRSField ∞) =
-      f.toFun := by
-    unfold TensorRSField.scalar0
-    rw [TensorRSField.rs0_toRS0]
-    exact Tensor0SField.toScalarField_fromScalarField ∞ f.toFun f.smooth
-  exact congrFun h x
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem scalar0ToLp_scalarCcLift
-    (g : SmoothRiemannianMetric I M) (f : SmoothScalar g) :
-    scalar0ToLp (I := I) (M := M) g (scalarCcLift g f) =
-      smoothToLp (I := I) (M := M) g f := by
-  change scalar0ToLpLin (I := I) (M := M) g (scalarCcLift g f) =
-    smoothToLp (I := I) (M := M) g f
-  change smoothToLp (I := I) (M := M) g (scalar0Cc g (scalarCcLift g f)) =
-    smoothToLp (I := I) (M := M) g f
-  rw [scalar0Cc_scalarCcLift]
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensor00ToScalarL2_denseRange
-    (g : SmoothRiemannianMetric I M) :
-    DenseRange (tensor00ToScalarL2 g) := by
-  have hsub : Set.range (smoothToLp (I := I) (M := M) g) ⊆
-      Set.range (tensor00ToScalarL2 g) := by
-    rintro y ⟨f, rfl⟩
-    refine ⟨SmoothCcTensor.toL2 (scalarCcLift g f), ?_⟩
-    rw [tensor00ToScalarL2_toL2]
-    exact scalar0ToLp_scalarCcLift (I := I) (M := M) g f
-  exact Dense.mono hsub (denseRange_smoothToLp (I := I) (M := M) g)
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensor00ToScalarL2_surjective
-    (g : SmoothRiemannianMetric I M) :
-    Function.Surjective (tensor00ToScalarL2 g) := by
-  have hclosed : IsClosed (Set.range (tensor00ToScalarL2 g)) :=
-    (tensor00ToScalarL2LI g).isometry.isUniformInducing.isComplete_range.isClosed
-  have hrange : Set.range (tensor00ToScalarL2 g) = Set.univ := by
-    apply subset_antisymm (subset_univ _)
-    intro y hy
-    have hcl : closure (Set.range (tensor00ToScalarL2 g)) = Set.univ :=
-      (tensor00ToScalarL2_denseRange (I := I) (M := M) g).closure_eq
-    have hycl : y ∈ closure (Set.range (tensor00ToScalarL2 g)) := by
-      rw [hcl]
-      trivial
-    rwa [hclosed.closure_eq] at hycl
-  intro y
-  have hy : y ∈ Set.range (tensor00ToScalarL2 g) := by
-    rw [hrange]
-    trivial
-  exact hy
-
-noncomputable def tensor00ScalarL2Equiv
-    (g : SmoothRiemannianMetric I M) :
-    TensorL2 0 0 g ≃ₗᵢ[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  LinearIsometryEquiv.ofSurjective (tensor00ToScalarL2LI g)
-    (tensor00ToScalarL2_surjective g)
-
 noncomputable def scalarHeatFlow
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : ℝ → M → ℝ :=
   scalarHeatFlowTensor g ((tensor00ScalarL2Equiv g).symm u₀)
 
-noncomputable def scalarEigenFunctionLp
-    (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx00 g) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-  smoothToLp (I := I) (M := M) g (scalarEigenFunction g i)
-
-theorem scalarEigenFunction_laplacian_eq
-    (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx00 g) :
-    (scalarEigenFunction g i).laplacian =
-      (-TensorEigenIdx.lambda (I := I) (M := M) i) • scalarEigenFunction g i := by
-  apply SmoothScalar.ext
-  funext x
-  rw [SmoothScalar.laplacian_toFun]
-  rw [← laplacian_levi_eq (I := I) g (scalarEigenFunction g i).smooth x]
-  exact scalarEigen00_laplacian_eq (I := I) (M := M) g i x
-
 theorem laplacianOp_scalarEigenFunctionLp
-    (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx00 g) :
+    (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx g 0 0) :
     laplacianOp (I := I) (M := M) g
         ⟨smoothToH1Compl (I := I) (M := M) g (scalarEigenFunction g i),
           smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (scalarEigenFunction g i)⟩ =
@@ -360,18 +109,8 @@ theorem laplacianOp_scalarEigenFunctionLp
   rw [scalarEigenFunction_laplacian_eq]
   rfl
 
-theorem scalarEigenFunctionLp_eq_tensorBasis
-    (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx00 g) :
-    scalarEigenFunctionLp g i =
-      tensor00ScalarL2Equiv g (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g) := by
-  unfold scalarEigenFunctionLp scalarEigenFunction
-  change smoothToLp (I := I) (M := M) g (scalar0Cc g (eigenvectorSmooth g 0 0 i)) =
-    tensor00ToScalarL2 g (SmoothCcTensor.toL2 (eigenvectorSmooth g 0 0 i))
-  rw [tensor00ToScalarL2_toL2]
-  rfl
-
 theorem heatSemigroup_apply_scalarEigenFunctionLp
-    (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx00 g)
+    (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx g 0 0)
     {t : ℝ} (ht : 0 ≤ t) :
     heatSemigroup (I := I) (M := M) g t (scalarEigenFunctionLp g i) =
       Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) •
@@ -412,207 +151,60 @@ theorem heatSemigroup_apply_scalarEigenFunctionLp
           nlinarith only [h1, h2]
         exact (mul_eq_zero.mp hsub).resolve_left (sub_ne_zero.mpr hj)
       simp [hzero]
-  calc
-    heatSemigroup (I := I) (M := M) g t w
-        = ∑' j, Real.exp (-(EigenIdx.lambda (I := I) (M := M) j) * t) •
-            ⟪b j, w⟫_ℝ • b j :=
-          heatSemigroup_apply_of_nonneg (I := I) (M := M) g ht w
-    _ = ∑' j, Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) •
-            ⟪b j, w⟫_ℝ • b j := by
-          apply tsum_congr
-          intro j
-          rw [smul_smul, smul_smul]
-          congr 1
-          exact hcoeff j
-    _ = Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) •
-          ∑' j, ⟪b j, w⟫_ℝ • b j := by
-          have hsum_repr :
-              (∑' j, Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) •
-                  (b.repr w j • b j)) =
-                Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) •
-                  (∑' j, b.repr w j • b j) :=
-                Summable.tsum_const_smul
-                  (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t))
-                  (b.hasSum_repr w).summable
-          calc
-            (∑' j, Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) •
-                (⟪b j, w⟫_ℝ • b j))
-                = (∑' j, Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) •
-                    (b.repr w j • b j)) := by
-                  apply tsum_congr
-                  intro j
-                  congr 1
-                  congr 1
-                  exact (HilbertBasis.repr_apply_apply b w j).symm
-            _ = Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) •
-                  (∑' j, b.repr w j • b j) := hsum_repr
-            _ = Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) •
-                  (∑' j, ⟪b j, w⟫_ℝ • b j) := by
-                  congr 1
-                  apply tsum_congr
-                  intro j
-                  congr 1
-                  exact HilbertBasis.repr_apply_apply b w j
-    _ = Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) • w := by
-          congr 1
-          calc
-            (∑' j, ⟪b j, w⟫_ℝ • b j) = ∑' j, b.repr w j • b j := by
-              apply tsum_congr
-              intro j
-              rw [HilbertBasis.repr_apply_apply]
-            _ = w := (b.hasSum_repr w).tsum_eq
+  apply b.ext_inner
+  intro j
+  have hm : ⟪b j, heatSemigroup g t w⟫_ℝ =
+      Real.exp (-EigenIdx.lambda j * t) * ⟪b j, w⟫_ℝ :=
+    b.heatSemigroup_inner_apply (fun k => EigenIdx.lambda_nonneg k) ht w j
+  rw [hm, inner_smul_right, hcoeff]
 
-theorem hasSum_scalarEigenFunctionLp_repr
-    (g : SmoothRiemannianMetric I M)
-    (v : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
-    HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, v⟫_ℝ • scalarEigenFunctionLp g i) v := by
-  classical
-  set L := tensor00ScalarL2Equiv g
-  set b' := tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-    (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-  have hb' : HasSum (fun i : TensorEigenIdx00 g =>
-      (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)).repr (L.symm v) i •
-        (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)) i)
-      (L.symm v) :=
-    (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)).hasSum_repr (L.symm v)
-  have hmap : HasSum (fun i : TensorEigenIdx00 g =>
-      L ((tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)).repr (L.symm v) i •
-          (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)) i))
-      (L (L.symm v)) :=
-    (L : TensorL2 0 0 g →L[ℝ] Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)).hasSum
-      hb'
-  have hL : L (L.symm v) = v := by simp
-  have hLb (i : TensorEigenIdx00 g) :
-      L ((tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)) i) =
-          scalarEigenFunctionLp g i := by
-    apply (tensor00ScalarL2Equiv g).symm.injective
-    calc
-      (tensor00ScalarL2Equiv g).symm
-          (L ((tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)) i))
-          = (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)) i := by
-            simp [L]
-      _ = (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g) :=
-            (eigenvectorSmooth00_eq_basis (I := I) (M := M) g i).symm
-      _ = (tensor00ScalarL2Equiv g).symm (scalarEigenFunctionLp g i) := by
-            have hφ := scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g i
-            rw [hφ]
-            simp
-  have hsummand (i : TensorEigenIdx00 g) :
-      L ((tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)).repr (L.symm v) i •
-          (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)) i) =
-        ⟪scalarEigenFunctionLp g i, v⟫_ℝ • scalarEigenFunctionLp g i := by
-    rw [L.map_smul]
-    have hc : (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)).repr (L.symm v) i =
-        ⟪scalarEigenFunctionLp g i, v⟫_ℝ := by
-      rw [HilbertBasis.repr_apply_apply]
-      have hbv : ⟪(tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)) i, L.symm v⟫_ℝ =
-          ⟪L ((tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)) i), v⟫_ℝ := by
-        have h := (L.toLinearIsometry).inner_map_map
-          ((tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)) i) (L.symm v)
-        exact h.symm.trans (by simp [L.apply_symm_apply])
-      rw [hbv, hLb i]
-    rw [hc]
-    congr 2
-    exact hLb i
-  simpa [hL] using (HasSum.congr_fun hmap (fun i => (hsummand i).symm))
+theorem scalarEigenFunctionLp_eigenfunctional
+    (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx g 0 0) :
+    (heatSemigroup g).IsEigenfunctional (innerSL (𝕜 := ℝ) (scalarEigenFunctionLp g i))
+      (TensorEigenIdx.lambda i) :=
+  Parabolic.eigenfunctional_inner_of_isSelfAdjoint (heatSemigroup g)
+    (heatSemigroup_isSelfAdjoint g) (fun _ ht => heatSemigroup_apply_scalarEigenFunctionLp g i ht)
+
+/-- The type (0,0) tensor modes diagonalize the classical scalar Laplacian. -/
+theorem inner_scalarEigenFunctionLp_laplacian
+    (g : SmoothRiemannianMetric I M) (u : SmoothScalar g) (i : TensorEigenIdx g 0 0) :
+    ⟪scalarEigenFunctionLp g i, smoothToLp g u.laplacian⟫_ℝ =
+      -TensorEigenIdx.lambda i * ⟪scalarEigenFunctionLp g i, smoothToLp g u⟫_ℝ := by
+  have h := laplacianOp_symmetric g
+    ⟨smoothToH1Compl g (scalarEigenFunction g i),
+      smoothToH1Compl_mem_laplacianDomain (scalarEigenFunction g i)⟩
+    ⟨smoothToH1Compl g u, smoothToH1Compl_mem_laplacianDomain u⟩
+  dsimp only at h
+  rw [H1ComplToLp_smoothToH1Compl, H1ComplToLp_smoothToH1Compl,
+    laplacianOp_scalarEigenFunctionLp, laplacianOp_smoothToH1Compl_eq_smoothToLp_laplacian,
+    real_inner_smul_left] at h
+  exact h
+
+/-- Reconstruct a smooth function directly from its scalar Fourier coefficients. -/
+theorem scalarSpecSum_eq_of_smooth (g : SmoothRiemannianMetric I M)
+    (c : TensorEigenIdx g 0 0 → ℝ → ℝ) (u : SmoothScalar g) (t : ℝ)
+    (hc : ∀ i, c i t = ⟪scalarEigenFunctionLp g i, smoothToLp g u⟫_ℝ) (x : M) :
+    scalarSpecSum g c t x = u.toFun x := by
+  have h := congrFun (scalarSpec_cc g (scalarCcLift g u)) x
+  have hu := congrFun (congrArg SmoothScalar.toFun (scalar0Cc_scalarCcLift g u)) x
+  refine Eq.trans ?_ (h.trans hu)
+  unfold scalarSpecSum
+  exact tsum_congr fun i => congrArg (· * _) ((hc i).trans (inner_scalarEigenFunctionLp_smooth g u i))
 
 theorem tensor00ScalarL2Equiv_tensorHeatSemigroup
     (g : SmoothRiemannianMetric I M) {t : ℝ} (ht : 0 ≤ t) (U : TensorL2 0 0 g) :
     tensor00ScalarL2Equiv g (tensorHeatSemigroup g 0 0 t U) =
       heatSemigroup (I := I) (M := M) g t (tensor00ScalarL2Equiv g U) := by
-  classical
-  set L := tensor00ScalarL2Equiv g
-  set v := L U
-  have hadj (x : TensorL2 0 0 g) (y : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
-      ⟪L x, y⟫_ℝ = ⟪x, L.symm y⟫_ℝ := by
-    have h := (L.toLinearIsometry).inner_map_map x (L.symm y)
-    simpa [L.apply_symm_apply] using h
-  have hcoeff (i : TensorEigenIdx00 g) :
-      ⟪scalarEigenFunctionLp g i, L (tensorHeatSemigroup g 0 0 t U)⟫_ℝ =
-        ⟪scalarEigenFunctionLp g i, heatSemigroup (I := I) (M := M) g t v⟫_ℝ := by
-    have hφ : scalarEigenFunctionLp g i =
-        L (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g) :=
-      scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g i
-    calc
-      ⟪scalarEigenFunctionLp g i, L (tensorHeatSemigroup g 0 0 t U)⟫_ℝ
-          = ⟪(eigenvectorSmooth g 0 0 i : TensorL2 0 0 g),
-              tensorHeatSemigroup g 0 0 t U⟫_ℝ := by
-              rw [hφ]
-              exact (hadj (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g)
-                  (L (tensorHeatSemigroup g 0 0 t U))).trans (by simp [L])
-      _ = Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-            ⟪(eigenvectorSmooth g 0 0 i : TensorL2 0 0 g), U⟫_ℝ := by
-              have hc1 : ⟪(eigenvectorSmooth g 0 0 i : TensorL2 0 0 g),
-                    tensorHeatSemigroup g 0 0 t U⟫_ℝ =
-                  tensorL2Coeff (I := I) (M := M)
-                    (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-                    (tensorHeatSemigroup g 0 0 t U) i := by
-                rw [tensorL2Coeff_eq_inner]
-                congr 1
-                exact eigenvectorSmooth00_eq_basis (I := I) (M := M) g i
-              rw [hc1]
-              rw [tensorL2Coeff_tensorHeatSemigroup (I := I) (M := M) g 0 0 ht U i]
-              have hc2 : tensorL2Coeff (I := I) (M := M)
-                    (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0) U i =
-                  ⟪(eigenvectorSmooth g 0 0 i : TensorL2 0 0 g), U⟫_ℝ := by
-                rw [tensorL2Coeff_eq_inner]
-                congr 1
-                exact (eigenvectorSmooth00_eq_basis (I := I) (M := M) g i).symm
-              rw [← hc2]
-      _ = ⟪scalarEigenFunctionLp g i, heatSemigroup (I := I) (M := M) g t v⟫_ℝ := by
-              have hcv : ⟪scalarEigenFunctionLp g i, v⟫_ℝ =
-                  ⟪(eigenvectorSmooth g 0 0 i : TensorL2 0 0 g), U⟫_ℝ := by
-                rw [hφ]
-                dsimp [v]
-                exact (hadj (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g) (L U)).trans
-                  (by simp [L])
-              rw [← hcv]
-              have hself := heatSemigroup_isSelfAdjoint (I := I) (M := M) g ht
-              have hsymm := IsSelfAdjoint.isSymmetric hself
-              have hadj' : ⟪scalarEigenFunctionLp g i, heatSemigroup (I := I) (M := M) g t v⟫_ℝ =
-                  ⟪heatSemigroup (I := I) (M := M) g t (scalarEigenFunctionLp g i), v⟫_ℝ := by
-                exact (hsymm (scalarEigenFunctionLp g i) v).symm
-              rw [hadj']
-              rw [heatSemigroup_apply_scalarEigenFunctionLp (I := I) (M := M) g i ht]
-              simp [real_inner_smul_left]
-  have hw1 : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, L (tensorHeatSemigroup g 0 0 t U)⟫_ℝ •
-        scalarEigenFunctionLp g i) (L (tensorHeatSemigroup g 0 0 t U)) :=
-    hasSum_scalarEigenFunctionLp_repr (I := I) (M := M) g (L (tensorHeatSemigroup g 0 0 t U))
-  have hw2 : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, heatSemigroup (I := I) (M := M) g t v⟫_ℝ •
-        scalarEigenFunctionLp g i) (heatSemigroup (I := I) (M := M) g t v) :=
-    hasSum_scalarEigenFunctionLp_repr (I := I) (M := M) g (heatSemigroup (I := I) (M := M) g t v)
-  have hsame : (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, L (tensorHeatSemigroup g 0 0 t U)⟫_ℝ •
-        scalarEigenFunctionLp g i) =
-      (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, heatSemigroup (I := I) (M := M) g t v⟫_ℝ •
-        scalarEigenFunctionLp g i) := by
-    funext i
-    rw [hcoeff i]
-  exact hw1.unique (by
-    rw [hsame]
-    exact hw2)
+  apply ext_scalarEigenFunctionLp g
+  intro i
+  have hm := (scalarEigenFunctionLp_eigenfunctional g i) t ht (tensor00ScalarL2Equiv g U)
+  simp only [innerSL_apply_apply, inner_scalarEigenFunctionLp_equiv] at hm
+  rw [hm, inner_scalarEigenFunctionLp_equiv, tensorL2Coeff_eq_inner, tensorL2Coeff_eq_inner]
+  exact tensorHeatSemigroup_inner_eigenbasis g 0 0 ht U i
 
 theorem scalarHeatCoeff_iteratedDeriv
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
-    (i : TensorEigenIdx00 g) (t : ℝ) (j : ℕ) :
+    (i : TensorEigenIdx g 0 0) (t : ℝ) (j : ℕ) :
     iteratedDeriv j (fun s : ℝ => scalarHeatCoeff (I := I) (M := M) g u₀ i s) t =
       (-TensorEigenIdx.lambda (I := I) (M := M) i) ^ j *
         scalarHeatCoeff (I := I) (M := M) g u₀ i t := by
@@ -633,7 +225,7 @@ theorem scalarHeatCoeff_iteratedDeriv
 
 theorem scalarHeatCoeff_deriv
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
-    (i : TensorEigenIdx00 g) (t : ℝ) :
+    (i : TensorEigenIdx g 0 0) (t : ℝ) :
     deriv (fun s : ℝ => scalarHeatCoeff (I := I) (M := M) g u₀ i s) t =
       -TensorEigenIdx.lambda (I := I) (M := M) i *
         scalarHeatCoeff (I := I) (M := M) g u₀ i t := by
@@ -648,7 +240,7 @@ theorem scalarHeatCoeff_deriv
 
 private theorem scalarHeatCoeff_hasDerivAt
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
-    (i : TensorEigenIdx00 g) (t : ℝ) :
+    (i : TensorEigenIdx g 0 0) (t : ℝ) :
     HasDerivAt (fun s : ℝ => scalarHeatCoeff (I := I) (M := M) g u₀ i s)
       (-TensorEigenIdx.lambda (I := I) (M := M) i *
         scalarHeatCoeff (I := I) (M := M) g u₀ i t) t := by
@@ -662,102 +254,23 @@ private theorem scalarHeatCoeff_hasDerivAt
     (scalarHeatCoeff_deriv (I := I) (M := M) g u₀ i t)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_pow_mul_exp_neg_bddAbove (n : ℕ) :
-    ∃ M : ℝ, 0 ≤ M ∧ ∀ x : ℝ, 0 ≤ x → x ^ n * Real.exp (-x) ≤ M := by
-  classical
-  let f : ℝ → ℝ := fun x => x ^ n * Real.exp (-x)
-  have hcont : Continuous f := by
-    dsimp [f]
-    fun_prop
-  have hzero : Tendsto f atTop (𝓝 0) := by
-    dsimp [f]
-    exact Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero n
-  have hev : ∃ R : ℝ, 0 ≤ R ∧ ∀ x : ℝ, R ≤ x → f x ≤ 1 := by
-    have h := (hzero.eventually (Metric.ball_mem_nhds (0 : ℝ) zero_lt_one))
-    obtain ⟨R, hR⟩ := Filter.eventually_atTop.mp h
-    have hR0 : 0 ≤ max R 0 := le_max_right _ _
-    refine ⟨max R 0, hR0, ?_⟩
-    intro x hx
-    have hxR : R ≤ x := le_trans (le_max_left _ _) hx
-    have hx0 : 0 ≤ x := le_trans hR0 hx
-    have hdist : |f x - 0| < 1 := hR x hxR
-    have hnonneg : 0 ≤ f x := by
-      dsimp [f]
-      exact mul_nonneg (pow_nonneg hx0 _) (Real.exp_pos _).le
-    have hlt : f x < 1 := (abs_lt.mp (by simpa using hdist)).2
-    exact hlt.le
-  obtain ⟨R, hR0, hR⟩ := hev
-  let K : Set ℝ := Set.Icc 0 R
-  have hK : IsCompact K := isCompact_Icc
-  have hKbdd : BddAbove (f '' K) := by
-    exact (hK.image hcont).bddAbove
-  obtain ⟨M₁, hM₁⟩ := hKbdd
-  refine ⟨max M₁ 1, le_trans zero_le_one (le_max_right _ _), ?_⟩
-  intro x hx0
-  by_cases hxR : x ≤ R
-  · have hxK : x ∈ K := ⟨hx0, hxR⟩
-    have hy : f x ∈ f '' K := ⟨x, hxK, rfl⟩
-    exact le_trans (hM₁ hy) (le_max_left _ _)
-  · have hRx : R ≤ x := le_of_not_ge hxR
-    exact le_trans (hR x hRx) (le_max_right _ _)
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma exists_pow_mul_exp_neg_mul_bddAbove (a : ℝ) (ha : 0 < a) (n : ℕ) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ x : ℝ, 0 ≤ x → x ^ n * Real.exp (-(2 * a * x)) ≤ M := by
-  classical
-  obtain ⟨M₀, hM₀, hbdd⟩ := exists_pow_mul_exp_neg_bddAbove n
-  have h2a : 0 < 2 * a := mul_pos zero_lt_two ha
-  refine ⟨((2 * a) ^ n)⁻¹ * M₀, mul_nonneg (inv_nonneg.mpr (pow_nonneg h2a.le _)) hM₀, ?_⟩
-  intro x hx0
-  have hy : 0 ≤ 2 * a * x := mul_nonneg h2a.le hx0
-  have hb := hbdd (2 * a * x) hy
-  have hne : (2 * a) ^ n ≠ 0 := pow_ne_zero _ h2a.ne'
-  calc
-    x ^ n * Real.exp (-(2 * a * x))
-        = ((2 * a) ^ n)⁻¹ * ((2 * a * x) ^ n * Real.exp (-(2 * a * x))) := by
-          rw [show (2 * a * x) ^ n = (2 * a) ^ n * x ^ n by ring]
-          field_simp [hne]
-    _ ≤ ((2 * a) ^ n)⁻¹ * M₀ := by
-      exact mul_le_mul_of_nonneg_left hb (inv_nonneg.mpr (pow_nonneg h2a.le _))
+  exact ⟨(n / (2 * a) : ℝ) ^ n * Real.exp (-(n : ℝ)), by positivity,
+    fun x hx => Real.pow_mul_exp_neg_mul_le n (by positivity) hx⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma exists_pow_add_mul_exp_neg_mul_bddAbove (a : ℝ) (ha : 0 < a) (n : ℕ) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ x : ℝ, 0 ≤ x → (1 + x) ^ n * Real.exp (-(2 * a * x)) ≤ M := by
-  classical
-  obtain ⟨M₀, hM₀, hbdd⟩ := exists_pow_mul_exp_neg_mul_bddAbove a ha n
-  refine ⟨max ((2 ^ n : ℝ) * M₀) (2 ^ n),
-    le_trans (mul_nonneg (by positivity) hM₀) (le_max_left _ _), ?_⟩
-  intro x hx0
-  by_cases hx1 : x ≤ 1
-  · have hle : (1 + x) ^ n ≤ 2 ^ n := by
-      exact pow_le_pow_left₀ (by linarith) (by linarith) n
-    calc
-      (1 + x) ^ n * Real.exp (-(2 * a * x)) ≤ 2 ^ n * Real.exp (-(2 * a * x)) :=
-        mul_le_mul_of_nonneg_right hle (Real.exp_pos _).le
-      _ ≤ 2 ^ n := by
-        rw [mul_comm]
-        exact mul_le_of_le_one_left (by positivity) (Real.exp_le_one_iff.mpr (by nlinarith))
-      _ ≤ max ((2 ^ n : ℝ) * M₀) (2 ^ n) := le_max_right _ _
-  · have h1x : 1 ≤ x := le_of_not_ge hx1
-    have hle : (1 + x) ^ n ≤ (2 * x) ^ n := by
-      exact pow_le_pow_left₀ (by nlinarith) (by nlinarith) n
-    calc
-      (1 + x) ^ n * Real.exp (-(2 * a * x)) ≤ (2 * x) ^ n * Real.exp (-(2 * a * x)) :=
-        mul_le_mul_of_nonneg_right hle (Real.exp_pos _).le
-      _ ≤ (2 ^ n : ℝ) * M₀ := by
-        have h := hbdd x hx0
-        have hm : 0 ≤ (2 ^ n : ℝ) := pow_nonneg (by norm_num) n
-        calc
-          (2 * x) ^ n * Real.exp (-(2 * a * x))
-              = (2 ^ n : ℝ) * (x ^ n * Real.exp (-(2 * a * x))) := by
-                rw [show (2 * x) ^ n = (2 ^ n : ℝ) * x ^ n by ring]
-                ring
-          _ ≤ (2 ^ n : ℝ) * M₀ := mul_le_mul_of_nonneg_left h hm
-      _ ≤ max ((2 ^ n : ℝ) * M₀) (2 ^ n) := le_max_left _ _
+  obtain ⟨B, hB, hle⟩ := exists_pow_mul_exp_neg_mul_bddAbove a ha n
+  refine ⟨B * Real.exp (2 * a), by positivity, fun x hx => ?_⟩
+  have h := mul_le_mul_of_nonneg_right (hle (1 + x) (by positivity)) (Real.exp_pos (2 * a)).le
+  rw [mul_assoc, ← Real.exp_add, show -(2 * a * (1 + x)) + 2 * a = -(2 * a * x) by ring] at h
+  exact h
 
 private lemma scalarHeatCoeff_deriv_sq
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
-    (i : TensorEigenIdx00 g) (t : ℝ) (j : ℕ) :
+    (i : TensorEigenIdx g 0 0) (t : ℝ) (j : ℕ) :
     (iteratedDeriv j (fun s : ℝ => scalarHeatCoeff (I := I) (M := M) g u₀ i s) t) ^ 2 =
       TensorEigenIdx.lambda (I := I) (M := M) i ^ (2 * j) *
         Real.exp (-(2 * TensorEigenIdx.lambda (I := I) (M := M) i * t)) *
@@ -804,7 +317,7 @@ private lemma scalarHeatCoeff_deriv_sq
 private lemma scalarHeatCoeff_weighted_deriv_sq_le
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
     {a b : ℝ} (ha : 0 < a) (j m : ℕ) :
-    ∃ C : TensorEigenIdx00 g → ℝ, Summable C ∧
+    ∃ C : TensorEigenIdx g 0 0 → ℝ, Summable C ∧
       ∀ i t, t ∈ Set.Icc a b →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (iteratedDeriv j (fun s : ℝ => scalarHeatCoeff (I := I) (M := M) g u₀ i s) t) ^ 2 ≤
@@ -933,7 +446,7 @@ private lemma scalarHeatCoeff_weighted_deriv_sq_le
               exact hmain
 theorem scalarHeatCoeff_contDiff
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
-    (i : TensorEigenIdx00 g) (N : ℕ∞) :
+    (i : TensorEigenIdx g 0 0) (N : ℕ∞) :
     ContDiff ℝ N (fun s : ℝ => scalarHeatCoeff (I := I) (M := M) g u₀ i s) := by
   have hlin : ContDiff ℝ N
       (fun s : ℝ => -TensorEigenIdx.lambda (I := I) (M := M) i * s) :=
@@ -970,33 +483,6 @@ theorem scalarHeatFlowTensor_contMDiffOn_top
   rw [contMDiffOn_infty]
   intro n
   exact scalarHeatFlowTensor_contMDiffOn (I := I) (M := M) g u₀ htail hab ha n
-
-private lemma eigenvectorSmooth_hs_norm
-    (g : SmoothRiemannianMetric I M) (σ : ℝ) (i : TensorEigenIdx00 g) :
-    ‖ccTensorToHs (I := I) (M := M) g 0 σ (eigenvectorSmooth g 0 0 i)‖ =
-      Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) := by
-  classical
-  have hsq : ‖ccTensorToHs (I := I) (M := M) g 0 σ (eigenvectorSmooth g 0 0 i)‖ ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i σ := by
-    rw [TensorHs.norm_sq_eq_tsum]
-    have hcoeff (j : TensorEigenIdx00 g) :
-        (ccTensorToHs (I := I) (M := M) g 0 σ (eigenvectorSmooth g 0 0 i)).coeff j =
-          if j = i then (1 : ℝ) else 0 := by
-      rw [ccTensorToHs_coeff]
-      exact tensorL2Coeff_eigenvectorSmooth00 (I := I) (M := M) g j i
-    rw [show (fun j : TensorEigenIdx00 g =>
-          tensorSobolevWeight (I := I) (M := M) j σ *
-            ((ccTensorToHs (I := I) (M := M) g 0 σ (eigenvectorSmooth g 0 0 i)).coeff j) ^ 2) =
-        (fun j => if j = i then tensorSobolevWeight (I := I) (M := M) i σ else 0) by
-      funext j
-      rw [hcoeff j]
-      by_cases hji : j = i
-      · simp [hji]
-      · simp [hji]]
-    rw [tsum_ite_eq]
-  rw [← hsq]
-  rw [Real.sqrt_sq_eq_abs]
-  exact (abs_of_nonneg (norm_nonneg _)).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma exp_sq_eq (a : ℝ) : (Real.exp a) ^ 2 = Real.exp (2 * a) := by
@@ -1074,7 +560,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma summable_exp_mul_pow
     (g : SmoothRiemannianMetric I M) (htail : EigenvalueTailSummable g 0 0) (N : ℕ)
     {a t : ℝ} (ha : 0 < a) (hat : a ≤ t) :
-    Summable (fun i : TensorEigenIdx00 g =>
+    Summable (fun i : TensorEigenIdx g 0 0 =>
       Real.exp (-(2 * TensorEigenIdx.lambda (I := I) (M := M) i * t)) *
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ N) := by
   classical
@@ -1083,7 +569,7 @@ private lemma summable_exp_mul_pow
   have hp_le : p ≤ (q : ℝ) := by
     dsimp [q]
     exact_mod_cast Nat.le_ceil p
-  have htail_q : Summable (fun i : TensorEigenIdx00 g =>
+  have htail_q : Summable (fun i : TensorEigenIdx g 0 0 =>
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ))) := by
     refine Summable.of_nonneg_of_le
       (fun i => Real.rpow_nonneg
@@ -1092,12 +578,12 @@ private lemma summable_exp_mul_pow
     exact Real.rpow_le_rpow_of_exponent_le
       (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (neg_le_neg hp_le)
   obtain ⟨C, hC0, hbdd⟩ := exists_pow_add_mul_exp_neg_mul_bddAbove a ha (N + q)
-  have hnonneg : ∀ i : TensorEigenIdx00 g,
+  have hnonneg : ∀ i : TensorEigenIdx g 0 0,
       0 ≤ Real.exp (-(2 * TensorEigenIdx.lambda (I := I) (M := M) i * t)) *
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ N :=
     fun i => mul_nonneg (Real.exp_pos _).le
       (pow_nonneg (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) N)
-  have hle : ∀ i : TensorEigenIdx00 g,
+  have hle : ∀ i : TensorEigenIdx g 0 0,
       Real.exp (-(2 * TensorEigenIdx.lambda (I := I) (M := M) i * t)) *
           (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ N ≤
         C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)) := by
@@ -1158,7 +644,7 @@ private lemma summable_exp_mul_pow
       exact mul_le_mul_of_nonneg_right hb
         (Real.rpow_nonneg (by linarith) (-(q : ℝ)))
     exact le_trans hstep1 (le_trans hstep2.le (le_trans hstep3.le hstep4))
-  have hsum_maj : Summable (fun i : TensorEigenIdx00 g =>
+  have hsum_maj : Summable (fun i : TensorEigenIdx g 0 0 =>
       C * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ))) :=
     htail_q.mul_left C
   exact Summable.of_norm_bounded hsum_maj (fun i => by
@@ -1170,7 +656,7 @@ private lemma summable_abs_scalarHeatCoeff_mul_hsWeight
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
     (htail : EigenvalueTailSummable g 0 0)
     {a t : ℝ} (ha : 0 < a) (hat : a ≤ t) :
-    Summable (fun i : TensorEigenIdx00 g =>
+    Summable (fun i : TensorEigenIdx g 0 0 =>
       |scalarHeatCoeff (I := I) (M := M) g u₀ i t| *
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
           (((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) / 2)) := by
@@ -1178,21 +664,21 @@ private lemma summable_abs_scalarHeatCoeff_mul_hsWeight
   let N₀ : ℕ := Module.finrank ℝ E / 2 + 1
   let σ : ℝ := (N₀ : ℝ)
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0
-  let d : TensorEigenIdx00 g → ℝ := fun i =>
+  let d : TensorEigenIdx g 0 0 → ℝ := fun i =>
     tensorL2Coeff (I := I) (M := M) hc u₀ i
-  let w : TensorEigenIdx00 g → ℝ := fun i =>
+  let w : TensorEigenIdx g 0 0 → ℝ := fun i =>
     (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)
-  have hw2_sq (i : TensorEigenIdx00 g) : (w i) ^ 2 =
+  have hw2_sq (i : TensorEigenIdx g 0 0) : (w i) ^ 2 =
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ σ := by
     dsimp [w]
     rw [rpow_sq_eq (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (σ / 2)]
     congr 1
     ring
-  have hd2 : Summable (fun i : TensorEigenIdx00 g => (d i) ^ 2) := by
-    change Summable (fun i : TensorEigenIdx00 g =>
+  have hd2 : Summable (fun i : TensorEigenIdx g 0 0 => (d i) ^ 2) := by
+    change Summable (fun i : TensorEigenIdx g 0 0 =>
       (tensorL2Coeff (I := I) (M := M) hc u₀ i) ^ 2)
     exact tensorL2Coeff_summable_sq (I := I) (M := M) hc u₀
-  have hw2 : Summable (fun i : TensorEigenIdx00 g =>
+  have hw2 : Summable (fun i : TensorEigenIdx g 0 0 =>
       Real.exp (-(2 * TensorEigenIdx.lambda (I := I) (M := M) i * t)) * (w i) ^ 2) := by
     have hsum := summable_exp_mul_pow (I := I) (M := M) g htail N₀ ha hat
     exact Summable.congr hsum (fun i => by
@@ -1200,19 +686,19 @@ private lemma summable_abs_scalarHeatCoeff_mul_hsWeight
       congr 1
       dsimp [σ]
       rw [Real.rpow_natCast])
-  have hsum2 : Summable (fun i : TensorEigenIdx00 g =>
+  have hsum2 : Summable (fun i : TensorEigenIdx g 0 0 =>
       ((d i) ^ 2 + Real.exp (-(2 * TensorEigenIdx.lambda (I := I) (M := M) i * t)) *
         (w i) ^ 2) / 2) :=
     (hd2.add hw2).div_const 2
   have hAMGM (a b : ℝ) : a * b ≤ (a ^ 2 + b ^ 2) / 2 := by
     nlinarith only [sq_nonneg (a - b)]
-  have hc_abs (i : TensorEigenIdx00 g) :
+  have hc_abs (i : TensorEigenIdx g 0 0) :
       |scalarHeatCoeff (I := I) (M := M) g u₀ i t| =
         Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) * |d i| := by
     unfold scalarHeatCoeff
     rw [abs_mul]
     rw [abs_of_nonneg (Real.exp_pos _).le]
-  have hmain (i : TensorEigenIdx00 g) :
+  have hmain (i : TensorEigenIdx g 0 0) :
       |scalarHeatCoeff (I := I) (M := M) g u₀ i t| * w i ≤
         ((d i) ^ 2 + Real.exp (-(2 * TensorEigenIdx.lambda (I := I) (M := M) i * t)) *
           (w i) ^ 2) / 2 := by
@@ -1237,230 +723,91 @@ private lemma summable_abs_scalarHeatCoeff_mul_hsWeight
       (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (σ / 2)))
     hmain hsum2
 
-theorem scalarHeatCoeff_eq_inner_slice
-    (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
-    (htail : EigenvalueTailSummable g 0 0)
-    {a b : ℝ} (hab : a < b) (ha : 0 < a)
-    {t : ℝ} (ht : t ∈ Set.Icc a b) (j : TensorEigenIdx00 g) :
-    ⟪scalarEigenFunctionLp g j,
-        smoothToLp (I := I) (M := M) g (scalarHeatFlowSliceTensor g u₀ htail hab ha ht)⟫_ℝ =
-      scalarHeatCoeff (I := I) (M := M) g u₀ j t := by
+private lemma scalarSpecCoeff_eq_inner
+    (g : SmoothRiemannianMetric I M)
+    (c : TensorEigenIdx g 0 0 → ℝ)
+    (slice : SmoothScalar g)
+    (hslice : ∀ x : M, slice.toFun x =
+      ∑' i : TensorEigenIdx g 0 0, c i * (scalarEigenFunction g i).toFun x)
+    (hc_sum : Summable (fun i : TensorEigenIdx g 0 0 =>
+      |c i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
+        (((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) / 2)))
+    (j : TensorEigenIdx g 0 0) :
+    ⟪scalarEigenFunctionLp g j, smoothToLp (I := I) (M := M) g slice⟫_ℝ = c j := by
   classical
-  let c : TensorEigenIdx00 g → ℝ := fun i => scalarHeatCoeff (I := I) (M := M) g u₀ i t
   let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
-  let slice : SmoothScalar g := scalarHeatFlowSliceTensor g u₀ htail hab ha ht
   let φj : SmoothScalar g := scalarEigenFunction g j
   set μ := riemannianVolumeMeasure (I := I) (M := M) g
   have : MeasureTheory.IsFiniteMeasure μ :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
+  let F : TensorEigenIdx g 0 0 → M → ℝ := fun i x =>
+    c i * (φj.toFun x * (scalarEigenFunction g i).toFun x)
+  have hF_cont (i : TensorEigenIdx g 0 0) : Continuous (F i) := by
+    dsimp [F]
+    exact (continuous_const.mul
+      ((φj.smooth.continuous).mul (scalarEigenFunction g i).smooth.continuous))
+  obtain ⟨C, _, hφ⟩ := scalarEigenFunction_abs_le g
+  let : Countable (TensorEigenIdx g 0 0) :=
+    Parabolic.MaximalRegularity.countable_tensorEigenIdx (tensorResolventL2_isCompactOperator g 0 0)
+  have hg : Integrable (fun x => C * |φj.toFun x|) μ :=
+    ((continuous_const.mul φj.smooth.continuous.abs).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _))
+  have hsum : HasSum (fun i => ∫ x, F i x ∂μ) (∫ x, ∑' i, F i x ∂μ) := by
+    refine hasSum_integral_of_norm_le_mul (f := F)
+      (fun i => (hF_cont i).aestronglyMeasurable) hc_sum hg ?_
+    intro i
+    filter_upwards with x
+    dsimp only [F]
+    rw [Real.norm_eq_abs, abs_mul, abs_mul]
+    refine (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left (hφ i x) (abs_nonneg _)) (abs_nonneg _)).trans_eq ?_
+    ring
+  have horth (i : TensorEigenIdx g 0 0) :
+      ∫ x : M, φj.toFun x * (scalarEigenFunction g i).toFun x ∂μ =
+        if i = j then (1 : ℝ) else 0 := by
+    rw [← smoothToLp_inner_eq_integral_mul g φj (scalarEigenFunction g i)]
+    change ⟪scalarEigenFunctionLp g j, scalarEigenFunctionLp g i⟫_ℝ = _
+    rw [← scalarTensorBasis_apply, ← scalarTensorBasis_apply, real_inner_comm]
+    exact orthonormal_iff_ite.mp (scalarTensorBasis g).orthonormal i j
+  have hsum_eq : (∫ x, ∑' i, F i x ∂μ) = c j := by
+    rw [← hsum.tsum_eq, tsum_eq_single j]
+    · simp [F, integral_const_mul, horth]
+    · intro i hi
+      simp [F, integral_const_mul, horth, hi]
+  change ⟪smoothToLp g φj, smoothToLp g slice⟫_ℝ = _
+  rw [smoothToLp_inner_eq_integral_mul, ← hsum_eq]
+  apply integral_congr_ae
+  filter_upwards with x
+  rw [hslice x, ← tsum_mul_left]
+  exact tsum_congr fun i => by dsimp [F]; ring
+
+theorem scalarHeatCoeff_eq_inner_slice
+    (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
+    (htail : EigenvalueTailSummable g 0 0)
+    {a b : ℝ} (hab : a < b) (ha : 0 < a)
+    {t : ℝ} (ht : t ∈ Set.Icc a b) (j : TensorEigenIdx g 0 0) :
+    ⟪scalarEigenFunctionLp g j,
+        smoothToLp (I := I) (M := M) g (scalarHeatFlowSliceTensor g u₀ htail hab ha ht)⟫_ℝ =
+      scalarHeatCoeff (I := I) (M := M) g u₀ j t := by
+  classical
+  let c : TensorEigenIdx g 0 0 → ℝ := fun i => scalarHeatCoeff (I := I) (M := M) g u₀ i t
+  let slice : SmoothScalar g := scalarHeatFlowSliceTensor g u₀ htail hab ha ht
   have hslice (x : M) : slice.toFun x =
-      ∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x := by
+      ∑' i : TensorEigenIdx g 0 0, c i * (scalarEigenFunction g i).toFun x := by
     dsimp [slice, scalarHeatFlowSliceTensor, scalarHeatFlowTensor, c]
     unfold scalarSpecSum
     rfl
-  let F : TensorEigenIdx00 g → M → ℝ := fun i x =>
-    c i * (φj.toFun x * (scalarEigenFunction g i).toFun x)
-  have hF_cont (i : TensorEigenIdx00 g) : Continuous (F i) := by
-    dsimp [F]
-    exact continuous_const.mul (φj.smooth.continuous.mul
-      (scalarEigenFunction g i).smooth.continuous)
-  have hF_int (i : TensorEigenIdx00 g) : Integrable (F i) μ := by
-    exact Continuous.integrable_of_hasCompactSupport (hF_cont i)
-      (HasCompactSupport.of_compactSpace _)
-  obtain ⟨C0, hC0, hφbdd⟩ := scalarEigenFunction_abs_le (I := I) (M := M) g
-  have hw_nonneg (i : TensorEigenIdx00 g) :
-      0 ≤ (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2) :=
-    Real.rpow_nonneg (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (σ / 2)
-  have hCj : 0 ≤ C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2) :=
-    mul_nonneg hC0 (hw_nonneg j)
-  have hpt (i : TensorEigenIdx00 g) (x : M) :
-      ‖F i x‖ ≤ |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-        (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-    dsimp [F]
-    calc
-      |c i * (φj.toFun x * (scalarEigenFunction g i).toFun x)|
-          = |c i| * |φj.toFun x| * |(scalarEigenFunction g i).toFun x| := by
-            rw [abs_mul, abs_mul]
-            ring
-      _ ≤ |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-            (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-            exact mul_le_mul
-              (mul_le_mul (le_rfl) (hφbdd j x) (abs_nonneg _) (abs_nonneg _))
-              (hφbdd i x) (abs_nonneg _)
-              (mul_nonneg (abs_nonneg _) hCj)
-  have hconst_int (i : TensorEigenIdx00 g) :
-      ∫ x : M, |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-          (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) ∂μ =
-        |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-          (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-          (μ Set.univ).toReal := by
-    rw [MeasureTheory.integral_const]
-    simp [Measure.real, smul_eq_mul]
-    ring
-  have hinteg_bdd (i : TensorEigenIdx00 g) :
-      ∫ x : M, ‖F i x‖ ∂μ ≤
-        |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-          (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-          (μ Set.univ).toReal := by
-    calc
-      ∫ x : M, ‖F i x‖ ∂μ
-          ≤ ∫ x : M, |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-              (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) ∂μ := by
-            exact MeasureTheory.integral_mono (hF_int i).norm (integrable_const _)
-              (fun x => hpt i x)
-      _ = |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-            (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-            (μ Set.univ).toReal := hconst_int i
-  have hsum_norm : Summable (fun i : TensorEigenIdx00 g =>
-      ∫ x : M, ‖F i x‖ ∂μ) := by
-    let K : ℝ := C0 * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-      (μ Set.univ).toReal
-    let B : TensorEigenIdx00 g → ℝ := fun i =>
-      K * (|c i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2))
-    have hK : 0 ≤ K := by
-      dsimp [K]
-      positivity
-    have hB0 : ∀ i : TensorEigenIdx00 g, 0 ≤ B i := by
-      intro i
-      dsimp [B]
-      exact mul_nonneg hK (mul_nonneg (abs_nonneg _) (hw_nonneg i))
-    have hle : ∀ i : TensorEigenIdx00 g, ∫ x : M, ‖F i x‖ ∂μ ≤ B i := by
-      intro i
-      calc
-        ∫ x : M, ‖F i x‖ ∂μ
-            ≤ |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-                (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-                (μ Set.univ).toReal := hinteg_bdd i
-        _ = B i := by
-              dsimp [B, K]
-              ring
-    have hBsum : Summable B := by
-      have hS := summable_abs_scalarHeatCoeff_mul_hsWeight (I := I) (M := M) g u₀ htail ha
-          (Set.mem_Icc.mp ht).1
-      exact Summable.mul_left K (by
-        change Summable (fun i : TensorEigenIdx00 g =>
-          |scalarHeatCoeff (I := I) (M := M) g u₀ i t| *
-            (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2))
-        exact hS)
-    have hg0 : ∀ i : TensorEigenIdx00 g, 0 ≤ ∫ x : M, ‖F i x‖ ∂μ := by
-      intro i
-      exact MeasureTheory.integral_nonneg (fun x => norm_nonneg (F i x))
-    exact Summable.of_nonneg_of_le hg0 hle hBsum
-  have hinter :
-      (∑' i : TensorEigenIdx00 g, ∫ x : M, F i x ∂μ) =
-        ∫ x : M, (∑' i : TensorEigenIdx00 g, F i x) ∂μ :=
-    by
-    have : Countable (TensorEigenIdx00 g) :=
-      DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.countable_tensorEigenIdx
-        (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-    exact MeasureTheory.integral_tsum_of_summable_integral_norm (F := F) hF_int hsum_norm
-  have horth (i : TensorEigenIdx00 g) :
-      ∫ x : M, φj.toFun x * (scalarEigenFunction g i).toFun x ∂μ =
-        if i = j then (1 : ℝ) else 0 := by
-    calc
-      ∫ x : M, φj.toFun x * (scalarEigenFunction g i).toFun x ∂μ
-          = ⟪scalarEigenFunctionLp g j, scalarEigenFunctionLp g i⟫_ℝ := by
-            rw [← smoothToLp_inner_eq_integral_mul (I := I) (M := M) g φj
-              (scalarEigenFunction g i)]
-            rfl
-      _ = ⟪(eigenvectorSmooth g 0 0 j : TensorL2 0 0 g),
-            (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g)⟫_ℝ := by
-            rw [scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g j,
-              scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g i]
-            have h := (tensor00ScalarL2Equiv g).toLinearIsometry.inner_map_map
-              (eigenvectorSmooth g 0 0 j : TensorL2 0 0 g)
-              (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g)
-            exact h
-      _ = tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-            ((eigenvectorSmooth g 0 0 i : TensorL2 0 0 g)) j := by
-            rw [tensorL2Coeff_eq_inner]
-            congr 1
-            exact eigenvectorSmooth00_eq_basis (I := I) (M := M) g j
-      _ = if i = j then (1 : ℝ) else 0 := by
-            simpa [eq_comm] using tensorL2Coeff_eigenvectorSmooth00 (I := I) (M := M) g j i
-  have hmain : ∫ x : M, φj.toFun x * slice.toFun x ∂μ = c j := by
-    calc
-      ∫ x : M, φj.toFun x * slice.toFun x ∂μ
-          = ∫ x : M, φj.toFun x *
-              (∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x) ∂μ := by
-            apply congrArg (MeasureTheory.integral (μ := μ))
-            funext x
-            rw [hslice x]
-      _ = ∫ x : M, (∑' i : TensorEigenIdx00 g, F i x) ∂μ := by
-            congr 1
-            funext x
-            dsimp [F]
-            rw [← tsum_mul_left]
-            apply tsum_congr
-            intro i
-            ring
-      _ = ∑' i : TensorEigenIdx00 g, ∫ x : M, F i x ∂μ := hinter.symm
-      _ = c j := by
-            calc
-              (∑' i : TensorEigenIdx00 g, ∫ x : M, F i x ∂μ)
-                  = ∑' i : TensorEigenIdx00 g, c i *
-                      ∫ x : M, φj.toFun x * (scalarEigenFunction g i).toFun x ∂μ := by
-                    apply tsum_congr
-                    intro i
-                    dsimp [F]
-                    rw [MeasureTheory.integral_const_mul]
-              _ = ∑' i : TensorEigenIdx00 g, c i * (if i = j then (1 : ℝ) else 0) := by
-                    apply tsum_congr
-                    intro i
-                    rw [horth i]
-              _ = c j := by
-                    rw [show (fun i : TensorEigenIdx00 g =>
-                        c i * (if i = j then (1 : ℝ) else 0)) =
-                      fun i : TensorEigenIdx00 g => if i = j then c j else (0 : ℝ) by
-                      funext i
-                      by_cases hij : i = j
-                      · subst hij
-                        simp
-                      · simp [hij]]
-                    exact tsum_ite_eq j (fun _ => c j)
-  calc
-    ⟪scalarEigenFunctionLp g j,
-        smoothToLp (I := I) (M := M) g (scalarHeatFlowSliceTensor g u₀ htail hab ha ht)⟫_ℝ
-        = ∫ x : M, φj.toFun x * slice.toFun x ∂μ := by
-          rw [← smoothToLp_inner_eq_integral_mul (I := I) (M := M) g φj slice]
-          rfl
-    _ = c j := hmain
-    _ = scalarHeatCoeff (I := I) (M := M) g u₀ j t := rfl
+  exact scalarSpecCoeff_eq_inner g c slice hslice
+    (summable_abs_scalarHeatCoeff_mul_hsWeight g u₀ htail ha ht.1) j
 
 theorem scalarHeatCoeff_eq_inner_heatSemigroup
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
-    {t : ℝ} (ht : 0 ≤ t) (j : TensorEigenIdx00 g) :
+    {t : ℝ} (ht : 0 ≤ t) (j : TensorEigenIdx g 0 0) :
     ⟪scalarEigenFunctionLp g j,
         heatSemigroup (I := I) (M := M) g t (tensor00ScalarL2Equiv g u₀)⟫_ℝ =
       scalarHeatCoeff (I := I) (M := M) g u₀ j t := by
-  classical
-  set L := tensor00ScalarL2Equiv g
-  set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0
-  have hL : L (tensorHeatSemigroup g 0 0 t u₀) =
-      heatSemigroup (I := I) (M := M) g t (L u₀) :=
-    tensor00ScalarL2Equiv_tensorHeatSemigroup (I := I) (M := M) g ht u₀
-  calc
-    ⟪scalarEigenFunctionLp g j,
-        heatSemigroup (I := I) (M := M) g t (L u₀)⟫_ℝ
-        = ⟪L (eigenvectorSmooth g 0 0 j : TensorL2 0 0 g),
-            L (tensorHeatSemigroup g 0 0 t u₀)⟫_ℝ := by
-          rw [scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g j]
-          rw [← hL]
-    _ = ⟪(eigenvectorSmooth g 0 0 j : TensorL2 0 0 g),
-          tensorHeatSemigroup g 0 0 t u₀⟫_ℝ := by
-          exact (tensor00ScalarL2Equiv g).toLinearIsometry.inner_map_map
-            (eigenvectorSmooth g 0 0 j : TensorL2 0 0 g) (tensorHeatSemigroup g 0 0 t u₀)
-    _ = tensorL2Coeff (I := I) (M := M) hc (tensorHeatSemigroup g 0 0 t u₀) j := by
-          rw [tensorL2Coeff_eq_inner]
-          congr 1
-          exact eigenvectorSmooth00_eq_basis (I := I) (M := M) g j
-    _ = Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) j) * t) *
-          tensorL2Coeff (I := I) (M := M) hc u₀ j := by
-          exact tensorL2Coeff_tensorHeatSemigroup
-            (I := I) (M := M) g 0 0 ht u₀ j
-    _ = scalarHeatCoeff (I := I) (M := M) g u₀ j t := rfl
+  have hm := (scalarEigenFunctionLp_eigenfunctional g j) t ht (tensor00ScalarL2Equiv g u₀)
+  simpa only [innerSL_apply_apply, inner_scalarEigenFunctionLp_equiv, scalarHeatCoeff] using hm
 
 theorem scalarHeatFlowSliceTensor_toL2_eq_heatSemigroup
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
@@ -1471,34 +818,10 @@ theorem scalarHeatFlowSliceTensor_toL2_eq_heatSemigroup
       heatSemigroup (I := I) (M := M) g t (tensor00ScalarL2Equiv g u₀) := by
   classical
   have ht0 : 0 ≤ t := le_trans (le_of_lt ha) (Set.mem_Icc.mp ht).1
-  have hw1 : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i,
-          smoothToLp (I := I) (M := M) g (scalarHeatFlowSliceTensor g u₀ htail hab ha ht)⟫_ℝ •
-        scalarEigenFunctionLp g i)
-      (smoothToLp (I := I) (M := M) g (scalarHeatFlowSliceTensor g u₀ htail hab ha ht)) :=
-    hasSum_scalarEigenFunctionLp_repr (I := I) (M := M) g
-      (smoothToLp (I := I) (M := M) g (scalarHeatFlowSliceTensor g u₀ htail hab ha ht))
-  have hw2 : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i,
-          heatSemigroup (I := I) (M := M) g t (tensor00ScalarL2Equiv g u₀)⟫_ℝ •
-        scalarEigenFunctionLp g i)
-      (heatSemigroup (I := I) (M := M) g t (tensor00ScalarL2Equiv g u₀)) :=
-    hasSum_scalarEigenFunctionLp_repr (I := I) (M := M) g
-      (heatSemigroup (I := I) (M := M) g t (tensor00ScalarL2Equiv g u₀))
-  have hsame : (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i,
-          smoothToLp (I := I) (M := M) g (scalarHeatFlowSliceTensor g u₀ htail hab ha ht)⟫_ℝ •
-        scalarEigenFunctionLp g i) =
-      (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i,
-          heatSemigroup (I := I) (M := M) g t (tensor00ScalarL2Equiv g u₀)⟫_ℝ •
-        scalarEigenFunctionLp g i) := by
-    funext i
-    rw [scalarHeatCoeff_eq_inner_slice (I := I) (M := M) g u₀ htail hab ha ht i,
-      scalarHeatCoeff_eq_inner_heatSemigroup (I := I) (M := M) g u₀ ht0 i]
-  exact hw1.unique (by
-    rw [hsame]
-    exact hw2)
+  apply ext_scalarEigenFunctionLp g
+  intro i
+  rw [scalarHeatCoeff_eq_inner_slice g u₀ htail hab ha ht i,
+    scalarHeatCoeff_eq_inner_heatSemigroup g u₀ ht0 i]
 
 theorem scalarHeatFlowTensor_hasDerivAt
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
@@ -1515,12 +838,12 @@ theorem scalarHeatFlowTensor_hasDerivAt
   have hU : Set.Icc a b ⊆ Set.Ioi (0 : ℝ) := by
     intro s hs
     exact lt_of_lt_of_le ha (Set.mem_Icc.mp hs).1
-  have hc (i : TensorEigenIdx00 g) :
+  have hc (i : TensorEigenIdx g 0 0) :
       ContDiffOn ℝ (1 : ℕ) (fun s : ℝ => scalarHeatCoeff (I := I) (M := M) g u₀ i s)
         (Set.Ioi (0 : ℝ)) := by
     exact (scalarHeatCoeff_contDiff (I := I) (M := M) g u₀ i (1 : ℕ∞)).contDiffOn
   have hmass : ∀ j : ℕ, j ≤ 1 → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+      ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
         ∀ i t', t' ∈ Set.Icc a b →
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
             (iteratedDeriv j (fun s : ℝ => scalarHeatCoeff (I := I) (M := M) g u₀ i s) t') ^ 2 ≤
@@ -1559,7 +882,7 @@ private lemma summable_abs_scalarHeatCoeff_lambda_mul_hsWeight
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
     (htail : EigenvalueTailSummable g 0 0)
     {a t : ℝ} (ha : 0 < a) (hat : a ≤ t) :
-    Summable (fun i : TensorEigenIdx00 g =>
+    Summable (fun i : TensorEigenIdx g 0 0 =>
       |TensorEigenIdx.lambda (I := I) (M := M) i *
         scalarHeatCoeff (I := I) (M := M) g u₀ i t| *
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
@@ -1568,29 +891,29 @@ private lemma summable_abs_scalarHeatCoeff_lambda_mul_hsWeight
   let N₀ : ℕ := Module.finrank ℝ E / 2 + 1
   let σ : ℝ := (N₀ : ℝ)
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0
-  let d : TensorEigenIdx00 g → ℝ := fun i =>
+  let d : TensorEigenIdx g 0 0 → ℝ := fun i =>
     tensorL2Coeff (I := I) (M := M) hc u₀ i
-  let w : TensorEigenIdx00 g → ℝ := fun i =>
+  let w : TensorEigenIdx g 0 0 → ℝ := fun i =>
     (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)
-  let A : TensorEigenIdx00 g → ℝ := fun i =>
+  let A : TensorEigenIdx g 0 0 → ℝ := fun i =>
     TensorEigenIdx.lambda (I := I) (M := M) i *
       Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i * t) / 2) * |d i|
-  let B : TensorEigenIdx00 g → ℝ := fun i =>
+  let B : TensorEigenIdx g 0 0 → ℝ := fun i =>
     Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i * t) / 2) * w i
   have htpos : 0 < t := lt_of_lt_of_le ha hat
   have hhalf : 0 < t / 2 := half_pos htpos
   have hhat : t / 2 ≤ t := by linarith
-  have hw2_sq (i : TensorEigenIdx00 g) : (w i) ^ 2 =
+  have hw2_sq (i : TensorEigenIdx g 0 0) : (w i) ^ 2 =
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ σ := by
     dsimp [w]
     rw [rpow_sq_eq (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (σ / 2)]
     congr 1
     ring
-  have hd2 : Summable (fun i : TensorEigenIdx00 g => (d i) ^ 2) := by
-    change Summable (fun i : TensorEigenIdx00 g =>
+  have hd2 : Summable (fun i : TensorEigenIdx g 0 0 => (d i) ^ 2) := by
+    change Summable (fun i : TensorEigenIdx g 0 0 =>
       (tensorL2Coeff (I := I) (M := M) hc u₀ i) ^ 2)
     exact tensorL2Coeff_summable_sq (I := I) (M := M) hc u₀
-  have hsumB2 : Summable (fun i : TensorEigenIdx00 g => (B i) ^ 2) := by
+  have hsumB2 : Summable (fun i : TensorEigenIdx g 0 0 => (B i) ^ 2) := by
     have hsum := summable_exp_mul_pow (I := I) (M := M) g htail N₀ hhalf
       (le_rfl : t / 2 ≤ t / 2)
     exact Summable.congr hsum (fun i => by
@@ -1612,7 +935,7 @@ private lemma summable_abs_scalarHeatCoeff_lambda_mul_hsWeight
                 ring
               )
   obtain ⟨Md, hMd0, hlambdabdd⟩ := exists_pow_mul_exp_neg_mul_bddAbove (t / 2) hhalf 2
-  have hlami2 (i : TensorEigenIdx00 g) :
+  have hlami2 (i : TensorEigenIdx g 0 0) :
       TensorEigenIdx.lambda (I := I) (M := M) i ^ 2 *
           Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i * t)) ≤ Md := by
     have h := hlambdabdd (TensorEigenIdx.lambda (I := I) (M := M) i)
@@ -1626,7 +949,7 @@ private lemma summable_abs_scalarHeatCoeff_lambda_mul_hsWeight
             congr 1
             ring
       _ ≤ Md := h
-  have hsumA2 : Summable (fun i : TensorEigenIdx00 g => (A i) ^ 2) := by
+  have hsumA2 : Summable (fun i : TensorEigenIdx g 0 0 => (A i) ^ 2) := by
     refine Summable.of_nonneg_of_le (fun i => sq_nonneg _) ?_ (hd2.mul_left Md)
     intro i
     calc
@@ -1643,7 +966,7 @@ private lemma summable_abs_scalarHeatCoeff_lambda_mul_hsWeight
               (sq_nonneg _) hMd0
   have hAMGM (a b : ℝ) : a * b ≤ (a ^ 2 + b ^ 2) / 2 := by
     nlinarith only [sq_nonneg (a - b)]
-  have hc_abs_lambda (i : TensorEigenIdx00 g) :
+  have hc_abs_lambda (i : TensorEigenIdx g 0 0) :
       |TensorEigenIdx.lambda (I := I) (M := M) i *
           scalarHeatCoeff (I := I) (M := M) g u₀ i t| =
         TensorEigenIdx.lambda (I := I) (M := M) i *
@@ -1654,7 +977,7 @@ private lemma summable_abs_scalarHeatCoeff_lambda_mul_hsWeight
     rw [abs_of_nonneg (Real.exp_pos _).le]
     dsimp [d]
     ring
-  have hprod (i : TensorEigenIdx00 g) :
+  have hprod (i : TensorEigenIdx g 0 0) :
       |TensorEigenIdx.lambda (I := I) (M := M) i *
           scalarHeatCoeff (I := I) (M := M) g u₀ i t| * w i = A i * B i := by
     calc
@@ -1675,7 +998,7 @@ private lemma summable_abs_scalarHeatCoeff_lambda_mul_hsWeight
             rw [hsplit]
             ring
       _ = A i * B i := rfl
-  have hsum2 : Summable (fun i : TensorEigenIdx00 g =>
+  have hsum2 : Summable (fun i : TensorEigenIdx g 0 0 =>
       ((A i) ^ 2 + (B i) ^ 2) / 2) :=
     (hsumA2.add hsumB2).div_const 2
   refine Summable.of_nonneg_of_le
@@ -1703,13 +1026,13 @@ theorem scalarHeatFlowTensorTimeDeriv_contMDiffOn
   have hU : Set.Icc a b ⊆ Set.Ioi (0 : ℝ) := by
     intro s hs
     exact lt_of_lt_of_le ha (Set.mem_Icc.mp hs).1
-  have hc (i : TensorEigenIdx00 g) :
+  have hc (i : TensorEigenIdx g 0 0) :
       ContDiffOn ℝ (N : ℕ) (fun s : ℝ => -TensorEigenIdx.lambda (I := I) (M := M) i *
         scalarHeatCoeff (I := I) (M := M) g u₀ i s) (Set.Ioi (0 : ℝ)) := by
     exact (contDiff_const.mul
       (scalarHeatCoeff_contDiff (I := I) (M := M) g u₀ i (N : ℕ∞))).contDiffOn
   have hmass : ∀ j : ℕ, j ≤ N → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+      ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
         ∀ i t, t ∈ Set.Icc a b →
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
             (iteratedDeriv j (fun s : ℝ => -TensorEigenIdx.lambda (I := I) (M := M) i *
@@ -1826,453 +1149,51 @@ theorem scalarHeatCoeff_lambda_eq_inner_slice
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
     (htail : EigenvalueTailSummable g 0 0)
     {a b : ℝ} (hab : a < b) (ha : 0 < a)
-    {t : ℝ} (ht : t ∈ Set.Icc a b) (j : TensorEigenIdx00 g) :
+    {t : ℝ} (ht : t ∈ Set.Icc a b) (j : TensorEigenIdx g 0 0) :
     ⟪scalarEigenFunctionLp g j,
         smoothToLp (I := I) (M := M) g
           (scalarHeatFlowTimeDerivSliceTensor g u₀ htail hab ha ht)⟫_ℝ =
       -TensorEigenIdx.lambda (I := I) (M := M) j *
         scalarHeatCoeff (I := I) (M := M) g u₀ j t := by
   classical
-  let c : TensorEigenIdx00 g → ℝ := fun i =>
+  let c : TensorEigenIdx g 0 0 → ℝ := fun i =>
     -(TensorEigenIdx.lambda (I := I) (M := M) i *
       scalarHeatCoeff (I := I) (M := M) g u₀ i t)
-  let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
   let slice : SmoothScalar g :=
     scalarHeatFlowTimeDerivSliceTensor g u₀ htail hab ha ht
-  let φj : SmoothScalar g := scalarEigenFunction g j
-  set μ := riemannianVolumeMeasure (I := I) (M := M) g
-  have : MeasureTheory.IsFiniteMeasure μ :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   have hslice (x : M) : slice.toFun x =
-      ∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x := by
+      ∑' i : TensorEigenIdx g 0 0, c i * (scalarEigenFunction g i).toFun x := by
     dsimp [slice, c]
     unfold scalarHeatFlowTimeDerivSliceTensor scalarSpecSum
     apply tsum_congr
     intro i
     congr 1
     ring
-  let F : TensorEigenIdx00 g → M → ℝ := fun i x =>
-    c i * (φj.toFun x * (scalarEigenFunction g i).toFun x)
-  have hF_cont (i : TensorEigenIdx00 g) : Continuous (F i) := by
-    dsimp [F]
-    exact continuous_const.mul (φj.smooth.continuous.mul
-      (scalarEigenFunction g i).smooth.continuous)
-  have hF_int (i : TensorEigenIdx00 g) : Integrable (F i) μ := by
-    exact Continuous.integrable_of_hasCompactSupport (hF_cont i)
-      (HasCompactSupport.of_compactSpace _)
-  obtain ⟨C0, hC0, hφbdd⟩ := scalarEigenFunction_abs_le (I := I) (M := M) g
-  have hw_nonneg (i : TensorEigenIdx00 g) :
-      0 ≤ (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2) :=
-    Real.rpow_nonneg (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (σ / 2)
-  have hCj : 0 ≤ C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2) :=
-    mul_nonneg hC0 (hw_nonneg j)
-  have hpt (i : TensorEigenIdx00 g) (x : M) :
-      ‖F i x‖ ≤ |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-        (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-    dsimp [F]
-    calc
-      |c i * (φj.toFun x * (scalarEigenFunction g i).toFun x)|
-          = |c i| * |φj.toFun x| * |(scalarEigenFunction g i).toFun x| := by
-            rw [abs_mul, abs_mul]
-            ring
-      _ ≤ |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-            (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-            exact mul_le_mul
-              (mul_le_mul (le_rfl) (hφbdd j x) (abs_nonneg _) (abs_nonneg _))
-              (hφbdd i x) (abs_nonneg _)
-              (mul_nonneg (abs_nonneg _) hCj)
-  have hconst_int (i : TensorEigenIdx00 g) :
-      ∫ x : M, |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-          (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) ∂μ =
-        |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-          (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-          (μ Set.univ).toReal := by
-    rw [MeasureTheory.integral_const]
-    simp [Measure.real, smul_eq_mul]
-    ring
-  have hinteg_bdd (i : TensorEigenIdx00 g) :
-      ∫ x : M, ‖F i x‖ ∂μ ≤
-        |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-          (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-          (μ Set.univ).toReal := by
-    calc
-      ∫ x : M, ‖F i x‖ ∂μ
-          ≤ ∫ x : M, |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-              (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) ∂μ := by
-            exact MeasureTheory.integral_mono (hF_int i).norm (integrable_const _)
-              (fun x => hpt i x)
-      _ = |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-            (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-            (μ Set.univ).toReal := hconst_int i
-  have hsum_norm : Summable (fun i : TensorEigenIdx00 g =>
-      ∫ x : M, ‖F i x‖ ∂μ) := by
-    let K : ℝ := C0 * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-      (μ Set.univ).toReal
-    let B : TensorEigenIdx00 g → ℝ := fun i =>
-      K * (|c i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2))
-    have hK : 0 ≤ K := by
-      dsimp [K]
-      positivity
-    have hB0 : ∀ i : TensorEigenIdx00 g, 0 ≤ B i := by
-      intro i
-      dsimp [B]
-      exact mul_nonneg hK (mul_nonneg (abs_nonneg _) (hw_nonneg i))
-    have hle : ∀ i : TensorEigenIdx00 g, ∫ x : M, ‖F i x‖ ∂μ ≤ B i := by
-      intro i
-      calc
-        ∫ x : M, ‖F i x‖ ∂μ
-            ≤ |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-                (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-                (μ Set.univ).toReal := hinteg_bdd i
-        _ = B i := by
-              dsimp [B, K]
-              ring
-    have hBsum : Summable B := by
-      have hS := summable_abs_scalarHeatCoeff_lambda_mul_hsWeight
-        (I := I) (M := M) g u₀ htail ha (Set.mem_Icc.mp ht).1
-      exact Summable.mul_left K (Summable.congr hS (fun i => by
-        dsimp [c]
-        rw [abs_neg]))
-    have hg0 : ∀ i : TensorEigenIdx00 g, 0 ≤ ∫ x : M, ‖F i x‖ ∂μ := by
-      intro i
-      exact MeasureTheory.integral_nonneg (fun x => norm_nonneg (F i x))
-    exact Summable.of_nonneg_of_le hg0 hle hBsum
-  have hinter :
-      (∑' i : TensorEigenIdx00 g, ∫ x : M, F i x ∂μ) =
-        ∫ x : M, (∑' i : TensorEigenIdx00 g, F i x) ∂μ :=
-    by
-    have : Countable (TensorEigenIdx00 g) :=
-      DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.countable_tensorEigenIdx
-        (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-    exact MeasureTheory.integral_tsum_of_summable_integral_norm (F := F) hF_int hsum_norm
-  have horth (i : TensorEigenIdx00 g) :
-      ∫ x : M, φj.toFun x * (scalarEigenFunction g i).toFun x ∂μ =
-        if i = j then (1 : ℝ) else 0 := by
-    calc
-      ∫ x : M, φj.toFun x * (scalarEigenFunction g i).toFun x ∂μ
-          = ⟪scalarEigenFunctionLp g j, scalarEigenFunctionLp g i⟫_ℝ := by
-            rw [← smoothToLp_inner_eq_integral_mul (I := I) (M := M) g φj
-              (scalarEigenFunction g i)]
-            rfl
-      _ = ⟪(eigenvectorSmooth g 0 0 j : TensorL2 0 0 g),
-            (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g)⟫_ℝ := by
-            rw [scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g j,
-              scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g i]
-            have h := (tensor00ScalarL2Equiv g).toLinearIsometry.inner_map_map
-              (eigenvectorSmooth g 0 0 j : TensorL2 0 0 g)
-              (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g)
-            exact h
-      _ = tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-            ((eigenvectorSmooth g 0 0 i : TensorL2 0 0 g)) j := by
-            rw [tensorL2Coeff_eq_inner]
-            congr 1
-            exact eigenvectorSmooth00_eq_basis (I := I) (M := M) g j
-      _ = if i = j then (1 : ℝ) else 0 := by
-            simpa [eq_comm] using tensorL2Coeff_eigenvectorSmooth00 (I := I) (M := M) g j i
-  have hmain : ∫ x : M, φj.toFun x * slice.toFun x ∂μ = c j := by
-    calc
-      ∫ x : M, φj.toFun x * slice.toFun x ∂μ
-          = ∫ x : M, φj.toFun x *
-              (∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x) ∂μ := by
-            apply congrArg (MeasureTheory.integral (μ := μ))
-            funext x
-            rw [hslice x]
-      _ = ∫ x : M, (∑' i : TensorEigenIdx00 g, F i x) ∂μ := by
-            apply congrArg (MeasureTheory.integral (μ := μ))
-            funext x
-            dsimp [F]
-            rw [← tsum_mul_left]
-            apply tsum_congr
-            intro i
-            ring
-      _ = ∑' i : TensorEigenIdx00 g, ∫ x : M, F i x ∂μ := hinter.symm
-      _ = c j := by
-            calc
-              (∑' i : TensorEigenIdx00 g, ∫ x : M, F i x ∂μ)
-                  = ∑' i : TensorEigenIdx00 g, c i *
-                      ∫ x : M, φj.toFun x * (scalarEigenFunction g i).toFun x ∂μ := by
-                    apply tsum_congr
-                    intro i
-                    dsimp [F]
-                    rw [MeasureTheory.integral_const_mul]
-              _ = ∑' i : TensorEigenIdx00 g, c i * (if i = j then (1 : ℝ) else 0) := by
-                    apply tsum_congr
-                    intro i
-                    rw [horth i]
-              _ = c j := by
-                    rw [show (fun i : TensorEigenIdx00 g =>
-                        c i * (if i = j then (1 : ℝ) else 0)) =
-                      fun i : TensorEigenIdx00 g => if i = j then c j else (0 : ℝ) by
-                      funext i
-                      by_cases hij : i = j
-                      · subst hij
-                        simp
-                      · simp [hij]]
-                    exact tsum_ite_eq j (fun _ => c j)
-  calc
-    ⟪scalarEigenFunctionLp g j,
-        smoothToLp (I := I) (M := M) g
-          (scalarHeatFlowTimeDerivSliceTensor g u₀ htail hab ha ht)⟫_ℝ
-        = ∫ x : M, φj.toFun x * slice.toFun x ∂μ := by
-          rw [← smoothToLp_inner_eq_integral_mul (I := I) (M := M) g φj slice]
-          rfl
-    _ = c j := hmain
-    _ = -TensorEigenIdx.lambda (I := I) (M := M) j *
-          scalarHeatCoeff (I := I) (M := M) g u₀ j t := by
-          dsimp [c]
-          ring
+  have h := scalarSpecCoeff_eq_inner g c slice hslice
+    ((summable_abs_scalarHeatCoeff_lambda_mul_hsWeight g u₀ htail ha ht.1).congr
+      (fun i => by dsimp [c]; rw [abs_neg])) j
+  simpa only [c, neg_mul] using h
 
 theorem heatPower_one_inner_eq_lambda_coeff
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
-    {t : ℝ} (ht : 0 < t) (j : TensorEigenIdx00 g) :
+    {t : ℝ} (ht : 0 < t) (j : TensorEigenIdx g 0 0) :
     ⟪scalarEigenFunctionLp g j,
         heatPower (I := I) (M := M) g 1 t (tensor00ScalarL2Equiv g u₀)⟫_ℝ =
       TensorEigenIdx.lambda (I := I) (M := M) j *
         scalarHeatCoeff (I := I) (M := M) g u₀ j t := by
-  classical
-  set L := tensor00ScalarL2Equiv g
-  set v := L u₀
-  set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
-  set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0
-  let lam : EigenIdx (I := I) (M := M) g → ℝ := fun k =>
-    EigenIdx.lambda (I := I) (M := M) k
-  have hdef : heatPower (I := I) (M := M) g 1 t v =
-      ∑' k : EigenIdx (I := I) (M := M) g,
-        (lam k ^ 1 * Real.exp (-(lam k) * t)) • (⟪b k, v⟫_ℝ • b k) := by
-    unfold heatPower
-    rw [dite_eq_right (by norm_num : (1 : ℕ) ≠ 0)]
-    rw [dite_eq_left ht]
-    rfl
-  have hdef' : heatPower (I := I) (M := M) g 1 t v =
-      ∑' k : EigenIdx (I := I) (M := M) g,
-        (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k) := by
-    rw [hdef]
-    apply tsum_congr
-    intro k
-    congr 2
-    · congr 1
-      ring
-  have ht0 : 0 ≤ t := ht.le
-  have hhalf : 0 < t / 2 := half_pos ht
-  obtain ⟨Md, hMd0, hbdd⟩ := exists_pow_mul_exp_neg_mul_bddAbove (t / 2) hhalf 1
-  have hlam_bdd (k : EigenIdx (I := I) (M := M) g) :
-      lam k * Real.exp (-(lam k * t)) ≤ Md := by
-    have h := hbdd (lam k)
-      (DifferentialGeometry.Analysis.Laplacian.Spectral.EigenIdx.lambda_nonneg
-        (I := I) (M := M) k)
-    calc
-      lam k * Real.exp (-(lam k * t))
-          = lam k ^ 1 * Real.exp (-(2 * (t / 2) * lam k)) := by
-            rw [pow_one]
-            congr 1
-            congr 1
-            ring
-      _ ≤ Md := h
-  have hsum : Summable (fun k : EigenIdx (I := I) (M := M) g =>
-      (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k)) := by
-    have h_orthonormal : Orthonormal ℝ b := b.orthonormal
-    have h_orthFam :
-        OrthogonalFamily ℝ (fun _ : EigenIdx (I := I) (M := M) g => ℝ)
-          (fun i => LinearIsometry.toSpanSingleton ℝ
-            (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-            (h_orthonormal.1 i)) :=
-      h_orthonormal.orthogonalFamily
-    let f : EigenIdx (I := I) (M := M) g → ℝ := fun k =>
-      lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ
-    have h_sq : Summable (fun k => (f k) ^ 2) := by
-      refine Summable.of_nonneg_of_le (fun k => sq_nonneg _) ?_
-        ((summable_basis_coeff_sq (I := I) (M := M) g v).mul_left (Md ^ 2))
-      intro k
-      calc
-        (f k) ^ 2 = (lam k * Real.exp (-(lam k * t))) ^ 2 * (⟪b k, v⟫_ℝ) ^ 2 := by
-              dsimp [f]
-              rw [pow_one]
-              ring
-        _ ≤ Md ^ 2 * (⟪b k, v⟫_ℝ) ^ 2 := by
-              have hnn : 0 ≤ lam k * Real.exp (-(lam k * t)) :=
-                mul_nonneg
-                  (DifferentialGeometry.Analysis.Laplacian.Spectral.EigenIdx.lambda_nonneg
-                    (I := I) (M := M) k)
-                  (Real.exp_pos _).le
-              exact mul_le_mul ((sq_le_sq₀ hnn hMd0).mpr (hlam_bdd k)) (le_rfl)
-                (sq_nonneg _) (by positivity)
-    have h_iff := h_orthFam.summable_iff_norm_sq_summable
-      (fun k => lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ)
-    have h_sq_eq : (fun k =>
-        ‖(lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ)‖ ^ 2) =
-        (fun k => (lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ) ^ 2) := by
-      funext k
-      rw [Real.norm_eq_abs, sq_abs]
-    rw [h_sq_eq] at h_iff
-    have h_summable_V : Summable (fun k =>
-        LinearIsometry.toSpanSingleton ℝ
-          (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-          (h_orthonormal.1 k)
-          (lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ)) :=
-      h_iff.mpr (Summable.congr h_sq (fun k => by
-        dsimp [f]))
-    have h_map_eq : (fun k =>
-        LinearIsometry.toSpanSingleton ℝ
-          (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-          (h_orthonormal.1 k)
-          (lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ)) =
-        (fun k => (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k)) := by
-      funext k
-      rw [LinearIsometry.toSpanSingleton_apply]
-      rw [mul_smul]
-    rwa [h_map_eq] at h_summable_V
-  have hsumHP : HasSum (fun k : EigenIdx (I := I) (M := M) g =>
-      (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k))
-      (heatPower (I := I) (M := M) g 1 t v) := by
-    rw [hdef']
-    exact hsum.hasSum
-  let hw_h : laplacianDomain (I := I) (M := M) g :=
-    ⟨smoothToH1Compl (I := I) (M := M) g (scalarEigenFunction g j),
-      smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (scalarEigenFunction g j)⟩
-  have hH1 : H1ComplToLp (I := I) (M := M) g (hw_h : H1Compl g) =
-      scalarEigenFunctionLp g j := by
-    change H1ComplToLp (I := I) (M := M) g
-        (smoothToH1Compl (I := I) (M := M) g (scalarEigenFunction g j)) = _
-    rw [H1ComplToLp_smoothToH1Compl]
-    rfl
-  have hzero_of_ne (k : EigenIdx (I := I) (M := M) g)
-      (hlam : lam k ≠ TensorEigenIdx.lambda (I := I) (M := M) j) :
-      ⟪b k, scalarEigenFunctionLp g j⟫_ℝ = 0 := by
-    have hinner_lap := laplacianOp_inner_eigenbasis (I := I) (M := M) g hw_h k
-    have h1 : ⟪b k, laplacianOp (I := I) (M := M) g hw_h⟫_ℝ =
-        -lam k * ⟪b k, scalarEigenFunctionLp g j⟫_ℝ := by
-      rw [hinner_lap, hH1]
-    have h2 : ⟪b k, laplacianOp (I := I) (M := M) g hw_h⟫_ℝ =
-        -TensorEigenIdx.lambda (I := I) (M := M) j *
-          ⟪b k, scalarEigenFunctionLp g j⟫_ℝ := by
-      change ⟪b k, laplacianOp (I := I) (M := M) g
-          ⟨smoothToH1Compl (I := I) (M := M) g (scalarEigenFunction g j),
-            smoothToH1Compl_mem_laplacianDomain (I := I) (M := M)
-              (scalarEigenFunction g j)⟩⟫_ℝ =
-        -TensorEigenIdx.lambda (I := I) (M := M) j *
-          ⟪b k, scalarEigenFunctionLp g j⟫_ℝ
-      rw [laplacianOp_scalarEigenFunctionLp (I := I) (M := M) g j]
-      simp [inner_smul_right]
-    have hsub : (lam k - TensorEigenIdx.lambda (I := I) (M := M) j) *
-        ⟪b k, scalarEigenFunctionLp g j⟫_ℝ = 0 := by
-      nlinarith only [h1, h2]
-    exact (mul_eq_zero.mp hsub).resolve_left (sub_ne_zero.mpr hlam)
-  have hmatch (k : EigenIdx (I := I) (M := M) g) :
-      lam k * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ * ⟪scalarEigenFunctionLp g j, b k⟫_ℝ =
-        TensorEigenIdx.lambda (I := I) (M := M) j *
-          Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) j * t)) *
-          ⟪b k, v⟫_ℝ * ⟪scalarEigenFunctionLp g j, b k⟫_ℝ := by
-    by_cases hlam : lam k = TensorEigenIdx.lambda (I := I) (M := M) j
-    · rw [hlam]
-    · have hzero : ⟪scalarEigenFunctionLp g j, b k⟫_ℝ = 0 := by
-        rw [real_inner_comm]
-        exact hzero_of_ne k hlam
-      simp [hzero]
-  have hinner_sum : HasSum (fun k : EigenIdx (I := I) (M := M) g =>
-      ⟪scalarEigenFunctionLp g j,
-        (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k)⟫_ℝ)
-      ⟪scalarEigenFunctionLp g j, heatPower (I := I) (M := M) g 1 t v⟫_ℝ :=
-    (innerSL (𝕜 := ℝ) (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-      (scalarEigenFunctionLp g j)).hasSum hsumHP
-  have hsummand (k : EigenIdx (I := I) (M := M) g) :
-      ⟪scalarEigenFunctionLp g j,
-        (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k)⟫_ℝ =
-        lam k * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ *
-          ⟪scalarEigenFunctionLp g j, b k⟫_ℝ := by
-    rw [pow_one]
-    rw [real_inner_smul_right, real_inner_smul_right]
-    ring
-  have hsummand' : (fun k : EigenIdx (I := I) (M := M) g =>
-      ⟪scalarEigenFunctionLp g j,
-        (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k)⟫_ℝ) =
-      (fun k : EigenIdx (I := I) (M := M) g =>
-        TensorEigenIdx.lambda (I := I) (M := M) j *
-          Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) j * t)) *
-          ⟪b k, v⟫_ℝ * ⟪scalarEigenFunctionLp g j, b k⟫_ℝ) := by
-    funext k
-    calc
-      ⟪scalarEigenFunctionLp g j,
-          (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k)⟫_ℝ
-          = lam k * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ *
-              ⟪scalarEigenFunctionLp g j, b k⟫_ℝ := hsummand k
-      _ = TensorEigenIdx.lambda (I := I) (M := M) j *
-            Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) j * t)) *
-            ⟪b k, v⟫_ℝ * ⟪scalarEigenFunctionLp g j, b k⟫_ℝ := hmatch k
-  have hinner_sum' : HasSum (fun k : EigenIdx (I := I) (M := M) g =>
-      TensorEigenIdx.lambda (I := I) (M := M) j *
-        Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) j * t)) *
-        ⟪b k, v⟫_ℝ * ⟪scalarEigenFunctionLp g j, b k⟫_ℝ)
-      ⟪scalarEigenFunctionLp g j, heatPower (I := I) (M := M) g 1 t v⟫_ℝ := by
-    rw [hsummand'] at hinner_sum
-    exact hinner_sum
-  have hcv : ⟪scalarEigenFunctionLp g j, v⟫_ℝ = tensorL2Coeff (I := I) (M := M) hc u₀ j := by
-    have hφ := scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g j
-    calc
-      ⟪scalarEigenFunctionLp g j, v⟫_ℝ
-          = ⟪L (eigenvectorSmooth g 0 0 j : TensorL2 0 0 g), L u₀⟫_ℝ := by
-            rw [hφ]
-      _ = ⟪(eigenvectorSmooth g 0 0 j : TensorL2 0 0 g), u₀⟫_ℝ := by
-            exact (tensor00ScalarL2Equiv g).toLinearIsometry.inner_map_map
-              (eigenvectorSmooth g 0 0 j : TensorL2 0 0 g) u₀
-      _ = tensorL2Coeff (I := I) (M := M) hc u₀ j := by
-            rw [tensorL2Coeff_eq_inner]
-            congr 1
-            exact eigenvectorSmooth00_eq_basis (I := I) (M := M) g j
-  have hrepr : HasSum (fun k : EigenIdx (I := I) (M := M) g =>
-      ⟪b k, v⟫_ℝ * ⟪scalarEigenFunctionLp g j, b k⟫_ℝ)
-      ⟪scalarEigenFunctionLp g j, v⟫_ℝ := by
-    have hb := b.hasSum_repr v
-    have hb' : HasSum (fun k : EigenIdx (I := I) (M := M) g =>
-        ⟪scalarEigenFunctionLp g j, b.repr v k • b k⟫_ℝ)
-        ⟪scalarEigenFunctionLp g j, v⟫_ℝ :=
-      (innerSL (𝕜 := ℝ) (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-        (scalarEigenFunctionLp g j)).hasSum hb
-    have hsame : (fun k : EigenIdx (I := I) (M := M) g =>
-        ⟪scalarEigenFunctionLp g j, b.repr v k • b k⟫_ℝ) =
-        (fun k : EigenIdx (I := I) (M := M) g =>
-          ⟪b k, v⟫_ℝ * ⟪scalarEigenFunctionLp g j, b k⟫_ℝ) := by
-      funext k
-      rw [HilbertBasis.repr_apply_apply]
-      rw [real_inner_smul_right]
-    rwa [hsame] at hb'
-  let e' : ℝ := Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) j * t))
-  have hinner_sum'' : HasSum (fun k : EigenIdx (I := I) (M := M) g =>
-      (⟪b k, v⟫_ℝ * ⟪scalarEigenFunctionLp g j, b k⟫_ℝ) •
-        (TensorEigenIdx.lambda (I := I) (M := M) j * e'))
-      ⟪scalarEigenFunctionLp g j, heatPower (I := I) (M := M) g 1 t v⟫_ℝ := by
-    refine HasSum.congr_fun hinner_sum' ?_
-    intro k
-    simp [e', smul_eq_mul]
-    ring_nf
-  have htarget :
-      ⟪scalarEigenFunctionLp g j, heatPower (I := I) (M := M) g 1 t v⟫_ℝ =
-        ⟪scalarEigenFunctionLp g j, v⟫_ℝ •
-          (TensorEigenIdx.lambda (I := I) (M := M) j * e') :=
-    hinner_sum''.unique (hrepr.smul_const
-      (TensorEigenIdx.lambda (I := I) (M := M) j * e'))
-  calc
-    ⟪scalarEigenFunctionLp g j,
-        heatPower (I := I) (M := M) g 1 t (L u₀)⟫_ℝ
-        = ⟪scalarEigenFunctionLp g j, v⟫_ℝ •
-            (TensorEigenIdx.lambda (I := I) (M := M) j * e') := htarget
-    _ = TensorEigenIdx.lambda (I := I) (M := M) j *
-          Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) j * t)) *
-          tensorL2Coeff (I := I) (M := M) hc u₀ j := by
-          rw [hcv]
-          rw [smul_eq_mul]
-          change tensorL2Coeff (I := I) (M := M) hc u₀ j *
-              (TensorEigenIdx.lambda (I := I) (M := M) j *
-                Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) j * t))) =
-            TensorEigenIdx.lambda (I := I) (M := M) j *
-              Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) j * t)) *
-              tensorL2Coeff (I := I) (M := M) hc u₀ j
-          ring_nf
-    _ = TensorEigenIdx.lambda (I := I) (M := M) j *
-          scalarHeatCoeff (I := I) (M := M) g u₀ j t := by
-          unfold scalarHeatCoeff
-          ring_nf
+  let b := resolventHilbertEigenbasisSigma g
+  let lam := TensorEigenIdx.lambda j
+  have hv : heatSemigroup g 1 (scalarEigenFunctionLp g j) =
+      Real.exp (-lam) • scalarEigenFunctionLp g j := by
+    rw [heatSemigroup_apply_scalarEigenFunctionLp g j zero_le_one, mul_one]
+  have he : heatPower g 1 t (scalarEigenFunctionLp g j) =
+      (lam ^ 1 * Real.exp (-lam * t)) • scalarEigenFunctionLp g j :=
+    b.heatPower_apply_of_heatSemigroup_eigenvector (fun i => EigenIdx.lambda_nonneg i) hv 1 ht
+  have hsym : IsSelfAdjoint (heatPower g 1 t) :=
+    b.heatPower_isSelfAdjoint (fun i => EigenIdx.lambda_nonneg i) 1 ht
+  rw [← hsym.isSymmetric.apply_clm, he, real_inner_smul_left, inner_scalarEigenFunctionLp_equiv,
+    pow_one, mul_assoc]
+  rfl
 
 theorem scalarHeatFlowTimeDerivSliceTensor_toL2_eq_neg_heatPower
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
@@ -2284,40 +1205,10 @@ theorem scalarHeatFlowTimeDerivSliceTensor_toL2_eq_neg_heatPower
       -(heatPower (I := I) (M := M) g 1 t (tensor00ScalarL2Equiv g u₀)) := by
   classical
   have ht0 : 0 < t := lt_of_lt_of_le ha (Set.mem_Icc.mp ht).1
-  have hw1 : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i,
-          smoothToLp (I := I) (M := M) g
-            (scalarHeatFlowTimeDerivSliceTensor g u₀ htail hab ha ht)⟫_ℝ •
-        scalarEigenFunctionLp g i)
-      (smoothToLp (I := I) (M := M) g
-        (scalarHeatFlowTimeDerivSliceTensor g u₀ htail hab ha ht)) :=
-    hasSum_scalarEigenFunctionLp_repr (I := I) (M := M) g
-      (smoothToLp (I := I) (M := M) g
-        (scalarHeatFlowTimeDerivSliceTensor g u₀ htail hab ha ht))
-  have hw2 : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i,
-          -(heatPower (I := I) (M := M) g 1 t (tensor00ScalarL2Equiv g u₀))⟫_ℝ •
-        scalarEigenFunctionLp g i)
-      (-(heatPower (I := I) (M := M) g 1 t (tensor00ScalarL2Equiv g u₀))) :=
-    hasSum_scalarEigenFunctionLp_repr (I := I) (M := M) g
-      (-(heatPower (I := I) (M := M) g 1 t (tensor00ScalarL2Equiv g u₀)))
-  have hsame : (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i,
-          smoothToLp (I := I) (M := M) g
-            (scalarHeatFlowTimeDerivSliceTensor g u₀ htail hab ha ht)⟫_ℝ •
-        scalarEigenFunctionLp g i) =
-      (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i,
-          -(heatPower (I := I) (M := M) g 1 t (tensor00ScalarL2Equiv g u₀))⟫_ℝ •
-        scalarEigenFunctionLp g i) := by
-    funext i
-    rw [scalarHeatCoeff_lambda_eq_inner_slice (I := I) (M := M) g u₀ htail hab ha ht i]
-    rw [inner_neg_right]
-    rw [heatPower_one_inner_eq_lambda_coeff (I := I) (M := M) g u₀ ht0 i]
-    ring_nf
-  exact hw1.unique (by
-    rw [hsame]
-    exact hw2)
+  apply ext_scalarEigenFunctionLp g
+  intro i
+  rw [scalarHeatCoeff_lambda_eq_inner_slice g u₀ htail hab ha ht i, inner_neg_right,
+    heatPower_one_inner_eq_lambda_coeff g u₀ ht0 i, neg_mul]
 
 theorem scalarHeatFlowSliceTensor_laplacian_toL2_eq_neg_heatPower
     (g : SmoothRiemannianMetric I M) (u₀ : TensorL2 0 0 g)
@@ -2350,7 +1241,7 @@ theorem scalarHeatFlowSliceTensor_laplacian_toL2_eq_neg_heatPower
       (I := I) (M := M) g 0 ht0 (tensor00ScalarL2Equiv g u₀)
   have hdom : u_dom = heat_dom := by
     apply Subtype.ext
-    exact H1ComplToLp_injective_on_laplacianDomain (I := I) (M := M) g
+    exact H1ComplToLp_injective (I := I) (M := M) g
       (hu_dom_lp.trans hheat_dom_lp.symm)
   have hu_laplacian : laplacianOp (I := I) (M := M) g u_dom =
       -(heatPower (I := I) (M := M) g 1 t (tensor00ScalarL2Equiv g u₀)) := by
@@ -2465,28 +1356,16 @@ theorem scalarHeatFlow_slice_contMDiff
 theorem scalarHeatFlowTensor_zero_apply
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g) (x : M) :
     scalarHeatFlowTensor g (SmoothCcTensor.toL2 (scalarCcLift g u₀)) 0 x = u₀.toFun x := by
-  classical
-  set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0
-  calc
-    scalarHeatFlowTensor g (SmoothCcTensor.toL2 (scalarCcLift g u₀)) 0 x
-        = scalarSpecSum (I := I) (M := M) g
-            (fun i _ => tensorL2Coeff (I := I) (M := M) hc
-              (SmoothCcTensor.toL2 (scalarCcLift g u₀)) i) 0 x := by
-          dsimp [scalarHeatFlowTensor, scalarHeatCoeff]
-          unfold scalarSpecSum
-          apply tsum_congr
-          intro i
-          simp
-    _ = TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) (scalarCcLift g u₀).toSection x := by
-          exact congrFun (scalarSpec_cc (I := I) (M := M) g (scalarCcLift g u₀)) x
-    _ = u₀.toFun x := by
-          exact congrFun (congrArg SmoothScalar.toFun
-            (scalar0Cc_scalarCcLift (I := I) (M := M) g u₀)) x
+  unfold scalarHeatFlowTensor
+  refine scalarSpecSum_eq_of_smooth g _ u₀ 0 ?_ x
+  intro i
+  rw [inner_scalarEigenFunctionLp_smooth]
+  simp [scalarHeatCoeff]
 
 private lemma summable_abs_tensorL2Coeff_mul_hsWeight_of_smooth
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g)
     (htail : EigenvalueTailSummable g 0 0) :
-    Summable (fun i : TensorEigenIdx00 g =>
+    Summable (fun i : TensorEigenIdx g 0 0 =>
       |tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
         (SmoothCcTensor.toL2 (scalarCcLift g u₀)) i| *
@@ -2496,23 +1375,23 @@ private lemma summable_abs_tensorL2Coeff_mul_hsWeight_of_smooth
   let N₀ : ℕ := Module.finrank ℝ E / 2 + 1
   let σ : ℝ := (N₀ : ℝ)
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0
-  let d : TensorEigenIdx00 g → ℝ := fun i =>
+  let d : TensorEigenIdx g 0 0 → ℝ := fun i =>
     tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 (scalarCcLift g u₀)) i
   obtain ⟨p, hp, htail_p⟩ := htail
-  have htail_p2 : Summable (fun i : TensorEigenIdx00 g =>
+  have htail_p2 : Summable (fun i : TensorEigenIdx g 0 0 =>
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p)) := htail_p
-  have hsmooth : Summable (fun i : TensorEigenIdx00 g =>
+  have hsmooth : Summable (fun i : TensorEigenIdx g 0 0 =>
       tensorSobolevWeight (I := I) (M := M) i (σ + p) * (d i) ^ 2) := by
     let S : SmoothCcTensor g 0 0 := scalarCcLift g u₀
     let V : TensorHs (I := I) (M := M) g 0 0 (σ + p) :=
       ccTensorToHs (I := I) (M := M) g 0 (σ + p) S
-    have hcoeff (i : TensorEigenIdx00 g) : (V.coeff i) = d i := by
+    have hcoeff (i : TensorEigenIdx g 0 0) : (V.coeff i) = d i := by
       dsimp [V, S, d]
     exact Summable.congr V.weighted_summable (fun i => by
       rw [hcoeff i])
   have hAMGM (a b : ℝ) : a * b ≤ (a ^ 2 + b ^ 2) / 2 := by
     nlinarith only [sq_nonneg (a - b)]
-  have hmain (i : TensorEigenIdx00 g) :
+  have hmain (i : TensorEigenIdx g 0 0) :
       |d i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2) ≤
         (tensorSobolevWeight (I := I) (M := M) i (σ + p) * (d i) ^ 2 +
           (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p)) / 2 := by
@@ -2538,7 +1417,7 @@ private lemma summable_abs_tensorL2Coeff_mul_hsWeight_of_smooth
             congr 1
             · ring_nf
             · ring_nf
-  have hb : Summable (fun i : TensorEigenIdx00 g =>
+  have hb : Summable (fun i : TensorEigenIdx g 0 0 =>
       (tensorSobolevWeight (I := I) (M := M) i (σ + p) * (d i) ^ 2 +
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p)) / 2) :=
     (hsmooth.add htail_p2).div_const 2
@@ -2557,28 +1436,28 @@ theorem scalarHeatFlowTensor_smoothInitial_continuousOn_closed
   let N₀ : ℕ := Module.finrank ℝ E / 2 + 1
   let σ : ℝ := (N₀ : ℝ)
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0
-  let d : TensorEigenIdx00 g → ℝ := fun i =>
+  let d : TensorEigenIdx g 0 0 → ℝ := fun i =>
     tensorL2Coeff (I := I) (M := M) hc (SmoothCcTensor.toL2 (scalarCcLift g u₀)) i
   obtain ⟨C0, hC0, hφbdd⟩ := scalarEigenFunction_abs_le (I := I) (M := M) g
-  let u : TensorEigenIdx00 g → ℝ := fun i =>
+  let u : TensorEigenIdx g 0 0 → ℝ := fun i =>
     C0 * (|d i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2))
   have hu_sum : Summable u := by
     have hsum := summable_abs_tensorL2Coeff_mul_hsWeight_of_smooth
       (I := I) (M := M) g u₀ htail
     exact Summable.mul_left C0 (by
-      change Summable (fun i : TensorEigenIdx00 g =>
+      change Summable (fun i : TensorEigenIdx g 0 0 =>
         |d i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2))
       exact hsum)
-  let f : TensorEigenIdx00 g → ℝ × M → ℝ := fun i q =>
+  let f : TensorEigenIdx g 0 0 → ℝ × M → ℝ := fun i q =>
     Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * q.1) *
       d i * (scalarEigenFunction g i).toFun q.2
-  have hf_cont (i : TensorEigenIdx00 g) :
+  have hf_cont (i : TensorEigenIdx g 0 0) :
       ContinuousOn (f i) (Set.Icc 0 T ×ˢ Set.univ) := by
     dsimp [f]
     exact ((((Real.continuous_exp.comp (continuous_const.mul continuous_fst)).mul
         continuous_const).mul
         ((scalarEigenFunction g i).smooth.continuous.comp continuous_snd))).continuousOn
-  have hfu (i : TensorEigenIdx00 g) (q : ℝ × M) (hq : q ∈ Set.Icc 0 T ×ˢ Set.univ) :
+  have hfu (i : TensorEigenIdx g 0 0) (q : ℝ × M) (hq : q ∈ Set.Icc 0 T ×ˢ Set.univ) :
       ‖f i q‖ ≤ u i := by
     dsimp [f, u]
     have ht0 : 0 ≤ q.1 := (Set.mem_Icc.mp hq.1).1
@@ -2752,12 +1631,7 @@ theorem scalarHeatFlowTensorSmoothInitialSlice_toL2_eq_heatSemigroup
       Set.mem_Icc.mpr ⟨(half_lt_self htpos).le, (Set.mem_Icc.mp ht).2⟩
     have hslice := scalarHeatFlowSliceTensor_toL2_eq_heatSemigroup (I := I) (M := M) g
       (SmoothCcTensor.toL2 (scalarCcLift g u₀)) htail hεT hε ht'
-    have hU : tensor00ScalarL2Equiv g (SmoothCcTensor.toL2 (scalarCcLift g u₀)) =
-        smoothToLp (I := I) (M := M) g u₀ := by
-      change tensor00ToScalarL2 g (SmoothCcTensor.toL2 (scalarCcLift g u₀)) =
-        smoothToLp (I := I) (M := M) g u₀
-      rw [tensor00ToScalarL2_toL2]
-      exact scalar0ToLp_scalarCcLift (I := I) (M := M) g u₀
+    have hU := tensor00ScalarL2Equiv_scalarCcLift g u₀
     have hsame : scalarHeatFlowTensorSmoothInitialSlice g u₀ htail ht =
         scalarHeatFlowSliceTensor g (SmoothCcTensor.toL2 (scalarCcLift g u₀)) htail hεT hε ht' := by
       apply SmoothScalar.ext
@@ -2912,33 +1786,10 @@ theorem scalarHeatFlowTensor_smoothInitial_mass_invariant
             (μ := riemannianVolumeMeasure (I := I) (M := M) g) u₀.memLp_two] with x hx
           exact hx
 
-private theorem mildSolution_slice_classical_equation_of_smooth_forcing
-    (g : SmoothRiemannianMetric I M)
-    (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ 1 f) {t : ℝ} (ht : 0 < t)
-    (hmass : ∀ k : ℕ,
-      Summable (forcingSpectralMass (I := I) (M := M) g f t k))
-    (hmass_deriv : ∀ k : ℕ,
-      Summable (forcingSpectralMass (I := I) (M := M) g (deriv f) t k))
-    (f_smooth : SmoothScalar g)
-    (hf_smooth : smoothToLp (I := I) (M := M) g f_smooth = f t) :
-    ∃ u_smooth du_smooth : SmoothScalar g,
-      smoothToLp (I := I) (M := M) g u_smooth =
-          mildSolution (I := I) (M := M) g u_0 f t ∧
-        smoothToLp (I := I) (M := M) g du_smooth =
-          -(heatPower (I := I) (M := M) g 1 t u_0) +
-            mildSolution (I := I) (M := M) g (f 0) (deriv f) t ∧
-        du_smooth = u_smooth.laplacian + f_smooth :=
-  let ⟨u_smooth, du_smooth, hu, hdu, heq⟩ :=
-    mildSolution_has_classical_representatives_of_forcingSpectralMass
-      (I := I) (M := M) g u_0 hf ht hmass hmass_deriv f_smooth hf_smooth
-  ⟨u_smooth, du_smooth, hu, hdu, heq⟩
-
 noncomputable def scalarForcingCoeff
     (g : SmoothRiemannianMetric I M)
     (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (i : TensorEigenIdx00 g) (t : ℝ) : ℝ :=
+    (i : TensorEigenIdx g 0 0) (t : ℝ) : ℝ :=
   ⟪scalarEigenFunctionLp g i, f t⟫_ℝ
 
 private lemma scalarForcingCoeff_eq_tensorL2Coeff_of_smoothRep
@@ -2946,51 +1797,18 @@ private lemma scalarForcingCoeff_eq_tensorL2Coeff_of_smoothRep
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     (F : ℝ → SmoothScalar g) {U : Set ℝ}
     (hfF : ∀ t : ℝ, t ∈ U → smoothToLp (I := I) (M := M) g (F t) = f t)
-    (i : TensorEigenIdx00 g) {t : ℝ} (ht : t ∈ U) :
+    (i : TensorEigenIdx g 0 0) {t : ℝ} (ht : t ∈ U) :
     scalarForcingCoeff (I := I) (M := M) g f i t =
       tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
         (SmoothCcTensor.toL2 (scalarCcLift g (F t))) i := by
-  have hU0 : (tensor00ScalarL2Equiv g) (SmoothCcTensor.toL2 (scalarCcLift g (F t))) =
-      smoothToLp (I := I) (M := M) g (F t) := by
-    change tensor00ToScalarL2 g (SmoothCcTensor.toL2 (scalarCcLift g (F t))) =
-      smoothToLp (I := I) (M := M) g (F t)
-    rw [tensor00ToScalarL2_toL2]
-    exact scalar0ToLp_scalarCcLift (I := I) (M := M) g (F t)
-  have hU : (tensor00ScalarL2Equiv g).symm (smoothToLp (I := I) (M := M) g (F t)) =
-      SmoothCcTensor.toL2 (scalarCcLift g (F t)) := by
-    simpa using congrArg (tensor00ScalarL2Equiv g).symm hU0.symm
-  have hmm : ⟪(tensor00ScalarL2Equiv g) (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g),
-        (tensor00ScalarL2Equiv g)
-          ((tensor00ScalarL2Equiv g).symm (smoothToLp (I := I) (M := M) g (F t)))⟫_ℝ =
-      ⟪(eigenvectorSmooth g 0 0 i : TensorL2 0 0 g),
-        (tensor00ScalarL2Equiv g).symm (smoothToLp (I := I) (M := M) g (F t))⟫_ℝ :=
-    (tensor00ScalarL2Equiv g).toLinearIsometry.inner_map_map
-      (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g)
-      ((tensor00ScalarL2Equiv g).symm (smoothToLp (I := I) (M := M) g (F t)))
-  rw [← scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g i] at hmm
-  unfold scalarForcingCoeff
-  rw [show f t = smoothToLp (I := I) (M := M) g (F t) from (hfF t ht).symm]
-  rw [show tensorL2Coeff (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-        (SmoothCcTensor.toL2 (scalarCcLift g (F t))) i =
-      ⟪(eigenvectorSmooth g 0 0 i : TensorL2 0 0 g),
-        SmoothCcTensor.toL2 (scalarCcLift g (F t))⟫_ℝ from by
-        rw [tensorL2Coeff_eq_inner]
-        rw [eigenvectorSmooth00_eq_basis (I := I) (M := M) g i]]
-  rw [show SmoothCcTensor.toL2 (scalarCcLift g (F t)) =
-      (tensor00ScalarL2Equiv g).symm (smoothToLp (I := I) (M := M) g (F t)) from hU.symm]
-  have hmm' : ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g (F t)⟫_ℝ =
-      ⟪(eigenvectorSmooth g 0 0 i : TensorL2 0 0 g),
-        (tensor00ScalarL2Equiv g).symm (smoothToLp (I := I) (M := M) g (F t))⟫_ℝ := by
-    simpa using hmm
-  exact hmm'
+  rw [scalarForcingCoeff, ← hfF t ht, inner_scalarEigenFunctionLp_smooth]
 
 noncomputable def scalarForcedCoeff
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (i : TensorEigenIdx00 g) (t : ℝ) : ℝ :=
+    (i : TensorEigenIdx g 0 0) (t : ℝ) : ℝ :=
   ⟪scalarEigenFunctionLp g i, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ
 
 noncomputable def scalarForcedFlow
@@ -3001,246 +1819,12 @@ noncomputable def scalarForcedFlow
   scalarSpecSum (I := I) (M := M) g
     (fun i s => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x
 
-theorem mildSolution_inner_tensorBasis
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : Continuous f) {t : ℝ} (ht : 0 ≤ t)
-    (i : TensorEigenIdx00 g) :
-    ⟪scalarEigenFunctionLp g i,
-        mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ =
-      Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-        ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ +
-      ∫ s in (0 : ℝ)..t,
-        Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * (t - s)) *
-          ⟪scalarEigenFunctionLp g i, f s⟫_ℝ := by
-  classical
-  set φ : TensorEigenIdx00 g → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    scalarEigenFunctionLp (I := I) (M := M) g
-  set lam_i : ℝ := TensorEigenIdx.lambda (I := I) (M := M) i
-  unfold mildSolution
-  rw [inner_add_right]
-  congr 1
-  · have h_self := heatSemigroup_isSelfAdjoint (I := I) (M := M) g ht
-    have h_sym : (heatSemigroup (I := I) (M := M) g t :
-        (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) →ₗ[ℝ] _).IsSymmetric :=
-      ((ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric
-        (A := heatSemigroup (I := I) (M := M) g t)).mp h_self)
-    have h_swap : ⟪φ i, heatSemigroup (I := I) (M := M) g t u₀⟫_ℝ =
-        ⟪heatSemigroup (I := I) (M := M) g t (φ i), u₀⟫_ℝ :=
-      (h_sym.apply_clm (φ i) u₀).symm
-    rw [h_swap]
-    have h_basis_apply : heatSemigroup (I := I) (M := M) g t (φ i) =
-        Real.exp (-lam_i * t) • φ i := by
-      simpa [φ, lam_i] using heatSemigroup_apply_scalarEigenFunctionLp
-        (I := I) (M := M) g i ht
-    rw [h_basis_apply]
-    rw [real_inner_smul_left]
-  · have h_int := heatSemigroup_apply_f_continuous (I := I) (M := M) g hf t
-    have h_uIcc : Set.uIcc (0 : ℝ) t = Set.Icc 0 t := Set.uIcc_of_le ht
-    rw [← h_uIcc] at h_int
-    have h_intInt : IntervalIntegrable
-        (fun s : ℝ => heatSemigroup (I := I) (M := M) g (t - s) (f s))
-        MeasureTheory.volume 0 t := h_int.intervalIntegrable
-    have h_comm := ContinuousLinearMap.intervalIntegral_comp_comm
-      (μ := MeasureTheory.volume) (a := (0 : ℝ)) (b := t)
-      (innerSL (𝕜 := ℝ)
-        (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (φ i))
-      h_intInt
-    have h_phi_apply : ∀ s,
-        (innerSL (𝕜 := ℝ)
-          (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (φ i))
-            (heatSemigroup (I := I) (M := M) g (t - s) (f s)) =
-          ⟪φ i, heatSemigroup (I := I) (M := M) g (t - s) (f s)⟫_ℝ := by
-      intro s; rfl
-    change ⟪φ i, ∫ s in (0 : ℝ)..t,
-        heatSemigroup (I := I) (M := M) g (t - s) (f s)⟫_ℝ = _
-    rw [show ⟪φ i, ∫ s in (0 : ℝ)..t,
-            heatSemigroup (I := I) (M := M) g (t - s) (f s)⟫_ℝ =
-          (innerSL (𝕜 := ℝ)
-            (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (φ i))
-            (∫ s in (0 : ℝ)..t,
-              heatSemigroup (I := I) (M := M) g (t - s) (f s)) from rfl]
-    rw [← h_comm]
-    have h_pointwise : ∀ s ∈ Set.Icc (0 : ℝ) t,
-        (innerSL (𝕜 := ℝ)
-          (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (φ i))
-            (heatSemigroup (I := I) (M := M) g (t - s) (f s)) =
-          Real.exp (-lam_i * (t - s)) * ⟪φ i, f s⟫_ℝ := by
-      intro s hs
-      have hts_nn : 0 ≤ t - s := sub_nonneg.mpr hs.2
-      rw [h_phi_apply]
-      have h_self := heatSemigroup_isSelfAdjoint (I := I) (M := M) g hts_nn
-      have h_sym : (heatSemigroup (I := I) (M := M) g (t - s) :
-          (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) →ₗ[ℝ] _).IsSymmetric :=
-        ((ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric
-          (A := heatSemigroup (I := I) (M := M) g (t - s))).mp h_self)
-      have h_swap : ⟪φ i, heatSemigroup (I := I) (M := M) g (t - s) (f s)⟫_ℝ =
-          ⟪heatSemigroup (I := I) (M := M) g (t - s) (φ i), f s⟫_ℝ :=
-        (h_sym.apply_clm (φ i) (f s)).symm
-      rw [h_swap]
-      have h_basis_apply : heatSemigroup (I := I) (M := M) g (t - s) (φ i) =
-          Real.exp (-lam_i * (t - s)) • φ i := by
-        simpa [φ, lam_i] using heatSemigroup_apply_scalarEigenFunctionLp
-          (I := I) (M := M) g i hts_nn
-      rw [h_basis_apply, real_inner_smul_left]
-    apply intervalIntegral.integral_congr
-    intro s hs
-    rw [Set.uIcc_of_le ht] at hs
-    exact h_pointwise s hs
-
-private lemma scalarDuhamel_inner_factor
-    (lam : ℝ) {t : ℝ} (h : ℝ → ℝ)
-    (_h_int : IntervalIntegrable (fun s => Real.exp (lam * s) * h s)
-      MeasureTheory.volume 0 t) :
-    ∫ s in (0 : ℝ)..t, Real.exp (-lam * (t - s)) * h s =
-      Real.exp (-lam * t) * ∫ s in (0 : ℝ)..t, Real.exp (lam * s) * h s := by
-  have h_eq : (fun s : ℝ => Real.exp (-lam * (t - s)) * h s) =
-      (fun s : ℝ => Real.exp (-lam * t) * (Real.exp (lam * s) * h s)) := by
-    funext s
-    have hf : Real.exp (-lam * (t - s)) = Real.exp (-lam * t) * Real.exp (lam * s) := by
-      rw [← Real.exp_add]
-      congr 1
-      ring
-    rw [hf]
-    ring
-  rw [h_eq]
-  rw [intervalIntegral.integral_const_mul]
-
-theorem scalarForcedCoeff_hasDerivAt
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : Continuous f) {t : ℝ} (ht : 0 < t)
-    (i : TensorEigenIdx00 g) :
-    HasDerivAt (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-      (-(TensorEigenIdx.lambda (I := I) (M := M) i) *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i t +
-        scalarForcingCoeff (I := I) (M := M) g f i t) t := by
-  classical
-  set φ : TensorEigenIdx00 g → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    scalarEigenFunctionLp (I := I) (M := M) g
-  set lam_i : ℝ := TensorEigenIdx.lambda (I := I) (M := M) i
-  set c_u : ℝ := ⟪φ i, u₀⟫_ℝ
-  set hf_scalar : ℝ → ℝ := fun s => scalarForcingCoeff (I := I) (M := M) g f i s
-  have hf_scalar_cont : Continuous hf_scalar := by
-    dsimp [hf_scalar, scalarForcingCoeff]
-    exact (innerSL (𝕜 := ℝ)
-      (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (φ i)).continuous.comp hf
-  set c1 : ℝ → ℝ := fun s => Real.exp (-lam_i * s) * c_u
-  set G : ℝ → ℝ := fun s => ∫ r in (0 : ℝ)..s, Real.exp (lam_i * r) * hf_scalar r
-  set c2 : ℝ → ℝ := fun s => Real.exp (-lam_i * s) * G s
-  have h_split : ∀ s, 0 ≤ s →
-      scalarForcedCoeff (I := I) (M := M) g u₀ f i s = c1 s + c2 s := by
-    intro s hs
-    have h_form := mildSolution_inner_tensorBasis (I := I) (M := M) g u₀ hf hs i
-    change ⟪φ i, mildSolution (I := I) (M := M) g u₀ f s⟫_ℝ = c1 s + c2 s
-    rw [h_form]
-    have h_int_factor : IntervalIntegrable
-        (fun r => Real.exp (lam_i * r) * hf_scalar r)
-        MeasureTheory.volume 0 s := by
-      have h_cont_factor : Continuous
-          (fun r : ℝ => Real.exp (lam_i * r) * hf_scalar r) :=
-        ((Real.continuous_exp.comp
-          (continuous_const.mul continuous_id)).mul hf_scalar_cont)
-      exact h_cont_factor.intervalIntegrable _ _
-    have h_factored := scalarDuhamel_inner_factor (t := s) lam_i hf_scalar h_int_factor
-    change Real.exp (-lam_i * s) * c_u +
-      ∫ r in (0 : ℝ)..s, Real.exp (-lam_i * (s - r)) * hf_scalar r =
-      c1 s + c2 s
-    rw [h_factored]
-  have h_c1_deriv : HasDerivAt c1 (-lam_i * Real.exp (-lam_i * t) * c_u) t := by
-    have h_lin : HasDerivAt (fun s : ℝ => -lam_i * s) (-lam_i) t := by
-      have := (hasDerivAt_id (𝕜 := ℝ) t).const_mul (-lam_i)
-      simpa using this
-    have h_exp : HasDerivAt (fun s : ℝ => Real.exp (-lam_i * s))
-        (Real.exp (-lam_i * t) * (-lam_i)) t := h_lin.exp
-    have h_mul := h_exp.mul_const c_u
-    have h_eq : Real.exp (-lam_i * t) * (-lam_i) * c_u = -lam_i * Real.exp (-lam_i * t) * c_u := by
-      ring
-    rw [h_eq] at h_mul
-    exact h_mul
-  have h_G_deriv : HasDerivAt G (Real.exp (lam_i * t) * hf_scalar t) t := by
-    have h_cont_integrand : Continuous
-        (fun r : ℝ => Real.exp (lam_i * r) * hf_scalar r) :=
-      ((Real.continuous_exp.comp
-        (continuous_const.mul continuous_id)).mul hf_scalar_cont)
-    have h_intInt :
-        IntervalIntegrable (fun r : ℝ => Real.exp (lam_i * r) * hf_scalar r)
-          MeasureTheory.volume 0 t :=
-      h_cont_integrand.intervalIntegrable 0 t
-    have h_meas : StronglyMeasurableAtFilter
-        (fun r : ℝ => Real.exp (lam_i * r) * hf_scalar r)
-        (𝓝 t) MeasureTheory.volume :=
-      h_cont_integrand.aestronglyMeasurable.stronglyMeasurableAtFilter
-    have h_at_t := h_cont_integrand.continuousAt (x := t)
-    exact intervalIntegral.integral_hasDerivAt_right h_intInt h_meas h_at_t
-  have h_exp_neg_deriv : HasDerivAt (fun s : ℝ => Real.exp (-lam_i * s))
-      (-lam_i * Real.exp (-lam_i * t)) t := by
-    have h_lin : HasDerivAt (fun s : ℝ => -lam_i * s) (-lam_i) t := by
-      have := (hasDerivAt_id (𝕜 := ℝ) t).const_mul (-lam_i)
-      simpa using this
-    have h_exp : HasDerivAt (fun s : ℝ => Real.exp (-lam_i * s))
-        (Real.exp (-lam_i * t) * (-lam_i)) t := h_lin.exp
-    have h_eq : Real.exp (-lam_i * t) * (-lam_i) = -lam_i * Real.exp (-lam_i * t) := by ring
-    rw [h_eq] at h_exp
-    exact h_exp
-  have h_c2_deriv_raw : HasDerivAt c2
-      ((-lam_i * Real.exp (-lam_i * t)) * G t +
-        Real.exp (-lam_i * t) * (Real.exp (lam_i * t) * hf_scalar t)) t :=
-    h_exp_neg_deriv.mul h_G_deriv
-  have h_exp_cancel : Real.exp (-lam_i * t) * Real.exp (lam_i * t) = 1 := by
-    rw [← Real.exp_add]
-    have h_sum : -lam_i * t + lam_i * t = 0 := by ring
-    rw [h_sum, Real.exp_zero]
-  have h_c2_value : c2 t = Real.exp (-lam_i * t) * G t := rfl
-  have h_c2_deriv : HasDerivAt c2 (-lam_i * c2 t + hf_scalar t) t := by
-    have h_target_eq :
-        (-lam_i * Real.exp (-lam_i * t)) * G t +
-          Real.exp (-lam_i * t) * (Real.exp (lam_i * t) * hf_scalar t) =
-        -lam_i * c2 t + hf_scalar t := by
-      rw [h_c2_value]
-      have h_assoc : Real.exp (-lam_i * t) * (Real.exp (lam_i * t) * hf_scalar t) =
-          (Real.exp (-lam_i * t) * Real.exp (lam_i * t)) * hf_scalar t := by ring
-      rw [h_assoc, h_exp_cancel, one_mul]
-      ring
-    rw [← h_target_eq]
-    exact h_c2_deriv_raw
-  have h_c1_value : c1 t = Real.exp (-lam_i * t) * c_u := rfl
-  have h_c1_deriv' : HasDerivAt c1 (-lam_i * c1 t) t := by
-    have h_target_eq : -lam_i * Real.exp (-lam_i * t) * c_u = -lam_i * c1 t := by
-      rw [h_c1_value]; ring
-    rw [← h_target_eq]
-    exact h_c1_deriv
-  have h_sum_deriv : HasDerivAt (fun s => c1 s + c2 s)
-      (-lam_i * c1 t + (-lam_i * c2 t + hf_scalar t)) t :=
-    h_c1_deriv'.add h_c2_deriv
-  have h_target_eq : -lam_i * c1 t + (-lam_i * c2 t + hf_scalar t) =
-      -lam_i * (c1 t + c2 t) + hf_scalar t := by ring
-  rw [h_target_eq] at h_sum_deriv
-  have h_at_t : c1 t + c2 t =
-      scalarForcedCoeff (I := I) (M := M) g u₀ f i t :=
-    (h_split t ht.le).symm
-  rw [h_at_t] at h_sum_deriv
-  have h_pos_nhds : Set.Ioi (0 : ℝ) ∈ 𝓝 t := Ioi_mem_nhds ht
-  have h_eventually_eq :
-      (fun s : ℝ =>
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i s) =ᶠ[𝓝 t]
-      (fun s : ℝ => c1 s + c2 s) := by
-    rw [Filter.eventuallyEq_iff_exists_mem]
-    refine ⟨Set.Ioi (0 : ℝ), h_pos_nhds, ?_⟩
-    intro s hs
-    have hs_nn : 0 ≤ s := le_of_lt hs
-    exact h_split s hs_nn
-  simpa [hf_scalar, scalarForcingCoeff, lam_i, φ] using
-    h_sum_deriv.congr_of_eventuallyEq h_eventually_eq
-
 theorem scalarForcedCoeff_eq_exp_integral
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : Continuous f) {t : ℝ} (ht : 0 ≤ t)
-    (i : TensorEigenIdx00 g) :
+    {U : Set ℝ} (hf : ContinuousOn f U) {t : ℝ} (ht : 0 ≤ t)
+    (hU0t : Set.Icc (0 : ℝ) t ⊆ U) (i : TensorEigenIdx g 0 0) :
     scalarForcedCoeff (I := I) (M := M) g u₀ f i t =
       Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
         ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ +
@@ -3248,41 +1832,29 @@ theorem scalarForcedCoeff_eq_exp_integral
         ∫ s in (0 : ℝ)..t,
           Real.exp (TensorEigenIdx.lambda (I := I) (M := M) i * s) *
             scalarForcingCoeff (I := I) (M := M) g f i s := by
-  classical
-  set lam_i : ℝ := TensorEigenIdx.lambda (I := I) (M := M) i
-  have h_form := mildSolution_inner_tensorBasis (I := I) (M := M) g u₀ hf ht i
-  change ⟪scalarEigenFunctionLp g i, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ =
-    Real.exp (-lam_i * t) * ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ +
-      Real.exp (-lam_i * t) *
-        ∫ s in (0 : ℝ)..t, Real.exp (lam_i * s) *
-          scalarForcingCoeff (I := I) (M := M) g f i s
-  rw [h_form]
-  rw [show (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) *
-          ⟪scalarEigenFunctionLp g i, f s⟫_ℝ) =
-        ∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) *
-          scalarForcingCoeff (I := I) (M := M) g f i s from by
-      apply intervalIntegral.integral_congr
-      intro s hs
-      rfl]
-  have h_int_factor : IntervalIntegrable
-      (fun s => Real.exp (lam_i * s) * scalarForcingCoeff (I := I) (M := M) g f i s)
-      MeasureTheory.volume 0 t := by
-    have h_cont_factor : Continuous
-        (fun s : ℝ => Real.exp (lam_i * s) * scalarForcingCoeff (I := I) (M := M) g f i s) :=
-      ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).mul
-        (by
-          exact (innerSL (𝕜 := ℝ)
-            (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-            (scalarEigenFunctionLp g i)).continuous.comp hf))
-    exact h_cont_factor.intervalIntegrable _ _
-  have h_factored := scalarDuhamel_inner_factor (t := t) lam_i
-    (scalarForcingCoeff (I := I) (M := M) g f i) h_int_factor
-  rw [h_factored]
+  have h := (scalarEigenFunctionLp_eigenfunctional g i).apply_duhamel_factor
+    u₀ ht (hf.mono hU0t)
+  rw [mul_add] at h
+  exact h
+
+theorem scalarForcedCoeff_hasDerivAt
+    (g : SmoothRiemannianMetric I M)
+    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
+    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
+    {t : ℝ} (ht : 0 < t) (hU0t : Set.Icc (0 : ℝ) t ⊆ U)
+    (i : TensorEigenIdx g 0 0) :
+    HasDerivAt (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
+      (-(TensorEigenIdx.lambda (I := I) (M := M) i) *
+        scalarForcedCoeff (I := I) (M := M) g u₀ f i t +
+        scalarForcingCoeff (I := I) (M := M) g f i t) t := by
+  exact (scalarEigenFunctionLp_eigenfunctional g i).hasDerivAt_apply_duhamel
+    u₀ hU hf ⟨ht, hU0t⟩
 
 theorem scalarForcingCoeff_contDiff
     (g : SmoothRiemannianMetric I M)
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {N : ℕ∞} (hf : ContDiff ℝ N f) (i : TensorEigenIdx00 g) :
+    {N : ℕ∞} (hf : ContDiff ℝ N f) (i : TensorEigenIdx g 0 0) :
     ContDiff ℝ N (fun t : ℝ => scalarForcingCoeff (I := I) (M := M) g f i t) := by
   dsimp [scalarForcingCoeff]
   exact (innerSL (𝕜 := ℝ)
@@ -3297,10 +1869,7 @@ private lemma fiberNormSq_jointContinuousOn
     (g : SmoothRiemannianMetric I M) (r sIdx : ℕ)
     (Ψ : ℝ → SmoothCcTensor g r sIdx) (S : Set ℝ)
     {a b : ℝ} (hSI : Set.Icc a b ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r sIdx ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel r sIdx ℝ E)
-        (E := fun z : M => TensorRSSpace r sIdx I z) q.1 ((Ψ q.2).toSection q.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g r sIdx S Ψ) :
     ContinuousOn (fun p : ℝ × M =>
       riemannianFiberNormSq (I := I) (M := M) g r sIdx p.2 ((Ψ p.1).toSection p.2))
       (Set.Icc a b ×ˢ (Set.univ : Set M)) := by
@@ -3445,11 +2014,7 @@ private lemma scalarCcLift_jointContMDiffOn_of_jointSmooth
     {U : Set ℝ}
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel 0 0 ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel 0 0 ℝ E)
-        (E := fun z : M => TensorRSSpace 0 0 I z) q.1
-          ((scalarCcLift g (F q.2)).toSection q.1))
-      ((Set.univ : Set M) ×ˢ U) := by
+    JointlySmoothCcTensorFamily g 0 0 U (fun τ => scalarCcLift g (F τ)) := by
   classical
   let Φ : M × ℝ → TotalSpace (TensorRSModel 0 0 ℝ E) (fun z : M => TensorRSSpace 0 0 I z) :=
     fun q => TotalSpace.mk' (TensorRSModel 0 0 ℝ E)
@@ -3555,16 +2120,9 @@ omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma lift_jets_jointContMDiffOn
     (g : SmoothRiemannianMetric I M) (F : ℝ → SmoothScalar g) {U : Set ℝ} (j : ℕ)
-    (hLift : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel 0 0 ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel 0 0 ℝ E)
-        (E := fun z : M => TensorRSSpace 0 0 I z) q.1
-          ((scalarCcLift g (F q.2)).toSection q.1))
-      ((Set.univ : Set M) ×ˢ U)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel 0 (0 + j) ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel 0 (0 + j) ℝ E)
-        (E := fun z : M => TensorRSSpace 0 (0 + j) I z) q.1
-          ((Analysis.Sobolev.iteratedCovGrad g 0 0 j (scalarCcLift g (F q.2))).toSection q.1))
-      ((Set.univ : Set M) ×ˢ U) := by
+    (hLift : JointlySmoothCcTensorFamily g 0 0 U (fun τ => scalarCcLift g (F τ))) :
+    JointlySmoothCcTensorFamily g 0 (0 + j) U
+      (fun τ => Analysis.Sobolev.iteratedCovGrad g 0 0 j (scalarCcLift g (F τ))) := by
   induction j with
   | zero =>
       simpa using hLift
@@ -3577,19 +2135,12 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma jet_l2Norm_contDiff
     (g : SmoothRiemannianMetric I M) (F : ℝ → SmoothScalar g) (j : ℕ)
     {U : Set ℝ} (a b : ℝ) (hU : Set.Icc a b ⊆ U)
-    (hLift : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel 0 0 ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel 0 0 ℝ E)
-        (E := fun z : M => TensorRSSpace 0 0 I z) q.1
-          ((scalarCcLift g (F q.2)).toSection q.1))
-      ((Set.univ : Set M) ×ˢ U)) :
+    (hLift : JointlySmoothCcTensorFamily g 0 0 U (fun τ => scalarCcLift g (F τ))) :
     ContinuousOn (fun t : ℝ =>
       ‖Analysis.Sobolev.iteratedCovGrad g 0 0 j (scalarCcLift g (F t))‖ ^ 2)
       (Set.Icc a b) := by
-  have hjet : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel 0 (0 + j) ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel 0 (0 + j) ℝ E)
-        (E := fun z : M => TensorRSSpace 0 (0 + j) I z) q.1
-          ((Analysis.Sobolev.iteratedCovGrad g 0 0 j (scalarCcLift g (F q.2))).toSection q.1))
-      ((Set.univ : Set M) ×ˢ U) := by
+  have hjet : JointlySmoothCcTensorFamily g 0 (0 + j) U
+    (fun τ => Analysis.Sobolev.iteratedCovGrad g 0 0 j (scalarCcLift g (F τ))) := by
     induction j with
     | zero => simpa using hLift
     | succ j ih =>
@@ -3609,7 +2160,7 @@ private lemma jet_l2Norm_contDiff
           ((Analysis.Sobolev.iteratedCovGrad g 0 0 j (scalarCcLift g (F t))).toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) := by
     funext t
-    rw [SmoothCcTensor.norm_def, tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq]
+    rw [Analysis.Sobolev.norm_sq_eq_integral_riemannianFiberNormSq]
   rw [hbridge]
   have : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
@@ -3642,7 +2193,7 @@ private lemma forcingCoeff_sq_bdd_of_tensorHsNorm_bdd
     (m q : ℕ) (C : ℝ) (_hC : 0 ≤ C)
     {a b : ℝ} (hU : Set.Icc a b ⊆ U) (hbd : ∀ t ∈ Set.Icc a b,
       ‖ccTensorToHs (I := I) (M := M) g 0 (m + q : ℕ) (scalarCcLift g (F t))‖ ≤ C)
-    (i : TensorEigenIdx00 g) (t : ℝ) (ht : t ∈ Set.Icc a b) :
+    (i : TensorEigenIdx g 0 0) (t : ℝ) (ht : t ∈ Set.Icc a b) :
     tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
       (scalarForcingCoeff (I := I) (M := M) g f i t) ^ 2 ≤
       C ^ 2 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)) := by
@@ -3739,11 +2290,7 @@ private lemma forcingCoeff_sq_bdd_of_tensorHsNorm_bdd
 private lemma tensorHsNorm_uniform_bdd_of_liftJointSmooth
     (g : SmoothRiemannianMetric I M) (F : ℝ → SmoothScalar g) (m : ℕ)
     {U : Set ℝ} {a b : ℝ} (hab : a ≤ b) (hU : Set.Icc a b ⊆ U)
-    (hLift : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel 0 0 ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel 0 0 ℝ E)
-        (E := fun z : M => TensorRSSpace 0 0 I z) q.1
-          ((scalarCcLift g (F q.2)).toSection q.1))
-      ((Set.univ : Set M) ×ˢ U)) :
+    (hLift : JointlySmoothCcTensorFamily g 0 0 U (fun τ => scalarCcLift g (F τ))) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Set.Icc a b,
       ‖ccTensorToHs (I := I) (M := M) g 0 (m : ℝ) (scalarCcLift g (F t))‖ ≤ C := by
   classical
@@ -3784,13 +2331,9 @@ private lemma uniform_forcing_hspace_of_liftJointSmooth
     (F : ℝ → SmoothScalar g) {U : Set ℝ}
     (hfF : ∀ t : ℝ, t ∈ U → smoothToLp (I := I) (M := M) g (F t) = f t)
     {a b : ℝ} (hab : a ≤ b) (hU : Set.Icc a b ⊆ U)
-    (hLift : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel 0 0 ℝ E)) ∞
-      (fun q : M × ℝ => TotalSpace.mk' (TensorRSModel 0 0 ℝ E)
-        (E := fun z : M => TensorRSSpace 0 0 I z) q.1
-          ((scalarCcLift g (F q.2)).toSection q.1))
-      ((Set.univ : Set M) ×ˢ U))
+    (hLift : JointlySmoothCcTensorFamily g 0 0 U (fun τ => scalarCcLift g (F τ)))
     (m : ℕ) :
-    ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+    ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc a b →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (scalarForcingCoeff (I := I) (M := M) g f i t) ^ 2 ≤ Cm i := by
@@ -3800,7 +2343,7 @@ private lemma uniform_forcing_hspace_of_liftJointSmooth
   have hp_le : p ≤ (q : ℝ) := by
     dsimp [q]
     exact_mod_cast Nat.le_ceil p
-  have htail_q : Summable (fun i : TensorEigenIdx00 g =>
+  have htail_q : Summable (fun i : TensorEigenIdx g 0 0 =>
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ))) := by
     refine Summable.of_nonneg_of_le
       (fun i => Real.rpow_nonneg
@@ -3816,223 +2359,6 @@ private lemma uniform_forcing_hspace_of_liftJointSmooth
   exact forcingCoeff_sq_bdd_of_tensorHsNorm_bdd (I := I) (M := M) g F hfF m q C hC hU hbd i t ht
 
 end jointSmoothness
-
-theorem scalarForcedCoeff_contDiffOn
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f) (i : TensorEigenIdx00 g) (N : ℕ) :
-    ContDiffOn ℝ (N : ℕ) (fun t : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i t)
-      (Set.Ioi (0 : ℝ)) := by
-  classical
-  set lam_i : ℝ := TensorEigenIdx.lambda (I := I) (M := M) i
-  set c : ℝ → ℝ := fun t => scalarForcedCoeff (I := I) (M := M) g u₀ f i t
-  set cf : ℝ → ℝ := fun t => scalarForcingCoeff (I := I) (M := M) g f i t
-  have hfcont : Continuous f := hf.continuous
-  have hc_eq : ∀ t ∈ Set.Ioi (0 : ℝ), deriv c t = -lam_i * c t + cf t := by
-    intro t ht
-    have hder := scalarForcedCoeff_hasDerivAt (I := I) (M := M) g u₀ hfcont ht i
-    rw [hder.deriv]
-  have hcf_cd : ∀ N : ℕ, ContDiffOn ℝ (N : ℕ) cf (Set.Ioi (0 : ℝ)) := by
-    intro N
-    have hle : ((N : ℕ∞) : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) :=
-      WithTop.coe_le_coe.mpr (le_top : (N : ℕ∞) ≤ (⊤ : ℕ∞))
-    exact (scalarForcingCoeff_contDiff (I := I) (M := M) g
-      (hf.of_le hle) i).contDiffOn
-  have hmain : ∀ N : ℕ, ContDiffOn ℝ (N : ℕ) c (Set.Ioi (0 : ℝ)) := by
-    intro N
-    induction N with
-    | zero =>
-      have hG_cont : ContinuousOn
-          (fun t : ℝ => ∫ s in (0 : ℝ)..t,
-            Real.exp (lam_i * s) * scalarForcingCoeff (I := I) (M := M) g f i s)
-          (Set.Ioi (0 : ℝ)) := by
-        rw [isOpen_Ioi.continuousOn_iff]
-        intro t ht
-        have h_cf_cont : Continuous cf := by
-          have h_innerCLM := (innerSL (𝕜 := ℝ)
-              (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-              (scalarEigenFunctionLp g i)).continuous
-          have h_eq : (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) =
-              (fun s : ℝ => (innerSL (𝕜 := ℝ)
-                (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-                (scalarEigenFunctionLp g i)) (f s)) := by
-            funext s
-            rw [scalarForcingCoeff, ← innerSL_apply_apply]
-          dsimp [cf]
-          rw [h_eq]
-          exact h_innerCLM.comp hfcont
-        have h_cont_integrand : Continuous
-            (fun s : ℝ => Real.exp (lam_i * s) * cf s) :=
-          ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).mul h_cf_cont)
-        have h_intInt : IntervalIntegrable
-            (fun s : ℝ => Real.exp (lam_i * s) * cf s)
-            MeasureTheory.volume 0 t :=
-          h_cont_integrand.intervalIntegrable 0 t
-        have h_meas : StronglyMeasurableAtFilter
-            (fun s : ℝ => Real.exp (lam_i * s) * cf s)
-            (𝓝 t) MeasureTheory.volume :=
-          h_cont_integrand.aestronglyMeasurable.stronglyMeasurableAtFilter
-        have h_at_t := h_cont_integrand.continuousAt (x := t)
-        exact (intervalIntegral.integral_hasDerivAt_right h_intInt h_meas h_at_t).continuousAt
-      have hc1_cont : ContinuousOn (fun t : ℝ => Real.exp (-lam_i * t) *
-          ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ) (Set.Ioi (0 : ℝ)) := by
-        exact ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).mul
-          continuous_const).continuousOn
-      have hc2_cont : ContinuousOn (fun t : ℝ => Real.exp (-lam_i * t) *
-          ∫ s in (0 : ℝ)..t, Real.exp (lam_i * s) * cf s)
-          (Set.Ioi (0 : ℝ)) := by
-        exact ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn).mul
-          hG_cont
-      have hsum_cont : ContinuousOn (fun t : ℝ =>
-          Real.exp (-lam_i * t) * ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ +
-          Real.exp (-lam_i * t) *
-            ∫ s in (0 : ℝ)..t, Real.exp (lam_i * s) * cf s)
-          (Set.Ioi (0 : ℝ)) :=
-        hc1_cont.add hc2_cont
-      exact (contDiffOn_zero.mpr (hsum_cont.congr (by
-        intro t ht
-        have hF := scalarForcedCoeff_eq_exp_integral (I := I) (M := M) g u₀ hfcont ht.le i
-        dsimp [c, cf, lam_i]
-        rw [hF])))
-    | succ N ih =>
-      have hdiff : DifferentiableOn ℝ c (Set.Ioi (0 : ℝ)) := by
-        intro t ht
-        exact DifferentiableAt.differentiableWithinAt
-          (scalarForcedCoeff_hasDerivAt (I := I) (M := M) g u₀ hfcont ht i).differentiableAt
-      have hdc : ContDiffOn ℝ (N : ℕ)
-          (fun t : ℝ => deriv c t) (Set.Ioi (0 : ℝ)) := by
-        have hcongr : ContDiffOn ℝ (N : ℕ) (fun t : ℝ => -lam_i * c t + cf t)
-            (Set.Ioi (0 : ℝ)) := by
-          exact (((contDiffOn_const : ContDiffOn ℝ (N : ℕ)
-            (fun _ : ℝ => -lam_i) (Set.Ioi (0 : ℝ))).mul ih)).add (hcf_cd N)
-        exact hcongr.congr (fun t ht => hc_eq t ht)
-      change ContDiffOn ℝ (((N : ℕ∞) + 1)) c (Set.Ioi (0 : ℝ))
-      rw [contDiffOn_succ_iff_derivWithin (uniqueDiffOn_Ioi (0 : ℝ))]
-      constructor
-      · exact hdiff
-      · constructor
-        · intro hω
-          simp at hω
-        · refine hdc.congr ?_
-          intro t ht
-          exact derivWithin_of_isOpen (isOpen_Ioi : IsOpen (Set.Ioi (0 : ℝ))) ht
-  exact hmain N
-
-theorem scalarForcingCoeff_iteratedDeriv_fun
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f) (i : TensorEigenIdx00 g) (r : ℕ) :
-    iteratedDeriv r (fun t : ℝ => scalarForcingCoeff (I := I) (M := M) g f i t) =
-      fun t : ℝ => scalarForcingCoeff (I := I) (M := M) g (iteratedDeriv r f) i t := by
-  classical
-  set L : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ] ℝ :=
-    innerSL (𝕜 := ℝ)
-      (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-      (scalarEigenFunctionLp g i)
-  have hfder : ∀ r : ℕ, ContDiff ℝ ∞ (fun t : ℝ => iteratedDeriv r f t) := by
-    intro r
-    simpa [iteratedDeriv_eq_iterate] using ContDiff.iterate_deriv r hf
-  have hL : ∀ r : ℕ, ContDiff ℝ ∞ (fun t : ℝ => L (iteratedDeriv r f t)) := by
-    intro r
-    exact L.contDiff.comp (hfder r)
-  induction r with
-  | zero =>
-    funext t
-    simp [scalarForcingCoeff]
-  | succ r ih =>
-    funext t
-    rw [iteratedDeriv_succ]
-    rw [ih]
-    have hg : HasDerivAt (fun t : ℝ => iteratedDeriv r f t) (iteratedDeriv (r + 1) f t) t := by
-      have hdiff : DifferentiableAt ℝ (fun t : ℝ => iteratedDeriv r f t) t :=
-        (hfder r).differentiable (by norm_num) t
-      rw [iteratedDeriv_succ]
-      exact hdiff.hasDerivAt
-    have hcomp : HasDerivAt (fun t : ℝ => L (iteratedDeriv r f t)) (L (iteratedDeriv (r + 1) f t)) t := by
-      rw [hasDerivAt_iff_hasFDerivAt]
-      have hcompF : HasFDerivAt (fun t : ℝ => L (iteratedDeriv r f t))
-          (L.comp (ContinuousLinearMap.toSpanSingleton ℝ (iteratedDeriv (r + 1) f t))) t :=
-        L.hasFDerivAt.comp (x := t) hg.hasFDerivAt
-      rw [ContinuousLinearMap.comp_toSpanSingleton] at hcompF
-      exact hcompF
-    simpa [scalarForcingCoeff, L] using hcomp.deriv
-
-theorem scalarForcingCoeff_iteratedDeriv
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f) (i : TensorEigenIdx00 g) (r : ℕ) (t : ℝ) :
-    iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t =
-      scalarForcingCoeff (I := I) (M := M) g (iteratedDeriv r f) i t := by
-  exact congrFun (scalarForcingCoeff_iteratedDeriv_fun (I := I) (M := M) g hf i r) t
-
-private lemma scalarForcingCoeff_contDiff_on
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} {N : ℕ∞} (hf : ContDiffOn ℝ N f U) (i : TensorEigenIdx00 g) :
-    ContDiffOn ℝ N (fun t : ℝ => scalarForcingCoeff (I := I) (M := M) g f i t) U := by
-  dsimp [scalarForcingCoeff]
-  exact ((innerSL (𝕜 := ℝ)
-    (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (scalarEigenFunctionLp g i)).contDiff.comp_contDiffOn hf)
-
-private lemma scalarForcingCoeff_iteratedDeriv_on
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U)
-    (i : TensorEigenIdx00 g) (r : ℕ) {t : ℝ} (ht : t ∈ U) :
-    iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t =
-      scalarForcingCoeff (I := I) (M := M) g (iteratedDeriv r f) i t := by
-  classical
-  set L : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ] ℝ :=
-    innerSL (𝕜 := ℝ)
-      (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-      (scalarEigenFunctionLp g i)
-  have hfAt : ∀ r : ℕ, ContDiffAt ℝ (r : ℕ∞) f t := by
-    intro r
-    exact (hf.contDiffAt (hU.mem_nhds ht)).of_le (by
-      exact WithTop.coe_le_coe.mpr (le_top : (r : ℕ∞) ≤ (⊤ : ℕ∞)))
-  have hc_iter : ∀ r : ℕ, ContDiffOn ℝ ∞ (fun u : ℝ => iteratedDeriv r f u) U := by
-    intro r
-    induction r with
-    | zero =>
-        simpa [iteratedDeriv] using hf
-    | succ r ih =>
-        have hc' : ContDiffOn ℝ ∞ (fun u : ℝ => deriv (fun v : ℝ => iteratedDeriv r f v) u) U :=
-          (contDiffOn_infty_iff_deriv_of_isOpen hU).mp ih |>.2
-        simpa [iteratedDeriv_succ] using hc'
-  have hmain : ∀ r : ℕ, ∀ s : ℝ, s ∈ U →
-      iteratedDeriv r (fun u : ℝ => scalarForcingCoeff (I := I) (M := M) g f i u) s =
-        scalarForcingCoeff (I := I) (M := M) g (iteratedDeriv r f) i s := by
-    intro r
-    induction r with
-    | zero =>
-        intro s hs
-        simp [scalarForcingCoeff]
-    | succ r ih =>
-        intro s hs
-        rw [iteratedDeriv_succ]
-        have heq : (fun u : ℝ => iteratedDeriv r (fun v : ℝ =>
-              scalarForcingCoeff (I := I) (M := M) g f i v) u) =ᶠ[𝓝 s]
-            (fun u : ℝ => scalarForcingCoeff (I := I) (M := M) g (iteratedDeriv r f) i u) := by
-          filter_upwards [(hU.mem_nhds hs)] with u hu
-          exact ih u hu
-        rw [heq.deriv_eq]
-        have hg : HasDerivAt (fun u : ℝ => iteratedDeriv r f u) (iteratedDeriv (r + 1) f s) s := by
-          have hdiff : DifferentiableAt ℝ (fun u : ℝ => iteratedDeriv r f u) s :=
-            (DifferentiableOn.differentiableAt
-              ((contDiffOn_infty_iff_deriv_of_isOpen hU).mp (hc_iter r) |>.1) (hU.mem_nhds hs))
-          have hd := hdiff.hasDerivAt
-          simpa [iteratedDeriv_succ] using hd
-        have hcomp : HasDerivAt (fun u : ℝ => L (iteratedDeriv r f u)) (L (iteratedDeriv (r + 1) f s)) s := by
-          rw [hasDerivAt_iff_hasFDerivAt]
-          have hcompF : HasFDerivAt (fun u : ℝ => L (iteratedDeriv r f u))
-              (L.comp (ContinuousLinearMap.toSpanSingleton ℝ (iteratedDeriv (r + 1) f s))) s :=
-            L.hasFDerivAt.comp (x := s) hg.hasFDerivAt
-          rw [ContinuousLinearMap.comp_toSpanSingleton] at hcompF
-          exact hcompF
-        simpa [scalarForcingCoeff, L] using hcomp.deriv
-  exact hmain r t ht
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
@@ -4179,9 +2505,8 @@ private lemma deriv_integral_timeDerivField
   classical
   let Fv : ℝ → M → ℝ := fun v x => φ.toFun x *
     iteratedDeriv r (fun u : ℝ => (F u).toFun x) v
-  let F' : ℝ → M → (ℝ →L[ℝ] ℝ) := fun v x =>
-    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ))
-      (φ.toFun x * iteratedDeriv (r + 1) (fun u : ℝ => (F u).toFun x) v)
+  let F' : ℝ → M → ℝ := fun v x => φ.toFun x *
+    iteratedDeriv (r + 1) (fun u : ℝ => (F u).toFun x) v
   have hjointr : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => iteratedDeriv r (fun s : ℝ => (F s).toFun q.2) q.1)
       (U ×ˢ Set.univ) :=
@@ -4192,68 +2517,12 @@ private lemma deriv_integral_timeDerivField
     timeDerivField_jointSmooth (I := I) (M := M) g F hU hF (r + 1)
   have hφcont : Continuous (fun p : ℝ × M => φ.toFun p.2) :=
     φ.smooth.continuous.comp continuous_snd
-  have hFcont : ContinuousOn (fun p : ℝ × M => Fv p.1 p.2) (U ×ˢ Set.univ) := by
-    rw [show (fun p : ℝ × M ↦ Fv p.1 p.2) =
-      (fun p ↦ φ.toFun p.2) *
-        (fun q ↦ iteratedDeriv r (fun s : ℝ ↦ (F s).toFun q.2) q.1) by rfl]
-    exact (hφcont.continuousOn.mono (by intro p hp; exact Set.mem_univ p)).mul
-      hjointr.continuousOn
-  have hF'cont : ContinuousOn (fun p : ℝ × M => F' p.1 p.2) (U ×ˢ Set.univ) := by
-    have hts : ContinuousOn (fun p : ℝ × M =>
-        (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ))
-          (φ.toFun p.2 * iteratedDeriv (r + 1) (fun u : ℝ => (F u).toFun p.2) p.1))
-        (U ×ˢ Set.univ) :=
-      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (1 : ℝ →L[ℝ] ℝ)).continuous.comp_continuousOn
-        ((hφcont.continuousOn.mono (by intro p hp; exact Set.mem_univ p)).mul hjointr1.continuousOn)
-    exact hts
-  have hdiff : ∀ u : ℝ, u ∈ U → ∀ x : M,
-      HasFDerivAt (fun v : ℝ => Fv v x) (F' u x) u := by
-    intro u hu x
-    have hder := timeDerivField_slice_hasDerivAt (I := I) (M := M) g F hU hF r x (t := u) hu
-    have hderφ : HasDerivAt (fun v : ℝ => φ.toFun x * iteratedDeriv r (fun s : ℝ => (F s).toFun x) v)
-        (φ.toFun x * iteratedDeriv (r + 1) (fun s : ℝ => (F s).toFun x) u) u :=
-      hder.const_mul (φ.toFun x)
-    have hfd := hderφ.hasFDerivAt
-    exact hfd
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  have : SecondCountableTopology H := I.secondCountableTopology
-  have : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  have hmain := hasFDerivAt_integral_compactOn
-    (μ := riemannianVolumeMeasure (I := I) (M := M) g) (V := ℝ) (W := ℝ) (U := U) hU Fv F'
-    hFcont hF'cont hdiff t ht
-  have hL : (fderiv ℝ (fun s : ℝ => ∫ x : M, Fv s x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) t) 1 =
-      deriv (fun s : ℝ => ∫ x : M, Fv s x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) t := by
-    exact fderiv_apply_one_eq_deriv
-  have hR : (∫ x : M, F' t x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) 1 =
-      ∫ x : M, F' t x 1 ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    have hcont : Continuous (fun x : M => F' t x) :=
-      by
-        rw [← continuousOn_univ]
-        exact hF'cont.comp
-          ((continuous_const : Continuous (fun _ : M => t)).continuousOn.prodMk continuousOn_id)
-          (by intro x hx; exact ⟨ht, Set.mem_univ x⟩)
-    have hint : Integrable (fun x : M => F' t x) (riemannianVolumeMeasure (I := I) (M := M) g) :=
-      hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-    have hc := ContinuousLinearMap.integral_comp_comm
-      (E := ℝ →L[ℝ] ℝ) (Fₗ := ℝ) (ContinuousLinearMap.apply ℝ ℝ (1 : ℝ)) hint
-    exact hc.symm
-  have hderiv : HasDerivAt (fun s : ℝ => ∫ x : M, Fv s x ∂(riemannianVolumeMeasure (I := I) (M := M) g))
-      (∫ x : M, F' t x 1 ∂(riemannianVolumeMeasure (I := I) (M := M) g)) t := by
-    rw [hasDerivAt_iff_hasFDerivAt]
-    have hconv : (ContinuousLinearMap.toSpanSingleton ℝ
-          ((∫ x : M, F' t x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) 1)) =
-        (∫ x : M, F' t x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) := by
-      apply ContinuousLinearMap.ext_ring
-      simp [ContinuousLinearMap.toSpanSingleton]
-    have hconv' : (ContinuousLinearMap.toSpanSingleton ℝ
-          (∫ x : M, F' t x 1 ∂(riemannianVolumeMeasure (I := I) (M := M) g))) =
-        (∫ x : M, F' t x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) := by
-      rw [← hR]
-      exact hconv
-    simpa [hconv'] using hmain
-  simpa only [Fv, F', ContinuousLinearMap.smulRightL_apply_apply,
-    ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul] using hderiv
+  exact hasDerivAt_integral_of_compactSpace (f := Fv) (f' := F') hU
+    (hφcont.continuousOn.mul hjointr.continuousOn)
+    (hφcont.continuousOn.mul hjointr1.continuousOn)
+    (fun u hu x => (timeDerivField_slice_hasDerivAt g F hU hF r x hu).const_mul (φ.toFun x)) ht
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
@@ -4276,7 +2545,7 @@ private noncomputable def forcingCoeffTimeDeriv
     {U : Set ℝ} (_hU : IsOpen U)
     (_hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
-    (i : TensorEigenIdx00 g) (r : ℕ) (t : ℝ) : ℝ :=
+    (i : TensorEigenIdx g 0 0) (r : ℕ) (t : ℝ) : ℝ :=
   ∫ x : M, (scalarEigenFunction g i).toFun x *
     iteratedDeriv r (fun s : ℝ => (F s).toFun x) t
     ∂(riemannianVolumeMeasure (I := I) (M := M) g)
@@ -4286,7 +2555,7 @@ private lemma forcingCoeffTimeDeriv_eq_inner
     {U : Set ℝ} (hU : IsOpen U)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
-    (i : TensorEigenIdx00 g) (r : ℕ) {t : ℝ} (ht : t ∈ U) :
+    (i : TensorEigenIdx g 0 0) (r : ℕ) {t : ℝ} (ht : t ∈ U) :
     forcingCoeffTimeDeriv g F hU hF i r t =
       ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g
         (scalarTimeDerivField g F hU hF r t)⟫_ℝ := by
@@ -4314,7 +2583,7 @@ private lemma forcingCoeffTimeDeriv_continuousOn
     {U : Set ℝ} (hU : IsOpen U)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
-    (i : TensorEigenIdx00 g) (r : ℕ) :
+    (i : TensorEigenIdx g 0 0) (r : ℕ) :
     ContinuousOn (fun t : ℝ => forcingCoeffTimeDeriv g F hU hF i r t) U := by
   classical
   have hjoint := timeDerivField_jointSmooth (I := I) (M := M) g F hU hF r
@@ -4349,7 +2618,7 @@ private lemma forcingCoeffTimeDeriv_hasDerivAt
     {U : Set ℝ} (hU : IsOpen U)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
-    (i : TensorEigenIdx00 g) (r : ℕ) {t : ℝ} (ht : t ∈ U) :
+    (i : TensorEigenIdx g 0 0) (r : ℕ) {t : ℝ} (ht : t ∈ U) :
     HasDerivAt (fun s : ℝ => forcingCoeffTimeDeriv g F hU hF i r s)
       (forcingCoeffTimeDeriv g F hU hF i (r + 1) t) t := by
   have hder := deriv_integral_timeDerivField (I := I) (M := M) g F hU hF
@@ -4361,7 +2630,7 @@ private lemma forcingCoeffTimeDeriv_contDiffOn
     {U : Set ℝ} (hU : IsOpen U)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
-    (i : TensorEigenIdx00 g) (r : ℕ) (N : ℕ) :
+    (i : TensorEigenIdx g 0 0) (r : ℕ) (N : ℕ) :
     ContDiffOn ℝ (N : ℕ) (fun t : ℝ => forcingCoeffTimeDeriv g F hU hF i r t) U := by
   classical
   let A : ℕ → ℝ → ℝ := fun r t => forcingCoeffTimeDeriv g F hU hF i r t
@@ -4398,7 +2667,7 @@ private lemma forcingCoeffTimeDeriv_iteratedDeriv_eq
     {U : Set ℝ} (hU : IsOpen U)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
-    (i : TensorEigenIdx00 g) (r : ℕ) {t : ℝ} (ht : t ∈ U) :
+    (i : TensorEigenIdx g 0 0) (r : ℕ) {t : ℝ} (ht : t ∈ U) :
     iteratedDeriv r (fun s : ℝ => forcingCoeffTimeDeriv g F hU hF i 0 s) t =
       forcingCoeffTimeDeriv g F hU hF i r t := by
   classical
@@ -4420,448 +2689,45 @@ private lemma forcingCoeffTimeDeriv_iteratedDeriv_eq
         rw [hder.deriv]
   simpa [A] using hmain r t ht
 
-private lemma mildSolution_inner_tensorBasis_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hf : ContinuousOn f U) {t : ℝ} (ht : 0 ≤ t)
-    (hU0t : Set.Icc (0 : ℝ) t ⊆ U) (i : TensorEigenIdx00 g) :
-    ⟪scalarEigenFunctionLp g i,
-        mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ =
-      Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-        ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ +
-      ∫ s in (0 : ℝ)..t,
-        Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * (t - s)) *
-          ⟪scalarEigenFunctionLp g i, f s⟫_ℝ := by
-  classical
-  set φ : TensorEigenIdx00 g → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    scalarEigenFunctionLp (I := I) (M := M) g
-  set lam_i : ℝ := TensorEigenIdx.lambda (I := I) (M := M) i
-  unfold mildSolution
-  rw [inner_add_right]
-  congr 1
-  · have h_self := heatSemigroup_isSelfAdjoint (I := I) (M := M) g ht
-    have h_sym : (heatSemigroup (I := I) (M := M) g t :
-        (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) →ₗ[ℝ] _).IsSymmetric :=
-      ((ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric
-        (A := heatSemigroup (I := I) (M := M) g t)).mp h_self)
-    have h_swap : ⟪φ i, heatSemigroup (I := I) (M := M) g t u₀⟫_ℝ =
-        ⟪heatSemigroup (I := I) (M := M) g t (φ i), u₀⟫_ℝ :=
-      (h_sym.apply_clm (φ i) u₀).symm
-    rw [h_swap]
-    have h_basis_apply : heatSemigroup (I := I) (M := M) g t (φ i) =
-        Real.exp (-lam_i * t) • φ i := by
-      simpa [φ, lam_i] using heatSemigroup_apply_scalarEigenFunctionLp
-        (I := I) (M := M) g i ht
-    rw [h_basis_apply]
-    rw [real_inner_smul_left]
-  · have h_int := heatSemigroup_apply_f_continuousOn (I := I) (M := M) g hf hU0t
-    have h_uIcc : Set.uIcc (0 : ℝ) t = Set.Icc 0 t := Set.uIcc_of_le ht
-    rw [← h_uIcc] at h_int
-    have h_intInt : IntervalIntegrable
-        (fun s : ℝ => heatSemigroup (I := I) (M := M) g (t - s) (f s))
-        MeasureTheory.volume 0 t := h_int.intervalIntegrable
-    have h_comm := ContinuousLinearMap.intervalIntegral_comp_comm
-      (μ := MeasureTheory.volume) (a := (0 : ℝ)) (b := t)
-      (innerSL (𝕜 := ℝ)
-        (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (φ i))
-      h_intInt
-    have h_phi_apply : ∀ s,
-        (innerSL (𝕜 := ℝ)
-          (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (φ i))
-            (heatSemigroup (I := I) (M := M) g (t - s) (f s)) =
-          ⟪φ i, heatSemigroup (I := I) (M := M) g (t - s) (f s)⟫_ℝ := by
-      intro s; rfl
-    change ⟪φ i, ∫ s in (0 : ℝ)..t,
-        heatSemigroup (I := I) (M := M) g (t - s) (f s)⟫_ℝ = _
-    rw [show ⟪φ i, ∫ s in (0 : ℝ)..t,
-            heatSemigroup (I := I) (M := M) g (t - s) (f s)⟫_ℝ =
-          (innerSL (𝕜 := ℝ)
-            (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (φ i))
-            (∫ s in (0 : ℝ)..t,
-              heatSemigroup (I := I) (M := M) g (t - s) (f s)) from rfl]
-    rw [← h_comm]
-    have h_pointwise : ∀ s ∈ Set.Icc (0 : ℝ) t,
-        (innerSL (𝕜 := ℝ)
-          (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (φ i))
-            (heatSemigroup (I := I) (M := M) g (t - s) (f s)) =
-          Real.exp (-lam_i * (t - s)) * ⟪φ i, f s⟫_ℝ := by
-      intro s hs
-      have hts_nn : 0 ≤ t - s := sub_nonneg.mpr hs.2
-      rw [h_phi_apply]
-      have h_self := heatSemigroup_isSelfAdjoint (I := I) (M := M) g hts_nn
-      have h_sym : (heatSemigroup (I := I) (M := M) g (t - s) :
-          (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) →ₗ[ℝ] _).IsSymmetric :=
-        ((ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric
-          (A := heatSemigroup (I := I) (M := M) g (t - s))).mp h_self)
-      have h_swap : ⟪φ i, heatSemigroup (I := I) (M := M) g (t - s) (f s)⟫_ℝ =
-          ⟪heatSemigroup (I := I) (M := M) g (t - s) (φ i), f s⟫_ℝ :=
-        (h_sym.apply_clm (φ i) (f s)).symm
-      rw [h_swap]
-      have h_basis_apply : heatSemigroup (I := I) (M := M) g (t - s) (φ i) =
-          Real.exp (-lam_i * (t - s)) • φ i := by
-        simpa [φ, lam_i] using heatSemigroup_apply_scalarEigenFunctionLp
-          (I := I) (M := M) g i hts_nn
-      rw [h_basis_apply, real_inner_smul_left]
-    apply intervalIntegral.integral_congr
-    intro s hs
-    rw [Set.uIcc_of_le ht] at hs
-    exact h_pointwise s hs
-
-private lemma scalarForcedCoeff_eq_exp_integral_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hf : ContinuousOn f U) {t : ℝ} (ht : 0 ≤ t)
-    (hU0t : Set.Icc (0 : ℝ) t ⊆ U) (i : TensorEigenIdx00 g) :
-    scalarForcedCoeff (I := I) (M := M) g u₀ f i t =
-      Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-        ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ +
-      Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-        ∫ s in (0 : ℝ)..t,
-          Real.exp (TensorEigenIdx.lambda (I := I) (M := M) i * s) *
-            scalarForcingCoeff (I := I) (M := M) g f i s := by
-  classical
-  set lam_i : ℝ := TensorEigenIdx.lambda (I := I) (M := M) i
-  have h_form := mildSolution_inner_tensorBasis_on (I := I) (M := M) g u₀ hf (t := t) ht hU0t i
-  change ⟪scalarEigenFunctionLp g i, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ =
-    Real.exp (-lam_i * t) * ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ +
-      Real.exp (-lam_i * t) *
-        ∫ s in (0 : ℝ)..t, Real.exp (lam_i * s) *
-          scalarForcingCoeff (I := I) (M := M) g f i s
-  rw [h_form]
-  rw [show (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) *
-          ⟪scalarEigenFunctionLp g i, f s⟫_ℝ) =
-        ∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) *
-          scalarForcingCoeff (I := I) (M := M) g f i s from by
-      apply intervalIntegral.integral_congr
-      intro s hs
-      rfl]
-  have h_int_factor : IntervalIntegrable
-      (fun s => Real.exp (lam_i * s) * scalarForcingCoeff (I := I) (M := M) g f i s)
-      MeasureTheory.volume 0 t := by
-    have h_cont_factor : ContinuousOn
-        (fun s : ℝ => Real.exp (lam_i * s) * scalarForcingCoeff (I := I) (M := M) g f i s) U := by
-      have hL := (innerSL (𝕜 := ℝ)
-        (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-        (scalarEigenFunctionLp g i)).continuous.comp_continuousOn hf
-      have hE : ContinuousOn (fun s : ℝ => Real.exp (lam_i * s)) U :=
-        ((Real.continuous_exp.comp (continuous_const.mul continuous_id))).continuousOn
-      exact hE.mul hL
-    exact ContinuousOn.intervalIntegrable_of_Icc ht (h_cont_factor.mono hU0t)
-  have h_factored := scalarDuhamel_inner_factor (t := t) lam_i
-    (scalarForcingCoeff (I := I) (M := M) g f i) h_int_factor
-  rw [h_factored]
-
-private def forcingSmoothDomain (U : Set ℝ) : Set ℝ :=
-  {s : ℝ | 0 < s ∧ Set.Icc (0 : ℝ) s ⊆ U}
-
-private lemma isOpen_forcingSmoothDomain {U : Set ℝ} (hU : IsOpen U) :
-    IsOpen (forcingSmoothDomain U) := by
-  rw [Metric.isOpen_iff]
-  intro t ht
-  have htU : t ∈ U := ht.2 (Set.mem_Icc.mpr ⟨le_of_lt ht.1, le_rfl⟩)
-  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hU t htU
-  let δ' : ℝ := min δ (t / 2)
-  have hδ' : 0 < δ' := lt_min hδ (by exact div_pos ht.1 (by norm_num))
-  have hδ'_le : δ' ≤ t / 2 := min_le_right δ (t / 2)
-  have hball' : Metric.ball t δ' ⊆ U := by
-    intro s hs
-    exact hball (Metric.ball_subset_ball (min_le_left δ (t / 2)) hs)
-  refine ⟨δ', hδ', ?_⟩
-  intro s hs
-  have hs_pos : 0 < s := by
-    have hdist := (Metric.mem_ball.mp hs)
-    have hnorm : |s - t| < δ' := by simpa [dist_eq_norm, Real.norm_eq_abs] using hdist
-    have hlt : -δ' < s - t := (abs_lt.mp hnorm).1
-    linarith
-  refine ⟨hs_pos, ?_⟩
-  intro x hx
-  by_cases hxs : x ≤ t
-  · exact ht.2 (Set.mem_Icc.mpr ⟨(Set.mem_Icc.mp hx).1, hxs⟩)
-  · have htx : t < x := lt_of_not_ge hxs
-    have hxs_le : x ≤ s := (Set.mem_Icc.mp hx).2
-    have hx_ball : x ∈ Metric.ball t δ' := by
-      have hxdist : dist x t < δ' := by
-        have hnorm' : |x - t| < δ' := by
-          have hxabs : |x - t| = x - t := abs_of_nonneg (sub_nonneg.mpr htx.le)
-          rw [hxabs]
-          have hdist := (Metric.mem_ball.mp hs)
-          have hnorm : |s - t| < δ' := by simpa [dist_eq_norm, Real.norm_eq_abs] using hdist
-          have hlt2 : s - t < δ' := (abs_lt.mp hnorm).2
-          linarith
-        simpa [Real.dist_eq] using hnorm'
-      exact Metric.mem_ball.mpr hxdist
-    exact hball' hx_ball
-
-private lemma forcingSmoothDomain_subset {U : Set ℝ} :
-    forcingSmoothDomain U ⊆ U := by
-  intro t ht
-  exact ht.2 (Set.mem_Icc.mpr ⟨le_of_lt ht.1, le_rfl⟩)
-
-private lemma Icc_subset_forcingSmoothDomain {ε T : ℝ} {U : Set ℝ}
-    (hε : 0 < ε) (hTU : Set.Icc (0 : ℝ) T ⊆ U) :
-    Set.Icc ε T ⊆ forcingSmoothDomain U := by
-  intro t ht
-  refine ⟨lt_of_lt_of_le hε (Set.mem_Icc.mp ht).1, ?_⟩
-  intro x hx
-  exact hTU (Set.mem_Icc.mpr ⟨(Set.mem_Icc.mp hx).1,
-    le_trans (Set.mem_Icc.mp hx).2 (Set.mem_Icc.mp ht).2⟩)
-
-private lemma scalarForcedCoeff_hasDerivAt_on
+theorem scalarForcedCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {t : ℝ} (ht : 0 < t) (hU0t : Set.Icc (0 : ℝ) t ⊆ U)
-    (i : TensorEigenIdx00 g) :
-    HasDerivAt (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-      (-(TensorEigenIdx.lambda (I := I) (M := M) i) *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i t +
-        scalarForcingCoeff (I := I) (M := M) g f i t) t := by
-  classical
-  set φ : TensorEigenIdx00 g → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    scalarEigenFunctionLp (I := I) (M := M) g
-  set lam_i : ℝ := TensorEigenIdx.lambda (I := I) (M := M) i
-  set c_u : ℝ := ⟪φ i, u₀⟫_ℝ
-  set hf_scalar : ℝ → ℝ := fun s => scalarForcingCoeff (I := I) (M := M) g f i s
-  have htU : t ∈ U := hU0t (Set.mem_Icc.mpr ⟨le_of_lt ht, le_rfl⟩)
-  have hf_scalar_cont : ContinuousOn hf_scalar U := by
-    dsimp [hf_scalar, scalarForcingCoeff]
-    exact (innerSL (𝕜 := ℝ)
-      (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) (φ i)).continuous.comp_continuousOn hf
-  set c1 : ℝ → ℝ := fun s => Real.exp (-lam_i * s) * c_u
-  set G : ℝ → ℝ := fun s => ∫ r in (0 : ℝ)..s, Real.exp (lam_i * r) * hf_scalar r
-  set c2 : ℝ → ℝ := fun s => Real.exp (-lam_i * s) * G s
-  have h_cont_integrand_on : ContinuousOn
-      (fun r : ℝ => Real.exp (lam_i * r) * hf_scalar r) U := by
-    have hE : ContinuousOn (fun r : ℝ => Real.exp (lam_i * r)) U :=
-      ((Real.continuous_exp.comp (continuous_const.mul continuous_id))).continuousOn
-    exact hE.mul hf_scalar_cont
-  have h_split : ∀ s, 0 ≤ s → Set.Icc (0 : ℝ) s ⊆ U →
-      scalarForcedCoeff (I := I) (M := M) g u₀ f i s = c1 s + c2 s := by
-    intro s hs hsub
-    have h_form := mildSolution_inner_tensorBasis_on (I := I) (M := M) g u₀ hf (t := s) hs hsub i
-    change ⟪φ i, mildSolution (I := I) (M := M) g u₀ f s⟫_ℝ = c1 s + c2 s
-    rw [h_form]
-    have h_int_factor : IntervalIntegrable
-        (fun r => Real.exp (lam_i * r) * hf_scalar r)
-        MeasureTheory.volume 0 s := by
-      exact ContinuousOn.intervalIntegrable_of_Icc hs (h_cont_integrand_on.mono hsub)
-    have h_factored := scalarDuhamel_inner_factor (t := s) lam_i hf_scalar h_int_factor
-    change Real.exp (-lam_i * s) * c_u +
-      ∫ r in (0 : ℝ)..s, Real.exp (-lam_i * (s - r)) * hf_scalar r =
-      c1 s + c2 s
-    rw [h_factored]
-  have h_c1_deriv : HasDerivAt c1 (-lam_i * Real.exp (-lam_i * t) * c_u) t := by
-    have h_lin : HasDerivAt (fun s : ℝ => -lam_i * s) (-lam_i) t := by
-      have := (hasDerivAt_id (𝕜 := ℝ) t).const_mul (-lam_i)
-      simpa using this
-    have h_exp : HasDerivAt (fun s : ℝ => Real.exp (-lam_i * s))
-        (Real.exp (-lam_i * t) * (-lam_i)) t := h_lin.exp
-    have h_mul := h_exp.mul_const c_u
-    have h_eq : Real.exp (-lam_i * t) * (-lam_i) * c_u = -lam_i * Real.exp (-lam_i * t) * c_u := by
-      ring
-    rw [h_eq] at h_mul
-    exact h_mul
-  have h_G_deriv : HasDerivAt G (Real.exp (lam_i * t) * hf_scalar t) t := by
-    have h_intInt : IntervalIntegrable
-        (fun r : ℝ => Real.exp (lam_i * r) * hf_scalar r)
-        MeasureTheory.volume 0 t := by
-      exact ContinuousOn.intervalIntegrable_of_Icc ht.le (h_cont_integrand_on.mono hU0t)
-    have h_meas : StronglyMeasurableAtFilter
-        (fun r : ℝ => Real.exp (lam_i * r) * hf_scalar r)
-        (𝓝 t) MeasureTheory.volume :=
-      ContinuousOn.stronglyMeasurableAtFilter hU h_cont_integrand_on t htU
-    have h_at_t := h_cont_integrand_on.continuousAt (hU.mem_nhds htU)
-    exact intervalIntegral.integral_hasDerivAt_right h_intInt h_meas h_at_t
-  have h_exp_neg_deriv : HasDerivAt (fun s : ℝ => Real.exp (-lam_i * s))
-      (-lam_i * Real.exp (-lam_i * t)) t := by
-    have h_lin : HasDerivAt (fun s : ℝ => -lam_i * s) (-lam_i) t := by
-      have := (hasDerivAt_id (𝕜 := ℝ) t).const_mul (-lam_i)
-      simpa using this
-    have h_exp : HasDerivAt (fun s : ℝ => Real.exp (-lam_i * s))
-        (Real.exp (-lam_i * t) * (-lam_i)) t := h_lin.exp
-    have h_eq : Real.exp (-lam_i * t) * (-lam_i) = -lam_i * Real.exp (-lam_i * t) := by ring
-    rw [h_eq] at h_exp
-    exact h_exp
-  have h_c2_deriv_raw : HasDerivAt c2
-      ((-lam_i * Real.exp (-lam_i * t)) * G t +
-        Real.exp (-lam_i * t) * (Real.exp (lam_i * t) * hf_scalar t)) t :=
-    h_exp_neg_deriv.mul h_G_deriv
-  have h_exp_cancel : Real.exp (-lam_i * t) * Real.exp (lam_i * t) = 1 := by
-    rw [← Real.exp_add]
-    have h_sum : -lam_i * t + lam_i * t = 0 := by ring
-    rw [h_sum, Real.exp_zero]
-  have h_c2_value : c2 t = Real.exp (-lam_i * t) * G t := rfl
-  have h_c2_deriv : HasDerivAt c2 (-lam_i * c2 t + hf_scalar t) t := by
-    have h_target_eq :
-        (-lam_i * Real.exp (-lam_i * t)) * G t +
-          Real.exp (-lam_i * t) * (Real.exp (lam_i * t) * hf_scalar t) =
-        -lam_i * c2 t + hf_scalar t := by
-      rw [h_c2_value]
-      have h_assoc : Real.exp (-lam_i * t) * (Real.exp (lam_i * t) * hf_scalar t) =
-          (Real.exp (-lam_i * t) * Real.exp (lam_i * t)) * hf_scalar t := by ring
-      rw [h_assoc, h_exp_cancel, one_mul]
-      ring
-    rw [← h_target_eq]
-    exact h_c2_deriv_raw
-  have h_c1_value : c1 t = Real.exp (-lam_i * t) * c_u := rfl
-  have h_c1_deriv' : HasDerivAt c1 (-lam_i * c1 t) t := by
-    have h_target_eq : -lam_i * Real.exp (-lam_i * t) * c_u = -lam_i * c1 t := by
-      rw [h_c1_value]; ring
-    rw [← h_target_eq]
-    exact h_c1_deriv
-  have h_sum_deriv : HasDerivAt (fun s => c1 s + c2 s)
-      (-lam_i * c1 t + (-lam_i * c2 t + hf_scalar t)) t :=
-    h_c1_deriv'.add h_c2_deriv
-  have h_target_eq : -lam_i * c1 t + (-lam_i * c2 t + hf_scalar t) =
-      -lam_i * (c1 t + c2 t) + hf_scalar t := by ring
-  rw [h_target_eq] at h_sum_deriv
-  have h_at_t : c1 t + c2 t =
-      scalarForcedCoeff (I := I) (M := M) g u₀ f i t :=
-    (h_split t ht.le hU0t).symm
-  rw [h_at_t] at h_sum_deriv
-  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hU t htU
-  let δ' : ℝ := min δ (t / 2)
-  have hδ' : 0 < δ' := lt_min hδ (by positivity)
-  have hball' : Metric.ball t δ' ⊆ U := by
-    intro s hs
-    exact hball (Metric.ball_subset_ball (min_le_left δ (t / 2)) hs)
-  have hsub_nhds : ∀ s : ℝ, s ∈ Set.Ioo (t - δ') (t + δ') → Set.Icc (0 : ℝ) s ⊆ U := by
-    intro s hs
-    have hs_pos : 0 < s := by
-      have hlt : t - δ' < s := (Set.mem_Ioo.mp hs).1
-      have hδ'_le : δ' ≤ t / 2 := min_le_right δ (t / 2)
-      linarith
-    intro x hx
-    by_cases hxs : x ≤ t
-    · exact hU0t (Set.mem_Icc.mpr ⟨(Set.mem_Icc.mp hx).1, hxs⟩)
-    · have htx : t < x := lt_of_not_ge hxs
-      have hxs_le : x ≤ s := (Set.mem_Icc.mp hx).2
-      have hx_ball : x ∈ Metric.ball t δ' := by
-        have hxdist : dist x t < δ' := by
-          have hnorm' : |x - t| < δ' := by
-            have hxabs : |x - t| = x - t := abs_of_nonneg (sub_nonneg.mpr htx.le)
-            rw [hxabs]
-            have hs_lt : s < t + δ' := (Set.mem_Ioo.mp hs).2
-            linarith
-          simpa [Real.dist_eq] using hnorm'
-        exact Metric.mem_ball.mpr hxdist
-      exact hball' hx_ball
-  have h_pos_nhds : Set.Ioo (t - δ') (t + δ') ∈ 𝓝 t :=
-    isOpen_Ioo.mem_nhds ⟨by linarith, by linarith⟩
-  have h_eventually_eq :
-      (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) =ᶠ[𝓝 t]
-      (fun s : ℝ => c1 s + c2 s) := by
-    rw [Filter.eventuallyEq_iff_exists_mem]
-    refine ⟨Set.Ioo (t - δ') (t + δ'), h_pos_nhds, ?_⟩
-    intro s hs
-    have hs_nn : 0 ≤ s := by
-      have hlt : t - δ' < s := (Set.mem_Ioo.mp hs).1
-      have hδ'_le : δ' ≤ t / 2 := min_le_right δ (t / 2)
-      linarith
-    exact h_split s hs_nn (hsub_nhds s hs)
-  simpa [hf_scalar, scalarForcingCoeff, lam_i, φ] using
-    h_sum_deriv.congr_of_eventuallyEq h_eventually_eq
-
-private lemma scalarForcedCoeff_contDiffOn_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    (i : TensorEigenIdx00 g) (N : ℕ)
+    (i : TensorEigenIdx g 0 0) (N : ℕ)
     (hcf : ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun t : ℝ => scalarForcingCoeff (I := I) (M := M) g f i t) (forcingSmoothDomain U)) :
+      (fun t : ℝ => scalarForcingCoeff (I := I) (M := M) g f i t) (duhamelDomain U)) :
     ContDiffOn ℝ (N : ℕ) (fun t : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i t)
-      (forcingSmoothDomain U) := by
+      (duhamelDomain U) := by
   classical
   set lam_i : ℝ := TensorEigenIdx.lambda (I := I) (M := M) i
   set c : ℝ → ℝ := fun t => scalarForcedCoeff (I := I) (M := M) g u₀ f i t
   set cf : ℝ → ℝ := fun t => scalarForcingCoeff (I := I) (M := M) g f i t
-  have hV : IsOpen (forcingSmoothDomain U) := isOpen_forcingSmoothDomain hU
-  have hc_eq : ∀ t ∈ forcingSmoothDomain U, deriv c t = -lam_i * c t + cf t := by
+  have hV : IsOpen (duhamelDomain U) := isOpen_duhamelDomain hU
+  have hc_eq : ∀ t ∈ duhamelDomain U, deriv c t = -lam_i * c t + cf t := by
     intro t ht
-    have hder := scalarForcedCoeff_hasDerivAt_on (I := I) (M := M) g u₀ hU hf
+    have hder := scalarForcedCoeff_hasDerivAt (I := I) (M := M) g u₀ hU hf
       (t := t) ht.1 ht.2 i
     rw [hder.deriv]
-  have hcf_cd : ∀ N : ℕ, ContDiffOn ℝ (N : ℕ) cf (forcingSmoothDomain U) := by
+  have hcf_cd : ∀ N : ℕ, ContDiffOn ℝ (N : ℕ) cf (duhamelDomain U) := by
     intro N
     simpa [cf] using hcf N
-  have hmain : ∀ N : ℕ, ContDiffOn ℝ (N : ℕ) c (forcingSmoothDomain U) := by
+  have hdiff : DifferentiableOn ℝ c (duhamelDomain U) := fun t ht =>
+    (scalarForcedCoeff_hasDerivAt g u₀ hU hf ht.1 ht.2 i).differentiableAt.differentiableWithinAt
+  have hmain : ∀ N : ℕ, ContDiffOn ℝ (N : ℕ) c (duhamelDomain U) := by
     intro N
     induction N with
     | zero =>
-      have hG_cont : ContinuousOn
-          (fun t : ℝ => ∫ s in (0 : ℝ)..t,
-            Real.exp (lam_i * s) * scalarForcingCoeff (I := I) (M := M) g f i s)
-          (forcingSmoothDomain U) := by
-        rw [hV.continuousOn_iff]
-        intro t ht
-        have h_cf_cont : ContinuousOn cf U := by
-          have h_innerCLM := (innerSL (𝕜 := ℝ)
-              (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-              (scalarEigenFunctionLp g i)).continuous
-          have h_eq : (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) =
-              (fun s : ℝ => (innerSL (𝕜 := ℝ)
-                (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-                (scalarEigenFunctionLp g i)) (f s)) := by
-            funext s
-            rw [scalarForcingCoeff, ← innerSL_apply_apply]
-          dsimp [cf]
-          rw [h_eq]
-          exact h_innerCLM.comp_continuousOn hf
-        have h_cont_integrand : ContinuousOn
-            (fun s : ℝ => Real.exp (lam_i * s) * cf s) U := by
-          have hE : ContinuousOn (fun s : ℝ => Real.exp (lam_i * s)) U :=
-            ((Real.continuous_exp.comp (continuous_const.mul continuous_id))).continuousOn
-          exact hE.mul h_cf_cont
-        have h_intInt : IntervalIntegrable
-            (fun s : ℝ => Real.exp (lam_i * s) * cf s)
-            MeasureTheory.volume 0 t :=
-          ContinuousOn.intervalIntegrable_of_Icc ht.1.le (h_cont_integrand.mono ht.2)
-        have h_meas : StronglyMeasurableAtFilter
-            (fun s : ℝ => Real.exp (lam_i * s) * cf s)
-            (𝓝 t) MeasureTheory.volume :=
-          ContinuousOn.stronglyMeasurableAtFilter hU h_cont_integrand t
-            (forcingSmoothDomain_subset ht)
-        have h_at_t := h_cont_integrand.continuousAt (hU.mem_nhds (forcingSmoothDomain_subset ht))
-        exact (intervalIntegral.integral_hasDerivAt_right h_intInt h_meas h_at_t).continuousAt
-      have hc1_cont : ContinuousOn (fun t : ℝ => Real.exp (-lam_i * t) *
-          ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ) (forcingSmoothDomain U) := by
-        exact ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).mul
-          continuous_const).continuousOn
-      have hc2_cont : ContinuousOn (fun t : ℝ => Real.exp (-lam_i * t) *
-          ∫ s in (0 : ℝ)..t, Real.exp (lam_i * s) * cf s)
-          (forcingSmoothDomain U) := by
-        exact ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn).mul
-          hG_cont
-      have hsum_cont : ContinuousOn (fun t : ℝ =>
-          Real.exp (-lam_i * t) * ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ +
-          Real.exp (-lam_i * t) *
-            ∫ s in (0 : ℝ)..t, Real.exp (lam_i * s) * cf s)
-          (forcingSmoothDomain U) :=
-        hc1_cont.add hc2_cont
-      exact (contDiffOn_zero.mpr (hsum_cont.congr (by
-        intro t ht
-        have hF := scalarForcedCoeff_eq_exp_integral_on (I := I) (M := M) g u₀ hf
-          (t := t) ht.1.le ht.2 i
-        dsimp [c, cf, lam_i]
-        rw [hF])))
+      exact contDiffOn_zero.mpr hdiff.continuousOn
     | succ N ih =>
-      have hdiff : DifferentiableOn ℝ c (forcingSmoothDomain U) := by
-        intro t ht
-        exact DifferentiableAt.differentiableWithinAt
-          (scalarForcedCoeff_hasDerivAt_on (I := I) (M := M) g u₀ hU hf
-            (t := t) ht.1 ht.2 i).differentiableAt
       have hdc : ContDiffOn ℝ (N : ℕ)
-          (fun t : ℝ => deriv c t) (forcingSmoothDomain U) := by
+          (fun t : ℝ => deriv c t) (duhamelDomain U) := by
         have hcongr : ContDiffOn ℝ (N : ℕ) (fun t : ℝ => -lam_i * c t + cf t)
-            (forcingSmoothDomain U) := by
+            (duhamelDomain U) := by
           exact (((contDiffOn_const : ContDiffOn ℝ (N : ℕ)
-            (fun _ : ℝ => -lam_i) (forcingSmoothDomain U)).mul ih)).add (hcf_cd N)
+            (fun _ : ℝ => -lam_i) (duhamelDomain U)).mul ih)).add (hcf_cd N)
         exact hcongr.congr (fun t ht => hc_eq t ht)
-      change ContDiffOn ℝ (((N : ℕ∞) + 1)) c (forcingSmoothDomain U)
+      change ContDiffOn ℝ (((N : ℕ∞) + 1)) c (duhamelDomain U)
       rw [contDiffOn_succ_iff_deriv_of_isOpen hV]
       constructor
       · exact hdiff
@@ -4876,10 +2742,10 @@ private lemma iteratedDeriv_scalarForcedCoeff_rec_on
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    (i : TensorEigenIdx00 g) (j : ℕ)
+    (i : TensorEigenIdx g 0 0) (j : ℕ)
     {t : ℝ} (ht : 0 < t) (hU0t : Set.Icc (0 : ℝ) t ⊆ U)
     (hcf : ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U)) :
+      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (duhamelDomain U)) :
     iteratedDeriv (j + 1) (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t =
       -TensorEigenIdx.lambda (I := I) (M := M) i *
           iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t +
@@ -4888,17 +2754,17 @@ private lemma iteratedDeriv_scalarForcedCoeff_rec_on
   set lam_i : ℝ := TensorEigenIdx.lambda (I := I) (M := M) i
   set c : ℝ → ℝ := fun s => scalarForcedCoeff (I := I) (M := M) g u₀ f i s
   set cf : ℝ → ℝ := fun s => scalarForcingCoeff (I := I) (M := M) g f i s
-  have htV : t ∈ forcingSmoothDomain U := ⟨ht, hU0t⟩
-  have hV : IsOpen (forcingSmoothDomain U) := isOpen_forcingSmoothDomain hU
+  have htV : t ∈ duhamelDomain U := ⟨ht, hU0t⟩
+  have hV : IsOpen (duhamelDomain U) := isOpen_duhamelDomain hU
   have hdc_eq : (fun s : ℝ => deriv c s) =ᶠ[𝓝 t] (fun s : ℝ => -lam_i * c s + cf s) := by
     filter_upwards [hV.mem_nhds htV] with s hs
-    have hder := scalarForcedCoeff_hasDerivAt_on (I := I) (M := M) g u₀ hU hf
+    have hder := scalarForcedCoeff_hasDerivAt (I := I) (M := M) g u₀ hU hf
       (t := s) hs.1 hs.2 i
     dsimp [c, cf, lam_i]
     rw [hder.deriv]
   have hcd : ContDiffAt ℝ (j : ℕ∞) c t := by
     dsimp [c]
-    exact (scalarForcedCoeff_contDiffOn_on (I := I) (M := M) g u₀ hU hf i j hcf).contDiffAt
+    exact (scalarForcedCoeff_contDiffOn (I := I) (M := M) g u₀ hU hf i j hcf).contDiffAt
       (hV.mem_nhds htV)
   have hcfd : ContDiffAt ℝ (j : ℕ∞) cf t := by
     dsimp [cf]
@@ -4918,69 +2784,8 @@ private lemma iteratedDeriv_scalarForcedCoeff_rec_on
 private lemma summable_scalarEigen_coeff_sq
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
-    Summable (fun i : TensorEigenIdx00 g => (⟪scalarEigenFunctionLp g i, u₀⟫_ℝ) ^ 2) := by
-  classical
-  set b := tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-    (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-  have hsum := DifferentialGeometry.Analysis.Parabolic.summable_basis_real_inner_sq b
-    ((tensor00ScalarL2Equiv g).symm u₀)
-  refine Summable.congr hsum (fun i => ?_)
-  have hφ : scalarEigenFunctionLp g i =
-      tensor00ScalarL2Equiv g (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g) :=
-    scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g i
-  have hb : (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g) = b i :=
-    eigenvectorSmooth00_eq_basis (I := I) (M := M) g i
-  have hinner : ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ =
-      ⟪b i, (tensor00ScalarL2Equiv g).symm u₀⟫_ℝ := by
-    calc
-      ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ
-          = ⟪tensor00ScalarL2Equiv g (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g), u₀⟫_ℝ := by
-            rw [hφ]
-      _ = ⟪tensor00ScalarL2Equiv g (b i), u₀⟫_ℝ := by rw [hb]
-      _ = ⟪b i, (tensor00ScalarL2Equiv g).symm u₀⟫_ℝ := by
-            simpa using ((tensor00ScalarL2Equiv g).toLinearIsometry.inner_map_map (b i)
-              ((tensor00ScalarL2Equiv g).symm u₀))
-  exact congrArg (fun x : ℝ => x ^ 2) hinner.symm
-
-private lemma iteratedDeriv_scalarForcedCoeff_rec
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f) (i : TensorEigenIdx00 g) (j : ℕ)
-    {t : ℝ} (ht : 0 < t) :
-    iteratedDeriv (j + 1) (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t =
-      -TensorEigenIdx.lambda (I := I) (M := M) i *
-          iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t +
-        iteratedDeriv j (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t := by
-  classical
-  set lam_i : ℝ := TensorEigenIdx.lambda (I := I) (M := M) i
-  set c : ℝ → ℝ := fun s => scalarForcedCoeff (I := I) (M := M) g u₀ f i s
-  set cf : ℝ → ℝ := fun s => scalarForcingCoeff (I := I) (M := M) g f i s
-  have hdc_eq : (fun s : ℝ => deriv c s) =ᶠ[𝓝 t] (fun s : ℝ => -lam_i * c s + cf s) := by
-    filter_upwards [isOpen_Ioi.mem_nhds ht] with s hs
-    have hder := scalarForcedCoeff_hasDerivAt (I := I) (M := M) g u₀ hf.continuous hs i
-    dsimp [c, cf, lam_i]
-    rw [hder.deriv]
-  have hcd : ContDiffAt ℝ (j : ℕ∞) c t := by
-    dsimp [c]
-    exact (scalarForcedCoeff_contDiffOn (I := I) (M := M) g u₀ hf i j).contDiffAt
-      (isOpen_Ioi.mem_nhds ht)
-  have hcfd : ContDiffAt ℝ (j : ℕ∞) cf t := by
-    dsimp [cf]
-    have hle : ((j : ℕ∞) : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) :=
-      WithTop.coe_le_coe.mpr (le_top : (j : ℕ∞) ≤ (⊤ : ℕ∞))
-    exact (scalarForcingCoeff_contDiff (I := I) (M := M) g (hf.of_le hle) i).contDiffAt
-  calc
-    iteratedDeriv (j + 1) c t = iteratedDeriv j (deriv c) t := by
-      rw [iteratedDeriv_succ']
-    _ = iteratedDeriv j (fun s : ℝ => -lam_i * c s + cf s) t :=
-      (Filter.EventuallyEq.iteratedDeriv_eq j hdc_eq)
-    _ = iteratedDeriv j (fun s : ℝ => -lam_i * c s) t + iteratedDeriv j cf t := by
-          have hcsmul : ContDiffAt ℝ (j : ℕ∞) (fun s : ℝ => -lam_i * c s) t := by
-            exact (contDiffAt_const.mul hcd)
-          rw [iteratedDeriv_fun_add hcsmul hcfd]
-    _ = -lam_i * iteratedDeriv j c t + iteratedDeriv j cf t := by
-          rw [iteratedDeriv_const_mul (c := -lam_i) hcd]
+    Summable (fun i : TensorEigenIdx g 0 0 => (⟪scalarEigenFunctionLp g i, u₀⟫_ℝ) ^ 2) := by
+  simpa only [scalarTensorBasis_apply] using ((scalarTensorBasis g).hasSum_inner_sq u₀).summable
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma smoothToLp_timeDerivField_continuousOn
@@ -5100,12 +2905,12 @@ private lemma scalarForcedCoeff_weighted_sq_le_of_hspace_on
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     {U : Set ℝ} (hf : ContinuousOn f U)
     {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hTU : Set.Icc (0 : ℝ) T ⊆ U)
-    (hspace0 : ∀ m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+    (hspace0 : ∀ m : ℕ, ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc (0 : ℝ) T →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (scalarForcingCoeff (I := I) (M := M) g f i t) ^ 2 ≤ Cm i)
     (m : ℕ) :
-    ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+    ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc ε T →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (scalarForcedCoeff (I := I) (M := M) g u₀ f i t) ^ 2 ≤ Cm i := by
@@ -5115,7 +2920,7 @@ private lemma scalarForcedCoeff_weighted_sq_le_of_hspace_on
   have hp_le : p ≤ (q : ℝ) := by
     dsimp [q]
     exact_mod_cast Nat.le_ceil p
-  have htail_q : Summable (fun i : TensorEigenIdx00 g =>
+  have htail_q : Summable (fun i : TensorEigenIdx g 0 0 =>
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ))) := by
     refine Summable.of_nonneg_of_le
       (fun i => Real.rpow_nonneg
@@ -5125,7 +2930,7 @@ private lemma scalarForcedCoeff_weighted_sq_le_of_hspace_on
       (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (neg_le_neg hp_le)
   obtain ⟨CmF, hCmF, hbmF⟩ := hspace0 m
   obtain ⟨Cdec, hCdec0, hdec⟩ := exists_pow_add_mul_exp_neg_mul_bddAbove ε hε (m + q)
-  have hsum_c0 : Summable (fun i : TensorEigenIdx00 g =>
+  have hsum_c0 : Summable (fun i : TensorEigenIdx g 0 0 =>
       Cdec * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)) *
         (⟪scalarEigenFunctionLp g i, u₀⟫_ℝ) ^ 2) := by
     have hd2 := summable_scalarEigen_coeff_sq (I := I) (M := M) g u₀
@@ -5152,7 +2957,7 @@ private lemma scalarForcedCoeff_weighted_sq_le_of_hspace_on
             exact mul_le_mul_of_nonneg_left hle' hCdec0
       _ = Cdec * di ^ 2 := by ring
   have hT0 : 0 ≤ T := le_of_lt (lt_trans hε hεT)
-  let Cm : TensorEigenIdx00 g → ℝ := fun i =>
+  let Cm : TensorEigenIdx g 0 0 → ℝ := fun i =>
     2 * (Cdec * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)) *
         (⟪scalarEigenFunctionLp g i, u₀⟫_ℝ) ^ 2) + 2 * T ^ 2 * CmF i
   have hCm_sum : Summable Cm :=
@@ -5177,7 +2982,7 @@ private lemma scalarForcedCoeff_weighted_sq_le_of_hspace_on
   have hsplit : scalarForcedCoeff (I := I) (M := M) g u₀ f i t =
       Real.exp (-lam_i * t) * c0 +
         ∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s := by
-    have hF := scalarForcedCoeff_eq_exp_integral_on (I := I) (M := M) g u₀ hf ht0 hU0t i
+    have hF := scalarForcedCoeff_eq_exp_integral (I := I) (M := M) g u₀ hf ht0 hU0t i
     dsimp [c0, cf, lam_i] at hF ⊢
     rw [hF]
     congr 1
@@ -5380,20 +3185,20 @@ private lemma scalarForcedCoeff_weighted_deriv_sq_le_of_hspace_on
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
     {ε T : ℝ} (hε : 0 < ε) (_hεT : ε < T) (hTU : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+    (hcf : ∀ i : TensorEigenIdx g 0 0, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
+      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (duhamelDomain U))
+    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc (0 : ℝ) T →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i)
     {j : ℕ} (hj : 0 < j)
-    (hprev : ∀ m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+    (hprev : ∀ m : ℕ, ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc ε T →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (iteratedDeriv (j - 1) (fun s : ℝ =>
             scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
     (m : ℕ) :
-    ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+    ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc ε T →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (iteratedDeriv j (fun s : ℝ =>
@@ -5401,7 +3206,7 @@ private lemma scalarForcedCoeff_weighted_deriv_sq_le_of_hspace_on
   classical
   obtain ⟨Cm1, hCm1, hbm1⟩ := hprev (m + 2)
   obtain ⟨Cm2, hCm2, hbm2⟩ := hspace (j - 1) m
-  let Cm : TensorEigenIdx00 g → ℝ := fun i => 2 * Cm1 i + 2 * Cm2 i
+  let Cm : TensorEigenIdx g 0 0 → ℝ := fun i => 2 * Cm1 i + 2 * Cm2 i
   have hCm_sum : Summable Cm := (hCm1.mul_left 2).add (hCm2.mul_left 2)
   refine ⟨Cm, hCm_sum, ?_⟩
   intro i t ht
@@ -5484,13 +3289,13 @@ private lemma hderiv_of_hspace_on
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
     {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hTU : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+    (hcf : ∀ i : TensorEigenIdx g 0 0, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
+      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (duhamelDomain U))
+    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc (0 : ℝ) T →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i) :
-    ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+    ∀ j m : ℕ, ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc ε T →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i := by
@@ -5513,22 +3318,22 @@ private lemma forcingCoeff_contDiffOn_of_jointSmoothForcing
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     (hfF : ∀ t : ℝ, t ∈ U → smoothToLp (I := I) (M := M) g (F t) = f t)
-    (i : TensorEigenIdx00 g) (N : ℕ) :
+    (i : TensorEigenIdx g 0 0) (N : ℕ) :
     ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U) := by
+      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (duhamelDomain U) := by
   classical
   have hA : ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => forcingCoeffTimeDeriv g F hU hF i 0 s) (forcingSmoothDomain U) :=
-    (forcingCoeffTimeDeriv_contDiffOn (I := I) (M := M) g F hU hF i 0 N).mono forcingSmoothDomain_subset
+      (fun s : ℝ => forcingCoeffTimeDeriv g F hU hF i 0 s) (duhamelDomain U) :=
+    (forcingCoeffTimeDeriv_contDiffOn (I := I) (M := M) g F hU hF i 0 N).mono duhamelDomain_subset
   refine hA.congr ?_
   intro s hs
   calc
     scalarForcingCoeff (I := I) (M := M) g f i s = ⟪scalarEigenFunctionLp g i, f s⟫_ℝ := rfl
     _ = ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g (F s)⟫_ℝ := by
-          rw [hfF s (forcingSmoothDomain_subset hs)]
+          rw [hfF s (duhamelDomain_subset hs)]
     _ = forcingCoeffTimeDeriv g F hU hF i 0 s := by
-          rw [forcingCoeffTimeDeriv_eq_inner (I := I) (M := M) g F hU hF i 0 (t := s) (forcingSmoothDomain_subset hs)]
-          rw [scalarTimeDerivField_zero (I := I) (M := M) g F hU hF (forcingSmoothDomain_subset hs)]
+          rw [forcingCoeffTimeDeriv_eq_inner (I := I) (M := M) g F hU hF i 0 (t := s) (duhamelDomain_subset hs)]
+          rw [scalarTimeDerivField_zero (I := I) (M := M) g F hU hF (duhamelDomain_subset hs)]
 
 private lemma hspace_of_jointSmoothForcing
     (g : SmoothRiemannianMetric I M)
@@ -5539,7 +3344,7 @@ private lemma hspace_of_jointSmoothForcing
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     (hfF : ∀ t : ℝ, t ∈ U → smoothToLp (I := I) (M := M) g (F t) = f t)
     {T : ℝ} (hT : 0 ≤ T) (hTU : Set.Icc (0 : ℝ) T ⊆ U) :
-    ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+    ∀ r m : ℕ, ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc (0 : ℝ) T →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i := by
@@ -5593,117 +3398,30 @@ private lemma forcedFlow_hderiv_of_jointSmoothForcing
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     (hf : ContinuousOn f U) (hfF : ∀ t : ℝ, t ∈ U → smoothToLp (I := I) (M := M) g (F t) = f t)
     {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hTU : Set.Icc (0 : ℝ) T ⊆ U) :
-    ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+    ∀ j m : ℕ, ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc ε T →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i := by
   classical
   have hT : 0 ≤ T := le_of_lt (lt_trans hε hεT)
-  have hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U) := by
+  have hcf : ∀ i : TensorEigenIdx g 0 0, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
+      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (duhamelDomain U) := by
     intro i N
     exact forcingCoeff_contDiffOn_of_jointSmoothForcing (I := I) (M := M) g F hU hF hfF i N
   exact hderiv_of_hspace_on (I := I) (M := M) g u₀ hU hf hε hεT hTU hcf
     (hspace_of_jointSmoothForcing (I := I) (M := M) g F hU hF hfF hT hTU)
 
-private lemma enat_coe_le_top (r : ℕ) :
-    ((r : ℕ∞) : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) :=
-  WithTop.coe_le_coe.mpr (le_top : (r : ℕ∞) ≤ (⊤ : ℕ∞))
-
-private lemma iteratedDeriv_eq_iterate
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (f : ℝ → F) (r : ℕ) : iteratedDeriv r f = deriv^[r] f := by
-  revert f
-  induction r with
-  | zero => intro f; simp
-  | succ r ih =>
-    intro f
-    rw [iteratedDeriv_succ']
-    rw [show deriv^[r + 1] f = deriv^[r] (deriv f) by
-      rw [Function.iterate_succ_apply]]
-    exact ih (deriv f)
-
-theorem scalarForcedFlow_contMDiffOn
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    (N : ℕ) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (N : ℕ)
-      (fun q : ℝ × M => scalarForcedFlow g u₀ f q.1 q.2)
-      (Set.Icc ε T ×ˢ Set.univ) := by
-  classical
-  simpa [scalarForcedFlow] using (scalar_path_recon (I := I) (M := M) g
-    (scalar_eigen_tail (I := I) (M := M) g) hεT N
-    (fun i s => scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-    (U := Set.Ioi (0 : ℝ)) (isOpen_Ioi : IsOpen (Set.Ioi (0 : ℝ)))
-    (by intro t ht; exact lt_of_lt_of_le hε (Set.mem_Icc.mp ht).1)
-    (fun i => scalarForcedCoeff_contDiffOn (I := I) (M := M) g u₀ hf i N)
-    (fun j hj m => hderiv j m))
-
-theorem scalarForcedFlow_contMDiffOn_top
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => scalarForcedFlow g u₀ f q.1 q.2)
-      (Set.Icc ε T ×ˢ Set.univ) := by
-  rw [contMDiffOn_infty]
-  intro N
-  exact scalarForcedFlow_contMDiffOn (I := I) (M := M) g u₀ hf hε hεT hderiv N
-
-noncomputable def scalarForcedSlice
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) : SmoothScalar g :=
-  ⟨fun x => scalarForcedFlow g u₀ f t x,
-    by
-      have hjoint := scalarForcedFlow_contMDiffOn_top (I := I) (M := M) g u₀ hf hε hεT hderiv
-      have hsliceOn : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-          (fun x : M => scalarForcedFlow g u₀ f t x) Set.univ := by
-        have hcomp := hjoint.comp
-          ((contMDiffOn_const : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun _ : M => t) Set.univ).prodMk
-            (contMDiffOn_id : ContMDiffOn I I ∞ id Set.univ))
-          (by intro p hp; exact ⟨⟨ht.1, ht.2⟩, Set.mem_univ p⟩)
-        refine (contMDiffOn_univ.mpr ?_)
-        have hc : ContMDiff I 𝓘(ℝ, ℝ) ∞
-            (fun x : M => scalarForcedFlow g u₀ f (t, x).1 (t, x).2) := by
-          rw [show (fun x : M ↦ scalarForcedFlow g u₀ f (t, x).1 (t, x).2) =
-            (fun q : ℝ × M ↦ scalarForcedFlow g u₀ f q.1 q.2) ∘
-              (fun x : M ↦ (t, x)) by rfl]
-          exact contMDiffOn_univ.mp hcomp
-        convert hc using 1
-      exact (contMDiffOn_univ.mp hsliceOn)⟩
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma summable_abs_mul_hsWeight_of_weighted
     (g : SmoothRiemannianMetric I M)
-    (d : TensorEigenIdx00 g → ℝ)
+    (d : TensorEigenIdx g 0 0 → ℝ)
     {p : ℝ} (hp : 0 < p)
-    (htail : Summable (fun i : TensorEigenIdx00 g =>
+    (htail : Summable (fun i : TensorEigenIdx g 0 0 =>
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-p)))
-    (hd : Summable (fun i : TensorEigenIdx00 g =>
+    (hd : Summable (fun i : TensorEigenIdx g 0 0 =>
       tensorSobolevWeight (I := I) (M := M) i
         ((Nat.ceil (((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) + p) : ℕ) : ℝ) * (d i) ^ 2)) :
-    Summable (fun i : TensorEigenIdx00 g =>
+    Summable (fun i : TensorEigenIdx g 0 0 =>
       |d i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
         (((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) / 2)) := by
   classical
@@ -5714,7 +3432,7 @@ private lemma summable_abs_mul_hsWeight_of_weighted
     dsimp [Mc]
     exact (Nat.ceil_le.mp (le_rfl : (Nat.ceil (σ + p) : ℕ) ≤ Nat.ceil (σ + p)))
   have hM0 : 0 ≤ (Mc : ℝ) := by positivity
-  have htailM : Summable (fun i : TensorEigenIdx00 g =>
+  have htailM : Summable (fun i : TensorEigenIdx g 0 0 =>
       (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ - (Mc : ℝ))) := by
     refine Summable.of_nonneg_of_le
       (fun i => Real.rpow_nonneg (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) _) ?_ htail
@@ -5724,13 +3442,13 @@ private lemma summable_abs_mul_hsWeight_of_weighted
     have hle : σ - (Mc : ℝ) ≤ -p := by
       linarith [hM]
     exact Real.rpow_le_rpow_of_exponent_le hx1 hle
-  have hdM : Summable (fun i : TensorEigenIdx00 g =>
+  have hdM : Summable (fun i : TensorEigenIdx g 0 0 =>
       tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (d i) ^ 2) := by
     dsimp [Mc, σ, N₀]
     exact hd
   have hAMGM (a b : ℝ) : a * b ≤ (a ^ 2 + b ^ 2) / 2 := by
     nlinarith only [sq_nonneg (a - b)]
-  have hmain (i : TensorEigenIdx00 g) :
+  have hmain (i : TensorEigenIdx g 0 0) :
       |d i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2) ≤
         (tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (d i) ^ 2 +
           (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ - (Mc : ℝ))) / 2 := by
@@ -5766,214 +3484,58 @@ private lemma summable_abs_mul_hsWeight_of_weighted
       (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (σ / 2)))
     hmain ((hdM.add htailM).div_const 2)
 
-private lemma scalarSpecCoeff_eq_inner
-    (g : SmoothRiemannianMetric I M)
-    (c : TensorEigenIdx00 g → ℝ)
-    (slice : SmoothScalar g)
-    (hslice : ∀ x : M, slice.toFun x =
-      ∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x)
-    (hc_sum : Summable (fun i : TensorEigenIdx00 g =>
-      |c i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
-        (((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ) / 2)))
-    (j : TensorEigenIdx00 g) :
-    ⟪scalarEigenFunctionLp g j, smoothToLp (I := I) (M := M) g slice⟫_ℝ = c j := by
-  classical
-  let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
-  let φj : SmoothScalar g := scalarEigenFunction g j
-  set μ := riemannianVolumeMeasure (I := I) (M := M) g
-  have : MeasureTheory.IsFiniteMeasure μ :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  let F : TensorEigenIdx00 g → M → ℝ := fun i x =>
-    c i * (φj.toFun x * (scalarEigenFunction g i).toFun x)
-  have hF_cont (i : TensorEigenIdx00 g) : Continuous (F i) := by
-    dsimp [F]
-    exact (continuous_const.mul
-      ((φj.smooth.continuous).mul (scalarEigenFunction g i).smooth.continuous))
-  have hF_int (i : TensorEigenIdx00 g) : Integrable (F i) μ := by
-    exact Continuous.integrable_of_hasCompactSupport (hF_cont i)
-      (HasCompactSupport.of_compactSpace _)
-  obtain ⟨C0, hC0, hφbdd⟩ := scalarEigenFunction_abs_le (I := I) (M := M) g
-  have hw_nonneg (i : TensorEigenIdx00 g) :
-      0 ≤ (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2) :=
-    Real.rpow_nonneg (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (σ / 2)
-  have hCj : 0 ≤ C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2) :=
-    mul_nonneg hC0 (hw_nonneg j)
-  have hpt (i : TensorEigenIdx00 g) (x : M) :
-      ‖F i x‖ ≤ |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-        (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-    dsimp [F]
-    calc
-      |c i * (φj.toFun x * (scalarEigenFunction g i).toFun x)|
-          = |c i| * |φj.toFun x| * |(scalarEigenFunction g i).toFun x| := by
-            rw [abs_mul, abs_mul]
-            ring
-      _ ≤ |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-            (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-            exact mul_le_mul
-              (mul_le_mul (le_rfl) (hφbdd j x) (abs_nonneg _) (abs_nonneg _))
-              (hφbdd i x) (abs_nonneg _)
-              (mul_nonneg (abs_nonneg _) hCj)
-  have hconst_int (i : TensorEigenIdx00 g) :
-      ∫ x : M, |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-          (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) ∂μ =
-        |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-          (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-          (μ Set.univ).toReal := by
-    rw [MeasureTheory.integral_const]
-    simp [Measure.real, smul_eq_mul]
-    ring
-  have hinteg_bdd (i : TensorEigenIdx00 g) :
-      ∫ x : M, ‖F i x‖ ∂μ ≤
-        |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-          (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-          (μ Set.univ).toReal := by
-    calc
-      ∫ x : M, ‖F i x‖ ∂μ
-          ≤ ∫ x : M, |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-              (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) ∂μ := by
-            exact MeasureTheory.integral_mono (hF_int i).norm (integrable_const _)
-              (fun x => hpt i x)
-      _ = |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-            (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-            (μ Set.univ).toReal := hconst_int i
-  have hsum_norm : Summable (fun i : TensorEigenIdx00 g =>
-      ∫ x : M, ‖F i x‖ ∂μ) := by
-    let K : ℝ := C0 * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-      (μ Set.univ).toReal
-    let B : TensorEigenIdx00 g → ℝ := fun i =>
-      K * (|c i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2))
-    have hK : 0 ≤ K := by
-      dsimp [K]
-      positivity
-    have hB0 : ∀ i : TensorEigenIdx00 g, 0 ≤ B i := by
-      intro i
-      dsimp [B]
-      exact mul_nonneg hK (mul_nonneg (abs_nonneg _) (hw_nonneg i))
-    have hle : ∀ i : TensorEigenIdx00 g, ∫ x : M, ‖F i x‖ ∂μ ≤ B i := by
-      intro i
-      calc
-        ∫ x : M, ‖F i x‖ ∂μ
-            ≤ |c i| * (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) j) ^ (σ / 2)) *
-                (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) *
-                (μ Set.univ).toReal := hinteg_bdd i
-        _ = B i := by
-              dsimp [B, K]
-              ring
-    have hBsum : Summable B := by
-      exact Summable.mul_left K hc_sum
-    have hg0 : ∀ i : TensorEigenIdx00 g, 0 ≤ ∫ x : M, ‖F i x‖ ∂μ := by
-      intro i
-      exact MeasureTheory.integral_nonneg (fun x => norm_nonneg (F i x))
-    exact Summable.of_nonneg_of_le hg0 hle hBsum
-  have hinter :
-      (∑' i : TensorEigenIdx00 g, ∫ x : M, F i x ∂μ) =
-        ∫ x : M, (∑' i : TensorEigenIdx00 g, F i x) ∂μ :=
-    by
-    have : Countable (TensorEigenIdx00 g) :=
-      DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.countable_tensorEigenIdx
-        (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-    exact MeasureTheory.integral_tsum_of_summable_integral_norm (F := F) hF_int hsum_norm
-  have horth (i : TensorEigenIdx00 g) :
-      ∫ x : M, φj.toFun x * (scalarEigenFunction g i).toFun x ∂μ =
-        if i = j then (1 : ℝ) else 0 := by
-    calc
-      ∫ x : M, φj.toFun x * (scalarEigenFunction g i).toFun x ∂μ
-          = ⟪scalarEigenFunctionLp g j, scalarEigenFunctionLp g i⟫_ℝ := by
-            rw [← smoothToLp_inner_eq_integral_mul (I := I) (M := M) g φj
-              (scalarEigenFunction g i)]
-            rfl
-      _ = ⟪(eigenvectorSmooth g 0 0 j : TensorL2 0 0 g),
-            (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g)⟫_ℝ := by
-            rw [scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g j,
-              scalarEigenFunctionLp_eq_tensorBasis (I := I) (M := M) g i]
-            have h := (tensor00ScalarL2Equiv g).toLinearIsometry.inner_map_map
-              (eigenvectorSmooth g 0 0 j : TensorL2 0 0 g)
-              (eigenvectorSmooth g 0 0 i : TensorL2 0 0 g)
-            exact h
-      _ = tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-            ((eigenvectorSmooth g 0 0 i : TensorL2 0 0 g)) j := by
-            rw [tensorL2Coeff_eq_inner]
-            congr 1
-            exact eigenvectorSmooth00_eq_basis (I := I) (M := M) g j
-      _ = if i = j then (1 : ℝ) else 0 := by
-            simpa [eq_comm] using tensorL2Coeff_eigenvectorSmooth00 (I := I) (M := M) g j i
-  have hmain : ∫ x : M, φj.toFun x * slice.toFun x ∂μ = c j := by
-    calc
-      ∫ x : M, φj.toFun x * slice.toFun x ∂μ
-          = ∫ x : M, φj.toFun x *
-              (∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x) ∂μ := by
-            apply congrArg (MeasureTheory.integral (μ := μ))
-            funext x
-            rw [hslice x]
-      _ = ∫ x : M, (∑' i : TensorEigenIdx00 g, F i x) ∂μ := by
-            congr 1
-            funext x
-            dsimp [F]
-            rw [← tsum_mul_left]
-            apply tsum_congr
-            intro i
-            ring
-      _ = ∑' i : TensorEigenIdx00 g, ∫ x : M, F i x ∂μ := hinter.symm
-      _ = c j := by
-            calc
-              (∑' i : TensorEigenIdx00 g, ∫ x : M, F i x ∂μ)
-                  = ∑' i : TensorEigenIdx00 g, c i *
-                      ∫ x : M, φj.toFun x * (scalarEigenFunction g i).toFun x ∂μ := by
-                    apply tsum_congr
-                    intro i
-                    dsimp [F]
-                    rw [MeasureTheory.integral_const_mul]
-              _ = ∑' i : TensorEigenIdx00 g, c i * (if i = j then (1 : ℝ) else 0) := by
-                    apply tsum_congr
-                    intro i
-                    rw [horth i]
-              _ = c j := by
-                    rw [show (fun i : TensorEigenIdx00 g =>
-                        c i * (if i = j then (1 : ℝ) else 0)) =
-                      fun i : TensorEigenIdx00 g => if i = j then c j else (0 : ℝ) by
-                      funext i
-                      by_cases hij : i = j
-                      · subst hij
-                        simp
-                      · simp [hij]]
-                    exact tsum_ite_eq j (fun _ => c j)
-  calc
-    ⟪scalarEigenFunctionLp g j, smoothToLp (I := I) (M := M) g slice⟫_ℝ
-        = ∫ x : M, φj.toFun x * slice.toFun x ∂μ := by
-          rw [← smoothToLp_inner_eq_integral_mul (I := I) (M := M) g φj slice]
-          rfl
-    _ = c j := hmain
+/-- Conditions on the time modes used to reconstruct a smooth forced heat flow
+on a closed interval of positive times. -/
+structure ScalarForcedRegularity (g : SmoothRiemannianMetric I M)
+    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure I M g))
+    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure I M g)) (U : Set ℝ) (ε T : ℝ) : Prop where
+  isOpen : IsOpen U
+  continuous : ContinuousOn f U
+  pos : 0 < ε
+  lt : ε < T
+  subset : Icc 0 T ⊆ U
+  forcing : ∀ i : TensorEigenIdx g 0 0, ∀ n : ℕ, ContDiffOn ℝ (n : ℕ)
+    (fun t => scalarForcingCoeff g f i t) (duhamelDomain U)
+  bounds : ∀ j m : ℕ, ∃ B : TensorEigenIdx g 0 0 → ℝ, Summable B ∧
+    ∀ i t, t ∈ Icc ε T → tensorSobolevWeight i (m : ℝ) *
+      (iteratedDeriv j (fun s => scalarForcedCoeff g u₀ f i s) t) ^ 2 ≤ B i
 
-theorem scalarForcedSlice_toL2_eq_mildSolution
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) :
-    smoothToLp (I := I) (M := M) g (scalarForcedSlice g u₀ f hf hε hεT hderiv ht) =
-      mildSolution (I := I) (M := M) g u₀ f t := by
-  classical
-  let slice : SmoothScalar g := scalarForcedSlice g u₀ f hf hε hεT hderiv ht
-  let c : TensorEigenIdx00 g → ℝ := fun i => scalarForcedCoeff (I := I) (M := M) g u₀ f i t
+namespace ScalarForcedRegularity
+
+variable {g : SmoothRiemannianMetric I M} {u₀ : Lp ℝ 2 (riemannianVolumeMeasure I M g)}
+  {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure I M g)} {U : Set ℝ} {ε T : ℝ}
+
+theorem smooth (h : ScalarForcedRegularity g u₀ f U ε T) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun q : ℝ × M => scalarForcedFlow g u₀ f q.1 q.2) (Icc ε T ×ˢ univ) := by
+  rw [contMDiffOn_infty]
+  intro N
+  exact scalar_path_recon g (scalar_eigen_tail g) h.lt N
+    (fun i s => scalarForcedCoeff g u₀ f i s) (isOpen_duhamelDomain h.isOpen)
+    (Icc_subset_duhamelDomain h.pos h.subset)
+    (fun i => scalarForcedCoeff_contDiffOn g u₀ h.isOpen h.continuous i N (h.forcing i))
+    (fun j _ m => h.bounds j m)
+
+def slice (h : ScalarForcedRegularity g u₀ f U ε T) {t : ℝ} (ht : t ∈ Icc ε T) :
+    SmoothScalar g :=
+  ⟨scalarForcedFlow g u₀ f t, by
+    have hcomp := h.smooth.comp
+      ((contMDiffOn_const : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun _ : M => t) univ).prodMk
+        (contMDiffOn_id : ContMDiffOn I I ∞ id univ))
+      (fun p _ => ⟨ht, mem_univ p⟩)
+    exact contMDiffOn_univ.mp hcomp⟩
+
+theorem smoothToLp_slice (h : ScalarForcedRegularity g u₀ f U ε T)
+    {t : ℝ} (ht : t ∈ Icc ε T) :
+    smoothToLp g (h.slice ht) = mildSolution g u₀ f t := by
+  let c : TensorEigenIdx g 0 0 → ℝ := fun i => scalarForcedCoeff (I := I) (M := M) g u₀ f i t
   let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
-  have hslice (x : M) : slice.toFun x =
-      ∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x := by
-    dsimp [slice, scalarForcedSlice, scalarForcedFlow, c]
-    unfold scalarSpecSum
-    rfl
-  have hc_sum : Summable (fun i : TensorEigenIdx00 g =>
+  have hc_sum : Summable (fun i : TensorEigenIdx g 0 0 =>
       |c i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
     obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
     let Mc : ℕ := Nat.ceil (σ + p)
-    obtain ⟨Cm, hCm, hbm⟩ := hderiv 0 Mc
-    have hd : Summable (fun i : TensorEigenIdx00 g =>
+    obtain ⟨Cm, hCm, hbm⟩ := h.bounds 0 Mc
+    have hd : Summable (fun i : TensorEigenIdx g 0 0 =>
         tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (c i) ^ 2) := by
       refine Summable.of_nonneg_of_le
         (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (Mc : ℝ)) (sq_nonneg _))
@@ -5982,1911 +3544,48 @@ theorem scalarForcedSlice_toL2_eq_mildSolution
       have hb := hbm i t ht
       simpa [c, iteratedDeriv] using hb
     exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
-  have hcoeff (i : TensorEigenIdx00 g) :
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ = c i :=
-    scalarSpecCoeff_eq_inner (I := I) (M := M) g c slice hslice hc_sum i
-  have h1 := hasSum_scalarEigenFunctionLp_repr g (smoothToLp (I := I) (M := M) g slice)
-  have h2 := hasSum_scalarEigenFunctionLp_repr g (mildSolution (I := I) (M := M) g u₀ f t)
-  have hsame : (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ •
-        scalarEigenFunctionLp g i) =
-      (fun i : TensorEigenIdx00 g =>
-        ⟪scalarEigenFunctionLp g i, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ •
-          scalarEigenFunctionLp g i) := by
-    funext i
-    rw [hcoeff i]
-    dsimp [c]
-    rfl
-  have h2' : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ •
-        scalarEigenFunctionLp g i) (mildSolution (I := I) (M := M) g u₀ f t) := by
-    convert h2 using 1
-  exact h1.unique h2'
+  exact ext_scalarEigenFunctionLp g (scalarSpecCoeff_eq_inner g c (h.slice ht)
+    (fun x => by rfl) hc_sum)
 
-noncomputable def scalarForcingFlow
-    (g : SmoothRiemannianMetric I M)
-    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (t : ℝ) (x : M) : ℝ :=
-  scalarSpecSum (I := I) (M := M) g
-    (fun i s => scalarForcingCoeff (I := I) (M := M) g f i s) t x
+theorem hasDerivAt (h : ScalarForcedRegularity g u₀ f U ε T)
+    {t : ℝ} (ht : t ∈ Ioo ε T) (x : M) :
+    HasDerivAt (fun s => scalarForcedFlow g u₀ f s x)
+      (scalarSpecSum g (fun i s => deriv (scalarForcedCoeff g u₀ f i) s) t x) t := by
+  have hd := scalarSpec_d1 g (scalar_eigen_tail g) h.lt
+    (fun i s => scalarForcedCoeff g u₀ f i s)
+    (isOpen_duhamelDomain h.isOpen) (Icc_subset_duhamelDomain h.pos h.subset)
+    (fun i => scalarForcedCoeff_contDiffOn g u₀ h.isOpen h.continuous i 1 (h.forcing i))
+    (fun j _ m => h.bounds j m) x (Ioo_subset_Icc_self ht)
+  exact hd.hasDerivAt (Icc_mem_nhds ht.1 ht.2)
 
-theorem scalarForcingFlow_contMDiffOn
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (scalarForcingCoeff (I := I) (M := M) g (iteratedDeriv r f) i t) ^ 2 ≤ Cm i)
-    (N : ℕ) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (N : ℕ)
-      (fun q : ℝ × M => scalarForcingFlow g f q.1 q.2)
-      (Set.Icc ε T ×ˢ Set.univ) := by
-  classical
-  have hd (j : ℕ) (m : ℕ) : ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i := by
-    obtain ⟨Cm, hCm, hbm⟩ := hspace j m
-    refine ⟨Cm, hCm, ?_⟩
-    intro i t ht
-    have hb := hbm i t ht
-    rwa [← scalarForcingCoeff_iteratedDeriv (I := I) (M := M) g hf i j t] at hb
-  simpa [scalarForcingFlow] using (scalar_path_recon (I := I) (M := M) g
-    (scalar_eigen_tail (I := I) (M := M) g) hεT N
-    (fun i s => scalarForcingCoeff (I := I) (M := M) g f i s)
-    (U := Set.Ioi (0 : ℝ)) (isOpen_Ioi : IsOpen (Set.Ioi (0 : ℝ)))
-    (by intro t ht; exact lt_of_lt_of_le hε (Set.mem_Icc.mp ht).1)
-    (fun i => (scalarForcingCoeff_contDiff (I := I) (M := M) g
-      (hf.of_le (enat_coe_le_top N)) i).contDiffOn))
-    (fun j hj m => hd j m)
+/-- Identify the derivative by reconstructing the single smooth function Δu(t) + F(t). -/
+theorem hasDerivAt_laplacian_add (h : ScalarForcedRegularity g u₀ f U ε T)
+    {t : ℝ} (ht : t ∈ Ioo ε T) (v : SmoothScalar g) (hv : smoothToLp g v = f t) (x : M) :
+    HasDerivAt (fun s => scalarForcedFlow g u₀ f s x)
+      ((h.slice (Ioo_subset_Icc_self ht)).laplacian.toFun x + v.toFun x) t := by
+  have ht' := Ioo_subset_Icc_self ht
+  refine (h.hasDerivAt ht x).congr_deriv ?_
+  refine scalarSpecSum_eq_of_smooth g _ ((h.slice ht').laplacian + v) t ?_ x
+  intro i
+  have hd := scalarForcedCoeff_hasDerivAt g u₀ h.isOpen h.continuous
+    (h.pos.trans ht.1) ((Icc_subset_Icc_right ht.2.le).trans h.subset) i
+  rw [hd.deriv, map_add, inner_add_right, inner_scalarEigenFunctionLp_laplacian,
+    h.smoothToLp_slice ht', hv]
+  rfl
 
-theorem scalarForcingFlow_contMDiffOn_top
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (scalarForcingCoeff (I := I) (M := M) g (iteratedDeriv r f) i t) ^ 2 ≤ Cm i) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => scalarForcingFlow g f q.1 q.2)
-      (Set.Icc ε T ×ˢ Set.univ) := by
-  rw [contMDiffOn_infty]
-  intro N
-  exact scalarForcingFlow_contMDiffOn (I := I) (M := M) g hf hε hεT hspace N
-
-noncomputable def scalarForcingSlice
-    (g : SmoothRiemannianMetric I M)
-    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (scalarForcingCoeff (I := I) (M := M) g (iteratedDeriv r f) i t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) : SmoothScalar g :=
-  ⟨fun x => scalarForcingFlow g f t x,
-    by
-      have hjoint := scalarForcingFlow_contMDiffOn_top (I := I) (M := M) g hf hε hεT hspace
-      have hsliceOn : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-          (fun x : M => scalarForcingFlow g f t x) Set.univ := by
-        have hcomp := hjoint.comp
-          ((contMDiffOn_const : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun _ : M => t) Set.univ).prodMk
-            (contMDiffOn_id : ContMDiffOn I I ∞ id Set.univ))
-          (by intro p hp; exact ⟨⟨ht.1, ht.2⟩, Set.mem_univ p⟩)
-        refine (contMDiffOn_univ.mpr ?_)
-        have hc : ContMDiff I 𝓘(ℝ, ℝ) ∞
-            (fun x : M => scalarForcingFlow g f (t, x).1 (t, x).2) := by
-          rw [show (fun x : M ↦ scalarForcingFlow g f (t, x).1 (t, x).2) =
-            (fun q : ℝ × M ↦ scalarForcingFlow g f q.1 q.2) ∘
-              (fun x : M ↦ (t, x)) by rfl]
-          exact contMDiffOn_univ.mp hcomp
-        convert hc using 1
-      exact (contMDiffOn_univ.mp hsliceOn)⟩
-
-theorem scalarForcingSlice_toL2_eq_smoothRep
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    (F : ℝ → SmoothScalar g)
-    (hfF : ∀ t : ℝ, smoothToLp (I := I) (M := M) g (F t) = f t)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (scalarForcingCoeff (I := I) (M := M) g (iteratedDeriv r f) i t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) :
-    smoothToLp (I := I) (M := M) g (scalarForcingSlice g f hf hε hεT hspace ht) =
-      smoothToLp (I := I) (M := M) g (F t) := by
-  classical
-  let slice : SmoothScalar g := scalarForcingSlice g f hf hε hεT hspace ht
-  let c : TensorEigenIdx00 g → ℝ := fun i => scalarForcingCoeff (I := I) (M := M) g f i t
-  let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
-  have hslice (x : M) : slice.toFun x =
-      ∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x := by
-    dsimp [slice, scalarForcingSlice, scalarForcingFlow, c]
-    unfold scalarSpecSum
-    rfl
-  have hc_sum : Summable (fun i : TensorEigenIdx00 g =>
-      |c i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-    obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
-    let Mc : ℕ := Nat.ceil (σ + p)
-    obtain ⟨Cm, hCm, hbm⟩ := hspace 0 Mc
-    have hd : Summable (fun i : TensorEigenIdx00 g =>
-        tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (c i) ^ 2) := by
-      refine Summable.of_nonneg_of_le
-        (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (Mc : ℝ)) (sq_nonneg _))
-        ?_ hCm
-      intro i
-      simpa [c] using hbm i t ht
-    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
-  have hcoeff (i : TensorEigenIdx00 g) :
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ = c i :=
-    scalarSpecCoeff_eq_inner (I := I) (M := M) g c slice hslice hc_sum i
-  have h1 := hasSum_scalarEigenFunctionLp_repr g (smoothToLp (I := I) (M := M) g slice)
-  have h2 := hasSum_scalarEigenFunctionLp_repr g (smoothToLp (I := I) (M := M) g (F t))
-  have hsame : (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ •
-        scalarEigenFunctionLp g i) =
-      (fun i : TensorEigenIdx00 g =>
-        ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g (F t)⟫_ℝ •
-          scalarEigenFunctionLp g i) := by
-    funext i
-    rw [hcoeff i, hfF t]
-    rfl
-  have h2' : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ •
-        scalarEigenFunctionLp g i) (smoothToLp (I := I) (M := M) g (F t)) := by
-    convert h2 using 1
-  exact h1.unique h2'
-
-private lemma scalarEigen_inner_tsum
-    (g : SmoothRiemannianMetric I M)
-    (x y : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
-    ⟪x, y⟫_ℝ =
-      ∑' k : EigenIdx (I := I) (M := M) g,
-        ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g k, x⟫_ℝ *
-          ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g k, y⟫_ℝ := by
-  classical
-  set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
-  have hsum := (innerSL (𝕜 := ℝ)
-      (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) y).hasSum (b.hasSum_repr x)
-  have hmain : HasSum (fun k : EigenIdx (I := I) (M := M) g =>
-      ⟪b k, x⟫_ℝ * ⟪b k, y⟫_ℝ) ⟪x, y⟫_ℝ := by
-    have hrewrite : (fun k : EigenIdx (I := I) (M := M) g =>
-        (innerSL (𝕜 := ℝ)
-          (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) y)
-          ((b.repr x) k • b k)) =
-        (fun k : EigenIdx (I := I) (M := M) g =>
-          ⟪b k, x⟫_ℝ * ⟪b k, y⟫_ℝ) := by
-      funext k
-      rw [innerSL_apply_apply]
-      rw [HilbertBasis.repr_apply_apply]
-      rw [inner_smul_right]
-      rw [real_inner_comm y (b k)]
-    have hsum' : HasSum (fun k : EigenIdx (I := I) (M := M) g =>
-        ⟪b k, x⟫_ℝ * ⟪b k, y⟫_ℝ) ⟪y, x⟫_ℝ := by
-      rwa [hrewrite] at hsum
-    simpa [real_inner_comm x y] using hsum'
-  exact hmain.tsum_eq.symm
-
-private lemma scalarForcedSlice_laplacian_coeff_eq
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) (i : TensorEigenIdx00 g) :
-    ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g
-        (scalarForcedSlice g u₀ f hf hε hεT hderiv ht).laplacian⟫_ℝ =
-      -TensorEigenIdx.lambda (I := I) (M := M) i *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i t := by
-  classical
-  let slice : SmoothScalar g := scalarForcedSlice g u₀ f hf hε hεT hderiv ht
-  let u_dom : laplacianDomain (I := I) (M := M) g :=
-    ⟨smoothToH1Compl (I := I) (M := M) g slice,
-      smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) slice⟩
-  have hu_lp : H1ComplToLp (I := I) (M := M) g (u_dom : H1Compl g) =
-      mildSolution (I := I) (M := M) g u₀ f t := by
-    change H1ComplToLp (I := I) (M := M) g
-      (smoothToH1Compl (I := I) (M := M) g slice) = _
-    rw [H1ComplToLp_smoothToH1Compl]
-    exact scalarForcedSlice_toL2_eq_mildSolution (I := I) (M := M) g u₀ hf hε hεT hderiv ht
-  have hlap_lp : smoothToLp (I := I) (M := M) g slice.laplacian =
-      laplacianOp (I := I) (M := M) g u_dom := by
-    exact (laplacianOp_smoothToH1Compl_eq_smoothToLp_laplacian
-      (I := I) (M := M) slice).symm
-  set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
-  set φ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    scalarEigenFunctionLp (I := I) (M := M) g i
-  let hw_h : laplacianDomain (I := I) (M := M) g :=
-    ⟨smoothToH1Compl (I := I) (M := M) g (scalarEigenFunction g i),
-      smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (scalarEigenFunction g i)⟩
-  have hH1 : H1ComplToLp (I := I) (M := M) g (hw_h : H1Compl g) = φ := by
-    dsimp [hw_h]
-    change H1ComplToLp (I := I) (M := M) g
-      (smoothToH1Compl (I := I) (M := M) g (scalarEigenFunction g i)) = φ
-    rw [H1ComplToLp_smoothToH1Compl]
-    rfl
-  have hzero_of_ne (k : EigenIdx (I := I) (M := M) g)
-      (hlam : EigenIdx.lambda (I := I) (M := M) k ≠
-        TensorEigenIdx.lambda (I := I) (M := M) i) :
-      ⟪b k, φ⟫_ℝ = 0 := by
-    have hinner_lap := laplacianOp_inner_eigenbasis (I := I) (M := M) g hw_h k
-    have h1 : ⟪b k, laplacianOp (I := I) (M := M) g hw_h⟫_ℝ =
-        -EigenIdx.lambda (I := I) (M := M) k * ⟪b k, φ⟫_ℝ := by
-      rw [hinner_lap, hH1]
-    have h2 : ⟪b k, laplacianOp (I := I) (M := M) g hw_h⟫_ℝ =
-        -TensorEigenIdx.lambda (I := I) (M := M) i * ⟪b k, φ⟫_ℝ := by
-      have hl : laplacianOp (I := I) (M := M) g hw_h =
-          -TensorEigenIdx.lambda (I := I) (M := M) i • scalarEigenFunctionLp g i := by
-        simpa [hw_h] using (laplacianOp_scalarEigenFunctionLp (I := I) (M := M) g i)
-      rw [hl]
-      simp [inner_smul_right, φ]
-    have hsub : (EigenIdx.lambda (I := I) (M := M) k -
-        TensorEigenIdx.lambda (I := I) (M := M) i) * ⟪b k, φ⟫_ℝ = 0 := by
-      nlinarith only [h1, h2]
-    exact (mul_eq_zero.mp hsub).resolve_left (sub_ne_zero.mpr hlam)
-  have hφ_repr : HasSum (fun k : EigenIdx (I := I) (M := M) g =>
-      ⟪b k, φ⟫_ℝ • b k) φ :=
-    by
-      convert b.hasSum_repr φ using 1
-      funext k
-      rw [HilbertBasis.repr_apply_apply]
-  have hφ_lap : ⟪φ, laplacianOp (I := I) (M := M) g u_dom⟫_ℝ =
-      -TensorEigenIdx.lambda (I := I) (M := M) i *
-        ⟪φ, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ := by
-    calc
-      ⟪φ, laplacianOp (I := I) (M := M) g u_dom⟫_ℝ
-          = ∑' k : EigenIdx (I := I) (M := M) g,
-              ⟪b k, φ⟫_ℝ * ⟪b k, laplacianOp (I := I) (M := M) g u_dom⟫_ℝ := by
-            exact (scalarEigen_inner_tsum (I := I) (M := M) g φ
-              (laplacianOp (I := I) (M := M) g u_dom))
-      _ = ∑' k : EigenIdx (I := I) (M := M) g,
-              ⟪b k, φ⟫_ℝ *
-                (-TensorEigenIdx.lambda (I := I) (M := M) i *
-                  ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ) := by
-            apply tsum_congr
-            intro k
-            have hinner := laplacianOp_inner_eigenbasis (I := I) (M := M) g u_dom k
-            by_cases hlam : EigenIdx.lambda (I := I) (M := M) k =
-                TensorEigenIdx.lambda (I := I) (M := M) i
-            · rw [hinner, hu_lp]
-              change ⟪b k, φ⟫_ℝ *
-                  (-EigenIdx.lambda (I := I) (M := M) k *
-                    ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ) =
-                ⟪b k, φ⟫_ℝ *
-                  (-TensorEigenIdx.lambda (I := I) (M := M) i *
-                    ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ)
-              rw [hlam]
-            · have hφ0 : ⟪b k, φ⟫_ℝ = 0 := hzero_of_ne k hlam
-              simp [hφ0]
-      _ = -TensorEigenIdx.lambda (I := I) (M := M) i *
-            ∑' k : EigenIdx (I := I) (M := M) g,
-              ⟪b k, φ⟫_ℝ * ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ := by
-            calc
-              ∑' k : EigenIdx (I := I) (M := M) g,
-                  ⟪b k, φ⟫_ℝ *
-                    (-TensorEigenIdx.lambda (I := I) (M := M) i *
-                      ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ)
-                  = ∑' k : EigenIdx (I := I) (M := M) g,
-                      -TensorEigenIdx.lambda (I := I) (M := M) i *
-                        (⟪b k, φ⟫_ℝ * ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ) := by
-                    apply tsum_congr
-                    intro k
-                    ring
-              _ = -TensorEigenIdx.lambda (I := I) (M := M) i *
-                    ∑' k : EigenIdx (I := I) (M := M) g,
-                      ⟪b k, φ⟫_ℝ * ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ := by
-                    rw [tsum_mul_left
-                      (a := -TensorEigenIdx.lambda (I := I) (M := M) i)
-                      (f := fun k : EigenIdx (I := I) (M := M) g =>
-                        ⟪b k, φ⟫_ℝ * ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ)]
-      _ = -TensorEigenIdx.lambda (I := I) (M := M) i *
-            ⟪φ, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ := by
-            rw [scalarEigen_inner_tsum (I := I) (M := M) g φ
-              (mildSolution (I := I) (M := M) g u₀ f t)]
-  calc
-    ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice.laplacian⟫_ℝ
-        = ⟪φ, laplacianOp (I := I) (M := M) g u_dom⟫_ℝ := by
-          rw [hlap_lp]
-    _ = -TensorEigenIdx.lambda (I := I) (M := M) i *
-          ⟪φ, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ := hφ_lap
-    _ = -TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i t := by
-          rfl
-
-private lemma scalarForcedLaplacianCoeff_contDiffOn
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f) (i : TensorEigenIdx00 g) (N : ℕ) :
-    ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => -TensorEigenIdx.lambda (I := I) (M := M) i *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-      (Set.Ioi (0 : ℝ)) := by
-  exact ((contDiffOn_const : ContDiffOn ℝ (N : ℕ)
-    (fun _ : ℝ => -TensorEigenIdx.lambda (I := I) (M := M) i)
-      (Set.Ioi (0 : ℝ))).mul
-    (scalarForcedCoeff_contDiffOn (I := I) (M := M) g u₀ hf i N))
-
-private lemma scalarForcedLaplacianCoeff_weighted_deriv_sq_le
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (_hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    (j m : ℕ) :
-    ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ =>
-            -TensorEigenIdx.lambda (I := I) (M := M) i *
-              scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i := by
-  classical
-  obtain ⟨Cm, hCm, hbm⟩ := hderiv j (m + 2)
-  refine ⟨Cm, hCm, ?_⟩
-  intro i t ht
-  have hb := hbm i t ht
-  have hder : iteratedDeriv j (fun s : ℝ =>
-      -TensorEigenIdx.lambda (I := I) (M := M) i *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t =
-      -TensorEigenIdx.lambda (I := I) (M := M) i *
-        iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t := by
-    have hcd : ContDiffAt ℝ (j : ℕ∞)
-        (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t :=
-      (scalarForcedCoeff_contDiffOn (I := I) (M := M) g u₀ hf i j).contDiffAt
-        (isOpen_Ioi.mem_nhds (lt_of_lt_of_le hε (Set.mem_Icc.mp ht).1))
-    exact iteratedDeriv_const_mul (-TensorEigenIdx.lambda (I := I) (M := M) i) hcd
-  calc
-    tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-        (iteratedDeriv j (fun s : ℝ =>
-          -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2
-        = tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-            (TensorEigenIdx.lambda (I := I) (M := M) i ^ 2 *
-              (iteratedDeriv j (fun s : ℝ =>
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2) := by
-          rw [hder]
-          ring_nf
-    _ ≤ tensorSobolevWeight (I := I) (M := M) i (m + 2 : ℕ) *
-          (iteratedDeriv j (fun s : ℝ =>
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 := by
-          have hlam : TensorEigenIdx.lambda (I := I) (M := M) i ^ 2 ≤
-              (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 := by
-            have h0 : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
-              tensor_lambda_nonneg (I := I) (M := M) i
-            exact pow_le_pow_left₀ h0 (by linarith) 2
-          have hw : tensorSobolevWeight (I := I) (M := M) i (m + 2 : ℕ) =
-              tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-                (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 := by
-            unfold tensorSobolevWeight
-            rw [Real.rpow_natCast]
-            rw [pow_add]
-            rw [Real.rpow_natCast]
-          have hle2 : TensorEigenIdx.lambda (I := I) (M := M) i ^ 2 *
-              (iteratedDeriv j (fun s : ℝ =>
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤
-              (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 *
-                (iteratedDeriv j (fun s : ℝ =>
-                  scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 := by
-            exact mul_le_mul_of_nonneg_right hlam (sq_nonneg _)
-          rw [hw]
-          nlinarith only [mul_le_mul_of_nonneg_left hle2
-            (tensorSobolevWeight_nonneg (I := I) (M := M) i (m : ℝ))]
-    _ ≤ Cm i := hb
-
-theorem scalarForcedLaplacianFlow_contMDiffOn_top
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => scalarSpecSum (I := I) (M := M) g
-        (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i s) q.1 q.2)
-      (Set.Icc ε T ×ˢ Set.univ) := by
-  classical
-  rw [contMDiffOn_infty]
-  intro N
-  have hd (j : ℕ) (hj : j ≤ N) (m : ℕ) : ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ =>
-            -TensorEigenIdx.lambda (I := I) (M := M) i *
-              scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i :=
-    scalarForcedLaplacianCoeff_weighted_deriv_sq_le (I := I) (M := M) g u₀ hf hε hεT hderiv j m
-  exact scalar_path_recon (I := I) (M := M) g
-    (scalar_eigen_tail (I := I) (M := M) g) hεT N
-    (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-      scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-    (U := Set.Ioi (0 : ℝ)) (isOpen_Ioi : IsOpen (Set.Ioi (0 : ℝ)))
-    (by intro t ht; exact lt_of_lt_of_le hε (Set.mem_Icc.mp ht).1)
-    (fun i => scalarForcedLaplacianCoeff_contDiffOn (I := I) (M := M) g u₀ hf i N)
-    hd
-
-noncomputable def scalarForcedLaplacianSlice
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) : SmoothScalar g :=
-  ⟨fun x => scalarSpecSum (I := I) (M := M) g
-      (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x,
-    by
-      classical
-      have hjoint := scalarForcedLaplacianFlow_contMDiffOn_top (I := I) (M := M) g u₀ hf hε hεT hderiv
-      have hsliceOn : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-          (fun x : M => scalarSpecSum (I := I) (M := M) g
-            (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-              scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x) Set.univ := by
-        have hcomp := hjoint.comp
-          ((contMDiffOn_const : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun _ : M => t) Set.univ).prodMk
-            (contMDiffOn_id : ContMDiffOn I I ∞ id Set.univ))
-          (by intro p hp; exact ⟨⟨ht.1, ht.2⟩, Set.mem_univ p⟩)
-        refine (contMDiffOn_univ.mpr ?_)
-        have hc : ContMDiff I 𝓘(ℝ, ℝ) ∞
-            (fun x : M => scalarSpecSum (I := I) (M := M) g
-              (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) (t, x).1 (t, x).2) := by
-          rw [show (fun x : M ↦ scalarSpecSum (I := I) (M := M) g
-              (fun i s ↦ -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) (t, x).1 (t, x).2) =
-            (fun q : ℝ × M ↦ scalarSpecSum (I := I) (M := M) g
-              (fun i s ↦ -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) q.1 q.2) ∘
-              (fun x : M ↦ (t, x)) by rfl]
-          exact contMDiffOn_univ.mp hcomp
-        convert hc using 1
-      exact (contMDiffOn_univ.mp hsliceOn)⟩
-
-private lemma scalarForcedLaplacianSlice_toL2_coeff_eq
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) (i : TensorEigenIdx00 g) :
-    ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g
-        (scalarForcedLaplacianSlice g u₀ hf hε hεT hderiv ht)⟫_ℝ =
-      -TensorEigenIdx.lambda (I := I) (M := M) i *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i t := by
-  classical
-  let w : SmoothScalar g := scalarForcedLaplacianSlice g u₀ hf hε hεT hderiv ht
-  let c : TensorEigenIdx00 g → ℝ := fun i =>
-    -TensorEigenIdx.lambda (I := I) (M := M) i * scalarForcedCoeff (I := I) (M := M) g u₀ f i t
-  let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
-  have hslice (x : M) : w.toFun x =
-      ∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x := by
-    dsimp [w, scalarForcedLaplacianSlice, c]
-    unfold scalarSpecSum
-    rfl
-  have hc_sum : Summable (fun i : TensorEigenIdx00 g =>
-      |c i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-    obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
-    let Mc : ℕ := Nat.ceil (σ + p)
-    obtain ⟨Cm, hCm, hbm⟩ :=
-      scalarForcedLaplacianCoeff_weighted_deriv_sq_le (I := I) (M := M) g u₀ hf hε hεT hderiv 0 Mc
-    have hd : Summable (fun i : TensorEigenIdx00 g =>
-        tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (c i) ^ 2) := by
-      refine Summable.of_nonneg_of_le
-        (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (Mc : ℝ)) (sq_nonneg _))
-        ?_ hCm
-      intro i
-      have hb := hbm i t ht
-      simpa [c, iteratedDeriv] using hb
-    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
-  exact scalarSpecCoeff_eq_inner (I := I) (M := M) g c w hslice hc_sum i
-
-theorem scalarForcedFlow_laplacian_eq
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) (x : M) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
-        (fun x => scalarForcedFlow g u₀ f t x) x =
-      scalarSpecSum (I := I) (M := M) g
-        (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x := by
-  classical
-  let slice : SmoothScalar g := scalarForcedSlice g u₀ f hf hε hεT hderiv ht
-  let w : SmoothScalar g := scalarForcedLaplacianSlice g u₀ hf hε hεT hderiv ht
-  have hcoeff1 (i : TensorEigenIdx00 g) :
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice.laplacian⟫_ℝ =
-        -TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i t :=
-    scalarForcedSlice_laplacian_coeff_eq (I := I) (M := M) g u₀ hf hε hεT hderiv ht i
-  have hcoeff2 (i : TensorEigenIdx00 g) :
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g w⟫_ℝ =
-        -TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i t :=
-    scalarForcedLaplacianSlice_toL2_coeff_eq (I := I) (M := M) g u₀ hf hε hεT hderiv ht i
-  have h1 := hasSum_scalarEigenFunctionLp_repr g (smoothToLp (I := I) (M := M) g slice.laplacian)
-  have h2 := hasSum_scalarEigenFunctionLp_repr g (smoothToLp (I := I) (M := M) g w)
-  have hsame : (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice.laplacian⟫_ℝ •
-        scalarEigenFunctionLp g i) =
-      (fun i : TensorEigenIdx00 g =>
-        ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g w⟫_ℝ •
-          scalarEigenFunctionLp g i) := by
-    funext i
-    rw [hcoeff1 i, hcoeff2 i]
-  have h2' : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice.laplacian⟫_ℝ •
-        scalarEigenFunctionLp g i) (smoothToLp (I := I) (M := M) g w) := by
-    convert h2 using 1
-  have hL : smoothToLp (I := I) (M := M) g slice.laplacian =
-      smoothToLp (I := I) (M := M) g w := h1.unique h2'
-  have hfun : slice.laplacian = w := smoothToLp_injective (I := I) (M := M) g hL
-  calc
-    laplacian (I := I) (LeviCivita (I := I) g) g
-        (fun x => scalarForcedFlow g u₀ f t x) x
-        = (slice.laplacian).toFun x := by
-          change laplacian (I := I) (LeviCivita (I := I) g) g slice.toFun x =
-            (slice.laplacian).toFun x
-          rw [laplacian_levi_eq (I := I) g slice.smooth x]
-          rw [← SmoothScalar.laplacian_toFun]
-    _ = w.toFun x := congrFun (congrArg SmoothScalar.toFun hfun) x
-    _ = scalarSpecSum (I := I) (M := M) g
-          (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x := rfl
-
-theorem scalarForcedFlow_forcing_sum_eq
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    (F : ℝ → SmoothScalar g)
-    (hfF : ∀ t : ℝ, smoothToLp (I := I) (M := M) g (F t) = f t)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (scalarForcingCoeff (I := I) (M := M) g (iteratedDeriv r f) i t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) (x : M) :
-    scalarForcingFlow g f t x = (F t).toFun x := by
-  classical
-  have hL := scalarForcingSlice_toL2_eq_smoothRep (I := I) (M := M) g hf F hfF hε hεT hspace ht
-  have hfun : scalarForcingSlice g f hf hε hεT hspace ht = F t :=
-    smoothToLp_injective (I := I) (M := M) g hL
-  exact congrFun (congrArg SmoothScalar.toFun hfun) x
-
-theorem scalarForcingFlow_eq_smoothRep
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (F : ℝ → SmoothScalar g)
-    (hfF : ∀ t : ℝ, smoothToLp (I := I) (M := M) g (F t) = f t)
-    (t : ℝ) (x : M) :
-    scalarForcingFlow g f t x = (F t).toFun x := by
-  have hbridge (i : TensorEigenIdx00 g) :
-      scalarForcingCoeff (I := I) (M := M) g f i t =
-        tensorL2Coeff (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-          (SmoothCcTensor.toL2 (scalarCcLift g (F t))) i :=
-    scalarForcingCoeff_eq_tensorL2Coeff_of_smoothRep (I := I) (M := M) g F
-      (U := Set.univ) (hfF := fun s hs => hfF s) i (t := t) (Set.mem_univ t)
-  calc
-    scalarForcingFlow g f t x
-        = scalarSpecSum (I := I) (M := M) g
-            (fun i : TensorEigenIdx00 g => fun _ : ℝ => tensorL2Coeff (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-              (SmoothCcTensor.toL2 (scalarCcLift g (F t))) i) t x := by
-          unfold scalarForcingFlow
-          apply tsum_congr
-          intro i
-          change scalarForcingCoeff (I := I) (M := M) g f i t *
-              TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-                (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x =
-            tensorL2Coeff (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-              (SmoothCcTensor.toL2 (scalarCcLift g (F t))) i *
-              TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-                (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x
-          rw [hbridge i]
-    _ = TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-          (scalarCcLift g (F t)).toSection x := by
-          rw [show scalarSpecSum (I := I) (M := M) g
-            (fun i _ ↦ tensorL2Coeff (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-              (SmoothCcTensor.toL2 (scalarCcLift g (F t))) i) t x =
-            scalarSpecSum (I := I) (M := M) g
-              (fun i _ ↦ tensorL2Coeff (I := I) (M := M)
-                (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
-                (SmoothCcTensor.toL2 (scalarCcLift g (F t))) i) 0 x by rfl]
-          exact congrFun (scalarSpec_cc g (scalarCcLift g (F t))) x
-    _ = (F t).toFun x := by
-          have h := congrArg SmoothScalar.toFun (scalar0Cc_scalarCcLift g (F t))
-          exact congrFun h x
-
-theorem scalarForcedFlow_hasDerivAt
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Ioo ε T) (x : M) :
-    HasDerivAt (fun s : ℝ => scalarForcedFlow g u₀ f s x)
-      (scalarSpecSum (I := I) (M := M) g
-        (fun i s => deriv (fun r : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i r) s) t x) t := by
-  classical
-  have htIcc : t ∈ Set.Icc ε T :=
-    Set.mem_Icc.mpr ⟨(Set.mem_Ioo.mp ht).1.le, (Set.mem_Ioo.mp ht).2.le⟩
-  have hU : Set.Icc ε T ⊆ Set.Ioi (0 : ℝ) := by
-    intro s hs
-    exact lt_of_lt_of_le hε (Set.mem_Icc.mp hs).1
-  have hc (i : TensorEigenIdx00 g) :
-      ContDiffOn ℝ (1 : ℕ) (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-        (Set.Ioi (0 : ℝ)) := by
-    exact (scalarForcedCoeff_contDiffOn (I := I) (M := M) g u₀ hf i 1).mono (by
-      intro s hs
-      exact hs)
-  have hmass : ∀ j : ℕ, j ≤ 1 → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-        ∀ i t', t' ∈ Set.Icc ε T →
-          tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-            (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t') ^ 2 ≤
-              Cm i := by
-    intro j hj m
-    exact hderiv j m
-  have hd1 := scalarSpec_d1 (I := I) (M := M) g (scalar_eigen_tail (I := I) (M := M) g) hεT
-    (fun i s => scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-    (isOpen_Ioi : IsOpen (Set.Ioi (0 : ℝ))) (U := Set.Ioi (0 : ℝ)) hU
-    hc hmass x htIcc
-  have hd1' : HasDerivWithinAt (fun s : ℝ => scalarForcedFlow g u₀ f s x)
-      (scalarSpecSum (I := I) (M := M) g
-        (fun i s => deriv (fun r : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i r) s) t x)
-      (Set.Icc ε T) t := by
-    simpa [scalarForcedFlow] using hd1
-  exact hd1'.hasDerivAt (Icc_mem_nhds (Set.mem_Ioo.mp ht).1 (Set.mem_Ioo.mp ht).2)
-
-private lemma scalarForcedLaplacianCoeff_contDiffOn_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    (i : TensorEigenIdx00 g) (N : ℕ)
-    (hcf : ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U)) :
-    ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => -TensorEigenIdx.lambda (I := I) (M := M) i *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-      (forcingSmoothDomain U) := by
-  exact ((contDiffOn_const : ContDiffOn ℝ (N : ℕ)
-    (fun _ : ℝ => -TensorEigenIdx.lambda (I := I) (M := M) i)
-      (forcingSmoothDomain U)).mul
-    (scalarForcedCoeff_contDiffOn_on (I := I) (M := M) g u₀ hU hf i N hcf))
-
-private lemma scalarForcedLaplacianCoeff_weighted_deriv_sq_le_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (_hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    (j m : ℕ) :
-    ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ =>
-            -TensorEigenIdx.lambda (I := I) (M := M) i *
-              scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i := by
-  classical
-  obtain ⟨Cm, hCm, hbm⟩ := hderiv j (m + 2)
-  refine ⟨Cm, hCm, ?_⟩
-  intro i t ht
-  have hb := hbm i t ht
-  have hder : iteratedDeriv j (fun s : ℝ =>
-      -TensorEigenIdx.lambda (I := I) (M := M) i *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t =
-      -TensorEigenIdx.lambda (I := I) (M := M) i *
-        iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t := by
-    have htV : t ∈ forcingSmoothDomain U := (Icc_subset_forcingSmoothDomain hε hIcc) ht
-    have hcd : ContDiffAt ℝ (j : ℕ∞)
-        (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t :=
-      (scalarForcedCoeff_contDiffOn_on (I := I) (M := M) g u₀ hU hf i j (hcf i)).contDiffAt
-        ((isOpen_forcingSmoothDomain hU).mem_nhds htV)
-    exact iteratedDeriv_const_mul (-TensorEigenIdx.lambda (I := I) (M := M) i) hcd
-  calc
-    tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-        (iteratedDeriv j (fun s : ℝ =>
-          -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2
-        = tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-            (TensorEigenIdx.lambda (I := I) (M := M) i ^ 2 *
-              (iteratedDeriv j (fun s : ℝ =>
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2) := by
-          rw [hder]
-          ring_nf
-    _ ≤ tensorSobolevWeight (I := I) (M := M) i (m + 2 : ℕ) *
-          (iteratedDeriv j (fun s : ℝ =>
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 := by
-          have hlam : TensorEigenIdx.lambda (I := I) (M := M) i ^ 2 ≤
-              (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 := by
-            have h0 : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
-              tensor_lambda_nonneg (I := I) (M := M) i
-            exact pow_le_pow_left₀ h0 (by linarith) 2
-          have hw : tensorSobolevWeight (I := I) (M := M) i (m + 2 : ℕ) =
-              tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-                (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 := by
-            unfold tensorSobolevWeight
-            rw [Real.rpow_natCast]
-            rw [pow_add]
-            rw [Real.rpow_natCast]
-          have hle2 : TensorEigenIdx.lambda (I := I) (M := M) i ^ 2 *
-              (iteratedDeriv j (fun s : ℝ =>
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤
-              (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 *
-                (iteratedDeriv j (fun s : ℝ =>
-                  scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 := by
-            exact mul_le_mul_of_nonneg_right hlam (sq_nonneg _)
-          rw [hw]
-          nlinarith only [mul_le_mul_of_nonneg_left hle2
-            (tensorSobolevWeight_nonneg (I := I) (M := M) i (m : ℝ))]
-    _ ≤ Cm i := hb
-
-private lemma scalarForcedLaplacianFlow_contMDiffOn_top_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => scalarSpecSum (I := I) (M := M) g
-        (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i s) q.1 q.2)
-      (Set.Icc ε T ×ˢ Set.univ) := by
-  classical
-  rw [contMDiffOn_infty]
-  intro N
-  have hd (j : ℕ) (hj : j ≤ N) (m : ℕ) : ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ =>
-            -TensorEigenIdx.lambda (I := I) (M := M) i *
-              scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i :=
-    scalarForcedLaplacianCoeff_weighted_deriv_sq_le_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv j m
-  exact scalar_path_recon (I := I) (M := M) g
-    (scalar_eigen_tail (I := I) (M := M) g) hεT N
-    (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-      scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-    (U := forcingSmoothDomain U) (isOpen_forcingSmoothDomain hU)
-    (Icc_subset_forcingSmoothDomain hε hIcc)
-    (fun i => scalarForcedLaplacianCoeff_contDiffOn_on (I := I) (M := M) g u₀ hU hf i N (hcf i))
-    hd
-
-private noncomputable def scalarForcedLaplacianSlice_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) : SmoothScalar g :=
-  ⟨fun x => scalarSpecSum (I := I) (M := M) g
-      (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x,
-    by
-      classical
-      have hjoint := scalarForcedLaplacianFlow_contMDiffOn_top_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv
-      have hsliceOn : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-          (fun x : M => scalarSpecSum (I := I) (M := M) g
-            (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-              scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x) Set.univ := by
-        have hcomp := hjoint.comp
-          ((contMDiffOn_const : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun _ : M => t) Set.univ).prodMk
-            (contMDiffOn_id : ContMDiffOn I I ∞ id Set.univ))
-          (by intro p hp; exact ⟨⟨ht.1, ht.2⟩, Set.mem_univ p⟩)
-        refine (contMDiffOn_univ.mpr ?_)
-        have hc : ContMDiff I 𝓘(ℝ, ℝ) ∞
-            (fun x : M => scalarSpecSum (I := I) (M := M) g
-              (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) (t, x).1 (t, x).2) := by
-          rw [show (fun x : M ↦ scalarSpecSum (I := I) (M := M) g
-              (fun i s ↦ -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) (t, x).1 (t, x).2) =
-            (fun q : ℝ × M ↦ scalarSpecSum (I := I) (M := M) g
-              (fun i s ↦ -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) q.1 q.2) ∘
-              (fun x : M ↦ (t, x)) by rfl]
-          exact contMDiffOn_univ.mp hcomp
-        convert hc using 1
-      exact (contMDiffOn_univ.mp hsliceOn)⟩
-
-private lemma scalarForcedLaplacianSlice_toL2_coeff_eq_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) (i : TensorEigenIdx00 g) :
-    ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g
-        (scalarForcedLaplacianSlice_on g u₀ hU hf hε hεT hIcc hcf hderiv ht)⟫_ℝ =
-      -TensorEigenIdx.lambda (I := I) (M := M) i *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i t := by
-  classical
-  let w : SmoothScalar g := scalarForcedLaplacianSlice_on g u₀ hU hf hε hεT hIcc hcf hderiv ht
-  let c : TensorEigenIdx00 g → ℝ := fun i =>
-    -TensorEigenIdx.lambda (I := I) (M := M) i * scalarForcedCoeff (I := I) (M := M) g u₀ f i t
-  let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
-  have hslice (x : M) : w.toFun x =
-      ∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x := by
-    dsimp [w, scalarForcedLaplacianSlice_on, c]
-    unfold scalarSpecSum
-    rfl
-  have hc_sum : Summable (fun i : TensorEigenIdx00 g =>
-      |c i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-    obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
-    let Mc : ℕ := Nat.ceil (σ + p)
-    obtain ⟨Cm, hCm, hbm⟩ :=
-      scalarForcedLaplacianCoeff_weighted_deriv_sq_le_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv 0 Mc
-    have hd : Summable (fun i : TensorEigenIdx00 g =>
-        tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (c i) ^ 2) := by
-      refine Summable.of_nonneg_of_le
-        (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (Mc : ℝ)) (sq_nonneg _))
-        ?_ hCm
-      intro i
-      have hb := hbm i t ht
-      simpa [c, iteratedDeriv] using hb
-    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
-  exact scalarSpecCoeff_eq_inner (I := I) (M := M) g c w hslice hc_sum i
-
-private lemma scalarForcedFlow_contMDiffOn_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    (N : ℕ) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (N : ℕ)
-      (fun q : ℝ × M => scalarForcedFlow g u₀ f q.1 q.2)
-      (Set.Icc ε T ×ˢ Set.univ) := by
-  classical
-  simpa [scalarForcedFlow] using (scalar_path_recon (I := I) (M := M) g
-    (scalar_eigen_tail (I := I) (M := M) g) hεT N
-    (fun i s => scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-    (U := forcingSmoothDomain U) (isOpen_forcingSmoothDomain hU)
-    (Icc_subset_forcingSmoothDomain hε hIcc)
-    (fun i => scalarForcedCoeff_contDiffOn_on (I := I) (M := M) g u₀ hU hf i N (hcf i))
-    (fun j hj m => hderiv j m))
-
-private lemma scalarForcedFlow_contMDiffOn_top_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => scalarForcedFlow g u₀ f q.1 q.2)
-      (Set.Icc ε T ×ˢ Set.univ) := by
-  rw [contMDiffOn_infty]
-  intro N
-  exact scalarForcedFlow_contMDiffOn_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv N
-
-private noncomputable def scalarForcedSlice_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) : SmoothScalar g :=
-  ⟨fun x => scalarForcedFlow g u₀ f t x,
-    by
-      have hjoint := scalarForcedFlow_contMDiffOn_top_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv
-      have hsliceOn : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-          (fun x : M => scalarForcedFlow g u₀ f t x) Set.univ := by
-        have hcomp := hjoint.comp
-          ((contMDiffOn_const : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun _ : M => t) Set.univ).prodMk
-            (contMDiffOn_id : ContMDiffOn I I ∞ id Set.univ))
-          (by intro p hp; exact ⟨⟨ht.1, ht.2⟩, Set.mem_univ p⟩)
-        refine (contMDiffOn_univ.mpr ?_)
-        have hc : ContMDiff I 𝓘(ℝ, ℝ) ∞
-            (fun x : M => scalarForcedFlow g u₀ f (t, x).1 (t, x).2) := by
-          rw [show (fun x : M ↦ scalarForcedFlow g u₀ f (t, x).1 (t, x).2) =
-            (fun q : ℝ × M ↦ scalarForcedFlow g u₀ f q.1 q.2) ∘
-              (fun x : M ↦ (t, x)) by rfl]
-          exact contMDiffOn_univ.mp hcomp
-        convert hc using 1
-      exact (contMDiffOn_univ.mp hsliceOn)⟩
-
-private lemma scalarForcedSlice_toL2_eq_mildSolution_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) :
-    smoothToLp (I := I) (M := M) g (scalarForcedSlice_on g u₀ f hU hf hε hεT hIcc hcf hderiv ht) =
-      mildSolution (I := I) (M := M) g u₀ f t := by
-  classical
-  let slice : SmoothScalar g := scalarForcedSlice_on g u₀ f hU hf hε hεT hIcc hcf hderiv ht
-  let c : TensorEigenIdx00 g → ℝ := fun i => scalarForcedCoeff (I := I) (M := M) g u₀ f i t
-  let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
-  have hslice (x : M) : slice.toFun x =
-      ∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x := by
-    dsimp [slice, scalarForcedSlice_on, scalarForcedFlow, c]
-    unfold scalarSpecSum
-    rfl
-  have hc_sum : Summable (fun i : TensorEigenIdx00 g =>
-      |c i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-    obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
-    let Mc : ℕ := Nat.ceil (σ + p)
-    obtain ⟨Cm, hCm, hbm⟩ := hderiv 0 Mc
-    have hd : Summable (fun i : TensorEigenIdx00 g =>
-        tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (c i) ^ 2) := by
-      refine Summable.of_nonneg_of_le
-        (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (Mc : ℝ)) (sq_nonneg _))
-        ?_ hCm
-      intro i
-      have hb := hbm i t ht
-      simpa [c, iteratedDeriv] using hb
-    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
-  have hcoeff (i : TensorEigenIdx00 g) :
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ = c i :=
-    scalarSpecCoeff_eq_inner (I := I) (M := M) g c slice hslice hc_sum i
-  have h1 := hasSum_scalarEigenFunctionLp_repr g (smoothToLp (I := I) (M := M) g slice)
-  have h2 := hasSum_scalarEigenFunctionLp_repr g (mildSolution (I := I) (M := M) g u₀ f t)
-  have hsame : (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ •
-        scalarEigenFunctionLp g i) =
-      (fun i : TensorEigenIdx00 g =>
-        ⟪scalarEigenFunctionLp g i, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ •
-          scalarEigenFunctionLp g i) := by
-    funext i
-    rw [hcoeff i]
-    dsimp [c]
-    rfl
-  have h2' : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ •
-        scalarEigenFunctionLp g i) (mildSolution (I := I) (M := M) g u₀ f t) := by
-    convert h2 using 1
-  exact h1.unique h2'
-
-private lemma scalarForcedSlice_laplacian_coeff_eq_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) (i : TensorEigenIdx00 g) :
-    ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g
-        (scalarForcedSlice_on g u₀ f hU hf hε hεT hIcc hcf hderiv ht).laplacian⟫_ℝ =
-      -TensorEigenIdx.lambda (I := I) (M := M) i *
-        scalarForcedCoeff (I := I) (M := M) g u₀ f i t := by
-  classical
-  let slice : SmoothScalar g := scalarForcedSlice_on g u₀ f hU hf hε hεT hIcc hcf hderiv ht
-  let u_dom : laplacianDomain (I := I) (M := M) g :=
-    ⟨smoothToH1Compl (I := I) (M := M) g slice,
-      smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) slice⟩
-  have hu_lp : H1ComplToLp (I := I) (M := M) g (u_dom : H1Compl g) =
-      mildSolution (I := I) (M := M) g u₀ f t := by
-    change H1ComplToLp (I := I) (M := M) g
-      (smoothToH1Compl (I := I) (M := M) g slice) = _
-    rw [H1ComplToLp_smoothToH1Compl]
-    exact scalarForcedSlice_toL2_eq_mildSolution_on (I := I) (M := M) g u₀ f hU hf hε hεT hIcc hcf hderiv ht
-  have hlap_lp : smoothToLp (I := I) (M := M) g slice.laplacian =
-      laplacianOp (I := I) (M := M) g u_dom := by
-    exact (laplacianOp_smoothToH1Compl_eq_smoothToLp_laplacian
-      (I := I) (M := M) slice).symm
-  set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
-  set φ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    scalarEigenFunctionLp (I := I) (M := M) g i
-  let hw_h : laplacianDomain (I := I) (M := M) g :=
-    ⟨smoothToH1Compl (I := I) (M := M) g (scalarEigenFunction g i),
-      smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (scalarEigenFunction g i)⟩
-  have hH1 : H1ComplToLp (I := I) (M := M) g (hw_h : H1Compl g) = φ := by
-    dsimp [hw_h]
-    change H1ComplToLp (I := I) (M := M) g
-      (smoothToH1Compl (I := I) (M := M) g (scalarEigenFunction g i)) = φ
-    rw [H1ComplToLp_smoothToH1Compl]
-    rfl
-  have hzero_of_ne (k : EigenIdx (I := I) (M := M) g)
-      (hlam : EigenIdx.lambda (I := I) (M := M) k ≠
-        TensorEigenIdx.lambda (I := I) (M := M) i) :
-      ⟪b k, φ⟫_ℝ = 0 := by
-    have hinner_lap := laplacianOp_inner_eigenbasis (I := I) (M := M) g hw_h k
-    have h1 : ⟪b k, laplacianOp (I := I) (M := M) g hw_h⟫_ℝ =
-        -EigenIdx.lambda (I := I) (M := M) k * ⟪b k, φ⟫_ℝ := by
-      rw [hinner_lap, hH1]
-    have h2 : ⟪b k, laplacianOp (I := I) (M := M) g hw_h⟫_ℝ =
-        -TensorEigenIdx.lambda (I := I) (M := M) i * ⟪b k, φ⟫_ℝ := by
-      have hl : laplacianOp (I := I) (M := M) g hw_h =
-          -TensorEigenIdx.lambda (I := I) (M := M) i • scalarEigenFunctionLp g i := by
-        simpa [hw_h] using (laplacianOp_scalarEigenFunctionLp (I := I) (M := M) g i)
-      rw [hl]
-      simp [inner_smul_right, φ]
-    have hsub : (EigenIdx.lambda (I := I) (M := M) k -
-        TensorEigenIdx.lambda (I := I) (M := M) i) * ⟪b k, φ⟫_ℝ = 0 := by
-      nlinarith only [h1, h2]
-    exact (mul_eq_zero.mp hsub).resolve_left (sub_ne_zero.mpr hlam)
-  have hφ_repr : HasSum (fun k : EigenIdx (I := I) (M := M) g =>
-      ⟪b k, φ⟫_ℝ • b k) φ :=
-    by
-      convert b.hasSum_repr φ using 1
-      funext k
-      rw [HilbertBasis.repr_apply_apply]
-  have hφ_lap : ⟪φ, laplacianOp (I := I) (M := M) g u_dom⟫_ℝ =
-      -TensorEigenIdx.lambda (I := I) (M := M) i *
-        ⟪φ, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ := by
-    calc
-      ⟪φ, laplacianOp (I := I) (M := M) g u_dom⟫_ℝ
-          = ∑' k : EigenIdx (I := I) (M := M) g,
-              ⟪b k, φ⟫_ℝ * ⟪b k, laplacianOp (I := I) (M := M) g u_dom⟫_ℝ := by
-            exact (scalarEigen_inner_tsum (I := I) (M := M) g φ
-              (laplacianOp (I := I) (M := M) g u_dom))
-      _ = ∑' k : EigenIdx (I := I) (M := M) g,
-              ⟪b k, φ⟫_ℝ *
-                (-TensorEigenIdx.lambda (I := I) (M := M) i *
-                  ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ) := by
-            apply tsum_congr
-            intro k
-            have hinner := laplacianOp_inner_eigenbasis (I := I) (M := M) g u_dom k
-            by_cases hlam : EigenIdx.lambda (I := I) (M := M) k =
-                TensorEigenIdx.lambda (I := I) (M := M) i
-            · rw [hinner, hu_lp]
-              change ⟪b k, φ⟫_ℝ *
-                  (-EigenIdx.lambda (I := I) (M := M) k *
-                    ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ) =
-                ⟪b k, φ⟫_ℝ *
-                  (-TensorEigenIdx.lambda (I := I) (M := M) i *
-                    ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ)
-              rw [hlam]
-            · have hφ0 : ⟪b k, φ⟫_ℝ = 0 := hzero_of_ne k hlam
-              simp [hφ0]
-      _ = -TensorEigenIdx.lambda (I := I) (M := M) i *
-            ∑' k : EigenIdx (I := I) (M := M) g,
-              ⟪b k, φ⟫_ℝ * ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ := by
-            calc
-              ∑' k : EigenIdx (I := I) (M := M) g,
-                  ⟪b k, φ⟫_ℝ *
-                    (-TensorEigenIdx.lambda (I := I) (M := M) i *
-                      ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ)
-                  = ∑' k : EigenIdx (I := I) (M := M) g,
-                      -TensorEigenIdx.lambda (I := I) (M := M) i *
-                        (⟪b k, φ⟫_ℝ * ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ) := by
-                    apply tsum_congr
-                    intro k
-                    ring
-              _ = -TensorEigenIdx.lambda (I := I) (M := M) i *
-                    ∑' k : EigenIdx (I := I) (M := M) g,
-                      ⟪b k, φ⟫_ℝ * ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ := by
-                    rw [tsum_mul_left
-                      (a := -TensorEigenIdx.lambda (I := I) (M := M) i)
-                      (f := fun k : EigenIdx (I := I) (M := M) g =>
-                        ⟪b k, φ⟫_ℝ * ⟪b k, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ)]
-      _ = -TensorEigenIdx.lambda (I := I) (M := M) i *
-            ⟪φ, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ := by
-            rw [scalarEigen_inner_tsum (I := I) (M := M) g φ
-              (mildSolution (I := I) (M := M) g u₀ f t)]
-  calc
-    ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice.laplacian⟫_ℝ
-        = ⟪φ, laplacianOp (I := I) (M := M) g u_dom⟫_ℝ := by
-          rw [hlap_lp]
-    _ = -TensorEigenIdx.lambda (I := I) (M := M) i *
-          ⟪φ, mildSolution (I := I) (M := M) g u₀ f t⟫_ℝ := hφ_lap
-    _ = -TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i t := by
-          rfl
-
-private lemma scalarForcingFlow_contMDiffOn_on
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i)
-    (N : ℕ) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (N : ℕ)
-      (fun q : ℝ × M => scalarForcingFlow g f q.1 q.2)
-      (Set.Icc ε T ×ˢ Set.univ) := by
-  classical
-  have hd (j : ℕ) (m : ℕ) : ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i := by
-    exact hspace j m
-  simpa [scalarForcingFlow] using (scalar_path_recon (I := I) (M := M) g
-    (scalar_eigen_tail (I := I) (M := M) g) hεT N
-    (fun i s => scalarForcingCoeff (I := I) (M := M) g f i s)
-    (U := forcingSmoothDomain U) (isOpen_forcingSmoothDomain hU)
-    (Icc_subset_forcingSmoothDomain hε hIcc)
-    (fun i => hcf i N)
-    (fun j hj m => hd j m))
-
-private lemma scalarForcingFlow_contMDiffOn_top_on
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => scalarForcingFlow g f q.1 q.2)
-      (Set.Icc ε T ×ˢ Set.univ) := by
-  rw [contMDiffOn_infty]
-  intro N
-  exact scalarForcingFlow_contMDiffOn_on (I := I) (M := M) g hU hε hεT hIcc hcf hspace N
-
-private noncomputable def scalarForcingSlice_on
-    (g : SmoothRiemannianMetric I M)
-    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {U : Set ℝ} (hU : IsOpen U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) : SmoothScalar g :=
-  ⟨fun x => scalarForcingFlow g f t x,
-    by
-      have hjoint := scalarForcingFlow_contMDiffOn_top_on (I := I) (M := M) g hU hε hεT hIcc hcf hspace
-      have hsliceOn : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-          (fun x : M => scalarForcingFlow g f t x) Set.univ := by
-        have hcomp := hjoint.comp
-          ((contMDiffOn_const : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun _ : M => t) Set.univ).prodMk
-            (contMDiffOn_id : ContMDiffOn I I ∞ id Set.univ))
-          (by intro p hp; exact ⟨⟨ht.1, ht.2⟩, Set.mem_univ p⟩)
-        refine (contMDiffOn_univ.mpr ?_)
-        have hc : ContMDiff I 𝓘(ℝ, ℝ) ∞
-            (fun x : M => scalarForcingFlow g f (t, x).1 (t, x).2) := by
-          rw [show (fun x : M ↦ scalarForcingFlow g f (t, x).1 (t, x).2) =
-            (fun q : ℝ × M ↦ scalarForcingFlow g f q.1 q.2) ∘
-              (fun x : M ↦ (t, x)) by rfl]
-          exact contMDiffOn_univ.mp hcomp
-        convert hc using 1
-      exact (contMDiffOn_univ.mp hsliceOn)⟩
-
-private lemma scalarForcingSlice_toL2_eq_smoothRep_on
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U)
-    (F : ℝ → SmoothScalar g)
-    (hfF : ∀ t : ℝ, t ∈ U → smoothToLp (I := I) (M := M) g (F t) = f t)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) :
-    smoothToLp (I := I) (M := M) g (scalarForcingSlice_on g f hU hε hεT hIcc hcf hspace ht) =
-      smoothToLp (I := I) (M := M) g (F t) := by
-  classical
-  let slice : SmoothScalar g := scalarForcingSlice_on g f hU hε hεT hIcc hcf hspace ht
-  let c : TensorEigenIdx00 g → ℝ := fun i => scalarForcingCoeff (I := I) (M := M) g f i t
-  let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
-  have hslice (x : M) : slice.toFun x =
-      ∑' i : TensorEigenIdx00 g, c i * (scalarEigenFunction g i).toFun x := by
-    dsimp [slice, scalarForcingSlice_on, scalarForcingFlow, c]
-    unfold scalarSpecSum
-    rfl
-  have hc_sum : Summable (fun i : TensorEigenIdx00 g =>
-      |c i| * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-    obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
-    let Mc : ℕ := Nat.ceil (σ + p)
-    obtain ⟨Cm, hCm, hbm⟩ := hspace 0 Mc
-    have hd : Summable (fun i : TensorEigenIdx00 g =>
-        tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (c i) ^ 2) := by
-      refine Summable.of_nonneg_of_le
-        (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (Mc : ℝ)) (sq_nonneg _))
-        ?_ hCm
-      intro i
-      simpa [c] using hbm i t ht
-    exact summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g c hp htail_p hd
-  have hcoeff (i : TensorEigenIdx00 g) :
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ = c i :=
-    scalarSpecCoeff_eq_inner (I := I) (M := M) g c slice hslice hc_sum i
-  have h1 := hasSum_scalarEigenFunctionLp_repr g (smoothToLp (I := I) (M := M) g slice)
-  have h2 := hasSum_scalarEigenFunctionLp_repr g (smoothToLp (I := I) (M := M) g (F t))
-  have hsame : (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ •
-        scalarEigenFunctionLp g i) =
-      (fun i : TensorEigenIdx00 g =>
-        ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g (F t)⟫_ℝ •
-          scalarEigenFunctionLp g i) := by
-    funext i
-    rw [hcoeff i, hfF t (hIcc (Set.mem_Icc.mpr
-      ⟨le_trans (le_of_lt hε) (Set.mem_Icc.mp ht).1, (Set.mem_Icc.mp ht).2⟩))]
-    rfl
-  have h2' : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice⟫_ℝ •
-        scalarEigenFunctionLp g i) (smoothToLp (I := I) (M := M) g (F t)) := by
-    convert h2 using 1
-  exact h1.unique h2'
-
-private lemma scalarForcedFlow_laplacian_eq_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) (x : M) :
-    laplacian (I := I) (LeviCivita (I := I) g) g
-        (fun x => scalarForcedFlow g u₀ f t x) x =
-      scalarSpecSum (I := I) (M := M) g
-        (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x := by
-  classical
-  let slice : SmoothScalar g := scalarForcedSlice_on g u₀ f hU hf hε hεT hIcc hcf hderiv ht
-  let w : SmoothScalar g := scalarForcedLaplacianSlice_on g u₀ hU hf hε hεT hIcc hcf hderiv ht
-  have hcoeff1 (i : TensorEigenIdx00 g) :
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice.laplacian⟫_ℝ =
-        -TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i t :=
-    scalarForcedSlice_laplacian_coeff_eq_on (I := I) (M := M) g u₀ f hU hf hε hεT hIcc hcf hderiv ht i
-  have hcoeff2 (i : TensorEigenIdx00 g) :
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g w⟫_ℝ =
-        -TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i t :=
-    scalarForcedLaplacianSlice_toL2_coeff_eq_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv ht i
-  have h1 := hasSum_scalarEigenFunctionLp_repr g (smoothToLp (I := I) (M := M) g slice.laplacian)
-  have h2 := hasSum_scalarEigenFunctionLp_repr g (smoothToLp (I := I) (M := M) g w)
-  have hsame : (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice.laplacian⟫_ℝ •
-        scalarEigenFunctionLp g i) =
-      (fun i : TensorEigenIdx00 g =>
-        ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g w⟫_ℝ •
-          scalarEigenFunctionLp g i) := by
-    funext i
-    rw [hcoeff1 i, hcoeff2 i]
-  have h2' : HasSum (fun i : TensorEigenIdx00 g =>
-      ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g slice.laplacian⟫_ℝ •
-        scalarEigenFunctionLp g i) (smoothToLp (I := I) (M := M) g w) := by
-    convert h2 using 1
-  have hL : smoothToLp (I := I) (M := M) g slice.laplacian =
-      smoothToLp (I := I) (M := M) g w := h1.unique h2'
-  have hfun : slice.laplacian = w := smoothToLp_injective (I := I) (M := M) g hL
-  calc
-    laplacian (I := I) (LeviCivita (I := I) g) g
-        (fun x => scalarForcedFlow g u₀ f t x) x
-        = (slice.laplacian).toFun x := by
-          change laplacian (I := I) (LeviCivita (I := I) g) g slice.toFun x =
-            (slice.laplacian).toFun x
-          rw [laplacian_levi_eq (I := I) g slice.smooth x]
-          rw [← SmoothScalar.laplacian_toFun]
-    _ = w.toFun x := congrFun (congrArg SmoothScalar.toFun hfun) x
-    _ = scalarSpecSum (I := I) (M := M) g
-          (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x := rfl
-
-private lemma scalarForcedFlow_forcing_sum_eq_on
-    (g : SmoothRiemannianMetric I M)
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U)
-    (F : ℝ → SmoothScalar g)
-    (hfF : ∀ t : ℝ, t ∈ U → smoothToLp (I := I) (M := M) g (F t) = f t)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Icc ε T) (x : M) :
-    scalarForcingFlow g f t x = (F t).toFun x := by
-  classical
-  have hL := scalarForcingSlice_toL2_eq_smoothRep_on (I := I) (M := M) g hU F hfF hε hεT hIcc hcf hspace ht
-  have hfun : scalarForcingSlice_on g f hU hε hεT hIcc hcf hspace ht = F t :=
-    smoothToLp_injective (I := I) (M := M) g hL
-  exact congrFun (congrArg SmoothScalar.toFun hfun) x
-
-private lemma scalarForcedFlow_hasDerivAt_on
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    (f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    {t : ℝ} (ht : t ∈ Set.Ioo ε T) (x : M) :
-    HasDerivAt (fun s : ℝ => scalarForcedFlow g u₀ f s x)
-      (scalarSpecSum (I := I) (M := M) g
-        (fun i s => deriv (fun r : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i r) s) t x) t := by
-  classical
-  have htIcc : t ∈ Set.Icc ε T :=
-    Set.mem_Icc.mpr ⟨(Set.mem_Ioo.mp ht).1.le, (Set.mem_Ioo.mp ht).2.le⟩
-  have hc (i : TensorEigenIdx00 g) :
-      ContDiffOn ℝ (1 : ℕ) (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-        (forcingSmoothDomain U) := by
-    exact scalarForcedCoeff_contDiffOn_on (I := I) (M := M) g u₀ hU hf i 1 (hcf i)
-  have hmass : ∀ j : ℕ, j ≤ 1 → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-        ∀ i t', t' ∈ Set.Icc ε T →
-          tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-            (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t') ^ 2 ≤
-              Cm i := by
-    intro j hj m
-    exact hderiv j m
-  have hd1 := scalarSpec_d1 (I := I) (M := M) g (scalar_eigen_tail (I := I) (M := M) g) hεT
-    (fun i s => scalarForcedCoeff (I := I) (M := M) g u₀ f i s)
-    (isOpen_forcingSmoothDomain hU) (U := forcingSmoothDomain U)
-    (Icc_subset_forcingSmoothDomain hε hIcc)
-    hc hmass x htIcc
-  have hd1' : HasDerivWithinAt (fun s : ℝ => scalarForcedFlow g u₀ f s x)
-      (scalarSpecSum (I := I) (M := M) g
-        (fun i s => deriv (fun r : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i r) s) t x)
-      (Set.Icc ε T) t := by
-    simpa [scalarForcedFlow] using hd1
-  exact hd1'.hasDerivAt (Icc_mem_nhds (Set.mem_Ioo.mp ht).1 (Set.mem_Ioo.mp ht).2)
-
-private theorem scalarForcedFlow_isHeatForcedOnStationary_of_suppliedForcingOn
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    (F : ℝ → SmoothScalar g)
-    (hfF : ∀ t : ℝ, t ∈ U → smoothToLp (I := I) (M := M) g (F t) = f t)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
-    (hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i) :
-    DifferentialGeometry.Analysis.Parabolic.IsHeatForcedOnStationary
-      (RealTimeInterval.closed ε T hεT.le) g
+theorem isHeatForcedOnStationary (h : ScalarForcedRegularity g u₀ f U ε T)
+    (F : ℝ → SmoothScalar g) (hfF : ∀ t ∈ Ioo ε T, smoothToLp g (F t) = f t) :
+    Parabolic.IsHeatForcedOnStationary (RealTimeInterval.closed ε T h.lt.le) g
       (fun t x => (F t).toFun x) (scalarForcedFlow g u₀ f) := by
-  classical
-  change DifferentialGeometry.Analysis.Parabolic.IsHeatForcedOn
-    (RealTimeInterval.closed ε T hεT.le) (stationaryMetricFamily g)
-    (fun t x => (F t).toFun x) (scalarForcedFlow g u₀ f)
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · have hjoint := scalarForcedFlow_contMDiffOn_top_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv
-    exact hjoint.mono (Set.prod_mono Set.Ioo_subset_Icc_self Set.Subset.rfl)
-  · have hjoint := scalarForcedFlow_contMDiffOn_top_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv
-    exact hjoint.continuousOn
-  · intro t ht
-    exact (scalarForcedSlice_on g u₀ f hU hf hε hεT hIcc hcf hderiv ht).smooth
-  · intro t ht x
-    have htIcc : t ∈ Set.Icc ε T := Set.mem_Icc.mpr ⟨ht.1.le, ht.2.le⟩
-    have hder := scalarForcedFlow_hasDerivAt_on (I := I) (M := M) g u₀ f hU hf hε hεT hIcc hcf hderiv ht x
-    refine hder.congr_deriv ?_
-    have hderiv_sum : scalarSpecSum (I := I) (M := M) g
-        (fun i s => deriv (fun r : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i r) s) t x =
-        scalarSpecSum (I := I) (M := M) g
-          (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s +
-              scalarForcingCoeff (I := I) (M := M) g f i s) t x := by
-      unfold scalarSpecSum
-      apply tsum_congr
-      intro i
-      change deriv (fun r : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i r) t *
-          TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-            (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x =
-        (-TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i t +
-            scalarForcingCoeff (I := I) (M := M) g f i t) *
-          TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-            (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x
-      have hd := scalarForcedCoeff_hasDerivAt_on (I := I) (M := M) g u₀ hU hf
-        (t := t) (lt_trans hε ht.1) (by
-          intro s hs
-          exact hIcc (Set.mem_Icc.mpr ⟨(Set.mem_Icc.mp hs).1, le_trans (Set.mem_Icc.mp hs).2 htIcc.2⟩))
-        i
-      rw [hd.deriv]
-    have hsplit : scalarSpecSum (I := I) (M := M) g
-          (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s +
-              scalarForcingCoeff (I := I) (M := M) g f i s) t x =
-        scalarSpecSum (I := I) (M := M) g
-          (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x +
-          scalarSpecSum (I := I) (M := M) g
-            (fun i s => scalarForcingCoeff (I := I) (M := M) g f i s) t x := by
-      unfold scalarSpecSum
-      have hφbdd := scalarEigenFunction_abs_le (I := I) (M := M) g
-      obtain ⟨C0, hC0, hφb⟩ := hφbdd
-      let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
-      obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
-      let Mc : ℕ := Nat.ceil (σ + p)
-      obtain ⟨Cm1, hCm1, hbm1⟩ :=
-        scalarForcedLaplacianCoeff_weighted_deriv_sq_le_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv 0 Mc
-      obtain ⟨Cm2, hCm2, hbm2⟩ := hspace 0 Mc
-      have hd1 : Summable (fun i : TensorEigenIdx00 g =>
-          tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) *
-            (TensorEigenIdx.lambda (I := I) (M := M) i *
-              scalarForcedCoeff (I := I) (M := M) g u₀ f i t) ^ 2) := by
-        refine Summable.of_nonneg_of_le
-          (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (Mc : ℝ)) (sq_nonneg _))
-          ?_ hCm1
-        intro i
-        have hb := hbm1 i t htIcc
-        simpa [iteratedDeriv] using hb
-      have hd2 : Summable (fun i : TensorEigenIdx00 g =>
-          tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) *
-            (scalarForcingCoeff (I := I) (M := M) g f i t) ^ 2) := by
-        refine Summable.of_nonneg_of_le
-          (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (Mc : ℝ)) (sq_nonneg _))
-          ?_ hCm2
-        intro i
-        simpa using hbm2 i t htIcc
-      have hs_abs1 : Summable (fun i : TensorEigenIdx00 g =>
-          |TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-              (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) :=
-        summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g
-          (fun i => TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t) hp htail_p hd1
-      have hs_abs2 : Summable (fun i : TensorEigenIdx00 g =>
-          |scalarForcingCoeff (I := I) (M := M) g f i t| *
-            (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) :=
-        summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g
-          (fun i => scalarForcingCoeff (I := I) (M := M) g f i t) hp htail_p hd2
-      have hs_c : Summable (fun i : TensorEigenIdx00 g =>
-          -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t *
-              (scalarEigenFunction g i).toFun x) := by
-        refine Summable.of_abs ?_
-        have hpt (i : TensorEigenIdx00 g) :
-            |(-TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i t) *
-                  (scalarEigenFunction g i).toFun x| ≤
-              C0 * (|TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                  (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-          calc
-            |(-TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i t) *
-                  (scalarEigenFunction g i).toFun x|
-                = |TensorEigenIdx.lambda (I := I) (M := M) i *
-                    scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                      |(scalarEigenFunction g i).toFun x| := by
-                  rw [abs_mul]
-                  congr 1
-                  rw [neg_mul]
-                  exact abs_neg (TensorEigenIdx.lambda (I := I) (M := M) i *
-                    scalarForcedCoeff (I := I) (M := M) g u₀ f i t)
-            _ ≤ C0 * (|TensorEigenIdx.lambda (I := I) (M := M) i *
-                  scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                    (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                  calc
-                    |TensorEigenIdx.lambda (I := I) (M := M) i *
-                        scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                          |(scalarEigenFunction g i).toFun x|
-                        ≤ |TensorEigenIdx.lambda (I := I) (M := M) i *
-                            scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                              (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                          exact mul_le_mul_of_nonneg_left (hφb i x) (abs_nonneg _)
-                    _ = C0 * (|TensorEigenIdx.lambda (I := I) (M := M) i *
-                            scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                              (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                          ring
-        exact Summable.of_nonneg_of_le (fun i => abs_nonneg _) hpt
-          (hs_abs1.mul_left C0)
-      have hs_f : Summable (fun i : TensorEigenIdx00 g =>
-          scalarForcingCoeff (I := I) (M := M) g f i t *
-            (scalarEigenFunction g i).toFun x) := by
-        refine Summable.of_abs ?_
-        have hpt (i : TensorEigenIdx00 g) :
-            |scalarForcingCoeff (I := I) (M := M) g f i t *
-                (scalarEigenFunction g i).toFun x| ≤
-              C0 * (|scalarForcingCoeff (I := I) (M := M) g f i t| *
-                (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-          calc
-            |scalarForcingCoeff (I := I) (M := M) g f i t *
-                (scalarEigenFunction g i).toFun x|
-                = |scalarForcingCoeff (I := I) (M := M) g f i t| *
-                    |(scalarEigenFunction g i).toFun x| := by
-                  rw [abs_mul]
-            _ ≤ C0 * (|scalarForcingCoeff (I := I) (M := M) g f i t| *
-                  (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                  calc
-                    |scalarForcingCoeff (I := I) (M := M) g f i t| *
-                        |(scalarEigenFunction g i).toFun x|
-                        ≤ |scalarForcingCoeff (I := I) (M := M) g f i t| *
-                            (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                          exact mul_le_mul_of_nonneg_left (hφb i x) (abs_nonneg _)
-                    _ = C0 * (|scalarForcingCoeff (I := I) (M := M) g f i t| *
-                            (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                          ring
-        exact Summable.of_nonneg_of_le (fun i => abs_nonneg _) hpt
-          (hs_abs2.mul_left C0)
-      have hs_c' : Summable (fun i : TensorEigenIdx00 g =>
-          -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t *
-            TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-              (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x) := by
-        change Summable (fun i : TensorEigenIdx00 g =>
-          -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t *
-            (scalarEigenFunction (I := I) (M := M) g i).toFun x)
-        exact hs_c
-      have hs_f' : Summable (fun i : TensorEigenIdx00 g =>
-          scalarForcingCoeff (I := I) (M := M) g f i t *
-            TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-              (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x) := by
-        change Summable (fun i : TensorEigenIdx00 g =>
-          scalarForcingCoeff (I := I) (M := M) g f i t *
-            (scalarEigenFunction (I := I) (M := M) g i).toFun x)
-        exact hs_f
-      change (∑' i : TensorEigenIdx00 g,
-          (-TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t +
-            scalarForcingCoeff (I := I) (M := M) g f i t) *
-            TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-              (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x =
-          ∑' i : TensorEigenIdx00 g,
-            -TensorEigenIdx.lambda (I := I) (M := M) i *
-              scalarForcedCoeff (I := I) (M := M) g u₀ f i t *
-              TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-                (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x +
-          ∑' i : TensorEigenIdx00 g,
-            scalarForcingCoeff (I := I) (M := M) g f i t *
-              TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-                (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x)
-      rw [← Summable.tsum_add hs_c' hs_f']
-      apply tsum_congr
-      intro i
-      ring
-    calc
-      scalarSpecSum (I := I) (M := M) g
-              (fun i s => deriv (fun r : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i r) s) t x
-          = scalarSpecSum (I := I) (M := M) g
-              (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s +
-                scalarForcingCoeff (I := I) (M := M) g f i s) t x := hderiv_sum
-      _ = scalarSpecSum (I := I) (M := M) g
-              (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x +
-            scalarSpecSum (I := I) (M := M) g
-              (fun i s => scalarForcingCoeff (I := I) (M := M) g f i s) t x := hsplit
-      _ = scalarSpecSum (I := I) (M := M) g
-              (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x + (F t).toFun x := by
-            have hflow : scalarForcingFlow g f t x = (F t).toFun x :=
-              scalarForcedFlow_forcing_sum_eq_on (I := I) (M := M) g hU F hfF hε hεT hIcc hcf hspace htIcc x
-            simpa [scalarForcingFlow] using hflow
-      _ = laplacian (I := I) (LeviCivita (I := I) g) g
-              (fun x => scalarForcedFlow g u₀ f t x) x + (F t).toFun x := by
-            rw [scalarForcedFlow_laplacian_eq_on (I := I) (M := M) g u₀ f hU hf hε hεT hIcc hcf hderiv htIcc x]
-      _ = laplacianAt (I := I) (stationaryMetricFamily g) t (scalarForcedFlow g u₀ f t) x +
-            (F t).toFun x := rfl
+  refine ⟨h.smooth.mono (Set.prod_mono Ioo_subset_Icc_self Subset.rfl), h.smooth.continuousOn,
+    fun _ ht => (h.slice ht).smooth, ?_⟩
+  intro t ht x
+  refine (h.hasDerivAt_laplacian_add ht (F t) (hfF t ht) x).congr_deriv ?_
+  let u := h.slice (Ioo_subset_Icc_self ht)
+  change u.laplacian.toFun x + _ = laplacian (LeviCivita g) g u.toFun x + _
+  rw [laplacian_levi_eq g u.smooth x, SmoothScalar.laplacian_toFun]
 
-theorem scalarForcedFlow_isHeatForcedOnStationary_of_weightedCoeffBounds
-    (g : SmoothRiemannianMetric I M)
-    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
-    (hf : ContDiff ℝ ∞ f)
-    (F : ℝ → SmoothScalar g)
-    (hfF : ∀ t : ℝ, smoothToLp (I := I) (M := M) g (F t) = f t)
-    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
-    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i)
-    (hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
-      ∀ i t, t ∈ Set.Icc ε T →
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (scalarForcingCoeff (I := I) (M := M) g (iteratedDeriv r f) i t) ^ 2 ≤ Cm i) :
-    DifferentialGeometry.Analysis.Parabolic.IsHeatForcedOnStationary
-      (RealTimeInterval.closed ε T hεT.le) g
-      (fun t x => (F t).toFun x) (scalarForcedFlow g u₀ f) := by
-  classical
-  change DifferentialGeometry.Analysis.Parabolic.IsHeatForcedOn
-    (RealTimeInterval.closed ε T hεT.le) (stationaryMetricFamily g)
-    (fun t x => (F t).toFun x) (scalarForcedFlow g u₀ f)
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · have hjoint := scalarForcedFlow_contMDiffOn_top (I := I) (M := M) g u₀ hf hε hεT hderiv
-    exact hjoint.mono (Set.prod_mono Set.Ioo_subset_Icc_self Set.Subset.rfl)
-  · have hjoint := scalarForcedFlow_contMDiffOn_top (I := I) (M := M) g u₀ hf hε hεT hderiv
-    exact hjoint.continuousOn
-  · intro t ht
-    exact (scalarForcedSlice g u₀ f hf hε hεT hderiv ht).smooth
-  · intro t ht x
-    have htIcc : t ∈ Set.Icc ε T := Set.mem_Icc.mpr ⟨ht.1.le, ht.2.le⟩
-    have hder := scalarForcedFlow_hasDerivAt (I := I) (M := M) g u₀ hf hε hεT hderiv ht x
-    refine hder.congr_deriv ?_
-    have hderiv_sum : scalarSpecSum (I := I) (M := M) g
-        (fun i s => deriv (fun r : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i r) s) t x =
-        scalarSpecSum (I := I) (M := M) g
-          (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s +
-              scalarForcingCoeff (I := I) (M := M) g f i s) t x := by
-      unfold scalarSpecSum
-      apply tsum_congr
-      intro i
-      change deriv (fun r : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i r) t *
-          TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-            (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x =
-        (-TensorEigenIdx.lambda (I := I) (M := M) i *
-          scalarForcedCoeff (I := I) (M := M) g u₀ f i t +
-            scalarForcingCoeff (I := I) (M := M) g f i t) *
-          TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-            (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x
-      have hd := scalarForcedCoeff_hasDerivAt (I := I) (M := M) g u₀ hf.continuous
-        (lt_trans hε ht.1) i
-      rw [hd.deriv]
-    have hsplit : scalarSpecSum (I := I) (M := M) g
-          (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s +
-              scalarForcingCoeff (I := I) (M := M) g f i s) t x =
-        scalarSpecSum (I := I) (M := M) g
-          (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x +
-        scalarSpecSum (I := I) (M := M) g
-          (fun i s => scalarForcingCoeff (I := I) (M := M) g f i s) t x := by
-      unfold scalarSpecSum
-      have hφbdd := scalarEigenFunction_abs_le (I := I) (M := M) g
-      obtain ⟨C0, hC0, hφb⟩ := hφbdd
-      let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
-      obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
-      let Mc : ℕ := Nat.ceil (σ + p)
-      obtain ⟨Cm1, hCm1, hbm1⟩ :=
-        scalarForcedLaplacianCoeff_weighted_deriv_sq_le (I := I) (M := M) g u₀ hf hε hεT hderiv 0 Mc
-      obtain ⟨Cm2, hCm2, hbm2⟩ := hspace 0 Mc
-      have hd1 : Summable (fun i : TensorEigenIdx00 g =>
-          tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) *
-            (TensorEigenIdx.lambda (I := I) (M := M) i *
-              scalarForcedCoeff (I := I) (M := M) g u₀ f i t) ^ 2) := by
-        refine Summable.of_nonneg_of_le
-          (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (Mc : ℝ)) (sq_nonneg _))
-          ?_ hCm1
-        intro i
-        have hb := hbm1 i t htIcc
-        simpa [iteratedDeriv] using hb
-      have hd2 : Summable (fun i : TensorEigenIdx00 g =>
-          tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) *
-            (scalarForcingCoeff (I := I) (M := M) g f i t) ^ 2) := by
-        refine Summable.of_nonneg_of_le
-          (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (Mc : ℝ)) (sq_nonneg _))
-          ?_ hCm2
-        intro i
-        simpa using hbm2 i t htIcc
-      have hs_abs1 : Summable (fun i : TensorEigenIdx00 g =>
-          |TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-              (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) :=
-        summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g
-          (fun i => TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t) hp htail_p hd1
-      have hs_abs2 : Summable (fun i : TensorEigenIdx00 g =>
-          |scalarForcingCoeff (I := I) (M := M) g f i t| *
-            (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) :=
-        summable_abs_mul_hsWeight_of_weighted (I := I) (M := M) g
-          (fun i => scalarForcingCoeff (I := I) (M := M) g f i t) hp htail_p hd2
-      have hs_c : Summable (fun i : TensorEigenIdx00 g =>
-          -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t *
-              (scalarEigenFunction g i).toFun x) := by
-        refine Summable.of_abs ?_
-        have hpt (i : TensorEigenIdx00 g) :
-            |(-TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i t) *
-                  (scalarEigenFunction g i).toFun x| ≤
-              C0 * (|TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                  (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-          calc
-            |(-TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i t) *
-                  (scalarEigenFunction g i).toFun x|
-                = |TensorEigenIdx.lambda (I := I) (M := M) i *
-                    scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                      |(scalarEigenFunction g i).toFun x| := by
-                  rw [abs_mul]
-                  congr 1
-                  rw [neg_mul]
-                  exact abs_neg (TensorEigenIdx.lambda (I := I) (M := M) i *
-                    scalarForcedCoeff (I := I) (M := M) g u₀ f i t)
-            _ ≤ C0 * (|TensorEigenIdx.lambda (I := I) (M := M) i *
-                  scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                    (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                  calc
-                    |TensorEigenIdx.lambda (I := I) (M := M) i *
-                        scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                          |(scalarEigenFunction g i).toFun x|
-                        ≤ |TensorEigenIdx.lambda (I := I) (M := M) i *
-                            scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                              (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                          exact mul_le_mul_of_nonneg_left (hφb i x) (abs_nonneg _)
-                    _ = C0 * (|TensorEigenIdx.lambda (I := I) (M := M) i *
-                            scalarForcedCoeff (I := I) (M := M) g u₀ f i t| *
-                              (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                          ring
-        exact Summable.of_nonneg_of_le (fun i => abs_nonneg _) hpt
-          (hs_abs1.mul_left C0)
-      have hs_f : Summable (fun i : TensorEigenIdx00 g =>
-          scalarForcingCoeff (I := I) (M := M) g f i t *
-            (scalarEigenFunction g i).toFun x) := by
-        refine Summable.of_abs ?_
-        have hpt (i : TensorEigenIdx00 g) :
-            |scalarForcingCoeff (I := I) (M := M) g f i t *
-                (scalarEigenFunction g i).toFun x| ≤
-              C0 * (|scalarForcingCoeff (I := I) (M := M) g f i t| *
-                (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-          calc
-            |scalarForcingCoeff (I := I) (M := M) g f i t *
-                (scalarEigenFunction g i).toFun x|
-                = |scalarForcingCoeff (I := I) (M := M) g f i t| *
-                    |(scalarEigenFunction g i).toFun x| := by
-                  rw [abs_mul]
-            _ ≤ C0 * (|scalarForcingCoeff (I := I) (M := M) g f i t| *
-                  (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                  calc
-                    |scalarForcingCoeff (I := I) (M := M) g f i t| *
-                        |(scalarEigenFunction g i).toFun x|
-                        ≤ |scalarForcingCoeff (I := I) (M := M) g f i t| *
-                            (C0 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                          exact mul_le_mul_of_nonneg_left (hφb i x) (abs_nonneg _)
-                    _ = C0 * (|scalarForcingCoeff (I := I) (M := M) g f i t| *
-                            (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (σ / 2)) := by
-                          ring
-        exact Summable.of_nonneg_of_le (fun i => abs_nonneg _) hpt
-          (hs_abs2.mul_left C0)
-      have hs_c' : Summable (fun i : TensorEigenIdx00 g =>
-          -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t *
-            TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-              (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x) := by
-        change Summable (fun i : TensorEigenIdx00 g =>
-          -TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t *
-            (scalarEigenFunction (I := I) (M := M) g i).toFun x)
-        exact hs_c
-      have hs_f' : Summable (fun i : TensorEigenIdx00 g =>
-          scalarForcingCoeff (I := I) (M := M) g f i t *
-            TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-              (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x) := by
-        change Summable (fun i : TensorEigenIdx00 g =>
-          scalarForcingCoeff (I := I) (M := M) g f i t *
-            (scalarEigenFunction (I := I) (M := M) g i).toFun x)
-        exact hs_f
-      change (∑' i : TensorEigenIdx00 g,
-          (-TensorEigenIdx.lambda (I := I) (M := M) i *
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i t +
-            scalarForcingCoeff (I := I) (M := M) g f i t) *
-            TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-              (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x =
-          ∑' i : TensorEigenIdx00 g,
-            -TensorEigenIdx.lambda (I := I) (M := M) i *
-              scalarForcedCoeff (I := I) (M := M) g u₀ f i t *
-              TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-                (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x +
-          ∑' i : TensorEigenIdx00 g,
-            scalarForcingCoeff (I := I) (M := M) g f i t *
-              TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞))
-                (eigenvectorSmooth (I := I) (M := M) g 0 0 i).toSection x)
-      rw [← Summable.tsum_add hs_c' hs_f']
-      apply tsum_congr
-      intro i
-      ring
-    calc
-      scalarSpecSum (I := I) (M := M) g
-          (fun i s => deriv (fun r : ℝ =>
-            scalarForcedCoeff (I := I) (M := M) g u₀ f i r) s) t x
-          = scalarSpecSum (I := I) (M := M) g
-              (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s +
-                scalarForcingCoeff (I := I) (M := M) g f i s) t x := hderiv_sum
-      _ = scalarSpecSum (I := I) (M := M) g
-              (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x +
-            scalarSpecSum (I := I) (M := M) g
-              (fun i s => scalarForcingCoeff (I := I) (M := M) g f i s) t x := hsplit
-      _ = scalarSpecSum (I := I) (M := M) g
-              (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
-                scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t x + (F t).toFun x := by
-            have hflow : scalarForcingFlow g f t x = (F t).toFun x :=
-              scalarForcedFlow_forcing_sum_eq (I := I) (M := M) g hf F hfF hε hεT hspace htIcc x
-            simpa [scalarForcingFlow] using hflow
-      _ = laplacian (I := I) (LeviCivita (I := I) g) g
-              (fun x => scalarForcedFlow g u₀ f t x) x + (F t).toFun x := by
-            rw [scalarForcedFlow_laplacian_eq (I := I) (M := M) g u₀ hf hε hεT hderiv htIcc x]
-      _ = laplacianAt (I := I) (stationaryMetricFamily g) t (scalarForcedFlow g u₀ f t) x +
-            (F t).toFun x := rfl
-
-theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing
+theorem of_jointSmoothForcing
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     (F : ℝ → SmoothScalar g)
@@ -7894,11 +3593,7 @@ theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing
     {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ)) :
-    DifferentialGeometry.Analysis.Parabolic.IsHeatForcedOnStationary
-      (RealTimeInterval.closed ε T hεT.le) g
-      (fun t x => (F t).toFun x)
-      (scalarForcedFlow g u₀ (fun t => smoothToLp (I := I) (M := M) g (F t))) := by
-  classical
+    ScalarForcedRegularity g u₀ (fun t => smoothToLp g (F t)) U ε T := by
   set f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
     fun t => smoothToLp (I := I) (M := M) g (F t)
   have hfF : ∀ t : ℝ, t ∈ U → smoothToLp (I := I) (M := M) g (F t) = f t := by
@@ -7912,24 +3607,46 @@ theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing
       f t = smoothToLp (I := I) (M := M) g (F t) := rfl
       _ = smoothToLp (I := I) (M := M) g (scalarTimeDerivField g F hU hF 0 t) := by
             rw [scalarTimeDerivField_zero (I := I) (M := M) g F hU hF ht]
-  have hT : 0 ≤ T := le_of_lt (lt_trans hε hεT)
-  have hderiv := forcedFlow_hderiv_of_jointSmoothForcing (I := I) (M := M) g u₀ F hU hF hf hfF hε hεT hIcc
-  have hspace : ∀ r m : ℕ, ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+  exact ⟨hU, hf, hε, hεT, hIcc, forcingCoeff_contDiffOn_of_jointSmoothForcing g F hU hF hfF,
+    forcedFlow_hderiv_of_jointSmoothForcing g u₀ F hU hF hf hfF hε hεT hIcc⟩
+
+end ScalarForcedRegularity
+
+theorem scalarForcedFlow_isHeatForcedOnStationary_of_weightedCoeffBounds
+    (g : SmoothRiemannianMetric I M)
+    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
+    (hf : ContDiff ℝ ∞ f)
+    (F : ℝ → SmoothScalar g)
+    (hfF : ∀ t : ℝ, smoothToLp (I := I) (M := M) g (F t) = f t)
+    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T)
+    (hderiv : ∀ j m : ℕ, ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc ε T →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t) ^ 2 ≤ Cm i := by
-    intro r m
-    obtain ⟨Cm, hC, hb⟩ := hspace_of_jointSmoothForcing (I := I) (M := M) g F hU hF hfF hT hIcc r m
-    refine ⟨Cm, hC, ?_⟩
-    intro i t ht
-    exact hb i t (Set.mem_Icc.mpr
-      ⟨le_trans (le_of_lt hε) (Set.mem_Icc.mp ht).1, (Set.mem_Icc.mp ht).2⟩)
-  have hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U) := by
-    intro i N
-    exact forcingCoeff_contDiffOn_of_jointSmoothForcing (I := I) (M := M) g F hU hF hfF i N
-  exact scalarForcedFlow_isHeatForcedOnStationary_of_suppliedForcingOn
-    (I := I) (M := M) g u₀ hU hf F hfF hε hεT hIcc hcf hderiv hspace
+          (iteratedDeriv j (fun s : ℝ => scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i) :
+    DifferentialGeometry.Analysis.Parabolic.IsHeatForcedOnStationary
+      (RealTimeInterval.closed ε T hεT.le) g
+      (fun t x => (F t).toFun x) (scalarForcedFlow g u₀ f) := by
+  have h : ScalarForcedRegularity g u₀ f univ ε T := by
+    refine ⟨isOpen_univ, hf.continuous.continuousOn, hε, hεT, subset_univ _, ?_, hderiv⟩
+    intro i n
+    exact (scalarForcingCoeff_contDiff g (hf.of_le (by simp)) i).contDiffOn
+  exact h.isHeatForcedOnStationary F (fun t _ => hfF t)
+
+theorem scalarForcedFlow_isHeatForcedOnStationary_of_jointSmoothForcing
+    (g : SmoothRiemannianMetric I M)
+    (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
+    (F : ℝ → SmoothScalar g)
+    {U : Set ℝ} (hU : IsOpen U)
+    {ε T : ℝ} (hε : 0 < ε) (hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
+    (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+      (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ)) :
+    DifferentialGeometry.Analysis.Parabolic.IsHeatForcedOnStationary
+      (RealTimeInterval.closed ε T hεT.le) g
+      (fun t x => (F t).toFun x)
+      (scalarForcedFlow g u₀ (fun t => smoothToLp (I := I) (M := M) g (F t))) := by
+  exact (ScalarForcedRegularity.of_jointSmoothForcing g u₀ F hU hε hεT hIcc hF).isHeatForcedOnStationary
+    F (fun _ _ => rfl)
 
 theorem scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing
     (g : SmoothRiemannianMetric I M)
@@ -7945,34 +3662,12 @@ theorem scalarForcedFlow_slice_toL2_eq_mildSolution_of_jointSmoothForcing
         (fun s => smoothToLp (I := I) (M := M) g (F s)) t x) ∧
       smoothToLp (I := I) (M := M) g slice = mildSolution (I := I) (M := M) g u₀
         (fun s => smoothToLp (I := I) (M := M) g (F s)) t := by
-  classical
-  set f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    fun t => smoothToLp (I := I) (M := M) g (F t)
-  have hfF : ∀ t : ℝ, t ∈ U → smoothToLp (I := I) (M := M) g (F t) = f t := by
-    intro t ht
-    rfl
-  have hf : ContinuousOn f U := by
-    have hcont := smoothToLp_timeDerivField_continuousOn (I := I) (M := M) g F hU hF 0
-    refine hcont.congr ?_
-    intro t ht
-    calc
-      f t = smoothToLp (I := I) (M := M) g (F t) := rfl
-      _ = smoothToLp (I := I) (M := M) g (scalarTimeDerivField g F hU hF 0 t) := by
-            rw [scalarTimeDerivField_zero (I := I) (M := M) g F hU hF ht]
-  have hT : 0 ≤ T := le_of_lt (lt_trans hε hεT)
-  have hderiv := forcedFlow_hderiv_of_jointSmoothForcing (I := I) (M := M) g u₀ F hU hF hf hfF hε hεT hIcc
-  have hcf : ∀ i : TensorEigenIdx00 g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U) := by
-    intro i N
-    exact forcingCoeff_contDiffOn_of_jointSmoothForcing (I := I) (M := M) g F hU hF hfF i N
-  refine ⟨scalarForcedSlice_on g u₀ f hU hf hε hεT hIcc hcf hderiv ht, ?_, ?_⟩
-  · intro x
-    rfl
-  · exact scalarForcedSlice_toL2_eq_mildSolution_on (I := I) (M := M) g u₀ f hU hf hε hεT hIcc hcf hderiv ht
+  have h := ScalarForcedRegularity.of_jointSmoothForcing g u₀ F hU hε hεT hIcc hF
+  exact ⟨h.slice ht, fun _ => rfl, h.smoothToLp_slice ht⟩
 
 private lemma summable_tensorSobolevWeight_mul_coeff_sq_of_smooth
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g) (σ : ℝ) :
-    Summable (fun i : TensorEigenIdx00 g =>
+    Summable (fun i : TensorEigenIdx g 0 0 =>
       tensorSobolevWeight (I := I) (M := M) i σ *
         (tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
@@ -7981,7 +3676,7 @@ private lemma summable_tensorSobolevWeight_mul_coeff_sq_of_smooth
   let S : SmoothCcTensor g 0 0 := scalarCcLift g u₀
   let V : TensorHs (I := I) (M := M) g 0 0 σ :=
     ccTensorToHs (I := I) (M := M) g 0 σ S
-  have hcoeff (i : TensorEigenIdx00 g) : (V.coeff i) =
+  have hcoeff (i : TensorEigenIdx g 0 0) : (V.coeff i) =
       tensorL2Coeff (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0)
         (SmoothCcTensor.toL2 (scalarCcLift g u₀)) i := by
@@ -8001,17 +3696,17 @@ theorem scalarHeatFlowTensor_smoothInitial_contMDiffOn_closed
   rw [contMDiffOn_infty]
   intro N
   have hU : Set.Icc 0 T ⊆ Set.univ := Set.subset_univ _
-  have hc (i : TensorEigenIdx00 g) :
+  have hc (i : TensorEigenIdx g 0 0) :
       ContDiffOn ℝ (N : ℕ)
         (fun s : ℝ => scalarHeatCoeff (I := I) (M := M) g
           (SmoothCcTensor.toL2 (scalarCcLift g u₀)) i s) Set.univ := by
     exact (scalarHeatCoeff_contDiff (I := I) (M := M) g
       (SmoothCcTensor.toL2 (scalarCcLift g u₀)) i (N : ℕ∞)).contDiffOn
   set hc' := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0
-  let d : TensorEigenIdx00 g → ℝ := fun i =>
+  let d : TensorEigenIdx g 0 0 → ℝ := fun i =>
     tensorL2Coeff (I := I) (M := M) hc' (SmoothCcTensor.toL2 (scalarCcLift g u₀)) i
   have hmass : ∀ j : ℕ, j ≤ N → ∀ m : ℕ,
-      ∃ Cm : TensorEigenIdx00 g → ℝ, Summable Cm ∧
+      ∃ Cm : TensorEigenIdx g 0 0 → ℝ, Summable Cm ∧
         ∀ i t, t ∈ Set.Icc 0 T →
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
             (iteratedDeriv j (fun s : ℝ => scalarHeatCoeff (I := I) (M := M) g
@@ -8252,19 +3947,6 @@ private theorem scalarHeatFlowTensor_smoothInitial_harnack_of_nonnegative_ricci
 private noncomputable def scalarConst
     (g : SmoothRiemannianMetric I M) (δ : ℝ) : SmoothScalar g :=
   ⟨fun _ => δ, contMDiff_const⟩
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma tensor00ScalarL2Equiv_symm_smoothToLp
-    (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g) :
-    (tensor00ScalarL2Equiv g).symm (smoothToLp (I := I) (M := M) g u₀) =
-      SmoothCcTensor.toL2 (scalarCcLift g u₀) := by
-  have hU0 : (tensor00ScalarL2Equiv g) (SmoothCcTensor.toL2 (scalarCcLift g u₀)) =
-      smoothToLp (I := I) (M := M) g u₀ := by
-    change tensor00ToScalarL2 g (SmoothCcTensor.toL2 (scalarCcLift g u₀)) =
-      smoothToLp (I := I) (M := M) g u₀
-    rw [tensor00ToScalarL2_toL2]
-    exact scalar0ToLp_scalarCcLift (I := I) (M := M) g u₀
-  simpa using congrArg (tensor00ScalarL2Equiv g).symm hU0.symm
 
 theorem scalarHeatFlow_smoothInitial_zero_apply
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g) (x : M) :

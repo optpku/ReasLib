@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.RingTheory.GradedAlgebra.AlgHom
-public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension.IdealPowerLift
+public import ReasLib.Algebra.Module.IdealPower.Hom
+public import ReasLib.Algebra.Homology.DerivedCategory.LocalCohomology.CohomologicalDimension
 public import ReasLib.RingTheory.MvPolynomial.StandardGrading
 public import ReasLib.RingTheory.ReesAlgebra.Presentation
 

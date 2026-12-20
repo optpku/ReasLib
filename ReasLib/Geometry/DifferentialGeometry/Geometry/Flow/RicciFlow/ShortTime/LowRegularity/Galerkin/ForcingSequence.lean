@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.TameSolutionProjection
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.Solution
@@ -172,7 +178,7 @@ theorem galerkin_projected_forcing_sequence_tendsto (g₀ : SmoothRiemannianMetr
     ∃ (δ Ctop B1 ρ P : ℝ) (hδ : δ < 1) (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1)
       (hρ : 0 < ρ) (hP : 0 < P)
       (hreal : ∀ S : Integral.L2.SmoothCcTensor g₀ 0 2,
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
+        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
           MetricRealization.gFibreOpBound (I := I) (M := M) g₀
             (MetricRealization.ccTensorBilinSymm (I := I) g₀ S) δ)
       (_hδ0 : 0 ≤ δ) (_hδ3 : δ ≤ 1 / 3)
@@ -305,7 +311,7 @@ theorem galerkin_projected_forcing_sequence_mode_tendsto (g₀ : SmoothRiemannia
     ∃ (δ Ctop B1 ρ P : ℝ) (hδ : δ < 1) (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1)
       (hρ : 0 < ρ) (hP : 0 < P)
       (hreal : ∀ S : Integral.L2.SmoothCcTensor g₀ 0 2,
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
+        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
           MetricRealization.gFibreOpBound (I := I) (M := M) g₀
             (MetricRealization.ccTensorBilinSymm (I := I) g₀ S) δ)
       (_hδ0 : 0 ≤ δ) (_hδ3 : δ ≤ 1 / 3)

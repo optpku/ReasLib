@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -11,7 +13,7 @@ public import Mathlib.CategoryTheory.Comma.StructuredArrow.Small
 public import Mathlib.CategoryTheory.Sites.Equivalence
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite
-public import ReasLib.AlgebraicGeometry.RingedSite.Basic
+public import ReasLib.CategoryTheory.Sites.Ringed.Map
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

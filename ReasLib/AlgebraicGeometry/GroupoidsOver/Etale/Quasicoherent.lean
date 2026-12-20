@@ -2,13 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.LocallyQuasiCoherent
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module.Comparison
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.TopologyComparison
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.CategoryTheory.Fibered.Presheaf.Sheaf
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.SmallEtale
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 
 /-!
 # Quasi-coherent modules and small-étale comparison morphisms

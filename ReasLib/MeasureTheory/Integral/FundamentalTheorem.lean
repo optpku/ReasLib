@@ -2,10 +2,13 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Ring
 
@@ -15,7 +18,9 @@ import Mathlib.Tactic.Ring
 The interval-integral primitive of an interval-integrable real function is
 continuous on the closed interval and has derivative equal to the integrand at
 each interior point of continuity. Local integrability gives continuity of the
-primitive on the whole real line.
+primitive on the whole real line. For a continuously differentiable path into a
+Banach space, any representative of its derivative on the open interval
+integrates to the difference of endpoint values.
 
 A formula for a differentiable function vanishing at the outer endpoints of a
 split interval evaluates the sum of two weighted derivative integrals in terms
@@ -96,3 +101,35 @@ theorem intervalIntegral.continuous_primitive_of_locallyIntegrable {f : ℝ → 
   refine intervalIntegral.continuous_primitive ?_ 0
   intro a b
   exact (hf.integrableOn_isCompact isCompact_uIcc).intervalIntegrable
+
+open Set
+open scoped ContDiff
+
+namespace ContDiffOn
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {a b : ℝ} {n : ℕ∞ω} {g d : ℝ → F}
+
+/-- A derivative represented on the open interval is integrable regardless of its endpoint values. -/
+theorem intervalIntegrable_of_eqOn_deriv (h : ContDiffOn ℝ n g (Icc a b))
+    (hn : 1 ≤ n) (hab : a ≤ b) (hd : EqOn d (deriv g) (Ioo a b)) :
+    IntervalIntegrable d volume a b := by
+  rcases hab.eq_or_lt with rfl | hlt
+  · exact IntervalIntegrable.refl
+  have hcont := h.continuousOn_derivWithin (uniqueDiffOn_Icc hlt) hn
+  refine (hcont.intervalIntegrable_of_Icc hab).congr_uIoo ?_
+  rw [uIoo_of_le hab]
+  intro x hx
+  exact (derivWithin_of_mem_nhds (Icc_mem_nhds hx.1 hx.2)).trans (hd hx).symm
+
+/-- The endpoint formula for a derivative prescribed only in the open interval. -/
+theorem integral_eq_sub_of_eqOn_deriv [CompleteSpace F] (h : ContDiffOn ℝ n g (Icc a b))
+    (hn : 1 ≤ n) (hab : a ≤ b) (hd : EqOn d (deriv g) (Ioo a b)) :
+    ∫ x in a..b, d x = g b - g a := by
+  apply intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hab h.continuousOn _
+    (h.intervalIntegrable_of_eqOn_deriv hn hab hd)
+  intro x hx
+  rw [hd hx]
+  exact ((h.differentiableOn (zero_lt_one.trans_le hn).ne').differentiableAt (Icc_mem_nhds hx.1 hx.2)).hasDerivAt
+
+end ContDiffOn

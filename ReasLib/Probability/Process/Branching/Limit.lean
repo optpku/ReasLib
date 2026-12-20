@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -344,7 +345,7 @@ private lemma galtonWatsonGenerationCondExpFixedPrefixReal_ofMeasurable_ofVarian
           (fun i ↦ μ[(fun ω ↦ (offspring n i ω : ℝ)) | ℱZ n]) := by
     exact
       (condExp_congr_ae (Filter.EventuallyEq.of_eq hsum)).trans <|
-        condExp_finset_sum (μ := μ) (s := Finset.range r)
+        MeasureTheory.condExp_finsetSum (μ := μ) (s := Finset.range r)
           (f := fun i ω ↦ (offspring n i ω : ℝ))
           (fun i _ ↦
             galtonWatsonOffspringIntegrableReal_ofVariancePos

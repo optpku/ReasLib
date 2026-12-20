@@ -4,370 +4,85 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/Algebra/Split/DivisionRing.lean
+-/
+
 module
 
-public import ReasLib.Algebra.CentralSimple.Splitting.Criterion
+public import Mathlib.FieldTheory.Galois.Basic
+public import ReasLib.Algebra.CentralSimple.Splitting.Degree
 public import ReasLib.Algebra.CentralSimple.Splitting.MaximalSubfield
-public import Mathlib.FieldTheory.JacobsonNoether
+import ReasLib.Tactic.StacksAttribute
 
-/-! # Separable Splitting Fields for Central Simple Algebras
-
-Every finite central simple algebra admits a finite separable splitting field.
-This is deduced from the existence of separable maximal subfields in the
-division-algebra representative (Proposition 11.8.5).
-
-## Main declarations
-
-- `CSA.exists_separable_maximalSubfield` — separable maximal subfield exists in a division algebra
-- `CSA.exists_finite_separable_splitting_field` — representative-level existence
-- `BrauerGroup.IsSplitBy` — Brauer-class splitting predicate
-- `BrauerGroup.isSplitBy_mk` — simp lemma reducing class splitting to representative splitting
-- `BrauerGroup.exists_finite_separable_splitting_field` — class-level existence
-
-## References
-
-- [Stacks Project, Tag 0752](https://stacks.math.columbia.edu/tag/0752)
--/
+/-! # Maximal subfields and finite Galois splitting fields -/
 
 @[expose] public section
 
-open scoped TensorProduct
-
 universe u v w
 
-section
+open scoped IsMulCommutative
 
-open JacobsonNoether
-open Subalgebra
-open scoped IntermediateField
+section MaximalSubfield
 
-variable {k : Type u} [Field k]
-variable {D : Type v} [DivisionRing D] [Algebra k D] [FiniteDimensional k D]
+variable {k D : Type*} [Field k] [DivisionRing D] [Algebra k D] [Module.Finite k D]
   [Algebra.IsCentral k D]
 
-omit [FiniteDimensional k D] [Algebra.IsCentral k D] in
-private lemma inv_mem_centralizer_of_mem_centralizer (K : Subalgebra k D) {x : D}
-    (hx : x ∈ Subalgebra.centralizer k (K : Set D)) :
-    x⁻¹ ∈ Subalgebra.centralizer k (K : Set D) := by
-  rw [Subalgebra.mem_centralizer_iff] at hx ⊢
-  intro y hy
-  by_cases hx0 : x = 0
-  · simp [hx0]
-  · calc
-      y * x⁻¹ = (x⁻¹ * x) * y * x⁻¹ := by rw [inv_mul_cancel₀ hx0, one_mul]
-      _ = x⁻¹ * (x * y) * x⁻¹ := by simp [mul_assoc]
-      _ = x⁻¹ * (y * x) * x⁻¹ := by rw [hx y hy]
-      _ = x⁻¹ * y * (x * x⁻¹) := by simp [mul_assoc]
-      _ = x⁻¹ * y := by rw [mul_inv_cancel₀ hx0, mul_one]
+/-- A maximal commutative subalgebra of a finite central division algebra
+is a splitting field. -/
+@[stacks 0750]
+theorem DivisionRing.isSplit_of_maximal_comm (L : Subalgebra k D) [IsMulCommutative L]
+    (hL : Maximal (fun S : Subalgebra k D ↦ IsMulCommutative S) L) :
+    Algebra.IsSplit k D L := by
+  let : Field ↥L := L.fieldOfIsIntegral
+  rw [DivisionRing.split_iff_finrank L.val, ← Subalgebra.isMaximal_comm_iff_finrank]
+  exact (Subalgebra.maximal_comm_iff_self_centralizer L).1 hL
 
-omit [Algebra.IsCentral k D] in
-private lemma exists_finrank_maximal_separable_subfield :
-    ∃ K : Subalgebra k D, IsField K ∧ Algebra.IsSeparable k K ∧
-      ∀ L : Subalgebra k D, IsField L → Algebra.IsSeparable k L →
-        Module.finrank k L ≤ Module.finrank k K := by
-  classical
-  let P : ℕ → Prop := fun n =>
-    ∃ K : Subalgebra k D, IsField K ∧ Algebra.IsSeparable k K ∧ Module.finrank k K = n
-  have hbotField : IsField (⊥ : Subalgebra k D) := by
-    exact (Algebra.botEquiv k D).toMulEquiv.isField (Field.toIsField k)
-  have hbotSep : Algebra.IsSeparable k (⊥ : Subalgebra k D) := by
-    exact (AlgEquiv.Algebra.isSeparable_iff (Algebra.botEquiv k D)).2 inferInstance
-  have hP : P 1 := by
-    refine ⟨⊥, hbotField, hbotSep, ?_⟩
-    simpa using (Subalgebra.finrank_bot : Module.finrank k (⊥ : Subalgebra k D) = 1)
-  let n := Nat.findGreatest P (Module.finrank k D)
-  have hnP : P n := by
-    have hone : 1 ≤ Module.finrank k D := by
-      have hbot := Submodule.finrank_le (Subalgebra.toSubmodule (⊥ : Subalgebra k D))
-      simpa [Subalgebra.finrank_bot] using hbot
-    exact Nat.findGreatest_spec hone hP
-  rcases hnP with ⟨K, hKfield, hKsep, hKn⟩
-  refine ⟨K, hKfield, hKsep, ?_⟩
-  intro L hLfield hLsep
-  have hbound : Module.finrank k L ≤ Module.finrank k D := by
-    simpa using Submodule.finrank_le (Subalgebra.toSubmodule L)
-  have hLn : Module.finrank k L ≤ n := Nat.le_findGreatest hbound ⟨L, hLfield, hLsep, rfl⟩
-  omega
+end MaximalSubfield
 
-omit [FiniteDimensional k D] [Algebra.IsCentral k D] in
-private lemma self_le_centralizer_of_isField
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    K ≤ Subalgebra.centralizer k (K : Set D) := by
-  intro x hx
-  rw [Subalgebra.mem_centralizer_iff]
-  intro y hy
-  exact congrArg Subtype.val (hKfield.mul_comm ⟨y, hy⟩ ⟨x, hx⟩)
+variable {k A k_bar : Type*} [Field k] [Ring A] [Algebra k A] [Module.Finite k A] [IsSimpleRing A]
+  [Algebra.IsCentral k A] [Field k_bar] [Algebra k k_bar] [IsAlgClosed k_bar]
 
-private noncomputable def centralizerSubfieldInclusion
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    K →ₐ[k] Subalgebra.centralizer k (K : Set D) :=
-  Subalgebra.inclusion (self_le_centralizer_of_isField (k := k) (D := D) K hKfield)
+/-- **Stacks 0752**, the "in particular" clause: every Brauer class has a finite separable
+splitting field. Concretely, every finite central simple `k`-algebra is split by a finite
+separable subextension of any chosen algebraic closure. -/
+@[stacks 0752 "in particular: every Brauer class has a finite separable splitting field"]
+theorem Algebra.IsCentralSimple.exists_finite_sep_split :
+    ∃ K : IntermediateField k k_bar, Module.Finite k K ∧
+      Algebra.IsSeparable k K ∧ Algebra.IsSplit k A K := by
+  obtain ⟨D, _, _, _, _, h⟩ := BrauerGroup.exists_divisionAlgebra (BrauerGroup.mk k A)
+  obtain ⟨L, hL, hsep⟩ := DivisionRing.exists_separable_maxSubfield (k := k) (D := D)
+  have : IsMulCommutative L := (Subalgebra.le_centralizer_iff_isMulCommutative L).mp hL.ge
+  let : Field L := L.fieldOfIsIntegral
+  have hs : IsSplit k A L := (isSplit_congr k A D L h).mpr <|
+    DivisionRing.isSplit_of_maximal_comm L (L.maximal_comm_iff_self_centralizer.mpr hL)
+  let e : L ≃ₐ[k] (IsAlgClosed.lift (M := k_bar) (R := k) (S := L)).fieldRange :=
+    AlgEquiv.ofInjectiveField _
+  exact ⟨_, Module.Finite.of_injective _ e.symm.toLinearEquiv.injective,
+    AlgEquiv.Algebra.isSeparable e, IsSplit.of_algEquiv_right _ _ hs e⟩
 
-@[reducible]
-private noncomputable def centralizerAlgebra
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    letI : Field K := hKfield.toField
-    Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-  letI : Field K := hKfield.toField
-  (centralizerSubfieldInclusion (k := k) (D := D) K hKfield).toRingHom.toAlgebra'
-    fun c z ↦ Subtype.ext ((Subalgebra.mem_centralizer_iff (R := k)).mp z.2 c.1 c.2)
+/-- Every central simple algebra over a field has a finite Galois splitting field. -/
+theorem Algebra.IsCentralSimple.exists_finite_galois_split [Algebra.IsAlgebraic k k_bar] :
+    ∃ K : IntermediateField k k_bar, Module.Finite k K ∧ IsGalois k K ∧ Algebra.IsSplit k A K := by
+  obtain ⟨K, _, _, hK⟩ := exists_finite_sep_split (k := k) (A := A) (k_bar := k_bar)
+  have hk : IsAlgClosure k k_bar := ⟨inferInstance, inferInstance⟩
+  set N := IntermediateField.normalClosure k K k_bar with N_def
+  use N, inferInstance, ?_
+  · exact IsSplit.of_isScalarTower N hK
+  have : ∀ f : K →ₐ[k] k_bar, Algebra.IsSeparable k f.fieldRange := fun f ↦
+    AlgEquiv.Algebra.isSeparable (AlgEquiv.ofInjective f f.toRingHom.injective)
+  exact IsGalois.mk (to_isSeparable := IntermediateField.isSeparable_iSup k k_bar)
 
-omit [FiniteDimensional k D] [Algebra.IsCentral k D] in
-private lemma centralizer_bot_ne_top_of_nontrivial
-    (K : Subalgebra k D) (hKfield : IsField K)
-    (hCK : Subalgebra.centralizer k (K : Set D) ≠ K) :
-    letI : Field K := hKfield.toField
-    letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-      centralizerAlgebra (k := k) (D := D) K hKfield
-    (⊥ : Subalgebra K (Subalgebra.centralizer k (K : Set D))) ≠ ⊤ := by
-  letI : Field K := hKfield.toField
-  letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-    centralizerAlgebra (k := k) (D := D) K hKfield
-  have hlt : K < Subalgebra.centralizer k (K : Set D) := by
-    exact lt_of_le_of_ne
-      (self_le_centralizer_of_isField (k := k) (D := D) K hKfield) hCK.symm
-  rcases IsConcreteLE.exists_of_lt hlt with ⟨x, hxC, hxK⟩
-  intro hbot
-  have hxbot :
-      (⟨x, hxC⟩ : Subalgebra.centralizer k (K : Set D)) ∈
-        (⊥ : Subalgebra K (Subalgebra.centralizer k (K : Set D))) := by
-    rw [hbot]
-    exact Algebra.mem_top
-  rw [Algebra.mem_bot] at hxbot
-  rcases hxbot with ⟨a, ha⟩
-  apply hxK
-  have hxa : (a : D) = x := congrArg Subtype.val ha
-  rw [← hxa]
-  exact a.2
-
-private noncomputable def adjoinRootLiftOfAeval {R : Type u} [CommRing R] {S : Type v} [Ring S]
-    [Algebra R S] (p : Polynomial R) (x : S) (hx : Polynomial.aeval x p = 0) :
-    AdjoinRoot p →ₐ[R] S :=
-  Ideal.Quotient.liftₐ (Ideal.span {p}) (Polynomial.aeval x) fun g hg ↦ by
-    obtain ⟨q, rfl⟩ := Ideal.mem_span_singleton.mp hg
-    rw [map_mul, hx, zero_mul]
-
-private lemma adjoinRootLiftOfAeval_root {R : Type u} [CommRing R] {S : Type v} [Ring S]
-    [Algebra R S] (p : Polynomial R) (x : S) (hx : Polynomial.aeval x p = 0) :
-    adjoinRootLiftOfAeval p x hx (AdjoinRoot.root p) = x := by
-  exact Polynomial.aeval_X x
-
-private noncomputable def adjoinRootToAmbient_of_centralizer_element
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    letI : Field K := hKfield.toField
-    letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-      centralizerAlgebra (k := k) (D := D) K hKfield
-    (x : Subalgebra.centralizer k (K : Set D)) → AdjoinRoot (minpoly K x) →ₐ[k] D :=
-  letI : Field K := hKfield.toField
-  letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-    centralizerAlgebra (k := k) (D := D) K hKfield
-  letI : IsScalarTower k K (Subalgebra.centralizer k (K : Set D)) :=
-    IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  fun x ↦
-    (Subalgebra.centralizer k (K : Set D)).val.comp <|
-      AlgHom.restrictScalars k <|
-        adjoinRootLiftOfAeval (minpoly K x) x (minpoly.aeval K x)
-
-omit [FiniteDimensional k D] [Algebra.IsCentral k D] in
-private lemma adjoinRootToAmbient_of_centralizer_element_root
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    letI : Field K := hKfield.toField
-    letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-      centralizerAlgebra (k := k) (D := D) K hKfield
-    ∀ x : Subalgebra.centralizer k (K : Set D),
-      adjoinRootToAmbient_of_centralizer_element (k := k) (D := D) K hKfield x
-          (AdjoinRoot.root (minpoly K x)) = x.1 := by
-  letI : Field K := hKfield.toField
-  letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-    centralizerAlgebra (k := k) (D := D) K hKfield
-  intro x
-  simp [adjoinRootToAmbient_of_centralizer_element, adjoinRootLiftOfAeval_root]
-
-omit [FiniteDimensional k D] [Algebra.IsCentral k D] in
-private lemma subfield_le_adjoinRoot_range_of_centralizer_element
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    letI : Field K := hKfield.toField
-    letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-      centralizerAlgebra (k := k) (D := D) K hKfield
-    ∀ x : Subalgebra.centralizer k (K : Set D),
-      K ≤ (adjoinRootToAmbient_of_centralizer_element (k := k) (D := D) K hKfield x).range := by
-  letI : Field K := hKfield.toField
-  letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-    centralizerAlgebra (k := k) (D := D) K hKfield
-  intro x a ha
-  let a' : K := ⟨a, ha⟩
-  refine ⟨algebraMap K (AdjoinRoot (minpoly K x)) a', ?_⟩
-  have h := (adjoinRootLiftOfAeval (minpoly K x) x (minpoly.aeval K x)).commutes a'
-  calc (adjoinRootToAmbient_of_centralizer_element (k := k) (D := D) K hKfield x)
-        (algebraMap K (AdjoinRoot (minpoly K x)) a')
-      = ((adjoinRootLiftOfAeval (minpoly K x) x (minpoly.aeval K x))
-          (algebraMap K (AdjoinRoot (minpoly K x)) a') : D) := rfl
-    _ = a := by
-          rw [h]
-          rfl
-
-omit [FiniteDimensional k D] [Algebra.IsCentral k D] in
-private lemma centralizer_element_mem_adjoinRoot_range_of_centralizer_element
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    letI : Field K := hKfield.toField
-    letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-      centralizerAlgebra (k := k) (D := D) K hKfield
-    ∀ x : Subalgebra.centralizer k (K : Set D),
-      x.1 ∈ (adjoinRootToAmbient_of_centralizer_element (k := k) (D := D) K hKfield x).range := by
-  letI : Field K := hKfield.toField
-  letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-    centralizerAlgebra (k := k) (D := D) K hKfield
-  intro x
-  refine ⟨AdjoinRoot.root (minpoly K x), ?_⟩
-  exact adjoinRootToAmbient_of_centralizer_element_root (k := k) (D := D) K hKfield x
-
-omit [FiniteDimensional k D] [Algebra.IsCentral k D] in
-private lemma adjoinRoot_range_strict_of_nontrivial_centralizer_element
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    letI : Field K := hKfield.toField
-    letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-      centralizerAlgebra (k := k) (D := D) K hKfield
-    ∀ x : Subalgebra.centralizer k (K : Set D),
-      x ∉ (⊥ : Subalgebra K (Subalgebra.centralizer k (K : Set D))) →
-      K < (adjoinRootToAmbient_of_centralizer_element (k := k) (D := D) K hKfield x).range := by
-  letI : Field K := hKfield.toField
-  letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-    centralizerAlgebra (k := k) (D := D) K hKfield
-  intro x hx
-  refine lt_of_le_of_ne
-    (subfield_le_adjoinRoot_range_of_centralizer_element (k := k) (D := D) K hKfield x) ?_
-  intro hEq
-  have hxrange :
-      x.1 ∈ (adjoinRootToAmbient_of_centralizer_element (k := k) (D := D) K hKfield x).range :=
-    centralizer_element_mem_adjoinRoot_range_of_centralizer_element
-      (k := k) (D := D) K hKfield x
-  have hxK : x.1 ∈ K := by
-    simpa [hEq] using hxrange
-  apply hx
-  rw [Algebra.mem_bot]
-  exact ⟨⟨x.1, hxK⟩, rfl⟩
-
-omit [Algebra.IsCentral k D] in
-private lemma finiteDimensional_centralizer_over_subfield
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    letI : Field K := hKfield.toField
-    letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-      centralizerAlgebra (k := k) (D := D) K hKfield
-    FiniteDimensional K (Subalgebra.centralizer k (K : Set D)) := by
-  letI : Field K := hKfield.toField
-  letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-    centralizerAlgebra (k := k) (D := D) K hKfield
-  letI : FiniteDimensional k K :=
-    FiniteDimensional.of_injective K.val.toLinearMap Subtype.val_injective
-  letI : FiniteDimensional K D := FiniteDimensional.right k K D
-  let iCD : Subalgebra.centralizer k (K : Set D) →ₗ[K] D :=
-    { toFun := Subtype.val
-      map_add' := fun _ _ ↦ rfl
-      map_smul' := fun _ _ ↦ rfl }
-  exact FiniteDimensional.of_injective iCD fun x y hxy ↦ Subtype.ext hxy
-
-private noncomputable def adjoinRoot_range_algEquiv_of_centralizer_element
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    letI : Field K := hKfield.toField
-    letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-      centralizerAlgebra (k := k) (D := D) K hKfield
-    (x : Subalgebra.centralizer k (K : Set D)) →
-      AdjoinRoot (minpoly K x) ≃ₐ[k]
-        (adjoinRootToAmbient_of_centralizer_element (k := k) (D := D) K hKfield x).range :=
-  letI : Field K := hKfield.toField
-  letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-    centralizerAlgebra (k := k) (D := D) K hKfield
-  letI : FiniteDimensional K (Subalgebra.centralizer k (K : Set D)) :=
-    finiteDimensional_centralizer_over_subfield (k := k) (D := D) K hKfield
-  letI : Algebra.IsAlgebraic K (Subalgebra.centralizer k (K : Set D)) :=
-    Algebra.IsAlgebraic.of_finite K _
-  fun x ↦
-    letI : Fact (Irreducible (minpoly K x)) :=
-      ⟨minpoly.irreducible (Algebra.IsAlgebraic.isAlgebraic (R := K) x).isIntegral⟩
-    AlgEquiv.ofInjectiveField
-      (adjoinRootToAmbient_of_centralizer_element (k := k) (D := D) K hKfield x)
-
-omit [Algebra.IsCentral k D] in
-private lemma adjoinRoot_range_isField_of_centralizer_element
-    (K : Subalgebra k D) (hKfield : IsField K) :
-    letI : Field K := hKfield.toField
-    letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-      centralizerAlgebra (k := k) (D := D) K hKfield
-    ∀ x : Subalgebra.centralizer k (K : Set D),
-      IsField
-        ((adjoinRootToAmbient_of_centralizer_element (k := k) (D := D) K hKfield x).range) := by
-  letI : Field K := hKfield.toField
-  letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-    centralizerAlgebra (k := k) (D := D) K hKfield
-  letI : FiniteDimensional K (Subalgebra.centralizer k (K : Set D)) :=
-    finiteDimensional_centralizer_over_subfield (k := k) (D := D) K hKfield
-  letI : Algebra.IsAlgebraic K (Subalgebra.centralizer k (K : Set D)) :=
-    Algebra.IsAlgebraic.of_finite K _
-  intro x
-  letI : Fact (Irreducible (minpoly K x)) :=
-    ⟨minpoly.irreducible (Algebra.IsAlgebraic.isAlgebraic (R := K) x).isIntegral⟩
-  exact (adjoinRoot_range_algEquiv_of_centralizer_element
-      (k := k) (D := D) K hKfield x).symm.toMulEquiv.isField
-    (Field.toIsField (AdjoinRoot (minpoly K x)))
-
-omit [Algebra.IsCentral k D] in
-private lemma adjoinRoot_range_isSeparable_of_centralizer_element
-    (K : Subalgebra k D) (hKfield : IsField K) (hKsep : Algebra.IsSeparable k K) :
-    letI : Field K := hKfield.toField
-    letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-      centralizerAlgebra (k := k) (D := D) K hKfield
-    ∀ x : Subalgebra.centralizer k (K : Set D), IsSeparable K x →
-      Algebra.IsSeparable k
-        ((adjoinRootToAmbient_of_centralizer_element (k := k) (D := D) K hKfield x).range) := by
-  letI : Field K := hKfield.toField
-  letI : Algebra K (Subalgebra.centralizer k (K : Set D)) :=
-    centralizerAlgebra (k := k) (D := D) K hKfield
-  intro x hxsep
-  let e := adjoinRoot_range_algEquiv_of_centralizer_element (k := k) (D := D) K hKfield x
-  have hxint : IsIntegral K x := IsSeparable.isIntegral hxsep
-  letI : Fact (Irreducible (minpoly K x)) := ⟨minpoly.irreducible hxint⟩
-  let y : AdjoinRoot (minpoly K x) := AdjoinRoot.root (minpoly K x)
-
-  have hysep : IsSeparable K y := by
-    simpa [y, IsSeparable, AdjoinRoot.minpoly_root (minpoly.ne_zero hxint), minpoly.monic hxint]
-      using hxsep
-  have hsimple : Algebra.IsSeparable K K⟮y⟯ :=
-    (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable
-      (F := K) (E := AdjoinRoot (minpoly K x))).2 hysep
-  have htop : K⟮y⟯ = ⊤ := IntermediateField.adjoin_root_eq_top (p := minpoly K x)
-  have hsourceK : Algebra.IsSeparable K (AdjoinRoot (minpoly K x)) := by
-    have hsourceTop :
-        Algebra.IsSeparable K (⊤ : IntermediateField K (AdjoinRoot (minpoly K x))) :=
-      AlgEquiv.Algebra.isSeparable (IntermediateField.equivOfEq htop)
-    exact AlgEquiv.Algebra.isSeparable (IntermediateField.topEquiv :
-      (⊤ : IntermediateField K (AdjoinRoot (minpoly K x))) ≃ₐ[K] AdjoinRoot (minpoly K x))
-  letI : Algebra.IsSeparable K (AdjoinRoot (minpoly K x)) := hsourceK
-  letI : IsScalarTower k K (AdjoinRoot (minpoly K x)) :=
-    IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  letI : Algebra.IsSeparable k (AdjoinRoot (minpoly K x)) :=
-    Algebra.IsSeparable.trans k K (AdjoinRoot (minpoly K x))
-  exact AlgEquiv.Algebra.isSeparable e
-
-end
-
-namespace CSA
-
-variable {k : Type u} [Field k]
-variable (A : CSA.{u, v} k)
-
-end CSA
-
-namespace BrauerGroup
-
-variable {k : Type u} [Field k]
-variable (A : Br.{u, v} k)
-variable (L : Type w) [Field L] [Algebra k L]
-
-/-- A Brauer class is split by `L` if it admits a finite central simple representative split by
-`L`. -/
-def IsSplitBy : Prop :=
-  ∃ B : CSA.{u, max u v} k, (Quotient.mk _ B : Br(k)) = A ∧ B.IsSplitBy L
-
-end BrauerGroup
-
-end
+/-- The finite Galois splitting theorem for a Brauer class. -/
+theorem BrauerGroup.exists_finite_galois_splitting_field {k : Type u} [Field k]
+    [Small.{v} k] (x : BrauerGroup.{u, v} k) (Ω : Type w) [Field Ω] [Algebra k Ω]
+    [IsAlgClosed Ω] [Algebra.IsAlgebraic k Ω] :
+    ∃ K : IntermediateField k Ω, Module.Finite k K ∧ IsGalois k K ∧
+      baseChange k K x = 1 := by
+  induction x using BrauerGroup.induction with | h A =>
+  obtain ⟨K, hK, hG, hs⟩ := Algebra.IsCentralSimple.exists_finite_galois_split
+    (k := k) (A := A) (k_bar := Ω)
+  exact ⟨K, hK, hG, (Algebra.isSplit_iff_baseChange_eq_one k A K).mp hs⟩

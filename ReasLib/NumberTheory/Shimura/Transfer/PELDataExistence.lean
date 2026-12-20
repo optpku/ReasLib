@@ -1,3 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Algebra.Polynomial.GenericSchur
+import ReasLib.NumberTheory.NumberField.Embeddings
 import ReasLib.AlgebraicGeometry.Lefschetz
 import ReasLib.RepresentationTheory.LocalGL.Iwahori.ExponentOfLabel
 import ReasLib.NumberTheory.GaloisRepresentation.Main.SplitPlaceCount
@@ -146,7 +153,7 @@ lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d
   (Finite.exists_le (Int.natAbs ∘ k.uncurry)).elim fun m hm ↦ by
   choose l hm using fun σ j ↦ CanLift.prf (β := ℕ) (m + k σ j) (by grind [hm (σ, j)])
   let q σ := ite (p σ) (genericSchur (l σ)) ((-.X 0) ^ m)
-  have hl {R} [CommRing R] (r : Fin a → R) : @rootCoeffEval a _ _ (Finset.univ.1.map r) (.X 0) =
+  have hl {R : Type} [CommRing R] (r : Fin a → R) : @rootCoeffEval a _ _ (Finset.univ.1.map r) (.X 0) =
     -Finset.univ.prod r := by simp [*, rootCoeffEval, coeff_zero_eq_eval_zero, eval_prod, prod_neg]
   let ξ : _ →* _ := ⟨⟨fun z ↦ ((∏ σ : _ →+* ℂ, σ z⁻¹.1.det) ^ m • weylRep κ.1 κ.2
     (θ z ∘ Φ)).toLinAlgEquiv', by simp⟩, by simp [smul_smul, mul_pow, Pi.mul_comp]⟩
@@ -174,7 +181,7 @@ lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d
       smul_one_eq_diagonal, ← map_inv] : (θ (.scalar _ (star (x.map i))) v).1 = star s₀ x ^ ite (p
       v) 1 (-1 : ℤ) • 1), prod_embeddings_eq_prod_pairs, mul_comm (starRingEnd ℂ _ ^ (a : ℤ)), hs,
       schur_smul, Units.smul_def, smul_smul, ← zpow_natCast, ← _root_.zpow_mul, ← hu,
-      ← zpow_sum_of_ne_zero, mul_zpow, ← zpow_add₀, -_root_.zpow_neg, mul_assoc]
+      ← Finset.zpow_sum₀, mul_zpow, ← zpow_add₀, -_root_.zpow_neg, mul_assoc]
     ring, fun σ ↦ Multiset.forall_mem_map_iff.2 ∘ ?_⟩
   simp [-prod_mul_distrib, ξ, prod_embeddings_eq_prod_pairs,
     fun v ↦ by simpa [mul_comm] using congr(Φ v (det $(y.2)))]
@@ -206,7 +213,7 @@ lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d
     ((Lagrange.basis Finset.univ (numberedRoots σ P) k).comp (X * C (numberedRoots σ P k)) * ∏ s,
     rootCoeffEval (lieRoots P (numberedRoots σ P k) s) (q s)).lcoeff ℂ d / #{i | l σ j = l σ i}
   rw [(T _ w).2.2 ‹_› fun y _ ↦ ?_, ← sum_countTerm_marked_eq_definite hN (by simpa) ‹_›
-    hs.isCuspidalType ‹_› _ (by simp [Prop.forall_iff, T, K 1])]
+    hs.isCuspidalType ‹_› _ (by simp [Prop.forall, T, K 1])]
   simp_rw [finsum_countTerm_eq_sum _ (K 1), ← (K 1).toFinset.sum_coe_sort, w, ← h, mul_div,
     ← sum_div, div_eq_zero_iff] at *
   exact .inl (map_prod_rootCoeffEval_eq_zero (by simp [sum_eq_add_sum_subtype_ne _ ·, add_assoc])
@@ -219,7 +226,7 @@ lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d
     Ψ.toPlaceEmbedding, prod_eq_mul_prod_subtype_ne _ v₀, q,
     lieRoots, ↓roots_map_conjugate, @Subtype.prop _ (· ≠ _), ← rootCoeffEval_map, -ite_mul, pow_add,
     (RingHom.injective _).eq_iff, comp_eq_aeval, mul_pow, ← mul_assoc, ← mul_sum,
-    ← sum_mul, prod_ite, filter_ne', IsLieRoot] at this ⊢; rw [this]; ring
+    ← sum_mul, prod_ite, filter_ne', IsLieRoot] at this ⊢; erw [this]; ring
 
 end
 

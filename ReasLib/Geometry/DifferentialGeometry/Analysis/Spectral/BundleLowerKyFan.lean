@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.LowerKyFan
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.VectorBundle.OrthonormalFrame
 import Mathlib.Analysis.Matrix.Hermitian
 
@@ -129,14 +135,13 @@ theorem ContinuousOn.lowerKyFanSum_bundle
   exact (hA z hz).lowerKyFanSum_bundle hsymm
     (hk.trans_eq e.toLinearEquiv.finrank_eq.symm)
 
-theorem ContinuousWithinAt.iInf_rayleighQuotient_bundle
+theorem ContinuousWithinAt.rayleighInf_bundle
     {Z : Type*} [TopologicalSpace Z] {b : Z → M} {s : Set Z} {z₀ : Z}
     {A : ∀ z, V (b z) →L[ℝ] V (b z)}
     (hA : ContinuousWithinAt (fun z =>
       (TotalSpace.mk' (F →L[ℝ] F) (b z) (A z) :
         TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x))) s z₀) :
-    ContinuousWithinAt (fun z => ⨅ v : {v : V (b z) // v ≠ 0},
-      (A z).rayleighQuotient v) s z₀ := by
+    ContinuousWithinAt (fun z => (A z).rayleighInf) s z₀ := by
   classical
   have hb : ContinuousWithinAt b s z₀ := by
     rw [continuousWithinAt_hom_bundle] at hA
@@ -159,13 +164,12 @@ theorem ContinuousWithinAt.iInf_rayleighQuotient_bundle
     exact hei.inner_bundle (hA.clm_bundle_apply hej)
   have hB : ContinuousWithinAt B s z₀ :=
     (continuous_matrixToCLM n).continuousAt.comp_continuousWithinAt hC
-  have hspec : ContinuousWithinAt (fun z => ⨅ v : {v : EuclideanSpace ℝ (Fin n) // v ≠ 0},
-      (B z).rayleighQuotient v) s z₀ :=
-    (ContinuousLinearMap.continuous_iInf_rayleighQuotient
+  have hspec : ContinuousWithinAt (fun z => (B z).rayleighInf) s z₀ :=
+    (ContinuousLinearMap.continuous_rayleighInf
       (𝕜 := ℝ) (E := EuclideanSpace ℝ (Fin n))).continuousAt.comp_continuousWithinAt hB
   have heq : ∀ z, b z ∈ U →
-      (⨅ v : {v : V (b z) // v ≠ 0}, (A z).rayleighQuotient v) =
-        ⨅ v : {v : EuclideanSpace ℝ (Fin n) // v ≠ 0}, (B z).rayleighQuotient v := by
+      (A z).rayleighInf =
+        (B z).rayleighInf := by
     intro z hz
     have hdim : Module.finrank ℝ (V (b z)) = n := by
       let ex := (trivializationAt F V (b z)).continuousLinearEquivAt ℝ (b z)
@@ -188,30 +192,21 @@ theorem ContinuousWithinAt.iInf_rayleighQuotient_bundle
       change Matrix.toEuclideanLin (C z) (basis.repr x) = basis.repr (A z x)
       rw [hmat]
       exact toEuclideanLin_toMatrix_repr basis (A z).toLinearMap x
-    let en : {v : V (b z) // v ≠ 0} ≃
-        {v : EuclideanSpace ℝ (Fin n) // v ≠ 0} :=
-      basis.repr.toEquiv.subtypeEquiv (fun v => by
-        change v ≠ 0 ↔ basis.repr v ≠ 0
-        exact not_congr basis.repr.map_eq_zero_iff.symm)
-    apply en.iInf_congr
-    intro v
-    change (B z).rayleighQuotient (basis.repr v.1) = (A z).rayleighQuotient v.1
-    simp only [ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf_apply,
-      hcomm, LinearIsometryEquiv.inner_map_map, LinearIsometryEquiv.norm_map]
+    exact (ContinuousLinearMap.rayleighInf_eq_of_intertwines basis.repr
+      (T := A z) (S := B z) hcomm).symm
   apply hspec.congr_of_eventuallyEq
   · filter_upwards [hb.eventually (hU.mem_nhds hbU)] with z hz
     exact heq z hz
   · exact heq z₀ hbU
 
-theorem ContinuousOn.iInf_rayleighQuotient_bundle
+theorem ContinuousOn.rayleighInf_bundle
     {Z : Type*} [TopologicalSpace Z] {b : Z → M} {s : Set Z}
     {A : ∀ z, V (b z) →L[ℝ] V (b z)}
     (hA : ContinuousOn (fun z =>
       (TotalSpace.mk' (F →L[ℝ] F) (b z) (A z) :
         TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x))) s) :
-    ContinuousOn (fun z => ⨅ v : {v : V (b z) // v ≠ 0},
-      (A z).rayleighQuotient v) s :=
-  fun z hz => (hA z hz).iInf_rayleighQuotient_bundle
+    ContinuousOn (fun z => (A z).rayleighInf) s :=
+  fun z hz => (hA z hz).rayleighInf_bundle
 
 
 end

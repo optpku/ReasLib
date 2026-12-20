@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.IndexForm.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.IndexForm.PerpendicularCoordinates
@@ -673,7 +679,7 @@ private theorem branchHess_symm
   obtain ⟨U, hUopen, hqU, hrU⟩ :=
     branchRadius_open (I := I) B hsrc hv
   obtain ⟨rSmooth, hrSmooth, hr_eq⟩ :=
-    DifferentialGeometry.exists_contMDiff_eventuallyEq_of_contMDiffOn (I := I) hUopen hqU hrU
+    hrU.exists_contMDiff_eventuallyEq hUopen hqU
   have hcongr := hessFun_congr (I := I) g hr_eq
   have hsymm := hessFun_symm_of_boundaryless (I := I) g hrSmooth q Y Z
   change hessFun (I := I) g (branchRadius (I := I) g B) q Y Z =

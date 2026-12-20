@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Analysis.Convex.Integral
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import ReasLib.MeasureTheory.Integral.Bochner.Positive
 
 set_option autoImplicit false
 
@@ -224,14 +231,7 @@ theorem entropy_support_le
   have hJ := int_log_le_moment (ν := ν) (X := X) (p := (1 : Real))
     (by norm_num) (Filter.Eventually.of_forall hXpos) hlogint (by
       simpa only [Real.rpow_one] using hXint)
-  have hmoment_pos : 0 < ∫ x, X x ∂ν := by
-    rw [integral_pos_iff_support_of_nonneg (fun x => (hXpos x).le) hXint]
-    have hsuppX : Function.support X = Set.univ := by
-      ext x
-      simp only [Function.mem_support, Set.mem_univ, iff_true]
-      exact (hXpos x).ne'
-    rw [hsuppX, measure_univ]
-    norm_num
+  have hmoment_pos := hXint.integral_pos_of_forall hXpos
   have hSU : S ⊆ U := by
     intro x hx
     exact hsupp hx

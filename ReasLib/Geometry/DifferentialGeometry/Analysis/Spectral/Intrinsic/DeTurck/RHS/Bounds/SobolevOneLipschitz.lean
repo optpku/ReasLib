@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ThirdOrderCoefficients
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ComponentL2.UniformFromRaw
@@ -336,7 +342,7 @@ theorem rhs_cov_lip {ι : Type*}
           ∀ Jdx : Fin 2 → Fin (Module.finrank ℝ E),
             ∀ p : (Fin 0 → Fin (Module.finrank ℝ E)) ×
                 (Fin 2 → Fin (Module.finrank ℝ E)),
-              ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+              ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
                 |covDerivLowerOrderCoeff (I := I) (M := M)
                   gBase 0 2 α m Idx p.1 Jdx p.2 y| ≤ CΓ := by
     intro α hα m Idx Jdx p y hy
@@ -388,7 +394,7 @@ theorem rhs_cov_lip {ι : Type*}
       (extChartAt I α).symm ((toEuclidean (E := E)).symm y) = b := by
     dsimp [y]
     simpa using (extChartAt I α).left_inv hb_source
-  have hyK : y ∈ chartImagePOUTsupport (I := I) (M := M) α := by
+  have hyK : y ∈ chartCutoffSupport (I := I) (M := M) α := by
     dsimp [y]
     exact ⟨extChartAt I α b, ⟨b, hb, rfl⟩, rfl⟩
   have hjet' := hjet α (gSeq k₁) (gSeq k₂) hb
@@ -610,7 +616,7 @@ theorem deTurck_rhs_sobolev_one_uniform_bound {ι : Type*}
           ∀ Jdx : Fin 2 → Fin (Module.finrank ℝ E),
             ∀ p : (Fin 0 → Fin (Module.finrank ℝ E)) ×
                 (Fin 2 → Fin (Module.finrank ℝ E)),
-              ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+              ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
                 |covDerivLowerOrderCoeff (I := I) (M := M)
                   gBase 0 2 α m Idx p.1 Jdx p.2 y| ≤ CΓ := by
     intro α hα m Idx Jdx p y hy
@@ -648,7 +654,7 @@ theorem deTurck_rhs_sobolev_one_uniform_bound {ι : Type*}
             (toEuclidean (E := E) (extChartAt I α b))) = b := by
       simpa using (extChartAt I α).left_inv hb_source
     have hyK : toEuclidean (E := E) (extChartAt I α b) ∈
-        chartImagePOUTsupport (I := I) (M := M) α :=
+        chartCutoffSupport (I := I) (M := M) α :=
       ⟨extChartAt I α b, ⟨b, hb, rfl⟩, rfl⟩
     have hsum :
         (∑ p : (Fin 0 → Fin (Module.finrank ℝ E)) ×

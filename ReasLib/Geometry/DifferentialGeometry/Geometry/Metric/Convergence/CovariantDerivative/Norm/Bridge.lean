@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Evaluation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Defs
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
@@ -128,63 +135,6 @@ private lemma iterCovGrad_unit_eq_iterCov
       (Matrix.vecTail v)]
     rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] in
-private lemma lowerAllUpper_zero_eq_unit
-    (gBase : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
-    (W : SmoothCcTensor gBase 0 s) (w : Fin (0 + s) → TangentSpace I x) :
-    TensorMetric.lowerAllUpperIndices (I := I) (M := M) gBase 0 s x
-        (TensorRSSpace.toModel
-          (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x))
-        (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (w i)) =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-        (unitZeroSec (I := I) (M := M) x) (fun j : Fin s => w (Fin.natAdd 0 j)) := by
-  rw [TensorMetric.lowerAllUpperIndices_apply, separableFormAt_zero]
-  rw [show (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) =
-      Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) from rfl]
-  rw [← toModel_tensorRS_apply (I := I) (M := M) 0 s x (W.toSection x)
-    (unitZeroSec (I := I) (M := M) x)]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] in
-private lemma riemannianFiberNormSq_eq_normSq0S_unit
-    (gBase : SmoothRiemannianMetric I M) (s : ℕ) (x : M) (W : SmoothCcTensor gBase 0 s) :
-    TensorMetric.riemannianFiberNormSq (I := I) (M := M) gBase 0 s x (W.toSection x) =
-      Tensor0SBundle.normSq0S (I := I) gBase x s
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-          (unitZeroSec (I := I) (M := M) x)) := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gBase x
-  rw [TensorMetric.riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) gBase 0 s x
-    (W.toSection x)]
-  rw [show TensorMetric.tensorInnerPointwise (I := I) (M := M) gBase 0 s x
-        (TensorRSSpace.toModel (W.toSection x)) (TensorRSSpace.toModel (W.toSection x)) =
-      TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (0 + s) gBase x
-        (TensorMetric.lowerAllUpperIndices (I := I) (M := M) gBase 0 s x
-          (TensorRSSpace.toModel (W.toSection x)))
-        (TensorMetric.lowerAllUpperIndices (I := I) (M := M) gBase 0 s x
-          (TensorRSSpace.toModel (W.toSection x))) from rfl]
-  rw [TensorMetric.tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) gBase x (0 + s)
-    basis hON _ _]
-  rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I) gBase x s basis
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) gBase basis hON) _]
-  symm
-  refine Fintype.sum_equiv
-    (Equiv.arrowCongr (finCongr (Nat.zero_add s).symm)
-      (finCongr (show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from by
-        with_unfolding_all rfl))) _ _ ?_
-  intro slots
-  rw [Tensor0SBundle.component0S_apply]
-  rw [lowerAllUpper_zero_eq_unit (I := I) gBase s x W]
-  rw [sq]
-  congr 1 <;>
-    (congr 1; funext a;
-     simp only [Equiv.arrowCongr_apply, Function.comp_apply];
-     congr 1;
-     apply Fin.ext;
-     simp)
-
 omit [NeZero (Module.finrank ℝ E)] in
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace
@@ -200,15 +150,9 @@ theorem normBridge (h gBase : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
   classical
   let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) gBase 0 (2 + j)
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gBase x
-  have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gBase x basis
-      (Tensor0SBundle.identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) gBase basis hON
   rw [norm_toSection_eq_sqrt_riemannianFiberNormSq (I := I) (M := M) gBase 0 (2 + j) x
     (iteratedCovGrad gBase 0 2 j (metricCcTensor (I := I) (M := M) gBase h))]
-  rw [riemannianFiberNormSq_eq_normSq0S_unit (I := I) gBase (2 + j) x
-    (iteratedCovGrad gBase 0 2 j (metricCcTensor (I := I) (M := M) gBase h))]
+  rw [TensorMetric.riemannianFiberNormSq_eq_normSq0S_unit]
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (2 + j) I x from
         (iteratedCovGrad gBase 0 2 j
           (metricCcTensor (I := I) (M := M) gBase h)).toSection x)
@@ -218,7 +162,7 @@ theorem normBridge (h gBase : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
   rw [show Real.sqrt (Tensor0SBundle.normSq0S (I := I) gBase x (j + 2)
         (metricCovDeriv (I := I) h gBase j x)) =
       metricCovDerivNorm (I := I) j h gBase x from rfl]
-  rw [metricCovDerivNorm_eq_iterCov (I := I) h gBase j basis hinv]
+  rw [metricCovDerivNorm_eq_iterCov (I := I) h gBase j]
 
 end RicciFlow
 end PDE

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 import ReasLib.Analysis.Matrix.EuclideanAction
 import ReasLib.Analysis.Matrix.SingularValues
@@ -1459,7 +1460,7 @@ lemma subGaussianVectorPsi2Norm_le_maxMatrixRowSubGaussianPsi2Norm {m n : ℕ}
       maxMatrixRowSubGaussianPsi2Norm A μ := by
   classical
   unfold maxMatrixRowSubGaussianPsi2Norm
-  rw [dif_pos (show (Finset.univ : Finset (Fin m)).Nonempty from ⟨i, Finset.mem_univ i⟩)]
+  rw [dite_eq_left (show (Finset.univ : Finset (Fin m)).Nonempty from ⟨i, Finset.mem_univ i⟩)]
   exact Finset.le_sup'
     (f := fun i => subGaussianVectorPsi2Norm (randomMatrixRowVector A i) μ)
     (Finset.mem_univ i)

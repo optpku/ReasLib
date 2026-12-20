@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
@@ -29,41 +35,8 @@ theorem chartGramOnE_set
       (fun p : ℝ × E =>
         DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g p.1) α i j p.2)
       (J ×ˢ interior ((extChartAt I α).target)) := by
-  classical
-  have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I α).symm (extChartAt I α).target :=
-    contMDiffOn_extChartAt_symm (I := I) α
-  have hsubset : (extChartAt I α).target ⊆
-      (extChartAt I α).symm ⁻¹' (trivializationAt E (TangentSpace I) α).baseSet := by
-    intro y hy
-    have hsource : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
-      (extChartAt I α).map_target hy
-    rw [extChartAt_source_eq_chartAt_source (I := I)] at hsource
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    exact hsource
-  have hσ1 : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × E => p.1)
-    (J ×ˢ interior ((extChartAt I α).target)) :=
-    (contMDiff_iff_contDiff.mpr contDiff_fst).contMDiffOn
-  have hsnd : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ, E) ∞ (fun p : ℝ × E => p.2)
-      (J ×ˢ interior ((extChartAt I α).target)) :=
-    (contMDiff_iff_contDiff.mpr contDiff_snd).contMDiffOn
-  have hmaps2 : Set.MapsTo (fun p : ℝ × E => p.2)
-      (J ×ˢ interior ((extChartAt I α).target)) (extChartAt I α).target :=
-    fun p hp => interior_subset hp.2
-  have hσ2 : ContMDiffOn 𝓘(ℝ, ℝ × E) I ∞
-      (fun p : ℝ × E => (extChartAt I α).symm p.2) (J ×ˢ interior ((extChartAt I α).target)) :=
-    hsymm.comp hsnd hmaps2
-  have hσ : ContMDiffOn 𝓘(ℝ, ℝ × E) (𝓘(ℝ, ℝ).prod I) ∞
-      (fun p : ℝ × E => (p.1, (extChartAt I α).symm p.2))
-        (J ×ˢ interior ((extChartAt I α).target)) :=
-    hσ1.prodMk hσ2
-  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ × E) 𝓘(ℝ) ∞
-      (fun p : ℝ × E =>
-        DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g p.1) α i j p.2)
-          (J ×ˢ interior ((extChartAt I α).target)) := by
-    refine ((hsmooth α i j).comp hσ (fun p hp => ⟨hp.1, hsubset (interior_subset hp.2)⟩)).congr ?_
-    intro p _
-    rfl
-  exact hcomp.contDiffOn
+  exact (contDiffOn_comp_prod_extChartAt_symm α (hsmooth α i j)).mono
+    (Set.prod_mono (Set.Subset.refl _) interior_subset)
 
 end ChartGram
 
@@ -171,18 +144,7 @@ theorem coordinate_model_contMDiffOn {F : Type*} [NormedAddCommGroup F] [NormedS
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, F) ∞
       (fun p : ℝ × M => f (p.1, extChartAt I x₀ p.2))
       (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
-  have hm : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ × E) ∞
-      (fun p : ℝ × M => (p.1, extChartAt I x₀ p.2))
-      (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
-    intro p hp
-    rw [contMDiffWithinAt_prod_module_iff]
-    refine ⟨contMDiffWithinAt_fst, ?_⟩
-    have hx : p.2 ∈ (chartAt H x₀).source := by
-      rw [← extChartAt_source_eq_chartAt_source (I := I)]
-      exact chartLeviCivitaGoodSet_mem_extChartAt_source hp.2
-    exact ((contMDiffAt_extChartAt' (I := I) (n := ∞) hx).comp p contMDiffAt_snd).contMDiffWithinAt
-  exact hf.contMDiffOn.comp hm (fun p hp =>
-    ⟨hp.1, chartLeviCivitaGoodSet_extChartAt_mem_interior hp.2⟩)
+  exact contMDiffOn_comp_prod_extChartAt hf (Set.Subset.refl _)
 
 include hgram in
 theorem connectionComponents_contMDiffOn (hJ : UniqueDiffOn ℝ J) (x₀ : M)

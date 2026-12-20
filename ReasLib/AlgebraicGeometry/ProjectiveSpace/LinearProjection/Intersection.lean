@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.LinearProjection
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.VectorSpace
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Variety
 

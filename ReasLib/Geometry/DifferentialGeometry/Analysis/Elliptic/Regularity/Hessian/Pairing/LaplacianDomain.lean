@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.Chart
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.PairingCLM
@@ -306,12 +312,12 @@ private lemma hessPairingChartLocal_ae_eq_cutoff
                 laplacianDomainHessianChart (I := I) (M := M) g α (u_h := u_h) k l y) := by
   classical
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set K : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α with hK_def
+  set K : Set EuclN := chartCutoffSupport (I := I) (M := M) α with hK_def
   set V : Set EuclN := Ω \ K with hV_def
   have hΩ_meas : MeasurableSet Ω :=
     (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
   have hK_compact : IsCompact K :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
+    chartCutoffSupport_isCompact (I := I) (M := M) α
   have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
   have hV_meas : MeasurableSet V := hΩ_meas.diff hK_meas
   have h_pt_K : ∀ y ∈ K, ∀ i j k l : Fin (Module.finrank ℝ E),

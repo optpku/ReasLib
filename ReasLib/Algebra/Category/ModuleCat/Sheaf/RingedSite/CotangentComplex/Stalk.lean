@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentComplex
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Complex.Stalk
-public import ReasLib.RingTheory.CotangentComplex.Basic
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Construction
 public import ReasLib.Algebra.Category.CommRingCat.Under.FreeAlgebra
 import Mathlib.Algebra.Category.Ring.FilteredColimits
 import Mathlib.Algebra.Homology.HomologicalComplex

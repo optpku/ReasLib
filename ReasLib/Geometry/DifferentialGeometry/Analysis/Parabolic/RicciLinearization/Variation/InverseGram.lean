@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.Operator
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -34,18 +40,14 @@ lemma partialDeriv_add (u v : E → ℝ)
     (hu : DifferentiableAt ℝ u y) (hv : DifferentiableAt ℝ v y) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun y => u y + v y) y =
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y + DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i v y := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  rw [fderiv_fun_add hu hv]
-  rfl
+  exact DifferentialGeometry.Tensor.Coordinates.partialDeriv.add i hu hv
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partialDeriv_sub (u v : E → ℝ)
     (hu : DifferentiableAt ℝ u y) (hv : DifferentiableAt ℝ v y) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun y => u y - v y) y =
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y - DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i v y := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  rw [fderiv_fun_sub hu hv]
-  rfl
+  exact DifferentialGeometry.Tensor.Coordinates.partialDeriv.sub i hu hv
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partialDeriv_smul (c u : E → ℝ)
@@ -70,28 +72,21 @@ lemma partialDeriv_const_mul (c : ℝ) (u : E → ℝ)
     (hu : DifferentiableAt ℝ u y) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun y => c * u y) y =
       c * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  rw [fderiv_const_mul hu c]
-  simp [smul_apply, smul_eq_mul]
+  exact DifferentialGeometry.Tensor.Coordinates.partialDeriv.const_mul i c hu
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partialDeriv_mul (u v : E → ℝ)
     (hu : DifferentiableAt ℝ u y) (hv : DifferentiableAt ℝ v y) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun y => u y * v y) y =
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u y * v y + u y * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i v y := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  rw [fderiv_fun_mul hu hv]
-  simp only [add_apply, smul_apply, smul_eq_mul]
-  ring
+  exact DifferentialGeometry.Tensor.Coordinates.partialDeriv.mul i hu hv
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partialDeriv_sum {ι : Type*} (s : Finset ι) (A : ι → E → ℝ)
     (hA : ∀ k ∈ s, DifferentiableAt ℝ (A k) y) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun y => ∑ k ∈ s, A k y) y =
       ∑ k ∈ s, DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (A k) y := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  rw [fderiv_fun_sum hA]
-  rw [sum_apply]
+  exact DifferentialGeometry.Tensor.Coordinates.partialDeriv.sum i hA
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma partialDeriv_const (c : ℝ) :

@@ -2,14 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Normalization.LocallyNoetherian
-public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Normal
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.Objects
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Regular
 public import ReasLib.AlgebraicGeometry.Scheme.Topology.RegularLocus

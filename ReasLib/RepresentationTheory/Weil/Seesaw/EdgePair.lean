@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.DualPair.TwoEdgesOnePair
 
 set_option autoImplicit false
@@ -18,7 +23,7 @@ open stdLattice MatMul Matrix Prod Space
 attribute [local simp ←] Matrix.map_mul RingHom.coe_snd Splitting.mixedTerm_zero
 
 attribute [local simp] semichar Splitting.frameAt Splitting.finFrameVector omega_integrated
-  mulVec_finVec finVec.eq_1 rep_apply_apply
+  mulVec_finVec finVec.eq_1 MonoidHom.apply_apply_eq_mul
 
 variable {E n n₀ p : Type} [Field E] [CMType E] [Fintype n] [Fintype n₀] [Fintype p] {s s₀}
   {V : Space E n s} {V₀ : Space E n₀ s₀} [WeilData E] (D : V.Splitting V₀ p)

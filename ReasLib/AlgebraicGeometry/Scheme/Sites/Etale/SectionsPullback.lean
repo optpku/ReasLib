@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,6 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Constructible.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Henselization
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseImage
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import ReasLib.CategoryTheory.Sites.Derived.SectionsComparison
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.RelativeNormalForm
 
 open Set
@@ -56,7 +62,7 @@ theorem apply_eq_linear_sub_of_eqOn_zero {ℓ : E →ᵃ[ℝ] ℝ} {A : Set E}
     ℓ.linear (z - x) = ℓ z := by
   have hxzero : ℓ x = 0 :=
     AffineMap.eqOn_affineSpan (g := AffineMap.const ℝ E 0) hzero hx
-  simpa only [vsub_eq_sub, hxzero, sub_zero] using ℓ.linearMap_vsub z x
+  simpa only [vsub_eq_sub, hxzero, sub_zero] using ℓ.linear_apply_vsub z x
 
 theorem mem_affineSpan_of_mem_openSimplex {s : Finset E} {x : E} (hx : x ∈ openSimplex s) :
     x ∈ affineSpan ℝ (s : Set E) :=

@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.TimeDerivative
+import ReasLib.Analysis.InnerProductSpace.HeatSemigroup.Power
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 noncomputable section
 
@@ -75,9 +82,7 @@ private theorem spectralDuhamel_integration_by_parts
 def abstractSpectralDuhamelDeriv
     (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
     (u₀ : X) (F F' : ℝ → X) (t : ℝ) : X :=
-  abstractSpectralSemigroupDeriv b lam t u₀ +
-    abstractSpectralSemigroup b hlam t (F 0) +
-    abstractSpectralDuhamel b hlam 0 F' t
+  b.heatDerivative lam t u₀ + abstractSpectralDuhamel b hlam (F 0) F' t
 
 theorem abstractSpectralDuhamelDeriv_repr_apply
     (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
@@ -101,20 +106,8 @@ theorem abstractSpectralDuhamelDeriv_repr_apply
         have h := (innerSL (𝕜 := ℝ) (E := X) (b i)).continuous
         exact h.congr fun z => (b.repr_apply_apply z i).symm
       exact hlin.comp hF')
-  simp only [abstractSpectralDuhamelDeriv]
-  rw [map_add, map_add]
-  change
-    (b.repr (abstractSpectralSemigroupDeriv b lam t u₀) : ι → ℝ) i +
-        (b.repr (abstractSpectralSemigroup b hlam t (F 0)) : ι → ℝ) i +
-        (b.repr (abstractSpectralDuhamel b hlam 0 F' t) : ι → ℝ) i = _
-  rw [abstractSpectralSemigroupDeriv_repr_apply b hlam ht,
-    abstractSpectralSemigroup_repr_apply b hlam ht.le,
-    abstractSpectralDuhamel_repr_apply b hlam 0 hF' ht.le]
-  simp only [heatDerivCoeff_def, heatCoeff_def]
-  have hrepr_zero : (b.repr (0 : X) : ι → ℝ) i = 0 := by
-    rw [map_zero]
-    rfl
-  rw [hrepr_zero, mul_zero, zero_add]
+  rw [abstractSpectralDuhamelDeriv, map_add, lp.coeFn_add, Pi.add_apply,
+    b.heatDerivative_repr_apply hlam ht, abstractSpectralDuhamel_repr_apply b hlam (F 0) hF' ht.le]
   rw [abstractSpectralDuhamel_repr_apply b hlam u₀ hFcont ht.le]
   linarith only [hip]
 
@@ -128,12 +121,9 @@ theorem abstractSpectralDuhamel_hasDerivAt_of_hasDerivAt
     continuous_iff_continuousAt.mpr fun s => (hF s).continuousAt
   let v : ℝ → X := fun q =>
     abstractSpectralDuhamelDeriv b hlam u₀ F F' q
-  have hv : ContinuousOn v (Set.Ioi 0) := by
-    unfold v abstractSpectralDuhamelDeriv
-    exact ((abstractSpectralSemigroupDeriv_continuousOn b hlam u₀).add
-      ((abstractSpectralSemigroup_continuousOn b hlam (F 0)).mono
-        Set.Ioi_subset_Ici_self)).add
-      ((duhamel_continuousOn (abstractSpectralBoundedC0Semigroup b hlam) 0 hF').mono
+  have hv : ContinuousOn v (Set.Ioi 0) :=
+    (b.heatDerivative_continuousOn hlam u₀).add
+      ((duhamel_continuousOn (abstractSpectralBoundedC0Semigroup b hlam) (F 0) hF').mono
         Set.Ioi_subset_Ici_self)
   change HasDerivAt (abstractSpectralDuhamel b hlam u₀ F) (v t) t
   refine hasDerivAt_of_inner_hilbertBasis b isOpen_Ioi hv ?_ ht

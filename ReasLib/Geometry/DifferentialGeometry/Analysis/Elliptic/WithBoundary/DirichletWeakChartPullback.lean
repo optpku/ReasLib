@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartPullback
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
@@ -508,7 +514,7 @@ theorem dirichletLocalWeakPartialLp_eq_ae_of_chartPullback_mul
   have hP' : LocallyIntegrable P (volume.restrict Ω) := hP.locallyIntegrable (by norm_num)
   have hH' : LocallyIntegrable H (volume.restrict Ω) := hH.locallyIntegrable (by norm_num)
   have hpj : DeGiorgi.HasWeakPartialDeriv j H P Ω := hweak
-  have hmul := hpj.mul_smooth hΩ hη hP' hH'
+  have hmul := HasWeakDerivOn.mul_contDiffOn hΩ hpj hη.contDiffOn hP' hH'
   have hloc : LocallyIntegrable
       (fun z => η z * H z + fderiv ℝ η z (EuclideanSpace.single j 1) * P z)
       (volume.restrict Ω) := by

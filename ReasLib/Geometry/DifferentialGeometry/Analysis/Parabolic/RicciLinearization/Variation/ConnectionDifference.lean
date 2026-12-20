@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
@@ -8,6 +14,7 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
+open DifferentialGeometry.Integral.L2 (JointlySmoothCcTensorFamily)
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators InnerProductSpace
@@ -16,7 +23,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
-
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.Measure
@@ -265,7 +271,7 @@ private theorem connectionDifference_app_joint
           (e ⟨p.1, (show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
             (connectionDifferenceSection (I := I) (g_fam p.2) q).toSection p.1) (om p.1)⟩).2 σ)
       ((Set.univ : Set M) ×ˢ D.regular) p₀ :=
-    contMDiffWithinAt_pi_space.mpr (fun σ => hcoordEach σ)
+    contMDiffWithinAt_pi_module_iff.mpr (fun σ => hcoordEach σ)
   have hfinal : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SModel 2 ℝ E) ∞
       (fun p : M × ℝ =>
         (e ⟨p.1, (show Tensor0SSpace 1 I p.1 →L[ℝ] Tensor0SSpace 2 I p.1 from
@@ -291,11 +297,8 @@ theorem connectionDifference_joint
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel 1 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 1 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 1 2 I x) p.1
-        ((connectionDifferenceSection (I := I) (g_fam p.2) q).toSection p.1))
-      ((Set.univ : Set M) ×ˢ D.regular) := by
+    JointlySmoothCcTensorFamily q 1 2 D.regular
+      (fun τ => connectionDifferenceSection (I := I) (g_fam τ) q) := by
   apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
     (F₁ := Tensor0SModel 1 ℝ E) (V₁ := fun x : M => Tensor0SSpace 1 I x)
     (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun x : M => Tensor0SSpace 2 I x)

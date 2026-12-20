@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.CoefficientPrecomposition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleCoefficientPrecomposition
@@ -771,6 +777,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 variable {n : ℕ}
 
+set_option maxHeartbeats 400000 in
 private theorem precomposed_circle_translated_lipschitz_solutions
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/CompactPlanarProcessor.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarPulseExpressions
 
 namespace OAI
@@ -136,7 +141,7 @@ theorem periodicVelocity_properties {n : ℕ} {p : Fin n → Pulse}
 theorem periodicPulse_on_unit {p : Pulse} (hp : p.Valid) (hu : p.InUnit)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     (PeriodicExpr.intervalPulse p.start p.finish).val t =
-      smoothPulse p.start p.finish t := by
+      Real.smoothPulse p.start p.finish t := by
   rw [PeriodicExpr.val_on_unit (PeriodicExpr.intervalPulse_valid hp.2) rfl hu.1 hu.2.1 ht]
   change (ProfileExpr.ramp p.start p.finish).diff.val t = _
   rw [ProfileExpr.val_diff, ProfileExpr.val_ramp]
@@ -192,7 +197,7 @@ theorem periodicPulse_zero_near_zero {p : Pulse} (hp : p.Valid) (hu : p.InUnit) 
   rw [he']
   change (ProfileExpr.ramp p.start p.finish).diff.val t = 0
   rw [ProfileExpr.val_diff, ProfileExpr.val_ramp]
-  exact smoothPulse_before (by exact_mod_cast hp.2) (by linarith [ht.2])
+  exact Real.smoothPulse.eq_zero_of_le (by exact_mod_cast hp.2) (by linarith [ht.2])
 
 theorem periodicVelocity_zero_near_zero {n : ℕ} {p : Fin n → Pulse}
     (hp : ∀ i, (p i).Valid) (hu : ∀ i, (p i).InUnit) :

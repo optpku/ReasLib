@@ -2,6 +2,7 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 import ReasLib.StatisticalLearning.LeastSquares.LinearRegression.DesignMatrix
 import ReasLib.StatisticalLearning.CoveringNumber
@@ -105,7 +106,7 @@ theorem linearLocalizedBallImage_eq (hn : 0 < n)
       v = fun i => ⟪θ, x i⟫_ℝ} := by
   unfold linearLocalizedBallImage
   ext v
-  simp only [Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_image, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨g, hg, rfl⟩
     change g ∈ localizedBall (linearPredictorClass d) δ x at hg

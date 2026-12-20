@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.LinearAlgebra.Matrix.ValuationNormalForms
 import ReasLib.RingTheory.Length.Relative
 import ReasLib.RingTheory.FittingIdeal.RowIdeal

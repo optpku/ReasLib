@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSource
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -657,13 +663,13 @@ private lemma exists_gradientGroup_wkpNorm_le
       (hWext_mem l) l).trans (hWext_bd l)
   have h_sum_mem : MemWkp (d := dimE) m 2
       (fun y => ∑ l : Fin dimE, euclidPartial (E := E) l (Wext l) y) Ω'' :=
-    memWkp_finset_sum (d := dimE) hΩ''_open Finset.univ _
+    MemWkp.finset_sum (d := dimE) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ''_open Finset.univ _
       (fun l _ => h_partial_mem l)
   refine ⟨(MemWkp_congr_ae (d := dimE) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
     hΩ''_open h_ae).mpr h_sum_mem, ?_⟩
   rw [wkpNorm_congr_ae (d := dimE) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
     hΩ''_open h_ae]
-  refine (wkpNorm_finset_sum_le (d := dimE) hΩ''_open Finset.univ _
+  refine (wkpNorm_sum_le_of_bounds (d := dimE) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ''_open Finset.univ _
     (fun l _ => h_partial_mem l) Kl (fun l _ => hKl_nn l)
     (∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
       (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'')

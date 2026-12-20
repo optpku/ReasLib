@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSpace.Nemytskii
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
 open DifferentialGeometry.Geometry.Curvature
 
@@ -43,33 +50,18 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem memLp_comp_nemytskiiHa1 (hN : LipschitzWith L N)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s (a + 1)) T) :
     MemLp (fun t => N (f t)) 2 (timeMeasure T) := by
-  have hshift : LipschitzWith L (fun x => N x - N 0) := by
-    have hsubL := hN.sub (LipschitzWith.const (N 0))
-    rwa [add_zero] at hsubL
-  have hshift0 : (fun x => N x - N 0) (0 : TensorHs (I := I) (M := M) g r s
-      (a + 1)) = 0 := by simp
-  have hcomp : MemLp ((fun x => N x - N 0) ∘ fun t => f t) 2 (timeMeasure T) :=
-    hshift.comp_memLp hshift0 (Lp.memLp f)
-  have hconst : MemLp (fun _ : ℝ => N 0) 2 (timeMeasure T) :=
-    memLp_const (N 0)
-  have hsum : MemLp (fun t => (N (f t) - N 0) + N 0) 2 (timeMeasure T) :=
-    hcomp.add hconst
-  have hfun : (fun t => N (f t)) =
-      fun t => (N (f t) - N 0) + N 0 := by
-    funext t; abel
-  rw [hfun]
-  exact hsum
+  exact hN.comp_memLp_of_finite (Lp.memLp f)
 
 def nemytskiiHa1 (hN : LipschitzWith L N) :
     timeL2 (TensorHs (I := I) (M := M) g r s (a + 1)) T →
       timeL2 (TensorHs (I := I) (M := M) g r s a) T :=
-  fun f => (memLp_comp_nemytskiiHa1 (I := I) (M := M) hN f).toLp (fun t => N (f t))
+  hN.nemytskii
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nemytskiiHa1_coeFn (hN : LipschitzWith L N)
     (f : timeL2 (TensorHs (I := I) (M := M) g r s (a + 1)) T) :
     nemytskiiHa1 (I := I) (M := M) hN f =ᵐ[timeMeasure T] fun t => N (f t) :=
-  (memLp_comp_nemytskiiHa1 (I := I) (M := M) hN f).coeFn_toLp
+  hN.coeFn_nemytskii f
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nemytskiiHa1_dist_sq_le (hN : LipschitzWith L N)
@@ -77,56 +69,13 @@ theorem nemytskiiHa1_dist_sq_le (hN : LipschitzWith L N)
     ‖nemytskiiHa1 (I := I) (M := M) hN f -
         nemytskiiHa1 (I := I) (M := M) hN f'‖ ^ 2 ≤
       (L : ℝ) ^ 2 * ‖f - f'‖ ^ 2 := by
-  rw [TimeSobolev.norm_sq_eq_integral, TimeSobolev.norm_sq_eq_integral,
-    ← MeasureTheory.integral_const_mul]
-  have hdiff : ⇑(nemytskiiHa1 (I := I) (M := M) hN f -
-        nemytskiiHa1 (I := I) (M := M) hN f') =ᵐ[timeMeasure T]
-      fun t => N (f t) - N (f' t) := by
-    have hsub := Lp.coeFn_sub (nemytskiiHa1 (I := I) (M := M) hN f)
-      (nemytskiiHa1 (I := I) (M := M) hN f')
-    have hf := nemytskiiHa1_coeFn (I := I) (M := M) hN f
-    have hf' := nemytskiiHa1_coeFn (I := I) (M := M) hN f'
-    filter_upwards [hsub, hf, hf'] with t ht htf htf'
-    rw [ht, Pi.sub_apply, htf, htf']
-  have hfdiff : ⇑(f - f') =ᵐ[timeMeasure T] fun t => f t - f' t :=
-    Lp.coeFn_sub f f'
-  have hint_fdiff : Integrable (fun t => ‖(f - f') t‖ ^ 2) (timeMeasure T) :=
-    (memLp_two_iff_integrable_sq_norm
-      (Lp.aestronglyMeasurable (f - f'))).mp (Lp.memLp (f - f'))
-  refine integral_mono_ae ?_ ?_ ?_
-  · exact (memLp_two_iff_integrable_sq_norm
-      (Lp.aestronglyMeasurable (nemytskiiHa1 (I := I) (M := M) hN f -
-        nemytskiiHa1 (I := I) (M := M) hN f'))).mp
-      (Lp.memLp (nemytskiiHa1 (I := I) (M := M) hN f -
-        nemytskiiHa1 (I := I) (M := M) hN f'))
-  · exact hint_fdiff.const_mul ((L : ℝ) ^ 2)
-  · filter_upwards [hdiff, hfdiff] with t ht htf
-    rw [ht]
-    have hlip : ‖N (f t) - N (f' t)‖ ≤ (L : ℝ) * ‖f t - f' t‖ := by
-      rw [← dist_eq_norm, ← dist_eq_norm]
-      exact hN.dist_le_mul (f t) (f' t)
-    have hnn : 0 ≤ ‖N (f t) - N (f' t)‖ := norm_nonneg _
-    have hsq : ‖N (f t) - N (f' t)‖ ^ 2 ≤ ((L : ℝ) * ‖f t - f' t‖) ^ 2 := by
-      have hrhs_nn : 0 ≤ (L : ℝ) * ‖f t - f' t‖ :=
-        mul_nonneg L.coe_nonneg (norm_nonneg _)
-      nlinarith [hlip, hnn, hrhs_nn]
-    calc ‖N (f t) - N (f' t)‖ ^ 2
-        ≤ ((L : ℝ) * ‖f t - f' t‖) ^ 2 := hsq
-      _ = (L : ℝ) ^ 2 * ‖(f - f') t‖ ^ 2 := by rw [htf, mul_pow]
+  rw [← mul_pow]
+  exact pow_le_pow_left₀ (norm_nonneg _) (hN.lipschitzWith_nemytskii.norm_sub_le f f') _
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nemytskiiHa1_lipschitzWith (hN : LipschitzWith L N) :
     LipschitzWith L (nemytskiiHa1 (I := I) (M := M) (T := T) hN) := by
-  refine LipschitzWith.of_dist_le_mul (fun f f' => ?_)
-  rw [dist_eq_norm, dist_eq_norm]
-  have hsq := nemytskiiHa1_dist_sq_le (I := I) (M := M) hN f f'
-  have hrhs_nn : 0 ≤ (L : ℝ) * ‖f - f'‖ := mul_nonneg L.coe_nonneg (norm_nonneg _)
-  have hsq' : ‖nemytskiiHa1 (I := I) (M := M) hN f -
-        nemytskiiHa1 (I := I) (M := M) hN f'‖ ^ 2 ≤
-      ((L : ℝ) * ‖f - f'‖) ^ 2 := by
-    rw [mul_pow]; exact hsq
-  have h := Real.sqrt_le_sqrt hsq'
-  rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq hrhs_nn] at h
+  exact hN.lipschitzWith_nemytskii
 
 end Nemytskii
 

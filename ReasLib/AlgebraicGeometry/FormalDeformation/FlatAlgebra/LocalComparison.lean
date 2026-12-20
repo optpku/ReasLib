@@ -2,13 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.Product
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.Localization
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.Henselization.Smooth
+public import Mathlib.RingTheory.Smooth.Locus
+public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.DualNumber
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroFunctor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.CategoryTheory.Cofibered.Fiber
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.HenselCompletion
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.AdicCompletion.LocalRing

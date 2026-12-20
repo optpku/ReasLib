@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
@@ -27,381 +33,81 @@ private lemma contDiffOn_extChartAt_comp
   exact contMDiffOn_iff_contDiffOn.mp
     ((contMDiffOn_extChartAt (I := I) (x := y₀) (n := 1)).comp (hf.mono hsU) hs_chart)
 
-private lemma pou_term_map_le
+/-- Compute a partition-of-unity term once, using the same chart and density
+in the general upper bound and in the injective change-of-variables formula. -/
+private lemma pou_term_map
     (g : SmoothRiemannianMetric I M) {f : E → M} {U K : Set E}
     (hU : IsOpen U) (hK : MeasurableSet K) (hKU : K ⊆ U)
     (hf : ContMDiffOn (modelWithCornersSelf ℝ E) I 1 f U)
     (himg : MeasurableSet (f '' K)) (a : M) :
-    ((chartLocalMeasure (I := I) g a).withDensity
-        (fun y : M => ENNReal.ofReal (chartAtlasPOU I M a y))) (f '' K) ≤
-      ∫⁻ x in K, ENNReal.ofReal (chartAtlasPOU I M a (f x)) *
-        ENNReal.ofReal (paramDensity (I := I) g f x) ∂(modelHaar (E := E)) := by
+    let lhs := ((chartLocalMeasure (I := I) g a).withDensity
+      (fun y : M => ENNReal.ofReal (chartAtlasPOU I M a y))) (f '' K)
+    let rhs := ∫⁻ x in K, ENNReal.ofReal (chartAtlasPOU I M a (f x)) *
+      ENNReal.ofReal (paramDensity (I := I) g f x) ∂(modelHaar (E := E))
+    lhs ≤ rhs ∧ (InjOn f K → lhs = rhs) := by
   classical
-  let S : Set M := (chartAt H a).source
-  let V : Set E := U ∩ f ⁻¹' S
-  let Ka : Set E := K ∩ V
-  have hVopen : IsOpen V := by
-    dsimp only [V, S]
-    exact hf.continuousOn.isOpen_inter_preimage hU (chartAt H a).open_source
-  have hVU : V ⊆ U := by
-    dsimp only [V]
-    exact inter_subset_left
-  have hVchart : ∀ x ∈ V, f x ∈ (chartAt H a).source := by
-    intro x hx
+  let V := U ∩ f ⁻¹' (chartAt H a).source
+  let Ka := K ∩ V
+  let fa (x : E) := extChartAt I a (f x)
+  let Wa (q : E) := ENNReal.ofReal (chartDensity g a ((extChartAt I a).symm q)) *
+    ENNReal.ofReal (chartAtlasPOU I M a ((extChartAt I a).symm q))
+  have hV : IsOpen V :=
+    hf.continuousOn.isOpen_inter_preimage hU (chartAt H a).open_source
+  have hKa : MeasurableSet Ka := hK.inter hV.measurableSet
+  have hsrc {x : E} (hx : x ∈ V) : f x ∈ (extChartAt I a).source := by
+    rw [extChartAt_source]
     exact hx.2
-  have hKa : MeasurableSet Ka := hK.inter hVopen.measurableSet
-  let fa : E → E := V.piecewise (fun x => extChartAt I a (f x)) 0
-  let fa' : E → (E →L[ℝ] E) :=
-    fun x => fderiv ℝ (fun z => extChartAt I a (f z)) x
-  let Wa : E → ℝ≥0∞ := (extChartAt I a).target.piecewise
-    (fun q => ENNReal.ofReal (chartDensity g a ((extChartAt I a).symm q) *
-      chartAtlasPOU I M a ((extChartAt I a).symm q))) 0
-  have hfa : ∀ x ∈ V, fa x = extChartAt I a (f x) := by
-    intro x hx
-    dsimp only [fa]
-    exact Set.piecewise_eq_of_mem _ _ _ hx
-  have hWa : ∀ q ∈ (extChartAt I a).target,
-      Wa q = ENNReal.ofReal (chartDensity g a ((extChartAt I a).symm q) *
-        chartAtlasPOU I M a ((extChartAt I a).symm q)) := by
-    intro q hq
-    dsimp only [Wa]
-    exact Set.piecewise_eq_of_mem _ _ _ hq
-  have hcoord : ContDiffOn ℝ 1 (fun x : E => extChartAt I a (f x)) V :=
-    contDiffOn_extChartAt_comp (I := I) hf hVU a hVchart
-  have hfa_meas : Measurable fa := by
-    refine ContinuousOn.measurable_piecewise ?_ continuous_const.continuousOn
-      hVopen.measurableSet
-    exact (continuousOn_extChartAt (I := I) a).comp
-      ((hf.mono hVU).continuousOn) (fun x hx => by
-        rw [extChartAt_source]
-        exact hVchart x hx)
-  have htarget_meas : MeasurableSet (extChartAt I a).target :=
-    measurableSet_extChartAt_target (I := I) a
-  have hsymm : ContinuousOn (extChartAt I a).symm (extChartAt I a).target :=
-    continuousOn_extChartAt_symm (I := I) a
-  have hsymm_maps : MapsTo (extChartAt I a).symm (extChartAt I a).target S := by
-    intro q hq
-    dsimp only [S]
-    rw [← extChartAt_source (I := I)]
-    exact (extChartAt I a).map_target hq
-  have hWa_meas : Measurable Wa := by
-    refine ContinuousOn.measurable_piecewise ?_ continuous_const.continuousOn htarget_meas
-    refine ENNReal.continuous_ofReal.comp_continuousOn (ContinuousOn.mul ?_ ?_)
-    · refine (chartDensity_continuousOn (I := I) g a).comp hsymm (fun q hq => ?_)
-      rw [trivializationAt_baseSet_eq_chartAt_source (I := I) a]
-      exact hsymm_maps hq
-    · exact (chartAtlasPOU I M a).contMDiff.continuous.comp_continuousOn hsymm
-  have hderiv : ∀ x ∈ Ka, HasFDerivWithinAt fa (fa' x) Ka x := by
-    intro x hx
-    have hxV : x ∈ V := hx.2
-    have hcd : ContDiffAt ℝ 1 (fun z : E => extChartAt I a (f z)) x :=
-      (hcoord x hxV).contDiffAt (hVopen.mem_nhds hxV)
-    have hfd : HasFDerivAt (fun z : E => extChartAt I a (f z)) (fa' x) x :=
-      (hcd.differentiableAt (by norm_num)).hasFDerivAt
-    have heq : fa =ᶠ[nhds x] (fun z : E => extChartAt I a (f z)) :=
-      eventuallyEq_of_mem (hVopen.mem_nhds hxV) (fun z hz => hfa z hz)
-    exact (hfd.congr_of_eventuallyEq heq).hasFDerivWithinAt
-  have hpoU_meas : Measurable (fun y : M => ENNReal.ofReal (chartAtlasPOU I M a y)) :=
+  have hcoord : ContDiffOn ℝ 1 fa V :=
+    contDiffOn_extChartAt_comp (I := I) hf inter_subset_left a (fun _ hx => hx.2)
+  have hd (x : E) (hx : x ∈ Ka) : HasFDerivWithinAt fa (fderiv ℝ fa x) Ka x :=
+    ((hcoord.contDiffAt (hV.mem_nhds hx.2)).differentiableAt one_ne_zero).hasFDerivAt.hasFDerivWithinAt
+  have ht : fa '' Ka ⊆ (extChartAt I a).target := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact (extChartAt I a).map_source (hsrc hx.2)
+  have hpou : Measurable (fun y : M => ENNReal.ofReal (chartAtlasPOU I M a y)) :=
     ENNReal.measurable_ofReal.comp (chartAtlasPOU I M a).contMDiff.continuous.measurable
   have heq : ∀ q ∈ (extChartAt I a).target,
       ENNReal.ofReal (chartDensity g a ((extChartAt I a).symm q)) *
-          (f '' K).indicator (fun y : M =>
-            ENNReal.ofReal (chartAtlasPOU I M a y)) ((extChartAt I a).symm q) =
-        (fa '' Ka).indicator Wa q := by
+        (f '' K).indicator (fun y => ENNReal.ofReal (chartAtlasPOU I M a y))
+          ((extChartAt I a).symm q) = (fa '' Ka).indicator Wa q := by
     intro q hq
-    by_cases hqimg : q ∈ fa '' Ka
-    · have hqmem := hqimg
-      obtain ⟨x, hxKa, hxq⟩ := hqimg
-      have hxV : x ∈ V := hxKa.2
-      have hfxS : f x ∈ S := hxV.2
-      have hfax : fa x = extChartAt I a (f x) := hfa x hxV
-      have hsymmq : (extChartAt I a).symm q = f x := by
-        rw [← hxq, hfax]
-        exact (extChartAt I a).left_inv (by rw [extChartAt_source]; exact hfxS)
-      have hfximg : f x ∈ f '' K := ⟨x, hxKa.1, rfl⟩
-      have hcdnn : 0 ≤ chartDensity g a (f x) := Real.sqrt_nonneg _
-      rw [hsymmq, Set.indicator_of_mem hfximg, Set.indicator_of_mem hqmem,
-        hWa q hq, hsymmq]
-      exact (ENNReal.ofReal_mul hcdnn).symm
-    · rw [Set.indicator_of_notMem hqimg]
-      by_contra hne
-      refine hqimg ?_
-      have hind : (f '' K).indicator (fun y : M =>
-          ENNReal.ofReal (chartAtlasPOU I M a y)) ((extChartAt I a).symm q) ≠ 0 :=
-        fun hz => hne (by rw [hz, mul_zero])
-      have himgmem : (extChartAt I a).symm q ∈ f '' K := by
-        by_contra hnot
-        exact hind (Set.indicator_of_notMem hnot _)
-      have hpou_ne : ENNReal.ofReal
-          (chartAtlasPOU I M a ((extChartAt I a).symm q)) ≠ 0 := by
-        rwa [Set.indicator_of_mem himgmem] at hind
-      have hpou_pos : 0 < chartAtlasPOU I M a ((extChartAt I a).symm q) :=
-        ENNReal.ofReal_pos.mp (pos_iff_ne_zero.mpr hpou_ne)
-      have hsymmS : (extChartAt I a).symm q ∈ S :=
-        (chartAtlasPOU_isSubordinate I M) a
-          (subset_tsupport _ (Function.mem_support.mpr hpou_pos.ne'))
-      obtain ⟨x, hxK, hfx⟩ := himgmem
-      have hxV : x ∈ V := ⟨hKU hxK, by change f x ∈ S; rw [hfx]; exact hsymmS⟩
-      refine ⟨x, ⟨hxK, hxV⟩, ?_⟩
-      rw [hfa x hxV, hfx]
-      exact (extChartAt I a).right_inv hq
-  rw [withDensity_apply _ himg,
-    chartLocalMeasure_setLintegral_indicator (I := I) g a himg hpoU_meas]
-  calc
-    ∫⁻ q in (extChartAt I a).target,
-        ENNReal.ofReal (chartDensity g a ((extChartAt I a).symm q)) *
-          (f '' K).indicator (fun y : M => ENNReal.ofReal (chartAtlasPOU I M a y))
-            ((extChartAt I a).symm q) ∂(modelHaar (E := E))
-        = ∫⁻ q in (extChartAt I a).target, (fa '' Ka).indicator Wa q
-            ∂(modelHaar (E := E)) :=
-          setLIntegral_congr_fun htarget_meas heq
-    _ ≤ ∫⁻ q, (fa '' Ka).indicator Wa q ∂(modelHaar (E := E)) :=
-      setLIntegral_le_lintegral _ _
-    _ ≤ ∫⁻ q in fa '' Ka, Wa q ∂(modelHaar (E := E)) :=
-      lintegral_indicator_le _ _
-    _ ≤ ∫⁻ x in Ka, Wa (fa x) * ENNReal.ofReal |(fa' x).det|
-        ∂(modelHaar (E := E)) :=
-      image_lintegral_le (modelHaar (E := E)) hKa hfa_meas hderiv hWa_meas
-    _ = ∫⁻ x in Ka, ENNReal.ofReal (chartAtlasPOU I M a (f x)) *
+    have he : (extChartAt I a).symm q ∈ f '' K ↔ q ∈ fa '' Ka := by
+      constructor
+      · rintro ⟨x, hx, he⟩
+        have hm := (extChartAt I a).map_target hq
+        rw [extChartAt_source] at hm
+        refine ⟨x, ⟨hx, hKU hx, show f x ∈ _ from he.symm ▸ hm⟩, ?_⟩
+        exact (congrArg (extChartAt I a) he).trans ((extChartAt I a).right_inv hq)
+      · rintro ⟨x, hx, rfl⟩
+        exact ⟨x, hx.1, ((extChartAt I a).left_inv (hsrc hx.2)).symm⟩
+    simp only [Set.indicator, he, Wa]
+    split <;> simp
+  have hweight : (∫⁻ x in Ka, ENNReal.ofReal |(fderiv ℝ fa x).det| * Wa (fa x)
+      ∂(modelHaar (E := E))) = ∫⁻ x in K, ENNReal.ofReal (chartAtlasPOU I M a (f x)) *
         ENNReal.ofReal (paramDensity (I := I) g f x) ∂(modelHaar (E := E)) := by
-      refine setLIntegral_congr_fun hKa (fun x hx => ?_)
-      have hxV : x ∈ V := hx.2
-      have hfxS : f x ∈ S := hxV.2
-      have hfax : fa x = extChartAt I a (f x) := hfa x hxV
-      have hmap : extChartAt I a (f x) ∈ (extChartAt I a).target :=
-        (extChartAt I a).map_source (by rw [extChartAt_source]; exact hfxS)
-      have hsymm : (extChartAt I a).symm (extChartAt I a (f x)) = f x :=
-        (extChartAt I a).left_inv (by rw [extChartAt_source]; exact hfxS)
-      have hWat : Wa (fa x) = ENNReal.ofReal
-          (chartDensity g a (f x) * chartAtlasPOU I M a (f x)) := by
-        rw [hfax, hWa _ hmap, hsymm]
-      have hmdiff : MDifferentiableAt (modelWithCornersSelf ℝ E) I f x :=
-        (((hf.mono hVU) x hxV).contMDiffAt (hVopen.mem_nhds hxV)).mdifferentiableAt
-          (by norm_num)
+    rw [show Ka = K ∩ V from rfl, inter_comm, ← setLIntegral_indicator hV.measurableSet]
+    refine setLIntegral_congr_fun hK fun x hx => ?_
+    by_cases hv : x ∈ V
+    · have hmd := (hf.contMDiffAt (hU.mem_nhds (hKU hx))).mdifferentiableAt one_ne_zero
       have hbase : f x ∈ (trivializationAt E (TangentSpace I) a).baseSet := by
         rw [trivializationAt_baseSet_eq_chartAt_source (I := I) a]
-        exact hfxS
-      have hjac := paramDensity_eq_abs_det_mul_chartDensity_of_mdifferentiableAt
-        (I := I) g f hmdiff a hbase
-      have hcdnn : 0 ≤ chartDensity g a (f x) := Real.sqrt_nonneg _
-      rw [hWat, ← ENNReal.ofReal_mul (mul_nonneg hcdnn
-        ((chartAtlasPOU I M).nonneg a (f x))),
-        ← ENNReal.ofReal_mul ((chartAtlasPOU I M).nonneg a (f x))]
-      dsimp only [fa']
-      rw [hjac]
-      ring_nf
-    _ ≤ ∫⁻ x in K, ENNReal.ofReal (chartAtlasPOU I M a (f x)) *
-        ENNReal.ofReal (paramDensity (I := I) g f x) ∂(modelHaar (E := E)) :=
-      lintegral_mono_set inter_subset_left
-
-private lemma pou_term_map_eq
-    (g : SmoothRiemannianMetric I M) {f : E → M} {U K : Set E}
-    (hU : IsOpen U) (hK : MeasurableSet K) (hKU : K ⊆ U)
-    (hf : ContMDiffOn (modelWithCornersSelf ℝ E) I 1 f U)
-    (hinj : Set.InjOn f K) (himg : MeasurableSet (f '' K)) (a : M) :
-    ((chartLocalMeasure (I := I) g a).withDensity
-        (fun y : M => ENNReal.ofReal (chartAtlasPOU I M a y))) (f '' K) =
-      ∫⁻ x in K, ENNReal.ofReal (chartAtlasPOU I M a (f x)) *
-        ENNReal.ofReal (paramDensity (I := I) g f x)
-        ∂(modelHaar (E := E)) := by
-  classical
-  let S : Set M := (chartAt H a).source
-  let V : Set E := U ∩ f ⁻¹' S
-  let Ka : Set E := K ∩ V
-  have hVopen : IsOpen V := by
-    dsimp only [V, S]
-    exact hf.continuousOn.isOpen_inter_preimage hU (chartAt H a).open_source
-  have hVU : V ⊆ U := by
-    dsimp only [V]
-    exact inter_subset_left
-  have hVchart : ∀ x ∈ V, f x ∈ (chartAt H a).source := by
-    intro x hx
-    exact hx.2
-  have hKa : MeasurableSet Ka := hK.inter hVopen.measurableSet
-  let fa : E → E := V.piecewise (fun x => extChartAt I a (f x)) 0
-  let fa' : E → (E →L[ℝ] E) :=
-    fun x => fderiv ℝ (fun z : E => extChartAt I a (f z)) x
-  let Wa : E → ℝ≥0∞ := (extChartAt I a).target.piecewise
-    (fun q => ENNReal.ofReal
-      (chartDensity g a ((extChartAt I a).symm q) *
-        chartAtlasPOU I M a ((extChartAt I a).symm q))) 0
-  have hfa : ∀ x ∈ V, fa x = extChartAt I a (f x) := by
-    intro x hx
-    dsimp only [fa]
-    exact Set.piecewise_eq_of_mem _ _ _ hx
-  have hWa : ∀ q ∈ (extChartAt I a).target,
-      Wa q = ENNReal.ofReal
-        (chartDensity g a ((extChartAt I a).symm q) *
-          chartAtlasPOU I M a ((extChartAt I a).symm q)) := by
-    intro q hq
-    dsimp only [Wa]
-    exact Set.piecewise_eq_of_mem _ _ _ hq
-  have hcoord : ContDiffOn ℝ 1 (fun x : E => extChartAt I a (f x)) V :=
-    contDiffOn_extChartAt_comp (I := I) hf hVU a hVchart
-  have htarget_meas : MeasurableSet (extChartAt I a).target :=
-    measurableSet_extChartAt_target (I := I) a
-  have hderiv : ∀ x ∈ Ka, HasFDerivWithinAt fa (fa' x) Ka x := by
-    intro x hx
-    have hxV : x ∈ V := hx.2
-    have hcd : ContDiffAt ℝ 1 (fun z : E => extChartAt I a (f z)) x :=
-      (hcoord x hxV).contDiffAt (hVopen.mem_nhds hxV)
-    have hfd : HasFDerivAt (fun z : E => extChartAt I a (f z))
-        (fa' x) x :=
-      (hcd.differentiableAt (by norm_num)).hasFDerivAt
-    have heq : fa =ᶠ[nhds x] (fun z : E => extChartAt I a (f z)) :=
-      eventuallyEq_of_mem (hVopen.mem_nhds hxV) (fun z hz => hfa z hz)
-    exact (hfd.congr_of_eventuallyEq heq).hasFDerivWithinAt
-  have hfainj : Set.InjOn fa Ka := by
-    intro x hx y hy hxy
-    apply hinj hx.1 hy.1
-    have hfx : f x ∈ (extChartAt I a).source := by
-      rw [extChartAt_source]
-      exact hx.2.2
-    have hfy : f y ∈ (extChartAt I a).source := by
-      rw [extChartAt_source]
-      exact hy.2.2
-    apply (extChartAt I a).injOn hfx hfy
-    rw [← hfa x hx.2, ← hfa y hy.2]
-    exact hxy
-  have hImgMeas : MeasurableSet (fa '' Ka) :=
-    measurable_image_of_fderivWithin hKa hderiv hfainj
-  have hImgTarget : fa '' Ka ⊆ (extChartAt I a).target := by
-    rintro q ⟨x, hx, rfl⟩
-    rw [hfa x hx.2]
-    apply (extChartAt I a).map_source
-    rw [extChartAt_source]
-    exact hx.2.2
-  have hpoU_meas : Measurable
-      (fun y : M => ENNReal.ofReal (chartAtlasPOU I M a y)) :=
-    ENNReal.measurable_ofReal.comp
-      (chartAtlasPOU I M a).contMDiff.continuous.measurable
-  have heq : ∀ q ∈ (extChartAt I a).target,
-      ENNReal.ofReal (chartDensity g a ((extChartAt I a).symm q)) *
-          (f '' K).indicator
-            (fun y : M => ENNReal.ofReal (chartAtlasPOU I M a y))
-            ((extChartAt I a).symm q) =
-        (fa '' Ka).indicator Wa q := by
-    intro q hq
-    by_cases hqimg : q ∈ fa '' Ka
-    · have hqmem := hqimg
-      obtain ⟨x, hxKa, hxq⟩ := hqimg
-      have hxV : x ∈ V := hxKa.2
-      have hfxS : f x ∈ S := hxV.2
-      have hfax : fa x = extChartAt I a (f x) := hfa x hxV
-      have hsymmq : (extChartAt I a).symm q = f x := by
-        rw [← hxq, hfax]
-        exact (extChartAt I a).left_inv
-          (by rw [extChartAt_source]; exact hfxS)
-      have hfximg : f x ∈ f '' K := ⟨x, hxKa.1, rfl⟩
-      have hcdnn : 0 ≤ chartDensity g a (f x) := Real.sqrt_nonneg _
-      rw [hsymmq, Set.indicator_of_mem hfximg,
-        Set.indicator_of_mem hqmem, hWa q hq, hsymmq]
-      exact (ENNReal.ofReal_mul hcdnn).symm
-    · rw [Set.indicator_of_notMem hqimg]
-      by_contra hne
-      refine hqimg ?_
-      have hind : (f '' K).indicator
-          (fun y : M => ENNReal.ofReal (chartAtlasPOU I M a y))
-          ((extChartAt I a).symm q) ≠ 0 :=
-        fun hz => hne (by rw [hz, mul_zero])
-      have himgmem : (extChartAt I a).symm q ∈ f '' K := by
-        by_contra hnot
-        exact hind (Set.indicator_of_notMem hnot _)
-      have hpou_ne : ENNReal.ofReal
-          (chartAtlasPOU I M a ((extChartAt I a).symm q)) ≠ 0 := by
-        rwa [Set.indicator_of_mem himgmem] at hind
-      have hpou_pos :
-          0 < chartAtlasPOU I M a ((extChartAt I a).symm q) :=
-        ENNReal.ofReal_pos.mp (pos_iff_ne_zero.mpr hpou_ne)
-      have hsymmS : (extChartAt I a).symm q ∈ S :=
-        (chartAtlasPOU_isSubordinate I M) a
-          (subset_tsupport _ (Function.mem_support.mpr hpou_pos.ne'))
-      obtain ⟨x, hxK, hfx⟩ := himgmem
-      have hxV : x ∈ V :=
-        ⟨hKU hxK, by change f x ∈ S; rw [hfx]; exact hsymmS⟩
-      refine ⟨x, ⟨hxK, hxV⟩, ?_⟩
-      rw [hfa x hxV, hfx]
-      exact (extChartAt I a).right_inv hq
-  rw [withDensity_apply _ himg,
-    chartLocalMeasure_setLintegral_indicator
-      (I := I) g a himg hpoU_meas]
-  calc
-    ∫⁻ q in (extChartAt I a).target,
-          ENNReal.ofReal
-              (chartDensity g a ((extChartAt I a).symm q)) *
-            (f '' K).indicator
-                (fun y : M => ENNReal.ofReal (chartAtlasPOU I M a y))
-                ((extChartAt I a).symm q)
-          ∂(modelHaar (E := E)) =
-        ∫⁻ q in (extChartAt I a).target,
-            (fa '' Ka).indicator Wa q ∂(modelHaar (E := E)) :=
-      setLIntegral_congr_fun htarget_meas heq
-    _ = ∫⁻ q in fa '' Ka, Wa q ∂(modelHaar (E := E)) := by
-      rw [setLIntegral_indicator hImgMeas,
-        inter_eq_left.mpr hImgTarget]
-    _ = ∫⁻ x in Ka,
-          ENNReal.ofReal |(fa' x).det| * Wa (fa x)
-          ∂(modelHaar (E := E)) :=
-      lintegral_image_eq_lintegral_abs_det_fderiv_mul
-        (μ := modelHaar (E := E)) hKa hderiv hfainj Wa
-    _ = ∫⁻ x in Ka,
-          Wa (fa x) * ENNReal.ofReal |(fa' x).det|
-          ∂(modelHaar (E := E)) := by
-      refine setLIntegral_congr_fun hKa (fun x _ => ?_)
-      exact mul_comm _ _
-    _ = ∫⁻ x in Ka,
-          ENNReal.ofReal (chartAtlasPOU I M a (f x)) *
-            ENNReal.ofReal (paramDensity (I := I) g f x)
-          ∂(modelHaar (E := E)) := by
-      refine setLIntegral_congr_fun hKa (fun x hx => ?_)
-      have hxV : x ∈ V := hx.2
-      have hfxS : f x ∈ S := hxV.2
-      have hfax : fa x = extChartAt I a (f x) := hfa x hxV
-      have hmap : extChartAt I a (f x) ∈ (extChartAt I a).target :=
-        (extChartAt I a).map_source
-          (by rw [extChartAt_source]; exact hfxS)
-      have hsymm :
-          (extChartAt I a).symm (extChartAt I a (f x)) = f x :=
-        (extChartAt I a).left_inv
-          (by rw [extChartAt_source]; exact hfxS)
-      have hWat : Wa (fa x) = ENNReal.ofReal
-          (chartDensity g a (f x) * chartAtlasPOU I M a (f x)) := by
-        rw [hfax, hWa _ hmap, hsymm]
-      have hmdiff :
-          MDifferentiableAt (modelWithCornersSelf ℝ E) I f x :=
-        (((hf.mono hVU) x hxV).contMDiffAt
-          (hVopen.mem_nhds hxV)).mdifferentiableAt (by norm_num)
-      have hbase :
-          f x ∈ (trivializationAt E (TangentSpace I) a).baseSet := by
-        rw [trivializationAt_baseSet_eq_chartAt_source (I := I) a]
-        exact hfxS
-      have hjac := paramDensity_eq_abs_det_mul_chartDensity_of_mdifferentiableAt
-        (I := I) g f hmdiff a hbase
-      have hcdnn : 0 ≤ chartDensity g a (f x) := Real.sqrt_nonneg _
-      rw [hWat,
-        ← ENNReal.ofReal_mul
-          (mul_nonneg hcdnn ((chartAtlasPOU I M).nonneg a (f x))),
-        ← ENNReal.ofReal_mul ((chartAtlasPOU I M).nonneg a (f x))]
-      dsimp only [fa']
-      rw [hjac]
-      ring_nf
-    _ = ∫⁻ x in K,
-          ENNReal.ofReal (chartAtlasPOU I M a (f x)) *
-            ENNReal.ofReal (paramDensity (I := I) g f x)
-          ∂(modelHaar (E := E)) := by
-      rw [show Ka = K ∩ V from rfl, inter_comm,
-        ← setLIntegral_indicator hVopen.measurableSet]
-      refine setLIntegral_congr_fun hK (fun x hxK => ?_)
-      by_cases hxV : x ∈ V
-      · rw [Set.indicator_of_mem hxV]
-      · rw [Set.indicator_of_notMem hxV]
-        have hpou_zero : chartAtlasPOU I M a (f x) = 0 := by
-          by_contra hne
-          apply hxV
-          exact ⟨hKU hxK,
-            (chartAtlasPOU_isSubordinate I M) a
-              (subset_tsupport _ (Function.mem_support.mpr hne))⟩
-        rw [hpou_zero, ENNReal.ofReal_zero, zero_mul]
+        exact hv.2
+      rw [Set.indicator_of_mem hv, paramDensity_eq_abs_det_mul_chartDensity_of_mdifferentiableAt
+        (I := I) g f hmd a hbase, ENNReal.ofReal_mul (abs_nonneg _)]
+      simp only [Wa, fa, (extChartAt I a).left_inv (hsrc hv)]
+      ac_rfl
+    · rw [Set.indicator_of_notMem hv]
+      have hz : chartAtlasPOU I M a (f x) = 0 := by
+        by_contra hn
+        exact hv ⟨hKU hx, (chartAtlasPOU_isSubordinate I M) a
+          (subset_tsupport _ (Function.mem_support.mpr hn))⟩
+      rw [hz, ENNReal.ofReal_zero, zero_mul]
+  rw [withDensity_apply _ himg, chartLocalMeasure_setLintegral_indicator
+    (I := I) g a himg hpou, setLIntegral_congr_fun (measurableSet_extChartAt_target
+      (I := I) a) heq, ← hweight]
+  obtain ⟨hle, he⟩ := image_indicator_lintegral_area (modelHaar (E := E)) hKa hd Wa ht
+  exact ⟨hle, fun hi => he fun _ hx _ hy h =>
+    hi hx.1 hy.1 ((extChartAt I a).injOn (hsrc hx.2) (hsrc hy.2) h)⟩
 
 private lemma tsum_setLIntegral_paramDensity
     (g : SmoothRiemannianMetric I M) {f : E → M} {U K : Set E}
@@ -486,7 +192,7 @@ theorem riemannianVolumeMeasure_image_le
         ∂(modelHaar (E := E)) := by
   rw [riemannianVolumeMeasure_def, riemannianMeasure_def, Measure.sum_apply _ himg]
   exact (ENNReal.tsum_le_tsum (fun a =>
-    pou_term_map_le (I := I) g hU hKmeas hKU hf himg a)).trans_eq
+    (pou_term_map (I := I) g hU hKmeas hKU hf himg a).1)).trans_eq
       (tsum_setLIntegral_paramDensity (I := I) g hU hKmeas hKU hf)
 
 theorem riemannianVolumeMeasure_image_le_of_isCompact
@@ -511,7 +217,7 @@ theorem riemannianVolumeMeasure_image_eq
     hK.image_of_continuousOn_injOn (hf.continuousOn.mono hKU) hinj
   rw [riemannianVolumeMeasure_def, riemannianMeasure_def, Measure.sum_apply _ himg]
   exact (tsum_congr (fun a =>
-    pou_term_map_eq (I := I) g hU hK hKU hf hinj himg a)).trans
+    (pou_term_map (I := I) g hU hK hKU hf himg a).2 hinj)).trans
       (tsum_setLIntegral_paramDensity (I := I) g hU hK hKU hf)
 
 end DifferentialGeometry.Integral.Measure

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -1387,10 +1388,10 @@ private lemma fixedSupportExtension_injective
   by_cases hσ : σ e
   · have hcoord := congrFun huw (Fin.castAdd (Nat.card G.edgeSet) j)
     simpa only [fixedSupportExtension, Fin.append_left, Fin.append_right, j,
-      Equiv.symm_apply_apply, dif_pos e.2, if_pos hσ] using hcoord
+      Equiv.symm_apply_apply, dite_eq_left e.2, ite_eq_left hσ] using hcoord
   · have hcoord := congrFun huw (Fin.natAdd (Nat.card G.edgeSet) j)
     simpa only [fixedSupportExtension, Fin.append_left, Fin.append_right, j,
-      Equiv.symm_apply_apply, dif_pos e.2, if_neg hσ] using hcoord
+      Equiv.symm_apply_apply, dite_eq_left e.2, ite_eq_right hσ] using hcoord
 
 /-- `fixedSupportExtension` is affine-linear in the reduced support
 coordinates. -/
@@ -1633,7 +1634,7 @@ private lemma positiveSupportActualEdgeFamilyData
       have hl := hybarNonneg (Fin.castAdd (Nat.card G.edgeSet) j)
       have hr := hybarNonneg (Fin.natAdd (Nat.card G.edgeSet) j)
       simp only [signedSupportExtension, Fin.append_left, Fin.append_right,
-        actualSupportFamily, Set.mem_setOf_eq, supportOrientation, supportMagnitude,
+        actualSupportFamily, Set.mem_ofPred_eq, supportOrientation, supportMagnitude,
         Equiv.apply_symm_apply, decide_eq_true_eq]
       split_ifs <;> rcases le_iff_lt_or_eq.mp hl with hl | hl <;>
         rcases le_iff_lt_or_eq.mp hr with hr | hr <;> grind
@@ -1840,7 +1841,7 @@ private lemma supportColumnsLinearIndependent
     exact hrows
   have hdet_real_ne : (BZ.map (Int.castRingHom ℝ)).det ≠ 0 := by
     exact ((Matrix.isUnit_iff_isUnit_det _).1
-      (Matrix.linearIndependent_rows_iff_isUnit.1 hrowsBZ)).ne_zero
+      (Matrix.linearIndependent_row_iff_isUnit.1 hrowsBZ)).ne_zero
   have hdet_int_ne : BZ.det ≠ 0 := by
     intro hdet_zero
     apply hdet_real_ne
@@ -1974,7 +1975,7 @@ private lemma supportComponentEdgeCard_le_activeRows
   have hdet_real_ne : (BZ.map (Int.castRingHom ℝ)).det ≠ 0 := by
     -- A square matrix with linearly independent rows has nonzero determinant.
     exact ((Matrix.isUnit_iff_isUnit_det _).1
-      (Matrix.linearIndependent_rows_iff_isUnit.1 hrowsBZ)).ne_zero
+      (Matrix.linearIndependent_row_iff_isUnit.1 hrowsBZ)).ne_zero
   have hdet_int_ne : BZ.det ≠ 0 := by
     -- Transport the nonzero determinant statement back from `ℝ` to `ℤ`.
     intro hdet_zero
@@ -2411,8 +2412,8 @@ private lemma supportComponentIncidenceSquareBlock_eq_componentIncMatrix
   have hinc : (τ j).1.1.1 ∈ G.incidenceSet v.1 ↔ e.1 ∈ c.toSimpleGraph.incidenceSet v :=
     G.edge_mem_incidenceSet_iff.trans (hmem.symm.trans c.toSimpleGraph.edge_mem_incidenceSet_iff.symm)
   by_cases h : (τ j).1.1.1 ∈ G.incidenceSet v.1
-  · simp only [SimpleGraph.incMatrix_apply', if_pos h, if_pos (hinc.mp h)]
-  · simp only [SimpleGraph.incMatrix_apply', if_neg h, if_neg (hinc.not.mp h)]
+  · simp only [SimpleGraph.incMatrix_apply', ite_eq_left h, ite_eq_left (hinc.mp h)]
+  · simp only [SimpleGraph.incMatrix_apply', ite_eq_right h, ite_eq_right (hinc.not.mp h)]
 
 /-- Moving the support signs from the active square block into the
 unknown vector converts the system to the unsigned component incidence block. -/
@@ -2507,7 +2508,7 @@ private lemma supportComponentSquareDet_ne_zero
         (G := G) σ (ρ i.1) e hnot
       simp [extend, he, Function.comp_def, Matrix.map_apply, hzero]
   have hdet_real_unit : IsUnit ((Bc.map (Int.castRingHom ℝ)).det) := by
-    exact (Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_rows_iff_isUnit.1 hrows)
+    exact (Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_row_iff_isUnit.1 hrows)
   have hdet_real_ne : (Bc.map (Int.castRingHom ℝ)).det ≠ 0 := hdet_real_unit.ne_zero
   intro hdet_zero
   apply hdet_real_ne

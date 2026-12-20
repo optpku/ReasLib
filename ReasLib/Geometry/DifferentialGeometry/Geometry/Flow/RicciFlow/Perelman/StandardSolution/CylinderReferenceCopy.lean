@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CompletenessPullback
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Neck.NormalizedDatum
 import ReasLib.Geometry.DifferentialGeometry.Topology.StandardModel
@@ -60,7 +66,7 @@ theorem cylinderReferenceMetric_edist (q r : cylinderReferenceCopy.Q) :
     riemannianEDistOf cylinderReferenceMetric q r =
       riemannianEDistOf (roundCylinderMetric (E := E3) (n := 2))
         (cylinderReferenceCopy.equiv.symm q) (cylinderReferenceCopy.equiv.symm r) :=
-  edistOf_pullbackMetricCross _ _ q r
+  DifferentialGeometry.riemannianEDistOf_pullbackMetricCross _ _ q r
 
 theorem cylinderReferenceMetric_edist_equiv (x y : C) :
     riemannianEDistOf cylinderReferenceMetric
@@ -79,8 +85,8 @@ theorem cylinderPointedReference_complete : MetricComplete cylinderPointedRefere
     simpa only [shrinkingCylinderMetric_zero] using
       (shrinkingCylinderMetric_complete (E := E3) 0)
   have hQ : RiemannianMetricComplete cylinderReferenceMetric :=
-    DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_pullbackMetricCross
-      h0 cylinderReferenceCopy.equiv.symm
+    DifferentialGeometry.RiemannianMetricComplete.pullbackCross
+      _ cylinderReferenceCopy.equiv.symm h0
   exact hQ.complete
 
 end DifferentialGeometry.PDE.RicciFlow

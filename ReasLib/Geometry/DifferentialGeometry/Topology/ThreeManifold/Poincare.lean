@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry/tree/788efe97894474c032de6dfb1289d515f613d15a
+Integrated in ReasLib: https://github.com/optpku/ReasLib/tree/lean-4.35
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.ThreeManifold.SmoothStructure
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Existence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Reconstruction

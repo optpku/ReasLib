@@ -1,3 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Topology.Algebra.OpenSubgroup
+import ReasLib.Analysis.Complex.LogLift
 import ReasLib.NumberTheory.ClassFieldTheory.GaloisCohomology.CyclicClass
 import ReasLib.NumberTheory.PadicHodge.Crystalline.NonUnitalUnits
 import ReasLib.NumberTheory.Adelic.Adeles.AdeleIdempotent
@@ -208,19 +215,22 @@ lemma eulerProd_erase Q : let P s := ∏ w ∈ Q, (1 - a w * w.q ^ (-s))
 /-- If |a_v| ≤ 1 and (s − 1)^l times the Euler product of a tends to some c ≠ 0 as real s ↓ 1, then
 a has density l over the primes of degree one. -/
 lemma hasPrimeDensity_of_tendsto {c} (hc : c ≠ 0) (h : Tendsto (fun s ↦ (s - 1) ^ l * eulerProd a s)
-  (𝓝[>] 1) (𝓝 c)) : HasPrimeDensity a l := let Q s := (s - 1).log * l + -∑' v, _
-  have h := (tendsto_nhdsWithin_congr (g := exp ∘ Q) (by simp_all
-    [Q, exp_add, cpow_def, ne_of_gt, ofReal_log, le_of_lt]) h).div_const c
-  have ⟨b, r, H⟩ := ((nhdsGT_basis_Ioc 1).1 _).1 (h (isOpen_slitPlane.mem_nhds (by aesop)))
-  have C : ContinuousOn Q (.Ioc 1 b) := .add (by fun_prop (disch := grind)) fun _ h ↦
-    tendsto_inf_left (eulerProd_eq_exp ha h.1).2.2
+  (𝓝[>] 1) (𝓝 c)) : HasPrimeDensity a l :=
+  let Q (s : ℝ) := (s - 1).log * l + -∑' v, log (1 + -(a v * v.q ^ (-s : ℂ)))
+  have hQ : Tendsto (exp ∘ Q) (𝓝[>] 1) (𝓝 c) :=
+    tendsto_nhdsWithin_congr (g := exp ∘ Q) (by
+      simp_all [Q, exp_add, cpow_def, ne_of_gt, ofReal_log, le_of_lt]) h
+  have C : ContinuousOn Q (Set.Ioi 1) := .add (by fun_prop (disch := grind)) fun _ hs ↦
+    tendsto_inf_left (eulerProd_eq_exp ha hs).2.2
+  have ⟨_, _, hlim⟩ := Complex.tendsto_of_tendsto_exp_of_hasBasis (nhdsGT_basis_Ioc 1)
+    (fun _ _ => isPreconnected_Ioc) (fun _ _ => C.mono Set.Ioc_subset_Ioi_self) hc hQ
   have S := (summable_of_sum_le (by aesop_cat) sum_inv_minFac_sq_le_finrank).mul_left _
-  ⟨_, (IsBoundedUnder.isBigO_one ℝ ⟨_, eventually_nhdsWithin_of_forall fun s h ↦
-  tsum_of_norm_bounded S.hasSum (log_euler_factor_bounds ha le_rfl h.le · |>.1)⟩).add (((h.clog
-    (by aesop)).const_add (Q b - ((Q b).exp / c).log)).isBigO_one ℝ), .mono (Ioc_mem_nhdsGT r) fun s
-    h ↦ by grind [(S.of_norm_bounded (log_euler_factor_bounds ha le_rfl h.1.le · |>.1)).hasSum.sub
-    (eulerProd_eq_exp ha _).2.1.hasSum, isCoveringMap_exp.constOn_of_comp isPreconnected_Ioc
-    (C.fun_sub (.clog (by fun_prop) H)) (by simp [*, exp_sub, exp_log])]⟩
+  ⟨_, (IsBoundedUnder.isBigO_one ℝ ⟨_, eventually_nhdsWithin_of_forall fun s hs ↦
+    tsum_of_norm_bounded S.hasSum (log_euler_factor_bounds ha le_rfl hs.le · |>.1)⟩).add
+    (hlim.isBigO_one ℝ), .mono self_mem_nhdsWithin fun s hs ↦ by
+      have hs' : 1 < s := hs
+      grind [(S.of_norm_bounded (log_euler_factor_bounds ha le_rfl hs'.le · |>.1)).hasSum.sub
+        (eulerProd_eq_exp ha hs').2.1.hasSum]⟩
 
 open Real
 
@@ -282,7 +292,9 @@ lemma frequently_prime_q : ∃ᶠ w : FinPlace K in cofinite, w.q.Prime :=
 has density c over the primes of degree one of K, in the sense of `HasPrimeDensity`. -/
 lemma hasPrimeDensity_card_degree_one L [Field L] [NumberField L] [Algebra K L] c :
     HasPrimeDensity (fun v ↦ c * {w : FinPlace L | w.below K = v ∧ w.q = v.q}.ncard) c := by
-  peel 3 @hasPrimeDensity_const L ..
+  obtain ⟨x, hx, h⟩ := hasPrimeDensity_const (K := L) c
+  refine ⟨x, hx, ?_⟩
+  filter_upwards [h] with s this
   convert! this.tsum_fiberwise (·.below K)
   erw [← ite_zero_mul, mul_right_comm, ← nsmul_eq_mul', ← tsum_const, tsum_congr,
     (inclusion_injective _).tsum_eq]; simp; rintro w ⟨⟩ p -

@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+import ReasLib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -88,6 +96,104 @@ lemma chartLeviCivitaGoodSet_extChartAt_mem_interior {α x : M}
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     extChartAt I α x ∈ interior ((extChartAt I α).target : Set E) :=
   ((mem_chartLeviCivitaGoodSet_iff.mp hx)).2.2
+
+omit [FiniteDimensional ℝ E] in
+lemma extChartAt_symm_mem_chartLeviCivitaGoodSet {α : M} {y : E}
+    (hy : y ∈ interior (extChartAt I α).target) :
+    (extChartAt I α).symm y ∈ chartLeviCivitaGoodSet (I := I) α := by
+  refine mem_chartLeviCivitaGoodSet_iff.mpr
+    ⟨(extChartAt I α).map_target (interior_subset hy),
+      Tensor.Coordinates.extChartAt_symm_mem_trivializationAt_baseSet α (interior_subset hy), ?_⟩
+  rw [(extChartAt I α).right_inv (interior_subset hy)]
+  exact hy
+
+omit [FiniteDimensional ℝ E] in
+/-- Transfer continuity from moving points on a manifold to moving coordinates. -/
+lemma continuousOn_of_comp_prod_extChartAt
+    {P F : Type*} [TopologicalSpace P] [TopologicalSpace F] {J : Set P}
+    {α : M} {f : P × E → F}
+    (h : ContinuousOn (fun q : P × M => f (q.1, extChartAt I α q.2))
+      (J ×ˢ chartLeviCivitaGoodSet (I := I) α)) :
+    ContinuousOn f (J ×ˢ interior (extChartAt I α).target) := by
+  have hσ : ContinuousOn (fun q : P × E => (q.1, (extChartAt I α).symm q.2))
+      (J ×ˢ interior (extChartAt I α).target) :=
+    continuousOn_fst.prodMk (((continuousOn_extChartAt_symm (I := I) α).mono
+      interior_subset).comp continuousOn_snd fun _ hq => hq.2)
+  refine (h.comp hσ fun _ hq =>
+    ⟨hq.1, extChartAt_symm_mem_chartLeviCivitaGoodSet hq.2⟩).congr ?_
+  intro q hq
+  simp only [Function.comp_apply, (extChartAt I α).right_inv (interior_subset hq.2)]
+
+omit [FiniteDimensional ℝ E] in
+lemma self_mem_chartLeviCivitaGoodSet [BoundarylessManifold I M] (α : M) :
+    α ∈ chartLeviCivitaGoodSet (I := I) α := by
+  refine mem_chartLeviCivitaGoodSet_iff.mpr ⟨?_, ?_, ?_⟩
+  · exact mem_extChartAt_source α
+  · exact FiberBundle.mem_baseSet_trivializationAt' α
+  · have hint : I.IsInteriorPoint α := BoundarylessManifold.isInteriorPoint
+    exact (ModelWithCorners.isInteriorPoint_iff).mp hint
+
+section Parameters
+
+variable {P F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] {J : Set P} {S : Set (P × M)} {α : M}
+
+omit [FiniteDimensional ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P] in
+lemma mapsTo_prod_extChartAt
+    (hS : S ⊆ J ×ˢ chartLeviCivitaGoodSet (I := I) α) :
+    MapsTo (fun q : P × M => (q.1, extChartAt I α q.2)) S
+      (J ×ˢ interior (extChartAt I α).target) :=
+  fun _ hq => ⟨(hS hq).1, chartLeviCivitaGoodSet_extChartAt_mem_interior (hS hq).2⟩
+
+omit [FiniteDimensional ℝ E] in
+lemma contMDiffOn_prod_extChartAt
+    (hS : S ⊆ J ×ˢ chartLeviCivitaGoodSet (I := I) α) :
+    ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ, P × E) ∞
+      (fun q : P × M => (q.1, extChartAt I α q.2)) S := by
+  refine ContMDiffOn.prodMk_space contMDiffOn_fst ?_
+  exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_snd fun _ hq =>
+    chartLeviCivitaGoodSet_mem_chartAt_source (I := I) (hS hq).2
+
+omit [FiniteDimensional ℝ E] in
+lemma contMDiffOn_comp_prod_extChartAt {f : P × E → F}
+    (hf : ContDiffOn ℝ ∞ f (J ×ˢ interior (extChartAt I α).target))
+    (hS : S ⊆ J ×ˢ chartLeviCivitaGoodSet (I := I) α) :
+    ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ, F) ∞
+      (fun q : P × M => f (q.1, extChartAt I α q.2)) S :=
+  fun q hq => (hf _ (mapsTo_prod_extChartAt hS hq)).comp_contMDiffWithinAt
+    (f := fun r : P × M => (r.1, extChartAt I α r.2)) (contMDiffOn_prod_extChartAt hS q hq) (mapsTo_prod_extChartAt hS)
+
+omit [FiniteDimensional ℝ E] in
+/-- All spatial derivatives of a smooth family in coordinates are smooth on the
+chart, with no regularity or interior hypothesis on the parameter set. -/
+lemma contMDiffOn_iteratedFDeriv_comp_prod_extChartAt {f : P × E → F}
+    (hf : ContDiffOn ℝ ∞ f (J ×ˢ interior (extChartAt I α).target))
+    (hS : S ⊆ J ×ˢ chartLeviCivitaGoodSet (I := I) α) (k : ℕ) :
+    ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ, E [×k]→L[ℝ] F) ∞
+      (fun q : P × M => iteratedFDeriv ℝ k (fun y => f (q.1, y)) (extChartAt I α q.2)) S :=
+  contMDiffOn_comp_prod_extChartAt
+    (hf.smooth_iteratedFDeriv_prodMk_right isOpen_interior k) hS
+
+omit [FiniteDimensional ℝ E] in
+/-- Check joint smoothness locally by passing to coordinates in the second
+variable. The parameter set is arbitrary, so the test applies at endpoints. -/
+lemma contMDiffOn_of_comp_prod_extChartAt_symm [BoundarylessManifold I M]
+    {f : P × M → F}
+    (hf : ∀ a : M, ContDiffOn ℝ ∞ (fun p : P × E => f (p.1, (extChartAt I a).symm p.2))
+      (J ×ˢ interior (extChartAt I a).target)) :
+    ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ, F) ∞ f (J ×ˢ univ) := by
+  refine contMDiffOn_of_locally_contMDiffOn ?_
+  intro p _
+  refine ⟨univ ×ˢ chartLeviCivitaGoodSet (I := I) p.2,
+    isOpen_univ.prod (chartLeviCivitaGoodSet_isOpen (I := I) p.2),
+    ⟨mem_univ _, self_mem_chartLeviCivitaGoodSet _⟩, ?_⟩
+  refine (contMDiffOn_comp_prod_extChartAt (hf p.2)
+    (S := (J ×ˢ univ) ∩ (univ ×ˢ chartLeviCivitaGoodSet (I := I) p.2))
+    (fun _ h => ⟨h.1.1, h.2.2⟩)).congr ?_
+  intro q hq
+  rw [(extChartAt I p.2).left_inv (chartLeviCivitaGoodSet_mem_extChartAt_source hq.2.2)]
+
+end Parameters
 
 omit [FiniteDimensional ℝ E] in
 theorem chartLeviCivitaGoodSet_eq_extChartAt_source

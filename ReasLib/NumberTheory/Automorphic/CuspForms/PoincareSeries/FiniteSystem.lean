@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.InnerProductSpace.Gram
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.FixedLines
 import ReasLib.NumberTheory.SiegelWeil.OneVector.OneVector
 
@@ -88,7 +94,7 @@ lemma siegel_sum_le_lintegral_quadric {f s} {t : E} (ht : ∀ v, S.N ^ 2 < ‖Φ
     grw [one_lt_ofReal, one_lt_div (by positivity), ← pow_six_le, pow_succ]
     bound)).trans_le (mul_le_mul_right (congr(‖$key‖ₑ).le.trans' (by
     simp_rw [classSum_eq_sum, ← NNReal.coe_sum, enorm_eq_nnnorm, nnnorm_real, nnnorm_eq,
-      coe_finsetSum, ENNReal.coe_tsum (sm _)]
+      ENNReal.ofNNReal_finsetSum, ENNReal.coe_tsum (sm _)]
     grw [← ENNReal.tsum_prod.trans (tsum_fintype _), ← ENNReal.sum_le_tsum s]
     gcongr with z k
     grw [ite_eq_left (by simp [β, ← (hs z k).1.1]), hy z k, ← tailVector_evalPlaces]
@@ -204,14 +210,14 @@ lemma sum_blocks_le_topKernel {T₀ : Finset _} {j} [Fintype j] {c c' : j → _}
   refine eventually_sum_packets_le_energy Z ω Units.isOpen (NormedRing.inverse_continuousAt 1) ⟨⟨k₀,
     rfl⟩, ⟦1⟧⟩ (n := fun (i, b) ↦ (b, A i b)) (fun θ : {k // g k = g k₀} × Z.Cosets ↦
     ⟨inv_mem (x := S.toPlaces T _) (.map_mem_unitriangularOn _ (hL θ.1)), ?_⟩) ?_ |> fun z ↦ by
-    peel z
-    grw [← this, coe_toNNReal_le_self, div_le_of_le_mul f, sum_subtype _
+    refine z.mono fun _ hz k hk y₀ hy₀ => le_trans ?_ (hz k hk y₀ hy₀)
+    grw [coe_toNNReal_le_self, div_le_of_le_mul f, sum_subtype _
       mem_filter_univ, Fintype.sum_prod_type, mul_sum, mul_sum]
     congr! 1 with k
-    simp only [ω, hR k, star_dotProduct_gram_mulVec, @smul_comm ℂ ℝ,
+    simp only [ω, hR k, star_dotProduct_gram_mulVec_self, @smul_comm ℂ ℝ,
       hF.correlation_smul_eq_cosetAmplitude
       (hu k) (hw ..) ((hA ..).2 rfl), y, smul_smul (ρ _), w, ← smul_sum]
-    simp (disch := positivity) [norm_smul, ← Complex.ofReal_pow, mul_pow, Measure.real,
+    simp (disch := positivity) [norm_smul, -Complex.ofReal_pow, mul_pow, Measure.real,
       ofReal_toReal (hF.groupMeasure_ne_top unitaryLevel_le_unitaryLevel_one)]; ring
   · simp_rw [← θ.1.2, g, ← hv]; simp [orbitPoint]; rfl
   rintro ⟨⟨i, q⟩, b⟩ ⟨⟨k, q'⟩⟩ l e

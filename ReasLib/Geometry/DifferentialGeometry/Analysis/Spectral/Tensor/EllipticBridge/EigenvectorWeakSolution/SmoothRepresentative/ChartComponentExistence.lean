@@ -1,5 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.ArbitraryOrderChartSobolev
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.Support
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.Basic
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.Forcing
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroExtension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 
 noncomputable section
@@ -54,13 +62,13 @@ theorem exists_smooth_eigenvectorChartComponent_representative
   set u : EuclN → ℝ :=
     eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀
     with hu_def
-  set K : Set EuclN := chartPouKernel (I := I) (M := M) α with hK_def
+  set K : Set EuclN := chartCutoffSupport (I := I) (M := M) α with hK_def
   have hΩ_open : IsOpen Ω :=
     DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid_isOpen
       (I := I) (M := M) α
-  have hK_compact : IsCompact K := chartPouKernel_isCompact (I := I) (M := M) α
+  have hK_compact : IsCompact K := chartCutoffSupport_isCompact (I := I) (M := M) α
   have hK_subset_Ω : K ⊆ Ω :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
+    chartCutoffSupport_subset_target (I := I) (M := M) α
   have hu_memWkp : ∀ k : ℕ,
       MemWkp (d := Module.finrank ℝ E) k 2 u Ω := fun k =>
     eigenvector_chartComponent_memWkp_arbitrary g r s i k α P₀
@@ -83,7 +91,7 @@ theorem exists_smooth_eigenvectorChartComponent_representative
   have hu_ae_zero :
       u =ᵐ[(volume : Measure EuclN).restrict (Ω \ K)]
         (fun _ : EuclN => (0 : ℝ)) :=
-    eigenvectorChartComponentFun_ae_zero_off_chartPouKernel
+    eigenvectorChartComponentFun_ae_zero_off_chartCutoffSupport
       g r s i α P₀
   have hK_closed : IsClosed K := hK_compact.isClosed
   have hΩK_open : IsOpen (Ω \ K) := hΩ_open.sdiff hK_closed

@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.MixedDerivativeH4Bounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDerivativePairing.FirstOrderCoefficient
+open DifferentialGeometry.Analysis.Spectral (pureTrace)
 
 set_option autoImplicit false
 
@@ -21,17 +28,16 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Elliptic
   (integrable_riemannianFiberNormSq_toSection)
 open DifferentialGeometry.Analysis.Sobolev
-  (iteratedCovGrad iteratedCovGrad_succ iteratedCovGrad_zero
-   normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-   riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq rsDomDomCongrSection
-   rsDomDomCongrSection_toSection tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
+  (covariantJetNormSq covariantJetNormSq_nonneg iteratedCovGrad iteratedCovGrad_succ iteratedCovGrad_zero
+    normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+    riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq rsDomDomCongrSection
+    rsDomDomCongrSection_toSection tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
 open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs ccTensorToHs_smul cc_h1_jet_sq deTurckMetricPrincipalDefectTotal smooth_cc_tensor_h1_norm_sq_eq_covariant_jet
-   hsJet_le norm_ccHs_eq_smoothHs oneMinusConnLapSmooth one_minus_connection_laplacian_squared_pairing_h3_h1_bound pureTrace pureTrace_toSection
-   riemannianFiberNormSq_iteratedCovGrad_slotExtend_le riemannianFiberNormSq_iteratedCovGrad_comp
-   slotExtend smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap)
-open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
-  (covGrad_slotExtend_toSection_rsDomDomCongr_b)
+  (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs ccTensorToHs_smul
+    cc_h1_jet_sq deTurckMetricPrincipalDefectTotal smooth_cc_tensor_h1_norm_sq_eq_covariant_jet hsJet_le
+    oneMinusConnLapSmooth ccTensorToHs_odd_pair_le pureTrace
+    riemannianFiberNormSq_iteratedCovGrad_slotExtend_le riemannianFiberNormSq_iteratedCovGrad_comp
+    slotExtend ccTensorToHs_add_two_mul_norm_eq_oneMinusIter covGrad_slotExtend_toSection_rsDomDomCongr)
 open DifferentialGeometry.PDE.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
@@ -64,7 +70,7 @@ private theorem iterated_covgrad_comp_l2_sq_h5
     riemannianFiberNormSq_iteratedCovGrad_comp
       (I := I) (M := M) g r s l m S x
 
-omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem slot_extend_sq_h5
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A : SmoothCcTensor g r s) (j : ℕ) :
@@ -185,7 +191,7 @@ private theorem covgrad_slot_extend_eq_reindex_h5
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [covGrad_slotExtend_toSection_rsDomDomCongr_b
+  rw [covGrad_slotExtend_toSection_rsDomDomCongr
       (I := I) (M := M) g r s S x,
     rsDomDomCongrSection_toSection]
 
@@ -203,7 +209,7 @@ private theorem reindexCoefficientInputSlots_refl_h5 (g : SmoothRiemannianMetric
   rw [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply]
   congr 1
 
-omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem rs_dom_iterated_norm_sq_h5
     (g : SmoothRiemannianMetric I M) (r s i : ℕ)
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) :
@@ -221,7 +227,7 @@ private theorem rs_dom_iterated_norm_sq_h5
   rw [reindexCoefficientInputSlots_refl_h5 (I := I) (M := M)] at h
   exact h
 
-omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem slot_covgrad_jet_three_le_four_h5
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
@@ -262,7 +268,7 @@ private theorem slot_covgrad_jet_three_le_four_h5
     (Nat.cast_nonneg (Module.finrank ℝ E) :
       0 ≤ (Module.finrank ℝ E : ℝ))]
 
-omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem covgrad_slot_jet_three_le_four_h5
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
@@ -533,20 +539,12 @@ private theorem three_corner_pair_h5_le
       norm_nonneg (⟨P⟩ : SmoothCcTensorH1 g 0 2)]
   have hshift :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ = z := by
-    dsimp only [z]
-    rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
-    have h := (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-      (I := I) (M := M) g 3 T).symm
-    have hthree : ((3 : ℕ) : ℝ) = (3 : ℝ) := by norm_num
-    have hfive : (((3 + 2 : ℕ) : ℝ)) = (5 : ℝ) := by norm_num
-    rw [hthree, hfive] at h
-    simpa only [W] using h
-  have h20 := one_minus_connection_laplacian_squared_pairing_h3_h1_bound
-    (I := I) (M := M) g W P20
-  have h11L := one_minus_connection_laplacian_squared_pairing_h3_h1_bound
-    (I := I) (M := M) g W P11L
-  have h11R := one_minus_connection_laplacian_squared_pairing_h3_h1_bound
-    (I := I) (M := M) g W P11R
+    exact (ccTensorToHs_add_two_mul_norm_eq_oneMinusIter g 3 1 T).symm
+  have h20 := ccTensorToHs_odd_pair_le g 1 0 W P20
+  have h11L := ccTensorToHs_odd_pair_le g 1 0 W P11L
+  have h11R := ccTensorToHs_odd_pair_le g 1 0 W P11R
+  rw [show ((1 + 2 * 1 : ℕ) : ℝ) = 3 by norm_num,
+    show ((1 + 2 * 0 : ℕ) : ℝ) = 1 by norm_num] at h20 h11L h11R
   change |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P20.toFun| ≤ _ at h20
   change |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| ≤ _ at h11L
   change |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun| ≤ _ at h11R
@@ -590,7 +588,7 @@ theorem mixed_derivative_action_h1_uniform_bound
             let HT : SmoothCcTensor g 0 4 :=
               iteratedCovGrad (I := I) g 0 2 2 T
             let Tr : SmoothCcTensor g 4 2 :=
-              DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField (I := I) g 2
+              pureTrace g g 2
             let P20 : SmoothCcTensor g 0 2 :=
               operatorFieldApply (I := I) (M := M) g 4 2 Tr
                 (operatorFieldApply (I := I) (M := M) g 4 4
@@ -616,10 +614,10 @@ theorem mixed_derivative_action_h1_uniform_bound
   classical
   obtain ⟨rhoB, CB, hrhoB, hCB, hedge⟩ :=
     ricciDeTurckTopOrderCoefficient_h3_uniform_bound (I := I) (M := M) hDim gBase hΛ
-  obtain ⟨rhoTr, _, Cj, hrhoTr, _, hCj, hpure⟩ :=
-    pureTrace_h3_uniform (I := I) (M := M) hDim gBase hΛ
-  refine ⟨min rhoB rhoTr, lt_min hrhoB hrhoTr, ?_⟩
+  refine ⟨rhoB, hrhoB, ?_⟩
   intro g hEq hjet
+  let Cj := Real.sqrt (covariantJetNormSq g 2 (pureTrace g g 2))
+  have hCj : 0 ≤ Cj := Real.sqrt_nonneg _
   obtain ⟨K, hK, hinner⟩ := edge_corner_inner_h1_of_jets_h5
     (I := I) (M := M) hDim gBase hΛ g hEq hjet CB hCB
   have hjet1 : MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g gBase Λ :=
@@ -655,7 +653,7 @@ theorem mixed_derivative_action_h1_uniform_bound
     covGrad (I := I) (M := M) g 5 3
       (slotExtend (I := I) (M := M) g 4 2 B)
   let Tr : SmoothCcTensor g 4 2 :=
-    DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField (I := I) g 2
+    pureTrace g g 2
   let Q20 : SmoothCcTensor g 0 4 :=
     operatorFieldApply (I := I) (M := M) g 4 4 A20 HT
   let Q11L : SmoothCcTensor g 0 4 :=
@@ -670,57 +668,14 @@ theorem mixed_derivative_action_h1_uniform_bound
     operatorFieldApply (I := I) (M := M) g 4 2 Tr Q11R
   let y : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
   let q : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
-  have hT2B :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ rhoB :=
-    hT2.trans (min_le_left _ _)
   have hBjet :
       (∑ j ∈ Finset.range 4,
         ‖iteratedCovGrad (I := I) g 4 2 j B‖ ^ 2) ≤
           (CB * y) ^ 2 := by
     simpa only [B, gm, y] using
-      hedge g hEq hjet T hTsymm hdelta_le hdelta0 hdelta hdeltaZ hT2B ha
-  have hzero2 :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-        (0 : SmoothCcTensor g 0 2)‖ ≤ rhoTr := by
-    rw [show (0 : SmoothCcTensor g 0 2) =
-        (0 : ℝ) • (0 : SmoothCcTensor g 0 2) by simp,
-      ccTensorToHs_smul, zero_smul, norm_zero]
-    exact le_of_lt hrhoTr
-  have hzeroTie : ∀ (p : M) (u v : TangentSpace I p),
-      g.inner p u v = g.inner p u v +
-        ccTensorBilinSymm (I := I) g
-          (0 : SmoothCcTensor g 0 2) p u v := by
-    intro p u v
-    rw [ccTensorBilinSymm_apply, ccTensorBilin_zero,
-      ccTensorBilin_zero]
-    ring
-  have hTrpure : Tr = pureTrace (I := I) (M := M) g g 2 := by
-    apply SmoothCcTensor.ext
-    apply ContMDiffSection.ext
-    intro x
-    rw [pureTrace_toSection,
-      DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField_toSection]
-  have hTrjet :
-      (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g 4 2 j Tr‖ ^ 2) ≤ Cj ^ 2 := by
-    have hp := hpure g hEq hjet (0 : SmoothCcTensor g 0 2) g
-      hdelta_le hdelta0 hdeltaZ hzero2 hzeroTie
-    have hj := hp.2.1
-    have hzero3 :
-        ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ)
-          (0 : SmoothCcTensor g 0 2)‖ = 0 := by
-      rw [show (0 : SmoothCcTensor g 0 2) =
-          (0 : ℝ) • (0 : SmoothCcTensor g 0 2) by simp,
-        ccTensorToHs_smul, zero_smul, norm_zero]
-    have hj' :
-        (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g 4 2 j Tr‖ ^ 2) ≤ Cj ^ 2 := by
-      rw [hTrpure]
-      simpa only [hzero3, add_zero, mul_one] using hj
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-      iteratedCovGrad_zero] at hj' ⊢
-    nlinarith [hj', sq_nonneg
-      ‖iteratedCovGrad (I := I) g 4 2 3 Tr‖]
+      hedge g hEq hjet T hTsymm hdelta_le hdelta0 hdelta hdeltaZ hT2 ha
+  have hTrjet : covariantJetNormSq g 2 Tr ≤ Cj ^ 2 :=
+    (Real.sq_sqrt (covariantJetNormSq_nonneg g Tr)).symm.le
   have hIn := hinner T B hBjet
   have hOut := houter Cj hCj Tr hTrjet Q20 Q11L Q11R
   have hscale : 0 ≤ C * Cj := mul_nonneg hC hCj
@@ -770,7 +725,7 @@ theorem mixed_derivative_action_pairing_h5_uniform_bound
             let HT : SmoothCcTensor g 0 4 :=
               iteratedCovGrad (I := I) g 0 2 2 T
             let Tr : SmoothCcTensor g 4 2 :=
-              DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField (I := I) g 2
+              pureTrace g g 2
             let P20 : SmoothCcTensor g 0 2 :=
               operatorFieldApply (I := I) (M := M) g 4 2 Tr
                 (operatorFieldApply (I := I) (M := M) g 4 4
@@ -818,7 +773,7 @@ theorem mixed_derivative_action_pairing_h5_uniform_bound
   let HT : SmoothCcTensor g 0 4 :=
     iteratedCovGrad (I := I) g 0 2 2 T
   let Tr : SmoothCcTensor g 4 2 :=
-    DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField (I := I) g 2
+    pureTrace g g 2
   let P20 : SmoothCcTensor g 0 2 :=
     operatorFieldApply (I := I) (M := M) g 4 2 Tr
       (operatorFieldApply (I := I) (M := M) g 4 4

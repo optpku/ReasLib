@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,9 @@ public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.FieldTheory.Perfect
 public import Mathlib.Topology.JacobsonSpace
 public import ReasLib.Algebra.Homology.DerivedCategory.Perfect
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.ClosedPoints
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import ReasLib.CategoryTheory.Monoidal.Flat
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal

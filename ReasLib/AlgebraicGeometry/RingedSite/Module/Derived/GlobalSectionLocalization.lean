@@ -2,13 +2,21 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Identity
 public import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.PrincipalInternalHom
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExtendedCech
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
+public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded.Homotopy.Comparison
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
 
 /-!
 # Multiplication by global sections on a ringed site
@@ -23,7 +31,6 @@ localization away from a global section.
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalClosed
 open SheafOfModules.RingedSite
-open SheafOfModules.RingedSite.RingedSiteDerived
 open SheafOfModules.RingedSite.ExtendedCech
 
 noncomputable section

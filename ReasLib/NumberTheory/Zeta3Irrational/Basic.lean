@@ -1,16 +1,21 @@
 /-
+Source: https://github.com/ahhwuhu/zeta_3_irrational
+-/
+
+/-
 A formal proof of the irrationality of Riemann-Zeta(3).
 Author: Junqi Liu and Jujian Zhang.
 -/
-import Mathlib.Data.Int.Star
-import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+import Mathlib.Algebra.Order.Star.Int
+import ReasLib.NumberTheory.LSeries.ZetaValues
 import Mathlib.Order.CompletePartialOrder
 import Mathlib.RingTheory.DedekindDomain.Dvr
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.Consequences
+import ReasLib.NumberTheory.PrimeNumberTheoremAnd.StrongPNT
+import ReasLib.NumberTheory.Irrational.LinearForms
 import ReasLib.NumberTheory.Zeta3Irrational.Bound
 import ReasLib.NumberTheory.Zeta3Irrational.LegendrePoly
 import ReasLib.NumberTheory.Zeta3Irrational.LinearForm
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.DigammaSeries
+import ReasLib.Analysis.PSeries.Shift
 
 open scoped Nat
 open BigOperators Polynomial
@@ -32,60 +37,23 @@ noncomputable abbrev JJENN (n : ℕ) : ENNReal :=
     ((x.2.1 * (1 - x.2.1) * x.2.2 * (1 - x.2.2) * x.1 * (1 - x.1) /
     (1 - (1 - x.2.1 * x.2.2) * x.1)) ^ n / (1 - (1 - x.2.1 * x.2.2) * x.1))
 
-noncomputable abbrev fun1 (n : ℕ) : ℝ := (d (Finset.Icc 1 n)) ^ 3 * JJ n
+/-- The integer linear form furnished by the shifted Legendre polynomial. -/
+noncomputable def zeta3LinearForm (n : ℕ) : ℝ := (Nat.lcmUpto n : ℝ) ^ 3 * JJ n
 
-theorem linear_int (n : ℕ) : ∃ a b : ℕ → ℤ,
-    fun1 n = a n + b n * (d (Finset.Icc 1 n) : ℤ) ^ 3  * ∑' n : ℕ , 1 / ((n : ℝ) + 1) ^ 3 := by
-  delta fun1 JJ
+theorem zeta3LinearForm_mem_span (n : ℕ) :
+    zeta3LinearForm n ∈ Submodule.span ℤ ({1, ∑' k : ℕ, 1 / ((k : ℝ) + 1) ^ 3} : Set ℝ) := by
+  unfold zeta3LinearForm JJ
   obtain ⟨c, hc⟩ := shiftedLegendre_eq_int_poly n
-  simp_rw [hc, Polynomial.eval_finset_sum, mul_assoc, Finset.sum_mul_sum, Finset.mul_sum]
-  simp only [zsmul_eq_mul, eval_mul, eval_intCast, eval_pow, eval_X]
+  simp_rw [hc, Polynomial.eval_finsetSum, mul_assoc, Finset.sum_mul_sum, Finset.mul_sum]
+  simp only [eval_mul, eval_intCast, eval_pow, eval_X]
   simp_rw [← mul_assoc, multi_integral_sum_comm, multi_integral_mul_const]
-  simp only [← Finset.sum_neg_distrib, Finset.mul_sum]
-  obtain ⟨qq', ⟨pp', hqq'⟩⟩ := linear_int_aux
-  use fun n => ∑ x ∈ Finset.range (n + 1), ∑ i ∈ Finset.range (n + 1),
-    d (Finset.Icc 1 n) ^ 3 * c x * c i * qq' x i / d (Finset.Icc 1 (Nat.max x i)) ^ 3
-  use fun n => ∑ x ∈ Finset.range (n + 1), ∑ i ∈ Finset.range (n + 1), c x * c i * pp' x i
-  rw [← Nat.cast_pow, ← Int.cast_pow , ← Int.cast_mul, Finset.sum_mul]
-  simp only [Nat.cast_pow, Int.cast_sum, Int.cast_mul, Int.cast_pow, Int.cast_natCast]
-  rw [Finset.sum_mul, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro x hx
-  rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro y hy
-  specialize hqq' x y
-  rw [hqq', mul_add, mul_add, add_comm]
-  congr 1
-  · rw [Int.cast_div]
-    · rw [mul_div_assoc', ← mul_div_assoc, div_eq_div_iff]
-      · norm_cast
-        rw [← mul_assoc, ← mul_assoc]
-      · simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff,
-        Nat.cast_eq_zero]
-        apply d_ne_zero
-        simp
-      · simp only [Int.cast_pow, Int.cast_natCast, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
-        pow_eq_zero_iff, Nat.cast_eq_zero]
-        apply d_ne_zero
-        simp
-    · rw [mul_assoc, mul_assoc]
-      apply Dvd.dvd.mul_right
-      simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, IsIntegrallyClosed.pow_dvd_pow_iff]
-      norm_cast
-      apply d_dvd_d_of_le
-      simp_all only [zsmul_eq_mul, Finset.mem_range, Finset.le_eq_subset]
-      intro a b
-      simp_all only [Finset.mem_Icc, true_and]
-      simp only [one_div, le_max_iff] at b
-      rcases b with ⟨_ ,(c | c)⟩
-      <;>
-      linarith
-    · simp only [Int.cast_pow, Int.cast_natCast, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
-      pow_eq_zero_iff, Nat.cast_eq_zero]
-      apply d_ne_zero
-      simp
-  · ring
+  simp only [Finset.mul_sum]
+  refine Submodule.sum_mem _ fun r hr ↦ Submodule.sum_mem _ fun s hs ↦ ?_
+  have hj := J_mul_lcmUpto_mem_span (n := n) (r := r) (s := s)
+    (Nat.le_of_lt_succ (Finset.mem_range.mp hr)) (Nat.le_of_lt_succ (Finset.mem_range.mp hs))
+  convert! Submodule.smul_mem _ (c r * c s) hj using 1
+  rw [zsmul_eq_mul, Int.cast_mul]
+  ring
 
 lemma pos_aux (x : ℝ × ℝ × ℝ) (hx : (0 < x.1 ∧ x.1 < 1) ∧ (0 < x.2.1 ∧ x.2.1 < 1) ∧ 0 < x.2.2 ∧ x.2.2 < 1) :
     0 < (1 - (1 - x.2.1 * x.2.2) * x.1) := by
@@ -172,16 +140,16 @@ lemma integrableOn_JJ' (n : ℕ) : MeasureTheory.Integrable (fun (x : ℝ × ℝ
       ext x
       rw [Set.indicator_apply, Set.indicator_apply]
       by_cases hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1
-      · simp only [hx, ↓reduceIte, norm_mul, norm_div, norm_neg, Real.norm_eq_abs, norm_pow]
+      · simp only [hx, ↓reduceIte, norm_mul, norm_div, Real.norm_eq_abs, norm_pow]
         simp only [Set.mem_prod, Set.mem_Ioo] at hx
         rw [ENNReal.ofReal_eq_ofReal_iff]
         · congr 3
           · rw [abs_eq_self.2, abs_eq_self.2, abs_eq_self.2, abs_eq_self.2, abs_eq_self.2,
               abs_eq_self.2] <;> nlinarith
           · simp only [abs_eq_self, sub_nonneg]
-            apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
+            exact (mul_le_of_le_one_left (by linarith) (by nlinarith)).trans (by linarith)
           · simp only [abs_eq_self, sub_nonneg]
-            apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
+            exact (mul_le_of_le_one_left (by linarith) (by nlinarith)).trans (by linarith)
         · positivity
         · apply div_nonneg
           · apply pow_nonneg
@@ -200,7 +168,7 @@ lemma integrableOn_JJ' (n : ℕ) : MeasureTheory.Integrable (fun (x : ℝ × ℝ
 
 lemma shiftedLegendre_bound (n : ℕ) (x : ℝ) (hx : 0 < x ∧ x < 1) :
   |eval x (shiftedLegendreℝ n)| ≤ ∑ x_1 ∈ Finset.range (n + 1), (n.choose x_1 : ℝ) * ((n + x_1).choose n) := by
-  simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, smul_eq_mul, eval_finset_sum,
+  simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, eval_finsetSum,
     eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
   have := Finset.abs_sum_le_sum_abs (f := fun y => (-1) ^ y * ↑(n.choose y) * ↑((n + y).choose n) * x ^ y)
     (s := Finset.range (n + 1))
@@ -438,17 +406,17 @@ lemma eq1_integrableOn_aux1 (n : ℕ) (z : ℝ) (hz : z ∈ Set.Ioo 0 1) : Measu
   apply MeasureTheory.IntegrableOn.integrable
   apply MeasureTheory.IntegrableOn.mono_set (t := Set.Icc 0 1 ×ˢ Set.Icc 0 1)
   apply ContinuousOn.integrableOn_compact
-  · simp only [Set.mem_Ioo, Set.Icc_prod_Icc, Prod.mk_zero_zero, Prod.mk_one_one,isCompact_Icc]
-  · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, smul_eq_mul]
+  · simp only [Set.Icc_prod_Icc, Prod.mk_zero_zero, Prod.mk_one_one,isCompact_Icc]
+  · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one]
     apply ContinuousOn.mul
     · apply ContinuousOn.mul
-      · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-        apply continuousOn_finset_sum
+      · simp only [eval_finsetSum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
+        apply continuousOn_finsetSum
         intro i _
         apply ContinuousOn.mul continuousOn_const
         apply ContinuousOn.pow continuousOn_fst
-      · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-        apply continuousOn_finset_sum
+      · simp only [eval_finsetSum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
+        apply continuousOn_finsetSum
         intro i _
         apply ContinuousOn.mul continuousOn_const
         apply ContinuousOn.pow continuousOn_snd
@@ -474,13 +442,13 @@ lemma eq1_integrableOn_aux2 (n : ℕ) (z : ℝ) (hz : z ∈ Set.Ioo 0 1) : Measu
   apply MeasureTheory.IntegrableOn.integrable
   apply MeasureTheory.IntegrableOn.mono_set (t := Set.Icc 0 1 ×ˢ Set.Icc 0 1)
   apply ContinuousOn.integrableOn_compact
-  · simp only [Set.mem_Ioo, Set.Icc_prod_Icc, Prod.mk_zero_zero, Prod.mk_one_one,isCompact_Icc]
-  · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, smul_eq_mul]
+  · simp only [Set.Icc_prod_Icc, Prod.mk_zero_zero, Prod.mk_one_one,isCompact_Icc]
+  · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one]
     apply ContinuousOn.div
     · apply ContinuousOn.mul
       · apply ContinuousOn.mul
-        · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-          apply continuousOn_finset_sum
+        · simp only [eval_finsetSum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
+          apply continuousOn_finsetSum
           intro i _
           apply ContinuousOn.mul continuousOn_const
           apply ContinuousOn.pow continuousOn_fst
@@ -548,7 +516,7 @@ lemma ineq_aux (x : ℝ × ℝ) (z : ℝ) (hx : (0 < x.1 ∧ x.1 < 1) ∧ 0 < x.
   constructor
   · apply div_nonneg (by linarith)
     simp only [sub_nonneg]
-    apply mul_le_one₀ _ (by linarith) (by linarith)
+    refine (mul_le_of_le_one_left (by linarith) ?_).trans (by linarith)
     simp only [tsub_le_iff_right, le_add_iff_nonneg_right]
     nlinarith
   · rw [div_le_iff₀]
@@ -606,8 +574,8 @@ lemma double_integral_eq2 (n : ℕ) (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×�
         apply ContinuousOn.sub continuousOn_const
         apply ContinuousOn.mul continuousOn_const continuousOn_id
       · intro y hy
-        simp only [Set.mem_prod, Set.mem_Ioo, zero_le_one, Set.uIcc_of_le, Set.mem_Icc,
-          OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff] at hx hy ⊢
+        simp only [Set.mem_prod, Set.mem_Ioo, zero_le_one, Set.uIcc_of_le, Set.mem_Icc] at hx hy ⊢
+
         apply pow_ne_zero
         exact ineq_aux1 x y hx hy
     · intro y hy
@@ -674,9 +642,9 @@ lemma double_integral_eq2 (n : ℕ) (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×�
     apply intervalIntegral.integral_congr
     intro y hy
     simp only [zero_le_one, Set.uIcc_of_le, Set.mem_Icc] at hy ⊢
-    simp only [g, g']
+    simp only [g]
     rw [fun_eq_aux x y hx hy]
-    simp [g, g', neg_div]
+    simp [neg_div]
   _ = ∫ (y : ℝ) in (0)..1, (x.1 * x.2 * y) ^ n / (1 - (1 - x.1 * x.2) * y) ^ (n + 1) := by
     apply intervalIntegral.integral_congr
     intro y hy
@@ -713,12 +681,12 @@ lemma eq3_integrableOn_aux (n : ℕ) (z : ℝ) (hz : z ∈ Set.Ioo 0 1) :
   apply MeasureTheory.IntegrableOn.integrable
   apply MeasureTheory.IntegrableOn.mono_set (t := Set.Icc 0 1 ×ˢ Set.Icc 0 1)
   apply ContinuousOn.integrableOn_compact
-  · simp only [Set.mem_Ioo, Set.Icc_prod_Icc, Prod.mk_zero_zero, Prod.mk_one_one,isCompact_Icc]
-  · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, smul_eq_mul]
+  · simp only [Set.Icc_prod_Icc, Prod.mk_zero_zero, Prod.mk_one_one,isCompact_Icc]
+  · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one]
     apply ContinuousOn.div
     · apply ContinuousOn.mul
-      simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-      apply continuousOn_finset_sum
+      simp only [eval_finsetSum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
+      apply continuousOn_finsetSum
       intro i _
       apply ContinuousOn.mul continuousOn_const
       apply ContinuousOn.pow continuousOn_fst
@@ -936,23 +904,17 @@ theorem JJ_pos (n : ℕ) : 0 < JJ n := by
             apply mul_nonneg _ (by linarith)
             apply mul_nonneg _ (by linarith)
             apply mul_nonneg (by linarith) (by linarith)
-          · simp only [abs_eq_self, sub_nonneg]
-            apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
-        · simp only [abs_eq_self, sub_nonneg]
-          apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
+          · simp only [sub_nonneg]
+            exact (mul_le_of_le_one_left (by linarith) (by nlinarith)).trans (by linarith)
+        · simp only [sub_nonneg]
+          exact (mul_le_of_le_one_left (by linarith) (by nlinarith)).trans (by linarith)
       · rw [Set.mem_inter_iff] at hx
         tauto
   · exact integrableOn_JJ' n
 
-lemma Summable_of_zeta_two' : Summable (fun (n : ℕ) ↦ 1 / ((n : ℝ) + 1) ^ 2) :=
-  Complex.summable_one_div_natCast_add_one_sq
-
-lemma zeta_3_pos : 0 < ∑' (n : ℕ), 1 / ((n : ℝ) + 1) ^ 3 := by
-  have hs : Summable (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 3) := by
-    simpa [Nat.cast_add] using
-      (summable_nat_add_iff (G := ℝ) 1).mpr
-        (Real.summable_one_div_nat_pow.mpr (by decide : 1 < (3 : ℕ)))
-  exact hs.tsum_pos (fun _ => by positivity) 1 (by positivity)
+lemma zeta_3_pos : 0 < ∑' (n : ℕ), 1 / ((n : ℝ) + 1) ^ 3 :=
+  (Real.summable_one_div_nat_add_one_pow (p := 3) (by decide)).tsum_pos
+    (fun _ ↦ by positivity) 1 (by positivity)
 
 theorem JJ_upper (n : ℕ) : JJ n ≤ 2 * (1 / 24) ^ n * ∑' n : ℕ , 1 / ((n : ℝ) + 1) ^ 3 := by
   rw [JJ_eq_form, JJ', MeasureTheory.integral_eq_lintegral_of_nonneg_ae]
@@ -979,10 +941,10 @@ theorem JJ_upper (n : ℕ) : JJ n ≤ 2 * (1 / 24) ^ n * ∑' n : ℕ , 1 / ((n 
             apply mul_nonneg _ (by linarith)
             apply mul_nonneg _ (by linarith)
             apply mul_nonneg (by linarith) (by linarith)
-          · simp only [abs_eq_self, sub_nonneg]
-            apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
-        · simp only [abs_eq_self, sub_nonneg]
-          apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
+          · simp only [sub_nonneg]
+            exact (mul_le_of_le_one_left (by linarith) (by nlinarith)).trans (by linarith)
+        · simp only [sub_nonneg]
+          exact (mul_le_of_le_one_left (by linarith) (by nlinarith)).trans (by linarith)
       · rw [Set.mem_inter_iff] at hx
         tauto
   · apply Measurable.aestronglyMeasurable
@@ -997,165 +959,45 @@ lemma zeta3_le_zeta2 : ∑' n : ℕ , 1 / ((n : ℝ) + 1) ^ 3 < ∑' n : ℕ , 1
     · positivity
     · positivity
   · norm_num
-  · exact Summable_of_zeta_two'
+  · exact Real.summable_one_div_nat_add_one_pow (by decide)
 
-lemma ε_N_def_of_pi_alt : ∀ ε > (0 : ℝ), ∃ N : ℕ, ∀ n : ℕ, n ≥ N → n.primeCounting ≤ (1 + ε) * (n : ℝ) / (n : ℝ).log := by
-  intro ε hε
-  obtain ⟨c,⟨hc0, hc1⟩⟩ := pi_alt
-  rw [Asymptotics.isLittleO_const_iff (by simp), tendsto_atTop_nhds] at hc0
-  specialize hc0 (Set.Ioo (-ε) ε) (by simp only [Set.mem_Ioo, Left.neg_neg_iff, hε, and_self])
-    (by exact isOpen_Ioo)
-  obtain ⟨N, hN⟩ := hc0
-  use ⌈N⌉₊ + 2
-  intro n hn
-  have hn' : n ≥ N := by
-    trans (⌈N⌉₊ : ℝ)
-    norm_cast
-    linarith
-    exact Nat.le_ceil N
-  specialize hN n hn'
-  specialize hc1 n
-  simp only [Nat.floor_natCast] at hc1
-  simp only [Set.mem_Ioo] at hN
-  have hdiv : 0 < (n : ℝ) / (n : ℝ).log := by
-    apply div_pos
-    · exact_mod_cast (show 0 < n by omega)
-    · exact Real.log_pos (by exact_mod_cast (show 1 < n by omega))
-  rw [hc1, ← mul_div, ← mul_div, mul_le_mul_iff_left₀ hdiv]
-  linarith
+open Filter
 
-lemma eventuallyN_of_le : ∃ N : ℕ, ∀ n : ℕ, n ≥ N → ↑(d (Finset.Icc 1 n)) ^ 3 ≤ (21 : ℝ) ^ n := by
-    have h1 : (Real.exp 1) ^ 3 < (21 : ℝ) := by
-      suffices (2.7182818286) ^ 3 < (21 : ℝ) by
-        exact pow_lt_pow_left₀ Real.exp_one_lt_d9 (n := 3) (by linarith [Real.exp_pos 1]) (by simp) |>.trans this
-      norm_num
-    have h : Real.log (21 ^ (1 / 3 : ℝ)) - 1 > 0 := by
-      simp only [gt_iff_lt, sub_pos]
-      rw [Real.exp_one_pow, Nat.cast_ofNat] at h1
-      rwa [Real.log_rpow (by norm_num), one_div_mul_eq_div, lt_div_iff₀ (by norm_num), one_mul,
-         Real.lt_log_iff_exp_lt (by norm_num)]
-    obtain ⟨N, hN⟩ := ε_N_def_of_pi_alt (Real.log (21 ^ (1 / 3)) - 1) h
-    use N + 2
-    intro n hn
-    specialize hN n (by linarith [hn])
-    rw [add_sub_cancel, Real.log_rpow (by norm_num)] at hN
-    calc
-    _ ≤ ((n : ℝ) ^ (n.primeCounting)) ^ 3 := by
-      norm_cast
-      apply pow_le_pow_left₀ (by simp)
-      exact d_le_pow_counting n
-    _ ≤ (n ^ (1 / 3 * Real.log 21 * ↑n / Real.log ↑n)) ^ 3 := by
-      apply pow_le_pow_left₀ (by simp)
-      rw [← Real.rpow_natCast, Real.rpow_le_rpow_left_iff]
-      exact hN
-      simp only [Nat.one_lt_cast]
-      omega
-    _ ≤ (21 : ℝ) ^ n := by
-      rw [← Real.rpow_natCast, ← Real.rpow_mul (by simp), mul_comm]
-      nth_rewrite 1 [← Real.exp_log (x := n) (by simp only [Nat.cast_pos]; omega)]
-      have h2 : Real.log ↑n * (↑3 * (1 / 3 * Real.log 21 * ↑n / Real.log ↑n)) = Real.log 21 * ↑n := by
-        rw [← mul_assoc, mul_div, ← mul_assoc, ← mul_assoc]
-        simp only [one_div, isUnit_iff_ne_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
-          IsUnit.mul_inv_cancel_right]
-        rw [mul_rotate, ← mul_div, div_self, mul_one]
-        simp only [ne_eq, Real.log_eq_zero, Nat.cast_eq_zero, Nat.cast_eq_one, not_or]
-        norm_cast
-        simp only [not_false_eq_true, and_true]
-        constructor <;> omega
-      rw [← Real.exp_one_rpow, ← Real.rpow_mul (by exact Real.exp_nonneg 1)]
-      norm_cast
-      rw [h2, Real.rpow_mul (by exact Real.exp_nonneg 1), Real.exp_one_rpow, Real.exp_log (by norm_num)]
-      norm_cast
+theorem zeta3LinearForm_pos (n : ℕ) : 0 < zeta3LinearForm n :=
+  mul_pos (pow_pos (Nat.cast_pos.mpr (Nat.lcmUpto_pos n)) _) (JJ_pos n)
 
-theorem fun1_tendsto_zero : Filter.Tendsto (fun n ↦ ENNReal.ofReal (fun1 n)) Filter.atTop (nhds 0) := by
-  rw [ENNReal.tendsto_atTop_zero]
-  intro ε hε
-  if h : ε = ⊤ then simp [h]
-  else
-    delta fun1
-    rw [show ε = ENNReal.ofReal ε.toReal by simp [h]]
-    obtain ⟨N, hN⟩ := eventuallyN_of_le
-    obtain h := ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one (r := (ENNReal.ofReal (21 / 24 : ℝ)))
-      (by simp only [ENNReal.ofReal_lt_one]; norm_num)
-    rw [ENNReal.tendsto_atTop_zero] at h
-    specialize h (ε / (ENNReal.ofReal (2 * (∑' n : ℕ , 1 / ((n : ℝ)+ 1) ^ 3))))
-      (by simp only [one_div, gt_iff_lt, ENNReal.div_pos_iff, ne_eq, ENNReal.ofReal_ne_top,
-        not_false_eq_true, and_true]; aesop)
-    obtain ⟨N1, hN1⟩ := h
-    use N.max N1
-    intro n hn
-    rw [ENNReal.ofReal_le_ofReal_iff (by simp)]
-    suffices ↑(d (Finset.Icc 1 n)) ^ 3 * 2 * (1 / 24) ^ n * ∑' n : ℕ , 1 / ((n : ℝ) + 1) ^ 3 ≤ ε.toReal by
-      trans ↑(d (Finset.Icc 1 n)) ^ 3 * 2 * (1 / 24) ^ n * ∑' n : ℕ , 1 / ((n : ℝ) + 1) ^ 3
-      swap
-      exact this
-      rw [mul_assoc, mul_assoc]
-      apply mul_le_mul_of_nonneg_left _ (by simp)
-      linarith [JJ_upper n]
-    calc
-    _ ≤ 2 * (21 / 24 : ℝ) ^ n * (∑' n : ℕ , 1 / ((n : ℝ) + 1) ^ 3) := by
-      apply mul_le_mul_of_nonneg_right _ (by linarith[zeta_3_pos])
-      nth_rewrite 2 [mul_comm, div_eq_mul_one_div]
-      rw [mul_pow, ← mul_assoc]
-      apply mul_le_mul_of_nonneg_right _ (by positivity)
-      apply mul_le_mul_of_nonneg_left _ (by positivity)
-      exact hN n (le_of_max_le_left hn)
-    _ ≤ ε.toReal := by
-      specialize hN1 n (le_of_max_le_right hn)
-      rw [← ENNReal.ofReal_toReal_eq_iff.2 h, ← ENNReal.ofReal_div_of_pos (by linarith [zeta_3_pos]),
-        ← ENNReal.ofReal_pow (by norm_num), ENNReal.ofReal_le_ofReal_iff] at hN1
-      · rw [le_div_iff₀ (by linarith [zeta_3_pos])] at hN1
-        linarith
-      · suffices 0 <  ε.toReal / (2 * ∑' (n : ℕ), 1 / ((n : ℝ) + 1) ^ 3)by linarith
-        apply div_pos _ (by linarith [zeta_3_pos])
-        apply ENNReal.toReal_pos (by aesop) (by aesop)
+theorem zeta3LinearForm_tendsto_zero : Tendsto zeta3LinearForm atTop (nhds 0) := by
+  have h : Real.exp (3 : ℕ) < (21 : ℝ) := by
+    rw [← Real.exp_one_pow]
+    exact (pow_lt_pow_left₀ Real.exp_one_lt_d9 (Real.exp_pos _).le (by decide : (3 : ℕ) ≠ 0)).trans
+      (by norm_num)
+  have hp := tendsto_pow_atTop_nhds_zero_of_lt_one
+    (by norm_num : 0 ≤ (21 / 24 : ℝ)) (by norm_num)
+  let Z := ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ 3
+  have hlim : Tendsto (fun n : ℕ ↦ 2 * (21 / 24 : ℝ) ^ n * Z) atTop (nhds 0) := by
+    simpa only [mul_zero, zero_mul] using (hp.const_mul 2).mul_const Z
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
+    (Eventually.of_forall fun n ↦ (zeta3LinearForm_pos n).le) ?_
+  filter_upwards [Chebyshev.eventually_lcmUpto_pow_le h] with n hn
+  calc
+    zeta3LinearForm n ≤ (21 : ℝ) ^ n * (2 * (1 / 24) ^ n * Z) :=
+      mul_le_mul hn (JJ_upper n) (JJ_pos n).le (by positivity)
+    _ = 2 * (21 / 24 : ℝ) ^ n * Z := by rw [div_pow, div_pow, one_pow]; ring
 
-theorem zeta_3_irratoinal : ¬ ∃ r : ℚ , r = riemannZeta 3 := by
-  rw [zeta_eq_tsum_one_div_nat_add_one_cpow (by simp)]
-  simp_rw [← Complex.ofReal_natCast]
-  norm_cast
-  simp_rw [Nat.cast_pow, Nat.cast_add, Nat.cast_one]
-  by_contra! r
-  cases' r with r hr
-  let q := r.den
-  let hq := Rat.den_nz r
-  have prop1 := ENNReal.Tendsto.mul_const (b := (q : ENNReal)) (fun1_tendsto_zero) (by simp)
-  rw [zero_mul] at prop1
-  have prop2 : ∀ n : ℕ, fun1 n * q > 1/2 := by
-    suffices ∀ n : ℕ, fun1 n * q ≥ 1 by intro n; linarith [this n]
-    intro n
-    obtain ⟨a, b, h⟩ := linear_int n
-    have : fun1 n * q > 0 := by
-      delta fun1
-      rw [mul_comm, ← mul_assoc]
-      refine mul_pos ?_ (JJ_pos n)
-      norm_cast
-      apply mul_pos (by omega)
-      exact pow_pos (fin_d_neq_zero n) 3
-    rw [h, add_mul, mul_assoc, ← hr] at this ⊢
-    simp only [ge_iff_le, q] at this ⊢
-    norm_cast at this ⊢
-    rw [Rat.mul_den_eq_num] at this ⊢
-    norm_cast at this ⊢
-  rw [ENNReal.tendsto_atTop_zero] at prop1
-  specialize prop1 (1/2) (by simp)
-  simp only [one_div, Ico_mem_nhds_iff, Set.mem_Ioo, inv_pos, Nat.ofNat_pos, and_true, Set.mem_Ico,
-    Filter.eventually_top] at prop1
-  rw [← one_div] at prop1
-  simp only [Filter.eventually_atTop, ge_iff_le] at prop1
-  cases' prop1 with a ha
-  specialize prop2 (a + 1)
-  specialize ha (a + 1) (by simp)
-  rw [gt_iff_lt, ← ENNReal.ofReal_lt_ofReal_iff, ENNReal.ofReal_mul' (by simp)] at prop2
-  · suffices ENNReal.ofReal (fun1 (a + 1)) * ↑q < ENNReal.ofReal (fun1 (a + 1)) * ↑q by
-      simp only [mul_neg, eval_mul, one_div, eval_C, Function.iterate_succ, Function.comp_apply,
-      derivative_mul, derivative_X_pow, Nat.cast_add, Nat.cast_one, map_add, map_natCast, map_one,
-      add_tsub_cancel_right, iterate_map_add, eval_add, lt_self_iff_false] at this
-    rw [show ENNReal.ofReal ↑q = (q : ENNReal) by simp only [ENNReal.ofReal_natCast],
-      show ENNReal.ofReal (1 / 2) = 1 / 2 by rw [ENNReal.ofReal_div_of_pos (by norm_num)]; simp] at prop2
-    apply LE.le.trans_lt (b := (1 / 2 : ENNReal)) ha prop2
-  · apply mul_pos _ (by simp; omega)
-    apply mul_pos _ (JJ_pos (a + 1))
-    apply pow_pos
-    simp only [Nat.cast_pos]
-    exact fin_d_neq_zero (a + 1)
+/-- Apéry's theorem, expressed for the real zeta series. -/
+theorem irrational_zeta_three : Irrational (∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ 3) :=
+  irrational_of_tendsto_zero_of_mem_span_pair zeta3LinearForm_tendsto_zero
+    (Eventually.of_forall fun n ↦ (zeta3LinearForm_pos n).ne')
+    (Eventually.of_forall zeta3LinearForm_mem_span)
+
+/-- The real part of zeta at three is irrational. -/
+theorem irrational_riemannZeta_three_re : Irrational (riemannZeta 3).re := by
+  have h := riemannZeta.natCast_eq_ofReal_tsum (by decide : 1 < 3)
+  rw [Nat.cast_ofNat] at h
+  rw [h, Complex.ofReal_re]
+  exact irrational_zeta_three
+
+/-- The complex zeta value at three is not rational. -/
+theorem riemannZeta_three_not_rat : ¬ ∃ r : ℚ, r = riemannZeta 3 := by
+  rintro ⟨r, hr⟩
+  exact irrational_riemannZeta_three_re ⟨r, by simp [← hr]⟩

@@ -1,6 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
-
-
 
 noncomputable section
 
@@ -11,14 +15,13 @@ open scoped Bundle Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.Geometry
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [I.Boundaryless]
 
 theorem integrableOn_riemannianAreaDensity_of_metric_upper
-    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} (hu : Continuous u)
+    (g h : SmoothRiemannianMetric I M) {u : ℂ → M} (hu : Continuous u)
     {s : Set ℂ} (hi : IntegrableOn (riemannianAreaDensity g u) s) {c : ℝ} (hc : 0 < c)
-    (hgh : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ c * g.inner x v v) :
+    (hgh : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ c * g.inner x v v) :
     IntegrableOn (riemannianAreaDensity h u) s := by
   apply Integrable.mono' (hi.const_mul c) (measurable_riemannianAreaDensity h hu).aestronglyMeasurable
   exact Eventually.of_forall (fun z => by
@@ -27,13 +30,12 @@ theorem integrableOn_riemannianAreaDensity_of_metric_upper
 
 variable [T3Space M]
 
-
 theorem riemannianArea_metric_bounds
-    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} {C : ℝ≥0}
+    (g h : SmoothRiemannianMetric I M) {u : ℂ → M} {C : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
-    (hlo : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), a ^ 2 * g.inner x v v ≤ h.inner x v v)
-    (hhi : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ b ^ 2 * g.inner x v v)
+    (hlo : ∀ (x : M) (v : TangentSpace I x), a ^ 2 * g.inner x v v ≤ h.inner x v v)
+    (hhi : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ b ^ 2 * g.inner x v v)
     (s : Set ℂ) [IsFiniteMeasure (volume.restrict s)] :
     a ^ 2 * riemannianArea g u s ≤ riemannianArea h u s ∧
       riemannianArea h u s ≤ b ^ 2 * riemannianArea g u s := by
@@ -52,11 +54,11 @@ local instance metricComparisonDiskFiniteVolume : IsFiniteMeasure (volume.restri
   isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
 
 theorem riemannianDiskArea_metric_bounds
-    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : closedDisk → M} {C : ℝ≥0}
+    (g h : SmoothRiemannianMetric I M) {u : closedDisk → M} {C : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
-    (hlo : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), a ^ 2 * g.inner x v v ≤ h.inner x v v)
-    (hhi : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ b ^ 2 * g.inner x v v) :
+    (hlo : ∀ (x : M) (v : TangentSpace I x), a ^ 2 * g.inner x v v ≤ h.inner x v v)
+    (hhi : ∀ (x : M) (v : TangentSpace I x), h.inner x v v ≤ b ^ 2 * g.inner x v v) :
     a ^ 2 * riemannianDiskArea g u ≤ riemannianDiskArea h u ∧
       riemannianDiskArea h u ≤ b ^ 2 * riemannianDiskArea g u :=
   riemannianArea_metric_bounds g h (diskExtension_riemannian_lipschitz g hu) ha hb hlo hhi _

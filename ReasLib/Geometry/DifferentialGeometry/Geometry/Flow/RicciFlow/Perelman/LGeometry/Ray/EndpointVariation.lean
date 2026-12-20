@@ -1,10 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FirstVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+import ReasLib.Analysis.Calculus.ParametricIntervalIntegral
 
 set_option autoImplicit false
 
@@ -205,43 +211,43 @@ theorem contDiffOn_lRegularizedLagrangian_lRegularizedCurve
     simpa only [J, F, lRegularizedLagrangian] using hlag
   exact hcd.contDiffWithinAt
 
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve_integral
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (T : Real) (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z) :
-    HasFDerivAt (E := E)
-      (fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S T x W) 0 b)
-      (∫ s in (0 : Real)..b,
-        fderiv Real
-          (fun W : E ↦
-            lRegularizedLagrangian S T (fun r ↦ lRegularizedCurve S T x W r) s) Z) Z := by
-  obtain ⟨J, hJopen, hJconn, h0J, hbJ, hchosen⟩ :=
-    lRegularizedChosen_spec S T x Z hb
-  obtain ⟨V, hVopen, hZV, K, hKopen, hKconn, h0K, hbK,
-      _alpha, _halpha, hcurves⟩ :=
-    lRegularizedFamily_extend S hS T hJopen hJconn h0J hbJ hchosen
-  have hseg : Set.uIcc (0 : Real) b ⊆ K := by
-    simpa only [Set.uIcc_of_le hb0.le] using
-      hKconn.ordConnected.uIcc_subset h0K hbK
-  have hVK : V ×ˢ K ⊆ lRegularizedJointDom S T x := by
+/-- The action is smooth jointly in the launch velocity and upper endpoint
+throughout the full domain of the regularized curves. -/
+theorem contDiffOn_lRegularizedAction_lRegularizedCurve
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (T : ℝ) (x : M) :
+    ContDiffOn ℝ ∞ (fun q : E × ℝ =>
+      lRegularizedAction S T (lRegularizedCurve S T x q.1) 0 q.2)
+      (lRegularizedJointDom S T x) := by
+  apply intervalIntegral.contDiffOn_primitive
+    (contDiffOn_lRegularizedLagrangian_lRegularizedCurve S hS T x)
+    (lRegularizedJointDom_open S hS T x)
+  intro q hq t ht
+  obtain ⟨J, ho, hc, h0, hqJ, h⟩ := lRegularizedChosen_spec S T x q.1 hq
+  exact ⟨_, J, ho, hc, h0, hc.ordConnected.uIcc_subset h0 hqJ ht, h⟩
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+/-- Positive time changes the endpoint by a smooth square root. -/
+theorem contDiffOn_lRegularizedAction_lRegularizedCurve_sqrt
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (T : ℝ) (x : M) :
+    ContDiffOn ℝ ∞ (fun q : E × ℝ =>
+      lRegularizedAction S T (lRegularizedCurve S T x q.1) 0 (Real.sqrt q.2))
+      (lExpPosDom S T x) := by
+  have hpair : ContDiffOn ℝ ∞ (fun q : E × ℝ => (q.1, Real.sqrt q.2))
+      (lExpPosDom S T x) := by
     intro q hq
-    change q.2 ∈ lRegularizedDomain S T x q.1
-    exact ⟨fun s ↦ _alpha (q.1, s), K, hKopen, hKconn, h0K, hq.2,
-      hcurves q.1 hq.1⟩
-  have hlag : ContDiffOn Real 2
-      (fun q : E × Real ↦
-        lRegularizedLagrangian S T (fun s ↦ lRegularizedCurve S T x q.1 s) q.2)
-      (V ×ˢ K) :=
-    ((contDiffOn_lRegularizedLagrangian_lRegularizedCurve S hS T x).of_le (by
-      change (↑(2 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat)
-      exact WithTop.coe_le_coe.mpr le_top)).mono hVK
-  simpa only [lRegularizedAction] using
-    DifferentialGeometry.Analysis.Calculus.hasFDerivAt_paramInt
-      (f := fun W : E ↦ fun s : Real ↦
-        lRegularizedLagrangian S T (fun r ↦ lRegularizedCurve S T x W r) s)
-      V hVopen 0 b K hKopen hseg Z hZV (hlag.of_le (by norm_num))
+    have hpos : 0 < q.2 := hq.1
+    exact (contDiffAt_fst.prodMk ((Real.contDiffAt_sqrt hpos.ne').comp q
+      contDiffAt_snd)).contDiffWithinAt
+  exact (contDiffOn_lRegularizedAction_lRegularizedCurve S hS T x).comp hpair (fun _ h => h.2)
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
@@ -308,19 +314,18 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve
   have hb0 : 0 < b := Real.sqrt_pos.2 htau
   let A : E → Real := fun W ↦
     lRegularizedAction S T (lRegularizedCurve S T x W) 0 b
-  let Lint : E →L[Real] Real :=
-    ∫ s in (0 : Real)..b,
-      fderiv Real
-        (fun W : E ↦
-          lRegularizedLagrangian S T (fun r ↦ lRegularizedCurve S T x W r) s) Z
+  let Lint := fderiv Real A (show E from Z)
   let endMap : E → M := fun W ↦ lExp S T x W tau
   let L : E →L[Real] Real :=
     ((S.base.metric (T - tau)).inner (lExp S T x Z tau)
       (lVelocity (I := I) (lRegularizedCurve S T x Z) b)).comp
         (mfderiv (modelWithCornersSelf Real E) I endMap Z)
   have hInt : HasFDerivAt A Lint Z := by
-    simpa only [A, Lint, b] using
-      hasFDerivAt_lRegularizedAction_lRegularizedCurve_integral S hS T x Z hb0 hb
+    have hmem : ((show E from Z), b) ∈ lRegularizedJointDom S T x := hb
+    have hreg := (contDiffOn_lRegularizedAction_lRegularizedCurve S hS T x).contDiffAt
+      ((lRegularizedJointDom_open S hS T x).mem_nhds hmem)
+    exact (hreg.comp (show E from Z) (contDiffAt_id.prodMk contDiffAt_const)).differentiableAt
+      (by simp) |>.hasFDerivAt
   have hL : Lint = L := by
     ext Y
     obtain ⟨J, hJopen, hJconn, h0J, hbJ, hchosen⟩ :=
@@ -565,122 +570,13 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve_sqrt
   rcases (mem_lExpPosDom S T x Z tau).1 hdom with
     ⟨htau, _htime, hb⟩
   let b : Real := Real.sqrt tau
-  have hb0 : 0 < b := Real.sqrt_pos.2 htau
   obtain ⟨J, hJopen, hJconn, h0J, hbJ, hchosen⟩ :=
     lRegularizedChosen_spec S T x Z hb
-  obtain ⟨V, hVopen, hZV, K, hKopen, hKconn, h0K, hbK,
-      _alpha, _halpha, hcurves⟩ :=
-    lRegularizedFamily_extend S hS T hJopen hJconn h0J hbJ hchosen
-  obtain ⟨rho, a, d, ha0, hbd, hrho, hrho_id, _hrhoDeriv, hrhoK⟩ :=
-    DifferentialGeometry.exists_smooth_time_clamp_range_subset
-      hKopen hb0 (hKconn.ordConnected.out h0K hbK)
-  have hd0 : 0 < d := hb0.trans hbd
-  let U : Set (E × Real) := V ×ˢ Set.Ioo 0 (d ^ 2)
-  have hUopen : IsOpen U := hVopen.prod (isOpen_Ioo)
-  have htauD : tau < d ^ 2 := by
-    rw [← Real.sq_sqrt htau.le]
-    nlinarith
-  have hpU : (Z, tau) ∈ U := ⟨hZV, htau, htauD⟩
-  let G : (E × Real) → Real → Real := fun p u ↦
-    Real.sqrt p.2 *
-      lRegularizedLagrangian S T (lRegularizedCurve S T x p.1)
-        (rho (Real.sqrt p.2 * u))
-  have hlag : ContDiffOn Real 2
-      (fun q : E × Real ↦
-        lRegularizedLagrangian S T (fun s ↦ lRegularizedCurve S T x q.1 s) q.2)
-      (V ×ˢ K) := by
-    apply ((contDiffOn_lRegularizedLagrangian_lRegularizedCurve S hS T x).of_le (by
-      change (↑(2 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat)
-      exact WithTop.coe_le_coe.mpr le_top)).mono
-    intro q hq
-    change q.2 ∈ lRegularizedDomain S T x q.1
-    exact ⟨fun s ↦ _alpha (q.1, s), K, hKopen, hKconn, h0K, hq.2,
-      hcurves q.1 hq.1⟩
-  have hG : ContDiffOn Real 2
-      (fun q : (E × Real) × Real ↦ G q.1 q.2)
-      (U ×ˢ Set.univ) := by
-    intro q hq
-    have hp2 : ContDiffAt Real 2
-        (fun r : (E × Real) × Real ↦ r.1.2) q :=
-      contDiffAt_snd.comp q contDiffAt_fst
-    have hsqrt : ContDiffAt Real 2
-        (fun r : (E × Real) × Real ↦ Real.sqrt r.1.2) q :=
-      hp2.sqrt hq.1.2.1.ne'
-    have hscaled : ContDiffAt Real 2
-        (fun r : (E × Real) × Real ↦ Real.sqrt r.1.2 * r.2) q :=
-      hsqrt.mul contDiffAt_snd
-    have h2inf : (↑(2 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat) :=
-      WithTop.coe_le_coe.mpr le_top
-    have hrho2 : ContDiff Real 2 rho := hrho.of_le h2inf
-    have hrhoAt : ContDiffAt Real 2
-        (fun r : (E × Real) × Real ↦ rho (Real.sqrt r.1.2 * r.2)) q :=
-      hrho2.contDiffAt.comp q hscaled
-    have hfirst : ContDiffAt Real 2
-        (fun r : (E × Real) × Real ↦ r.1.1) q :=
-      contDiffAt_fst.comp q contDiffAt_fst
-    have hpair : ContDiffAt Real 2
-        (fun r : (E × Real) × Real ↦
-          (r.1.1, rho (Real.sqrt r.1.2 * r.2))) q :=
-      hfirst.prodMk hrhoAt
-    have hpairMem :
-        (q.1.1, rho (Real.sqrt q.1.2 * q.2)) ∈ V ×ˢ K :=
-      ⟨hq.1.1, hrhoK _⟩
-    have hlagAt : ContDiffAt Real 2
-        (fun r : E × Real ↦
-          lRegularizedLagrangian S T (fun s ↦ lRegularizedCurve S T x r.1 s) r.2)
-        (q.1.1, rho (Real.sqrt q.1.2 * q.2)) :=
-      hlag.contDiffAt ((hVopen.prod hKopen).mem_nhds hpairMem)
-    have hcomp := hlagAt.comp q hpair
-    have h := (hsqrt.mul hcomp).contDiffWithinAt (s := U ×ˢ Set.univ)
-    change ContDiffWithinAt Real 2
-      (fun r : (E × Real) × Real ↦ G r.1 r.2) (U ×ˢ Set.univ) q at h
-    exact h
-  have hInt :=
-    DifferentialGeometry.Analysis.Calculus.hasFDerivAt_paramInt
-      G U hUopen 0 1 Set.univ isOpen_univ
-      (by simp only [Set.uIcc_of_le zero_le_one, Set.subset_univ])
-      (Z, tau) hpU (hG.of_le (by norm_num))
   let A : E × Real → Real := fun p ↦
     lRegularizedAction S T (lRegularizedCurve S T x p.1) 0 (Real.sqrt p.2)
-  have hEq : A =ᶠ[nhds (Z, tau)]
-      fun p : E × Real ↦ ∫ u in (0 : Real)..1, G p u := by
-    filter_upwards [hUopen.mem_nhds hpU] with p hp
-    have hbp0 : 0 < Real.sqrt p.2 := Real.sqrt_pos.2 hp.2.1
-    have hbpd : Real.sqrt p.2 < d :=
-      (Real.sqrt_lt' hd0).2 hp.2.2
-    have hclamp : Set.EqOn
-        (fun u : Real ↦ rho (Real.sqrt p.2 * u))
-        (fun u : Real ↦ Real.sqrt p.2 * u) (Set.Icc 0 1) := by
-      intro u hu
-      apply hrho_id
-      constructor
-      · exact ha0.le.trans (mul_nonneg hbp0.le hu.1)
-      · exact (mul_le_of_le_one_right hbp0.le hu.2).trans hbpd.le
-    have hcongr :
-        (∫ u in (0 : Real)..1, G p u) =
-          ∫ u in (0 : Real)..1,
-            Real.sqrt p.2 *
-              lRegularizedLagrangian S T (lRegularizedCurve S T x p.1)
-                (Real.sqrt p.2 * u) := by
-      apply intervalIntegral.integral_congr
-      intro u hu
-      have hu' : u ∈ Set.Icc (0 : Real) 1 := by
-        simpa only [Set.uIcc_of_le zero_le_one] using hu
-      have hru := hclamp hu'
-      change rho (Real.sqrt p.2 * u) = Real.sqrt p.2 * u at hru
-      simp only [G]
-      rw [hru]
-    change lRegularizedAction S T (lRegularizedCurve S T x p.1) 0 (Real.sqrt p.2) = _
-    rw [hcongr]
-    simp only [lRegularizedAction]
-    simpa only [smul_eq_mul, zero_mul, one_mul, mul_zero, mul_one,
-      intervalIntegral.integral_const_mul] using
-      (intervalIntegral.smul_integral_comp_mul_left
-        (a := (0 : Real)) (b := (1 : Real))
-        (fun s : Real ↦ lRegularizedLagrangian S T (lRegularizedCurve S T x p.1) s)
-        (Real.sqrt p.2)).symm
   have hA : DifferentiableAt Real A (Z, tau) :=
-    (hInt.congr_of_eventuallyEq hEq).differentiableAt
+    ((contDiffOn_lRegularizedAction_lRegularizedCurve_sqrt S hS T x).contDiffAt
+      ((lExpPosDom_open S hS T x).mem_nhds hdom)).differentiableAt (by simp)
   let Lz : E →L[Real] Real :=
     ((S.base.metric (T - tau)).inner (lExp S T x Z tau)
       (lVelocity (I := I) (lRegularizedCurve S T x Z) b)).comp
@@ -701,22 +597,20 @@ theorem hasFDerivAt_lRegularizedAction_lRegularizedCurve_sqrt
   have hZeq := hZslice.unique hZgiven
   let lag : Real → Real := fun s ↦
     lRegularizedLagrangian S T (lRegularizedCurve S T x Z) s
-  have hlagK : ContinuousOn lag K := by
-    have hzV : z ∈ V := by
-      with_unfolding_all exact hZV
-    have hcomp := hlag.continuousOn.comp
-      (continuousOn_const.prodMk continuousOn_id)
-      (fun s hs ↦ ⟨hzV, hs⟩)
-    change ContinuousOn lag K at hcomp
+  have hlagK : ContinuousOn lag J := by
+    have hmap : Set.MapsTo (fun s : ℝ => (z, s)) J (lRegularizedJointDom S T x) :=
+      fun _ hs => ⟨_, J, hJopen, hJconn, h0J, hs, hchosen⟩
+    have hcomp := (contDiffOn_lRegularizedLagrangian_lRegularizedCurve S hS T x).continuousOn.comp
+      (continuousOn_const.prodMk continuousOn_id) hmap
+    change ContinuousOn lag J at hcomp
     exact hcomp
-  have hseg : Set.uIcc (0 : Real) b ⊆ K := by
-    simpa only [b] using hKconn.ordConnected.uIcc_subset h0K hbK
+  have hseg : Set.uIcc (0 : Real) b ⊆ J := hJconn.ordConnected.uIcc_subset h0J hbJ
   have hupper : HasDerivAt
       (fun r : Real ↦ ∫ s in (0 : Real)..r, lag s) (lag b) b :=
     intervalIntegral.integral_hasDerivAt_right
       ((hlagK.mono hseg).intervalIntegrable)
-      (hlagK.stronglyMeasurableAtFilter hKopen b hbK)
-      (hlagK.continuousAt (hKopen.mem_nhds hbK))
+      (hlagK.stronglyMeasurableAtFilter hJopen b hbJ)
+      (hlagK.continuousAt (hJopen.mem_nhds hbJ))
   have htime : HasDerivAt (fun r : Real ↦ A (Z, r)) c tau := by
     have hcomp := hupper.comp tau (Real.hasDerivAt_sqrt htau.ne')
     have hfun :

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.UniformBounds
 
 set_option autoImplicit false
@@ -62,10 +68,10 @@ private theorem exists_lowRealize_at
       have hmul := (le_div_iff₀ (by positivity : 0 < 2 * C)).mp hCP
       nlinarith
     have hTradius :
-        ‖smoothCcToTensorHs (I := I) (M := M) g
+        ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) T‖ ≤ delta * D0.radius / 2 := by
       exact hT.trans (min_le_left _ _)
-    have hcoeff : C * ‖smoothCcToTensorHs (I := I) (M := M) g
+    have hcoeff : C * ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) T‖ ≤ delta := by
       calc
         _ ≤ C * (delta * D0.radius / 2) :=
@@ -137,7 +143,7 @@ theorem exists_lowBounds_at
   · intro g hEq hjet
     have hreal := hRD.realize g hEq hjet
     have hrealQ : ∀ T : SmoothCcTensor g 0 2,
-        ‖smoothCcToTensorHs (I := I) (M := M) g
+        ‖ccTensorToHs (I := I) (M := M) g 2
             (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
           gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g T) RD.threshold :=
@@ -153,7 +159,7 @@ theorem exists_lowBounds_at
     have hzero0 := zero_order_nonlinearity_bound_of_uniform_parameters (I := I) (M := M) hZD g hEq hjet
       hRD.threshold_lt hCtop hB1Q hrho hRD.radius_pos hreal hcore'
     have hrealK : ∀ T : SmoothCcTensor g 0 2,
-        ‖smoothCcToTensorHs (I := I) (M := M) g
+        ‖ccTensorToHs (I := I) (M := M) g 2
             (((1 : ℕ) : ℝ) + 1) T‖ ≤ K.realize →
           gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g T) K.threshold := by

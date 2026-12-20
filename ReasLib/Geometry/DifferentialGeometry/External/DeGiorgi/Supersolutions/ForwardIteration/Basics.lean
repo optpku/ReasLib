@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Supersolutions.RegularizationSupport
@@ -20,40 +27,25 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => AmbientSpace d
 local notation "μhalf" => (volume.restrict (Metric.ball (0 : E) (1 / 2 : ℝ)))
 
-/-- Forward low-power energy bound for `η · u^{p/2}` where `p ∈ (0,1)`.
-
-This is the analogue of `superPowerCutoff_energy_bound` for positive powers
-of `u` (not `u⁻¹`). The Caccioppoli inequality gives `(1-p)` in the denominator
-instead of `(1+p)`.
-
-The proof is the same test-function computation as the inverse case but with
-`p ↦ -p` substitution. When `p ∈ (-1,0)` in the general formula, we get
-`u^{-(-p)/2} = u^{p/2}` and `1 + (-p) = 1 - p`. -/
+/-- The cutoff for a signed power of the absolute value. -/
 noncomputable def superPowerCutoffFwd
     (η u : E → ℝ) (p : ℝ) : E → ℝ :=
   fun x => η x * |u x| ^ (p / 2)
 
 omit [NeZero d] in
+theorem superPowerCutoff_eq_fwd_neg (η u : E → ℝ) (p : ℝ) :
+    superPowerCutoff η u p = superPowerCutoffFwd η u (-p) := by
+  funext x
+  simp only [superPowerCutoff, superPowerCutoffFwd, abs_inv, Real.inv_rpow (abs_nonneg _),
+    neg_div, Real.rpow_neg (abs_nonneg _)]
+
+omit [NeZero d] in
+@[deprecated_arg hu_pos _hu_pos (since := "2026-12-15")]
 theorem superPowerCutoff_neg_eq_fwd
     {u η : E → ℝ} {p : ℝ}
-    (hu_pos : ∀ x, 0 < u x) :
+    (_hu_pos : ∀ x, 0 < u x) :
     superPowerCutoff (d := d) η u (-p) = superPowerCutoffFwd (d := d) η u p := by
-  funext x
-  have hux_pos : 0 < u x := hu_pos x
-  have hux_inv_pos : 0 < (u x)⁻¹ := inv_pos.mpr hux_pos
-  have hpow :
-      |(u x)⁻¹| ^ (-p / 2 : ℝ) = |u x| ^ (p / 2) := by
-    rw [abs_of_pos hux_inv_pos, abs_of_pos hux_pos]
-    rw [show (-p / 2 : ℝ) = -(p / 2) by ring, Real.rpow_neg hux_inv_pos.le]
-    rw [Real.inv_rpow hux_pos.le]
-    simp
-  calc
-    superPowerCutoff (d := d) η u (-p) x
-        = η x * |(u x)⁻¹| ^ (-p / 2 : ℝ) := by
-            simp [superPowerCutoff]
-    _ = η x * |u x| ^ (p / 2) := by rw [hpow]
-    _ = superPowerCutoffFwd (d := d) η u p x := by
-          simp [superPowerCutoffFwd]
+  rw [superPowerCutoff_eq_fwd_neg, neg_neg]
 
 theorem exists_forward_iteration_depth
     (hd : 2 < (d : ℝ))

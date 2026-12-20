@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Tensor.BilinearForm.HamiltonBlock.Reaction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ExactBlockEvolution
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.CurvatureBlock
@@ -491,53 +498,6 @@ def hamiltonCoordinateTwoForm
     (a b : Idx) : Real :=
   U (vec2 (I := I) (basis a) (basis b))
 
-private theorem sum_fin_three_fun {A : Type*} [Fintype A]
-    {B : Type*} [AddCommMonoid B] (F : (Fin 3 -> A) -> B) :
-    (∑ slots : Fin 3 -> A, F slots) =
-      ∑ a, ∑ b, ∑ c, F ![a, b, c] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 2]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [Tensor0SBundle.sum_fin_succ_fun 1]
-  apply Finset.sum_congr rfl
-  intro b _
-  rw [Tensor0SBundle.sum_fin_one_fun]
-  apply Finset.sum_congr rfl
-  intro c _
-  congr 1
-  funext i
-  fin_cases i <;> rfl
-
-private theorem sum_fin_two_fun {A : Type*} [Fintype A]
-    {B : Type*} [AddCommMonoid B] (F : (Fin 2 -> A) -> B) :
-    (∑ slots : Fin 2 -> A, F slots) =
-      ∑ a, ∑ b, F ![a, b] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 1]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [Tensor0SBundle.sum_fin_one_fun]
-  apply Finset.sum_congr rfl
-  intro b _
-  congr 1
-  funext i
-  fin_cases i <;> rfl
-
-private theorem sum_fin_four_fun {A : Type*} [Fintype A]
-    {B : Type*} [AddCommMonoid B] (F : (Fin 4 -> A) -> B) :
-    (∑ slots : Fin 4 -> A, F slots) =
-      ∑ a, ∑ b, ∑ c, ∑ d, F ![a, b, c, d] := by
-  rw [Tensor0SBundle.sum_fin_succ_fun 3]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [sum_fin_three_fun]
-  apply Finset.sum_congr rfl
-  intro b _
-  apply Finset.sum_congr rfl
-  intro c _
-  apply Finset.sum_congr rfl
-  intro d _
-  rfl
-
 theorem hamiltonQuadraticAt_eq_hamiltonBlockQuadratic
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     [FiniteDimensional Real E]
@@ -566,11 +526,11 @@ theorem hamiltonQuadraticAt_eq_hamiltonBlockQuadratic
   rw [hamiltonQuadraticAt, curvatureBlock_eq_sum g R U U basis hinv,
     DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 3 basis hinv,
     DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 2 basis hinv]
-  rw [sum_fin_four_fun]
+  rw [Fintype.sum_fin_four]
   rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm]
   unfold hamiltonQuadraticForm
   simp only [component0S_apply]
-  rw [sum_fin_three_fun, sum_fin_two_fun]
+  rw [Fintype.sum_fin_three, Fintype.sum_fin_two]
   have hPprod (a b c : A) :
       (U.toTensor0S.product W) (fun i => basis (![a, b, c] i)) =
         U ![basis a, basis b] * W ![basis c] := by

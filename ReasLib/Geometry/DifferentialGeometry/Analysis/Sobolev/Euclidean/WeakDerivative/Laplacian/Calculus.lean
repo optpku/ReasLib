@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.DifferenceQuotient.LocalBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Cutoff
@@ -67,7 +73,7 @@ theorem integral_laplacian_mul_cutoff_eq_of_hasWeakDiv
     hasWeakPartialDeriv_mul_cutoff_univ hΩ hu.memLp (hu.weakGrad_component_memLp j) j
       (hu.isWeakGrad j) (hD j) (hDc j) (hDs j)
   have hdivQ : DeGiorgi.HasWeakDiv B Q univ :=
-    DeGiorgi.hasWeakDiv_of_hasWeakPartialDeriv
+    DeGiorgi.hasWeakDiv_sum_of_hasWeakPartialDeriv (G := fun j x => H x j)
       (fun j => (hQ j).locallyIntegrable (by norm_num))
       (fun j => (hH j).locallyIntegrable (by norm_num)) hparts
   have hdivPQ := hdivP.add hdivQ
@@ -129,7 +135,7 @@ theorem hasWeakDiv_partial_of_contDiffOn
     have hc := ((hD j).continuousOn_fderiv_of_isOpen hΩ le_rfl).clm_apply
       (continuousOn_const (c := EuclideanSpace.single l 1))
     exact hc.locallyIntegrableOn hΩ.measurableSet
-  have hh := hdiv.comm_of_locallyIntegrableOn (hasWeakPartialDeriv_of_contDiffOn hΩ hf l)
+  have hh := hdiv.comm (hasWeakPartialDeriv_of_contDiffOn hΩ hf l)
     hparts hF hG
   apply hh.congr_ae EventuallyEq.rfl
   filter_upwards [ae_restrict_mem hΩ.measurableSet] with x hx

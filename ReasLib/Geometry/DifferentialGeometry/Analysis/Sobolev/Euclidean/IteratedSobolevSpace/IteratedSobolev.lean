@@ -1,4 +1,11 @@
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.PositivePartPrelude
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 
@@ -48,6 +55,46 @@ theorem chosenWeakPartialOrZero_of_not_mem
   classical
   unfold chosenWeakPartialOrZero
   simp only [dite_eq_right h]
+
+/-- The chosen partial derivative always belongs to Lᵖ. Outside the Sobolev
+space the defining fallback is zero. -/
+theorem chosenWeakPartialOrZero_memLp {p : ℝ≥0∞} {Ω : Set E} (i : Fin d) (u : E → ℝ) :
+    MemLp (chosenWeakPartialOrZero p i u Ω) p (volume.restrict Ω) := by
+  by_cases h : DeGiorgi.MemW1p p u Ω
+  · exact chosenWeakPartialOrZero_memLp_of_mem h i
+  · rw [chosenWeakPartialOrZero_of_not_mem h i]
+    exact MemLp.zero
+
+/-- Uniqueness identifies the selected partial with any locally integrable witness. -/
+theorem chosenWeakPartialOrZero_ae_eq_of_isWeak
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
+    {u g : E → ℝ} (hu : DeGiorgi.MemW1p p u Ω) {i : Fin d}
+    (hg : LocallyIntegrable g (volume.restrict Ω)) (hweak : DeGiorgi.HasWeakPartialDeriv i g u Ω) :
+    chosenWeakPartialOrZero p i u Ω =ᵐ[volume.restrict Ω] g :=
+  DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ
+    (chosenWeakPartialOrZero_isWeakPartial_of_mem hu i) hweak
+    ((chosenWeakPartialOrZero_memLp_of_mem hu i).locallyIntegrable hp) hg
+
+theorem chosenWeakPartial_smooth_ae_eq
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ_open : IsOpen Ω)
+    {ψ : E → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
+    (hψ_W : DeGiorgi.MemW1p p ψ Ω) (i : Fin d) :
+    chosenWeakPartialOrZero p i ψ Ω
+      =ᵐ[volume.restrict Ω]
+      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) := by
+  refine chosenWeakPartialOrZero_ae_eq_of_isWeak hp hΩ_open hψ_W ?_
+    (DeGiorgi.HasWeakPartialDeriv.of_contDiff hΩ_open (hψ_smooth.of_le (by norm_cast)))
+  exact ((hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const).locallyIntegrable
+    |>.mono_measure Measure.restrict_le_self
+
+/-- A compactly supported smooth field has its classical partial as selected weak
+partial on every open set, even across the boundary of its support. -/
+theorem chosenWeakPartial_smooth_compact_ae_eq
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
+    {ψ : E → ℝ} (hs : ContDiff ℝ (⊤ : ℕ∞) ψ) (hc : HasCompactSupport ψ) (i : Fin d) :
+    chosenWeakPartialOrZero p i ψ Ω =ᵐ[volume.restrict Ω]
+      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) :=
+  chosenWeakPartial_smooth_ae_eq hp hΩ hs (DeGiorgi.MemW1p.of_contDiff_hasCompactSupport hΩ hs hc) i
 
 def MemWkp : ℕ → ℝ≥0∞ → (E → ℝ) → Set E → Prop
   | 0,     p, u, Ω => MemLp u p (volume.restrict Ω)
@@ -137,33 +184,63 @@ lemma iterWeakPartial_succ
       iterWeakPartial p j (fun i : Fin j => α i.succ)
         (chosenWeakPartialOrZero p (α 0) u Ω) Ω := rfl
 
+/-- Read an iterated weak partial from the last index instead of the first. -/
+theorem iterWeakPartial_succ_last (p : ℝ≥0∞) (j : ℕ) (α : Fin (j + 1) → Fin d)
+    (u : E → ℝ) (Ω : Set E) :
+    iterWeakPartial p (j + 1) α u Ω =
+      chosenWeakPartialOrZero p (α (Fin.last j)) (iterWeakPartial p j (Fin.init α) u Ω) Ω := by
+  induction j generalizing u with
+  | zero => rfl
+  | succ j ih =>
+    rw [iterWeakPartial_succ, ih, iterWeakPartial_succ]
+    rfl
+
+theorem MemWkp.iterWeakPartial_mem
+    {k j : ℕ} {p : ℝ≥0∞} {Ω : Set E} {u : E → ℝ}
+    (hu : MemWkp (k + j) p u Ω) (α : Fin j → Fin d) :
+    MemWkp k p (iterWeakPartial p j α u Ω) Ω := by
+  induction j generalizing u with
+  | zero => simpa only [Nat.add_zero, iterWeakPartial_zero] using hu
+  | succ j ih =>
+    rw [iterWeakPartial_succ]
+    exact ih (hu.chosenWeakPartial_mem (α 0)) (fun i => α i.succ)
+
+/-- Iterating the selected partial is always defined on Lᵖ. -/
+theorem iterWeakPartial_memLp_of_memLp {m : ℕ} {p : ℝ≥0∞} {u : E → ℝ} {Ω : Set E}
+    (hu : MemLp u p (volume.restrict Ω)) (α : Fin m → Fin d) :
+    MemLp (iterWeakPartial p m α u Ω) p (volume.restrict Ω) := by
+  cases m with
+  | zero => exact hu
+  | succ =>
+    rw [iterWeakPartial_succ_last]
+    exact chosenWeakPartialOrZero_memLp _ _
+
+/-- Recover the full Sobolev order from the derivatives at a fixed order.
+No regularity of the intermediate derivatives needs to be supplied separately. -/
+theorem MemWkp.of_iterWeakPartial_mem {k m : ℕ} {p : ℝ≥0∞} {u : E → ℝ} {Ω : Set E}
+    (hu : MemWkp m p u Ω) (ht : ∀ α : Fin m → Fin d, MemWkp k p (iterWeakPartial p m α u Ω) Ω) :
+    MemWkp (k + m) p u Ω := by
+  induction m generalizing u with
+  | zero => exact ht Fin.elim0
+  | succ m ih =>
+    refine (MemWkp_succ ..).mpr ⟨hu.memW1p, fun i => ih (hu.chosenWeakPartial_mem i) ?_⟩
+    intro α
+    simpa only [iterWeakPartial_succ, Fin.cons_zero, Fin.cons_succ] using ht (Fin.cons i α)
+
 theorem iterWeakPartial_memLp_of_memWkp
     {j : ℕ} {p : ℝ≥0∞} {u : E → ℝ} {Ω : Set E}
     (h : MemWkp (d := d) j p u Ω) (α : Fin j → Fin d) :
     MemLp (iterWeakPartial (d := d) p j α u Ω) p (volume.restrict Ω) := by
-  induction j generalizing u with
-  | zero =>
-      simpa [iterWeakPartial_zero] using h
-  | succ j ih =>
-      rw [iterWeakPartial_succ]
-      exact ih (h.chosenWeakPartial_mem (α 0)) (fun i : Fin j => α i.succ)
+  exact ((show MemWkp (0 + j) p u Ω by simpa using h).iterWeakPartial_mem α).memLp
 
+@[deprecated_arg hΩ _hΩ (since := "2026-12-15")]
 theorem hasWeakPartialDeriv_congr_ae
-    {Ω : Set E} (hΩ : IsOpen Ω)
+    {Ω : Set E} (_hΩ : IsOpen Ω)
     (i : Fin d) {g u v : E → ℝ}
     (huv : u =ᵐ[volume.restrict Ω] v)
     (h : DeGiorgi.HasWeakPartialDeriv i g u Ω) :
     DeGiorgi.HasWeakPartialDeriv i g v Ω := by
-  let _ := hΩ
-  intro φ hφ_smooth hφ_support hφ_sub
-  have h_ae :
-      (fun x : E => v x * (fderiv ℝ φ x) (EuclideanSpace.single i 1))
-        =ᵐ[volume.restrict Ω]
-      (fun x : E => u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1)) := by
-    filter_upwards [huv.symm] with x hx
-    simp [hx]
-  rw [integral_congr_ae h_ae]
-  exact h φ hφ_smooth hφ_support hφ_sub
+  exact h.congr_ae huv Filter.EventuallyEq.rfl
 
 theorem MemW1p_congr_ae
     {p : ℝ≥0∞} {Ω : Set E} (hΩ : IsOpen Ω)
@@ -189,15 +266,9 @@ theorem chosenWeakPartialOrZero_ae_congr
   classical
   by_cases hu : DeGiorgi.MemW1p p u Ω
   · have hv : DeGiorgi.MemW1p p v Ω := (MemW1p_congr_ae hΩ huv).mp hu
-    have hPu := chosenWeakPartialOrZero_isWeakPartial_of_mem hu i
-    have hPv := chosenWeakPartialOrZero_isWeakPartial_of_mem hv i
-    have hPv_u : DeGiorgi.HasWeakPartialDeriv i (chosenWeakPartialOrZero p i v Ω) u Ω :=
-      hasWeakPartialDeriv_congr_ae hΩ i huv.symm hPv
-    have hLpu : LocallyIntegrable (chosenWeakPartialOrZero p i u Ω) (volume.restrict Ω) :=
-      (chosenWeakPartialOrZero_memLp_of_mem hu i).locallyIntegrable hp
-    have hLpv : LocallyIntegrable (chosenWeakPartialOrZero p i v Ω) (volume.restrict Ω) :=
-      (chosenWeakPartialOrZero_memLp_of_mem hv i).locallyIntegrable hp
-    exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ hPu hPv_u hLpu hLpv
+    exact chosenWeakPartialOrZero_ae_eq_of_isWeak hp hΩ hu
+      ((chosenWeakPartialOrZero_memLp_of_mem hv i).locallyIntegrable hp)
+      ((chosenWeakPartialOrZero_isWeakPartial_of_mem hv i).congr_ae huv.symm Filter.EventuallyEq.rfl)
   · have hv : ¬ DeGiorgi.MemW1p p v Ω := fun hv => hu ((MemW1p_congr_ae hΩ huv).mpr hv)
     rw [chosenWeakPartialOrZero_of_not_mem hu, chosenWeakPartialOrZero_of_not_mem hv]
 
@@ -231,44 +302,56 @@ theorem MemWkp.of_weakGrad_memWkp
   intro i
   have hae : chosenWeakPartialOrZero p i u Ω =ᵐ[volume.restrict Ω]
       (fun x => hu.weakGrad x i) :=
-    DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ
-      (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p i) (hu.isWeakGrad i)
-      ((chosenWeakPartialOrZero_memLp_of_mem hu.memW1p i).locallyIntegrable hp)
-      ((hu.weakGrad_component_memLp i).locallyIntegrable hp)
+    chosenWeakPartialOrZero_ae_eq_of_isWeak hp hΩ hu.memW1p
+      ((hu.weakGrad_component_memLp i).locallyIntegrable hp) (hu.isWeakGrad i)
   exact (MemWkp_congr_ae hp hΩ hae).mpr (hgrad i)
+
+/-- Smooth fields of compact support have Sobolev regularity of every order
+on any open set. There is no zero-trace condition here. -/
+theorem MemWkp.of_contDiff_hasCompactSupport
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω) {ψ : E → ℝ}
+    (hs : ContDiff ℝ (⊤ : ℕ∞) ψ) (hc : HasCompactSupport ψ) (k : ℕ) :
+    MemWkp k p ψ Ω := by
+  induction k generalizing ψ with
+  | zero => exact (hs.continuous.memLp_of_hasCompactSupport hc).restrict Ω
+  | succ k ih =>
+    let hw := (DeGiorgi.MemW1pWitness.ofContDiffHasCompactSupport (p := p) hs hc).restrict
+      hΩ (Set.subset_univ Ω)
+    refine MemWkp.of_weakGrad_memWkp hp hΩ hw fun i => ?_
+    exact ih ((hs.fderiv_right (m := (⊤ : ℕ∞)) (by simp)).clm_apply contDiff_const)
+      (hc.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i (1 : ℝ)))
+
+theorem chosenWeakPartialOrZero_ae_zero_on {p : ℝ≥0∞} (hp : 1 ≤ p)
+    {Ω V : Set E} (hV : IsOpen V) (hVΩ : V ⊆ Ω)
+    {u : E → ℝ} (hu : u =ᵐ[volume.restrict V] (fun _ => 0)) (i : Fin d) :
+    chosenWeakPartialOrZero p i u Ω =ᵐ[volume.restrict V] (fun _ => 0) := by
+  classical
+  by_cases hW : DeGiorgi.MemW1p p u Ω
+  · exact (chosenWeakPartialOrZero_isWeakPartial_of_mem hW i).ae_zero_on hV hVΩ
+      (locallyIntegrableOn_of_locallyIntegrable_restrict
+        (((chosenWeakPartialOrZero_memLp_of_mem hW i).mono_measure
+          (Measure.restrict_mono hVΩ le_rfl)).locallyIntegrable hp)) hu
+  · rw [chosenWeakPartialOrZero_of_not_mem hW]
+    exact Filter.Eventually.of_forall (fun _ => rfl)
 
 theorem chosenWeakPartialOrZero_ae_zero_of_ae_zero
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
     {u : E → ℝ} (hu_ae : u =ᵐ[volume.restrict Ω] (fun _ => 0))
     (i : Fin d) :
     chosenWeakPartialOrZero p i u Ω =ᵐ[volume.restrict Ω] (fun _ : E => (0 : ℝ)) := by
-  classical
-  by_cases hW : DeGiorgi.MemW1p p u Ω
-  · have h_zero_is_weak : DeGiorgi.HasWeakPartialDeriv i (fun _ : E => (0 : ℝ)) u Ω := by
-      intro φ hφ hφ_support hφ_sub
-      have h_ae_lhs :
-          (fun x : E => u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1))
-            =ᵐ[volume.restrict Ω]
-          (fun x : E => 0 * (fderiv ℝ φ x) (EuclideanSpace.single i 1)) := by
-        filter_upwards [hu_ae] with x hx
-        simp [hx]
-      have hLHS_zero :
-          ∫ x in Ω, u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) = 0 := by
-        rw [integral_congr_ae h_ae_lhs]
-        simp
-      rw [hLHS_zero]
-      simp
-    have hPartial : DeGiorgi.HasWeakPartialDeriv i
-        (chosenWeakPartialOrZero p i u Ω) u Ω :=
-      chosenWeakPartialOrZero_isWeakPartial_of_mem hW i
-    have hLp1 : LocallyIntegrable (chosenWeakPartialOrZero p i u Ω)
-        (volume.restrict Ω) :=
-      (chosenWeakPartialOrZero_memLp_of_mem hW i).locallyIntegrable hp
-    have hLp2 : LocallyIntegrable (fun _ : E => (0 : ℝ)) (volume.restrict Ω) :=
-      locallyIntegrable_const 0
-    exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ hPartial h_zero_is_weak hLp1 hLp2
-  · rw [chosenWeakPartialOrZero_of_not_mem hW]
-    exact Filter.Eventually.of_forall (fun _ => rfl)
+  exact chosenWeakPartialOrZero_ae_zero_on hp hΩ Set.Subset.rfl hu_ae i
+
+/-- Locality holds for all chosen iterated derivatives, including the zero
+value assigned when a weak derivative does not exist globally. -/
+theorem iterWeakPartial_ae_zero_on {p : ℝ≥0∞} (hp : 1 ≤ p)
+    {Ω V : Set E} (hV : IsOpen V) (hVΩ : V ⊆ Ω)
+    {u : E → ℝ} (hu : u =ᵐ[volume.restrict V] fun _ => 0)
+    {j : ℕ} (α : Fin j → Fin d) :
+    iterWeakPartial p j α u Ω =ᵐ[volume.restrict V] fun _ => 0 := by
+  induction j generalizing u with
+  | zero => exact hu
+  | succ j ih =>
+    exact ih (chosenWeakPartialOrZero_ae_zero_on hp hV hVΩ hu (α 0)) (fun i => α i.succ)
 
 theorem iterWeakPartial_ae_zero_of_input_ae_zero
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -276,107 +359,19 @@ theorem iterWeakPartial_ae_zero_of_input_ae_zero
     (hu : u =ᵐ[volume.restrict Ω] (fun _ => 0)) :
     iterWeakPartial (d := d) p j α u Ω =ᵐ[volume.restrict Ω]
       (fun _ : E => (0 : ℝ)) := by
-  induction j generalizing u with
-  | zero =>
-      simpa [iterWeakPartial_zero] using hu
-  | succ j ih =>
-      rw [iterWeakPartial_succ]
-      have h_chosen_ae : chosenWeakPartialOrZero p (α 0) u Ω
-          =ᵐ[volume.restrict Ω] (fun _ : E => (0 : ℝ)) :=
-        chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := d) hp hΩ hu (α 0)
-      exact ih (fun i : Fin j => α i.succ) h_chosen_ae
+  exact iterWeakPartial_ae_zero_on hp hΩ Subset.rfl hu α
 
 theorem MemWkp_zero_fun
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω) :
     MemWkp (d := d) k p (fun _ : E => (0 : ℝ)) Ω := by
-  classical
-  induction k with
-  | zero =>
-      rw [MemWkp_zero]
-      exact MemLp.zero
-  | succ k ih =>
-      rw [MemWkp_succ]
-      refine ⟨?_, ?_⟩
-      · refine ⟨MemLp.zero, ?_⟩
-        intro i
-        refine ⟨fun _ => (0 : ℝ), MemLp.zero, ?_⟩
-        intro φ hφ hφ_support hφ_sub
-        simp
-      · intro i
-        have hae : chosenWeakPartialOrZero p i (fun _ : E => (0 : ℝ)) Ω
-            =ᵐ[volume.restrict Ω] (fun _ : E => (0 : ℝ)) :=
-          chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := d) hp hΩ
-            (Filter.Eventually.of_forall (fun _ => rfl)) i
-        exact (MemWkp_congr_ae (d := d) hp hΩ hae).mpr ih
+  exact MemWkp.of_contDiff_hasCompactSupport hp hΩ contDiff_const HasCompactSupport.zero k
 
 theorem MemW1p.add
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E}
     {u v : E → ℝ}
     (hu : DeGiorgi.MemW1p p u Ω) (hv : DeGiorgi.MemW1p p v Ω) :
     DeGiorgi.MemW1p p (fun x => u x + v x) Ω := by
-  refine ⟨?_, ?_⟩
-  · exact hu.1.add hv.1
-  · intro i
-    obtain ⟨gu, hgu_memLp, hgu_weak⟩ := hu.2 i
-    obtain ⟨gv, hgv_memLp, hgv_weak⟩ := hv.2 i
-    refine ⟨fun x => gu x + gv x, hgu_memLp.add hgv_memLp, ?_⟩
-    intro φ hφ_smooth hφ_support hφ_sub
-    have h_u_eq := hgu_weak φ hφ_smooth hφ_support hφ_sub
-    have h_v_eq := hgv_weak φ hφ_smooth hφ_support hφ_sub
-    have hu_int : Integrable
-        (fun x => u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1))
-        (volume.restrict Ω) := by
-      have hu_local : LocallyIntegrable u (volume.restrict Ω) :=
-        hu.1.locallyIntegrable hp
-      have hderiv_cont :
-          Continuous (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        (hφ_smooth.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply
-          continuous_const
-      have hderiv_support : HasCompactSupport
-          (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        hφ_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
-      simpa [smul_eq_mul] using
-        hu_local.integrable_smul_right_of_hasCompactSupport hderiv_cont hderiv_support
-    have hv_int : Integrable
-        (fun x => v x * (fderiv ℝ φ x) (EuclideanSpace.single i 1))
-        (volume.restrict Ω) := by
-      have hv_local : LocallyIntegrable v (volume.restrict Ω) :=
-        hv.1.locallyIntegrable hp
-      have hderiv_cont :
-          Continuous (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        (hφ_smooth.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply
-          continuous_const
-      have hderiv_support : HasCompactSupport
-          (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        hφ_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
-      simpa [smul_eq_mul] using
-        hv_local.integrable_smul_right_of_hasCompactSupport hderiv_cont hderiv_support
-    have hgu_int : Integrable (fun x => gu x * φ x) (volume.restrict Ω) := by
-      have hgu_local : LocallyIntegrable gu (volume.restrict Ω) :=
-        hgu_memLp.locallyIntegrable hp
-      simpa [smul_eq_mul] using
-        hgu_local.integrable_smul_right_of_hasCompactSupport hφ_smooth.continuous hφ_support
-    have hgv_int : Integrable (fun x => gv x * φ x) (volume.restrict Ω) := by
-      have hgv_local : LocallyIntegrable gv (volume.restrict Ω) :=
-        hgv_memLp.locallyIntegrable hp
-      simpa [smul_eq_mul] using
-        hgv_local.integrable_smul_right_of_hasCompactSupport hφ_smooth.continuous hφ_support
-    calc
-      ∫ x in Ω, (u x + v x) * (fderiv ℝ φ x) (EuclideanSpace.single i 1)
-          = ∫ x in Ω,
-              u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) +
-              v x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) := by
-            congr 1; funext x; ring
-      _ = (∫ x in Ω, u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1)) +
-            ∫ x in Ω, v x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) :=
-            integral_add hu_int hv_int
-      _ = (- ∫ x in Ω, gu x * φ x) + (- ∫ x in Ω, gv x * φ x) := by
-            rw [h_u_eq, h_v_eq]
-      _ = - ((∫ x in Ω, gu x * φ x) + (∫ x in Ω, gv x * φ x)) := by ring
-      _ = - ∫ x in Ω, gu x * φ x + gv x * φ x := by
-            rw [integral_add hgu_int hgv_int]
-      _ = - ∫ x in Ω, (gu x + gv x) * φ x := by
-            congr 1; congr 1; funext x; ring
+  exact (hu.someWitness.add_of_one_le hp hv.someWitness).memW1p
 
 theorem chosenWeakPartialOrZero_add_ae
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -385,89 +380,14 @@ theorem chosenWeakPartialOrZero_add_ae
     chosenWeakPartialOrZero p i (fun x => u x + v x) Ω
       =ᵐ[volume.restrict Ω]
       (fun x => chosenWeakPartialOrZero p i u Ω x + chosenWeakPartialOrZero p i v Ω x) := by
-  classical
-  have huv : DeGiorgi.MemW1p p (fun x => u x + v x) Ω :=
-    MemW1p.add hp hu hv
-  have hPartial_left : DeGiorgi.HasWeakPartialDeriv i
-      (chosenWeakPartialOrZero p i (fun x => u x + v x) Ω) (fun x => u x + v x) Ω :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem huv i
-  have hPartial_right : DeGiorgi.HasWeakPartialDeriv i
-      (fun x => chosenWeakPartialOrZero p i u Ω x + chosenWeakPartialOrZero p i v Ω x)
-      (fun x => u x + v x) Ω := by
-    intro φ hφ_smooth hφ_support hφ_sub
-    have h_u_eq := chosenWeakPartialOrZero_isWeakPartial_of_mem hu i φ hφ_smooth hφ_support hφ_sub
-    have h_v_eq := chosenWeakPartialOrZero_isWeakPartial_of_mem hv i φ hφ_smooth hφ_support hφ_sub
-    have hu_int : Integrable
-        (fun x => u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1))
-        (volume.restrict Ω) := by
-      have hu_local : LocallyIntegrable u (volume.restrict Ω) :=
-        hu.1.locallyIntegrable hp
-      have hderiv_cont :
-          Continuous (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        (hφ_smooth.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply
-          continuous_const
-      have hderiv_support : HasCompactSupport
-          (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        hφ_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
-      simpa [smul_eq_mul] using
-        hu_local.integrable_smul_right_of_hasCompactSupport hderiv_cont hderiv_support
-    have hv_int : Integrable
-        (fun x => v x * (fderiv ℝ φ x) (EuclideanSpace.single i 1))
-        (volume.restrict Ω) := by
-      have hv_local : LocallyIntegrable v (volume.restrict Ω) :=
-        hv.1.locallyIntegrable hp
-      have hderiv_cont :
-          Continuous (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        (hφ_smooth.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply
-          continuous_const
-      have hderiv_support : HasCompactSupport
-          (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        hφ_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
-      simpa [smul_eq_mul] using
-        hv_local.integrable_smul_right_of_hasCompactSupport hderiv_cont hderiv_support
-    have hgu_int : Integrable (fun x => chosenWeakPartialOrZero p i u Ω x * φ x)
-        (volume.restrict Ω) := by
-      have hgu_local : LocallyIntegrable (chosenWeakPartialOrZero p i u Ω) (volume.restrict Ω) :=
-        (chosenWeakPartialOrZero_memLp_of_mem hu i).locallyIntegrable hp
-      simpa [smul_eq_mul] using
-        hgu_local.integrable_smul_right_of_hasCompactSupport hφ_smooth.continuous hφ_support
-    have hgv_int : Integrable (fun x => chosenWeakPartialOrZero p i v Ω x * φ x)
-        (volume.restrict Ω) := by
-      have hgv_local : LocallyIntegrable (chosenWeakPartialOrZero p i v Ω) (volume.restrict Ω) :=
-        (chosenWeakPartialOrZero_memLp_of_mem hv i).locallyIntegrable hp
-      simpa [smul_eq_mul] using
-        hgv_local.integrable_smul_right_of_hasCompactSupport hφ_smooth.continuous hφ_support
-    calc
-      ∫ x in Ω, (u x + v x) * (fderiv ℝ φ x) (EuclideanSpace.single i 1)
-          = ∫ x in Ω,
-              u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) +
-              v x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) := by
-            congr 1; funext x; ring
-      _ = (∫ x in Ω, u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1)) +
-            ∫ x in Ω, v x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) :=
-            integral_add hu_int hv_int
-      _ = (- ∫ x in Ω, chosenWeakPartialOrZero p i u Ω x * φ x) +
-            (- ∫ x in Ω, chosenWeakPartialOrZero p i v Ω x * φ x) := by
-            rw [h_u_eq, h_v_eq]
-      _ = - ((∫ x in Ω, chosenWeakPartialOrZero p i u Ω x * φ x) +
-              (∫ x in Ω, chosenWeakPartialOrZero p i v Ω x * φ x)) := by ring
-      _ = - ∫ x in Ω,
-              chosenWeakPartialOrZero p i u Ω x * φ x +
-              chosenWeakPartialOrZero p i v Ω x * φ x := by
-            rw [integral_add hgu_int hgv_int]
-      _ = - ∫ x in Ω,
-              (chosenWeakPartialOrZero p i u Ω x + chosenWeakPartialOrZero p i v Ω x) * φ x := by
-            congr 1; congr 1; funext x; ring
-  have hLp_left : LocallyIntegrable (chosenWeakPartialOrZero p i (fun x => u x + v x) Ω)
-      (volume.restrict Ω) :=
-    (chosenWeakPartialOrZero_memLp_of_mem huv i).locallyIntegrable hp
-  have hLp_right : LocallyIntegrable
-      (fun x => chosenWeakPartialOrZero p i u Ω x + chosenWeakPartialOrZero p i v Ω x)
-      (volume.restrict Ω) :=
-    ((chosenWeakPartialOrZero_memLp_of_mem hu i).add
-      (chosenWeakPartialOrZero_memLp_of_mem hv i)).locallyIntegrable hp
-  exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ hPartial_left hPartial_right
-    hLp_left hLp_right
+  exact chosenWeakPartialOrZero_ae_eq_of_isWeak hp hΩ (MemW1p.add hp hu hv)
+    (((chosenWeakPartialOrZero_memLp_of_mem hu i).add
+      (chosenWeakPartialOrZero_memLp_of_mem hv i)).locallyIntegrable hp)
+    ((chosenWeakPartialOrZero_isWeakPartial_of_mem hu i).add
+      (chosenWeakPartialOrZero_isWeakPartial_of_mem hv i)
+      (hu.1.locallyIntegrable hp) (hv.1.locallyIntegrable hp)
+      ((chosenWeakPartialOrZero_memLp_of_mem hu i).locallyIntegrable hp)
+      ((chosenWeakPartialOrZero_memLp_of_mem hv i).locallyIntegrable hp))
 
 theorem MemWkp.add
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -488,103 +408,21 @@ theorem MemWkp.add
         ih (hu.2 i) (hv.2 i)
       exact (MemWkp_congr_ae (d := d) hp hΩ hae).mpr hSum
 
+@[deprecated_arg hp _hp (since := "2026-12-15")]
 theorem MemW1p.const_smul
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E}
+    {p : ℝ≥0∞} (_hp : 1 ≤ p) {Ω : Set E}
     {u : E → ℝ} (hu : DeGiorgi.MemW1p p u Ω) (c : ℝ) :
     DeGiorgi.MemW1p p (fun x => c * u x) Ω := by
-  refine ⟨?_, ?_⟩
-  · exact hu.1.const_mul c
-  · intro i
-    obtain ⟨g, hg_memLp, hg_weak⟩ := hu.2 i
-    refine ⟨fun x => c * g x, hg_memLp.const_mul c, ?_⟩
-    intro φ hφ_smooth hφ_support hφ_sub
-    have h := hg_weak φ hφ_smooth hφ_support hφ_sub
-    have hg_int : Integrable (fun x => g x * φ x) (volume.restrict Ω) := by
-      have hg_local : LocallyIntegrable g (volume.restrict Ω) :=
-        hg_memLp.locallyIntegrable hp
-      simpa [smul_eq_mul] using
-        hg_local.integrable_smul_right_of_hasCompactSupport hφ_smooth.continuous hφ_support
-    have hu_int : Integrable
-        (fun x => u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1))
-        (volume.restrict Ω) := by
-      have hu_local : LocallyIntegrable u (volume.restrict Ω) :=
-        hu.1.locallyIntegrable hp
-      have hderiv_cont :
-          Continuous (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        (hφ_smooth.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply
-          continuous_const
-      have hderiv_support : HasCompactSupport
-          (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        hφ_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
-      simpa [smul_eq_mul] using
-        hu_local.integrable_smul_right_of_hasCompactSupport hderiv_cont hderiv_support
-    calc
-      ∫ x in Ω, c * u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1)
-          = ∫ x in Ω, c * (u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1)) := by
-            congr 1; funext x; ring
-      _ = c * ∫ x in Ω, u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) := by
-            rw [integral_const_mul]
-      _ = c * (- ∫ x in Ω, g x * φ x) := by rw [h]
-      _ = - (c * ∫ x in Ω, g x * φ x) := by ring
-      _ = - ∫ x in Ω, c * (g x * φ x) := by rw [integral_const_mul]
-      _ = - ∫ x in Ω, c * g x * φ x := by
-            congr 1; congr 1; funext x; ring
+  exact (hu.someWitness.const_smul c).memW1p
 
 theorem chosenWeakPartialOrZero_const_smul_ae
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
     {u : E → ℝ} (hu : DeGiorgi.MemW1p p u Ω) (c : ℝ) (i : Fin d) :
     chosenWeakPartialOrZero p i (fun x => c * u x) Ω
       =ᵐ[volume.restrict Ω] (fun x => c * chosenWeakPartialOrZero p i u Ω x) := by
-  classical
-  have hcu : DeGiorgi.MemW1p p (fun x => c * u x) Ω :=
-    MemW1p.const_smul hp hu c
-  have hPartial_left : DeGiorgi.HasWeakPartialDeriv i
-      (chosenWeakPartialOrZero p i (fun x => c * u x) Ω) (fun x => c * u x) Ω :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hcu i
-  have hPartial_right : DeGiorgi.HasWeakPartialDeriv i
-      (fun x => c * chosenWeakPartialOrZero p i u Ω x) (fun x => c * u x) Ω := by
-    intro φ hφ_smooth hφ_support hφ_sub
-    have hu_eq := chosenWeakPartialOrZero_isWeakPartial_of_mem hu i φ hφ_smooth hφ_support hφ_sub
-    have hg_int : Integrable (fun x => chosenWeakPartialOrZero p i u Ω x * φ x)
-        (volume.restrict Ω) := by
-      have hg_local : LocallyIntegrable (chosenWeakPartialOrZero p i u Ω) (volume.restrict Ω) :=
-        (chosenWeakPartialOrZero_memLp_of_mem hu i).locallyIntegrable hp
-      simpa [smul_eq_mul] using
-        hg_local.integrable_smul_right_of_hasCompactSupport hφ_smooth.continuous hφ_support
-    have hu_int : Integrable
-        (fun x => u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1))
-        (volume.restrict Ω) := by
-      have hu_local : LocallyIntegrable u (volume.restrict Ω) :=
-        hu.1.locallyIntegrable hp
-      have hderiv_cont :
-          Continuous (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        (hφ_smooth.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).clm_apply
-          continuous_const
-      have hderiv_support : HasCompactSupport
-          (fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) :=
-        hφ_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
-      simpa [smul_eq_mul] using
-        hu_local.integrable_smul_right_of_hasCompactSupport hderiv_cont hderiv_support
-    calc
-      ∫ x in Ω, c * u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1)
-          = ∫ x in Ω, c * (u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1)) := by
-            congr 1; funext x; ring
-      _ = c * ∫ x in Ω, u x * (fderiv ℝ φ x) (EuclideanSpace.single i 1) := by
-            rw [integral_const_mul]
-      _ = c * (- ∫ x in Ω, chosenWeakPartialOrZero p i u Ω x * φ x) := by rw [hu_eq]
-      _ = - (c * ∫ x in Ω, chosenWeakPartialOrZero p i u Ω x * φ x) := by ring
-      _ = - ∫ x in Ω, c * (chosenWeakPartialOrZero p i u Ω x * φ x) := by
-            rw [integral_const_mul]
-      _ = - ∫ x in Ω, c * chosenWeakPartialOrZero p i u Ω x * φ x := by
-            congr 1; congr 1; funext x; ring
-  have hLp_left : LocallyIntegrable (chosenWeakPartialOrZero p i (fun x => c * u x) Ω)
-      (volume.restrict Ω) :=
-    (chosenWeakPartialOrZero_memLp_of_mem hcu i).locallyIntegrable hp
-  have hLp_right : LocallyIntegrable (fun x => c * chosenWeakPartialOrZero p i u Ω x)
-      (volume.restrict Ω) :=
-    ((chosenWeakPartialOrZero_memLp_of_mem hu i).const_mul c).locallyIntegrable hp
-  exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ hPartial_left hPartial_right
-    hLp_left hLp_right
+  exact chosenWeakPartialOrZero_ae_eq_of_isWeak hp hΩ (MemW1p.const_smul hp hu c)
+    (((chosenWeakPartialOrZero_memLp_of_mem hu i).const_mul c).locallyIntegrable hp)
+    ((chosenWeakPartialOrZero_isWeakPartial_of_mem hu i).const_smul c)
 
 theorem MemWkp.const_smul
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -608,11 +446,7 @@ theorem MemWkp.neg
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
     {u : E → ℝ} (hu : MemWkp (d := d) k p u Ω) :
     MemWkp (d := d) k p (fun x => - u x) Ω := by
-  have h := MemWkp.const_smul (d := d) hp hΩ hu (-1)
-  have hEq : (fun x => (-1 : ℝ) * u x) = (fun x => -u x) := by
-    funext x; ring
-  rw [hEq] at h
-  exact h
+  simpa only [neg_one_mul] using hu.const_smul hp hΩ (-1)
 
 theorem MemWkp.sub
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -641,18 +475,65 @@ theorem wkpNorm_eq_sum
 theorem wkpNorm_zero
     (p : ℝ≥0∞) (u : E → ℝ) (Ω : Set E) :
     iteratedWeakSobolevNorm (d := d) 0 p u Ω = eLpNorm u p (volume.restrict Ω) := by
-  classical
+  simp [iteratedWeakSobolevNorm]
+
+/-- Split a string of directions into its first index and its tail. -/
+theorem sum_iterWeakPartial_succ {A : Type*} [AddCommMonoid A]
+    (F : (E → ℝ) → A) (m : ℕ) (p : ℝ≥0∞) (u : E → ℝ) (Ω : Set E) :
+    ∑ α : Fin (m + 1) → Fin d, F (iterWeakPartial p (m + 1) α u Ω) =
+      ∑ i : Fin d, ∑ α : Fin m → Fin d,
+        F (iterWeakPartial p m α (chosenWeakPartialOrZero p i u Ω) Ω) := by
+  rw [← Equiv.sum_comp (Fin.consEquiv (fun _ : Fin (m + 1) => Fin d)), Fintype.sum_prod_type]
+  simp only [Fin.consEquiv, Equiv.coe_fn_mk, iterWeakPartial_succ, Fin.cons_zero, Fin.cons_succ]
+
+theorem wkpNorm_succ_eq_eLpNorm_add_sum_partial
+    (k : ℕ) (p : ℝ≥0∞) (Ω : Set E) (u : E → ℝ) :
+    iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω =
+      eLpNorm u p (volume.restrict Ω) +
+      ∑ i : Fin d,
+        iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i u Ω) Ω := by
   unfold iteratedWeakSobolevNorm
-  rw [Finset.sum_range_one]
-  have hUniq : ∀ α : Fin 0 → Fin d, α = (fun i : Fin 0 => i.elim0) := fun α => by
-    funext i; exact i.elim0
-  have : Unique (Fin 0 → Fin d) :=
-    { default := fun i : Fin 0 => i.elim0
-      uniq := fun α => (hUniq α).symm ▸ rfl }
-  rw [Fintype.sum_unique
-        (f := fun α : Fin 0 → Fin d =>
-          eLpNorm (iterWeakPartial (d := d) p 0 α u Ω) p (volume.restrict Ω))]
-  simp [iterWeakPartial_zero]
+  rw [Finset.sum_range_succ', add_comm]
+  simp only [iterWeakPartial_zero, Fintype.sum_unique]
+  congr 1
+  simp_rw [sum_iterWeakPartial_succ (fun f => eLpNorm f p (volume.restrict Ω))]
+  rw [Finset.sum_comm]
+
+/-- Split the Sobolev norm exactly at order m. The lower orders occur once,
+and each direction of order m contributes its full order-k norm. -/
+theorem wkpNorm_add_eq (k m : ℕ) (p : ℝ≥0∞) (u : E → ℝ) (Ω : Set E) :
+    iteratedWeakSobolevNorm (k + m) p u Ω =
+      (∑ j ∈ Finset.range m, ∑ α : Fin j → Fin d,
+        eLpNorm (iterWeakPartial p j α u Ω) p (volume.restrict Ω)) +
+      ∑ α : Fin m → Fin d, iteratedWeakSobolevNorm k p (iterWeakPartial p m α u Ω) Ω := by
+  induction m generalizing u with
+  | zero => simp
+  | succ m ih =>
+    rw [Nat.add_succ, wkpNorm_succ_eq_eLpNorm_add_sum_partial, Finset.sum_range_succ']
+    simp only [ih, iterWeakPartial_zero, Fintype.sum_unique, Finset.sum_add_distrib]
+    rw [sum_iterWeakPartial_succ (fun f => iteratedWeakSobolevNorm k p f Ω)]
+    simp_rw [sum_iterWeakPartial_succ (fun f => eLpNorm f p (volume.restrict Ω))]
+    rw [Finset.sum_comm (s := Finset.range m)]
+    ac_rfl
+
+/-- The Sobolev norm of any iterated partial costs exactly one order per derivative. -/
+theorem wkpNorm_iterWeakPartial_le (k : ℕ) {m : ℕ} {p : ℝ≥0∞} {Ω : Set E}
+    (u : E → ℝ) (α : Fin m → Fin d) :
+    iteratedWeakSobolevNorm k p (iterWeakPartial p m α u Ω) Ω ≤
+      iteratedWeakSobolevNorm (k + m) p u Ω := by
+  rw [wkpNorm_add_eq]
+  exact le_trans (Finset.single_le_sum (f := fun β =>
+    iteratedWeakSobolevNorm k p (iterWeakPartial p m β u Ω) Ω)
+    (fun _ _ => zero_le) (Finset.mem_univ α)) le_add_self
+
+lemma wkpNorm_chosenWeakPartial_le_wkpNorm_succ
+    (k : ℕ) {p : ℝ≥0∞} {Ω : Set E} (u : E → ℝ) (i : Fin d) :
+    iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i u Ω) Ω ≤
+      iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω := by
+  rw [wkpNorm_succ_eq_eLpNorm_add_sum_partial]
+  exact le_trans (Finset.single_le_sum (f := fun j =>
+    iteratedWeakSobolevNorm k p (chosenWeakPartialOrZero p j u Ω) Ω)
+    (fun _ _ => zero_le) (Finset.mem_univ i)) le_add_self
 
 theorem wkpNorm_zero_fun_zero
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω) :
@@ -787,6 +668,21 @@ theorem iterWeakPartial_const_smul_ae
         hu.chosenWeakPartial_mem (α 0)
       have h_iter_smul := ih (α := fun i : Fin j => α i.succ) h_uW
       exact h_iter_congr.trans h_iter_smul
+
+theorem iterWeakPartial_sub_ae
+    {j : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
+    (β : Fin j → Fin d) {u v : E → ℝ}
+    (hu : MemWkp (d := d) j p u Ω) (hv : MemWkp (d := d) j p v Ω) :
+    iterWeakPartial (d := d) p j β (fun x => u x - v x) Ω
+      =ᵐ[volume.restrict Ω]
+      (fun x => iterWeakPartial (d := d) p j β u Ω x -
+        iterWeakPartial (d := d) p j β v Ω x) := by
+  have h := iterWeakPartial_const_smul_ae hp hΩ β hv (-1)
+  simp only [neg_one_mul] at h
+  simp only [sub_eq_add_neg]
+  refine (iterWeakPartial_add_ae hp hΩ β hu (hv.neg hp hΩ)).trans ?_
+  filter_upwards [h] with x hx
+  rw [hx]
 
 theorem wkpNorm_add_le
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
@@ -978,6 +874,15 @@ theorem wkpNorm_mono_order
     omega
   · intro j _ _
     exact bot_le
+
+theorem eLpNorm_iterWeakPartial_le_wkpNorm
+    {k : ℕ} (p : ℝ≥0∞) (u : E → ℝ) (Ω : Set E)
+    (j₀ : ℕ) (hj₀ : j₀ ≤ k) (β₀ : Fin j₀ → Fin d) :
+    eLpNorm (iterWeakPartial (d := d) p j₀ β₀ u Ω) p (volume.restrict Ω) ≤
+      iteratedWeakSobolevNorm (d := d) k p u Ω := by
+  have h := wkpNorm_iterWeakPartial_le 0 (p := p) (Ω := Ω) u β₀
+  rw [wkpNorm_zero, zero_add] at h
+  exact h.trans (wkpNorm_mono_order hj₀ u Ω)
 
 end Euclidean
 end Sobolev

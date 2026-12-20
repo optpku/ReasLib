@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarSchedule.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarSegments
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarActionOrder
 
@@ -40,16 +45,16 @@ theorem pulse_other_on_cell {n : ℕ} {i j : Fin n} (hne : i ≠ j) {t : ℝ}
     (ht : t ∈ Icc (cut n i.val) (cut n (i.val + 1))) : pulse j t = 0 := by
   have ho : (start j : ℝ) < finish j := by exact_mod_cast (intervals j).2.1
   rcases lt_or_gt_of_ne hne with h | h
-  · apply smoothPulse_before ho
+  · apply Real.smoothPulse.eq_zero_of_le ho
     have hh : (finish i : ℝ) < start j := by exact_mod_cast ordered h
     rw [finish_eq_cut] at hh
     exact ht.2.trans hh.le
-  · apply smoothPulse_after ho
+  · apply Real.smoothPulse.eq_zero_of_ge ho
     rw [finish_eq_cut]
     exact (cut_mono n (show j.val + 1 ≤ i.val from h)).trans ht.1
 
 theorem pulse_on_tail {n : ℕ} (i : Fin n) {t : ℝ} (ht : cut n n ≤ t) : pulse i t = 0 := by
-  apply smoothPulse_after (by exact_mod_cast (intervals i).2.1)
+  apply Real.smoothPulse.eq_zero_of_ge (by exact_mod_cast (intervals i).2.1)
   rw [finish_eq_cut]
   exact (cut_mono n i.isLt).trans ht
 

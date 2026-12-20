@@ -1,11 +1,18 @@
 /-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ParametricIntervalIntegral
+/-
 Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Nonnegative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.RadialEndpoint
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.ConnectorSmooth
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.ConvexityBridge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
@@ -148,7 +155,7 @@ theorem exists_squaredDistanceLowerSupport_of_positive
         secondEnergyDensity (I := I) g D.variation p.1 p.2) (Set.univ ×ˢ Set.univ) :=
       ((secondEnergyDensity_contDiff (I := I) (M := M) g D.variation D.smooth).contDiffOn).of_le
         (by norm_num)
-    exact (DifferentialGeometry.Analysis.Calculus.hasFDerivAt_paramInt
+    exact (intervalIntegral.hasFDerivAt_of_contDiffOn
       (fun σ t : ℝ => secondEnergyDensity (I := I) g D.variation σ t)
       Set.univ isOpen_univ 0 L Set.univ isOpen_univ (by simp) σ (by simp) hcd).continuousAt
   have hE_contDiffOn : ContDiffOn ℝ 2 E Set.univ := by

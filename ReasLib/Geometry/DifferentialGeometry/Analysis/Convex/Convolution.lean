@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.FDeriv.Quadratic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.Integral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.Differentiability
 import Mathlib.Analysis.Calculus.ContDiff.Convolution
@@ -79,7 +86,7 @@ theorem ConvexOn.fderiv_fderiv_convolution_left_lower_bound
   let C := m • B
   let Q : E → ℝ := fun y => (1 / 2 : ℝ) * C y y
   have hCsym : C.flip = C := by change m • B.flip = m • B; rw [hB]
-  have hQall := DifferentialGeometry.Analysis.second_order_polynomial_derivatives
+  have hQall := ContinuousLinearMap.second_order_polynomial_derivatives
     (0 : E) (0 : ℝ) (0 : E →L[ℝ] ℝ) C hCsym
   simp only [sub_zero, zero_apply, zero_add, smul_eq_mul] at hQall
   have hQ : ContDiff ℝ 2 Q := hQall.1.of_le

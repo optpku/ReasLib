@@ -2,15 +2,23 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.Matrix.Hermitian
 public import Mathlib.Analysis.Matrix.Spectrum
+public import ReasLib.Analysis.Matrix.OrderedSpectrum
+import ReasLib.LinearAlgebra.Matrix.Conjugation
+public import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
+public import ReasLib.Analysis.InnerProductSpace.Rayleigh
+public import ReasLib.Analysis.InnerProductSpace.Euclidean.DotProduct
+public import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Algebra.Order.Star.Real
 
 /-!
-# Rayleigh quotients of complex matrices
+# Rayleigh quotients of real and complex matrices
 
 The Rayleigh quotient at a vector `u` is the ratio `uᴴ A u / uᴴ u`. For a
 Hermitian matrix this ratio is real, and on nonzero vectors its minimum and
@@ -30,6 +38,206 @@ residuals formed using a real scalar shift.
 public section
 
 namespace Matrix
+
+section RayleighInf
+
+variable {ι 𝕜 : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
+  {A : Matrix ι ι 𝕜}
+
+/-- The best real lower bound for the numerical range of a square matrix.
+This also makes sense when the matrix is not Hermitian. -/
+@[expose] noncomputable def rayleighInf (A : Matrix ι ι 𝕜) : ℝ :=
+  A.toEuclideanLin.toContinuousLinearMap.rayleighInf
+
+/-- Orthogonal or unitary coordinates preserve the optimal quadratic-form bound. -/
+theorem rayleighInf_toMatrix {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+    (b : OrthonormalBasis ι 𝕜 E) (T : E →L[𝕜] E) :
+    (LinearMap.toMatrix b.toBasis b.toBasis T.toLinearMap).rayleighInf = T.rayleighInf := by
+  apply ContinuousLinearMap.rayleighInf_eq_of_intertwines b.repr
+  intro x
+  apply WithLp.ofLp_injective
+  exact LinearMap.toMatrix_mulVec_repr b.toBasis b.toBasis T.toLinearMap x
+
+theorem continuous_rayleighInf :
+    Continuous (rayleighInf : Matrix ι ι 𝕜 → ℝ) :=
+  by
+    let L : Matrix ι ι 𝕜 →ₗ[𝕜] (EuclideanSpace 𝕜 ι →L[𝕜] EuclideanSpace 𝕜 ι) :=
+      (toEuclideanLin.trans LinearMap.toContinuousLinearMap).toLinearMap
+    exact ContinuousLinearMap.continuous_rayleighInf.comp
+      L.continuous_of_finiteDimensional
+
+theorem concaveOn_rayleighInf [Nonempty ι] :
+    ConcaveOn ℝ Set.univ (rayleighInf : Matrix ι ι ℝ → ℝ) :=
+  by
+    let L : Matrix ι ι ℝ →ₗ[ℝ] (EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι) :=
+      (toEuclideanLin.trans LinearMap.toContinuousLinearMap).toLinearMap
+    exact (ContinuousLinearMap.concaveOn_rayleighInf (𝕜 := ℝ) (E := EuclideanSpace ℝ ι)).comp_linearMap L
+
+
+theorem convexOn_neg_part_rayleighInf [Nonempty ι] :
+    ConvexOn ℝ Set.univ (fun A : Matrix ι ι ℝ => max (-A.rayleighInf) 0) :=
+  concaveOn_rayleighInf.neg.sup (convexOn_const (0 : ℝ) convex_univ)
+
+@[simp] theorem rayleighInf_zero [Nonempty ι] :
+    rayleighInf (0 : Matrix ι ι 𝕜) = 0 := by
+  rw [rayleighInf, map_zero, map_zero, ContinuousLinearMap.rayleighInf_zero]
+
+theorem reApplyInnerSelf_toLp (A : Matrix ι ι 𝕜) (x : ι → 𝕜) :
+    A.toEuclideanLin.toContinuousLinearMap.reApplyInnerSelf (WithLp.toLp 2 x) =
+      RCLike.re (star x ⬝ᵥ A *ᵥ x) := by
+  rw [ContinuousLinearMap.reApplyInnerSelf_apply, inner_re_symm,
+    EuclideanSpace.star_dot_mulVec_eq_inner]
+  rfl
+
+/-- Every diagonal entry belongs to the numerical range. -/
+theorem rayleighInf_le_diagonal (A : Matrix ι ι 𝕜) (j : ι) :
+    A.rayleighInf ≤ RCLike.re (A j j) := by
+  have h := A.toEuclideanLin.toContinuousLinearMap.rayleighInf_mul_norm_sq_le_reApplyInnerSelf
+    (WithLp.toLp 2 (Pi.single j (1 : 𝕜)))
+  rw [reApplyInnerSelf_toLp] at h
+  simpa [EuclideanSpace.norm_sq_eq, rayleighInf, Pi.single_apply, dotProduct, mulVec] using h
+
+/-- Ordered eigenvalues and Rayleigh quotients give the same lower bounds. -/
+theorem IsHermitian.le_rayleighInf_iff [Nonempty ι] (h : A.IsHermitian) {c : ℝ} :
+    c ≤ A.rayleighInf ↔ ∀ i, c ≤ h.eigenvalues₀ i := by
+  exact (isSymmetric_toEuclideanLin_iff.mpr h).le_rayleighInf_iff
+    (T := A.toEuclideanLin.toContinuousLinearMap) finrank_euclideanSpace
+
+theorem IsHermitian.rayleighInf_eq_of_charpoly_eq [Nonempty ι] {B : Matrix ι ι 𝕜}
+    (hA : A.IsHermitian) (hB : B.IsHermitian) (he : A.charpoly = B.charpoly) :
+    A.rayleighInf = B.rayleighInf := by
+  apply eq_of_forall_le_iff
+  intro c
+  rw [hA.le_rayleighInf_iff, hB.le_rayleighInf_iff,
+    hA.eigenvalues₀_eq_of_charpoly_eq hB he]
+
+theorem IsHermitian.rayleighInf_eq_of_isLeast [Nonempty ι] (h : A.IsHermitian)
+    {i : Fin (Fintype.card ι)} (hi : ∀ j, h.eigenvalues₀ i ≤ h.eigenvalues₀ j) :
+    A.rayleighInf = h.eigenvalues₀ i :=
+  le_antisymm (h.le_rayleighInf_iff.mp le_rfl i) (h.le_rayleighInf_iff.mpr hi)
+
+theorem IsHermitian.rayleighInf_eq_last {n : ℕ}
+    {B : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜} (h : B.IsHermitian) :
+    B.rayleighInf = h.eigenvalues₀ (Fin.cast (Fintype.card_fin _).symm (Fin.last n)) := by
+  apply h.rayleighInf_eq_of_isLeast
+  intro j
+  apply h.eigenvalues₀_antitone
+  simpa only [Fin.le_def, Fin.val_cast, Fin.val_last] using
+    Nat.le_of_lt_succ (show j.val < n + 1 by simpa using j.isLt)
+
+theorem IsHermitian.posSemidef_shift_iff [Nonempty ι] {B : Matrix ι ι ℝ}
+    (h : B.IsHermitian) (c : ℝ) :
+    (c • (1 : Matrix ι ι ℝ) + B).PosSemidef ↔ 0 ≤ c + B.rayleighInf := by
+  rw [← neg_le_iff_add_nonneg', rayleighInf, ContinuousLinearMap.le_rayleighInf_iff]
+  have he (x : ι → ℝ) :
+      star x ⬝ᵥ (c • (1 : Matrix ι ι ℝ) + B) *ᵥ x =
+        c * ‖WithLp.toLp 2 x‖ ^ 2 + star x ⬝ᵥ B *ᵥ x := by
+    rw [add_mulVec, smul_mulVec, one_mulVec, dotProduct_add, dotProduct_smul,
+      EuclideanSpace.star_dot_self_eq_norm_sq]
+    rfl
+  constructor
+  · intro hp x
+    have hx := hp.dotProduct_mulVec_nonneg x.ofLp
+    rw [he, ← neg_le_iff_add_nonneg', ← neg_mul] at hx
+    exact hx.trans_eq (reApplyInnerSelf_toLp B x.ofLp).symm
+  · intro hb
+    refine PosSemidef.of_dotProduct_mulVec_nonneg
+      ((isHermitian_one.smul (show IsSelfAdjoint c from by simp [IsSelfAdjoint])).add h) ?_
+    intro x
+    rw [he, ← neg_le_iff_add_nonneg', ← neg_mul]
+    exact (hb (WithLp.toLp 2 x)).trans_eq (reApplyInnerSelf_toLp B x)
+
+/-- The best lower bound on a diagonal form can be tested entry by entry. -/
+theorem le_rayleighInf_diagonal_iff [Nonempty ι] (d : ι → ℝ) {c : ℝ} :
+    c ≤ (diagonal d).rayleighInf ↔ ∀ i, c ≤ d i := by
+  constructor
+  · exact fun hc i => hc.trans (by simpa using (diagonal d).rayleighInf_le_diagonal i)
+  · intro h
+    rw [rayleighInf, ContinuousLinearMap.le_rayleighInf_iff]
+    intro x
+    rw [← WithLp.toLp_ofLp 2 x, reApplyInnerSelf_toLp, EuclideanSpace.norm_sq_eq,
+      dotProduct, map_sum, Finset.mul_sum]
+    refine Finset.sum_le_sum fun i _ => ?_
+    simp only [Real.norm_eq_abs, sq_abs, Pi.star_apply, star_trivial,
+      Matrix.mulVec_diagonal, RCLike.re_to_real]
+    nlinarith [mul_le_mul_of_nonneg_right (h i) (sq_nonneg (x i))]
+
+theorem rayleighInf_diagonal_eq_of_min (d : ι → ℝ) (i : ι) (hi : ∀ j, d i ≤ d j) :
+    (diagonal d).rayleighInf = d i := by
+  let : Nonempty ι := ⟨i⟩
+  exact le_antisymm ((le_rayleighInf_diagonal_iff d).mp le_rfl i)
+    ((le_rayleighInf_diagonal_iff d).mpr hi)
+
+theorem card_mul_rayleighInf_le_trace (B : Matrix ι ι ℝ) :
+    Fintype.card ι * B.rayleighInf ≤ B.trace := by
+  simpa [trace, diag] using Finset.sum_le_sum
+    (s := Finset.univ) (fun i _ => B.rayleighInf_le_diagonal i)
+
+theorem neg_card_mul_neg_part_rayleighInf_le_trace (B : Matrix ι ι ℝ) :
+    -(Fintype.card ι : ℝ) * max (-B.rayleighInf) 0 ≤ B.trace := by
+  refine le_trans ?_ B.card_mul_rayleighInf_le_trace
+  rw [neg_mul, ← mul_neg]
+  exact mul_le_mul_of_nonneg_left (neg_le.mp (le_max_left _ _)) (by positivity)
+
+/-- Positive scaling of a matrix rescales its numerical range. -/
+theorem rayleighInf_smul_of_nonneg [Nonempty ι] (B : Matrix ι ι ℝ) {c : ℝ} (hc : 0 ≤ c) :
+    (c • B).rayleighInf = c * B.rayleighInf := by
+  rcases hc.eq_or_lt with rfl | hc
+  · simp
+  apply eq_of_forall_le_iff
+  intro b
+  rw [← div_le_iff₀' hc, rayleighInf, rayleighInf, ContinuousLinearMap.le_rayleighInf_iff,
+    ContinuousLinearMap.le_rayleighInf_iff]
+  apply forall_congr'
+  intro x
+  rw [div_mul_eq_mul_div, div_le_iff₀' hc]
+  simp [ContinuousLinearMap.reApplyInnerSelf_apply, inner_smul_left]
+
+/-- A bound on a diagonal pairing in terms of the trace and a lower bound
+for the numerical range. No symmetry hypothesis on the matrix is required. -/
+theorem sum_mul_diag_le_trace (B : Matrix ι ι ℝ) {d : ι → ℝ} {c b : ℝ}
+    (hc : ∀ i, d i ≤ c) (hb : b ≤ B.rayleighInf) :
+    ∑ i, d i * B i i ≤ c * B.trace - (∑ i, (c - d i)) * b := by
+  rw [trace, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib]
+  refine Finset.sum_le_sum fun i _ => ?_
+  have h : b ≤ B i i := hb.trans (B.rayleighInf_le_diagonal i)
+  simp only [diag]
+  nlinarith [mul_le_mul_of_nonneg_left h (sub_nonneg.mpr (hc i))]
+
+/-- In dimension at least two a symmetric matrix admits a trace-one positive
+perturbation that leaves its least eigenvalue fixed along the entire ray.
+Increase one eigenvalue while keeping a different minimizing direction. -/
+theorem IsHermitian.exists_posSemidef_trace_one_rayleighInf_add_smul [Nontrivial ι]
+    {S : Matrix ι ι ℝ} (hS : S.IsHermitian) :
+    ∃ P : Matrix ι ι ℝ, P.PosSemidef ∧ P.trace = 1 ∧
+      ∀ c : ℝ, 0 ≤ c → (S + c • P).rayleighInf = S.rayleighInf := by
+  obtain ⟨i, _, hi⟩ := Finset.exists_min_image Finset.univ hS.eigenvalues Finset.univ_nonempty
+  obtain ⟨j, hj⟩ := exists_ne i
+  let d : ι → ℝ := Pi.single j 1
+  have hdi : d i = 0 := Pi.single_eq_of_ne hj.symm _
+  have hd (k) : 0 ≤ d k := by simp [d, Pi.single_apply]; split <;> norm_num
+  let U : Matrix ι ι ℝ := hS.eigenvectorUnitary
+  have hu : Uᴴ * U = 1 := Unitary.coe_star_mul_self hS.eigenvectorUnitary
+  have he : S = U * diagonal hS.eigenvalues * Uᴴ := by
+    simpa [Unitary.conjStarAlgAut_apply, star_eq_conjTranspose, U] using hS.spectral_theorem
+  have hmin (v : ι → ℝ) (hv : ∀ k, v i ≤ v k) :
+      (U * diagonal v * Uᴴ).rayleighInf = v i := by
+    have hv' := isHermitian_diagonal v
+    rw [(isHermitian_mul_mul_conjTranspose U hv').rayleighInf_eq_of_charpoly_eq hv'
+      (charpoly_conj_of_mul_eq_one hu), rayleighInf_diagonal_eq_of_min v i hv]
+  refine ⟨U * diagonal d * Uᴴ, (PosSemidef.diagonal hd).mul_mul_conjTranspose_same U, ?_, ?_⟩
+  · rw [trace_conj_of_mul_eq_one hu, trace_diagonal]
+    simp [d, Pi.single_apply]
+  intro c hc
+  rw [he, ← Matrix.smul_mul, ← Matrix.mul_smul, ← Matrix.add_mul, ← Matrix.mul_add,
+    ← diagonal_smul, diagonal_add, hmin hS.eigenvalues (fun k => hi k (Finset.mem_univ _))]
+  have hval : (hS.eigenvalues + c • d) i = hS.eigenvalues i := by simp [hdi]
+  refine (hmin (hS.eigenvalues + c • d) ?_).trans hval
+  intro k
+  rw [hval]
+  exact (hi k (Finset.mem_univ _)).trans (le_add_of_nonneg_right (mul_nonneg hc (hd k)))
+
+end RayleighInf
 
 /-- The complex Rayleigh quotient of a square matrix `A` at a coordinate vector `u` is
 `uᴴ A u / uᴴ u`, written as `dotProduct (star u) (A.mulVec u) / dotProduct (star u) u`.
@@ -72,20 +280,10 @@ lemma toEuclideanLin_reApplyInnerSelf_eq_dotProduct_mulVec {n : ℕ}
     (A : Matrix (Fin n) (Fin n) ℂ) (hA : A.IsHermitian) (u : EuclideanSpace ℂ (Fin n)) :
     (((A.toEuclideanLin.toContinuousLinearMap).reApplyInnerSelf u : ℂ)) =
       dotProduct (star u.ofLp) (A.mulVec u.ofLp) := by
-  have hSymm : A.toEuclideanLin.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
-  have hself :
-      (((A.toEuclideanLin.toContinuousLinearMap).reApplyInnerSelf u : ℂ)) =
-        inner ℂ ((A.toEuclideanLin.toContinuousLinearMap) u) u := by
-    exact hSymm.coe_reApplyInnerSelf_apply u
-  -- Move from the symmetric Euclidean inner product back to the coordinate formula `uᴴ A u`.
-  calc
-    (((A.toEuclideanLin.toContinuousLinearMap).reApplyInnerSelf u : ℂ))
-        = inner ℂ ((A.toEuclideanLin.toContinuousLinearMap) u) u := hself
-    _ = inner ℂ (A.toEuclideanLin u) u := rfl
-    _ = inner ℂ u (A.toEuclideanLin u) := by rw [hSymm u u]
-    _ = dotProduct (star u.ofLp) (A.mulVec u.ofLp) := by
-          rw [dotProduct_comm, ← EuclideanSpace.inner_eq_star_dotProduct]
-          rw [Matrix.toLpLin_apply (p := 2) (q := 2) A u]
+  have ht := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  refine Eq.trans (ht.coe_reApplyInnerSelf_apply u) ?_
+  rw [EuclideanSpace.star_dot_mulVec_eq_inner]
+  exact ht u u
 
 /-- For a Hermitian matrix, the complex matrix Rayleigh quotient is the complex coercion
 of the real-valued Rayleigh quotient of its continuous Euclidean operator. -/
@@ -94,15 +292,10 @@ theorem rayleighQuotient_eq_ofReal_toEuclideanLin_rayleighQuotient {n : ℕ}
     let T := A.toEuclideanLin.toContinuousLinearMap
     Matrix.rayleighQuotient A u = (T.rayleighQuotient u : ℂ) :=
   by
-    let T := A.toEuclideanLin.toContinuousLinearMap
-    -- Rewrite the denominator as the squared Euclidean norm.
-    have hden : dotProduct (star u.ofLp) u.ofLp = ((‖u‖ : ℂ) ^ 2) := by
-      rw [dotProduct_comm, ← EuclideanSpace.inner_eq_star_dotProduct, inner_self_eq_norm_sq_to_K]
-      simp
-    -- The matrix quotient now matches the canonical Euclidean Rayleigh quotient definition.
-    rw [Matrix.rayleighQuotient_def,
-      ← toEuclideanLin_reApplyInnerSelf_eq_dotProduct_mulVec A hA u, hden]
-    simp [ContinuousLinearMap.rayleighQuotient]
+  rw [Matrix.rayleighQuotient_def,
+    ← toEuclideanLin_reApplyInnerSelf_eq_dotProduct_mulVec A hA u,
+    EuclideanSpace.star_dot_self_eq_norm_sq]
+  simp [ContinuousLinearMap.rayleighQuotient]
 
 /-- The matrix Rayleigh quotient is homogeneous under multiplication by a nonzero complex scalar. -/
 theorem rayleighQuotient_smul {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ)
@@ -142,52 +335,13 @@ lemma rayleighQuotient_le_of_isGreatest_eigenvalue {n : ℕ}
     (hLambdaMax : IsGreatest (Set.range hA.eigenvalues) lambdaMax) :
     ∀ u : EuclideanSpace ℂ (Fin n), u ≠ 0 → Complex.re (Matrix.rayleighQuotient A u) ≤ lambdaMax := by
   intro u hu
-  let Tlin := A.toEuclideanLin
-  let T := Tlin.toContinuousLinearMap
-  have hSymm : Tlin.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
-  have hbridge :
-      Complex.re (Matrix.rayleighQuotient A u) =
-        RCLike.re (inner ℂ (Tlin u) u) / ‖u‖ ^ 2 := by
-    -- The bridge theorem identifies the matrix quotient with the canonical real-valued quotient.
-    have hbridgeC :
-        Matrix.rayleighQuotient A u =
-          (((RCLike.re (inner ℂ (Tlin u) u) / ‖u‖ ^ 2 : ℝ)) : ℂ) := by
-      simpa [T, Tlin, ContinuousLinearMap.rayleighQuotient,
-        ContinuousLinearMap.reApplyInnerSelf_apply] using
-        rayleighQuotient_eq_ofReal_toEuclideanLin_rayleighQuotient A hA u
-    exact congrArg Complex.re hbridgeC
-  have hNontrivial : Nontrivial (EuclideanSpace ℂ (Fin n)) := ⟨⟨u, 0, hu⟩⟩
-  let s : ℝ := ⨆ x : { x : EuclideanSpace ℂ (Fin n) // x ≠ 0 },
-    RCLike.re (inner ℂ (Tlin x) x) / ‖(x : EuclideanSpace ℂ (Fin n))‖ ^ 2
-  have hs_eigen : Module.End.HasEigenvalue Tlin (s : ℂ) := by
-    -- The top Rayleigh quotient value is an eigenvalue of the symmetric Euclidean operator.
-    simpa [s, Tlin] using
-      @LinearMap.IsSymmetric.hasEigenvalue_iSup_of_finiteDimensional
-        _ _ _ _ _ _ Tlin hNontrivial hSymm
-  have hs_spec : (s : ℂ) ∈ spectrum ℂ A := by
-    -- Transport that eigenvalue back from `A.toEuclideanLin` to the matrix spectrum.
-    rw [← Matrix.spectrum_toLpLin (p := 2)]
-    exact hs_eigen.mem_spectrum
-  have hs_mem_range : s ∈ Set.range hA.eigenvalues := by
-    rw [hA.spectrum_eq_image_range] at hs_spec
-    rcases hs_spec with ⟨x, hx, hxeq⟩
-    rcases hx with ⟨i, rfl⟩
-    exact ⟨i, Complex.ofReal_injective hxeq⟩
-  have hs_le : s ≤ lambdaMax := hLambdaMax.2 hs_mem_range
-  have hs_bdd :
-      BddAbove (Set.range fun x : { x : EuclideanSpace ℂ (Fin n) // x ≠ 0 } ↦
-        RCLike.re (inner ℂ (Tlin x) x) / ‖(x : EuclideanSpace ℂ (Fin n))‖ ^ 2) := by
-    refine ⟨‖T‖, ?_⟩
-    rintro y ⟨x, rfl⟩
-    simpa [T, Tlin, ContinuousLinearMap.rayleighQuotient,
-      ContinuousLinearMap.reApplyInnerSelf_apply] using
-      le_trans (le_abs_self (T.rayleighQuotient x)) (T.rayleighQuotient_le_norm x)
-  -- Compare the current quotient with the supremal Rayleigh value and then with `lambdaMax`.
-  calc
-    Complex.re (Matrix.rayleighQuotient A u) = RCLike.re (inner ℂ (Tlin u) u) / ‖u‖ ^ 2 := hbridge
-    _ ≤ s := by
-      exact le_ciSup hs_bdd ⟨u, hu⟩
-    _ ≤ lambdaMax := hs_le
+  rw [rayleighQuotient_eq_ofReal_toEuclideanLin_rayleighQuotient A hA, Complex.ofReal_re,
+    ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf_apply,
+    inner_re_symm, div_le_iff₀ (sq_pos_of_pos (norm_pos_iff.mpr hu))]
+  apply (isSymmetric_toEuclideanLin_iff.mpr hA).re_inner_apply_le_mul_norm_sq finrank_euclideanSpace
+  intro i
+  exact hLambdaMax.2 ⟨(Fintype.equivOfCardEq (Fintype.card_fin _)) i, by
+    simp only [IsHermitian.eigenvalues, Equiv.symm_apply_apply]; rfl⟩
 
 /-- The least eigenvalue of a Hermitian matrix bounds the real part of its Rayleigh
 quotient from below at every nonzero vector. -/
@@ -196,54 +350,13 @@ lemma isLeast_eigenvalue_le_rayleighQuotient {n : ℕ}
     (hLambdaMin : IsLeast (Set.range hA.eigenvalues) lambdaMin) :
     ∀ u : EuclideanSpace ℂ (Fin n), u ≠ 0 → lambdaMin ≤ Complex.re (Matrix.rayleighQuotient A u) := by
   intro u hu
-  let Tlin := A.toEuclideanLin
-  let T := Tlin.toContinuousLinearMap
-  have hSymm : Tlin.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
-  have hbridge :
-      Complex.re (Matrix.rayleighQuotient A u) =
-        RCLike.re (inner ℂ (Tlin u) u) / ‖u‖ ^ 2 := by
-    -- The same bridge converts the matrix quotient to the canonical Euclidean quotient.
-    have hbridgeC :
-        Matrix.rayleighQuotient A u =
-          (((RCLike.re (inner ℂ (Tlin u) u) / ‖u‖ ^ 2 : ℝ)) : ℂ) := by
-      simpa [T, Tlin, ContinuousLinearMap.rayleighQuotient,
-        ContinuousLinearMap.reApplyInnerSelf_apply] using
-        rayleighQuotient_eq_ofReal_toEuclideanLin_rayleighQuotient A hA u
-    exact congrArg Complex.re hbridgeC
-  have hNontrivial : Nontrivial (EuclideanSpace ℂ (Fin n)) := ⟨⟨u, 0, hu⟩⟩
-  let s : ℝ := ⨅ x : { x : EuclideanSpace ℂ (Fin n) // x ≠ 0 },
-    RCLike.re (inner ℂ (Tlin x) x) / ‖(x : EuclideanSpace ℂ (Fin n))‖ ^ 2
-  have hs_eigen : Module.End.HasEigenvalue Tlin (s : ℂ) := by
-    -- The bottom Rayleigh quotient value is likewise an eigenvalue of the symmetric operator.
-    simpa [s, Tlin] using
-      @LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional
-        _ _ _ _ _ _ Tlin hNontrivial hSymm
-  have hs_spec : (s : ℂ) ∈ spectrum ℂ A := by
-    -- Transport the Euclidean spectral point back to the original matrix spectrum.
-    rw [← Matrix.spectrum_toLpLin (p := 2)]
-    exact hs_eigen.mem_spectrum
-  have hs_mem_range : s ∈ Set.range hA.eigenvalues := by
-    rw [hA.spectrum_eq_image_range] at hs_spec
-    rcases hs_spec with ⟨x, hx, hxeq⟩
-    rcases hx with ⟨i, rfl⟩
-    exact ⟨i, Complex.ofReal_injective hxeq⟩
-  have hs_ge : lambdaMin ≤ s := hLambdaMin.2 hs_mem_range
-  have hs_bdd :
-      BddBelow (Set.range fun x : { x : EuclideanSpace ℂ (Fin n) // x ≠ 0 } ↦
-        RCLike.re (inner ℂ (Tlin x) x) / ‖(x : EuclideanSpace ℂ (Fin n))‖ ^ 2) := by
-    refine ⟨-‖T‖, ?_⟩
-    rintro y ⟨x, rfl⟩
-    have hnorm : |T.rayleighQuotient x| ≤ ‖T‖ := T.rayleighQuotient_le_norm x
-    have hneg : -‖T‖ ≤ -|T.rayleighQuotient x| := by exact neg_le_neg hnorm
-    have habs : -|T.rayleighQuotient x| ≤ T.rayleighQuotient x := neg_abs_le _
-    simpa [T, Tlin, ContinuousLinearMap.rayleighQuotient,
-      ContinuousLinearMap.reApplyInnerSelf_apply] using le_trans hneg habs
-  -- The infimal Rayleigh value is below every nonzero quotient, so it bounds `u` from below.
-  calc
-    lambdaMin ≤ s := hs_ge
-    _ ≤ RCLike.re (inner ℂ (Tlin u) u) / ‖u‖ ^ 2 := by
-      exact ciInf_le hs_bdd ⟨u, hu⟩
-    _ = Complex.re (Matrix.rayleighQuotient A u) := hbridge.symm
+  rw [rayleighQuotient_eq_ofReal_toEuclideanLin_rayleighQuotient A hA, Complex.ofReal_re,
+    ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf_apply,
+    inner_re_symm, le_div_iff₀ (sq_pos_of_pos (norm_pos_iff.mpr hu))]
+  apply (isSymmetric_toEuclideanLin_iff.mpr hA).mul_norm_sq_le_re_inner_apply finrank_euclideanSpace
+  intro i
+  exact hLambdaMin.2 ⟨(Fintype.equivOfCardEq (Fintype.card_fin _)) i, by
+    simp only [IsHermitian.eigenvalues, Equiv.symm_apply_apply]; rfl⟩
 
 /-- The greatest eigenvalue of a Hermitian matrix is the greatest value of the real part
 of its Rayleigh quotient on the Euclidean unit sphere. -/

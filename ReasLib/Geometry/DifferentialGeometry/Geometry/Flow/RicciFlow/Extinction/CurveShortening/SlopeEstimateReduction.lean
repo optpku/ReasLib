@@ -1,6 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Projection
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
@@ -248,11 +256,11 @@ def curveShorteningLeastAreaIntegratedBound
     (B : RicciBackground (I := I) (M := M) D a b) : Prop :=
   ∀ (γ : ℝ → DifferentialGeometry.Topology.freeLoop M),
     (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) →
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) →
+    ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) →
     ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-      loopFamilyLeastArea B.family.metric γ t ≤
+      leastSpanningAreaAlong B.family.metric γ t ≤
         Real.exp (2 * B.B₀ * (t - s)) *
-          (loopFamilyLeastArea B.family.metric γ s +
+          (leastSpanningAreaAlong B.family.metric γ s +
             ∫ v in s..t, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v)
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
@@ -272,13 +280,13 @@ theorem curveShorteningLeastAreaSlope_of_integratedBound
       0 ≤ (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v :=
     fun v _ => CurveMap.sweptDensity_nonneg (curveOfLoopFamily γ) B.family.metric (Icc a b) v
   have hint : ∀ s ∈ Icc a b, ∀ u ∈ Icc s b,
-      loopFamilyLeastArea B.family.metric γ u ≤
+      leastSpanningAreaAlong B.family.metric γ u ≤
         Real.exp (2 * B.B₀ * (u - s)) *
-          (loopFamilyLeastArea B.family.metric γ s +
+          (leastSpanningAreaAlong B.family.metric γ s +
             ∫ v in s..u, (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v) :=
     fun s hs u hu => h γ hγ hcont s hs u hu
   exact le_exp_mul_of_exp_integral_bound
-    (fun u => loopFamilyLeastArea B.family.metric γ u)
+    (fun u => leastSpanningAreaAlong B.family.metric γ u)
     (fun v => (curveOfLoopFamily γ).sweptDensity B.family.metric (Icc a b) v)
     (k := 2 * B.B₀) (mul_nonneg (by norm_num) B.B₀_nonneg) hJnn
     (continuousOn_sweptDensity B γ hγ) hint ht hε
@@ -305,20 +313,12 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space 
   [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem loopFamilyLeastArea_eq_zero_of_subsingleton [Subsingleton M]
     (g : ℝ → SmoothRiemannianMetric I M) (γ : ℝ → DifferentialGeometry.Topology.freeLoop M) (t : ℝ) :
-    loopFamilyLeastArea g γ t = 0 := by
-  have hmem : Width.diskArea (g t) (fun _ : Width.Disk => γ t 0) ∈
-      Width.competitorAreas (g t) (γ t) := by
-    refine ⟨⟨Width.constantLipschitzDisk (g t) (γ t 0), fun θ => ?_⟩, rfl⟩
+    leastSpanningAreaAlong g γ t = 0 := by
+  have hconst : γ t = DifferentialGeometry.Topology.FreeLoop.constants (γ t 0) := by
+    ext θ
     exact Subsingleton.elim _ _
-  have h0 : Width.diskArea (g t) (fun _ : Width.Disk => γ t 0) = 0 :=
-    Width.diskArea_const (g t) (γ t 0)
-  rw [h0] at hmem
-  refine le_antisymm ?_ ?_
-  · exact csInf_le (Width.competitorAreas_bddBelow (g t) (γ t)) hmem
-  · rw [loopFamilyLeastArea]
-    exact le_csInf ⟨_, hmem⟩ (fun u hu => by
-      rcases hu with ⟨v, rfl⟩
-      exact Width.diskArea_nonneg (g t) v.1.map)
+  rw [leastSpanningAreaAlong, hconst]
+  exact Geometry.leastSpanningArea_constant (g t) (γ t 0)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
   [CompactSpace M] [Nonempty M] [I.Boundaryless] in

@@ -4,63 +4,36 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/RingTheory/SimpleRing/Centralizer.lean
+-/
+
 module
 
 public import ReasLib.Algebra.CentralSimple.Centralizer.Simplicity
-public import Mathlib.Tactic.CrossRefAttribute
 
-/-! # Double Centralizer Theorem
-
-The double centralizer theorem: if `B` is a simple subalgebra of a finite central simple
-`k`-algebra `A`, then `C_A(C_A(B)) = B`.
-
-## Main declarations
-
-- `Subalgebra.centralizer_centralizer_eq` -- the double centralizer recovers `B`.
-
-## References
-
-- [Stacks Project, Tag 074T](https://stacks.math.columbia.edu/tag/074T)
-
-@stack 074T
--/
+/-! # The double centralizer theorem -/
 
 @[expose] public section
 
-universe u v
+variable {F A : Type*} [Field F] [Ring A] [Algebra F A]
 
-namespace Subalgebra
+variable [Algebra.IsCentral F A] [IsSimpleRing A]
 
-section
-
-variable {k : Type u} [Field k]
-variable (A : CSA.{u, v} k) (B : Subalgebra k A)
-variable [IsSimpleRing B]
-
-local notation "C" => centralizer k (B : Set A)
-
-omit [IsSimpleRing B] in
-/-- If two centralizer dimension formulas inside `A` share the same
-positive factor `[C : k]`, then their remaining factors agree. -/
-private theorem finrank_eq_of_centralizer_dimension_formulas
-    (hB : Module.finrank k A = Module.finrank k B * Module.finrank k C)
-    (hC :
-      Module.finrank k A =
-        Module.finrank k C * Module.finrank k (centralizer k (C : Set A))) :
-    Module.finrank k B = Module.finrank k (centralizer k (C : Set A)) := by
-  -- Move the common factor `[C : k]` to the left in both formulas so cancellation applies.
-  exact Nat.eq_of_mul_eq_mul_left Module.finrank_pos <| by
-    calc
-      Module.finrank k C * Module.finrank k B = Module.finrank k A := by
-        rw [Nat.mul_comm, hB]
-      _ = Module.finrank k C * Module.finrank k (centralizer k (C : Set A)) := hC
-
--- Proof sketch: apply the dimension formula again to the inclusion `C ⊆ A`, where `C` is the
--- centralizer of `B`, to show that the centralizer of `C` has the same `k`-dimension as `B`;
--- combine this with the obvious inclusion `B ≤ C_A(C)` to deduce equality.
-
-end
-
-end Subalgebra
-
-end
+/-- The double centralizer theorem: in a finite-dimensional central simple algebra `A`, the
+centralizer of the centralizer of a simple subalgebra `B` is `B` itself. -/
+@[stacks 074T "third part"]
+theorem Subalgebra.centralizer_centralizer [FiniteDimensional F A] (B : Subalgebra F A)
+    [IsSimpleRing B] :
+    Subalgebra.centralizer F (Subalgebra.centralizer F (B : Set A) : Set A) = B := by
+  have := B.centralizer_isSimple
+  have : Nontrivial (Subalgebra.centralizer F (B : Set A)) :=
+    ⟨1, 0, fun h ↦ one_ne_zero (α := A) (congrArg Subtype.val h)⟩
+  refine (Subalgebra.eq_of_le_of_finrank_eq (Subalgebra.le_centralizer_centralizer F) ?_).symm
+  have h3 := B.finrank_centralizer_mul_finrank.trans
+    (Subalgebra.centralizer F (B : Set A)).finrank_centralizer_mul_finrank.symm
+  rw [mul_comm] at h3
+  exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero Module.finrank_pos.ne') h3

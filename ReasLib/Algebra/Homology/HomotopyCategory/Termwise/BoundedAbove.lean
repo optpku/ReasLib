@@ -2,12 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Map
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Variable.Map
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Variable.Horseshoe
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.ForgetBound
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedAboveReplacement.Resolution.Comparison
+public import ReasLib.CategoryTheory.ObjectProperty.Cover
+public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded.Map.Naturality.Plus
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

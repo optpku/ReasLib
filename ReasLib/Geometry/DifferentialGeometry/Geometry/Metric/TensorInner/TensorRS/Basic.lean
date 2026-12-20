@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
@@ -83,10 +89,7 @@ theorem normSqRS_one_two_identity_eq_sum
           (fun q : Fin 2 => if q = 0 then i else j)) ^ 2 := by
   rw [normSqRS_identity_eq_componentL2SqRS (I := I) g x 1 2 basis hinv A]
   unfold componentL2SqRS
-  rw [sum_fin_one_fun]
-  apply Finset.sum_congr rfl
-  intro k _
-  rw [sum_fin_two_fun]
+  simp_rw [Fintype.sum_fun_unique (ι := Fin 1), Fintype.sum_fin_two, Matrix.vec_pair_eq_ite]
 
 theorem componentRS_sq_le_componentL2SqRS
     {Idx : Type*} [Fintype Idx]

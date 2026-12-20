@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.L2Space.Orthogonal
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
 open DifferentialGeometry.Geometry.Curvature
 
@@ -5,6 +12,7 @@ noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
+open scoped Classical
   RealInnerProductSpace InnerProductSpace
 
 namespace DifferentialGeometry
@@ -36,31 +44,13 @@ theorem norm_tensorHsBasisVec {σ : ℝ}
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     ‖tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i‖ =
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) := by
-  classical
-  rw [TensorHs.norm_eq_sqrt_tsum]
-  congr 1
-  have hfun : (fun j => tensorSobolevWeight (I := I) (M := M) j σ *
-        ((tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i).coeff j) ^ 2)
-      = fun j => if j = i then tensorSobolevWeight (I := I) (M := M) j σ else 0 := by
-    funext j
-    rw [tensorHsBasisVec_coeff]
-    by_cases hj : j = i
-    · rw [ite_eq_left hj, ite_eq_left hj, one_pow, mul_one]
-    · rw [ite_eq_right hj, ite_eq_right hj, zero_pow (by norm_num), mul_zero]
-  rw [hfun, tsum_ite_eq i (fun j => tensorSobolevWeight (I := I) (M := M) j σ)]
+  exact (TensorHs.coordinates (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ)).norm_single
+    (TensorHs.norm_sq_eq_tsum (I := I) (M := M)) i (tensorHsBasisVec_coeff (I := I) (M := M) (g := g) (r := r) (s := s) σ i)
 
 def singleModeCLM {σ : ℝ}
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     ℝ →L[ℝ] TensorHs (I := I) (M := M) g r s σ :=
-  LinearMap.mkContinuous
-    { toFun := fun c => c • tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i
-      map_add' := fun c d => by rw [add_smul]
-      map_smul' := fun a c => by rw [smul_smul]; rfl }
-    (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ))
-    (fun c => by
-      change ‖c • tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i‖ ≤ _
-      rw [norm_smul, norm_tensorHsBasisVec (I := I) (M := M) i, Real.norm_eq_abs]
-      exact le_of_eq (mul_comm _ _))
+  ContinuousLinearMap.toSpanSingleton ℝ (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] theorem singleModeCLM_apply {σ : ℝ}
@@ -74,12 +64,7 @@ theorem singleModeCLM_coeff {σ : ℝ}
     (i j : TensorEigenIdx (I := I) (M := M) g r s) (c : ℝ) :
     (singleModeCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ) i c).coeff j =
       (if j = i then c else 0) := by
-  classical
-  rw [singleModeCLM_apply]
-  simp only [TensorHs.smul_coeff, tensorHsBasisVec_coeff]
-  by_cases hj : j = i
-  · rw [ite_eq_left hj, ite_eq_left hj, mul_one]
-  · rw [ite_eq_right hj, ite_eq_right hj, mul_zero]
+  simp [singleModeCLM_apply, TensorHs.smul_coeff, mul_ite]
 
 variable {σ : ℝ} {T : ℝ}
 
@@ -93,9 +78,7 @@ theorem singleModeTimeL2_coeFn (i : TensorEigenIdx (I := I) (M := M) g r s)
     (gf : timeL2 ℝ T) :
     singleModeTimeL2 (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ) i gf =ᵐ[timeMeasure T]
       fun t => (gf t) • tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i := by
-  have h := (singleModeCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ) i).coeFn_compLpL
-    (p := 2) (μ := timeMeasure T) gf
-  exact h.trans (Eventually.of_forall fun t => singleModeCLM_apply (I := I) (M := M) i (gf t))
+  exact Lp.coeFn_smulConst (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i) gf
 
 open scoped Classical in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -105,57 +88,26 @@ theorem timeModeCoeff_singleModeTimeL2
         (singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf) j =
       (if j = i then gf else 0) := by
   classical
-  refine Lp.ext ?_
-  have hlhs := timeModeCoeff_coeFn (I := I) (M := M)
-    (singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf) j
-  have hsm := singleModeTimeL2_coeFn (I := I) (M := M)
-    (σ := σ) i gf
-  have hcoord : ∀ t,
-      (((gf t) • tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i).coeff j)
-        = (if j = i then gf t else 0) := by
-    intro t
-    simp only [TensorHs.smul_coeff, tensorHsBasisVec_coeff]
-    by_cases hj : j = i
-    · rw [ite_eq_left hj, ite_eq_left hj, mul_one]
-    · rw [ite_eq_right hj, ite_eq_right hj, mul_zero]
-  by_cases hj : j = i
-  · filter_upwards [hlhs, hsm] with t ht hsmt
-    rw [ht, hsmt, hcoord t, ite_eq_left hj, ite_eq_left hj]
-  · have hzero := Lp.coeFn_zero (E := ℝ) (p := 2) (μ := timeMeasure T)
-    filter_upwards [hlhs, hsm, hzero] with t ht hsmt hzt
-    rw [ht, hsmt, hcoord t, ite_eq_right hj, ite_eq_right hj, hzt]
-    rfl
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem norm_singleModeTimeL2_sq (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (gf : timeL2 ℝ T) :
-    ‖singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf‖ ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i σ * ‖gf‖ ^ 2 := by
-  rw [TimeSobolev.norm_sq_eq_integral, TimeSobolev.norm_sq_eq_integral,
-    ← MeasureTheory.integral_const_mul]
-  refine integral_congr_ae ?_
-  filter_upwards [singleModeTimeL2_coeFn (I := I) (M := M)
-    (σ := σ) i gf] with t ht
-  rw [ht, norm_smul, mul_pow, norm_tensorHsBasisVec (I := I) (M := M) i,
-    Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ),
-    Real.norm_eq_abs, sq_abs, mul_comm]
+  change (tensorHsCoeffL (I := I) (M := M) (a := σ) j).compLpL 2 (timeMeasure T)
+    (Lp.smulConst (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i) gf) = _
+  rw [Lp.compLpL_smulConst, tensorHsCoeffL_apply, tensorHsBasisVec_coeff]
+  split_ifs <;> simp
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_singleModeTimeL2 (i : TensorEigenIdx (I := I) (M := M) g r s)
     (gf : timeL2 ℝ T) :
     ‖singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf‖ =
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * ‖gf‖ := by
-  have hsq := norm_singleModeTimeL2_sq (I := I) (M := M)
-    (σ := σ) i gf
-  have hrhs_nonneg : 0 ≤ Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * ‖gf‖ :=
-    mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)
-  have h := Real.sqrt_le_sqrt (le_of_eq hsq)
-  have h' := Real.sqrt_le_sqrt (le_of_eq hsq.symm)
-  have hsqrt : ‖singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf‖ =
-      Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ * ‖gf‖ ^ 2) := by
-    rw [← hsq, Real.sqrt_sq (norm_nonneg _)]
-  rw [hsqrt, Real.sqrt_mul (tensorSobolevWeight_nonneg (I := I) (M := M) i σ),
-    Real.sqrt_sq (norm_nonneg _)]
+  exact (Lp.norm_smulConst (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i) gf).trans
+    (congrArg (· * ‖gf‖) (norm_tensorHsBasisVec (I := I) (M := M) i))
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem norm_singleModeTimeL2_sq (i : TensorEigenIdx (I := I) (M := M) g r s)
+    (gf : timeL2 ℝ T) :
+    ‖singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf‖ ^ 2 =
+      tensorSobolevWeight (I := I) (M := M) i σ * ‖gf‖ ^ 2 := by
+  rw [norm_singleModeTimeL2, mul_pow,
+    Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem inner_tensorHsBasisVec_eq_zero {i j : TensorEigenIdx (I := I) (M := M) g r s}
@@ -163,17 +115,10 @@ theorem inner_tensorHsBasisVec_eq_zero {i j : TensorEigenIdx (I := I) (M := M) g
     (inner ℝ (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i)
       (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ j) : ℝ) = 0 := by
   classical
-  rw [TensorHs.inner_def]
-  have hterm : (fun k => tensorSobolevWeight (I := I) (M := M) k σ *
-        ((tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i).coeff k *
-          (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ j).coeff k))
-      = fun _ => (0 : ℝ) := by
-    funext k
-    rw [tensorHsBasisVec_coeff, tensorHsBasisVec_coeff]
-    by_cases hki : k = i
-    · rw [ite_eq_left hki, ite_eq_right (by rw [hki]; exact hij), mul_zero, mul_zero]
-    · rw [ite_eq_right hki, zero_mul, mul_zero]
-  rw [hterm, tsum_zero]
+  rw [(TensorHs.coordinates (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ)).inner_single_left
+    (TensorHs.norm_sq_eq_tsum (I := I) (M := M)) i (tensorHsBasisVec_coeff (I := I) (M := M) (g := g) (r := r) (s := s) σ i)]
+  change _ * (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ j).coeff i = 0
+  rw [tensorHsBasisVec_coeff (I := I) (M := M) (g := g) (r := r) (s := s) σ j i, ite_eq_right hij, mul_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem inner_singleModeTimeL2_eq_zero
@@ -181,18 +126,9 @@ theorem inner_singleModeTimeL2_eq_zero
     (gf hf : timeL2 ℝ T) :
     (inner ℝ (singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf)
       (singleModeTimeL2 (I := I) (M := M) (σ := σ) j hf) : ℝ) = 0 := by
-  rw [TimeSobolev.inner_def]
-  rw [show (∫ t in Set.Icc (0 : ℝ) T,
-        inner ℝ (singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf t)
-          (singleModeTimeL2 (I := I) (M := M) (σ := σ) j hf t))
-      = ∫ t in Set.Icc (0 : ℝ) T, (0 : ℝ) from ?_, integral_zero]
-  refine integral_congr_ae ?_
-  filter_upwards [singleModeTimeL2_coeFn (I := I) (M := M)
-      (σ := σ) i gf,
-    singleModeTimeL2_coeFn (I := I) (M := M)
-      (σ := σ) j hf] with t hit hjt
-  rw [hit, hjt, inner_smul_left, inner_smul_right,
-    inner_tensorHsBasisVec_eq_zero (I := I) (M := M) hij, mul_zero, mul_zero]
+  exact (Lp.inner_smulConst (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i)
+    (tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ j) gf hf).trans (by
+      rw [inner_tensorHsBasisVec_eq_zero (I := I) (M := M) hij, mul_zero])
 
 def singleModeScaledCLM {σ : ℝ}
     {T : ℝ} (i : TensorEigenIdx (I := I) (M := M) g r s) :
@@ -262,19 +198,10 @@ theorem summable_singleModeTimeL2
       ‖gFam i‖ ^ 2)) :
     Summable (fun i => singleModeTimeL2 (I := I) (M := M) (σ := σ) i
       (gFam i)) := by
-  have hrw : (fun i => singleModeTimeL2 (I := I) (M := M) (σ := σ) i
-        (gFam i))
-      = fun i => singleModeIsometry (I := I) (M := M) (g := g) (r := r) (s := s)
-          (σ := σ) i
-          ((Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)) • gFam i) := by
-    funext i
-    exact singleModeTimeL2_eq_isometry (I := I) (M := M) i (gFam i)
-  rw [hrw]
-  rw [(orthogonalFamily_singleModeIsometry (I := I) (M := M)
-    (g := g) (r := r) (s := s) (σ := σ) (T := T)).summable_iff_norm_sq_summable]
-  refine hsum.congr (fun i => ?_)
-  rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs,
-    Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)]
+  apply (Lp.summable_smulConst_iff (x := tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ)
+    (fun _ _ hij => inner_tensorHsBasisVec_eq_zero (I := I) (M := M) hij) gFam).mpr
+  refine hsum.congr fun i => ?_
+  rw [norm_tensorHsBasisVec (I := I) (M := M), Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i σ)]
 
 def timeL2OfModes
     (gFam : TensorEigenIdx (I := I) (M := M) g r s → timeL2 ℝ T) :
@@ -290,26 +217,9 @@ theorem timeL2OfModes_timeModeCoeff
     timeModeCoeff (I := I) (M := M)
         (timeL2OfModes (I := I) (M := M) (σ := σ) gFam) j =
       gFam j := by
-  classical
-  have hsumm := summable_singleModeTimeL2 (I := I) (M := M) gFam hsum
-  have hcomm : timeModeCoeff (I := I) (M := M)
-        (timeL2OfModes (I := I) (M := M) (σ := σ) gFam) j =
-      ∑' i, timeModeCoeff (I := I) (M := M)
-        (singleModeTimeL2 (I := I) (M := M) (σ := σ) i (gFam i)) j := by
-    rw [timeL2OfModes]
-    exact ContinuousLinearMap.map_tsum
-      ((tensorHsCoeffL (I := I) (M := M) j).compLpL 2 (timeMeasure T))
-      hsumm
-  rw [hcomm]
-  have hterm : (fun i => timeModeCoeff (I := I) (M := M)
-        (singleModeTimeL2 (I := I) (M := M) (σ := σ) i (gFam i)) j)
-      = fun i => if i = j then gFam i else 0 := by
-    funext i
-    rw [timeModeCoeff_singleModeTimeL2 (I := I) (M := M) i j (gFam i)]
-    by_cases hij : i = j
-    · rw [ite_eq_left hij, ite_eq_left (by rw [hij])]
-    · rw [ite_eq_right hij, ite_eq_right (fun h => hij h.symm)]
-  rw [hterm, tsum_ite_eq j gFam]
+  exact Lp.compLpL_tsum_smulConst (x := tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ)
+    (u := gFam) (summable_singleModeTimeL2 (I := I) (M := M) gFam hsum)
+    (tensorHsCoeffL (I := I) (M := M) j) j (fun i => tensorHsBasisVec_coeff (I := I) (M := M) (g := g) (r := r) (s := s) σ i j)
 
 end MaximalRegularity
 end Parabolic

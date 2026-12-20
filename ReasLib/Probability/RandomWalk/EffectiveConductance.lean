@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -75,7 +76,7 @@ theorem effectiveConductanceToInfinity_eq_iInf_cofiniteTargets
         ⨅ A : {A : Set E // Aᶜ.Finite ∧ x ∉ A},
           escapeToSetProbability P X x A.1 := by
   unfold effectiveConductanceToInfinity
-  simp only [sInf_image, iInf_subtype', Set.mem_setOf_eq]
+  simp only [sInf_image, iInf_subtype', Set.mem_ofPred_eq]
 
 end
 

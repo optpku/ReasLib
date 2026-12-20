@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,7 +12,9 @@ public import Mathlib.RingTheory.IsTensorProduct
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.LinearAlgebra.TensorProduct.RightModule
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
-public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.BaseChange
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import Mathlib.RingTheory.Flat.Localization
 
 /-!
 # The textbook tensor model for weakly associated primes

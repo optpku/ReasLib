@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,10 @@ public import Mathlib.CategoryTheory.Monoidal.ExternalProduct.Basic
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.Limits.Colimits
 public import Mathlib.CategoryTheory.ObjectProperty.Ind
-public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Monoidal.Universe
+public import Mathlib.CategoryTheory.Monoidal.Subcategory
+public import ReasLib.Algebra.Category.ModuleCat.FinitePresentation
+public import ReasLib.Algebra.Module.FinitePresentation.TensorProduct
 
 /-!
 # Filtered presentations for monoidal extensions

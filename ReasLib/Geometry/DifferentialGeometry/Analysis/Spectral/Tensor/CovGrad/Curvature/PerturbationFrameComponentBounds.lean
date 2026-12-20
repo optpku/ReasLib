@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
@@ -6,18 +12,18 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Cu
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Positivity.PerturbedInnerProductBound
 
+open DifferentialGeometry.TensorMetric (riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
-  exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent fiberNormSqComponent_add
+  exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent fiberNormSqComponent_add
   riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -120,7 +126,7 @@ private theorem componentSlice_sq_sum_le_riemannianFiberNormSq
       riemannianFiberNormSq (I := I) (M := M) g 2 2 x S := by
   classical
   obtain ⟨bse, hbse⟩ := orthoFrame_to_basis (I := I) (M := M) g x e horth
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g 2 2 x S e bse rfl hbse
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g 2 2 x S e bse rfl hbse
     horth]
   refine Finset.single_le_sum
     (f := fun K' : Fin 2 → Fin (Module.finrank ℝ E) =>
@@ -146,13 +152,13 @@ private theorem riemannianFiberNormSq_le_of_componentSlice_sq_sum_le
       ((Module.finrank ℝ E : ℝ) ^ 2) * C ^ 2 := by
   classical
   obtain ⟨n, e, bse, hn, hbse, horth, _hpars, _hexpand, _hrepr⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E :=
     hn.trans (by rfl)
   subst hnE
   have horth' : ∀ a b : Fin (Module.finrank ℝ E),
       g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0 := horth
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 2 2 x S e bse rfl hbse
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 2 2 x S e bse rfl hbse
     horth']
   calc (∑ K : Fin 2 → Fin (Module.finrank ℝ E), ∑ J : Fin 2 → Fin (Module.finrank ℝ E),
           (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2 S (Module.finrank ℝ E) e K J) ^ 2)

@@ -1,1 +1,0 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall

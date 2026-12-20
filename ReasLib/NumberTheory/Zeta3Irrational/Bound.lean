@@ -1,5 +1,9 @@
+/-
+Source: https://github.com/ahhwuhu/zeta_3_irrational
+-/
+
 import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 
 open scoped Nat
 open BigOperators

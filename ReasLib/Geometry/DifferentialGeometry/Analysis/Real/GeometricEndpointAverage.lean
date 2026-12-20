@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith

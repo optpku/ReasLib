@@ -1,5 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.CovariantTwoTensor
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
 open DifferentialGeometry.Geometry.Curvature
 
@@ -21,10 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M] [I.Boundaryless]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 
-def acEquiv : (m : ℕ) → Fin (2 + m) ≃ Fin (m + 2)
-  | 0 => Equiv.refl _
-  | (m + 1) => Tensor0SBundle.frontExtendEquiv (acEquiv m)
-
 omit [Module.Finite ℝ E] [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem metricCovDerivStep_eq_covStep
@@ -45,46 +46,52 @@ theorem covDerivOfField_eq_iterCov
     (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2) (m : ℕ) :
     covDerivOfField (I := I) gRef A0 m =
-      Tensor0SBundle.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (acEquiv m)
+      Tensor0SBundle.Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (finCongr (Nat.add_comm 2 m))
         (iterCov (I := I) gRef 2 A0 m) := by
-  induction m with
-  | zero =>
-      simp only [acEquiv]
-      rfl
-  | succ m ih =>
-      rw [covDerivOfField_succ, ih, metricCovDerivStep_eq_covStep, covStep_domDomCongr,
-        ← iterCov_succ]
-      rfl
+  refine eq_iterCov_of_covStep (I := I) gRef A0 (covDerivOfField (I := I) gRef A0)
+    rfl ?_ m
+  intro n
+  rw [covDerivOfField_succ, metricCovDerivStep_eq_covStep]
+  rfl
+
+omit [Module.Finite ℝ E] in
+omit [I.Boundaryless] [IsManifold I 2 M] in
+omit [SigmaCompactSpace M] in
+theorem normSq0S_covDerivOfField_eq_iterCov [FiniteDimensional Real E]
+    (g : SmoothRiemannianMetric I M)
+    (A : Tensor0SField (I := I) (M := M) (n := ∞) 2) (m : ℕ) (x : M) :
+    normSq0S (I := I) g x (m + 2) (covDerivOfField (I := I) g A m x) =
+      normSq0S (I := I) g x (2 + m) (iterCov (I := I) g 2 A m x) := by
+  rw [covDerivOfField_eq_iterCov, Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr]
+
+omit [Module.Finite ℝ E] in
+omit [I.Boundaryless] [IsManifold I 2 M] in
+omit [SigmaCompactSpace M] in
+theorem tensor02CovDerivNormWith_eq_iterCov [FiniteDimensional Real E]
+    (A : Tensor0SField (I := I) (M := M) (n := ∞) 2)
+    (g : SmoothRiemannianMetric I M) (m : ℕ) {x : M} :
+    tensor02CovDerivNormWith (I := I) m A g g x =
+      Real.sqrt (normSq0S (I := I) g x (2 + m) (iterCov (I := I) g 2 A m x)) := by
+  rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
+    normSq0S_covDerivOfField_eq_iterCov]
 
 omit [Module.Finite ℝ E] [IsManifold I 1 M] in
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem metricCovDerivNorm_eq_iterCov
     [FiniteDimensional Real E]
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (h gRef : SmoothRiemannianMetric I M) (N : ℕ) {x : M}
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gRef x basis
-      (Tensor0SBundle.identityInvMetric (Idx := Idx))) :
+    (h gRef : SmoothRiemannianMetric I M) (N : ℕ) {x : M} :
     metricCovDerivNorm (I := I) N h gRef x =
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (2 + N)
         (iterCov (I := I) gRef 2 (Tensor0SBundle.metricTensorField (I := I) h) N x)) := by
-  unfold metricCovDerivNorm
-  rw [metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov]
-  rw [Tensor0SBundle.Tensor0SField.domDomCongr_apply]
-  rw [normSq0S_domDomCongr (I := I) gRef x basis hinv (acEquiv N)
-      (iterCov (I := I) gRef 2 (Tensor0SBundle.metricTensorField (I := I) h) N x)]
+  rw [metricCovDerivNorm, metricCovDeriv_eq_covDerivOfField, normSq0S_covDerivOfField_eq_iterCov]
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
 theorem metricDerivNorm_eq_iterCov
     [FiniteDimensional Real E]
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (gk gInf gRef : SmoothRiemannianMetric I M) (N : ℕ) {x : M}
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gRef x basis
-      (Tensor0SBundle.identityInvMetric (Idx := Idx))) :
+    (gk gInf gRef : SmoothRiemannianMetric I M) (N : ℕ) {x : M} :
     metricDerivNorm (I := I) N gk gInf gRef x =
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (2 + N)
         (iterCov (I := I) gRef 2
@@ -98,12 +105,7 @@ theorem metricDerivNorm_eq_iterCov
     rw [covDerivOfField_sub, metricCovDeriv_eq_covDerivOfField (I := I) gk gRef N,
       metricCovDeriv_eq_covDerivOfField (I := I) gInf gRef N]
     rfl
-  rw [hsub, covDerivOfField_eq_iterCov]
-  rw [Tensor0SBundle.Tensor0SField.domDomCongr_apply]
-  rw [normSq0S_domDomCongr (I := I) gRef x basis hinv (acEquiv N)
-      (iterCov (I := I) gRef 2
-        (Tensor0SBundle.metricTensorField (I := I) gk
-          - Tensor0SBundle.metricTensorField (I := I) gInf) N x)]
+  rw [hsub, normSq0S_covDerivOfField_eq_iterCov]
 
 omit [Module.Finite ℝ E] [I.Boundaryless] [IsManifold I 2 M] in
 omit [SigmaCompactSpace M] in
@@ -158,7 +160,6 @@ theorem metricDerivNormSupOn_self
   · exact Real.sSup_nonneg (fun r hr => by
       obtain ⟨a, _ha, x, _hx, rfl⟩ := hr
       rw [metricDerivNorm_self])
-
 
 end CheegerGromovCompactness
 end DifferentialGeometry

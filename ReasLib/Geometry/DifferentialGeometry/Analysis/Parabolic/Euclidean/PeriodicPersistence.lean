@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Compactness.TimeInterval
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
+import ReasLib.Analysis.Calculus.Deriv.Periodic
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.Deriv.Comp
 
@@ -123,7 +129,7 @@ theorem exists_isCompact_firstJet_image_subset_of_periodic
       (fun x hx => (hQinit x hx).symm ▸ hinit x hx)
   have hsub : Icc s (s + τ) ⊆ Icc s T :=
     Icc_subset_Icc le_rfl (by linarith)
-  refine ⟨τ, hτ, hτT, isCompact_image_firstJet_of_periodic hper
+  refine ⟨τ, hτ, hτT, Function.Periodic.isCompact_image_firstJet zero_lt_one hper
     (hu.mono (prod_mono Subset.rfl hsub)) (hDu.mono (prod_mono Subset.rfl hsub)), ?_⟩
   rintro _ ⟨⟨x, t⟩, hxt, rfl⟩
   exact hτmem x t hxt.2

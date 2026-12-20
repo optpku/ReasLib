@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.Calculus.Rademacher
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Compact
+import ReasLib.MeasureTheory.Function.LpSeminorm.Compact
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 

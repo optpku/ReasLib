@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Real.FiniteSum
+import ReasLib.Analysis.Normed.Group.Square
 import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Analysis.Real.Sqrt
@@ -17,15 +25,11 @@ namespace DifferentialGeometry.Analysis
 
 theorem norm_sq_add_le {V : Type*} [SeminormedAddCommGroup V] (a b : V) :
     ‖a + b‖ ^ 2 ≤ 2 * ‖a‖ ^ 2 + 2 * ‖b‖ ^ 2 := by
-  have hab := norm_add_le a b
-  nlinarith only [hab, norm_nonneg a, norm_nonneg b, norm_nonneg (a + b),
-    sq_nonneg (‖a‖ - ‖b‖)]
+  exact norm_add_sq_le_norm_sq_add_norm_sq a b
 
 theorem norm_sq_sub_le {V : Type*} [SeminormedAddCommGroup V] (a b : V) :
     ‖a - b‖ ^ 2 ≤ 2 * ‖a‖ ^ 2 + 2 * ‖b‖ ^ 2 := by
-  have hab := norm_sub_le a b
-  nlinarith only [hab, norm_nonneg a, norm_nonneg b, norm_nonneg (a - b),
-    sq_nonneg (‖a‖ - ‖b‖)]
+  simpa only [mul_add] using norm_sub_sq_le_two_mul a b
 
 theorem norm_add_sub_sub_sub_sub_le {V : Type*} [SeminormedAddCommGroup V]
     (b1 b2 b3 b4 b5 b6 : V) :
@@ -159,23 +163,12 @@ theorem add_sq_le_young (u v θ : ℝ) (hθ : 0 < θ) :
     nlinarith [h0, hexp, mul_pos hθ hθ]
   nlinarith [hkey]
 
-theorem sqrt_add_le_add_sqrt (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    Real.sqrt (x + y) ≤ Real.sqrt x + Real.sqrt y := by
-  have hkey : x + y ≤ (Real.sqrt x + Real.sqrt y) ^ 2 := by
-    nlinarith [Real.sq_sqrt hx, Real.sq_sqrt hy, Real.sqrt_nonneg x,
-      Real.sqrt_nonneg y, mul_nonneg (Real.sqrt_nonneg x) (Real.sqrt_nonneg y)]
-  calc
-    Real.sqrt (x + y) ≤ Real.sqrt ((Real.sqrt x + Real.sqrt y) ^ 2) :=
-      Real.sqrt_le_sqrt hkey
-    _ = Real.sqrt x + Real.sqrt y :=
-      Real.sqrt_sq (add_nonneg (Real.sqrt_nonneg x) (Real.sqrt_nonneg y))
-
 theorem sqrt_le_mul_sqrt_add_sqrt_of_le
     {e b K w T : ℝ} (he : 0 ≤ e) (hb : 0 ≤ b) (hK : 0 ≤ K) (hw : 0 ≤ w)
     (hT : T ≤ e ^ 2 * b + K * w) :
     Real.sqrt T ≤ e * Real.sqrt b + Real.sqrt (K * w) := by
   refine (Real.sqrt_le_sqrt hT).trans ?_
-  refine (sqrt_add_le_add_sqrt (e ^ 2 * b) (K * w) (by positivity) (by positivity)).trans ?_
+  refine (Real.sqrt_add_le_add_sqrt (e ^ 2 * b) (K * w) (by positivity) (by positivity)).trans ?_
   rw [Real.sqrt_mul (by positivity) b, Real.sqrt_sq he]
 
 theorem sq_sum_five_le (a b c d e : ℝ) :

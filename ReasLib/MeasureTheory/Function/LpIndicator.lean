@@ -1,4 +1,9 @@
 /-
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -36,7 +41,7 @@ variable {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsFiniteMeasure μ
 /-- On a measurable set, the unit indicator agrees with the constant-one indicator in `Lp`. -/
 lemma unitIndicator_of_measurable {s : Set α} (hs : MeasurableSet s) :
     unitIndicator μ p s = indicatorConstLp p hs (measure_ne_top μ s) 1 := by
-  simp only [unitIndicator, dif_pos hs]
+  simp only [unitIndicator, dite_eq_left hs]
 
 /-- The unit indicator of the empty set is zero in `Lp`. -/
 @[simp] lemma unitIndicator_empty : unitIndicator μ p ∅ = 0 := by

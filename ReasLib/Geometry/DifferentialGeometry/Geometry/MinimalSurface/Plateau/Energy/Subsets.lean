@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Composition
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Retraction
 
@@ -30,7 +36,7 @@ theorem diskMapEnergyDensity_ae_eq_pullback_of_lipschitz
           (fderiv ℝ (Φ ∘ u) z 1) (fderiv ℝ (Φ ∘ u) z 1) +
         pullbackMetricCoefficients g r (Φ (u z))
           (fderiv ℝ (Φ ∘ u) z Complex.I) (fderiv ℝ (Φ ∘ u) z Complex.I)) / 2 := by
-  filter_upwards [ae_mdifferentiableAt_of_riemannian_lipschitz g hu] with z hz
+  filter_upwards [ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g hu] with z hz
   have hΦz : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, F) Φ (u z) :=
     hΦ.mdifferentiableAt one_ne_zero
   have hrz : MDifferentiableAt 𝓘(ℝ, F) 𝓘(ℝ, E) r (Φ (u z)) :=

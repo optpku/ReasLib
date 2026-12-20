@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.Pushforward
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -37,6 +44,17 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
     (u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ)
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     euclidPartial (E := E) i u y = fderiv ℝ u y (EuclideanSpace.single i 1) := rfl
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
+    [SigmaCompactSpace M] in
+lemma euclidPartial_contDiffOn_chartTarget
+    (α : M) (l : Fin (Module.finrank ℝ E))
+    {u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
+    (hu : ContDiffOn ℝ ∞ u (chartTargetEuclid (I := I) (M := M) α)) :
+    ContDiffOn ℝ ∞ (euclidPartial (E := E) l u)
+      (chartTargetEuclid (I := I) (M := M) α) := by
+  exact (hu.fderiv_of_isOpen (chartTargetEuclid_isOpen (I := I) α)
+    (m := (∞ : WithTop ℕ∞)) (by simp)).clm_apply contDiffOn_const
 
 def chartInvGramEuclid (g : SmoothRiemannianMetric I M) (α : M)
     (k l : Fin (Module.finrank ℝ E)) :
@@ -177,19 +195,11 @@ theorem weightedInvGramEuclid_contDiffOn
   exact hdensity.mul (chartInvGramEuclid_contDiffOn (I := I) (M := M) g α k l)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclidPartial_contDiff
-    {u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
-    (hu : ContDiff ℝ ∞ u) (i : Fin (Module.finrank ℝ E)) :
-    ContDiff ℝ ∞ (euclidPartial (E := E) i u) := by
-  have hfd : ContDiff ℝ ∞ (fun y => fderiv ℝ u y) :=
-    hu.fderiv_right (m := ∞) (by rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl])
-  have hcomp : euclidPartial (E := E) i u =
-      (fun L : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ =>
-        L (EuclideanSpace.single i 1)) ∘ (fun y => fderiv ℝ u y) := by
-    funext y; rfl
-  rw [hcomp]
-  exact (ContinuousLinearMap.apply ℝ ℝ
-    (EuclideanSpace.single i 1)).contDiff.comp hfd
+lemma euclidPartial_contDiff
+    {v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
+    (hv : ContDiff ℝ ∞ v) (l : Fin (Module.finrank ℝ E)) :
+    ContDiff ℝ ∞ (euclidPartial (E := E) l v) := by
+  exact (hv.fderiv_right (m := (∞ : WithTop ℕ∞)) (by simp)).clm_apply contDiff_const
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComp_euclidPartial_contDiff
@@ -216,57 +226,6 @@ theorem tensorChartComp_euclidPartial_partial_contDiff
         (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx))) :=
   euclidPartial_contDiff (E := E)
     (tensorChartComp_euclidPartial_contDiff (I := I) (M := M) g r s T α Idx Jdx l) k
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma tensorChartComp_euclidPartial_hasCompactSupport
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    (m : Fin (Module.finrank ℝ E)) :
-    HasCompactSupport (euclidPartial (E := E) m
-      (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)) := by
-  classical
-  have hcs : HasCompactSupport
-      (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) :=
-    tensorChartComp_hasCompactSupport (I := I) (M := M) g r s T α Idx Jdx
-  have hfd : HasCompactSupport (fun y => fderiv ℝ
-      (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) y) :=
-    hcs.fderiv ℝ
-  have hsubset : (Function.support (euclidPartial (E := E) m
-      (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx))) ⊆
-      tsupport (fun y => fderiv ℝ
-        (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) y) := by
-    intro y hy
-    apply subset_tsupport _
-    rw [Function.mem_support] at hy ⊢
-    intro hcontra
-    apply hy
-    rw [euclidPartial_def, hcontra]
-    rfl
-  exact HasCompactSupport.of_support_subset_isCompact hfd hsubset
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma hasCompactSupport_finset_sum
-    {ι : Type*} {β : Type*} [AddCommMonoid β]
-    {s : Finset ι}
-    {f : ι → EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → β}
-    (hf : ∀ i ∈ s, HasCompactSupport (f i)) :
-    HasCompactSupport (fun y => ∑ i ∈ s, f i y) := by
-  classical
-  induction s using Finset.induction with
-  | empty =>
-    simp only [Finset.sum_empty]
-    exact HasCompactSupport.zero
-  | insert a t ha ih =>
-    have hsum_eq : (fun y => ∑ i ∈ insert a t, f i y) =
-        (fun y => f a y + ∑ i ∈ t, f i y) := by
-      funext y
-      rw [Finset.sum_insert ha]
-    rw [hsum_eq]
-    refine HasCompactSupport.add ?_ ?_
-    · exact hf a (Finset.mem_insert_self a t)
-    · exact ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
 end TensorRegularity
 end Laplacian

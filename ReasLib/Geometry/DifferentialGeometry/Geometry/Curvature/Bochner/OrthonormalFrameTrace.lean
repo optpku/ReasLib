@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Laplacian.ConnectionLaplacian
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
@@ -60,8 +66,8 @@ private lemma modelGramMatrix_eq_chartGramMatrix :
   classical
   ext k l
   rw [modelGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-  rw [chartBasisVecFiber_self (I := I) x k]
-  rw [chartBasisVecFiber_self (I := I) x l]
+  rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x k]
+  rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x l]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in

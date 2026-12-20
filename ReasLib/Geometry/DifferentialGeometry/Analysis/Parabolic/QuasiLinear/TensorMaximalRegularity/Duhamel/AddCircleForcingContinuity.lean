@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.PiLp
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
@@ -24,6 +30,7 @@ private local instance vectorTensorHsNormedSpace {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (s : ℝ) :
     NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 s)) := inferInstance
 
+set_option maxHeartbeats 300000 in
 theorem tendsto_timeL2_parabolic_forcing
     {P ι : Type*} [Fintype ι] {l : Filter P}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -231,6 +238,7 @@ private theorem exists_tendsto_forcing_lift_of_duhamel_equation
 
 section
 
+set_option maxHeartbeats 300000 in
 private theorem exists_tendsto_normalized_forcing_successor
     {X ι : Type*} [Fintype ι] {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -291,6 +299,7 @@ private theorem exists_tendsto_normalized_forcing_successor
     exact ht
   exact ⟨forceNext, hforceNext, hVforceNext, hhigh, hforceNextlim⟩
 
+set_option maxHeartbeats 300000 in
 private theorem exists_tendsto_forcing_with_representative
     {X ι : Type*} [Fintype ι] {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -371,6 +380,7 @@ private theorem exists_tendsto_forcing_with_representative
   exact ⟨forceNext, V, Wreg, hforceNext, hVforceNext, hWreg,
     hWproject, hWpin, hhigh, hforceNextlim, hVlim, hWreglim⟩
 
+set_option maxHeartbeats 300000 in
 private theorem exists_normalized_h2_coefficients
     {X ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -93,7 +94,7 @@ private theorem coordinateBox_polyhedral {n : ℕ} (x : Fin n → ℝ) :
     Sum.elim (fun i => Pi.single i 1) (fun i => -(Pi.single i 1)),
     Sum.elim (fun i => x i + 1) (fun i => -(x i - 1)), ?_⟩
   ext y
-  simp only [mem_Icc, Pi.le_def, mem_iInter, mem_setOf_eq, Sum.forall, Sum.elim_inl,
+  simp only [mem_Icc, Pi.le_def, mem_iInter, Set.mem_ofPred_eq, Sum.forall, Sum.elim_inl,
     Sum.elim_inr, dotProduct_single_one, dotProduct_neg, neg_le_neg_iff]
   exact and_comm
 
@@ -113,7 +114,7 @@ private theorem coordinate_is_polyhedron {n : ℕ} {C : Set (Fin n → ℝ)}
   obtain ⟨m, A, b, rfl⟩ := (isPolyhedralConvexSet_iff_exists_finite_halfspaces n C).mp hC
   refine ⟨m, A, b, ?_⟩
   ext y
-  simp only [mem_iInter, mem_setOf_eq, mem_primal_feasible_region_iff]
+  simp only [mem_iInter, Set.mem_ofPred_eq, mem_primal_feasible_region_iff]
   change (∀ i, y ⬝ᵥ A i ≤ b i) ↔ ∀ i, A i ⬝ᵥ y ≤ b i
   simp_rw [dotProduct_comm y]
 

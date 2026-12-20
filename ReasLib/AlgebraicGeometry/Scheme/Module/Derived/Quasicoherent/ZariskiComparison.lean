@@ -2,15 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Sheafification
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.ModuleEquivalence
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.SheafEquivalence
+public import Mathlib.AlgebraicGeometry.Modules.Presheaf
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Equivalence
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 
@@ -25,7 +29,6 @@ the quasi-coherent derived categories of a scheme and its small Zariski ringed s
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory Opposite
 open CategoryTheory.Limits
-open RingedSite.Hom
 
 noncomputable section
 

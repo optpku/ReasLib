@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SecondOrder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderLipschitzBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
@@ -350,16 +356,15 @@ theorem radialSecondOrderAction_pairing_bound
   let A : LowerScaleActionCoefficients g :=
     lowCoreActionCoefficients (I := I) (M := M) g hρ0 hδ0 hδ_le
       (fun P hP => hreal P (hP.trans hρ_le')) T
-  obtain ⟨hpoint, hjet⟩ :=
+  obtain ⟨_, hjet⟩ :=
     hc₂ S
       (lowRadial_symm (I := I) (M := M) g ρ T)
       hδ_le hδ0 hSδ hZδ hρ.le hρ₂_le hSρ
   have hB : 0 ≤ C₂ * ρ := mul_nonneg hC₂ hρ.le
-  obtain ⟨hHi, hLo, _, _, hcompat⟩ :=
+  obtain ⟨hHi, hLo⟩ :=
     hpair A (C₂ * ρ) hB (by
-      simpa only [A, lowCoreActionCoefficients, S] using hpoint) (by
       simpa only [A, lowCoreActionCoefficients, S] using hjet)
-  refine ⟨hHi.trans_eq ?_, hLo.trans_eq ?_, hcompat⟩
+  refine ⟨hHi.trans_eq ?_, hLo.trans_eq ?_, secondOrderAction_sobolev_extensions_commute g A⟩
   · simp only [C]
     ring
   · simp only [C]
@@ -428,16 +433,15 @@ theorem radialSecondOrderAction_pairing_bound_on_radius
   let A : LowerScaleActionCoefficients g :=
     lowCoreActionCoefficients (I := I) (M := M) g hr0 hδ0 hδ_le
       (fun P hP => hreal P (hP.trans (hr_le.trans hρ_le))) T
-  obtain ⟨hpoint, hjet⟩ :=
+  obtain ⟨_, hjet⟩ :=
     hc₂ S
       (lowRadial_symm (I := I) (M := M) g r T)
       hδ_le hδ0 hSδ hZδ hr0 (hr_le.trans hρ₂_le) hSr
   have hB : 0 ≤ C₂ * r := mul_nonneg hC₂ hr0
-  obtain ⟨hHi, hLo, _, _, hcompat⟩ :=
+  obtain ⟨hHi, hLo⟩ :=
     hpair A (C₂ * r) hB (by
-      simpa only [A, lowCoreActionCoefficients, S] using hpoint) (by
       simpa only [A, lowCoreActionCoefficients, S] using hjet)
-  refine ⟨hHi.trans_eq ?_, hLo.trans_eq ?_, hcompat⟩
+  refine ⟨hHi.trans_eq ?_, hLo.trans_eq ?_, secondOrderAction_sobolev_extensions_commute g A⟩
   · simp only [C]
     ring
   · simp only [C]
@@ -675,7 +679,7 @@ theorem radialSecondOrderAction_lipschitz
   refine hdense.induction_on v (isClosed_eq hleft hright) ?_
   intro T
   rw [hHiCore T, hLoCore T]
-  exact secondOrderAction_sobolev_extensions_commute (I := I) (M := M) hDim g
+  exact secondOrderAction_sobolev_extensions_commute g
     (lowCoreActionCoefficients (I := I) (M := M)
       g hr0 hδ0 hδ_le hreal' T)
 

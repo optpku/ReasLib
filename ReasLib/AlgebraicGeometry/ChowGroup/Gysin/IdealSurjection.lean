@@ -2,15 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.ChowGroup.Gysin
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Fundamental
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ClassGroup
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.OrderOfVanishing.MeromorphicSection
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.MeromorphicSection
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Lattice
+public import ReasLib.AlgebraicGeometry.Scheme.Module.ZeroScheme
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ZeroScheme
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.VirtualNormalBundle.IdealSurjection
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 
 /-!
 # Gysin homomorphisms from ideal-sheaf quotients
@@ -26,7 +35,6 @@ noncomputable section
 universe u
 
 open AlgebraicGeometry CategoryTheory Function Set Topology
-open Scheme.Hom.VirtualNormalBundle
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
 

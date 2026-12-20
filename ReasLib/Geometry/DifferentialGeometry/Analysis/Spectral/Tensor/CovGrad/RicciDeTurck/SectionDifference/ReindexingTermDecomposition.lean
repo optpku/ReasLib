@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.KoszulCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.CoefficientReindexing
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
@@ -48,17 +54,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private theorem iteratedCovGrad_smul (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih =>
-    rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
-
-
-omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem iteratedCovGrad_ccTensor02Symm_eq (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) (k : ℕ) :
@@ -66,7 +61,7 @@ theorem iteratedCovGrad_ccTensor02Symm_eq (g₀ : SmoothRiemannianMetric I M)
       (1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 k T +
         (1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 k
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) T) := by
-  rw [ccTensor02Symm, iteratedCovGrad_smul, iteratedCovGrad_add, smul_add]
+  rw [ccTensor02Symm, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, iteratedCovGrad_add, smul_add]
 
 end NormedSpaceModel
 
@@ -100,7 +95,7 @@ theorem symmAbsorbedPrincipalCoeff_operatorFieldApplication_eq
       (1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 2 S +
         (1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 2
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) S) := by
-    rw [ccTensor02Symm, iteratedCovGrad_smul, iteratedCovGrad_add, smul_add]
+    rw [ccTensor02Symm, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, iteratedCovGrad_add, smul_add]
   set uR : ℝ := unitModel (I := I) (M := M) g₀ 2
     (operatorFieldApply (I := I) (M := M) g₀ 4 2 R₂ (iteratedCovGrad (I := I) g₀ 0 2 2 S)) x v with
       huR
@@ -248,7 +243,7 @@ theorem symmAbsorbedCoeff_operatorFieldApplication_eq (g₀ : SmoothRiemannianMe
       (1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 i S +
         (1 / 2 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 i
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) S) := by
-    rw [ccTensor02Symm, iteratedCovGrad_smul, iteratedCovGrad_add, smul_add]
+    rw [ccTensor02Symm, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, iteratedCovGrad_add, smul_add]
   set uR : ℝ := unitModel (I := I) (M := M) g₀ 2
     (operatorFieldApply (I := I) (M := M) g₀ (2 + i) 2 R (iteratedCovGrad (I := I) g₀ 0 2 i S)) x v
       with huR

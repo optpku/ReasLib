@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,7 +15,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso
 public import Mathlib.CategoryTheory.Localization.Construction
 public import Mathlib.AlgebraicGeometry.Stalk
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
-public import ReasLib.AlgebraicGeometry.Scheme.Limit.Preservation.Yoneda
+import Mathlib.AlgebraicGeometry.AffineTransitionLimit
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.Preservation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation.Over
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Cat
 import Mathlib.Tactic.CrossRefAttribute

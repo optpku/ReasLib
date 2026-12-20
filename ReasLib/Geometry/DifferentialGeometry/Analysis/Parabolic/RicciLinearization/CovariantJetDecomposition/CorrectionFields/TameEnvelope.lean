@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.CovariantOrderTerms.OrderOneKoszulTameEnvelope
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.TameEnvelope
@@ -13,7 +19,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
@@ -42,18 +47,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem iteratedCovGrad_smul_real (g : SmoothRiemannianMetric I M) (r s j : ℕ) (c : ℝ)
-    (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
-
 
 theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnvelope
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -84,7 +77,7 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
       (ΛW ^ 2 * ∑ n ∈ Finset.range (i + 1), KΦ n
         + ΛΦ ^ 2 * ∑ l ∈ Finset.range (i + 1), KW l),
     fun i => by
-      refine mul_nonneg (mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) i)
+      refine mul_nonneg (mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) i)
         (exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
           (I := I) (M := M) g₀ 4 3 2 4 i).choose_spec.1) (add_nonneg ?_ ?_)
       · exact mul_nonneg (sq_nonneg _) (Finset.sum_nonneg (fun n _ => hKΦ_nn n))
@@ -115,13 +108,13 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
                   (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁)).toSection x))
     (hgrid_int.const_mul (diagonalGridGrowthFactor (E := E) i))
     (fun x =>
-      riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
       (I := I) (M := M) g₀
       i 3 4 2 (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
       (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁) x)
   refine le_trans key ?_
   rw [MeasureTheory.integral_const_mul]
-  have hAnn : (0 : ℝ) ≤ diagonalGridGrowthFactor (E := E) i := operatorFieldApplicationGdiag_nonneg (E := E) i
+  have hAnn : (0 : ℝ) ≤ diagonalGridGrowthFactor (E := E) i := diagonalGridGrowthFactor_nonneg (E := E) i
   have hCnn : (0 : ℝ) ≤ (exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
       (I := I) (M := M) g₀ 4 3 2 4 i).choose :=
     (exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
@@ -207,7 +200,6 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
             ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
         ring
 
-
 theorem exists_correctionTerm1Field_metricPerturbationPath_jetL2_tameEnvelope
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -237,81 +229,12 @@ theorem exists_correctionTerm1Field_metricPerturbationPath_jetL2_tameEnvelope
   refine ⟨fun i => 2 * KA i + 2 * KB i,
     fun i => by linarith [hKA_nn i, hKB_nn i], ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i s hs
-  have hs0 : (0 : ℝ) ≤ s := hs.1
-  have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
-  have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
-  have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
-  have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s))
-      ((1 - s) * δ' + s * δ) :=
-    convexPerturbation_gFibreOpBound (I := I) (M := M) g₀ T T' hδ hδ' hs0 hs1
-  have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
-    have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
-    have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    linarith [e1, e2, e3]
-  have htie : ∀ (y : M) (v w : TangentSpace I y),
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
-        g₀.inner y v w +
-          ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s) y v w :=
-    fun y v w =>
-      metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ'
-        (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt hs) y v w
-  have hPball : ∀ j : ℕ, j ≤ a + 2 →
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤ R := by
-    intro j hj
-    have heq : iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)
-        = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-          + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
-      rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
-    rw [heq]
-    calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-            + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-        ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-      _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-            abs_of_nonneg h1ms, abs_of_nonneg hs0]
-      _ ≤ (1 - s) * R + s * R :=
-          add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
-            (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-      _ = R := by ring
-  have hwin : ∀ j : ℕ,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2 := by
-    intro j
-    have heq : iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)
-        = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-          + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
-      rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
-    have hy_nn : 0 ≤ (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-        + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
-      add_nonneg (mul_nonneg h1ms (norm_nonneg _)) (mul_nonneg hs0 (norm_nonneg _))
-    have hnorm_le : ‖iteratedCovGrad (I := I) g₀ 0 2 j
-          (convexPerturbation (I := I) g₀ T T' s)‖ ≤
-        (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-          + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-      rw [heq]
-      calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-              + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-          ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-              + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-        _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-              + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-            rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-              abs_of_nonneg h1ms, abs_of_nonneg hs0]
-    nlinarith only [mul_le_mul hnorm_le hnorm_le (norm_nonneg
-        (iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s))) hy_nn,
-      mul_nonneg (mul_nonneg hs0 h1ms)
-        (sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ -
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)),
-      mul_nonneg h1ms (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖),
-      mul_nonneg hs0 (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)]
+  obtain ⟨htie, hδP_le, hδP, hPball⟩ :=
+    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_bounds
+      hδ₀ hδ_le hδ'_le hδ hδ' hTball hT'ball hs
+  have hwin :=
+    DifferentialGeometry.PDE.DeTurck.RicciLinearization.iteratedCovGrad_convexPerturbation_norm_sq_le
+      g₀ T T' hs
   have hA : ‖iteratedCovGrad (I := I) g₀ 3 2 i
         (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s)‖ ^ 2 ≤
       KA i * (1 + ∑ j ∈ Finset.range (i + 2),
@@ -416,18 +339,6 @@ private theorem exists_riemannianFiberNormSq_iteratedCovGrad_fixedCoeffField_bou
   choose c hc0 hcb using h
   exact ⟨c, hc0, hcb⟩
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_smul_value (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (x : M) (c : ℝ) (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (c • v) =
-      c ^ 2 * riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (c • v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_smul, tensorInnerPointwise_smul_left,
-    tensorInnerPointwise_smul_right]
-  ring
-
 private def pJetGridWindow (b : ℕ → ℝ) (i : ℕ) : ℝ :=
   ∑ k ∈ Finset.range (i + 3), Combinatorics.antidiagonalTupleGrid b k
 
@@ -463,7 +374,6 @@ private lemma pJetGridWindow_eq_tripleSum (g₀ : SmoothRiemannianMetric I M)
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := rfl
 
-
 theorem riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenceOrder0Coeff_diagGrid_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -488,12 +398,11 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenc
     riemannianFiberNormSq_iteratedCovGrad_ricciCometricFourTraceCastG0_diagonalProductGrid_le
       (I := I) (M := M) g₀ hδ₀
   obtain ⟨CK, hCK_nn, hCK⟩ :=
-    linearizedRicciConnectionDifferenceOrder0KernelField_jet_norm_sq_le_antidiagonalTupleGrid
-      (I := I) (M := M) g₀ hδ₀
+    ricciOrderZeroKernel_grid_uniform (I := I) (M := M) hδ₀
   refine ⟨fun i => diagonalGridGrowthFactor (E := E) i *
       ∑ n ∈ Finset.range (i + 1), ∑ l ∈ Finset.range (i + 1 - n),
         CF n * CK l * Combinatorics.antidiagonalTupleGridWindowMulConst n (l + 2),
-    fun i => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) i)
+    fun i => mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) i)
       (Finset.sum_nonneg (fun n _ => Finset.sum_nonneg (fun l _ =>
         mul_nonneg (mul_nonneg (hCF_nn n) (hCK_nn l))
           (Combinatorics.antidiagonalTupleGridWindowMulConst_nonneg n (l + 2))))), ?_⟩
@@ -513,11 +422,11 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenc
       ((iteratedCovGrad (I := I) g₀ 2 4 l
         (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁)).toSection x) ≤
       CK l * Combinatorics.antidiagonalTupleGridWindow b (l + 3) :=
-    fun l => hCK g₁ P htie hδ_le hδ0 hbound l x
+    fun l => hCK g₀ g₁ P htie hδ_le hδ0 hbound l x
   rw [linearizedRicciConnectionDifferenceOrder0CoeffField_eq_ricciCometricFourTrace_comp_kernelField (I := I)
     (M := M) g₀ g₁]
   refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
     (I := I) (M := M) g₀ i 2 4 2 (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)
     (linearizedRicciConnectionDifferenceOrder0KernelField (I := I) g₀ g₁) x) ?_
   have hterm : ∀ n ∈ Finset.range (i + 1),
@@ -583,7 +492,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linearizedRicciConnectionDifferenc
       _ = CF n * CK l * Combinatorics.antidiagonalTupleGridWindowMulConst n (l + 2) *
             Combinatorics.antidiagonalTupleGridWindow b (i + 3) := by ring
   refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hterm)
-    (operatorFieldApplicationGdiag_nonneg (E := E) i)) ?_
+    (diagonalGridGrowthFactor_nonneg (E := E) i)) ?_
   rw [← Finset.sum_mul]
   rw [show (∑ k ∈ Finset.range (i + 3),
       ∑ n ∈ Finset.range (k + 1),
@@ -631,7 +540,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciConnectionDifferenceOrder0
       Finset.sum_nonneg fun i' _ => hCL_nn i'
     have h3 : 0 ≤ ∑ l ∈ Finset.range (i + 1), SW l :=
       Finset.sum_nonneg fun l _ => hSW_nn l
-    have h4 : 0 ≤ diagonalGridGrowthFactor (E := E) i := operatorFieldApplicationGdiag_nonneg (E := E) i
+    have h4 : 0 ≤ diagonalGridGrowthFactor (E := E) i := diagonalGridGrowthFactor_nonneg (E := E) i
     have h1 : 0 ≤ CL i := hCL_nn i
     positivity
   · intro g₁ P htie δ hδ_le hδ0 hbound i x
@@ -668,10 +577,10 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciConnectionDifferenceOrder0
             + ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2
               (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁)
               (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x) := by
-      rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 i (1 / 2 : ℝ) _,
+      rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul (I := I) g₀ 2 2 i (1 / 2 : ℝ) _,
         SmoothCcTensor.toSection_smul]
       rfl
-    rw [hsm, riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
+    rw [hsm, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
       show (1 / 2 : ℝ) ^ 2 = 1 / 4 from by norm_num]
     have hsplit : (iteratedCovGrad (I := I) g₀ 2 2 i
         (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
@@ -699,11 +608,11 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciConnectionDifferenceOrder0
         diagonalGridGrowthFactor (E := E) i * ((∑ i' ∈ Finset.range (i + 1), CL i') *
           ((∑ l ∈ Finset.range (i + 1), SW l) * pJetGridWindow b i)) := by
       refine le_trans
-        (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+        (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
         (I := I) (M := M) g₀ i 2 2 2
         (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁)
         (ccInputSlotSwapField (I := I) (M := M) g₀) x) ?_
-      refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) i)
+      refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) i)
       rw [Finset.sum_mul]
       refine Finset.sum_le_sum fun i' hi' => ?_
       rw [Finset.mem_range] at hi'
@@ -770,7 +679,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciConnectionDifferenceOrder0
         Finset.sum_nonneg fun i' _ => hCL_nn i'
       have h3 : 0 ≤ ∑ l ∈ Finset.range (i + 1), SW l :=
         Finset.sum_nonneg fun l _ => hSW_nn l
-      have h4 : 0 ≤ diagonalGridGrowthFactor (E := E) i := operatorFieldApplicationGdiag_nonneg (E := E) i
+      have h4 : 0 ≤ diagonalGridGrowthFactor (E := E) i := diagonalGridGrowthFactor_nonneg (E := E) i
       have h1 : 0 ≤ CL i := hCL_nn i
       positivity
     calc ((1 / 2 : ℝ) * CL i +
@@ -946,7 +855,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfBackgroun
     hCK g₁ P htie hδ_le hδ0 hbound i x
   linarith
 
-
 theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInputSymm_gridWindow_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1040,7 +948,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
           ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 2) (i + 3)) from by ring]
   linarith
 
-
 theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInputAsymmRem_diagGrid_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1088,7 +995,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
     have h2 : (0 : ℝ) ≤ diagonalGridGrowthFactor (E := E) i *
         ((∑ n ∈ Finset.range (i + 1), (2 * C0 n + CD n + cbg n)) *
           ∑ l ∈ Finset.range (i + 1), csw l) :=
-      mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) i)
+      mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) i)
         (mul_nonneg
           (Finset.sum_nonneg (fun n _ => by
             have := hC0_nn n; have := hCD_nn n; have := hcbg_nn n; linarith))
@@ -1168,7 +1075,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
         ((1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection x =
         (1 / 2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 2 2 n
           (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)).toSection x) := by
-      rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 n (1 / 2 : ℝ)
+      rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul (I := I) g₀ 2 2 n (1 / 2 : ℝ)
         (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁), SmoothCcTensor.toSection_smul]
       rfl
     have hsecG : (iteratedCovGrad (I := I) g₀ 2 2 n
@@ -1182,7 +1089,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
       rfl
     rw [hsecG, hsm]
     refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 (2 + n) x _ _) ?_
-    rw [riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + n) x (1 / 2 : ℝ) _,
+    rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + n) x (1 / 2 : ℝ) _,
       show (1 / 2 : ℝ) ^ 2 = 1 / 4 from by norm_num]
     have e1 : C0 n * pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0
         (2 + j) x ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) n ≤
@@ -1210,7 +1117,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
         pJetGridWindow (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
           ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i := by
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
       (I := I) (M := M) g₀ i 2 2 2
       (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
         + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
@@ -1270,7 +1177,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
                 ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) i := by
             ring
     refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hterm)
-      (operatorFieldApplicationGdiag_nonneg (E := E) i)) (le_of_eq ?_)
+      (diagonalGridGrowthFactor_nonneg (E := E) i)) (le_of_eq ?_)
     rw [← Finset.sum_mul, ← Finset.sum_mul]
     ring
   rw [sub_ccInputSlotSymm_eq_half_smul_sub_ccOperatorFieldComp (I := I) (M := M) g₀
@@ -1290,10 +1197,10 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
             (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
               + (1 / 2 : ℝ) • ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
             (ccInputSlotSwapField (I := I) (M := M) g₀))).toSection x) := by
-    rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 i (1 / 2 : ℝ) _,
+    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul (I := I) g₀ 2 2 i (1 / 2 : ℝ) _,
       SmoothCcTensor.toSection_smul]
     rfl
-  rw [hmain, riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
+  rw [hmain, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
     show (1 / 2 : ℝ) ^ 2 = 1 / 4 from by norm_num]
   have hsub : (iteratedCovGrad (I := I) g₀ 2 2 i
       (linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
@@ -1318,7 +1225,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_linRicciOrder0RiemannHalfCombInput
     (by norm_num : (0 : ℝ) ≤ 1 / 4)) ?_
   have hGi := hG i le_rfl
   linarith [hGi, hXb]
-
 
 theorem linearizedRicciConnectionDifferenceOrder0RiemannHalfCombination_perOrder_l2_tameEnvelope
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -1564,7 +1470,6 @@ theorem linearizedRicciConnectionDifferenceOrder0RiemannHalfCombination_perOrder
         (Finset.sum_nonneg (fun k _ => hKt_nn k)))
     nlinarith only [hwin_nn, h1, h2]
 
-
 theorem exists_correctionTerm0Field_metricPerturbationPath_jetL2_tameEnvelope
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -1594,81 +1499,12 @@ theorem exists_correctionTerm0Field_metricPerturbationPath_jetL2_tameEnvelope
       (I := I) (M := M) g₀ a ha_super hR hδ₀
   refine ⟨K0, hK0_nn, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i hi s hs
-  have hs0 : (0 : ℝ) ≤ s := hs.1
-  have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
-  have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
-  have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
-  have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s))
-      ((1 - s) * δ' + s * δ) :=
-    convexPerturbation_gFibreOpBound (I := I) (M := M) g₀ T T' hδ hδ' hs0 hs1
-  have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
-    have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
-    have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    linarith [e1, e2, e3]
-  have htie : ∀ (y : M) (v w : TangentSpace I y),
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
-        g₀.inner y v w +
-          ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s) y v w :=
-    fun y v w =>
-      metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ'
-        (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt hs) y v w
-  have hPball : ∀ j : ℕ, j ≤ a + 2 →
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤ R := by
-    intro j hj
-    have heq : iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)
-        = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-          + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
-      rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
-    rw [heq]
-    calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-            + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-        ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-      _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-            abs_of_nonneg h1ms, abs_of_nonneg hs0]
-      _ ≤ (1 - s) * R + s * R :=
-          add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
-            (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-      _ = R := by ring
-  have hwin : ∀ j : ℕ,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2 := by
-    intro j
-    have heq : iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)
-        = (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-          + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
-      rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
-    have hy_nn : 0 ≤ (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-        + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
-      add_nonneg (mul_nonneg h1ms (norm_nonneg _)) (mul_nonneg hs0 (norm_nonneg _))
-    have hnorm_le : ‖iteratedCovGrad (I := I) g₀ 0 2 j
-          (convexPerturbation (I := I) g₀ T T' s)‖ ≤
-        (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-          + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-      rw [heq]
-      calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-              + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-          ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-              + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-        _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-              + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-            rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-              abs_of_nonneg h1ms, abs_of_nonneg hs0]
-    nlinarith only [mul_le_mul hnorm_le hnorm_le (norm_nonneg
-        (iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s))) hy_nn,
-      mul_nonneg (mul_nonneg hs0 h1ms)
-        (sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ -
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)),
-      mul_nonneg h1ms (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖),
-      mul_nonneg hs0 (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)]
+  obtain ⟨htie, hδP_le, hδP, hPball⟩ :=
+    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_bounds
+      hδ₀ hδ_le hδ'_le hδ hδ' hTball hT'ball hs
+  have hwin :=
+    DifferentialGeometry.PDE.DeTurck.RicciLinearization.iteratedCovGrad_convexPerturbation_norm_sq_le
+      g₀ T T' hs
   rw [correctionTerm0Combination_eq_order0_add_halfRiemann (I := I) (M := M) g₀ T T' hδ hδ' s]
   have hmain := hK0 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
     (convexPerturbation (I := I) g₀ T T' s) hδP_le hδP htie hPball i hi

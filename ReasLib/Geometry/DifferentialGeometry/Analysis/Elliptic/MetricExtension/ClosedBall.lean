@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.ClosedBall.ChartMap
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.Frame.ClosedBall
@@ -59,7 +65,7 @@ theorem densityOnEuclid_closedCell_pullback
         (toEuclidean y) =
       Real.sqrt (Matrix.det (Matrix.of fun i j => g.inner (closedCellShiftSucc m (-1) y)
         (chartModelBasis EuN i) (chartModelBasis EuN j))) := by
-  rw [densityOnEuclid, chartDensity]
+  rw [densityOnEuclid, chartDensityOnEuclidean, chartDensity]
   apply congrArg Real.sqrt
   apply congrArg Matrix.det
   ext i j
@@ -189,7 +195,7 @@ theorem densityOnEuclid_closedCell_chart_pullback
       (toEuclidean (e (closedCellShiftSucc m (-1) y)))) * C
     densityOnEuclid h β (toEuclidean y) = Real.sqrt B.det := by
   intro h C B
-  rw [densityOnEuclid, DifferentialGeometry.Integral.Measure.chartDensity]
+  rw [densityOnEuclid, chartDensityOnEuclidean, chartDensity]
   apply congrArg Real.sqrt
   apply congrArg Matrix.det
   ext i j

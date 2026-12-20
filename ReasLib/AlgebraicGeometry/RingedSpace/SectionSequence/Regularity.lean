@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Geometry.RingedSpace.Basic
-public import ReasLib.RingTheory.Sequence.QuasiRegular.Regularity
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import ReasLib.RingTheory.Sequence.Koszul.Family
+public import ReasLib.RingTheory.Sequence.QuasiRegular.Basic
 
 /-!
 # Regular finite families of sections on ringed spaces

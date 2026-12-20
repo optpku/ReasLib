@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,9 +10,7 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Point.SchematicLocus
 public import Mathlib.Topology.Sober
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.UniversalHomeomorphism
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Decent
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Topology
 
 /-!
 # Generic points and the schematic locus of algebraic spaces

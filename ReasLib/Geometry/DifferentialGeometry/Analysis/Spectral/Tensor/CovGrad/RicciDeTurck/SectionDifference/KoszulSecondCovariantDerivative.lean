@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.KoszulCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.InverseMetric
@@ -341,9 +347,7 @@ theorem covDerivConnectionDifference_diff_endpoint_graded
 def koszulDoubleTraceSlotPerm : Equiv.Perm (Fin 4) :=
   Equiv.Perm.decomposeFin.symm (0, finRotate 3)
 
-abbrev koszulSlotPerm := koszulDoubleTraceSlotPerm
-
-private theorem koszulSlotPerm_apply :
+private theorem koszulDoubleTraceSlotPerm_apply :
     koszulDoubleTraceSlotPerm 0 = 0 ∧ koszulDoubleTraceSlotPerm 1 = 2 ∧ koszulDoubleTraceSlotPerm 2
       = 3 ∧ koszulDoubleTraceSlotPerm 3 = 1 := by
   unfold koszulDoubleTraceSlotPerm
@@ -363,11 +367,6 @@ noncomputable def ricciPrincipalCoefficientDoubleTraceModel
               koszulDoubleTraceSlotPerm).toContinuousLinearEquiv.toContinuousLinearMap))
       - modelDoubleTrace (E := E) 2 L)
 
-abbrev combinedTrace42Model
-    (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E) :
-    Tensor0SBundle.Tensor0SModel 4 ℝ E →L[ℝ] Tensor0SBundle.Tensor0SModel 2 ℝ E :=
-  ricciPrincipalCoefficientDoubleTraceModel L
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ricciPrincipalCoefficientDoubleTraceModel_apply
     (L : Tensor0SBundle.Tensor0SModel 1 ℝ E →L[ℝ] E)
@@ -385,7 +384,7 @@ theorem ricciPrincipalCoefficientDoubleTraceModel_apply
                     ((Module.finBasis ℝ E).cDualBasis k)))
                 (Fin.cons ((Module.finBasis ℝ E) k) m))) := by
   classical
-  obtain ⟨hp0, hp1, hp2, hp3⟩ := koszulSlotPerm_apply
+  obtain ⟨hp0, hp1, hp2, hp3⟩ := koszulDoubleTraceSlotPerm_apply
   have hcongr_eq : ∀ (D' : Tensor0SBundle.Tensor0SModel 4 ℝ E),
       (ContinuousMultilinearMap.domDomCongrₗᵢ ℝ E ℝ
           koszulDoubleTraceSlotPerm).toContinuousLinearEquiv.toContinuousLinearMap D' =
@@ -435,8 +434,6 @@ theorem ricciPrincipalCoefficientDoubleTraceModel_apply
         (Module.finBasis ℝ E) k] : Fin 3 → E) = ![m 1, m 0, (Module.finBasis ℝ E) k] := by
     rw [Equiv.swap_apply_left, Equiv.swap_apply_right]
   rw [htuple]
-
-alias combinedTrace42Model_apply := ricciPrincipalCoefficientDoubleTraceModel_apply
 
 noncomputable def ricciDeTurckPrincipalCoefficientAtPoint (g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x :=
@@ -609,20 +606,6 @@ theorem ricciDeTurckPrincipalCoefficient_operatorFieldApplication_eq_combinedTra
     ricciPrincipalCoefficientDoubleTraceModel_apply (E := E) (cometricLmodel (I := I) g₁ x)]
   rfl
 
-noncomputable def cometricDoubleTraceCoefficient (g₀ g₁ : SmoothRiemannianMetric I M) :
-    SmoothCcTensor g₀ 4 2 where
-  toSection :=
-    { toFun := fun x : M =>
-        (show Tensor0SBundle.TensorRSSpace 4 2 I x from cometricDoubleTraceFib (I := I) g₁ 2 x)
-      contMDiff_toFun := cometricDoubleTraceFib_contMDiff (I := I) g₁ 2 }
-  hasCompactSupport := HasCompactSupport.of_compactSpace _
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-@[simp] theorem cometricDoubleTraceCoefficient_toSection (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁).toSection x =
-      (show Tensor0SBundle.TensorRSSpace 4 2 I x from cometricDoubleTraceFib (I := I) g₁ 2 x) := rfl
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem cometricDoubleTraceCoefficient_operatorFieldApplication_eq_roughLaplacian
@@ -630,7 +613,7 @@ theorem cometricDoubleTraceCoefficient_operatorFieldApplication_eq_roughLaplacia
     (x : M) (v : Fin 2 → E) :
     unitModel (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁) W) x v =
+          (pureTrace g₀ g₁ 2) W) x v =
       ∑ k : Fin (Module.finrank ℝ E),
         unitModel (I := I) (M := M) g₀ 4 W x
           (Fin.cons (cometricLmodel (I := I) g₁ x
@@ -639,14 +622,14 @@ theorem cometricDoubleTraceCoefficient_operatorFieldApplication_eq_roughLaplacia
             (Fin.cons ((Module.finBasis ℝ E) k) v)) := by
   rw [unitModel, operatorFieldApplication_toSection]
   rw [show ((show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-        (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁).toSection x).comp
+        (pureTrace g₀ g₁ 2).toSection x).comp
         (show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x from
           W.toSection x)) (unitTensor (I := I) (M := M) x) =
       (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-        (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁).toSection x)
+        (pureTrace g₀ g₁ 2).toSection x)
         ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x from
           W.toSection x) (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [cometricDoubleTraceCoefficient_toSection, cometricDoubleTraceFib_toModel,
+  rw [pureTrace_toSection, cometricDoubleTraceFib_toModel,
     modelDoubleTrace_apply (E := E) 2 (cometricLmodel (I := I) g₁ x)]
   rfl
 

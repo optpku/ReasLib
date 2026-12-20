@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Fiber
 
 open DifferentialGeometry.TensorMetric
@@ -10,9 +16,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -227,10 +231,10 @@ lemma curvatureCommutatorRemainderSection_value_local
         (unitZeroSec (I := I) (M := M) x)) (Fin.cons w m)
   rw [tensor0S_uncurry_cons_eval_orthonormal_natural (I := I) g _
     (fun a => smoothOrthoFrame (I := I) g x a x)
-    (fun u => smoothOrthoFrame_parsevalExpand (I := I) (M := M) g x u) w m,
+    (fun u => smoothOrthoFrame_sum_inner g x u) w m,
     tensor0S_uncurry_cons_eval_orthonormal_natural (I := I) g _
     (fun a => smoothOrthoFrame (I := I) g x a x)
-    (fun u => smoothOrthoFrame_parsevalExpand (I := I) (M := M) g x u) w m]
+    (fun u => smoothOrthoFrame_sum_inner g x u) w m]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   apply congrArg (fun z : ℝ =>
     g.inner x (smoothOrthoFrame (I := I) g x a x) w • z)

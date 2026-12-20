@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Defs
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
@@ -77,15 +83,42 @@ def gramMatrixAt (g : SmoothRiemannianMetric I M) (x : M) :
     gramMatrixAt (I := I) (M := M) g x i j =
       modelInnerAt (I := I) (M := M) g x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := rfl
 
+open DifferentialGeometry.Tensor.Coordinates in
+/-- The matrix of the inner product in model coordinates. -/
+lemma matrix_inner_chartModelBasis (g : SmoothRiemannianMetric I M) (x : M) :
+    (Matrix.of fun i j => g.inner x (chartModelBasis E i) (chartModelBasis E j)) =
+      gramMatrixAt g x := by
+  ext i j
+  simp only [Matrix.of_apply, gramMatrixAt_apply, modelInnerAt_apply]
+  with_unfolding_all
+    simp only [tangentSpaceModelContinuousLinearEquiv_symm_apply]
+
+open DifferentialGeometry.Tensor.Coordinates in
+/-- At a chart's center the chart Gram matrix is the pointwise Gram matrix. -/
+lemma gramMatrixAt_eq_chartGramMatrix (g : SmoothRiemannianMetric I M) (x : M) :
+    gramMatrixAt g x = chartGramMatrix g x x := by
+  rw [← matrix_inner_chartModelBasis]
+  ext i j
+  simp only [Matrix.of_apply, chartGramMatrix_apply, chartBasisVecFiber_center_apply]
+
+open DifferentialGeometry.Tensor.Coordinates in
+/-- The pointwise metric in Euclidean coordinates, with independent input vectors. -/
+lemma inner_gramMatrixAt (g : SmoothRiemannianMetric I M) (x : M) (u v : E) :
+    inner ℝ (toEuclidean u) (Matrix.toEuclideanCLM (𝕜 := ℝ)
+      (gramMatrixAt g x) (toEuclidean v)) = g.inner x u v := by
+  have h (w : E) :
+      ∑ i, (toEuclidean w) i • chartBasisVecFiber (I := I) x i x = (w : TangentSpace I x) := by
+    simp_rw [chartBasisVecFiber_center_apply]
+    with_unfolding_all
+      exact sum_toEuclidean_smul_chartModelBasis w
+  rw [Matrix.inner_toEuclideanCLM, gramMatrixAt_eq_chartGramMatrix, chartGramMatrix_bilinear]
+  exact congrArg₂ (fun a b => g.inner x a b) (h u) (h v)
+
 lemma gramMatrixAt_isHermitian
     (g : SmoothRiemannianMetric I M) (x : M) :
     (gramMatrixAt (I := I) (M := M) g x).IsHermitian := by
-  refine Matrix.IsHermitian.ext ?_
-  intro i j
-  show star (gramMatrixAt (I := I) (M := M) g x j i) =
-    gramMatrixAt (I := I) (M := M) g x i j
-  rw [gramMatrixAt_apply, gramMatrixAt_apply, star_trivial]
-  exact g.symm x _ _
+  rw [gramMatrixAt_eq_chartGramMatrix]
+  exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian g x x
 
 lemma gramMatrixAt_inv_isHermitian
     (g : SmoothRiemannianMetric I M) (x : M) :
@@ -95,97 +128,9 @@ lemma gramMatrixAt_inv_isHermitian
 lemma gramMatrixAt_posDef
     (g : SmoothRiemannianMetric I M) (x : M) :
     (gramMatrixAt (I := I) (M := M) g x).PosDef := by
-  refine Matrix.PosDef.of_dotProduct_mulVec_pos
-    (gramMatrixAt_isHermitian (I := I) (M := M) g x) ?_
-  intro v hv
-  let w : E := ∑ i : Fin (Module.finrank ℝ E),
-    v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i
-  have hw_ne : w ≠ 0 := by
-    intro h
-    have hlin : LinearIndependent ℝ ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) : Fin _ → E) :=
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).linearIndependent
-    rw [Fintype.linearIndependent_iff] at hlin
-    exact hv (funext (hlin v h))
-  have hquad : star v ⬝ᵥ (gramMatrixAt (I := I) (M := M) g x) *ᵥ v =
-      modelInnerAt (I := I) (M := M) g x w w := by
-    have hbilin :
-        modelInnerAt (I := I) (M := M) g x w w =
-          ∑ j : Fin (Module.finrank ℝ E),
-            v j * ∑ i : Fin (Module.finrank ℝ E),
-              v i * modelInnerAt (I := I) (M := M) g x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
-      change modelInnerAt (I := I) (M := M) g x (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-          (∑ j, v j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) = _
-      rw [map_sum]
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      have hsm1 :
-          (modelInnerAt (I := I) (M := M) g x (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (v j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-            = v j * (modelInnerAt (I := I) (M := M) g x (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
-        have hh : (modelInnerAt (I := I) (M := M) g x (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              (v j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-            = v j • (modelInnerAt (I := I) (M := M) g x (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) :=
-          ContinuousLinearMap.map_smul
-            (modelInnerAt (I := I) (M := M) g x (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-            (v j) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-        rw [hh, smul_eq_mul]
-      rw [hsm1]
-      congr 1
-      rw [map_sum, sum_apply]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      have hsm2 :
-          (modelInnerAt (I := I) (M := M) g x (v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-            v i * (modelInnerAt (I := I) (M := M) g x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
-        have hh : modelInnerAt (I := I) (M := M) g x (v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-            v i • modelInnerAt (I := I) (M := M) g x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) :=
-          ContinuousLinearMap.map_smul (modelInnerAt (I := I) (M := M) g x) (v i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-        rw [hh, smul_apply, smul_eq_mul]
-      exact hsm2
-    rw [hbilin]
-    have hLHS :
-        ∑ i : Fin (Module.finrank ℝ E),
-            star (v i) * (gramMatrixAt (I := I) (M := M) g x *ᵥ v) i =
-          ∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              v i * v j * modelInnerAt (I := I) (M := M) g x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [star_trivial]
-      change v i * (∑ j : Fin (Module.finrank ℝ E),
-          gramMatrixAt (I := I) (M := M) g x i j * v j) = _
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      rw [gramMatrixAt_apply]
-      ring
-    change ∑ i : Fin (Module.finrank ℝ E),
-        star (v i) * (gramMatrixAt (I := I) (M := M) g x *ᵥ v) i = _
-    rw [hLHS]
-    have hRHS :
-        ∑ j : Fin (Module.finrank ℝ E),
-            v j * ∑ i : Fin (Module.finrank ℝ E),
-              v i * modelInnerAt (I := I) (M := M) g x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
-          ∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              v i * v j * modelInnerAt (I := I) (M := M) g x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := by
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      ring
-    rw [hRHS]
-  rw [hquad]
-  exact g.pos x w hw_ne
+  rw [gramMatrixAt_eq_chartGramMatrix]
+  exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_posDef g x
+    (FiberBundle.mem_baseSet_trivializationAt' x)
 
 lemma gramMatrixAt_inv_posSemidef
     (g : SmoothRiemannianMetric I M) (x : M) :

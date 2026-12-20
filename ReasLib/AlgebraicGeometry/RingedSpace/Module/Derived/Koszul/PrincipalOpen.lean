@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,7 +14,7 @@ public import ReasLib.Algebra.Homology.Koszul.PowerTower
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.Exact
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import ReasLib.AlgebraicGeometry.Scheme.PrincipalOpen.Cech.Product
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import ReasLib.CategoryTheory.InverseSystem.Sequential

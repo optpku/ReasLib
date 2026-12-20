@@ -2,11 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.RestrictionMaps
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ComplexChart.Modification
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Rees.Blowup
+public import ReasLib.RingTheory.ReesAlgebra.BlowupChart
 
 /-!
 # A small, fixed coordinate family over the original perfect input

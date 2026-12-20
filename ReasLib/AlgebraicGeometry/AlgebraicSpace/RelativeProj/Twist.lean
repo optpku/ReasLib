@@ -2,12 +2,22 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.Functor
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.PresentationComparison
+public import ReasLib.RingTheory.GradedAlgebra.GeneratedBy
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Affine
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import ReasLib.CategoryTheory.Monoidal.Adjunction.ProjectionFormula
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Inverse
+public import Mathlib.CategoryTheory.GradedObject.Braiding
+public import ReasLib.CategoryTheory.GradedObject.Monoid
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Sections
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.CanonicalAlgebra
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.GradedMap

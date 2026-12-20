@@ -1,6 +1,10 @@
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.Defs
+/-
+Source: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+-/
+
+import ReasLib.NumberTheory.PrimeInterval
 import ReasLib.NumberTheory.PrimeNumberTheoremAnd.IEANTN.PrimeTables
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.IEANTN.LogTables
+import LeanCert.Tactic.IntervalAuto
 
 open Real Chebyshev Nat
 
@@ -11,7 +15,7 @@ lemma count_prime_le_imp_le_nth (m k : ℕ) (h : Nat.count Nat.Prime m ≤ k) :
   by_contra! hlt
   have hp := Nat.nth_mem_of_infinite Nat.infinite_setOfPred_prime k
   have h1 : Nat.count Nat.Prime (Nat.nth Nat.Prime k + 1) = k + 1 := by
-    rw [Nat.count_succ, if_pos hp, Nat.count_nth_of_infinite Nat.infinite_setOfPred_prime]
+    simp [Nat.count_succ, hp, Nat.count_nth_of_infinite Nat.infinite_setOfPred_prime]
   linarith [h1 ▸ Nat.count_monotone Nat.Prime hlt]
 
 lemma nth_prime_gt_bound (n m : ℕ)

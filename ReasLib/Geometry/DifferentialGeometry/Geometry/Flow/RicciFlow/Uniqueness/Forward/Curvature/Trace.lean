@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Bounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Components.RicciTrace
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-
 
 set_option autoImplicit false
 
@@ -242,9 +247,8 @@ theorem normSq_ricciTraceRep (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
         ((rmDiffLowAt (I := I) g₁ g₂ x).domDomCongr rm04TraceSlots) =
       rmDiffSq (I := I) g₁ g₂ x := by
   classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
   rw [rmDiffSq_def]
-  exact normSq0S_domDomCongr (I := I) g₁ x basis (onFrame_inv (I := I) g₁ basis hON)
+  exact normSq0S_domDomCongr (I := I) g₁ x
     rm04TraceSlots (rmDiffLowAt (I := I) g₁ g₂ x)
 
 end TraceNorm

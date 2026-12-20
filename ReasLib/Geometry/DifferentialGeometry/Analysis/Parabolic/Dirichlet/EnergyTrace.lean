@@ -1,5 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.LionsMagenes
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
 
 noncomputable section
@@ -43,55 +48,24 @@ theorem exists_continuous_dirichletHs_zero_representative
         ‖U b‖ ^ 2 - ‖U a‖ ^ 2 =
           ∫ t in a..b, 2 * dirichletHsNegOneEquivH1Dual q (u.deriv t)
             (dirichletHsOneEquivH1Compl q (U₁ t)) := by
-  let L := (dirichletHsOneEquivH1Compl q).toContinuousLinearEquiv.toContinuousLinearMap
-  let R := (dirichletHsNegOneRieszEquivH1Compl q).toContinuousLinearEquiv.toContinuousLinearMap
-  let v := L.compLpL 2 (timeMeasure T) U₁
-  have hv : v =ᵐ[timeMeasure T] fun t => L (U₁ t) := L.coeFn_compLpL U₁
-  obtain ⟨w, hwi, hw, hwd⟩ := exists_timeH1_comp_clm R u
-  have hmass : (fun t => resolventDirichlet q (H1ComplDirichletToLp q (v t)))
-      =ᵐ[timeMeasure T] w.toFun := by
-    filter_upwards [hv, hfield, ae_restrict_mem measurableSet_Icc] with t hvt ht htmem
-    rw [hvt, hw t htmem]
-    change resolventDirichlet q
-      (H1ComplDirichletToLp q (dirichletHsOneEquivH1Compl q (U₁ t))) = R (u.toFun t)
-    rw [H1ComplDirichletToLp_dirichletHsOneEquivH1Compl,
-      ← dirichletHsNegOneRieszEquivH1Compl_inclusion_zero,
-      ← DirichletHs.dirichletHsInclusion_trans_apply, ht]
-    rfl
-  obtain ⟨V, hVcont, hVae, hVenergy⟩ :=
-    exists_continuous_l2_representative_of_resolvent_timeH1 q v w hmass
-  let U := fun t => (dirichletHsZeroEquivL2 q).symm (V t)
-  have hUcont : ContinuousOn U (Icc (0 : ℝ) T) :=
-    (dirichletHsZeroEquivL2 q).symm.continuous.comp_continuousOn hVcont
-  have hUae : U =ᵐ[timeMeasure T] fun t =>
-      dirichletHsInclusion (show (0 : ℝ) ≤ 1 by norm_num) (U₁ t) := by
-    filter_upwards [hVae, hv] with t ht hvt
-    change (dirichletHsZeroEquivL2 q).symm (V t) = _
-    rw [ht, hvt]
-    change (dirichletHsZeroEquivL2 q).symm
-      (H1ComplDirichletToLp q (dirichletHsOneEquivH1Compl q (U₁ t))) = _
-    rw [H1ComplDirichletToLp_dirichletHsOneEquivH1Compl,
-      LinearIsometryEquiv.symm_apply_apply]
-  have heq : (fun t => dirichletHsInclusion (show (-1 : ℝ) ≤ 0 by norm_num) (U t))
-      =ᵐ[timeMeasure T] u.toFun := by
-    filter_upwards [hUae, hfield] with t ht hf
-    rw [ht, ← DirichletHs.dirichletHsInclusion_trans_apply]
-    exact hf
-  refine ⟨U, hUcont, hUae, ?_, ?_⟩
-  · exact Measure.eqOn_Icc_of_ae_eq (μ := volume) hT.ne heq
-      ((dirichletHsInclusion (g := q) (show (-1 : ℝ) ≤ 0 by norm_num)).continuous.comp_continuousOn
-        hUcont) u.continuousOn_toFun
-  · intro a b ha hb
-    change ‖(dirichletHsZeroEquivL2 q).symm (V b)‖ ^ 2 -
-      ‖(dirichletHsZeroEquivL2 q).symm (V a)‖ ^ 2 = _
-    rw [(dirichletHsZeroEquivL2 q).symm.norm_map,
-      (dirichletHsZeroEquivL2 q).symm.norm_map, hVenergy a b ha hb]
-    apply intervalIntegral.integral_congr_ae_restrict
-    have hsub : uIoc a b ⊆ Icc (0 : ℝ) T :=
-      uIoc_subset_uIcc.trans (uIcc_subset_Icc ha hb)
-    filter_upwards [ae_mono (Measure.restrict_mono hsub le_rfl) hv,
-      ae_mono (Measure.restrict_mono hsub le_rfl) hwd] with t hvt hwt
-    rw [hvt, hwt, dirichletHsNegOneEquivH1Dual_apply, real_inner_comm]
-    rfl
+  let J := dirichletHsInclusion (g := q) (show (0 : ℝ) ≤ 1 by norm_num)
+  let K := dirichletHsInclusion (g := q) (show (-1 : ℝ) ≤ 0 by norm_num)
+  have hlink : (fun t => K (J (U₁ t))) =ᵐ[timeMeasure T] u.toFun := by
+    filter_upwards [hfield] with t ht
+    dsimp only [K, J]
+    rw [← DirichletHs.dirichletHsInclusion_trans_apply]
+    exact ht
+  have hdual (x y) : inner ℝ (J x) y = inner ℝ (dirichletHsOneEquivH1Compl q x)
+      (dirichletHsNegOneRieszEquivH1Compl q (K y)) := by
+    dsimp only [J, K]
+    rw [← (dirichletHsZeroEquivL2 q).inner_map_map, ←
+      H1ComplDirichletToLp_dirichletHsOneEquivH1Compl, dirichletHsNegOneRieszEquivH1Compl_inclusion_zero,
+      real_inner_comm (resolventDirichlet q _), resolventDirichlet_inner_eq_lpFunctional]
+  obtain ⟨U, hc, ha, hp, he⟩ := exists_intermediate_trace J K (dirichletHsOneEquivH1Compl q)
+    (dirichletHsNegOneRieszEquivH1Compl q) (DirichletHs.dirichletHsInclusion_injective _)
+    hdual hT hlink
+  refine ⟨U, hc, ha, hp, fun a b ha hb => (he a b ha hb).trans ?_⟩
+  simp_rw [dirichletHsNegOneEquivH1Dual_apply,
+    real_inner_comm (dirichletHsOneEquivH1Compl q _) (dirichletHsNegOneRieszEquivH1Compl q _)]
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

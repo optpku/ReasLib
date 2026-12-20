@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.TimeDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
@@ -87,87 +93,21 @@ private theorem affine_uIcc {S : Set ℝ} {a h : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem joint_affine
-    (g : SmoothRiemannianMetric I M) (b c : ℕ)
-    (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ}
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
-    (a h : ℝ) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ (a + h * p.2)).toSection p.1))
-      ((Set.univ : Set M) ×ˢ affineSet S a h) := by
-  have harg : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun p : M × ℝ => (p.1, a + h * p.2))
-      ((Set.univ : Set M) ×ˢ affineSet S a h) := by
-    exact contMDiffOn_fst.prodMk
-      (contMDiffOn_const.add (contMDiffOn_const.mul contMDiffOn_snd))
-  exact hjoint.comp harg (fun p hp => ⟨Set.mem_univ p.1, hp.2⟩)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem joint_const
-    (g : SmoothRiemannianMetric I M) (b c : ℕ)
-    (Φ : SmoothCcTensor g b c) (S : Set ℝ) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        (Φ.toSection p.1))
-      ((Set.univ : Set M) ×ˢ S) := by
-  have hfst : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞
-      (Prod.fst : M × ℝ → M) ((Set.univ : Set M) ×ˢ S) :=
-    contMDiffOn_fst
-  have h := Φ.toSection.contMDiff.comp_contMDiffOn hfst
-  have hfun : ((fun x : M => TotalSpace.mk' (TensorRSModel b c ℝ E)
-      (E := fun y : M => TensorRSSpace b c I y) x (Φ.toSection x)) ∘ Prod.fst) =
-      fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1 (Φ.toSection p.1) := by
-    rfl
-  rw [hfun] at h
-  exact h
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem joint_affine_sub
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ}
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ)
     (a h : ℝ) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        (((Φ (a + h * p.2) - Φ a).toSection p.1)))
-      ((Set.univ : Set M) ×ˢ affineSet S a h) := by
-  have hsub := joint_rs_sub (I := I) (M := M)
-    (fun p : M × ℝ => (Φ (a + h * p.2)).toSection p.1)
-    (fun p : M × ℝ => (Φ a).toSection p.1)
-    (joint_affine (I := I) (M := M) g b c Φ hjoint a h)
-    (joint_const (I := I) (M := M) g b c (Φ a) (affineSet S a h))
-  simpa only [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub,
-    Pi.sub_apply] using hsub
+    JointlySmoothCcTensorFamily g b c (affineSet S a h) (fun τ => Φ (a + h * τ) - Φ a) := by
+  exact JointlySmoothCcTensorFamily.sub g
+    (JointlySmoothCcTensorFamily.reparametrize g (f := fun τ => a + h * τ) hjoint
+      (contMDiffOn_const.add (contMDiffOn_const.mul contMDiffOn_id)) (fun _ ht => ht))
+    (JointlySmoothCcTensorFamily.const g (Φ a))
 
 private noncomputable def coeffRem
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (dΦ : ℝ → SmoothCcTensor g b c) (S : Set ℝ) (hS : IsOpen S)
-    (hdjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((dΦ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hdjoint : JointlySmoothCcTensorFamily g b c S dΦ)
     (a h : ℝ) (hseg : Set.uIcc a (a + h) ⊆ S) :
     SmoothCcTensor g b c :=
   pathIntegralCoeffField (I := I) (M := M) g b c
@@ -178,12 +118,7 @@ private noncomputable def coeffRem
 private noncomputable def coeffRem0
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (dΦ : ℝ → SmoothCcTensor g b c) (S : Set ℝ) (hS : IsOpen S)
-    (hdjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((dΦ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hdjoint : JointlySmoothCcTensorFamily g b c S dΦ)
     (a h : ℝ) : SmoothCcTensor g b c := by
   classical
   exact if hseg : Set.uIcc a (a + h) ⊆ S then
@@ -229,12 +164,7 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [Sig
 private theorem coeff_secant
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ dΦ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hdjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((dΦ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hdjoint : JointlySmoothCcTensorFamily g b c S dΦ)
     (hderiv : ∀ t ∈ S, ∀ x : M, ∀ A : Tensor0SSpace b I x,
       ∀ slots : Fin c → E,
         HasDerivAt
@@ -366,12 +296,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem coeffRem_jet
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
     (dΦ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hdjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((dΦ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hdjoint : JointlySmoothCcTensorFamily g b c S dΦ)
     {a : ℝ} (ha : a ∈ S) {η : ℝ} (hη : 0 < η) :
     ∀ᶠ h in 𝓝 (0 : ℝ),
       ∀ hseg : Set.uIcc a (a + h) ⊆ S, ∀ i, i ≤ n → ∀ x : M,
@@ -380,18 +305,8 @@ private theorem coeffRem_jet
             (coeffRem (I := I) (M := M) g b c dΦ S hS hdjoint a h hseg)).toSection x) ≤ η := by
   classical
   let Ξ : ℝ → SmoothCcTensor g b c := fun t => dΦ t - dΦ a
-  have hΞjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Ξ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S) := by
-    have hsub := joint_rs_sub (I := I) (M := M)
-      (fun p : M × ℝ => (dΦ p.2).toSection p.1)
-      (fun p : M × ℝ => (dΦ a).toSection p.1)
-      hdjoint (joint_const (I := I) (M := M) g b c (dΦ a) S)
-    simpa only [Ξ, SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub,
-      Pi.sub_apply] using hsub
+  have hΞjoint : JointlySmoothCcTensorFamily g b c S Ξ :=
+    JointlySmoothCcTensorFamily.sub g hdjoint (JointlySmoothCcTensorFamily.const g (dΦ a))
   have hΞ0 : Ξ a = 0 := by simp only [Ξ, sub_self]
   have hjet := joint_jet_small (I := I) (M := M) g b c n Ξ
     (hS.mem_nhds ha) hΞ0 hΞjoint hη
@@ -404,15 +319,6 @@ private theorem coeffRem_jet
     g b c dΦ hdjoint a h
   have hji := covGrad_iter_joint (I := I) (M := M)
     g b c i Ψ (affineSet S a h) hΨjoint
-  have hcont : ContinuousOn
-      (fun θ => TensorRSSpace.toModel
-        ((iteratedCovGrad (I := I) g b c i (Ψ θ)).toSection x))
-      (Set.Icc (0 : ℝ) 1) :=
-    (jointContMDiff_toModel_continuous_slice (I := I)
-      g b (c + i) (fun θ => iteratedCovGrad (I := I) g b c i (Ψ θ))
-      (affineSet S a h) hji x).mono (fun θ hθ =>
-        affine_uIcc hseg (by
-          simpa only [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1)] using hθ))
   have hsup : ∀ θ ∈ Set.Icc (0 : ℝ) 1,
       Real.sqrt (riemannianFiberNormSq (I := I) (M := M)
         g b (c + i) x
@@ -430,10 +336,10 @@ private theorem coeffRem_jet
       (I := I) (M := M) g b (c + i)
       (fun θ => iteratedCovGrad (I := I) g b c i (Ψ θ))
       (affineSet S a h) (affineSet_open hS a h) (affine_uIcc hseg)
-      hji x (Real.sqrt η) hcont hsup
+      hji x (Real.sqrt η) hsup
   have hcomm := iteratedCovGrad_path_comm (I := I) (M := M)
     g b c i Ψ (affineSet S a h) (affineSet_open hS a h)
-    (affine_uIcc hseg) hΨjoint hji
+    (affine_uIcc hseg) hΨjoint
   have hcoeff :
       coeffRem (I := I) (M := M) g b c dΦ S hS hdjoint a h hseg =
         pathIntegralCoeffField (I := I) (M := M) g b c Ψ
@@ -466,12 +372,7 @@ private theorem coeffRem_jet
 private theorem coeffRemHs_small
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
     (dΦ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hdjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((dΦ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hdjoint : JointlySmoothCcTensorFamily g b c S dΦ)
     {a : ℝ} (ha : a ∈ S) :
     ∀ ε > 0, ∀ᶠ h in 𝓝 (0 : ℝ),
       ∀ hseg : Set.uIcc a (a + h) ⊆ S,
@@ -505,12 +406,7 @@ private theorem coeffRemHs_small
 private theorem coeffRem0_apply
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
     (dΦ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hdjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((dΦ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hdjoint : JointlySmoothCcTensorFamily g b c S dΦ)
     {a : ℝ} (ha : a ∈ S)
     (U : TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
     Tendsto
@@ -548,12 +444,7 @@ private theorem coeffRem0_apply
 private theorem coeffRem0_move
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
     (dΦ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hdjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((dΦ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hdjoint : JointlySmoothCcTensorFamily g b c S dΦ)
     {a : ℝ} (ha : a ∈ S)
     (U : ℝ → TensorHs (I := I) (M := M) g 0 b (n : ℝ))
     (hU : ContinuousAt U a) :
@@ -609,19 +500,9 @@ private theorem coeffRem0_move
 theorem exists_appHsDeriv
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ) :
     ∃ dΦ : ℝ → SmoothCcTensor g b c,
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-        (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-          (E := fun x : M => TensorRSSpace b c I x) p.1
-          ((dΦ p.2).toSection p.1))
-        ((Set.univ : Set M) ×ˢ S) ∧
+      JointlySmoothCcTensorFamily g b c S dΦ ∧
       ∀ n : ℕ, ∀ t ∈ S,
         ∀ U : TensorHs (I := I) (M := M) g 0 b (n : ℝ),
         HasDerivAt
@@ -698,19 +579,9 @@ theorem exists_appHsDeriv
 theorem exists_timeDerivative_appHs
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ) :
     ∃ dΦ : ℝ → SmoothCcTensor g b c,
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-        (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-          (E := fun x : M => TensorRSSpace b c I x) p.1
-          ((dΦ p.2).toSection p.1))
-        ((Set.univ : Set M) ×ˢ S) ∧
+      JointlySmoothCcTensorFamily g b c S dΦ ∧
       (∀ t ∈ S, ∀ x : M, ∀ A : Tensor0SSpace b I x,
         ∀ slots : Fin c → E,
           HasDerivAt
@@ -792,19 +663,9 @@ theorem exists_timeDerivative_appHs
 theorem exists_appHsDyn
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ) :
     ∃ dΦ : ℝ → SmoothCcTensor g b c,
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-        (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-          (E := fun x : M => TensorRSSpace b c I x) p.1
-          ((dΦ p.2).toSection p.1))
-        ((Set.univ : Set M) ×ˢ S) ∧
+      JointlySmoothCcTensorFamily g b c S dΦ ∧
       ∀ n : ℕ, ∀ t ∈ S,
         ∀ (U : ℝ → TensorHs (I := I) (M := M) g 0 b (n : ℝ))
           (U' : TensorHs (I := I) (M := M) g 0 b (n : ℝ)),
@@ -947,12 +808,7 @@ theorem exists_appHsDyn
 theorem appHs_dyn_cont
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ)
     (U : ℝ → TensorHs (I := I) (M := M) g 0 b (n : ℝ))
     (hU : ContinuousOn U S) :
     ContinuousOn (fun t => appHs g b c n (Φ t) (U t)) S := by
@@ -1116,12 +972,7 @@ theorem appHs_dyn_cont
 theorem appHs_dyn_fin
     (g : SmoothRiemannianMetric I M) (b c n k : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ)
     (U : ℝ → TensorHs (I := I) (M := M) g 0 b (n : ℝ))
     (hU : ContDiffOn ℝ k U S) :
     ContDiffOn ℝ k (fun t => appHs g b c n (Φ t) (U t)) S := by
@@ -1165,12 +1016,7 @@ theorem appHs_dyn_fin
 theorem appHs_dyn_cd
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ)
     (U : ℝ → TensorHs (I := I) (M := M) g 0 b (n : ℝ))
     (hU : ContDiffOn ℝ ∞ U S) :
     ContDiffOn ℝ ∞ (fun t => appHs g b c n (Φ t) (U t)) S := by
@@ -1181,12 +1027,7 @@ theorem appHs_dyn_cd
 theorem appHs_path_cd
     (g : SmoothRiemannianMetric I M) (b c n : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ)
     (U : TensorHs (I := I) (M := M) g 0 b (n : ℝ)) :
     ContDiffOn ℝ ∞ (fun t => appHs g b c n (Φ t) U) S := by
   rw [contDiffOn_infty]

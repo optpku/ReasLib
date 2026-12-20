@@ -1,6 +1,12 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/BoundsPrograms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.SyntaxComputable
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.JetControl
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -42,7 +48,7 @@ attribute [local irreducible] diff Expr.diff bound Expr.bound
 @[fun_prop] lemma computable_jetBound : Computable (fun p : Formula d × ℚ × ℕ =>
     p.1.jetBound p.2.1 p.2.2) := by
   unfold jetBound
-  apply (computable_list_sum computable_rat_add).comp
+  apply (computable_list_sum Primrec.rat_add_pair.to_comp).comp
   apply computable_list_map
   · apply computable_nat_iterate (by fun_prop)
       (Computable.list_cons.comp Computable.fst (Computable.const []))
@@ -53,7 +59,7 @@ attribute [local irreducible] diff Expr.diff bound Expr.bound
 attribute [local irreducible] jetBound scaledFormula
 @[fun_prop] lemma computable_curlJetBound : Computable curlJetBound := by
   unfold curlJetBound
-  apply computable_fin_sum computable_rat_add
+  apply computable_fin_sum Primrec.rat_add_pair.to_comp
   intro i
   exact computable_jetBound.comp ((Computable.const (scaledFormula i)).pair
     ((Computable.const 3).pair Computable.id))
@@ -69,24 +75,24 @@ lemma ScaleData.computable_coefficientTerm : Computable
     (fun p : (ScaleData × ℕ × ℕ) × ℕ => (p.1.1, p.2)) by fun_prop)
   have hd := ScaleData.computable_deltaQ.comp (show Computable
     (fun p : (ScaleData × ℕ × ℕ) × ℕ => (p.1.1, p.2)) by fun_prop)
-  have he := computable_rat_pow.comp (hd.pair (show Computable
+  have he := Primrec.rat_pow_pair.to_comp.comp (hd.pair (show Computable
     (fun p : (ScaleData × ℕ × ℕ) × ℕ => p.1.2.2) by fun_prop))
   have hw : Computable (fun p : (ScaleData × ℕ × ℕ) × ℕ => ((p.2:ℚ)+4)^p.1.2.1) := by fun_prop
-  exact (computable_rat_mul.comp (hw.pair (computable_rat_div.comp (hb.pair he)))).of_eq (fun _ => rfl)
+  exact (Primrec.rat_mul_pair.to_comp.comp (hw.pair (Primrec.rat_div_pair.to_comp.comp (hb.pair he)))).of_eq (fun _ => rfl)
 
 lemma ScaleData.computable_coefficientSum : Computable
     (fun p : ScaleData × ℕ × ℕ =>
       ∑ n ∈ Finset.range (max p.2.1 p.2.2),
         ((n:ℚ)+4)^p.2.1 * (p.1.bQ n / p.1.δQ n ^ p.2.2)) := by
-  exact computable_sum_range computable_rat_add
-    (primrec_nat_max.to_comp.comp (show Computable
+  exact computable_sum_range Primrec.rat_add_pair.to_comp
+    (Primrec.nat_max_pair.to_comp.comp (show Computable
       (fun p : ScaleData × ℕ × ℕ => (p.2.1, p.2.2)) by fun_prop))
     ScaleData.computable_coefficientTerm.to₂
 
 @[fun_prop] lemma ScaleData.computable_coefficientBound : Computable
     (fun p : ScaleData × ℕ × ℕ => p.1.coefficientBound p.2.1 p.2.2) := by
   unfold ScaleData.coefficientBound
-  exact (computable_rat_add.comp (ScaleData.computable_coefficientSum.pair (Computable.const 2))).of_eq (fun _ => rfl)
+  exact (Primrec.rat_add_pair.to_comp.comp (ScaleData.computable_coefficientSum.pair (Computable.const 2))).of_eq (fun _ => rfl)
 
 attribute [local irreducible] ScaleData.coefficientBound
 @[fun_prop] lemma computable_velocityJetBound : Computable
@@ -100,7 +106,7 @@ attribute [local irreducible] velocityJetBound
   have h : Computable (fun p : ScaleData × ℚ × ℕ × ℕ =>
       ∑ i ∈ Finset.range (p.2.2.2+1), velocityJetBound p.1 p.2.2.1 i *
         velocityJetBound p.1 0 (p.2.2.2-i+1)) := by
-    apply computable_sum_range computable_rat_add (by fun_prop)
+    apply computable_sum_range Primrec.rat_add_pair.to_comp (by fun_prop)
     unfold Computable₂
     fun_prop
   unfold forceJetBound

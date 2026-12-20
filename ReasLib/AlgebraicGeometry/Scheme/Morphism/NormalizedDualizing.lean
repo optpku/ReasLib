@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.Noetherian
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Dualizing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Perfect.StrictlyPerfect
+public import ReasLib.CategoryTheory.DerivedCategory.InjectiveAmplitude
+public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,6 @@ public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Sites.Pullback
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
-public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.Adjoint
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.CategoryTheory.Sites.Topos.ContinuousLeftAdjoint
 public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint

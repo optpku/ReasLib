@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Topology.Algebra.Algebra
 public import ReasLib.Topology.Algebra.TensorProduct.CompletedRing
-public import ReasLib.RingTheory.Topology.Noetherian.LocalMorphismProperty
+public import Mathlib.RingTheory.RingHom.FaithfullyFlat
+public import ReasLib.RingTheory.Topology.Adic.Weakly
+public import ReasLib.RingTheory.Topology.LocalizeSquare
 
 /-!
 # Stability of Noetherian adic morphism properties under completed base change by Q

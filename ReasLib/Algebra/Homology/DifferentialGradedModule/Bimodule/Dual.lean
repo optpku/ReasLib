@@ -2,12 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.TensorHom
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Regular
+public import ReasLib.Algebra.Category.DifferentialGraded.Endomorphism
+public import ReasLib.Algebra.Homology.CochainComplex.DifferentialGraded
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.TensorProduct
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

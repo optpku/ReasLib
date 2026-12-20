@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,9 @@ module
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.AlgebraicGeometry.AffineSpace.AdditiveGroup
-public import ReasLib.AlgebraicGeometry.CycleGroup.Point
-public import ReasLib.AlgebraicGeometry.RelativeCycle.Equidimensional
+public import ReasLib.AlgebraicGeometry.RelativeCycle.Operations
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily.Operations
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.CyclesOnFibers
 
 /-!
 # A non-equidimensional relative cycle on the affine line over the affine plane

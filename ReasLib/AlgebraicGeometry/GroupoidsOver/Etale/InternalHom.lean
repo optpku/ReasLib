@@ -2,13 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Sites.AffineEtale
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalSectionMul
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module.Comparison
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SectionAction
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Quasicoherent
 
 /-!

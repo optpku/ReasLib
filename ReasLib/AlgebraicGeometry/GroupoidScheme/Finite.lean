@@ -2,27 +2,26 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Pullback
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Sections.Pushforward
+public import ReasLib.AlgebraicGeometry.GroupoidScheme
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.LocalGeneration
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteType.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteType.Pushforward
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Isomorphism
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Locus.Representability
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Locus
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+public import ReasLib.Algebra.Module.LocalizedModule.AtPrime
+public import Mathlib.RingTheory.Support
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.AffineBaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Invariant
-public import ReasLib.RingTheory.FittingIdeal.Operations
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import Mathlib.Order.Preorder.Finite

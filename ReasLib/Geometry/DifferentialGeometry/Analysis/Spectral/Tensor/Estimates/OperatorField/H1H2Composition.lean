@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.CompositionJets
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H1L6
@@ -170,7 +176,7 @@ private theorem fiber_rs_lp2
     Real.sqrt_sq (tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun),
     ← SmoothCcTensor.norm_def (I := I) (M := M) S]
 
-omit [I.Boundaryless] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem rsFiber_slotExtend
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (q : ℝ≥0∞) :
@@ -393,6 +399,7 @@ private theorem rs_l6_l3_l2
   rw [← fiber_rs_lp2 (I := I) (M := M) g p c Y]
   exact hreal
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem operator_field_composition_h1_bound_of_embedding_bounds
     (g : SmoothRiemannianMetric I M) (p r c : ℕ)
     (Cpt CΦ CG : ℝ) (hCpt : 0 ≤ Cpt) (hCΦ : 0 ≤ CΦ) (hCG : 0 ≤ CG)
@@ -731,6 +738,7 @@ theorem operator_field_composition_h1_h2_to_h1_bound
     _ ≤ Cpt * A * B + (Cpt + Ks) * A * B := add_le_add hY0 hY1
     _ = K * A * B := by dsimp [K]; ring
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem operator_field_composition_h2_bound_of_embedding_bounds
     (g : SmoothRiemannianMetric I M) (p r c : ℕ)
     (Cpt CG CW : ℝ) (hCpt : 0 ≤ Cpt) (hCG : 0 ≤ CG) (hCW : 0 ≤ CW)

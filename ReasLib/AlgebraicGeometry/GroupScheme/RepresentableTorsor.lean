@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,6 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 public import Mathlib.CategoryTheory.Sites.Canonical
 public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import ReasLib.AlgebraicGeometry.GroupScheme.Torsor
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Subcanonical
 public import ReasLib.CategoryTheory.Sites.Presheaf.Terminal
 
 /-!

@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,7 +12,7 @@ public import Mathlib.CategoryTheory.Abelian.Subcategory
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Limits.FullSubcategory
 public import ReasLib.Algebra.Homology.DerivedCategory.Completeness
-public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Closure
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Structure
 public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
 import Mathlib.Tactic.CrossRefAttribute
 

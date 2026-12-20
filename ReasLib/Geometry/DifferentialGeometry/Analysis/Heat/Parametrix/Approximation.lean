@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Kernel.GaussianApproximation
+import ReasLib.Analysis.SpecialFunctions.Gaussian.Approximation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Parametrix.Cutoff
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
@@ -190,7 +196,7 @@ private theorem tendsto_integral_framed_gaussian_polynomial
     (hf : Continuous f) :
     Tendsto (fun t : ℝ => ∫ y in (framedExpDiffeo g p).target,
       χ ((framedExpDiffeo g p).symm y) *
-        Parabolic.Euclidean.heatKernel t (-((framedExpDiffeo g p).symm y)) *
+        Gaussian.heatKernel t (-((framedExpDiffeo g p).symm y)) *
         (∑ k ∈ Finset.range (N + 1), t ^ k * a k y) * f y
       ∂riemannianVolumeMeasure (I := I) (M := M) g)
       (𝓝[>] 0) (𝓝 (a 0 p * f p)) := by
@@ -206,7 +212,7 @@ private theorem tendsto_integral_framed_gaussian_polynomial
       (Ψ.open_source.mem_nhds (hχs hz))
     exact ((hdz.div_const (d 0)).mul ((ha k hk z hz).comp hΨ)).mul
       (hf.continuousAt.comp hΨ)
-  have hlim := Parabolic.Euclidean.tendsto_integral_heatKernel_smul_cutoff_polynomial
+  have hlim := Gaussian.tendsto_integral_heatKernel_smul_cutoff_polynomial
     N χ A (0 : E) hχ hχc hχ0 hA
   have hA0 : A 0 0 = a 0 p * f p := by
     simp only [A, Ψ, framedExp_zero]
@@ -218,9 +224,9 @@ private theorem tendsto_integral_framed_gaussian_polynomial
   rw [integral_image_framed_eq_volume g p _ Ψ.open_source.measurableSet Subset.rfl]
   have heq : (∫ z in Ψ.source,
       (d z / d 0) * (χ (Ψ.symm (Ψ z)) *
-        Parabolic.Euclidean.heatKernel t (-(Ψ.symm (Ψ z))) *
+        Gaussian.heatKernel t (-(Ψ.symm (Ψ z))) *
         (∑ k ∈ Finset.range (N + 1), t ^ k * a k (Ψ z)) * f (Ψ z))) =
-      ∫ z in Ψ.source, Parabolic.Euclidean.heatKernel t (-z) *
+      ∫ z in Ψ.source, Gaussian.heatKernel t (-z) *
         ∑ k ∈ Finset.range (N + 1), t ^ k * (χ z * A k z) := by
     apply setIntegral_congr_fun Ψ.open_source.measurableSet
     intro z hz
@@ -231,7 +237,7 @@ private theorem tendsto_integral_framed_gaussian_polynomial
     apply Finset.sum_congr rfl
     intro k hk
     ring
-  change (∫ z, Parabolic.Euclidean.heatKernel t (0 - z) •
+  change (∫ z, Gaussian.heatKernel t (0 - z) •
       ∑ k ∈ Finset.range (N + 1), t ^ k • (χ z • A k z)) = _
   rw [heq]
   simp only [zero_sub, smul_eq_mul]
@@ -251,7 +257,7 @@ private theorem tendsto_integral_gaussian_polynomial_manifold_cutoff
     (ha : ∀ k ≤ N, ∀ y ∈ tsupport χ, ContinuousAt (a k) y)
     (hf : Continuous f) :
     Tendsto (fun t : ℝ => ∫ y,
-      χ y * Parabolic.Euclidean.heatKernel t (-((framedExpDiffeo g p).symm y)) *
+      χ y * Gaussian.heatKernel t (-((framedExpDiffeo g p).symm y)) *
         (∑ k ∈ Finset.range (N + 1), t ^ k * a k y) * f y
       ∂riemannianVolumeMeasure (I := I) (M := M) g)
       (𝓝[>] 0) (𝓝 (a 0 p * f p)) := by
@@ -276,7 +282,7 @@ private theorem tendsto_integral_gaussian_polynomial_manifold_cutoff
   filter_upwards with t
   calc
     _ = ∫ y in Ψ.target, χ y *
-        Parabolic.Euclidean.heatKernel t (-(Ψ.symm y)) *
+        Gaussian.heatKernel t (-(Ψ.symm y)) *
           (∑ k ∈ Finset.range (N + 1), t ^ k * a k y) * f y
         ∂riemannianVolumeMeasure (I := I) (M := M) g := by
       apply setIntegral_congr_fun Ψ.open_target.measurableSet
@@ -293,29 +299,6 @@ private theorem tendsto_integral_gaussian_polynomial_manifold_cutoff
       simp only [hyχ, zero_mul]
 
 end DifferentialGeometry.Analysis.HeatEquation
-
-namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-private theorem heatKernel_eq_rpow {t : ℝ} (ht : 0 < t) (z : E) :
-    heatKernel t z = (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
-      Real.exp (-‖z‖ ^ 2 / (4 * t)) := by
-  have hsqrt : (Real.sqrt t) ^ Module.finrank ℝ E =
-      t ^ ((Module.finrank ℝ E : ℝ) / 2) := by
-    rw [Real.rpow_div_two_eq_sqrt _ ht.le, Real.rpow_natCast]
-  unfold heatKernel heatScale baseHeat baseHeatMass
-  rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, inv_pow,
-    Real.sq_sqrt ht.le, hsqrt]
-  have he : -(4 : ℝ)⁻¹ * (t⁻¹ * ‖z‖ ^ 2) = -‖z‖ ^ 2 / (4 * t) := by ring
-  rw [he]
-  have hpi : Real.pi / (4 : ℝ)⁻¹ = 4 * Real.pi := by ring
-  rw [hpi, ← mul_assoc]
-  congr 1
-  rw [neg_div, Real.rpow_neg (by positivity), Real.mul_rpow (by positivity) ht.le,
-    mul_inv_rev]
-
-end DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 namespace DifferentialGeometry.Analysis.HeatEquation
 
@@ -373,9 +356,9 @@ theorem heatParametrix_eq_framed_gaussian_polynomial
     (B : ExponentialInverseBranch g hEnorm p) (N : ℕ) {q : M} (hq : q ∈ B.dom)
     (hsmall : ‖B.inv q‖ < expMapC2Radius g p) {t : ℝ} (ht : 0 < t) :
     heatParametrix g B N t q =
-      Parabolic.Euclidean.heatKernel t (-((framedExpDiffeo g p).symm q)) *
+      Gaussian.heatKernel t (-((framedExpDiffeo g p).symm q)) *
         ∑ k ∈ Finset.range (N + 1), t ^ k * heatParametrixCoefficient g p k q := by
-  rw [heatParametrix, Parabolic.Euclidean.heatKernel_eq_rpow ht, norm_neg,
+  rw [heatParametrix, Gaussian.heatKernel_eq ht, norm_neg,
     branchEnergy_eq_framed_norm_sq B hq hsmall]
   have he : -((‖(framedExpDiffeo g p).symm q‖ ^ 2 / 2)) / (2 * t) =
       -‖(framedExpDiffeo g p).symm q‖ ^ 2 / (4 * t) := by ring
@@ -446,7 +429,7 @@ theorem eventually_integral_norm_cutoffHeatParametrix_le_two
   let a := heatParametrixCoefficient g p
   let Ψ := framedExpDiffeo g p
   let G : ℝ → M → ℝ := fun t y => ‖χ y‖ *
-    Parabolic.Euclidean.heatKernel t (-(Ψ.symm y)) *
+    Gaussian.heatKernel t (-(Ψ.symm y)) *
       (∑ k ∈ Finset.range (N + 1), t ^ k * ‖a k y‖)
   have hC (y : M) (hy : y ∈ tsupport χ) : y ∈ (normalChartAt g p).source ∩
       (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p) := by
@@ -497,12 +480,12 @@ theorem eventually_integral_norm_cutoffHeatParametrix_le_two
     have hcoord := Ψ.contMDiffOn_invFun.continuousOn.continuousAt
       (Ψ.open_target.mem_nhds (hC y hyχ).1)
     have hker : ContinuousAt
-        (fun y => Parabolic.Euclidean.heatKernel t (-(Ψ.symm y))) y := by
-      have heq : (fun y => Parabolic.Euclidean.heatKernel t (-(Ψ.symm y))) =
+        (fun y => Gaussian.heatKernel t (-(Ψ.symm y))) y := by
+      have heq : (fun y => Gaussian.heatKernel t (-(Ψ.symm y))) =
           (fun y => (4 * Real.pi * t) ^ (-(Module.finrank ℝ E : ℝ) / 2) *
             Real.exp (-‖Ψ.symm y‖ ^ 2 / (4 * t))) := by
         funext z
-        rw [Parabolic.Euclidean.heatKernel_eq_rpow htpos, norm_neg]
+        rw [Gaussian.heatKernel_eq htpos, norm_neg]
       rw [heq]
       exact continuousAt_const.mul (Real.continuous_exp.continuousAt.comp
         ((hcoord.norm.pow 2).neg.div_const (4 * t)))
@@ -514,10 +497,10 @@ theorem eventually_integral_norm_cutoffHeatParametrix_le_two
       g hcont hcG
   have hle (y : M) : ‖cutoffHeatParametrix g B χ N t y‖ ≤ G t y := by
     by_cases hy : y ∈ tsupport χ
-    · have hk := Parabolic.Euclidean.heatKernel_nonneg htpos (-(Ψ.symm y))
+    · have hk := Gaussian.heatKernel_nonneg htpos (-(Ψ.symm y))
       rw [cutoffHeatParametrix, heatParametrix_eq_framed_gaussian_polynomial B N
         (hχs hy) (hsmall y hy) htpos, norm_mul, norm_mul, Real.norm_of_nonneg hk]
-      change ‖χ y‖ * (Parabolic.Euclidean.heatKernel t (-(Ψ.symm y)) *
+      change ‖χ y‖ * (Gaussian.heatKernel t (-(Ψ.symm y)) *
         ‖∑ k ∈ Finset.range (N + 1), t ^ k * a k y‖) ≤ _
       have hsum : ‖∑ k ∈ Finset.range (N + 1), t ^ k * a k y‖ ≤
           ∑ k ∈ Finset.range (N + 1), t ^ k * ‖a k y‖ := by

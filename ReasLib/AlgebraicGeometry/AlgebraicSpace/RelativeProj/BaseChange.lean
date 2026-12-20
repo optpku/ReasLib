@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,20 +11,14 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
 public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import Mathlib.CategoryTheory.Yoneda
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Bilinear
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Zero
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
 public import Mathlib.AlgebraicGeometry.Gluing
 public import Mathlib.AlgebraicGeometry.Sites.Representability
 public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Degree.Quadruple
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.FiniteDegreeCover
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.QuadrupleFunctor
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemePullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.ExtensionComposition
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.PullbackAlgebra
 
 /-!

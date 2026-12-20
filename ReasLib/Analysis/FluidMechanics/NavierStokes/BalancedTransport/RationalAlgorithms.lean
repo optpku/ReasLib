@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/RationalAlgorithms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.EffectiveArithmetic
 import ReasLib.Computability.Primrec.IntArithmetic
@@ -17,10 +21,10 @@ lemma computable_ite {α β : Type*} [Primcodable α] [Primcodable β]
 lemma computable_rat_le : Computable₂ (fun a b : ℚ => decide (a ≤ b)) := by
   have ha : Computable (fun p : ℚ × ℚ => p.1.num * (p.2.den : ℤ)) :=
     Primrec.int_mul.to_comp.comp (computable_rat_num.comp Computable.fst)
-      ((primrec_int_ofNat.to_comp.comp computable_rat_den).comp Computable.snd)
+      ((Primrec.int_natCast.to_comp.comp computable_rat_den).comp Computable.snd)
   have hb : Computable (fun p : ℚ × ℚ => p.2.num * (p.1.den : ℤ)) :=
     Primrec.int_mul.to_comp.comp (computable_rat_num.comp Computable.snd)
-      ((primrec_int_ofNat.to_comp.comp computable_rat_den).comp Computable.fst)
+      ((Primrec.int_natCast.to_comp.comp computable_rat_den).comp Computable.fst)
   refine ((Primrec.int_le.decide.to_comp).comp ha hb).of_eq ?_
   intro ⟨a,b⟩
   have he : a.num * (b.den : ℤ) ≤ b.num * (a.den : ℤ) ↔ a ≤ b := by
@@ -41,7 +45,7 @@ lemma computable_rat_sub : Computable₂ ((· - ·) : ℚ → ℚ → ℚ) := by
     (fun _ => (sub_eq_add_neg _ _).symm)
 
 lemma computable_rat_natCast : Computable (fun n : ℕ => (n : ℚ)) := by
-  exact (computable_rat_of_parts primrec_int_ofNat.to_comp (Computable.const 1)
+  exact (computable_rat_of_parts Primrec.int_natCast.to_comp (Computable.const 1)
     (fun _ => by decide)).of_eq (fun n => by norm_cast; simp)
 
 lemma computable_rat_intCast : Computable (fun n : ℤ => (n : ℚ)) := by
@@ -61,7 +65,7 @@ lemma primrec_int_sign : Primrec Int.sign := by
 lemma computable_rat_inv : Computable (fun q : ℚ => q⁻¹) := by
   have hn : Computable (fun q : ℚ => q.num.sign * (q.den : ℤ)) :=
     Primrec.int_mul.to_comp.comp (primrec_int_sign.to_comp.comp computable_rat_num)
-      (primrec_int_ofNat.to_comp.comp computable_rat_den)
+      (Primrec.int_natCast.to_comp.comp computable_rat_den)
   have hnum : Computable (fun q : ℚ => q⁻¹.num) := hn.of_eq (fun q => (Rat.num_inv q).symm)
   have hd : Computable (fun q : ℚ => q⁻¹.den) := by
     refine (computable_ite (Primrec.eq.decide.to_comp.comp computable_rat_num (Computable.const 0))

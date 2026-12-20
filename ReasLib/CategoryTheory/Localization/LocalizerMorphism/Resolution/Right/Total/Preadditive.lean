@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right.Map.Preadditive
-public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right.Total.Map
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Resolution.Right.Total
 public import Mathlib.CategoryTheory.Preadditive.Comma
 
 /-!
@@ -40,8 +41,11 @@ variable {X Y : C₂} {f g : X ⟶ Y}
 
 end Map
 
+#guard_msgs(drop info) in
 #synth Preadditive (Total Φ)
+#guard_msgs(drop info) in
 #synth (Total.baseFunctor Φ).Additive
+#guard_msgs(drop info) in
 #synth (Total.modelFunctor Φ).Additive
 
 end CategoryTheory.LocalizerMorphism.RightResolution

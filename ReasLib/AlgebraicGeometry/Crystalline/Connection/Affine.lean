@@ -2,14 +2,29 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.SquareZero
-public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.Calculus
 public import ReasLib.AlgebraicGeometry.Crystalline.Completed.Geometry
 public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
-public import ReasLib.AlgebraicGeometry.Crystalline.Module.Coefficients
+public import ReasLib.AlgebraicGeometry.Crystalline.Sheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
+public import ReasLib.Algebra.Category.CommRingCat.Colimits
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
+public import ReasLib.Algebra.Category.CommRingCat.ULift
 
 /-!
 # Square-zero geometry for affine crystalline connections

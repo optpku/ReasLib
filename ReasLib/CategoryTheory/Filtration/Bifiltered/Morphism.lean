@@ -2,73 +2,54 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Filtration.Bifiltered.Object
-public import ReasLib.CategoryTheory.Filtration.Morphism
+
+/-! # Bifiltered morphisms -/
 
 @[expose] public section
 
-/-!
-# Morphisms of bifiltered objects
-
-A morphism of bifiltered objects is one underlying morphism preserving both filtrations.
--/
-
-open CategoryTheory.Limits
-
-universe v u
-
 namespace CategoryTheory.BifilteredObject
 
-variable {C : Type u} [Category.{v} C]
+variable {C : Type*} [Category* C]
 
-/-- A morphism preserving both filtrations of two bifiltered objects. -/
+/-- A map preserving both filtrations. -/
 @[ext]
 structure Hom (X Y : BifilteredObject C) where
   /-- The common underlying morphism. -/
   hom : X.obj ⟶ Y.obj
-  /-- The underlying morphism preserves the first filtration. -/
-  preservesFirst (i : ℤ) :
-    (Y.firstFiltration.stage i).Factors ((X.firstFiltration.stage i).arrow ≫ hom)
-  /-- The underlying morphism preserves the second filtration. -/
-  preservesSecond (i : ℤ) :
-    (Y.secondFiltration.stage i).Factors ((X.secondFiltration.stage i).arrow ≫ hom)
+  /-- Preservation of the first filtration. -/
+  preservesFirst (i : ℤᵒᵖ) :
+    (Y.firstObj.subobject i).Factors (X.firstFiltration.ι.app i ≫ hom)
+  /-- Preservation of the second filtration. -/
+  preservesSecond (i : ℤᵒᵖ) :
+    (Y.secondObj.subobject i).Factors (X.secondFiltration.ι.app i ≫ hom)
 
 namespace Hom
 
-variable {X Y Z : BifilteredObject C}
+variable {X Y : BifilteredObject C}
 
-/-- Retain the first-filtration component of a bifiltered morphism. -/
-def first (f : Hom X Y) : DecreasingFilteredObject.Hom X.firstObj Y.firstObj where
-  hom := f.hom
-  preserves := f.preservesFirst
+/-- Retain the first filtration. -/
+noncomputable def first (f : Hom X Y) : X.firstObj ⟶ Y.firstObj :=
+  FilteredObject.homMk' f.hom f.preservesFirst
 
-/-- Retain the second-filtration component of a bifiltered morphism. -/
-def second (f : Hom X Y) : DecreasingFilteredObject.Hom X.secondObj Y.secondObj where
-  hom := f.hom
-  preserves := f.preservesSecond
+/-- Retain the second filtration. -/
+noncomputable def second (f : Hom X Y) : X.secondObj ⟶ Y.secondObj :=
+  FilteredObject.homMk' f.hom f.preservesSecond
 
-/-- Exchange the two filtration-preservation conditions of a bifiltered morphism. -/
-def swap (f : Hom X Y) : Hom X.swapObj Y.swapObj where
-  hom := f.hom
-  preservesFirst := f.preservesSecond
-  preservesSecond := f.preservesFirst
-
-/-- The identity morphism of a bifiltered object. -/
-def id (X : BifilteredObject C) : Hom X X where
-  hom := 𝟙 X.obj
-  preservesFirst := (DecreasingFilteredObject.Hom.id X.firstObj).preserves
-  preservesSecond := (DecreasingFilteredObject.Hom.id X.secondObj).preserves
-
-/-- Composition of morphisms preserving both filtrations. -/
-def comp (f : Hom X Y) (g : Hom Y Z) : Hom X Z where
-  hom := f.hom ≫ g.hom
-  preservesFirst := (DecreasingFilteredObject.Hom.comp f.first g.first).preserves
-  preservesSecond := (DecreasingFilteredObject.Hom.comp f.second g.second).preserves
+/-- Exchange the two filtrations. -/
+def swap (f : Hom X Y) : Hom X.swapObj Y.swapObj :=
+  ⟨f.hom, f.preservesSecond, f.preservesFirst⟩
 
 end Hom
-
 end CategoryTheory.BifilteredObject

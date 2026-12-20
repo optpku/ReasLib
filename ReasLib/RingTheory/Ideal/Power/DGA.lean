@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,7 +11,8 @@ module
 public import Mathlib.CategoryTheory.Functor.OfSequence
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import ReasLib.Algebra.Homology.CochainDGAlgebra.DegreeZero.Functor
-public import ReasLib.Algebra.Homology.CochainDGAlgebra.Pro.Sequential
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import ReasLib.CategoryTheory.Pro.Sequential.Presentation
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

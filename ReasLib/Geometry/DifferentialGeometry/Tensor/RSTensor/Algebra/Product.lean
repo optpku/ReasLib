@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Defs
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
 
@@ -94,6 +100,18 @@ theorem rightProductContinuousLinearMap_apply {p q : ℕ} (x : M)
     ContinuousLinearEquiv.coe_coe, ContinuousLinearMap.flip_apply]
   rw [Tensor0SModel.productContinuousLinearMap_apply]
   rfl
+
+theorem rightProductContinuousLinearMap_eq_product
+    {s q : ℕ} (x : M) (B : Tensor0SSpace q I x) (A : Tensor0SSpace s I x) :
+    Tensor0SSpace.rightProductContinuousLinearMap x B A = Tensor0SSpace.product A B := by
+  apply Tensor0SSpace.toModel_injective
+  apply ContinuousMultilinearMap.ext
+  intro v
+  dsimp only
+  rw [Tensor0SSpace.rightProductContinuousLinearMap_apply, Tensor0SSpace.toModel_ofModel,
+    Bundle.continuousMultilinearMap.modelProduct_apply]
+  simp only [Tensor0SSpace.toModel_apply_model_vector, Tensor0SSpace.product_apply,
+    Function.comp_def]
 
 end Tensor0SSpace
 

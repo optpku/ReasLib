@@ -2,11 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Category
+public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
 public import ReasLib.LinearAlgebra.QuotientByIdeal
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.RingTheory.AdicCompletion.Algebra

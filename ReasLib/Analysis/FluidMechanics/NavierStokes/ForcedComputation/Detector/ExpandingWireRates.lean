@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingWireRates.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingAmplitude
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingCenterVelocity
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingStageTimes
@@ -28,7 +33,7 @@ theorem wire_address_bounds (M : Alternating.Machine) (hM : M.WellFormed)
 theorem wireCurve_positive_jet_bound (M : Alternating.Machine) (hM : M.WellFormed)
     (blank : Recorder.Symbol (State M) (Alphabet M)) (m : ℕ)
     {σ : ℝ} (hσ : 0 < σ) {C : ℝ} (hC0 : 0 ≤ C) (L : ℕ)
-    (hC : ∀ q ≤ L, ∀ t, |iteratedDeriv q (smoothRamp 0 1) t| ≤ C)
+    (hC : ∀ q ≤ L, ∀ t, |iteratedDeriv q (Real.smoothStep 0 1) t| ≤ C)
     (n : ℕ) (w : StageWire M hM blank (m+n)) (q : ℕ) (hq : 1 ≤ q) (hqL : q ≤ L)
     (t : ℝ) :
     ‖iteratedDeriv q

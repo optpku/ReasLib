@@ -2,18 +2,35 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Crystalline.Module.Coefficients
+public import ReasLib.AlgebraicGeometry.Crystalline.Module.Sections
+public import ReasLib.AlgebraicGeometry.Crystalline.Sheaf
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.CommRingCat.Colimits
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
+public import ReasLib.Algebra.Category.CommRingCat.ULift
 public import ReasLib.Algebra.Category.Ring.Limits
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Basic
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Derived
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Exact
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.ScalarComparison
+public import ReasLib.AlgebraicGeometry.RingedSite.Topos.GlobalSections
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Homology.CochainComplex.KFlat
+public import Mathlib.Algebra.Homology.BifunctorShift
+public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.QuasiIso
+public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat.QuasiIso
+public import ReasLib.CategoryTheory.MorphismProperty.IsPreservedBy
+public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
+public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
+public import ReasLib.Algebra.Category.Ring.Commutative
 
 /-!
 # Base rings for crystalline sections

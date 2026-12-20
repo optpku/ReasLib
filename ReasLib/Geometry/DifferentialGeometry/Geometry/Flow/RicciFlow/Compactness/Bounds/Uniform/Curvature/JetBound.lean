@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Evaluation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.RiemannOperatorDifferenceBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 
@@ -10,14 +17,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Construction.Convex
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
-open DifferentialGeometry.TensorMetric
-  (covariantTensorInnerPointwise
-   lowerAllUpperIndices
-   lowerAllUpperIndices_apply
-   riemannianFiberNormSq
-   riemannianFiberNormSq_eq_tensorInnerPointwise
-   tensorInnerPointwise
-   tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -367,63 +366,6 @@ theorem metricDifference_iterCovGrad_sub (gBase g₀ : SmoothRiemannianMetric I 
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] in
-private lemma lowerAllUpper_zero_eq_unit'
-    (gBase : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
-    (W : SmoothCcTensor gBase 0 s) (w : Fin (0 + s) → E) :
-    lowerAllUpperIndices (I := I) (M := M) gBase 0 s x
-        (TensorRSSpace.toModel
-          (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)) w =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-          (unitZeroSec (I := I) (M := M) x))
-        (fun j : Fin s => w (Fin.natAdd 0 j)) := by
-  rw [lowerAllUpperIndices_apply, separableFormAt_zero]
-  rw [show (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) =
-      Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) from rfl]
-  rw [← toModel_tensorRS_apply (I := I) (M := M) 0 s x (W.toSection x)
-    (unitZeroSec (I := I) (M := M) x)]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] in
-private lemma riemannianFiberNormSq_eq_normSq0S_unit'
-    (gBase : SmoothRiemannianMetric I M) (s : ℕ) (x : M) (W : SmoothCcTensor gBase 0 s) :
-    riemannianFiberNormSq (I := I) (M := M) gBase 0 s x (W.toSection x) =
-      Tensor0SBundle.normSq0S (I := I) gBase x s
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-          (unitZeroSec (I := I) (M := M) x)) := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) gBase x
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) gBase 0 s x
-    (W.toSection x)]
-  rw [show tensorInnerPointwise (I := I) (M := M) gBase 0 s x
-        (TensorRSSpace.toModel (W.toSection x)) (TensorRSSpace.toModel (W.toSection x)) =
-      covariantTensorInnerPointwise (I := I) (M := M) (0 + s) gBase x
-        (lowerAllUpperIndices (I := I) (M := M) gBase 0 s x
-          (TensorRSSpace.toModel (W.toSection x)))
-        (lowerAllUpperIndices (I := I) (M := M) gBase 0 s x
-          (TensorRSSpace.toModel (W.toSection x))) from rfl]
-  rw [tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) gBase x (0 + s)
-    basis hON _ _]
-  rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I) gBase x s basis
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) gBase basis hON) _]
-  symm
-  refine Fintype.sum_equiv
-    (Equiv.arrowCongr (finCongr (Nat.zero_add s).symm) (Equiv.refl _)) _ _ ?_
-  intro slots
-  rw [Tensor0SBundle.component0S_apply]
-  with_unfolding_all
-    rw [lowerAllUpper_zero_eq_unit' (I := I) gBase s x W]
-  rw [sq]
-  congr 1 <;>
-    (congr 1; funext a;
-     simp only [Equiv.arrowCongr_apply, Equiv.coe_refl, Function.comp_apply, id_eq];
-     rw [tangentSpaceModelContinuousLinearEquiv_apply];
-     congr 1;
-     apply Fin.ext;
-     simp)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] in
 private lemma component0S_unit_eq_ccBilin
     (gBase : SmoothRiemannianMetric I M) (S : SmoothCcTensor gBase 0 2) (x : M)
     (basis : Module.Basis (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ (TangentSpace I x))
@@ -466,8 +408,7 @@ theorem metricDifference_order0_bound (gBase g₀ : SmoothRiemannianMetric I M) 
   have hΛ1 : (0 : ℝ) ≤ Λ - 1 := by linarith
   rw [norm_toSection_eq_sqrt_riemannianFiberNormSq (I := I) (M := M) gBase 0 2 x
     (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)]
-  rw [riemannianFiberNormSq_eq_normSq0S_unit' (I := I) gBase 2 x
-    (metricDifferenceCcTensor (I := I) (M := M) gBase g₀)]
+  rw [TensorMetric.riemannianFiberNormSq_eq_normSq0S_unit]
   have hcompbound : ∀ slots : Fin 2 → Fin (Module.finrank ℝ (TangentSpace I x)),
       |Tensor0SBundle.component0S (I := I) basis
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from

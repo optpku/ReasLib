@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,8 @@ module
 public import Mathlib.CategoryTheory.Widesubcategory
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Curve.Nonconstant
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Nonconstant
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Dominant.Integral
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Normal
 public import ReasLib.AlgebraicGeometry.Scheme.Regular

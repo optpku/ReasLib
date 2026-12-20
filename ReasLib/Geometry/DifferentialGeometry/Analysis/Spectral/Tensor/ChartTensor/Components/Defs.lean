@@ -1,3 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.LinearAlgebra.Multilinear.Basis
+import ReasLib.Analysis.InnerProductSpace.HilbertSchmidt
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.Pushforward
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Resolvent
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.Compactness
@@ -154,70 +164,12 @@ private lemma cmm_eq_sum_basis_coeffs (s : ℕ)
     f = ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
           f (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) •
             dualCoordinateProductMultilinearMap (E := E) s Jdx := by
-  classical
   ext v
-  have hexpand : ∀ k : Fin s,
-      v k = ∑ i : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i) (v k) • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i := by
-    intro k
-    have hrep := (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr (v k)
-    conv_lhs => rw [← hrep]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    rw [Module.Basis.coord_apply]
-  have h_v_eq : v =
-      fun k : Fin s => ∑ i : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i) (v k) • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i := by
-    funext k; exact hexpand k
-  rw [show f v = f (fun k : Fin s =>
-        ∑ i : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i) (v k) • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) from
-    congrArg f h_v_eq]
-  rw [ContinuousMultilinearMap.map_sum
-    (f := f)
-    (g := fun (k : Fin s) (i : Fin (Module.finrank ℝ E)) =>
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i) (v k) • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)]
-  have h_pull : ∀ Jdx : Fin s → Fin (Module.finrank ℝ E),
-      f (fun k : Fin s =>
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Jdx k)) (v k) • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) =
-        (∏ k : Fin s, ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Jdx k)) (v k)) *
-          f (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) := by
-    intro Jdx
-    have hpull := f.toMultilinearMap.map_smul_univ
-      (c := fun k : Fin s => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Jdx k)) (v k))
-      (m := fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k))
-    have hpull' :
-        f (fun k : Fin s => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Jdx k)) (v k) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) =
-        (∏ k : Fin s, ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Jdx k)) (v k)) •
-          f (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) := hpull
-    rw [hpull']
-    rfl
-  rw [show ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-        f (fun k : Fin s =>
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Jdx k)) (v k) • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) =
-      ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-        (∏ k : Fin s, ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Jdx k)) (v k)) *
-          f (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) from
-    Finset.sum_congr rfl (fun Jdx _ => h_pull Jdx)]
-  have h_rhs_eq :
-      (∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          f (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) •
-            dualCoordinateProductMultilinearMap (E := E) s Jdx) v =
-        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          f (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) *
-            (∏ k : Fin s, ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord (Jdx k)) (v k)) := by
-    classical
-    rw [sum_apply]
-    refine Finset.sum_congr rfl ?_
-    intro Jdx _
-    rw [smul_apply,
-      dualCovariantCMM_apply (E := E) s Jdx v]
-    rfl
-  rw [h_rhs_eq]
-  refine Finset.sum_congr rfl ?_
-  intro Jdx _
-  ring
+  rw [sum_apply]
+  simp only [smul_apply, dualCovariantCMM_apply, smul_eq_mul]
+  refine (f.toMultilinearMap.apply_eq_sum_basis
+    (fun _ => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) v).trans ?_
+  exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorRSModel_eq_sum_basis (r s : ℕ) (T : TensorRSModel r s ℝ E) :
@@ -225,67 +177,16 @@ theorem tensorRSModel_eq_sum_basis (r s : ℕ) (T : TensorRSModel r s ℝ E) :
           ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
             tensorChartComponentProjection (E := E) r s Idx Jdx T •
               tensorChartBasisElement (E := E) r s Idx Jdx := by
-  classical
-  refine ContinuousLinearMap.ext ?_
+  apply ContinuousLinearMap.ext
   intro w
-  have hw := cmm_eq_sum_basis_coeffs (E := E) r w
-  set c : (Fin r → Fin (Module.finrank ℝ E)) → ℝ := fun Idx =>
-    w (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Idx k)) with hc_def
-  have hw' : w = ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-      c Idx • dualCoordinateProductMultilinearMap (E := E) r Idx := hw
-  have hT : T w = ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-      c Idx • T (dualCoordinateProductMultilinearMap (E := E) r Idx) := by
-    conv_lhs => rw [hw']
-    rw [map_sum]
-    refine Finset.sum_congr rfl ?_
-    intro Idx _
-    rw [ContinuousLinearMap.map_smul]
-  rw [hT]
-  have hT_inner : ∀ Idx : Fin r → Fin (Module.finrank ℝ E),
-      T (dualCoordinateProductMultilinearMap (E := E) r Idx) =
-        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          T (dualCoordinateProductMultilinearMap (E := E) r Idx)
-              (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) •
-            dualCoordinateProductMultilinearMap (E := E) s Jdx := fun Idx =>
-    cmm_eq_sum_basis_coeffs (E := E) s (T (dualCoordinateProductMultilinearMap (E := E) r Idx))
-  have hrhs :
-      (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            tensorChartComponentProjection (E := E) r s Idx Jdx T •
-              tensorChartBasisElement (E := E) r s Idx Jdx) w =
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            tensorChartComponentProjection (E := E) r s Idx Jdx T •
-              (tensorChartBasisElement (E := E) r s Idx Jdx w) := by
-    classical
-    rw [sum_apply]
-    refine Finset.sum_congr rfl ?_
-    intro Idx _
-    rw [sum_apply]
-    refine Finset.sum_congr rfl ?_
-    intro Jdx _
-    rfl
-  rw [hrhs]
-  have hrhs_simplified : ∀ Idx : Fin r → Fin (Module.finrank ℝ E),
-      (∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-        tensorChartComponentProjection (E := E) r s Idx Jdx T •
-          (tensorChartBasisElement (E := E) r s Idx Jdx w)) =
-      c Idx •
-        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          T (dualCoordinateProductMultilinearMap (E := E) r Idx)
-              (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartModelBasis E (Jdx k)) •
-            dualCoordinateProductMultilinearMap (E := E) s Jdx := by
-    intro Idx
-    rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl ?_
-    intro Jdx _
-    rw [tensorChartBasisElement_apply, tensorChartComponentProjection_apply,
-      smul_smul, smul_smul]
-    congr 1
-    exact mul_comm _ _
-  refine Finset.sum_congr rfl ?_
-  intro Idx _
-  rw [hrhs_simplified Idx, ← hT_inner Idx]
+  conv_lhs => rw [cmm_eq_sum_basis_coeffs r w]
+  rw [map_sum, sum_apply]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_smul, cmm_eq_sum_basis_coeffs s (T (dualCoordinateProductMultilinearMap r i)),
+    Finset.smul_sum, sum_apply]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [smul_apply, tensorChartBasisElement_apply,
+    tensorChartComponentProjection_apply, smul_comm]
 
 noncomputable def tensorChartBasisNormConstant (r s : ℕ) : ℝ :=
   ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
@@ -303,14 +204,37 @@ lemma tensorChartBasisElement_norm_le (r s : ℕ)
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ‖tensorChartBasisElement (E := E) r s Idx Jdx‖ ≤
       tensorChartBasisNormConstant (E := E) r s := by
-  have h := Finset.single_le_sum
-    (s := (Finset.univ : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
-            (Fin s → Fin (Module.finrank ℝ E)))))
-    (f := fun p : (Fin r → Fin (Module.finrank ℝ E)) ×
-            (Fin s → Fin (Module.finrank ℝ E)) =>
-      ‖tensorChartBasisElement (E := E) r s p.1 p.2‖)
+  have h := Finset.single_le_sum (f := fun p : TensorCompIdx (E := E) r s =>
+    ‖tensorChartBasisElement (E := E) r s p.1 p.2‖)
     (fun _ _ => norm_nonneg _) (Finset.mem_univ (Idx, Jdx))
   exact h
+
+abbrev MIdxC (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (r : ℕ) :=
+  Fin r → Fin (Module.finrank ℝ E)
+
+/-- Sum of squares of the norms of the coordinate tensors, used for synthesis. -/
+noncomputable def tensorChartBasisEnergy (r s : ℕ) : ℝ :=
+  ∑ p : TensorCompIdx (E := E) r s, ‖tensorChartBasisElement (E := E) r s p.1 p.2‖ ^ 2
+
+omit [NeZero (Module.finrank ℝ E)] in
+lemma tensorChartBasisEnergy_nonneg (r s : ℕ) :
+    0 ≤ tensorChartBasisEnergy (E := E) r s :=
+  Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+omit [NeZero (Module.finrank ℝ E)] in
+lemma tensorRSModel_norm_sq_le_basisEnergy (r s : ℕ) (T : TensorRSModel r s ℝ E) :
+    ‖T‖ ^ 2 ≤ tensorChartBasisEnergy (E := E) r s *
+      ∑ i : MIdxC E r, ∑ j : MIdxC E s, (tensorChartComponentProjection r s i j T) ^ 2 := by
+  let c (p : TensorCompIdx (E := E) r s) := tensorChartComponentProjection r s p.1 p.2 T
+  let v (p : TensorCompIdx (E := E) r s) := tensorChartBasisElement (E := E) r s p.1 p.2
+  have ht : T = ∑ p, c p • v p := by
+    rw [Fintype.sum_prod_type]
+    exact tensorRSModel_eq_sum_basis _ _ _
+  conv_lhs => rw [ht]
+  refine (norm_sum_smul_sq_le c v).trans_eq ?_
+  congr 1
+  simp only [Fintype.sum_prod_type, c, Real.norm_eq_abs, sq_abs]
 
 noncomputable def tensorTrivProj
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -458,270 +382,6 @@ lemma tensorChartComponentRaw_contMDiffOn_chart_source
     (tensorChartComponentProjection (E := E) r s Idx Jdx).contMDiff
   exact hCLM.comp_contMDiffOn hsmooth
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-lemma tensorChartComponentPou_support_subset_chart_source
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    tsupport (tensorChartComponentPou (I := I) (M := M)
-        g r s S α Idx Jdx) ⊆
-      (chartAt H α).source := by
-  classical
-  unfold tensorChartComponentPou
-  have hsub :
-      tsupport (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
-        tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x) ⊆
-      tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
-    have h_eq : (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
-        tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x) =
-        (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x •
-          tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x) := by
-      funext x; rfl
-    rw [h_eq]
-    exact tsupport_smul_subset_left
-      (f := fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-      (g := tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
-  exact hsub.trans (chartAtlasPOU_isSubordinate (I := I) (M := M) α)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem tensorChartComponentPou_contMDiff
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ContMDiff I (𝓘(ℝ, ℝ)) ∞
-      (tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx) := by
-  classical
-  intro x
-  by_cases hx_chart : x ∈ (chartAt H α).source
-  · have hPOU : ContMDiff I (𝓘(ℝ, ℝ)) ∞
-        (fun y : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) y) :=
-      (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff
-    have hRaw_on := tensorChartComponentRaw_contMDiffOn_chart_source
-      (I := I) (M := M) g r s S α Idx Jdx
-    have hRaw_at : ContMDiffAt I (𝓘(ℝ, ℝ)) ∞
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) x :=
-      hRaw_on.contMDiffAt
-        (IsOpen.mem_nhds (chartAt H α).open_source hx_chart)
-    exact (hPOU.contMDiffAt).mul hRaw_at
-  · have hsupp_sub := tensorChartComponentPou_support_subset_chart_source
-      (I := I) (M := M) g r s S α Idx Jdx
-    have hx_notin : x ∉ tsupport (tensorChartComponentPou (I := I) (M := M)
-        g r s S α Idx Jdx) := fun h => hx_chart (hsupp_sub h)
-    apply ContMDiffAt.congr_of_eventuallyEq
-      (f := fun _ : M => (0 : ℝ)) contMDiffAt_const
-    have hopen : IsOpen
-        (tsupport (tensorChartComponentPou (I := I) (M := M)
-          g r s S α Idx Jdx))ᶜ :=
-      isClosed_tsupport _ |>.isOpen_compl
-    filter_upwards [hopen.mem_nhds hx_notin] with y hy
-    have : y ∉ Function.support (tensorChartComponentPou (I := I) (M := M)
-        g r s S α Idx Jdx) := by
-      intro h_in
-      exact hy (subset_tsupport _ h_in)
-    have hzero : tensorChartComponentPou (I := I) (M := M)
-        g r s S α Idx Jdx y = 0 := by
-      by_contra hne
-      exact this hne
-    exact hzero
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem tensorChartComponentPou_hasCompactSupport
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    HasCompactSupport (tensorChartComponentPou (I := I) (M := M)
-      g r s S α Idx Jdx) := by
-  classical
-  have hsub :
-      tsupport (tensorChartComponentPou (I := I) (M := M)
-        g r s S α Idx Jdx) ⊆
-        (Set.univ : Set M) := fun _ _ => trivial
-  have hcompact : IsCompact (Set.univ : Set M) := isCompact_univ
-  have htsupp_closed : IsClosed (tsupport (tensorChartComponentPou (I := I) (M := M)
-      g r s S α Idx Jdx)) := isClosed_tsupport _
-  exact (hcompact.of_isClosed_subset htsupp_closed hsub)
-
-end RawComponentSmoothness
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorChartComponent_contMDiff
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
-      (𝓘(ℝ, ℝ)) ∞
-      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
-  classical
-  set f : M → ℝ := tensorChartComponentPou (I := I) (M := M)
-    g r s S α Idx Jdx with hf_def
-  have hf_smooth : ContMDiff I (𝓘(ℝ, ℝ)) ∞ f :=
-    tensorChartComponentPou_contMDiff (I := I) (M := M) g r s S α Idx Jdx
-  have hf_support : tsupport f ⊆ (chartAt H α).source :=
-    tensorChartComponentPou_support_subset_chart_source
-      (I := I) (M := M) g r s S α Idx Jdx
-  set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    (toEuclidean (E := E)) ''
-      ((extChartAt I α) '' (tsupport f)) with hK_def
-  have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport _).isCompact
-  have hsub_target : tsupport f ⊆ (extChartAt I α).source := by
-    intro x hx
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
-    exact hf_support hx
-  have hcont_chart : ContinuousOn (extChartAt I α) (tsupport f) :=
-    (continuousOn_extChartAt α).mono hsub_target
-  have hK_compact_M : IsCompact ((extChartAt I α) '' (tsupport f)) :=
-    hf_compact.image_of_continuousOn hcont_chart
-  have hK_compact : IsCompact K :=
-    hK_compact_M.image (toEuclidean (E := E)).continuous
-  have hK_closed : IsClosed K := hK_compact.isClosed
-  rw [contMDiff_iff_contDiff]
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy_target :
-      y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α
-  · have hOpen : IsOpen (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α) :=
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-        (I := I) (M := M) α
-    have hformula_smooth :
-        ContDiffOn ℝ ∞
-          (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-            f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α) := by
-      have hscalar : ContDiffOn ℝ ∞
-          (fun z : E => f ((extChartAt I α).symm z))
-          (extChartAt I α).target :=
-        DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
-          (I := I) α hf_smooth
-      have htoEuc_symm_smooth : ContDiff ℝ ∞ ((toEuclidean (E := E)).symm) :=
-        ContinuousLinearEquiv.contDiff _
-      have hmaps : Set.MapsTo ((toEuclidean (E := E)).symm)
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α)
-          (extChartAt I α).target := by
-        intro z hz
-        rcases hz with ⟨w, hw_target, hwz⟩
-        have h_eq : (toEuclidean (E := E)).symm z = w := by
-          rw [← hwz]; exact (toEuclidean (E := E)).symm_apply_apply w
-        rw [h_eq]; exact hw_target
-      exact hscalar.comp htoEuc_symm_smooth.contDiffOn hmaps
-    have hwithin : ContDiffWithinAt ℝ ∞
-        (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α) y := hformula_smooth y hy_target
-    have hformula_at : ContDiffAt ℝ ∞
-        (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) y :=
-      hwithin.contDiffAt (hOpen.mem_nhds hy_target)
-    refine hformula_at.congr_of_eventuallyEq ?_
-    filter_upwards [hOpen.mem_nhds hy_target] with z hz
-    have h_apply :=
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-        (I := I) (M := M) α f hz
-    rw [tensorChartComponent_def, h_apply]
-  · have hcarrier_subset_target :
-        K ⊆ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α := by
-      intro z hz_carrier
-      rcases hz_carrier with ⟨w, ⟨x, hx_support, hxw⟩, hwz⟩
-      have hx_source : x ∈ (extChartAt I α).source := hsub_target hx_support
-      have hw_target : w ∈ (extChartAt I α).target := by
-        rw [← hxw]; exact (extChartAt I α).map_source hx_source
-      exact ⟨w, hw_target, hwz⟩
-    have hy_off : y ∉ K := fun hy_in =>
-      hy_target (hcarrier_subset_target hy_in)
-    have hK_compl_open : IsOpen Kᶜ := hK_closed.isOpen_compl
-    apply ContDiffAt.congr_of_eventuallyEq
-      (f := fun _ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) => (0 : ℝ))
-      contDiffAt_const
-    filter_upwards [hK_compl_open.mem_nhds hy_off] with z hz
-    by_cases hz_target :
-        z ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-          (I := I) (M := M) α
-    · obtain ⟨w, hw_target, hwz⟩ := hz_target
-      have hz_target' :
-          z ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α := ⟨w, hw_target, hwz⟩
-      have h_eq : (toEuclidean (E := E)).symm z = w := by
-        rw [← hwz]; exact (toEuclidean (E := E)).symm_apply_apply w
-      have h_apply :=
-        DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-          (I := I) (M := M) α f hz_target'
-      rw [tensorChartComponent_def, h_apply]
-      by_contra hne_f
-      apply hz
-      have hin_support : (extChartAt I α).symm ((toEuclidean (E := E)).symm z) ∈
-          tsupport f := subset_tsupport _ hne_f
-      rw [h_eq] at hin_support
-      have hext_right : (extChartAt I α) ((extChartAt I α).symm w) = w :=
-        (extChartAt I α).right_inv hw_target
-      refine ⟨w, ⟨(extChartAt I α).symm w, hin_support, hext_right⟩, hwz⟩
-    · rw [tensorChartComponent_def]
-      exact DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-        (I := I) (M := M) α f hz_target
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem tensorChartComponent_hasCompactSupport
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    HasCompactSupport
-      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
-  classical
-  set f : M → ℝ := tensorChartComponentPou (I := I) (M := M)
-    g r s S α Idx Jdx with hf_def
-  have hf_support : tsupport f ⊆ (chartAt H α).source :=
-    tensorChartComponentPou_support_subset_chart_source
-      (I := I) (M := M) g r s S α Idx Jdx
-  set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    (toEuclidean (E := E)) ''
-      ((extChartAt I α) '' (tsupport f)) with hK_def
-  have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport _).isCompact
-  have hsub_source : tsupport f ⊆ (extChartAt I α).source := by
-    intro x hx
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
-    exact hf_support hx
-  have hcont_chart : ContinuousOn (extChartAt I α) (tsupport f) :=
-    (continuousOn_extChartAt α).mono hsub_source
-  have hK_compact_M : IsCompact ((extChartAt I α) '' (tsupport f)) :=
-    hf_compact.image_of_continuousOn hcont_chart
-  have hK_compact : IsCompact K :=
-    hK_compact_M.image (toEuclidean (E := E)).continuous
-  apply HasCompactSupport.of_support_subset_isCompact hK_compact
-  intro y hy_support
-  by_contra hyK
-  apply hy_support
-  by_cases hy_target :
-      y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α
-  · rcases hy_target with ⟨w, hw_target, hwy⟩
-    have h_eq : (toEuclidean (E := E)).symm y = w := by
-      rw [← hwy]; exact (toEuclidean (E := E)).symm_apply_apply w
-    rw [tensorChartComponent_def]
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α f ⟨w, hw_target, hwy⟩]
-    by_contra hne_f
-    apply hyK
-    have hin_support : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
-        tsupport f := by
-      apply subset_tsupport
-      exact hne_f
-    rw [h_eq] at hin_support
-    have hext_right : (extChartAt I α) ((extChartAt I α).symm w) = w :=
-      (extChartAt I α).right_inv hw_target
-    exact ⟨w, ⟨(extChartAt I α).symm w, hin_support, hext_right⟩, hwy⟩
-  · rw [tensorChartComponent_def]
-    exact DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-      (I := I) (M := M) α f hy_target
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma tensorTrivProj_add
@@ -774,88 +434,109 @@ theorem tensorChartComponentRaw_smul
   rw [tensorTrivProj_smul (I := I) (M := M) g r s c S α x]
   exact ContinuousLinearMap.map_smul _ _ _
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma tensorChartComponentPou_add
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S₁ S₂ : SmoothCcTensor g r s) (α : M)
+/-- A scalar component with an arbitrary weight in the chosen chart. -/
+noncomputable def localizedTensorScalar
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (χ : M → ℝ)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    tensorChartComponentPou (I := I) (M := M) g r s (S₁ + S₂) α Idx Jdx =
-      tensorChartComponentPou (I := I) (M := M) g r s S₁ α Idx Jdx +
-        tensorChartComponentPou (I := I) (M := M) g r s S₂ α Idx Jdx := by
-  funext x
-  unfold tensorChartComponentPou
-  rw [tensorChartComponentRaw_add (I := I) (M := M) g r s S₁ S₂ α Idx Jdx x,
-    Pi.add_apply]
-  ring
+    SmoothCcTensor g r s →ₗ[ℝ] M → ℝ where
+  toFun S b := χ b * tensorChartComponentRaw g r s S α Idx Jdx b
+  map_add' S T := by
+    funext b
+    rw [Pi.add_apply, tensorChartComponentRaw_add, mul_add]
+  map_smul' c S := by
+    funext b
+    rw [Pi.smul_apply, tensorChartComponentRaw_smul, RingHom.id_apply, smul_eq_mul, smul_eq_mul,
+      mul_left_comm]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma tensorChartComponentPou_smul
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (c : ℝ) (S : SmoothCcTensor g r s) (α : M)
+/-- The localized component in Euclidean chart coordinates. -/
+noncomputable def localizedTensorChartComponent
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (χ : M → ℝ)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    tensorChartComponentPou (I := I) (M := M) g r s (c • S) α Idx Jdx =
-      c • tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx := by
-  funext x
-  unfold tensorChartComponentPou
-  rw [tensorChartComponentRaw_smul (I := I) (M := M) g r s c S α Idx Jdx x,
-    Pi.smul_apply]
-  change _ * (c * _) = c * (_ * _)
-  ring
+    SmoothCcTensor g r s →ₗ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
+  (chartPushedRawLinear I α).comp (localizedTensorScalar g r s α χ Idx Jdx)
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma chartPushedRaw_add_fn (α : M) (u₁ u₂ : M → ℝ) :
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
-        (M := M) α (u₁ + u₂) =
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
-          (M := M) α u₁ +
-        DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
-          (M := M) α u₂ := by
-  funext y
-  rw [Pi.add_apply]
-  by_cases hy :
-      y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α _ hy,
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α _ hy,
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α _ hy]
-    rfl
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-      (I := I) (M := M) α _ hy,
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-      (I := I) (M := M) α _ hy,
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-      (I := I) (M := M) α _ hy]
-    ring
+lemma localizedTensorChartComponent_apply
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (χ : M → ℝ)
+    (Idx : Fin r → Fin (Module.finrank ℝ E))
+    (Jdx : Fin s → Fin (Module.finrank ℝ E)) (S : SmoothCcTensor g r s) :
+    localizedTensorChartComponent g r s α χ Idx Jdx S =
+      fun y => chartPushedRaw I α χ y *
+        chartPushedRaw I α (tensorChartComponentRaw g r s S α Idx Jdx) y :=
+  chartPushedRaw_mul α χ _
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma chartPushedRaw_smul_fn (α : M) (c : ℝ) (u : M → ℝ) :
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
-        (M := M) α (c • u) =
-      c • DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
-        (M := M) α u := by
-  funext y
-  rw [Pi.smul_apply]
-  by_cases hy :
-      y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α _ hy,
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α _ hy]
-    rfl
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-      (I := I) (M := M) α _ hy,
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-      (I := I) (M := M) α _ hy]
-    change (0 : ℝ) = c * 0
-    ring
+lemma localizedTensorScalar_contMDiff
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) {χ : M → ℝ}
+    (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ) (hs : tsupport χ ⊆ (chartAt H α).source)
+    (Idx : Fin r → Fin (Module.finrank ℝ E))
+    (Jdx : Fin s → Fin (Module.finrank ℝ E)) (S : SmoothCcTensor g r s) :
+    ContMDiff I 𝓘(ℝ, ℝ) ∞ (localizedTensorScalar g r s α χ Idx Jdx S) :=
+  (tensorChartComponentRaw_contMDiffOn_chart_source g r s S α Idx Jdx).smul_of_tsupport_subset
+    (chartAt H α).open_source hχ hs
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+lemma tensorChartComponentPou_support_subset_chart_source
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (α : M)
+    (Idx : Fin r → Fin (Module.finrank ℝ E))
+    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
+    tsupport (tensorChartComponentPou (I := I) (M := M)
+        g r s S α Idx Jdx) ⊆
+      (chartAt H α).source := by
+  exact (tsupport_smul_subset_left (chartAtlasPOU I M α)
+    (tensorChartComponentRaw g r s S α Idx Jdx)).trans (chartAtlasPOU_isSubordinate (I := I) (M := M) α)
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+theorem tensorChartComponentPou_contMDiff
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (α : M)
+    (Idx : Fin r → Fin (Module.finrank ℝ E))
+    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
+    ContMDiff I (𝓘(ℝ, ℝ)) ∞
+      (tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx) := by
+  exact localizedTensorScalar_contMDiff g r s α (chartAtlasPOU I M α).contMDiff
+    (chartAtlasPOU_isSubordinate (I := I) (M := M) α) Idx Jdx S
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+theorem tensorChartComponentPou_hasCompactSupport
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (α : M)
+    (Idx : Fin r → Fin (Module.finrank ℝ E))
+    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
+    HasCompactSupport (tensorChartComponentPou (I := I) (M := M)
+      g r s S α Idx Jdx) := by
+  exact (isClosed_tsupport _).isCompact
+
+end RawComponentSmoothness
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem tensorChartComponent_contMDiff
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (α : M)
+    (Idx : Fin r → Fin (Module.finrank ℝ E))
+    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
+    ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
+      (𝓘(ℝ, ℝ)) ∞
+      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
+  rw [contMDiff_iff_contDiff]
+  exact contDiff_chartPushedRaw (tensorChartComponentPou_contMDiff g r s S α Idx Jdx)
+    (tensorChartComponentPou_support_subset_chart_source g r s S α Idx Jdx)
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+theorem tensorChartComponent_hasCompactSupport
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (α : M)
+    (Idx : Fin r → Fin (Module.finrank ℝ E))
+    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
+    HasCompactSupport
+      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
+  exact hasCompactSupport_chartPushedRaw
+    (tensorChartComponentPou_support_subset_chart_source g r s S α Idx Jdx)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartComponent_add
@@ -866,9 +547,7 @@ theorem tensorChartComponent_add
     tensorChartComponent (I := I) (M := M) g r s (S₁ + S₂) α Idx Jdx =
       tensorChartComponent (I := I) (M := M) g r s S₁ α Idx Jdx +
         tensorChartComponent (I := I) (M := M) g r s S₂ α Idx Jdx := by
-  unfold tensorChartComponent
-  rw [tensorChartComponentPou_add (I := I) (M := M) g r s S₁ S₂ α Idx Jdx,
-    chartPushedRaw_add_fn (I := I) (M := M) α]
+  exact (localizedTensorChartComponent g r s α (chartAtlasPOU I M α) Idx Jdx).map_add S₁ S₂
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartComponent_smul
@@ -878,9 +557,7 @@ theorem tensorChartComponent_smul
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     tensorChartComponent (I := I) (M := M) g r s (c • S) α Idx Jdx =
       c • tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx := by
-  unfold tensorChartComponent
-  rw [tensorChartComponentPou_smul (I := I) (M := M) g r s c S α Idx Jdx,
-    chartPushedRaw_smul_fn (I := I) (M := M) α]
+  exact (localizedTensorChartComponent g r s α (chartAtlasPOU I M α) Idx Jdx).map_smul c S
 
 noncomputable def tensorChartPushedRawModel
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -926,6 +603,21 @@ lemma tensorChartPushedRawModel_apply_of_notMem
   exact ite_eq_right hy
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+lemma tensorChartComponent_eq_projection
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (α : M)
+    (i : MIdxC E r) (j : MIdxC E s) (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
+    tensorChartComponent g r s S α i j y =
+      tensorChartComponentProjection r s i j (tensorChartPushedRawModel g r s S α y) := by
+  rw [tensorChartComponent_def]
+  by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
+  · rw [chartPushedRaw_apply_of_mem _ _ hy, tensorChartPushedRawModel_apply_of_mem _ _ _ _ _ hy,
+      map_smul]
+    rfl
+  · rw [chartPushedRaw_apply_of_notMem _ _ hy,
+      tensorChartPushedRawModel_apply_of_notMem _ _ _ _ _ hy, map_zero]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem chartPushedRaw_eq_sum_tensorChartComponent
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
@@ -935,60 +627,8 @@ theorem chartPushedRaw_eq_sum_tensorChartComponent
         ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
           tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx y •
             tensorChartBasisElement (E := E) r s Idx Jdx := by
-  classical
-  by_cases hy :
-      y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I) (M := M) α
-  · rw [tensorChartPushedRawModel_apply_of_mem
-      (I := I) (M := M) g r s S α hy]
-    set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
-    have hexpand := tensorRSModel_eq_sum_basis (E := E) r s
-      (tensorTrivProj (I := I) (M := M) g r s S α x)
-    have hscaled :
-        (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x •
-            tensorTrivProj (I := I) (M := M) g r s S α x =
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
-                tensorChartComponentProjection (E := E) r s Idx Jdx
-                  (tensorTrivProj (I := I) (M := M) g r s S α x)) •
-                tensorChartBasisElement (E := E) r s Idx Jdx := by
-      rw [show (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x •
-            tensorTrivProj (I := I) (M := M) g r s S α x =
-          (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x •
-            (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-              ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                tensorChartComponentProjection (E := E) r s Idx Jdx
-                    (tensorTrivProj (I := I) (M := M) g r s S α x) •
-                  tensorChartBasisElement (E := E) r s Idx Jdx) from
-        by rw [← hexpand]]
-      rw [Finset.smul_sum]
-      refine Finset.sum_congr rfl ?_
-      intro Idx _
-      rw [Finset.smul_sum]
-      refine Finset.sum_congr rfl ?_
-      intro Jdx _
-      rw [smul_smul]
-    rw [hscaled]
-    refine Finset.sum_congr rfl ?_
-    intro Idx _
-    refine Finset.sum_congr rfl ?_
-    intro Jdx _
-    rw [tensorChartComponent_def]
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α _ hy]
-    rfl
-  · rw [tensorChartPushedRawModel_apply_of_notMem
-      (I := I) (M := M) g r s S α hy]
-    symm
-    refine Finset.sum_eq_zero ?_
-    intro Idx _
-    refine Finset.sum_eq_zero ?_
-    intro Jdx _
-    rw [tensorChartComponent_def]
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-      (I := I) (M := M) α _ hy]
-    rw [zero_smul]
+  simp_rw [tensorChartComponent_eq_projection]
+  exact tensorRSModel_eq_sum_basis _ _ _
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem chartPushedRaw_norm_sq_le_sum_tensorChartComponent_sq
@@ -1001,100 +641,10 @@ theorem chartPushedRaw_norm_sq_le_sum_tensorChartComponent_sq
                   ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
                     (tensorChartComponent (I := I) (M := M)
                         g r s S α Idx Jdx y)^2 := by
-  classical
-  set V : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
-                  (Fin s → Fin (Module.finrank ℝ E))) := Finset.univ with hV_def
-  set Ncard : ℕ := V.card with hN_def
-  set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s with hBnorm_def
-  have hBnorm_nonneg : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
-  refine ⟨(Ncard : ℝ) * Bnorm ^ 2, ?_, ?_⟩
-  · exact mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _)
+  refine ⟨tensorChartBasisEnergy (E := E) r s, tensorChartBasisEnergy_nonneg _ _, ?_⟩
   intro S y
-  set u : (Fin r → Fin (Module.finrank ℝ E)) ×
-          (Fin s → Fin (Module.finrank ℝ E)) → ℝ := fun p =>
-    tensorChartComponent (I := I) (M := M) g r s S α p.1 p.2 y with hu_def
-  have hrec :
-      tensorChartPushedRawModel (I := I) (M := M) g r s S α y =
-        ∑ p ∈ V, u p •
-          tensorChartBasisElement (E := E) r s p.1 p.2 := by
-    rw [chartPushedRaw_eq_sum_tensorChartComponent
-      (I := I) (M := M) g r s S α y]
-    rw [show V = (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))) ×ˢ
-        (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))) from
-      Finset.univ_product_univ.symm]
-    rw [Finset.sum_product (s := (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))))
-            (t := (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))))
-            (f := fun p : (Fin r → Fin (Module.finrank ℝ E)) ×
-                    (Fin s → Fin (Module.finrank ℝ E)) =>
-              u p • tensorChartBasisElement (E := E) r s p.1 p.2)]
-  have h_norm_le : ‖tensorChartPushedRawModel (I := I) (M := M) g r s S α y‖ ≤
-      ∑ p ∈ V, |u p| * Bnorm := by
-    rw [hrec]
-    refine (norm_sum_le _ _).trans ?_
-    refine Finset.sum_le_sum ?_
-    intro p _
-    rw [norm_smul, Real.norm_eq_abs]
-    exact mul_le_mul_of_nonneg_left
-      (tensorChartBasisElement_norm_le (E := E) r s p.1 p.2) (abs_nonneg _)
-  have h_factor : (∑ p ∈ V, |u p| * Bnorm) = (∑ p ∈ V, |u p|) * Bnorm := by
-    rw [Finset.sum_mul]
-  rw [h_factor] at h_norm_le
-  have h_lhs_nonneg :
-      0 ≤ ‖tensorChartPushedRawModel (I := I) (M := M) g r s S α y‖ := norm_nonneg _
-  have h_sum_abs_nonneg : 0 ≤ ∑ p ∈ V, |u p| :=
-    Finset.sum_nonneg (fun _ _ => abs_nonneg _)
-  have h_rhs_nonneg : 0 ≤ (∑ p ∈ V, |u p|) * Bnorm :=
-    mul_nonneg h_sum_abs_nonneg hBnorm_nonneg
-  have h_norm_sq : ‖tensorChartPushedRawModel (I := I) (M := M) g r s S α y‖^2 ≤
-      ((∑ p ∈ V, |u p|) * Bnorm) ^ 2 := by
-    have hmul := mul_le_mul h_norm_le h_norm_le h_lhs_nonneg h_rhs_nonneg
-    simpa [sq] using hmul
-  have hCS : (∑ p ∈ V, |u p|) ^ 2 ≤ (Ncard : ℝ) * ∑ p ∈ V, (u p) ^ 2 := by
-    have hbase :
-        (∑ p ∈ V, (1 : ℝ) * |u p|) ^ 2 ≤
-          (∑ p ∈ V, (1 : ℝ) ^ 2) * ∑ p ∈ V, |u p| ^ 2 :=
-      Finset.sum_mul_sq_le_sq_mul_sq V (fun _ => (1 : ℝ)) (fun p => |u p|)
-    have h1 : (∑ p ∈ V, (1 : ℝ) * |u p|) = ∑ p ∈ V, |u p| := by
-      refine Finset.sum_congr rfl ?_
-      intro p _; ring
-    have h2 : (∑ p ∈ V, (1 : ℝ) ^ 2) = (Ncard : ℝ) := by
-      simp [Ncard, V]
-    have h3 : (∑ p ∈ V, |u p| ^ 2) = (∑ p ∈ V, (u p) ^ 2) := by
-      refine Finset.sum_congr rfl ?_
-      intro p _
-      rw [sq_abs]
-    rw [h1, h2, h3] at hbase
-    exact hbase
-  have hBnorm_sq_nonneg : 0 ≤ Bnorm ^ 2 := sq_nonneg _
-  have hCS_mul :
-      (∑ p ∈ V, |u p|) ^ 2 * Bnorm ^ 2 ≤
-        (Ncard : ℝ) * (∑ p ∈ V, (u p) ^ 2) * Bnorm ^ 2 :=
-    mul_le_mul_of_nonneg_right hCS hBnorm_sq_nonneg
-  have h_sq_eq : ((∑ p ∈ V, |u p|) * Bnorm) ^ 2 =
-      (∑ p ∈ V, |u p|) ^ 2 * Bnorm ^ 2 := by ring
-  rw [h_sq_eq] at h_norm_sq
-  have h_double_sum_eq :
-      (∑ p ∈ V, (u p) ^ 2) =
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            (tensorChartComponent (I := I) (M := M)
-              g r s S α Idx Jdx y) ^ 2 := by
-    rw [show V = (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))) ×ˢ
-        (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))) from
-      Finset.univ_product_univ.symm]
-    rw [Finset.sum_product (s := (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))))
-      (t := (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))))
-      (f := fun p : (Fin r → Fin (Module.finrank ℝ E)) ×
-              (Fin s → Fin (Module.finrank ℝ E)) => (u p) ^ 2)]
-  have h_const_eq : (Ncard : ℝ) * (∑ p ∈ V, (u p) ^ 2) * Bnorm ^ 2 =
-      ((Ncard : ℝ) * Bnorm ^ 2) *
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            (tensorChartComponent (I := I) (M := M)
-              g r s S α Idx Jdx y) ^ 2 := by
-    rw [h_double_sum_eq]; ring
-  rw [h_const_eq] at hCS_mul
-  exact le_trans h_norm_sq hCS_mul
+  simp_rw [tensorChartComponent_eq_projection]
+  exact tensorRSModel_norm_sq_le_basisEnergy _ _ _
 
 end EuclideanComponents
 

@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,7 +12,8 @@ public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.RingHom.Flat
-public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.Formal
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.BaseChange
+public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.OfModule
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
 import Mathlib.Tactic.CrossRefAttribute
 

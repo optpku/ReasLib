@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,21 +10,17 @@ module
 public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Comma.Over.Map
-public import ReasLib.CategoryTheory.Sites.Over.Continuity
 public import ReasLib.CategoryTheory.Sites.Over.Cocontinuity
 public import ReasLib.CategoryTheory.Sites.Over.IdentityCover
-public import ReasLib.CategoryTheory.Sites.Over.MorphismOfSites
-public import ReasLib.CategoryTheory.Sites.Over.Pushforward
-public import ReasLib.CategoryTheory.Sites.Over.SheafCompose
 public import ReasLib.CategoryTheory.Sites.Over.Topos
 public import ReasLib.CategoryTheory.Sites.Over.Square
 public import ReasLib.CategoryTheory.Sites.Over.Adjunction
-public import ReasLib.CategoryTheory.Sites.Over.Abelian
-public import ReasLib.CategoryTheory.Sites.Over.Derived
-public import ReasLib.CategoryTheory.Sites.Over.Derived.Unbounded
-public import ReasLib.CategoryTheory.Sites.Over.Derived.Square
-public import ReasLib.CategoryTheory.Sites.Over.Derived.BaseChange
-public import ReasLib.CategoryTheory.Sites.FullyFaithful
+public import ReasLib.CategoryTheory.Adjunction.Derived.Bounded
+public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
+public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
+public import ReasLib.CategoryTheory.Adjunction.Derived.Unbounded
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Square
+public import ReasLib.CategoryTheory.Adjunction.BaseChange
 
 /-!
 # Slice-site infrastructure

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,10 +11,9 @@ public import Mathlib.AlgebraicGeometry.ResidueField
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.RingTheory.Finiteness.Cardinality
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.ClosedPoints
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.ClosedPointFrobenius
-public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Galois
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteEtale.FundamentalGroup
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.FiniteGaloisFiber
+public import ReasLib.CategoryTheory.Galois.Functoriality
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
 
 /-!

@@ -2,16 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.CanonicalAction
-public import ReasLib.AlgebraicGeometry.Scheme.DeRham.LogarithmicForms
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Underlying
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GeneratedSubobject.AddCommGrp
+public import ReasLib.Algebra.Category.Ring.Sheaf.Units
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import ReasLib.Topology.Sheaf.GlobalSections.ConstantInteger
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSiteTensorUnit
 public import ReasLib.Algebra.Homology.Embedding.Functor
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 

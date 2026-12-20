@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Affine
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tools.ArzelaAscoli
 
 
@@ -25,18 +32,12 @@ private lemma measurePreserving_constSub_E (z : E) :
   exact h_addL.comp h_neg
 
 omit [NeZero d] in
+@[deprecated_arg hf _hf (since := "2026-12-15")]
 lemma eLpNorm_translate_eq
     {p : ℝ≥0∞} {f : E → ℝ}
-    (hf : AEStronglyMeasurable f volume) (h : E) :
+    (_hf : AEStronglyMeasurable f volume) (h : E) :
     eLpNorm (fun x => f (x - h)) p volume = eLpNorm f p volume := by
-  have hMP : MeasurePreserving (fun x : E => x - h) volume volume := by
-    have hMP_neg : MeasurePreserving (fun x : E => x + (-h)) volume volume :=
-      measurePreserving_add_right volume (-h)
-    have hEq : (fun x : E => x - h) = (fun x : E => x + (-h)) := by
-      funext x; rw [sub_eq_add_neg]
-    rw [hEq]
-    exact hMP_neg
-  exact eLpNorm_comp_measurePreserving hf hMP
+  exact eLpNorm_sub_translate volume p f h
 
 theorem lintegral_pow_le_pow_lintegral_prob
     {α : Type*} [MeasurableSpace α] {ν : Measure α} [IsProbabilityMeasure ν]
@@ -394,26 +395,10 @@ theorem eLpNorm_convolution_sub_le_of_ae_translation_bound
   rw [show pr * (1 / pr) = 1 by field_simp, ENNReal.rpow_one]
 
 omit [NeZero d] in
-private lemma memLp_of_continuous_of_support_subset
-    {p : ℝ≥0∞}
-    {K : Set E} (hK_compact : IsCompact K)
-    {g : E → ℝ} (hg_cont : Continuous g)
-    (hg_support : ∀ x, x ∉ K → g x = 0) :
-    MemLp g p volume := by
-  have hg_compact : HasCompactSupport g := by
-    refine HasCompactSupport.intro hK_compact (fun x hx => ?_)
-    exact hg_support x hx
-  exact hg_cont.memLp_of_hasCompactSupport (μ := volume) hg_compact
-
-omit [NeZero d] in
-private lemma volume_lt_top_of_compact
-    {K : Set E} (hK_compact : IsCompact K) :
-    (volume : Measure E) K < ∞ :=
-  hK_compact.measure_lt_top
-
-omit [NeZero d] in
+@[deprecated_arg hp_one _hp_one (since := "2026-12-15"),
+  deprecated_arg hp_top _hp_top (since := "2026-12-15")]
 theorem tendsto_lp_of_tendstoUniformlyOn_compact
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
+    {p : ℝ≥0∞} (_hp_one : 1 ≤ p) (_hp_top : p ≠ ∞)
     {K : Set E} (hK_compact : IsCompact K)
     {g : ℕ → E → ℝ}
     {g_lim : E → ℝ}
@@ -424,107 +409,9 @@ theorem tendsto_lp_of_tendstoUniformlyOn_compact
     (hg_uniform : TendstoUniformlyOn g g_lim Filter.atTop K) :
     Filter.Tendsto
       (fun k => eLpNorm (fun x => g k x - g_lim x) p volume) Filter.atTop (𝓝 0) := by
-  classical
-  have hp_ne : p ≠ 0 := by
-    intro h0
-    rw [h0] at hp_one
-    exact absurd hp_one (by norm_num : ¬ (1 : ℝ≥0∞) ≤ 0)
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have hK_vol_lt_top : (volume : Measure E) K < ∞ :=
-    volume_lt_top_of_compact (d := d) hK_compact
-  set vK : ℝ≥0∞ := (volume : Measure E) K with hvK_def
-  have hp_toReal_pos : 0 < p.toReal := ENNReal.toReal_pos hp_ne hp_top
-  have h_diff_support : ∀ k, ∀ x, x ∉ K → (g k x - g_lim x) = 0 := by
-    intro k x hx
-    rw [hg_support k x hx, hg_lim_support x hx, sub_zero]
-  have h_diff_cont : ∀ k, Continuous (fun x => g k x - g_lim x) := fun k =>
-    (hg_cont k).sub hg_lim_cont
-  have hg_uniform_metric :
-      ∀ ε > 0, ∀ᶠ k in atTop, ∀ x ∈ K, dist (g_lim x) (g k x) < ε :=
-    Metric.tendstoUniformlyOn_iff.mp hg_uniform
-  have h_eLp_le : ∀ k, ∀ ε : ℝ, 0 < ε →
-      (∀ x, ‖g k x - g_lim x‖ ≤ ε) →
-        eLpNorm (fun x => g k x - g_lim x) p volume ≤
-          vK ^ (p.toReal⁻¹) * ENNReal.ofReal ε := by
-    intro k ε hε hbnd
-    have hindicator :
-        (fun x => g k x - g_lim x) = K.indicator (fun x => g k x - g_lim x) := by
-      funext x
-      by_cases hx : x ∈ K
-      · simp [hx]
-      · simp [hx, h_diff_support k x hx]
-    rw [hindicator]
-    rw [eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet]
-    have hbnd_ae : ∀ᵐ x ∂(volume.restrict K), ‖g k x - g_lim x‖ ≤ ε :=
-      Filter.Eventually.of_forall hbnd
-    have h_le := eLpNorm_le_of_ae_bound (μ := volume.restrict K)
-      (p := p) (h_diff_cont k).aestronglyMeasurable hbnd_ae
-    have h_univ : (volume.restrict K) Set.univ = vK := by
-      rw [hvK_def, Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
-    rw [h_univ] at h_le
-    exact h_le
-  have hsup : ∀ ε > 0, ∀ᶠ k in atTop, ∀ x, ‖g k x - g_lim x‖ ≤ ε := by
-    intro ε hε
-    have hev := hg_uniform_metric ε hε
-    filter_upwards [hev] with k hk x
-    by_cases hx : x ∈ K
-    · have hd := hk x hx
-      have : ‖g_lim x - g k x‖ < ε := by
-        rw [Real.dist_eq] at hd
-        rw [Real.norm_eq_abs]
-        exact hd
-      have heq : ‖g k x - g_lim x‖ = ‖g_lim x - g k x‖ := by
-        rw [show g k x - g_lim x = -(g_lim x - g k x) from by ring, norm_neg]
-      rw [heq]
-      exact this.le
-    · rw [h_diff_support k x hx]
-      simpa using hε.le
-  set M : ℝ≥0∞ := vK ^ (p.toReal⁻¹) with hM_def
-  have hM_lt_top : M < ∞ := by
-    rw [hM_def]
-    have hp_inv_nn : 0 ≤ p.toReal⁻¹ := inv_nonneg.mpr hp_toReal_pos.le
-    exact ENNReal.rpow_lt_top_of_nonneg hp_inv_nn hK_vol_lt_top.ne
-  have h_main_bnd : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop,
-      eLpNorm (fun x => g k x - g_lim x) p volume ≤ M * ENNReal.ofReal ε := by
-    intro ε hε
-    filter_upwards [hsup ε hε] with k hbnd
-    exact h_eLp_le k ε hε hbnd
-  rw [ENNReal.tendsto_atTop_zero]
-  intro ε_top hε_top
-  by_cases hM_zero : M = 0
-  · have h := h_main_bnd 1 (by norm_num)
-    rcases (Filter.eventually_atTop).mp h with ⟨N, hN⟩
-    refine ⟨N, fun n hn => ?_⟩
-    have := hN n hn
-    rw [hM_zero, zero_mul] at this
-    exact this.trans bot_le
-  · have hM_pos : 0 < M := pos_iff_ne_zero.mpr hM_zero
-    set ε_e : ℝ≥0∞ := ε_top / M with hε_e_def
-    have hε_e_pos : 0 < ε_e := by
-      rw [hε_e_def]
-      exact ENNReal.div_pos hε_top.ne' hM_lt_top.ne
-    by_cases hε_e_top : ε_e = ∞
-    · have hε_top_top : ε_top = ∞ := by
-        by_contra hne
-        have : ε_e < ∞ := by
-          rw [hε_e_def]
-          exact ENNReal.div_lt_top hne hM_zero
-        exact this.ne hε_e_top
-      refine ⟨0, fun n _ => ?_⟩
-      rw [hε_top_top]; exact le_top
-    · set ε_real : ℝ := ε_e.toReal with hε_real_def
-      have hε_real_pos : 0 < ε_real := ENNReal.toReal_pos hε_e_pos.ne' hε_e_top
-      have h_M_eps : M * ENNReal.ofReal ε_real = ε_top := by
-        rw [hε_real_def]
-        rw [ENNReal.ofReal_toReal hε_e_top]
-        rw [hε_e_def]
-        rw [ENNReal.mul_div_cancel hM_zero hM_lt_top.ne]
-      have hev := h_main_bnd ε_real hε_real_pos
-      rcases (Filter.eventually_atTop).mp hev with ⟨N, hN⟩
-      refine ⟨N, fun n hn => ?_⟩
-      have := hN n hn
-      rw [← h_M_eps]
-      exact this
+  exact hg_uniform.tendsto_eLpNorm_sub hK_compact.measurableSet hK_compact.measure_ne_top
+    (Eventually.of_forall fun n => ((hg_cont n).sub hg_lim_cont).aestronglyMeasurable)
+    (Eventually.of_forall fun n x hx => (hg_support n x hx).trans (hg_lim_support x hx).symm)
 
 omit [NeZero d] in
 private lemma integrable_of_memLp_compactSupport
@@ -573,7 +460,7 @@ private lemma convolution_support_subset_cthickening
 
 omit [NeZero d] in
 private lemma cauchy_lp_of_uniformly_cauchy_on_compact_support
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
+    {p : ℝ≥0∞} (_hp_one : 1 ≤ p) (_hp_top : p ≠ ∞)
     {K : Set E} (hK_compact : IsCompact K)
     {g : ℕ → E → ℝ}
     (hg_cont : ∀ n, Continuous (g n))
@@ -582,81 +469,26 @@ private lemma cauchy_lp_of_uniformly_cauchy_on_compact_support
       dist (g j x) (g l x) < ε) :
     ∀ ε : ℝ, 0 < ε → ∃ J : ℕ, ∀ j ≥ J, ∀ l ≥ J,
       eLpNorm (fun x => g j x - g l x) p volume ≤ ENNReal.ofReal ε := by
-  classical
-  have hp_ne : p ≠ 0 := by
-    intro h0
-    rw [h0] at hp_one
-    exact absurd hp_one (by norm_num : ¬ (1 : ℝ≥0∞) ≤ 0)
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have hK_vol_lt_top : (volume : Measure E) K < ∞ := hK_compact.measure_lt_top
-  set vK : ℝ≥0∞ := (volume : Measure E) K with hvK_def
-  have hp_toReal_pos : 0 < p.toReal := ENNReal.toReal_pos hp_ne hp_top
-  have hp_inv_nn : 0 ≤ p.toReal⁻¹ := inv_nonneg.mpr hp_toReal_pos.le
-  set M : ℝ≥0∞ := vK ^ (p.toReal⁻¹) with hM_def
-  have hM_lt_top : M < ∞ := ENNReal.rpow_lt_top_of_nonneg hp_inv_nn hK_vol_lt_top.ne
-  have h_eLp_le : ∀ j l, ∀ η : ℝ, 0 < η →
-      (∀ x, ‖g j x - g l x‖ ≤ η) →
-        eLpNorm (fun x => g j x - g l x) p volume ≤ M * ENNReal.ofReal η := by
-    intro j l η hη hbnd
-    have h_diff_support : ∀ x, x ∉ K → g j x - g l x = 0 := by
-      intro x hx
-      rw [hg_support j x hx, hg_support l x hx, sub_zero]
-    have h_indicator : (fun x => g j x - g l x) =
-        K.indicator (fun x => g j x - g l x) := by
-      funext x
-      by_cases hx : x ∈ K
-      · simp [hx]
-      · simp [hx, h_diff_support x hx]
-    rw [h_indicator, eLpNorm_indicator_eq_eLpNorm_restrict hK_meas.nullMeasurableSet]
-    have hbnd_ae : ∀ᵐ x ∂(volume.restrict K), ‖g j x - g l x‖ ≤ η :=
-      Filter.Eventually.of_forall hbnd
-    have h_le := eLpNorm_le_of_ae_bound (μ := volume.restrict K) (p := p)
-      ((hg_cont j).sub (hg_cont l)).aestronglyMeasurable hbnd_ae
-    have h_univ : (volume.restrict K) Set.univ = vK := by
-      rw [hvK_def, Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
-    rw [h_univ] at h_le
-    exact h_le
+  let G (q : ℕ × ℕ) := g q.1 - g q.2
+  have hu : TendstoUniformlyOn G (fun _ => 0) atTop K := by
+    apply Metric.tendstoUniformlyOn_iff.mpr
+    intro ε hε
+    obtain ⟨J, hJ⟩ := hg_uCauchy ε hε
+    filter_upwards [eventually_ge_atTop (J, J)] with q hq x hx
+    simpa only [G, Pi.sub_apply, dist_zero_left, ← dist_eq_norm] using! hJ q.1 hq.1 q.2 hq.2 x hx
+  have ht : Tendsto (fun q => eLpNorm (G q) p volume) atTop (𝓝 0) := by
+    have hm : ∀ q, Continuous (G q - (fun _ => 0)) :=
+      fun q => ((hg_cont _).sub (hg_cont _)).sub continuous_const
+    have he := hu.tendsto_eLpNorm_sub (p := p) (μ := volume) hK_compact.measurableSet
+      hK_compact.measure_ne_top (Eventually.of_forall fun q => (hm q).aestronglyMeasurable)
+      (Eventually.of_forall fun q x hx => sub_eq_zero.mpr
+        ((hg_support q.1 x hx).trans (hg_support q.2 x hx).symm))
+    simpa only [show (fun _ : E => (0 : ℝ)) = 0 from rfl, sub_zero] using he
   intro ε hε
-  by_cases hM_zero : M = 0
-  · rcases hg_uCauchy 1 (by norm_num) with ⟨J, hJ⟩
-    refine ⟨J, fun j hj l hl => ?_⟩
-    have hbnd : ∀ x, ‖g j x - g l x‖ ≤ 1 := by
-      intro x
-      by_cases hx : x ∈ K
-      · have hd := hJ j hj l hl x hx
-        rw [Real.dist_eq] at hd
-        rw [Real.norm_eq_abs]
-        exact hd.le
-      · rw [hg_support j x hx, hg_support l x hx, sub_zero, norm_zero]
-        norm_num
-    have h := h_eLp_le j l 1 (by norm_num) hbnd
-    rw [hM_zero, zero_mul] at h
-    exact h.trans bot_le
-  · have hM_pos : 0 < M := pos_iff_ne_zero.mpr hM_zero
-    have hε_e_pos : 0 < ENNReal.ofReal ε := ENNReal.ofReal_pos.mpr hε
-    set ε_e : ℝ≥0∞ := ENNReal.ofReal ε / M with hε_e_def
-    have hε_e_pos' : 0 < ε_e := ENNReal.div_pos hε_e_pos.ne' hM_lt_top.ne
-    have hε_e_lt_top : ε_e < ∞ :=
-      ENNReal.div_lt_top ENNReal.ofReal_ne_top hM_zero
-    set η_real : ℝ := ε_e.toReal with hη_real_def
-    have hη_real_pos : 0 < η_real := ENNReal.toReal_pos hε_e_pos'.ne' hε_e_lt_top.ne
-    have h_M_eta : M * ENNReal.ofReal η_real = ENNReal.ofReal ε := by
-      rw [hη_real_def, ENNReal.ofReal_toReal hε_e_lt_top.ne]
-      rw [hε_e_def, ENNReal.mul_div_cancel hM_zero hM_lt_top.ne]
-    rcases hg_uCauchy η_real hη_real_pos with ⟨J, hJ⟩
-    refine ⟨J, fun j hj l hl => ?_⟩
-    have hbnd : ∀ x, ‖g j x - g l x‖ ≤ η_real := by
-      intro x
-      by_cases hx : x ∈ K
-      · have hd := hJ j hj l hl x hx
-        rw [Real.dist_eq] at hd
-        rw [Real.norm_eq_abs]
-        exact hd.le
-      · rw [hg_support j x hx, hg_support l x hx, sub_zero, norm_zero]
-        exact hη_real_pos.le
-    have h := h_eLp_le j l η_real hη_real_pos hbnd
-    rw [h_M_eta] at h
-    exact h
+  obtain ⟨⟨i, k⟩, h⟩ := eventually_atTop.1
+    (ENNReal.tendsto_nhds_zero.mp ht _ (ENNReal.ofReal_pos.mpr hε))
+  exact ⟨max i k, fun j hj l hl => h (j, l)
+    ⟨(le_max_left _ _).trans hj, (le_max_right _ _).trans hl⟩⟩
 
 omit [NeZero d] in
 private lemma lintegral_of_nonneg_eta_eq_one
@@ -697,7 +529,7 @@ theorem tendsto_subseq_of_uniform_translation_in_Lp
   have hK'_compact : IsCompact K' := hK_compact.cthickening
   have hK'_meas : MeasurableSet K' := hK'_compact.isClosed.measurableSet
   have hK_vol_lt_top : (volume : Measure E) K < ∞ :=
-    volume_lt_top_of_compact (d := d) hK_compact
+    hK_compact.measure_lt_top
   have hK_vol_ne_top : (volume : Measure E) K ≠ ∞ := hK_vol_lt_top.ne
   set vFn : ℕ → E → ℝ := fun n =>
     K.indicator ((hu_mem n).aestronglyMeasurable.mk (u n)) with hvFn_def

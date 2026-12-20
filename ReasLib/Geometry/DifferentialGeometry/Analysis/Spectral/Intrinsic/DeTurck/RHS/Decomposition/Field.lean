@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Family.Difference
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.AtZero
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.BackgroundDifference
@@ -76,7 +82,7 @@ private theorem perturb_eq_diff
     with_unfolding_all
       change unitModel (I := I) (M := M) g 2 S x ![vt 0, vt 1] =
         ccTensorBilin (I := I) g S x (vt 0) (vt 1)
-      exact unitModel_eq_ccTensorBilin_local (I := I) (M := M) g S x (vt 0) (vt 1)
+      exact unitModel_eq_ccTensorBilin (I := I) (M := M) g S x (vt 0) (vt 1)
   rw [hslots, hmodel, hunit P,
     hunit (metricDifferenceCcTensor (I := I) (M := M) g g1), smoothCcTensorBilinForm_metricDifferenceCcTensor]
   rw [htie x (vt 0) (vt 1), ccTensorBilinSymm_apply,
@@ -241,7 +247,7 @@ theorem rhsDecomposition_eq
   let P : SmoothCcTensor g 0 2 := s • T
   let g1 : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := delta) (δ' := delta) :=
+  have hs_mem : s ∈ metricPerturbationPathDomain delta delta :=
     Icc_subset_metricPerturbationPathDomain hdelta_lt hdelta_lt hs
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       g1.inner y v w =

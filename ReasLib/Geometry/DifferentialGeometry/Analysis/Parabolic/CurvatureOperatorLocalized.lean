@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LogarithmicBarrier
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TraceScalarization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.EndomorphismReaction
@@ -24,11 +30,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 private theorem curvatureOperatorReactionEndomorphism3_apply_of_least_eigenvector
     (hdim : Module.finrank ℝ V = 3) (A : V →L[ℝ] V)
     (hA : A.toLinearMap.IsSymmetric) {v : V}
-    (hv : A v = (⨅ w : {w : V // w ≠ 0}, A.rayleighQuotient w) • v) :
+    (hv : A v = A.rayleighInf • v) :
     curvatureOperatorReactionEndomorphism3 A.toLinearMap v =
-      ((⨅ w : {w : V // w ≠ 0}, A.rayleighQuotient w) ^ 2 +
+      (A.rayleighInf ^ 2 +
         hA.eigenvalues hdim 0 * hA.eigenvalues hdim 1) • v := by
-  have hmin := hA.iInf_rayleighQuotient_eq_eigenvalues_last (n := 2) hdim
+  have hmin := hA.rayleighInf_eq_last (N := 2) hdim
   have he : Fin.last 2 = (2 : Fin 3) := rfl
   rw [he] at hmin
   rw [hmin] at hv ⊢
@@ -37,9 +43,9 @@ private theorem curvatureOperatorReactionEndomorphism3_apply_of_least_eigenvecto
 private theorem curvatureOperatorReactionEndomorphism3_inner_of_least_eigenvector
     (hdim : Module.finrank ℝ V = 3) (A : V →L[ℝ] V)
     (hA : A.toLinearMap.IsSymmetric) {v : V} (hunit : ‖v‖ = 1)
-    (hv : A v = (⨅ w : {w : V // w ≠ 0}, A.rayleighQuotient w) • v) :
+    (hv : A v = A.rayleighInf • v) :
     inner ℝ (curvatureOperatorReactionEndomorphism3 A.toLinearMap v) v =
-      (⨅ w : {w : V // w ≠ 0}, A.rayleighQuotient w) ^ 2 +
+      A.rayleighInf ^ 2 +
         hA.eigenvalues hdim 0 * hA.eigenvalues hdim 1 := by
   rw [curvatureOperatorReactionEndomorphism3_apply_of_least_eigenvector hdim A hA hv]
   simp only [real_inner_smul_left, real_inner_self_eq_norm_sq, hunit, one_pow, mul_one]
@@ -78,7 +84,7 @@ theorem cutoff_negative_minimum_eigenvalue_reaction_inequality_at_spacetime_max
           (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap)
         (Icc 0 t) t)
     (hA : (A t x).toLinearMap.IsSymmetric)
-    (hneg : (⨅ v : {v : V x // v ≠ 0}, (A t x).rayleighQuotient v) < 0)
+    (hneg : (A t x).rayleighInf < 0)
     (χ φ : ℝ → M → ℝ)
     (hφχ : ∀ᶠ p in 𝓝[Icc 0 t ×ˢ (Set.univ : Set M)] (t, x),
       0 ≤ φ p.1 p.2 ∧ φ p.1 p.2 ≤ χ p.1 p.2)
@@ -87,10 +93,10 @@ theorem cutoff_negative_minimum_eigenvalue_reaction_inequality_at_spacetime_max
     (hφspace : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (φ t) y)
     (hφgrad : MDiffAt (T% fun y : M => gradientFun (I := I) (G.metric t) (φ t) y) x)
     (hmax : IsLocalMaxOn (fun p : ℝ × M => χ p.1 p.2 *
-      max (-(⨅ w : {w : V p.2 // w ≠ 0}, (A p.1 p.2).rayleighQuotient w)) 0)
+      max (-(A p.1 p.2).rayleighInf) 0)
       (Icc 0 t ×ˢ (Set.univ : Set M)) (t, x)) :
     letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
-    let ν := ⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w
+    let ν := (A t x).rayleighInf
     φ t x ^ 2 * (ν ^ 2 + hA.eigenvalues hdim 0 * hA.eigenvalues hdim 1) +
       ν * φ t x * parabolicOperatorWithDrift (I := I) G t X φ t x +
       2 * ν * (G.metric t).inner x (gradientAt (I := I) G t (φ t) x)
@@ -143,13 +149,13 @@ theorem hamilton_ivey_scalar_reaction_ge_at_logarithmic_boundary
         (Icc 0 T) t)
     (hA : (A t x).toLinearMap.IsSymmetric)
     (heigen : A t x (v x) =
-      (⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w) • v x)
+      (A t x).rayleighInf • v x)
     (hv : cov v x = 0) (hunit : ∀ᶠ y in 𝓝 x, ‖v y‖ = 1)
-    (hneg : (⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w) < 0)
+    (hneg : (A t x).rayleighInf < 0)
     {b : ℝ}
     (hboundary : LinearMap.trace ℝ (V x) (A t x).toLinearMap =
-      (-(⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w)) * (b - 1)) :
-    (⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w) ^ 2 ≤
+      (-(A t x).rayleighInf) * (b - 1)) :
+    (A t x).rayleighInf ^ 2 ≤
       parabolicOperatorWithDrift (I := I) G T X
         (fun s y => LinearMap.trace ℝ (V y) (A s y).toLinearMap) t x -
       b * parabolicOperatorWithDrift (I := I) G T X
@@ -184,8 +190,8 @@ theorem hamilton_ivey_scalar_reaction_ge_at_logarithmic_boundary
     (fun y => huspace.mdifferentiableAt (by simp))
     ((gradientFun_smooth (G.metric t) huspace).mdifferentiableAt (by simp))
   rw [htrace, hnegP, hinner]
-  have hmin : (⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w) =
-      hA.eigenvalues hdim 2 := hA.iInf_rayleighQuotient_eq_eigenvalues_last (n := 2) hdim
+  have hmin : (A t x).rayleighInf =
+      hA.eigenvalues hdim 2 := hA.rayleighInf_eq_last (N := 2) hdim
   have halg := hamilton_ivey_reaction_inner_ge_at_logarithmic_boundary
     hdim (A t x) hA hunit.self_of_nhds
       (hmin ▸ heigen) (hmin ▸ hneg) (hmin ▸ hboundary)
@@ -213,7 +219,7 @@ theorem cutoff_hamilton_ivey_bound_at_time_and_space_min
           (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap)
         (Icc 0 t) t)
     (hA : (A t x).toLinearMap.IsSymmetric)
-    (hneg : (⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w) < 0)
+    (hneg : (A t x).rayleighInf < 0)
     (χ φ : ℝ → M → ℝ) (c : ℝ → ℝ)
     (hφχ : ∀ᶠ p in 𝓝[Icc 0 t ×ˢ (Set.univ : Set M)] (t, x), φ p.1 p.2 ≤ χ p.1 p.2)
     (hφeq : φ t x = χ t x) (hχpos : 0 < χ t x)
@@ -221,27 +227,23 @@ theorem cutoff_hamilton_ivey_bound_at_time_and_space_min
     (hφspace : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (φ t) y)
     (hφgrad : MDiffAt (T% fun y => gradientFun (I := I) (G.metric t) (φ t) y) x)
     (hctime : DifferentiableWithinAt ℝ c (Icc 0 t) t)
-    (hslope : 0 < Real.log (χ t x * (-(⨅ w : {w : V x // w ≠ 0},
-      (A t x).rayleighQuotient w))) + c t + 1)
+    (hslope : 0 < Real.log (χ t x * (-(A t x).rayleighInf)) + c t + 1)
     (hboundary : LinearMap.trace ℝ (V x) (A t x).toLinearMap =
-      (-(⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w)) *
-        (Real.log (χ t x * (-(⨅ w : {w : V x // w ≠ 0},
-          (A t x).rayleighQuotient w))) + c t))
+      (-(A t x).rayleighInf) *
+        (Real.log (χ t x * (-(A t x).rayleighInf)) + c t))
     (htimemin : IsLocalMinOn (fun s =>
       χ s x * LinearMap.trace ℝ (V x) (A s x).toLinearMap -
-      (χ s x * max (-(⨅ w : {w : V x // w ≠ 0}, (A s x).rayleighQuotient w)) 0) *
-        (Real.log (χ s x * max (-(⨅ w : {w : V x // w ≠ 0},
-          (A s x).rayleighQuotient w)) 0) + c s)) (Icc 0 t) t)
+      (χ s x * max (-(A s x).rayleighInf) 0) *
+        (Real.log (χ s x * max (-(A s x).rayleighInf) 0) + c s)) (Icc 0 t) t)
     (hspacemin : IsLocalMin (fun y =>
       χ t y * LinearMap.trace ℝ (V y) (A t y).toLinearMap -
-      (χ t y * max (-(⨅ w : {w : V y // w ≠ 0}, (A t y).rayleighQuotient w)) 0) *
-        (Real.log (χ t y * max (-(⨅ w : {w : V y // w ≠ 0},
-          (A t y).rayleighQuotient w)) 0) + c t)) x)
+      (χ t y * max (-(A t y).rayleighInf) 0) *
+        (Real.log (χ t y * max (-(A t y).rayleighInf) 0) + c t)) x)
     {δ ε : ℝ}
     (hφpar : parabolicOperatorWithDrift (I := I) G t X φ t x ≤ δ)
     (hφsq : (G.metric t).inner x
       (gradientAt (I := I) G t (φ t) x) (gradientAt (I := I) G t (φ t) x) ≤ ε * φ t x) :
-    φ t x * (-(⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w)) ≤
+    φ t x * (-(A t x).rayleighInf) ≤
       δ + 2 * ε + φ t x * derivWithin c (Icc 0 t) t := by
   let : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
   let r : ℝ → M → ℝ := fun s y => LinearMap.trace ℝ (V y) (A s y).toLinearMap
@@ -260,7 +262,7 @@ theorem cutoff_hamilton_ivey_bound_at_time_and_space_min
       hrtime.continuousWithinAt hrsmooth.continuous.continuousAt hφtime.continuousWithinAt
       hφspace.self_of_nhds.continuousAt hctime.continuousWithinAt hφχ hφeq hχpos hslope hboundary
   let q : ℝ → M → ℝ := fun s y => -inner ℝ (A s y (v y)) (v y)
-  have hqeq : q t x = -(⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w) := by
+  have hqeq : q t x = -(A t x).rayleighInf := by
     simp only [q, heigen, real_inner_smul_left, real_inner_self_eq_norm_sq,
       hunit.self_of_nhds, one_pow, mul_one]
   have hqtime : DifferentiableWithinAt ℝ (fun s => q s x) (Icc 0 t) t :=

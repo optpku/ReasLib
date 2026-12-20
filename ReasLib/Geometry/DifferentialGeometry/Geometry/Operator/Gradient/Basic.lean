@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.Fields.Vector
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.Frame.Chart
@@ -88,42 +94,8 @@ lemma chartGramMatrix_adjugate_entry_contMDiffOn
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun x : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).adjugate i j)
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  classical
-  have hexp : (fun x : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).adjugate i j) =
-      (fun x : M => ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).updateRow j
-        (Pi.single i (1 : ℝ))).det) := by
-    funext x
-    exact Matrix.adjugate_apply _ _ _
-  rw [hexp]
-  have hexp2 : (fun x : M => ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).updateRow j
-        (Pi.single i (1 : ℝ))).det) =
-      (fun x : M => ∑ σ : Equiv.Perm (Fin (Module.finrank ℝ E)),
-        (Equiv.Perm.sign σ : ℝ) *
-          ∏ k, (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).updateRow j
-              (Pi.single i (1 : ℝ)) (σ k) k) := by
-    funext x
-    rw [Matrix.det_apply]
-    simp [Units.smul_def]
-  rw [hexp2]
-  refine contMDiffOn_finsetSum (fun σ _ => ?_)
-  refine ContMDiffOn.mul (contMDiffOn_const (c := ((Equiv.Perm.sign σ : ℤ) : ℝ))) ?_
-  refine contMDiffOn_finsetProd (fun k _ => ?_)
-  by_cases hσk : σ k = j
-  · have heq : (fun x : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).updateRow j
-        (Pi.single i (1 : ℝ)) (σ k) k) =
-        (fun _ : M => (Pi.single (M := fun _ : Fin (Module.finrank ℝ E) => ℝ) i
-          (1 : ℝ)) k) := by
-      funext x
-      rw [hσk, Matrix.updateRow_self]
-    rw [heq]
-    exact contMDiffOn_const
-  · have heq : (fun x : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).updateRow j
-        (Pi.single i (1 : ℝ)) (σ k) k) =
-        (fun x : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x (σ k) k) := by
-      funext x
-      rw [Matrix.updateRow_ne hσk]
-    rw [heq]
-    exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α (σ k) k
+  exact Matrix.contMDiffOn_adjugate_entry (A := chartGramMatrix (I := I) g α)
+    (chartGramMatrix_entry_contMDiffOn (I := I) g α) i j
 
 lemma chartInvGramMatrix_entry_contMDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -131,37 +103,9 @@ lemma chartInvGramMatrix_entry_contMDiffOn
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun x : M => chartInvGramMatrix (I := I) g α x i j)
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  classical
-  have hcongr : ∀ x ∈ (trivializationAt E (TangentSpace I) α).baseSet,
-      chartInvGramMatrix (I := I) g α x i j =
-        ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det)⁻¹ *
-          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).adjugate i j := by
-    intro x hx
-    have hdet_pos := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) g α hx
-    have hdet_ne : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det ≠ 0 := ne_of_gt hdet_pos
-    unfold chartInvGramMatrix
-    rw [Matrix.inv_def]
-    change (Ring.inverse (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det •
-            (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).adjugate) i j =
-      ((DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det)⁻¹ *
-          (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).adjugate i j
-    rw [Matrix.smul_apply, smul_eq_mul]
-    congr 1
-    exact Ring.inverse_eq_inv _
-  refine ContMDiffOn.congr ?_ hcongr
-  refine ContMDiffOn.mul ?_ ?_
-  · have hdet_smooth : ContMDiffOn I 𝓘(ℝ) ∞
-        (fun x : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det)
-        (trivializationAt E (TangentSpace I) α).baseSet :=
-      DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_contMDiffOn (I := I) g α
-    intro x hx
-    have hdet_pos := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) g α hx
-    have hdet_ne : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det ≠ 0 := ne_of_gt hdet_pos
-    have hsmooth_inv : ContDiffAt ℝ ∞ (fun y : ℝ => y⁻¹)
-        (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).det := contDiffAt_inv _ hdet_ne
-    have h_at := hdet_smooth x hx
-    exact hsmooth_inv.contMDiffAt.comp_contMDiffWithinAt x h_at
-  · exact chartGramMatrix_adjugate_entry_contMDiffOn (I := I) g α i j
+  exact Matrix.contMDiffOn_inv_entry (A := chartGramMatrix (I := I) g α)
+    (chartGramMatrix_entry_contMDiffOn (I := I) g α)
+    (fun _ hx => (chartGramMatrix_det_pos (I := I) g α hx).ne') i j
 
 noncomputable def chartInvGramMatrixL1Sum
     (g : SmoothRiemannianMetric I M) (α : M) (x : M) : ℝ :=

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite.BaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Finite
 
 /-!
 # Finite parts of morphisms of algebraic spaces

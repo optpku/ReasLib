@@ -2,48 +2,69 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
-public import Mathlib.Algebra.Module.LocalizedModule.AtPrime
-public import Mathlib.Algebra.Category.Ring.Epi
-public import Mathlib.RingTheory.LocalProperties.Submodule
-public import Mathlib.RingTheory.Spectrum.Maximal.Basic
+public import Mathlib.Algebra.Algebra.Epi
+public import Mathlib.RingTheory.Localization.Basic
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.RingTheory.Algebra.IsEpi
 
 /-!
-# Algebra epimorphisms and localization
+# Localizations are algebra epimorphisms
 
-Epimorphy of a commutative algebra is stable under base change and can be detected after
-localizing the base at every maximal, hence every prime, ideal.  The localized target is modeled
-canonically as the tensor-product base change.  The canonical principal-localization map is also
-registered here as a reusable ring epimorphism.
+The universal property of a localization makes its structure map an algebra
+epimorphism. The theorem is stated for an arbitrary localization model; the
+instance is reserved for the canonical `Localization M`, where the submonoid
+is recoverable from the target type.
+
 @stack 091P
 -/
 
 @[expose] public section
 
-open CategoryTheory
+open TensorProduct
 open scoped TensorProduct
 
 universe u v
 
 namespace Algebra.IsEpi
 
-variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
-
-/- The forward implication of both local criteria is the general base-change API. -/
+/-- Any localization model is an epimorphic algebra over its base. The
+submonoid remains explicit because it cannot be inferred from an arbitrary
+target algebra `A`. -/
+@[stacks 091P "localization is an algebra epimorphism"]
+theorem of_isLocalization {R : Type u} [CommSemiring R]
+    (M : Submonoid R) (A : Type v) [CommSemiring A] [Algebra R A]
+    [IsLocalization M A] :
+    Algebra.IsEpi R A := by
+  rw [Algebra.isEpi_iff_forall_one_tmul_eq]
+  intro a
+  have h :
+      (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] A) =
+        (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A).toRingHom := by
+    apply IsLocalization.ringHom_ext M
+    ext r
+    change algebraMap R A r ⊗ₜ[R] 1 = 1 ⊗ₜ[R] algebraMap R A r
+    simp only [Algebra.algebraMap_eq_smul_one, smul_tmul]
+  exact (RingHom.congr_fun h a).symm
 
 end Algebra.IsEpi
 
-namespace RingHom
+namespace Localization
 
-variable {R : Type u} [CommRing R]
+/-- The canonical localization carries its algebra-epimorphism instance
+without any local instance installation by downstream users. -/
+@[stacks 091P "canonical localization is an algebra epimorphism"]
+instance isEpi {R : Type u} [CommSemiring R] (M : Submonoid R) :
+    Algebra.IsEpi R (Localization M) :=
+  Algebra.IsEpi.of_isLocalization M (Localization M)
 
-/- The principal localization is a particularly common epimorphic map.  Keeping this instance
-in the shared ring-hom namespace lets module-category and derived-localization clients reuse it
-without importing a chapter file. -/
-
-end RingHom
+end Localization

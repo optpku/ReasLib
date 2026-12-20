@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -168,11 +169,11 @@ theorem ERealConvex.fenchelConjugate_restrict_nonnegOrthant {n : ℕ}
       h x + extendedIndicator Kset x
     by_cases hx : 0 ≤ x
     · have hm : x ∈ Kset := hx
-      rw [if_pos hx]
-      simpa only [if_pos hm, Pi.add_apply] using hvalue
+      rw [ite_eq_left hx]
+      simpa only [ite_eq_left hm, Pi.add_apply] using hvalue
     · have hm : x ∉ Kset := hx
-      rw [if_neg hx]
-      simpa only [if_neg hm, Pi.add_apply] using hvalue
+      rw [ite_eq_right hx]
+      simpa only [ite_eq_right hm, Pi.add_apply] using hvalue
   have hKconv : Convex ℝ Kset := by
     simpa [Kset, Set.Ici] using (convex_Ici (r := (0 : Fin n → ℝ)))
   have hKne : Kset.Nonempty := by
@@ -213,7 +214,7 @@ theorem ERealConvex.fenchelConjugate_restrict_nonnegOrthant {n : ℕ}
         (fun i : Fin 2 => if i = 0 then ERealConvex.fenchelConjugate h
           else ERealConvex.fenchelConjugate (extendedIndicator Kset)) := by
       funext i
-      by_cases hi : i = 0 <;> simp only [F, hi, if_true, if_false]
+      by_cases hi : i = 0 <;> simp only [F, hi, ite_true, ite_false]
     rw [hF]
     exact (infimal_convolution_eq_family_two
       (ERealConvex.fenchelConjugate h) (ERealConvex.fenchelConjugate (extendedIndicator Kset))).symm

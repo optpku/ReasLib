@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Adapted
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.ForcingSequence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.Estimates
@@ -28,7 +34,7 @@ open DifferentialGeometry.Analysis.Spectral
   (eigenIdxFinset finiteEigenComboHs finiteEigenComboHs_coeff
     finiteEigenCombo_spectral_normSq galerkinEnergy galerkinEnergy_continuousOn
     galerkinEnergy_nonneg mem_eigenIdxFinset
-    smoothCcToTensorHs spatialEigenProj spatialEigenProj_apply tensorResolventL2_isCompactOperator
+    ccTensorToHs spatialEigenProj spatialEigenProj_apply tensorResolventL2_isCompactOperator
     timeL2EigenProj)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -154,7 +160,7 @@ theorem galerkinProjectedForce_mode_continuous (g₀ g_bg : SmoothRiemannianMetr
     {δ Ctop B0 B1 ρ P : ℝ} (hδ : δ < 1) (hCtop : 0 ≤ Ctop) (hB0 : 0 ≤ B0)
     (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (htame : ∀ u v : lowerState (I := I) (M := M) g₀ 1
@@ -264,23 +270,69 @@ theorem galerkinSolutionMode_hasDerivWithinAt (g₀ : SmoothRiemannianMetric I M
     (hconv t htIcc)
   filter_upwards [hmem] with s hs using hconv s hs
 
-theorem exists_uniform_galerkin_energy_three_bound_of_integral_bound
-    (g₀ : SmoothRiemannianMetric I M)
+/-- A uniform bound for all finite Galerkin systems at a fixed Sobolev order. -/
+def GalerkinEnergyBound (g₀ : SmoothRiemannianMetric I M) {T : ℝ}
+    (fseq : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T)
+    (σ : ℝ) : Prop :=
+  ∃ Φ : ℝ, ∀ N : ℕ, ∀ t ∈ Set.Icc (0 : ℝ) T,
+    galerkinEnergy (I := I) (M := M) (eigenIdxFinset (I := I) (M := M) g₀ N)
+      (galerkinSolutionMode (I := I) (M := M) g₀ fseq N) σ t ≤ Φ
+
+/-- The finite equations and the initial energy estimate. Later estimates only need
+this information about the solution, regardless of the background metric. -/
+structure GalerkinEnergyPath (g₀ g_bg : SmoothRiemannianMetric I M)
+    (δ Ctop B1 ρ P : ℝ) {T : ℝ}
+    (fseq : ℕ → timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T) : Prop where
+  threshold_lt_one : δ < 1
+  threshold_nonneg : 0 ≤ δ
+  threshold_le_third : δ ≤ 1 / 3
+  top_nonneg : 0 ≤ Ctop
+  slope_nonneg : 0 ≤ B1
+  outer_pos : 0 < ρ
+  realize_pos : 0 < P
+  metric_realization : ∀ S : SmoothCcTensor g₀ 0 2,
+    ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
+      gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ S) δ
+  smoothCore_continuous : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M)
+    g₀ g_bg threshold_lt_one
+    (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1)
+      (ρ := ρ) realize_pos.le metric_realization))
+  continuous : ∀ N, ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
+    ContinuousOn (fun t => galerkinSolutionMode (I := I) (M := M) g₀ fseq N t i)
+      (Set.Icc (0 : ℝ) T)
+  initial : ∀ N i, galerkinSolutionMode (I := I) (M := M) g₀ fseq N 0 i = 0
+  derivative : ∀ N, ∀ t ∈ Set.Ico (0 : ℝ) T,
+    ∀ i ∈ eigenIdxFinset (I := I) (M := M) g₀ N,
+    HasDerivWithinAt
+      (fun s => galerkinSolutionMode (I := I) (M := M) g₀ fseq N s i)
+      (-(TensorEigenIdx.lambda (I := I) (M := M) i) *
+          galerkinSolutionMode (I := I) (M := M) g₀ fseq N t i +
+        galerkinTameForce (I := I) (M := M) g₀ 1
+          (lowRegularityStateRadius_pos top_nonneg slope_nonneg outer_pos realize_pos).le
+          (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg threshold_lt_one
+            top_nonneg slope_nonneg outer_pos realize_pos metric_realization)
+          (eigenIdxFinset (I := I) (M := M) g₀ N)
+          (galerkinSolutionMode (I := I) (M := M) g₀ fseq N t) i)
+      (Set.Ici t) t
+  energy_three : GalerkinEnergyBound (I := I) (M := M) g₀ fseq 3
+
+theorem galerkinEnergyPath_of_integral_bound
+    (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ Ctop B0 B1 ρ P T Bd Ctop₂ Kr2 Kr1 Kcap ε : ℝ}
     (hT : 0 < T)
     (hδ : δ < 1) (hδ0 : 0 ≤ δ) (hδ3 : δ ≤ 1 / 3)
     (hCtop : 0 ≤ Ctop) (hB0 : 0 ≤ B0) (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
-    (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g₀ hδ
+    (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ
       (lowRegularityMetricRealization (I := I) (M := M) g₀ (Ctop := Ctop) (B1 := B1) (ρ := ρ)
         hP.le hreal)))
     (htame : ∀ u v : lowerState (I := I) (M := M) g₀ 1
         (lowRegularityStateRadius Ctop B1 ρ P),
-      ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal u -
-          boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal v‖ ≤
+      ‖boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal u -
+          boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal v‖ ≤
         Ctop * lowRegularityOuterRadius Ctop ρ P *
             ‖(u.1 : TensorHs (I := I) (M := M) g₀ 0 2
               (((1 : ℕ) : ℝ) + 2)) - v.1‖ +
@@ -303,7 +355,7 @@ theorem exists_uniform_galerkin_energy_three_bound_of_integral_bound
         lowerState (I := I) (M := M) g₀ 1 (lowRegularityStateRadius Ctop B1 ρ P))
     (hnem : ∀ N : ℕ, ⇑(fseq N) =ᵐ[timeMeasure T]
       fun t => projNfun (I := I) (M := M) g₀ 1 N
-        (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal)
+        (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal)
         (aeSetLift (zero_mem_lowerState (I := I) (M := M) g₀ 1
             (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le)
           (maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
@@ -312,15 +364,12 @@ theorem exists_uniform_galerkin_energy_three_bound_of_integral_bound
     (hL2H3 : ∀ N : ℕ, ∫ t, galerkinEnergy (I := I) (M := M)
         (eigenIdxFinset (I := I) (M := M) g₀ N)
         (galerkinSolutionMode (I := I) (M := M) g₀ fseq N) 3 t ∂(timeMeasure T) ≤ Bd)
-    (hrung : HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ Ctop₂ Kr2 Kr1 Kcap)
+    (hrung : HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ g_bg Ctop₂ Kr2 Kr1 Kcap)
     (hε : 0 < ε)
     (habs : Ctop₂ * (Kcap * (δ / (1 - δ) ^ 2)) +
       Kr2 * lowRegularityStateRadius Ctop B1 ρ P +
       Kr1 * lowRegularityStateRadius Ctop B1 ρ P + ε < 1) :
-    ∃ Φ : ℝ, ∀ N : ℕ, ∀ t ∈ Set.Icc (0 : ℝ) T,
-      galerkinEnergy (I := I) (M := M)
-        (eigenIdxFinset (I := I) (M := M) g₀ N)
-        (galerkinSolutionMode (I := I) (M := M) g₀ fseq N) 3 t ≤ Φ := by
+    GalerkinEnergyPath (I := I) (M := M) g₀ g_bg δ Ctop B1 ρ P fseq := by
   classical
   set U : ℕ → ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
     galerkinSolutionMode (I := I) (M := M) g₀ fseq with hU
@@ -335,13 +384,13 @@ theorem exists_uniform_galerkin_energy_three_bound_of_integral_bound
         (-(TensorEigenIdx.lambda (I := I) (M := M) i) * U N t i +
           galerkinTameForce (I := I) (M := M) g₀ 1
             (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le
-            (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g₀ hδ hCtop hB1 hρ hP hreal)
+            (boundedDeTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hδ hCtop hB1 hρ hP hreal)
             (eigenIdxFinset (I := I) (M := M) g₀ N) (U N t) i)
         (Set.Ici t) t := by
     intro N t ht i _
     refine galerkinSolutionMode_hasDerivWithinAt (I := I) (M := M) g₀ hT
       (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le N fseq i ?_ ?_ ht
-    · exact galerkinProjectedForce_mode_continuous (I := I) (M := M) g₀ g₀ hδ hCtop hB0 hB1 hρ hP hreal
+    · exact galerkinProjectedForce_mode_continuous (I := I) (M := M) g₀ g_bg hδ hCtop hB0 hB1 hρ hP hreal
         htame N (U N) (fun j _ => hUcont N j (by assumption)) i
     · exact galerkinProjectedForce_mode_eq (I := I) (M := M) g₀
         (lowRegularityStateRadius_pos hCtop hB1 hρ hP).le hT N fseq (hball N) (hnem N) i
@@ -400,6 +449,7 @@ theorem exists_uniform_galerkin_energy_three_bound_of_integral_bound
     have hfin := hL2H3 N
     rw [← hTint] at hfin
     linarith
+  refine ⟨hδ, hδ0, hδ3, hCtop, hB1, hρ, hP, hreal, hcore, hUcont, hUinit, hUderiv, ?_⟩
   exact hrung.2.2.2.2 hδ hδ0 hδ3 hCtop hB1 hρ hP hreal hcore hUcont hUderiv
     hUinit hPr0 hPrnn hPrcont hPrderiv hPrbd hε habs
 
@@ -409,7 +459,7 @@ theorem exists_uniform_galerkin_energy_three_bound_for_projected_forcing_sequenc
     (hδ : δ < 1) (hδ0 : 0 ≤ δ) (hδ3 : δ ≤ 1 / 3)
     (hCtop : 0 ≤ Ctop) (hB0 : 0 ≤ B0) (hB1 : 0 ≤ B1) (hρ : 0 < ρ) (hP : 0 < P)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ P →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g₀ hδ
@@ -459,14 +509,14 @@ theorem exists_uniform_galerkin_energy_three_bound_for_projected_forcing_sequenc
             (eigenIdxFinset (I := I) (M := M) g₀ N)
             (galerkinSolutionMode (I := I) (M := M) g₀ fseq N) 3 t ≤ Φ := by
   obtain ⟨Ctop₂, Kr2, Kr1, Kcap, hrung⟩ :=
-    exists_galerkin_energy_three_bound_parameters (I := I) (M := M) hDim g₀
+    exists_galerkin_energy_three_bound_parameters (I := I) (M := M) hDim g₀ g₀
   let Cδ : ℝ := Kcap * (δ / (1 - δ) ^ 2)
   refine ⟨Ctop₂, Kr2, Kr1, Cδ, hrung.1, hrung.2.1, hrung.2.2.1,
     mul_nonneg hrung.2.2.2.1 (div_nonneg hδ0 (sq_nonneg _)), ?_⟩
   intro ε hε habs
-  exact exists_uniform_galerkin_energy_three_bound_of_integral_bound (I := I) (M := M) g₀ hT hδ hδ0 hδ3 hCtop hB0
+  exact (galerkinEnergyPath_of_integral_bound (I := I) (M := M) g₀ g₀ hT hδ hδ0 hδ3 hCtop hB0
     hB1 hρ hP hreal hcore htame fseq hball hnem hL2H3 hrung hε
-    (by simpa only [Cδ] using habs)
+    (by simpa only [Cδ] using habs)).energy_three
 
 omit [BoundarylessManifold I M] in
 theorem galerkin_energy_three_integral_bound (g₀ : SmoothRiemannianMetric I M) {R T b : ℝ}
@@ -526,12 +576,12 @@ theorem exists_fatou_galerkin_approximation_energy_three_bound
     exists_galerkin_projected_forcing_sequence_with_mode_convergence (I := I) (M := M) g₀ hT hT1 fLo hsol
   obtain ⟨ε, hε, habs⟩ := hlo.absorb
   refine ⟨fseq, hmode, ?_⟩
-  refine exists_uniform_galerkin_energy_three_bound_of_integral_bound (I := I) (M := M) g₀ hT hsol.threshold_lt_one hsol.threshold_nonneg
+  refine (galerkinEnergyPath_of_integral_bound (I := I) (M := M) g₀ g₀ hT hsol.threshold_lt_one hsol.threshold_nonneg
     hsol.threshold_le_third hsol.top_nonneg hsol.base_nonneg hsol.slope_nonneg hsol.outer_pos hsol.realize_pos hsol.metric_realization
     hsol.smoothCore_continuous hsol.remainder_lipschitz fseq (fun N => (hpack N).2.1)
     (fun N => (hpack N).2.2.1) (Bd := ((1 + T) *
       (lowRegularityStateRadius Ctop B1 ρ P / 4)) ^ 2) (fun N => ?_)
-    hlo.toHasGalerkinEnergyThreeBound hε habs
+    hlo.toHasGalerkinEnergyThreeBound hε habs).energy_three
   exact galerkin_energy_three_integral_bound (I := I) (M := M) g₀ hT N fseq _ ((hpack N).2.2.1)
     ((hpack N).2.2.2.2.2)
 

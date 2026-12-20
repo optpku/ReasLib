@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/Masks.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Construction
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Differential
 
@@ -67,7 +72,7 @@ def heightMask (d : Input) (i : Fin d.instructions.length) : ℝ → ℝ :=
 def horizontalProfile (d : Input) (i : Fin d.instructions.length) (j : Fin 2) : ℝ → ℝ :=
   letI := twoAtLeastTwo
   periodize d.period (fun x => (x - (d.sources i).center j) *
-    closedCutoff (d.horizontalBox.lower j - 2*d.horizontalRadius)
+    Real.smoothWindow (d.horizontalBox.lower j - 2*d.horizontalRadius)
       (d.horizontalBox.lower j - d.horizontalRadius)
       (d.horizontalBox.upper j + d.horizontalRadius)
       (d.horizontalBox.upper j + 2*d.horizontalRadius) x)
@@ -124,7 +129,7 @@ theorem horizontalProfile_smooth {d : Input} (hd : ValidInput d)
   have hr : (0 : ℝ) < d.horizontalRadius := by exact_mod_cast horizontalRadius_pos hd
   apply periodize_smooth (by exact_mod_cast hd.period_pos)
   · exact maskPotential_support (by linarith) (by linarith) _
-  · exact (contDiff_id.sub contDiff_const).mul (closedCutoff_smooth _ _ _ _)
+  · exact (contDiff_id.sub contDiff_const).mul (Real.smoothWindow.contDiff _ _ _ _)
 
 theorem horizontalProfile_eq {d : Input} (hd : ValidInput d)
     (i : Fin d.instructions.length) (j : Fin 2) {x : ℝ}
@@ -141,7 +146,7 @@ theorem horizontalProfile_eq {d : Input} (hd : ValidInput d)
   unfold Input.horizontalProfile
   rw [periodize_eq_in_chart (A := d.planarLower j) (B := d.planarUpper j)
     (by exact_mod_cast hd.period_pos) hlen]
-  · rw [closedCutoff_plateau (by linarith) (by linarith) hx, mul_one]
+  · rw [Real.smoothWindow.eq_one (by linarith) (by linarith) hx, mul_one]
   · intro y hy
     have hy' := maskPotential_support
       (show (d.horizontalBox.lower j : ℝ) - 2*d.horizontalRadius <

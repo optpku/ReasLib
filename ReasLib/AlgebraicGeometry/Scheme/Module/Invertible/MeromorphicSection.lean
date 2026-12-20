@@ -2,21 +2,30 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Module.MeromorphicSection.Tensor
-public import ReasLib.AlgebraicGeometry.Scheme.EmbeddedPoints
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Module.RegularMeromorphicSection
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Pullback.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Sections
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Module
 public import ReasLib.AlgebraicGeometry.Scheme.FunctionField.Meromorphic
 public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Stalk
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Stalk.Tensor
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.Tactic.CrossRefAttribute
-import ReasLib.AlgebraicGeometry.Scheme.Module.MeromorphicSection.NoEmbeddedPoints
-import ReasLib.AlgebraicGeometry.Scheme.Module.MeromorphicSection.Reduced
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Localization
+import ReasLib.AlgebraicGeometry.Scheme.MeromorphicFunction.Reduced
 
 /-!
 # Regular meromorphic sections of invertible modules

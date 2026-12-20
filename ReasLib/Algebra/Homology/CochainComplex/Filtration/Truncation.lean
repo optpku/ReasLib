@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -10,10 +17,13 @@ public import Mathlib.Algebra.Homology.Embedding.StupidTrunc
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.CategoryTheory.Subobject.Limits
 public import ReasLib.CategoryTheory.Filtration.Complex.Finite
-public import ReasLib.CategoryTheory.Filtration.Complex.Functors
+public import ReasLib.CategoryTheory.Filtration.Complex.Definition
+public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Functors
 public import ReasLib.Algebra.Homology.CochainComplex.Truncation.Transition
 
 @[expose] public section
+
+open CategoryTheory.HomologicalComplex.Filtered
 
 /-!
 # The Truncation (Canonical `τ≤`) Filtration on a Cochain Complex
@@ -74,20 +84,19 @@ def truncationFiltrationSubobject (K : CochainComplex 𝒜 ℤ) (p n : ℤ) :
     ⊥
 
 /-- The truncation filtration is decreasing in the filtration index. -/
-theorem truncationFiltration_decreasing (K : CochainComplex 𝒜 ℤ) {p q n : ℤ}
-    (hpq : p ≤ q) :
-    truncationFiltrationSubobject K q n ≤ truncationFiltrationSubobject K p n := by
+theorem truncationFiltration_decreasing (K : CochainComplex 𝒜 ℤ) (n : ℤ) :
+    Antitone (fun p => truncationFiltrationSubobject K p n) := by
+  intro p q hpq
   by_cases hqn : n < -q
   · have hpn : n < -p := lt_of_lt_of_le hqn (by simpa using neg_le_neg hpq)
     simp [truncationFiltrationSubobject, hqn, hpn]
   · by_cases heqn : n = -q
     · by_cases hpq_eq : p = q
       · subst hpq_eq
-        simp [truncationFiltrationSubobject, hqn, heqn]
+        simp [truncationFiltrationSubobject, heqn]
       · have hpn : n < -p := by
           omega
-        have hpq_lt : p < q := lt_of_le_of_ne hpq hpq_eq
-        simp [truncationFiltrationSubobject, heqn, hpn, hpq_lt]
+        simp [truncationFiltrationSubobject, hpn]
     · simp [truncationFiltrationSubobject, hqn, heqn]
 
 /-- The differential preserves the truncation filtration. -/
@@ -106,7 +115,7 @@ theorem truncationFiltration_d_preserves (K : CochainComplex 𝒜 ℤ) (p i j : 
         apply Subobject.le_of_factors
         rw [pullback_factors_iff]
         exact kernelSubobject_factors _ _ (by
-          simpa using K.d_comp_d i (i + 1) (i + 2))
+          simp)
     · have hd : K.d i j = 0 := by
         have hshape : ¬ (ComplexShape.up ℤ).Rel i j := by
           simpa [ComplexShape.up, eq_comm] using hij
@@ -131,7 +140,7 @@ theorem truncationFiltration_d_preserves (K : CochainComplex 𝒜 ℤ) (p i j : 
         apply Subobject.le_of_factors
         rw [pullback_factors_iff]
         exact (Subobject.bot_factors_iff_zero _).2 (by
-          simpa using (kernelSubobject_arrow_comp (f := K.d (-p) (-p + 1))))
+          simp)
       · have hd : K.d (-p) j = 0 := by
           have hshape : ¬ (ComplexShape.up ℤ).Rel (-p) j := by
             simpa [ComplexShape.up, eq_comm] using hij
@@ -150,22 +159,13 @@ theorem truncationFiltration_d_preserves (K : CochainComplex 𝒜 ℤ) (p i j : 
 
 /-- The truncation filtration `F^p(K^•) = τ_{\le -p}(K^•)` on a cochain complex. -/
 def truncationFiltration (K : CochainComplex 𝒜 ℤ) : FilteredComplex 𝒜 where
-  X n :=
-    { obj := K.X n
-      filtration :=
-        { toFun := fun p ↦ truncationFiltrationSubobject K p n
-          monotone' := fun _ _ hpq ↦ truncationFiltration_decreasing K hpq } }
-  d i j :=
-    { hom := K.d i j
-      preserves := fun p ↦
-        (pullback_factors_iff (K.d i j) (truncationFiltrationSubobject K p j)
-          (truncationFiltrationSubobject K p i).arrow).1 <|
-          (Subobject.factors_iff _ _).2
-            ⟨Subobject.ofLE _ _ (truncationFiltration_d_preserves K p i j),
-              Subobject.ofLE_arrow (truncationFiltration_d_preserves K p i j)⟩ }
-  shape := fun i j hij ↦ DecreasingFilteredObject.forget.map_injective (K.shape i j hij)
-  d_comp_d' := fun i j k hij hjk ↦
-    DecreasingFilteredObject.forget.map_injective (K.d_comp_d' i j k hij hjk)
+  X n := ⟨K.X n, Filtration.ofAntitone (fun p => truncationFiltrationSubobject K p n)
+    (truncationFiltration_decreasing K n)⟩
+  d i j := FilteredObject.homOfLE (K.d i j) fun ⟨p⟩ => by
+    simp only [FilteredObject.subobject, Filtration.subobject_ofAntitone]
+    exact truncationFiltration_d_preserves K p i j
+  shape i j h := FilteredObject.hom_ext (K.shape i j h)
+  d_comp_d' i j k hij hjk := FilteredObject.hom_ext (K.d_comp_d' i j k hij hjk)
 
 namespace TruncationFiltration
 
@@ -173,7 +173,7 @@ namespace TruncationFiltration
 original term. -/
 noncomputable def stageTermIsoOfLT
     (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hn : n < -p) :
-    ((K.truncationFiltration).stage p).X n ≅ K.X n := by
+    (Stage.complex K.truncationFiltration p).X n ≅ K.X n := by
   change (truncationFiltrationSubobject K p n : 𝒜) ≅ K.X n
   rw [truncationFiltrationSubobject, ite_eq_left hn, Subobject.top_eq_id]
   exact Subobject.underlyingIso (𝟙 (K.X n))
@@ -181,23 +181,23 @@ noncomputable def stageTermIsoOfLT
 /-- At the cutoff degree, the stage term has the explicit kernel-to-cycles identification. -/
 noncomputable def stageTermIsoCycles
     (K : CochainComplex 𝒜 ℤ) (p : ℤ) :
-    ((K.truncationFiltration).stage p).X (-p) ≅ K.cycles (-p) := by
+    (Stage.complex K.truncationFiltration p).X (-p) ≅ K.cycles (-p) := by
   change (truncationFiltrationSubobject K p (-p) : 𝒜) ≅ K.cycles (-p)
   rw [truncationFiltrationSubobject, ite_eq_right (lt_irrefl _), ite_eq_left rfl]
   let S : ShortComplex 𝒜 := K.sc' (-p - 1) (-p) (-p + 1)
   let hprev : (ComplexShape.up ℤ).prev (-p) = -p - 1 := by
     apply ComplexShape.prev_eq'
-    simpa [ComplexShape.up, ComplexShape.up'] using (show (-p - 1 : ℤ) + 1 = -p by omega)
+    simp [ComplexShape.up, ComplexShape.up']
   let hnext : (ComplexShape.up ℤ).next (-p) = -p + 1 := by
     apply ComplexShape.next_eq'
-    simpa [ComplexShape.up, ComplexShape.up'] using (show (-p : ℤ) + 1 = -p + 1 by omega)
+    simp [ComplexShape.up, ComplexShape.up']
   exact kernelSubobjectIso (K.d (-p) (-p + 1)) ≪≫ S.cyclesIsoKernel.symm ≪≫
     (K.cyclesIsoSc' (-p - 1) (-p) (-p + 1) hprev hnext).symm
 
 /-- Above the cutoff, the truncation-filtration stage vanishes. -/
 theorem termIsZero_of_gt
     (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hn : -p < n) :
-    IsZero (((K.truncationFiltration).stage p).X n) := by
+    IsZero ((Stage.complex K.truncationFiltration p).X n) := by
   change IsZero ((truncationFiltrationSubobject K p n : 𝒜))
   rw [truncationFiltrationSubobject, ite_eq_right (not_lt_of_ge (le_of_lt hn))]
   rw [ite_eq_right (by omega : ¬ n = -p)]
@@ -243,7 +243,7 @@ theorem truncTermIsZero_of_gt
 /-- Degreewise, the truncation-filtration stage agrees with the canonical upper truncation. -/
 noncomputable def componentIso
     (K : CochainComplex 𝒜 ℤ) (p n : ℤ) :
-    ((K.truncationFiltration).stage p).X n ≅ (K.truncLE (-p)).X n := by
+    (Stage.complex K.truncationFiltration p).X n ≅ (K.truncLE (-p)).X n := by
   by_cases hn_lt : n < -p
   · exact stageTermIsoOfLT K p n hn_lt ≪≫
       (truncTermIsoOfLT K p n hn_lt).symm

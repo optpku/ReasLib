@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Models.Cylinder.ReferenceMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Models.Cylinder.AxialDistance
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
@@ -19,14 +25,14 @@ private theorem ofReal_abs_snd_sub_le
       riemannianEDistOf (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) roundThreeCylinderShrinkerMetric p q := by
   let : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
   have heq : roundThreeCylinderShrinkerMetric =
-      roundTwoSphereShrinkerMetric.prod (standardEuclideanMetric ℝ) := by
+      roundTwoSphereShrinkerMetric.prod (DifferentialGeometry.euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rfl
   rw [heq]
   have h := riemannianEDistOf_snd_le_prod roundTwoSphereShrinkerMetric
-    (standardEuclideanMetric ℝ) p q
-  simpa only [riemannianEDistOf_standardEuclideanMetric, edist_dist, Real.dist_eq] using h
+    (DifferentialGeometry.euclideanMetric (E := ℝ)) p q
+  simpa only [DifferentialGeometry.riemannianEDistOf_euclideanMetric, edist_dist, Real.dist_eq] using h
 
 end DifferentialGeometry.Geometry
 
@@ -245,7 +251,7 @@ private theorem diagonal_metric_edist_eq
     riemannianEDistOf g (d (cylinderDiagonalQuotientMap p)) (d (cylinderDiagonalQuotientMap q)) =
       riemannianEDistOf cylinderDiagonalQuotientMetric
         (cylinderDiagonalQuotientMap p) (cylinderDiagonalQuotientMap q) := by
-  have h := edistOf_pullbackMetricCross g d
+  have h := DifferentialGeometry.riemannianEDistOf_pullbackMetricCross g d
     (cylinderDiagonalQuotientMap p) (cylinderDiagonalQuotientMap q)
   rw [hmetric] at h
   exact h.symm

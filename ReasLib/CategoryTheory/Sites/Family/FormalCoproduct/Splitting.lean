@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.AlgebraicTopology.SimplicialObject.Splitting
-public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Splitting.Monic
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Splitting.Index
 public import ReasLib.CategoryTheory.Limits.FormalCoproduct.Componentwise
 public import ReasLib.CategoryTheory.Sites.Family.FormalCoproduct
 import Mathlib.Tactic.CrossRefAttribute

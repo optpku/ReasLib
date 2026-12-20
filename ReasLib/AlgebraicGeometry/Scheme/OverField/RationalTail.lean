@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,16 +10,32 @@ module
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleComponent
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Intersection
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Union
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalSections.DimensionOne
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalSections.Degree
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Nodal.ClosedSubscheme
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex.Curve
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.FiniteSeparableCoproduct
+public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Gorenstein
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.LocalRing.Completion
+public import ReasLib.RingTheory.PowerSeries.Multicross
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Shift
+public import ReasLib.CategoryTheory.DerivedCategory.Ext
+public import ReasLib.CategoryTheory.DerivedCategory.Ext.TStructure
+public import ReasLib.CategoryTheory.Shift.ShiftedHom.Equiv
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Koszul.PrincipalOpen
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Support
+public import ReasLib.Algebra.Category.ModuleCat.FiniteFree
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.MorphismDifferentials
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.HigherDirectImage
 
 /-!

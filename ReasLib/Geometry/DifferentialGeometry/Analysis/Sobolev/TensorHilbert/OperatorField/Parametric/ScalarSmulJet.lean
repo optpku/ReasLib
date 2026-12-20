@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
@@ -24,7 +30,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.PDE.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -32,7 +38,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+omit [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem rank_zero_one (x : M) (c : Tensor0SSpace 0 I x) :
     tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x c •
@@ -62,7 +68,7 @@ noncomputable def scalarCc (g : SmoothRiemannianMetric I M)
       (I := I) (M := M) ∞).toTensorRSField ∞)
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+omit [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem scalar0_scalarCc (g : SmoothRiemannianMetric I M)
     (zeta : C^∞⟮I, M; ℝ⟯) :
@@ -89,7 +95,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
       (I := I) (M := M) ∞ x Fin.elim0
   rw [hone, smul_eq_mul, mul_one]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+omit [I.Boundaryless]
     [BoundarylessManifold I M] in
 theorem unit_initial_or_empty (g : SmoothRiemannianMetric I M) :
     IsEmpty M ∨
@@ -131,7 +137,7 @@ theorem unit_initial_or_empty (g : SmoothRiemannianMetric I M) :
       exact mul_inv_cancel₀ hvol.ne'
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] in
 theorem app_scalarCc (g : SmoothRiemannianMetric I M)
     (zeta : C^∞⟮I, M; ℝ⟯) (U : SmoothCcTensor g 0 0) :
     operatorFieldApply (I := I) (M := M) g 0 0 (scalarCc (I := I) (M := M) g zeta) U =
@@ -151,7 +157,7 @@ theorem app_scalarCc (g : SmoothRiemannianMetric I M)
     rank_zero_one]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+omit [I.Boundaryless]
     [BoundarylessManifold I M] in
 theorem scalar0_smul_cc (g : SmoothRiemannianMetric I M)
     (zeta : C^∞⟮I, M; ℝ⟯) (U : SmoothCcTensor g 0 0) (x : M) :
@@ -165,61 +171,14 @@ theorem scalar0_smul_cc (g : SmoothRiemannianMetric I M)
   rw [smul_apply, Tensor0SSpace.toModel_smul,
     smul_apply, smul_eq_mul]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem joint_rs_smul {r s : ℕ} {S : Set ℝ}
-    (f : M × ℝ → ℝ)
-    (hf : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ f
-      ((Set.univ : Set M) ×ˢ S))
-    (A : ∀ p : M × ℝ, TensorRSSpace r s I p.1)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun x : M => TensorRSSpace r s I x) p.1 (A p))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun x : M => TensorRSSpace r s I x) p.1 (f p • A p))
-      ((Set.univ : Set M) ×ˢ S) := by
-  let := tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H)
-    (I := I) (M := M) r s
-  intro p₀ hp₀
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x₀ := p₀.1 with hx₀
-  set e := trivializationAt (TensorRSModel r s ℝ E)
-    (fun x : M => TensorRSSpace r s I x) x₀ with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace
-    (F := TensorRSModel r s ℝ E)
-    (E := fun x : M => TensorRSSpace r s I x)).mp (hA p₀ hp₀)
-  refine ((hf p₀ hp₀).smul hA'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ p : M × ℝ in
-        nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S), p.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst
-        (s := (Set.univ : Set M) ×ˢ S) (p := p₀))
-        (e.open_baseSet.mem_nhds (by
-          rw [he]
-          exact mem_baseSet_trivializationAt _ _ x₀))
-    filter_upwards [hbase] with p hp
-    exact (e.linear ℝ hp).map_smul (f p) (A p)
-  · exact (e.linear ℝ (by
-      rw [he, ← hx₀]
-      exact mem_baseSet_trivializationAt _ _ x₀)).map_smul (f p₀) (A p₀)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+omit [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem scalarCc_joint (g : SmoothRiemannianMetric I M)
     (zeta : ℝ → C^∞⟮I, M; ℝ⟯) {S : Set ℝ}
     (hzeta : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
       (fun p : M × ℝ => (zeta p.2 : M → ℝ) p.1)
       ((Set.univ : Set M) ×ˢ S)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 0 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 0 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 0 I x) p.1
-        ((scalarCc (I := I) (M := M) g (zeta p.2)).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S) := by
+    JointlySmoothCcTensorFamily g 0 0 S (fun τ => scalarCc (I := I) (M := M) g (zeta τ)) := by
   let A : TensorRSField ∞ 0 0 (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) :=
     (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
@@ -230,9 +189,7 @@ theorem scalarCc_joint (g : SmoothRiemannianMetric I M)
         (E := fun x : M => TensorRSSpace 0 0 I x) p.1 (A p.1))
       ((Set.univ : Set M) ×ˢ S) :=
     A.contMDiff.comp_contMDiffOn contMDiffOn_fst
-  have hsmul := joint_rs_smul (I := I) (M := M)
-    (fun p : M × ℝ => (zeta p.2 : M → ℝ) p.1) hzeta
-    (fun p : M × ℝ => A p.1) hA
+  have hsmul := ContMDiffOn.smul_bundle (b := Prod.fst) hzeta hA
   exact hsmul.congr fun p _ => rfl
 
 theorem smul_jet_uniform (g : SmoothRiemannianMetric I M)

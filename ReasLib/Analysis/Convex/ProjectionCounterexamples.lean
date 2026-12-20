@@ -1,3 +1,7 @@
+/-
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -12,7 +16,10 @@ import ReasLib.Analysis.Convex.GeometricMean.Convexity
 import ReasLib.Analysis.Convex.HyperbolicRegion
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.Module.Equiv
+import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import Mathlib.Topology.Algebra.Module.Equiv.Pi
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
+import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -316,7 +323,7 @@ private lemma lowerSemicontinuous_exp_neg_sqrt_mul_topExtension :
   have hclosed1 : IsClosed {x : Fin 2 → Real | 0 ≤ x 1} := by
     simpa using (isClosed_le continuous_const (continuous_apply 1))
   have hclosedC : IsClosed C := by
-    simpa [C, Set.setOf_and] using hclosed0.inter hclosed1
+    simpa [C, Set.ofPred_and] using hclosed0.inter hclosed1
   have hcont_mul : Continuous (fun x : Fin 2 → Real => x 0 * x 1) :=
     (continuous_apply 0).mul (continuous_apply 1)
   have hcont_sqrt :
@@ -400,13 +407,13 @@ theorem fiberInfimum_expNegSqrtMul_fst :
     rw [fiberInfimum_apply]
     exact le_sInf fun _ ⟨x, hx, hr⟩ => hr.symm ▸ hb x hx
   rcases lt_trichotomy y 0 with hy | rfl | hy
-  · rw [if_neg hy.not_gt, if_neg hy.ne]
+  · rw [ite_eq_right hy.not_gt, ite_eq_right hy.ne]
     apply top_unique
     apply hbound
     intro x hx
     change x 0 = y at hx
     simp [h, hx, hy.not_ge]
-  · rw [if_neg (lt_irrefl 0), if_pos rfl]
+  · rw [ite_eq_right (lt_irrefl 0), ite_eq_left rfl]
     apply le_antisymm
     · have hle := fiberInfimum_le_of_eq A h (x := fun _ => 0) (q := 0) rfl
       simpa [h] using hle
@@ -414,7 +421,7 @@ theorem fiberInfimum_expNegSqrtMul_fst :
       intro x hx
       change x 0 = 0 at hx
       by_cases hx1 : 0 ≤ x 1 <;> simp [h, hx, hx1]
-  · rw [if_pos hy]
+  · rw [ite_eq_left hy]
     apply le_antisymm
     · have hle (n : ℕ) : fiberInfimum A h y ≤ (Real.exp (-(n : ℝ)) : EReal) := by
         let x : Fin 2 → ℝ := fun i => if i = 0 then y else (n : ℝ)^2 / y
@@ -430,7 +437,7 @@ theorem fiberInfimum_expNegSqrtMul_fst :
           exact div_nonneg (sq_nonneg _) hy.le
         have hx0nonneg : 0 ≤ x 0 := hx0.symm ▸ hy.le
         have hxnonneg : 0 ≤ x 0 ∧ 0 ≤ x 1 := ⟨hx0nonneg, hx1nonneg⟩
-        simpa only [h, if_pos hxnonneg, hsqrt] using
+        simpa only [h, ite_eq_left hxnonneg, hsqrt] using
           (fiberInfimum_le_of_eq A h (x := x) (q := y) hx0)
       have hlim : Filter.Tendsto (fun n : ℕ => Real.exp (-(n : ℝ))) Filter.atTop (𝓝 (0 : ℝ)) :=
         Real.tendsto_exp_neg_atTop_nhds_zero.comp tendsto_natCast_atTop_atTop

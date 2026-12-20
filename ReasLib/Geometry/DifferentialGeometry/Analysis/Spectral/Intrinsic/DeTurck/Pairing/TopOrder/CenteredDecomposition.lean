@@ -1,10 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Polarization
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.AtZero
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.ConnectionLaplacian
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Commutation.OperatorFieldApplication
 
 noncomputable section
-
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -133,7 +138,7 @@ theorem deTurckMetricPrincipalDefect_cometricDoubleTrace_commutator
     (S : SmoothCcTensor g₀ 0 2) :
     let Φd : SmoothCcTensor g₀ 4 2 :=
       deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g -
-        cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g
+        pureTrace g₀ g 2
     let K : SmoothCcTensor g₀ 2 2 :=
       metricPrincipalDefectCurvCoeff (I := I) g₀ g
     oneMinusConnLapSmooth (I := I) g₀ 0 2
@@ -150,7 +155,7 @@ theorem deTurckMetricPrincipalDefect_cometricDoubleTrace_commutator
   have hS :
       operatorFieldApply (I := I) (M := M) g₀ 4 2
           (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g -
-            cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g)
+            pureTrace g₀ g 2)
           (iteratedCovGrad (I := I) g₀ 0 2 2 S) =
         operatorFieldApply (I := I) (M := M) g₀ 2 2
           (metricPrincipalDefectCurvCoeff (I := I) g₀ g)
@@ -159,7 +164,7 @@ theorem deTurckMetricPrincipalDefect_cometricDoubleTrace_commutator
   have hLS :
       operatorFieldApply (I := I) (M := M) g₀ 4 2
           (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g -
-            cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g)
+            pureTrace g₀ g 2)
           (iteratedCovGrad (I := I) g₀ 0 2 2
             (oneMinusConnLapSmooth (I := I) g₀ 0 2 S)) =
         operatorFieldApply (I := I) (M := M) g₀ 2 2
@@ -225,7 +230,7 @@ theorem ricciDeTurck_remainder_centered_operator_decomposition
       operatorFieldApply (I := I) (M := M) g 2 2 (Ks - K0) LT - Cross := by
   classical
   intro gs R0 K0 Ks E0 Ds LT Q Z Cross PairComm C J
-  let A0 : SmoothCcTensor g 2 2 := DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient
+  let A0 : SmoothCcTensor g 2 2 := DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient
     (I := I) (M := M) g g_bg T 0 hdelta hdeltaZ s
   have hQdiag :
       Z = operatorFieldApply (I := I) (M := M) g 4 2
@@ -250,7 +255,7 @@ theorem ricciDeTurck_remainder_centered_operator_decomposition
       hdelta_lt hdelta hdeltaZ hs
     dsimp only [A0, Ks, E0, gs]
     rw [hmetric]
-    simpa only [DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient,
+    simpa only [DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient,
       linearizedRicciConnectionDifferenceOrder0Coeff] using
         lowOrderZeroCoefficient_eq_background_add_metricDependent (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) g_bg

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarLowerBound

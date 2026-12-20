@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Reindexing.CovariantSlot
 
@@ -53,9 +59,7 @@ theorem normSq0S_covGradBundleEquiv_smulRight
       A (fun i => v (e (Fin.castAdd s i))) * (T D) (fun i => v (e (Fin.natAdd 1 i)))
     rw [hhead, htail]
     simp [A]
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g x
-  have hinv := metricInverseInBasis_of_orthonormal (I := I) g basis hON
-  rw [heq, normSq0S_domDomCongr (I := I) g x basis hinv e,
-    normSq0S_prod (I := I) g x basis hinv]
+  rw [heq, normSq0S_domDomCongr (I := I) g x e,
+    normSq0S_prod (I := I) g x]
 
 end DifferentialGeometry.Tensor0SBundle

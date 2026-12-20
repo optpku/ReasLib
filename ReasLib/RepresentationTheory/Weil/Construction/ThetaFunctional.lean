@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Construction.FiniteMultiplier
 import ReasLib.NumberTheory.Adelic.Unitary.SpaceBasic
 import ReasLib.RepresentationTheory.Weil.MixedModel.AdelicSum
@@ -134,10 +139,10 @@ def weilMultiplier := (∏ w, realMultiplier (g.1 w)) * finMultiplier g.2
 
 set_option synthInstance.maxSize 999
 
-/-- The Haar measure on 𝔸^n that is the image of the product of `realMeasure` and `latticeMeasure`
+/-- The Haar measure on 𝔸^n that is the image of the product of `GaussianFourier.normalizedVolume` and `latticeMeasure`
 under the isomorphism `adelicSum` from real and finite coordinates. -/
 def vacuumMeasure :=
-  ((realMeasure _).prod (latticeMeasure E n)).map (adelicSum E 1).equiv deriving IsAddHaarMeasure
+  ((GaussianFourier.normalizedVolume _).prod (latticeMeasure E n)).map (adelicSum E 1).equiv deriving IsAddHaarMeasure
 
 instance isVacuum_vacuumFn : (adelicHeis E s).IsVacuum vacuumMeasure vacuumFn :=
   (adelicSum ..).isVacuum

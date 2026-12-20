@@ -2,11 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Coskeleton.Existence
+public import ReasLib.AlgebraicTopology.SimplexCategory.Truncated.KanExtension.FiniteConnected
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Adjunction
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
 public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.Coskeleton.Degreewise
 public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
 public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves

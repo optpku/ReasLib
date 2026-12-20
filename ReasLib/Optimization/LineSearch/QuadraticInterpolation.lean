@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -6,7 +11,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.Basic
 
 /-!
@@ -369,32 +374,32 @@ theorem step_eq_retry_iff
           (bracket.interpolationPoint - bracket.α3) := by
   let s := bracket.interpolationPoint
   by_cases ht : 0 ≤ (s - bracket.α1) * (s - bracket.α3)
-  · simp only [step, s, dif_pos ht]
+  · simp only [step, s, dite_eq_left ht]
     simpa [s] using ht
   · have hnotRetry : bracket.step ε hε ≠ .retry := by
       by_cases htol : |s - bracket.α2| < ε
-      · simpa only [step, s, dif_neg ht, dif_pos htol] using
+      · simpa only [step, s, dite_eq_right ht, dite_eq_left htol] using
           (quadraticInterpolationThreePointStepResult_stop_ne_retry : _)
       · by_cases hα2_lt_s : bracket.α2 < s
         · by_cases hφ : φ bracket.α2 ≤ φ s
-          · simpa only [step, s, dif_neg ht, dif_neg htol,
-              dif_pos hα2_lt_s, dif_pos hφ] using
+          · simpa only [step, s, dite_eq_right ht, dite_eq_right htol,
+              dite_eq_left hα2_lt_s, dite_eq_left hφ] using
               quadraticInterpolationThreePointStepResult_continueWith_ne_retry
                 (bracket.rightKeepMiddle s hα2_lt_s hφ)
-          · simpa only [step, s, dif_neg ht, dif_neg htol,
-              dif_pos hα2_lt_s, dif_neg hφ] using
+          · simpa only [step, s, dite_eq_right ht, dite_eq_right htol,
+              dite_eq_left hα2_lt_s, dite_eq_right hφ] using
               quadraticInterpolationThreePointStepResult_continueWith_ne_retry
                 (bracket.rightUseInterpolationPoint s hα2_lt_s
                   (right_lt_of_negative_secantProduct bracket.α1_lt_α3 (lt_of_not_ge ht))
                   (lt_of_not_ge hφ))
         · by_cases hs_lt_α2 : s < bracket.α2
           · by_cases hφ : φ bracket.α2 ≤ φ s
-            · simpa only [step, s, dif_neg ht, dif_neg htol,
-                dif_neg hα2_lt_s, dif_pos hs_lt_α2, dif_pos hφ] using
+            · simpa only [step, s, dite_eq_right ht, dite_eq_right htol,
+                dite_eq_right hα2_lt_s, dite_eq_left hs_lt_α2, dite_eq_left hφ] using
                 quadraticInterpolationThreePointStepResult_continueWith_ne_retry
                   (bracket.leftKeepMiddle s hs_lt_α2 hφ)
-            · simpa only [step, s, dif_neg ht, dif_neg htol,
-                dif_neg hα2_lt_s, dif_pos hs_lt_α2, dif_neg hφ] using
+            · simpa only [step, s, dite_eq_right ht, dite_eq_right htol,
+                dite_eq_right hα2_lt_s, dite_eq_left hs_lt_α2, dite_eq_right hφ] using
                 quadraticInterpolationThreePointStepResult_continueWith_ne_retry
                   (bracket.leftUseInterpolationPoint s
                     (left_lt_of_negative_secantProduct bracket.α1_lt_α3 (lt_of_not_ge ht))
@@ -424,33 +429,33 @@ theorem step_eq_stop_iff
   let s := bracket.interpolationPoint
   by_cases ht : 0 ≤ (s - bracket.α1) * (s - bracket.α3)
   · have hnot : ¬ (s - bracket.α1) * (s - bracket.α3) < 0 := not_lt_of_ge ht
-    simp only [step, s, dif_pos ht]
+    simp only [step, s, dite_eq_left ht]
     simp [s, hnot]
   · have ht' : (s - bracket.α1) * (s - bracket.α3) < 0 := lt_of_not_ge ht
     by_cases htol : |s - bracket.α2| < ε
-    · simp only [step, s, dif_neg ht, dif_pos htol]
+    · simp only [step, s, dite_eq_right ht, dite_eq_left htol]
       simp [s, ht', htol]
     · have hnotStop : bracket.step ε hε ≠ .stop := by
         by_cases hα2_lt_s : bracket.α2 < s
         · by_cases hφ : φ bracket.α2 ≤ φ s
-          · simpa only [step, s, dif_neg ht, dif_neg htol,
-              dif_pos hα2_lt_s, dif_pos hφ] using
+          · simpa only [step, s, dite_eq_right ht, dite_eq_right htol,
+              dite_eq_left hα2_lt_s, dite_eq_left hφ] using
               quadraticInterpolationThreePointStepResult_continueWith_ne_stop
                 (bracket.rightKeepMiddle s hα2_lt_s hφ)
-          · simpa only [step, s, dif_neg ht, dif_neg htol,
-              dif_pos hα2_lt_s, dif_neg hφ] using
+          · simpa only [step, s, dite_eq_right ht, dite_eq_right htol,
+              dite_eq_left hα2_lt_s, dite_eq_right hφ] using
               quadraticInterpolationThreePointStepResult_continueWith_ne_stop
                 (bracket.rightUseInterpolationPoint s hα2_lt_s
                   (right_lt_of_negative_secantProduct bracket.α1_lt_α3 ht')
                   (lt_of_not_ge hφ))
         · by_cases hs_lt_α2 : s < bracket.α2
           · by_cases hφ : φ bracket.α2 ≤ φ s
-            · simpa only [step, s, dif_neg ht, dif_neg htol,
-                dif_neg hα2_lt_s, dif_pos hs_lt_α2, dif_pos hφ] using
+            · simpa only [step, s, dite_eq_right ht, dite_eq_right htol,
+                dite_eq_right hα2_lt_s, dite_eq_left hs_lt_α2, dite_eq_left hφ] using
                 quadraticInterpolationThreePointStepResult_continueWith_ne_stop
                   (bracket.leftKeepMiddle s hs_lt_α2 hφ)
-            · simpa only [step, s, dif_neg ht, dif_neg htol,
-                dif_neg hα2_lt_s, dif_pos hs_lt_α2, dif_neg hφ] using
+            · simpa only [step, s, dite_eq_right ht, dite_eq_right htol,
+                dite_eq_right hα2_lt_s, dite_eq_left hs_lt_α2, dite_eq_right hφ] using
                 quadraticInterpolationThreePointStepResult_continueWith_ne_stop
                   (bracket.leftUseInterpolationPoint s
                     (left_lt_of_negative_secantProduct bracket.α1_lt_α3 ht')
@@ -511,8 +516,8 @@ theorem step_eq_continueWith_iff
                     (bracket.rightKeepMiddle s hα2_lt_s hφ) =
                   QuadraticInterpolationThreePointStepResult.continueWith nextBracket := by
               simpa only [step, s,
-                dif_neg (not_le_of_gt hinside), dif_neg hnotTol, dif_pos hα2_lt_s,
-                dif_pos hφ] using hStep
+                dite_eq_right (not_le_of_gt hinside), dite_eq_right hnotTol, dite_eq_left hα2_lt_s,
+                dite_eq_left hφ] using hStep
             exact quadraticInterpolationThreePointStepResult_continueWith_injective hStep'
           cases hEq
           exact .rightKeepMiddle hα2_lt_s hs_lt_α3 hφ
@@ -523,8 +528,8 @@ theorem step_eq_continueWith_iff
                     (bracket.rightUseInterpolationPoint s hα2_lt_s hs_lt_α3 (lt_of_not_ge hφ)) =
                   QuadraticInterpolationThreePointStepResult.continueWith nextBracket := by
               simpa only [step, s,
-                dif_neg (not_le_of_gt hinside), dif_neg hnotTol, dif_pos hα2_lt_s,
-                dif_neg hφ] using hStep
+                dite_eq_right (not_le_of_gt hinside), dite_eq_right hnotTol, dite_eq_left hα2_lt_s,
+                dite_eq_right hφ] using hStep
             exact quadraticInterpolationThreePointStepResult_continueWith_injective hStep'
           cases hEq
           exact .rightUseInterpolationPoint hα2_lt_s hs_lt_α3 (lt_of_not_ge hφ)
@@ -536,8 +541,8 @@ theorem step_eq_continueWith_iff
                       (bracket.leftKeepMiddle s hs_lt_α2 hφ) =
                     QuadraticInterpolationThreePointStepResult.continueWith nextBracket := by
                 simpa only [step, s,
-                  dif_neg (not_le_of_gt hinside), dif_neg hnotTol, dif_neg hα2_lt_s,
-                  dif_pos hs_lt_α2, dif_pos hφ] using hStep
+                  dite_eq_right (not_le_of_gt hinside), dite_eq_right hnotTol, dite_eq_right hα2_lt_s,
+                  dite_eq_left hs_lt_α2, dite_eq_left hφ] using hStep
               exact quadraticInterpolationThreePointStepResult_continueWith_injective hStep'
             cases hEq
             exact .leftKeepMiddle hα1_lt_s hs_lt_α2 hφ
@@ -549,8 +554,8 @@ theorem step_eq_continueWith_iff
                         (lt_of_not_ge hφ)) =
                     QuadraticInterpolationThreePointStepResult.continueWith nextBracket := by
                 simpa only [step, s,
-                  dif_neg (not_le_of_gt hinside), dif_neg hnotTol, dif_neg hα2_lt_s,
-                  dif_pos hs_lt_α2, dif_neg hφ] using hStep
+                  dite_eq_right (not_le_of_gt hinside), dite_eq_right hnotTol, dite_eq_right hα2_lt_s,
+                  dite_eq_left hs_lt_α2, dite_eq_right hφ] using hStep
               exact quadraticInterpolationThreePointStepResult_continueWith_injective hStep'
             cases hEq
             exact .leftUseInterpolationPoint hα1_lt_s hs_lt_α2 (lt_of_not_ge hφ)
@@ -566,18 +571,18 @@ theorem step_eq_continueWith_iff
       simpa [s] using hUpdate
     cases hUpdate' with
     | rightKeepMiddle hα2_lt_αbar hαbar_lt_α3 hφ =>
-        simp only [step, s, dif_neg (not_le_of_gt hinside),
-          dif_neg hnotTol, dif_pos hα2_lt_αbar, dif_pos hφ]
+        simp only [step, s, dite_eq_right (not_le_of_gt hinside),
+          dite_eq_right hnotTol, dite_eq_left hα2_lt_αbar, dite_eq_left hφ]
     | rightUseInterpolationPoint hα2_lt_αbar hαbar_lt_α3 hφ =>
-        simp only [step, s, dif_neg (not_le_of_gt hinside),
-          dif_neg hnotTol, dif_pos hα2_lt_αbar, dif_neg (not_le_of_gt hφ)]
+        simp only [step, s, dite_eq_right (not_le_of_gt hinside),
+          dite_eq_right hnotTol, dite_eq_left hα2_lt_αbar, dite_eq_right (not_le_of_gt hφ)]
     | leftKeepMiddle hα1_lt_αbar hαbar_lt_α2 hφ =>
-        simp only [step, s, dif_neg (not_le_of_gt hinside),
-          dif_neg hnotTol, dif_neg (not_lt_of_ge hαbar_lt_α2.le), dif_pos hαbar_lt_α2,
-          dif_pos hφ]
+        simp only [step, s, dite_eq_right (not_le_of_gt hinside),
+          dite_eq_right hnotTol, dite_eq_right (not_lt_of_ge hαbar_lt_α2.le), dite_eq_left hαbar_lt_α2,
+          dite_eq_left hφ]
     | leftUseInterpolationPoint hα1_lt_αbar hαbar_lt_α2 hφ =>
-        simp only [step, s, dif_neg (not_le_of_gt hinside),
-          dif_neg hnotTol, dif_neg (not_lt_of_ge hαbar_lt_α2.le), dif_pos hαbar_lt_α2,
-          dif_neg (not_le_of_gt hφ)]
+        simp only [step, s, dite_eq_right (not_le_of_gt hinside),
+          dite_eq_right hnotTol, dite_eq_right (not_lt_of_ge hαbar_lt_α2.le), dite_eq_left hαbar_lt_α2,
+          dite_eq_right (not_le_of_gt hφ)]
 
 end QuadraticInterpolationThreePointBracket

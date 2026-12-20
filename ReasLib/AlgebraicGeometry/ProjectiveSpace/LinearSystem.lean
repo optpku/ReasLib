@@ -2,14 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Coordinate
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.VectorSpace
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.MorphismDatum
-public import ReasLib.AlgebraicGeometry.Scheme.Module.ProjFromSections
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.DegreeOpenSections
+public import ReasLib.Algebra.DirectSum.InternalGrading
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NonvanishingOpen
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Basis.SectionFamilies
 
 /-!

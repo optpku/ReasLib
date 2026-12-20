@@ -1,15 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
-
-
-
-
-
-
-
-
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 
 noncomputable section
 
@@ -20,7 +17,6 @@ open scoped Bundle Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry
 
 open scoped ComplexConjugate
-
 
 def diskReflection : closedDisk ≃ₜ closedDisk where
   toFun z := ⟨conj (z : ℂ), by
@@ -43,7 +39,23 @@ theorem diskReflection_lipschitz : LipschitzWith 1 diskReflection := by
 
 @[simp] theorem diskReflection_symm : diskReflection.symm = diskReflection := rfl
 
-private theorem diskReflection_coe (z : closedDisk) :
+@[simp] theorem diskReflection_involutive (z : closedDisk) : diskReflection (diskReflection z) = z :=
+  diskReflection.symm_apply_apply z
+
+theorem diskReflection_retraction (z : ℂ) :
+    diskReflection (diskRetraction z) = diskRetraction (star z) := by
+  let h : (Metric.closedBall (0 : ℂ) 1).Nonempty := ⟨0, by simp⟩
+  have hm : ∀ w : ℂ, Complex.conjLIE w ∈ Metric.closedBall (0 : ℂ) 1 ↔
+      w ∈ Metric.closedBall (0 : ℂ) 1 := fun w ↦ by simp [Metric.mem_closedBall]
+  exact (convexProjection_map h Metric.isClosed_closedBall.isComplete
+    (convex_closedBall (0 : ℂ) 1) h Metric.isClosed_closedBall.isComplete
+    (convex_closedBall (0 : ℂ) 1) Complex.conjLIE hm z).symm
+
+theorem diskExtension_comp_diskReflection {Q : Type*} (u : closedDisk → Q) :
+    diskExtension (u ∘ diskReflection) = diskExtension u ∘ (fun z : ℂ ↦ star z) :=
+  funext fun z ↦ congrArg u (diskReflection_retraction z)
+
+theorem diskReflection_coe (z : closedDisk) :
     ((diskReflection z : closedDisk) : ℂ) = starRingEnd ℂ (z : ℂ) := rfl
 
 private theorem diskBoundary_coe_circle (θ : loopCircle) :
@@ -57,12 +69,11 @@ theorem diskReflection_diskBoundary (θ : loopCircle) :
   exact (Complex.inv_eq_conj (Circle.norm_coe (AddCircle.toCircle θ))).symm
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-  [T3Space M]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [I.Boundaryless] [T3Space M]
 
-
-
-theorem riemannianArea_precomp (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem riemannianArea_precomp (g : SmoothRiemannianMetric I M)
     {u : ℂ → M} {φ ψ : ℂ → ℂ} {C K L : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
     (hφ : LipschitzWith K φ) (hψ : LipschitzWith L ψ) {s : Set ℂ}
@@ -74,15 +85,13 @@ theorem riemannianArea_precomp (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     integral_image_eq_integral_abs_det_of_lipschitz hφ hs hinj]
   apply integral_congr_ae
   have ha := ae_comp_of_lipschitz_leftInverse_on hψ hi
-    (ae_mdifferentiableAt_of_riemannian_lipschitz g hu)
+    (ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g hu)
   filter_upwards [ae_restrict_of_ae ha,
     ae_restrict_of_ae (hφ.ae_differentiableAt (μ := volume)),
     ae_restrict_mem hs] with z hz hzd hzs
   exact riemannianAreaDensity_precomp g (hz hzs) hzd
 
-
-
-theorem riemannianDiskArea_reparametrize (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem riemannianDiskArea_reparametrize (g : SmoothRiemannianMetric I M)
     {u : closedDisk → M} {C K L : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y)
     (φ : closedDisk ≃ₜ closedDisk) (hφ : LipschitzWith K φ)
@@ -114,20 +123,20 @@ theorem riemannianDiskArea_reparametrize (g : SmoothRiemannianMetric 𝓘(ℝ, E
     hΦ hΨ measurableSet_closedBall hi, himage]
   rfl
 
-theorem riemannianDiskArea_diskReflection (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+theorem riemannianDiskArea_diskReflection (g : SmoothRiemannianMetric I M)
     {u : closedDisk → M} {C : ℝ≥0}
     (hu : ∀ x y, riemannianEDistOf g (u x) (u y) ≤ (C : ℝ≥0∞) * edist x y) :
     riemannianDiskArea g (u ∘ diskReflection) = riemannianDiskArea g u :=
   riemannianDiskArea_reparametrize g hu diskReflection diskReflection_lipschitz
     (by simpa using diskReflection_lipschitz)
 
-omit [FiniteDimensional ℝ E] [T3Space M] in
-theorem riemannianArea_comp_conj_of_contMDiffOn (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [T3Space M] in
+theorem riemannianArea_comp_conj_of_contMDiffOn (g : SmoothRiemannianMetric I M)
     {U : ℂ → M} {N : Set ℂ} (hN : IsOpen N) (hDN : Metric.closedBall (0 : ℂ) 1 ⊆ N)
-    (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U N) :
+    (hU : ContMDiffOn 𝓘(ℝ, ℂ) I ∞ U N) :
     riemannianArea g (U ∘ conj) (Metric.closedBall (0 : ℂ) 1) =
       riemannianArea g U (Metric.closedBall (0 : ℂ) 1) := by
-  have hdiff : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (conj z) :=
+  have hdiff : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, MDifferentiableAt 𝓘(ℝ, ℂ) I U (conj z) :=
     fun z hz => (hU.contMDiffAt (hN.mem_nhds (hDN (by
       simpa only [Metric.mem_closedBall, dist_zero_right, Complex.norm_conj] using hz)))).mdifferentiableAt
       (by simp)

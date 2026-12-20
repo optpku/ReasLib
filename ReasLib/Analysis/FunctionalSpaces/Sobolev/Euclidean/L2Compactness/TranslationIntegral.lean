@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/abenenson/rellich-kondrachov
+-/
+
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Approximation
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.Translation
 import Mathlib.MeasureTheory.Integral.Bochner.Basic

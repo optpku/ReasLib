@@ -1,63 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.Normed.Operator.NormedSpace
-
-noncomputable section
-open Set Filter MeasureTheory
-open scoped ENNReal Topology
-
-namespace DeGiorgi
-open DifferentialGeometry.Analysis.Sobolev.Euclidean
-
-variable {d : ℕ}
-local notation "V" => EuclideanSpace ℝ (Fin d)
-
-theorem MemW1pWitness.weakGrad_ae_eq_smoothGradField
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {u : V → ℝ} {Ω : Set V} (hΩ : IsOpen Ω)
-    (hu : MemW1pWitness p u Ω) (hc : ContDiffOn ℝ 1 u Ω) :
-    hu.weakGrad =ᵐ[volume.restrict Ω] smoothGradField u := by
-  have hcomp (j : Fin d) : (fun x => hu.weakGrad x j) =ᵐ[volume.restrict Ω]
-      (fun x => fderiv ℝ u x (EuclideanSpace.single j 1)) := by
-    let D := fun x => fderiv ℝ u x (EuclideanSpace.single j 1)
-    have hDc : ContinuousOn D Ω :=
-      (hc.continuousOn_fderiv_of_isOpen hΩ le_rfl).clm_apply continuousOn_const
-    have hGl : LocallyIntegrableOn (fun x => hu.weakGrad x j) Ω volume :=
-      locallyIntegrableOn_of_locallyIntegrable_restrict
-        ((hu.weakGrad_component_memLp j).locallyIntegrable hp)
-    have hDl : LocallyIntegrableOn D Ω volume := hDc.locallyIntegrableOn hΩ.measurableSet
-    have htest := hasWeakPartialDeriv_of_contDiffOn hΩ hc j
-    have hzero : ∀ᵐ x ∂volume, x ∈ Ω → hu.weakGrad x j - D x = 0 := by
-      apply hΩ.ae_eq_zero_of_integral_contDiff_smul_eq_zero (hGl.sub hDl)
-      intro φ hφ hφc hφs
-      have h₁ := hu.isWeakGrad j φ hφ hφc hφs
-      have h₂ := htest φ hφ hφc hφs
-      have hI {f : V → ℝ} (hf : LocallyIntegrableOn f Ω volume) :
-          Integrable (fun x => φ x * f x) volume := by
-        have hi : IntegrableOn (fun x => φ x * f x) (tsupport φ) := by
-          simpa only [mul_comm] using
-            (hf.integrableOn_compact_subset hφs hφc).mul_continuousOn hφ.continuous.continuousOn hφc
-        exact (integrableOn_iff_integrable_of_support_subset
-          ((Function.support_mul_subset_left φ f).trans (subset_tsupport φ))).mp hi
-      have hset (f : V → ℝ) : (∫ x in Ω, f x * φ x) = ∫ x, φ x * f x := by
-        rw [setIntegral_eq_integral_of_forall_compl_eq_zero]
-        · exact integral_congr_ae (Eventually.of_forall fun x => mul_comm _ _)
-        · intro x hx
-          rw [image_eq_zero_of_notMem_tsupport (fun ht => hx (hφs ht)), mul_zero]
-      rw [hset] at h₁ h₂
-      change (∫ x, φ x * (hu.weakGrad x j - D x)) = 0
-      simp_rw [mul_sub]
-      rw [integral_sub (hI hGl) (hI hDl)]
-      linarith
-    rw [Filter.EventuallyEq, ae_restrict_iff' hΩ.measurableSet]
-    exact hzero.mono fun x hx hxm => sub_eq_zero.mp (hx hxm)
-  filter_upwards [ae_all_iff.mpr hcomp] with x hx
-  ext j
-  exact hx j
-
-end DeGiorgi
-
-end
-
 noncomputable section
 
 open Set Filter MeasureTheory

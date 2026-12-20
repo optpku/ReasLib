@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,8 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import ReasLib.AlgebraicGeometry.FormalSpectrum.WeakIdealCompletion.Stages
-public import ReasLib.AlgebraicGeometry.FormalSpectrum.StageFactorization
-public import ReasLib.AlgebraicGeometry.FormalAlgebraicSpace.Morphism.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.QuasiCompact
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 
 /-!
 # Formal spectra of completed quotients

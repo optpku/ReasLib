@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.RingTheory.DividedPowers.Envelope.Crystalline
-public import ReasLib.RingTheory.AdicCompletion.Quotient.Ideal
+public import ReasLib.RingTheory.DividedPowers.Envelope.Completion
+public import ReasLib.RingTheory.DividedPowers.CrystallineCompletion
+public import ReasLib.RingTheory.AdicCompletion.Congruence
 public import Mathlib.RingTheory.Smooth.Basic
 public import Mathlib.Algebra.MvPolynomial.CommRing
 

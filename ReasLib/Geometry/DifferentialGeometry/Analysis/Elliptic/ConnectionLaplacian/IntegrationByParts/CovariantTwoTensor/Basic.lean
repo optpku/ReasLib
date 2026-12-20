@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.SecondOrder.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
@@ -17,9 +23,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
     CovariantDerivative
@@ -262,8 +266,8 @@ lemma divergence_g_eq_smoothOrthoFrame_trace
     rw [hHb_apply]
   · refine Finset.sum_congr rfl (fun m _ => ?_)
     refine Finset.sum_congr rfl (fun n _ => ?_)
-    rw [hHb_apply, chartBasisVecFiber_self (I := I) b m,
-      chartBasisVecFiber_self (I := I) b n, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
+    rw [hHb_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) b m,
+      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) b n, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
       DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in

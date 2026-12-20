@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.PathLinearization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
@@ -133,7 +139,7 @@ lemma ccTensorBilin_sub_two (g₀ : SmoothRiemannianMetric I M)
 end NormedVelocitySecondCovGrad
 
 private lemma zero_mem_metricPerturbationPathDomain' {δ δ' : ℝ} (hδ'_lt : δ' < 1) :
-    (0 : ℝ) ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') := by
+    (0 : ℝ) ∈ metricPerturbationPathDomain δ δ' := by
   change |1 - (0 : ℝ)| * δ' + |(0 : ℝ)| * δ < 1
   rw [sub_zero, abs_one, abs_zero, one_mul, zero_mul, add_zero]
   exact hδ'_lt
@@ -163,16 +169,6 @@ private lemma ccTensorBilin_smul_c (g : SmoothRiemannianMetric I M) (c : ℝ)
     unfold ccTensorModel
     rw [hmulti, Tensor0SBundle.Tensor0SSpace.toModel_smul]
   rw [hmodel, smul_apply, smul_eq_mul]
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma iteratedCovGrad_smul_c (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -287,9 +283,9 @@ private lemma koszulPair_eq_smul_dual_linearizedKoszul
       ((0 : ℝ) - s) • dualToCotangent (I := I)
         (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
           (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) b (Yf b) (Zf b)) := by
-  have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hsmem : s ∈ metricPerturbationPathDomain δ δ' :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt (Set.mem_Icc_of_Ioo hs)
-  have h0mem : (0 : ℝ) ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have h0mem : (0 : ℝ) ∈ metricPerturbationPathDomain δ δ' :=
     zero_mem_metricPerturbationPathDomain' hδ'_lt
   have hcd := connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
     (s₀ := s) (s := 0) hsmem h0mem b (Yf b) (Zf b)
@@ -553,9 +549,9 @@ private theorem cotangentCov_linearizedKoszul_eval
                 ![ζ, Z x, (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                     (fun b => Y b) x (X x)]) := by
   classical
-  have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hsmem : s ∈ metricPerturbationPathDomain δ δ' :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt (Set.mem_Icc_of_Ioo hs)
-  have h0mem : (0 : ℝ) ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have h0mem : (0 : ℝ) ∈ metricPerturbationPathDomain δ δ' :=
     zero_mem_metricPerturbationPathDomain' hδ'_lt
   have hsne : (0 : ℝ) - s ≠ 0 := by
     have h0 : (0 : ℝ) - s < 0 := by linarith [hs.1]
@@ -600,7 +596,7 @@ private theorem cotangentCov_linearizedKoszul_eval
   rw [hθ₀, hsc, smul_apply, smul_apply, smul_eq_mul]
   rw [h996]
   simp_rw [unitEvalSection_eval_eq_unitModelTangent]
-  simp_rw [iteratedCovGrad_smul_c, covGrad_smul, unitModelTangent_smul_gen]
+  simp_rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, covGrad_smul, unitModelTangent_smul_gen]
   field_simp
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -817,9 +813,9 @@ private lemma lkc_eq_endpoint_flat
           (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) b u ζ)).toLinearMap := by
   classical
-  have h1mem : (1 : ℝ) ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have h1mem : (1 : ℝ) ∈ metricPerturbationPathDomain δ δ' :=
     one_mem_metricPerturbationPathDomain hδ_lt
-  have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hsmem : s ∈ metricPerturbationPathDomain δ δ' :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt (Set.mem_Icc_of_Ioo hs)
   have hne : (1 : ℝ) - s ≠ 0 := sub_ne_zero.mpr (ne_of_gt hs.2)
   ext z

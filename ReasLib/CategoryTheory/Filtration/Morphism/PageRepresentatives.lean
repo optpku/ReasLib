@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -10,7 +17,7 @@ public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Abelian.CommSq
 public import Mathlib.CategoryTheory.Subobject.Lattice
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Filtration.Category
+public import ReasLib.CategoryTheory.Filtration.Object
 public import ReasLib.CategoryTheory.Subobject.Quotient.Intersection
 
 /-!
@@ -23,59 +30,59 @@ filtered complex obtains its page representatives by applying them to consecutiv
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory CategoryTheory.Limits Opposite
 
 noncomputable section
 
 universe u v
 
 namespace CategoryTheory
-namespace DecreasingFilteredObject.Hom
+namespace FilteredObject.Hom
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable {X Y : DecreasingFilteredObject C}
+variable {X Y : FilteredObject C ℤᵒᵖ}
 
 /-- The page-`r` cycle representative of a filtered morphism `f : X ⟶ Y` at filtration index
-`p`: `(X.filtration.stage p ⊓ (Subobject.pullback f.hom).obj
-(Y.filtration.stage (p + r))) ⊔ X.filtration.stage (p + 1)`. -/
+`p`: `(X.subobject (op p) ⊓ (Subobject.pullback f.hom).obj
+(Y.subobject (op (p + r)))) ⊔ X.subobject (op (p + 1))`. -/
 @[stacks 012F "cycle representative of a filtered morphism"]
-def cycleRepresentative (f : X ⟶ Y) (r : ℕ) (p : ℤ) : Subobject X.obj :=
-  (X.filtration.stage p ⊓
-      (Subobject.pullback f.hom).obj (Y.filtration.stage (p + r))) ⊔
-    X.filtration.stage (p + 1)
+def cycleRepresentative (f : X ⟶ Y) (r : ℕ) (p : ℤ) : Subobject X.X :=
+  (X.subobject (op p) ⊓
+      (Subobject.pullback f.hom).obj (Y.subobject (op (p + r)))) ⊔
+    X.subobject (op (p + 1))
 
 /-- The page-`r` boundary representative of a filtered morphism `f : X ⟶ Y` at filtration
-index `p`: `(Y.filtration.stage p ⊓ imageSubobject
-((X.filtration.stage (p - r + 1)).arrow ≫ f.hom)) ⊔ Y.filtration.stage (p + 1)`. -/
+index `p`: `(Y.subobject (op p) ⊓ imageSubobject
+(X.filtration.ι.app (op (p - r + 1)) ≫ f.hom)) ⊔ Y.subobject (op (p + 1))`. -/
 @[stacks 012F "boundary representative of a filtered morphism"]
-def boundaryRepresentative (f : X ⟶ Y) (r : ℕ) (p : ℤ) : Subobject Y.obj :=
-  (Y.filtration.stage p ⊓
+def boundaryRepresentative (f : X ⟶ Y) (r : ℕ) (p : ℤ) : Subobject Y.X :=
+  (Y.subobject (op p) ⊓
       imageSubobject
-        ((X.filtration.stage (p - r + 1)).arrow ≫ f.hom)) ⊔
-    Y.filtration.stage (p + 1)
+        (X.filtration.ι.app (op (p - r + 1)) ≫ f.hom)) ⊔
+    Y.subobject (op (p + 1))
 
 /-- The intrinsic cycle representative `f.kernelRepresentative p`. -/
 @[stacks 012F "intrinsic cycle representative of a filtered morphism"]
-def kernelRepresentative (f : X ⟶ Y) (p : ℤ) : Subobject X.obj :=
-  (kernelSubobject f.hom ⊓ X.filtration.stage p) ⊔ X.filtration.stage (p + 1)
+def kernelRepresentative (f : X ⟶ Y) (p : ℤ) : Subobject X.X :=
+  (kernelSubobject f.hom ⊓ X.subobject (op p)) ⊔ X.subobject (op (p + 1))
 
 /-- The intrinsic boundary representative `f.imageRepresentative p`. -/
 @[stacks 012F "intrinsic boundary representative of a filtered morphism"]
-def imageRepresentative (f : X ⟶ Y) (p : ℤ) : Subobject Y.obj :=
-  (imageSubobject f.hom ⊓ Y.filtration.stage p) ⊔ Y.filtration.stage (p + 1)
+def imageRepresentative (f : X ⟶ Y) (p : ℤ) : Subobject Y.X :=
+  (imageSubobject f.hom ⊓ Y.subobject (op p)) ⊔ Y.subobject (op (p + 1))
 
 /-! ## Finite-page representatives of a composable pair -/
 
 namespace Page
 
-variable {X0 X1 X2 X3 Y0 Y1 Y2 Y3 Z0 Z1 Z2 : DecreasingFilteredObject C}
+variable {X0 X1 X2 X3 Y0 Y1 Y2 Y3 Z0 Z1 Z2 : FilteredObject C ℤᵒᵖ}
 
 /-- The strict part of the page-`r` cycle representative of `f`, before adjoining the
 filtration-negligible summand in degree `p + 1`. -/
 @[stacks 012F "strict cycle representative of a filtered morphism"]
-def strictCycle (f : X0 ⟶ X1) (r : ℕ) (p : ℤ) : Subobject X0.obj :=
-  X0.filtration.stage p ⊓
-    (Subobject.pullback f.hom).obj (X1.filtration.stage (p + r))
+def strictCycle (f : X0 ⟶ X1) (r : ℕ) (p : ℤ) : Subobject X0.X :=
+  X0.subobject (op p) ⊓
+    (Subobject.pullback f.hom).obj (X1.subobject (op (p + r)))
 
 /-- The page quotient attached to a composable pair `f, g`, represented as the quotient of the
 cycle representative of `g` by its intersection with the boundary representative of `f`. -/
@@ -107,7 +114,7 @@ namespace Cycle
 factorization certificate. -/
 @[stacks 012F "map of strict finite-page cycle representatives"]
 noncomputable def mapOf
-    {f : X0 ⟶ X1} {g : Y0 ⟶ Y1} (a : X0.obj ⟶ Y0.obj)
+    {f : X0 ⟶ X1} {g : Y0 ⟶ Y1} (a : X0.X ⟶ Y0.X)
     (h_factors : (strictCycle g r p).Factors ((strictCycle f r p).arrow ≫ a)) :
     (strictCycle f r p : C) ⟶ (strictCycle g r p : C) :=
   (strictCycle g r p).factorThru ((strictCycle f r p).arrow ≫ a) h_factors
@@ -123,8 +130,8 @@ an explicit input, so the resulting non-Prop datum does not depend on a deferred
 noncomputable def map
     {f0 : X0 ⟶ X1} {f1 : X1 ⟶ X2} {g0 : Y0 ⟶ Y1} {g1 : Y1 ⟶ Y2}
     (intersection :
-      ((f0.boundaryRepresentative r p ⊓ f1.cycleRepresentative r p : Subobject X1.obj) : C) ⟶
-        ((g0.boundaryRepresentative r p ⊓ g1.cycleRepresentative r p : Subobject Y1.obj) : C))
+      ((f0.boundaryRepresentative r p ⊓ f1.cycleRepresentative r p : Subobject X1.X) : C) ⟶
+        ((g0.boundaryRepresentative r p ⊓ g1.cycleRepresentative r p : Subobject Y1.X) : C))
     (cycle : (f1.cycleRepresentative r p : C) ⟶ (g1.cycleRepresentative r p : C))
     (h_comm :
       Subobject.ofLE (f0.boundaryRepresentative r p ⊓ f1.cycleRepresentative r p)
@@ -146,10 +153,6 @@ def IsInduced
     cycle ≫ (g1.cycleRepresentative r p).arrow =
       (f1.cycleRepresentative r p).arrow ≫ a.hom ∧
       Subobject.IntersectionQuotient.IsInduced cycle γ
-
-namespace IsInduced
-
-end IsInduced
 
 end Map
 
@@ -178,10 +181,6 @@ def IsRepresented
     strictCycleToQuotient f0 f1 r p ≫ δ =
       strictMapOf h_factors ≫ strictCycleToQuotient f1 f2 r (p + r)
 
-namespace IsRepresented
-
-end IsRepresented
-
 end Differential
 
 end Page
@@ -193,16 +192,8 @@ variable [LocallySmall.{v} C] [WellPowered.{v} C] [HasWidePullbacks.{v} C]
 /-- The eventual cycle representative, characterized as the infimum of all finite cycle
 representatives. -/
 @[stacks 012I "canonical eventual cycle representative"]
-noncomputable def eventualCycleRepresentative (f : X ⟶ Y) (p : ℤ) : Subobject X.obj :=
+noncomputable def eventualCycleRepresentative (f : X ⟶ Y) (p : ℤ) : Subobject X.X :=
   Subobject.sInf.{v} (Set.range fun r : ℕ ↦ f.cycleRepresentative r p)
-
-namespace Representative
-
-namespace Cycle
-
-end Cycle
-
-end Representative
 
 end CycleLimitRepresentatives
 
@@ -213,19 +204,11 @@ variable [LocallySmall.{v} C] [WellPowered.{v} C] [HasCoproducts.{v} C]
 /-- The eventual boundary representative, characterized as the supremum of all finite boundary
 representatives. -/
 @[stacks 012I "canonical eventual boundary representative"]
-noncomputable def eventualBoundaryRepresentative (f : X ⟶ Y) (p : ℤ) : Subobject Y.obj :=
+noncomputable def eventualBoundaryRepresentative (f : X ⟶ Y) (p : ℤ) : Subobject Y.X :=
   Subobject.sSup.{v} (Set.range fun r : ℕ ↦ f.boundaryRepresentative r p)
-
-namespace Representative
-
-namespace Boundary
-
-end Boundary
-
-end Representative
 
 end BoundaryLimitRepresentatives
 
-end DecreasingFilteredObject.Hom
+end FilteredObject.Hom
 
 end CategoryTheory

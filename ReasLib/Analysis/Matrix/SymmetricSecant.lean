@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -65,12 +66,6 @@ theorem symmetricSecantCorrection_mulVec
   field_simp [hzz]
   ring
 
-/-- The dot product of the Euclidean entry vectors of `A` and `B` is `Tr(Aᵀ B)`. -/
-private theorem frobeniusEuclidean_dotProduct_eq_trace (A B : Matrix ι ι ℝ) :
-    dotProduct (frobeniusEuclidean A).ofLp (frobeniusEuclidean B).ofLp =
-      (A.transpose * B).trace := by
-  rw [trace_transpose_mul_eq_sum_entrywise_mul]
-  simp [dotProduct, Fintype.sum_prod_type, frobeniusEuclidean_apply]
 
 /-- A symmetric matrix killing `z` is Frobenius-orthogonal to the symmetric secant
 correction for `r` and `z`. -/
@@ -166,15 +161,10 @@ theorem symmetricSecantCorrection_frobenius_le
             rw [hCz, hPz]
       _ = 0 := by
             simp
-  have hOrth :
-      dotProduct (frobeniusEuclidean P).ofLp (frobeniusEuclidean D).ofLp = 0 := by
-    -- The mixed Frobenius term is exactly the trace certificate from the previous lemma.
-    simpa [P, frobeniusEuclidean_dotProduct_eq_trace] using
-      symmetricSecantCorrection_trace_mul_eq_zero (r := r) (z := z) hD hDz
   have hInner :
       inner ℝ (frobeniusEuclidean P) (frobeniusEuclidean D) = 0 := by
-    rw [EuclideanSpace.inner_eq_star_dotProduct]
-    simpa [dotProduct_comm] using hOrth
+    rw [inner_frobeniusEuclidean_eq_trace]
+    exact symmetricSecantCorrection_trace_mul_eq_zero (r := r) (z := z) hD hDz
   have hVecAdd :
       frobeniusEuclidean (P + D) = frobeniusEuclidean P + frobeniusEuclidean D := by
     -- Entry vectorization is linear in the matrix argument.

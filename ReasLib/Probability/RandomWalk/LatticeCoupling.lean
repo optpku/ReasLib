@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -227,7 +228,7 @@ private lemma coalescentDiagonalDifferenceRow_eq_absorbZeroRow
       have hcompl_zero :
           discreteMatrixKernel (independentCoalescentMatrix p) (x, x)
             ({s : LatticePoint d × LatticePoint d | s.1 = s.2}ᶜ) = 0 := by
-        simpa [offDiag, Set.compl_setOf, not_not] using hOff
+        simpa [offDiag, Set.compl_ofPred, not_not] using hOff
       calc
         discreteMatrixKernel (independentCoalescentMatrix p) (x, x)
             {s : LatticePoint d × LatticePoint d | s.1 = s.2} =
@@ -243,7 +244,7 @@ private lemma coalescentDiagonalDifferenceRow_eq_absorbZeroRow
           {s : LatticePoint d × LatticePoint d | s.1 = s.2} = 1 := hDiag
       _ = discreteMatrixKernel (Absorption.stepMatrix 0 q) 0
             ({0} : Set (LatticePoint d)) := by
-              rw [discreteMatrixKernel_apply_singleton, Absorption.stepMatrix_apply_at, if_pos rfl]
+              rw [discreteMatrixKernel_apply_singleton, Absorption.stepMatrix_apply_at, ite_eq_left rfl]
   · have hsubset :
         (fun s : LatticePoint d × LatticePoint d ↦ s.1 - s.2) ⁻¹' ({w} : Set (LatticePoint d)) ⊆
           {s : LatticePoint d × LatticePoint d | s.1 ≠ s.2} := by

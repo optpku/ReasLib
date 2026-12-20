@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Real.FiniteSum
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.RemainderLadder
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
 
@@ -33,6 +40,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem operatorFieldApplicationPerIdxL2 (g₀ : SmoothRiemannianMetric I M) (b₀ s₀ q : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (Φ : SmoothCcTensor g₀ b₀ s₀) (W : SmoothCcTensor g₀ 0 b₀) (Λ : ℕ → ℝ),
@@ -44,7 +52,7 @@ theorem operatorFieldApplicationPerIdxL2 (g₀ : SmoothRiemannianMetric I M) (b�
           C * ∑ i ∈ Finset.range (q + 1), Λ i ^ 2 *
             ∑ l ∈ Finset.range (q + 1 - i),
               ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2 := by
-  refine ⟨operatorFieldApplicationGdiag (E := E) q, operatorFieldApplicationGdiag_nonneg (E := E) q, ?_⟩
+  refine ⟨diagonalGridGrowthFactor (E := E) q, diagonalGridGrowthFactor_nonneg (E := E) q, ?_⟩
   intro Φ W Λ hsup
   exact app_jet_sq_le (I := I) (M := M) g₀ b₀ s₀ q Φ W (fun i => Λ i ^ 2)
     (fun i _ => sq_nonneg (Λ i)) (fun i _ x => hsup i x)
@@ -65,8 +73,7 @@ theorem iteratedCovGradWinShift (g : SmoothRiemannianMetric I M) (r s m p : ℕ)
       ∑ l ∈ Finset.range (p + 1),
         ‖iteratedCovGrad (I := I) g r s (m + l) Ψ‖ ^ 2 from
     Finset.sum_congr rfl (fun l _ => by
-      rw [DifferentialGeometry.Integral.Connection.iteratedCovGrad_norm_comp
-        (I := I) (M := M) g r s m l Ψ])]
+      rw [Analysis.Sobolev.norm_iteratedCovGrad_comp g r s m l Ψ])]
   set f : ℕ → ℝ := fun j => ‖iteratedCovGrad (I := I) g r s j Ψ‖ ^ 2 with hf_def
   have hinj : ∀ l₁ ∈ Finset.range (p + 1), ∀ l₂ ∈ Finset.range (p + 1),
       m + l₁ = m + l₂ → l₁ = l₂ := fun l₁ _ l₂ _ h => by omega
@@ -82,22 +89,6 @@ theorem iteratedCovGradWinShift (g : SmoothRiemannianMetric I M) (r s m p : ℕ)
         (Finset.sum_image hinj).symm
     _ ≤ ∑ j ∈ Finset.range (p + m + 1), f j :=
         Finset.sum_le_sum_of_subset_of_nonneg himg (fun _ _ _ => sq_nonneg _)
-
-theorem sqrtAdd2 (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    Real.sqrt (x + y) ≤ Real.sqrt x + Real.sqrt y :=
-  _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.sqrt_add_le_sqrt_add_sqrt hx hy
-
-theorem sqrtFinSum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
-    (hf : ∀ i, 0 ≤ f i) :
-    Real.sqrt (∑ i ∈ s, f i) ≤ ∑ i ∈ s, Real.sqrt (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha]
-      refine le_trans (sqrtAdd2 _ _ (hf a)
-        (Finset.sum_nonneg (fun i _ => hf i))) ?_
-      exact add_le_add le_rfl ih
 
 private theorem c2SupJet (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
@@ -150,8 +141,7 @@ private theorem c2SupJet (hDim : Module.finrank ℝ E = 3)
         Kc (i + j) * (1 + J (i + 2)) := by
     intro j hj
     rw [Finset.mem_range] at hj
-    rw [DifferentialGeometry.Integral.Connection.iteratedCovGrad_norm_comp
-      (I := I) (M := M) g (2 + 2) 2 i j C₂]
+    rw [Analysis.Sobolev.norm_iteratedCovGrad_comp g (2 + 2) 2 i j C₂]
     refine (htower T hT hδ0 hδ_le hδg hδZ (i + j)).trans ?_
     refine mul_le_mul_of_nonneg_left ?_ (hKc_nn (i + j))
     have := hJ_mono (a := i + j) (b := i + 2) (by omega)
@@ -332,13 +322,13 @@ theorem secondOrderAction_perIndex_linear_bound (hDim : Module.finrank ℝ E = 3
     exact hs
   refine hroot.trans ?_
   refine mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _)
-  refine le_trans (sqrtAdd2 _ _ hbase_nn hsum_nn) ?_
+  refine le_trans (Real.sqrt_add_le_add_sqrt _ _ hbase_nn hsum_nn) ?_
   have hbase : Real.sqrt (Cδ ^ 2 * J q) = Cδ * Real.sqrt (J q) := by
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hCδ]
   rw [hbase]
   refine add_le_add le_rfl ?_
-  refine le_trans (sqrtFinSum (Finset.Icc 1 q)
-    (fun i => K i * (1 + J i) * J (q - i)) hterm_nn) ?_
+  refine le_trans (Real.sqrt_sum_le_sum_sqrt (Finset.Icc 1 q)
+    (fun i => K i * (1 + J i) * J (q - i)) (fun i _ => hterm_nn i)) ?_
   refine Finset.sum_le_sum (fun i _ => ?_)
   have h1 : Real.sqrt (K i * (1 + J i) * J (q - i)) =
       Real.sqrt (K i) * Real.sqrt (1 + J i) * Real.sqrt (J (q - i)) := by

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskBoundaryIntegral
 import ReasLib.Geometry.DifferentialGeometry.Topology.StandardModel
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RicciPullback
@@ -5,6 +11,9 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTranspo
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
@@ -214,38 +223,32 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [IsManifold 𝓘(ℝ, E) ∞ A] in
 theorem diskExtension_comp_diffeomorph (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
     (u : SmoothDisk (I := I) (Q := Q)) :
-    diskExtension (SmoothDisk.compDiffeomorph Φ u).map =
-      fun z => Φ (diskExtension u.map z) := by
-  funext z
-  by_cases hz : z ∈ Metric.closedBall (0 : ℂ) 1
-  · rw [diskExtension, dite_eq_left hz, diskExtension, dite_eq_left hz]
-    rfl
-  · rw [diskExtension, dite_eq_right hz, diskExtension, dite_eq_right hz]
-    rfl
+    Geometry.diskExtension (SmoothDisk.compDiffeomorph Φ u).map =
+      fun z => Φ (Geometry.diskExtension u.map z) := by
+  rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [IsManifold 𝓘(ℝ, E) ∞ A] in
 theorem SmoothDisk.differential_comp_diffeomorph (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
-    (u : SmoothDisk (I := I) (Q := Q)) (z : Disk) (X : ℂ) :
+    (u : SmoothDisk (I := I) (Q := Q)) (z : closedDisk) (X : ℂ) :
     (SmoothDisk.compDiffeomorph Φ u).differential z X =
       mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (u.map z) (u.differential z X) := by
   have hL : (SmoothDisk.compDiffeomorph Φ u).differential z X =
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
-        (diskExtension (SmoothDisk.compDiffeomorph Φ u).map)
+        (Geometry.diskExtension (SmoothDisk.compDiffeomorph Φ u).map)
         (Metric.closedBall (0 : ℂ) 1) (z : ℂ) X := rfl
   have hR : u.differential z X =
-      mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
+      mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map)
         (Metric.closedBall (0 : ℂ) 1) (z : ℂ) X := rfl
   rw [hL, hR, diskExtension_comp_diffeomorph]
   have hcomp := mfderiv_comp_mfderivWithin_of_eq (s := Metric.closedBall (0 : ℂ) 1)
-    (f := diskExtension u.map) (g := (Φ : Q → A)) (y := u.map z)
+    (f := Geometry.diskExtension u.map) (g := (Φ : Q → A)) (y := u.map z)
     (Φ.contMDiff.contMDiffAt.mdifferentiableAt (by simp))
     ((u.contMDiffOn_extension (z : ℂ) z.property).mdifferentiableWithinAt (by simp))
     (disk_uniqueDiffWithinAt z).uniqueMDiffWithinAt
-    (diskExtension_coe u.map z)
+    (Geometry.diskExtension_coe u.map z)
   simp only [Function.comp_def] at hcomp ⊢
   rw [hcomp]
   rfl
-
 
 theorem SmoothDisk.inner_pullback_comp_diffeomorph [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q) (p : Q)
@@ -259,7 +262,7 @@ theorem SmoothDisk.inner_pullback_comp_diffeomorph [T2Space A]
 
 theorem SmoothDisk.inner_comp_diffeomorph [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
-    (u : SmoothDisk (I := I) (Q := Q)) (z : Disk) (X Y : ℂ) :
+    (u : SmoothDisk (I := I) (Q := Q)) (z : closedDisk) (X Y : ℂ) :
     (Diffeomorph.pullbackMetricCross g Φ.symm).inner
         ((SmoothDisk.compDiffeomorph Φ u).map z)
         ((SmoothDisk.compDiffeomorph Φ u).differential z X)
@@ -272,7 +275,7 @@ theorem SmoothDisk.inner_comp_diffeomorph [T2Space A]
 
 theorem SmoothDisk.conformalFactor_comp_diffeomorph [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
-    (u : SmoothDisk (I := I) (Q := Q)) (z : Disk) :
+    (u : SmoothDisk (I := I) (Q := Q)) (z : closedDisk) :
     (SmoothDisk.compDiffeomorph Φ u).conformalFactor
         (Diffeomorph.pullbackMetricCross g Φ.symm) z = u.conformalFactor g z := by
   rw [SmoothDisk.conformalFactor, SmoothDisk.conformalFactor, SmoothDisk.inner_comp_diffeomorph]
@@ -300,7 +303,6 @@ theorem sectionalCurvature_pullbackMetricCross [I.Boundaryless] [T2Space Q] [T2S
   rw [DifferentialGeometry.Geometry.Curvature.metricRm04Standard_pullbackCross]
   simp only [Diffeomorph.pullbackMetricCross_inner]
 
-
 theorem sectionalCurvature_pullbackMetricCross_comp [I.Boundaryless] [T2Space Q] [T2Space A]
     (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
     (x : Q) (v w : TangentSpace I x) :
@@ -320,7 +322,7 @@ theorem sectionalCurvature_pullbackMetricCross_comp [I.Boundaryless] [T2Space Q]
 
 theorem SmoothDisk.sectionalDensity_comp_diffeomorph [I.Boundaryless] [T2Space Q] [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
-    (u : SmoothDisk (I := I) (Q := Q)) (z : Disk) :
+    (u : SmoothDisk (I := I) (Q := Q)) (z : closedDisk) :
     (SmoothDisk.compDiffeomorph Φ u).sectionalDensity
         (Diffeomorph.pullbackMetricCross g Φ.symm) z = u.sectionalDensity g z := by
   rw [SmoothDisk.sectionalDensity, SmoothDisk.sectionalDensity,
@@ -333,10 +335,9 @@ theorem SmoothDisk.sectionalDensity_comp_diffeomorph [I.Boundaryless] [T2Space Q
       (u.differential z 1) (u.differential z Complex.I)
   · rw [ite_eq_right hpos, ite_eq_right hpos]
 
-
 theorem SmoothDisk.inwardConormal_comp_diffeomorph [T2Space A]
     (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A) (g : SmoothRiemannianMetric I Q)
-    (u : SmoothDisk (I := I) (Q := Q)) (z : Disk) :
+    (u : SmoothDisk (I := I) (Q := Q)) (z : closedDisk) :
     (SmoothDisk.compDiffeomorph Φ u).inwardConormal
         (Diffeomorph.pullbackMetricCross g Φ.symm) z =
       mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (u.map z) (u.inwardConormal g z) := by
@@ -366,7 +367,7 @@ theorem disk_curvature_inequality_of_standardModelCopy
     (himm' : ∀ x, loopVelocity (I := 𝓘(ℝ, E)) γ'.toContinuousLoop x ≠ 0)
     (htrace' : ∀ theta, (SmoothDisk.compDiffeomorph c.equiv u).map (diskBoundary theta) =
       γ' (sigma.map theta))
-    (hnonconstant' : ¬ ∃ q : c.Q, ∀ z : Disk, (SmoothDisk.compDiffeomorph c.equiv u).map z = q)
+    (hnonconstant' : ¬ ∃ q : c.Q, ∀ z : closedDisk, (SmoothDisk.compDiffeomorph c.equiv u).map z = q)
     (hconformal' : (SmoothDisk.compDiffeomorph c.equiv u).IsConformal
       (Diffeomorph.pullbackMetricCross g c.equiv.symm))
     (hharmonic' : (SmoothDisk.compDiffeomorph c.equiv u).IsHarmonic
@@ -374,23 +375,19 @@ theorem disk_curvature_inequality_of_standardModelCopy
     (hbd : ∀ x : ℝ, (SmoothDisk.compDiffeomorph c.equiv u).boundaryCurvatureDensity
         (Diffeomorph.pullbackMetricCross g c.equiv.symm) γ' sigma htrace' x =
       u.boundaryCurvatureDensity g γ sigma htrace x) :
-    IntegrableOn (diskExtension (u.sectionalDensity g)) (Metric.closedBall (0 : ℂ) 1) ∧
+    IntegrableOn (Geometry.diskExtension (u.sectionalDensity g)) (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryCurvatureDensity g γ sigma htrace) volume 0 1 ∧
       2 * Real.pi ≤
-        (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension (u.sectionalDensity g) z) +
+        (∫ z in Metric.closedBall (0 : ℂ) 1, Geometry.diskExtension (u.sectionalDensity g) z) +
         ∫ x in (0 : ℝ)..1, u.boundaryCurvatureDensity g γ sigma htrace x := by
   let _ := hdim
   let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q := Diffeomorph.pullbackMetricCross g c.equiv.symm
   let u' : SmoothDisk (I := 𝓘(ℝ, E)) (Q := c.Q) := SmoothDisk.compDiffeomorph c.equiv u
   obtain ⟨hint1, hint2, hineq⟩ := SmoothDisk.curvature_inequality_standardModel g' u'
     hnonconstant' hconformal' hharmonic' γ' hγ' himm' sigma htrace'
-  have hsd : diskExtension (u'.sectionalDensity g') = diskExtension (u.sectionalDensity g) := by
-    funext z
-    by_cases hz : z ∈ Metric.closedBall (0 : ℂ) 1
-    · rw [diskExtension, dite_eq_left hz, diskExtension, dite_eq_left hz]
-      exact SmoothDisk.sectionalDensity_comp_diffeomorph c.equiv g u ⟨z, hz⟩
-    · rw [diskExtension, dite_eq_right hz, diskExtension, dite_eq_right hz]
-      exact SmoothDisk.sectionalDensity_comp_diffeomorph c.equiv g u diskCenter
+  have hsd : Geometry.diskExtension (u'.sectionalDensity g') = Geometry.diskExtension (u.sectionalDensity g) := by
+    exact funext fun z => SmoothDisk.sectionalDensity_comp_diffeomorph c.equiv g u
+      (Geometry.diskRetraction z)
   refine ⟨?_, ?_, ?_⟩
   · rw [← hsd]
     exact hint1
@@ -573,16 +570,16 @@ theorem SmoothDisk.isHarmonic_comp_diffeomorph [I.Boundaryless] [T2Space Q] [T2S
   have hnat := diskLocalTension_natCrossAt (g := g) (Φ := Φ) (F := G) hGsm
   have hfun : (fun w => Φ (G w)) = F.map := funext fun w => Φ.apply_symm_apply (F.map w)
   rw [hfun] at hnat
-  have hagrees : EqOn G (diskExtension u.map) (F.domain ∩ Metric.closedBall (0 : ℂ) 1) := by
+  have hagrees : EqOn G (Geometry.diskExtension u.map) (F.domain ∩ Metric.closedBall (0 : ℂ) 1) := by
     intro w hw
     obtain ⟨hwd, hwb⟩ := hw
     have hFw : F.map w = Φ (u.map ⟨w, hwb⟩) := by
-      have h1 : F.map w = diskExtension (SmoothDisk.compDiffeomorph Φ u).map w :=
+      have h1 : F.map w = Geometry.diskExtension (SmoothDisk.compDiffeomorph Φ u).map w :=
         F.agrees ⟨hwd, hwb⟩
-      rw [h1, diskExtension, dite_eq_left hwb, SmoothDisk.comp_diffeomorph_map]
-    change Φ.symm (F.map w) = diskExtension u.map w
+      rw [h1, Geometry.diskExtension_of_mem _ hwb, SmoothDisk.comp_diffeomorph_map]
+    change Φ.symm (F.map w) = Geometry.diskExtension u.map w
     rw [hFw, Φ.symm_apply_apply]
-    exact (diskExtension_coe u.map ⟨w, hwb⟩).symm
+    exact (Geometry.diskExtension_coe u.map ⟨w, hwb⟩).symm
   have hzero : diskLocalTension g G z = 0 :=
     h z { map := G
           domain := F.domain
@@ -740,7 +737,7 @@ theorem disk_curvature_inequality [hBoundary : I.Boundaryless] [hT2 : T2Space Q]
     [hCompact : CompactSpace Q]
     (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3)
     (u : SmoothDisk (I := I) (Q := Q))
-    (hnonconstant : ¬ ∃ q : Q, ∀ z : Disk, u.map z = q)
+    (hnonconstant : ¬ ∃ q : Q, ∀ z : closedDisk, u.map z = q)
     (hconformal : u.IsConformal g) (hharmonic : u.IsHarmonic g)
     (γ : RegularLoop I Q)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ.toContinuousLoop))
@@ -748,10 +745,10 @@ theorem disk_curvature_inequality [hBoundary : I.Boundaryless] [hT2 : T2Space Q]
     (himm : ∀ x, loopVelocity (I := I) γ.toContinuousLoop x ≠ 0)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = γ (sigma.map theta)) :
-    IntegrableOn (diskExtension (u.sectionalDensity g)) (Metric.closedBall (0 : ℂ) 1) ∧
+    IntegrableOn (Geometry.diskExtension (u.sectionalDensity g)) (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryCurvatureDensity g γ sigma htrace) volume 0 1 ∧
       2 * Real.pi ≤
-        (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension (u.sectionalDensity g) z) +
+        (∫ z in Metric.closedBall (0 : ℂ) 1, Geometry.diskExtension (u.sectionalDensity g) z) +
         ∫ x in (0 : ℝ)..1, u.boundaryCurvatureDensity g γ sigma htrace x := by
   classical
   let _ := hemb
@@ -774,7 +771,7 @@ theorem disk_curvature_inequality [hBoundary : I.Boundaryless] [hT2 : T2Space Q]
     intro theta
     rw [SmoothDisk.comp_diffeomorph_map, htrace theta]
     rfl
-  have hnonconstant' : ¬ ∃ q : c.Q, ∀ z : Disk,
+  have hnonconstant' : ¬ ∃ q : c.Q, ∀ z : closedDisk,
       (SmoothDisk.compDiffeomorph c.equiv u).map z = q := by
     rintro ⟨q, hq⟩
     refine hnonconstant ⟨c.equiv.symm q, fun z => ?_⟩
@@ -833,16 +830,15 @@ theorem SmoothDisk.isHarmonic_comp_diffeomorph_symm
       intro w hw
       have hF : F.map w = Φ.symm (u.map ⟨w, hw.2⟩) :=
         (F.agrees hw).trans
-          (diskExtension_coe (SmoothDisk.compDiffeomorph Φ.symm u).map ⟨w, hw.2⟩)
-      change Φ (F.map w) = diskExtension u.map w
+          (Geometry.diskExtension_coe (SmoothDisk.compDiffeomorph Φ.symm u).map ⟨w, hw.2⟩)
+      change Φ (F.map w) = Geometry.diskExtension u.map w
       rw [hF, Φ.apply_symm_apply]
-      exact (diskExtension_coe u.map ⟨w, hw.2⟩).symm }
+      exact (Geometry.diskExtension_coe u.map ⟨w, hw.2⟩).symm }
   have hzero : diskLocalTension (Diffeomorph.pullbackMetricCross g Φ.symm)
       (fun w => Φ (F.map w)) z = 0 := h z G
   have hnat := diskLocalTension_natCrossAt (g := g) (Φ := Φ)
     (F := F.map) (F.smooth.contMDiffAt (F.isOpen_domain.mem_nhds F.mem_domain))
   exact (mfderiv_eq_zero_iff_of_diffeomorph Φ (diskLocalTension g F.map z)).mp
     (hnat.symm.trans hzero)
-
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Width

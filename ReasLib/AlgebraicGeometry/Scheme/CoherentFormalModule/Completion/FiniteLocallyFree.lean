@@ -2,15 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Sections
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.FiniteLocallyFreeStage
+public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient.Module
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Annihilator
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
-public import ReasLib.AlgebraicGeometry.Scheme.QuasiAffine.Ample
+public import Mathlib.AlgebraicGeometry.QuasiAffine
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample
 
 /-!

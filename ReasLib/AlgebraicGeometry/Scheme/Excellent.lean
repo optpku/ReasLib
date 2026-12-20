@@ -2,14 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.GScheme
-public import ReasLib.AlgebraicGeometry.Scheme.J2.Locality
+public import ReasLib.AlgebraicGeometry.Scheme.J2
 public import ReasLib.AlgebraicGeometry.Scheme.LocalRingProperty.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Locality
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary
 public import ReasLib.RingTheory.Excellent
 
 /-!

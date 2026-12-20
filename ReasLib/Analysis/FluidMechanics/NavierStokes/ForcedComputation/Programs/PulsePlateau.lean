@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/PulsePlateau.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarSegments
 
 namespace OAI
@@ -28,7 +33,7 @@ theorem Pulse.curve_ode_plateau {p : Pulse} (hp : p.Valid) (x : Plane) (t : ℝ)
     HasDerivAt (p.curve x) (p.velocity t (p.curve x t)) t := by
   rw [Pulse.velocity, p.spatial_on_plateau hp hx]
   exact p.primitive.path_hasDerivAt x
-    (((smoothRamp_smooth p.start p.finish).differentiable (by simp) t).hasDerivAt)
+    (((Real.smoothStep.contDiff p.start p.finish).differentiable (by simp) t).hasDerivAt)
 
 /-- A perturbation smaller than the rational collar remains on the exact
 polynomial plateau. The norm here is the coordinate maximum norm. -/

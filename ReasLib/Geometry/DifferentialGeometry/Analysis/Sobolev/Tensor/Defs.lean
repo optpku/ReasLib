@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Components
 open DifferentialGeometry.Geometry.Curvature
 
@@ -280,6 +286,24 @@ theorem wtwokTwoNorm_smul
   exact wkpNorm_const_smul (d := Module.finrank ℝ E) (by norm_num)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (h α Idx Jdx) c
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+/-- Finite sums preserve Sobolev membership with the sum of the individual norms. -/
+theorem MemWtwokTwo.finset_sum (g : SmoothRiemannianMetric I M) {r s k : ℕ}
+    {ι : Type*} (S : Finset ι) {T : ι → SmoothCcTensor g r s}
+    (h : ∀ i ∈ S, MemWtwokTwo g k (T i)) :
+    MemWtwokTwo g k (∑ i ∈ S, T i) ∧
+      wtwokTwoNorm g k (∑ i ∈ S, T i) ≤ ∑ i ∈ S, wtwokTwoNorm g k (T i) := by
+  classical
+  induction S using Finset.induction_on with
+  | empty =>
+    simp only [Finset.sum_empty, MemWtwokTwo_zero_section, wtwokTwoNorm_zero_section,
+      le_rfl, and_self]
+  | @insert i S hi ih =>
+    have hd := h i (Finset.mem_insert_self ..)
+    obtain ⟨hm, hn⟩ := ih fun j hj => h j (Finset.mem_insert_of_mem hj)
+    rw [Finset.sum_insert hi, Finset.sum_insert hi]
+    exact ⟨MemWtwokTwo_add g hd hm, (wtwokTwoNorm_add_le g hd hm).trans (add_le_add le_rfl hn)⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem MemWtwokTwo.le_succ

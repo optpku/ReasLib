@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Scalar/TorusHeatIntegrationByParts.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.ScalarMassCalculus
 
@@ -19,7 +23,7 @@ theorem periodic_integral_mul_spatialD {f g : Plane → ℝ}
     intro x n
     change f (x+fun j => (n j : ℝ)) * g (x+fun j => (n j : ℝ)) = f x * g x
     rw [hpf x n, hpg x n]
-  have hz := integral_planar_periodic_derivative (hf.mul hg) hp j
+  have hz := hp.integral_fderiv_eq_zero ((hf.mul hg).of_le (by simp)) j
   have he (x : Plane) : fderiv ℝ (fun y => f y * g y) x (PlanarHamiltonian.basis j) =
       spatialD j f x * g x + f x * spatialD j g x := by
     rw [fderiv_fun_mul (hf.differentiable (by simp) x) (hg.differentiable (by simp) x)]

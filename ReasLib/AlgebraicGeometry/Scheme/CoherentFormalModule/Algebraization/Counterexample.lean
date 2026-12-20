@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.AffineAlgebraization
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Sections
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
+import ReasLib.CategoryTheory.ObjectProperty.Representatives
 public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
 public import ReasLib.RingTheory.Localization.Away.PowerQuotient
 public import Mathlib.AlgebraicGeometry.Modules.Tilde

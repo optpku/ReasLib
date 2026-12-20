@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -188,7 +193,7 @@ theorem decrease_ge_cos_sq_of_isExact
   have hψ1 : deriv ψ 1 = 0 := by
     have hmin : IsMinOn ψ (Set.Ici 0) 1 := by
       intro t ht
-      simpa only [ψ, Set.mem_setOf_eq, profile_smul_direction_one, profile_apply, smul_smul, one_mul] using
+      simpa only [ψ, Set.mem_ofPred_eq, profile_smul_direction_one, profile_apply, smul_smul, one_mul] using
         h_exactLineSearch.optimal (mul_nonneg (Set.mem_Ici.mp ht) hαk.le)
     exact (hmin.isLocalMin (Ici_mem_nhds zero_lt_one)).deriv_eq_zero
   have hslope : slope < 0 := h_descent.inner_gradient_neg

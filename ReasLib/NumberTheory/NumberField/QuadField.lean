@@ -1,4 +1,10 @@
-import ReasLib.Analysis.Normed.ZpowSum
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.NumberTheory.NumberField.Different
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 import ReasLib.NumberTheory.NumberField.Embeddings
 
 set_option autoImplicit false
@@ -69,7 +75,9 @@ instance [PrimeSevenModEight d] : Fact (d % 4 = 3) := ⟨by grind [PrimeSevenMod
 
 variable [h : Fact (d % 4 = 3)]
 
-instance : NeZero d := ⟨by grind [Fact]⟩
+-- Prefer direct evidence such as `Nat.instNeZeroSucc`. Searching for a congruence first
+-- can ask for `NeZero` again through the dimension facts used for manifold handles.
+instance (priority := low) : NeZero d := ⟨by grind [Fact]⟩
 
 lemma minpoly_sqrtNegD : X ^ 2 - C (-d : ℚ) = minpoly ℚ (I * √d) :=
   minpoly.eq_of_irreducible_of_monic (X_pow_sub_C_irreducible_of_prime Fact.out

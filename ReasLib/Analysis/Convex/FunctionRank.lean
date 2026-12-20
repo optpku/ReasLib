@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Shu Miao, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -1014,7 +1015,7 @@ private lemma recession_extendedIndicator_eq {E : Type*} [AddCommGroup E] [Modul
       rw [← hinc x hx]
       exact increment_le_recession (by rwa [effective_domain_extendedIndicator]) _
   · rw [extendedIndicator_of_not_mem hy]
-    rw [Set.rayRecessionCone_eq_add_mem hc, Set.mem_setOf_eq] at hy
+    rw [Set.rayRecessionCone_eq_add_mem hc, Set.mem_ofPred_eq] at hy
     push Not at hy
     obtain ⟨x, hx, hxy⟩ := hy
     refine top_unique ?_
@@ -1052,7 +1053,7 @@ theorem Set.rank_eq_recessionRank_extendedIndicator {n : Nat}
       Set.rayRecessionCone_eq_add_mem hC]
     ext y
     obtain ⟨v, rfl⟩ := e.surjective y
-    simp only [e.injective.mem_set_image, Set.mem_setOf_eq]
+    simp only [e.injective.mem_set_image, Set.mem_ofPred_eq]
     constructor
     · intro h x hx
       exact e.injective.mem_set_image.mp (by simpa only [map_add] using h (e x) ⟨x, hx, rfl⟩)

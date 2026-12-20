@@ -1,6 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SmoothRegularLoopFamily
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
@@ -32,10 +41,10 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
       (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ' t)) →
       (∀ t ∈ Icc a b, Topology.IsEmbedding (γ' t)) →
       ∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-        (loopFamilyLeastArea B'.family.metric γ' (t + h) -
-            loopFamilyLeastArea B'.family.metric γ' t) / h ≤
+        (leastSpanningAreaAlong B'.family.metric γ' (t + h) -
+            leastSpanningAreaAlong B'.family.metric γ' t) / h ≤
           -2 * Real.pi - scalarMinimum B'.family t *
-              loopFamilyLeastArea B'.family.metric γ' t / 2 +
+              leastSpanningAreaAlong B'.family.metric γ' t / 2 +
             (curveOfLoopFamily γ').areaError B'.family.metric (Icc a b) t + ε)
     (hGeneric : ∃ approximants : ℕ → ℝ → DifferentialGeometry.Topology.freeLoop M,
       (∀ j, (curveOfLoopFamily (approximants j)).SmoothOn (I := I) (Icc a b) ∧
@@ -56,18 +65,18 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
       ((∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
         (∀ j t, t ∈ Icc a b → ContinuousMap.Nullhomotopic (approximants j t)) ∧
         ∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
-          |loopFamilyLeastArea B.family.metric (approximants j) t -
-            loopFamilyLeastArea B.family.metric γ t| < ε)) :
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+          |leastSpanningAreaAlong B.family.metric (approximants j) t -
+            leastSpanningAreaAlong B.family.metric γ t| < ε)) :
+    ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
       (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-        areaIntegratingFactor B.family s t * loopFamilyLeastArea B.family.metric γ t ≤
-          loopFamilyLeastArea B.family.metric γ s +
+        areaIntegratingFactor B.family s t * leastSpanningAreaAlong B.family.metric γ t ≤
+          leastSpanningAreaAlong B.family.metric γ s +
             ∫ v in s..t, areaIntegratingFactor B.family s v *
               (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ∧
       (∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-        (loopFamilyLeastArea B.family.metric γ (t + h) -
-            loopFamilyLeastArea B.family.metric γ t) / h ≤
-          -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+        (leastSpanningAreaAlong B.family.metric γ (t + h) -
+            leastSpanningAreaAlong B.family.metric γ t) / h ≤
+          -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
             (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) := by
   let restrict : ∀ {a' b' : ℝ}, a ≤ a' → a' < b' → b' ≤ b →
       RicciBackground (I := I) (M := M) D a' b' := fun {a' b'} ha' hlt hb' =>
@@ -85,15 +94,15 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
   obtain ⟨hctrApp, hAconv⟩ := hcl hctr
   choose exc hexc using fun j => (happ j).2.2
   have hAj : ∀ j : ℕ,
-      ContinuousOn (loopFamilyLeastArea B.family.metric (app j)) (Icc a b) := fun j =>
+      ContinuousOn (leastSpanningAreaAlong B.family.metric (app j)) (Icc a b) := fun j =>
     continuousOn_loopFamilyLeastArea_of_smoothOn (I := I) (M := M) B (app j) (happ j).1
       (fun t ht => hctrApp j t ht)
   have hdini : ∀ j : ℕ, ∀ v ∈ Ioo a b, v ∉ exc j → ∀ ε > 0, ∃ δ > 0,
       ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ b →
-      (loopFamilyLeastArea B.family.metric (app j) (v + h) -
-          loopFamilyLeastArea B.family.metric (app j) v) / h ≤
+      (leastSpanningAreaAlong B.family.metric (app j) (v + h) -
+          leastSpanningAreaAlong B.family.metric (app j) v) / h ≤
         -2 * Real.pi - scalarMinimum B.family v *
-            loopFamilyLeastArea B.family.metric (app j) v / 2 +
+            leastSpanningAreaAlong B.family.metric (app j) v / 2 +
           (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v + ε := by
     intro j v hv hvexc ε hε
     have hclosed : IsClosed ((exc j : Set ℝ)) := (exc j).finite_toSet.isClosed
@@ -163,8 +172,8 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
     rw [hfam, hErr] at h1
     exact h1
   have hode : ∀ j : ℕ, ∀ s ∈ Icc a b, ∀ u ∈ Icc s b,
-      areaIntegratingFactor B.family s u * loopFamilyLeastArea B.family.metric (app j) u ≤
-        loopFamilyLeastArea B.family.metric (app j) s +
+      areaIntegratingFactor B.family s u * leastSpanningAreaAlong B.family.metric (app j) u ≤
+        leastSpanningAreaAlong B.family.metric (app j) s +
           ∫ v in s..u, areaIntegratingFactor B.family s v *
             (-2 * Real.pi + (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v) := by
     intro j s hs u hu
@@ -178,9 +187,9 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
         (continuousOn_loopFamily_areaError B (app j) (happ j).1 (happ j).2.1)).mono hsub
     have hDini : ∀ v ∈ Ico s u, v ∉ (insert a (exc j) : Finset ℝ) → ∀ ε > 0, ∃ δ > 0,
         ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ u →
-          (loopFamilyLeastArea B.family.metric (app j) (v + h) -
-              loopFamilyLeastArea B.family.metric (app j) v) / h ≤
-            -(scalarMinimum B.family v / 2) * loopFamilyLeastArea B.family.metric (app j) v +
+          (leastSpanningAreaAlong B.family.metric (app j) (v + h) -
+              leastSpanningAreaAlong B.family.metric (app j) v) / h ≤
+            -(scalarMinimum B.family v / 2) * leastSpanningAreaAlong B.family.metric (app j) v +
               (-2 * Real.pi +
                 (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v) + ε := by
       intro v hv hvexc ε hε
@@ -192,15 +201,15 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
       obtain ⟨δ, hδpos, hδ⟩ := hdini j v ⟨hva, lt_of_lt_of_le hv.2 hu.2⟩ hvexc' ε hε
       refine ⟨δ, hδpos, fun h hh hb => ?_⟩
       have h2 : -2 * Real.pi - scalarMinimum B.family v *
-            loopFamilyLeastArea B.family.metric (app j) v / 2 +
+            leastSpanningAreaAlong B.family.metric (app j) v / 2 +
             (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v + ε =
-          -(scalarMinimum B.family v / 2) * loopFamilyLeastArea B.family.metric (app j) v +
+          -(scalarMinimum B.family v / 2) * leastSpanningAreaAlong B.family.metric (app j) v +
             (-2 * Real.pi +
               (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v) + ε := by
         ring
       exact (hδ h hh (le_trans hb hu.2)).trans_eq h2
     have hmain := rfs_csf_area_comparison_ode
-      (A := loopFamilyLeastArea B.family.metric (app j))
+      (A := leastSpanningAreaAlong B.family.metric (app j))
       (rho := fun v => scalarMinimum B.family v / 2)
       (F := fun v => -2 * Real.pi +
         (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v)
@@ -212,8 +221,8 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
     simpa only [areaIntegratingFactor, intervalIntegral.integral_const_mul] using hmain
   have hwindow : ∀ s ∈ Icc a b, ∀ u ∈ Icc s b,
       Real.exp (∫ w in s..u, scalarMinimum B.family w / 2) *
-          loopFamilyLeastArea B.family.metric γ u ≤
-        loopFamilyLeastArea B.family.metric γ s +
+          leastSpanningAreaAlong B.family.metric γ u ≤
+        leastSpanningAreaAlong B.family.metric γ s +
           ∫ v in s..u, Real.exp (∫ w in s..v, scalarMinimum B.family w / 2) *
             (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) := by
     intro s hs u hu
@@ -272,8 +281,8 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
           = Real.exp ((1 / 2 : ℝ) * (∫ w in s..v, scalarMinimum B.family w)) := rfl
         _ ≤ Real.exp ((1 / 2 : ℝ) * (C' * (b - a))) := Real.exp_le_exp.mpr h3
         _ = Mb := rfl
-    have hgoal : areaIntegratingFactor B.family s u * loopFamilyLeastArea B.family.metric γ u ≤
-        loopFamilyLeastArea B.family.metric γ s +
+    have hgoal : areaIntegratingFactor B.family s u * leastSpanningAreaAlong B.family.metric γ u ≤
+        leastSpanningAreaAlong B.family.metric γ s +
           ∫ v in s..u, areaIntegratingFactor B.family s v *
             (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) := by
       refine le_of_forall_pos_le_add fun ε hε => ?_
@@ -295,13 +304,13 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
       set j : ℕ := max jA jF with hjdef
       have hjAg := hjA j (le_max_left _ _)
       have hjFg := hjF j (le_max_right _ _)
-      have hAu : loopFamilyLeastArea B.family.metric γ u ≤
-          loopFamilyLeastArea B.family.metric (app j) u + ε / (K + 1) := by
+      have hAu : leastSpanningAreaAlong B.family.metric γ u ≤
+          leastSpanningAreaAlong B.family.metric (app j) u + ε / (K + 1) := by
         have h := hjAg u ⟨le_trans hs.1 hu.1, hu.2⟩
         rw [abs_lt] at h
         linarith [h.1]
-      have hAs : loopFamilyLeastArea B.family.metric (app j) s ≤
-          loopFamilyLeastArea B.family.metric γ s + ε / (K + 1) := by
+      have hAs : leastSpanningAreaAlong B.family.metric (app j) s ≤
+          leastSpanningAreaAlong B.family.metric γ s + ε / (K + 1) := by
         have h := hjAg s hs
         rw [abs_lt] at h
         linarith [h.2]
@@ -391,26 +400,26 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
         linarith [hmono]
       have hodej := hode j s hs u hu
       have hstep1 : areaIntegratingFactor B.family s u *
-            loopFamilyLeastArea B.family.metric γ u ≤
+            leastSpanningAreaAlong B.family.metric γ u ≤
           areaIntegratingFactor B.family s u *
-              loopFamilyLeastArea B.family.metric (app j) u + Mb * (ε / (K + 1)) := by
+              leastSpanningAreaAlong B.family.metric (app j) u + Mb * (ε / (K + 1)) := by
         have h1 : areaIntegratingFactor B.family s u *
-              loopFamilyLeastArea B.family.metric γ u ≤
+              leastSpanningAreaAlong B.family.metric γ u ≤
             areaIntegratingFactor B.family s u *
-              (loopFamilyLeastArea B.family.metric (app j) u + ε / (K + 1)) :=
+              (leastSpanningAreaAlong B.family.metric (app j) u + ε / (K + 1)) :=
           mul_le_mul_of_nonneg_left hAu (le_of_lt (Real.exp_pos _))
         have h2 : areaIntegratingFactor B.family s u *
-              (loopFamilyLeastArea B.family.metric (app j) u + ε / (K + 1)) =
+              (leastSpanningAreaAlong B.family.metric (app j) u + ε / (K + 1)) =
             areaIntegratingFactor B.family s u *
-                loopFamilyLeastArea B.family.metric (app j) u +
+                leastSpanningAreaAlong B.family.metric (app j) u +
               areaIntegratingFactor B.family s u * (ε / (K + 1)) := by ring
         have h3 : areaIntegratingFactor B.family s u * (ε / (K + 1)) ≤
             Mb * (ε / (K + 1)) :=
           mul_le_mul_of_nonneg_right (hφle u ⟨le_trans hs.1 hu.1, hu.2⟩) hε'.le
         linarith [h1, h2.le, h2.ge, h3]
       have hstep2 : areaIntegratingFactor B.family s u *
-            loopFamilyLeastArea B.family.metric (app j) u ≤
-          loopFamilyLeastArea B.family.metric γ s +
+            leastSpanningAreaAlong B.family.metric (app j) u ≤
+          leastSpanningAreaAlong B.family.metric γ s +
             (∫ v in s..u, areaIntegratingFactor B.family s v *
               (-2 * Real.pi +
                 (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) +
@@ -419,8 +428,8 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
       have hsum : Mb * (ε / (K + 1)) + (ε / (K + 1)) * (Mb * (u - s)) + ε / (K + 1) =
           (ε / (K + 1)) * K := by rw [hKdef]; ring
       have hcombine : areaIntegratingFactor B.family s u *
-            loopFamilyLeastArea B.family.metric γ u ≤
-          loopFamilyLeastArea B.family.metric γ s +
+            leastSpanningAreaAlong B.family.metric γ u ≤
+          leastSpanningAreaAlong B.family.metric γ s +
             (∫ v in s..u, areaIntegratingFactor B.family s v *
               (-2 * Real.pi +
                 (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) +
@@ -430,14 +439,14 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
       have hKε' : (ε / (K + 1)) * K ≤ ε := by rw [mul_comm]; exact hKε
       exact hcombine.trans (add_le_add le_rfl hKε')
     simpa only [hexp u, hexp] using hgoal
-  have hA : ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) := by
+  have hA : ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) := by
     rw [continuousOn_iff_continuous_domRestrict, continuous_iff_continuousAt]
     intro τ
     rw [Metric.continuousAt_iff]
     intro ε hε
     obtain ⟨j₀, hj₀⟩ := hAconv (ε / 3) (by linarith)
     have hcontj : ContinuousAt
-        (fun t : Icc a b => loopFamilyLeastArea B.family.metric (app j₀) t) τ :=
+        (fun t : Icc a b => leastSpanningAreaAlong B.family.metric (app j₀) t) τ :=
       (continuousOn_iff_continuous_domRestrict.mp (hAj j₀)).continuousAt
     obtain ⟨δ, hδpos, hδ⟩ := Metric.continuousAt_iff.mp hcontj (ε / 3) (by linarith)
     refine ⟨δ, hδpos, fun t ht => ?_⟩

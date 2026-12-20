@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.VectorBundle
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.InvariantSet
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelSet.Distance
@@ -224,18 +230,8 @@ theorem IsParallelSet.exists_projection_support_test_on_Icc
   have : FiniteDimensional ℝ (V (γ t₀)) :=
     FiniteDimensional.of_injective L.toLinearMap L.injective
   have : CompleteSpace (V (γ t₀)) := FiniteDimensional.complete ℝ (V (γ t₀))
-  obtain ⟨p, ⟨hp, hmin⟩, _⟩ :=
-    existsUnique_norm_sub_eq_infDist hne hclosed.isComplete hconvex (Z t₀)
-  have hnorm : ‖Z t₀ - p‖ = r := hmin.trans hcontact
-  have hnormal : r⁻¹ • (Z t₀ - p) ∈
-      normalCone {v : V (γ t₀) | (⟨γ t₀, v⟩ : TotalSpace F V) ∈ K} p :=
-    smul_mem_normalCone (inv_nonneg.mpr hr.le) ((sub_mem_normalCone_iff hconvex hp).mpr hmin)
-  have hunit : ‖r⁻¹ • (Z t₀ - p)‖ = 1 := by
-    rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hr.le), hnorm, inv_mul_cancel₀ hr.ne']
-  have htouch : inner ℝ (r⁻¹ • (Z t₀ - p)) (Z t₀ - p) =
-      fiberInfDist K (⟨γ t₀, Z t₀⟩ : TotalSpace F V) := by
-    rw [real_inner_smul_left, real_inner_self_eq_norm_sq, hnorm, hcontact, pow_two,
-      ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]
+  obtain ⟨p, hp, hnorm, hunit, hnormal, htouch⟩ :=
+    exists_unit_normal_of_infDist_eq hne hclosed.isComplete hconvex (z := Z t₀) hr hcontact
   have hmaximum : ∀ t ∈ Icc a b, fiberInfDist K (⟨γ t, Z t⟩ : TotalSpace F V) ≤
       fiberInfDist K (⟨γ t₀, Z t₀⟩ : TotalSpace F V) := by
     intro t ht

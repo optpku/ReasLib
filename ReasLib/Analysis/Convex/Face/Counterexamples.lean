@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Changyu Zou, Yunxi Duan, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -779,7 +780,7 @@ private lemma inner_le_firstCoord_on_convexHull_segment (n : ℕ) :
     convexHull_min hsubset hconv
   intro v hv
   have hv' := hHull hv
-  simpa [Set.mem_setOf_eq, q, q0] using hv'
+  simpa [Set.mem_ofPred_eq, q, q0] using hv'
 
 /-- The supporting functional is bounded by `1` on `hull`. -/
 private lemma inner_le_one_on_hull (n : ℕ) :
@@ -821,7 +822,7 @@ private lemma inner_le_one_on_hull (n : ℕ) :
       hsubset hconv hclosed
   intro v hv
   have hv' := hCsubset hv
-  simpa [Set.mem_setOf_eq, q] using hv'
+  simpa [Set.mem_ofPred_eq, q] using hv'
 
 /-- Points of `hull` attaining the maximum of the supporting functional are exactly `qₙ`. -/
 private lemma eq_circlePoint_of_inner_eq_one (n : ℕ) :

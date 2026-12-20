@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.RingTheory.Extension.Cotangent.Naturality
-public import ReasLib.RingTheory.Extension.Cotangent.PresentationSequence
-public import ReasLib.RingTheory.Ideal.Regularity.Quotient
+public import Mathlib.RingTheory.Kaehler.JacobiZariski
+public import ReasLib.RingTheory.Ideal.Regularity
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

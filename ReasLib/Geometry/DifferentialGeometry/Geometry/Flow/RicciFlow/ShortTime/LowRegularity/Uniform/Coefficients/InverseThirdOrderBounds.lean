@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.InverseSecondOrderBounds
 
 set_option autoImplicit false
@@ -58,7 +64,7 @@ theorem inv_coeff_h3_uniform
           (∀ x : M,
             riemannianFiberNormSq (I := I) (M := M) g 2 2 x
                 ((inverseMetricDifferenceSlotCoefficient (I := I) g g₁).toSection x) ≤
-              (C * ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖) ^ 2) ∧
+              (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2) ∧
             (∑ j ∈ Finset.range 4,
               ‖iteratedCovGrad (I := I) g 2 2 j
                 (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2) ≤
@@ -221,21 +227,13 @@ theorem inv_coeff_h3_uniform
   have hC₂N : C₂ * N₂ ≤ C₂ * N₃ :=
     mul_le_mul_of_nonneg_left hN₂N₃ hC₂
   have hpoint : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g 2 2 x
-          ((inverseMetricDifferenceSlotCoefficient (I := I) g g₁).toSection x) ≤
-        (Real.sqrt K * N₃) ^ 2 := by
+      riemannianFiberNormSq g 2 2 x
+          ((inverseMetricDifferenceSlotCoefficient g g₁).toSection x) ≤
+        (Real.sqrt K * N₂) ^ 2 := by
     intro x
-    calc
-      _ ≤ (C₂ * N₂) ^ 2 := by simpa only [N₂] using hpt₂ x
-      _ ≤ (C₂ * N₃) ^ 2 :=
-        pow_le_pow_left₀ (mul_nonneg hC₂ hN₂) hC₂N 2
-      _ = C₂ ^ 2 * N₃ ^ 2 := by ring
-      _ ≤ K * N₃ ^ 2 := by
-        apply mul_le_mul_of_nonneg_right _ (sq_nonneg N₃)
-        dsimp only [K]
-        linarith
-      _ = (Real.sqrt K * N₃) ^ 2 := by
-        rw [mul_pow, Real.sq_sqrt hK]
+    refine (hpt₂ x).trans ?_
+    rw [mul_pow, mul_pow, Real.sq_sqrt hK]
+    exact mul_le_mul_of_nonneg_right (by dsimp only [K]; linarith) (sq_nonneg N₂)
   have hlow :
       (∑ j ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 2 2 j

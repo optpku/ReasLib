@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,7 +11,6 @@ module
 public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Cohomology
 public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Module
 public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
-public import ReasLib.CategoryTheory.Preadditive.HomCongr
 public import ReasLib.CategoryTheory.Shift.ShiftedHom.ModuleCat
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Linear.Yoneda

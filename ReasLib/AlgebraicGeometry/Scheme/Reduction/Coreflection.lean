@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Adjunction.Reflective
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import ReasLib.AlgebraicGeometry.Scheme.Reduction.Functor
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Reduced
 
 /-!
 # Reduced schemes as a coreflective subcategory

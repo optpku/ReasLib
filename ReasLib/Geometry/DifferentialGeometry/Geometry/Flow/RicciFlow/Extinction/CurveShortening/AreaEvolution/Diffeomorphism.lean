@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.CurveShortening.Background.Bounds
@@ -5,6 +11,9 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.CurveShorte
 section
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
+
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
@@ -21,14 +30,13 @@ omit [T2Space M] in
 theorem loopFamilyLeastArea_postcomposeDiffeomorph
     (g : ℝ → SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, 𝓘(ℝ, E)⟯ A)
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop M) (t : ℝ) :
-    loopFamilyLeastArea (fun s => Diffeomorph.pullbackMetricCross (g s) Φ.symm)
+    leastSpanningAreaAlong (fun s => Diffeomorph.pullbackMetricCross (g s) Φ.symm)
       (fun s => (⟨Φ, Φ.continuous⟩ : C(M, A)).comp (γ s)) t =
-      loopFamilyLeastArea g γ t := by
-  unfold loopFamilyLeastArea
-  rw [Width.competitorAreas_pullbackDiffeo]
-  congr 2
-  ext theta
-  exact Φ.symm_apply_apply (γ t theta)
+      leastSpanningAreaAlong g γ t := by
+  unfold leastSpanningAreaAlong
+  rw [Geometry.leastSpanningArea_pullbackMetricCross]
+  congr 1
+  exact ContinuousMap.ext fun θ ↦ Φ.symm_apply_apply (γ t θ)
 
 theorem scalarMinimum_pullback [I.Boundaryless]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

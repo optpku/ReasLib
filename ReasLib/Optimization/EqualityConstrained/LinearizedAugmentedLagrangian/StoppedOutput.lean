@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -94,7 +96,7 @@ theorem canonicalPathwiseResidualEnergy_eq_sum_of_success
   have hklt : k < K := by
     have hbounds := Finset.mem_Icc.mp hk
     omega
-  rw [dif_pos]
+  rw [dite_eq_left]
   rwa [hprefix]
 
 /-- When the horizon is at least two, the success-restricted numerator is the
@@ -351,7 +353,7 @@ theorem outputResidualIntegrand_ae_eq
     by_contra hk
     have hpZero : p k = 0 := by
       simp only [p, indexLaw_def,
-        PMF.uniformOnFinset_apply, if_neg hk]
+        PMF.uniformOnFinset_apply, ite_eq_right hk]
     have hsingleton : p.toMeasure {k} = p k :=
       PMF.toMeasure_apply_singleton p k (MeasurableSet.singleton k)
     exact hkMeasure (hsingleton.trans hpZero)

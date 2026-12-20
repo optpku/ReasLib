@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Classical
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.ClosedManifold
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Endpoint
@@ -19,6 +25,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Laplacian.Spectral
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
@@ -65,17 +72,17 @@ theorem summable_one_add_lambda_pow_succ_mildForcingConvolution
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_)
     ((hmass k).mul_left (t + 1 / 2))
   · exact mul_nonneg (pow_nonneg (by
-        linarith [lambda_nonneg (I := I) (M := M) i]) _)
+        linarith [EigenIdx.lambda_nonneg (I := I) (M := M) i]) _)
       (sq_nonneg _)
   · have hgain :=
       DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.one_add_lambda_mul_perModeConvolution_endpoint_sq_le
         (f := mildForcingCoeff (I := I) (M := M) g f i)
         (EigenIdx.lambda (I := I) (M := M) i)
-        (lambda_nonneg (I := I) (M := M) i)
+        (EigenIdx.lambda_nonneg (I := I) (M := M) i)
         (mildForcingCoeff_continuous (I := I) (M := M) g hf i) ht.le
     have hpow_nn : 0 ≤
         (1 + EigenIdx.lambda (I := I) (M := M) i) ^ k :=
-      pow_nonneg (by linarith [lambda_nonneg (I := I) (M := M) i]) _
+      pow_nonneg (by linarith [EigenIdx.lambda_nonneg (I := I) (M := M) i]) _
     calc
       (1 + EigenIdx.lambda (I := I) (M := M) i) ^ (k + 1) *
           (perModeConvolution (EigenIdx.lambda (I := I) (M := M) i)
@@ -123,12 +130,12 @@ theorem mildSolution_zero_initial_weighted_coeff_summable
     (I := I) (M := M) g hf ht hmass (2 * k)
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) htop
   · exact mul_nonneg (pow_nonneg (by
-        linarith [lambda_nonneg (I := I) (M := M) i]) _)
+        linarith [EigenIdx.lambda_nonneg (I := I) (M := M) i]) _)
       (sq_nonneg _)
   · rw [mildSolution_zero_initial_inner_basis (I := I) (M := M) g hf ht.le i]
     exact mul_le_mul_of_nonneg_right
       (pow_le_pow_right₀
-        (by linarith [lambda_nonneg (I := I) (M := M) i]) (by omega))
+        (by linarith [EigenIdx.lambda_nonneg (I := I) (M := M) i]) (by omega))
       (sq_nonneg _)
 
 theorem mildSolution_zero_initial_mem_laplacianDomainPow_all
@@ -209,7 +216,7 @@ theorem mildSolution_smooth_representative_of_forcingSpectralMass
     exact (MemLp.coeFn_toLp u_force.memLp_two).trans hu_force_ae.symm
   refine ⟨u_heat + u_force, ?_⟩
   rw [map_add, hu_heat, hu_force]
-  unfold mildSolution
+  unfold mildSolution DifferentialGeometry.Analysis.Parabolic.QuasiLinear.duhamel
   rw [(heatSemigroup (I := I) (M := M) g t).map_zero, zero_add]
 
 theorem mildSolution_has_classical_representatives_of_forcingSpectralMass

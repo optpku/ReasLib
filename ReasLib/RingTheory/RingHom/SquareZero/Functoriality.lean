@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,9 @@ module
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 public import Mathlib.RingTheory.Extension.Generators
 public import ReasLib.RingTheory.RingHom.SquareZero.Diagram
-public import ReasLib.RingTheory.RingHom.SquareZero.AlgebraExtension
+public import ReasLib.RingTheory.RingHom.SquareZero.Split
+public import Mathlib.Algebra.Torsor.Defs
+public import ReasLib.RingTheory.RingHom.SquareZero.Translate
 
 /-!
 # Functoriality of square-zero algebra extension classes

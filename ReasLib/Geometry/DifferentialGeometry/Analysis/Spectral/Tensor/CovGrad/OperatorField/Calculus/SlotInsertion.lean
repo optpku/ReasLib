@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.TensorRS
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.DifferentiatedTower
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
 open DifferentialGeometry.Geometry.Connection.Realization
@@ -63,7 +69,7 @@ theorem endoApplySection_contMDiff
         (E := fun z : M => TangentSpace I z →L[ℝ] TangentSpace I z) y (Λ y)) := Λ.contMDiff
   exact ContMDiff.clm_bundle_apply (b := id) hΛsm Y.contMDiff
 
-def endoSlotZeroCcTensor (g : SmoothRiemannianMetric I M) (s : ℕ)
+def slotInsertEndoCc (g : SmoothRiemannianMetric I M) (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
     SmoothCcTensor g (s + 1) (s + 1) where
   toSection :=
@@ -73,12 +79,6 @@ def endoSlotZeroCcTensor (g : SmoothRiemannianMetric I M) (s : ℕ)
         slotInsertEndoFib_contMDiff (I := I) (M := M) g (s + 1) 0 (fun x : M => Λ x) Λ.contMDiff }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-abbrev slotInsertEndoCc (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    SmoothCcTensor g (s + 1) (s + 1) :=
-  endoSlotZeroCcTensor g s Λ
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     in
@@ -86,7 +86,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
     (x : M) :
     (show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-        (endoSlotZeroCcTensor (I := I) (M := M) g s Λ).toSection x) =
+        (slotInsertEndoCc (I := I) (M := M) g s Λ).toSection x) =
       slotInsertEndomorphism (I := I) (M := M) (s + 1) 0 x (Λ x) := rfl
 
 omit [CompleteSpace E] in
@@ -158,6 +158,14 @@ lemma slotInsertEndoCc_add (g : SmoothRiemannianMetric I M) (s : ℕ)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
+lemma slotInsertEndoCc_sub (g : SmoothRiemannianMetric I M) (s : ℕ)
+    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
+      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
+    slotInsertEndoCc g s (A - B) = slotInsertEndoCc g s A - slotInsertEndoCc g s B := by
+  rw [eq_sub_iff_add_eq, ← slotInsertEndoCc_add, sub_add_cancel]
+
+omit [CompleteSpace E] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma slotInsertEndoCc_smul (g : SmoothRiemannianMetric I M) (s : ℕ) (a : ℝ)
     (A : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
@@ -210,7 +218,7 @@ private theorem core_slotInsert_curry_reading (g : SmoothRiemannianMetric I M) (
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
         ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           tensorCovDerivAt (I := I) (M := M) g (s + 1) (s + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g s Λ) x v) D)) v0 =
+            (slotInsertEndoCc (I := I) (M := M) g s Λ) x v) D)) v0 =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x D)
         (((endoCovariantDerivative (I := I) (M := M) g) Λ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)) v0) := by
@@ -220,7 +228,7 @@ private theorem core_slotInsert_curry_reading (g : SmoothRiemannianMetric I M) (
     (n := (⊤ : ℕ∞)) x D
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := E) (V := fun y : M => TangentSpace I y) (n := (⊤ : ℕ∞)) x v0
-  set SIΛ := endoSlotZeroCcTensor (I := I) (M := M) g s Λ with hSIΛ
+  set SIΛ := slotInsertEndoCc (I := I) (M := M) g s Λ with hSIΛ
   have hlamY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun y : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) y ((Λ y) (Y y))) :=
     endoApplySection_contMDiff (I := I) (M := M) Λ Y
@@ -300,7 +308,7 @@ theorem tensorCovDerivAt_slotInsertEndoCc_eq (g : SmoothRiemannianMetric I M) (s
     (x : M) (v : E) :
     (show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         tensorCovDerivAt (I := I) (M := M) g (s + 1) (s + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g s Λ) x v) =
+          (slotInsertEndoCc (I := I) (M := M) g s Λ) x v) =
       slotInsertEndomorphism (I := I) (M := M) (s + 1) 0 x
         ((endoCovariantDerivative (I := I) (M := M) g) Λ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)) := by
@@ -311,7 +319,7 @@ theorem tensorCovDerivAt_slotInsertEndoCc_eq (g : SmoothRiemannianMetric I M) (s
   change Tensor0SSpace.eval
       ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         tensorCovDerivAt (I := I) (M := M) g (s + 1) (s + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g s Λ) x v) D) m =
+          (slotInsertEndoCc (I := I) (M := M) g s Λ) x v) D) m =
     Tensor0SSpace.eval
       ((slotInsertEndomorphism (I := I) (M := M) (s + 1) 0 x
         ((endoCovariantDerivative (I := I) (M := M) g) Λ x
@@ -321,7 +329,7 @@ theorem tensorCovDerivAt_slotInsertEndoCc_eq (g : SmoothRiemannianMetric I M) (s
   rw [← tensor0S_curry_apply_eval (I := I) (M := M) (n := s)
     (T := (show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
       tensorCovDerivAt (I := I) (M := M) g (s + 1) (s + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g s Λ) x v) D) (v0 := m 0) (vs := Matrix.vecTail m)]
+        (slotInsertEndoCc (I := I) (M := M) g s Λ) x v) D) (v0 := m 0) (vs := Matrix.vecTail m)]
   rw [core_slotInsert_curry_reading (I := I) (M := M) g s Λ x v D (m 0)]
   rw [tensor0S_curry_apply_eval]
   congr 1
@@ -335,14 +343,14 @@ theorem covGrad_slotInsertEndoCc_toSection_eq (g : SmoothRiemannianMetric I M) (
     Tensor0SSpace.toModel
         ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x from
           (covGrad (I := I) (M := M) g (s + 1) (s + 1)
-            (endoSlotZeroCcTensor (I := I) (M := M) g s Λ)).toSection x) D) v =
+            (slotInsertEndoCc (I := I) (M := M) g s Λ)).toSection x) D) v =
       Tensor0SSpace.toModel
         ((slotInsertEndomorphism (I := I) (M := M) (s + 1) 0 x
             ((endoCovariantDerivative (I := I) (M := M) g) Λ x
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0)))) D)
         (Matrix.vecTail v) := by
   rw [covGrad_toSection_apply_eval (I := I) (M := M) g (s + 1) (s + 1)
-    (endoSlotZeroCcTensor (I := I) (M := M) g s Λ) x D v]
+    (slotInsertEndoCc (I := I) (M := M) g s Λ) x D v]
   rw [tensorCovDerivAt_slotInsertEndoCc_eq (I := I) (M := M) g s Λ x (v 0)]
 
 def identityHomTensorRSField (r a : ℕ) :
@@ -380,18 +388,18 @@ theorem iteratedCovGrad_slotInsertEndoCc_expansion (g : SmoothRiemannianMetric I
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞ (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x))
     (k : ℕ) :
     ∃ D : (i : ℕ) → HomTensorRSField (E := E) (M := M) (s + 1) (s + 1 + i) (s + 1 + k) I,
-      iteratedCovGrad g (s + 1) (s + 1) k (endoSlotZeroCcTensor (I := I) (M := M) g s Λ) =
+      iteratedCovGrad g (s + 1) (s + 1) k (slotInsertEndoCc (I := I) (M := M) g s Λ) =
         ∑ i ∈ Finset.range (k + 1),
           homTensorRSFieldApply (I := I) (M := M) g (s + 1) (s + 1 + i) (s + 1 + k) (D i)
             (iteratedCovGrad g (s + 1) (s + 1) i
-              (endoSlotZeroCcTensor (I := I) (M := M) g s Λ)) := by
+              (slotInsertEndoCc (I := I) (M := M) g s Λ)) := by
   obtain ⟨D, hD⟩ :=
     homFieldAction_iteratedCovGrad_expansion (I := I) (M := M) g (s + 1) (s + 1) (s + 1)
       (identityHomTensorRSField (E := E) (M := M) (I := I) (s + 1) (s + 1)) k
   refine ⟨D, ?_⟩
-  have hbase := hD (endoSlotZeroCcTensor (I := I) (M := M) g s Λ)
+  have hbase := hD (slotInsertEndoCc (I := I) (M := M) g s Λ)
   rw [homTensorRSFieldApply_idHomTensorRSField (I := I) (M := M) g (s + 1) (s + 1)
-    (endoSlotZeroCcTensor (I := I) (M := M) g s Λ)] at hbase
+    (slotInsertEndoCc (I := I) (M := M) g s Λ)] at hbase
   exact hbase
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -268,7 +269,7 @@ private theorem continuousOn_packedRealGradientAt
     {p | p ∈ C ×ˢ D ∧ DifferentiableAt ℝ (packedRealKernel K) (Fin.append p.1 p.2)}
   have hCont : Continuous (fun p : {p // p ∈ E} => packedRealGradientAt K p.1.1 p.1.2) :=
     continuous_packedRealGradientAt_on_differentiabilityLocus hC_open hD_open hC_conv hD_conv hK
-  rw [continuousOn_iff_continuous_restrict]
+  rw [continuousOn_iff_continuous_domRestrict]
   let liftToE : {p // p ∈ C ×ˢ D} → {p // p ∈ E} := fun q =>
     ⟨q.1, q.2, hK_diff q.1.1 q.2.1 q.1.2 q.2.2⟩
   have hLiftToE : Continuous liftToE := by

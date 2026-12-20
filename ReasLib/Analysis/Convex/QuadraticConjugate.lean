@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,9 +11,7 @@ module
 public import ReasLib.Analysis.Convex.Conjugate
 public import ReasLib.Data.EReal.Function
 public import ReasLib.Analysis.Matrix.QuadraticAffine
-public import ReasLib.LinearAlgebra.Matrix.QuadraticAffine
 public import ReasLib.Analysis.Matrix.PosDef
-public import ReasLib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp

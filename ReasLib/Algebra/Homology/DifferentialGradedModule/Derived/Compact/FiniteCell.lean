@@ -2,15 +2,33 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.ObjectProperty.Retract
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Derived.Limits
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.PropertyP.Finite
-public import ReasLib.CategoryTheory.Pretriangulated.CompactObject.Closure
-import ReasLib.Algebra.Homology.DifferentialGradedModule.PropertyP.KProjective
+public import Mathlib.CategoryTheory.Shift.Linear
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Composition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Functor.Equivalence.Choice
+public import ReasLib.CategoryTheory.Functor.Equivalence.IsEquivalence.OfFaithful
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Biproduct
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.VerdierQuotient
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Limits.Coproduct
+public import ReasLib.CategoryTheory.Limits.EssentiallySurjective
+public import Mathlib.Algebra.Homology.HomologicalComplexLimits
+public import ReasLib.CategoryTheory.GradedObject.Instances
+public import ReasLib.CategoryTheory.Homology.DegreewiseSplit
+public import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
+public import ReasLib.CategoryTheory.ShortComplex.Admissible
+public import ReasLib.CategoryTheory.Filtration.Sequential.Successive
+public import ReasLib.CategoryTheory.Preadditive.CompactObject
+public import ReasLib.CategoryTheory.Idempotents.Countable
+import Mathlib.CategoryTheory.ObjectProperty.Orthogonal
 
 /-!
 # Finite-Cell Models of Compact Derived Objects
@@ -31,7 +49,6 @@ open scoped DifferentialGradedCategory
 
 namespace DifferentialGradedModule.Derived
 
-open PropertyP
 
 variable {R : Type u} [CommRing R]
 variable (A : CochainDGAlgebra.{u, v} R)

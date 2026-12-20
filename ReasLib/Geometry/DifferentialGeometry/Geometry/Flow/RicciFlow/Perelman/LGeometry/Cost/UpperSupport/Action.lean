@@ -1,10 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Parametric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.MinimizingFamily
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.ChartLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.LowerBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+import ReasLib.Analysis.Calculus.ParametricIntervalIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
 
 set_option autoImplicit false
@@ -224,85 +229,10 @@ theorem exists_contDiffOn_lRegularizedAction_family
     ∃ U : Set E, IsOpen U ∧ A0 ∈ U ∧ U ⊆ V ∧
       ContDiffOn Real ∞
         (fun A : E ↦ lRegularizedAction S T (fun s ↦ alpha (A, s)) a b) U := by
-  obtain ⟨rho, lo, hi, hloa, hbhi, hrho, hrhoId, _hrhoDeriv, hrhoK⟩ :=
-    DifferentialGeometry.exists_smooth_time_clamp_range_subset
-      hKopen hab (hKconn.ordConnected.out haK hbK)
-  obtain ⟨eps, heps, hball⟩ := (Metric.isOpen_iff.mp hVopen) A0 hA0V
-  let bump : ContDiffBump (0 : E) :=
-    { rIn := eps / 2, rOut := eps, rIn_pos := half_pos heps,
-      rIn_lt_rOut := half_lt_self heps }
-  let phi : E → E := fun A ↦ A0 + bump.radial (A - A0)
-  have hphi : ContDiff Real ∞ phi := contDiff_const.add
-    (bump.radial_contDiff.comp (contDiff_id.sub contDiff_const))
-  have hphiV : ∀ A, phi A ∈ V := by
-    intro A
-    apply hball
-    have h := bump.radial_mapsTo (Set.mem_univ (A - A0))
-    rw [Metric.mem_ball] at h ⊢
-    simpa only [phi, dist_eq_norm, add_sub_cancel_left, sub_zero] using h
-  let G : E → Real → Real := fun A u ↦
-    (b - a) * lRegularizedLagrangian S T (fun s ↦ alpha (phi A, s))
-      (rho (a + (b - a) * u))
   have hlag := contDiffOn_lRegularizedLagrangian_family S hS T hVopen hKopen halpha hreg
-  have hG : ContDiffOn Real ∞ (fun q : E × Real ↦ G q.1 q.2) univ := by
-    intro q _
-    have hp := hphi.contDiffAt.comp q contDiffAt_fst
-    have haff : ContDiffAt Real ∞
-        (fun p : E × Real ↦ a + (b - a) * p.2) q :=
-      contDiffAt_const.add (contDiffAt_const.mul contDiffAt_snd)
-    have ht : ContDiffAt Real ∞
-        (fun p : E × Real ↦ rho (a + (b - a) * p.2)) q :=
-      hrho.contDiffAt.comp q haff
-    have hpair := hp.prodMk ht
-    have hm : (phi q.1, rho (a + (b - a) * q.2)) ∈ V ×ˢ K :=
-      ⟨hphiV q.1, hrhoK _⟩
-    have hc := (hlag.contDiffAt ((hVopen.prod hKopen).mem_nhds hm)).comp q hpair
-    change ContDiffWithinAt Real ∞
-      (fun x : E × Real ↦ (b - a) *
-        ((fun r : E × Real ↦
-          lRegularizedLagrangian S T (fun s ↦ alpha (r.1, s)) r.2) ∘
-            fun x ↦ (phi x.1, rho (a + (b - a) * x.2))) x)
-      Set.univ q
-    exact (contDiffAt_const.mul hc).contDiffWithinAt
-  let Aact : E → Real := fun A ↦ ∫ u in (0 : Real)..1, G A u
-  have hAact : ContDiffOn Real ∞ Aact univ :=
-    DifferentialGeometry.Analysis.Calculus.contDiffOn_paramIntervalIntegral G hG
-  let U := Metric.ball A0 (eps / 2)
-  refine ⟨U, Metric.isOpen_ball, by simpa [U] using half_pos heps,
-    fun A hA ↦ hball (Metric.ball_subset_ball (half_le_self heps.le) hA), ?_⟩
-  have heq : Set.EqOn Aact
-      (fun A : E ↦ lRegularizedAction S T (fun s ↦ alpha (A, s)) a b) U := by
-    intro A hAU
-    have hrad : bump.radial (A - A0) = A - A0 := by
-      apply bump.radial_eq_self
-      rw [Metric.mem_closedBall, dist_zero_right]
-      simpa only [U, Metric.mem_ball, dist_eq_norm] using
-        (Metric.mem_ball.mp hAU).le
-    have hphiA : phi A = A := by rw [show phi A = A0 + bump.radial (A-A0) by rfl, hrad]; abel
-    have hclamp : Set.EqOn (fun u : Real ↦ rho (a + (b-a)*u))
-        (fun u ↦ a + (b-a)*u) (Icc 0 1) := by
-      intro u hu
-      apply hrhoId
-      constructor <;> nlinarith [hu.1, hu.2, hab, hloa, hbhi]
-    change Aact A = _
-    rw [show Aact A = ∫ u in (0 : Real)..1, G A u by rfl]
-    have hcongr : (∫ u in (0 : Real)..1, G A u) =
-        ∫ u in (0 : Real)..1, (b-a) *
-          lRegularizedLagrangian S T (fun s ↦ alpha (A,s)) (a+(b-a)*u) := by
-      apply intervalIntegral.integral_congr
-      intro u hu
-      have hu' : u ∈ Icc (0 : Real) 1 := by
-        simpa only [uIcc_of_le zero_le_one] using hu
-      simp only [G, hphiA, hclamp hu']
-    rw [hcongr]
-    simp only [lRegularizedAction]
-    have hright : a + (b - a) = b := by ring
-    simpa only [intervalIntegral.integral_const_mul, smul_eq_mul,
-      mul_zero, add_zero, mul_one, hright] using
-      (intervalIntegral.smul_integral_comp_add_mul
-      (f := fun s : Real ↦ lRegularizedLagrangian S T (fun r ↦ alpha (A,r)) s)
-      (a := (0 : Real)) (b := 1) (b - a) a)
-  exact (hAact.mono (fun _ _ ↦ mem_univ _)).congr fun A hA ↦ (heq hA).symm
+  exact ⟨V, hVopen, hA0V, Set.Subset.rfl,
+    intervalIntegral.contDiffOn (a := a) (b := b) hlag hVopen (hVopen.prod hKopen)
+      (Set.prod_mono_right (by rw [uIcc_of_le hab.le]; exact hKconn.ordConnected.out haK hbK))⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -342,88 +272,12 @@ theorem hasFDerivAt_lRegularizedAction_family_endpoint
       hKopen hab (hKconn.ordConnected.out haK hbK)
   let Act : E × Real → Real := fun p ↦
     lRegularizedAction S T (fun s ↦ alpha (p.1, s)) a p.2
-  let U : Set (E × Real) := V ×ˢ Ioo a hi
-  have hUopen : IsOpen U := hVopen.prod isOpen_Ioo
-  have hpU : (A0, b) ∈ U := ⟨hA0V, hab, hbhi⟩
-  let G : (E × Real) → Real → Real := fun p u ↦
-    (p.2 - a) * lRegularizedLagrangian S T (fun s ↦ alpha (p.1, s))
-      (rho (a + (p.2 - a) * u))
   have hlag := contDiffOn_lRegularizedLagrangian_family S hS T hVopen hKopen halpha hreg
-  have h1inf : (↑(1 : ENat) : WithTop ENat) ≤ ↑(⊤ : ENat) :=
-    WithTop.coe_le_coe.mpr le_top
-  have hG : ContDiffOn Real 1
-      (fun q : (E × Real) × Real ↦ G q.1 q.2) (U ×ˢ univ) := by
-    intro q hq
-    have hupper : ContDiffAt Real 1
-        (fun r : (E × Real) × Real ↦ r.1.2) q :=
-      contDiffAt_snd.comp q contDiffAt_fst
-    have hlen : ContDiffAt Real 1
-        (fun r : (E × Real) × Real ↦ r.1.2 - a) q :=
-      hupper.sub contDiffAt_const
-    have haff : ContDiffAt Real 1
-        (fun r : (E × Real) × Real ↦ a + (r.1.2 - a) * r.2) q :=
-      contDiffAt_const.add (hlen.mul contDiffAt_snd)
-    have hrhoAt : ContDiffAt Real 1
-        (fun r : (E × Real) × Real ↦
-          rho (a + (r.1.2 - a) * r.2)) q :=
-      (hrho.of_le h1inf).contDiffAt.comp q haff
-    have hfirst : ContDiffAt Real 1
-        (fun r : (E × Real) × Real ↦ r.1.1) q :=
-      contDiffAt_fst.comp q contDiffAt_fst
-    have hpair := hfirst.prodMk hrhoAt
-    have hpairMem :
-        (q.1.1, rho (a + (q.1.2 - a) * q.2)) ∈ V ×ˢ K :=
-      ⟨hq.1.1, hrhoK _⟩
-    have hlagAt : ContDiffAt Real 1
-        (fun r : E × Real ↦
-          lRegularizedLagrangian S T (fun s ↦ alpha (r.1, s)) r.2)
-        (q.1.1, rho (a + (q.1.2 - a) * q.2)) :=
-      (hlag.contDiffAt ((hVopen.prod hKopen).mem_nhds hpairMem)).of_le h1inf
-    have hcomp := hlagAt.comp q hpair
-    change ContDiffWithinAt Real 1
-      (fun x : (E × Real) × Real ↦ (x.1.2 - a) *
-        ((fun r : E × Real ↦
-          lRegularizedLagrangian S T (fun s ↦ alpha (r.1, s)) r.2) ∘
-            fun x ↦ (x.1.1, rho (a + (x.1.2 - a) * x.2))) x)
-      (U ×ˢ Set.univ) q
-    exact (hlen.mul hcomp).contDiffWithinAt
-  have hInt :=
-    DifferentialGeometry.Analysis.Calculus.hasFDerivAt_paramInt
-      G U hUopen 0 1 univ isOpen_univ
-      (by simp only [uIcc_of_le zero_le_one, subset_univ])
-      (A0, b) hpU hG
-  have hEq : Act =ᶠ[nhds (A0, b)]
-      fun p : E × Real ↦ ∫ u in (0 : Real)..1, G p u := by
-    filter_upwards [hUopen.mem_nhds hpU] with p hp
-    have hpa : 0 < p.2 - a := sub_pos.mpr hp.2.1
-    have hclamp : Set.EqOn
-        (fun u : Real ↦ rho (a + (p.2 - a) * u))
-        (fun u : Real ↦ a + (p.2 - a) * u) (Icc 0 1) := by
-      intro u hu
-      apply hrhoId
-      constructor
-      · nlinarith [hu.1, hpa, hloa]
-      · nlinarith [hu.2, hpa, hp.2.2]
-    have hcongr : (∫ u in (0 : Real)..1, G p u) =
-        ∫ u in (0 : Real)..1, (p.2 - a) *
-          lRegularizedLagrangian S T (fun s ↦ alpha (p.1, s))
-            (a + (p.2 - a) * u) := by
-      apply intervalIntegral.integral_congr
-      intro u hu
-      have hu' : u ∈ Icc (0 : Real) 1 := by
-        simpa only [uIcc_of_le zero_le_one] using hu
-      simp only [G, hclamp hu']
-    change lRegularizedAction S T (fun s ↦ alpha (p.1, s)) a p.2 = _
-    rw [hcongr]
-    simp only [lRegularizedAction]
-    have hright : a + (p.2 - a) = p.2 := by ring
-    simpa only [intervalIntegral.integral_const_mul, smul_eq_mul,
-      mul_zero, add_zero, mul_one, hright] using
-      (intervalIntegral.smul_integral_comp_add_mul
-        (f := fun s : Real ↦ lRegularizedLagrangian S T (fun r ↦ alpha (p.1, r)) s)
-        (a := (0 : Real)) (b := 1) (p.2 - a) a).symm
-  have hActDiff : DifferentiableAt Real Act (A0, b) :=
-    (hInt.congr_of_eventuallyEq hEq).differentiableAt
+  have hActDiff : DifferentiableAt Real Act (A0, b) := by
+    have hseg : ∀ q ∈ V ×ˢ K, ∀ t ∈ uIcc a q.2, (q.1, t) ∈ V ×ˢ K :=
+      fun _ hq _ ht => ⟨hq.1, hKconn.ordConnected.uIcc_subset haK hq.2 ht⟩
+    exact ((intervalIntegral.contDiffOn_primitive hlag (hVopen.prod hKopen) hseg).contDiffAt
+      ((hVopen.prod hKopen).mem_nhds ⟨hA0V, hbK⟩)).differentiableAt (by simp)
   let endMap : E → M := fun A ↦ alpha (A, b)
   let Asp : E → Real := fun A ↦
     lRegularizedAction S T (fun s ↦ alpha (A, s)) a b

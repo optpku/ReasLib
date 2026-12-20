@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Jacobi.Shape
@@ -115,8 +121,7 @@ theorem hasDerivAt_curveDensity_intrinsicJacobi
       exact (expMapIntrinsic_def g hEnorm p u).symm.trans
         (by simpa only [ContinuousLinearEquiv.symm_apply_apply] using B.hom_eq hu)]
     exact B.hom.map_source hu
-  obtain ⟨F, hF, hFf⟩ := exists_contMDiff_eventuallyEq_of_contMDiffOn B.hom.open_target hq
-    (contMDiffOn_branchEnergy B)
+  obtain ⟨F, hF, hFf⟩ := (contMDiffOn_branchEnergy B).exists_contMDiff_eventuallyEq B.hom.open_target hq
   have hSym (i j : ι) : hessFun g (branchEnergy g B) q (V i 1) (V j 1) =
       hessFun g (branchEnergy g B) q (V j 1) (V i 1) := by
     rw [← hessFun_congr g hFf]

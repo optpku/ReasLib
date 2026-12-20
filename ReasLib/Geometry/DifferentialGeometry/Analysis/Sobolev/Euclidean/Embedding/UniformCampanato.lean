@@ -1,14 +1,18 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Oscillation.Campanato
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Asymptotics.PowerDecay
-import ReasLib.Geometry.DifferentialGeometry.Topology.MetricSpace.HolderContinuity
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
 
-section
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanato
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+import ReasLib.Topology.MetricSpace.Holder
+import Mathlib.Analysis.Normed.Group.Uniform
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 noncomputable section
 
-open Filter MeasureTheory Set
+open Filter MeasureTheory Set Metric
 open scoped Topology ENNReal
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
@@ -23,105 +27,9 @@ theorem campanato_bound_of_weak_gradient_energy
         C * b.radius ^ (2 * α)) :
     DeGiorgi.HasCampanatoBound u x₀ R α
       (DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi)) := by
-  have hp : 0 ≤ DeGiorgi.CPoincVal 2 :=
-    (DeGiorgi.C_poinc_val_pos (by norm_num : 0 < (2 : ℕ))).le
-  intro b
-  let r : ℝ := b.radius
-  let B : Set E := Metric.ball b.center r
-  let μ : Measure E := volume.restrict B
-  have hr : 0 < r := b.radius_pos
-  have hBΩ : B ⊆ Ω := b.subset_ball.trans hball
-  let huB : DeGiorgi.MemW1pWitness 2 u B := hu.restrict Metric.isOpen_ball hBΩ
-  let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
-  have huLp : MemLp u 2 μ := huB.memLp
-  have huInt : IntegrableOn u B := huLp.integrable (by norm_num)
-  refine ⟨huInt, ?_⟩
-  let m : ℝ := ⨍ y in B, u y
-  let J : ℝ := ∫ x in B, |u x - m|
-  let Q : ℝ := ∫ x in B, (u x - m) ^ 2
-  let t : ℝ := r ^ α
-  have ht : 0 < t := Real.rpow_pos_of_pos hr α
-  have hosc : MemLp (fun x => u x - m) 2 μ := huLp.sub (memLp_const m)
-  have hsq : IntegrableOn (fun x => (u x - m) ^ 2) B := hosc.integrable_sq
-  have hIone : (∫ x in B, (1 : ℝ)) = volume.real B := by simp
-  have hcs : J ^ 2 ≤ volume.real B * Q := by
-    have hh := DeGiorgi.weighted_power_mean_setIntegral
-      (μ := volume) (s := B) (show MeasurableSet B from Metric.isOpen_ball.measurableSet)
-      (p := (2 : ℝ)) (by norm_num)
-      (f := fun x => |u x - m|) (w := fun _ => (1 : ℝ))
-      (fun x => abs_nonneg _) (fun _ => zero_le_one)
-      (by simpa only [Real.norm_eq_abs] using hosc.norm.aemeasurable)
-      (show IntegrableOn (fun _ : E => (1 : ℝ)) B from integrable_const 1)
-      (by simpa only [Real.rpow_two, mul_one, sq_abs] using hsq)
-    simp only [mul_one, Real.rpow_two, sq_abs,
-      show (2 : ℝ) - 1 = 1 by norm_num, Real.rpow_one, hIone] at hh
-    exact hh
-  have hvolume : volume.real B = Real.pi * r ^ 2 := by
-    simp only [B, Measure.real, EuclideanSpace.volume_ball_fin_two,
-      ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal hr.le,
-      ENNReal.toReal_ofReal Real.pi_pos.le]
-    ring
-  have hrpow : r ^ (2 * α) = t ^ 2 := by
-    dsimp only [t]
-    rw [mul_comm (2 : ℝ) α, Real.rpow_mul hr.le, Real.rpow_two]
-  have hvar := integral_sub_average_sq_le_radius_sq_mul_weakGrad hr huB
-  change Q ≤ (DeGiorgi.CPoincVal 2) ^ 2 * r ^ 2 *
-    ∫ x in B, ‖hu.weakGrad x‖ ^ 2 at hvar
-  have hE : (∫ x in B, ‖hu.weakGrad x‖ ^ 2) ≤ C * t ^ 2 := by
-    have h := henergy b
-    change (∫ x in B, ‖hu.weakGrad x‖ ^ 2) ≤ C * r ^ (2 * α) at h
-    rwa [hrpow] at h
-  have hQ : Q ≤ (DeGiorgi.CPoincVal 2) ^ 2 * r ^ 2 * C * t ^ 2 := by
-    calc
-      Q ≤ (DeGiorgi.CPoincVal 2) ^ 2 * r ^ 2 *
-          ∫ x in B, ‖hu.weakGrad x‖ ^ 2 := hvar
-      _ ≤ (DeGiorgi.CPoincVal 2) ^ 2 * r ^ 2 * (C * t ^ 2) :=
-        mul_le_mul_of_nonneg_left hE (mul_nonneg (sq_nonneg _) (sq_nonneg _))
-      _ = _ := by ring
-  have hJnonneg : 0 ≤ J := integral_nonneg fun x => abs_nonneg _
-  have hJsq : J ^ 2 ≤
-      (DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi) * t * (Real.pi * r ^ 2)) ^ 2 := by
-    calc
-      J ^ 2 ≤ (Real.pi * r ^ 2) * Q := by simpa only [hvolume] using hcs
-      _ ≤ (Real.pi * r ^ 2) *
-          ((DeGiorgi.CPoincVal 2) ^ 2 * r ^ 2 * C * t ^ 2) :=
-        mul_le_mul_of_nonneg_left hQ (mul_nonneg Real.pi_pos.le (sq_nonneg _))
-      _ = _ := by
-        simp only [mul_pow, Real.sq_sqrt (div_nonneg hC Real.pi_pos.le)]
-        field_simp [Real.pi_pos.ne']
-  have hJ : J ≤ DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi) * t *
-      (Real.pi * r ^ 2) :=
-    (sq_le_sq₀ hJnonneg (by positivity)).mp hJsq
-  change r⁻¹ ^ α * (⨍ x in B, |u x - m|) ≤
-    DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi)
-  rw [setAverage_eq, hvolume, smul_eq_mul]
-  change r⁻¹ ^ α * ((Real.pi * r ^ 2)⁻¹ * J) ≤ _
-  calc
-    _ ≤ r⁻¹ ^ α * ((Real.pi * r ^ 2)⁻¹ *
-        (DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi) * t * (Real.pi * r ^ 2))) := by
-      exact mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left hJ (by positivity))
-        (Real.rpow_nonneg (inv_nonneg.mpr hr.le) α)
-    _ = DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi) := by
-      rw [Real.inv_rpow hr.le α]
-      dsimp only [t]
-      field_simp [hr.ne', Real.pi_pos.ne', (Real.rpow_pos_of_pos hr α).ne']
-
-
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
-
-end
-
-end
-
-section
-
-noncomputable section
-
-open Filter MeasureTheory Set Metric
-open scoped Topology ENNReal
-
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+  apply (campanato_bound_of_weak_gradient_energy_sharp hu hball hC henergy).mono
+  rw [DeGiorgi.CPoincVal_two]
+  exact mul_le_mul_of_nonneg_right (by norm_num) (Real.sqrt_nonneg _)
 
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 
@@ -175,9 +83,10 @@ theorem exists_uniform_local_holder_representative_of_dyadic_energy_bound
     linarith
   let C : ℝ := B / ((1 / 2 : ℝ) * S) ^ q
   have hC : 0 ≤ C := div_nonneg hB (Real.rpow_nonneg (by positivity) q)
-  let Ccamp : ℝ := DeGiorgi.CPoincVal 2 * Real.sqrt (C / Real.pi)
-  let H : ℝ := max (DeGiorgi.CCampanatoHolder 2 α * Ccamp) 0
-  have hH : 0 ≤ H := le_max_right _ _
+  have h4 : 0 ≤ 4 * C := by positivity
+  let H := 2 * campanatoFactor (volume : Measure V) 2 (4 * C) *
+    ((1 - 2 ^ (-α))⁻¹ + 2 ^ α)
+  have hH : 0 ≤ H := IsCampanatoOn.holder_constant_nonneg h4 volume 2 hα
   refine ⟨S, H, hS, hH, hball, ?_⟩
   intro f hw hdyadic
   have hpower (b : V) (hb : b ∈ ball x₀ S) :
@@ -208,24 +117,17 @@ theorem exists_uniform_local_holder_representative_of_dyadic_energy_bound
         (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hθ (le_max_left _ _) k) hB)
     exact DifferentialGeometry.Analysis.radius_power_bound_of_geometric_decay
       (by norm_num) (by norm_num) hS hq.le hB hmono hdec
-  have hcamp : DeGiorgi.HasCampanatoBound f x₀ S α Ccamp := by
-    apply campanato_bound_of_weak_gradient_energy hw hball hC
+  have hcamp : IsCampanatoOn volume f x₀ S 2 α (4 * C) := by
+    rw [← DeGiorgi.CPoincVal_two]
+    apply isCampanatoOn_of_weak_gradient_energy hw hball
     intro b
     have hb : b.center ∈ ball x₀ S := b.subset_ball (mem_ball_self b.radius_pos)
-    rw [hαq]
-    exact hpower b.center hb b.radius ⟨b.radius_pos, b.radius_le⟩
-  obtain ⟨w, hwae, hwholder⟩ := DeGiorgi.campanato_implies_holder hα hα1 hS hcamp
-  have hbound : ∀ x ∈ ball x₀ (S / 2), ∀ y ∈ ball x₀ (S / 2),
-      ‖w x - w y‖ ≤ H * ‖x - y‖ ^ α := by
-    intro x hx y hy
-    rw [Real.norm_eq_abs]
-    exact (hwholder x hx y hy).trans
-      (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.rpow_nonneg (norm_nonneg _) _))
-  exact ⟨w, hwae, DifferentialGeometry.Analysis.continuousOn_of_norm_sub_le_rpow hH hα hbound,
+    simpa [hαq] using hpower b.center hb b.radius ⟨b.radius_pos, b.radius_le⟩
+  obtain ⟨w, hwae, hbound⟩ := hcamp.exists_holder_representative (by norm_num) h4 hα hS
+  exact ⟨w, hwae, ContinuousOn.of_dist_le_rpow hH hα (fun x hx y hy => by
+      simpa only [dist_eq_norm] using hbound x hx y hy),
     hbound⟩
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
-
-end
 
 end

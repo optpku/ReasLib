@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,36 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.FiberFinrank
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import Mathlib.Topology.Semicontinuity.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.ResidueField.MinimalFreeModel
+public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
+public import ReasLib.CategoryTheory.Adjunction.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.TorIndependence
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CohomologyBaseChange.Comparison
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.Algebra.Homology.CochainComplex.Determinant.CanonicalElement
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Subcategory
+public import ReasLib.RingTheory.PicardGroup.Invertible
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.RelativeRestriction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
+public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded.Refinement
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.FullSubcategory.Comparison
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Comparison.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.FixedBound
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Horseshoe
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Cochain
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Support.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.ToUnbounded
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PseudoCoherent
+public import ReasLib.RingTheory.RingHom.Perfect.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Derived
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.ResidueField
 
 /-!
 # Scheme-theoretic elliptic curves

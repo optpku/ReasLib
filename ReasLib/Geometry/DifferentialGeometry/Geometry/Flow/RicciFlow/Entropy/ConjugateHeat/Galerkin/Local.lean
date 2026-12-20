@@ -1,4 +1,12 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Nonautonomous.ExactFormula
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Nonautonomous.Compatibility
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.Nonautonomous.TimeDependence
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.MetricLaplacianDifference.FiniteSpan
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Classical
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Potential.Span
@@ -70,8 +78,6 @@ theorem galerkinVelocity_lift_on
   classical
   have hnorm :=
     lapHs_norm_on (I := I) (M := M) S.family.metric hS.smoothMetric T hreg
-  have hEq :=
-    lapHs_A20_on (I := I) (M := M) S.family.metric T hcore
   let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
   let K : Set Real := Icc (0 : Real) tau
   let R : Set Real := {s : Real | (T : Real) - s ∈ D.regular}
@@ -313,7 +319,7 @@ theorem galerkinVelocity_lift_on
               (TensorHs.castEquiv (I := I) (M := M)
                 (g := q) (r := 0) (s := 0) h20 U₂)) := by rw [hU0]
         _ = lapDiffA20 (I := I) (M := M) S.family.metric T t U₂ :=
-          hEq t t.2 U₂
+          lapHs_A20_of_core S.family.metric T t (hcore t t.2) U₂
     have hPot :
         tensorHsInclusion (I := I) (M := M)
             (g := q) (r := 0) (s := 0) h0k

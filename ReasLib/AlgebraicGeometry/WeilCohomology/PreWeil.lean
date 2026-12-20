@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -12,7 +14,12 @@ public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Trace
-public import ReasLib.AlgebraicGeometry.WeilCohomology.SmoothProjective
+public import Mathlib.RingTheory.GradedAlgebra.AlgHom
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
+public import ReasLib.AlgebraicGeometry.ChowMotive.Duality
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import ReasLib.AlgebraicGeometry.ChowGroup.TotalFundamental
 public import ReasLib.Topology.KrullDimension.Equidimensional
 
 /-!

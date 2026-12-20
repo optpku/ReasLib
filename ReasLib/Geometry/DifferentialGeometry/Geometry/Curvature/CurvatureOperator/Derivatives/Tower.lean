@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.CovariantDerivative.Variation.CurvatureDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
@@ -1888,6 +1895,28 @@ theorem curvOpN_inner
   exact DifferentialGeometry.Geometry.Operator.inner_metricSharp_right
     (I := I) g x (curvLastCov (I := I) g k x v) w
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace E] in
+/-- Raising the last index preserves the pointwise curvature estimate, in every order. -/
+theorem curvOpN_apply_le (g : SmoothRiemannianMetric I M) (k : ℕ) (x : M)
+    {C : ℝ} (hx : curvDerivNorm (I := I) k g x ≤ C)
+    (v : Fin (k + 3) → TangentSpace I x) :
+    let R := curvOpN (I := I) g k x v
+    Real.sqrt (g.inner x R R) ≤ C * ∏ i, Real.sqrt (g.inner x (v i) (v i)) := by
+  intro R
+  have h := (curv_apply_le g k x (Fin.snoc v R)).trans
+    (mul_le_mul_of_nonneg_right hx (Finset.prod_nonneg fun _ _ => Real.sqrt_nonneg _))
+  have hRR := metric_inner_self_nonneg (I := I) g x R
+  rw [← curvOpN_inner, abs_of_nonneg hRR, Fin.prod_univ_castSucc] at h
+  simp only [Fin.snoc_castSucc, Fin.snoc_last, ← mul_assoc] at h
+  have hC := (Real.sqrt_nonneg _).trans hx
+  rcases (Real.sqrt_nonneg (g.inner x R R)).eq_or_lt with h0 | hpos
+  · rw [← h0]
+    exact mul_nonneg hC (Finset.prod_nonneg fun _ _ => Real.sqrt_nonneg _)
+  · apply le_of_mul_le_mul_right _ hpos
+    rw [← pow_two, Real.sq_sqrt hRR]
+    exact h
+
+
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
 omit fdE in
 private theorem snoc_vec3
@@ -2074,6 +2103,30 @@ theorem curvDeriv_eq_op1
       (curvOpN_one (I := I) g (gamma t)
         ((mfderiv 𝓘(Real, Real) I gamma t : Real →L[Real] _) (1 : Real))
         (X t) (Y t) (Z t)).symm
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem riemannOp_apply_le_of_curvDerivNorm_le
+    (g : SmoothRiemannianMetric I M) (x : M) {C : ℝ}
+    (hx : curvDerivNorm (I := I) 0 g x ≤ C) (X Y Z : TangentSpace I x) :
+    let R := riemannOp (LeviCivita (I := I) g) x X Y Z
+    Real.sqrt (g.inner x R R) ≤ C * Real.sqrt (g.inner x X X) *
+      Real.sqrt (g.inner x Y Y) * Real.sqrt (g.inner x Z Z) := by
+  have h := curvOpN_apply_le g 0 x hx (vec3 (I := I) X Y Z)
+  dsimp only at h
+  rw [curvOpN_zero] at h
+  simpa [vec3, Fin.prod_univ_succ, mul_assoc] using h
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace E] in
+theorem nablaRiemannOp_apply_le_of_curvDerivNorm_le
+    (g : SmoothRiemannianMetric I M) (x : M) {C : ℝ}
+    (hx : curvDerivNorm (I := I) 1 g x ≤ C) (D X Y Z : TangentSpace I x) :
+    let R := nablaRiemannOp (I := I) g x D X Y Z
+    Real.sqrt (g.inner x R R) ≤ C * Real.sqrt (g.inner x D D) *
+      Real.sqrt (g.inner x X X) * Real.sqrt (g.inner x Y Y) * Real.sqrt (g.inner x Z Z) := by
+  have h := curvOpN_apply_le g 1 x hx (vec4 (I := I) D X Y Z)
+  dsimp only at h
+  rw [curvOpN_one] at h
+  simpa [vec4, Fin.prod_univ_succ, mul_assoc] using h
 
 end FixedMetric
 

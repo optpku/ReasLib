@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingCenterVelocity.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingCenterSize
 
 namespace OAI
@@ -27,7 +32,7 @@ theorem iteratedDeriv_velocity_component {c : ℝ → Plane} (hc : ContDiff ℝ 
 
 theorem scheduledVelocity_joint_jet {C B S S' T : ℝ} {m i : ℕ}
     (hC0 : 0 ≤ C)
-    (hC : ∀ q ≤ m+1, ∀ t, |iteratedDeriv q (smoothRamp 0 1) t| ≤ C)
+    (hC : ∀ q ≤ m+1, ∀ t, |iteratedDeriv q (Real.smoothStep 0 1) t| ≤ C)
     (hS : 0 ≤ S) (hSS : S ≤ S') (hB : 0 ≤ B) (hT : 1 ≤ T)
     (hi : i ≤ m) (a : ℝ) (k target : ℕ)
     (hk : (k : ℝ) ≤ B) (ht : (target : ℝ) ≤ B)

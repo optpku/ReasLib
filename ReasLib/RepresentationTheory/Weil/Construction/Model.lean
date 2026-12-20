@@ -1,5 +1,14 @@
-import ReasLib.RepresentationTheory.Weil.Construction.SubmoduleNormedSpace
-import ReasLib.MeasureTheory.Haar.MatrixUniqueness
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Integral.Countable
+import ReasLib.MeasureTheory.Function.LocallyIntegrable
+import ReasLib.Topology.Compactness.Image
+import ReasLib.MeasureTheory.Integral.Bochner.StrongOperator
+import ReasLib.RepresentationTheory.Heisenberg.Basic
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -92,7 +101,7 @@ def heisRep : H.Rep (Model H) :=
     simp [↓norm_eq, coe, integral_sub_right_eq_self fun _ ↦ ‖_‖]
   ⟨(ρ · |>.toContinuousLinearMap), by
     simp [↓he.ext_iff, ↓smul_apply, ρ, coe, sub_eq_add_neg]; grind,
-    (ρ · |>.2), continuous_prod_of_continuous_lipschitzWith' _ _ (ρ · |>.lipschitz) fun v ↦
+    (ρ · |>.2), continuous_prod_of_continuous_lipschitzWith' _ _ (ρ · |>.lipschitzWith) fun v ↦
     have h (w : Model H) := w.2.1.norm
     .of_at fun a ↦ tendsto_iff_norm_sub_tendsto_zero.2 (by
       simpa [norm_map, integral_sub, h, ← norm_eq, neg_add_eq_sub] using ((continuous_of_dominated
@@ -163,14 +172,20 @@ lemma eq_zero_of_modelInner_self {v} (h : he.modelInner v v = 0) : v = 0 :=
 
 end IsVacuum
 
-instance : CompleteSpace he.Model := NormedAddCommGroup.completeSpace_of_summable_imp_tendsto fun u
-  h ↦ have hv := (Lp.coeFn_tsum (tsum_enorm_ne_top_iff_summable_norm.2 h)).trans ((ae_all_iff.2
-    (u · |>.2.1.coeFn_toL1)).mono fun _ ↦ tsum_congr)
-  have hi := .congr (by fun_prop) hv; ⟨⟨_, hi, by simp (maxDischargeDepth := 4) [← tsum_mul_right,
-    (u _).2.symm, ← integral_tsum_of_summable_integral_norm, he.integrable_mul_kernel,
-    h.of_norm_bounded,
-    he.norm_eq, -Real.norm_eq_abs, he.norm_le_one]⟩, ((Topology.IsInducing.hasSum_iff ⟨rfl⟩
-    ..).1 (Lp.ext (hv.trans hi.coeFn_toL1.symm) ▸ (Summable.of_norm ‹_›).hasSum)).tendsto_sum_nat⟩
+instance : CompleteSpace he.Model := by
+  refine NormedAddCommGroup.completeSpace_of_summable_imp_tendsto fun u h => ?_
+  have hv := (Lp.coeFn_tsum (tsum_enorm_ne_top_iff_summable_norm.2 h)).trans
+    ((ae_all_iff.2 (u · |>.2.1.coeFn_toL1)).mono fun _ ↦ tsum_congr)
+  have hi : Integrable (fun y ↦ ∑' i, u i y) μ := .congr (by fun_prop) hv
+  refine ⟨⟨_, hi, ?_⟩, ((Topology.IsInducing.hasSum_iff ⟨rfl⟩ ..).1
+    (Lp.ext (hv.trans hi.coeFn_toL1.symm) ▸ (Summable.of_norm ‹_›).hasSum)).tendsto_sum_nat⟩
+  intro x
+  have hs : Summable (fun i ↦ ∫ y, ‖u i y‖ ∂μ) := by simpa only [he.norm_eq] using h
+  have hk := hasSum_integral_of_dominated_series
+    (f := fun i y ↦ u i y * (H.β y x * e (x - y))) (g := fun i y ↦ ‖u i y‖)
+    (fun i ↦ (he.integrable_mul_kernel H x (u i).2.1).aestronglyMeasurable)
+    (fun i ↦ (u i).2.1.norm) hs (fun i ↦ by simp [he.norm_le_one])
+  simpa only [← tsum_mul_right, (u _).2.2] using hk.tsum_eq.symm
 
 variable {H} [CompleteSpace X] (R : H.Rep X) (T : X →L[ℂ] Y) (x : W)
   (v : Heisenberg.IsVacuum.Model H) (w : Heisenberg.IsVacuum.Model H) (f : X) [CompleteSpace Y]
@@ -224,8 +239,8 @@ space to X with M∘L = N whenever bounded linear M, N into the Banach space Y s
 lemma exists_lift {K} (hK : Continuous K) {C} (hC : ∀ y, ‖K y‖ ≤ C) :
     ∃ L : Model H →L[ℂ] X, ∀ M N : _ →L[ℂ] Y, (∀ y, M (K y) = N (heisOp y vacElem)) → ∀ v, M (L v) =
   N v := have i (v : Model H) := v.2.1.smul_bdd _ (by fun_prop) (.of_forall hC)
-  ⟨strongIntegral μ fun y ↦ (modelEval y).smulRight (K y), fun M _ _ _ ↦ by
-    rw [strongIntegral_apply, ← M.integral_comp_comm, map_eq_integral] <;> aesop⟩
+  ⟨ContinuousLinearMap.strongIntegral μ fun y ↦ (modelEval y).smulRight (K y), fun M _ _ _ ↦ by
+    rw [ContinuousLinearMap.strongIntegral_apply, ← M.integral_comp_comm, map_eq_integral] <;> aesop⟩
 
 /-- Uniqueness of the invariant form: if B_z are bounded sesquilinear forms on the reproducing
 space, z ↦ B_z(v,w) is integrable and ∫B_z dν is invariant under all ρ(x), then ∫B_z(v,w) dν
@@ -233,9 +248,9 @@ space, z ↦ B_z(v,w) is integrable and ∫B_z dν is invariant under all ρ(x),
 lemma integral_form_eq_mul_modelInner [LocallyCompactSpace W] {Z m} {ν : @Measure Z m} (B : Z →
   Model H →L⋆[ℂ] _ →L[ℂ] ℂ) (hi : ∀ v w, Integrable (B · v w) ν) (hB : ∀ x f g, ∫ z,
   B z (heisOp x f) (heisOp x g) ∂ν = ∫ z, B z f g ∂ν) v w : ∫ z, B z v w ∂ν = (∫ z,
-  B z vacElem vacElem ∂ν) * modelInner v w := have k v := strongIntegral_apply _ _ (hi v)
+  B z vacElem vacElem ∂ν) * modelInner v w := have k v := ContinuousLinearMap.strongIntegral_apply _ _ (hi v)
   have h x f := by simpa using hB x (heisOp (-x) f)
-  have t u := strongIntegral_apply _ (fun z ↦
+  have t u := ContinuousLinearMap.strongIntegral_apply _ (fun z ↦
     innerSLFlip ℂ 1 ∘SL (B z).flip u) (hi · _ |>.inner_const _)
   k .. ▸ congr($(hom_ext (L' := (_ : ℂ) • _) fun y ↦ star_injective (by
     rw [k, h, ← k, map_eq_integral, ← integral_neg_eq_self]

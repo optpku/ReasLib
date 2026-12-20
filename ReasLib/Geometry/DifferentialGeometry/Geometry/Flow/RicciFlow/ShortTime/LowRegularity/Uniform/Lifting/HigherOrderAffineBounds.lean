@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Energy.HigherOrder
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.HigherOrder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting.LowerScaleGalerkinAffineBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Solution.FourthOrderDissipationLimit
 
@@ -82,7 +88,7 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
       ∀ m : ℕ,
         Real.sqrt (∑ i ∈ F,
           tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-            ((galerkinActionVectorBackground (I := I) (M := M) g gBase
+            ((galerkinActionVector (I := I) (M := M) g gBase
               (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos).le
               K.threshold_lt
               (lowRegularityMetricRealization (I := I) (M := M) g
@@ -215,7 +221,7 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
             (5 + (k : ℝ)) t) + 0 := by
     intro N t ht
     let F := eigenIdxFinset (I := I) (M := M) g N
-    let arm := galerkinActionVectorBackground (I := I) (M := M) g gBase hRpos.le K.threshold_lt hrealR F (U N t)
+    let arm := galerkinActionVector (I := I) (M := M) g gBase hRpos.le K.threshold_lt hrealR F (U N t)
     let seed := boundedDeTurckRemainderOnLowerState (I := I) (M := M) g gBase K.threshold_lt K.top_nonneg K.slope_nonneg
       K.outer_pos K.realize_pos hsol.metric_realization
       ⟨0, zero_mem_lowerState (I := I) (M := M) g 1 hRpos.le⟩
@@ -225,11 +231,10 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
     have hsplit : ∀ i ∈ F, force i = arm.coeff i + seed.coeff i := by
       intro i hi
       dsimp only [force, arm, seed]
-      rw [galerkinForceTermBackground (I := I) (M := M) g gBase K.threshold_lt hsol.threshold_nonneg hsol.threshold_le_third
+      rw [galerkinForceTerm (I := I) (M := M) g gBase K.threshold_lt hsol.threshold_nonneg hsol.threshold_le_third
         K.top_nonneg K.slope_nonneg K.outer_pos K.realize_pos hsol.metric_realization hsol.smoothCore_continuous F (U N t) i,
         ite_eq_left hi]
-      simp only [galerkinActionVectorBackground]
-      module
+
     have hstatRaw := hseed (5 + k) F
     have hstat : ∑ i ∈ F,
         tensorSobolevWeight (I := I) (M := M) i (5 + (k : ℝ)) *
@@ -260,7 +265,7 @@ theorem exists_uniform_higher_order_affine_bounds_at_background
             tensorSobolevWeight (I := I) (M := M) i (5 + (k : ℝ)) *
               (U N t i) ^ 2) := by
       have haction :
-          galerkinActionVectorBackground (I := I) (M := M) g gBase
+          galerkinActionVector (I := I) (M := M) g gBase
               (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg
                 K.outer_pos K.realize_pos).le K.threshold_lt
               (lowRegularityMetricRealization (I := I) (M := M) g

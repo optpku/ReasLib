@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Stages.Triangle
-public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Tower.Finite.Objects
+public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Tower.Finite.Construction
+public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Tower.Finite.Index
 public import ReasLib.CategoryTheory.Pretriangulated.PostnikovSystem.Tower.Triangle
 
 /-!

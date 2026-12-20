@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -18,7 +19,8 @@ public import Mathlib.CategoryTheory.Sites.PreservesSheafification
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
 public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.RestrictScalars
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IntegerComparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Koszul
+public import Mathlib.Algebra.Homology.Additive
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Koszul
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.OffDiagonal
 
 /-! # Exterior powers and off-diagonal sign-semi-invariant sections -/

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.L2JetBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
@@ -39,17 +45,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma riemRiemannianFiberNormSq_neg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [show (-v) = (-1 : ℝ) • v from by rw [neg_one_smul]]
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
-  norm_num
-
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private lemma riemRiemannianFiberNormSq_iteratedCovGrad_neg
@@ -62,7 +57,7 @@ private lemma riemRiemannianFiberNormSq_iteratedCovGrad_neg
   rw [iteratedCovGrad_neg]
   change riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
       (-((iteratedCovGrad (I := I) g r s i Φ).toSection x)) = _
-  exact riemRiemannianFiberNormSq_neg (I := I) (M := M) g r (s + i) x _
+  exact DifferentialGeometry.TensorMetric.riemannianFiberNormSq_neg (I := I) (M := M) g r (s + i) x _
 
 omit [SigmaCompactSpace M] in
 private lemma riemPass_riemannianFiberNormSq
@@ -169,7 +164,7 @@ theorem lieCorrectionZeroRiemann_h1_uniform_bound
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldComposition_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 2 4 2
   obtain ⟨Bt, hBt, htrace⟩ :=
-    trace2_h2_uniform (I := I) (M := M) hDim gBase hΛ0 hδ₀
+    trace_h2_uniform 2 hDim gBase hΛ0 hδ₀
   let V : ℝ := volCompareC (E := E) Λ *
     ((riemannianVolumeMeasure (I := I) (M := M) gBase) Set.univ).toReal
   let Kp : ℝ := ∑ i ∈ Finset.range 2, 3 * Cg i
@@ -221,7 +216,7 @@ theorem lieCorrectionZeroRiemann_h1_uniform_bound
   let Live : SmoothCcTensor g₀ 4 2 :=
     reindexedCometricDoubleTrace (I := I) (M := M) g₀ g₁
   have hLiveRF :
-      Live = reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 (Equiv.refl _) := by
+      Live = reindexedPureTrace g₀ g₁ 2 (Equiv.refl _) := by
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
     intro x
@@ -229,7 +224,7 @@ theorem lieCorrectionZeroRiemann_h1_uniform_bound
     change (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
         (reindexedCometricDoubleTrace (I := I) (M := M) g₀ g₁).toSection x) =
       (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2
+        (reindexedPureTrace g₀ g₁ 2
           (Equiv.refl _)).toSection x)
     rw [reindexedCometricDoubleTrace_toSection, reindexedPureTrace_toSection]
     rfl

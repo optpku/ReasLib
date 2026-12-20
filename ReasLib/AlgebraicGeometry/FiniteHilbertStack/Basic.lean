@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,7 @@ public import ReasLib.AlgebraicGeometry.FiniteHilbertStack.Restriction
 import all ReasLib.AlgebraicGeometry.FiniteHilbertStack.Restriction
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteLocallyFree.Basic
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Fiber
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
 public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
 public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic

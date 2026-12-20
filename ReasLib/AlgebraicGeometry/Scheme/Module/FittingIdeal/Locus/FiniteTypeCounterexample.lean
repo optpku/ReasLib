@@ -2,17 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.BinarySequence
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Locus.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Spec.IdealSubobject
-public import ReasLib.RingTheory.AbsolutelyFlat.Pi
-public import ReasLib.RingTheory.FittingIdeal.Operations
+public import ReasLib.RingTheory.AbsolutelyFlat
 
 /-!
 # A finite-type counterexample for the Fitting flat locus

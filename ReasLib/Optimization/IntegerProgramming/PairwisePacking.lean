@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -135,7 +136,7 @@ lemma is_polyhedron_polyhedron
         simpa [hdiv, hmod] using hij
       have hrow := hx (Fin.natAdd n (finProdFinEquiv (i, j)))
       simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, Fin.append_right, pairMatrix, pairRhs,
-        if_pos hij', hpair_row] at hrow
+        ite_eq_left hij', hpair_row] at hrow
       simpa only [hdiv, hmod] using hrow
 
 /-- The nonnegative polyhedron cut out by the subset-sum inequalities

@@ -1,8 +1,14 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.CharacterTheory.CentralProjections
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 set_option pp.unicode.fun true
+attribute [local simp↓ low] finsum_eq_sum_of_fintype
 
 /-! General lemmas of group theory (textbook or folklore).
 

@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,6 +14,7 @@ public import ReasLib.Analysis.Matrix.Fan
 public import ReasLib.Analysis.Matrix.SpectralConjugate
 public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
 public import ReasLib.LinearAlgebra.Matrix.Permutation
+import ReasLib.Analysis.InnerProductSpace.HilbertSchmidt
 public import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -54,82 +57,11 @@ lemma trace_eq_dotProduct_of_simultaneous_svd
     Matrix.trace (Xᵀ * Y) =
       dotProduct (singular_value_function X) (singular_value_function Y) := by
   rcases hXY with ⟨U, V, hX, hY⟩
-  let SX : Matrix (Fin m) (Fin n) ℝ := singular_value_diagonal_matrix X
-  let SY : Matrix (Fin m) (Fin n) ℝ := singular_value_diagonal_matrix Y
-  have hU :
-      ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ) * (U : Matrix (Fin m) (Fin m) ℝ) = 1 :=
-    (Matrix.mem_orthogonalGroup_iff' (A := (U : Matrix (Fin m) (Fin m) ℝ)) (R := ℝ)).1 U.2
-  have hV :
-      ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) * (V : Matrix (Fin n) (Fin n) ℝ) = 1 :=
-    (Matrix.mem_orthogonalGroup_iff' (A := (V : Matrix (Fin n) (Fin n) ℝ)) (R := ℝ)).1 V.2
-  -- Substitute the common orthogonal factors and cycle the trace to cancel the outer conjugation.
-  calc
-    Matrix.trace (Xᵀ * Y)
-      = Matrix.trace
-          ((((V : Matrix (Fin n) (Fin n) ℝ) * SXᵀ * ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)) *
-              ((U : Matrix (Fin m) (Fin m) ℝ) * SY)) *
-            ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ)) := by
-          rw [hX, hY]
-          simp [SX, SY, Matrix.transpose_mul]
-          rw [← Matrix.mul_assoc
-            (V : Matrix (Fin n) (Fin n) ℝ)
-            ((singular_value_diagonal_matrix X)ᵀ)
-            ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)]
-          rw [← Matrix.mul_assoc
-            (((V : Matrix (Fin n) (Fin n) ℝ) * (singular_value_diagonal_matrix X)ᵀ *
-                ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)))
-            (((U : Matrix (Fin m) (Fin m) ℝ) * singular_value_diagonal_matrix Y))
-            ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ)]
-    _ = Matrix.trace
-          (((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) *
-            (((V : Matrix (Fin n) (Fin n) ℝ) * SXᵀ * ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)) *
-              ((U : Matrix (Fin m) (Fin m) ℝ) * SY))) := by
-          simpa [Matrix.mul_assoc] using
-            (Matrix.trace_mul_cycle
-              (((V : Matrix (Fin n) (Fin n) ℝ) * SXᵀ * ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)))
-              ((U : Matrix (Fin m) (Fin m) ℝ) * SY)
-              (((V : Matrix (Fin n) (Fin n) ℝ)ᵀ)))
-    _ = Matrix.trace
-          (SXᵀ * ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ) *
-            ((U : Matrix (Fin m) (Fin m) ℝ) * SY)) := by
-          rw [show
-              ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) *
-                  (((V : Matrix (Fin n) (Fin n) ℝ) * SXᵀ *
-                      ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)) *
-                    ((U : Matrix (Fin m) (Fin m) ℝ) * SY))
-                =
-              (((((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) *
-                    (V : Matrix (Fin n) (Fin n) ℝ)) * SXᵀ) *
-                  ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)) *
-                ((U : Matrix (Fin m) (Fin m) ℝ) * SY) by
-                repeat rw [Matrix.mul_assoc]]
-          simp [hV]
-    _ = Matrix.trace (SXᵀ * SY) := by
-          calc
-            Matrix.trace
-                (SXᵀ * ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ) *
-                  ((U : Matrix (Fin m) (Fin m) ℝ) * SY))
-              = Matrix.trace
-                  ((((U : Matrix (Fin m) (Fin m) ℝ) * SY) * SXᵀ) *
-                    ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)) := by
-                    exact Matrix.trace_mul_cycle
-                      SXᵀ
-                      ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)
-                      ((U : Matrix (Fin m) (Fin m) ℝ) * SY)
-            _ = Matrix.trace
-                  (((U : Matrix (Fin m) (Fin m) ℝ)ᵀ) *
-                    (U : Matrix (Fin m) (Fin m) ℝ) * (SY * SXᵀ)) := by
-                    simpa [Matrix.mul_assoc] using
-                      (Matrix.trace_mul_cycle
-                        (U : Matrix (Fin m) (Fin m) ℝ)
-                        (SY * SXᵀ)
-                        ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ))
-            _ = Matrix.trace (SY * SXᵀ) := by
-                    simp [hU]
-            _ = Matrix.trace (SXᵀ * SY) := by
-                    rw [Matrix.trace_mul_comm SY SXᵀ]
-    _ = dotProduct (singular_value_function X) (singular_value_function Y) := by
-          simpa [SX, SY] using trace_singular_value_diagonal_matrix_transpose_mul X Y
+  conv_lhs => rw [hX, hY]
+  rw [Matrix.trace_transpose_mul_of_orthogonal
+    ((Matrix.mem_orthogonalGroup_iff' _ _).mp U.2)
+    ((Matrix.mem_orthogonalGroup_iff' _ _).mp V.2)]
+  exact Matrix.trace_rectangularDiagonal_transpose_mul _ _
 
 /-- Equality in Fan's inequality for the dilations yields a common
 orthogonal diagonalization with the ordered dilation eigenvalue coordinates on the diagonal. -/
@@ -142,8 +74,8 @@ private lemma dilation_fan_equality_implies_common_ordered_diagonalization
             ((symmetric_dilation_symmetricMatrix Y : symmetricMatrices (m + n)) :
               Matrix (Fin (m + n)) (Fin (m + n)) ℝ)) =
         dotProduct
-          (symmetric_eigenvalue_function (symmetric_dilation_symmetricMatrix X))
-          (symmetric_eigenvalue_function (symmetric_dilation_symmetricMatrix Y))) :
+          (symmetricMatrices.orderedEigenvalues (symmetric_dilation_symmetricMatrix X))
+          (symmetricMatrices.orderedEigenvalues (symmetric_dilation_symmetricMatrix Y))) :
     ∃ Q : Matrix.orthogonalGroup (Fin (m + n)) ℝ,
       (symmetric_dilation X : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) =
         (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
@@ -155,7 +87,8 @@ private lemma dilation_fan_equality_implies_common_ordered_diagonalization
           ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)ᵀ) := by
   let dX : symmetricMatrices (m + n) := symmetric_dilation_symmetricMatrix X
   let dY : symmetricMatrices (m + n) := symmetric_dilation_symmetricMatrix Y
-  obtain ⟨σ, hσ⟩ := exists_eigenvalue_reindex_perm (n := m + n)
+  let σ := Matrix.eigenvaluePermutation (m + n)
+  have hσ := symmetricMatrices.eigenvalues_eq_ordered_comp_perm (n := m + n)
   have hEq' :
       Matrix.trace
           (((dX : symmetricMatrices (m + n)) : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
@@ -165,18 +98,18 @@ private lemma dilation_fan_equality_implies_common_ordered_diagonalization
       Matrix.trace
           (((dX : symmetricMatrices (m + n)) : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             ((dY : symmetricMatrices (m + n)) : Matrix (Fin (m + n)) (Fin (m + n)) ℝ))
-        = dotProduct (symmetric_eigenvalue_function dX) (symmetric_eigenvalue_function dY) := hEq
+        = dotProduct (symmetricMatrices.orderedEigenvalues dX) (symmetricMatrices.orderedEigenvalues dY) := hEq
       _ = dotProduct (dX.property.isHermitian.eigenvalues) (dY.property.isHermitian.eigenvalues) := by
             rw [hσ dX, hσ dY]
             symm
             exact dotProduct_comp_perm σ
-              (symmetric_eigenvalue_function dX) (symmetric_eigenvalue_function dY)
+              (symmetricMatrices.orderedEigenvalues dX) (symmetricMatrices.orderedEigenvalues dY)
   rcases (fan_inequality_trace_eq_iff_exists_orthogonal_diagonalization dX dY).1 hEq' with
     ⟨V, hVx, hVy⟩
   let P : Matrix.orthogonalGroup (Fin (m + n)) ℝ := permutationOrthogonalMatrix σ
   refine ⟨V * P, ?_, ?_⟩
   · -- Conjugate the theorem-coordinate diagonalization by the fixed permutation to move from
-    -- `eigenvalues` to the ordered `symmetric_eigenvalue_function`, then rewrite by the profile.
+    -- `eigenvalues` to the ordered `symmetricMatrices.orderedEigenvalues`, then rewrite by the profile.
     calc
       (symmetric_dilation X : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)
         = (V : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
@@ -185,14 +118,14 @@ private lemma dilation_fan_equality_implies_common_ordered_diagonalization
               simpa [dX] using! hVx
       _ = (V : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             (((P : Matrix.orthogonalGroup (Fin (m + n)) ℝ) : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
-              Matrix.diagonal (symmetric_eigenvalue_function dX) *
+              Matrix.diagonal (symmetricMatrices.orderedEigenvalues dX) *
               (((P : Matrix (Fin (m + n)) (Fin (m + n)) ℝ))ᵀ)) *
             ((V : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)ᵀ) := by
               rw [hσ dX, diagonal_comp_perm_eq_orthogonal_conjugate σ
-                (symmetric_eigenvalue_function dX)]
+                (symmetricMatrices.orderedEigenvalues dX)]
       _ = ((V * P : Matrix.orthogonalGroup (Fin (m + n)) ℝ) :
             Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
-            Matrix.diagonal (symmetric_eigenvalue_function dX) *
+            Matrix.diagonal (symmetricMatrices.orderedEigenvalues dX) *
             ((((V * P : Matrix.orthogonalGroup (Fin (m + n)) ℝ) :
                 Matrix (Fin (m + n)) (Fin (m + n)) ℝ))ᵀ) := by
               simp [P, Matrix.mul_assoc, Matrix.transpose_mul]
@@ -211,14 +144,14 @@ private lemma dilation_fan_equality_implies_common_ordered_diagonalization
               simpa [dY] using! hVy
       _ = (V : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             (((P : Matrix.orthogonalGroup (Fin (m + n)) ℝ) : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
-              Matrix.diagonal (symmetric_eigenvalue_function dY) *
+              Matrix.diagonal (symmetricMatrices.orderedEigenvalues dY) *
               (((P : Matrix (Fin (m + n)) (Fin (m + n)) ℝ))ᵀ)) *
             ((V : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)ᵀ) := by
               rw [hσ dY, diagonal_comp_perm_eq_orthogonal_conjugate σ
-                (symmetric_eigenvalue_function dY)]
+                (symmetricMatrices.orderedEigenvalues dY)]
       _ = ((V * P : Matrix.orthogonalGroup (Fin (m + n)) ℝ) :
             Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
-            Matrix.diagonal (symmetric_eigenvalue_function dY) *
+            Matrix.diagonal (symmetricMatrices.orderedEigenvalues dY) *
             ((((V * P : Matrix.orthogonalGroup (Fin (m + n)) ℝ) :
                 Matrix (Fin (m + n)) (Fin (m + n)) ℝ))ᵀ) := by
               simp [P, Matrix.mul_assoc, Matrix.transpose_mul]
@@ -1101,39 +1034,14 @@ private lemma sum_sq_norm_toEuclideanLin_on_orthonormalBasis_eq_trace_transpose_
     (∑ j, ‖Matrix.toEuclideanLin X (b j)‖ ^ (2 : ℕ)) =
       Matrix.trace (Xᵀ * X) := by
   let T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m) := Matrix.toEuclideanLin X
-  have htrace :
-      LinearMap.trace ℝ (EuclideanSpace ℝ (Fin n)) (LinearMap.adjoint T ∘ₗ T) =
-        ∑ j, ‖T (b j)‖ ^ (2 : ℕ) := by
-    -- Rewrite the trace of `T†T` in the chosen orthonormal basis and collapse each summand to a
-    -- squared norm by the adjoint identity.
-    calc
-      LinearMap.trace ℝ (EuclideanSpace ℝ (Fin n)) (LinearMap.adjoint T ∘ₗ T)
-        = ∑ j, inner ℝ (b j) ((LinearMap.adjoint T ∘ₗ T) (b j)) := by
-            simpa using
-              LinearMap.trace_eq_sum_inner (LinearMap.adjoint T ∘ₗ T) b
-      _ = ∑ j, ‖T (b j)‖ ^ (2 : ℕ) := by
-            apply Finset.sum_congr rfl
-            intro j hj
-            simp [LinearMap.comp_apply, LinearMap.adjoint_inner_right, T, inner_self_eq_norm_sq]
-  have hcomp :
-      LinearMap.adjoint T ∘ₗ T = Matrix.toEuclideanLin (Xᵀ * X) := by
-    -- Identify `T†T` with the Euclidean linear map attached to the Gram matrix `Xᵀ X`.
+  have hcomp : LinearMap.adjoint T ∘ₗ T = Matrix.toEuclideanLin (Xᵀ * X) := by
     rw [show LinearMap.adjoint T = Matrix.toEuclideanLin Xᵀ by
       simpa [T] using (Matrix.toEuclideanLin_conjTranspose_eq_adjoint (A := X)).symm]
     ext v j
     simp [T, Matrix.toLpLin_apply, Matrix.mulVec_mulVec]
-  -- Transport the basis-trace computation back to the matrix trace of `Xᵀ X`.
-  calc
-    (∑ j, ‖Matrix.toEuclideanLin X (b j)‖ ^ (2 : ℕ))
-      = LinearMap.trace ℝ (EuclideanSpace ℝ (Fin n)) (LinearMap.adjoint T ∘ₗ T) := by
-          symm
-          simpa [T] using htrace
-    _ = LinearMap.trace ℝ (EuclideanSpace ℝ (Fin n))
-          (Matrix.toEuclideanLin (Xᵀ * X)) := by
-          rw [hcomp]
-    _ = Matrix.trace (Xᵀ * X) := by
-          rw [LinearMap.trace_eq_matrix_trace ℝ ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis)]
-          simp [Matrix.toEuclideanLin_eq_toLin_orthonormal]
+  refine (T.re_trace_adjoint_comp_self b).symm.trans ?_
+  rw [hcomp, LinearMap.trace_eq_matrix_trace ℝ (EuclideanSpace.basisFun (Fin n) ℝ).toBasis]
+  simp [Matrix.toEuclideanLin_eq_toLin_orthonormal]
 
 /-- Scaling Euclidean coordinate vectors by `√2` doubles the underlying
 dot product. -/
@@ -2560,8 +2468,8 @@ private lemma simultaneous_svd_of_dilation_fan_equality
             ((symmetric_dilation_symmetricMatrix Y : symmetricMatrices (m + n)) :
               Matrix (Fin (m + n)) (Fin (m + n)) ℝ)) =
         dotProduct
-          (symmetric_eigenvalue_function (symmetric_dilation_symmetricMatrix X))
-          (symmetric_eigenvalue_function (symmetric_dilation_symmetricMatrix Y))) :
+          (symmetricMatrices.orderedEigenvalues (symmetric_dilation_symmetricMatrix X))
+          (symmetricMatrices.orderedEigenvalues (symmetric_dilation_symmetricMatrix Y))) :
     has_simultaneous_nonincreasing_singular_value_decomposition X Y := by
   rcases dilation_fan_equality_implies_common_ordered_diagonalization X Y hEq with
     ⟨Q, hQX, hQY⟩
@@ -2578,7 +2486,7 @@ theorem von_neumann_trace_inequality (X Y : Matrix (Fin m) (Fin n) ℝ) :
   have hFan :
       Matrix.trace ((dX : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
         (dY : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)) ≤
-        dotProduct (symmetric_eigenvalue_function dX) (symmetric_eigenvalue_function dY) :=
+        dotProduct (symmetricMatrices.orderedEigenvalues dX) (symmetricMatrices.orderedEigenvalues dY) :=
     fan_inequality_trace_le_dotProduct_symmetric_eigenvalue_function dX dY
   have hScaled :
       2 * Matrix.trace (Xᵀ * Y) ≤
@@ -2590,7 +2498,7 @@ theorem von_neumann_trace_inequality (X Y : Matrix (Fin m) (Fin n) ℝ) :
             (dY : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)) := by
               simpa [dX, dY] using!
                 (symmetric_dilation_trace_mul_eq_two_trace_transpose_mul X Y).symm
-      _ ≤ dotProduct (symmetric_eigenvalue_function dX) (symmetric_eigenvalue_function dY) := hFan
+      _ ≤ dotProduct (symmetricMatrices.orderedEigenvalues dX) (symmetricMatrices.orderedEigenvalues dY) := hFan
       _ = 2 * dotProduct (singular_value_function X) (singular_value_function Y) := by
             simpa [dX, dY] using
               dotProduct_symmetric_eigenvalue_function_symmetric_dilation X Y
@@ -2610,7 +2518,7 @@ theorem von_neumann_trace_inequality_eq_iff
     have hDilEq :
         Matrix.trace ((dX : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
             (dY : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)) =
-          dotProduct (symmetric_eigenvalue_function dX) (symmetric_eigenvalue_function dY) := by
+          dotProduct (symmetricMatrices.orderedEigenvalues dX) (symmetricMatrices.orderedEigenvalues dY) := by
       -- Transfer equality to the trace pairing of the dilations.
       calc
         Matrix.trace ((dX : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
@@ -2620,7 +2528,7 @@ theorem von_neumann_trace_inequality_eq_iff
                 symmetric_dilation_trace_mul_eq_two_trace_transpose_mul X Y
         _ = 2 * dotProduct (singular_value_function X) (singular_value_function Y) := by
               rw [hEq]
-        _ = dotProduct (symmetric_eigenvalue_function dX) (symmetric_eigenvalue_function dY) := by
+        _ = dotProduct (symmetricMatrices.orderedEigenvalues dX) (symmetricMatrices.orderedEigenvalues dY) := by
               symm
               simpa [dX, dY] using
                 dotProduct_symmetric_eigenvalue_function_symmetric_dilation X Y

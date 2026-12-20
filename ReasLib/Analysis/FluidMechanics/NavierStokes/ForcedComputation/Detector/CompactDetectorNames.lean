@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/CompactDetectorNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.CompactDetectorEvaluation
 
@@ -75,7 +79,7 @@ theorem coordinate_clock (y : SpaceTime) : clockedPoint .coord y = y := by
 
 def shiftedEnclosure {F : PlanarComponents} (o : PlanarJetOracle F)
     (hF : ∀ j, ContDiff ℝ ∞ (F j)) (b : ℕ → RationalSpaceTime)
-    (α : List (Fin 4)) (j : Fin 2) (q : RationalSpaceTime) (n : ℕ) : QBall :=
+    (α : List (Fin 4)) (j : Fin 2) (q : RationalSpaceTime) (n : ℕ) : RatBall :=
   ⟨DetectorExpr.evaluate o hF (.input .coord α j) trivial
     (rationalShiftName q b) (ClockedExpr.dyadic n) (ClockedExpr.dyadic_pos n),
     ClockedExpr.dyadic n⟩
@@ -89,7 +93,7 @@ theorem shiftedEnclosure_contains {F : PlanarComponents} (o : PlanarJetOracle F)
   have h := DetectorExpr.evaluate_spec o hF (e := .input .coord α j) trivial
     (rationalShiftName q b) (rationalShiftName_spec q hb)
     (ClockedExpr.dyadic n) (ClockedExpr.dyadic_pos n)
-  simpa only [shiftedEnclosure, QBall.Contains, DetectorExpr.val, coordinate_clock] using h
+  simpa only [shiftedEnclosure, RatBall.Contains, DetectorExpr.val, coordinate_clock] using h
 
 def shiftedOracle {F : PlanarComponents} (o : PlanarJetOracle F)
     (hF : ∀ j, ContDiff ℝ ∞ (F j)) {b : ℕ → RationalSpaceTime} {z : SpaceTime}
@@ -101,11 +105,8 @@ def shiftedOracle {F : PlanarComponents} (o : PlanarJetOracle F)
     rw [componentJet_shift]
     exact o.jet_bound α j (y + z)
   enclose := shiftedEnclosure o hF b
-  enclose_contains := shiftedEnclosure_contains o hF hb
-  enclose_converges := by
-    intro α j q
-    apply QBall.converges_of_contains (shiftedEnclosure_contains o hF hb α j q)
-    exact ClockedExpr.dyadic_tendsto
+  enclose_approximates α j q :=
+    ⟨shiftedEnclosure_contains o hF hb α j q, ClockedExpr.dyadic_tendsto⟩
 
 end ForcedComputation.VelocityDetector.CompactNames
 

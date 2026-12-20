@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarCutoff.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarHamiltonian
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Extension
 
@@ -16,9 +21,9 @@ open scoped Topology ContDiff
 def rectangleCutoff (R : RationalBox 2) (δ : ℚ) (x : Plane) : ℝ :=
   letI := ShearFlows.neZeroTwo
   letI := ShearFlows.twoAtLeastTwo
-  closedCutoff (R.lower 0 - 2 * δ) (R.lower 0 - δ)
+  Real.smoothWindow (R.lower 0 - 2 * δ) (R.lower 0 - δ)
       (R.upper 0 + δ) (R.upper 0 + 2 * δ) (x 0) *
-    closedCutoff (R.lower 1 - 2 * δ) (R.lower 1 - δ)
+    Real.smoothWindow (R.lower 1 - 2 * δ) (R.lower 1 - δ)
       (R.upper 1 + δ) (R.upper 1 + 2 * δ) (x 1)
 
 def rectangleCollar (R : RationalBox 2) (δ : ℚ) : RationalBox 2 :=
@@ -29,8 +34,8 @@ def rectanglePlateau (R : RationalBox 2) (δ : ℚ) : Set Plane :=
 
 theorem rectangleCutoff_smooth (R : RationalBox 2) (δ : ℚ) :
     ContDiff ℝ ∞ (rectangleCutoff R δ) := by
-  exact ((closedCutoff_smooth _ _ _ _).comp (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) 0)).mul
-    ((closedCutoff_smooth _ _ _ _).comp (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) 1))
+  exact ((Real.smoothWindow.contDiff _ _ _ _).comp (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) 0)).mul
+    ((Real.smoothWindow.contDiff _ _ _ _).comp (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) 1))
 
 theorem rectanglePlateau_open (R : RationalBox 2) (δ : ℚ) :
     IsOpen (rectanglePlateau R δ) := by
@@ -54,9 +59,9 @@ theorem rectangleCutoff_one {R : RationalBox 2} {δ : ℚ} (hδ : 0 < δ)
     {x : Plane} (hx : x ∈ rectanglePlateau R δ) : rectangleCutoff R δ x = 1 := by
   have ho (j : Fin 2) : (R.lower j - 2 * δ : ℚ) < (R.lower j - δ : ℚ) ∧
       (R.upper j + δ : ℚ) < (R.upper j + 2 * δ : ℚ) := by constructor <;> linarith
-  have he (j : Fin 2) : closedCutoff (R.lower j - 2 * δ) (R.lower j - δ)
+  have he (j : Fin 2) : Real.smoothWindow (R.lower j - 2 * δ) (R.lower j - δ)
       (R.upper j + δ) (R.upper j + 2 * δ) (x j) = 1 := by
-    apply closedCutoff_plateau
+    apply Real.smoothWindow.eq_one
     · exact_mod_cast (ho j).1
     · exact_mod_cast (ho j).2
     · exact ⟨(hx j).1.le, (hx j).2.le⟩
@@ -72,18 +77,18 @@ theorem rectangleCutoff_support {R : RationalBox 2} {δ : ℚ} (hδ : 0 < δ) :
     Function.support (rectangleCutoff R δ) ⊆ (rectangleCollar R δ).carrier := by
   intro x hx
   have hn : rectangleCutoff R δ x ≠ 0 := hx
-  have h₀ : closedCutoff (R.lower 0 - 2 * δ) (R.lower 0 - δ)
+  have h₀ : Real.smoothWindow (R.lower 0 - 2 * δ) (R.lower 0 - δ)
       (R.upper 0 + δ) (R.upper 0 + 2 * δ) (x 0) ≠ 0 :=
     left_ne_zero_of_mul hn
-  have h₁ : closedCutoff (R.lower 1 - 2 * δ) (R.lower 1 - δ)
+  have h₁ : Real.smoothWindow (R.lower 1 - 2 * δ) (R.lower 1 - δ)
       (R.upper 1 + δ) (R.upper 1 + 2 * δ) (x 1) ≠ 0 :=
     right_ne_zero_of_mul hn
   have ho (j : Fin 2) : (R.lower j - 2 * δ : ℝ) < (R.lower j - δ : ℝ) ∧
       (R.upper j + δ : ℝ) < (R.upper j + 2 * δ : ℝ) := by
     have hp : (0 : ℝ) < δ := by exact_mod_cast hδ
     constructor <;> linarith
-  have h₀' := closedCutoff_support (ho 0).1 (ho 0).2 h₀
-  have h₁' := closedCutoff_support (ho 1).1 (ho 1).2 h₁
+  have h₀' := Real.smoothWindow.support_subset (ho 0).1 (ho 0).2 h₀
+  have h₁' := Real.smoothWindow.support_subset (ho 1).1 (ho 1).2 h₁
   intro j
   fin_cases j
   · dsimp [rectangleCollar]

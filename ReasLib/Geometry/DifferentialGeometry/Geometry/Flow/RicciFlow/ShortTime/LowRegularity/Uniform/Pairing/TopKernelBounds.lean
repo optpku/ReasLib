@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.PrincipalDefect
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.RicciTopOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDerivativePairing.ZeroOrderCoefficient
@@ -299,7 +306,7 @@ theorem top_ker_grad_h3_uniform
   obtain ⟨ρB, CB, hρB, hCB, hedge⟩ :=
     ricciDeTurckTopOrderCoefficient_h3_uniform_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨ρP, CP, hρP, hCP, hphi⟩ :=
-    phi_dev_h3_uniform (I := I) (M := M) hDim gBase hΛ
+    principalDefect_path_h3_uniform (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Cmor, hCmor, hmor⟩ :=
     morreyRS_uniform (I := I) (M := M) hDim gBase hΛ 4 3
   let Cjet : ℝ := Real.sqrt (2 * (CB ^ 2 + CP ^ 2))
@@ -477,15 +484,13 @@ theorem bcD2_pair_h5_uniform
   have hshift4 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) W‖ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U‖ := by
-    rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
-    exact (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-      (I := I) (M := M) g 2 U).symm
+    exact (ccTensorToHs_add_two_mul_norm_eq_oneMinusIter
+      (I := I) (M := M) g 2 1 U).symm
   have hshift5 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) W‖ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) U‖ := by
-    rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
-    exact (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-      (I := I) (M := M) g 3 U).symm
+    exact (ccTensorToHs_add_two_mul_norm_eq_oneMinusIter
+      (I := I) (M := M) g 3 1 U).symm
   change
     |tensorL2Inner (I := I) (M := M) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2

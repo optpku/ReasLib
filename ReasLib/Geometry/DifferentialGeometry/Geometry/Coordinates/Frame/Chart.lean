@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Coordinates.ModelBasis
 import ReasLib.Geometry.DifferentialGeometry.Bundle.TangentSpace
@@ -40,6 +46,34 @@ lemma extChartAt_symm_mem_trivializationAt_baseSet (x₀ : M) {y : E}
     (extChartAt I x₀).map_target hy
   rw [extChartAt_source_eq_chartAt_source (I := I)] at hsource
   exact hsource
+
+omit [Module.Finite ℝ E] in
+/-- Pull a smooth function on the trivialization to the target of the chart. -/
+lemma contDiffOn_comp_extChartAt_symm {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {f : M → F} (α : M)
+    (h : ContMDiffOn I 𝓘(ℝ, F) ∞ f (trivializationAt E (TangentSpace I) α).baseSet) :
+    ContDiffOn ℝ ∞ (fun y => f ((extChartAt I α).symm y)) (extChartAt I α).target :=
+  (h.comp (contMDiffOn_extChartAt_symm (I := I) α) fun _ hy =>
+    extChartAt_symm_mem_trivializationAt_baseSet α hy).contDiffOn
+
+omit [Module.Finite ℝ E] in
+/-- Pass to coordinates in the spatial variable, including at parameter endpoints. -/
+lemma contDiffOn_comp_prod_extChartAt_symm
+    {P F : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {S : Set P} {f : P × M → F}
+    {n : ℕ∞} (α : M) (h : ContMDiffOn (𝓘(ℝ, P).prod I) 𝓘(ℝ, F) n f
+      (S ×ˢ (trivializationAt E (TangentSpace I) α).baseSet)) :
+    ContDiffOn ℝ n (fun p : P × E => f (p.1, (extChartAt I α).symm p.2))
+      (S ×ˢ (extChartAt I α).target) := by
+  have harg : ContMDiffOn (𝓘(ℝ, P).prod 𝓘(ℝ, E)) (𝓘(ℝ, P).prod I) n
+      (fun p : P × E => (p.1, (extChartAt I α).symm p.2))
+      (S ×ˢ (extChartAt I α).target) :=
+    contMDiffOn_fst.prodMk ((contMDiffOn_extChartAt_symm α).comp contMDiffOn_snd
+      (fun _ hp => hp.2))
+  have hh := h.comp harg (fun _ hp =>
+    ⟨hp.1, extChartAt_symm_mem_trivializationAt_baseSet α hp.2⟩)
+  rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hh
+  exact hh.contDiffOn
 
 def centeredChartTangentEquiv (x : M) : TangentSpace I x ≃L[ℝ] E :=
   (trivializationAt E (TangentSpace I) x).continuousLinearEquivAt ℝ x
@@ -113,6 +147,19 @@ lemma tangent_model_equiv_symm_chart_basis (x : M)
 def chartBasisVecFiber (x₀ : M) (i : Fin (Module.finrank ℝ E)) (x : M) :
     TangentSpace I x :=
   (trivializationAt E (TangentSpace I) x₀).symmL ℝ x ((chartModelBasis E) i)
+
+/-- At its center the local frame agrees with the centered tangent basis. -/
+lemma chartBasisVecFiber_center (x : M) (i : Fin (Module.finrank ℝ E)) :
+    chartBasisVecFiber (I := I) x i x = centeredChartTangentBasis (I := I) x i := by
+  rw [centeredChartTangentBasis_apply, centeredChartTangentEquiv,
+    Trivialization.symm_continuousLinearEquivAt_eq]
+  rfl
+
+/-- In model coordinates a centered frame vector is the original basis vector. -/
+lemma chartBasisVecFiber_center_apply (x : M) (i : Fin (Module.finrank ℝ E)) :
+    chartBasisVecFiber (I := I) x i x = (chartModelBasis E i : TangentSpace I x) := by
+  rw [chartBasisVecFiber_center, centeredChartTangentBasis_apply,
+    centeredChartTangentEquiv_symm_apply]
 
 theorem localFrame_eq_chartBasisVec
     (alpha : M) {x : M}

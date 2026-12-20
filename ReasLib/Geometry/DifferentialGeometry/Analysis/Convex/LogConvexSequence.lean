@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -80,6 +86,34 @@ theorem logConvex_extreme_pair {f : ℕ → ℝ} (hnn : ∀ k, 0 ≤ f k)
   have e3 : τ₂ = τ₁ + 2 * (σ₁ - τ₁) + (σ₂ - σ₁) := by omega
   rw [e1, e2, e3]
   exact key
+
+/-- For a nonnegative nondecreasing log-convex sequence, a bound up to
+order m controls a product of two values whose total order is at most
+m plus the top available order. -/
+theorem logConvex_extreme_product_le {f : ℕ → ℝ} (hf_nn : ∀ k, 0 ≤ f k)
+    (hlc : ∀ k, f (k + 1) ^ 2 ≤ f (k + 2) * f k)
+    (hmono : Monotone f)
+    {B : ℝ} {m₀ : ℕ} (hB : ∀ k, k ≤ m₀ → f k ≤ B)
+    {α β γ : ℕ} (hαγ : α ≤ γ) (hβγ : β ≤ γ) (hsum : α + β ≤ m₀ + γ) :
+    f α * f β ≤ B * f γ := by
+  have hkey : ∀ σ₁ σ₂ : ℕ, σ₁ ≤ σ₂ → σ₁ ≤ γ → σ₂ ≤ γ → σ₁ + σ₂ ≤ m₀ + γ →
+      f σ₁ * f σ₂ ≤ B * f γ := by
+    intro σ₁ σ₂ hle h1γ h2γ hs
+    by_cases hge : γ ≤ σ₁ + σ₂
+    · have hex := logConvex_extreme_pair
+        hf_nn hlc (σ₁ := σ₁) (σ₂ := σ₂) (τ₁ := σ₁ + σ₂ - γ) (τ₂ := γ)
+        (by omega) hle (by omega)
+      have hlowB : f (σ₁ + σ₂ - γ) ≤ B := hB _ (by omega)
+      exact le_trans hex (mul_le_mul_of_nonneg_right hlowB (hf_nn γ))
+    · have hex := logConvex_extreme_pair
+        hf_nn hlc (σ₁ := σ₁) (σ₂ := σ₂) (τ₁ := 0) (τ₂ := σ₁ + σ₂)
+        (Nat.zero_le _) hle (by omega)
+      have hf0B : f 0 ≤ B := hB 0 (Nat.zero_le _)
+      have hαβγ : f (σ₁ + σ₂) ≤ f γ := hmono (by omega)
+      exact le_trans hex (mul_le_mul hf0B hαβγ (hf_nn _) (le_trans (hf_nn 0) hf0B))
+  rcases le_total α β with hab | hab
+  · exact hkey α β hab hαγ hβγ hsum
+  · rw [mul_comm]; exact hkey β α hab hβγ hαγ (by omega)
 
 end DifferentialGeometry.Analysis.Convex
 

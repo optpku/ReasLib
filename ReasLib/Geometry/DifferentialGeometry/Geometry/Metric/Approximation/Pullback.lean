@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Approximation.DistanceControl
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
@@ -245,7 +251,7 @@ theorem pullback_metric_deriv_norm_le
       rw [metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov,
         iterCov_metric_zero]
       exact DFunLike.congr_fun (MultilinearSection.domDomCongr_zero
-        (IB := I) (F := E) (n := (∞ : WithTop ℕ∞)) (acEquiv r.succ)) x
+        (IB := I) (F := E) (n := (∞ : WithTop ℕ∞)) (finCongr (Nat.add_comm 2 r.succ))) x
     unfold metricDerivNorm metricDiffCovDerivAt
     rw [hzero, sub_zero]
     exact pullback_metric_cov_deriv_norm_le Φ U hU hUK gRef g D hq1 hqp x

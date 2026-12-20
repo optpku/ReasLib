@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Curvature.RiemannTensor
@@ -29,16 +35,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma metric_inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv0 | hv0
-  · rw [hv0]; simp
-  · exact (g.pos x v hv0).le
 
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
@@ -355,9 +351,9 @@ private lemma riemannOp_normSq_le_chartConstants
   have hQc_le : ∑ i, c i ^ 2 ≤ cg⁻¹ * g.inner x u u := by
     have hlow : cg * (∑ i, c i ^ 2) ≤ g.inner x u u := by rw [hguu_eq]; exact hcgbound c
     rw [inv_mul_eq_div, le_div_iff₀' hcg]; exact hlow
-  have hgvv_nonneg : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) g x v
-  have hgww_nonneg : 0 ≤ g.inner x w w := metric_inner_self_nonneg (I := I) g x w
-  have hguu_nonneg : 0 ≤ g.inner x u u := metric_inner_self_nonneg (I := I) g x u
+  have hgvv_nonneg : 0 ≤ g.inner x v v := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v
+  have hgww_nonneg : 0 ≤ g.inner x w w := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x w
+  have hguu_nonneg : 0 ≤ g.inner x u u := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x u
   have hQa_nonneg : 0 ≤ ∑ j, a j ^ 2 := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hQb_nonneg : 0 ≤ ∑ k, b k ^ 2 := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hQc_nonneg : 0 ≤ ∑ i, c i ^ 2 := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
@@ -488,9 +484,9 @@ theorem exists_uniform_riemannOp_LeviCivita_gNorm_bound
     (fun ξ => hcgbound α x hx_tsupport ξ) v w u
   have hKα_le : Kα α ≤ ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M), Kα β :=
     Finset.single_le_sum (fun β _ => hKα_nonneg β) hα_mem
-  have hgvv_nonneg : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) g x v
-  have hgww_nonneg : 0 ≤ g.inner x w w := metric_inner_self_nonneg (I := I) g x w
-  have hguu_nonneg : 0 ≤ g.inner x u u := metric_inner_self_nonneg (I := I) g x u
+  have hgvv_nonneg : 0 ≤ g.inner x v v := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v
+  have hgww_nonneg : 0 ≤ g.inner x w w := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x w
+  have hguu_nonneg : 0 ≤ g.inner x u u := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x u
   calc g.inner x (riemannOp (cov := LeviCivita (I := I) g) x v w u)
         (riemannOp (cov := LeviCivita (I := I) g) x v w u)
       ≤ Kα α * g.inner x v v * g.inner x w w * g.inner x u u := by

@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -37,31 +44,10 @@ variable {M : Type uM} [AddCommGroup M] [Module R M]
 /-- Package an antitone family of submodules as a filtered object of `ModuleCat R`. -/
 @[stacks 012B "filtered ModuleCat object from submodules"]
 noncomputable def object (F : ℤ → Submodule R M) (hF : Antitone F) :
-    CategoryTheory.DecreasingFilteredObject (ModuleCat.{uM} R) where
-  obj := ModuleCat.of R M
-  filtration :=
-    { toFun := fun p ↦ (ModuleCat.subobjectModule (ModuleCat.of R M)).symm
-          (F (OrderDual.ofDual p))
-      monotone' := fun _ _ hpq ↦
-        (ModuleCat.subobjectModule (ModuleCat.of R M)).symm.monotone (hF hpq) }
+    CategoryTheory.FilteredObject (ModuleCat.{uM} R) ℤᵒᵖ where
+  X := ModuleCat.of R M
+  filtration := CategoryTheory.Filtration.ofAntitone
+    (fun p => (ModuleCat.subobjectModule (ModuleCat.of R M)).symm (F p))
+    (fun _ _ hpq => (ModuleCat.subobjectModule (ModuleCat.of R M)).symm.monotone (hF hpq))
 
 end ModuleCat.SubmoduleFiltration
-
-namespace ModuleCat.FilteredDifferentialObject
-
-variable {R : Type uR} [Ring R]
-variable {M : Type uM} [AddCommGroup M] [Module R M]
-
-namespace Homology.Convergence
-
-end Homology.Convergence
-
-namespace Homology.Filtration
-
-end Homology.Filtration
-
-namespace Homology.Convergence
-
-end Homology.Convergence
-
-end ModuleCat.FilteredDifferentialObject

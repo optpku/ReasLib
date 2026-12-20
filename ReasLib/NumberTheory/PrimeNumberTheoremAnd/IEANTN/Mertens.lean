@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+-/
+
+import ReasLib.NumberTheory.PrimeCounting.Mertens.Product
+import ReasLib.NumberTheory.LSeries.ZetaLogDirichletSeries
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.NumberTheory.Chebyshev
@@ -17,6 +23,13 @@ import Mathlib.Algebra.Group.Submonoid.BigOperators
 import ReasLib.NumberTheory.PrimeNumberTheoremAnd.EulerMaclaurin
 import Architect
 
+/-!
+# Mertens' theorems and the IEANTN formulas
+
+The shared estimates and constants come from `PrimeCounting.Mertens`.
+Here we attach the blueprint entries to those declarations and retain the
+Euler–Maclaurin, zeta integral and prime-power formulas in IEANTN notation.
+-/
 
 theorem Filter.EventuallyEq.iff_eventually {α : Type _} {β : Type _} {l : Filter α} {f g : α → β} : f =ᶠ[l] g ↔ ∀ᶠ (x : α) in l, f x = g x := by rfl
 
@@ -26,9 +39,7 @@ namespace Real
 open Filter Asymptotics
 
 theorem inv_log_eq_o_one : (fun x ↦ 1 / log x) =o[atTop] (fun _ ↦ (1:ℝ)) := by
-    rw [isLittleO_one_iff]
-    convert tendsto_log_atTop.inv_tendsto_atTop using 1
-    ext; simp
+  simpa only [one_div] using inv_log_isLittleO_one
 
 alias one_eq_o_log_log := _root_.Real.one_isLittleO_log_log
 
@@ -40,243 +51,22 @@ open MeasureTheory Set Filter Topology
 /-- The integrand `log v * exp (-v)` is integrable on `Ioi 0`. -/
 private lemma integrableOn_log_mul_exp_neg :
     IntegrableOn (fun v : ℝ => Real.log v * Real.exp (-v)) (Ioi 0) := by
-  rw [← Set.Ioc_union_Ioi_eq_Ioi (zero_le_one' ℝ), integrableOn_union]
-  constructor
-  · -- On `Ioc 0 1`: dominate by `|log v|`, which is integrable.
-    have hlog : IntegrableOn (fun v : ℝ => Real.log v) (Ioc 0 1) volume := by
-      have := (intervalIntegral.intervalIntegrable_log' (a := 0) (b := 1))
-      rwa [intervalIntegrable_iff_integrableOn_Ioc_of_le (zero_le_one' ℝ)] at this
-    apply Integrable.mono' hlog.norm
-    · apply (Measurable.aestronglyMeasurable ?_)
-      exact (Real.measurable_log.mul (Real.measurable_exp.comp measurable_neg))
-    · filter_upwards [self_mem_ae_restrict measurableSet_Ioc] with v hv
-      rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs]
-      have h1 : |Real.exp (-v)| = Real.exp (-v) := abs_of_pos (Real.exp_pos _)
-      have h2 : Real.exp (-v) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith [hv.1])
-      rw [h1]
-      nlinarith [abs_nonneg (Real.log v), Real.exp_pos (-v)]
-  · -- On `Ioi 1`: dominate by `2 * exp (-v/2)`, integrable.
-    have hexp : IntegrableOn (fun v : ℝ => (2 : ℝ) * Real.exp ((-1/2) * v)) (Ioi 1) volume := by
-      exact (integrableOn_exp_mul_Ioi (by norm_num : (-1/2 : ℝ) < 0) 1).const_mul 2
-    apply Integrable.mono' hexp
-    · apply (Measurable.aestronglyMeasurable ?_)
-      exact (Real.measurable_log.mul (Real.measurable_exp.comp measurable_neg))
-    · filter_upwards [self_mem_ae_restrict measurableSet_Ioi] with v hv
-      have hv1 : (1 : ℝ) ≤ v := le_of_lt hv
-      have hvpos : (0 : ℝ) < v := by linarith
-      rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs]
-      have hlogabs : |Real.log v| = Real.log v :=
-        abs_of_nonneg (Real.log_nonneg hv1)
-      have hexpabs : |Real.exp (-v)| = Real.exp (-v) := abs_of_pos (Real.exp_pos _)
-      rw [hlogabs, hexpabs]
-      -- `log v ≤ v`
-      have hlogv : Real.log v ≤ v := (Real.log_le_sub_one_of_pos hvpos).trans (by linarith)
-      -- `v ≤ 2 * exp (v/2)`
-      have hvexp : v ≤ 2 * Real.exp (v/2) := by
-        have := Real.add_one_le_exp (v/2)
-        nlinarith [Real.exp_pos (v/2)]
-      -- combine: log v * exp(-v) ≤ v * exp(-v) ≤ 2 exp(v/2) exp(-v) = 2 exp(-v/2)
-      have hstep : Real.log v * Real.exp (-v) ≤ 2 * Real.exp (v/2) * Real.exp (-v) := by
-        apply mul_le_mul_of_nonneg_right (hlogv.trans hvexp) (le_of_lt (Real.exp_pos _))
-      have heq : 2 * Real.exp (v/2) * Real.exp (-v) = 2 * Real.exp ((-1/2) * v) := by
-        rw [mul_assoc, ← Real.exp_add]
-        ring_nf
-      rw [heq] at hstep
-      exact hstep
+  by_contra h
+  have hz := integral_undef h
+  rw [← Real.deriv_Gamma_one_eq_integral_log] at hz
+  linarith [Real.eulerMascheroniConstant_eq_neg_deriv, Real.one_half_lt_eulerMascheroniConstant]
 
 /-- Helper: `∫_0^∞ log t · e^{-t} dt = Γ'(1)` (real). -/
 private lemma integral_log_mul_exp_neg_eq_deriv_Gamma :
-    ∫ t in Ioi (0:ℝ), Real.log t * Real.exp (-t) = deriv Real.Gamma 1 := by
-  set I : ℝ := ∫ t in Ioi (0:ℝ), Real.log t * Real.exp (-t) with hI
-  -- Step 1: derivative of GammaIntegral at 1.
-  have h1 := Complex.hasDerivAt_GammaIntegral (s := (1 : ℂ)) (by norm_num)
-  -- Step 2: simplify the integrand to `↑(log t * exp (-t))` and pull out `ofReal`.
-  have hval : (∫ t : ℝ in Ioi 0, (↑t : ℂ) ^ ((1 : ℂ) - 1) * (↑(Real.log t) * ↑(Real.exp (-t))))
-      = (I : ℂ) := by
-    have key : ∀ t : ℝ, (↑t : ℂ) ^ ((1 : ℂ) - 1) * (↑(Real.log t) * ↑(Real.exp (-t)))
-        = ((Real.log t * Real.exp (-t) : ℝ) : ℂ) := by
-      intro t
-      rw [sub_self, Complex.cpow_zero, one_mul, Complex.ofReal_mul]
-    simp_rw [key]
-    rw [integral_complex_ofReal, hI]
-  rw [hval] at h1
-  -- Step 3: transfer to Complex.Gamma (agrees with GammaIntegral on `{re > 0}`).
-  have h2 : HasDerivAt Complex.Gamma (I : ℂ) 1 := by
-    apply h1.congr_of_eventuallyEq
-    filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
-      (show (0:ℝ) < (1:ℂ).re by norm_num)] with z hz
-    exact Complex.Gamma_eq_integral hz
-  -- Step 4: transfer ℂ → ℝ.
-  have h3 := h2.real_of_complex
-  have h4 : HasDerivAt Real.Gamma I 1 := by
-    have hcongr : (fun x : ℝ => (Complex.Gamma ↑x).re) = Real.Gamma := by
-      funext x
-      rw [Complex.Gamma_ofReal, Complex.ofReal_re]
-    rw [hcongr, Complex.ofReal_re] at h3
-    exact h3
-  rw [← h4.deriv]
+    ∫ t in Ioi (0:ℝ), Real.log t * Real.exp (-t) = deriv Real.Gamma 1 :=
+  Real.deriv_Gamma_one_eq_integral_log.symm
 
 /-- Core of #1584, stated with explicit qualifiers (outside `namespace Mertens`,
 where `Finset` is open and would clash with `Set.Ioi`). -/
 private theorem mul_integ_log_log_eq_aux (s : ℝ) (hs : 1 < s) :
     (s - 1) * ∫ x in Ioi (1:ℝ), Real.log (Real.log x) * x ^ (-s) =
       - Real.log (s - 1) + deriv Real.Gamma 1 := by
-  have hs0 : 0 < s - 1 := by linarith
-  set f : ℝ → ℝ := fun x => (s - 1) * Real.log x with hf_def
-  set f' : ℝ → ℝ := fun x => (s - 1) / x with hf'_def
-  set g : ℝ → ℝ := fun u => (Real.log u - Real.log (s - 1)) * Real.exp (-u) with hg_def
-  -- f 1 = 0
-  have hf1 : f 1 = 0 := by simp [hf_def]
-  -- ContinuousOn f (Ici 1)
-  have hf_cont : ContinuousOn f (Ici 1) := by
-    apply ContinuousOn.mul continuousOn_const
-    apply Real.continuousOn_log.mono
-    intro x hx
-    simp only [mem_Ici] at hx
-    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
-    linarith
-  -- Tendsto f atTop atTop
-  have hft : Tendsto f atTop atTop := by
-    apply Filter.Tendsto.const_mul_atTop hs0
-    exact Real.tendsto_log_atTop
-  -- HasDerivWithinAt f (f' x) (Ioi x) x for x ∈ Ioi 1
-  have hff' : ∀ x ∈ Ioi (1:ℝ), HasDerivWithinAt f (f' x) (Ioi x) x := by
-    intro x hx
-    simp only [mem_Ioi] at hx
-    have hxne : x ≠ 0 := by linarith
-    have := (Real.hasDerivAt_log hxne).const_mul (s - 1)
-    have h2 : HasDerivAt f ((s - 1) * x⁻¹) x := this
-    have : (s - 1) * x⁻¹ = f' x := by rw [hf'_def]; field_simp
-    rw [this] at h2
-    exact h2.hasDerivWithinAt
-  -- image facts: f strictly mono on Ici 1
-  have hmono : StrictMonoOn f (Ici 1) := by
-    intro a ha b hb hab
-    simp only [mem_Ici] at ha hb
-    apply mul_lt_mul_of_pos_left _ hs0
-    exact Real.log_lt_log (by linarith) hab
-  have himg_Ioi : f '' Ioi 1 = Ioi 0 := by
-    ext y
-    simp only [Set.mem_image, mem_Ioi]
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      have : 0 < Real.log x := Real.log_pos hx
-      positivity
-    · intro hy
-      refine ⟨Real.exp (y / (s - 1)), ?_, ?_⟩
-      · exact Real.one_lt_exp_iff.mpr (div_pos hy hs0)
-      · rw [hf_def]
-        simp only [Real.log_exp]
-        field_simp
-  have himg_Ici : f '' Ici 1 = Ici 0 := by
-    ext y
-    simp only [Set.mem_image, mem_Ici]
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      have : 0 ≤ Real.log x := Real.log_nonneg hx
-      rw [hf_def]; positivity
-    · intro hy
-      refine ⟨Real.exp (y / (s - 1)), ?_, ?_⟩
-      · exact Real.one_le_exp_iff.mpr (div_nonneg hy hs0.le)
-      · rw [hf_def]
-        simp only [Real.log_exp]
-        field_simp
-  -- ContinuousOn g (f '' Ioi 1) = ContinuousOn g (Ioi 0)
-  have hg_cont : ContinuousOn g (f '' Ioi 1) := by
-    rw [himg_Ioi]
-    apply ContinuousOn.mul
-    · apply ContinuousOn.sub _ continuousOn_const
-      apply Real.continuousOn_log.mono
-      intro u hu
-      simp only [mem_Ioi] at hu
-      simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
-      linarith
-    · exact (Real.continuous_exp.comp continuous_neg).continuousOn
-  -- IntegrableOn g (f '' Ici 1) = IntegrableOn g (Ici 0)
-  have hg1 : IntegrableOn g (f '' Ici 1) := by
-    rw [himg_Ici, integrableOn_Ici_iff_integrableOn_Ioi]
-    have e1 : IntegrableOn (fun u => Real.log u * Real.exp (-u)) (Ioi 0) :=
-      integrableOn_log_mul_exp_neg
-    have e2 : IntegrableOn (fun u => Real.log (s - 1) * Real.exp (-u)) (Ioi 0) :=
-      (integrableOn_exp_neg_Ioi 0).const_mul _
-    have : g = fun u => Real.log u * Real.exp (-u) - Real.log (s - 1) * Real.exp (-u) := by
-      funext u; rw [hg_def]; ring
-    rw [this]
-    exact e1.sub e2
-  -- IntegrableOn (fun x => (g ∘ f) x * f' x) (Ici 1)
-  have hg2 : IntegrableOn (fun x => (g ∘ f) x * f' x) (Ici 1) := by
-    -- HasDerivWithinAt f (f' x) (Ici 1) x for x ∈ Ici 1.
-    have hff'_Ici : ∀ x ∈ Ici (1:ℝ), HasDerivWithinAt f (f' x) (Ici 1) x := by
-      intro x hx
-      simp only [mem_Ici] at hx
-      have hxne : x ≠ 0 := by linarith
-      have hd : HasDerivAt f ((s - 1) * x⁻¹) x := (Real.hasDerivAt_log hxne).const_mul (s - 1)
-      have heq : (s - 1) * x⁻¹ = f' x := by rw [hf'_def]; field_simp
-      rw [heq] at hd
-      exact hd.hasDerivWithinAt
-    -- f injective on Ici 1.
-    have hinj : InjOn f (Ici 1) := hmono.injOn
-    -- transfer hg1 through the integrability change of variables.
-    have hiff := integrableOn_image_iff_integrableOn_abs_deriv_smul
-      (s := Ici (1:ℝ)) (f := f) (f' := f') measurableSet_Ici hff'_Ici hinj g
-    rw [hiff] at hg1
-    -- relate to our integrand on Ici 1.
-    apply hg1.congr
-    filter_upwards [self_mem_ae_restrict measurableSet_Ici] with x hx
-    simp only [mem_Ici] at hx
-    have hxpos : (0:ℝ) < x := by linarith
-    have hf'pos : 0 < f' x := by rw [hf'_def]; positivity
-    simp only [smul_eq_mul, Function.comp, abs_of_pos hf'pos]
-    ring
-  -- Apply change of variables.
-  have hcov := integral_comp_mul_deriv_Ioi hf_cont hft hff' hg_cont hg1 hg2
-  rw [hf1] at hcov
-  -- RHS: ∫ u in Ioi 0, g u = deriv Gamma 1 - log (s-1)
-  have hrhs : ∫ u in Ioi (0:ℝ), g u = deriv Real.Gamma 1 - Real.log (s - 1) := by
-    have e1 : IntegrableOn (fun u => Real.log u * Real.exp (-u)) (Ioi 0) :=
-      integrableOn_log_mul_exp_neg
-    have e2 : IntegrableOn (fun u => Real.log (s - 1) * Real.exp (-u)) (Ioi 0) :=
-      (integrableOn_exp_neg_Ioi 0).const_mul _
-    have hsplit : (fun u => g u)
-        = fun u => Real.log u * Real.exp (-u) - Real.log (s - 1) * Real.exp (-u) := by
-      funext u; rw [hg_def]; ring
-    rw [show (∫ u in Ioi (0:ℝ), g u)
-        = ∫ u in Ioi (0:ℝ), (Real.log u * Real.exp (-u) - Real.log (s - 1) * Real.exp (-u))
-        from by rw [hsplit]]
-    rw [integral_sub e1 e2, integral_log_mul_exp_neg_eq_deriv_Gamma]
-    rw [integral_const_mul, integral_exp_neg_Ioi_zero, mul_one]
-  -- LHS: ∫ x in Ioi 1, (g∘f) x * f' x = (s-1) * ∫ x in Ioi 1, log(log x) * x^(-s)
-  have hlhs : ∫ x in Ioi (1:ℝ), (g ∘ f) x * f' x
-      = (s - 1) * ∫ x in Ioi (1:ℝ), Real.log (Real.log x) * x ^ (-s) := by
-    have hpt : ∀ x ∈ Ioi (1:ℝ), (g ∘ f) x * f' x
-        = (s - 1) * (Real.log (Real.log x) * x ^ (-s)) := by
-      intro x hx
-      simp only [mem_Ioi] at hx
-      have hxpos : (0:ℝ) < x := by linarith
-      have hlogpos : 0 < Real.log x := Real.log_pos hx
-      have hlogne : Real.log x ≠ 0 := ne_of_gt hlogpos
-      have hs1ne : s - 1 ≠ 0 := ne_of_gt hs0
-      simp only [Function.comp, hf_def, hg_def, hf'_def]
-      -- log ((s-1) * log x) - log (s-1) = log (log x)
-      rw [Real.log_mul hs1ne hlogne]
-      -- exp (-((s-1) * log x)) = x ^ (-(s-1))
-      have hexp : Real.exp (-((s - 1) * Real.log x)) = x ^ (-(s - 1)) := by
-        rw [Real.rpow_def_of_pos hxpos]
-        ring_nf
-      rw [hexp]
-      -- x ^ (-(s-1)) * ((s-1)/x) = (s-1) * x^(-s)
-      have hx1 : x ^ (-(s - 1)) * ((s - 1) / x) = (s - 1) * x ^ (-s) := by
-        rw [div_eq_mul_inv, ← Real.rpow_neg_one x]
-        rw [show x ^ (-(s - 1)) * ((s - 1) * x ^ (-1 : ℝ))
-            = (s - 1) * (x ^ (-(s - 1)) * x ^ (-1 : ℝ)) by ring]
-        rw [← Real.rpow_add hxpos]
-        ring_nf
-      rw [show (Real.log (s - 1) + Real.log (Real.log x) - Real.log (s - 1))
-          = Real.log (Real.log x) by ring]
-      linear_combination Real.log (Real.log x) * hx1
-    rw [setIntegral_congr_fun measurableSet_Ioi hpt, integral_const_mul]
-  rw [hlhs, hrhs] at hcov
-  rw [hcov]
+  rw [Real.deriv_Gamma_one_eq_integral_log_log hs]
   ring
 
 end Issue1584
@@ -384,33 +174,8 @@ Here we use the monotonicity of $\log n$ (and its vanishing at $n=1$) and the cr
   (latexEnv := "corollary")
   (discussion := 1305)]
 theorem sum_log_ge {x : ℝ} (hx : 1 ≤ x) :
-    ∑ n ∈ Ioc 0 ⌊ x ⌋₊, log n ≥ x * log x - 2 * x := by
-  have one_le_floor : 1 ≤ ⌊x⌋₊ := by simpa
-  calc
-  _ = ∑ n ∈ Icc 1 ⌊ x ⌋₊, log n := by rfl
-  _ = ∑ n ∈ Ico (1 + 1) (⌊ x ⌋₊ + 1), log n := by
-    rw [← add_sum_Ioc_eq_sum_Icc one_le_floor]
-    simp
-    rfl
-  _ = ∑ n ∈ Ico 1 ⌊ x ⌋₊, log ((n + 1 : ℕ)) := by
-    rw [← Finset.sum_Ico_add']
-  _ ≥ ∫ t in 1..⌊x⌋₊, log t := by
-    convert MonotoneOn.integral_le_sum_Ico one_le_floor ?_|>.ge
-    · norm_cast
-    · exact StrictMonoOn.monotoneOn (strictMonoOn_log.mono fun y hy ↦ (by simp_all; linarith))
-  _ = (∫ t in 1..x, log t) - ∫ t in ⌊x⌋₊..x, log t := by
-    nth_rw 3 [intervalIntegral.integral_symm]
-    rw [sub_neg_eq_add, intervalIntegral.integral_add_adjacent_intervals] <;> exact intervalIntegral.intervalIntegrable_log'
-  _ ≥ (∫ t in 1..x, log t) - log x := by
-    gcongr
-    grw [integral_log_le (by simpa) (Nat.floor_le (by linarith))]
-    nth_rw 2 [← mul_one (log x)]
-    gcongr
-    · exact log_nonneg hx
-    · linarith [Nat.lt_floor_add_one x]
-  _ ≥ x * log x - x - log x := by simp only [integral_log, log_one, mul_zero, sub_zero, ge_iff_le,
-    tsub_le_iff_right, sub_add_cancel, le_add_iff_nonneg_right, zero_le_one]
-  _ ≥ _ := by linarith [log_le_self (by linarith : 0 ≤ x)]
+    ∑ n ∈ Ioc 0 ⌊ x ⌋₊, log n ≥ x * log x - 2 * x :=
+  Real.le_sum_log' hx
 
 @[blueprint
   "Mertens-sum-log-eq-log-factorial"
@@ -429,7 +194,7 @@ theorem sum_log_eq_log_factorial (x : ℝ) :
     intro x hx
     simp at hx ⊢; grind
 
-@[blueprint
+attribute [blueprint
   "Mertens-sum-log-eq-sum-mangoldt"
   (title := "Partial sum of logarithm as sum of $\\Lambda(d)/d$")
   (statement := /-- For any real $x$, one has
@@ -444,23 +209,15 @@ $$ \sum_{n \leq x} \log n = \sum_{d \leq x} \Lambda(d) \lfloor \frac{x}{d} \rflo
 \end{align*}
  -/)
   (latexEnv := "lemma")
-  (discussion := 1306)]
-theorem sum_log_eq_sum_mangoldt {x : ℝ} :
-    ∑ n ∈ Ioc 0 ⌊x⌋₊, log n = ∑ d ∈ Ioc 0 ⌊x⌋₊, Λ d * ⌊x / d⌋₊ := by
-  have : ∀ n : ℕ, log n = (Λ * zeta) n := by simp [vonMangoldt_mul_zeta]
-  simp_rw [this, sum_Ioc_mul_zeta_eq_sum, ← Nat.floor_div_natCast]
+  (discussion := 1306)] sum_log_eq_sum_mangoldt
 
-@[blueprint
+attribute [blueprint
   "Mertens-first-error-mangoldt"
   (title := "The remainder term in Mertens first theorem (von Mangoldt form)")
   (statement := /-- We define $E_{1,\Lambda}(x) := \sum_{d \leq x} \frac{\Lambda(d)}{d} - \log x$.
--/)]
-noncomputable abbrev E₁Λ (x : ℝ) : ℝ := ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / d - log x
+-/)] E₁Λ
 
-theorem sum_mangoldt_div_eq (x : ℝ) : ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / d = log x + E₁Λ x := by
-    grind
-
-@[blueprint
+attribute [blueprint
   "Mertens-first-error-mangoldt-ge"
   (title := "Partial sum of $\\Lambda(d)/d$ lower bound")
   (statement := /-- For any $x \geq 1$, one has
@@ -469,26 +226,9 @@ $$ E_{1,\Lambda}(x) \geq - 2.$$
   (proof := /-- Insert Lemma \ref{Mertens-sum-log-eq-sum-mangoldt} into Lemma \ref{Mertens-sum-log-ge} and lower bound $x/d$ by $\lfloor x/d \rfloor$.
   -/)
   (latexEnv := "corollary")
-  (discussion := 1307)]
-theorem E₁Λ.ge {x : ℝ} (hx : 1 ≤ x) :
-    E₁Λ x  ≥ -2 := by
-  unfold E₁Λ
-  suffices x * ∑ d ∈ Ioc 0 ⌊x⌋₊, Λ d / d  ≥ x * (log x - 2) by
-    linarith [le_of_mul_le_mul_left this (by linarith)]
-  calc
-  _ = ∑ d ∈ Ioc 0 ⌊x⌋₊, Λ d * (x / d) := by
-    rw [Finset.mul_sum]
-    ring_nf
-  _ ≥ ∑ d ∈ Ioc 0 ⌊x⌋₊, Λ d * ⌊x / d⌋₊ := by
-    gcongr
-    exact Nat.floor_le <| div_nonneg (by linarith) (by linarith)
-  _ ≥ x * log x - 2 * x :=
-    sum_log_eq_sum_mangoldt ▸ sum_log_ge hx
-  _ = _ := by ring
+  (discussion := 1307)] E₁Λ.ge
 
-
-
-@[blueprint
+attribute [blueprint
   "Mertens-first-error-mangoldt-le"
   (title := "Partial sum of $\\Lambda(d)/d$ upper bound")
   (statement := /-- For any $x \geq 1$, one has
@@ -497,29 +237,9 @@ $$ E_{1,\Lambda}(x) \leq \log 4 + 4.$$
   (proof := /-- Insert Lemma \ref{Mertens-sum-log-eq-sum-mangoldt} into Lemma \ref{Mertens-sum-log-le} and upper bound $x/d$ by $\lfloor x/d \rfloor + 1$, and use the Mathlib bound $\psi(x) \leq (\log 4 + 4) x$.
   -/)
   (latexEnv := "corollary")
-  (discussion := 1308)]
-theorem E₁Λ.le {x : ℝ} (hx : 1 ≤ x) :
-    E₁Λ x ≤ log 4 + 4 := by
-  unfold E₁Λ
-  suffices x * ∑ d ∈ Ioc 0 ⌊x⌋₊, Λ d / d ≤ x * (log x + log 4 + 4) by
-    linarith [le_of_mul_le_mul_left this (by linarith)]
-  calc
-  _ = ∑ d ∈ Ioc 0 ⌊x⌋₊, Λ d * (x / d) := by
-    rw [Finset.mul_sum]
-    ring_nf
-  _ ≤ ∑ d ∈ Ioc 0 ⌊x⌋₊, Λ d * (⌊x / d⌋₊ + 1) := by
-    gcongr
-    exact Nat.lt_floor_add_one _|>.le
-  _ = (∑ d ∈ Ioc 0 ⌊x⌋₊, log d) + ∑ d ∈ Ioc 0 ⌊x⌋₊, Λ d := by
-    simp_rw [mul_add, mul_one]
-    rw [Finset.sum_add_distrib, sum_log_eq_sum_mangoldt]
-  _ ≤ x * log x + (log 4 + 4) * x := by
-    gcongr
-    · exact sum_log_le hx
-    · exact Chebyshev.psi_le_const_mul_self (by linarith)
-  _ = _ := by ring
+  (discussion := 1308)] E₁Λ.le
 
-@[blueprint
+attribute [blueprint
   "Mertens-first-theorem-mangoldt"
   (title := "Mertens' first theorem (von Mangoldt form)")
   (statement := /-- For any $x \geq 1$, one has
@@ -528,47 +248,23 @@ $$ \sum_{n \leq x} \frac{\Lambda(n)}{n} = \log x + O(1). $$
   (proof := /-- Immediate from previous two corollaries.
   -/)
   (latexEnv := "corollary")
-  (discussion := 1309)]
-theorem sum_mangoldt_div_eq_log {x : ℝ} (hx : 1 ≤ x) :
-    |∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / d - log x| ≤ log 4 + 4 := by
-  grind [E₁Λ.le hx, E₁Λ.ge hx, log_nonneg]
+  (discussion := 1309)] sum_mangoldt_div_eq_log
 
-theorem E₁Λ.bounded' : ∃ c > 0, ∀ x ≥ 1, |E₁Λ x| ≤ c := by
-  exact ⟨log 4 + 4, (by positivity), fun x hx ↦ sum_mangoldt_div_eq_log hx⟩
-
-
-
-@[blueprint
+attribute [blueprint
   "Mertens-first-error-mangoldt"
-  (discussion := 1309)]
-theorem E₁Λ.bounded : E₁Λ =O[atTop] (fun _ ↦ (1:ℝ)) := by
-  simp only [isBigO_iff, norm_eq_abs, norm_one, mul_one,
-    eventually_atTop]
-  exact ⟨log 4 + 4, 1, fun _ hx ↦ sum_mangoldt_div_eq_log hx⟩
+  (discussion := 1309)] E₁Λ.bounded
 
-theorem one_eq_o_log : (fun _ ↦ (1:ℝ)) =o[atTop] (fun x ↦ log x) := by
-    simp only [isLittleO_one_left_iff, norm_eq_abs]
-    exact tendsto_abs_atTop_atTop.comp tendsto_log_atTop
-
-@[blueprint
+attribute [blueprint
   "Mertens-first-error-mangoldt"
-  (discussion := 1309)]
-theorem sum_mangoldt_div_eq_log' :
-    (fun x ↦ ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / d) ~[atTop] (fun x ↦ log x) := by
-    apply IsLittleO.isEquivalent (IsBigO.trans_isLittleO _ one_eq_o_log)
-    convert! E₁Λ.bounded using 1
+  (discussion := 1309)] sum_mangoldt_div_eq_log'
 
-@[blueprint
+attribute [blueprint
   "Mertens-first-error-prime"
   (title := "The remainder term in Mertens first theorem (prime form)")
   (statement := /-- We define $E_{1,p}(x) := \sum_{p \leq x} \frac{\log p}{p} - \log x$.
--/)]
-noncomputable abbrev E₁p (x : ℝ) : ℝ := ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (log p) / p - log x
+-/)] E₁p
 
-theorem sum_log_prime_div_eq (x : ℝ) : ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (log p) / p = log x + E₁p x := by
-    grind
-
-@[blueprint
+attribute [blueprint
   "Mertens-first-error-prime-le-mangoldt"
   (title := "Prime error for Mertens first theorem bounded by von Mangoldt error")
   (statement := /-- For any $x \geq 1$, one has
@@ -577,17 +273,9 @@ $$ E_{1,p}(x) \leq E_{1,\Lambda}(x). $$
   (proof := /-- Drop all terms in Lemma \ref{Mertens-sum-log-eq-sum-mangoldt} arising from prime powers.
   -/)
   (latexEnv := "corollary")
-  (discussion := 1311)]
-theorem E₁p.le_E₁Λ (x : ℝ) :
-    E₁p x ≤ E₁Λ x := by
-    unfold E₁p E₁Λ; rw [sum_filter]
-    gcongr with p _
-    split_ifs with hp
-    · simp [vonMangoldt_apply_prime hp]
-    have : 0 ≤ Λ p := vonMangoldt_nonneg
-    positivity
+  (discussion := 1311)] E₁p.le_E₁Λ
 
-@[blueprint
+attribute [blueprint
   "Mertens-first-error-prime-le"
   (title := "Partial sum of $\\frac{\\log p}{p}$ upper bound")
   (statement := /-- For any $x \geq 1$, one has
@@ -595,171 +283,26 @@ $$ E_{1,p}(x) \leq \log 4 + 4.$$
 -/)
   (proof := /-- Drop all terms in Lemma \ref{Mertens-sum-mangoldt-div-le} arising from prime powers.
   -/)
-  (latexEnv := "corollary")]
-theorem E₁p.le {x : ℝ} (hx : 1 ≤ x) :
-    E₁p x ≤ log 4 + 4 := by
-    linarith [E₁Λ.le hx, E₁p.le_E₁Λ x]
+  (latexEnv := "corollary")] E₁p.le
 
-noncomputable abbrev E₁ : ℝ := ∑' p : ℕ, if p.Prime then (log p) / (p*(p-1)) else 0
-
-lemma E₁.summand_nonneg (p : ℕ) : 0 ≤ if p.Prime then (log p) / (p*(p-1)) else 0 := by
-  split_ifs with h
-  · refine div_nonneg (log_natCast_nonneg _) (mul_nonneg (Nat.cast_nonneg _) ?_)
-    suffices 1 ≤ (p : ℝ) by linarith
-    exact_mod_cast h.one_le
-  · rfl
-
-@[blueprint
+attribute [blueprint
   "E1_summable"
   (title := "$E_1$ summable")
   (statement := /-- The series $E_1 := \sum_p \frac{\log p}{p(p-1)}$ converges. -/)
   (proof := /-- We have $\sum_{n=2}^\infty \frac{\log n}{n(n-1)}$ converges by comparison with $\sum_{n=2}^\infty \frac{2\log n}{n^2}$, which converges by the integral test.  By a further application of comparison test we can conclude that $E_1$ converges as well.
   Alternatively bound $\log n$ by $2\sqrt n$ and use the existing Mathlib API for $\sum n^{-3/2}$.-/)
   (latexEnv := "proposition")
-  (discussion := 1352)]
-theorem E₁.summable : Summable (fun p : ℕ ↦ if p.Prime then (log p) / (p*(p-1)) else 0) := by
-  refine (Real.summable_one_div_nat_rpow.mpr (by norm_num: 1 < (3 : ℝ) / 2)|>.const_div
-    4).of_nonneg_of_le E₁.summand_nonneg fun n ↦ ?_
-  split_ifs with h
-  · grw [Real.log_le_rpow_div (Nat.cast_nonneg _) (by norm_num : 0 < (1 : ℝ) / 2)]
-    · have denom : (n : ℝ) * ((n : ℝ) - 1) ≥ n ^ 2/ 2 := by
-        rw [sq, mul_div_assoc]
-        gcongr
-        suffices (n : ℝ) ≥ 2 by linarith
-        exact_mod_cast h.two_le
-      grw [denom]
-      · apply le_of_eq
-        rw [← Real.rpow_natCast]
-        field_simp
-        rw [mul_div_assoc, ← Real.rpow_sub (mod_cast h.pos)]
-        norm_num
-        rw [Real.rpow_neg (Nat.cast_nonneg _)]
-        field
-      · exact div_pos (pow_pos (mod_cast h.pos) _) (by norm_num)
-    · apply mul_nonneg (Nat.cast_nonneg _)
-      suffices 1 ≤ (n : ℝ) by linarith
-      exact_mod_cast h.one_le
-  · positivity
+  (discussion := 1352)] E₁.summable
 
-private lemma antitoneOn_log_div_sq :
-    AntitoneOn (fun t ↦ log (t + 2) / (t + 2) ^ 2) (Set.Ici 0) := by
-  apply antitoneOn_of_deriv_nonpos (convex_Ici 0)
-  · refine fun t ht ↦ ContinuousAt.continuousWithinAt ?_
-    simp at ht
-    have : (t + 2) ≠ 0 := by simp; linarith
-    fun_prop (disch := grind)
-  · refine fun t ht ↦ DifferentiableAt.differentiableWithinAt ?_
-    simp at ht
-    have : (t + 2) ^ 2 ≠ 0 := by simp; grind
-    fun_prop (disch := grind)
-  · intro t ht
-    simp at ht
-    rw [deriv_fun_div (by fun_prop (disch := grind)) (by fun_prop) (by simp; grind), deriv_comp_add_const, deriv_log]
-    simp
-    field_simp
-    simp only [mul_zero, tsub_le_iff_right, zero_add]
-    rw [← log_rpow (by linarith), ← log_exp 1, rpow_ofNat]
-    gcongr
-    nlinarith [exp_one_lt_three]
-
-private lemma log_div_sq_nonneg :
-    ∀ t ∈ Set.Ioi 0, 0 ≤ log (t + 2) / (t + 2) ^ 2 := by
-  exact fun t ht ↦  div_nonneg (log_nonneg (by simp_all; linarith)) (by positivity)
-
-private lemma log_div_sq_is_deriv :
-    ∀ x ∈ Set.Ici 0, HasDerivAt (fun t ↦ (-log (t + 2) - 1) / (t + 2)) (log (x + 2) / (x + 2) ^ 2) x := by
-  intro t ht
-  simp at ht
-  apply HasDerivAt.comp_add_const (f := (fun t ↦ (-log t - 1)/ t)) t 2
-  convert! HasDerivAt.fun_div (c' := -1 / (t + 2)) (d' := (1 : ℝ)) _ _  _ using 1
-  · field
-  · apply HasDerivAt.sub_const
-    convert! (hasDerivAt_log (by linarith : t + 2 ≠ 0)).neg using 1
-    ring_nf
-  · exact hasDerivAt_id _
-  · linarith
-
-private lemma tendsto_antideriv_log_div_sq :
-    Tendsto (fun t ↦ (-log (t + 2) - 1) / (t + 2)) atTop (nhds 0) := by
-  have : Tendsto (fun (t : ℝ) ↦ t + 2) atTop atTop := by exact tendsto_atTop_add_const_right atTop 2 tendsto_id
-  apply Tendsto.comp (g := (fun t ↦ (-log t - 1) / t)) _ this
-  convert! Tendsto.sub (f := (fun t ↦ -log t / t)) (a := 0) _ tendsto_inv_atTop_zero using 1
-  · ring_nf
-  · ring_nf
-  · convert! (Real.tendsto_pow_log_div_mul_add_atTop 1 0 1 (by linarith)).neg using 1
-    · ext; ring
-    · simp
-
-private lemma integrableOn_log_div_sq :
-    MeasureTheory.IntegrableOn (fun t ↦ log (t + 2) / (t + 2) ^ 2) (Set.Ioi 0) := by
-  exact MeasureTheory.integrableOn_Ioi_deriv_of_nonneg' log_div_sq_is_deriv log_div_sq_nonneg tendsto_antideriv_log_div_sq
-
-private lemma integral_log_div_sq :
-    ∫ t in Set.Ioi 0, log (t + 2) / (t + 2) ^ 2 = (log 2 + 1) / 2 := by
-  rw [MeasureTheory.integral_Ioi_of_hasDerivAt_of_nonneg' log_div_sq_is_deriv log_div_sq_nonneg tendsto_antideriv_log_div_sq]
-  ring_nf
-
-private lemma summable_log_div_sq :
-    Summable (fun (n : ℕ)↦ log (n + 3) / (n + 3) ^ 2) := by
-  let g : ℝ → ℝ := (fun n ↦ log (n + 2) / (n + 2) ^ 2)
-  suffices Summable (fun (n : ℕ) ↦ g n ) by
-    convert! summable_nat_add_iff 1|>.mpr this using 2
-    unfold g
-    push_cast
-    ring_nf
-  exact antitoneOn_log_div_sq.summable_of_integrableOn_Ioi_zero integrableOn_log_div_sq log_div_sq_nonneg
-
-private lemma sum_log_div_sq_le :
-    ∑' (n : ℕ), log (n + 3) / (n + 3) ^2 ≤ (log 2 + 1) / 2 := by
-  let g : ℝ → ℝ := (fun n ↦ log (n + 2) / (n + 2) ^ 2)
-  calc
-  _ = ∑' (n : ℕ), g (n + 1 : ℕ):= by
-    unfold g
-    congr
-    push_cast
-    ring_nf
-  _ ≤ ∫ x in Set.Ioi 0, g x := by
-    exact antitoneOn_log_div_sq.tsum_add_one_le_integral integrableOn_log_div_sq log_div_sq_nonneg
-  _ = _ := by
-    exact integral_log_div_sq
-
-@[blueprint
+attribute [blueprint
   "E1_bound"
   (title := "Upper bound on $E_1$")
   (statement := /-- One has $E_1 \leq \frac{5 \log 2 + 3}{4}$-/)
   (proof := /-- We can bound $E_1 \leq \sum_{n=2}^\infty \frac{\log n}{n(n-1)} \leq \frac{\log 2}{2} + \frac{3}{2} \sum_{n=3}^\infty \frac{\log n}{n^2}$.  Calculus shows that $\log x / x^2$ is decreasing for $x \geq 2 > e^{1/2}$, so we can bound $\sum_{n=3}^\infty \frac{\log n}{n^2} \leq \int_2^\infty \frac{\log t}{t^2}\ dt = \frac{\log 2+1}{2}$.-/)
   (latexEnv := "proposition")
-  (discussion := 1316)]
-theorem E₁.le : E₁ ≤ (5 * log 2 + 3) / 4 := by
-  unfold E₁
-  calc
-  _ = log 2 / 2 + ∑' (n : ℕ), if (n + 3).Prime then log (n + 3) / ((n + 3) * (n + 2)) else 0 := by
-    rw [← E₁.summable.sum_add_tsum_nat_add 3, (by rfl : range 3 = {0, 1, 2})]
-    simp [Nat.prime_two]
-    ring_nf
-  _ ≤ log 2 / 2 + ∑' (n : ℕ), (3 / 2) * (log (n + 3) / (n + 3) ^ 2) := by
-    gcongr with n
-    · convert! summable_nat_add_iff 3|>.mpr E₁.summable using 4
-      · norm_cast
-      · push_cast; ring
-    · exact summable_log_div_sq.mul_left _
-    · split_ifs with h
-      · grw [(by linarith : (n + 2 : ℝ) ≥ 2 * (n + 3) / 3)]
-        · field_simp
-          rfl
-        · exact log_nonneg (by grind)
-      · exact mul_nonneg (by norm_num) (div_nonneg (log_nonneg (by grind)) (by positivity))
-  _ = log 2 / 2 + (3 / 2) * ∑' (n : ℕ), log (n + 3) / (n + 3) ^ 2 := by
-    rw [tsum_mul_left]
-  _ ≤ _ := by
-    grw [sum_log_div_sq_le]
-    ring_nf
-    rfl
+  (discussion := 1316)] E₁.le
 
-theorem E₁.nonneg : E₁ ≥ 0 :=
-  tsum_nonneg E₁.summand_nonneg
-
-@[blueprint
+attribute [blueprint
   "Mertens-first-error-prime-ge"
   (title := "Partial sum of $\\frac{\\log p}{p}$ lower bound")
   (statement := /-- For any $x \geq 1$, one has
@@ -772,56 +315,9 @@ $$ E_1 := \sum_{p} \frac{\log p}{p(p-1)}. $$
   (proof := /-- Use the triangle inequality and the geometric series formula to estimate in Lemma \ref{Mertens-sum-mangoldt-div-le} arising from prime powers.
   -/)
   (latexEnv := "corollary")
-  (discussion := 1312)]
-theorem E₁Λ.le_E₁p_add_E₁ {x : ℝ} (hx : 1 ≤ x) :
-    E₁Λ x ≤ E₁p x + E₁ := by
-  unfold E₁Λ E₁p
-  suffices ∑ d ∈ Ioc 0 ⌊x⌋₊, Λ d / d ≤ ∑ p ∈ Ioc 0 ⌊x⌋₊ with Nat.Prime p, log p / p + E₁ by linarith
-  simp_rw [vonMangoldt_apply, ite_div, zero_div, ← sum_filter, Chebyshev.sum_PrimePow_eq_sum_sum _ (by linarith)]
-  calc
-  _ = ∑ k ∈ Icc 1 ⌊log x / log 2⌋₊, ∑ p ∈ Ioc 0 ⌊x ^ (1 / (k : ℝ))⌋₊ with Nat.Prime p, log p / (p ^ k : ℕ) := by
-    refine sum_congr rfl fun k hk ↦ sum_congr rfl fun p hp ↦ ?_
-    rw [Nat.Prime.pow_minFac (by simp_all) (by simp_all; linarith)]
-  _ ≤ ∑ k ∈ Icc 1 ⌊log x / log 2⌋₊, ∑ p ∈ Ioc 0 ⌊x⌋₊ with Nat.Prime p, log p / (p ^ k : ℕ) := by
-    gcongr with k hk
-    apply rpow_le_self_of_one_le hx
-    simp only [mem_Icc] at hk
-    exact div_le_one₀ (by norm_cast; linarith)|>.mpr (mod_cast hk.1)
-  _ ≤ ∑ k ∈ Icc 1 (max 1 ⌊log x / log 2⌋₊), ∑ p ∈ Ioc 0 ⌊x⌋₊ with Nat.Prime p, log p / (p ^ k : ℕ) := by
-    apply sum_le_sum_of_subset_of_nonneg
-    · gcongr
-      exact le_max_right ..
-    · exact fun _ _ _ ↦ sum_nonneg fun _ _ ↦ (by positivity)
-  _ = ∑ p ∈ Ioc 0 ⌊x⌋₊ with Nat.Prime p, (log p / p) + ∑ k ∈ Ioc 1 (max 1 ⌊log x / log 2⌋₊), ∑ p ∈ Ioc 0 ⌊x⌋₊ with Nat.Prime p, log p / (p ^ k : ℕ) := by
-    rw [← add_sum_Ioc_eq_sum_Icc (le_max_left ..)]
-    simp
-  _ ≤ _ := by
-    gcongr
-    rw [sum_comm]
-    conv => lhs; arg 2; ext p; arg 2; ext k; rw [← mul_one_div, Nat.cast_pow, ← one_div_pow]
-    simp_rw [← mul_sum]
-    calc
-    _ ≤ ∑ p ∈ Ioc 0 ⌊x⌋₊ with Nat.Prime p, log p / (p * (p - 1)) := by
-      gcongr with p hp
-      simp only [mem_filter, mem_Ioc] at hp
-      conv => rhs; rw [← mul_one_div]
-      gcongr
-      rw [(by rfl : Ioc 1 (max 1 ⌊log x / log 2⌋₊) = Ico 2 (max 1 ⌊log x / log 2⌋₊  + 1))]
-      grw [geom_sum_Ico_le_of_lt_one (by simp)]
-      · apply le_of_eq
-        have : (p : ℝ) ≠ 0 := by exact_mod_cast hp.1.1.ne.symm
-        field
-      · simpa using inv_lt_one_of_one_lt₀ (mod_cast hp.2.one_lt)
-    _ ≤ _ := by
-      rw [sum_filter]
-      exact E₁.summable.sum_le_tsum _ fun p hp ↦ E₁.summand_nonneg p
+  (discussion := 1312)] E₁Λ.le_E₁p_add_E₁
 
-theorem E₁p.ge {x : ℝ} (hx : 1 ≤ x) :
-    E₁p x ≥ -2 - E₁ := by
-    linarith [E₁Λ.le_E₁p_add_E₁ hx, E₁Λ.ge hx]
-
-
-@[blueprint
+attribute [blueprint
   "Mertens-first-theorem-prime-bounded"
   (title := "Error term in Mertens' first theorem bounded (prime form)")
   (statement := /-- For any $x \geq 1$, one has
@@ -829,44 +325,26 @@ $$ \sum_{p \leq x} \frac{\log p}{p} = \log x + O(1). $$
 -/)
   (proof := /-- Immediate from previous two corollaries.
   -/)
-  (discussion := 1313)]
-theorem sum_log_prime_div_eq_log {x : ℝ} (hx : 1 ≤ x) :
-    |∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (log p) / p - log x| ≤ log 4 + 4 := by
-    rw [abs_le']
-    refine ⟨ E₁p.le hx, ?_ ⟩
-    have : log 2 > 0 := by apply log_pos; norm_num
-    have : log 4 = 2 * log 2 := by rw [←Real.log_rpow (by norm_num)]; norm_num
-    grind [E₁p.ge hx, E₁.le]
+  (discussion := 1313)] sum_log_prime_div_eq_log
 
-theorem E₁p.bounded : ∃ c > 0, ∀ x ≥ 1, |E₁p x| ≤ c := by
-  exact ⟨log 4 + 4, (by positivity), fun _ hx ↦ sum_log_prime_div_eq_log  hx⟩
+attribute [blueprint
+  "Mertens-first-theorem-prime-bounded"] sum_log_prime_div_eq_log'
 
-@[blueprint
-  "Mertens-first-theorem-prime-bounded"]
-theorem sum_log_prime_div_eq_log' : E₁p =O[atTop] (fun _ ↦ (1:ℝ)) := by
-    simp only [isBigO_iff, norm_eq_abs, one_mem, CStarRing.norm_of_mem_unitary, mul_one,
-      eventually_atTop, E₁p]
-    exact ⟨ log 4 + 4, 1, fun _ ↦ sum_log_prime_div_eq_log ⟩
-
-@[blueprint
-  "Mertens-first-theorem-prime-bounded"]
-theorem sum_log_prime_div_eq_log'' : (fun x ↦ ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (log p) / p) ~[atTop] (fun x ↦ log x) := by
-    apply IsLittleO.isEquivalent (IsBigO.trans_isLittleO _ one_eq_o_log)
-    convert! sum_log_prime_div_eq_log' using 1
+attribute [blueprint
+  "Mertens-first-theorem-prime-bounded"] sum_log_prime_div_eq_log''
 
 @[blueprint
   "Euler-Mascheroni-const-alt"
   (title := "Alternate Formula for Euler-Mascheroni constant")
   (statement := /-- We set $\gamma := \int_2^\infty \frac{E_{1,\Lambda}(t)}{t \log^2 t} \, dt + 1 - \log \log 2$.
 -/)]
-noncomputable abbrev γ : ℝ := (∫ t in Set.Ioi 2, E₁Λ t / (t * log t^2)) + 1 - log (log 2)
+noncomputable abbrev γ : ℝ := logWeightConstant E₁Λ
 
-@[blueprint
+attribute [blueprint
   "Mertens-second-error-mangoldt"
   (title := "The remainder term in Mertens second theorem (von Mangoldt form)")
   (statement := /-- We define $E_{2,\Lambda}(x) := \sum_{d \leq x} \frac{\Lambda(d)}{d \log d} - \log \log x - \gamma$.
--/)]
-noncomputable abbrev E₂Λ (x : ℝ) : ℝ := ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d) - log (log x) - γ
+-/)] E₂Λ
 
 lemma sum_Ioc_one_eq_sum_Icc_zero {f : ℕ → ℝ} {x : ℕ} (hx : 1 ≤ x) (hf1 : f 1 = 0) (hf0 : f 0 = 0) :
     ∑ n ∈ Ioc 1 x, f n = ∑ n ∈ Icc 0 x, f n := by
@@ -926,70 +404,30 @@ private theorem sum_div_log_eq {x : ℝ} (hx : 2 ≤ x) (f : ℕ → ℝ) :
 
 private theorem integrable_const_div_mul_log_sq {x : ℝ} (c : ℝ) (hx : 2 ≤ x) :
     MeasureTheory.IntegrableOn (fun x ↦ c / (x * log x ^ 2)) (Set.Ioi x) MeasureTheory.volume := by
-  conv => arg 1; ext t; rw [← mul_one_div]
-  apply MeasureTheory.Integrable.const_mul
-  refine MeasureTheory.integrableOn_Ioi_deriv_of_nonneg' ?_ ?_ tendsto_log_atTop.inv_tendsto_atTop.neg
-  · intro t ht
-    simp only [Set.mem_Ici] at ht
-    have : log t ≠ 0 := by simp; grind
-    have : DifferentiableAt ℝ (fun t ↦ -(log t)⁻¹) t := by
-      fun_prop (disch := grind)
-    convert! this.hasDerivAt using 1
-    simp [deriv_inv_log]
-    field
-  · intro t ht
-    simp only [Set.mem_Ioi] at ht
-    exact one_div_nonneg.mpr <| mul_nonneg (by linarith) (sq_nonneg _)
+  simpa only [MeasureTheory.IntegrableOn, div_eq_mul_inv, mul_inv, mul_assoc] using
+    (integrableOn_inv_div_log_sq_Ioi (show 1 < x by linarith)).const_mul c
 
-attribute [fun_prop] measurable_from_top
+attribute [local fun_prop] measurable_from_top
 
 private theorem integrable_E₁Λ_div_mul_log_sq {x : ℝ} (hx : 2 ≤ x) :
-    MeasureTheory.IntegrableOn (fun x ↦ E₁Λ x / (x * log x ^ 2)) (Set.Ioi x) MeasureTheory.volume := by
-  obtain ⟨c, hc1, hc2⟩ := E₁Λ.bounded'
-  apply MeasureTheory.Integrable.mono (integrable_const_div_mul_log_sq c hx)
-  · exact Measurable.aestronglyMeasurable (by fun_prop)
-  · filter_upwards [MeasureTheory.ae_restrict_mem (by measurability)] with t ht
-    simp only [Set.mem_Ioi] at ht
-    simp only [norm_div, norm_eq_abs, norm_mul, norm_pow, sq_abs, abs_of_pos hc1]
-    gcongr
-    exact hc2 t (by linarith)
+    MeasureTheory.IntegrableOn (fun x ↦ E₁Λ x / (x * log x ^ 2)) (Set.Ioi x) MeasureTheory.volume :=
+  (integral_error_mem_Icc (E := E₁Λ) (by fun_prop)
+    (fun _ ht ↦ ⟨E₁Λ.ge (by linarith), E₁Λ.le (by linarith)⟩) hx).1
 
 private theorem integrable_E₁p_div_mul_log_sq {x : ℝ} (hx : 2 ≤ x) :
-    MeasureTheory.IntegrableOn (fun x ↦ E₁p x / (x * log x ^ 2)) (Set.Ioi x) MeasureTheory.volume := by
-  obtain ⟨c, hc1, hc2⟩ := E₁p.bounded
-  apply MeasureTheory.Integrable.mono (integrable_const_div_mul_log_sq c hx)
-  · exact Measurable.aestronglyMeasurable (by fun_prop)
-  · filter_upwards [MeasureTheory.ae_restrict_mem (by measurability)] with t ht
-    simp only [Set.mem_Ioi] at ht
-    simp only [norm_div, norm_eq_abs, norm_mul, norm_pow, sq_abs, abs_of_pos hc1]
-    gcongr
-    exact hc2 t (by linarith)
+    MeasureTheory.IntegrableOn (fun x ↦ E₁p x / (x * log x ^ 2)) (Set.Ioi x) MeasureTheory.volume :=
+  (integral_error_mem_Icc (E := E₁p) (by fun_prop)
+    (fun _ ht ↦ ⟨E₁p.ge (by linarith), E₁p.le (by linarith)⟩) hx).1
 
 lemma deriv_log_log {x : ℝ} (hx : 1 < x) :
     deriv (fun t ↦ log (log t)) x = 1 / (x * log x) := by
-  rw [deriv.log (differentiableAt_log (by linarith)) (by simp; grind), deriv_log]
-  field
+  simpa only [← one_div, div_div] using
+    (Real.hasDerivAt_log_log (show x ≠ 0 by linarith) hx.ne' (by linarith)).deriv
 
 lemma integral_one_div_mul_log {x : ℝ} (hx : 2 ≤ x) :
     ∫ t in 2..x, 1 / (t * log t) = log (log x) - log (log 2) := by
-  rw [← intervalIntegral.integral_deriv_eq_sub (f := fun t ↦ log (log t))]
-  · refine intervalIntegral.integral_congr fun t ht ↦ ?_
-    rw [deriv_log_log]
-    rw [Set.uIcc_of_le hx, Set.mem_Icc] at ht
-    linarith
-  · intro t ht
-    rw [Set.uIcc_of_le hx, Set.mem_Icc] at ht
-    have : log t ≠ 0 := by simp; grind
-    fun_prop (disch := grind)
-  · refine ContinuousOn.intervalIntegrable ?_
-    apply ContinuousOn.congr (f := (fun t ↦ 1 / (t * log t)))
-    · refine fun t ht ↦ ContinuousAt.continuousWithinAt ?_
-      rw [Set.uIcc_of_le hx, Set.mem_Icc] at ht
-      have : log t ≠ 0 := by simp; grind
-      fun_prop (disch := grind)
-    · intro t ht
-      rw [Set.uIcc_of_le hx, Set.mem_Icc] at ht
-      exact deriv_log_log (by linarith)
+  simpa only [← one_div, div_div] using
+    integral_inv_div_log (show (1 : ℝ) < 2 by norm_num) (show 1 < x by linarith)
 
 lemma intervalIntegrable_one_div_mul_log {x : ℝ} (hx : 2 ≤ x) :
     IntervalIntegrable (fun t ↦ 1 / (t * log t)) MeasureTheory.volume 2 x := by
@@ -1012,41 +450,14 @@ Now substitute the definitions of $E_{1,\Lambda}$, $E_{2,\Lambda}$, $\gamma$ and
   (latexEnv := "corollary")
   (discussion := 1317)]
 theorem E₂Λ.eq {x : ℝ} (hx : 2 ≤ x) :
-    E₂Λ x = E₁Λ x / log x - ∫ t in Set.Ioi x, E₁Λ t / (t * log t^2) := by
-  unfold E₂Λ
-  rw [← sum_Ioc_one_eq_sum_Ioc_zero (Nat.le_floor (by grind)) (by simp)]
-  conv => lhs; arg 1; arg 1; arg 2; ext n; rw [(by field : Λ n / (n * log n) = (Λ n / n) / log n)]
-  rw [sum_div_log_eq hx]
-  rw [sum_Ioc_one_eq_sum_Ioc_zero (Nat.le_floor (by grind)) (by simp), sum_mangoldt_div_eq]
-  have : ∫ t in 2..x, (∑ n ∈ Ioc 1 ⌊t⌋₊, Λ n / n) / (t * log t ^ 2) = ∫ t in 2..x, (1 / (t * log t) + E₁Λ t / (t * log t ^ 2)) := by
-    refine intervalIntegral.integral_congr fun t ht ↦ ?_
-    rw [Set.uIcc_of_le hx, Set.mem_Icc] at ht
-    rw [sum_Ioc_one_eq_sum_Ioc_zero (Nat.le_floor (by grind)) (by simp), sum_mangoldt_div_eq]
-    field
-  rw [this, intervalIntegral.integral_add]
-  · rw [integral_one_div_mul_log hx, add_div, div_self (by simp; grind)]
-    unfold γ
-    calc
-    _ = E₁Λ x / log x + (∫ (x : ℝ) in 2..x, E₁Λ x / (x * log x ^ 2)) -
-      ((∫ (t : ℝ) in Set.Ioi 2, E₁Λ t / (t * log t ^ 2))) := by ring
-    _ = _ := by
-      rw [← intervalIntegral.integral_interval_add_Ioi (integrable_E₁Λ_div_mul_log_sq (by rfl)) (integrable_E₁Λ_div_mul_log_sq hx)]
-      ring
-  · exact intervalIntegrable_one_div_mul_log hx
-  · rw [intervalIntegrable_iff, Set.uIoc_of_le hx]
-    exact integrable_E₁Λ_div_mul_log_sq (x := 2) (by rfl)|>.mono (by grind) (by rfl)
+    E₂Λ x = E₁Λ x / log x - ∫ t in Set.Ioi x, E₁Λ t / (t * log t^2) :=
+  (E₂Λ.eq_and_bound hx).1
 
 private theorem integ_div_mul_log_sq {x : ℝ} (c : ℝ) (hx : 2 ≤ x) :
     ∫ t in Set.Ioi x, c / (t * log t^2) = c / log x := by
-    convert! MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto' (m := 0) (f := fun x ↦ - c / log x) ?_
-      (integrable_const_div_mul_log_sq c hx) ?_ using 1
-    · grind
-    · intro t ht; simp at ht
-      convert! HasDerivAt.fun_div (hasDerivAt_const _ (-c)) (hasDerivAt_log (by linarith)) ?_ using 1
-      · grind
-      simp; grind
-    convert! tendsto_log_atTop.inv_tendsto_atTop.const_mul (-c) using 1
-    simp
+  simp only [div_eq_mul_inv, mul_inv]
+  rw [MeasureTheory.integral_const_mul]
+  simp_rw [← div_eq_mul_inv, integral_inv_div_log_sq_Ioi (show 1 < x by linarith), div_eq_mul_inv]
 
 @[blueprint
   "Mertens-second-error-mangoldt-bound"
@@ -1060,49 +471,14 @@ $$ |E_{2,\Lambda}(x)| \leq \frac{\log 4 + 6}{\log x}.$$
   (latexEnv := "corollary")
   (discussion := 1318)]
 theorem E₂Λ.abs_le {x : ℝ} (hx : 2 ≤ x) :
-    |E₂Λ x| ≤ (log 4 + 6) / log x := by
-    have : 0 < log x := by apply log_pos; linarith
-    rw [E₂Λ.eq hx, abs_le']
-    constructor
-    · grw [E₁Λ.le (by linarith)]
-      have : ∫ t in Set.Ioi x, E₁Λ t / (t * log t^2) ≥ - 2 / log x := calc
-        _ ≥ ∫ t in Set.Ioi x, (-2) / (t * log t^2) := by
-          apply MeasureTheory.setIntegral_mono_on (integrable_const_div_mul_log_sq (-2) hx)
-            (integrable_E₁Λ_div_mul_log_sq hx) (by measurability)
-          intro y hy; simp at hy
-          have : 1 < y := by linarith
-          have : 0 < log y := log_pos this
-          gcongr; exact E₁Λ.ge (by linarith)
-        _ = _ := integ_div_mul_log_sq (-2) hx
-      grw [this]
-      grind
-    grw [E₁Λ.ge (by linarith)]
-    have : ∫ t in Set.Ioi x, E₁Λ t / (t * log t^2) ≤ (log 4 + 4) / log x := calc
-        _ ≤ ∫ t in Set.Ioi x, (log 4 + 4) / (t * log t^2) := by
-          apply MeasureTheory.setIntegral_mono_on (integrable_E₁Λ_div_mul_log_sq hx)
-            (integrable_const_div_mul_log_sq (log 4 + 4) hx) (by measurability)
-          intro y hy; simp at hy
-          have : 1 < y := by linarith
-          have : 0 < log y := log_pos this
-          gcongr; exact E₁Λ.le (by linarith)
-        _ = _ := integ_div_mul_log_sq (log 4 + 4) hx
-    grw [this]
-    grind
+    |E₂Λ x| ≤ (log 4 + 6) / log x :=
+  (E₂Λ.eq_and_bound hx).2
 
+attribute [blueprint
+  "Mertens-second-error-mangoldt-bound"] E₂Λ.bound
 
-@[blueprint
-  "Mertens-second-error-mangoldt-bound"]
-theorem E₂Λ.bound : E₂Λ =O[atTop] (fun x ↦ 1 / log x) := by
-    simp only [one_div, isBigO_iff, norm_eq_abs, norm_inv, eventually_atTop]
-    use log 4 + 6, 2
-    intro x hx
-    convert E₂Λ.abs_le hx using 1
-    have : 0 < log x := by apply log_pos; linarith
-    grind [abs_of_pos this]
-
-@[blueprint
-  "Mertens-second-error-mangoldt-bound"]
-theorem E₂Λ.bound' : E₂Λ =o[atTop] (fun _ ↦ (1:ℝ)) := E₂Λ.bound.trans_isLittleO inv_log_eq_o_one
+attribute [blueprint
+  "Mertens-second-error-mangoldt-bound"] E₂Λ.bound'
 
 @[blueprint
   "log-zeta-eq-1"
@@ -1165,24 +541,14 @@ private lemma summable_log_rpow_div_rpow (a : ℝ) {s : ℝ} (hs : 1 < s) :
       rw [← Real.rpow_sub hx]
     exact (hmul.trans_eventuallyEq heq).natCast_atTop
 
-/-- Real summability of `Λ n / n^s` for `s > 1`: dominated by `log n / n^s` via `Λ n ≤ log n`. -/
-private lemma summable_vonMangoldt_div_rpow (s : ℝ) (hs : 1 < s) :
-    Summable (fun n : ℕ => (Λ n : ℝ) / (n:ℝ) ^ s) := by
-  refine Summable.of_nonneg_of_le (fun n => div_nonneg vonMangoldt_nonneg (by positivity)) ?_
-    (summable_log_rpow_div_rpow 1 hs)
-  intro n
-  rw [Real.rpow_one]
-  gcongr
-  exact vonMangoldt_le_log
-
 /-- Real summability of `Λ n / (n^s * log n)` for `s > 1` (compare with the previous lemma). -/
 private lemma summable_c_term (s : ℝ) (hs : 1 < s) :
     Summable (fun d : ℕ => c d * ((d:ℝ) ^ (1 - s) / (s - 1))) := by
   have hs1 : (0:ℝ) < s - 1 := by linarith
   have hlog2 : (0:ℝ) < Real.log 2 := Real.log_pos (by norm_num)
-  -- Majorise by `(1/(log 2·(s-1)))·(Λ d/d^s)`, summable by `summable_vonMangoldt_div_rpow`.
+  -- Majorise by `(1/(log 2·(s-1)))·(Λ d/d^s)`, summable by `ArithmeticFunction.summable_vonMangoldt_div_rpow`.
   refine Summable.of_nonneg_of_le (fun d => ?_) (fun d => ?_)
-    ((summable_vonMangoldt_div_rpow s hs).mul_left (1 / (Real.log 2 * (s - 1))))
+    ((ArithmeticFunction.summable_vonMangoldt_div_rpow hs).mul_left (1 / (Real.log 2 * (s - 1))))
   · -- `0 ≤ c d * (d^(1-s)/(s-1))`
     refine mul_nonneg (c_nonneg d) (div_nonneg ?_ hs1.le)
     rcases eq_or_ne (d:ℝ) 0 with hd | hd
@@ -1213,112 +579,28 @@ theorem log_zeta_eq_integ_aux (s : ℝ) (hs : 1 < s) :
     Real.log (riemannZeta (s:ℂ)).re =
       (s - 1) * ∫ x in Set.Ioi 1, (Real.log (Real.log x) + γ + E₂Λ x) * x ^ (-s) := by
   rw [Mertens.log_zeta_eq_sum s hs]
-  symm
-  have hstep1 : ∀ x ∈ Set.Ioi (1:ℝ),
-      (Real.log (Real.log x) + γ + E₂Λ x) * x ^ (-s)
-        = (∑ d ∈ Finset.Ioc 0 ⌊x⌋₊, c d) * x ^ (-s) := by
-    intro x hx
-    simp only [Mertens.E₂Λ, c]
-    ring
-  have hstep2 : ∀ x ∈ Set.Ioi (1:ℝ),
-      (Real.log (Real.log x) + γ + E₂Λ x) * x ^ (-s) = ∑' d : ℕ, f s d x := by
-    intro x hx
-    rw [hstep1 x hx]
-    simp only [f]
-    rw [Finset.sum_mul]
-    have hx0 : (0:ℝ) ≤ x := by have := hx; simp only [Set.mem_Ioi] at this; linarith
-    rw [tsum_eq_sum (s := Finset.Ioc 0 ⌊x⌋₊) ?_]
-    · apply Finset.sum_congr rfl
-      intro d hd
-      simp only [Finset.mem_Ioc] at hd
-      have hdx : (d:ℝ) ≤ x := by
-        rw [← Nat.le_floor_iff hx0]; exact hd.2
-      rw [Set.indicator_of_mem (by simpa using hdx)]
-    · intro d hd
-      simp only [Finset.mem_Ioc, not_and, not_le] at hd
-      rcases Nat.eq_zero_or_pos d with hd0 | hd0
-      · subst hd0; simp
-      · have hfloor : ⌊x⌋₊ < d := hd hd0
-        have hdx : x < (d:ℝ) := by
-          rw [← Nat.floor_lt hx0]; exact hfloor
-        rw [Set.indicator_of_notMem (by simpa using not_le.mpr hdx)]
-        ring
-  rw [MeasureTheory.setIntegral_congr_fun measurableSet_Ioi hstep2]
-  have hperterm : ∀ d : ℕ, ∫ x in Set.Ioi (1:ℝ), f s d x = c d * ((d:ℝ) ^ (1 - s) / (s - 1)) := by
-    intro d
-    rcases Nat.eq_zero_or_pos d with hd0 | hd0
-    · subst hd0; simp [f]
-    simp only [f]
-    rw [MeasureTheory.integral_const_mul, MeasureTheory.setIntegral_indicator measurableSet_Ici]
-    congr 1
-    have hdR : (1:ℝ) ≤ (d:ℝ) := by exact_mod_cast hd0
-    have hdR0 : (0:ℝ) < (d:ℝ) := by exact_mod_cast hd0
-    set A : Set ℝ := Set.Ioi (1:ℝ) ∩ Set.Ici (d:ℝ) with hA
-    have hae : A =ᵐ[volume] Set.Ioi (d:ℝ) := by
-      have h1 : A =ᵐ[volume] (Set.Ici (1:ℝ) ∩ Set.Ici (d:ℝ) : Set ℝ) :=
-        MeasureTheory.ae_eq_set_inter MeasureTheory.Ioi_ae_eq_Ici (ae_eq_refl _)
-      rw [Set.Ici_inter_Ici, max_eq_right hdR] at h1
-      exact h1.trans MeasureTheory.Ioi_ae_eq_Ici.symm
-    rw [MeasureTheory.setIntegral_congr_set hae]
-    rw [integral_Ioi_rpow_of_lt (by linarith : (-s:ℝ) < -1) hdR0,
-      show (-s + 1 : ℝ) = 1 - s by ring]
-    have hs1 : (1 - s) ≠ 0 := by linarith
-    have hs2 : (s - 1) ≠ 0 := by linarith
+  have hr : 0 < (s - 1) / 2 := by linarith
+  have hO : (fun n ↦ ∑ k ∈ Finset.Icc 1 n, c k) =O[atTop]
+      fun n ↦ (n : ℝ) ^ ((s - 1) / 2) := by
+    have hl := (isLittleO_log_id_atTop.comp_tendsto tendsto_log_atTop).isBigO.trans
+      (isLittleO_log_rpow_atTop hr).isBigO
+    change (fun n ↦ ∑ k ∈ Finset.Ioc 0 n, c k) =O[atTop] fun n ↦ (n : ℝ) ^ ((s - 1) / 2)
+    simpa only [Function.comp_def, Nat.floor_natCast, c] using
+      (sum_mangoldt_div_log_isEquivalent.isBigO.trans hl).comp_tendsto tendsto_natCast_atTop_atTop
+  have h := (Real.tsum_div_rpow_eq_mul_integral hO c_nonneg hr.le
+    (show (s - 1) / 2 < s - 1 by linarith)).2
+  rw [show -(s - 1) - 1 = -s by ring] at h
+  refine Eq.trans ?_ (h.trans ?_)
+  · refine tsum_congr fun n ↦ ?_
+    by_cases hn : n = 0
+    · simp [hn]
+    rw [c, Real.rpow_sub_one (by positivity : (n : ℝ) ≠ 0)]
     field_simp
-    ring
-  have hint : ∀ d : ℕ, MeasureTheory.IntegrableOn (f s d) (Set.Ioi (1:ℝ)) := by
-    intro d
-    unfold f
-    apply MeasureTheory.Integrable.const_mul
-    rw [show MeasureTheory.Integrable ((Set.Ici (d:ℝ)).indicator fun x => x ^ (-s))
-        (volume.restrict (Set.Ioi (1:ℝ)))
-      ↔ MeasureTheory.IntegrableOn ((Set.Ici (d:ℝ)).indicator fun x => x ^ (-s))
-          (Set.Ioi (1:ℝ)) volume from Iff.rfl,
-      MeasureTheory.integrableOn_indicator_iff
-        (measurableSet_Ici (a := (d : ℝ))).nullMeasurableSet]
-    apply MeasureTheory.IntegrableOn.mono_set
-      (integrableOn_Ioi_rpow_of_lt (by linarith : (-s:ℝ) < -1) (by norm_num : (0:ℝ) < 1/2))
-    intro x hx
-    simp only [Set.mem_inter_iff, Set.mem_Ici, Set.mem_Ioi] at hx ⊢
-    linarith [hx.2]
-  have hnorm_int : ∀ d : ℕ,
-      ∫ x in Set.Ioi (1:ℝ), ‖f s d x‖ = c d * ((d:ℝ) ^ (1 - s) / (s - 1)) := by
-    intro d
-    rw [← hperterm d]
-    apply MeasureTheory.setIntegral_congr_fun measurableSet_Ioi
-    intro x hx
-    simp only [Set.mem_Ioi] at hx
-    have hfnn : 0 ≤ f s d x := by
-      simp only [f]
-      apply mul_nonneg (c_nonneg d)
-      by_cases hxd : (d:ℝ) ≤ x
-      · rw [Set.indicator_of_mem (by simpa using hxd)]
-        exact le_of_lt (Real.rpow_pos_of_pos (by linarith) _)
-      · rw [Set.indicator_of_notMem (by simpa using hxd)]
-    change ‖f s d x‖ = f s d x
-    rw [Real.norm_eq_abs, abs_of_nonneg hfnn]
-  have hinterchange : ∫ x in Set.Ioi (1:ℝ), ∑' d : ℕ, f s d x
-      = ∑' d : ℕ, ∫ x in Set.Ioi (1:ℝ), f s d x := by
-    refine (MeasureTheory.integral_tsum_of_summable_integral_norm hint ?_).symm
-    apply (summable_c_term s hs).congr
-    intro d
-    exact (hnorm_int d).symm
-  rw [hinterchange]
-  simp_rw [hperterm]
-  rw [← tsum_mul_left]
-  apply tsum_congr
-  intro d
-  rcases Nat.eq_zero_or_pos d with hd0 | hd0
-  · subst hd0; simp
-  · have hdR : (0:ℝ) < (d:ℝ) := by exact_mod_cast hd0
-    have hsub : (d:ℝ) ^ (1 - s) = (d:ℝ) ^ (-s) * (d:ℝ) := by
-      rw [show (1 - s : ℝ) = -s + 1 by ring, Real.rpow_add hdR, Real.rpow_one]
-    have hs1 : s - 1 ≠ 0 := by linarith
-    have hneg : (d:ℝ) ^ (-s) = ((d:ℝ) ^ s)⁻¹ := by
-      rw [Real.rpow_neg (le_of_lt hdR)]
-    unfold c
-    rw [hsub, hneg]
-    field_simp
+  congr 1
+  refine setIntegral_congr_fun measurableSet_Ioi fun t _ ↦ ?_
+  change (∑ k ∈ Finset.Ioc 0 ⌊t⌋₊, c k) * t ^ (-s) = _
+  simp only [c, E₂Λ, γ]
+  ring
 
 end LogZetaInteg
 end
@@ -1388,50 +670,8 @@ private theorem integrableOn_Ioi_mul_rpow_neg_of_abs_le
 /-- `log (log x) * x ^ (-s)` is integrable on `Ioi 1` for `s > 1`
 (log-log singularity at `1` is integrable; `x^(-s)` gives decay). -/
 private theorem integrableOn_log_log_mul_rpow (s : ℝ) (hs : 1 < s) :
-    MeasureTheory.IntegrableOn (fun x => log (log x) * x ^ (-s)) (Set.Ioi 1) := by
-  rw [← Set.Ioc_union_Ioi_eq_Ioi (by norm_num : (1:ℝ) ≤ 2)]
-  apply MeasureTheory.IntegrableOn.union
-  · -- Near `1`: `log (log x)` is integrable (log-log singularity) and `x^(-s) ≤ 1`.
-    have hll : MeasureTheory.IntegrableOn (fun x => log (log x)) (Set.Ioc 1 2) := by
-      have h : IntervalIntegrable (log ∘ log) MeasureTheory.volume 1 2 := by
-        apply MeromorphicOn.intervalIntegrable_log
-        intro x hx
-        rw [Set.uIcc_of_le (by norm_num : (1:ℝ) ≤ 2)] at hx
-        exact (analyticAt_log (by linarith [hx.1] : 0 < x)).meromorphicAt
-      exact (intervalIntegrable_iff_integrableOn_Ioc_of_le (by norm_num)).mp h
-    have hmul : MeasureTheory.IntegrableOn (fun x => x ^ (-s) * log (log x)) (Set.Ioc 1 2) := by
-      apply hll.bdd_mul (c := 1)
-      · fun_prop
-      · filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ioc] with x hx
-        rw [norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg (by linarith [hx.1] : (0:ℝ) ≤ x) _)]
-        calc x ^ (-s) ≤ (1:ℝ) ^ (-s) :=
-              Real.rpow_le_rpow_of_nonpos (by norm_num) hx.1.le (by linarith)
-          _ = 1 := Real.one_rpow _
-    simpa [mul_comm] using hmul
-  · -- Tail (`Ioi 2`): `|log (log x)| ≤ (1/ε + |log (log 2)|)·x^ε` with `ε = (s-1)/2`, `ε + 1 < s`.
-    set ε := (s - 1) / 2 with hε
-    have hεpos : 0 < ε := by rw [hε]; linarith
-    refine integrableOn_Ioi_mul_rpow_neg_of_abs_le (a := ε) (B := 1 / ε + |log (log 2)|)
-      (by norm_num) (by rw [hε]; linarith) (Real.measurable_log.comp Real.measurable_log) ?_
-    intro x hx
-    simp only [Set.mem_Ioi] at hx
-    have hx1 : (1:ℝ) ≤ x ^ ε := Real.one_le_rpow (by linarith) hεpos.le
-    have hlogx : 0 < log x := Real.log_pos (by linarith)
-    have hlog2 : 0 < log 2 := Real.log_pos (by norm_num)
-    have hmono : log 2 ≤ log x := Real.log_le_log (by norm_num) (by linarith)
-    have hub : log (log x) ≤ x ^ ε / ε :=
-      calc log (log x) ≤ log x := (Real.log_le_sub_one_of_pos hlogx).trans (by linarith)
-        _ ≤ x ^ ε / ε := Real.log_le_rpow_div (by linarith) hεpos
-    have hlb : log (log 2) ≤ log (log x) := Real.log_le_log hlog2 hmono
-    have hxε : 0 ≤ x ^ ε / ε := by positivity
-    calc |log (log x)| ≤ x ^ ε / ε + |log (log 2)| := by
-          rw [abs_le]
-          exact ⟨by linarith [neg_abs_le (log (log 2))],
-            by linarith [abs_nonneg (log (log 2))]⟩
-      _ ≤ (1 / ε + |log (log 2)|) * x ^ ε := by
-          have h2 : |log (log 2)| ≤ |log (log 2)| * x ^ ε := le_mul_of_one_le_right (abs_nonneg _) hx1
-          have h1 : x ^ ε / ε = 1 / ε * x ^ ε := by ring
-          rw [add_mul]; linarith
+    MeasureTheory.IntegrableOn (fun x => log (log x) * x ^ (-s)) (Set.Ioi 1) :=
+  Real.integrableOn_log_log_mul_rpow hs
 
 /-- `γ * x ^ (-s)` is integrable on `Ioi 1` for `s > 1`. -/
 private theorem integrableOn_γ_mul_rpow (s : ℝ) (hs : 1 < s) :
@@ -1464,7 +704,7 @@ private theorem integrableOn_E₂Λ_mul_rpow (s : ℝ) (hs : 1 < s) :
   · -- Tail: `|E₂Λ x| ≤ (log 4 + 6)/log x ≤ (log 4 + 6)/log 2` is bounded (`a = 0`), times decay.
     rw [integrableOn_Ici_iff_integrableOn_Ioi]
     refine integrableOn_Ioi_mul_rpow_neg_of_abs_le (a := 0) (B := (log 4 + 6) / log 2)
-      (by norm_num) (by linarith) (by fun_prop) ?_
+      (by norm_num) (by linarith) (by unfold E₂Λ; fun_prop) ?_
     intro x hx
     simp only [Set.mem_Ioi] at hx
     have hlog2 : 0 < log 2 := Real.log_pos (by norm_num)
@@ -1538,32 +778,15 @@ private lemma zeta_pole_mul_re_tendsto_one :
 private theorem log_zeta_limit :
     Filter.Tendsto
       (fun s : ℝ => Real.log (riemannZeta (s : ℂ)).re + Real.log (s - 1))
-      (nhdsWithin 1 (Set.Ioi 1)) (nhds 0) := by
-  have hlog :
-      Filter.Tendsto
-        (fun s : ℝ => Real.log ((s - 1) * (riemannZeta (s : ℂ)).re))
-        (nhdsWithin 1 (Set.Ioi 1)) (nhds (Real.log 1)) :=
-    (Real.continuousAt_log (by norm_num : (1 : ℝ) ≠ 0)).tendsto.comp
-      zeta_pole_mul_re_tendsto_one
-  have hEq :
-      (fun s : ℝ => Real.log (riemannZeta (s : ℂ)).re + Real.log (s - 1))
-        =ᶠ[nhdsWithin 1 (Set.Ioi 1)]
-      fun s : ℝ => Real.log ((s - 1) * (riemannZeta (s : ℂ)).re) := by
-    filter_upwards [self_mem_nhdsWithin] with s hs
-    have hspos : 0 < s - 1 := sub_pos.mpr (Set.mem_Ioi.mp hs)
-    have hzpos : 0 < (riemannZeta (s : ℂ)).re :=
-      riemannZeta_re_pos_of_one_lt (Set.mem_Ioi.mp hs)
-    rw [Real.log_mul hspos.ne' hzpos.ne']
-    ring
-  simpa using hlog.congr' (hEq.mono fun s hs => hs.symm)
+      (nhdsWithin 1 (Set.Ioi 1)) (nhds 0) :=
+  (isLittleO_one_iff ℝ).mp log_riemannZeta_add_log_sub_isLittleO_ofReal
 
--- Helpers for `deriv_gamma_add_γ_eq_zero` (#1320): take `s → 1⁺` in `log_zeta_eq`.
 section
 open MeasureTheory Set
 
 /-- `E₂Λ` is measurable: its Mangoldt-sum part factors through `⌊·⌋₊` and the rest is
 continuous/measurable. -/
-private lemma measurable_E₂Λ : Measurable E₂Λ := by fun_prop
+private lemma measurable_E₂Λ : Measurable E₂Λ := by unfold E₂Λ; fun_prop
 
 /-- On `(1,2)` the Mangoldt sum is empty (`⌊x⌋₊ = 1`), so `E₂Λ x = - log (log x) - γ`. -/
 private lemma E₂Λ_eq_on_Ioo {x : ℝ} (hx : x ∈ Set.Ioo (1 : ℝ) 2) :
@@ -1657,115 +880,19 @@ private lemma integrableOn_E₂Λ_Ioo {X : ℝ} (_hX : 2 ≤ X) :
 private lemma sub_one_mul_integral_E₂Λ_tendsto :
     Filter.Tendsto (fun s : ℝ => (s - 1) * ∫ x in Set.Ioi 1, E₂Λ x * x ^ (-s))
       (nhdsWithin 1 (Set.Ioi 1)) (nhds 0) := by
-  rw [Metric.tendsto_nhdsWithin_nhds]
-  intro ε hε
-  -- Choose `X ≥ 2` so that `|E₂Λ x| ≤ ε/2` for `x ≥ X` (from `E₂Λ =o(1)`).
-  obtain ⟨X₀, hX₀⟩ : ∃ X, ∀ x ≥ X, |E₂Λ x| ≤ ε / 2 := by
-    have := E₂Λ.bound'.def (by positivity : (0:ℝ) < ε / 2)
-    simp only [Real.norm_eq_abs, abs_one, mul_one] at this
-    rw [Filter.eventually_atTop] at this; exact this
-  set X := max X₀ 2 with hXdef
-  have hX2 : 2 ≤ X := le_max_right _ _
-  have hXge : ∀ x ≥ X, |E₂Λ x| ≤ ε / 2 := fun x hx => hX₀ x (le_trans (le_max_left _ _) hx)
-  -- `B` is the (finite) mass of `|E₂Λ|` on `(1, X)`.
-  set B := ∫ x in Set.Ioo 1 X, |E₂Λ x| with hBdef
-  have hB0 : 0 ≤ B := setIntegral_nonneg measurableSet_Ioo (fun x _ => abs_nonneg _)
-  refine ⟨min 1 (ε / 2 / (B + 1)), by positivity, ?_⟩
-  intro s hs hdist
-  simp only [Set.mem_Ioi] at hs
-  rw [Real.dist_eq] at hdist
-  have hs1 : s - 1 < min 1 (ε / 2 / (B + 1)) := by
-    rw [abs_of_pos (by linarith)] at hdist; exact hdist
-  have hsm1 : 0 < s - 1 := by linarith
-  -- `|E₂Λ|·x^(-s)` is integrable on `(1,∞)` and its subintervals.
-  have hintAbs : IntegrableOn (fun x => |E₂Λ x| * x ^ (-s)) (Set.Ioi 1) volume := by
-    have h2 : IntegrableOn (fun x => |E₂Λ x * x ^ (-s)|) (Set.Ioi 1) volume :=
-      (integrableOn_E₂Λ_mul_rpow s hs).abs
-    refine h2.congr_fun ?_ measurableSet_Ioi
-    intro x hx; simp only [Set.mem_Ioi] at hx
-    change |E₂Λ x * x ^ (-s)| = |E₂Λ x| * x ^ (-s)
-    rw [abs_mul, abs_of_nonneg (Real.rpow_nonneg (by linarith) _)]
-  have hintAbsIoc : IntegrableOn (fun x => |E₂Λ x| * x ^ (-s)) (Set.Ioc 1 X) volume :=
-    hintAbs.mono_set Set.Ioc_subset_Ioi_self
-  have hintAbsIoiX : IntegrableOn (fun x => |E₂Λ x| * x ^ (-s)) (Set.Ioi X) volume :=
-    hintAbs.mono_set (Set.Ioi_subset_Ioi (by linarith))
-  -- Split `∫_{(1,∞)} = ∫_{(1,X]} + ∫_{(X,∞)}`.
-  have hsplit : ∫ x in Set.Ioi 1, |E₂Λ x| * x ^ (-s) =
-      (∫ x in Set.Ioc 1 X, |E₂Λ x| * x ^ (-s)) + ∫ x in Set.Ioi X, |E₂Λ x| * x ^ (-s) := by
-    have hu : Set.Ioi (1:ℝ) = Set.Ioc 1 X ∪ Set.Ioi X :=
-      (Set.Ioc_union_Ioi_eq_Ioi (by linarith)).symm
-    rw [hu, setIntegral_union (Set.Ioc_disjoint_Ioi le_rfl) measurableSet_Ioi
-      (hintAbs.mono_set (by rw [hu]; exact Set.subset_union_left))
-      (hintAbs.mono_set (by rw [hu]; exact Set.subset_union_right))]
-  -- Piece 1: on `(1,X]`, `x^(-s) ≤ 1`, so the integral is `≤ B`.
-  have hp1 : ∫ x in Set.Ioc 1 X, |E₂Λ x| * x ^ (-s) ≤ B := by
-    rw [hBdef]
-    have ha : IntegrableOn (fun x => |E₂Λ x|) (Set.Ioo 1 X) volume := (integrableOn_E₂Λ_Ioo hX2).abs
-    have habsIoc : IntegrableOn (fun x => |E₂Λ x|) (Set.Ioc 1 X) volume :=
-      ha.congr_set_ae (Ioo_ae_eq_Ioc).symm
-    rw [← integral_Ioc_eq_integral_Ioo]
-    apply setIntegral_mono_on hintAbsIoc habsIoc measurableSet_Ioc
-    intro x hx
-    have hx1 : (1:ℝ) ≤ x := by have := hx.1; linarith
-    have hle1 : x ^ (-s) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hx1 (by linarith)
-    calc |E₂Λ x| * x ^ (-s) ≤ |E₂Λ x| * 1 := by gcongr
-      _ = |E₂Λ x| := mul_one _
-  -- Piece 2: on `(X,∞)`, `|E₂Λ| ≤ ε/2`, and `∫_{(X,∞)} x^(-s) = X^(1-s)/(s-1)`.
-  have hp2 : ∫ x in Set.Ioi X, |E₂Λ x| * x ^ (-s) ≤ (ε / 2) * (X ^ (1 - s) / (s - 1)) := by
-    have hrpow_int : IntegrableOn (fun x : ℝ => x ^ (-s)) (Set.Ioi X) volume :=
-      integrableOn_Ioi_rpow_of_lt (by linarith) (by linarith : (0:ℝ) < X)
-    have hval : ∫ x in Set.Ioi X, x ^ (-s) = X ^ (1 - s) / (s - 1) := by
-      rw [integral_Ioi_rpow_of_lt (by linarith) (by linarith : (0:ℝ) < X),
-        show -s + 1 = 1 - s by ring, show (1:ℝ) - s = -(s - 1) by ring]
-      rw [div_neg, neg_div, neg_neg]
-    rw [← hval, ← integral_const_mul]
-    apply setIntegral_mono_on hintAbsIoiX (hrpow_int.const_mul (ε / 2)) measurableSet_Ioi
-    intro x hx
-    have hxpos : (0:ℝ) < x := by simp only [Set.mem_Ioi] at hx; linarith
-    have hnn : 0 ≤ x ^ (-s) := Real.rpow_nonneg hxpos.le _
-    have hb : |E₂Λ x| ≤ ε / 2 := hXge x (by simp only [Set.mem_Ioi] at hx; linarith)
-    gcongr
-  have hXpow : X ^ (1 - s) ≤ 1 :=
-    Real.rpow_le_one_of_one_le_of_nonpos (by linarith) (by linarith)
-  -- Assemble: `(s-1)·∫|E₂Λ|·x^(-s) ≤ (s-1)·B + ε/2`.
-  have hbound : (s - 1) * ∫ x in Set.Ioi 1, |E₂Λ x| * x ^ (-s) ≤ (s - 1) * B + ε / 2 := by
-    rw [hsplit, mul_add]
-    have ht2 : (s - 1) * ∫ x in Set.Ioi X, |E₂Λ x| * x ^ (-s) ≤ ε / 2 := by
-      calc (s - 1) * ∫ x in Set.Ioi X, |E₂Λ x| * x ^ (-s)
-          ≤ (s - 1) * ((ε / 2) * (X ^ (1 - s) / (s - 1))) :=
-            mul_le_mul_of_nonneg_left hp2 hsm1.le
-        _ = (ε / 2) * X ^ (1 - s) := by
-              have hne : s - 1 ≠ 0 := by linarith
-              field_simp
-        _ ≤ (ε / 2) * 1 := by gcongr
-        _ = ε / 2 := mul_one _
-    have ht1 : (s - 1) * ∫ x in Set.Ioc 1 X, |E₂Λ x| * x ^ (-s) ≤ (s - 1) * B :=
-      mul_le_mul_of_nonneg_left hp1 hsm1.le
-    linarith
-  -- `|(s-1)·∫ E₂Λ·x^(-s)| ≤ (s-1)·∫|E₂Λ|·x^(-s)`.
-  have habs_le : |(s - 1) * ∫ x in Set.Ioi 1, E₂Λ x * x ^ (-s)|
-      ≤ (s - 1) * ∫ x in Set.Ioi 1, |E₂Λ x| * x ^ (-s) := by
-    rw [abs_mul, abs_of_pos hsm1]
-    gcongr
-    rw [← Real.norm_eq_abs]
-    refine (norm_integral_le_integral_norm _).trans_eq ?_
-    refine setIntegral_congr_fun measurableSet_Ioi (fun x hx => ?_)
-    simp only [Set.mem_Ioi] at hx
-    change ‖E₂Λ x * x ^ (-s)‖ = |E₂Λ x| * x ^ (-s)
-    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (Real.rpow_nonneg (by linarith) _)]
-  rw [Real.dist_eq, sub_zero]
-  -- `(s-1)·B + ε/2 < ε` since `s - 1 < ε/2/(B+1)`.
-  have hfin : (s - 1) * B + ε / 2 < ε := by
-    have hlt : s - 1 < ε / 2 / (B + 1) := lt_of_lt_of_le hs1 (min_le_right _ _)
-    have hBp : 0 < B + 1 := by linarith
-    have h1 : (s - 1) * B ≤ (s - 1) * (B + 1) := by nlinarith
-    have h2 : (s - 1) * (B + 1) < (ε / 2 / (B + 1)) * (B + 1) := mul_lt_mul_of_pos_right hlt hBp
-    have h3 : (ε / 2 / (B + 1)) * (B + 1) = ε / 2 := by field_simp
-    linarith
-  calc |(s - 1) * ∫ x in Set.Ioi 1, E₂Λ x * x ^ (-s)|
-      ≤ (s - 1) * ∫ x in Set.Ioi 1, |E₂Λ x| * x ^ (-s) := habs_le
-    _ ≤ (s - 1) * B + ε / 2 := hbound
-    _ < ε := hfin
+  have hi (s : ℝ) (hs : 0 < s) :
+      IntegrableOn (fun x ↦ E₂Λ x * x ^ (-s - 1)) (Set.Ioi 1) := by
+    rw [show -s - 1 = -(s + 1) by ring]
+    exact integrableOn_E₂Λ_mul_rpow _ (by linarith)
+  have ht : Tendsto (fun s : ℝ ↦ s - 1) (𝓝[>] 1) (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
+    · simpa using ((show Tendsto (fun s : ℝ ↦ s) (𝓝[>] 1) (𝓝 1) from
+        tendsto_id.mono_left nhdsWithin_le_nhds).sub_const 1)
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    exact sub_pos.mpr (Set.mem_Ioi.mp hs)
+  have hexp (s : ℝ) : -(s - 1) - 1 = -s := by ring
+  simpa only [Function.comp_def, hexp] using
+    (mellinTail.tendsto_mul_integral_zero ((isLittleO_one_iff ℝ).mp E₂Λ.bound') hi).comp ht
 
 end
 
@@ -1778,31 +905,14 @@ end
   (latexEnv := "theorem")
   (discussion := 1320)]
 theorem deriv_gamma_add_γ_eq_zero : deriv Gamma 1 + γ = 0 := by
-  -- For `s > 1`, `log_zeta_eq` rearranges to a constant identity.
-  have key : ∀ s : ℝ, 1 < s →
-      (Real.log (riemannZeta (s:ℂ)).re + Real.log (s - 1))
-        - (s - 1) * ∫ x in Set.Ioi 1, E₂Λ x * x ^ (-s) = deriv Gamma 1 + γ := by
-    intro s hs
-    have h := log_zeta_eq s hs
-    linarith
-  -- The LHS is eventually constant, so its limit is that constant.
-  have hconst : Filter.Tendsto
-      (fun s : ℝ => (Real.log (riemannZeta (s:ℂ)).re + Real.log (s - 1))
-        - (s - 1) * ∫ x in Set.Ioi 1, E₂Λ x * x ^ (-s))
-      (nhdsWithin 1 (Set.Ioi 1)) (nhds (deriv Gamma 1 + γ)) := by
-    refine Filter.Tendsto.congr' ?_ tendsto_const_nhds
-    filter_upwards [self_mem_nhdsWithin] with s hs
-    exact (key s hs).symm
-  -- But the same function tends to `0 - 0` by the two limit lemmas.
-  have hlim := log_zeta_limit.sub sub_one_mul_integral_E₂Λ_tendsto
-  rw [sub_zero] at hlim
-  exact tendsto_nhds_unique hconst hlim
+  rw [γ, logWeightConstant_vonMangoldt, Real.eulerMascheroniConstant_eq_neg_deriv, add_neg_cancel]
 
-theorem γ.eq_eulerMascheroni : γ = eulerMascheroniConstant := by
-  linarith [Real.eulerMascheroniConstant_eq_neg_deriv, deriv_gamma_add_γ_eq_zero]
+theorem γ.eq_eulerMascheroni : γ = eulerMascheroniConstant :=
+  logWeightConstant_vonMangoldt
 
 theorem sum_mangoldt_div_log_eq (x : ℝ) : ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d) = log (log x) + eulerMascheroniConstant + E₂Λ x := by
-    grind [γ.eq_eulerMascheroni]
+  rw [← γ.eq_eulerMascheroni, E₂Λ, γ]
+  ring
 
 @[blueprint
   "Mertens-second-theorem-mangoldt-weak"
@@ -1814,35 +924,26 @@ $$ \sum_{n \leq x} \frac{\Lambda(n)}{n \log n} = \log \log x + O(1). $$
   -/)
   (discussion := 1321)]
 theorem sum_mangoldt_div_log_eq_log_log : ∃ C, ∀ x, 2 ≤ x →
-    |∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d) - log (log x)| ≤ C := by
-    use (log 4 + 6)/log 2 + |eulerMascheroniConstant|
-    intro x hx
-    rw [sum_mangoldt_div_log_eq]
-    calc
-      _ = |E₂Λ x + eulerMascheroniConstant| := by ring_nf
-      _ ≤ (log 4 + 6)/log x + |eulerMascheroniConstant| := by grw [abs_add_le, E₂Λ.abs_le hx]
-      _ ≤ _ := by gcongr
+    |∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d) - log (log x)| ≤ C :=
+  ⟨_, (asymptotics_of_log_log_error (c := γ)
+    (fun _ hx ↦ (E₂Λ.eq_and_bound hx).2)).1⟩
 
 @[blueprint
   "Mertens-second-theorem-mangoldt-weak"]
-theorem sum_mangoldt_div_log_eq_log_log' : (fun x ↦ ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d) - log (log x)) =O[atTop] (fun _ ↦ (1:ℝ)) := by
-    simp only [isBigO_iff, norm_eq_abs, one_mem, CStarRing.norm_of_mem_unitary, mul_one,
-      eventually_atTop]
-    obtain ⟨ C, _ ⟩ := sum_mangoldt_div_log_eq_log_log
-    use C, 2
-
+theorem sum_mangoldt_div_log_eq_log_log' : (fun x ↦ ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d) - log (log x)) =O[atTop] (fun _ ↦ (1:ℝ)) :=
+  (asymptotics_of_log_log_error (c := γ)
+    (fun _ hx ↦ (E₂Λ.eq_and_bound hx).2)).2.1
 
 @[blueprint
   "Mertens-second-theorem-mangoldt-weak"]
-theorem sum_mangoldt_div_log_eq_log_log'' : (fun x ↦ ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d)) ~[atTop] (fun x ↦ log (log x)) := by
-    apply IsLittleO.isEquivalent (IsBigO.trans_isLittleO _ one_eq_o_log_log)
-    convert! sum_mangoldt_div_log_eq_log_log' using 1
+theorem sum_mangoldt_div_log_eq_log_log'' : (fun x ↦ ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d)) ~[atTop] (fun x ↦ log (log x)) :=
+  sum_mangoldt_div_log_isEquivalent
 
 @[blueprint
   "Meissel-Mertens-constant"
   (title := "The Meissel-Mertens constant")
   (statement := /-- We define $M := \int_2^\infty \frac{E_{1,p}(t)}{t \log^2 t} \, dt + 1 - \log \log 2$.-/)]
-noncomputable def M : ℝ := (∫ t in Set.Ioi 2, E₁p t / (t * log t^2)) + 1 - log (log 2)
+noncomputable def M : ℝ := meisselMertensConstant
 
 @[blueprint
   "Mertens-second-constant-prime-le"
@@ -1853,15 +954,8 @@ noncomputable def M : ℝ := (∫ t in Set.Ioi 2, E₁p t / (t * log t^2)) + 1 -
   -/)
   (latexEnv := "corollary")
   (discussion := 1323)]
-theorem M.le : M ≤ (log 4 + 4) / log 2 + 1 - log (log 2) := calc
-    _ ≤ (∫ t in Set.Ioi 2, (log 4 + 4) / (t * log t^2)) + 1 - log (log 2) := by
-      unfold M; gcongr with x hx
-      · exact integrable_E₁p_div_mul_log_sq (by norm_num)
-      · exact integrable_const_div_mul_log_sq _ (by norm_num)
-      · measurability
-      · simp at hx; positivity
-      simp at hx; exact E₁p.le (by linarith)
-    _ = _ := by rw [integ_div_mul_log_sq _ (by norm_num)]
+theorem M.le : M ≤ (log 4 + 4) / log 2 + 1 - log (log 2) :=
+  meisselMertensConstant_mem_Icc.2
 
 @[blueprint
   "Mertens-second-constant-prime-ge"
@@ -1872,25 +966,18 @@ theorem M.le : M ≤ (log 4 + 4) / log 2 + 1 - log (log 2) := calc
   -/)
   (latexEnv := "corollary")
   (discussion := 1324)]
-theorem M.ge : M ≥ (-2 - E₁) / log 2 + 1 - log (log 2) := calc
-    _ ≥ (∫ t in Set.Ioi 2, (-2 - E₁) / (t * log t^2)) + 1 - log (log 2) := by
-      unfold M; gcongr with x hx
-      · exact integrable_const_div_mul_log_sq _ (by norm_num)
-      · exact integrable_E₁p_div_mul_log_sq (by norm_num)
-      · measurability
-      · simp at hx; positivity
-      simp at hx; exact E₁p.ge (by linarith)
-    _ = _ := by rw [integ_div_mul_log_sq _ (by norm_num)]
+theorem M.ge : M ≥ (-2 - E₁) / log 2 + 1 - log (log 2) :=
+  meisselMertensConstant_mem_Icc.1
 
-@[blueprint
-  "Mertens-second-error-mangoldt"
-  (title := "The remainder term in Mertens second theorem (von Mangoldt form)")
+attribute [blueprint
+  "Mertens-second-error-prime"
+  (title := "The remainder term in Mertens second theorem (prime form)")
   (statement := /-- We define $E_{2,p}(x) := \sum_{p \leq x} \frac{1}{p} - \log \log x - M$.
--/)]
-noncomputable abbrev E₂p (x : ℝ) : ℝ := ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1:ℝ) / p - log (log x) - M
+-/)] E₂p
 
 theorem sum_prime_div_eq (x : ℝ) : ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1:ℝ) / p = log (log x) + M + E₂p x := by
-    ring
+  rw [E₂p, M]
+  ring
 
 @[blueprint
   "Mertens-second-error-prime-eq"
@@ -1906,34 +993,8 @@ Now substitute the definitions of $E_{1,p}$, $E_{2,p}$, $M$ and simplify.
   (latexEnv := "corollary")
   (discussion := 1325)]
 theorem E₂p.eq {x : ℝ} (hx : 2 ≤ x) :
-    E₂p x = E₁p x / log x - ∫ t in Set.Ioi x, E₁p t / (t * log t^2) := by
-  unfold E₂p
-  rw [sum_filter, ← sum_Ioc_one_eq_sum_Ioc_zero (Nat.le_floor (by grind)) (by simp [Nat.not_prime_one])]
-  have (n : ℕ) : (if Nat.Prime n then (1 : ℝ) / n else 0) = (if Nat.Prime n then log n / n else 0) / log n := by
-    split_ifs with h
-    · have : log n ≠ 0 := by simp; grind [h.two_le]
-      field
-    · simp
-  simp_rw [this]
-  rw [sum_div_log_eq hx, sum_Ioc_one_eq_sum_Ioc_zero (Nat.le_floor (by grind)) (by simp), ← sum_filter]
-  rw [sum_log_prime_div_eq]
-  have : ∫ t in 2..x, (∑ n ∈ Ioc 1 ⌊t⌋₊, if Nat.Prime n then log ↑n / ↑n else 0) / (t * log t ^ 2) = ∫ t in 2..x, (1 / (t * log t) + E₁p t / (t * log t ^2)) := by
-    refine intervalIntegral.integral_congr fun t ht ↦ ?_
-    rw [Set.uIcc_of_le hx, Set.mem_Icc] at ht
-    rw [sum_Ioc_one_eq_sum_Ioc_zero (Nat.le_floor (by grind)) (by simp), ← sum_filter, sum_log_prime_div_eq]
-    field
-  rw [this, intervalIntegral.integral_add]
-  · rw [integral_one_div_mul_log hx, add_div, div_self (by simp; grind)]
-    unfold M
-    calc
-    _ = E₁p x / log x + (∫ (x : ℝ) in 2..x, E₁p x / (x * log x ^ 2)) -
-      ((∫ (t : ℝ) in Set.Ioi 2, E₁p t / (t * log t ^ 2))) := by ring
-    _ = _ := by
-      rw [← intervalIntegral.integral_interval_add_Ioi (integrable_E₁p_div_mul_log_sq (by rfl)) (integrable_E₁p_div_mul_log_sq hx)]
-      ring
-  · exact intervalIntegrable_one_div_mul_log hx
-  · rw [intervalIntegrable_iff, Set.uIoc_of_le hx]
-    exact integrable_E₁p_div_mul_log_sq (x := 2) (by rfl)|>.mono (by grind) (by rfl)
+    E₂p x = E₁p x / log x - ∫ t in Set.Ioi x, E₁p t / (t * log t^2) :=
+  (E₂p.eq_and_bound hx).1
 
 @[blueprint
   "Mertens-second-error-prime-abs-le"
@@ -1946,48 +1007,14 @@ $$ |E_{2,p}(x)| \leq \frac{\log 4 + 6 + E_1}{\log x}.$$
   (latexEnv := "corollary")
   (discussion := 1326)]
 theorem E₂p.abs_le {x : ℝ} (hx : 2 ≤ x) :
-    |E₂p x| ≤ (log 4 + 6 + E₁) / log x := by
-    have : 0 < log x := by apply log_pos; linarith
-    rw [E₂p.eq hx, abs_le']
-    constructor
-    · grw [E₁p.le (by linarith)]
-      have : ∫ t in Set.Ioi x, E₁p t / (t * log t^2) ≥ (- 2 - E₁) / log x := calc
-        _ ≥ ∫ t in Set.Ioi x, (-2 - E₁) / (t * log t^2) := by
-          apply MeasureTheory.setIntegral_mono_on (integrable_const_div_mul_log_sq (-2 - E₁) hx)
-            (integrable_E₁p_div_mul_log_sq hx) (by measurability)
-          intro y hy; simp at hy
-          have : 1 < y := by linarith
-          have : 0 < log y := log_pos this
-          gcongr; exact E₁p.ge (by linarith)
-        _ = _ := integ_div_mul_log_sq (-2 - E₁) hx
-      grw [this]
-      grind
-    grw [E₁p.ge (by linarith)]
-    have : ∫ t in Set.Ioi x, E₁p t / (t * log t^2) ≤ (log 4 + 4) / log x := calc
-        _ ≤ ∫ t in Set.Ioi x, (log 4 + 4) / (t * log t^2) := by
-          apply MeasureTheory.setIntegral_mono_on (integrable_E₁p_div_mul_log_sq hx)
-            (integrable_const_div_mul_log_sq (log 4 + 4) hx) (by measurability)
-          intro y hy; simp at hy
-          have : 1 < y := by linarith
-          have : 0 < log y := log_pos this
-          gcongr; exact E₁p.le (by linarith)
-        _ = _ := integ_div_mul_log_sq (log 4 + 4) hx
-    grw [this]
-    grind
+    |E₂p x| ≤ (log 4 + 6 + E₁) / log x :=
+  (E₂p.eq_and_bound hx).2
 
-@[blueprint
-  "Mertens-second-error-prime-abs-le"]
-theorem E₂p.bound : E₂p =O[atTop] (fun x ↦ 1 / log x) := by
-    simp only [one_div, isBigO_iff, norm_eq_abs, norm_inv, eventually_atTop]
-    use log 4 + 6 + E₁, 2
-    intro x hx
-    convert E₂p.abs_le hx using 1
-    have : 0 < log x := by apply log_pos; linarith
-    grind [abs_of_pos this]
+attribute [blueprint
+  "Mertens-second-error-prime-abs-le"] E₂p.bound
 
-@[blueprint
-  "Mertens-second-error-prime-abs-le"]
-theorem E₂p.bound' : E₂p =o[atTop] (fun _ ↦ (1:ℝ)) := E₂p.bound.trans_isLittleO inv_log_eq_o_one
+attribute [blueprint
+  "Mertens-second-error-prime-abs-le"] E₂p.bound'
 
 @[blueprint
   "Mertens-second-theorem-prime-weak"
@@ -1999,54 +1026,41 @@ $$ \sum_{p \leq x} \frac{1}{p} = \log \log x + O(1). $$
   -/)
   (discussion := 1327)]
 theorem sum_prime_div_eq_log_log : ∃ C, ∀ x, 2 ≤ x →
-    |∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1:ℝ) / p - log (log x)| ≤ C := by
-    use |M| + (log 4 + 6 + E₁) / log 2
-    intro x hx
-    rw [sum_prime_div_eq]
-    calc
-      _ = |M + E₂p x| := by ring_nf
-      _ ≤ |M| + (log 4 + 6 + E₁) / log x := by grw [abs_add_le, E₂p.abs_le hx]
-      _ ≤ _ := by
-        gcongr
-        have : 0 < log 4 := by apply log_pos; norm_num
-        linarith [E₁.nonneg]
+    |∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1:ℝ) / p - log (log x)| ≤ C :=
+  ⟨_, (asymptotics_of_log_log_error (c := M)
+    (fun _ hx ↦ (E₂p.eq_and_bound hx).2)).1⟩
 
 @[blueprint
   "Mertens-second-theorem-prime-weak"]
-theorem sum_prime_div_eq_log_log' : (fun x ↦ ∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1:ℝ) / p - log (log x)) =O[atTop] (fun _ ↦ (1:ℝ)) := by
-    simp only [isBigO_iff, norm_eq_abs, one_mem, CStarRing.norm_of_mem_unitary, mul_one,
-      eventually_atTop]
-    obtain ⟨ C, hC ⟩ := sum_prime_div_eq_log_log
-    use C, 2
+theorem sum_prime_div_eq_log_log' : (fun x ↦ ∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1:ℝ) / p - log (log x)) =O[atTop] (fun _ ↦ (1:ℝ)) :=
+  (asymptotics_of_log_log_error (c := M)
+    (fun _ hx ↦ (E₂p.eq_and_bound hx).2)).2.1
 
 @[blueprint
   "Mertens-second-theorem-prime-weak"]
-theorem sum_prime_div_eq_log_log'' : (fun x ↦ ∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1:ℝ) / p) ~[atTop] (fun x ↦ log (log x)) := by
-    apply IsLittleO.isEquivalent (IsBigO.trans_isLittleO _ one_eq_o_log_log)
-    convert! sum_prime_div_eq_log_log' using 1
+theorem sum_prime_div_eq_log_log'' : (fun x ↦ ∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1:ℝ) / p) ~[atTop] (fun x ↦ log (log x)) :=
+  sum_prime_div_isEquivalent
 
 lemma HasSum_log_one_sub_one_div_prime {p : ℕ} (hp : p.Prime) :
-    HasSum (fun n : ℕ ↦ (-1 : ℝ) / (( n + 1) * p ^ (n + 1))) (log (1 - 1 / p)) := by
-  convert! Real.hasSum_pow_div_log_of_abs_lt_one (x := 1 / p) _|>.neg using 1
-  · ext
-    rw [div_pow, one_pow, div_div]
-    ring
-  · ring
-  · simp only [one_div, abs_inv, Nat.abs_cast]
-    exact inv_lt_one_of_one_lt₀ (mod_cast hp.one_lt)
+    HasSum (fun n : ℕ ↦ (-1 : ℝ) / (( n + 1) * p ^ (n + 1))) (log (1 - 1 / p)) :=
+  hasSum_log_one_sub_one_div_prime hp
 
 lemma E₂Λ_sub_E₂p_tendsto :
     Tendsto (E₂Λ - E₂p) atTop (nhds 0) := by
   exact isLittleO_one_iff ℝ|>.mp <| E₂Λ.bound'.sub E₂p.bound'
 
-/-- Function used in the proof of `M.eq`, `Λ n / n * log n` restricted to not primes. -/
+/-- The non-prime contribution to the difference between the two second remainders. -/
 noncomputable abbrev M_eq_f (n : ℕ) :=
     if ¬n.Prime then Λ n /(n * log n) else 0
 
 lemma E₂Λ_sub_E₂p_eq (x : ℝ) :
     E₂Λ x - E₂p x = ∑ n ∈ Ioc 0 ⌊x⌋₊, M_eq_f n - (γ - M) := by
+  rw [E₂Λ, E₂p]
   calc
-  _ = ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / (n * log n) - ∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1 : ℝ) / p - (γ - M) := by ring
+  _ = ∑ n ∈ Ioc 0 ⌊x⌋₊, Λ n / (n * log n) -
+      ∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1 : ℝ) / p - (γ - M) := by
+    rw [γ, M]
+    ring
   _ = _ := by
     rw [sum_filter, ← sum_sub_distrib]
     congr
@@ -2057,6 +1071,15 @@ lemma E₂Λ_sub_E₂p_eq (x : ℝ) :
       field
     · ring
 
+lemma M_eq_f.HasSum :
+    HasSum M_eq_f (γ - M) := by
+  rw [γ.eq_eulerMascheroni, M]
+  have heq : M_eq_f = primePowerWeight := by
+    funext n
+    simp only [M_eq_f, primePowerWeight, ite_not]
+  rw [heq]
+  exact hasSum_primePowerWeight
+
 lemma M_eq_f.sum_tendsto :
     Tendsto (fun (x : ℝ) ↦ ∑ n ∈ Ioc 0 ⌊x⌋₊, M_eq_f n) atTop (nhds (γ - M)) := by
   apply tendsto_sub_nhds_zero_iff.mp
@@ -2066,20 +1089,8 @@ lemma M_eq_f.sum_tendsto :
   simp
 
 lemma M_eq_f.sum_tendsto' :
-    Tendsto (fun (N : ℕ) ↦ ∑ n ∈ range N, M_eq_f n) atTop (nhds (γ - M)) := by
-  have : Tendsto (fun (N : ℕ) ↦ (∑ n ∈ Ioc 0 ⌊(N : ℝ)⌋₊, M_eq_f n)) atTop (nhds (γ - M)) := M_eq_f.sum_tendsto.comp tendsto_natCast_atTop_atTop
-  simp_rw [Nat.floor_natCast] at this
-  apply (this.comp (tendsto_sub_atTop_nat 1)).congr'
-  filter_upwards [eventually_ge_atTop 1] with N hn
-  rw [Nat.range_eq_Icc_zero_sub_one, ← add_sum_Ioc_eq_sum_Icc] <;> grind
-
-lemma M_eq_f.HasSum :
-    HasSum M_eq_f (γ - M) := by
-  refine hasSum_iff_tendsto_nat_of_nonneg (fun n ↦ ?_) _|>.mpr M_eq_f.sum_tendsto'
-  unfold M_eq_f
-  split_ifs with hn
-  · rfl
-  · exact div_nonneg vonMangoldt_nonneg (by positivity)
+    Tendsto (fun (N : ℕ) ↦ ∑ n ∈ range N, M_eq_f n) atTop (nhds (γ - M)) :=
+  M_eq_f.HasSum.tendsto_sum_nat
 
 lemma M_eq_f.sum_primes :
     ∑' (p : Nat.Primes), M_eq_f p = 0 := by
@@ -2093,31 +1104,6 @@ lemma tsum_primes_eq_tsum_ite (f : ℕ → ℝ) :
   simp [Set.indicator]
   congr
 
-lemma tsum_M_eq_f_eq_tsum :
-    -∑' (n : ℕ), M_eq_f n = ∑' p : ℕ, if p.Prime then log (1 - 1 / p) + 1 / p else 0 := by
-  rw [tsum_eq_tsum_primes_add_tsum_primes_of_support_subset_prime_powers M_eq_f.HasSum.summable
-    (fun n hn ↦ (by simp_all [vonMangoldt_ne_zero_iff])), M_eq_f.sum_primes, zero_add,
-    tsum_primes_eq_tsum_ite (fun p ↦ ∑' (k : ℕ), M_eq_f (p ^ (k + 2))), ← tsum_neg]
-  refine tsum_congr fun n ↦ ?_
-  split_ifs with hn
-  · rw [← HasSum_log_one_sub_one_div_prime hn|>.tsum_eq, HasSum_log_one_sub_one_div_prime hn|>.summable.tsum_eq_zero_add]
-    simp only [ite_not, Nat.cast_pow, log_pow, Nat.cast_add, Nat.cast_ofNat, CharP.cast_eq_zero,
-      zero_add, pow_one, one_mul, Nat.cast_one, one_div]
-    trans -∑' (k : ℕ), (1 : ℝ) / ((k + 2) * n ^ (k + 2))
-    · congr
-      ext k
-      have : ¬(Nat.Prime (n ^ (k + 2))) := by exact Nat.Prime.not_prime_pow (by grind)
-      simp only [this, ↓reduceIte, one_div, mul_inv_rev]
-      rw [vonMangoldt_apply_pow (by grind), vonMangoldt_apply_prime hn]
-      have : log n ≠ 0 := by simp; grind [hn.two_le]
-      field
-    · rw [← tsum_neg]
-      ring_nf
-      congr
-      ext
-      ring_nf
-  · ring
-
 @[blueprint
   "Meissel-Mertens-eq"
   (title := "Formula for Meissel-Mertens constant")
@@ -2126,17 +1112,21 @@ lemma tsum_M_eq_f_eq_tsum :
   (proof := /-- The RHS can be Taylor expanded as $\sum_{j=2}^\infty \sum_p \frac{1}{jp^j}$.  Meanwhile, the difference between $\sum_{n \leq x} \frac{\Lambda(n)}{n \log n}$ and $\sum_{p \leq x} \frac{1}{p}$ is equal to $\sum_{j=2}^\infty \sum_{p: p^j \leq x} \frac{1}{j p^j}$.  Applying the monotone convergence theorem, Lemma \ref{Mertens-second-error-prime-abs-le}, and Lemma \ref{Mertens-second-error-mangoldt-bound} gives the claim.  -/)
   (discussion := 1328)]
 theorem M.eq : M = γ + ∑' p : ℕ, if p.Prime then log (1 - 1 / p) + 1 / p else 0 := by
-  rw [← tsum_M_eq_f_eq_tsum, M_eq_f.HasSum.tsum_eq]
+  rw [γ.eq_eulerMascheroni]
+  exact meisselMertensConstant_eq_eulerMascheroni_add_tsum
+
+lemma tsum_M_eq_f_eq_tsum :
+    -∑' (n : ℕ), M_eq_f n = ∑' p : ℕ, if p.Prime then log (1 - 1 / p) + 1 / p else 0 := by
+  rw [M_eq_f.HasSum.tsum_eq, M.eq]
   ring
 
-@[blueprint
+attribute [blueprint
   "Mertens-third-error"
   (title := "The remainder term in Mertens third theorem ")
   (statement := /-- We define $E_3(x) := \sum_{p \leq x} \log (1 - \frac{1}{p}) + \log\log x + \gamma$.
--/)]
-noncomputable def E₃ (x : ℝ) : ℝ := ∑ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, log (1 - (1:ℝ) / p) + log (log x) + eulerMascheroniConstant
+-/)] E₃
 
-@[blueprint
+attribute [blueprint
   "Mertens-third-theorem-error"
   (title := "Mertens' third theorem error term")
   (statement := /-- For any $x \geq 2$, one has
@@ -2144,47 +1134,29 @@ $$ \prod_{p \leq x} \left(1 - \frac{1}{p}\right) = \frac{e^{-\gamma}}{\log x} \e
 -/)
   (proof := /-- Immediate from definition
   -/)
-  (discussion := 1329)]
-theorem prod_one_minus_div_prime_eq {x : ℝ} (hx : 1 < x) :
-    ∏ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1 - (1 : ℝ) / p) =
-      exp (-eulerMascheroniConstant) * exp (E₃ x) / log x := by
-  have hlog : 0 < log x := log_pos hx
-  have hpos : ∀ {p : ℕ}, p.Prime → (0 : ℝ) < 1 - 1 / p := fun {p} hp ↦ by
-    have : (2 : ℝ) ≤ p := mod_cast hp.two_le
-    grind [one_div_le_one_div_of_le two_pos this]
-  rw [E₃, exp_add, exp_add, exp_sum, exp_log hlog, exp_neg,
-    prod_congr rfl fun p hp ↦ exp_log (hpos (mem_filter.mp hp).2)]
-  field_simp
+  (discussion := 1329)] prod_one_minus_div_prime_eq
 
-noncomputable abbrev M_eq_summand (p : ℕ) := if p.Prime then log (1 - 1 / p) + 1 / p else 0
+noncomputable abbrev M_eq_summand (p : ℕ) := logCorrection p
 
 lemma M_eq_summand_bound (n : ℕ) :
     |M_eq_summand n| ≤ 2 / n ^ 2 := by
-  unfold M_eq_summand
-  split_ifs with h
-  · trans 1 / n ^ 2 / (1 - 1 / n)
-    · convert abs_log_sub_add_sum_range_le (x := 1 / n) _ 1 using 1
-      · rw [add_comm]
-        simp
-      · rw [abs_of_nonneg (by simp)]
-        ring
-      · simpa using inv_lt_one_of_one_lt₀ (mod_cast h.one_lt)
-    rw [(by ring : (2 : ℝ) / n ^ 2 = 1 / n ^ 2 / (1 / 2))]
-    gcongr
-    suffices (1 : ℝ) / n ≤ 1 / 2 by linarith
-    gcongr
-    exact_mod_cast h.two_le
-  · rw [abs_zero]
-    positivity
+  by_cases hn : 1 < n
+  · refine (abs_logCorrection_le hn).trans ?_
+    have h : 2 ≤ (n : ℝ) := by exact_mod_cast hn
+    have hn' : 0 < (n : ℝ) - 1 := by linarith
+    have hn'' : 0 < (n : ℝ) := by linarith
+    field_simp
+    linarith
+  simp only [M_eq_summand, logCorrection, ite_eq_right (show ¬n.Prime from fun h ↦ hn h.one_lt), abs_zero]
+  positivity
 
-lemma M_eq_summable : Summable M_eq_summand := by
-  apply Summable.of_abs
-  exact Summable.of_nonneg_of_le (by simp) M_eq_summand_bound (Summable.const_div (by simp) _)
+lemma M_eq_summable : Summable M_eq_summand :=
+  summable_logCorrection
 
 lemma tsum_M_eq_summand_eq :
     ∑' (n : ℕ), M_eq_summand n = M - γ := by
-  rw [M.eq]
-  grind
+  rw [M.eq, add_sub_cancel_left]
+  rfl
 
 lemma sum_one_div_sq_le {N : ℝ} (hN : 1 ≤ N) :
     ∑' (n : ℕ), (1 : ℝ) / (n + N) ^ 2 ≤ 2 / N := by
@@ -2231,13 +1203,12 @@ lemma sum_M_eq_summand_le {N : ℕ} (hN : 0 < N) :
 
 lemma sum_M_eq_summand_le' {x : ℝ} (hx : 2 ≤ x) :
     |∑ n ∈ Ioc 0 ⌊x⌋₊, M_eq_summand n - (M - γ)| ≤ 4 / x := by
-  have := sum_M_eq_summand_le (by grind : 0 < ⌊x⌋₊ + 1)
-  rw [Nat.range_eq_Icc_zero_sub_one _ (by grind), ← add_sum_Ioc_eq_sum_Icc (by grind),
-    (by simp : M_eq_summand 0 = 0), zero_add] at this
-  simp only [add_tsub_cancel_right, Nat.cast_add, Nat.cast_one] at this
-  grw [this]
-  gcongr
-  exact Nat.lt_floor_add_one _|>.le
+  have hfloor : 0 < ⌊x⌋₊ := Nat.floor_pos.mpr (by linarith)
+  have hlog := logCorrection_tail_le hfloor
+  rw [γ.eq_eulerMascheroni]
+  refine hlog.trans ?_
+  rw [← one_div, div_le_div_iff₀ (by positivity) (by linarith)]
+  linarith [Nat.lt_floor_add_one x]
 
 @[blueprint
   "Mertens-third-theorem-error-le"
@@ -2250,39 +1221,13 @@ $$\sum_{p \le x}(\log (1-1/p)+1/p) = (M - \gamma) + O(1/x).$$
 The result follows by combining with \ref{Mertens-second-error-prime-abs-le}.
   -/)
   (discussion := 1330)]
-theorem E₃.abs_le : ∃ C, ∀ x, 2 ≤ x → |E₃ x| ≤ C / log x := by
-  unfold E₃
-  refine ⟨4 + (log 4 + 6 + E₁), fun x hx ↦ ?_⟩
-  calc
-  _ = |(∑ n ∈ Ioc 0 ⌊x⌋₊, M_eq_summand n - (M - γ)) - E₂p x| := by
-    unfold E₂p
-    have (n : ℕ) : M_eq_summand n = (if n.Prime then log (1 - 1 / n) else 0) + (if n.Prime then (1 : ℝ) / n else 0) := by
-      unfold M_eq_summand
-      split_ifs
-      · rfl
-      · ring
-    simp_rw [this]
-    rw [sum_filter, sum_filter, sum_add_distrib, γ.eq_eulerMascheroni]
-    ring_nf
-  _ ≤ _ := by
-    grw [abs_sub, E₂p.abs_le hx, sum_M_eq_summand_le' hx]
-    have : 4 / x ≤ 4 / log x := by
-      gcongr
-      · exact log_pos (by linarith)
-      · exact log_le_self (by linarith)
-    grw [this]
-    rw [← add_div]
+theorem E₃.abs_le : ∃ C, ∀ x, 2 ≤ x → |E₃ x| ≤ C / log x :=
+  ⟨_, fun _ hx ↦ E₃.abs_le_explicit hx⟩
 
 @[blueprint
   "Mertens-third-theorem-error-le"]
-theorem E₃.bound : E₃ =O[atTop] (fun x ↦ 1 / log x) := by
-    simp only [isBigO_iff, norm_eq_abs, eventually_atTop]
-    obtain ⟨ C, hC ⟩ := E₃.abs_le
-    use C, 2
-    convert hC using 3 with x hx
-    have : 0 < log x := by apply log_pos; linarith
-    have : 0 < 1 / log x := by positivity
-    grind [abs_of_pos this]
+theorem E₃.bound : E₃ =O[atTop] (fun x ↦ 1 / log x) :=
+  E₃.isBigO
 
 @[blueprint
   "Mertens-third-theorem-error-le"]
@@ -2290,39 +1235,12 @@ theorem E₃.bound' : E₃ =o[atTop] (fun _ ↦ (1:ℝ)) := E₃.bound.trans_isL
 
 @[blueprint
   "Mertens-third-theorem-error-le"]
-theorem E₃.bound'' : (fun x ↦ ∏ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1 - (1:ℝ) / p)) ~[atTop] (fun x ↦ exp (-eulerMascheroniConstant) / log x) := by
-   rw [isEquivalent_iff_tendsto_one]
-   · convert Tendsto.congr' ?_ (Tendsto.rexp ((isLittleO_one_iff ℝ).mp E₃.bound')) using 2 with x
-     · simp
-     simp only [EventuallyEq.iff_eventually, Pi.div_apply, eventually_atTop]; use 2; intro x hx
-     rw [prod_one_minus_div_prime_eq (by linarith)]
-     have : 0 < log x := by apply log_pos; linarith
-     field_simp
-   simp only [ne_eq, div_eq_zero_iff, exp_ne_zero, log_eq_zero, eventually_atTop]; use 2
-   grind
+theorem E₃.bound'' : (fun x ↦ ∏ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1 - (1:ℝ) / p)) ~[atTop] (fun x ↦ exp (-eulerMascheroniConstant) / log x) :=
+  prod_one_sub_inv_prime_isEquivalent
 
 @[blueprint
   "Mertens-third-theorem-error-le"]
-theorem E₃.bound''' : (fun x ↦ ∏ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1 - (1:ℝ) / p) - exp (-eulerMascheroniConstant) / log x) =O[atTop] (fun x ↦ 1 / (log x)^2) := by
-  obtain ⟨c, hc⟩ := E₃.abs_le
-  rw [isBigO_iff]
-  refine ⟨exp (-eulerMascheroniConstant) * 2 * c, ?_⟩
-  filter_upwards [eventually_ge_atTop 2, eventually_ge_atTop c.exp] with x hx hx2
-  rw [prod_one_minus_div_prime_eq (by linarith)]
-  specialize hc x hx
-  rw [norm_eq_abs, norm_eq_abs]
-  calc
-  _ = |exp (-eulerMascheroniConstant) / log x * (exp (E₃ x) - 1)| := by ring_nf
-  _ = |exp (-eulerMascheroniConstant) / log x| * |exp (E₃ x) - 1| := by rw [abs_mul]
-  _ ≤ _ := by
-    have : |E₃ x| ≤ 1 := by
-      apply hc.trans
-      have := log_le_log (exp_pos _) hx2
-      rw [log_exp] at this
-      apply div_le_one_iff.mpr <| Or.inl ⟨log_pos (by linarith), this⟩
-    grw [abs_exp_sub_one_le this, hc]
-    apply le_of_eq
-    rw [abs_div, abs_div, abs_one, abs_of_nonneg (exp_nonneg _), abs_of_nonneg (log_nonneg (by linarith)), abs_of_nonneg (sq_nonneg _)]
-    ring
+theorem E₃.bound''' : (fun x ↦ ∏ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1 - (1:ℝ) / p) - exp (-eulerMascheroniConstant) / log x) =O[atTop] (fun x ↦ 1 / (log x)^2) :=
+  prod_one_sub_inv_prime_sub_main_isBigO
 
 end Mertens

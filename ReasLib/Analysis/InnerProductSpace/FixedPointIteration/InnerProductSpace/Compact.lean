@@ -2,6 +2,7 @@
 Copyright (c) 2025 Yifan Bai, Yantao Li. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, fixed-point-iterations-in-lean, Yifan Bai, Yantao Li
+Source: https://github.com/TTony2019/fixed-point-iterations-in-lean
 -/
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Analysis.InnerProductSpace.ProdL2
@@ -94,10 +95,10 @@ lemma limsup_spec_upper
       eventually_atTop] at hL_def
     rcases hx_bdd with ⟨M, hM⟩
     have h_set_nonempty : {a | ∃ a_1, ∀ (b : ℕ), a_1 ≤ b → x b ≤ a}.Nonempty := by
-      use M; simp only [Set.mem_setOf_eq]; use 0; simp only [zero_le, forall_const]; intro n;
+      use M; simp only [Set.mem_ofPred_eq]; use 0; simp only [zero_le, forall_const]; intro n;
       have := hM n; apply abs_le.1 at this; exact this.2
     have h_set_bdd_below : BddBelow {a | ∃ a_1, ∀ (b : ℕ), a_1 ≤ b → x b ≤ a} := by
-      use -M - 1; intro y hy; simp only [Set.mem_setOf_eq] at hy;
+      use -M - 1; intro y hy; simp only [Set.mem_ofPred_eq] at hy;
       by_contra! h_contra; rcases hy with ⟨a, ha⟩
       specialize ha (a + 1); simp at ha
       have contra: x (a + 1) < -M - 1 := by linarith

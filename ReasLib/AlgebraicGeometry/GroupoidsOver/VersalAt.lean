@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,9 +11,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
-public import ReasLib.CategoryTheory.Fibered.YonedaEvaluation.Groupoids
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Smooth
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Yoneda
 
 /-!

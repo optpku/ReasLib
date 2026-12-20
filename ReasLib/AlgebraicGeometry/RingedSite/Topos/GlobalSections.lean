@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Hom
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.GlobalSections.Basic
-public import ReasLib.CategoryTheory.Sites.Topos.Sections
+public import Mathlib.CategoryTheory.Sites.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.Algebra.Category.Module.Internal.ChangeOfRings
 public import Mathlib.CategoryTheory.Limits.Types.Limits
 
 /-!

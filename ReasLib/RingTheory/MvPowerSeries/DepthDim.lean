@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,8 +12,9 @@ public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import ReasLib.RingTheory.Depth
-public import ReasLib.RingTheory.KrullDimension.MvPowerSeries
-public import ReasLib.RingTheory.MvPowerSeries.Noetherian
+public import Mathlib.RingTheory.KrullDimension.Regular
+public import Mathlib.RingTheory.MvPowerSeries.Rename
+public import Mathlib.RingTheory.PowerSeries.Ideal
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

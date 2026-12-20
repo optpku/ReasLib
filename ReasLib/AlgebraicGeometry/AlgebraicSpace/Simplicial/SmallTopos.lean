@@ -2,14 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.EtaleSite
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RingedSite.SpacesHom
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fppf.SmallSheafification
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.RingedSite
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fppf.AffineCoverBasis
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesTopos
+public import ReasLib.CategoryTheory.Sites.TopologyComparison.Derived
+public import Mathlib.CategoryTheory.Adjunction.Triple
+public import ReasLib.Algebra.Homology.DerivedCategory.Adjunction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AtlasRinged
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sites.ModuleSheafification
 public import ReasLib.CategoryTheory.Sites.Simplicial.SheafSystem
 public import ReasLib.CategoryTheory.Sites.Topos.TwoMorphism
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso

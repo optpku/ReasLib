@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
@@ -138,12 +144,12 @@ theorem reLowerDefSq_le (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
           (Tensor0SSpace.product (T x) (Hdiff x)) =
         normSq0S (I := I) g₁ x (s + 1) (T x) *
           normSq0S (I := I) g₁ x 2 (Hdiff x) :=
-    normSq0S_prod (I := I) g₁ x basis hinv (T x) (Hdiff x)
+    normSq0S_prod (I := I) g₁ x (T x) (Hdiff x)
   have hcongr :
       normSq0S (I := I) g₁ x (s + 1 + 2) V =
         normSq0S (I := I) g₁ x (s + 1 + 2)
           (Tensor0SSpace.product (T x) (Hdiff x)) :=
-    normSq0S_domDomCongr (I := I) g₁ x basis hinv (reLowerPermutationWithTwoInputs s) _
+    normSq0S_domDomCongr (I := I) g₁ x (reLowerPermutationWithTwoInputs s) _
   have hH :
       normSq0S (I := I) g₁ x 2 (Hdiff x) = metricDiffSq (I := I) g₁ g₂ x := by
     rw [metricDiffSq_def]
@@ -155,7 +161,6 @@ theorem reLowerDefSq_le (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
   have htr := traceNormSq_le (I := I) (s := s + 1) g₁ x V
   rw [hcongr, hprod, hH] at htr
   simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using htr
-
 
 end DifferentialGeometry.TensorMetric
 

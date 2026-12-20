@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, Chengliang Tan, HigherDerivativeSendov_2026
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -3338,7 +3340,7 @@ private lemma productQuadraticMajorant_smallWeight_decay (s : ℕ) (a k x : ℝ)
     by_cases hs2 : s = 2
     · have hksquare : k ^ 2 = 9 / 16 := by norm_num [hk, hs2]
       rw [hksquare] at hlower
-      simp only [d, if_pos hs2]
+      simp only [d, ite_eq_left hs2]
       nlinarith only [hlower, sq_nonneg (36 * a - 31)]
     · have hs3 : 3 ≤ s := by omega
       have hsR : (3 : ℝ) ≤ s := Nat.cast_le.mpr hs3
@@ -3354,7 +3356,7 @@ private lemma productQuadraticMajorant_smallWeight_decay (s : ℕ) (a k x : ℝ)
         nlinarith only [pow_le_pow_left₀ hk0 hkbound 2]
       have hcoeff : 0 ≤ 1 - (1 + a) * k ^ 2 := by
         nlinarith only [hksquare, mul_nonneg (sub_nonneg.mpr ha1) (sq_nonneg k)]
-      simp only [d, if_neg hs2]
+      simp only [d, ite_eq_right hs2]
       nlinarith only [hlower, mul_nonneg (sub_nonneg.mpr ha1) hcoeff]
   have hpoly : productQuadraticMajorant a k x t ≤
       1 - d * (a * t) + k ^ 2 * (a * t) ^ 2 := by

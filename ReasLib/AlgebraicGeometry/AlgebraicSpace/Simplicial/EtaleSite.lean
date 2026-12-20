@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,6 @@ public import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.CategoryTheory.Sites.PrecoverageSite
 public import ReasLib.CategoryTheory.Sites.ExactMorphismOfSites
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesPullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SmallToBig
 public import ReasLib.CategoryTheory.Sites.Simplicial.SliceAugmentation
 public import Mathlib.CategoryTheory.Category.Cat

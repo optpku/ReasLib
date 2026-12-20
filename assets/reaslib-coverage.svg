@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="488" viewBox="0 0 1000 488" role="img" aria-labelledby="title desc">
+  <title id="title">Theorems and modules by subject in ReasLib</title>
+  <desc id="desc">Eight largest subjects by count of theorems and lemmas. Each bar shows a share of the library total for its column. Remaining subjects include the root module.</desc>
+  <style>
+    text { fill: #20333f; font: 18px "DejaVu Sans", Arial, sans-serif; font-variant-numeric: tabular-nums }
+    .bg { fill: #fff }
+    .label { font-weight: 600 }
+    .share { fill: #485c67; font-size: 16px }
+    .proof { fill: #13736a }
+    .file { fill: #415f9d }
+    .rule { stroke: #ced8df }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #10171d }
+      text { fill: #e7edf1 }
+      .share { fill: #b6c4cb }
+      .proof { fill: #54c7b4 }
+      .file { fill: #92adf5 }
+      .rule { stroke: #3b4c54 }
+    }
+  </style>
+  <rect class="bg" width="1000" height="488"/>
+  <g class="label">
+    <text class="label" x="12" y="32">Subject</text>
+    <text class="label proof" x="254" y="32">Theorems and lemmas</text>
+    <text class="label file" x="644" y="32">Modules</text>
+  </g>
+  <path class="rule" d="M12 50H988M12 433H988"/>
+  <g transform="translate(0 80.0)">
+    <title>Geometry · 121,233 theorems and lemmas · 17,776 modules</title>
+    <text x="12" y="0">Geometry</text>
+    <text x="339" y="0" text-anchor="end">121,233</text>
+    <rect class="proof" x="355" y="-14" width="189.756" height="16"/>
+    <text class="share" x="553.756" y="-1">51.3%</text>
+    <text x="719" y="0" text-anchor="end">17,776</text>
+    <rect class="file" x="735" y="-14" width="188.499" height="16"/>
+    <text class="share" x="932.499" y="-1">50.9%</text>
+  </g>
+  <g transform="translate(0 121.9)">
+    <title>Optimization · 37,454 theorems and lemmas · 2,297 modules</title>
+    <text x="12" y="0">Optimization</text>
+    <text x="339" y="0" text-anchor="end">37,454</text>
+    <rect class="proof" x="355" y="-14" width="58.624" height="16"/>
+    <text class="share" x="422.624" y="-1">15.8%</text>
+    <text x="719" y="0" text-anchor="end">2,297</text>
+    <rect class="file" x="735" y="-14" width="24.358" height="16"/>
+    <text class="share" x="768.358" y="-1">6.6%</text>
+  </g>
+  <g transform="translate(0 163.8)">
+    <title>Analysis · 32,775 theorems and lemmas · 3,552 modules</title>
+    <text x="12" y="0">Analysis</text>
+    <text x="339" y="0" text-anchor="end">32,775</text>
+    <rect class="proof" x="355" y="-14" width="51.300" height="16"/>
+    <text class="share" x="415.300" y="-1">13.9%</text>
+    <text x="719" y="0" text-anchor="end">3,552</text>
+    <rect class="file" x="735" y="-14" width="37.666" height="16"/>
+    <text class="share" x="781.666" y="-1">10.2%</text>
+  </g>
+  <g transform="translate(0 205.7)">
+    <title>Probability · 8,943 theorems and lemmas · 700 modules</title>
+    <text x="12" y="0">Probability</text>
+    <text x="339" y="0" text-anchor="end">8,943</text>
+    <rect class="proof" x="355" y="-14" width="13.998" height="16"/>
+    <text class="share" x="377.998" y="-1">3.8%</text>
+    <text x="719" y="0" text-anchor="end">700</text>
+    <rect class="file" x="735" y="-14" width="7.423" height="16"/>
+    <text class="share" x="751.423" y="-1">2.0%</text>
+  </g>
+  <g transform="translate(0 247.6)">
+    <title>Number theory · 6,111 theorems and lemmas · 679 modules</title>
+    <text x="12" y="0">Number theory</text>
+    <text x="339" y="0" text-anchor="end">6,111</text>
+    <rect class="proof" x="355" y="-14" width="9.565" height="16"/>
+    <text class="share" x="373.565" y="-1">2.6%</text>
+    <text x="719" y="0" text-anchor="end">679</text>
+    <rect class="file" x="735" y="-14" width="7.200" height="16"/>
+    <text class="share" x="751.200" y="-1">1.9%</text>
+  </g>
+  <g transform="translate(0 289.5)">
+    <title>Algebraic geometry · 4,480 theorems and lemmas · 3,094 modules</title>
+    <text x="12" y="0">Algebraic geometry</text>
+    <text x="339" y="0" text-anchor="end">4,480</text>
+    <rect class="proof" x="355" y="-14" width="7.012" height="16"/>
+    <text class="share" x="371.012" y="-1">1.9%</text>
+    <text x="719" y="0" text-anchor="end">3,094</text>
+    <rect class="file" x="735" y="-14" width="32.809" height="16"/>
+    <text class="share" x="776.809" y="-1">8.9%</text>
+  </g>
+  <g transform="translate(0 331.4)">
+    <title>Category theory · 4,442 theorems and lemmas · 1,829 modules</title>
+    <text x="12" y="0">Category theory</text>
+    <text x="339" y="0" text-anchor="end">4,442</text>
+    <rect class="proof" x="355" y="-14" width="6.953" height="16"/>
+    <text class="share" x="370.953" y="-1">1.9%</text>
+    <text x="719" y="0" text-anchor="end">1,829</text>
+    <rect class="file" x="735" y="-14" width="19.395" height="16"/>
+    <text class="share" x="763.395" y="-1">5.2%</text>
+  </g>
+  <g transform="translate(0 373.3)">
+    <title>Measure theory · 3,320 theorems and lemmas · 325 modules</title>
+    <text x="12" y="0">Measure theory</text>
+    <text x="339" y="0" text-anchor="end">3,320</text>
+    <rect class="proof" x="355" y="-14" width="5.197" height="16"/>
+    <text class="share" x="369.197" y="-1">1.4%</text>
+    <text x="719" y="0" text-anchor="end">325</text>
+    <rect class="file" x="735" y="-14" width="3.446" height="16"/>
+    <text class="share" x="747.446" y="-1">0.9%</text>
+  </g>
+  <g transform="translate(0 415.2)">
+    <title>Other subjects and root · 17,631 theorems and lemmas · 4,640 modules</title>
+    <text x="12" y="0">Other subjects and root</text>
+    <text x="339" y="0" text-anchor="end">17,631</text>
+    <rect class="proof" x="355" y="-14" width="27.596" height="16"/>
+    <text class="share" x="391.596" y="-1">7.5%</text>
+    <text x="719" y="0" text-anchor="end">4,640</text>
+    <rect class="file" x="735" y="-14" width="49.203" height="16"/>
+    <text class="share" x="793.203" y="-1">13.3%</text>
+  </g>
+  <text class="label" x="12" y="466">Library total</text>
+  <text class="label" x="339" y="466" text-anchor="end">236,389</text>
+  <text class="label" x="719" y="466" text-anchor="end">34,892</text>
+</svg>

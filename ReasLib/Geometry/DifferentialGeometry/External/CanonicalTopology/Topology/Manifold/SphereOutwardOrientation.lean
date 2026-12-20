@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Analysis.InnerProductSpace.Orientation
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.LinearAlgebra.Alternating.Curry
@@ -65,7 +71,7 @@ theorem sphereOutwardOrientation_neg
   congr 1
   ext v
   simp only [AlternatingMap.compLinearMap_apply, AlternatingMap.curryLeft_apply_apply,
-    Orientation.volumeForm_neg_orientation, AlternatingMap.neg_apply]
+    Orientation.volumeForm_neg_orientation, neg_apply]
 
 end DifferentialGeometry.Topology
 

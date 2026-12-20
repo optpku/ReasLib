@@ -4,57 +4,103 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/CategoryTheory/Monoidal/Rigid/Retract.lean
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Idempotents.Basic
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
-public import Mathlib.CategoryTheory.Retract
-public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.CategoryTheory.Monoidal.Duality.Composition
+public import ReasLib.CategoryTheory.Monoidal.Duality.Dualizable
 
-/-!
-# Duality and retracts
-
-The reusable construction is parameterized by an explicit splitting of the mate of the retract
-projector.  This keeps the noncanonical splitting visible as data.  Idempotent completeness is
-used only by the existence theorem for such a splitting.
--/
+/-! # Duals of retracts -/
 
 @[expose] public section
 
-universe v u
-
 namespace CategoryTheory
 
-open MonoidalCategory
+open Limits MonoidalCategory
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
-variable {X Y : C}
+variable {C : Type*} [Category C] [MonoidalCategory C] {X Y X' Y' : C}
 
 namespace Retract
 
-/-- A splitting of the left-adjoint mate of the projector associated to a retract. -/
-structure LeftDualSplit (r : Retract X Y) [HasLeftDual Y] where
-  /-- The object cut out by the dual projector. -/
-  object : C
-  /-- The selected object is a retract of the chosen left dual of the ambient object. -/
-  retract : Retract object (ᘁY : C)
-  /-- The complementary composite is the mate of the original retract projector. -/
-  projector : retract.r ≫ retract.i = leftAdjointMate (r.r ≫ r.i)
+omit [MonoidalCategory C] in
+/-- A retract determines an idempotent on the ambient object. -/
+lemma idem (h : Retract X' X) : (h.r ≫ h.i) ≫ (h.r ≫ h.i) = h.r ≫ h.i := by simp
 
-namespace LeftDualSplit
+/-- The right mate of a retract projector is idempotent. -/
+lemma rightAdjointMate_idem [HasRightDual X] (h : Retract X' X) :
+    ((h.r ≫ h.i)ᘁ) ≫ ((h.r ≫ h.i)ᘁ) = (h.r ≫ h.i)ᘁ := by
+  rw [← comp_rightAdjointMate, h.idem]
 
-variable [HasLeftDual Y] (r : Retract X Y) (s : LeftDualSplit r)
-
-/-- The coevaluation obtained by restricting the ambient coevaluation along the two retracts. -/
-def coevaluation : 𝟙_ C ⟶ s.object ⊗ X :=
-  ExactPairing.coevaluation (ᘁY : C) Y ≫ s.retract.r ▷ Y ≫ s.object ◁ r.r
-
-/-- The evaluation obtained by extending to the ambient dual pair along the two retracts. -/
-def evaluation : X ⊗ s.object ⟶ 𝟙_ C :=
-  r.i ▷ s.object ≫ Y ◁ s.retract.i ≫ ExactPairing.evaluation (ᘁY : C) Y
-
-end LeftDualSplit
+/-- The left mate of a retract projector is idempotent. -/
+lemma leftAdjointMate_idem [HasLeftDual X] (h : Retract X' X) :
+    (ᘁ(h.r ≫ h.i)) ≫ (ᘁ(h.r ≫ h.i)) = ᘁ(h.r ≫ h.i) := by
+  rw [← comp_leftAdjointMate, h.idem]
 
 end Retract
+
+/-- Restrict a pairing to two retracts whose projectors are adjoint for the evaluation.
+No choice of dual or idempotent splitting is needed. -/
+@[implicit_reducible]
+def ExactPairing.ofRetracts [ExactPairing X Y] (p : Retract X' X) (q : Retract Y' Y)
+    (h : (q.r ≫ q.i) ▷ X ≫ ε_ X Y = Y ◁ (p.r ≫ p.i) ≫ ε_ X Y) : ExactPairing X' Y' where
+  coevaluation' := η_ X Y ≫ (p.r ⊗ₘ q.r)
+  evaluation' := (q.i ⊗ₘ p.i) ≫ ε_ X Y
+  coevaluation_evaluation' := by
+    have aux : (q.i ⊗ₘ (p.r ≫ p.i)) ≫ ε_ X Y = q.i ▷ X ≫ ε_ X Y := by
+      rw [tensorHom_def_assoc, ← h, ← comp_whiskerRight_assoc]
+      simp
+    rw [coevaluation_evaluation_comp, aux]
+    simp [-comp_whiskerRight, whiskerRight_coevaluation_evaluation]
+  evaluation_coevaluation' := by
+    have aux : ((q.r ≫ q.i) ⊗ₘ p.i) ≫ ε_ X Y = Y ◁ p.i ≫ ε_ X Y := by
+      rw [tensorHom_def'_assoc, h, ← whiskerLeft_comp_assoc]
+      simp
+    rw [evaluation_coevaluation_comp, aux]
+    simp [-whiskerLeft_comp, whiskerLeft_evaluation_coevaluation]
+
+section
+
+variable [IsIdempotentComplete C]
+
+/-- A right dual of the retract is cut out by the right mate of its projector. -/
+theorem IsRightDualizable.of_retract (h : IsRightDualizable X) (p : Retract X' X) :
+    IsRightDualizable X' := by
+  obtain ⟨d⟩ := h
+  obtain ⟨Z, i, r, hi, hr⟩ := IsIdempotentComplete.idempotents_split _ _ p.rightAdjointMate_idem
+  let q : Retract Z (Xᘁ : C) := ⟨i, r, hi⟩
+  exact ⟨(ExactPairing.ofRetracts p q (by
+    rw [show q.r ≫ q.i = (p.r ≫ p.i)ᘁ from hr, rightAdjointMate_comp_evaluation])).toHasRightDual⟩
+
+/-- A left dual of the retract is cut out by the left mate of its projector. -/
+theorem IsLeftDualizable.of_retract (h : IsLeftDualizable X) (p : Retract X' X) :
+    IsLeftDualizable X' := by
+  obtain ⟨d⟩ := h
+  obtain ⟨Z, i, r, hi, hr⟩ := IsIdempotentComplete.idempotents_split _ _ p.leftAdjointMate_idem
+  let q : Retract Z (ᘁX : C) := ⟨i, r, hi⟩
+  exact ⟨(ExactPairing.ofRetracts q p (by
+    rw [show q.r ≫ q.i = ᘁ(p.r ≫ p.i) from hr, leftAdjointMate_comp_evaluation])).toHasLeftDual⟩
+
+/-- **Stacks 0FFU**, as data: the right dual of a retract. -/
+@[stacks 0FFU "for a retract in any idempotent-complete monoidal category", implicit_reducible]
+noncomputable def hasRightDualOfRetract {X X' : C} [HasRightDual X]
+    (h : Retract X' X) : HasRightDual X' :=
+  (IsRightDualizable.of_retract ⟨inferInstance⟩ h).some
+
+end
+
+/-- **Stacks 0FFU** in the tag's own words: a direct summand of an object which has a dual has a
+dual. Stacks' "Karoubian additive" hypothesis is `[Preadditive C]`. -/
+@[stacks 0FFU, implicit_reducible]
+noncomputable def hasRightDualBiprodFst [HasZeroMorphisms C] [IsIdempotentComplete C]
+    {X₁ X₂ : C}
+    [HasBinaryBiproduct X₁ X₂] [HasRightDual (X₁ ⊞ X₂)] : HasRightDual X₁ :=
+  hasRightDualOfRetract ({ i := biprod.inl, r := biprod.fst } : Retract X₁ (X₁ ⊞ X₂))
 
 end CategoryTheory

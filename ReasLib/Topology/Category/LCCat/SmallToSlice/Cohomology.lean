@@ -2,12 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Topology.Category.LCCat.SmallToSlice.Derived
-public import ReasLib.CategoryTheory.Sites.TopologyComparison.Hypercohomology
+public import ReasLib.Topology.Category.LCCat.SmallToSlice.Abelian
+public import ReasLib.Topology.Maps.Proper.QuasiProper
+public import ReasLib.Topology.Sheaves.BaseChange
+public import ReasLib.CategoryTheory.Sites.TopologyComparison.Derived
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
+public import ReasLib.CategoryTheory.Sites.TopologyComparison.Cohomology
+public import ReasLib.CategoryTheory.DerivedCategory.Preimage.Homology
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

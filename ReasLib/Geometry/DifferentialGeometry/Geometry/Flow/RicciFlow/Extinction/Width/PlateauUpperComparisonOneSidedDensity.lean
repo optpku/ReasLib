@@ -1,6 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonAttainment
 
 noncomputable section
+
+open DifferentialGeometry.Topology (diskBoundary)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
@@ -17,17 +25,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem diskCompetitor_areaUpperApproximation_of_density
     (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q)
-    (hdensity : ∀ v : DiskCompetitor g γ.toContinuousLoop,
+    (hdensity : ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop,
       ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
         (∀ j theta, (w j).map (diskBoundary theta) = γ.toContinuousLoop theta) ∧
-          Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map))) :
-    ∀ v : DiskCompetitor g γ.toContinuousLoop, ∀ ε : ℝ, 0 < ε →
+          Tendsto (fun j => Geometry.riemannianDiskArea g (w j).map) atTop (𝓝 (Geometry.riemannianDiskArea g v.1.map))) :
+    ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop, ∀ ε : ℝ, 0 < ε →
       ∃ w : SmoothDisk (I := I) (Q := Q),
         (∀ theta, w.map (diskBoundary theta) = γ.toContinuousLoop theta) ∧
-          diskArea g w.map ≤ diskArea g v.1.map + ε := by
+          Geometry.riemannianDiskArea g w.map ≤ Geometry.riemannianDiskArea g v.1.map + ε := by
   intro v ε hε
   obtain ⟨w, hw, ht⟩ := hdensity v
-  have hball : ∀ᶠ j in atTop, dist (diskArea g (w j).map) (diskArea g v.1.map) < ε :=
+  have hball : ∀ᶠ j in atTop, dist (Geometry.riemannianDiskArea g (w j).map) (Geometry.riemannianDiskArea g v.1.map) < ε :=
     ht.eventually (Metric.ball_mem_nhds _ hε)
   obtain ⟨j, hj⟩ := hball.exists
   refine ⟨w j, hw j, ?_⟩
@@ -38,12 +46,12 @@ theorem diskArea_le_of_minimizingSmoothDisk_of_areaUpperApproximation
     (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I Q) (u : SmoothDisk (I := I) (Q := Q))
     (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = γ.toContinuousLoop theta) →
-        diskArea g u.map ≤ diskArea g v.map)
-    (hupper : ∀ v : DiskCompetitor g γ.toContinuousLoop, ∀ ε : ℝ, 0 < ε →
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map)
+    (hupper : ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop, ∀ ε : ℝ, 0 < ε →
       ∃ w : SmoothDisk (I := I) (Q := Q),
         (∀ theta, w.map (diskBoundary theta) = γ.toContinuousLoop theta) ∧
-          diskArea g w.map ≤ diskArea g v.1.map + ε) :
-    ∀ v : DiskCompetitor g γ.toContinuousLoop, diskArea g u.map ≤ diskArea g v.1.map := by
+          Geometry.riemannianDiskArea g w.map ≤ Geometry.riemannianDiskArea g v.1.map + ε) :
+    ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop, Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.1.map := by
   intro v
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨w, hw, hle⟩ := hupper v ε hε

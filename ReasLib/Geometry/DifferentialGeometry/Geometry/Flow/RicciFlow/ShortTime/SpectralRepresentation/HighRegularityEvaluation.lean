@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCoreL2
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.PointwiseFlowDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.WeylSummability
 open DifferentialGeometry.Geometry.Curvature
@@ -136,11 +143,7 @@ private theorem eval_hasSum_high
           (tensorSobolevWeight (I := I) (M := M) i (a : ℝ))⁻¹
       weighted_summable :=
         weight_sum_high (I := I) (M := M) g a ha x v w }
-  let zrep : TensorHs (I := I) (M := M) g 0 2 (a : ℝ) :=
-    { coeff := c
-      weighted_summable :=
-        smoothCcTensor_tensorL2Coeff_weighted_summable
-          (I := I) (M := M) g (a : ℝ) T hc }
+  let zrep := ccTensorToHs g 2 (a : ℝ) T
   have hsum : Summable (fun i => c i * e i) := by
     have hprod := TensorHs.weightedProd_summable
       (I := I) (M := M) wrep zrep
@@ -161,11 +164,7 @@ private theorem eval_hasSum_high
       ∃ vH : TensorHs (I := I) (M := M) g 0 2 σ,
         tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
             hc hσ vH = SmoothCcTensor.toL2 T := by
-    intro σ hσ
-    refine allHs_of_weighted_summable (I := I) (M := M) g
-      (SmoothCcTensor.toL2 T) (fun τ _ => ?_) σ hσ
-    exact smoothCcTensor_tensorL2Coeff_weighted_summable
-      (I := I) (M := M) g τ T hc
+    exact fun σ hσ => ⟨ccTensorToHs g 2 σ T, tensorHsToL2_ccTensorToHs g 2 hσ T⟩
   have heq := ccTensorBilinSymm_eigenSeries_eq (I := I) (M := M) g
     (SmoothCcTensor.toL2 T) hmem T (SmoothCcTensor.toL2_apply T) x v w
     hsum

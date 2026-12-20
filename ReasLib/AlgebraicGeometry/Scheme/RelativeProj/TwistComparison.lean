@@ -2,14 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.GradedObject
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Sections.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.TensorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.InvertiblePower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Presentation
 
 /-!

@@ -2,13 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.AlgebraicTopology.SimplicialObject.InternalHom.Zero
+public import ReasLib.AlgebraicTopology.SimplicialObject.Copower.StdSimplex
+public import ReasLib.AlgebraicTopology.SimplicialObject.Copower.Functor.Constant
 public import ReasLib.AlgebraicTopology.SimplicialObject.InternalHom.Variance
-public import ReasLib.AlgebraicTopology.SimplicialObject.Copower.Coskeleton
+public import ReasLib.AlgebraicTopology.SimplicialObject.Truncated.KanExtension.Pointwise
+public import ReasLib.AlgebraicTopology.SimplicialSet.Truncated.SkeletonULift
+public import ReasLib.CategoryTheory.Functor.IndexedCoproduct.ConstHom
 public import Mathlib.CategoryTheory.CommSq
 
 /-!

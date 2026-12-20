@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
 import ReasLib.LinearAlgebra.Matrix.CommonEigenvectors
 
 set_option autoImplicit false
@@ -134,9 +140,11 @@ variable {X l m o N} [NormedAddCommGroup X] [NormedSpace ℝ X] [Fintype l] [Fin
 x agrees near x with a globally smooth map. -/
 lemma exists_contDiff_eventuallyEq {Y} [FiniteDimensional ℝ X] [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] {f : X → Y} {x} (hf : ContDiffAt ℝ ω f x) : ∃ g, ContDiff ℝ ∞ g ∧ g =ᶠ[nhds x]
-    f := ((SmoothBumpFunction.nhds_basis_tsupport x).mem_iff.1 (hf.eventually nofun)).imp' _
-    fun b h ↦ ⟨(contMDiff_of_tsupport fun _ y ↦ b.contMDiffAt.smul ((h.2 (by
-    cat_disch)).contMDiffAt.of_le le_top)).contDiff, b.eventuallyEq_one.mono (by aesop)⟩
+    f := by
+  obtain ⟨U, h, hU, hx⟩ := mem_nhds_iff.mp (hf.eventually nofun)
+  have h' : ContDiffOn ℝ ∞ f U := fun y hy => ((show ContDiffAt ℝ ω f y from h hy).of_le le_top).contDiffWithinAt
+  obtain ⟨g, hg, he⟩ := h'.contMDiffOn.exists_contMDiff_eventuallyEq hU hx
+  exact ⟨g, hg.contDiff, he⟩
 
 @[fun_prop] lemma contDiff_star : ContDiff ℝ N (starRingEnd ℂ) := (starL' ℝ).contDiff
 

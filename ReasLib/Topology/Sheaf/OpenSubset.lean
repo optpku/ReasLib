@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Topology.Opens.Inclusion
-public import ReasLib.Topology.Sheaf.Pullback
-public import ReasLib.Topology.Sheaves.OpenSubset.Restriction
+public import ReasLib.Topology.Sheaves.Pullback.Composition
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
+public import ReasLib.Topology.Sheaves.Abelian
+public import ReasLib.Topology.Sheaves.Pullback.FreeAbelianYoneda
+public import ReasLib.Topology.Opens.Subspace
 
 /-!
 # Restriction of sheaves to open subspaces

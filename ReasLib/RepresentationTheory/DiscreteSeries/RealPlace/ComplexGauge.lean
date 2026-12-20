@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.OrderedSpectrum
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.LevelGauge
 import ReasLib.RepresentationTheory.DiscreteSeries.Bruhat.ComplexFloorMeasure
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.StableCells
@@ -133,7 +139,7 @@ lemma exists_orthonormal_ker_lintegral_le {m ι : Type} [Fintype m] [Fintype ι]
   (.ofReal (‖star (Oᴴ *ᵥ u) ⬝ᵥ Oᴴ *ᵥ u‖ / 36))⁻¹ ^ s ≤ (.ofReal L ^ 2) ^ (99 * 𝔰.n * (j + 1)) := by
   have H := C.isHermitian_conjTranspose_mul_self; let Q := H.eigenvectorUnitary
   let ⟨D, hD, d⟩ := @Finset.exists_subset_card_eq _ {i | H.eigenvalues i = 0} s.succ (by grind
-    [card_subtype_compl, card_subtype, H.rank_eq_card_non_zero_eigs, rank_conjTranspose_mul_self])
+    [card_subtype, H.card_zero_eigenvalues, rank_conjTranspose_mul_self])
   use D, Q.1.submatrix id (↑), (conjTranspose_mul_self_mul_eq_zero ..).1 (ext fun a i ↦
     congr($(H.mulVec_eigenvectorBasis i) a).trans (by simp; grind)), ext (congr($(Q.2.1) · ·).trans
     (by simp)), fun j ↦ .trans' ?_ ((lintegral_mono_set fun u h ↦ ?_).trans_eq
@@ -152,7 +158,7 @@ lemma exists_orthonormal_ker_lintegral_le {m ι : Type} [Fintype m] [Fintype ι]
   any_goals measurability
   have k i : ‖(Q.1ᴴ *ᵥ u) i‖ ≤ L * L ^ j := (norm_sum_le ..).trans (by
     simp; grw [entry_norm_bound_of_unitary Q.2, h _, ← c]; simp)
-  simp (disch := positivity) [k, ↓star_dot_self_eq_norm_sq, norm_sq_eq]
+  simp (disch := positivity) [k, ↓EuclideanSpace.star_dot_self_eq_norm_sq, norm_sq_eq]
   grw [k, ← c, ← D.card_le_univ]; simp
 
 lemma RealPlaceSizes.ten_le (hF : RealPlaceSizes 𝔰 ρ s b) : 4 ≤ ρ :=
@@ -168,12 +174,13 @@ noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : 
     (entry_norm_bound_of_unitary IsHermInvolution.mem_unitary ..).trans, h4.trans']⟩,
     .ofReal L ^ 2, fun _ ↦ by simpa [closedBall] using isCompact_closedBall (0 : ℂ) _, ?_, ?_, by
     simp [HasMatSize, apply_ite, complexBasis]
-    grind [norm_add_le, norm_one, norm_I], by simp +contextual [HasMatSize, (norm_apply_le_l2_opNorm
+    grind [norm_add_le, norm_one, norm_I], by simp +contextual [HasMatSize, (Matrix.norm_entry_le_l2_opNorm
     ..).trans, hρ.trans'], fun u h i ↦ by simp_all; grind [PiLp.norm_apply_le (toLp 2 u) i], ?_, by
     simp (disch := positivity) [← mem_closedBall_zero_iff, -mem_closedBall]
     grw [pi_le_four, h4]; ring; bound, fun σ _ j _ h ↦ .trans_eq ?_ (mul_one _), ?_⟩
-  iterate 6 simp (disch := positivity) [pow_add, ← ofReal_norm, pow_right_comm, abs_of_pos] <;>
-    bound [two_le_pi, sq_nonneg (L - 1)]
+  iterate 6 focus
+    simp (disch := positivity) [pow_add, ← ofReal_norm, pow_right_comm, abs_of_pos]
+    all_goals bound [two_le_pi, sq_nonneg (L - 1)]
   · grw [Measure.map_apply, prod_apply_symm, complexPlace_skewMeasure, lintegral_map_le,
       ← lintegral_cauchyPDF_eq_one 0 one_ne_zero, ← lintegral_const_mul]
     gcongr with r; grw [measure_mono (t := closedBall 0 (2 * L ^ j / ‖r + Complex.I‖) ×ˢ
@@ -201,7 +208,7 @@ noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : 
       have n := congr(‖$(U.form_mulVec_mulVec g (e *ᵥ w) (e *ᵥ w))‖)
       rw [(by clear * -; simp [mulVec_eq_sum, funext_iff, N, splitGram, middleGram]; grind : ∀ z,
         N *ᵥ z = 0 →
-        𝔰.J₁ *ᵥ z = z) _ (by simp [w, ← Matrix.mul_assoc, a]), star_dot_self_eq_norm_sq] at n
+        𝔰.J₁ *ᵥ z = z) _ (by simp [w, ← Matrix.mul_assoc, a]), EuclideanSpace.star_dot_self_eq_norm_sq] at n
       simp [show eᴴ *
         (𝔰.J₁ * e) = 1 by ext; simp [e, complexBasis, mul_apply, splitGram, middleGram]; grind] at n
       simp_all [-mulVec_smul, w, ← Matrix.mul_assoc]; grw [← sq_le_sq₀, n, h, h] <;> simp [field]

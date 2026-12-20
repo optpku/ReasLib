@@ -1,8 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.SpecificLimits.Normed
+import ReasLib.Analysis.Normed.Ring.InverseBounds
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Topology.Algebra.Support
 import Mathlib.Tactic.Abel
@@ -44,10 +50,8 @@ noncomputable def addLipschitz (hf : ContDiff 𝕜 n f)
     exact (contDiff_zero.mpr h.symm.continuous).contMDiff
   · have hi : ∀ x, IsUnit (1 + fderiv 𝕜 f x) := by
       intro x
-      have hb : ‖-fderiv 𝕜 f x‖ < 1 := by
-        rw [norm_neg]
-        exact (norm_fderiv_le_of_lipschitz 𝕜 hlip).trans_lt (by exact_mod_cast hC)
-      simpa only [sub_neg_eq_add] using isUnit_one_sub_of_norm_lt_one hb
+      exact Ring.isUnit_one_add_of_norm_lt_one
+        ((norm_fderiv_le_of_lipschitz 𝕜 hlip).trans_lt (by exact_mod_cast hC))
     let e : E → E ≃L[𝕜] E := fun x => ContinuousLinearEquiv.ofUnit (hi x).unit
     have he : ∀ x, (e x : E →L[𝕜] E) = 1 + fderiv 𝕜 f x := by
       intro x
@@ -144,11 +148,9 @@ theorem contDiff_addLipschitz_symm {𝕜 P E : Type*} [RCLike 𝕜]
     exact hrestrict.unique (((hasFDerivAt_id x).add hslice.hasFDerivAt).sub_const z.2)
   have hi : (fderiv 𝕜 F (z, x) ∘L ContinuousLinearMap.inr 𝕜 (P × E) E).IsInvertible := by
     rw [hpartial]
-    have hb : ‖-fderiv 𝕜 (fun y => g (z.1, y)) x‖ < 1 := by
-      rw [norm_neg]
-      exact (norm_fderiv_le_of_lipschitz 𝕜 (hlip z.1)).trans_lt (by exact_mod_cast hC z.1)
-    have hu : IsUnit (1 + fderiv 𝕜 (fun y => g (z.1, y)) x) := by
-      simpa only [sub_neg_eq_add] using isUnit_one_sub_of_norm_lt_one hb
+    have hu : IsUnit (1 + fderiv 𝕜 (fun y => g (z.1, y)) x) :=
+      Ring.isUnit_one_add_of_norm_lt_one
+        ((norm_fderiv_le_of_lipschitz 𝕜 (hlip z.1)).trans_lt (by exact_mod_cast hC z.1))
     exact ⟨ContinuousLinearEquiv.ofUnit hu.unit, hu.unit_spec⟩
   let ψ : P × E → E := hF.contDiffAt.implicitFunction hn hi
   have hψ : ContDiffAt 𝕜 n ψ z := hF.contDiffAt.contDiffAt_implicitFunction hn hi

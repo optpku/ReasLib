@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.IteratedDerivatives
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.DerivativeEvolution
 
@@ -39,7 +45,7 @@ theorem iteratedDs_curvature_forcing_succ
       (c.curvatureVector g) hH j
   have hDt := Field.smoothOn_Dt g B.smooth hJ (uniqueDiffOn_Icc hsu) c hc.smooth (V m) (hV m)
   have hR : R.SmoothOn (I := I) (Icc s u) :=
-    Field.smoothOn_sub hc.smooth (c.Dt g (Icc s u) (V m)) (V (m + 2)) hDt (hV (m + 2))
+    Field.smoothOn_sub (c.Dt g (Icc s u) (V m)) (V (m + 2)) hDt (hV (m + 2))
   have hsmooth (W : c.Field (I := I)) (hW : W.SmoothOn (I := I) (Icc s u)) :
       ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ (fun y => (⟨c.lift y t, W y t⟩ : TangentBundle I M)) :=
     fun y => contMDiffWithinAt_univ.mp (CurveShortening.Field.space_slice_contMDiffWithinAt c _ W hW y t ht)
@@ -95,7 +101,7 @@ theorem iteratedDs_curvature_forcing_pairing_succ
       (c.curvatureVector g) hH j
   have hDt := Field.smoothOn_Dt g B.smooth hJ (uniqueDiffOn_Icc hsu) c hc.smooth (V m) (hV m)
   have hR : (R m).SmoothOn (I := I) (Icc s u) :=
-    Field.smoothOn_sub hc.smooth (c.Dt g (Icc s u) (V m)) (V (m + 2)) hDt (hV (m + 2))
+    Field.smoothOn_sub (c.Dt g (Icc s u) (V m)) (V (m + 2)) hDt (hV (m + 2))
   have hsmooth (Z : c.Field (I := I)) (hZ : Z.SmoothOn (I := I) (Icc s u)) :
       ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ (fun y => (⟨c.lift y t, Z y t⟩ : TangentBundle I M)) :=
     fun y => contMDiffWithinAt_univ.mp (CurveShortening.Field.space_slice_contMDiffWithinAt c _ Z hZ y t ht)

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.CoefficientFactors
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -172,7 +178,7 @@ lemma tendsto_componentSummand
             g r s i n).toCcTensor α P.1 P.2 y) 2
         (chartLebesgueMeasure (I := I) (M := M) α))
     (hlim_memLp : MemLp
-      (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α) c y *
+      (fun y => Set.indicator (chartCutoffSupport (I := I) (M := M) α) c y *
         (componentLpLimit (I := I) (M := M) g r s i α P :
           EuclN → ℝ) y) 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
     Filter.Tendsto
@@ -181,12 +187,12 @@ lemma tendsto_componentSummand
       (𝓝 (hlim_memLp.toLp _)) := by
   classical
   obtain ⟨C, hC_nn, hC⟩ :=
-    exists_bound_on_chartPouKernel (I := I) (M := M) α hc
-  set ci : EuclN → ℝ := Set.indicator (chartPouKernel (I := I) (M := M) α) c
+    exists_bound_on_chartCutoffSupport (I := I) (M := M) α hc
+  set ci : EuclN → ℝ := Set.indicator (chartCutoffSupport (I := I) (M := M) α) c
     with hci_def
   have hci_bd : ∀ y : EuclN, ‖ci y‖ ≤ C := by
     intro y
-    by_cases hy : y ∈ chartPouKernel (I := I) (M := M) α
+    by_cases hy : y ∈ chartCutoffSupport (I := I) (M := M) α
     · rw [hci_def, Set.indicator_of_mem hy]; exact hC y hy
     · rw [hci_def, Set.indicator_of_notMem hy, norm_zero]; exact hC_nn
   have hci_meas : AEStronglyMeasurable ci
@@ -212,10 +218,10 @@ lemma tendsto_componentSummand
       rw [approxComponentLp]; exact MemLp.coeFn_toLp _
     filter_upwards [hcomp] with y hy
     rw [hy]
-    by_cases hker : y ∈ chartPouKernel (I := I) (M := M) α
+    by_cases hker : y ∈ chartCutoffSupport (I := I) (M := M) α
     · rw [hci_def, Set.indicator_of_mem hker]
     · rw [hci_def, Set.indicator_of_notMem hker, zero_mul,
-        tensorChartComponent_eq_zero_off_chartPouKernel
+        tensorChartComponent_eq_zero_off_chartCutoffSupport
           (I := I) (M := M) g r s _ α P.1 P.2 hker, mul_zero]
   have h_lim :
       (memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd hci_meas
@@ -245,7 +251,7 @@ lemma tendsto_partialSummand
               g r s i n).toCcTensor α P.1 P.2) y) 2
         (chartLebesgueMeasure (I := I) (M := M) α))
     (hlim_memLp : MemLp
-      (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α) c y *
+      (fun y => Set.indicator (chartCutoffSupport (I := I) (M := M) α) c y *
         (partialLpLimit (I := I) (M := M) g r s i α P k :
           EuclN → ℝ) y) 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
     Filter.Tendsto
@@ -254,12 +260,12 @@ lemma tendsto_partialSummand
       (𝓝 (hlim_memLp.toLp _)) := by
   classical
   obtain ⟨C, hC_nn, hC⟩ :=
-    exists_bound_on_chartPouKernel (I := I) (M := M) α hc
-  set ci : EuclN → ℝ := Set.indicator (chartPouKernel (I := I) (M := M) α) c
+    exists_bound_on_chartCutoffSupport (I := I) (M := M) α hc
+  set ci : EuclN → ℝ := Set.indicator (chartCutoffSupport (I := I) (M := M) α) c
     with hci_def
   have hci_bd : ∀ y : EuclN, ‖ci y‖ ≤ C := by
     intro y
-    by_cases hy : y ∈ chartPouKernel (I := I) (M := M) α
+    by_cases hy : y ∈ chartCutoffSupport (I := I) (M := M) α
     · rw [hci_def, Set.indicator_of_mem hy]; exact hC y hy
     · rw [hci_def, Set.indicator_of_notMem hy, norm_zero]; exact hC_nn
   have hci_meas : AEStronglyMeasurable ci
@@ -289,10 +295,10 @@ lemma tendsto_partialSummand
           g r s i n).toCcTensor α P.1 P.2 k
     filter_upwards [hpart] with y hy
     rw [hy]
-    by_cases hker : y ∈ chartPouKernel (I := I) (M := M) α
+    by_cases hker : y ∈ chartCutoffSupport (I := I) (M := M) α
     · rw [hci_def, Set.indicator_of_mem hker]
     · rw [hci_def, Set.indicator_of_notMem hker, zero_mul,
-        euclidPartial_tensorChartComponent_eq_zero_off_chartPouKernel
+        euclidPartial_tensorChartComponent_eq_zero_off_chartCutoffSupport
           (I := I) (M := M) g r s _ α P.1 P.2 k hker, mul_zero]
   have h_lim :
       (memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd hci_meas
@@ -340,11 +346,11 @@ lemma memLp_factor_mul_componentAtom
             g r s i n).toCcTensor α P.1 P.2 y) 2
       (chartLebesgueMeasure (I := I) (M := M) α) := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_bound_on_chartPouKernel (I := I) (M := M) α hc
+  obtain ⟨C, hC_nn, hC⟩ := exists_bound_on_chartCutoffSupport (I := I) (M := M) α hc
   have hci_bd : ∀ y : EuclN,
-      ‖Set.indicator (chartPouKernel (I := I) (M := M) α) c y‖ ≤ C := by
+      ‖Set.indicator (chartCutoffSupport (I := I) (M := M) α) c y‖ ≤ C := by
     intro y
-    by_cases hy : y ∈ chartPouKernel (I := I) (M := M) α
+    by_cases hy : y ∈ chartCutoffSupport (I := I) (M := M) α
     · rw [Set.indicator_of_mem hy]; exact hC y hy
     · rw [Set.indicator_of_notMem hy, norm_zero]; exact hC_nn
   have h_eq :
@@ -352,15 +358,15 @@ lemma memLp_factor_mul_componentAtom
         tensorChartComponent (I := I) (M := M) g r s
           (eigenvectorSmoothApprox (I := I) (M := M)
             g r s i n).toCcTensor α P.1 P.2 y) =
-        (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α) c y *
+        (fun y => Set.indicator (chartCutoffSupport (I := I) (M := M) α) c y *
           tensorChartComponent (I := I) (M := M) g r s
             (eigenvectorSmoothApprox (I := I) (M := M)
               g r s i n).toCcTensor α P.1 P.2 y) := by
     funext y
-    by_cases hker : y ∈ chartPouKernel (I := I) (M := M) α
+    by_cases hker : y ∈ chartCutoffSupport (I := I) (M := M) α
     · rw [Set.indicator_of_mem hker]
     · rw [Set.indicator_of_notMem hker, zero_mul,
-        tensorChartComponent_eq_zero_off_chartPouKernel
+        tensorChartComponent_eq_zero_off_chartCutoffSupport
           (I := I) (M := M) g r s _ α P.1 P.2 hker, mul_zero]
   rw [h_eq]
   exact memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd
@@ -385,11 +391,11 @@ lemma memLp_factor_mul_partialAtom
               g r s i n).toCcTensor α P.1 P.2) y) 2
       (chartLebesgueMeasure (I := I) (M := M) α) := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_bound_on_chartPouKernel (I := I) (M := M) α hc
+  obtain ⟨C, hC_nn, hC⟩ := exists_bound_on_chartCutoffSupport (I := I) (M := M) α hc
   have hci_bd : ∀ y : EuclN,
-      ‖Set.indicator (chartPouKernel (I := I) (M := M) α) c y‖ ≤ C := by
+      ‖Set.indicator (chartCutoffSupport (I := I) (M := M) α) c y‖ ≤ C := by
     intro y
-    by_cases hy : y ∈ chartPouKernel (I := I) (M := M) α
+    by_cases hy : y ∈ chartCutoffSupport (I := I) (M := M) α
     · rw [Set.indicator_of_mem hy]; exact hC y hy
     · rw [Set.indicator_of_notMem hy, norm_zero]; exact hC_nn
   have h_eq :
@@ -398,16 +404,16 @@ lemma memLp_factor_mul_partialAtom
           (tensorChartComponent (I := I) (M := M) g r s
             (eigenvectorSmoothApprox (I := I) (M := M)
               g r s i n).toCcTensor α P.1 P.2) y) =
-        (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α) c y *
+        (fun y => Set.indicator (chartCutoffSupport (I := I) (M := M) α) c y *
           euclidPartial (E := E) k
             (tensorChartComponent (I := I) (M := M) g r s
               (eigenvectorSmoothApprox (I := I) (M := M)
                 g r s i n).toCcTensor α P.1 P.2) y) := by
     funext y
-    by_cases hker : y ∈ chartPouKernel (I := I) (M := M) α
+    by_cases hker : y ∈ chartCutoffSupport (I := I) (M := M) α
     · rw [Set.indicator_of_mem hker]
     · rw [Set.indicator_of_notMem hker, zero_mul,
-        euclidPartial_tensorChartComponent_eq_zero_off_chartPouKernel
+        euclidPartial_tensorChartComponent_eq_zero_off_chartCutoffSupport
           (I := I) (M := M) g r s _ α P.1 P.2 k hker, mul_zero]
   rw [h_eq]
   exact memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd

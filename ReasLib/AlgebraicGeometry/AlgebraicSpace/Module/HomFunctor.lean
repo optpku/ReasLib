@@ -2,14 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.BaseChange.Map
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeOver
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback.Equality
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
 
 /-!
 # The Hom functor of quasi-coherent modules on an algebraic space

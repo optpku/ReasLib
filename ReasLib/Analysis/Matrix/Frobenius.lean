@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,6 +14,7 @@ public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import ReasLib.Analysis.Matrix.ComplexFrobenius
 public import ReasLib.Analysis.Matrix.FrobeniusInner
+public import ReasLib.Analysis.Matrix.FrobeniusTrace
 public import ReasLib.Analysis.Matrix.Norm
 public import ReasLib.Analysis.Normed.Lp.CoordinateNorm
 
@@ -51,23 +54,13 @@ public theorem frobenius_inner_map_ofReal
 
 end Matrix
 
-/-- The Frobenius pairing on real matrices is the trace formula `Tr(Aᵀ B)`, equivalently the sum
-of the entrywise products. -/
-public theorem trace_transpose_mul_eq_sum_entrywise_mul
-    {ι : Type u} {κ : Type v} [Fintype ι] [Fintype κ] (A B : Matrix ι κ ℝ) :
-    Matrix.trace (Aᵀ * B) = ∑ i, ∑ j, A i j * B i j := by
-  rw [show Matrix.trace (Aᵀ * B) = ∑ j, ∑ i, A i j * B i j by
-    simp [Matrix.trace, Matrix.mul_apply]]
-  rw [Finset.sum_comm]
-
 /-- The Frobenius norm of a real matrix is the square root of the trace of its transpose
 multiplied by itself. -/
 public theorem frobenius_norm_eq_sqrt_trace_transpose_mul
     {ι : Type u} {κ : Type v} [Fintype ι] [Fintype κ] (A : Matrix ι κ ℝ) :
     ‖A‖ = √(Matrix.trace (Aᵀ * A)) := by
-  rw [Matrix.frobenius_norm_def, trace_transpose_mul_eq_sum_entrywise_mul, Real.sqrt_eq_rpow]
-  congr 1
-  simp [pow_two]
+  have h := Matrix.trace_star_mul_self_eq_norm_sq (X := A)
+  simpa using congrArg Real.sqrt h.symm
 
 /-- The trace `Matrix.trace (Aᵀ * A)` is the sum of the squares of the entries of `A`. -/
 public theorem trace_transpose_mul_eq_sum_sq_entries (A : Matrix (Fin m) (Fin n) ℝ) :
@@ -103,14 +96,7 @@ public theorem frobeniusLoss_mul
 public lemma frobeniusLoss_eq_sum
     {m : Type u} {n : Type v} [Fintype m] [Fintype n] (A B : Matrix m n ℝ) :
     frobeniusLoss A B = (1 / 2 : ℝ) * (∑ i, ∑ j, (A i j - B i j) ^ 2) := by
-  -- The norm of the residual is the square root of its entrywise sum of squares.
-  have normSq : ‖A - B‖ ^ 2 = ∑ i, ∑ j, (A i j - B i j) ^ 2 := by
-    rw [frobenius_norm_eq_sqrt_sum_sq (A - B)]
-    simp only [Matrix.sub_apply]
-    -- Each entry square is nonnegative, so squaring cancels the root.
-    exact Real.sq_sqrt
-      (Finset.sum_nonneg fun i _ ↦ Finset.sum_nonneg fun j _ ↦ sq_nonneg (A i j - B i j))
-  rw [frobeniusLoss, normSq]
+  simp only [frobeniusLoss, frobenius_norm_sq_eq_sum, Matrix.sub_apply, Real.norm_eq_abs, sq_abs]
 
 /-- The Frobenius loss is nonnegative. -/
 public lemma frobeniusLoss_nonneg
@@ -134,9 +120,7 @@ squares of all its entries. -/
 public theorem frobenius_norm_sq_eq_sum_sq
     {m : Type u} {n : Type v} [Fintype m] [Fintype n] (A : Matrix m n ℝ) :
     ‖A‖ ^ (2 : ℕ) = ∑ i, ∑ j, A i j ^ (2 : ℕ) := by
-  rw [frobenius_norm_eq_sqrt_sum_sq]
-  exact Real.sq_sqrt
-    (Finset.sum_nonneg fun i _ ↦ Finset.sum_nonneg fun j _ ↦ sq_nonneg (A i j))
+  simp only [frobenius_norm_sq_eq_sum, Real.norm_eq_abs, sq_abs]
 
 /-- The Frobenius inner product on real matrices is the trace pairing `Tr(Bᵀ A)`. -/
 public theorem inner_eq_trace_transpose_mul (A B : Matrix (Fin m) (Fin n) ℝ) :
@@ -184,46 +168,8 @@ public theorem frobenius_norm_mul_eq_of_unitary
     [Fintype n] [DecidableEq n] [Fintype m] [RCLike 𝕜]
     (U : Matrix.unitaryGroup n 𝕜) (A : Matrix n m 𝕜) :
     ‖(U : Matrix n n 𝕜) * A‖ = ‖A‖ := by
-  have hsum :
-      ∑ i, ∑ j, ‖((U : Matrix n n 𝕜) * A) i j‖ ^ (2 : ℝ) =
-        ∑ i, ∑ j, ‖A i j‖ ^ (2 : ℝ) := by
-    calc
-      ∑ i : n, ∑ j : m, ‖((U : Matrix n n 𝕜) * A) i j‖ ^ (2 : ℝ)
-          = ∑ j : m, ∑ i : n, ‖((U : Matrix n n 𝕜) * A) i j‖ ^ (2 : ℝ) := by
-              exact
-                (Finset.sum_comm :
-                  (∑ i : n, ∑ j : m, ‖((U : Matrix n n 𝕜) * A) i j‖ ^ (2 : ℝ)) =
-                    ∑ j : m, ∑ i : n, ‖((U : Matrix n n 𝕜) * A) i j‖ ^ (2 : ℝ))
-      _ = ∑ j : m, ∑ i : n, ‖A i j‖ ^ (2 : ℝ) := by
-            apply Finset.sum_congr rfl
-            intro j _
-            have hUnitary :
-                ((Matrix.toEuclideanCLM :
-                    Matrix n n 𝕜 ≃⋆ₐ[𝕜]
-                      (EuclideanSpace 𝕜 n →L[𝕜] EuclideanSpace 𝕜 n))
-                  (U : Matrix n n 𝕜)) ∈
-                  unitary (EuclideanSpace 𝕜 n →L[𝕜] EuclideanSpace 𝕜 n) := by
-              exact Unitary.map_mem
-                (Matrix.toEuclideanCLM :
-                  Matrix n n 𝕜 ≃⋆ₐ[𝕜]
-                    (EuclideanSpace 𝕜 n →L[𝕜] EuclideanSpace 𝕜 n))
-                U.2
-            have hmul_col :
-                (U : Matrix n n 𝕜) *ᵥ A.col j = ((U : Matrix n n 𝕜) * A).col j := by
-              ext i
-              simp [Matrix.mulVec, Matrix.col_apply, Matrix.mul_apply, dotProduct]
-            have hcol :
-                ‖WithLp.toLp 2 (((U : Matrix n n 𝕜) * A).col j)‖ = ‖WithLp.toLp 2 (A.col j)‖ := by
-              simpa only [Matrix.toEuclideanCLM_toLp, hmul_col] using
-                ContinuousLinearMap.norm_map_of_mem_unitary hUnitary (WithLp.toLp 2 (A.col j))
-            have hsq : ‖WithLp.toLp 2 (((U : Matrix n n 𝕜) * A).col j)‖ ^ 2 = ‖WithLp.toLp 2 (A.col j)‖ ^ 2 := by
-              exact congrArg (fun x : ℝ ↦ x ^ (2 : ℕ)) hcol
-            simpa only [PiLp.norm_sq_eq_of_L2, Matrix.col_apply, Real.rpow_two] using hsq
-      _ = ∑ i : n, ∑ j : m, ‖A i j‖ ^ (2 : ℝ) := by
-            exact
-              (Finset.sum_comm : (∑ j : m, ∑ i : n, ‖A i j‖ ^ (2 : ℝ)) =
-                ∑ i : n, ∑ j : m, ‖A i j‖ ^ (2 : ℝ))
-  rw [Matrix.frobenius_norm_def, Matrix.frobenius_norm_def, hsum]
+  exact frobenius_norm_mul_of_conjTranspose_mul_self
+    (Matrix.mem_unitaryGroup_iff'.mp U.property) A
 
 /-- If `U` belongs to the unitary group, then left multiplication by `U` preserves
 the Frobenius norm of a finite rectangular matrix over an `RCLike` field. -/
@@ -274,23 +220,6 @@ public theorem frobenius_norm_sq_sub_diagonal
     ‖X - diagonal d‖ ^ (2 : ℕ) =
       ‖X - diagonal X.diag‖ ^ (2 : ℕ) +
         ∑ i : ι, ‖X i i - d i‖ ^ (2 : ℕ) := by
-  have hnormSq (M : Matrix ι ι E) :
-      ‖M‖ ^ (2 : ℕ) = ∑ i, ∑ j, ‖M i j‖ ^ (2 : ℕ) := by
-    have hnonneg : 0 ≤ ∑ i, ∑ j, ‖M i j‖ ^ (2 : ℝ) := by
-      refine Finset.sum_nonneg ?_
-      intro i _
-      refine Finset.sum_nonneg ?_
-      intro j _
-      simp
-    -- Rewrite the Frobenius norm through the upstream `rpow (1/2)` formula and square it away.
-    rw [Matrix.frobenius_norm_def]
-    rw [← Real.sqrt_eq_rpow (∑ i, ∑ j, ‖M i j‖ ^ (2 : ℝ))]
-    rw [Real.sq_sqrt hnonneg]
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    simp
   have hentry (i j : ι) :
       ‖(X - diagonal d) i j‖ ^ (2 : ℕ) =
         ‖(X - diagonal X.diag) i j‖ ^ (2 : ℕ) +
@@ -312,7 +241,7 @@ public theorem frobenius_norm_sq_sub_diagonal
     · simp
   -- Compare the residuals entrywise and collapse the diagonal error sum.
   calc
-    ‖X - diagonal d‖ ^ (2 : ℕ) = ∑ i, ∑ j, ‖(X - diagonal d) i j‖ ^ (2 : ℕ) := hnormSq _
+    ‖X - diagonal d‖ ^ (2 : ℕ) = ∑ i, ∑ j, ‖(X - diagonal d) i j‖ ^ (2 : ℕ) := frobenius_norm_sq_eq_sum
     _ = ∑ i, ∑ j,
           (‖(X - diagonal X.diag) i j‖ ^ (2 : ℕ) +
             if i = j then ‖X i i - d i‖ ^ (2 : ℕ) else 0) := by
@@ -326,7 +255,7 @@ public theorem frobenius_norm_sq_sub_diagonal
             simp_rw [Finset.sum_add_distrib]
     _ = ‖X - diagonal X.diag‖ ^ (2 : ℕ) +
           ∑ i, ∑ j, (if i = j then ‖X i i - d i‖ ^ (2 : ℕ) else 0) := by
-            rw [← hnormSq (X - diagonal X.diag)]
+            rw [← frobenius_norm_sq_eq_sum (X := X - diagonal X.diag)]
     _ = ‖X - diagonal X.diag‖ ^ (2 : ℕ) +
           ∑ i, ‖X i i - d i‖ ^ (2 : ℕ) := by
             refine congrArg (fun t : ℝ => ‖X - diagonal X.diag‖ ^ (2 : ℕ) + t) ?_

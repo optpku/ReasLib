@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Guangxuan Pan, Siyuan Shao, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -467,7 +468,7 @@ theorem exists_limit_of_intrinsicInterior_eq_of_tendstoOn_dense
   refine ⟨f_lim, hpoint_lim, of_pointwise_tendsto hCconv hpoint_lim hfconv, ?_⟩
   intro S hSclosed hSbdd hSsub ε hε
   obtain ⟨N, hN⟩ := hunif (g ⁻¹' S) (hSclosed.preimage hg.continuous)
-    (hg.antilipschitz.isBounded_preimage hSbdd) (preimage_mono hSsub) ε hε
+    (hg.antilipschitzWith.isBounded_preimage hSbdd) (preimage_mono hSsub) ε hε
   refine ⟨N, fun i hi x hx => ?_⟩
   let z := φ ⟨x, subset_affineSpan ℝ C (hSsub hx)⟩
   have hgz : g z = x := hgC x (hSsub hx)

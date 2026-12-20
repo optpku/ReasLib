@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,7 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 public import Mathlib.Topology.Sheaves.LocallySurjective
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import Mathlib.CategoryTheory.Sites.Sheaf
-public import ReasLib.CategoryTheory.Sites.EnoughObjects.Presentation
+public import ReasLib.CategoryTheory.Sites.EnoughObjects
 public import ReasLib.CategoryTheory.Sites.FiniteRefinement
 public import ReasLib.CategoryTheory.Sites.FilteredColimit.GlobalSections
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Coproduct

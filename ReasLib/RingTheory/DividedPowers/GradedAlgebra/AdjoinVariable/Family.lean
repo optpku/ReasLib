@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,8 @@ public import Mathlib.CategoryTheory.Iso
 public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.Limits.IsLimit
 public import Mathlib.Data.Finset.Basic
-public import ReasLib.RingTheory.DividedPowers.GradedAlgebra.Category
+public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra.Hom
+public import Mathlib.RingTheory.DividedPowers.Basic
 
 /-!
 # Adjoining an indexed family to a graded divided-power algebra

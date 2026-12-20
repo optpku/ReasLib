@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Seesaw.EdgePair
 import ReasLib.RepresentationTheory.Weil.Seesaw.IntegralAsCosetSum
 
@@ -44,14 +49,14 @@ lemma integral_theta_eq_lift₂ {κ e e' e'' O k k'} {a b : O → _} (hk :
     (by simp_all [F, ↓theta_tripleWeil_rat_mul])
   refine (isClosed_property denseRange_polyVector ((IsLinearMap.mk' (R := ℂ) (algFormCoeff 1 ·
     <| L · · ·) ⟨by tauto, by tauto⟩).range.closed_of_finiteDimensional.preimage_of_continuous (f :=
-    fun u o y φ g ↦ strongIntegral (.prod (stdSpace ..).quotMeasure (stdSpace ..).quotMeasure)
+    fun u o y φ g ↦ ContinuousLinearMap.strongIntegral (.prod (stdSpace ..).quotMeasure (stdSpace ..).quotMeasure)
     (F o φ g) (integrated _ u (arrowTensor y)))) (fun P ↦ Submodule.mul_induction_on
     (mem_rename_range_mul (.map (·) (.map .inl (·) ∘ .swap)) (.map (·) (.map
     .inr (·))) (by simp) P) (fun _ ⟨P, p⟩ _ ⟨Q, q⟩ ↦ (hk P t).rec fun t' G ↦ (hk' (z • Q) t').imp
     fun _ H ↦ ?_) fun _ _ h ↦ by simpa using! add_mem h) u).imp fun _ h ↦ by
-    simpa [funext_iff, ← integral_const_mul, strongIntegral_apply, integral_prod, i] using! h.symm
+    simpa [funext_iff, ← integral_const_mul, ContinuousLinearMap.strongIntegral_apply, integral_prod, i] using! h.symm
   ext o y; simp; induction y <;> try simp [*]
-  simp [↓strongIntegral_apply, ↓integral_prod_symm, i, L, -θ_apply, ← H, ← G, ← integral_const_mul]
+  simp [↓ContinuousLinearMap.strongIntegral_apply, ↓integral_prod_symm, i, L, -θ_apply, ← H, ← G, ← integral_const_mul]
   congr!; rw [mul_rotate', mul_rotate, mul_rotate', mul_assoc, ← hz, arrowProduct_twistedPairWeil]
   simp [← p, ← q, arrowProduct, flipPoly, pairSign, MvPolynomial.rename_eq_aeval,
     MvPolynomial.bind₁_bind₁]; rfl

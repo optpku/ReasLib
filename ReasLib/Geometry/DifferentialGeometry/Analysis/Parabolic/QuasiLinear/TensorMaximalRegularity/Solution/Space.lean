@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Homogeneous
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
 open DifferentialGeometry.Geometry.Curvature
@@ -41,19 +48,13 @@ def homModeCoeff {a : ℝ}
     {T : ℝ}
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
     (i : TensorEigenIdx (I := I) (M := M) g r s) : timeL2 ℝ T :=
-  TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-    (f := fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-      u₀.coeff i)
-    (Continuous.continuousOn (by fun_prop))
+  heatMode T i.lambda (u₀.coeff i)
 
 def homDerivModeCoeff {a : ℝ}
     {T : ℝ}
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
     (i : TensorEigenIdx (I := I) (M := M) g r s) : timeL2 ℝ T :=
-  TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-    (f := fun t => -(TensorEigenIdx.lambda (I := I) (M := M) i) *
-      (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) * u₀.coeff i))
-    (Continuous.continuousOn (by fun_prop))
+  heatModeDeriv T i.lambda (u₀.coeff i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem homDerivModeCoeff_eq_smul
@@ -62,21 +63,7 @@ theorem homDerivModeCoeff_eq_smul
     homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i =
       (-(TensorEigenIdx.lambda (I := I) (M := M) i)) •
         homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i := by
-  refine Lp.ext ?_
-  have hderiv : ⇑(homDerivModeCoeff (I := I) (M := M) (a := a) (T := T)
-        u₀ i) =ᵐ[timeMeasure T]
-      fun t => -(TensorEigenIdx.lambda (I := I) (M := M) i) *
-        (Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) * u₀.coeff i) :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  have hmode : ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T)
-        u₀ i) =ᵐ[timeMeasure T]
-      fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-        u₀.coeff i :=
-    TimeSobolev.coeFn_ofContinuousOn _
-  have hsmul := Lp.coeFn_smul (-(TensorEigenIdx.lambda (I := I) (M := M) i))
-    (homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i)
-  filter_upwards [hderiv, hmode, hsmul] with t htderiv htmode htsmul
-  rw [htderiv, htsmul, Pi.smul_apply, htmode, smul_eq_mul]
+  exact heatModeDeriv_eq_smul T i.lambda (u₀.coeff i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_homModeCoeff_sq_le (hT : 0 ≤ T)
@@ -84,43 +71,8 @@ theorem norm_homModeCoeff_sq_le (hT : 0 ≤ T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2 ≤
       T * (u₀.coeff i) ^ 2 := by
-  rw [show homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i =
-        TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-          (f := fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-            u₀.coeff i)
-          (Continuous.continuousOn (by fun_prop)) from rfl]
-  have hbound : ‖TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-        (f := fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-          u₀.coeff i)
-        (Continuous.continuousOn (by fun_prop))‖ ≤
-      Real.sqrt T * |u₀.coeff i| := by
-    refine TimeSobolev.norm_ofContinuousOn_le_of_bound _ (fun t ht => ?_)
-    have hlam : 0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
-      tensor_lambda_nonneg (I := I) (M := M) i
-    have hexp_le : Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) ≤ 1 :=
-      Real.exp_le_one_iff.mpr (by nlinarith [ht.1])
-    have hexp_pos : 0 < Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) :=
-      Real.exp_pos _
-    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (le_of_lt hexp_pos)]
-    nlinarith [abs_nonneg (u₀.coeff i), hexp_le, hexp_pos]
-  have hsq : ‖TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-        (f := fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-          u₀.coeff i)
-        (Continuous.continuousOn (by fun_prop))‖ ^ 2 ≤
-      (Real.sqrt T * |u₀.coeff i|) ^ 2 := by
-    have hrhs_nonneg : 0 ≤ Real.sqrt T * |u₀.coeff i| :=
-      mul_nonneg (Real.sqrt_nonneg _) (abs_nonneg _)
-    nlinarith [hbound, norm_nonneg (TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-      (f := fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-        u₀.coeff i)
-      (Continuous.continuousOn (by fun_prop))), hrhs_nonneg]
-  calc ‖TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-          (f := fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-            u₀.coeff i)
-          (Continuous.continuousOn (by fun_prop))‖ ^ 2
-      ≤ (Real.sqrt T * |u₀.coeff i|) ^ 2 := hsq
-    _ = T * (u₀.coeff i) ^ 2 := by
-        rw [mul_pow, Real.sq_sqrt hT, sq_abs]
+  simpa only [Real.norm_eq_abs, sq_abs] using!
+    heatMode_norm_sq_le hT (tensor_lambda_nonneg i) (u₀.coeff i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_homModeCoeff_le (hT : 0 ≤ T)
@@ -129,29 +81,18 @@ theorem weighted_homModeCoeff_le (hT : 0 ≤ T)
     tensorSobolevWeight (I := I) (M := M) i (a + 2) *
         ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2 ≤
       T * (tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u₀.coeff i) ^ 2) := by
-  have hbase :=
-    norm_homModeCoeff_sq_le (I := I) (M := M) (a := a) (T := T) hT u₀ i
-  have hw_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (a + 2) :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2)
-  calc tensorSobolevWeight (I := I) (M := M) i (a + 2) *
-          ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2
-      ≤ tensorSobolevWeight (I := I) (M := M) i (a + 2) * (T * (u₀.coeff i) ^ 2) :=
-        mul_le_mul_of_nonneg_left hbase hw_nonneg
-    _ = T * (tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u₀.coeff i) ^ 2) := by
-        ring
+  rw [mul_left_comm T]
+  exact mul_le_mul_of_nonneg_left (norm_homModeCoeff_sq_le hT u₀ i)
+    (tensorSobolevWeight_nonneg i _)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_homModeCoeff (hT : 0 ≤ T)
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) :
     Summable (fun i => tensorSobolevWeight (I := I) (M := M) i (a + 2) *
       ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2) := by
-  have hdom : Summable (fun i => T *
-      (tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u₀.coeff i) ^ 2)) :=
-    u₀.weighted_summable.mul_left T
-  refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
-  · exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i (a + 2))
-      (sq_nonneg _)
-  · exact weighted_homModeCoeff_le (I := I) (M := M) (a := a) (T := T) hT u₀ i
+  exact Summable.of_nonneg_of_le
+    (fun i => mul_nonneg (tensorSobolevWeight_nonneg i _) (sq_nonneg _))
+    (weighted_homModeCoeff_le hT u₀) (u₀.weighted_summable.mul_left _)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem weighted_homDerivModeCoeff_le (hT : 0 ≤ T)
@@ -160,65 +101,17 @@ theorem weighted_homDerivModeCoeff_le (hT : 0 ≤ T)
     tensorSobolevWeight (I := I) (M := M) i a *
         ‖homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2 ≤
       T * (tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u₀.coeff i) ^ 2) := by
-  set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
-  have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
-  have hbase_pos : (0 : ℝ) < 1 + lam := by linarith
-  have hw_nonneg : 0 ≤ tensorSobolevWeight (I := I) (M := M) i a :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) i a
-  have hderiv_eq :=
-    homDerivModeCoeff_eq_smul (I := I) (M := M) (a := a) (T := T) u₀ i
-  have hnorm : ‖homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2 =
-      lam ^ 2 *
-        ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2 := by
-    rw [hderiv_eq, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, neg_pow,
-      neg_one_sq, one_mul]
-  have hmode :=
-    norm_homModeCoeff_sq_le (I := I) (M := M) (a := a) (T := T) hT u₀ i
-  have hweight : tensorSobolevWeight (I := I) (M := M) i a * (1 + lam) ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i (a + 2) := by
-    have hexpand : tensorSobolevWeight (I := I) (M := M) i (a + 2) =
-        (1 + lam) ^ (a + 2 : ℝ) := by rw [tensorSobolevWeight, hlam_def]
-    have hbase : tensorSobolevWeight (I := I) (M := M) i a =
-        (1 + lam) ^ (a : ℝ) := by rw [tensorSobolevWeight, hlam_def]
-    rw [hexpand, hbase, ← Real.rpow_natCast (1 + lam) 2,
-      ← Real.rpow_add hbase_pos]
-    norm_num
-  have hlam_sq_le : lam ^ 2 ≤ (1 + lam) ^ 2 := by nlinarith
-  calc tensorSobolevWeight (I := I) (M := M) i a *
-          ‖homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2
-      = tensorSobolevWeight (I := I) (M := M) i a *
-          (lam ^ 2 *
-            ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2) := by
-        rw [hnorm]
-    _ ≤ tensorSobolevWeight (I := I) (M := M) i a *
-          ((1 + lam) ^ 2 * (T * (u₀.coeff i) ^ 2)) := by
-        refine mul_le_mul_of_nonneg_left ?_ hw_nonneg
-        have hmode_nn : 0 ≤ ‖homModeCoeff (I := I) (M := M)
-            (a := a) (T := T) u₀ i‖ ^ 2 := sq_nonneg _
-        have hT_c_nn : 0 ≤ T * (u₀.coeff i) ^ 2 :=
-          mul_nonneg hT (sq_nonneg _)
-        calc lam ^ 2 *
-                ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2
-            ≤ (1 + lam) ^ 2 *
-                ‖homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2 :=
-              mul_le_mul_of_nonneg_right hlam_sq_le hmode_nn
-          _ ≤ (1 + lam) ^ 2 * (T * (u₀.coeff i) ^ 2) :=
-              mul_le_mul_of_nonneg_left hmode (sq_nonneg _)
-    _ = T * (tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u₀.coeff i) ^ 2) := by
-        rw [← hweight]; ring
+  simpa only [Real.norm_eq_abs, sq_abs] using!
+    heatModeDeriv_weighted_norm_sq_le_time hT (tensor_lambda_nonneg i) a (u₀.coeff i)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_homDerivModeCoeff (hT : 0 ≤ T)
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) :
     Summable (fun i => tensorSobolevWeight (I := I) (M := M) i a *
       ‖homDerivModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i‖ ^ 2) := by
-  have hdom : Summable (fun i => T *
-      (tensorSobolevWeight (I := I) (M := M) i (a + 2) * (u₀.coeff i) ^ 2)) :=
-    u₀.weighted_summable.mul_left T
-  refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) hdom
-  · exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i a)
-      (sq_nonneg _)
-  · exact weighted_homDerivModeCoeff_le (I := I) (M := M) (a := a) (T := T) hT u₀ i
+  exact Summable.of_nonneg_of_le
+    (fun i => mul_nonneg (tensorSobolevWeight_nonneg i _) (sq_nonneg _))
+    (weighted_homDerivModeCoeff_le hT u₀) (u₀.weighted_summable.mul_left _)
 
 def maximalRegularityHomogeneousSolutionField (a : ℝ) (T : ℝ)
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) :
@@ -352,17 +245,7 @@ theorem maximalRegularityDerivField_add (hT : 0 ≤ T)
     maximalRegularityDerivField (I := I) (M := M) a hT (f + f') =
       maximalRegularityDerivField (I := I) (M := M) a hT f +
         maximalRegularityDerivField (I := I) (M := M) a hT f' := by
-  refine timeModeCoeff_injective (I := I) (M := M) h_compact
-    (fun i => ?_)
-  rw [maximalRegularityDerivField_timeModeCoeff (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT (f + f') i,
-    timeModeCoeff_add (I := I) (M := M),
-    maximalRegularityDerivField_timeModeCoeff (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT f i,
-    maximalRegularityDerivField_timeModeCoeff (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT f' i]
-  rw [derivModeCoeff, derivModeCoeff, derivModeCoeff,
-    timeModeCoeff_add (I := I) (M := M), map_add]
+  exact map_add (maximalRegularityDerivFieldCLM a h_compact hT) f f'
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDerivField_smul (hT : 0 ≤ T)
@@ -371,15 +254,7 @@ theorem maximalRegularityDerivField_smul (hT : 0 ≤ T)
     (c : ℝ) (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularityDerivField (I := I) (M := M) a hT (c • f) =
       c • maximalRegularityDerivField (I := I) (M := M) a hT f := by
-  refine timeModeCoeff_injective (I := I) (M := M) h_compact
-    (fun i => ?_)
-  rw [maximalRegularityDerivField_timeModeCoeff (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT (c • f) i,
-    timeModeCoeff_smul (I := I) (M := M),
-    maximalRegularityDerivField_timeModeCoeff (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT f i]
-  rw [derivModeCoeff, derivModeCoeff, timeModeCoeff_smul (I := I) (M := M),
-    map_smul]
+  exact map_smul (maximalRegularityDerivFieldCLM a h_compact hT) c f
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_add (hT : 0 < T)
@@ -389,15 +264,7 @@ theorem maximalRegularityOp_add (hT : 0 < T)
     maximalRegularityOp (I := I) (M := M) a hT (f + f') =
       maximalRegularityOp (I := I) (M := M) a hT f +
         maximalRegularityOp (I := I) (M := M) a hT f' := by
-  refine TimeSobolev.timeH1.ext ?_ ?_
-  · rw [TimeSobolev.timeH1.initial_add]
-    change (0 : TensorHs (I := I) (M := M) g r s a) =
-      (0 : TensorHs (I := I) (M := M) g r s a) +
-        (0 : TensorHs (I := I) (M := M) g r s a)
-    rw [add_zero]
-  · rw [TimeSobolev.timeH1.deriv_add]
-    exact maximalRegularityDerivField_add (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT.le f f'
+  exact map_add (maximalRegularityOpCLM a h_compact hT) f f'
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_smul (hT : 0 < T)
@@ -406,14 +273,7 @@ theorem maximalRegularityOp_smul (hT : 0 < T)
     (c : ℝ) (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
     maximalRegularityOp (I := I) (M := M) a hT (c • f) =
       c • maximalRegularityOp (I := I) (M := M) a hT f := by
-  refine TimeSobolev.timeH1.ext ?_ ?_
-  · rw [TimeSobolev.timeH1.initial_smul]
-    change (0 : TensorHs (I := I) (M := M) g r s a) =
-      c • (0 : TensorHs (I := I) (M := M) g r s a)
-    rw [smul_zero]
-  · rw [TimeSobolev.timeH1.deriv_smul]
-    exact maximalRegularityDerivField_smul (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT.le c f
+  exact map_smul (maximalRegularityOpCLM a h_compact hT) c f
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_sub (hT : 0 < T)
@@ -423,10 +283,7 @@ theorem maximalRegularityOp_sub (hT : 0 < T)
     maximalRegularityOp (I := I) (M := M) a hT (f - f') =
       maximalRegularityOp (I := I) (M := M) a hT f -
         maximalRegularityOp (I := I) (M := M) a hT f' := by
-  have hadd := maximalRegularityOp_add (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT (f - f') f'
-  rw [sub_add_cancel] at hadd
-  rw [hadd, add_sub_cancel_right]
+  exact map_sub (maximalRegularityOpCLM a h_compact hT) f f'
 
 def maximalRegularityDuhamelSolutionField (a : ℝ) {T : ℝ} (hT : 0 < T)
     (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
@@ -506,6 +363,19 @@ theorem maximalRegularityDuhamelMap_timeDeriv_eq (hT : 0 < T)
   abel
 
 omit [NeZero (Module.finrank ℝ E)] in
+theorem maximalRegularityDuhamelMap_dist_le_self (hT : 0 < T)
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
+    (gforce gforce' : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
+    ‖maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce -
+        maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce'‖ ≤
+      ‖gforce - gforce'‖ := by
+  rw [maximalRegularityDuhamelMap, maximalRegularityDuhamelMap, add_sub_add_left_eq_sub,
+    ← maximalRegularityOp_sub hT h_compact gforce gforce']
+  exact maximalRegularityOp_norm_le_self h_compact hT _
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDuhamelMap_dist_le (hT : 0 < T)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
@@ -514,22 +384,20 @@ theorem maximalRegularityDuhamelMap_dist_le (hT : 0 < T)
     ‖maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce -
         maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce'‖ ≤
       2 * ‖gforce - gforce'‖ := by
-  have hdiff : maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce -
-        maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce' =
-      maximalRegularityOp (I := I) (M := M) a hT
-        (gforce - gforce') := by
-    rw [maximalRegularityOp_sub (I := I) (M := M)
-      (h_compact := h_compact) (a := a) hT gforce gforce']
-    change (maximalRegularityHomogeneous (I := I) (M := M) a T u₀ +
-          maximalRegularityOp (I := I) (M := M) a hT gforce) -
-        (maximalRegularityHomogeneous (I := I) (M := M) a T u₀ +
-          maximalRegularityOp (I := I) (M := M) a hT gforce') =
-      maximalRegularityOp (I := I) (M := M) a hT gforce -
-        maximalRegularityOp (I := I) (M := M) a hT gforce'
-    abel
-  rw [hdiff]
-  exact maximalRegularityOp_norm_le (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT (gforce - gforce')
+  exact (maximalRegularityDuhamelMap_dist_le_self hT h_compact u₀ gforce gforce').trans
+    (le_mul_of_one_le_left (norm_nonneg _) (by norm_num))
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem maximalRegularityDuhamelMap_lipschitzWith_one (hT : 0 < T)
+    (h_compact : IsCompactOperator (tensorResolventL2
+      (I := I) (M := M) g r s))
+    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2)) :
+    LipschitzWith 1 (fun gforce :
+        timeL2 (TensorHs (I := I) (M := M) g r s a) T =>
+      maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce) := by
+  refine LipschitzWith.of_dist_le_mul fun f f' => ?_
+  rw [dist_eq_norm, dist_eq_norm, NNReal.coe_one, one_mul]
+  exact maximalRegularityDuhamelMap_dist_le_self hT h_compact u₀ f f'
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDuhamelMap_lipschitzWith (hT : 0 < T)
@@ -539,12 +407,7 @@ theorem maximalRegularityDuhamelMap_lipschitzWith (hT : 0 < T)
     LipschitzWith 2 (fun gforce :
         timeL2 (TensorHs (I := I) (M := M) g r s a) T =>
       maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce) := by
-  refine LipschitzWith.of_dist_le_mul (fun gforce gforce' => ?_)
-  rw [dist_eq_norm, dist_eq_norm]
-  have h := maximalRegularityDuhamelMap_dist_le (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT u₀ gforce gforce'
-  rw [show ((2 : ℝ≥0) : ℝ) = (2 : ℝ) from by norm_num]
-  exact h
+  exact (maximalRegularityDuhamelMap_lipschitzWith_one hT h_compact u₀).weaken (by norm_num)
 
 end QuasiLinear
 end Parabolic

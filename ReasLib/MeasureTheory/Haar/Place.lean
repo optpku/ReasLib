@@ -1,3 +1,14 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Constructions.Pi
+import ReasLib.MeasureTheory.Group.Units
+import ReasLib.MeasureTheory.Integral.LIntegral
+import ReasLib.MeasureTheory.Integral.Parametric.CompactSupport
+import ReasLib.MeasureTheory.Function.LocallyIntegrable
+import ReasLib.Topology.Compactness.Image
 import ReasLib.MeasureTheory.Haar.HaarModulus
 import ReasLib.RepresentationTheory.DiscreteSeries.Bruhat.EichlerMaps
 
@@ -57,45 +68,7 @@ instance [LocallyCompactSpace A] : LocallyCompactSpace (skewAdjoint A) :=
 end
 
 variable {A} [P : Place A] {ι : Type} [Fintype ι] (u : Aˣ) (T : Matrix ι ι A) (b : skewAdjoint A)
-  (μ : Measure (ι → A)) {Z κ} [MeasurableSpace Z] {ζ : Measure Z} [Fintype κ]
-
-lemma measurableEmbedding_units_val : MeasurableEmbedding (@val A _) :=
-  continuous_val.measurableEmbedding val_injective
-
-@[fun_prop] lemma measurable_inverse : Measurable (@inverse A _) :=
-  measurableEmbedding_units_val.measurable_extend continuous_coe_inv.measurable (by simp)
-
-lemma lintegral_eq_mul_lintegral_map {f c g} (h : ζ.map f = c⁻¹ • ζ) (n : c ≠ 0 ∧ c ≠ ∞) :
-    lintegral ζ g = c * lintegral (ζ.map f) g := by simp [*, ENNReal.mul_inv_cancel_left]
-
-lemma lintegral_congr_of_ae_imp {p : Z → _} {f g} (h : ∀ᵐ x ∂ζ, p x) (k : ∀ x, p x → f x = g x) :
-    lintegral ζ f = lintegral ζ g := lintegral_congr_ae (h.mono k)
-
-lemma lintegral_le_of_ae_imp {p : Z → _} {f g} (h : ∀ᵐ x ∂ζ, p x) (k : ∀ x, p x → f x ≤ g x) :
-    lintegral ζ f ≤ lintegral ζ g := lintegral_mono_ae (h.mono k)
-
-omit [MeasureSpace A] [Place A] in
-/-- Let F ≥ 0 be jointly continuous in a skew element x of A and y in Z, vanishing for y outside
-a compact set k, and ζ finite on compact sets. Then x ↦ ∫ F(x, y) dζ(y) is finite and
-continuous. -/
-lemma continuous_lintegral_and_lt_top [TopologicalSpace Z] [T2Space Z] [BorelSpace Z]
-  [IsFiniteMeasureOnCompacts ζ] {k} {F : skewAdjoint A → Z → NNReal} (h : IsCompact k) (c :
-  Continuous ↿F) (s : ∀ x y, F x y ≠ 0 → y ∈ k) : Continuous (∫⁻ y, F · y ∂ζ) ∧ ∀ x, ∫⁻ y, F x y ∂ζ
-  < ∞ := by simpa [fun x ↦ lintegral_coe_eq_integral (μ := ζ) (F x) (HasCompactSupport.integrable
-  (.intro h (mod_cast by grind)))] using! continuous_ofReal.comp (continuousOn_univ.1
-  (continuousOn_integral_of_compact_support h (by fun_prop) (mod_cast by grind)))
-
-/-- For a place A and finite index sets ι, κ, joining two vectors is a volume-preserving map
-from A^ι × A^κ to A^(ι ⊔ κ). -/
-lemma measurePreserving_sumElim : MeasurePreserving fun p : (ι → A) × (κ → A) ↦ p.1 ⊕ᵥ p.2 :=
-  volume_measurePreserving_sumPiEquivProdPi_symm fun _ ↦ A
-
-@[fun_prop] lemma measurable_sumElim_pair : Measurable fun p : (ι → A) × (κ → A) ↦ p.1 ⊕ᵥ p.2 :=
-  measurePreserving_sumElim.1
-
-lemma measurePreserving_pair_sumElim : MeasurePreserving fun r :
-  A × A × (ι → A) ↦ ![r.1, r.2.1] ⊕ᵥ r.2.2 := (measurePreserving_sumElim.comp
-  ((volume_preserving_finTwoArrow A).symm.prod (.id _))).comp volume_preserving_prodAssoc.symm
+  (μ : Measure (ι → A)) {κ} [Fintype κ]
 
 /-- The Gram matrix of a hyperbolic plane plus the form T: block diagonal with blocks (0 1; 1 0)
 and T. -/
@@ -225,7 +198,8 @@ lemma isDisintegration_quadricMeasure (hT : Tᴴ = T) :
     √r).integrableOn_isCompact (s.image_auto (· ∘ inr)))).mono_measure (prod_restrict
         ..).ge).2))); ⟨.of_at fun _ ↦ tendsto_lintegral_filter_of_dominated_convergence _
         (.of_forall (by fun_prop)) (.of_forall B) N.ne (u.mono fun p h ↦
-        (continuous_lintegral_and_lt_top (s.image_auto (skewPart <| star τ * p.1⁻¹ʳ * · (inl 0)))
+        (continuous_lintegral_of_compact_support (μ := skewMeasure)
+          (F := fun Γ a ↦ f (flatChart T Γ (p, a))) (s.image_auto (skewPart <| star τ * p.1⁻¹ʳ * · (inl 0)))
     (c.comp (continuous_pi (by simp; continuity))) fun _ _ n ↦ ⟨_, subset_closure n, by
     simp [skewPart, flatChart, inverse_star]; grind⟩).1.tendsto _), fun _ _ ↦ N.trans_le'
     (lintegral_mono_ae (B _))⟩
@@ -238,8 +212,8 @@ lemma isDisintegration_quadricMeasure (hT : Tᴴ = T) :
     lintegral_prod_symm, lintegral_congr_of_ae_imp u] <;> try fun_prop
   rintro ⟨_, w⟩ ⟨t, rfl⟩
   erw [← lintegral_sub_right_eq_self _ (star t⁻¹ * τ * star w ⬝ᵥ T *ᵥ w),
-    lintegral_eq_mul_lintegral_map (map_mul_volume t), lintegral_map,
-    ← measurePreserving_split.lintegral_comp, lintegral_prod, lintegral_eq_mul_lintegral_map
+    lintegral_eq_mul_of_eq_inv_smul (map_mul_volume t), lintegral_map,
+    ← measurePreserving_split.lintegral_comp, lintegral_prod, lintegral_eq_mul_of_eq_inv_smul
     (map_skewMeasure_mul_unit (t⁻¹ * star t⁻¹) (star_mul_star ..)), lintegral_map] <;> first
     | fun_prop | simp [← sq, ← rpow_natCast_mul, ENNReal.mul_inv_cancel_left]
   congr! 5

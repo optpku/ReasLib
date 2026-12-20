@@ -2,12 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Restrict
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.FieldPoints
+public import ReasLib.FieldTheory.IsAlgClosed.Cardinality
+public import ReasLib.FieldTheory.Normal.Embeddings
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Field
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Comparison
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.RationalPoint
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Translation
 
 /-!

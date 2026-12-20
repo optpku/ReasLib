@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -37,6 +39,7 @@ instance homObjAdditive [MonoidalPreadditive C] (H : RightInternalHom C) (X : C)
 
 variable [MonoidalPreadditive C] (H : RightInternalHom C) (X : C)
 
+#guard_msgs(drop info) in
 #synth (H.hom.obj (op X)).Additive
 
 end CategoryTheory.RightInternalHom

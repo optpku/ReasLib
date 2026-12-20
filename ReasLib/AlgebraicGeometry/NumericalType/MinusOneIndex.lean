@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.NumericalType
-public import ReasLib.AlgebraicGeometry.NumericalType.Diagonal
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import ReasLib.LinearAlgebra.Matrix.MulVecOrder
 public import Mathlib.Data.Rat.Defs
 
 /-!

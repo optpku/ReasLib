@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Comparison
@@ -64,67 +70,29 @@ theorem RicciBackground.leastArea_le_exp_mul_leastArea
     {D : RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b)
     {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b)
-    (γ : DifferentialGeometry.Topology.freeLoop M) (hctr : ContinuousMap.Nullhomotopic γ)
-    (hlip_s : Width.IsLipschitzLoop (B.family.metric s) γ)
-    (hlip_t : Width.IsLipschitzLoop (B.family.metric t) γ) :
-    Width.leastArea (B.family.metric t) γ hctr hlip_t ≤
+    (γ : DifferentialGeometry.Topology.freeLoop M) :
+    Geometry.leastSpanningArea (B.family.metric t) γ ≤
       Real.exp (2 * B.B₀ * |t - s|) *
-        Width.leastArea (B.family.metric s) γ hctr hlip_s := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let d : ℝ := |t - s|
-  let A : ℝ := Real.exp (2 * B.B₀ * d)
-  have hA : 0 < A := by
-    exact Real.exp_pos _
-  have hAeq : (Real.exp (-B.B₀ * d)) ^ 2 = A⁻¹ := by
-    dsimp only [A]
-    rw [pow_two, ← Real.exp_add, ← Real.exp_neg]
-    congr 1
-    ring
-  have hBeq : (Real.exp (B.B₀ * d)) ^ 2 = A := by
-    dsimp only [A]
-    rw [pow_two, ← Real.exp_add]
-    congr 1
-    ring
-  have hmetric : ∀ q (v : TangentSpace I q),
-      (Real.exp (-B.B₀ * d)) ^ 2 * (B.family.metric s).inner q v v ≤
-        (B.family.metric t).inner q v v ∧
-      (B.family.metric t).inner q v v ≤
-        (Real.exp (B.B₀ * d)) ^ 2 * (B.family.metric s).inner q v v := by
-    intro q v
-    have hst' := B.inner_le_exp_mul_inner hs ht q v
-    have hts' := B.inner_le_exp_mul_inner ht hs q v
-    have hfirst : (B.family.metric s).inner q v v ≤
-        A * (B.family.metric t).inner q v v := by
-      simpa only [A, d, abs_sub_comm s t] using hst'
-    have hsecond : (B.family.metric t).inner q v v ≤
-        A * (B.family.metric s).inner q v v := by
-      exact hts'
-    have hleft : A⁻¹ * (B.family.metric s).inner q v v ≤
-        (B.family.metric t).inner q v v := by
-      exact (inv_mul_le_iff₀ hA).mpr hfirst
-    rw [hAeq, hBeq]
-    exact ⟨hleft, hsecond⟩
-  have hexp : Real.exp (-B.B₀ * d) ≤ Real.exp (B.B₀ * d) := by
-    apply Real.exp_le_exp.mpr
-    have hd : 0 ≤ B.B₀ * d := mul_nonneg B.B₀_nonneg (abs_nonneg _)
-    nlinarith
-  have hcomp := Width.leastArea_metric_comparison
-    (B.family.metric s) (B.family.metric t) (Real.exp_pos _)
-    hexp hmetric γ hctr hlip_s hlip_t
-  simpa only [hBeq, A, d] using hcomp.2
+        Geometry.leastSpanningArea (B.family.metric s) γ := by
+  let A := Real.exp (2 * B.B₀ * |t - s|)
+  have hA : 0 < A := Real.exp_pos _
+  have hlo (q : M) (v : TangentSpace I q) :
+      A⁻¹ * (B.family.metric s).inner q v v ≤ (B.family.metric t).inner q v v := by
+    apply (inv_mul_le_iff₀ hA).mpr
+    simpa only [A, abs_sub_comm s t] using B.inner_le_exp_mul_inner hs ht q v
+  exact (Geometry.leastSpanningArea_metric_bounds (B.family.metric s) (B.family.metric t)
+    (inv_pos.mpr hA) hA hlo (B.inner_le_exp_mul_inner ht hs) γ).2
 
 theorem RicciBackground.leastArea_le_exp_mul_leastArea_of_le
     {D : RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b)
     {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (hst : s ≤ t)
-    (γ : DifferentialGeometry.Topology.freeLoop M) (hctr : ContinuousMap.Nullhomotopic γ)
-    (hlip_s : Width.IsLipschitzLoop (B.family.metric s) γ)
-    (hlip_t : Width.IsLipschitzLoop (B.family.metric t) γ) :
-    Width.leastArea (B.family.metric t) γ hctr hlip_t ≤
+    (γ : DifferentialGeometry.Topology.freeLoop M) :
+    Geometry.leastSpanningArea (B.family.metric t) γ ≤
       Real.exp (2 * B.B₀ * (t - s)) *
-        Width.leastArea (B.family.metric s) γ hctr hlip_s := by
+        Geometry.leastSpanningArea (B.family.metric s) γ := by
   simpa only [abs_of_nonneg (sub_nonneg.mpr hst)] using
-    B.leastArea_le_exp_mul_leastArea hs ht γ hctr hlip_s hlip_t
+    B.leastArea_le_exp_mul_leastArea hs ht γ
 
 end
 

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,6 @@ public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Sites.LocallyConstant.Finite
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 public import Mathlib.CategoryTheory.Action.Continuous
-public import ReasLib.CategoryTheory.Sites.LocallyConstant.Pullback
 public import ReasLib.CategoryTheory.Sites.Pullback.SliceComparison
 public import Mathlib.CategoryTheory.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.EigenBasis
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
@@ -31,9 +37,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 abbrev TensorEigenIdx
     (g : SmoothRiemannianMetric I M) (r s : ℕ) : Type _ :=
-  Σ μ : TensorNonzeroResolventEigenvalue (I := I) (M := M) g r s,
-    Fin (Module.finrank ℝ
-      (tensorResolventEigenspace (I := I) (M := M) g r s μ.val))
+  TensorResolventEigenIndex (I := I) (M := M) g r s
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -81,6 +85,15 @@ noncomputable def eigenvectorResolvent
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
 
 open DifferentialGeometry.Analysis.Spectral in
+theorem TensorH1ComplToTensorL2_eigenvectorResolvent
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (i : TensorEigenIdx (I := I) g r s) :
+    TensorH1ComplToTensorL2 g r s (eigenvectorResolvent g r s i) =
+      i.fst.val • tensorResolventEigenbasisVec (tensorResolventL2_isCompactOperator g r s) i := by
+  rw [eigenvectorResolvent, ← tensorResolventL2_apply]
+  exact tensorResolventL2_apply_eigenbasisVec _ i
+
+open DifferentialGeometry.Analysis.Spectral in
 theorem eigenvector_eq_resolvent_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
@@ -90,29 +103,8 @@ theorem eigenvector_eq_resolvent_smul
       (i.fst.val)⁻¹ •
         TensorH1ComplToTensorL2 (I := I) (M := M) g r s
           (eigenvectorResolvent (I := I) (M := M) g r s i) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g r s
-    with hc_def
-  have h_mem :
-      tensorResolventEigenbasisVec (I := I) (M := M) hc i ∈
-        tensorResolventEigenspace (I := I) (M := M) g r s i.fst.val :=
-    tensorResolventEigenbasisVec_mem (I := I) (M := M) hc i
-  have h_eig :
-      tensorResolventL2 (I := I) (M := M) g r s
-          (tensorResolventEigenbasisVec (I := I) (M := M) hc i) =
-        i.fst.val • tensorResolventEigenbasisVec (I := I) (M := M) hc i :=
-    (mem_tensorResolventEigenspace_iff (I := I) (M := M) g r s i.fst.val
-      (tensorResolventEigenbasisVec (I := I) (M := M) hc i)).mp h_mem
-  have h_eig' :
-      TensorH1ComplToTensorL2 (I := I) (M := M) g r s
-          (eigenvectorResolvent (I := I) (M := M) g r s i) =
-        i.fst.val • tensorResolventEigenbasisVec (I := I) (M := M) hc i := by
-    rw [eigenvectorResolvent]
-    rw [← tensorResolventL2_apply (I := I) (M := M) g r s
-      (tensorResolventEigenbasisVec (I := I) (M := M) hc i)]
-    exact h_eig
-  have hμ_ne : i.fst.val ≠ 0 := i.fst.val_ne_zero
-  rw [h_eig', smul_smul, inv_mul_cancel₀ hμ_ne, one_smul]
+  rw [TensorH1ComplToTensorL2_eigenvectorResolvent, smul_smul,
+    inv_mul_cancel₀ i.fst.val_ne_zero, one_smul]
 
 open DifferentialGeometry.Analysis.Spectral in
 theorem eigenvector_chartComponent_eq

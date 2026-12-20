@@ -1,14 +1,18 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.SecondBianchi
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -189,7 +193,7 @@ theorem metric_scalar_at_eq_chart_ricci_sum
       g.inner x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) =
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x x i j := by
     intro i j
-    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, chartBasisVecFiber_self, chartBasisVecFiber_self]
+    rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center]
     simp only [DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
   have hinv : Tensor0SBundle.MetricInverseInBasis (I := I) g x
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (fun i j => chartInvGramMatrix (I := I) g x x i j) := by

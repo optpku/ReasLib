@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Rows.StackedDeterminants
 
 set_option autoImplicit false
@@ -30,8 +35,8 @@ of signs `blockSigns` j, acting on the positive block and trivially on the negat
 
 omit [NumberField E] in
 lemma posBlockEmb_spec k : (posBlockEmb j k τ)⁻¹.1.1 = posBlockEmb j k⁻¹ τ ∧ ↑(posBlockEmb j k τ) ∈
-  blockDiagAlg (blockSigns j) ∧ principalMinor (posBlockEmb j k τ) (blockSigns j · = 1) =
-  (k τ).1.1.det ∧ principalMinor (posBlockEmb j k τ) (blockSigns j · = -1) = 1 := by
+  blockDiagAlg (blockSigns j) ∧ principalMinor (𝕜 := ℂ) (posBlockEmb j k τ) (blockSigns j · = 1) =
+  (k τ).1.1.det ∧ principalMinor (𝕜 := ℂ) (posBlockEmb j k τ) (blockSigns j · = -1) = 1 := by
   simp [mem_blockDiagAlg, reindex_equiv j, ← principalMinor_submatrix j, principalMinor_fromBlocks]
 
 @[simp↓] lemma card_neg_blockSigns : card {i // blockSigns f i = -1} = card l := by

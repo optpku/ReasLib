@@ -1,5 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.SmoothRepresentative
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.IteratedDomain
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.Generator
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Regularity
 
@@ -19,6 +24,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Laplacian.Spectral
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Laplacian
 
@@ -37,21 +43,9 @@ theorem heatSemigroup_memWkpChart
     MemWkpChart (I := I) (M := M) k 2
       (((heatSemigroup (I := I) (M := M) g t u_0 :
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ)) := by
-  obtain ⟨u_h, hu_h_mem, hu_h_eq⟩ :=
-    heatSemigroup_mem_laplacianDomainPow_all
-      (I := I) (M := M) g ht u_0 k
-  have h_regularity :=
-    memWkpChart_two_k_of_laplacianDomainPow
-      (I := I) (M := M) g k hu_h_mem
-  have h_coe : ((H1ComplToLp (I := I) (M := M) g u_h :
-        Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) =
-      ((heatSemigroup (I := I) (M := M) g t u_0 :
-        Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) := by
-    rw [hu_h_eq]
-  rw [h_coe] at h_regularity
-  intro α
-  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.le_of_le
-    (by omega : k ≤ 2 * k) (h_regularity α)
+  rw [← H1ComplToLp_heatSemigroupExplicitLift g 0 ht u_0]
+  exact (memWkpChart_two_k_of_laplacianDomainPow g k
+    (heatSemigroupExplicitLift_mem_all g 0 k ht u_0)).le_of_le (by omega)
 
 theorem heatSemigroup_smooth_representative_of_closed
     (g : SmoothRiemannianMetric I M)
@@ -86,12 +80,12 @@ theorem heatPower_smooth_representative_of_closed
       heatSemigroup (I := I) (M := M) g (t / 2)
           (heatPower (I := I) (M := M) g k (t / 2) u_0) =
         heatPower (I := I) (M := M) g k t u_0 := by
-    have hcomp := heatSemigroup_comp_heatPower
-      (I := I) (M := M) g k (t := t / 2) hhalf (s := t / 2) hhalf.le
+    have hcomp := (resolventHilbertEigenbasisSigma g).heatSemigroup_comp_heatPower
+      (fun i => EigenIdx.lambda_nonneg i) k hhalf hhalf.le
     have happ := congrArg (fun A :
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) →L[ℝ]
           Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) => A u_0) hcomp
-    simpa [ContinuousLinearMap.comp_apply] using happ
+    simpa [ContinuousLinearMap.comp_apply] using! happ
   rw [← hfactor]
   exact hu_ae
 
@@ -145,7 +139,7 @@ theorem heatSemigroup_has_smooth_generator_representative_of_closed
       (I := I) (M := M) g 0 ht u_0
   have hdom : u_dom = heat_dom := by
     apply Subtype.ext
-    exact H1ComplToLp_injective_on_laplacianDomain
+    exact H1ComplToLp_injective
       (I := I) (M := M) g (hu_dom_lp.trans hheat_dom_lp.symm)
   have hu_laplacian :
       laplacianOp (I := I) (M := M) g u_dom =

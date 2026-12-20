@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Jet.CompactBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Locality
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Metric.IntrinsicThirdJet
@@ -61,39 +67,9 @@ theorem metricDifference_chart_derivative_uniform_bound
             (metricDifferenceCcTensor (I := I) (M := M) gBase (gSeq k))
             α (![] : Fin 0 → Fin (Module.finrank ℝ E)) Jdx) y‖ ≤ C := by
   classical
-  obtain ⟨B₀, hB₀⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 0 gBase gBase
-  obtain ⟨B₁, hB₁⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 1 gBase gBase
-  obtain ⟨B₂, hB₂⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 2 gBase gBase
-  obtain ⟨B₃, hB₃⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 3 gBase gBase
-  let BBase : ℝ := max (max B₀ B₁) (max B₂ B₃)
-  have hbase : ∀ q : ℕ, q ≤ 3 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ q gBase gBase BBase := by
-    intro q hq x hx
-    interval_cases q
-    · exact (hB₀ x hx).trans
-        ((le_max_left B₀ B₁).trans (le_max_left (max B₀ B₁) (max B₂ B₃)))
-    · exact (hB₁ x hx).trans
-        ((le_max_right B₀ B₁).trans (le_max_left (max B₀ B₁) (max B₂ B₃)))
-    · exact (hB₂ x hx).trans
-        ((le_max_left B₂ B₃).trans (le_max_right (max B₀ B₁) (max B₂ B₃)))
-    · exact (hB₃ x hx).trans
-        ((le_max_right B₂ B₃).trans (le_max_right (max B₀ B₁) (max B₂ B₃)))
-  let BAll : ℝ := max B BBase
   let gAll : Option ι → SmoothRiemannianMetric I M := fun k => k.elim gBase gSeq
-  have hAllBdd : ∀ k : Option ι, ∀ q : ℕ, q ≤ 3 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ q (gAll k) gBase BAll := by
-    intro k q hq
-    cases k with
-    | none =>
-        intro x hx
-        exact (hbase q hq x hx).trans (le_max_right B BBase)
-    | some k =>
-        intro x hx
-        exact (hbdd k q hq x hx).trans (le_max_left B BBase)
+  obtain ⟨BAll, hAllBdd⟩ :=
+    exists_metricCovDerivOrderBoundOn_with_reference isCompact_univ gBase gSeq hbdd
   have hGramPer : ∀ m : Fin 4, ∃ Cm : ℝ, 0 ≤ Cm ∧
       ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         ∀ k : Option ι, ∀ x ∈ tsupport
@@ -121,7 +97,7 @@ theorem metricDifference_chart_derivative_uniform_bound
     exact (hCGram mf α hα k x hx a c).trans
       (Finset.single_le_sum (fun q _ => hCGram_nn q) (Finset.mem_univ mf))
   have hPouPer : ∀ α : M, ∃ Cα : ℝ, 0 ≤ Cα ∧
-      ∀ l ≤ 3, ∀ y ∈ chartPouKernel (I := I) (M := M) α,
+      ∀ l ≤ 3, ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
         ‖iteratedFDeriv ℝ l
           (chartPushedRaw I α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y‖ ≤ Cα := by
@@ -129,8 +105,8 @@ theorem metricDifference_chart_derivative_uniform_bound
     exact exists_iteratedFDeriv_norm_bound_on_compactR
       (chartPushedRaw_chartAtlasPOU_contDiffOn (I := I) (M := M) α)
       (chartTargetEuclid_isOpen (I := I) (M := M) α)
-      (chartPouKernel_isCompact (I := I) (M := M) α)
-      (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α) 3
+      (chartCutoffSupport_isCompact (I := I) (M := M) α)
+      (chartCutoffSupport_subset_target (I := I) (M := M) α) 3
   choose CPou hCPou_nn hCPou using hPouPer
   let P : ℝ := ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), CPou α
   have hP_nn : 0 ≤ P := Finset.sum_nonneg fun α _ => hCPou_nn α
@@ -156,9 +132,9 @@ theorem metricDifference_chart_derivative_uniform_bound
     rw [hJdx]
     let T : SmoothCcTensor gBase 0 2 :=
       metricDifferenceCcTensor (I := I) (M := M) gBase (gSeq k)
-    by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
+    by_cases hyK : y ∈ chartCutoffSupport (I := I) (M := M) α
     · have hyT : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-        chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α hyK
+        chartCutoffSupport_subset_target (I := I) (M := M) α hyK
       set ρ : EuclN → ℝ :=
         chartPushedRaw I α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with hρ_def
@@ -210,7 +186,7 @@ theorem metricDifference_chart_derivative_uniform_bound
           rw [hraw_def, chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hz]
           rfl
         rw [(Filter.EventuallyEq.iteratedFDeriv ℝ hraw_ev m).self_of_nhds]
-        rw [chartPouKernel] at hyK
+        rw [chartCutoffSupport] at hyK
         obtain ⟨z, ⟨x, hx, hxz⟩, hzy⟩ := hyK
         have hcoord : (toEuclidean (E := E)).symm y = extChartAt I α x := by
           calc
@@ -316,9 +292,9 @@ theorem metricDifference_chart_derivative_uniform_bound
           tensorChartComp (I := I) (M := M) gBase 0 2 T α
               (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, c] =ᶠ[nhds y]
             (fun _ : EuclN => (0 : ℝ)) := by
-        have hclosed := (chartPouKernel_isCompact (I := I) (M := M) α).isClosed
+        have hclosed := (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed
         filter_upwards [hclosed.isOpen_compl.mem_nhds hyK] with z hz
-        exact tensorChartComponent_eq_zero_off_chartPouKernel
+        exact tensorChartComponent_eq_zero_off_chartCutoffSupport
           (I := I) (M := M) gBase 0 2 T α
           (![] : Fin 0 → Fin (Module.finrank ℝ E)) ![a, c] hz
       change ‖iteratedFDeriv ℝ j
@@ -361,8 +337,8 @@ theorem metricDifference_chart_sobolev_uniform_bound
   exact wkp_bdd_of_jet
     (d := Module.finrank ℝ E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
-    (chartPouKernel_isCompact (I := I) (M := M) α)
-    (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
+    (chartCutoffSupport_isCompact (I := I) (M := M) α)
+    (chartCutoffSupport_subset_target (I := I) (M := M) α)
     hp 3
     (fun w : ι × (Fin 2 → Fin (Module.finrank ℝ E)) =>
       tensorChartComp (I := I) (M := M) gBase 0 2
@@ -373,7 +349,7 @@ theorem metricDifference_chart_sobolev_uniform_bound
       α (![] : Fin 0 → Fin (Module.finrank ℝ E)) w.2)
     (fun w => by
       simpa only [tensorChartComp_def] using
-        tensorChartComponent_tsupport_subset_chartPouKernel
+        tensorChartComponent_tsupport_subset_chartCutoffSupport
           (I := I) (M := M) gBase 0 2
           (metricDifferenceCcTensor (I := I) (M := M) gBase (gSeq w.1))
           α (![] : Fin 0 → Fin (Module.finrank ℝ E)) w.2)

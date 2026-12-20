@@ -1,8 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.LocalFormula
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Global
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Localization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.DirectionalDerivative
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Basic
@@ -492,75 +498,9 @@ theorem divergence_g_with_boundary_zero
     ∀ x : M, divergenceGWithBoundary (I := I) g
       (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x = 0 := by
   intro x
-  classical
-  rw [divergence_g_with_boundary_def, localDivergenceWithin_def]
-  set y₀ : E := extChartAt I x x with hy₀_def
-  have hxsrc : x ∈ (extChartAt I x).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]
-    exact mem_chart_source H x
-  have hy₀_target : y₀ ∈ (extChartAt I x).target :=
-    (extChartAt I x).map_source hxsrc
-  have hchartCoeff_zero : ∀ z ∈ (trivializationAt E (TangentSpace I) x).baseSet,
-      ∀ i : Fin (Module.finrank ℝ E),
-        chartCoeff (I := I) x
-          (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) i z = 0 := by
-    intro z hz i
-    classical
-    set T : Bundle.Trivialization E (π E (TangentSpace I : M → Type _)) :=
-      trivializationAt E (TangentSpace I) x
-    have h0 : (T ⟨z, (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) z⟩).2 = 0 := by
-      have h := (T.linear ℝ hz).map_zero
-      change (T ⟨z, (0 : TangentSpace I z)⟩).2 = 0
-      exact h
-    unfold chartCoeff
-    rw [h0]
-    simp
-  have hchartCoeffOnE_zero : ∀ y ∈ (extChartAt I x).target,
-      ∀ i : Fin (Module.finrank ℝ E),
-        chartCoeffOnE (I := I) x
-          (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) i y = 0 := by
-    intro y hy i
-    have hsymm_source : (extChartAt I x).symm y ∈ (extChartAt I x).source :=
-      (extChartAt I x).map_target hy
-    have hsymm_chart : (extChartAt I x).symm y ∈ (chartAt H x).source := by
-      rw [extChartAt_source_eq_chartAt_source (I := I)] at hsymm_source
-      exact hsymm_source
-    have hsymm_base : (extChartAt I x).symm y ∈
-        (trivializationAt E (TangentSpace I) x).baseSet := by
-      rw [trivializationAt_baseSet_eq_chartAt_source]
-      exact hsymm_chart
-    unfold chartCoeffOnE
-    exact hchartCoeff_zero _ hsymm_base i
-  have hpartial_zero : ∀ i : Fin (Module.finrank ℝ E),
-      partialDerivWithin (E := E) (extChartAt I x).target i
-        (fun y => chartCoeffOnE (I := I) x
-          (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) i y *
-          chartDensityOnE (I := I) g x y) y₀ = 0 := by
-    intro i
-    have hcongr_zero :
-        partialDerivWithin (E := E) (extChartAt I x).target i
-          (fun y => chartCoeffOnE (I := I) x
-            (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) i y *
-            chartDensityOnE (I := I) g x y) y₀ =
-        partialDerivWithin (E := E) (extChartAt I x).target i
-          (fun _ : E => (0 : ℝ)) y₀ := by
-      refine partialDerivWithin_congr_of_eqOn_of_mem ?_ hy₀_target
-      intro y hy
-      simp only []
-      rw [hchartCoeffOnE_zero y hy i]
-      ring
-    rw [hcongr_zero]
-    unfold partialDerivWithin
-    have h_const_eq : (fun _ : E => (0 : ℝ)) = Function.const E (0 : ℝ) := rfl
-    rw [h_const_eq, fderivWithin_const]
-    rfl
-  rw [show (∑ i : Fin (Module.finrank ℝ E),
-            partialDerivWithin (E := E) (extChartAt I x).target i
-              (fun y => chartCoeffOnE (I := I) x
-                (0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) i y *
-                chartDensityOnE (I := I) g x y) y₀) = 0 from
-        Finset.sum_eq_zero (fun i _ => hpartial_zero i)]
-  rw [zero_div]
+  have h := divergence_g_with_boundary_add g 0 0 x
+  rw [zero_add] at h
+  exact (add_eq_left.mp h.symm)
 
 theorem divergence_g_with_boundary_pou_tsum (g : SmoothRiemannianMetric I M)
     (ρ : SmoothPartitionOfUnity M I M univ)

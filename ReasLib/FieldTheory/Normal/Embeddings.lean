@@ -4,103 +4,75 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/FieldTheory/Normal/Basic.lean
+  StacksCore/FieldTheory/Normal/Defs.lean
+-/
+
 module
 
 public import Mathlib.FieldTheory.Normal.Basic
-public import Mathlib.FieldTheory.Normal.Closure
-public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.FieldTheory.Galois.Basic
+import ReasLib.FieldTheory.IntermediateField.Mapping
 
-/-!
-# Embeddings and normal field extensions
-
-An algebraic extension `E/F` is normal exactly when all `F`-embeddings of `E`
-into an algebraic closure of `F` have the same image. For a tower `K ⊆ M ⊆ L`
-with `L/K` normal, the module also constructs a `K`-automorphism of `L` extending
-a given `K`-embedding of `M` into `L`.
-
-## References
-
-* The Stacks Project, [Normal extensions](https://stacks.math.columbia.edu/tag/09HQ),
-  for the characterization in terms of images.
+/-! # Normal extensions and the images of embeddings
 -/
 
 @[expose] public section
 
-universe u v w
+open IntermediateField
 
-namespace FieldExtension
+@[stacks 0BR3]
+theorem normal_iff_splits_minpoly_of_adjoin_eq_top
+    {F E : Type*} [Field F] [Field E] [Algebra F E]
+    {s : Set E} (hs : adjoin F s = ⊤) :
+    Normal F E ↔ ∀ x ∈ s, IsAlgebraic F x ∧ ((minpoly F x).map (algebraMap F E)).Splits := by
+  refine ⟨fun _ x _ ↦ ⟨Algebra.IsAlgebraic.isAlgebraic _, Normal.splits' _⟩, fun h ↦ ?_⟩
+  simp_rw [isAlgebraic_iff_isIntegral] at h
+  have : Algebra.IsAlgebraic F E :=
+    topEquiv.isAlgebraic_iff.mp <| hs ▸ isAlgebraic_adjoin <| by grind
+  exact ⟨fun x ↦ splits_of_mem_adjoin _ _ h <| by simp [hs]⟩
 
-section
+section fieldRange_of_normal
+variable {F K L : Type*} [Field F] [Field K] [Field L] [Algebra F K] [Algebra F L]
 
-variable {F : Type u} {E : Type v}
-variable [Field F] [Field E] [Algebra F E] [Algebra.IsAlgebraic F E]
+theorem AlgHom.fieldRange_eq_of_normal_extension
+    [Normal F K] (f₁ f₂ : K →ₐ[F] L) : f₁.fieldRange = f₂.fieldRange := by
+  algebraize [f₂.toRingHom]
+  let K' := f₂.fieldRange
+  let e : K ≃ₐ[F] K' := AlgEquiv.ofInjectiveField f₂
+  have : Normal F K' := e.transfer_normal.mp ‹_›
+  let f' := f₁.comp e.symm.toAlgHom
+  simpa [f', fieldRange_comp, e.symm.fieldRange_eq_top, K', ← AlgHom.fieldRange_eq_map]
+    using f'.fieldRange_of_normal
 
-/-- An algebraic extension is normal exactly when all embeddings into
-an algebraic closure have the same image intermediate field. -/
-theorem normal_iff_forall_algHom_fieldRange_eq :
-    Normal F E ↔
-      ∀ σ σ' : E →ₐ[F] AlgebraicClosure F, σ.fieldRange = σ'.fieldRange := by
-  let ι : E →ₐ[F] AlgebraicClosure F := IsAlgClosed.lift
-  let e : E ≃ₐ[F] ι.fieldRange := AlgEquiv.ofInjectiveField ι
-  constructor
-  · intro h σ σ'
-    have hι (τ : E →ₐ[F] AlgebraicClosure F) : τ.fieldRange = ι.fieldRange := by
-      -- Local instance justification (proof-local temporary data): transport normality across the chosen equivalence from `E` to its image field in the algebraic closure.
-      letI : Normal F ι.fieldRange := e.transfer_normal.1 h
-      have hcomp :
-          IntermediateField.map τ ((e.symm : ι.fieldRange →ₐ[F] E).fieldRange) =
-            (τ.comp e.symm.toAlgHom).fieldRange := by
-        simpa using AlgHom.map_fieldRange e.symm.toAlgHom τ
-      have htop : (e.symm : ι.fieldRange →ₐ[F] E).fieldRange = ⊤ :=
-        AlgEquiv.fieldRange_eq_top e.symm
-      calc
-        τ.fieldRange = IntermediateField.map τ ⊤ := AlgHom.fieldRange_eq_map τ
-        _ = IntermediateField.map τ ((e.symm : ι.fieldRange →ₐ[F] E).fieldRange) := by
-          rw [htop]
-        _ = (τ.comp e.symm.toAlgHom).fieldRange := hcomp
-        _ = ι.fieldRange := AlgHom.fieldRange_of_normal (τ.comp e.symm.toAlgHom)
-    exact (hι σ).trans (hι σ').symm
-  · intro h
-    have hfieldRange (τ : ι.fieldRange →ₐ[F] AlgebraicClosure F) :
-        τ.fieldRange = ι.fieldRange := by
-      have hcomp :
-          IntermediateField.map τ ((e : E →ₐ[F] ι.fieldRange).fieldRange) =
-            (τ.comp e.toAlgHom).fieldRange := by
-        simpa using AlgHom.map_fieldRange e.toAlgHom τ
-      have htop : (e : E →ₐ[F] ι.fieldRange).fieldRange = ⊤ := AlgEquiv.fieldRange_eq_top e
-      calc
-        τ.fieldRange = IntermediateField.map τ ⊤ := AlgHom.fieldRange_eq_map τ
-        _ = IntermediateField.map τ ((e : E →ₐ[F] ι.fieldRange).fieldRange) := by
-          rw [htop]
-        _ = (τ.comp e.toAlgHom).fieldRange := hcomp
-        _ = ι.fieldRange := h (τ.comp e.toAlgHom) ι
-    exact e.transfer_normal.2 <| IntermediateField.normal_iff_forall_fieldRange_eq.2 hfieldRange
+variable [Algebra K L] [IsScalarTower F K L]
 
-end
+theorem AlgHom.fieldRange_eq_algebraMap_of_normal
+    [Normal F K] (f : K →ₐ[F] L) : f.fieldRange = (Algebra.algHom F K L).fieldRange :=
+  f.fieldRange_eq_of_normal_extension _
 
-section
+theorem AlgHom.mem_range_of_normal
+    [Normal F K] (f : K →ₐ[F] L) (x : K) : f x ∈ Set.range (algebraMap K L) := by
+  change f x ∈ (Algebra.algHom F K L).fieldRange
+  rw [← f.fieldRange_eq_algebraMap_of_normal]
+  simp
 
-variable {K : Type u} {M : Type v} {L : Type w}
-variable [Field K] [Field M] [Field L]
-variable [Algebra K M] [Algebra K L] [Algebra M L] [IsScalarTower K M L]
+end fieldRange_of_normal
 
-/-- The canonical automorphism of a normal target extending a given map into that target. -/
-noncomputable def galExtensionOfAlgHom [Normal K L] (σ : M →ₐ[K] L) : Gal(L/K) :=
-  AlgEquiv.ofBijective (σ.liftNormal L) (AlgHom.normal_bijective K L L _)
+/-- The underlying function of `AlgEquiv.restrictNormalHom` is `σ ↦ σ.restrictNormal E`. -/
+@[simp] theorem AlgEquiv.coe_restrictNormalHom (F E K₁ : Type*) [Field F] [Field K₁] [Field E]
+    [Algebra F K₁] [Algebra F E] [Algebra E K₁] [IsScalarTower F E K₁] [Normal F E] :
+    ⇑(AlgEquiv.restrictNormalHom (F := F) (K₁ := K₁) E) = (restrictNormal · E) := rfl
 
-/-- `galExtensionOfAlgHom σ` extends `σ` along the scalar-tower map from `M` to `L`. -/
-theorem galExtensionOfAlgHom_comp [Normal K L] (σ : M →ₐ[K] L) :
-    (galExtensionOfAlgHom σ).toAlgHom.comp (IsScalarTower.toAlgHom K M L) = σ := by
+/-- Every embedding into a normal extension extends to an automorphism of that extension. -/
+theorem AlgHom.exists_aut_extension {K M L : Type*} [Field K] [Field M] [Field L]
+    [Algebra K M] [Algebra K L] [Algebra M L] [IsScalarTower K M L]
+    [Normal K L] (σ : M →ₐ[K] L) :
+    ∃ τ : Gal(L/K), τ.toAlgHom.comp (IsScalarTower.toAlgHom K M L) = σ := by
+  refine ⟨AlgEquiv.ofBijective (σ.liftNormal L) (AlgHom.normal_bijective K L L _), ?_⟩
   ext x
   exact σ.liftNormal_commutes L x
-
-/-- Every map into a normal extension extends to an automorphism of
-that normal extension. -/
-theorem existsGalExtendingAlgHom [Normal K L] (σ : M →ₐ[K] L) :
-    ∃ τ : Gal(L/K), τ.toAlgHom.comp (IsScalarTower.toAlgHom K M L) = σ :=
-  ⟨galExtensionOfAlgHom σ, galExtensionOfAlgHom_comp σ⟩
-
-end
-
-end FieldExtension

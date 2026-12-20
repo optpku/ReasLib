@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.Defs
@@ -24,6 +30,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
 open DifferentialGeometry.Analysis.HeatEquation
+open DifferentialGeometry.Analysis.Laplacian.Spectral
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -34,15 +41,13 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 private def spectralBasisFun
     (g : SmoothRiemannianMetric I M)
-    (i : Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-        Fin (Module.finrank ℝ (resolventEigenspace (I := I) (M := M) g μ.val))) :
+    (i : EigenIdx g) :
     M → ℝ :=
-  fun x => (resolventEigenbasisSigma (I := I) (M := M) g i) x
+  fun x => (resolventHilbertEigenbasisSigma (I := I) (M := M) g i) x
 
 theorem laplacianEigenfunction_smooth_representative
     (g : SmoothRiemannianMetric I M)
-    (i : Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-        Fin (Module.finrank ℝ (resolventEigenspace (I := I) (M := M) g μ.val))) :
+    (i : EigenIdx g) :
     ∃ s : SmoothScalar g,
       spectralBasisFun (I := I) (M := M) g i =ᵐ[
         riemannianVolumeMeasure (I := I) (M := M) g] s.toFun ∧
@@ -50,7 +55,7 @@ theorem laplacianEigenfunction_smooth_representative
         -(laplacianEigenvalueOf i.1.val) * s.toFun x) := by
   classical
   set μ_g : Measure M := riemannianVolumeMeasure (I := I) (M := M) g with hμ_g_def
-  set b_i : Lp ℝ 2 μ_g := resolventEigenbasisSigma (I := I) (M := M) g i with hb_i_def
+  set b_i : Lp ℝ 2 μ_g := resolventHilbertEigenbasisSigma (I := I) (M := M) g i with hb_i_def
   set lam : ℝ := laplacianEigenvalueOf i.1.val with hlam_def
   obtain ⟨u_smooth, hu_smooth_smooth, hu_smooth_ae⟩ :=
     heatSemigroup_smooth_representative_of_closed
@@ -130,7 +135,7 @@ theorem laplacianEigenfunction_smooth_representative
           H1Compl (I := I) (M := M) g) = b_i
     rw [H1ComplToLp_laplacianEigenfunction]
   have h_subtype_eq : (f_lap : H1Compl g) = (ef_lap : H1Compl g) :=
-    H1ComplToLp_injective_on_laplacianDomain (I := I) (M := M) g
+    H1ComplToLp_injective (I := I) (M := M) g
       (h_H1ComplToLp_f_lap.trans h_H1ComplToLp_ef_lap.symm)
   have h_lap_eq : f_lap = ef_lap := Subtype.ext h_subtype_eq
   have h_op_smooth :
@@ -141,7 +146,7 @@ theorem laplacianEigenfunction_smooth_representative
   have h_op_eigen :
       laplacianOp (I := I) (M := M) g ef_lap =
         -(laplacianEigenvalueOf i.1.val) •
-          resolventEigenbasisSigma (I := I) (M := M) g i :=
+          resolventHilbertEigenbasisSigma (I := I) (M := M) g i :=
     laplacianOp_laplacianEigenfunction (I := I) (M := M) g i
   have h_op_eq :
       smoothToLp (I := I) (M := M) g f_smooth -
@@ -243,13 +248,12 @@ theorem lichnerowicz_spectral_eigenvalue_ge_dim_mul_curvature_of_closed
     (h_ricci : ∀ x : M, ∀ X : TangentSpace I x,
       ((Module.finrank ℝ E : ℝ) - 1) * K * g.inner x X X ≤
         ricciTensor (I := I) g x X X)
-    (i : Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-        Fin (Module.finrank ℝ (resolventEigenspace (I := I) (M := M) g μ.val)))
+    (i : EigenIdx g)
     (ellipticity_pos : 0 < laplacianEigenvalueOf i.1.val) :
     (Module.finrank ℝ E : ℝ) * K ≤ laplacianEigenvalueOf i.1.val := by
   classical
   set μ_g : Measure M := riemannianVolumeMeasure (I := I) (M := M) g with hμ_g_def
-  set b_i : Lp ℝ 2 μ_g := resolventEigenbasisSigma (I := I) (M := M) g i with hb_i_def
+  set b_i : Lp ℝ 2 μ_g := resolventHilbertEigenbasisSigma (I := I) (M := M) g i with hb_i_def
   obtain ⟨s, h_bi_ae_f, h_eigen⟩ :=
     laplacianEigenfunction_smooth_representative
       (I := I) (M := M) g i
@@ -272,13 +276,7 @@ theorem lichnerowicz_spectral_eigenvalue_ge_dim_mul_curvature_of_closed
       rw [h_smoothToLp_eq]
     rw [h_norm_sq_eq] at h_norm_sq_b_i
     have h_b_i_norm : ‖b_i‖ = 1 := by
-      have h_onorm := resolventEigenbasisVec_orthonormal
-        (I := I) (M := M) g
-      have h_vec_eq : b_i = resolventEigenbasisVec (I := I) (M := M) g i :=
-        resolventEigenbasisSigma_eq_resolventEigenbasisVec
-          (I := I) (M := M) g i
-      rw [h_vec_eq]
-      exact h_onorm.1 i
+      exact (resolventHilbertEigenbasisSigma g).orthonormal.norm_eq_one i
     have h_b_i_norm_sq_pos : 0 < ‖b_i‖ ^ 2 := by
       rw [h_b_i_norm]; norm_num
     linarith

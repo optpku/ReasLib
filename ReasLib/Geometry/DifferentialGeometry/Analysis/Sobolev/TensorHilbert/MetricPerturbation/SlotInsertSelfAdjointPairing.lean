@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CometricSlotPairing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
@@ -46,12 +52,12 @@ theorem tensorL2Inner_operatorFieldApplication_slotInsertEndoCc_self_adjoint
     (A B : SmoothCcTensor g₀ 0 (s + 1)) :
     tensorL2Inner (I := I) (M := M) g₀ 0 (s + 1)
         (operatorFieldApply (I := I) (M := M) g₀ (s + 1) (s + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ) A).toFun
+          (slotInsertEndoCc (I := I) (M := M) g₀ s Λ) A).toFun
         B.toFun =
       tensorL2Inner (I := I) (M := M) g₀ 0 (s + 1)
         A.toFun
         (operatorFieldApply (I := I) (M := M) g₀ (s + 1) (s + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ) B).toFun := by
+          (slotInsertEndoCc (I := I) (M := M) g₀ s Λ) B).toFun := by
   classical
   refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
   simp only []
@@ -59,7 +65,7 @@ theorem tensorL2Inner_operatorFieldApplication_slotInsertEndoCc_self_adjoint
     exists_orthoFrame_basis_E (I := I) (M := M) g₀ x
   have hslotA :
       (operatorFieldApply (I := I) (M := M) g₀ (s + 1) (s + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ) A).toFun x =
+          (slotInsertEndoCc (I := I) (M := M) g₀ s Λ) A).toFun x =
         TensorRSSpace.toModel
           (show TensorRSSpace 0 (s + 1) I x from
             TensorRSSpace.ofCLM ((slotInsertEndomorphism (s + 1) 0 x (Λ x)).comp
@@ -67,7 +73,7 @@ theorem tensorL2Inner_operatorFieldApplication_slotInsertEndoCc_self_adjoint
                 A.toSection x))) := rfl
   have hslotB :
       (operatorFieldApply (I := I) (M := M) g₀ (s + 1) (s + 1)
-          (endoSlotZeroCcTensor (I := I) (M := M) g₀ s Λ) B).toFun x =
+          (slotInsertEndoCc (I := I) (M := M) g₀ s Λ) B).toFun x =
         TensorRSSpace.toModel
           (show TensorRSSpace 0 (s + 1) I x from
             TensorRSSpace.ofCLM ((slotInsertEndomorphism (s + 1) 0 x (Λ x)).comp

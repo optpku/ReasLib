@@ -1,8 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.Gaussian.HeatKernel
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+
+open Gaussian
 
 noncomputable section
 
@@ -163,95 +171,6 @@ theorem lpOpKernel_norm {K : V → F →L[ℝ] G} (hK : Integrable K)
     _ = (∫ y, ‖K y‖) * ‖u‖ := by rw [integral_mul_const]
 
 end OperatorKernel
-
-section Gaussian
-
-variable {V : Type*}
-  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-  [MeasurableSpace V] [BorelSpace V]
-  [Nontrivial V]
-
-theorem gauss_integrable {a : ℝ} (ha : 0 < a) :
-    Integrable (fun x : V => Real.exp (-a * ‖x‖ ^ 2)) := by
-  apply (integrable_fun_norm_addHaar (volume : Measure V)
-    (f := fun r : ℝ => Real.exp (-a * r ^ 2))).2
-  have h := integrableOn_rpow_mul_exp_neg_mul_sq ha
-    (s := ((Module.finrank ℝ V - 1 : ℕ) : ℝ))
-    (lt_of_lt_of_le (by norm_num) (Nat.cast_nonneg _))
-  simpa only [smul_eq_mul, Real.rpow_natCast] using h
-
-theorem gaussMoment_int (k : ℕ) {a : ℝ} (ha : 0 < a) :
-    Integrable (fun x : V => ‖x‖ ^ k * Real.exp (-a * ‖x‖ ^ 2)) := by
-  apply (integrable_fun_norm_addHaar (volume : Measure V)
-    (f := fun r : ℝ => r ^ k * Real.exp (-a * r ^ 2))).2
-  have h := integrableOn_rpow_mul_exp_neg_mul_sq ha
-    (s := ((Module.finrank ℝ V - 1 + k : ℕ) : ℝ))
-    (lt_of_lt_of_le (by norm_num) (Nat.cast_nonneg _))
-  simpa only [smul_eq_mul, Real.rpow_natCast, pow_add, mul_assoc] using h
-
-def baseHeatMass (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    : ℝ :=
-  (Real.pi / (4 : ℝ)⁻¹) ^ (Module.finrank ℝ V / 2 : ℝ)
-
-def baseHeat (x : V) : ℝ :=
-  (baseHeatMass V)⁻¹ * Real.exp (-(4 : ℝ)⁻¹ * ‖x‖ ^ 2)
-
-omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
-theorem baseHeatMass_pos : 0 < baseHeatMass V := by
-  unfold baseHeatMass
-  exact Real.rpow_pos_of_pos (div_pos Real.pi_pos (by positivity)) _
-
-omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
-theorem baseHeat_nonneg (x : V) : 0 ≤ baseHeat x := by
-  exact mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le)
-    (Real.exp_pos _).le
-
-theorem baseHeat_int : Integrable (baseHeat : V → ℝ) := by
-  unfold baseHeat
-  exact (gauss_integrable (V := V) (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)).const_mul _
-
-omit [Nontrivial V] in
-theorem integral_baseHeat : ∫ x : V, baseHeat x = 1 := by
-  unfold baseHeat
-  rw [integral_const_mul,
-    GaussianFourier.integral_rexp_neg_mul_sq_norm
-      (V := V) (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)]
-  exact inv_mul_cancel₀ (baseHeatMass_pos (V := V)).ne'
-
-def heatScale (t : ℝ) : ℝ := Real.sqrt t
-
-def heatKernel (t : ℝ) (x : V) : ℝ :=
-  ((heatScale t) ^ Module.finrank ℝ V)⁻¹ *
-    baseHeat ((heatScale t)⁻¹ • x)
-
-theorem heatScale_pos {t : ℝ} (ht : 0 < t) : 0 < heatScale t := by
-  simpa [heatScale] using Real.sqrt_pos.2 ht
-
-omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
-theorem heatKernel_nonneg {t : ℝ} (ht : 0 < t) (x : V) :
-    0 ≤ heatKernel t x := by
-  unfold heatKernel
-  exact mul_nonneg (inv_nonneg.mpr (pow_nonneg (heatScale_pos ht).le _))
-    (baseHeat_nonneg _)
-
-theorem heatKernel_int {t : ℝ} (ht : 0 < t) :
-    Integrable (heatKernel t : V → ℝ) := by
-  unfold heatKernel
-  exact (baseHeat_int (V := V)).comp_smul (inv_ne_zero (heatScale_pos ht).ne') |>.const_mul _
-
-omit [Nontrivial V] in
-theorem integral_heatKernel {t : ℝ} (ht : 0 < t) :
-    ∫ x : V, heatKernel t x = 1 := by
-  let r := heatScale t
-  have hr : 0 < r := heatScale_pos ht
-  unfold heatKernel
-  rw [integral_const_mul,
-    Measure.integral_comp_inv_smul_of_nonneg (volume : Measure V) baseHeat hr.le,
-    integral_baseHeat]
-  simp only [smul_eq_mul, mul_one]
-  exact inv_mul_cancel₀ (pow_ne_zero _ hr.ne')
-
-end Gaussian
 
 section GaussianDeriv
 
@@ -778,7 +697,7 @@ def heatLp (t : ℝ) (u : Lp F p (volume : Measure V)) :
     Lp F p (volume : Measure V) :=
   lpKernel (heatKernel t) u
 
-omit [CompleteSpace F] [Fact (p ≠ ∞)] in
+omit [CompleteSpace F] [Fact (p ≠ ∞)] [Nontrivial V] in
 theorem heatLp_contract {t : ℝ} (ht : 0 < t)
     (u : Lp F p (volume : Measure V)) :
     ‖heatLp t u‖ ≤ ‖u‖ := by

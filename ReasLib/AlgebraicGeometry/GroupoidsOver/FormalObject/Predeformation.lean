@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Category.ULift
-public import ReasLib.AlgebraicGeometry.FormalDeformation.FormalObject
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Projection
+public import ReasLib.CategoryTheory.InverseSystem.Sequential
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal
+public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Scheme
 public import ReasLib.AlgebraicGeometry.FormalSpace.AdicDiagram
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
 

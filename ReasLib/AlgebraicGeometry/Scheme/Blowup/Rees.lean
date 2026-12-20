@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Blowup.Basic
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Sections
-public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject.Pullback
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.IdealSubobject.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Presentation
 public import ReasLib.RingTheory.ReesAlgebra.BlowupChart.Localization
 public import ReasLib.RingTheory.ReesAlgebra.Grading.Decomposition

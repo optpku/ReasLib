@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.LevelGauge
 
 set_option autoImplicit false
@@ -163,7 +168,7 @@ lemma lintegral_heisenbergMeasure_le {Φ Ψ : _ → _} (u : Aˣ) (k : ∫⁻ x i
   grw [← e, mul_rotate', mul_rotate, floorModulus, mul_mul_mul_comm, mul_assoc, heisenbergMeasure,
     dite_eq_left, ← k, ← lintegral_mul_const, setLIntegral_map, ← lintegral_indicator_le,
     lintegral_map_le, ← lintegral_mul_const', lintegral_prod_le,
-    lintegral_eq_mul_lintegral_map (map_mulVec_volume _ (u.1 • 1) _), lintegral_map_le]
+    lintegral_eq_mul_of_eq_inv_smul (map_mulVec_volume _ (u.1 • 1) _), lintegral_map_le]
   gcongr; simp [↓card_succ_le_floorOf]
   choose V E using fun {t} n ↦
     mem_vecsOfSize_of_heisenbergElem (heisenbergElem_inv (T := T) ▸ (h t n).1)

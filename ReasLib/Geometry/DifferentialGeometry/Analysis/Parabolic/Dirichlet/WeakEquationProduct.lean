@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficients
 import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
@@ -535,7 +541,7 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_divergence
     hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) φ
     (hφ.of_le (by simp)) U V
   have htime : Integrable (fun p => ρ p * U p * fderiv ℝ φ p (1, 0)) ν := by
-    simpa only [ρ, densityOnEuclid, chartDensityOnE, mul_assoc] using (h₀.mono_measure hmeasure).integrable (by norm_num)
+    simpa only [ρ, mul_assoc] using! (h₀.mono_measure hmeasure).integrable (by norm_num)
   have hf : Integrable f ν :=
     ((h₀.add ((h₁.sub (memLp_finsetSum Finset.univ (fun i _ => h₂ i))).sub h₃)).mono_measure
       hmeasure).integrable (by norm_num)

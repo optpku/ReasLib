@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -144,7 +145,7 @@ theorem fenchel_orthant_differentials {n m : ℕ}
   constructor
   · ext xStar
     by_cases hx : x ∈ Set.Ici (0 : Fin n → ℝ)
-    · simp only [hx, if_pos, Set.mem_preimage, Set.mem_setOf_eq]
+    · simp only [hx, ite_eq_left, Set.mem_preimage, Set.mem_ofPred_eq]
       constructor
       · intro hsub
         change SatisfiesSubgradientInequality (fenchelPrimalTerm aStar) x
@@ -205,7 +206,7 @@ theorem fenchel_orthant_differentials {n m : ℕ}
               (((dotProduct aStar x + dotProduct xStar (z - x) : ℝ) : EReal) ≤
                 ((dotProduct aStar z : ℝ) : EReal)) from EReal.coe_le_coe_iff.mpr hre)
         · simp [fenchelPrimalTerm, extendedIndicator_of_not_mem hz]
-    · rw [if_neg hx]
+    · rw [ite_eq_right hx]
       simp only [Set.mem_preimage, Set.notMem_empty, iff_false]
       intro hsub
       change SatisfiesSubgradientInequality (fenchelPrimalTerm aStar) x
@@ -214,7 +215,7 @@ theorem fenchel_orthant_differentials {n m : ℕ}
       simp [fenchelPrimalTerm, extendedIndicator_of_not_mem hx] at h0
   · ext u
     by_cases huStar : uStar ∈ Set.Ici (0 : Fin m → ℝ)
-    · simp only [huStar, if_pos, Set.mem_preimage, Set.mem_setOf_eq]
+    · simp only [huStar, ite_eq_left, Set.mem_preimage, Set.mem_ofPred_eq]
       constructor
       · intro hsuper
         change ERealFunction.IsSupergradientAt (fenchelConstraintConjugate a) uStar
@@ -275,7 +276,7 @@ theorem fenchel_orthant_differentials {n m : ℕ}
                 (((dotProduct uStar a + dotProduct u (z - uStar) : ℝ) : EReal)) from
               EReal.coe_le_coe_iff.mpr hre)
         · simp [fenchelConstraintConjugate, extendedIndicator_of_not_mem hz]
-    · rw [if_neg huStar]
+    · rw [ite_eq_right huStar]
       simp only [Set.mem_preimage, Set.notMem_empty, iff_false]
       intro hsuper
       change ERealFunction.IsSupergradientAt (fenchelConstraintConjugate a) uStar

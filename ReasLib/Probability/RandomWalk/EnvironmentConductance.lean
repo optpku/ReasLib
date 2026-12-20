@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -87,7 +88,7 @@ theorem randomEnvironmentEdgeConductance_negSucc (W : RandomEnvironment) (n : �
     have hneg : (Int.negSucc n : ℤ) + 1 = -((n : ℤ)) := by simp
     rw [hneg]
     simp
-  rw [randomEnvironmentEdgeConductance, if_neg (by simp)]
+  rw [randomEnvironmentEdgeConductance, ite_eq_right (by simp)]
   rw [hnatAbs]
 
 /-- Ellipticity makes every bridge edge conductance strictly positive. -/
@@ -96,7 +97,7 @@ theorem randomEnvironmentEdgeConductance_pos (hW : W.IsElliptic) (x : ℤ) :
   by_cases hx : 0 ≤ x
   · -- Proof comment: on the nonnegative ray, the conductance is the inverse of a finite
     -- right-series prefix product.
-    rw [randomEnvironmentEdgeConductance, if_pos hx]
+    rw [randomEnvironmentEdgeConductance, ite_eq_left hx]
     exact (ENNReal.inv_pos).2 (randomEnvironmentRightSeriesTerm_ne_top hW x.toNat)
   · -- Proof comment: on the negative ray, first rewrite `x` as `Int.negSucc n` and then use the
     -- finite left-series normal form.
@@ -111,7 +112,7 @@ theorem randomEnvironmentEdgeConductance_ne_top (hW : W.IsElliptic) (x : ℤ) :
   by_cases hx : 0 ≤ x
   · -- Proof comment: on the nonnegative ray, finiteness of the inverse is equivalent to
     -- nonvanishing of the underlying right-series prefix product.
-    rw [randomEnvironmentEdgeConductance, if_pos hx]
+    rw [randomEnvironmentEdgeConductance, ite_eq_left hx]
     exact (ENNReal.inv_ne_top).2 (ne_of_gt (randomEnvironmentRightSeriesTerm_pos hW x.toNat))
   · -- Proof comment: on the negative ray, the same argument uses the left-series normal form.
     have hx' : x < 0 := lt_of_not_ge hx
@@ -156,7 +157,7 @@ theorem randomEnvironmentEdgeConductance_ratio
     have hratio_ne_zero : ρ[W]((0 : ℤ)) ≠ 0 := ne_of_gt (randomEnvironmentRatio_pos hW 0)
     have hratio_ne_top : ρ[W]((0 : ℤ)) ≠ ∞ := randomEnvironmentRatio_ne_top hW 0
     rw [show (0 : ℤ) - 1 = Int.negSucc 0 by decide, randomEnvironmentEdgeConductance_negSucc,
-      randomEnvironmentEdgeConductance, if_pos le_rfl]
+      randomEnvironmentEdgeConductance, ite_eq_left le_rfl]
     simpa [randomEnvironmentLeftSeriesTerm, randomEnvironmentRightSeriesTerm] using
       (ENNReal.mul_inv_cancel hratio_ne_zero hratio_ne_top).symm
   · by_cases hxpos : 0 < x
@@ -173,8 +174,8 @@ theorem randomEnvironmentEdgeConductance_ratio
         randomEnvironmentRatio_ne_top hW ((n : ℤ) + 1)
       have hxminus : ((n : ℤ) + 1) - 1 = n := by omega
       rw [hxminus, randomEnvironmentEdgeConductance,
-        if_pos (show 0 ≤ (n : ℤ) by exact_mod_cast Nat.zero_le n)]
-      rw [randomEnvironmentEdgeConductance, if_pos (show 0 ≤ (n : ℤ) + 1 by positivity)]
+        ite_eq_left (show 0 ≤ (n : ℤ) by exact_mod_cast Nat.zero_le n)]
+      rw [randomEnvironmentEdgeConductance, ite_eq_left (show 0 ≤ (n : ℤ) + 1 by positivity)]
       calc
         (randomEnvironmentRightSeriesTerm W n)⁻¹
             = (randomEnvironmentRightSeriesTerm W n)⁻¹ *
@@ -263,7 +264,7 @@ theorem randomEnvironmentTransitionMatrix_eq_conductanceTransitionMatrix
         _ = randomEnvironmentEdgeConductance W x := by
               rw [hsum, one_mul]
     rw [randomEnvironmentTransitionMatrix_right, conductanceTransitionMatrix_apply,
-      randomEnvironmentConductance, if_pos rfl]
+      randomEnvironmentConductance, ite_eq_left rfl]
     have hdiv :
         randomEnvironmentEdgeConductance W x /
             conductance (randomEnvironmentConductance W) x =
@@ -320,7 +321,7 @@ theorem randomEnvironmentTransitionMatrix_eq_conductanceTransitionMatrix
           _ = randomEnvironmentEdgeConductance W (x - 1) := by
                 rw [randomEnvironmentEdgeConductance_ratio hW x]
       rw [randomEnvironmentTransitionMatrix_left, conductanceTransitionMatrix_apply,
-        randomEnvironmentConductance, if_neg hy_right]
+        randomEnvironmentConductance, ite_eq_right hy_right]
       have hdiv :
           randomEnvironmentEdgeConductance W (x - 1) /
               conductance (randomEnvironmentConductance W) x =
@@ -344,15 +345,15 @@ theorem randomEnvironmentConductance_symmetric (W : RandomEnvironment) (x y : �
       omega
     have hyx_left : x = y - 1 := by
       omega
-    rw [randomEnvironmentConductance, if_pos hy_right]
-    rw [randomEnvironmentConductance, if_neg hyx_right, if_pos hyx_left]
+    rw [randomEnvironmentConductance, ite_eq_left hy_right]
+    rw [randomEnvironmentConductance, ite_eq_right hyx_right, ite_eq_left hyx_left]
     simpa [hy_right]
   · by_cases hy_left : y = x - 1
     · -- Proof comment: if `y = x - 1`, the reverse edge is the right-neighbor branch at `y`.
       have hyx_right : x = y + 1 := by
         omega
-      rw [randomEnvironmentConductance, if_neg hy_right, if_pos hy_left]
-      rw [randomEnvironmentConductance, if_pos hyx_right]
+      rw [randomEnvironmentConductance, ite_eq_right hy_right, ite_eq_left hy_left]
+      rw [randomEnvironmentConductance, ite_eq_left hyx_right]
       simpa [hy_left]
     · -- Proof comment: away from nearest neighbors, both directed edge weights vanish.
       have hyx_right : x ≠ y + 1 := by
@@ -361,8 +362,8 @@ theorem randomEnvironmentConductance_symmetric (W : RandomEnvironment) (x y : �
       have hyx_left : x ≠ y - 1 := by
         intro hyx_left
         exact hy_right (by omega)
-      rw [randomEnvironmentConductance, if_neg hy_right, if_neg hy_left]
-      rw [randomEnvironmentConductance, if_neg hyx_right, if_neg hyx_left]
+      rw [randomEnvironmentConductance, ite_eq_right hy_right, ite_eq_right hy_left]
+      rw [randomEnvironmentConductance, ite_eq_right hyx_right, ite_eq_right hyx_left]
 
 /-- Every row weight of the bridge conductance network is positive in an
 elliptic environment. -/

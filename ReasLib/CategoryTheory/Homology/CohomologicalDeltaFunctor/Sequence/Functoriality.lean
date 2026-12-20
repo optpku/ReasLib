@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,7 +11,6 @@ module
 public import ReasLib.CategoryTheory.Homology.CohomologicalDeltaFunctor.Category
 
 public import ReasLib.CategoryTheory.Homology.CohomologicalDeltaFunctor.Sequence.Naturality
-public import ReasLib.CategoryTheory.Homology.CohomologicalDeltaFunctor.Sequence.Model.Computation
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

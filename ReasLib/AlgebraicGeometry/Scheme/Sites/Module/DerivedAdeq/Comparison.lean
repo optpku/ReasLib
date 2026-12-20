@@ -2,15 +2,22 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Flat
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Comparison
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ringed
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.Adequacy.UniverseLift
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.Algebra.Category.CommRingCat.Colimits
+public import Mathlib.Algebra.Category.ModuleCat.Ulift
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.ChosenPresentation.Standard
+public import ReasLib.CategoryTheory.Sites.Family.Covering
+public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Adequacy
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.AffineEvaluation
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Universe

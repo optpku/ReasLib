@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -11,15 +18,14 @@ public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Functors
 /-!
 # Natural transformations between filtration-stage functors
 
-The stage comparisons and stage-to-underlying inclusions are already natural transformations on
-filtered objects.  This leaf maps those owners degreewise to arbitrary homological-complex shapes,
-so downstream constructions can whisker and compose them without rebuilding naturality from their
-components.
+The stages of a filtered complex form a diagram indexed by the opposite order on
+the integers. The inclusions give a natural transformation to the constant diagram
+on the underlying complex.
 -/
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory CategoryTheory.Limits Opposite
 
 noncomputable section
 
@@ -30,30 +36,37 @@ namespace CategoryTheory.HomologicalComplex.Filtered.Stage
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 variable {ι : Type w} {c : ComplexShape ι}
 
-/-- The natural comparison from the `q`-th stage complex to the `p`-th stage complex for
-`p ≤ q`. -/
-@[stacks 012C "natural transformation between filtered stages"]
-abbrev comparisonNatTrans {p q : ℤ} (hpq : p ≤ q) :
-    (functor (C := C) (c := c) q) ⟶ functor p :=
-  NatTrans.mapHomologicalComplex (DecreasingFilteredObject.Stage.mapOfLE hpq) c
+/-- Stages form a diagram of functors on filtered complexes of any shape. -/
+def diagram :
+    ℤᵒᵖ ⥤ HomologicalComplex (FilteredObject C ℤᵒᵖ) c ⥤ HomologicalComplex C c where
+  obj i := functor i.unop
+  map f := comparisonNatTrans (leOfHom f.unop)
+  map_id i := by
+    apply NatTrans.ext
+    funext K
+    exact comparison_refl K i.unop
+  map_comp {i j k} f g := by
+    apply NatTrans.ext
+    funext K
+    exact (comparison_comp K (leOfHom g.unop) (leOfHom f.unop)).symm
 
-/-- A component of the stage-comparison natural transformation is the canonical stage
-comparison. -/
-@[simp, stacks 012C "component of the filtered-stage comparison"]
-theorem comparisonNatTrans_app {p q : ℤ} (hpq : p ≤ q)
-    (K : HomologicalComplex (DecreasingFilteredObject C) c) :
-    (comparisonNatTrans (c := c) hpq).app K = comparison K hpq := rfl
+/-- Stage inclusions give a natural transformation to the constant diagram. -/
+def inclusions :
+    diagram (C := C) (c := c) ⟶ (Functor.const ℤᵒᵖ).obj underlyingFunctor where
+  app i := inclusionNatTrans i.unop
+  naturality _ _ f := by
+    apply NatTrans.ext
+    funext K
+    exact (comparison_comp_inclusion K (leOfHom f.unop)).trans (Category.comp_id _).symm
 
-/-- The natural inclusion of the `p`-th stage complex into the underlying complex. -/
-@[stacks 012C "natural transformation from a filtered stage to the underlying complex"]
-abbrev inclusionNatTrans (p : ℤ) :
-    (functor (C := C) (c := c) p) ⟶ underlyingFunctor :=
-  NatTrans.mapHomologicalComplex (DecreasingFilteredObject.Stage.toForget p) c
+@[simp]
+lemma diagram_map_app {p q : ℤ} (h : p ≤ q)
+    (K : HomologicalComplex (FilteredObject C ℤᵒᵖ) c) :
+    (diagram.map (opHomOfLE h)).app K = comparison K h := rfl
 
-/-- A component of the stage-inclusion natural transformation is the canonical inclusion. -/
-@[simp, stacks 012C "component of the filtered-stage inclusion"]
-theorem inclusionNatTrans_app (p : ℤ)
-    (K : HomologicalComplex (DecreasingFilteredObject C) c) :
-    (inclusionNatTrans (c := c) p).app K = inclusion K p := rfl
+@[simp]
+lemma inclusions_app_app (i : ℤᵒᵖ)
+    (K : HomologicalComplex (FilteredObject C ℤᵒᵖ) c) :
+    (inclusions.app i).app K = inclusion K i.unop := rfl
 
 end CategoryTheory.HomologicalComplex.Filtered.Stage

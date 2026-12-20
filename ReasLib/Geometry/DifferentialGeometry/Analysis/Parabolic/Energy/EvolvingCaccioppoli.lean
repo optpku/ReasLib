@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Energy.Caccioppoli
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingMass
 
@@ -298,16 +305,16 @@ theorem timeCutoff_caccioppoli_evolving_rhs_le
           (gradientFun (I := I) (g s) cutoff x)
           (gradientFun (I := I) (g s) cutoff x) ≤
         K * outer x ^ 2)
-    (hderiv_le : ∀ s ∈ Icc a t₁, timeCutoffDeriv a t₀ s ≤ D)
+    (hderiv_le : ∀ s ∈ Icc a t₁, Real.smoothPulse a t₀ s ≤ D)
     (htrace : ∀ s ∈ Icc a t₁, ∀ x : M,
       traceTimeDerivMetric (I := I) g s x ≤ B)
     (houterMass_le :
       (∫ s in a..t₁,
         evolvingLocalizedL2Mass (I := I) (M := M) g outer u s) ≤ L) :
     (∫ s in a..t,
-      timeCutoffDeriv a t₀ s *
+      Real.smoothPulse a t₀ s *
           evolvingLocalizedL2Mass (I := I) (M := M) g cutoff u s +
-        timeCutoff a t₀ s *
+        Real.smoothStep a t₀ s *
           (4 * evolvingCutoffGradientError
               (I := I) (M := M) g cutoff u s +
             evolvingLocalizedVolumeDistortion
@@ -322,8 +329,8 @@ theorem timeCutoff_caccioppoli_evolving_rhs_le
   let outerMass : ℝ → ℝ :=
     evolvingLocalizedL2Mass (I := I) (M := M) g outer u
   let lhs : ℝ → ℝ := fun s =>
-    timeCutoffDeriv a t₀ s * mass s +
-      timeCutoff a t₀ s * (4 * error s + distortion s)
+    Real.smoothPulse a t₀ s * mass s +
+      Real.smoothStep a t₀ s * (4 * error s + distortion s)
   let coefficient : ℝ := D + 4 * K + (1 / 2) * B
   have hat : a ≤ t := hat₀.le.trans ht₀t
   have hat₁ : a ≤ t₁ := hat.trans htt₁
@@ -345,9 +352,9 @@ theorem timeCutoff_caccioppoli_evolving_rhs_le
   have hlhs_cont : ContinuousOn lhs (Icc a t) := by
     have hsubset : Icc a t ⊆ Icc a t₁ := fun s hs =>
       ⟨hs.1, hs.2.trans htt₁⟩
-    exact ((contDiff_timeCutoffDeriv a t₀).continuous.continuousOn.mul
+    exact ((Real.smoothPulse.contDiff a t₀).continuous.continuousOn.mul
       (hmass_cont.mono hsubset)).add
-        ((contDiff_timeCutoff a t₀).continuous.continuousOn.mul
+        ((Real.smoothStep.contDiff a t₀).continuous.continuousOn.mul
           ((continuousOn_const.mul (herror_cont.mono hsubset)).add
             (hdistortion_cont.mono hsubset)))
   have houter_int : IntervalIntegrable outerMass volume a t₁ := by
@@ -384,16 +391,16 @@ theorem timeCutoff_caccioppoli_evolving_rhs_le
         hcutoff.continuous
         (hu.comp (contMDiff_const.prodMk contMDiff_id)).continuous
         (htrace s hs')
-    have htime := timeCutoff_mem_Icc a t₀ s
-    have htime_term : timeCutoffDeriv a t₀ s * mass s ≤ D * outerMass s := by
+    have htime := Real.smoothStep.mem_Icc a t₀ s
+    have htime_term : Real.smoothPulse a t₀ s * mass s ≤ D * outerMass s := by
       calc
-        timeCutoffDeriv a t₀ s * mass s ≤ D * mass s :=
+        Real.smoothPulse a t₀ s * mass s ≤ D * mass s :=
           mul_le_mul_of_nonneg_right (hderiv_le s hs') hmass_nonneg
         _ ≤ D * outerMass s := mul_le_mul_of_nonneg_left hmass_le hD
-    have herror_term : timeCutoff a t₀ s * (4 * error s) ≤
+    have herror_term : Real.smoothStep a t₀ s * (4 * error s) ≤
         4 * K * outerMass s := by
       calc
-        timeCutoff a t₀ s * (4 * error s) ≤ 1 * (4 * error s) :=
+        Real.smoothStep a t₀ s * (4 * error s) ≤ 1 * (4 * error s) :=
           mul_le_mul_of_nonneg_right htime.2
             (mul_nonneg (by norm_num)
               (evolvingCutoffGradientError_nonneg
@@ -402,13 +409,13 @@ theorem timeCutoff_caccioppoli_evolving_rhs_le
         _ ≤ 4 * (K * outerMass s) :=
           mul_le_mul_of_nonneg_left herror_le (by norm_num)
         _ = 4 * K * outerMass s := by ring
-    have hdistortion_term : timeCutoff a t₀ s * distortion s ≤
+    have hdistortion_term : Real.smoothStep a t₀ s * distortion s ≤
         (1 / 2) * B * outerMass s := by
       calc
-        timeCutoff a t₀ s * distortion s ≤
-            timeCutoff a t₀ s * ((1 / 2) * B * mass s) :=
+        Real.smoothStep a t₀ s * distortion s ≤
+            Real.smoothStep a t₀ s * ((1 / 2) * B * mass s) :=
           mul_le_mul_of_nonneg_left hdistortion_le htime.1
-        _ ≤ timeCutoff a t₀ s * ((1 / 2) * B * outerMass s) :=
+        _ ≤ Real.smoothStep a t₀ s * ((1 / 2) * B * outerMass s) :=
           mul_le_mul_of_nonneg_left
             (mul_le_mul_of_nonneg_left hmass_le
               (mul_nonneg (by norm_num) hB)) htime.1

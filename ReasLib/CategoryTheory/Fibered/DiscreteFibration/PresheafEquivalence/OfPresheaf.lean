@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Fibered.InSets.Bicategory
-public import ReasLib.CategoryTheory.Fibered.InSets.Hom
+public import ReasLib.CategoryTheory.Fibered.InSets.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.InSets.Hom.Equivalence
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.FullSubbicategory
 public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Elements
 import Mathlib.Tactic.CrossRefAttribute

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -91,7 +92,7 @@ theorem mem_perturbedFeasibleSet_iff {n m r : ℕ}
       x ∈ P.constraintSet ∧
         (∀ i : Fin r, P.inequalityConstraint i x ≤ P.inequalityMultipliers u i) ∧
         (∀ j : Fin (m - r), P.equalityConstraint j x = P.equalityMultipliers u j) := by
-  simp only [feasibleSet, Set.mem_setOf_eq, perturbedProblem, sub_nonpos, sub_eq_zero]
+  simp only [feasibleSet, Set.mem_ofPred_eq, perturbedProblem, sub_nonpos, sub_eq_zero]
 
 /-- The perturbation function of an ordinary convex program `(P)` sends a
 perturbation vector `u = (v₁, …, vₘ)` to the optimal value of the perturbed problem `(P_u)`,

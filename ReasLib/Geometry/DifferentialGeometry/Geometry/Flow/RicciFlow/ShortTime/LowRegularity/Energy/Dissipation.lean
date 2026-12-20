@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.SecondOrderSobolevBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 
 noncomputable section
@@ -17,7 +24,7 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
 open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApplication_h2_h3_h1 ccTensorToHs ccTensorToHs_add deTurckSmoothRemainder
+  (exists_ccTensorToHs_operatorFieldApply_iteratedCovGrad_le ccTensorToHs ccTensorToHs_add deTurckSmoothRemainder
     hsJet_le hs_le_jet)
 
 variable
@@ -66,7 +73,9 @@ theorem n_diff_h1_rung
             C₀ * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by
   classical
   obtain ⟨ρ2, Cc2, hρ2, hCc2, hc2⟩ := exists_lowerScaleSecondOrderCoefficient_smallPerturbation_secondOrder_bound (I := I) (M := M) hDim g₀
-  obtain ⟨Capp, hCapp, happ⟩ := operatorFieldApplication_h2_h3_h1 (I := I) (M := M) hDim g₀ 2 2
+  obtain ⟨Capp, hCapp, happ⟩ :=
+    exists_ccTensorToHs_operatorFieldApply_iteratedCovGrad_le hDim g₀ 2 2 2 1
+      (σ := 3) (τ := 1) (by decide) (by norm_num) (by norm_num)
   obtain ⟨_, _, hsplit⟩ := lowData_split (I := I) (M := M) g₀ g₀
   obtain ⟨Ka1, hKa1, hcoef⟩ := exists_lowerScaleAction_coefficient_bound (I := I) (M := M) hDim g₀
   obtain ⟨Ca1, hCa1, ha1⟩ := exists_lowerScaleFirstOrderAction_secondToFirstOrder_bound (I := I) (M := M) hDim g₀
@@ -99,7 +108,7 @@ theorem n_diff_h1_rung
     norm_nonneg _
   have hN3 : (0 : ℝ) ≤ ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ :=
     norm_nonneg _
-  obtain ⟨A, hsplitA, hc2pt, hc2jet, hcoefT⟩ :
+  obtain ⟨A, hsplitA, _, hc2jet, hcoefT⟩ :
       ∃ A : LowerScaleActionCoefficients g₀,
         deTurckSmoothRemainder (I := I) g₀ g₀ T
               (lt_of_le_of_lt hδ_le (by norm_num)) hδ -
@@ -126,8 +135,8 @@ theorem n_diff_h1_rung
           (A.secondOrderAction (I := I) (M := M) T)‖ ≤
         Capp * Cc2 * ρ *
           ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) T‖ := by
-    have hb := happ A.secondOrderCoefficient T (Cc2 * ρ) (mul_nonneg hCc2 hρpos.le) hc2pt
-      (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hc2jet)
+    have hb := happ A.secondOrderCoefficient T (Cc2 * ρ)
+      (mul_nonneg hCc2 hρpos.le) hc2jet
     calc
       ‖ccTensorToHs (I := I) (M := M) g₀ 2 (1 : ℝ)
           (A.secondOrderAction (I := I) (M := M) T)‖ ≤

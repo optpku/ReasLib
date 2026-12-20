@@ -2,253 +2,758 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
-module
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+-/
 
-public import ReasLib.RingTheory.Algebra.Tower
-public import ReasLib.RingTheory.Algebra.TensorProduct
-public import ReasLib.RingTheory.CohenMacaulay.Module
-public import ReasLib.RingTheory.CohenMacaulay.Module.AssociatedPrime
-public import ReasLib.RingTheory.CohenMacaulay.Module.Dimension
-public import ReasLib.RingTheory.CohenMacaulay.Module.Local
-public import ReasLib.RingTheory.CohenMacaulay.Module.Polynomial
-public import ReasLib.RingTheory.CohenMacaulay.Module.PrimeChain
-public import ReasLib.RingTheory.CohenMacaulay.Module.Quotient
-public import ReasLib.RingTheory.CohenMacaulay.Module.RegularSequence
-public import ReasLib.RingTheory.CohenMacaulay.Locus
-public import ReasLib.RingTheory.CohenMacaulay.Fiber
-public import ReasLib.RingTheory.CohenMacaulay.Maximal
-public import ReasLib.RingTheory.CohenMacaulay.Ring
-public import ReasLib.RingTheory.CohenMacaulay.DimensionStrata
-public import ReasLib.RingTheory.CohenMacaulay.Polynomial
-public import ReasLib.RingTheory.CohenMacaulay.TensorProduct.FieldExtension
-public import ReasLib.RingTheory.CohenMacaulay.FlatLocal
-public import ReasLib.RingTheory.CohenMacaulay.Regular
-public import ReasLib.RingTheory.CohenMacaulay.RegularSequence
-public import ReasLib.RingTheory.CohenMacaulay.Local
-public import ReasLib.RingTheory.CohenMacaulay.Catenary
-public import ReasLib.RingTheory.CohenMacaulay.SerreCondition
-public import ReasLib.RingTheory.Coherent
-public import ReasLib.RingTheory.Catenary
-public import ReasLib.RingTheory.CompleteIntersection
-public import ReasLib.RingTheory.Completion
-public import ReasLib.RingTheory.Depth
-public import ReasLib.RingTheory.Depth.Equiv
-public import ReasLib.RingTheory.Depth.Exact
-public import ReasLib.RingTheory.Depth.LinearMap
-public import ReasLib.RingTheory.Depth.CohenMacaulay
-public import ReasLib.RingTheory.Depth.CohenMacaulay.Syzygy
-public import ReasLib.RingTheory.DirectLimit
-public import ReasLib.RingTheory.Module.Support
-public import ReasLib.RingTheory.DiscreteValuationRing.Extension
-public import ReasLib.RingTheory.DividedPowers
-public import ReasLib.RingTheory.Extension.Equiv
-public import ReasLib.RingTheory.Extension.FirstOrder
-public import ReasLib.RingTheory.Extension.FirstOrder.BaseChange
-public import ReasLib.RingTheory.Extension.FirstOrder.Comparison
-public import ReasLib.RingTheory.Extension.FirstOrder.Localization
-public import ReasLib.RingTheory.Extension.FirstOrder.Quotient
-public import ReasLib.RingTheory.Extension.FirstOrder.SelfPresentation
-public import ReasLib.RingTheory.Extension.FirstOrder.Unramified
-public import ReasLib.RingTheory.Extension.Localization
-public import ReasLib.RingTheory.Extension.Quotient
-public import ReasLib.RingTheory.Extension.SectionQuotient
-public import ReasLib.RingTheory.Extension.SectionQuotient.Conormal
-public import ReasLib.RingTheory.Extension.Presentation.Jacobian.LeftInverse
-public import ReasLib.RingTheory.Extension.Presentation.Jacobian.Submersive
-public import ReasLib.RingTheory.Flatness.LocallyFree
-public import ReasLib.RingTheory.Flatness.LocalCriterion
-public import ReasLib.RingTheory.FiniteFree
-public import ReasLib.RingTheory.FiniteType.Transport
-public import ReasLib.RingTheory.Finiteness.FaithfullyFlat
-public import ReasLib.RingTheory.Finiteness.Projective
-public import ReasLib.RingTheory.Flatness.MittagLeffler.Properties
-public import ReasLib.RingTheory.FittingIdeal
-public import ReasLib.RingTheory.Ideal.FiniteGeneration.Family
-public import ReasLib.RingTheory.GlobalDimension.Basic
-public import ReasLib.RingTheory.GlobalDimension.Localization
-public import ReasLib.RingTheory.GlobalDimension.RegularLocal
-public import ReasLib.RingTheory.GradedAlgebra
-public import ReasLib.RingTheory.Henselian.Equiv
-public import ReasLib.RingTheory.Henselian.FiniteEtale
-public import ReasLib.RingTheory.Henselian.Henselization
-public import ReasLib.RingTheory.Henselian.Henselization.BaseChange.AtPrime
-public import ReasLib.RingTheory.Henselian.Henselization.Comparison
-public import ReasLib.RingTheory.Henselian.Henselization.Presentation.PointedEtale
-public import ReasLib.RingTheory.Henselian.KrullDimension
-public import ReasLib.RingTheory.Henselian.Quotient
-public import ReasLib.RingTheory.Henselian.Henselization.Quotient
-public import ReasLib.RingTheory.Henselian.Flat
-public import ReasLib.RingTheory.Henselian.PairHenselization
-public import ReasLib.RingTheory.Henselian.StrictHenselian
-public import ReasLib.RingTheory.Henselian.StrictHenselian.Quotient
-public import ReasLib.RingTheory.Henselian.StrictHenselization
-public import ReasLib.RingTheory.Henselian.StrictHenselization.ResidueCoordinate
-public import ReasLib.RingTheory.Henselian.StrictHenselization.Presentation.PointedEtale
-public import ReasLib.RingTheory.Henselian.StrictHenselization.BaseChange.AtPrime
-public import ReasLib.RingTheory.Henselian.StrictHenselization.BaseChange.Tensor
-public import ReasLib.RingTheory.Henselian.StrictHenselization.BaseChange.AtPrime.Tensor
-public import ReasLib.RingTheory.Henselian.StrictHenselization.Comparison
-public import ReasLib.RingTheory.Henselian.StrictHenselization.Quotient
-public import ReasLib.RingTheory.Ideal.Adic.SeparatedQuotient
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.Basic
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.DegreeZero
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.DegreeZeroModule
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.Functoriality
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.Generation
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.Hilbert
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.Module
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.Presentation
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.StageClass
-public import ReasLib.RingTheory.Ideal.AssociatedPrime
-public import ReasLib.RingTheory.Ideal.Cotangent.Equiv
-public import ReasLib.RingTheory.Ideal.Cotangent.Generation
-public import ReasLib.RingTheory.Ideal.Cotangent.Localization
-public import ReasLib.RingTheory.Ideal.Cotangent.RegularSequence
-public import ReasLib.RingTheory.Ideal.IdempotentLifting
-public import ReasLib.RingTheory.Ideal.KoszulRegular
-public import ReasLib.RingTheory.Ideal.KoszulRegular.Equiv
-public import ReasLib.RingTheory.Ideal.KoszulRegular.FaithfullyFlat
-public import ReasLib.RingTheory.Ideal.Cotangent.KaehlerFiber
-public import ReasLib.RingTheory.Ideal.LocalGeneration
-public import ReasLib.RingTheory.Ideal.LocallyNilpotent
-public import ReasLib.RingTheory.Ideal.Map.Flat
-public import ReasLib.RingTheory.Ideal.Map.Restriction
-public import ReasLib.RingTheory.Ideal.Module
-public import ReasLib.RingTheory.Ideal.MinimalPrime
-public import ReasLib.RingTheory.Ideal.Nakayama
-public import ReasLib.RingTheory.Ideal.OfDefinition
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.Finiteness
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.Polynomial
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.Degree
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.FiniteColength
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.Exact
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.Comparison
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.Dimension
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.Multiplicity
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.MinimalPrime
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.SupportDim
-public import ReasLib.RingTheory.Ideal.Principal
-public import ReasLib.RingTheory.Ideal.Regularity
-public import ReasLib.RingTheory.Ideal.Regularity.FaithfullyFlat
-public import ReasLib.RingTheory.Ideal.Regularity.ProjectiveDimension
-public import ReasLib.RingTheory.Ideal.Regularity.Flat
-public import ReasLib.RingTheory.Ideal.SymbolicPower
-public import ReasLib.RingTheory.Ideal.ResidueField.Quotient
-public import ReasLib.RingTheory.Ideal.QuasiRegular
-public import ReasLib.RingTheory.Ideal.QuasiRegular.Cotangent
-public import ReasLib.RingTheory.Ideal.QuasiRegular.FaithfullyFlat
-public import ReasLib.RingTheory.Ideal.Quotient.Head
-public import ReasLib.RingTheory.Ideal.Quotient.List
-public import ReasLib.RingTheory.Ideal.Quotient
-public import ReasLib.RingTheory.Kaehler.BaseChange
-public import ReasLib.RingTheory.Kaehler.CharP
-public import ReasLib.RingTheory.Kaehler.Fiber
-public import ReasLib.RingTheory.Kaehler.Quotient
-public import ReasLib.RingTheory.Kaehler.Quotient.Pow
-public import ReasLib.RingTheory.KrullDimension.DimensionLEOne
-public import ReasLib.RingTheory.KrullDimension.AtPrime
-public import ReasLib.RingTheory.KrullDimension.FiniteType
-public import ReasLib.RingTheory.KrullDimension.FiniteType.DimensionFormula
-public import ReasLib.RingTheory.KrullDimension.FiniteType.Local
-public import ReasLib.RingTheory.KrullDimension.FiniteType.ResidueField
-public import ReasLib.RingTheory.Localization.TotalQuotient.Algebra
-public import ReasLib.RingTheory.KrullDimension.Polynomial
-public import ReasLib.RingTheory.KrullDimension.BaseChange
-public import ReasLib.RingTheory.KrullDimension.Presentation
-public import ReasLib.RingTheory.KrullDimension.RegularSequence
-public import ReasLib.RingTheory.KrullDimension.StandardSmooth
-public import ReasLib.RingTheory.KrullDimension.Fiber
-public import ReasLib.RingTheory.KrullDimension.Fiber.Valuation
-public import ReasLib.RingTheory.KrullDimension.Relative
-public import ReasLib.RingTheory.KrullDimension.Relative.Coordinate
-public import ReasLib.RingTheory.KrullDimension.Relative.Noetherian
-public import ReasLib.RingTheory.KrullDimension.Relative.Transport
-public import ReasLib.RingTheory.KrullDimension.Relative.BaseChange
-public import ReasLib.RingTheory.KrullDimension.Relative.QuasiFinite
-public import ReasLib.RingTheory.KrullDimension.Relative.FiniteType
-public import ReasLib.RingTheory.KrullDimension.Relative.FinitePresentation
-public import ReasLib.RingTheory.KrullDimension.Maps
-public import ReasLib.RingTheory.KrullDimension.QuasiFinite
-public import ReasLib.RingTheory.KrullDimension.Etale
-public import ReasLib.RingTheory.KrullDimension.GoingDown
-public import ReasLib.RingTheory.KrullDimension.Integral
-public import ReasLib.RingTheory.KrullDimension.Prime
-public import ReasLib.RingTheory.LocalRing
-public import ReasLib.RingTheory.LocalRing.EmbeddingDimension
-public import ReasLib.RingTheory.LocalRing.Quotient
-public import ReasLib.RingTheory.LocalProperty
-public import ReasLib.RingTheory.LocalProperty.FiniteType
-public import ReasLib.RingTheory.Etale.Neighborhood
-public import ReasLib.RingTheory.Etale.Neighborhood.Pointed
-public import ReasLib.RingTheory.Etale.Neighborhood.Localization
-public import ReasLib.RingTheory.Localization
-public import ReasLib.RingTheory.MvPolynomial
-public import ReasLib.RingTheory.MvPolynomial.NoetherNormalization.Prime
-public import ReasLib.RingTheory.MvPowerSeries.Parameters
-public import ReasLib.RingTheory.Nilpotent.GeometricallyReduced
-public import ReasLib.RingTheory.Normal.Nagata
-public import ReasLib.RingTheory.Normal.Nagata.Characterization
-public import ReasLib.RingTheory.Normal.Ring
-public import ReasLib.RingTheory.Normal.PrincipalQuotient
-public import ReasLib.RingTheory.Normal.PrincipalQuotient.Catenary
-public import ReasLib.RingTheory.OrderOfVanishing.Power
-public import ReasLib.RingTheory.RegularLocalRing.Parameters.Perturbation
-public import ReasLib.RingTheory.Normal.Regular
-public import ReasLib.RingTheory.Normal.GeometricallyNormal
-public import ReasLib.RingTheory.Normal.GeometricallyNormal.FieldTests
-public import ReasLib.RingTheory.Normal.GeometricallyNormal.TensorProduct
-public import ReasLib.RingTheory.Normal.FilteredColimit
-public import ReasLib.RingTheory.Normalization
-public import ReasLib.RingTheory.Polynomial
-public import ReasLib.RingTheory.Pullback.Surjective
-public import ReasLib.RingTheory.QuasiFinite
-public import ReasLib.RingTheory.Regular.RingMap
-public import ReasLib.RingTheory.Regular.GRing
-public import ReasLib.RingTheory.Regular.Local
-public import ReasLib.RingTheory.RegularLocalRing.AssociatedGraded
-public import ReasLib.RingTheory.RegularLocalRing.Domain
-public import ReasLib.RingTheory.RegularLocalRing.Parameters.HeadQuotient
-public import ReasLib.RingTheory.RegularLocalRing.Parameters.Dimension
-public import ReasLib.RingTheory.RegularLocalRing.Parameters.Properties
-public import ReasLib.RingTheory.RegularLocalRing.Parameters.HeadQuotient.Regular
-public import ReasLib.RingTheory.RegularLocalRing.Quotient
-public import ReasLib.RingTheory.ReesAlgebra
-public import ReasLib.RingTheory.AlgHom.Lifting
-public import ReasLib.RingTheory.AlgHom.Local.AtPrime
-public import ReasLib.RingTheory.RingHom
-public import ReasLib.RingTheory.Sequence
-public import ReasLib.RingTheory.Sequence.Regularity
-public import ReasLib.RingTheory.Seminormal
-public import ReasLib.RingTheory.SimpleRing.Center
-public import ReasLib.RingTheory.Spectrum.Prime
-public import ReasLib.RingTheory.Spectrum.Maximal.Finite
-public import ReasLib.RingTheory.Algebra.Quotient.LocallyNilpotent.FinitePresentation
-public import ReasLib.RingTheory.Smooth.AtPrime
-public import ReasLib.RingTheory.Smooth.AtPrime.Adic
-public import ReasLib.RingTheory.Smooth.AtPrime.Regularity
-public import ReasLib.RingTheory.Smooth.AtPrime.Fiber
-public import ReasLib.RingTheory.Smooth.AtPrime.FieldExtension
-public import ReasLib.RingTheory.Smooth.AtPrime.Jacobian
-public import ReasLib.RingTheory.Smooth.AtPrime.Lifting
-public import ReasLib.RingTheory.Smooth.AtPrime.Locality
-public import ReasLib.RingTheory.Smooth.AtPrime.Map
-public import ReasLib.RingTheory.Smooth.Henselian
-public import ReasLib.RingTheory.Smooth.Localization
-public import ReasLib.RingTheory.Smooth.Locus.BaseChange
-public import ReasLib.RingTheory.Smooth.Pi
-public import ReasLib.RingTheory.Smooth.QuotientLift
-public import ReasLib.RingTheory.EssentialFiniteness
-public import ReasLib.RingTheory.Smooth.SingularLocus
-public import ReasLib.RingTheory.Smooth.Resolution
-public import ReasLib.RingTheory.Smooth.Standard
-public import ReasLib.RingTheory.Smooth.Adic
-public import ReasLib.RingTheory.Smooth.Topological
-public import ReasLib.RingTheory.Topology.Adic
-public import ReasLib.RingTheory.TensorProduct
-public import ReasLib.RingTheory.Unramified
-public import ReasLib.RingTheory.Valuation
+import ReasLib.Algebra.AlgHom.Factorisation.Killing
+import ReasLib.Algebra.AlgHom.Factorisation.SmoothQuotient
+import ReasLib.Algebra.Category.CommAlgCat.AdicQuotient
+import ReasLib.Algebra.Category.CommAlgCat.LocalProperty
+import ReasLib.Algebra.Category.CommRingCat.FilteredColimit.Algebra
+import ReasLib.Algebra.Category.CommRingCat.InverseSystem
+import ReasLib.Algebra.Category.ModuleCat.DualNumber.Presentation
+import ReasLib.Algebra.Category.ModuleCat.DualNumber.ResidueQuotient
+import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.ShortExact
+import ReasLib.Algebra.Category.ModuleCat.FiniteFree.RankOne
+import ReasLib.Algebra.Category.ModuleCat.SupportedOn.ClosedSupport
+import ReasLib.Algebra.Category.ModuleCat.Tor.Exact
+import ReasLib.Algebra.Category.ModuleCat.Tor.Surjective
+import ReasLib.Algebra.Category.ModuleCat.Tor.TensorAction
+import ReasLib.Algebra.CharP.Frobenius
+import ReasLib.Algebra.Homology.ChainComplex.FiniteFree.Basic
+import ReasLib.Algebra.Homology.ChainComplex.FreeResolution.Bounded
+import ReasLib.Algebra.Homology.ChainComplex.FreeResolution.Syzygy
+import ReasLib.Algebra.Homology.ChainComplex.Stability
+import ReasLib.Algebra.Homology.ChainGradedAlgebra.Semilinear
+import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Multiplicity
+import ReasLib.Algebra.Homology.CochainComplex.TwoPeriodic.Scalar
+import ReasLib.Algebra.Homology.CochainDGAlgebra.TensorProduct
+import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
+import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized
+import ReasLib.Algebra.Homology.DerivedCategory.Ext.Functor
+import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor.ChangeOfRings
+import ReasLib.Algebra.Homology.DerivedCategory.ProjectiveAmplitude
+import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Derived
+import ReasLib.Algebra.Homology.DerivedCategory.TwoTerm.ExtAnnihilation
+import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Augmentation.Quotient
+import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.CycleMultiplication
+import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.RestrictScalars.Congr
+import ReasLib.Algebra.Homology.DifferentialGradedModule.Biproduct
+import ReasLib.Algebra.Homology.DifferentialGradedModule.Opposite
+import ReasLib.Algebra.Homology.HomologicalComplex.HomologyMaps
+import ReasLib.Algebra.Homology.Homotopy.CofiberShortComplex
+import ReasLib.Algebra.Homology.ShortComplex.UniversallyExact.Flat
+import ReasLib.Algebra.Module.Basis.Quotient
+import ReasLib.Algebra.Module.DirectSumDevissage.FinitePresentation
+import ReasLib.Algebra.Module.Equiv.Semilinear
+import ReasLib.Algebra.Module.Graded.Decomposition
+import ReasLib.Algebra.Module.Graded.Left.Category
+import ReasLib.Algebra.Module.Graded.Reindex
+import ReasLib.Algebra.Module.LocalizedModule.AtPrime
+import ReasLib.Algebra.Module.RelativeDualizing.BaseChange
+import ReasLib.Algebra.Module.RelativeDualizing.Localization
+import ReasLib.Algebra.Module.RelativeDualizing.Product
+import ReasLib.Algebra.Module.StableFree
+import ReasLib.Algebra.WLocalIndEtale.Cover
+import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.Functorial
+import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.GlobalSections
+import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Sections
+import ReasLib.AlgebraicGeometry.RingedSite.Cotangent.DerivedBaseChange
+import ReasLib.AlgebraicGeometry.RingedSite.Cotangent.PolynomialSiteTor
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
+import ReasLib.AlgebraicGeometry.Scheme.AffineAlgebraization.GlobalSections
+import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Basic
+import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
+import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion.Neighborhood
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood.Square
+import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Dimension
+import ReasLib.AlgebraicGeometry.Scheme.Module.FinitePresentation.Relative
+import ReasLib.AlgebraicGeometry.Scheme.Module.LocallyProjective.Basic
+import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pushforward
+import ReasLib.AlgebraicGeometry.Scheme.Module.Support
+import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.ChangeOfRings.GlobalSections
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Modification
+import ReasLib.AlgebraicGeometry.Scheme.Normal
+import ReasLib.AlgebraicGeometry.Scheme.Topology.MinimalSpecialization
+import ReasLib.CategoryTheory.DerivedCategory.Bounded.Homology
+import ReasLib.CategoryTheory.DerivedCategory.Ext.TStructure
+import ReasLib.CategoryTheory.Homology.ChainShiftSequence
+import ReasLib.CategoryTheory.InverseSystem.EventualZero
+import ReasLib.CategoryTheory.Monoidal.Tor
+import ReasLib.CategoryTheory.Pretriangulated.HomotopyLimit.Definition
+import ReasLib.CategoryTheory.Sites.CategoryHomology.Module
+import ReasLib.FieldTheory.Kummer.FiniteLevel.BaseChange
+import ReasLib.FieldTheory.PBasis.Kaehler
+import ReasLib.FieldTheory.PBasis.MixedPowerSeries
+import ReasLib.FieldTheory.PurelyInseparable.FiniteTower
+import ReasLib.FieldTheory.PurelyInseparable.Lift
+import ReasLib.FieldTheory.PurelyInseparable.PerfectClosure
+import ReasLib.FieldTheory.PurelyInseparable.PowerIntersection
+import ReasLib.FieldTheory.Subfield.RationalPoints
+import ReasLib.FieldTheory.Transcendence.PurelyTranscendental
+import ReasLib.LinearAlgebra.Matrix.MinorIdeal.Rank
+import ReasLib.LinearAlgebra.Quotient.RestrictScalars
+import ReasLib.LinearAlgebra.Quotient.ULift
+import ReasLib.LinearAlgebra.QuotientByIdeal.Projective
+import ReasLib.LinearAlgebra.UniversallyInjective.FaithfullyFlat
+import ReasLib.LinearAlgebra.UniversallyInjective.Localization.AtPrime
+import ReasLib.LinearAlgebra.UniversallyInjective.Operations
+import ReasLib.RingTheory.AbsolutelyFlat
+import ReasLib.RingTheory.AbsolutelyIntegrallyClosed
+import ReasLib.RingTheory.AdicAlgebraSystem.BaseChange
+import ReasLib.RingTheory.AdicCompletion.AtPrime.Congruence
+import ReasLib.RingTheory.AdicCompletion.BeauvilleLaszlo.Counterexample
+import ReasLib.RingTheory.AdicCompletion.ClosedImmersion
+import ReasLib.RingTheory.AdicCompletion.CompleteModule
+import ReasLib.RingTheory.AdicCompletion.CompleteTarget
+import ReasLib.RingTheory.AdicCompletion.Completeness.Submodule
+import ReasLib.RingTheory.AdicCompletion.DirectSum
+import ReasLib.RingTheory.AdicCompletion.Exal
+import ReasLib.RingTheory.AdicCompletion.Filtration
+import ReasLib.RingTheory.AdicCompletion.Frobenius
+import ReasLib.RingTheory.AdicCompletion.Graded
+import ReasLib.RingTheory.AdicCompletion.GradedQuotient
+import ReasLib.RingTheory.AdicCompletion.IdealPowerTorsion.Automorphism
+import ReasLib.RingTheory.AdicCompletion.LocalMap.Finite
+import ReasLib.RingTheory.AdicCompletion.LocalizationAway.Ideal
+import ReasLib.RingTheory.AdicCompletion.NaiveCotangent.BaseChange
+import ReasLib.RingTheory.AdicCompletion.NaiveCotangent.Completion
+import ReasLib.RingTheory.AdicCompletion.NaiveCotangent.JacobiZariski
+import ReasLib.RingTheory.AdicCompletion.NaiveCotangent.Lifting
+import ReasLib.RingTheory.AdicCompletion.PolynomialQuotient
+import ReasLib.RingTheory.AdicCompletion.RigEtale.Characterization
+import ReasLib.RingTheory.AdicCompletion.RigEtale.IdealOfDefinition
+import ReasLib.RingTheory.AdicCompletion.RigFlat.Counterexample
+import ReasLib.RingTheory.AdicCompletion.RigSmooth
+import ReasLib.RingTheory.AdicCompletion.Topology
+import ReasLib.RingTheory.AdjoinRoot.Finrank
+import ReasLib.RingTheory.AdjoinRoot.PowerQuotient
+import ReasLib.RingTheory.AdjoinRoot.TruncatedPolynomial
+import ReasLib.RingTheory.Algebra.CardinalGeneration
+import ReasLib.RingTheory.Algebra.Epicenter.Matrix.Associated
+import ReasLib.RingTheory.Algebra.FlatLift.Basic
+import ReasLib.RingTheory.Algebra.FreeDimensional.Action
+import ReasLib.RingTheory.Algebra.IsEpi.Localization
+import ReasLib.RingTheory.Algebra.IsEpi.ZeroDimensional
+import ReasLib.RingTheory.Algebra.TensorProduct.BaseChange
+import ReasLib.RingTheory.Algebra.TensorProduct.FiniteStage
+import ReasLib.RingTheory.Algebra.TensorProduct.Locality
+import ReasLib.RingTheory.Algebra.TensorProduct.Multiplication.Perfect
+import ReasLib.RingTheory.Algebra.TensorProduct.PrimeSpectrum
+import ReasLib.RingTheory.Algebra.TensorProduct.Prod
+import ReasLib.RingTheory.Algebra.TensorProduct.Retraction
+import ReasLib.RingTheory.Algebra.UniversalFiniteFree.Classification
+import ReasLib.RingTheory.AlgebraicIndependent.Image
+import ReasLib.RingTheory.Approximation.Artin.Etale.AtClosedPoint
+import ReasLib.RingTheory.Approximation.Artinian
+import ReasLib.RingTheory.Approximation.LocalArtinian
+import ReasLib.RingTheory.Biquadratic.PlaneModel
+import ReasLib.RingTheory.Catenary.DimensionFunction
+import ReasLib.RingTheory.Catenary.FiniteType
+import ReasLib.RingTheory.Catenary.Formal.ToUniversal
+import ReasLib.RingTheory.CohenMacaulay.Fiber.Decomposition
+import ReasLib.RingTheory.CohenMacaulay.Maximal
+import ReasLib.RingTheory.CohenMacaulay.Module.Locus
+import ReasLib.RingTheory.CohenMacaulay.Module.RegularSequence.GoodElement
+import ReasLib.RingTheory.CohenMacaulay.Module.Subcategory
+import ReasLib.RingTheory.CohenMacaulay.SerreCondition.Reduced
+import ReasLib.RingTheory.CohenMacaulay.SerreCondition.Regular
+import ReasLib.RingTheory.CompleteIntersection.FormalFiber
+import ReasLib.RingTheory.CompleteIntersection.Local.GoodFactorization
+import ReasLib.RingTheory.CompleteIntersection.OverField.PresentationAtPrime
+import ReasLib.RingTheory.CompleteIntersection.RegularQuotient
+import ReasLib.RingTheory.Completion.BaseChange
+import ReasLib.RingTheory.Completion.CoefficientRing
+import ReasLib.RingTheory.Completion.CohenStructure
+import ReasLib.RingTheory.Completion.PolynomialLocalization
+import ReasLib.RingTheory.Conductor.Polynomial
+import ReasLib.RingTheory.CotangentComplex.Atiyah.Triangle
+import ReasLib.RingTheory.CotangentComplex.DerivedExt
+import ReasLib.RingTheory.CotangentComplex.ResolutionComparison
+import ReasLib.RingTheory.CotangentComplex.Vanishing
+import ReasLib.RingTheory.DedekindDomain.IdealFactorization
+import ReasLib.RingTheory.DedekindDomain.SelmerGroup.Products
+import ReasLib.RingTheory.Depth.EmbeddedPointCylinder
+import ReasLib.RingTheory.Depth.Ext
+import ReasLib.RingTheory.Depth.Submodule
+import ReasLib.RingTheory.DepthBounds
+import ReasLib.RingTheory.Derivation.Action
+import ReasLib.RingTheory.DirectLimit.Algebra.Approximation.BaseChange.Core
+import ReasLib.RingTheory.DirectLimit.Algebra.Approximation.Colimit
+import ReasLib.RingTheory.DirectLimit.Algebra.Approximation.Essential
+import ReasLib.RingTheory.DirectLimit.Algebra.Approximation.Finite
+import ReasLib.RingTheory.DirectLimit.Algebra.Approximation.Local
+import ReasLib.RingTheory.DirectLimit.Algebra.CommAlg
+import ReasLib.RingTheory.DirectLimit.Algebra.Tail.Colimit
+import ReasLib.RingTheory.DirectLimit.Reindex.Core
+import ReasLib.RingTheory.DiscreteValuationRing.Extension.ArtinSchreier
+import ReasLib.RingTheory.DiscreteValuationRing.Extension.BaseChange.Ramification
+import ReasLib.RingTheory.DiscreteValuationRing.Extension.Dense
+import ReasLib.RingTheory.DiscreteValuationRing.Extension.IntegralClosure.Ramification
+import ReasLib.RingTheory.DiscreteValuationRing.Extension.Kummer
+import ReasLib.RingTheory.DiscreteValuationRing.Extension.MixedCharacteristic
+import ReasLib.RingTheory.DiscreteValuationRing.Extension.Tame
+import ReasLib.RingTheory.DiscreteValuationRing.Extension.Uniformizer
+import ReasLib.RingTheory.DiscreteValuationRing.Extension.UniformizerRoot
+import ReasLib.RingTheory.DiscreteValuationRing.Extension.Unramified
+import ReasLib.RingTheory.DiscreteValuationRing.Extension.WeakSolution.WeaklyUnramifiedBaseChange
+import ReasLib.RingTheory.Discriminant.SquareClass
+import ReasLib.RingTheory.DisjointUnions
+import ReasLib.RingTheory.DividedPowers.BilinearExtension
+import ReasLib.RingTheory.DividedPowers.Compatibility
+import ReasLib.RingTheory.DividedPowers.CrystallineBase
+import ReasLib.RingTheory.DividedPowers.DeRham.Cosimplicial
+import ReasLib.RingTheory.DividedPowers.DeRham.CrystallineOmega
+import ReasLib.RingTheory.DividedPowers.DifferentialGraded.AdjoinVariable.Family
+import ReasLib.RingTheory.DividedPowers.DifferentialGraded.AdjoinVariable.Filtration.Even.PageOne
+import ReasLib.RingTheory.DividedPowers.DifferentialGraded.AdjoinVariable.Predifferential.Odd
+import ReasLib.RingTheory.DividedPowers.Envelope.Coproduct
+import ReasLib.RingTheory.DividedPowers.Envelope.Polynomial
+import ReasLib.RingTheory.DividedPowers.Envelope.Quotient
+import ReasLib.RingTheory.DividedPowers.Envelope.TensorPowerCompletion
+import ReasLib.RingTheory.DividedPowers.Extension.Construction
+import ReasLib.RingTheory.DividedPowers.FirstOrder
+import ReasLib.RingTheory.DividedPowers.Generators
+import ReasLib.RingTheory.DividedPowers.Glue
+import ReasLib.RingTheory.DividedPowers.Localization
+import ReasLib.RingTheory.DividedPowers.PadicBase
+import ReasLib.RingTheory.DividedPowers.Polynomial.Shift
+import ReasLib.RingTheory.DividedPowers.SecondOrder
+import ReasLib.RingTheory.DividedPowers.SquaredOrigin.Algebra
+import ReasLib.RingTheory.DividedPowers.Tate.Tor.DividedPowers
+import ReasLib.RingTheory.DividedPowers.Thickening.Algebra
+import ReasLib.RingTheory.DividedPowers.TorsionFree
+import ReasLib.RingTheory.DualNumber.Basis
+import ReasLib.RingTheory.DualNumber.Finiteness
+import ReasLib.RingTheory.DualNumber.Residue
+import ReasLib.RingTheory.DualNumber.Scale
+import ReasLib.RingTheory.DualNumberPair
+import ReasLib.RingTheory.ElementarySymmetric
+import ReasLib.RingTheory.Etale.Complement
+import ReasLib.RingTheory.Etale.Counterexample.CotangentComplex
+import ReasLib.RingTheory.Etale.Counterexample.NonFlat
+import ReasLib.RingTheory.Etale.ElementaryLocalization
+import ReasLib.RingTheory.Etale.FinitePresentation
+import ReasLib.RingTheory.Etale.LocalProperty.Examples
+import ReasLib.RingTheory.Etale.Neighborhood.Completion
+import ReasLib.RingTheory.Etale.Neighborhood.Localization
+import ReasLib.RingTheory.Etale.Neighborhood.Pointed
+import ReasLib.RingTheory.Etale.Neighborhood.QuasiFinite
+import ReasLib.RingTheory.Etale.NormalForm
+import ReasLib.RingTheory.Etale.PolynomialFactorization.Counterexample
+import ReasLib.RingTheory.Etale.TensorSquare
+import ReasLib.RingTheory.Etale.WContractible.Characterization
+import ReasLib.RingTheory.Etale.Weakly.MaximalSubalgebra.BaseChange
+import ReasLib.RingTheory.Excellent
+import ReasLib.RingTheory.Extension.Cotangent.Conormal
+import ReasLib.RingTheory.Extension.Cotangent.ConormalBaseChange
+import ReasLib.RingTheory.Extension.Cotangent.Determinant
+import ReasLib.RingTheory.Extension.Cotangent.Field.BaseChange
+import ReasLib.RingTheory.Extension.Cotangent.JacobiZariski.EtaleBaseChange
+import ReasLib.RingTheory.Extension.Cotangent.KernelComparison
+import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.BaseChange.CompleteIntersection
+import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.BaseChange.Obstruction
+import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.BaseChange.Pushout
+import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Contractible
+import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.DirectLimit
+import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.FlatBaseChange
+import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Isomorphism
+import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.LocalizationAway
+import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Transitivity
+import ReasLib.RingTheory.Extension.Cotangent.Obstruction.Derived
+import ReasLib.RingTheory.Extension.FirstOrder.BaseChange
+import ReasLib.RingTheory.Extension.FirstOrder.Comparison
+import ReasLib.RingTheory.Extension.FirstOrder.Localization
+import ReasLib.RingTheory.Extension.FirstOrder.Quotient
+import ReasLib.RingTheory.Extension.FirstOrder.SelfPresentation
+import ReasLib.RingTheory.Extension.FirstOrder.Unramified
+import ReasLib.RingTheory.Extension.Presentation.Jacobian.LeftInverse
+import ReasLib.RingTheory.Extension.Presentation.LengthTwo.Simplicial
+import ReasLib.RingTheory.Extension.Presentation.LengthTwo.Tor
+import ReasLib.RingTheory.Extension.Presentation.LichtenbaumSchlessinger.Functoriality
+import ReasLib.RingTheory.Extension.Presentation.SquareZero
+import ReasLib.RingTheory.Extension.SquareZero.Localization
+import ReasLib.RingTheory.FaithfulChar
+import ReasLib.RingTheory.Filtration.ArtinRees.Ideal
+import ReasLib.RingTheory.FiniteType.BasicOpenCover
+import ReasLib.RingTheory.FiniteType.FibreComponents
+import ReasLib.RingTheory.Finiteness.Projective.CountablyGenerated.Complement
+import ReasLib.RingTheory.Finiteness.Projective.FlatLocal
+import ReasLib.RingTheory.Finiteness.Projective.Product
+import ReasLib.RingTheory.Finiteness.Projective.Retract
+import ReasLib.RingTheory.Finiteness.References
+import ReasLib.RingTheory.FittingIdeal.BlockBound
+import ReasLib.RingTheory.FittingIdeal.RowRelations
+import ReasLib.RingTheory.Flat.Adic
+import ReasLib.RingTheory.Flatness.EquationalCriterion.FiniteFree
+import ReasLib.RingTheory.Flatness.LocalCriterion
+import ReasLib.RingTheory.Flatness.LocallyFree.Reduced
+import ReasLib.RingTheory.Flatness.MittagLeffler.FiniteFree
+import ReasLib.RingTheory.Flatness.MittagLeffler.SupportingSubmodule
+import ReasLib.RingTheory.Flatness.QuotientPowers.ClosedFiber
+import ReasLib.RingTheory.Flatness.QuotientPowers.Kernel
+import ReasLib.RingTheory.Flatness.Tor
+import ReasLib.RingTheory.Flatness.ZMod
+import ReasLib.RingTheory.FormalFiber.CohenMacaulay
+import ReasLib.RingTheory.FormalFiber.Geometric.Normal
+import ReasLib.RingTheory.FormalFiber.Geometric.Reduced
+import ReasLib.RingTheory.FormalFiber.Geometric.Regular
+import ReasLib.RingTheory.FormalFiber.GeometricallySerre
+import ReasLib.RingTheory.FormalFiber.GorensteinProperty
+import ReasLib.RingTheory.FormalFiber.LocalCompleteIntersection
+import ReasLib.RingTheory.FormalFiber.Normal
+import ReasLib.RingTheory.FormalFiber.Serre
+import ReasLib.RingTheory.Fppf.Local
+import ReasLib.RingTheory.FractionalIdeal.IntegralPart
+import ReasLib.RingTheory.Free
+import ReasLib.RingTheory.GeneralisedIndex
+import ReasLib.RingTheory.GenericFlatness.Locus
+import ReasLib.RingTheory.GlobalDimension.RegularLocal
+import ReasLib.RingTheory.GradedAlgebra.DegreeOne
+import ReasLib.RingTheory.GradedAlgebra.FiniteProjective
+import ReasLib.RingTheory.GradedAlgebra.HomogeneousDerivations
+import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Away.Subring
+import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Module.ProjectiveSpectrum
+import ReasLib.RingTheory.GradedAlgebra.PositiveGenerators
+import ReasLib.RingTheory.GradedAlgebra.ULift
+import ReasLib.RingTheory.GradedAlgebra.Veronese.Internal
+import ReasLib.RingTheory.HahnSeries.LexProd
+import ReasLib.RingTheory.HahnSeries.RationalExponentPolynomial
+import ReasLib.RingTheory.Henselian.Criteria
+import ReasLib.RingTheory.Henselian.FiniteEtale
+import ReasLib.RingTheory.Henselian.Henselization.Presentation.PointedEtale
+import ReasLib.RingTheory.Henselian.Henselization.ResidueField
+import ReasLib.RingTheory.Henselian.LargestIdeal
+import ReasLib.RingTheory.Henselian.PadicTensorSquare
+import ReasLib.RingTheory.Henselian.Pair.BaseChange
+import ReasLib.RingTheory.Henselian.Pair.Completion
+import ReasLib.RingTheory.Henselian.Pair.Product
+import ReasLib.RingTheory.Henselian.PairCriteria
+import ReasLib.RingTheory.Henselian.PairHenselization
+import ReasLib.RingTheory.Henselian.StrictHenselization.BaseChange.AtPrime.Admissible
+import ReasLib.RingTheory.Henselian.StrictHenselization.BaseChange.Tensor
+import ReasLib.RingTheory.Henselian.StrictHenselization.Presentation.PointedEtale
+import ReasLib.RingTheory.Henselian.StrictHenselization.TensorProduct.MinimalPrime
+import ReasLib.RingTheory.Henselian.StrictHenselization.WeaklyEtale
+import ReasLib.RingTheory.Ideal.Adic.SeparatedQuotient
+import ReasLib.RingTheory.Ideal.AssociatedGraded.Cokernel.ArtinRees
+import ReasLib.RingTheory.Ideal.AssociatedPrime.BaseChange.Flat
+import ReasLib.RingTheory.Ideal.AssociatedPrime.BaseChange.FractionRing
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Relative
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.BaseChange.Textbook
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.ZeroDivisor
+import ReasLib.RingTheory.Ideal.ChineseRemainder
+import ReasLib.RingTheory.Ideal.Cotangent.Difference
+import ReasLib.RingTheory.Ideal.Cotangent.Inertia
+import ReasLib.RingTheory.Ideal.Cotangent.KaehlerFiber
+import ReasLib.RingTheory.Ideal.Cotangent.Sections
+import ReasLib.RingTheory.Ideal.FlatQuotient.BaseChange
+import ReasLib.RingTheory.Ideal.FlatQuotient.ClosedFiber
+import ReasLib.RingTheory.Ideal.GoingDown
+import ReasLib.RingTheory.Ideal.GoingUp.Algebraic
+import ReasLib.RingTheory.Ideal.GoingUp.Incomparability
+import ReasLib.RingTheory.Ideal.GoingUpDown
+import ReasLib.RingTheory.Ideal.GoingUpDown.Parabola
+import ReasLib.RingTheory.Ideal.GoingUpDown.SplitLine
+import ReasLib.RingTheory.Ideal.HilbertSamuel.Multiplicity
+import ReasLib.RingTheory.Ideal.Idempotent
+import ReasLib.RingTheory.Ideal.LocallyNilpotent.Noetherian
+import ReasLib.RingTheory.Ideal.Map.Restriction
+import ReasLib.RingTheory.Ideal.MinimalPrime.TwoMinimalPrimes
+import ReasLib.RingTheory.Ideal.Nakayama.Basic
+import ReasLib.RingTheory.Ideal.Nakayama.Localization
+import ReasLib.RingTheory.Ideal.Oka.Disjoint
+import ReasLib.RingTheory.Ideal.Power.DGA
+import ReasLib.RingTheory.Ideal.Principal.Colon
+import ReasLib.RingTheory.Ideal.Principal.Height
+import ReasLib.RingTheory.Ideal.Principal.PowerIntersection
+import ReasLib.RingTheory.Ideal.Quotient.AlgebraMap
+import ReasLib.RingTheory.Ideal.Quotient.Colon
+import ReasLib.RingTheory.Ideal.Quotient.Kernel
+import ReasLib.RingTheory.Ideal.Quotient.List
+import ReasLib.RingTheory.Ideal.Quotient.Maximal
+import ReasLib.RingTheory.Ideal.Quotient.Over
+import ReasLib.RingTheory.Ideal.Quotient.Principal
+import ReasLib.RingTheory.Ideal.Quotient.ULift
+import ReasLib.RingTheory.Ideal.Regularity.Flat
+import ReasLib.RingTheory.Ideal.ResidueField.SeparableClosure
+import ReasLib.RingTheory.Ideal.ResidueField.TensorProduct
+import ReasLib.RingTheory.Ideal.RigClosed
+import ReasLib.RingTheory.Ideal.SymbolicPower
+import ReasLib.RingTheory.Ideal.Tensor.Principal
+import ReasLib.RingTheory.InertResidue
+import ReasLib.RingTheory.Integral.Decomposition.PurelyInseparable
+import ReasLib.RingTheory.IntegralClosure.FiniteColimit
+import ReasLib.RingTheory.IntegralClosure.FiniteSubalgebra
+import ReasLib.RingTheory.IntegralClosure.Pi
+import ReasLib.RingTheory.IntegralClosure.QuotientDecomposition
+import ReasLib.RingTheory.Invariant.FixedPoints.IdealQuotient
+import ReasLib.RingTheory.Invariant.FixedPoints.Subalgebra
+import ReasLib.RingTheory.Invariant.FixedPoints.TensorProduct
+import ReasLib.RingTheory.Jacobson.FiniteType
+import ReasLib.RingTheory.JetRename
+import ReasLib.RingTheory.Kaehler.CharP.Subfield
+import ReasLib.RingTheory.Kaehler.CrossingFamily
+import ReasLib.RingTheory.Kaehler.DeRham.BaseChange
+import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic.BaseChange
+import ReasLib.RingTheory.Kaehler.DeRham.Connection.Inseparable
+import ReasLib.RingTheory.Kaehler.DeRham.Connection.QuotientBaseChange
+import ReasLib.RingTheory.Kaehler.DeRham.Connection.Scalar
+import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.Map
+import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.SquareZero
+import ReasLib.RingTheory.Kaehler.DeRham.Grading
+import ReasLib.RingTheory.Kaehler.DeRham.PadicPolynomial
+import ReasLib.RingTheory.Kaehler.DirectLimit
+import ReasLib.RingTheory.Kaehler.Dual
+import ReasLib.RingTheory.Kaehler.DualNumbers
+import ReasLib.RingTheory.Kaehler.EtaleComparison
+import ReasLib.RingTheory.Kaehler.ExtendedConormal
+import ReasLib.RingTheory.Kaehler.Fiber
+import ReasLib.RingTheory.Kaehler.NodeFamily
+import ReasLib.RingTheory.Kaehler.NoetherDifferent
+import ReasLib.RingTheory.Kaehler.Quotient.Pow
+import ReasLib.RingTheory.Kaehler.Regular
+import ReasLib.RingTheory.KrullDimension.Artinian
+import ReasLib.RingTheory.KrullDimension.FiniteType.ZeroDimensional
+import ReasLib.RingTheory.KrullDimension.Integral.Zero
+import ReasLib.RingTheory.KrullDimension.Polynomial.PrincipalQuotient
+import ReasLib.RingTheory.KrullDimension.Prime.Generation
+import ReasLib.RingTheory.KrullDimension.Prime.Principal
+import ReasLib.RingTheory.LatticeComplement
+import ReasLib.RingTheory.LocalCohomology.Cutoff
+import ReasLib.RingTheory.LocalRing.AdjoinRoot
+import ReasLib.RingTheory.LocalRing.Branches
+import ReasLib.RingTheory.LocalRing.Cotangent.Map
+import ReasLib.RingTheory.LocalRing.Cotangent.Relative
+import ReasLib.RingTheory.LocalRing.DimensionOne.MinimalPrime
+import ReasLib.RingTheory.LocalRing.EmbeddingDimensionTwo
+import ReasLib.RingTheory.LocalRing.Equiv.MaximalIdeal
+import ReasLib.RingTheory.LocalRing.IdealQuotient
+import ReasLib.RingTheory.LocalRing.Kollar
+import ReasLib.RingTheory.LocalRing.Length.Annihilator
+import ReasLib.RingTheory.LocalRing.Length.Fiber
+import ReasLib.RingTheory.LocalRing.MaximalIdeal.Units
+import ReasLib.RingTheory.LocalRing.Nodal.NormalizationFiber
+import ReasLib.RingTheory.LocalRing.Nodal.TangentCone
+import ReasLib.RingTheory.LocalRing.OrdinaryDoublePoint
+import ReasLib.RingTheory.LocalRing.ResidueField.Cotangent.BaseChange
+import ReasLib.RingTheory.LocalRing.ResidueField.Cotangent.JacobiZariski.Row
+import ReasLib.RingTheory.LocalRing.ResidueField.LocalFiber
+import ReasLib.RingTheory.LocalRing.ResidueField.Section
+import ReasLib.RingTheory.LocalRing.ResidueField.Surjective
+import ReasLib.RingTheory.LocalRing.ResidueField.Under
+import ReasLib.RingTheory.LocalRing.SumOfSquares
+import ReasLib.RingTheory.LocalRing.TameSymbol.Determinant
+import ReasLib.RingTheory.LocalRing.TameSymbol.DiscreteValuationRing.Formula
+import ReasLib.RingTheory.LocalRing.TameSymbol.TotalFractionRing.HeightOne
+import ReasLib.RingTheory.LocalRing.Unibranch.Henselization.Normalization
+import ReasLib.RingTheory.LocalRing.Unibranch.StrictHenselization.Normalization
+import ReasLib.RingTheory.LocalRing.Wedge.StrictHenselianDvr
+import ReasLib.RingTheory.LocalRing.ZeroDimensionalFlatIdeal
+import ReasLib.RingTheory.Localization.AtPrime.AlgEquiv
+import ReasLib.RingTheory.Localization.AtPrime.FractionRing
+import ReasLib.RingTheory.Localization.AtPrime.LocalHom
+import ReasLib.RingTheory.Localization.AtPrime.Subalgebra
+import ReasLib.RingTheory.Localization.AtPrime.TensorProduct.CommonField.TensorMap
+import ReasLib.RingTheory.Localization.AtPrime.ULift
+import ReasLib.RingTheory.Localization.Away.Idempotent.FinitePresentation
+import ReasLib.RingTheory.Localization.Away.Idempotent.Quotient
+import ReasLib.RingTheory.Localization.Away.Iterated.Equiv
+import ReasLib.RingTheory.Localization.Away.Nilpotent
+import ReasLib.RingTheory.Localization.Away.PolynomialPresentation
+import ReasLib.RingTheory.Localization.Away.PowerQuotient
+import ReasLib.RingTheory.Localization.Away.ProdInt
+import ReasLib.RingTheory.Localization.Away.Relative.MapMul
+import ReasLib.RingTheory.Localization.CoprimeToSix
+import ReasLib.RingTheory.Localization.FractionRing.Algebraic
+import ReasLib.RingTheory.Localization.FractionRing.HeightOne.Unit
+import ReasLib.RingTheory.Localization.FractionRing.IntegralClosure
+import ReasLib.RingTheory.Localization.FractionRing.SubringFamily
+import ReasLib.RingTheory.Localization.FractionRing.SubringPair.Pullback
+import ReasLib.RingTheory.Localization.FractionRing.SubringPair.Valuation
+import ReasLib.RingTheory.Localization.FractionRing.Transcendence
+import ReasLib.RingTheory.Localization.Map
+import ReasLib.RingTheory.Localization.Module
+import ReasLib.RingTheory.Localization.PrimeAvoidance
+import ReasLib.RingTheory.Localization.Rat
+import ReasLib.RingTheory.Localization.References
+import ReasLib.RingTheory.Localization.StandardOpenCover
+import ReasLib.RingTheory.MatrixAlgebra.BaseChange
+import ReasLib.RingTheory.Module.Support.LinearMap
+import ReasLib.RingTheory.Morita.End
+import ReasLib.RingTheory.MultivariateHensel
+import ReasLib.RingTheory.MvPolynomial.ClosedFiberDimension
+import ReasLib.RingTheory.MvPolynomial.Cone
+import ReasLib.RingTheory.MvPolynomial.Constructible
+import ReasLib.RingTheory.MvPolynomial.Cusp
+import ReasLib.RingTheory.MvPolynomial.DoubleLine
+import ReasLib.RingTheory.MvPolynomial.FermatHypersurface
+import ReasLib.RingTheory.MvPolynomial.FermatQuadric
+import ReasLib.RingTheory.MvPolynomial.FiniteVariables
+import ReasLib.RingTheory.MvPolynomial.FlatDeformation
+import ReasLib.RingTheory.MvPolynomial.FractionRing
+import ReasLib.RingTheory.MvPolynomial.FrobeniusGraph.SumSquares
+import ReasLib.RingTheory.MvPolynomial.GradedModule
+import ReasLib.RingTheory.MvPolynomial.GraphSurface
+import ReasLib.RingTheory.MvPolynomial.Homogenization.PositiveQuotient
+import ReasLib.RingTheory.MvPolynomial.HyperbolicQuadric
+import ReasLib.RingTheory.MvPolynomial.Jacobian
+import ReasLib.RingTheory.MvPolynomial.LineWithEmbeddedPoint
+import ReasLib.RingTheory.MvPolynomial.Localization.GenericFiber.Module
+import ReasLib.RingTheory.MvPolynomial.Localization.Module
+import ReasLib.RingTheory.MvPolynomial.MatrixProduct
+import ReasLib.RingTheory.MvPolynomial.Nilpotent
+import ReasLib.RingTheory.MvPolynomial.NoetherNormalization.Away
+import ReasLib.RingTheory.MvPolynomial.NoetherNormalization.FactorizationAway
+import ReasLib.RingTheory.MvPolynomial.NoetherNormalization.LinearProjection
+import ReasLib.RingTheory.MvPolynomial.NoetherNormalization.Prime
+import ReasLib.RingTheory.MvPolynomial.NoetherNormalization.Shear
+import ReasLib.RingTheory.MvPolynomial.NontrivialSolution
+import ReasLib.RingTheory.MvPolynomial.Numerical
+import ReasLib.RingTheory.MvPolynomial.Origin
+import ReasLib.RingTheory.MvPolynomial.OriginIntersection
+import ReasLib.RingTheory.MvPolynomial.PhamBrieskorn.Localization
+import ReasLib.RingTheory.MvPolynomial.PowerQuotient
+import ReasLib.RingTheory.MvPolynomial.PthPowerHypersurface
+import ReasLib.RingTheory.MvPolynomial.PthPowerKernel
+import ReasLib.RingTheory.MvPolynomial.Quotient
+import ReasLib.RingTheory.MvPolynomial.ReduciblePlanes
+import ReasLib.RingTheory.MvPolynomial.RelationParameter.TensorProduct
+import ReasLib.RingTheory.MvPolynomial.RightRename
+import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Distance
+import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Euclidean
+import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Hamming
+import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Matrix
+import ReasLib.RingTheory.MvPolynomial.Semialgebraic.Power
+import ReasLib.RingTheory.MvPolynomial.Semialgebraic.PowerBounds
+import ReasLib.RingTheory.MvPolynomial.SquareMonomials
+import ReasLib.RingTheory.MvPolynomial.SquareZero.Shift
+import ReasLib.RingTheory.MvPolynomial.StarIdeal
+import ReasLib.RingTheory.MvPolynomial.SumFactorization
+import ReasLib.RingTheory.MvPolynomial.Symmetric.FiniteFree
+import ReasLib.RingTheory.MvPolynomial.Tensor
+import ReasLib.RingTheory.MvPolynomial.Triangle
+import ReasLib.RingTheory.MvPolynomial.TwoPointPrimes
+import ReasLib.RingTheory.MvPolynomial.TwoVectors
+import ReasLib.RingTheory.MvPolynomial.UniversalPolynomialSystem
+import ReasLib.RingTheory.MvPolynomial.WeightedHilbert
+import ReasLib.RingTheory.MvPolynomial.Weights23Quotient
+import ReasLib.RingTheory.MvPolynomial.XSqXY
+import ReasLib.RingTheory.MvPolynomial.XyPower
+import ReasLib.RingTheory.MvPowerSeries.DepthDim
+import ReasLib.RingTheory.MvPowerSeries.Derivation
+import ReasLib.RingTheory.MvPowerSeries.HigherTorIntersection
+import ReasLib.RingTheory.MvPowerSeries.PadicNode
+import ReasLib.RingTheory.MvPowerSeries.Parameters
+import ReasLib.RingTheory.MvPowerSeries.PhamBrieskorn
+import ReasLib.RingTheory.Node.Different
+import ReasLib.RingTheory.Node.EulerPoincare
+import ReasLib.RingTheory.Norm.Tower
+import ReasLib.RingTheory.Normal.Locus
+import ReasLib.RingTheory.Normal.Nagata.Field
+import ReasLib.RingTheory.Nullstellensatz.Certificate
+import ReasLib.RingTheory.PiTensorProduct.AlgebraMap
+import ReasLib.RingTheory.PicardGroup.Group
+import ReasLib.RingTheory.PicardGroup.Invertible
+import ReasLib.RingTheory.PicardGroup.Node
+import ReasLib.RingTheory.Polynomial.ConstantCoeff
+import ReasLib.RingTheory.Polynomial.Cusp
+import ReasLib.RingTheory.Polynomial.Equalizer.Finite
+import ReasLib.RingTheory.Polynomial.FreeQuotient
+import ReasLib.RingTheory.Polynomial.FrobeniusNorm
+import ReasLib.RingTheory.Polynomial.Int.Spectrum
+import ReasLib.RingTheory.Polynomial.Int.XyEqSeven
+import ReasLib.RingTheory.Polynomial.IntegerValuation
+import ReasLib.RingTheory.Polynomial.IntegerValued
+import ReasLib.RingTheory.Polynomial.LaurentQuotient
+import ReasLib.RingTheory.Polynomial.LaurentUnits
+import ReasLib.RingTheory.Polynomial.LocalRing.Substitution
+import ReasLib.RingTheory.Polynomial.Localization
+import ReasLib.RingTheory.Polynomial.Numerical.Degree
+import ReasLib.RingTheory.Polynomial.Numerical.Periodic
+import ReasLib.RingTheory.Polynomial.PowerExtension
+import ReasLib.RingTheory.Polynomial.PseudoDivision
+import ReasLib.RingTheory.Polynomial.Resultant.Separable
+import ReasLib.RingTheory.PowerBasis.Minpoly
+import ReasLib.RingTheory.PowerSeries.AdicTopology
+import ReasLib.RingTheory.PowerSeries.Etale
+import ReasLib.RingTheory.PowerSeries.FractionRing
+import ReasLib.RingTheory.PowerSeries.Multicross
+import ReasLib.RingTheory.PowerSeries.NonflatLocalization
+import ReasLib.RingTheory.Projective.FiniteDual
+import ReasLib.RingTheory.Pullback.BaseChange.Descent
+import ReasLib.RingTheory.Pullback.BaseChange.FlatQuotient
+import ReasLib.RingTheory.Pullback.LocalizationAway
+import ReasLib.RingTheory.Pullback.Spectrum
+import ReasLib.RingTheory.QuasiFinite.Decomposition.PurelyInseparable
+import ReasLib.RingTheory.QuasiFinite.Fiber
+import ReasLib.RingTheory.QuasiFinite.TopologyFiniteType
+import ReasLib.RingTheory.ReesAlgebra.BlowupChart.Coordinate
+import ReasLib.RingTheory.ReesAlgebra.Grading.PowerInclusion
+import ReasLib.RingTheory.ReesAlgebra.Grading.Zero
+import ReasLib.RingTheory.ReesAlgebra.Integral
+import ReasLib.RingTheory.ReesAlgebra.Presentation.Coordinate
+import ReasLib.RingTheory.ReesAlgebra.Scaling
+import ReasLib.RingTheory.Regular.Descent
+import ReasLib.RingTheory.Regular.JRing.Criteria
+import ReasLib.RingTheory.Regular.Localization
+import ReasLib.RingTheory.RegularLocalRing.Parameters.Lifting
+import ReasLib.RingTheory.RegularLocalRing.Parameters.Perturbation
+import ReasLib.RingTheory.RestrictedPowerSeries.Completion
+import ReasLib.RingTheory.RingActions
+import ReasLib.RingTheory.RingHom.Cokernel.IdealPower
+import ReasLib.RingTheory.RingHom.FaithfullyFlat.QuasiFinite
+import ReasLib.RingTheory.RingHom.Fiber.GenericSeparableDegree
+import ReasLib.RingTheory.RingHom.Fiber.LocalQuotient
+import ReasLib.RingTheory.RingHom.Fiber.Localization
+import ReasLib.RingTheory.RingHom.FiniteLocallyFree
+import ReasLib.RingTheory.RingHom.FinitePresentation.FaithfullyFlat
+import ReasLib.RingTheory.RingHom.FinitePresentation.FilteredColimit
+import ReasLib.RingTheory.RingHom.FinitePresentation.ModuleOverLocalization
+import ReasLib.RingTheory.RingHom.Flat.FilteredColimit
+import ReasLib.RingTheory.RingHom.FlatModel
+import ReasLib.RingTheory.RingHom.IndEtale.Fiber
+import ReasLib.RingTheory.RingHom.IndFiniteFree
+import ReasLib.RingTheory.RingHom.IndSmooth.Factorization
+import ReasLib.RingTheory.RingHom.IndSmooth.StandardSmooth
+import ReasLib.RingTheory.RingHom.IndZariski.FunctionColimit
+import ReasLib.RingTheory.RingHom.IndZariskiLocalization
+import ReasLib.RingTheory.RingHom.Local.PlaneOriginChart
+import ReasLib.RingTheory.RingHom.Perfect.Presentation
+import ReasLib.RingTheory.RingHom.PowerGeneration
+import ReasLib.RingTheory.RingHom.QuotientLift.StandardSmooth
+import ReasLib.RingTheory.RingHom.ShiftPower.Spectrum
+import ReasLib.RingTheory.RingHom.SquareZero.Map
+import ReasLib.RingTheory.RingHom.SquareZero.Module
+import ReasLib.RingTheory.RingHom.SquareZero.Pushout
+import ReasLib.RingTheory.RingHom.SquareZero.Quotient
+import ReasLib.RingTheory.RingHom.StandardEtale
+import ReasLib.RingTheory.RingHom.Subintegral
+import ReasLib.RingTheory.RingHom.SurjectiveOnStalks.FiniteProductColimit
+import ReasLib.RingTheory.RingHom.Syntomic.Complement
+import ReasLib.RingTheory.RingHom.Syntomic.PrimesMeeting
+import ReasLib.RingTheory.RootsOfUnity.KummerArtinSchreier.PowerLattice
+import ReasLib.RingTheory.Seminormal
+import ReasLib.RingTheory.Sequence.Independence
+import ReasLib.RingTheory.Sequence.Koszul.Cohomology.First
+import ReasLib.RingTheory.Sequence.Koszul.DirectSum
+import ReasLib.RingTheory.Sequence.Koszul.Homology.First.BaseChange
+import ReasLib.RingTheory.Sequence.Koszul.Homology.First.Comparison
+import ReasLib.RingTheory.Sequence.Koszul.Homotopy.Cofiber
+import ReasLib.RingTheory.Sequence.Koszul.MvPolynomial
+import ReasLib.RingTheory.Sequence.Koszul.Regularity.UpperTriangular
+import ReasLib.RingTheory.Sequence.Koszul.Tate.Pro
+import ReasLib.RingTheory.Sequence.QuasiRegular
+import ReasLib.RingTheory.Sequence.QuasiRegular.Finite
+import ReasLib.RingTheory.Sequence.Regularity.Singleton
+import ReasLib.RingTheory.SimpleModule.WedderburnArtin
+import ReasLib.RingTheory.SimpleRing.Algebra
+import ReasLib.RingTheory.SimpleRing.Center
+import ReasLib.RingTheory.SimpleRing.Endomorphism
+import ReasLib.RingTheory.SimpleRing.TensorProduct
+import ReasLib.RingTheory.Smooth.AtPrime.Fiber
+import ReasLib.RingTheory.Smooth.AtPrime.Map
+import ReasLib.RingTheory.Smooth.Complement
+import ReasLib.RingTheory.Smooth.Counterexample.NonFlat
+import ReasLib.RingTheory.Smooth.Counterexample.NonQuasiCompactLocus
+import ReasLib.RingTheory.Smooth.Factorization.PrincipalPowerLift
+import ReasLib.RingTheory.Smooth.Factorization.RightSingularControl
+import ReasLib.RingTheory.Smooth.FormallySmooth.Criteria
+import ReasLib.RingTheory.Smooth.Hypersurface
+import ReasLib.RingTheory.Smooth.Localization.Descent
+import ReasLib.RingTheory.Smooth.NeronBlowup.Source
+import ReasLib.RingTheory.Smooth.Resolution.AtPrime
+import ReasLib.RingTheory.Smooth.Resolution.PrincipalAnnihilator.Factorisation
+import ReasLib.RingTheory.Smooth.Standard.Linear
+import ReasLib.RingTheory.Smooth.Standard.Presentation.Fin
+import ReasLib.RingTheory.Smooth.Standard.Retraction
+import ReasLib.RingTheory.Smooth.StrongLifting
+import ReasLib.RingTheory.Spectrum.Maximal.Over
+import ReasLib.RingTheory.Spectrum.Maximal.Quotient
+import ReasLib.RingTheory.Spectrum.Prime.AssociatedSubset
+import ReasLib.RingTheory.Spectrum.Prime.BasicOpen.Image
+import ReasLib.RingTheory.Spectrum.Prime.BeauvilleLaszlo
+import ReasLib.RingTheory.Spectrum.Prime.Chevalley
+import ReasLib.RingTheory.Spectrum.Prime.Compact
+import ReasLib.RingTheory.Spectrum.Prime.Complex
+import ReasLib.RingTheory.Spectrum.Prime.Connected
+import ReasLib.RingTheory.Spectrum.Prime.CuspParametrization
+import ReasLib.RingTheory.Spectrum.Prime.DirectLimit
+import ReasLib.RingTheory.Spectrum.Prime.FermatCubicImage
+import ReasLib.RingTheory.Spectrum.Prime.FiberQuotient
+import ReasLib.RingTheory.Spectrum.Prime.GenericPoint
+import ReasLib.RingTheory.Spectrum.Prime.IncidenceImage
+import ReasLib.RingTheory.Spectrum.Prime.Integral
+import ReasLib.RingTheory.Spectrum.Prime.IrreducibleComponents
+import ReasLib.RingTheory.Spectrum.Prime.Jacobson.Polynomial
+import ReasLib.RingTheory.Spectrum.Prime.Localization.Away
+import ReasLib.RingTheory.Spectrum.Prime.Localization.Homeomorph
+import ReasLib.RingTheory.Spectrum.Prime.Localization.Irreducible
+import ReasLib.RingTheory.Spectrum.Prime.LocalizationSubalgebraImage
+import ReasLib.RingTheory.Spectrum.Prime.Noetherian.FiniteGeneration
+import ReasLib.RingTheory.Spectrum.Prime.Polynomial
+import ReasLib.RingTheory.Spectrum.Prime.Polynomial.NilpotenceLocus
+import ReasLib.RingTheory.Spectrum.Prime.Polynomial.UnitLeadingCoeff
+import ReasLib.RingTheory.Spectrum.Prime.Profinite.Algebra
+import ReasLib.RingTheory.Spectrum.Prime.Radical
+import ReasLib.RingTheory.Spectrum.Prime.References
+import ReasLib.RingTheory.Spectrum.Prime.ResidueFieldProduct
+import ReasLib.RingTheory.Spectrum.Prime.VanishingPatternRefinement
+import ReasLib.RingTheory.Spectrum.Prime.ZeroLocus.Image
+import ReasLib.RingTheory.Subring.SquareCube
+import ReasLib.RingTheory.Subring.SquareCubeOrPrimePower
+import ReasLib.RingTheory.SuccessiveApprox
+import ReasLib.RingTheory.Support.Cyclic
+import ReasLib.RingTheory.SymmetricAlgebra.Augmentation
+import ReasLib.RingTheory.TameAction
+import ReasLib.RingTheory.TensorCohomology
+import ReasLib.RingTheory.TensorProduct.CommonExtension
+import ReasLib.RingTheory.TensorProduct.LeftMap
+import ReasLib.RingTheory.TensorProduct.MvPolynomial
+import ReasLib.RingTheory.Topology.Adic.Annihilation
+import ReasLib.RingTheory.Topology.Adic.Cotangent
+import ReasLib.RingTheory.Topology.Adic.InverseLimit
+import ReasLib.RingTheory.Topology.Adic.Weakly.Characterization
+import ReasLib.RingTheory.Topology.AdicStar.Cancellation
+import ReasLib.RingTheory.Topology.AdicStar.Composition
+import ReasLib.RingTheory.Topology.FiniteType.Reduction
+import ReasLib.RingTheory.Topology.FiniteType.SpecialFiber
+import ReasLib.RingTheory.Topology.IdealSystem
+import ReasLib.RingTheory.Topology.Noetherian.BaseChange
+import ReasLib.RingTheory.Topology.Noetherian.Cancellation
+import ReasLib.RingTheory.Topology.Noetherian.Composition
+import ReasLib.RingTheory.Topology.SequentialQuotients
+import ReasLib.RingTheory.Topology.WeakIdealSystem
+import ReasLib.RingTheory.Topology.WeaklyAdmissible.Cancellation
+import ReasLib.RingTheory.Topology.WeaklyAdmissible.Composition
+import ReasLib.RingTheory.Topology.WeaklyAdmissible.Taut.InverseLimit
+import ReasLib.RingTheory.Trace.Cyclic
+import ReasLib.RingTheory.Trace.Regular
+import ReasLib.RingTheory.UniqueFactorizationDomain.Factorization
+import ReasLib.RingTheory.Unramified.Basic
+import ReasLib.RingTheory.Valuation.Domination
+import ReasLib.RingTheory.Valuation.Extension.HeightOne
+import ReasLib.RingTheory.Valuation.Ideal.ValueGroup
+import ReasLib.RingTheory.Valuation.Nonzero
+import ReasLib.RingTheory.Valuation.PadicComplexInt
+import ReasLib.RingTheory.Valuation.ResiduePreimage
+import ReasLib.RingTheory.Valuation.UnitHom.ValuationSubring
+import ReasLib.RingTheory.WeakDimension.One
+import ReasLib.Topology.Algebra.LinearTopology.Completion.Ring
+import ReasLib.Topology.Algebra.TensorProduct.CountablyIndexed
+import ReasLib.Topology.Artinian
+import ReasLib.Topology.ConnectedComponents.Pullback
+import ReasLib.Topology.KrullDimension.Stratum
 
 /-!
 # Ring theory

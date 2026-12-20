@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -151,9 +152,9 @@ lemma momentVectors_subset_coordinate_nonneg
   dsimp
   rw [momentVector_apply_eq_indicator hx hI]
   by_cases hAll : ∀ i ∈ I, x i = 1
-  · rw [if_pos hAll]
+  · rw [ite_eq_left hAll]
     norm_num
-  · rw [if_neg hAll]
+  · rw [ite_eq_right hAll]
 
 /-- Every Sherali-Adams generator satisfies `y I ≤ y J` when `J ⊆ I` and `I.card ≤ t + 1`. -/
 lemma momentVectors_subset_coordinate_le_of_subset
@@ -171,11 +172,11 @@ lemma momentVectors_subset_coordinate_le_of_subset
   · have hAllJ : ∀ j ∈ J, x j = 1 := by
       intro j hj
       exact hAllI j (hJI hj)
-    rw [if_pos hAllI, if_pos hAllJ]
+    rw [ite_eq_left hAllI, ite_eq_left hAllJ]
   · by_cases hAllJ : ∀ j ∈ J, x j = 1
-    · rw [if_neg hAllI, if_pos hAllJ]
+    · rw [ite_eq_right hAllI, ite_eq_left hAllJ]
       norm_num
-    · rw [if_neg hAllI, if_neg hAllJ]
+    · rw [ite_eq_right hAllI, ite_eq_right hAllJ]
 
 /-- Every Sherali-Adams generator has coordinate at most `1` at `I` when `I.card ≤ t + 1`. -/
 lemma momentVectors_subset_coordinate_le_one
@@ -187,8 +188,8 @@ lemma momentVectors_subset_coordinate_le_one
   dsimp
   rw [momentVector_apply_eq_indicator hx hI]
   by_cases hAll : ∀ i ∈ I, x i = 1
-  · rw [if_pos hAll]
-  · rw [if_neg hAll]
+  · rw [ite_eq_left hAll]
+  · rw [ite_eq_right hAll]
     norm_num
 
 /-- If `I.card ≤ t + 1` and the all-ones face of `P` on `I` is empty, then every Sherali-Adams
@@ -224,7 +225,7 @@ theorem coordinate_nonneg
     intro a ha b hb u v hu hv huv
     have haI : 0 ≤ a I := ha
     have hbI : 0 ≤ b I := hb
-    simp only [Set.mem_setOf_eq, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+    simp only [Set.mem_ofPred_eq, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
     nlinarith
   exact convexHull_min
     (momentVectors_subset_coordinate_nonneg (P := P) (t := t) (I := I) hI)
@@ -244,7 +245,7 @@ theorem coordinate_le_of_subset
     intro a ha b hb u v hu hv huv
     have haIJ : a I ≤ a J := ha
     have hbIJ : b I ≤ b J := hb
-    simp only [Set.mem_setOf_eq, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+    simp only [Set.mem_ofPred_eq, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
     nlinarith
   exact convexHull_min
     (momentVectors_subset_coordinate_le_of_subset (P := P) (t := t) (I := I) (J := J) hJI hI)
@@ -263,7 +264,7 @@ theorem coordinate_le_one
     intro a ha b hb u v hu hv huv
     have haI : a I ≤ 1 := ha
     have hbI : b I ≤ 1 := hb
-    simp only [Set.mem_setOf_eq, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+    simp only [Set.mem_ofPred_eq, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
     nlinarith [huv]
   exact convexHull_min
     (momentVectors_subset_coordinate_le_one (P := P) (t := t) (I := I) hI)
@@ -283,7 +284,7 @@ theorem coordinate_eq_zero_of_empty_face
     intro a ha b hb u v hu hv huv
     have haI : a I = 0 := ha
     have hbI : b I = 0 := hb
-    simp only [Set.mem_setOf_eq, Pi.smul_apply, Pi.add_apply, smul_eq_mul, haI, hbI, mul_zero,
+    simp only [Set.mem_ofPred_eq, Pi.smul_apply, Pi.add_apply, smul_eq_mul, haI, hbI, mul_zero,
       add_zero]
   exact convexHull_min
     (momentVectors_subset_coordinate_zero_of_empty_face

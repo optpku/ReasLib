@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.SquareLawFourier
 import ReasLib.RepresentationTheory.GLn.Dual.DualWeights
 import ReasLib.RepresentationTheory.Weil.Seesaw.GradingsOfY
@@ -200,7 +205,7 @@ lemma valuation_shift_const_eq_ideleA_norm {k hk} w : Valued.v (((D.gradingY k h
   Valued.v ((D.ideleA * star D.ideleA.1) w) :=
   have := congr($(@id (D.ideleA.1 * _ = _) (divp_mul_cancel ..) ▸ WeilData.self_dual w) *
     $(w.intValuation_eq_exp_neg_multiplicity
-    (ne_zero_of_differentIdeal_eq_span Parameters.different_eq_span_varpi)))
+    (NumberField.ne_zero_of_differentIdeal_eq_span Parameters.different_eq_span_varpi)))
   eq_of_inv_mul_eq_one (by simp [gradingY, ← (congr($D.piGBar_mul_star) : _ = (D.gProd : D.E)),
     v_chosenIdele, Parameters.different_eq_span_varpi, ← v_algebraMap_eq_intValuation,
     v_algebraMap_eq_valuation, WithZero.exp_neg, -WithZero.inv_exp] at *; grind)

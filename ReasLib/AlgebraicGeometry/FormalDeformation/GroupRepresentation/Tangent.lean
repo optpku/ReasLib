@@ -2,17 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalDeformation.GroupRepresentation.DualNumber
-public import ReasLib.AlgebraicGeometry.FormalDeformation.GroupRepresentation.RimSchlessinger
-public import ReasLib.AlgebraicGeometry.FormalDeformation.RimSchlessinger.Schlessinger
-public import ReasLib.AlgebraicGeometry.FormalDeformation.TangentSpace.At
+public import ReasLib.CategoryTheory.Fibered.InfinitesimalAutomorphisms
+public import ReasLib.AlgebraicGeometry.FormalDeformation.GroupRepresentation
+public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.SquareZeroFunctor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
+public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
+public import ReasLib.CategoryTheory.Cofibered.Fiber
 public import ReasLib.RepresentationTheory.Homological.GroupCohomology.Ext
-public import ReasLib.RepresentationTheory.Homological.GroupCohomology.FiniteDimensional
-public import ReasLib.CategoryTheory.Fibered.Fiber.Isomorphism
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.RepresentationTheory.Rep.Iso
 

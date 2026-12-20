@@ -1,4 +1,9 @@
-import ReasLib.LinearAlgebra.Matrix.BlockDiagonalDet
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.RepresentationTheory.DiscreteSeries.FlenstedJensen.PsiBasic
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -8,6 +13,35 @@ set_option pp.unicode.fun true
 (known result; see ReasLib.RepresentationTheory.DiscreteSeries.FlenstedJensen.KTypeProjection).
 
 This file: Decay of the coefficient like (2/‖g‖)^h, constant free of the parameter. -/
+
+section
+
+open Matrix Norms.L2Operator MatrixOrder CStarAlgebra Finset Real Unitary Complex U CStarRing Sgn
+variable {n} [Fintype.{0} n] {ε} (σ) (g : @USign n _ ε)
+
+lemma norm_det_blockDiagPart : ‖(blockDiagPart ε g).det‖ = ‖principalMinor g.1.1 (ε · =
+  σ)‖ ^ 2 := by rw [twoBlockTriangular_det₀ _ (ε · =
+  σ), (_ : _ * _ = principalMinor g.1.1 (ε · = σ) * principalMinor g.1.1 (ε · ≠ σ)),
+  principalMinor_compl] <;> congr 2 <;> aesop (add simp [blockDiagPart, toSquareBlockProp, sq])
+
+@[simp] lemma U.principalMinor_sign_ne_zero : principalMinor g.1.1 (ε · = σ) ≠ 0 :=
+  (by simpa [·] using norm_det_blockDiagPart σ g)
+
+lemma sq_le_norm_det_blockDiagPart [Nonempty n] :
+  (‖g.1.1‖ / 2) ^ 2 ≤ ‖(blockDiagPart ε g).det‖ := by
+  have ⟨k, z, hz, _⟩ := exists_polar g
+  have := (cosh_log <| hz.eigenvalues_pos ·)
+  simp_all [-prod_mul_distrib, ← mem_maxCompactU, star, show blockDiagPart ε z =
+    hz.1.cfc fun x ↦ 2⁻¹ * (x + x⁻¹) by
+    rw [← hz.1.cfc_eq, cfc_const_mul .., cfc_add .., cfc_id' .., cfc_inv_id _]
+    simp [blockDiagPart_eq, inv_mat, hz.1.eq, ← ext_iff], norm_mem_unitary_mul, mem_iff,
+    ← maxCompactU.coe_inv, IsHermitian.cfc, -conjStarAlgAut_apply, -ofReal_mul]
+  have ⟨⟨i, _⟩, j, _⟩ := hz.1.spectrum_real_eq_range_eigenvalues ▸ And.intro
+    (norm_mem_spectrum_of_nonneg z.1.1) (spectrum.inv₀_mem (norm_inv z ▸
+    norm_mem_spectrum_of_nonneg _ (CFC.inv_nonneg_of_nonneg _)))
+  grw [← subset_univ {i, j}, (by simp : ∀ a, ‖a‖ ≤ ‖a‖ + ‖a‖⁻¹)] <;> grind [one_le_cosh, sq]
+
+end
 
 
 open Matrix MeasureTheory Finset Real ComplexOrder Norms.L2Operator PosDef U
@@ -36,8 +70,8 @@ lemma norm_dsCoeff_sq_mul_det_pow_le_one : ‖l.dsCoeff g‖ ^ 2 * ‖(blockDiag
     simp_all [abs_le, jacobi_complementary_minor, weightMinors_eq_det_zpow_mul_prod _ (-B) B,
       mul_assoc, ← prod_mul_distrib]
     gcongr
-    grw [← fischer_inequality p.posSemidef (e := fun _ ↦ not_not), principalMinor_compl]; simp
-    apply (fischer_inequality q.posSemidef ..).trans_eq
+    grw [← norm_principalMinor_le_mul p.posSemidef (e := fun _ ↦ not_not), principalMinor_compl]; simp
+    apply (norm_principalMinor_le_mul q.posSemidef ..).trans_eq
       congr(_ * ‖$(ext fun _ _ ↦ ite_eq_left _).det‖)
     repeat grind [paramAddRho]
   obtain ⟨I, k, z, ⟨p⟩⟩ := Integrable.of_integral_ne_zero (kTypeNormSq_pos l.lowestKType).ne',

@@ -1,9 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProjectedAreaVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Immersed
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Flow
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.AffineComparison
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Set
 open scoped Manifold ContDiff Topology
@@ -34,9 +42,9 @@ theorem projected_leastArea_slope_le_of_angle_le
     {t : ℝ} (ht : t ∈ Ico a b)
     (hu : ∀ x, |c.angle B.family.metric lambda x t| ≤ eta) :
     ∀ eps > 0, ∃ dd > 0, ∀ h ∈ Ioo (0 : ℝ) dd, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric γ (t + h) -
-          loopFamilyLeastArea B.family.metric γ t) / h ≤
-        -2 * Real.pi - halfScalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t +
+      (leastSpanningAreaAlong B.family.metric γ (t + h) -
+          leastSpanningAreaAlong B.family.metric γ t) / h ≤
+        -2 * Real.pi - halfScalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t +
           eta ^ 2 / Real.sqrt (1 - eta ^ 2) * ((Theta + L) * Real.exp ((B.C + B.B₀) * (b - a))) + eps := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   let _ : Nonempty Q := ⟨γ a 0⟩
@@ -103,8 +111,8 @@ theorem projected_leastArea_slope_le_of_angle_le
   have hhδ : h < δ := hh.2.trans_le (min_le_left _ _)
   have hhτ : h < τ := hh.2.trans_le (min_le_right _ _)
   have hbound := hslope h ⟨hh.1, hhδ⟩ (by linarith)
-  change (loopFamilyLeastArea B.family.metric γ (t + h) - loopFamilyLeastArea B.family.metric γ t) / h ≤
-    -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+  change (leastSpanningAreaAlong B.family.metric γ (t + h) - leastSpanningAreaAlong B.family.metric γ t) / h ≤
+    -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
       (curveOfLoopFamily γ).areaError B.family.metric (Icc t (t + τ)) t + eps at hbound
   dsimp only [halfScalarMinimum]
   nlinarith [hbound, herror']

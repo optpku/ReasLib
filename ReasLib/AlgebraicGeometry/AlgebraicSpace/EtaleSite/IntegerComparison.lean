@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -15,7 +16,6 @@ public import Mathlib.CategoryTheory.Yoneda
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.BaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.Coproduct
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IntegerExtension
 

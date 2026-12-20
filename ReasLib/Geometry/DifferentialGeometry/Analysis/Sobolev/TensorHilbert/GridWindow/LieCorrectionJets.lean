@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.TermJets
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.Expansion
 
@@ -128,7 +134,7 @@ theorem mcdBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMetr
   let W0 : SmoothCcTensor g₀ 0 3 := metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g₀
   let W : SmoothCcTensor g₀ 0 3 := WB - W0
   have hW_eq : W = Wfix := by
-    dsimp only [W, WB, W0, Wfix, metricLoweredConnectionDifference]
+    dsimp only [W, WB, W0, Wfix, metricLoweredConnectionDifference_eq_sub]
     module
   have hW : HasMarkedGridWindow (I := I) (M := M) g₀ P W 0 KW :=
     hasMarkedGridWindow_congr (I := I) (M := M) g₀ P hW_eq
@@ -250,13 +256,13 @@ theorem exists_deTurckVectorFieldCovector_markWindow (g₀ : SmoothRiemannianMet
     fun i => operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hKcg_nn hKwx_nn i, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ
   have hCast : HasMarkedGridWindow (I := I) (M := M) g₀ P
-      (cometricCastG0 (I := I) g₀ g₁) 0 Kcg :=
+      (pureTrace g₀ g₁ 1) 0 Kcg :=
     hasMarkedGridWindow_of_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ P _ (fun l y => hcg g₁ P htie hδ_le hδ0 hδ l y)
   refine hasMarkedGridWindow_congr (I := I) (M := M) g₀ P
     (show deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀ =
-      ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 (cometricCastG0 (I := I) g₀ g₁)
+      ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 (pureTrace g₀ g₁ 1)
         (metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g₀) from by
-      rw [operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 3 1, deTurckVectorFieldCovector]) ?_
+      rw [operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 3 1, deTurckVectorFieldCovector_eq_apply]) ?_
   simpa using hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKcg_nn hKwx_nn hCast
     (hwx g₁ P htie hδ_le hδ0 hδ)
 
@@ -453,9 +459,9 @@ theorem lieCorrectionZeroMixedConnectionMark (g₀ : SmoothRiemannianMetric I M)
           (lieCorrectionZeroMixedConnection (I := I) (M := M) g₀ g₁ g₀) 2 K := by
   classical
   obtain ⟨Kmcd, hKmcd_nn, hmcd⟩ := mcdMark (I := I) (M := M) g₀ hδ₀
-  obtain ⟨Ctr2, hCtr2_nn, htr2⟩ := trace_grid_rf (I := I) (M := M) 2 g₀ hδ₀
-  obtain ⟨Ctr3, hCtr3_nn, htr3⟩ := trace_grid_rf (I := I) (M := M) 3 g₀ hδ₀
-  obtain ⟨Ctr4, hCtr4_nn, htr4⟩ := trace_grid_rf (I := I) (M := M) 4 g₀ hδ₀
+  obtain ⟨Ctr2, hCtr2_nn, htr2⟩ := trace_grid_uniform (I := I) (M := M) 2 hδ₀
+  obtain ⟨Ctr3, hCtr3_nn, htr3⟩ := trace_grid_uniform (I := I) (M := M) 3 hδ₀
+  obtain ⟨Ctr4, hCtr4_nn, htr4⟩ := trace_grid_uniform (I := I) (M := M) 4 hδ₀
   set KM2 : ℕ → ℝ := fun i => (Module.finrank ℝ E : ℝ) ^ 2 * Kmcd i with hKM2_def
   set KM3 : ℕ → ℝ := fun i => (Module.finrank ℝ E : ℝ) ^ 3 * Kmcd i with hKM3_def
   have hfr_nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
@@ -485,25 +491,25 @@ theorem lieCorrectionZeroMixedConnectionMark (g₀ : SmoothRiemannianMetric I M)
       (∀ (σ : Equiv.Perm (Fin (p + 2))) (i : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i) x
             ((iteratedCovGrad (I := I) g₀ (p + 2) p i
-              (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ)).toSection x) ≤
+              (reindexedPureTrace g₀ g₁ p σ)).toSection x) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
             Combinatorics.antidiagonalTupleGrid
               (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) k) →
       ∀ σ : Equiv.Perm (Fin (p + 2)),
         HasMarkedGridWindow (I := I) (M := M) g₀ P
-          (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ) 0 C := by
+          (reindexedPureTrace g₀ g₁ p σ) 0 C := by
     intro p C hbd σ
     exact hasMarkedGridWindow_of_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ P _ (fun i y => hbd σ i y)
   have hT2 : ∀ σ : Equiv.Perm (Fin 4),
       HasMarkedGridWindow (I := I) (M := M) g₀ P
-        (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 σ) 0 Ctr2 :=
-    htrace 2 Ctr2 (fun σ i x => htr2 g₁ P htie hδ_le hδ0 hδ σ i x)
+        (reindexedPureTrace g₀ g₁ 2 σ) 0 Ctr2 :=
+    htrace 2 Ctr2 (fun σ i x => htr2 g₀ g₁ P htie hδ_le hδ0 hδ σ i x)
   have hT3 : HasMarkedGridWindow (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour) 0 Ctr3 :=
-    htrace 3 Ctr3 (fun σ i x => htr3 g₁ P htie hδ_le hδ0 hδ σ i x) _
+      (reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour) 0 Ctr3 :=
+    htrace 3 Ctr3 (fun σ i x => htr3 g₀ g₁ P htie hδ_le hδ0 hδ σ i x) _
   have hT4 : HasMarkedGridWindow (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) 0 Ctr4 :=
-    htrace 4 Ctr4 (fun σ i x => htr4 g₁ P htie hδ_le hδ0 hδ σ i x) _
+      (reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) 0 Ctr4 :=
+    htrace 4 Ctr4 (fun σ i x => htr4 g₀ g₁ P htie hδ_le hδ0 hδ σ i x) _
   have hM2 : HasMarkedGridWindow (I := I) (M := M) g₀ P
       (slotExtendIter (I := I) (M := M) g₀ 0 3 2
         (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)) 1 KM2 := by
@@ -519,7 +525,7 @@ theorem lieCorrectionZeroMixedConnectionMark (g₀ : SmoothRiemannianMetric I M)
         (lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g₀ g₁ g₀ σ) 2 Khalf := by
     intro σ
     have htail := hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
+      (reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
       (slotExtendIter (I := I) (M := M) g₀ 0 3 2
         (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀))
       hCtr3_nn hKM2_nn hT3 hM2
@@ -528,11 +534,11 @@ theorem lieCorrectionZeroMixedConnectionMark (g₀ : SmoothRiemannianMetric I M)
         (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)) _
       hKM3_nn hKtail_nn hM3 htail
     have htr4' := hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) _
+      (reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) _
       hCtr4_nn hKmid_nn hT4 hmid
     simpa only [lieCorrectionZeroMixedConnectionHalfExpansion, hKhalf_def] using
       hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 σ) _ hCtr2_nn hKtr4_nn (hT2 σ) htr4'
+      (reindexedPureTrace g₀ g₁ 2 σ) _ hCtr2_nn hKtr4_nn (hT2 σ) htr4'
   refine hasMarkedGridWindow_congr (I := I) (M := M) g₀ P
     (lieCorrectionZeroMixedConnection_eq_expansion (I := I) (M := M) g₀ g₁ g₀) ?_
   exact hasMarkedGridWindow_smul (I := I) (M := M) g₀ P (2 : ℝ)
@@ -560,9 +566,9 @@ theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMet
   classical
   obtain ⟨Kbg, hKbg_nn, hbg⟩ := mcdBackgroundAntidiagonalTupleGridWindow (I := I) (M := M) g₀ gB
   obtain ⟨Kmcd, hKmcd_nn, hmcd⟩ := mcdMark (I := I) (M := M) g₀ hδ₀
-  obtain ⟨Ctr2, hCtr2_nn, htr2⟩ := trace_grid_rf (I := I) (M := M) 2 g₀ hδ₀
-  obtain ⟨Ctr3, hCtr3_nn, htr3⟩ := trace_grid_rf (I := I) (M := M) 3 g₀ hδ₀
-  obtain ⟨Ctr4, hCtr4_nn, htr4⟩ := trace_grid_rf (I := I) (M := M) 4 g₀ hδ₀
+  obtain ⟨Ctr2, hCtr2_nn, htr2⟩ := trace_grid_uniform (I := I) (M := M) 2 hδ₀
+  obtain ⟨Ctr3, hCtr3_nn, htr3⟩ := trace_grid_uniform (I := I) (M := M) 3 hδ₀
+  obtain ⟨Ctr4, hCtr4_nn, htr4⟩ := trace_grid_uniform (I := I) (M := M) 4 hδ₀
   set KB3 : ℕ → ℝ := fun i => (Module.finrank ℝ E : ℝ) ^ 3 * Kbg i with hKB3_def
   set KM2 : ℕ → ℝ := fun i => (Module.finrank ℝ E : ℝ) ^ 2 * Kmcd i with hKM2_def
   have hfr_nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
@@ -603,25 +609,25 @@ theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMet
       (∀ (σ : Equiv.Perm (Fin (p + 2))) (i : ℕ) (y : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ (p + 2) (p + i) y
             ((iteratedCovGrad (I := I) g₀ (p + 2) p i
-              (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ)).toSection y) ≤
+              (reindexedPureTrace g₀ g₁ p σ)).toSection y) ≤
           C i * ∑ k ∈ Finset.range (i + 1),
             Combinatorics.antidiagonalTupleGrid
               (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P y) k) →
       ∀ σ : Equiv.Perm (Fin (p + 2)),
         HasMarkedGridWindow (I := I) (M := M) g₀ P
-          (reindexedPureTrace (I := I) (M := M) g₀ g₁ p σ) 0 C := by
+          (reindexedPureTrace g₀ g₁ p σ) 0 C := by
     intro p C hbd σ
     exact hasMarkedGridWindow_of_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ P _ (fun i y => hbd σ i y)
   have hT2 : ∀ σ : Equiv.Perm (Fin 4),
       HasMarkedGridWindow (I := I) (M := M) g₀ P
-        (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 σ) 0 Ctr2 :=
-    htrace 2 Ctr2 (fun σ i y => htr2 g₁ P htie hδ_le hδ0 hδ σ i y)
+        (reindexedPureTrace g₀ g₁ 2 σ) 0 Ctr2 :=
+    htrace 2 Ctr2 (fun σ i y => htr2 g₀ g₁ P htie hδ_le hδ0 hδ σ i y)
   have hT3 : HasMarkedGridWindow (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour) 0 Ctr3 :=
-    htrace 3 Ctr3 (fun σ i y => htr3 g₁ P htie hδ_le hδ0 hδ σ i y) _
+      (reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour) 0 Ctr3 :=
+    htrace 3 Ctr3 (fun σ i y => htr3 g₀ g₁ P htie hδ_le hδ0 hδ σ i y) _
   have hT4 : HasMarkedGridWindow (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) 0 Ctr4 :=
-    htrace 4 Ctr4 (fun σ i y => htr4 g₁ P htie hδ_le hδ0 hδ σ i y) _
+      (reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) 0 Ctr4 :=
+    htrace 4 Ctr4 (fun σ i y => htr4 g₀ g₁ P htie hδ_le hδ0 hδ σ i y) _
   have hM2 : HasMarkedGridWindow (I := I) (M := M) g₀ P
       (slotExtendIter (I := I) (M := M) g₀ 0 3 2
         (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)) 1 KM2 := by
@@ -637,7 +643,7 @@ theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMet
         (lieCorrectionZeroMixedConnectionBackgroundDifferenceHalfExpansion (I := I) (M := M) g₀ g₁ gB σ) 1 Khalf := by
     intro σ
     have htail := hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
+      (reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
       (slotExtendIter (I := I) (M := M) g₀ 0 3 2
         (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀))
       hCtr3_nn hKM2_nn hT3 hM2
@@ -646,12 +652,12 @@ theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMet
         (lieCorrectionZeroMixedConnectionBackgroundDifferenceCoefficient (I := I) (M := M) g₀ g₁ gB)) _
       hKB3_nn hKtail_nn hM3 htail
     have htr4' := hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) _
+      (reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) _
       hCtr4_nn hKmid_nn hT4 hmid
     simpa only [lieCorrectionZeroMixedConnectionBackgroundDifferenceHalfExpansion,
       hKhalf_def] using
       hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P
-      (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 σ) _
+      (reindexedPureTrace g₀ g₁ 2 σ) _
       hCtr2_nn hKtr4_nn (hT2 σ) htr4'
   have hmark : HasMarkedGridWindow (I := I) (M := M) g₀ P
       (lieCorrectionZeroMixedConnection (I := I) (M := M) g₀ g₁ gB -

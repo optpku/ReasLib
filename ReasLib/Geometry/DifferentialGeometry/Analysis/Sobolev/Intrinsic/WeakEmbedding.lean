@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartSobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.EntropyLp
+import ReasLib.MeasureTheory.Function.LpSpace.Entropy
 
 set_option autoImplicit false
 
@@ -88,6 +94,6 @@ theorem MemW1pIntrinsicLp.integrable_sq_mul_log_sq
   let : IsFiniteMeasure (riemannianVolumeMeasure I M g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
   obtain ⟨q, hq, huq⟩ := hu.exists_memLp_gt_two hdim
-  exact Integration.integrable_sq_mul_log_sq_of_memLp hq huq
+  exact huq.integrable_sq_mul_log_sq hq
 
 end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp

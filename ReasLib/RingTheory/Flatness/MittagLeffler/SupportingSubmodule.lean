@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Free
 public import Mathlib.RingTheory.Flat.Basic
-public import ReasLib.RingTheory.Flatness.MittagLeffler.TensorProduct
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
+public import ReasLib.RingTheory.Flatness.MittagLeffler.Properties
 
 @[expose] public section
 

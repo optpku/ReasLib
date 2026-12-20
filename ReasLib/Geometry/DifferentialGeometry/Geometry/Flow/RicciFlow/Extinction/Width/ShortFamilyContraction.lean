@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Loops
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homotopy.SphereVanishing
 
@@ -29,37 +35,20 @@ theorem edist_le_loopLength (g : SmoothRiemannianMetric I Q) (γ : RegularLoop I
       = γ.toContinuousLoop 0)
     (rfl : (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) a.val
       = γ.toContinuousLoop (a.val : Surgery.Topology.Circle)) ha0
-  have hpa : pathELength I (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0 a.val ≤
-      pathELength I (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0 1 := by
-    rw [pathELength_eq_lintegral_mfderiv_Icc, pathELength_eq_lintegral_mfderiv_Icc]
-    exact lintegral_mono_set (Set.Icc_subset_Icc_right ha1)
-  have hspeed_cont : ContinuousOn (fun t : ℝ => Real.sqrt (g.inner (loopLift γ.toContinuousLoop t)
-      (loopVelocity (I := I) γ.toContinuousLoop t)
-      (loopVelocity (I := I) γ.toContinuousLoop t))) (Icc (0 : ℝ) 1) :=
+  have hspeed : ContinuousOn (Geometry.riemannianCurveSpeed g (loopLift γ.toContinuousLoop))
+      (Icc (0 : ℝ) 1) :=
     continuousOn_iff_continuous_domRestrict.mpr
       ((continuous_tangentMetricSpeed g).comp γ.continuous_firstJet)
-  have hint : IntegrableOn (fun t : ℝ => Real.sqrt (g.inner (loopLift γ.toContinuousLoop t)
-      (loopVelocity (I := I) γ.toContinuousLoop t)
-      (loopVelocity (I := I) γ.toContinuousLoop t))) (Icc (0 : ℝ) 1) :=
-    hspeed_cont.integrableOn_Icc
-  calc riemannianEDistOf g (γ.toContinuousLoop 0) (γ.toContinuousLoop θ)
-      = riemannianEDistOf g ((fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0)
-          ((fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) a.val) := by
-        simp only [ha, AddCircle.coe_zero]
-    _ ≤ pathELength I (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0 a.val := hp
-    _ ≤ pathELength I (fun t : ℝ => γ.toContinuousLoop (t : Surgery.Topology.Circle)) 0 1 := hpa
-    _ = ∫⁻ t in Icc (0:ℝ) 1, ENNReal.ofReal (Real.sqrt (g.inner (loopLift γ.toContinuousLoop t)
-          (loopVelocity (I := I) γ.toContinuousLoop t)
-          (loopVelocity (I := I) γ.toContinuousLoop t))) := by
-        rw [pathELength_eq_lintegral_mfderiv_Icc]
-        apply lintegral_congr
-        intro t
-        rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-        congr 2
-    _ = ENNReal.ofReal (loopLength g γ.toContinuousLoop) := by
-        rw [loopLength]
-        exact (ofReal_integral_eq_lintegral_ofReal hint
-          (Filter.Eventually.of_forall fun t => Real.sqrt_nonneg _)).symm
+  have he : Geometry.riemannianCurveELength g (loopLift γ.toContinuousLoop) 0 1 =
+      ENNReal.ofReal (loopLength g γ.toContinuousLoop) := by
+    rw [Geometry.riemannianCurveELength_eq_lintegral, loopLength]
+    exact (ofReal_integral_eq_lintegral_ofReal hspeed.integrableOn_Icc
+      (Filter.Eventually.of_forall (Geometry.riemannianCurveSpeed_nonneg _ _))).symm
+  rw [← ha, ← he]
+  refine hp.trans ?_
+  change Geometry.riemannianCurveELength g (loopLift γ.toContinuousLoop) 0 a.val ≤ _
+  rw [Geometry.riemannianCurveELength_eq_lintegral, Geometry.riemannianCurveELength_eq_lintegral]
+  exact lintegral_mono_set (Icc_subset_Icc_right ha1)
 
 variable [finiteDimensionalE : FiniteDimensional ℝ E] [boundarylessI : I.Boundaryless]
   [t2Q : T2Space Q] [compactQ : CompactSpace Q] [connectedQ : ConnectedSpace Q]
@@ -94,7 +83,6 @@ theorem dist_embedding_lt_of_edist_lt {N : ℕ} (g : SmoothRiemannianMetric I Q)
   have h6 : dist (e.map x) (e.map y) < η / 2 :=
     (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mp h5
   linarith
-
 
 theorem exists_short_regularFamily_contracting_radius (g : SmoothRiemannianMetric I Q) :
     ∃ σ : ℝ, 0 < σ ∧ ∀ {K : Type uK} [TopologicalSpace K] [CompactSpace K]
@@ -158,7 +146,6 @@ theorem exists_short_regularFamily_contracting_radius (g : SmoothRiemannianMetri
     exact Subtype.ext (hR0 k)
   · intro k
     exact Subtype.ext (hR1 k)
-
 
 theorem exists_short_sphere_family_null_radius (g : SmoothRiemannianMetric I Q) :
     ∃ σ : ℝ, 0 < σ ∧

@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
-public import ReasLib.RingTheory.AdicCompletion.LocalMap
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.LocalRing.Quotient
+public import ReasLib.RingTheory.RingHom.Local.MaximalIdeal
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

@@ -1,5 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Reparametrization
-import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Directional
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DirectionalEnergy
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.AffineReciprocal
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 
@@ -17,15 +24,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def radialDiskEnergyFirstVariation (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (u : closedDisk → M) (ψ : ℝ → ℝ) : ℝ :=
   ∫ z in Metric.closedBall (0 : ℂ) 1, deriv ψ (Complex.arg z / (2 * Real.pi)) *
-    (diskMapDirectionalEnergyDensity g (diskExtension u) (fun z => radialDirection z) z -
-      diskMapDirectionalEnergyDensity g (diskExtension u)
+    (directionalEnergyDensity g (diskExtension u) (fun z => radialDirection z) z -
+      directionalEnergyDensity g (diskExtension u)
         (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2
 
 theorem diskMapEnergyDensity_eq_radial_add_tangential
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) :
     diskMapEnergyDensity g U z =
-      (diskMapDirectionalEnergyDensity g U (fun z => radialDirection z) z +
-        diskMapDirectionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2 := by
+      (directionalEnergyDensity g U (fun z => radialDirection z) z +
+        directionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2 := by
   let Q := (g.inner (U z)).bilinearComp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)
     (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)
   exact congrArg (fun x : ℝ => x / 2)
@@ -47,8 +54,8 @@ theorem abs_riemannianDiskEnergy_inverse_radial_sub_le
         t * radialDiskEnergyFirstVariation g u ψ| ≤
       2 * (C : ℝ) ^ 2 * t ^ 2 * riemannianDiskEnergy g u := by
   let U := diskExtension u
-  let A := diskMapDirectionalEnergyDensity g U (fun z => radialDirection z)
-  let B := diskMapDirectionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ))
+  let A := directionalEnergyDensity g U (fun z => radialDirection z)
+  let B := directionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ))
   let a := fun z : ℂ => deriv ψ (Complex.arg z / (2 * Real.pi))
   let μ := volume.restrict (Metric.closedBall (0 : ℂ) 1)
   have haC (z : ℂ) : |a z| ≤ C := by
@@ -70,9 +77,9 @@ theorem abs_riemannianDiskEnergy_inverse_radial_sub_le
   have hApos (z : ℂ) : 0 ≤ A z := metric_inner_self_nonneg g _ _
   have hBpos (z : ℂ) : 0 ≤ B z := metric_inner_self_nonneg g _ _
   have hU := diskExtension_riemannian_lipschitz g hu
-  have hmA : Measurable A := measurable_diskMapDirectionalEnergyDensity g
+  have hmA : Measurable A := measurable_directionalEnergyDensity g
     (continuous_of_riemannian_lipschitz g hU) measurable_coe_radialDirection
-  have hmB : Measurable B := measurable_diskMapDirectionalEnergyDensity g
+  have hmB : Measurable B := measurable_directionalEnergyDensity g
     (continuous_of_riemannian_lipschitz g hU) (measurable_coe_radialDirection.const_mul Complex.I)
   have hsum (z : ℂ) : A z + B z = 2 * diskMapEnergyDensity g U z := by
     have h := diskMapEnergyDensity_eq_radial_add_tangential g U z

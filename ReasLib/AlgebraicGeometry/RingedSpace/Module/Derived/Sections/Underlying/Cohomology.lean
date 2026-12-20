@@ -2,12 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections.Underlying
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections.Forget
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Degree.Naturality
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow.Exact
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Naturality
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
 import Mathlib.Tactic.CrossRefAttribute
 

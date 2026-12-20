@@ -1,5 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Shimura.ComplexTheta.ThetaDimension
-import ReasLib.Analysis.Matrix.HuaIntegral
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000

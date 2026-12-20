@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.Rough
 open DifferentialGeometry.Geometry.Curvature
@@ -37,45 +44,6 @@ def traceFirst2Comp {s : Nat}
     (Fin s -> Idx) -> Real :=
   fun J0 => ∑ i : Idx, ∑ j : Idx, gInv i j * H2 (Fin.cons i (Fin.cons j J0))
 
-theorem sum_fin_cons {s : Nat} {A : Type*} [AddCommMonoid A]
-    (F : (Fin (s + 1) -> Idx) -> A) :
-    (∑ K : Fin (s + 1) -> Idx, F K) =
-      ∑ i : Idx, ∑ K' : Fin s -> Idx, F (Fin.cons i K') := by
-  classical
-  rw [Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (s + 1) => Idx)).symm
-      F (fun p : Idx × (Fin s -> Idx) => F (Fin.cons p.1 p.2))]
-  · rw [Fintype.sum_prod_type]
-  · intro K
-    congr 1
-    exact (Fin.cons_self_tail K).symm
-
-theorem sum_comm_blocks {s : Nat} {A : Type*} [AddCommMonoid A]
-    (F : Idx -> Idx -> (Fin s -> Idx) -> (Fin s -> Idx) -> A) :
-    (∑ i : Idx, ∑ j : Idx, ∑ p : Fin s -> Idx, ∑ q : Fin s -> Idx, F i j p q) =
-      ∑ p : Fin s -> Idx, ∑ q : Fin s -> Idx, ∑ i : Idx, ∑ j : Idx, F i j p q := by
-  classical
-  rw [show
-      (∑ i : Idx, ∑ j : Idx, ∑ p : Fin s -> Idx, ∑ q : Fin s -> Idx, F i j p q) =
-        ∑ ij : Idx × Idx, ∑ pq : (Fin s -> Idx) × (Fin s -> Idx),
-          F ij.1 ij.2 pq.1 pq.2 from by
-    rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [Fintype.sum_prod_type]]
-  rw [Finset.sum_comm]
-  rw [Fintype.sum_prod_type]
-  refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => ?_
-  rw [Fintype.sum_prod_type]
-
-theorem sum_fin_cons2 {s : Nat} {A : Type*} [AddCommMonoid A]
-    (F : (Fin (s + 1) -> Idx) -> (Fin (s + 1) -> Idx) -> A) :
-    (∑ K : Fin (s + 1) -> Idx, ∑ L : Fin (s + 1) -> Idx, F K L) =
-      ∑ i : Idx, ∑ K' : Fin s -> Idx, ∑ j : Idx, ∑ L' : Fin s -> Idx,
-        F (Fin.cons i K') (Fin.cons j L') := by
-  rw [sum_fin_cons (fun K : Fin (s + 1) -> Idx =>
-    ∑ L : Fin (s + 1) -> Idx, F K L)]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun K' _ => ?_
-  rw [sum_fin_cons (fun L : Fin (s + 1) -> Idx => F (Fin.cons i K') L)]
-
 theorem sum_trace_coordContract_rough {s : Nat}
     (gInv : Idx -> Idx -> Real)
     (H2 : (Fin (s + 2) -> Idx) -> Real)
@@ -91,7 +59,7 @@ theorem sum_trace_coordContract_rough {s : Nat}
         ((∏ a : Fin s, gInv (I0 a) (J0 a)) *
             H2 (Fin.cons i (Fin.cons j I0)) * cT J0))
   · simp_rw [Finset.mul_sum]
-  · rw [sum_comm_blocks (fun i j I0 J0 =>
+  · rw [Fintype.sum_comm_blocks (fun i j I0 J0 =>
       gInv i j *
         ((∏ a : Fin s, gInv (I0 a) (J0 a)) *
             H2 (Fin.cons i (Fin.cons j I0)) * cT J0))]
@@ -111,8 +79,7 @@ theorem sum_trace_coordContract_nabla {s : Nat}
   classical
   symm
   unfold coordContract freezeFirst1Comp
-  rw [sum_fin_cons2 (fun K L : Fin (s + 1) -> Idx =>
-    (∏ a : Fin (s + 1), gInv (K a) (L a)) * H1 K * H1 L)]
+  simp_rw [Fintype.sum_fin_cons]
   simp_rw [Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_comm]
@@ -128,8 +95,6 @@ end Coord
 section Intrinsic
 
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-
-
 
 omit [Fintype Idx] [DecidableEq Idx] in
 omit [FiniteDimensional ℝ E] in

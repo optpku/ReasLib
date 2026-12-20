@@ -2,13 +2,26 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle.NormalSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Dual
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorUnit
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeSpectrum.Construction
+public import ReasLib.AlgebraicGeometry.BivariantClass.ProperPushforward
+public import ReasLib.AlgebraicGeometry.BivariantClass.GysinAtInfinity
+public import ReasLib.AlgebraicGeometry.BivariantClass.VirtualNormalBundle
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.LocallyFree.Dualizable
+public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Symmetric.Lift
+public import ReasLib.CategoryTheory.GradedObject.Monoid
+public import ReasLib.CategoryTheory.GradedObject.Total.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Quasicoherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KernelIdeal.AssociatedGraded
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
+public import ReasLib.RingTheory.Ideal.AssociatedGraded.Conormal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion
 
 /-!
@@ -28,32 +41,14 @@ noncomputable section
 
 universe u
 
-namespace AlgebraicGeometry.BivariantClass.Gysin
-
-open Scheme.Hom Scheme.Hom.VirtualNormalBundle
-
-end AlgebraicGeometry.BivariantClass.Gysin
-
 namespace AlgebraicGeometry.BivariantClass
 
-open Scheme.Hom Scheme.Hom.VirtualNormalBundle
+open AlgebraicGeometry.Scheme.Hom.VirtualNormalBundle (overHom)
 
 /-- The open coborder factor of a section, as a morphism over `S`. -/
 noncomputable def sectionCoborderOpen
     {S : Scheme.{u}} {X P : Over S} (s : X ⟶ P) [IsImmersion s.left] :
     Over.mk (s.left.coborderRange.ι ≫ P.hom) ⟶ Over.mk P.hom :=
   overHom (s.left.coborderRange.ι ≫ P.hom) P.hom s.left.coborderRange.ι rfl
-
-end AlgebraicGeometry.BivariantClass
-
-namespace AlgebraicGeometry.BivariantClass.Gysin
-
-open Scheme.Hom Scheme.Hom.VirtualNormalBundle
-
-end AlgebraicGeometry.BivariantClass.Gysin
-
-namespace AlgebraicGeometry.BivariantClass
-
-open Scheme.Hom Scheme.Hom.VirtualNormalBundle Gysin
 
 end AlgebraicGeometry.BivariantClass

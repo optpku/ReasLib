@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.GLn.Dual.ClassSum
 import ReasLib.NumberTheory.Adelic.CuspForms.ClassReps
 import ReasLib.NumberTheory.Adelic.CuspForms.SmoothFormPairing
@@ -222,7 +227,7 @@ lemma posSemidef_pairingMatrix {σ} : (pairingMatrix y σ).PosSemidef := Eq.subs
 e^V for the Gram matrix G of y. -/
 lemma norm_map_det_gram_le (h : ∀ σ, covolumeSq y σ ≤ exp V) : ‖σ (Matrix.gram ℂ y).det‖ ≤
   exp V := by simpa [σ.map_det, pairingMatrix, inner, toBlocks₁₂, Matrix.map] using
-  le_of_sq_le_sq ((norm_det_sq_le_of_posSemidef ((fromBlocks_toBlocks
+  le_of_sq_le_sq ((Matrix.PosSemidef.norm_det_sq_le_of_fromBlocks ((fromBlocks_toBlocks
   (pairingMatrix (y ⊕ᵥ y) (cond ·.isLeft ((starRingAut.trans σ).trans starRingAut)
   σ))).substr posSemidef_pairingMatrix)).trans (by rw [sq]; gcongr <;> apply h)) V.exp_nonneg
 
@@ -231,7 +236,7 @@ include hz
 /-- Hadamard's inequality: k forms of squared norm at most e^β at σ have squared covolume at
 most e^(kβ) at σ. -/
 lemma covolumeSq_le : covolumeSq z σ ≤ exp (k * β) := by
-  grw [covolumeSq, hadamard_det_inequality posSemidef_pairingMatrix, exp_nat_mul,
+  grw [covolumeSq, posSemidef_pairingMatrix.norm_det_le_prod_diag, exp_nat_mul,
     ← Fin.prod_const]; gcongr
   simpa [↓← Complex.re_eq_norm.2 posSemidef_pairingMatrix.diag_nonneg, pairingMatrix, normSqAt,
     weylNormSq, ← Complex.reLm_coe] using hz _
@@ -240,4 +245,4 @@ lemma covolumeSq_le : covolumeSq z σ ≤ exp (k * β) := by
 e^V gives squared covolume at most e^(V + kβ). -/
 lemma covolumeSq_elim_le (h : covolumeSq y σ ≤ exp V) : covolumeSq (y ⊕ᵥ z) σ ≤
   exp (V + k * β) := by grw [exp_add, ← h, ← covolumeSq_le hz]; exacts
-  [fischer_det_inequality posSemidef_pairingMatrix, norm_nonneg _]
+  [posSemidef_pairingMatrix.norm_det_le_mul_diag_blocks, norm_nonneg _]

@@ -1,3 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ContDiff.Support
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroExtension
+import ReasLib.MeasureTheory.Function.LpSeminorm.Affine
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tools.FrechetKolmogorov
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
@@ -144,6 +154,21 @@ theorem exists_smooth_cutoff_with_neighborhood
     exact (Metric.closure_thickening_subset_cthickening δ K).trans hδΩ
 
 omit [NeZero d] in
+/-- Localize a smooth coefficient near a compact set without changing any
+derivative there. The extended function is compactly supported in the open set. -/
+theorem exists_smooth_extension_on_cthickening
+    {K Ω : Set E} (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω)
+    {f : E → ℝ} (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω) :
+    ∃ (δ : ℝ) (F : E → ℝ), 0 < δ ∧ Metric.cthickening δ K ⊆ Ω ∧
+      ContDiff ℝ (⊤ : ℕ∞) F ∧ HasCompactSupport F ∧ tsupport F ⊆ Ω ∧
+      EqOn F f (Metric.cthickening δ K) := by
+  obtain ⟨δ, χ, hδ, hd, hχ, hc, _, he, hs⟩ := exists_smooth_cutoff_with_neighborhood hK hΩ hKΩ
+  have ht := (tsupport_mul_subset_left (f := χ) (g := f)).trans hs
+  exact ⟨δ, fun x => χ x * f x, hδ, hd,
+    (hχ.contDiffOn.mul hf).contDiff_of_tsupport_subset hΩ ht, hc.mul_right, ht,
+    fun x hx => (congrArg (· * f x) (he x hx)).trans (one_mul _)⟩
+
+omit [NeZero d] in
 theorem fderiv_cutoff_apply_zero_on_cthickening
     {K : Set E} {δ : ℝ} (hδ : 0 < δ)
     {η : E → ℝ}
@@ -166,373 +191,10 @@ theorem fderiv_cutoff_apply_zero_on_cthickening
   simp
 
 omit [NeZero d] in
-theorem chosenWeakPartialOrZero_ae_zero_on_sdiff_tsupport
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ_open : IsOpen Ω)
-    {u : E → ℝ} (hu : DeGiorgi.MemW1p p u Ω)
-    (i : Fin d) :
-    chosenWeakPartialOrZero p i u Ω =ᵐ[volume.restrict (Ω \ tsupport u)]
-      (fun _ : E => (0 : ℝ)) := by
-  classical
-  set V : Set E := Ω \ tsupport u with hV_def
-  have hV_open : IsOpen V := hΩ_open.sdiff (isClosed_tsupport _)
-  have hu_ae_zero_V : u =ᵐ[volume.restrict V] (fun _ : E => (0 : ℝ)) := by
-    refine (ae_restrict_iff' hV_open.measurableSet).mpr ?_
-    refine Filter.Eventually.of_forall ?_
-    intro x hx
-    have hx_notin : x ∉ tsupport u := hx.2
-    exact image_eq_zero_of_notMem_tsupport hx_notin
-  have hu_V : DeGiorgi.MemW1p p u V := by
-    refine ⟨?_, ?_⟩
-    · refine hu.1.mono_measure ?_
-      exact Measure.restrict_mono_set volume (Set.sdiff_subset : V ⊆ Ω)
-    · intro j
-      obtain ⟨g, hg_memLp, hg_weak⟩ := hu.2 j
-      refine ⟨g, ?_, ?_⟩
-      · exact hg_memLp.mono_measure (Measure.restrict_mono_set volume (Set.sdiff_subset : V ⊆ Ω))
-      · exact DeGiorgi.HasWeakPartialDeriv.restrict hV_open (Set.sdiff_subset : V ⊆ Ω) hg_weak
-  have h_partial_V : DeGiorgi.HasWeakPartialDeriv i (chosenWeakPartialOrZero p i u V) u V :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hu_V i
-  have h_partial_Ω : DeGiorgi.HasWeakPartialDeriv i (chosenWeakPartialOrZero p i u Ω) u Ω :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hu i
-  have h_partial_Ω_V : DeGiorgi.HasWeakPartialDeriv i (chosenWeakPartialOrZero p i u Ω) u V :=
-    DeGiorgi.HasWeakPartialDeriv.restrict hV_open (Set.sdiff_subset : V ⊆ Ω) h_partial_Ω
-  have h_chosen_V_zero : chosenWeakPartialOrZero p i u V
-      =ᵐ[volume.restrict V] (fun _ : E => (0 : ℝ)) :=
-    chosenWeakPartialOrZero_ae_zero_of_ae_zero (d := d) hp hV_open hu_ae_zero_V i
-  have hg_lp_Ω : MemLp (chosenWeakPartialOrZero p i u Ω) p (volume.restrict Ω) :=
-    chosenWeakPartialOrZero_memLp_of_mem hu i
-  have hg_lp_Ω_V : MemLp (chosenWeakPartialOrZero p i u Ω) p (volume.restrict V) :=
-    hg_lp_Ω.mono_measure (Measure.restrict_mono_set volume (Set.sdiff_subset : V ⊆ Ω))
-  have hg_local_Ω_V : LocallyIntegrable (chosenWeakPartialOrZero p i u Ω) (volume.restrict V) :=
-    hg_lp_Ω_V.locallyIntegrable hp
-  have hgV_lp : MemLp (chosenWeakPartialOrZero p i u V) p (volume.restrict V) :=
-    chosenWeakPartialOrZero_memLp_of_mem hu_V i
-  have hgV_local : LocallyIntegrable (chosenWeakPartialOrZero p i u V) (volume.restrict V) :=
-    hgV_lp.locallyIntegrable hp
-  have h_unique : chosenWeakPartialOrZero p i u Ω
-      =ᵐ[volume.restrict V] chosenWeakPartialOrZero p i u V :=
-    DeGiorgi.HasWeakPartialDeriv.ae_eq hV_open h_partial_Ω_V h_partial_V
-      hg_local_Ω_V hgV_local
-  exact h_unique.trans h_chosen_V_zero
-
-omit [NeZero d] in
-theorem hasWeakPartialDeriv_indicator_chosenWeakPartial_univ
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ_open : IsOpen Ω)
-    {u : E → ℝ} (hu_W : DeGiorgi.MemW1p p u Ω)
-    (hu_compact : HasCompactSupport u) (hu_support : tsupport u ⊆ Ω)
-    (i : Fin d) :
-    DeGiorgi.HasWeakPartialDeriv i (Ω.indicator (chosenWeakPartialOrZero p i u Ω)) u
-      Set.univ := by
-  classical
-  intro ψ hψ_smooth hψ_compact _hψ_sub
-  set g : E → ℝ := chosenWeakPartialOrZero p i u Ω with hg_def
-  obtain ⟨δ, χ, hδ_pos, _hδΩ, hχ_smooth, hχ_compact, _hχ_range, hχ_one,
-    hχ_sub⟩ :=
-    exists_smooth_cutoff_with_neighborhood (d := d)
-      hu_compact.isCompact hΩ_open hu_support
-  let ei : E := EuclideanSpace.single i (1 : ℝ)
-  have hχψ_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun x => χ x * ψ x) := hχ_smooth.mul hψ_smooth
-  have hχψ_compact : HasCompactSupport (fun x => χ x * ψ x) := hψ_compact.mul_left
-  have hχψ_sub : tsupport (fun x => χ x * ψ x) ⊆ Ω :=
-    (tsupport_smul_subset_left χ ψ).trans hχ_sub
-  have h_partial_Ω : DeGiorgi.HasWeakPartialDeriv i g u Ω :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hu_W i
-  have hIBP_Ω :
-      ∫ x in Ω, u x * (fderiv ℝ (fun y => χ y * ψ y) x) ei =
-        -∫ x in Ω, g x * (χ x * ψ x) :=
-    h_partial_Ω _ hχψ_smooth hχψ_compact hχψ_sub
-  have hχ_diff : Differentiable ℝ χ := hχ_smooth.differentiable (by simp)
-  have hψ_diff : Differentiable ℝ ψ := hψ_smooth.differentiable (by simp)
-  have h_fderiv_χψ : ∀ x : E,
-      (fderiv ℝ (fun y => χ y * ψ y) x) ei =
-        χ x * (fderiv ℝ ψ x) ei + ψ x * (fderiv ℝ χ x) ei := by
-    intro x
-    rw [fderiv_fun_mul hχ_diff.differentiableAt hψ_diff.differentiableAt]
-    simp [ei, add_apply, smul_apply, smul_eq_mul]
-  have h_u_ψ_dχ_zero : ∀ x : E, u x * ψ x * (fderiv ℝ χ x) ei = 0 := by
-    intro x
-    by_cases hx : x ∈ tsupport u
-    · have hdχ_zero : (fderiv ℝ χ x) ei = 0 :=
-        fderiv_cutoff_apply_zero_on_cthickening (d := d) hδ_pos hχ_one hx i
-      simp [hdχ_zero]
-    · have hux : u x = 0 := image_eq_zero_of_notMem_tsupport hx
-      simp [hux]
-  have h_u_χ_eq_u : ∀ x : E, u x * χ x = u x := by
-    intro x
-    by_cases hx : x ∈ tsupport u
-    · have hχx : χ x = 1 := hχ_one x (Metric.self_subset_cthickening (tsupport u) hx)
-      rw [hχx, mul_one]
-    · have hux : u x = 0 := image_eq_zero_of_notMem_tsupport hx
-      rw [hux, zero_mul]
-  have h_lhs_pt : ∀ x : E,
-      u x * (fderiv ℝ (fun y => χ y * ψ y) x) ei = u x * (fderiv ℝ ψ x) ei := by
-    intro x
-    rw [h_fderiv_χψ]
-    rw [mul_add]
-    have : u x * (ψ x * (fderiv ℝ χ x) ei) = u x * ψ x * (fderiv ℝ χ x) ei := by ring
-    rw [this, h_u_ψ_dχ_zero, add_zero]
-    have huχx : u x * χ x = u x := h_u_χ_eq_u x
-    have : u x * (χ x * (fderiv ℝ ψ x) ei) = u x * χ x * (fderiv ℝ ψ x) ei := by ring
-    rw [this, huχx]
-  have hLHS_eq :
-      ∫ x in Ω, u x * (fderiv ℝ (fun y => χ y * ψ y) x) ei =
-        ∫ x in Ω, u x * (fderiv ℝ ψ x) ei :=
-    integral_congr_ae (Filter.Eventually.of_forall fun x => h_lhs_pt x)
-  have h_u_zero_outside_Ω : ∀ x : E, x ∉ Ω → u x * (fderiv ℝ ψ x) ei = 0 := by
-    intro x hx
-    have hux : u x = 0 :=
-      DeGiorgi.zero_outside_of_tsupport_subset (Ω := Ω) hu_support hx
-    rw [hux, zero_mul]
-  have hLHS_E :
-      ∫ x in Ω, u x * (fderiv ℝ ψ x) ei = ∫ x : E, u x * (fderiv ℝ ψ x) ei :=
-    setIntegral_eq_integral_of_forall_compl_eq_zero h_u_zero_outside_Ω
-  have h_g_ae_zero : g =ᵐ[volume.restrict (Ω \ tsupport u)] (fun _ : E => (0 : ℝ)) :=
-    chosenWeakPartialOrZero_ae_zero_on_sdiff_tsupport (d := d) hp hΩ_open hu_W i
-  have h_χ_on_tsupport : ∀ x ∈ tsupport u, χ x = 1 := fun x hx =>
-    hχ_one x (Metric.self_subset_cthickening (tsupport u) hx)
-  have h_g_χψ_eq_g_ψ_ae : (fun x : E => g x * (χ x * ψ x)) =ᵐ[volume.restrict Ω]
-      (fun x : E => g x * ψ x) := by
-    have hsub : tsupport u ⊆ Ω := hu_support
-    have hΩ_eq_union : Ω = tsupport u ∪ (Ω \ tsupport u) := by
-      ext x
-      constructor
-      · intro hx
-        by_cases hxs : x ∈ tsupport u
-        · left; exact hxs
-        · right; exact ⟨hx, hxs⟩
-      · rintro (hx | hx)
-        · exact hsub hx
-        · exact hx.1
-    have h_ae_tsupport : (fun x : E => g x * (χ x * ψ x))
-        =ᵐ[volume.restrict (tsupport u)] (fun x : E => g x * ψ x) := by
-      refine (ae_restrict_iff' (isClosed_tsupport _).measurableSet).mpr ?_
-      refine Filter.Eventually.of_forall ?_
-      intro x hx
-      have hχx : χ x = 1 := h_χ_on_tsupport x hx
-      simp [hχx]
-    have h_ae_diff : (fun x : E => g x * (χ x * ψ x))
-        =ᵐ[volume.restrict (Ω \ tsupport u)] (fun x : E => g x * ψ x) := by
-      filter_upwards [h_g_ae_zero] with x hx
-      rw [hx]; ring
-    rw [show volume.restrict Ω = volume.restrict (tsupport u ∪ (Ω \ tsupport u)) by
-      rw [← hΩ_eq_union]]
-    have hP : ∀ x : E, g x * (χ x * ψ x) = g x * ψ x ∨
-        ¬ (g x * (χ x * ψ x) = g x * ψ x) := fun x => Classical.em _
-    have := ae_restrict_union_iff (s := tsupport u) (t := Ω \ tsupport u)
-      (μ := (volume : Measure E))
-      (p := fun x => g x * (χ x * ψ x) = g x * ψ x)
-    exact this.mpr ⟨h_ae_tsupport, h_ae_diff⟩
-  have hRHS_eq :
-      ∫ x in Ω, g x * (χ x * ψ x) = ∫ x in Ω, g x * ψ x :=
-    integral_congr_ae h_g_χψ_eq_g_ψ_ae
-  have h_indicator_zero_outside_Ω : ∀ x : E, x ∉ Ω →
-      Ω.indicator g x * ψ x = 0 := by
-    intro x hx
-    rw [Set.indicator_of_notMem hx]
-    ring
-  have h_indicator_eq_g_on_Ω : ∀ x ∈ Ω,
-      Ω.indicator g x * ψ x = g x * ψ x := by
-    intro x hx
-    rw [Set.indicator_of_mem hx]
-  have hRHS_E :
-      ∫ x in Ω, g x * ψ x = ∫ x : E, Ω.indicator g x * ψ x := by
-    have h_ext : ∫ x : E, Ω.indicator g x * ψ x = ∫ x in Ω, Ω.indicator g x * ψ x :=
-      (setIntegral_eq_integral_of_forall_compl_eq_zero
-        h_indicator_zero_outside_Ω).symm
-    rw [h_ext]
-    refine integral_congr_ae ?_
-    refine (ae_restrict_iff' hΩ_open.measurableSet).mpr ?_
-    refine Filter.Eventually.of_forall ?_
-    intro x hx
-    exact (h_indicator_eq_g_on_Ω x hx).symm
-  change ∫ x in (Set.univ : Set E), u x * (fderiv ℝ ψ x) (EuclideanSpace.single i 1) =
-    -∫ x in (Set.univ : Set E), Ω.indicator g x * ψ x
-  rw [setIntegral_univ, setIntegral_univ]
-  calc
-    ∫ x : E, u x * (fderiv ℝ ψ x) (EuclideanSpace.single i 1)
-        = ∫ x in Ω, u x * (fderiv ℝ ψ x) ei := hLHS_E.symm
-    _ = ∫ x in Ω, u x * (fderiv ℝ (fun y => χ y * ψ y) x) ei := hLHS_eq.symm
-    _ = -∫ x in Ω, g x * (χ x * ψ x) := hIBP_Ω
-    _ = -∫ x in Ω, g x * ψ x := by rw [hRHS_eq]
-    _ = -∫ x : E, Ω.indicator g x * ψ x := by rw [hRHS_E]
-
-
-omit [NeZero d] in
-theorem MemWkp.extend_zero {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω V : Set E} (hΩ : IsOpen Ω) (hV : IsOpen V) (hΩV : Ω ⊆ V)
-    {u : E → ℝ} (hu : MemWkp (d := d) k p u Ω)
-    (hu_support : tsupport u ⊆ Ω) (hu_compactSupport : HasCompactSupport u) :
-    MemWkp (d := d) k p u V := by
-  induction k generalizing u with
-  | zero =>
-      rw [MemWkp_zero] at hu ⊢
-      have h_indicator_mem : MemLp (Ω.indicator u) p (volume.restrict V) := by
-        rw [memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet]
-        rw [Measure.restrict_restrict_of_subset hΩV]
-        exact hu
-      have hu_eq_indicator_ae : u =ᵐ[volume.restrict V] Ω.indicator u := by
-        refine (ae_restrict_iff' hV.measurableSet).mpr ?_
-        refine Filter.Eventually.of_forall fun x (hx : x ∈ V) => ?_
-        by_cases hxΩ : x ∈ Ω
-        · rw [Set.indicator_of_mem hxΩ]
-        · have hx_not_support : x ∉ tsupport u := fun h => hxΩ (hu_support h)
-          rw [image_eq_zero_of_notMem_tsupport hx_not_support, Set.indicator_of_notMem hxΩ]
-      exact (memLp_congr_ae hu_eq_indicator_ae).mpr h_indicator_mem
-  | succ k ih =>
-      rw [MemWkp_succ] at hu ⊢
-      rcases hu with ⟨hu_W_Ω, hwp_Ω⟩
-      have hu_memLp_V : MemLp u p (volume.restrict V) := by
-        have h_indicator_mem : MemLp (Ω.indicator u) p (volume.restrict V) := by
-          rw [memLp_indicator_iff_restrict hΩ.measurableSet.nullMeasurableSet]
-          rw [Measure.restrict_restrict_of_subset hΩV]
-          exact hu_W_Ω.1
-        have hu_eq_indicator_ae : u =ᵐ[volume.restrict V] Ω.indicator u := by
-          refine (ae_restrict_iff' hV.measurableSet).mpr ?_
-          refine Filter.Eventually.of_forall fun x (hx : x ∈ V) => ?_
-          by_cases hxΩ : x ∈ Ω
-          · rw [Set.indicator_of_mem hxΩ]
-          · have hx_not_support : x ∉ tsupport u := fun h => hxΩ (hu_support h)
-            rw [image_eq_zero_of_notMem_tsupport hx_not_support, Set.indicator_of_notMem hxΩ]
-        exact (memLp_congr_ae hu_eq_indicator_ae).mpr h_indicator_mem
-      have hΩ_meas : MeasurableSet Ω := hΩ.measurableSet
-      have h_weak_partials_V : ∀ i : Fin d, ∃ g : E → ℝ,
-          MemLp g p (volume.restrict V) ∧ DeGiorgi.HasWeakPartialDeriv i g u V := by
-        intro i
-        have h_univ : DeGiorgi.HasWeakPartialDeriv i
-            (Ω.indicator (chosenWeakPartialOrZero p i u Ω)) u Set.univ :=
-          hasWeakPartialDeriv_indicator_chosenWeakPartial_univ hp hΩ hu_W_Ω
-            hu_compactSupport hu_support i
-        have h_V : DeGiorgi.HasWeakPartialDeriv i
-            (Ω.indicator (chosenWeakPartialOrZero p i u Ω)) u V :=
-          DeGiorgi.HasWeakPartialDeriv.restrict hV (Set.subset_univ V) h_univ
-        have h_memLp : MemLp (Ω.indicator (chosenWeakPartialOrZero p i u Ω)) p
-            (volume.restrict V) := by
-          rw [memLp_indicator_iff_restrict hΩ_meas.nullMeasurableSet]
-          rw [Measure.restrict_restrict_of_subset hΩV]
-          exact chosenWeakPartialOrZero_memLp_of_mem hu_W_Ω i
-        exact ⟨Ω.indicator (chosenWeakPartialOrZero p i u Ω), h_memLp, h_V⟩
-      have hu_W_V : DeGiorgi.MemW1p p u V :=
-        ⟨hu_memLp_V, h_weak_partials_V⟩
-      have hwp_V : ∀ i : Fin d, MemWkp (d := d) k p (chosenWeakPartialOrZero p i u V) V := by
-        intro i
-        set g_Ω := chosenWeakPartialOrZero p i u Ω with hg_Ω_def
-        set g_V := chosenWeakPartialOrZero p i u V with hg_V_def
-        let g_mod : E → ℝ := (tsupport u).indicator g_Ω
-        have h_tsupp_u_closed : IsClosed (tsupport u) := isClosed_tsupport _
-        have h_tsupp_u_compact : IsCompact (tsupport u) := hu_compactSupport
-        have h_support_g_mod_subset : Function.support g_mod ⊆ tsupport u := by
-          intro x hx
-          have hx_nonzero : g_mod x ≠ 0 := hx
-          dsimp [g_mod] at hx_nonzero
-          by_contra hx_not
-          have : g_mod x = 0 := Set.indicator_of_notMem hx_not _
-          exact hx_nonzero this
-        have h_tsupp_g_mod_subset : tsupport g_mod ⊆ tsupport u :=
-          (closure_mono h_support_g_mod_subset).trans
-            (by rw [h_tsupp_u_closed.closure_eq])
-        have hg_mod_compactSupport : HasCompactSupport g_mod :=
-          h_tsupp_u_compact.of_isClosed_subset (isClosed_tsupport _) h_tsupp_g_mod_subset
-        have hg_mod_tsupport_subset_Ω : tsupport g_mod ⊆ Ω :=
-          h_tsupp_g_mod_subset.trans hu_support
-        have hg_mod_ae_eq_g_Ω : g_mod =ᵐ[volume.restrict Ω] g_Ω := by
-          have h_meas_tsupp_u : MeasurableSet (tsupport u) := h_tsupp_u_closed.measurableSet
-          have h_ae_tsupport : g_mod =ᵐ[volume.restrict (tsupport u)] g_Ω := by
-            refine (ae_restrict_iff' h_meas_tsupp_u).mpr ?_
-            refine Filter.Eventually.of_forall ?_
-            intro x hx
-            dsimp [g_mod]
-            rw [Set.indicator_of_mem hx]
-          have h_ae_diff : g_mod =ᵐ[volume.restrict (Ω \ tsupport u)] g_Ω := by
-            have h_g_Ω_zero : g_Ω =ᵐ[volume.restrict (Ω \ tsupport u)]
-                (fun _ : E => (0 : ℝ)) :=
-              chosenWeakPartialOrZero_ae_zero_on_sdiff_tsupport hp hΩ hu_W_Ω i
-            have h_g_mod_zero : g_mod =ᵐ[volume.restrict (Ω \ tsupport u)]
-                (fun _ : E => (0 : ℝ)) := by
-              have h_meas : MeasurableSet (Ω \ tsupport u) :=
-                hΩ.measurableSet.diff (isClosed_tsupport _).measurableSet
-              refine (ae_restrict_iff' h_meas).mpr ?_
-              refine Filter.Eventually.of_forall fun x hx => ?_
-              dsimp [g_mod]
-              have hx_not : x ∉ tsupport u := hx.2
-              rw [Set.indicator_of_notMem hx_not]
-            exact h_g_mod_zero.trans h_g_Ω_zero.symm
-          have h_union : Ω = tsupport u ∪ (Ω \ tsupport u) := by
-            ext x; constructor
-            · intro hx
-              by_cases hx' : x ∈ tsupport u
-              · exact Or.inl hx'
-              · exact Or.inr ⟨hx, hx'⟩
-            · rintro (hx | ⟨hx, -⟩)
-              · exact hu_support hx
-              · exact hx
-          rw [h_union]
-          exact ((ae_restrict_union_iff (tsupport u) (Ω \ tsupport u)
-            (fun x => g_mod x = g_Ω x)).mpr ⟨h_ae_tsupport, h_ae_diff⟩)
-        have hg_Ω_mem : MemWkp (d := d) k p g_Ω Ω := hwp_Ω i
-        have hg_mod_mem_Ω : MemWkp (d := d) k p g_mod Ω :=
-          (MemWkp_congr_ae hp hΩ hg_mod_ae_eq_g_Ω).mpr hg_Ω_mem
-        have hg_mod_mem_V : MemWkp (d := d) k p g_mod V :=
-          ih hg_mod_mem_Ω hg_mod_tsupport_subset_Ω hg_mod_compactSupport
-        have hg_mod_ae_eq_g_V : g_mod =ᵐ[volume.restrict V] g_V := by
-          have hg_Ω_ae_g_V_Ω : g_Ω =ᵐ[volume.restrict Ω] g_V := by
-            have h_g_Ω_weak : DeGiorgi.HasWeakPartialDeriv i g_Ω u Ω :=
-              chosenWeakPartialOrZero_isWeakPartial_of_mem hu_W_Ω i
-            have h_g_V_weak : DeGiorgi.HasWeakPartialDeriv i g_V u V :=
-              chosenWeakPartialOrZero_isWeakPartial_of_mem hu_W_V i
-            have h_g_V_weak_Ω : DeGiorgi.HasWeakPartialDeriv i g_V u Ω :=
-              DeGiorgi.HasWeakPartialDeriv.restrict hΩ hΩV h_g_V_weak
-            have h_g_Ω_local : LocallyIntegrable g_Ω (volume.restrict Ω) :=
-              (chosenWeakPartialOrZero_memLp_of_mem hu_W_Ω i).locallyIntegrable hp
-            have h_g_V_local : LocallyIntegrable g_V (volume.restrict Ω) := by
-              have h_mem : MemLp g_V p (volume.restrict V) :=
-                chosenWeakPartialOrZero_memLp_of_mem hu_W_V i
-              have h_mem_Ω : MemLp g_V p (volume.restrict Ω) :=
-                h_mem.mono_measure (Measure.restrict_mono_set volume hΩV)
-              exact h_mem_Ω.locallyIntegrable hp
-            exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ h_g_Ω_weak h_g_V_weak_Ω
-              h_g_Ω_local h_g_V_local
-          have h_ae_Ω : g_mod =ᵐ[volume.restrict Ω] g_V :=
-            hg_mod_ae_eq_g_Ω.trans hg_Ω_ae_g_V_Ω
-          have h_ae_V_diff : g_mod =ᵐ[volume.restrict (V \ Ω)] g_V := by
-            have h_g_V_zero : g_V =ᵐ[volume.restrict (V \ tsupport u)]
-                (fun _ : E => (0 : ℝ)) :=
-              chosenWeakPartialOrZero_ae_zero_on_sdiff_tsupport hp hV hu_W_V i
-            have h_subset : V \ Ω ⊆ V \ tsupport u :=
-              Set.sdiff_subset_sdiff_right hu_support
-            have h_g_V_zero' : g_V =ᵐ[volume.restrict (V \ Ω)]
-                (fun _ : E => (0 : ℝ)) :=
-              ae_restrict_of_ae_restrict_of_subset h_subset h_g_V_zero
-            have h_meas_V_diff : MeasurableSet (V \ Ω) :=
-              (hV.measurableSet.diff hΩ_meas)
-            have h_g_mod_zero : g_mod =ᵐ[volume.restrict (V \ Ω)]
-                (fun _ : E => (0 : ℝ)) := by
-              refine (ae_restrict_iff' h_meas_V_diff).mpr ?_
-              refine Filter.Eventually.of_forall ?_
-              intro x hx
-              have hx_not_Ω : x ∉ Ω := hx.2
-              have hx_not_tsupp : x ∉ tsupport g_mod :=
-                fun h => hx_not_Ω (hg_mod_tsupport_subset_Ω h)
-              exact image_eq_zero_of_notMem_tsupport hx_not_tsupp
-            exact h_g_mod_zero.trans h_g_V_zero'.symm
-          have h_union_V : V = Ω ∪ (V \ Ω) := by
-            ext x; constructor
-            · intro hx
-              by_cases hx' : x ∈ Ω
-              · exact Or.inl hx'
-              · exact Or.inr ⟨hx, hx'⟩
-            · rintro (hx | ⟨hx, -⟩)
-              · exact hΩV hx
-              · exact hx
-          rw [h_union_V]
-          exact ((ae_restrict_union_iff Ω (V \ Ω) (fun x => g_mod x = g_V x)).mpr
-            ⟨h_ae_Ω, h_ae_V_diff⟩)
-        exact (MemWkp_congr_ae hp hV hg_mod_ae_eq_g_V).mp hg_mod_mem_V
-      exact ⟨hu_W_V, hwp_V⟩
-
-omit [NeZero d] in
 theorem convolution_fderiv_eq_convolution_indicator_chosenWeakPartial
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ_open : IsOpen Ω)
     {u : E → ℝ} (hu_W : DeGiorgi.MemW1p p u Ω)
-    (hu_compact : HasCompactSupport u) (hu_support : tsupport u ⊆ Ω)
+    (hu_support : tsupport u ⊆ Ω)
     {φ : E → ℝ} (hφ_smooth : ContDiff ℝ (⊤ : ℕ∞) φ) (hφ_compact : HasCompactSupport φ)
     (i : Fin d) (x : E) :
     ((fun y => (fderiv ℝ φ y) (EuclideanSpace.single i 1))
@@ -541,7 +203,7 @@ theorem convolution_fderiv_eq_convolution_indicator_chosenWeakPartial
         Ω.indicator (chosenWeakPartialOrZero p i u Ω)) x :=
   convolution_fderiv_eq_convolution_weakPartial_univ
     (hasWeakPartialDeriv_indicator_chosenWeakPartial_univ
-      (d := d) hp hΩ_open hu_W hu_compact hu_support i)
+      (d := d) hp hΩ_open hu_W hu_support i)
     hφ_smooth hφ_compact x
 
 noncomputable def iteratedZeroExtension (p : ℝ≥0∞) (Ω K : Set E) :
@@ -759,23 +421,42 @@ lemma iterClassicalPartial_succ
         (fun x => (fderiv ℝ f x) (EuclideanSpace.single (β 0) 1)) := rfl
 
 omit [NeZero d] in
+/-- Differentiate in the final direction after taking the preceding partials. -/
+theorem iterClassicalPartial_succ_last (j : ℕ) (β : Fin (j + 1) → Fin d) (f : E → ℝ) :
+    iterClassicalPartial (j + 1) β f = fun x =>
+      fderiv ℝ (iterClassicalPartial j (Fin.init β) f) x
+        (EuclideanSpace.single (β (Fin.last j)) 1) := by
+  induction j generalizing f with
+  | zero => rfl
+  | succ j ih =>
+    rw [iterClassicalPartial_succ, ih, iterClassicalPartial_succ]
+    rfl
+
+omit [NeZero d] in
+theorem contDiffOn_iterClassicalPartial {Ω : Set E} (hΩ : IsOpen Ω)
+    {j : ℕ} (β : Fin j → Fin d) {f : E → ℝ}
+    (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω) :
+    ContDiffOn ℝ (⊤ : ℕ∞) (iterClassicalPartial j β f) Ω := by
+  induction j generalizing f with
+  | zero => exact hf
+  | succ j ih =>
+    rw [iterClassicalPartial_succ]
+    exact ih _ (((contDiffOn_infty_iff_fderiv_of_isOpen hΩ).mp hf).2.clm_apply contDiffOn_const)
+
+omit [NeZero d] in
+theorem iterClassicalPartial_bounded_on_compact {Ω K : Set E} (hΩ : IsOpen Ω)
+    {j : ℕ} (β : Fin j → Fin d) {f : E → ℝ} (hf : ContDiffOn ℝ (⊤ : ℕ∞) f Ω)
+    (hc : IsCompact K) (hs : K ⊆ Ω) :
+    ∃ C : ℝ, ∀ y ∈ K, |iterClassicalPartial j β f y| ≤ C :=
+  hc.exists_bound_of_continuousOn ((contDiffOn_iterClassicalPartial hΩ β hf).continuousOn.mono hs)
+
+omit [NeZero d] in
 theorem contDiff_iterClassicalPartial :
     ∀ (j : ℕ) (β : Fin j → Fin d) {f : E → ℝ},
       ContDiff ℝ (⊤ : ℕ∞) f →
       ContDiff ℝ (⊤ : ℕ∞) (iterClassicalPartial (d := d) j β f) := by
-  intro j
-  induction j with
-  | zero =>
-      intro β f hf
-      simpa [iterClassicalPartial_zero] using hf
-  | succ j ih =>
-      intro β f hf
-      rw [iterClassicalPartial_succ]
-      refine ih (fun i : Fin j => β i.succ) ?_
-      have hfd : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ f) := by
-        exact hf.fderiv_right (m := (⊤ : ℕ∞))
-          (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) + 1 ≤ ((⊤ : ℕ∞) : WithTop ℕ∞))
-      exact hfd.clm_apply contDiff_const
+  intro j β f hf
+  exact contDiffOn_univ.mp (contDiffOn_iterClassicalPartial isOpen_univ β hf.contDiffOn)
 
 omit [NeZero d] in
 theorem hasCompactSupport_iterClassicalPartial :
@@ -797,7 +478,7 @@ omit [NeZero d] in
 private theorem fderiv_convolution_eq_convolution_weakPartial_indicator
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ_open : IsOpen Ω)
     {u : E → ℝ} (hu_W : DeGiorgi.MemW1p p u Ω)
-    (hu_compact : HasCompactSupport u) (hu_support : tsupport u ⊆ Ω)
+    (hu_support : tsupport u ⊆ Ω)
     {η : E → ℝ} (hη_smooth : ContDiff ℝ (⊤ : ℕ∞) η)
     (hη_compact : HasCompactSupport η) (i : Fin d) (x : E) :
     (fderiv ℝ (u ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] η) x)
@@ -868,7 +549,7 @@ private theorem fderiv_convolution_eq_convolution_weakPartial_indicator
         (η ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume]
           Ω.indicator (chosenWeakPartialOrZero p i u Ω)) x :=
     convolution_fderiv_eq_convolution_indicator_chosenWeakPartial
-      (d := d) hp hΩ_open hu_W hu_compact hu_support hη_smooth hη_compact i x
+      (d := d) hp hΩ_open hu_W hu_support hη_smooth hη_compact i x
   rw [hexisting]
   rw [convolution_lsmul, convolution_lsmul_swap]
   refine integral_congr_ae ?_
@@ -952,7 +633,7 @@ private theorem fderiv_convolution_eq_convolution_K_indicator
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω K : Set E}
     (hΩ_open : IsOpen Ω) (hK_closed : IsClosed K) (hKΩ : K ⊆ Ω)
     {u : E → ℝ} (hu_W : DeGiorgi.MemW1p p u Ω)
-    (hu_compact : HasCompactSupport u) (hu_support : tsupport u ⊆ K)
+    (hu_support : tsupport u ⊆ K)
     {η : E → ℝ} (hη_smooth : ContDiff ℝ (⊤ : ℕ∞) η)
     (hη_compact : HasCompactSupport η) (i : Fin d) (x : E) :
     (fderiv ℝ (u ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] η) x)
@@ -962,7 +643,7 @@ private theorem fderiv_convolution_eq_convolution_K_indicator
   classical
   have hu_support_Ω : tsupport u ⊆ Ω := hu_support.trans hKΩ
   rw [fderiv_convolution_eq_convolution_weakPartial_indicator (d := d)
-    hp hΩ_open hu_W hu_compact hu_support_Ω hη_smooth hη_compact i x]
+    hp hΩ_open hu_W hu_support_Ω hη_smooth hη_compact i x]
   exact (convolution_lsmul_ae_eq
     (K_indicator_ae_eq_Ω_indicator (d := d) hp hΩ_open hK_closed hKΩ
       hu_W hu_support i) x).symm
@@ -1012,7 +693,7 @@ theorem iterClassicalPartial_convolution_eq_convolution_iteratedZeroExtension
             (u_K ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] η) y := by
         intro y
         exact fderiv_convolution_eq_convolution_K_indicator (d := d) hp hΩ_open
-          hK_closed hKΩ hu_W1p hu_compact hu_support hη_smooth hη_compact (β 0) y
+          hK_closed hKΩ hu_W1p hu_support hη_smooth hη_compact (β 0) y
       have h_func_eq : (fun y => (fderiv ℝ
             (u ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] η) y)
               (EuclideanSpace.single (β 0) 1)) =
@@ -1035,134 +716,7 @@ theorem tendsto_eLpNorm_translate_sub_of_memLp
     {f : E → ℝ} (hf : MemLp f p (volume : Measure E)) :
     Filter.Tendsto (fun h : E => eLpNorm (fun x => f (x - h) - f x) p volume)
       (𝓝 0) (𝓝 0) := by
-  classical
-  rw [ENNReal.tendsto_nhds_zero]
-  intro ε hε_pos
-  have hε_quart_pos : 0 < (ε : ℝ≥0∞) / 4 := by
-    refine ENNReal.div_pos ?_ (by norm_num : (4 : ℝ≥0∞) ≠ ⊤)
-    exact hε_pos.ne'
-  by_cases hε_top : ε = ∞
-  · refine Filter.Eventually.of_forall ?_
-    intro h
-    rw [hε_top]; exact le_top
-  have hε_real_pos : 0 < ε.toReal := ENNReal.toReal_pos hε_pos.ne' hε_top
-  set εR : ℝ := ε.toReal with hεR_def
-  have h_εR_eq : ε = ENNReal.ofReal εR := (ENNReal.ofReal_toReal hε_top).symm
-  have h_quart_pos : 0 < εR / 4 := by linarith
-  have h_quart_eq : ENNReal.ofReal (εR / 4) ≤ ε := by
-    rw [h_εR_eq]
-    refine ENNReal.ofReal_le_ofReal ?_
-    linarith
-  obtain ⟨g, hg_compact, hg_smooth, hg_diff⟩ :=
-    hf.exist_eLpNorm_sub_le hp_top hp_one h_quart_pos
-  set Cgrad : ℝ≥0∞ := eLpNorm (fun x => ‖fderiv ℝ g x‖) p volume with hCgrad_def
-  have hCgrad_lt_top : Cgrad < ∞ := by
-    have h_grad_compact : HasCompactSupport (fderiv ℝ g) := hg_compact.fderiv ℝ
-    have h_grad_cont : Continuous (fderiv ℝ g) :=
-      hg_smooth.continuous_fderiv (by simp)
-    have h_norm_cont : Continuous (fun x => ‖fderiv ℝ g x‖) := h_grad_cont.norm
-    have h_norm_compact : HasCompactSupport (fun x => ‖fderiv ℝ g x‖) := by
-      apply HasCompactSupport.intro h_grad_compact.isCompact
-      intro x hx
-      have : fderiv ℝ g x = 0 := by
-        by_contra h
-        exact hx (subset_tsupport _ h)
-      rw [this]
-      simp
-    exact (h_norm_cont.memLp_of_hasCompactSupport
-      (μ := (volume : Measure E)) h_norm_compact).eLpNorm_lt_top
-  have hCgrad_ne_top : Cgrad ≠ ∞ := hCgrad_lt_top.ne
-  have h_target : Filter.Tendsto (fun h : E =>
-      ENNReal.ofReal ‖h‖ * Cgrad +
-        ENNReal.ofReal (εR / 4) + ENNReal.ofReal (εR / 4))
-      (𝓝 0) (𝓝 (0 * Cgrad + ENNReal.ofReal (εR / 4) + ENNReal.ofReal (εR / 4))) := by
-    have h_norm_tendsto : Filter.Tendsto (fun h : E => ENNReal.ofReal ‖h‖)
-        (𝓝 0) (𝓝 (ENNReal.ofReal 0)) := by
-      have : Continuous (fun h : E => ENNReal.ofReal ‖h‖) :=
-        ENNReal.continuous_ofReal.comp continuous_norm
-      simpa [norm_zero] using this.tendsto 0
-    have h1 : Filter.Tendsto (fun h : E => ENNReal.ofReal ‖h‖ * Cgrad) (𝓝 0)
-        (𝓝 (ENNReal.ofReal 0 * Cgrad)) :=
-      ENNReal.Tendsto.mul_const h_norm_tendsto (Or.inr hCgrad_ne_top)
-    simpa [ENNReal.ofReal_zero] using
-      ((h1.add tendsto_const_nhds).add tendsto_const_nhds)
-  have h_lim_lt : 0 * Cgrad + ENNReal.ofReal (εR / 4) + ENNReal.ofReal (εR / 4)
-      < ε := by
-    rw [zero_mul, zero_add]
-    rw [h_εR_eq]
-    rw [← ENNReal.ofReal_add (le_of_lt h_quart_pos) (le_of_lt h_quart_pos)]
-    rw [ENNReal.ofReal_lt_ofReal_iff hε_real_pos]
-    linarith
-  have h_eventually :
-      ∀ᶠ h : E in 𝓝 0,
-        ENNReal.ofReal ‖h‖ * Cgrad +
-          ENNReal.ofReal (εR / 4) + ENNReal.ofReal (εR / 4) ≤ ε := by
-    have h_lt := h_target.eventually_lt_const h_lim_lt
-    exact h_lt.mono fun h hh => le_of_lt hh
-  filter_upwards [h_eventually] with h hh
-  set G : E → ℝ := fun x => f (x - h) - f x with hG_def
-  set A : E → ℝ := fun x => f (x - h) - g (x - h) with hA_def
-  set B : E → ℝ := fun x => g (x - h) - g x with hB_def
-  set C : E → ℝ := fun x => g x - f x with hC_def
-  have hG_eq : G = fun x => A x + B x + C x := by
-    funext x; simp only [G, A, B, C]; ring
-  have hf_aem : AEStronglyMeasurable f volume := hf.aestronglyMeasurable
-  have hg_aem : AEStronglyMeasurable g volume :=
-    hg_smooth.continuous.aestronglyMeasurable
-  have h_triangle1 : eLpNorm (fun x => A x + B x + C x) p volume
-      ≤ eLpNorm (fun x => A x + B x) p volume + eLpNorm C p volume := by
-    have := eLpNorm_add_le (μ := (volume : Measure E)) (p := p)
-      (f := fun x => A x + B x) (g := fun x => C x) hp_one
-    have heq : ((fun x => A x + B x) + (fun x : E => C x)) =
-        fun x => A x + B x + C x := by funext x; rfl
-    rw [heq] at this
-    exact this
-  have h_triangle2 : eLpNorm (fun x => A x + B x) p volume
-      ≤ eLpNorm A p volume + eLpNorm B p volume := by
-    have := eLpNorm_add_le (μ := (volume : Measure E)) (p := p)
-      (f := fun x => A x) (g := fun x => B x) hp_one
-    have heq : ((fun x : E => A x) + (fun x => B x)) =
-        fun x => A x + B x := by funext x; rfl
-    rw [heq] at this
-    exact this
-  have hA_norm : eLpNorm A p volume = eLpNorm (fun x => f x - g x) p volume := by
-    have hMP : MeasurePreserving (fun x : E => x - h) volume volume := by
-      have h_neg : MeasurePreserving (fun x : E => x + (-h)) volume volume :=
-        measurePreserving_add_right volume (-h)
-      have heq : (fun x : E => x - h) = (fun x : E => x + (-h)) := by
-        funext t; rw [sub_eq_add_neg]
-      rw [heq]
-      exact h_neg
-    have h_aem : AEStronglyMeasurable (fun x => f x - g x) volume :=
-      hf_aem.sub hg_aem
-    have := eLpNorm_comp_measurePreserving (p := p) (g := fun x => f x - g x) h_aem hMP
-    have heq : (fun x => f x - g x) ∘ (fun x : E => x - h) = A := by
-      funext x; simp [A, Function.comp]
-    rw [heq] at this
-    exact this
-  have hA_le : eLpNorm A p volume ≤ ENNReal.ofReal (εR / 4) := by
-    rw [hA_norm]
-    have h_eq : (fun x => f x - g x) = (f - g : E → ℝ) := rfl
-    rw [h_eq]
-    exact hg_diff
-  have hC_le : eLpNorm C p volume ≤ ENNReal.ofReal (εR / 4) := by
-    have heq : C = -((f - g : E → ℝ)) := by
-      funext x; simp only [C, Pi.neg_apply, Pi.sub_apply]; ring
-    rw [heq, eLpNorm_neg]
-    exact hg_diff
-  have hB_le : eLpNorm B p volume ≤ ENNReal.ofReal ‖h‖ * Cgrad := by
-    have hBA : B = -(fun x => g x - g (x - h)) := by
-      funext x; simp only [B, Pi.neg_apply]; ring
-    rw [hBA, eLpNorm_neg]
-    exact eLpNorm_translate_sub_le_smul_eLpNorm_fderiv (d := d) hp_one hp_top hg_smooth h
-  rw [hG_eq]
-  refine (h_triangle1.trans ?_).trans hh
-  refine (add_le_add h_triangle2 hC_le).trans ?_
-  refine (add_le_add (add_le_add hA_le hB_le) (le_refl _)).trans ?_
-  rw [show ENNReal.ofReal (εR / 4) + ENNReal.ofReal ‖h‖ * Cgrad +
-        ENNReal.ofReal (εR / 4) =
-      ENNReal.ofReal ‖h‖ * Cgrad +
-        ENNReal.ofReal (εR / 4) + ENNReal.ofReal (εR / 4) by ring]
+  exact hf.tendsto_eLpNorm_translate_sub hp_one hp_top
 
 omit [NeZero d] in
 private lemma convolution_lsmul_comm
@@ -1175,76 +729,14 @@ private lemma convolution_lsmul_comm
   rw [smul_eq_mul, smul_eq_mul, mul_comm]
 
 omit [NeZero d] in
-theorem chosenWeakPartial_smooth_ae_eq
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ_open : IsOpen Ω)
-    {ψ : E → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_W : DeGiorgi.MemW1p p ψ Ω) (i : Fin d) :
-    chosenWeakPartialOrZero p i ψ Ω
-      =ᵐ[volume.restrict Ω]
-      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) := by
-  have h_chosen : DeGiorgi.HasWeakPartialDeriv i (chosenWeakPartialOrZero p i ψ Ω) ψ Ω :=
-    chosenWeakPartialOrZero_isWeakPartial_of_mem hψ_W i
-  have h_classical : DeGiorgi.HasWeakPartialDeriv i
-      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) ψ Ω :=
-    DeGiorgi.HasWeakPartialDeriv.of_contDiff hΩ_open
-      (hψ_smooth.of_le (by norm_cast))
-  have h_chosen_local : LocallyIntegrable (chosenWeakPartialOrZero p i ψ Ω)
-      (volume.restrict Ω) :=
-    (chosenWeakPartialOrZero_memLp_of_mem hψ_W i).locallyIntegrable hp
-  have h_classical_local : LocallyIntegrable
-      (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) (volume.restrict Ω) := by
-    have h_cont : Continuous (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) :=
-      (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
-    exact h_cont.locallyIntegrable.mono_measure Measure.restrict_le_self
-  exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ_open h_chosen h_classical
-    h_chosen_local h_classical_local
-
-omit [NeZero d] in
+@[deprecated_arg hψ_support _hψ_support (since := "2026-12-15")]
 theorem MemWkp_of_smooth_compactSupport
     {Ω : Set E} (hΩ_open : IsOpen Ω)
     {ψ : E → ℝ} (hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_compact : HasCompactSupport ψ) (hψ_support : tsupport ψ ⊆ Ω)
+    (hψ_compact : HasCompactSupport ψ) (_hψ_support : tsupport ψ ⊆ Ω)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (k : ℕ) :
     MemWkp (d := d) k p ψ Ω := by
-  classical
-  induction k generalizing ψ with
-  | zero =>
-      rw [MemWkp_zero]
-      exact (hψ_smooth.continuous.memLp_of_hasCompactSupport
-        (μ := (volume : Measure E)) hψ_compact).restrict _
-  | succ k ih =>
-      rw [MemWkp_succ]
-      have hψ_W1p : DeGiorgi.MemW1p p ψ Ω := by
-        refine ⟨(hψ_smooth.continuous.memLp_of_hasCompactSupport
-          (μ := (volume : Measure E)) hψ_compact).restrict _, ?_⟩
-        intro i
-        refine ⟨fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1), ?_, ?_⟩
-        · have h_cont : Continuous
-              (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) :=
-            (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
-          have h_compact : HasCompactSupport
-              (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) :=
-            hψ_compact.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
-          exact (h_cont.memLp_of_hasCompactSupport (μ := (volume : Measure E)) h_compact).restrict _
-        · exact DeGiorgi.HasWeakPartialDeriv.of_contDiff hΩ_open
-            (hψ_smooth.of_le (by norm_cast))
-      refine ⟨hψ_W1p, ?_⟩
-      intro i
-      have h_ae := chosenWeakPartial_smooth_ae_eq (d := d) hp hΩ_open hψ_smooth hψ_W1p i
-      have h_classical_smooth : ContDiff ℝ (⊤ : ℕ∞)
-          (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) :=
-        (hψ_smooth.fderiv_right (m := (⊤ : ℕ∞))
-          (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) + 1 ≤ ((⊤ : ℕ∞) : WithTop ℕ∞))).clm_apply
-            contDiff_const
-      have h_classical_compact : HasCompactSupport
-          (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) :=
-        hψ_compact.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1)
-      have h_classical_support :
-          tsupport (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1)) ⊆ Ω := by
-        refine subset_trans ?_ hψ_support
-        exact tsupport_fderiv_apply_subset (𝕜 := ℝ) (EuclideanSpace.single i 1)
-      have h_ih_classical := ih h_classical_smooth h_classical_compact h_classical_support
-      exact (MemWkp_congr_ae (d := d) hp hΩ_open h_ae).mpr h_ih_classical
+  exact MemWkp.of_contDiff_hasCompactSupport hp hΩ_open hψ_smooth hψ_compact k
 
 omit [NeZero d] in
 theorem iteratedZeroExtension_memLp_volume
@@ -1342,39 +834,6 @@ theorem exists_eLpNorm_convolution_mollifierEps_sub_le
   exact h_FK
 
 omit [NeZero d] in
-private theorem iterWeakPartial_sub_ae
-    {j : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
-    (β : Fin j → Fin d) {u v : E → ℝ}
-    (hu : MemWkp (d := d) j p u Ω) (hv : MemWkp (d := d) j p v Ω) :
-    iterWeakPartial (d := d) p j β (fun x => u x - v x) Ω
-      =ᵐ[volume.restrict Ω]
-      (fun x => iterWeakPartial (d := d) p j β u Ω x -
-        iterWeakPartial (d := d) p j β v Ω x) := by
-  classical
-  have h_neg_v_W : MemWkp (d := d) j p (fun x => -v x) Ω :=
-    MemWkp.neg (d := d) hp hΩ hv
-  have h_add :=
-    iterWeakPartial_add_ae (d := d) hp hΩ β hu h_neg_v_W
-  have h_neg : iterWeakPartial (d := d) p j β (fun x => -v x) Ω
-      =ᵐ[volume.restrict Ω]
-      (fun x => -iterWeakPartial (d := d) p j β v Ω x) := by
-    have h_smul := iterWeakPartial_const_smul_ae (d := d) hp hΩ β hv (-1 : ℝ)
-    have h_eq : (fun x => (-1 : ℝ) * v x) = (fun x => -v x) := by
-      funext x; ring
-    rw [h_eq] at h_smul
-    have h_eq2 : (fun x => (-1 : ℝ) * iterWeakPartial (d := d) p j β v Ω x) =
-        (fun x => -iterWeakPartial (d := d) p j β v Ω x) := by
-      funext x; ring
-    rw [h_eq2] at h_smul
-    exact h_smul
-  have h_eq_sub : (fun x => u x + (-v x)) = (fun x => u x - v x) := by
-    funext x; ring
-  rw [h_eq_sub] at h_add
-  refine h_add.trans ?_
-  filter_upwards [h_neg] with x hx
-  rw [hx]; ring
-
-omit [NeZero d] in
 theorem iterWeakPartial_smooth_ae_eq_iterClassicalPartial
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ_open : IsOpen Ω) :
     ∀ (j : ℕ) (β : Fin j → Fin d) {ψ : E → ℝ},
@@ -1389,11 +848,7 @@ theorem iterWeakPartial_smooth_ae_eq_iterClassicalPartial
   | succ j ih =>
       intro β ψ hψ_smooth hψ_compact hψ_support
       rw [iterWeakPartial_succ, iterClassicalPartial_succ]
-      have hψ_W1p : DeGiorgi.MemW1p p ψ Ω := by
-        have hψ_Wk : MemWkp (d := d) 1 p ψ Ω :=
-          MemWkp_of_smooth_compactSupport (d := d) hΩ_open hψ_smooth hψ_compact hψ_support hp 1
-        rwa [MemWkp.one_iff_memW1p] at hψ_Wk
-      have h_ae := chosenWeakPartial_smooth_ae_eq (d := d) hp hΩ_open hψ_smooth hψ_W1p (β 0)
+      have h_ae := chosenWeakPartial_smooth_compact_ae_eq hp hΩ_open hψ_smooth hψ_compact (β 0)
       have h_classical_smooth : ContDiff ℝ (⊤ : ℕ∞)
           (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single (β 0) 1)) :=
         (hψ_smooth.fderiv_right (m := (⊤ : ℕ∞))
@@ -1591,6 +1046,32 @@ theorem MemWkp.exists_smooth_compactSupport_approx
     have hN1_pos : (0 : ℝ) < (N : ℝ) + 1 := by exact_mod_cast hN_pos
     rw [div_le_iff₀ hN1_pos]
     nlinarith [hε.le, Nat.cast_nonneg N (α := ℝ)]
+
+omit [NeZero d] in
+/-- A function supported almost everywhere in a compact set admits
+smooth approximants supported in any prescribed open neighbourhood.
+The error is measured in the original domain. -/
+theorem MemWkp.exists_smooth_approx_supported
+    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞)
+    {Ω V K : Set E} (hΩ : IsOpen Ω) (hV : IsOpen V) (hVΩ : V ⊆ Ω)
+    (hK : IsCompact K) (hKV : K ⊆ V) {u : E → ℝ} (hu : MemWkp k p u Ω)
+    (hz : u =ᵐ[volume.restrict (Ω \ K)] 0) {ε : ℝ} (hε : 0 < ε) :
+    ∃ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ V ∧
+      iteratedWeakSobolevNorm k p (fun x => u x - φ x) Ω ≤ ENNReal.ofReal ε := by
+  have he := indicator_ae_eq_of_ae_zero_on_sdiff hK.measurableSet hz
+  have hw := (MemWkp_congr_ae hp hΩ he).mpr hu
+  have hs : tsupport (K.indicator u) ⊆ K :=
+    closure_minimal (support_indicator_subset ..) hK.isClosed
+  have hc : HasCompactSupport (K.indicator u) := hK.of_isClosed_subset (isClosed_tsupport _) hs
+  obtain ⟨φ, hφ, hcφ, hsφ, hclose⟩ :=
+    (hw.mono_set hp hV hVΩ).exists_smooth_compactSupport_approx hV k p hp hp' hc (hs.trans hKV) ε hε
+  refine ⟨φ, hφ, hcφ, hsφ, ?_⟩
+  have hd := hw.sub hp hΩ (MemWkp.of_contDiff_hasCompactSupport hp hΩ hφ hcφ k)
+  have ht := (tsupport_sub (K.indicator u) φ).trans (union_subset (hs.trans hKV) hsφ)
+  have hd' : (fun x => K.indicator u x - φ x) =ᵐ[volume.restrict Ω] (fun x => u x - φ x) :=
+    he.sub EventuallyEq.rfl
+  rw [← wkpNorm_congr_ae hp hΩ hd', (hd.restrict_of_tsupport_subset hp hV hΩ hVΩ ht).2]
+  exact hclose
 
 end Euclidean
 end Sobolev

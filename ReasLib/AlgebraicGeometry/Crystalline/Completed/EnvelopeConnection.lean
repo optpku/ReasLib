@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Crystalline.Completed.StageConnection
-public import ReasLib.RingTheory.DividedPowers.Envelope.Crystalline
+public import ReasLib.RingTheory.DividedPowers.Envelope.Completion
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers.AdicCompletion.Comparison
 public import ReasLib.RingTheory.Kaehler.DeRham.Connection.Adic.QuasiNilpotent
 

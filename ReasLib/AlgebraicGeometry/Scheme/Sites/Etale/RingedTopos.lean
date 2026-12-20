@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Hom
+public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ringed
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.LiftedStructureSheaf
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
 

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSpace.Multiplier
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransitionTransport
 open DifferentialGeometry.Geometry.Curvature
 
@@ -70,137 +77,11 @@ private lemma chartPushedPouWeight_aestronglyMeasurable (α : M) :
       (chartLebesgueMeasure (I := I) (M := M) α) :=
   (chartPushedPouWeight_measurable (I := I) (M := M) α).aestronglyMeasurable
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma chartPushedPouWeight_mul_memLp
-    (α : M) {f : EuclN → ℝ}
-    (hf : MemLp f 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    MemLp (fun y => chartPushedPouWeight (I := I) (M := M) α y * f y) 2
-      (chartLebesgueMeasure (I := I) (M := M) α) := by
-  classical
-  have hmeas : AEStronglyMeasurable
-      (fun y => chartPushedPouWeight (I := I) (M := M) α y * f y)
-      (chartLebesgueMeasure (I := I) (M := M) α) :=
-    (chartPushedPouWeight_aestronglyMeasurable
-      (I := I) (M := M) α).mul hf.aestronglyMeasurable
-  have hpt : ∀ y : EuclN,
-      ‖chartPushedPouWeight (I := I) (M := M) α y * f y‖ ≤ ‖f y‖ := by
-    intro y
-    rw [norm_mul]
-    refine (mul_le_mul_of_nonneg_right
-      (chartPushedPouWeight_norm_le_one (I := I) (M := M) α y)
-      (norm_nonneg _)).trans ?_
-    rw [one_mul]
-  calc eLpNorm (fun y => chartPushedPouWeight (I := I) (M := M) α y * f y) 2
-        (chartLebesgueMeasure (I := I) (M := M) α)
-      ≤ eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-        eLpNorm_mono hmeas hpt
-    _ < ⊤ := hf
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma eLpNorm_chartPushedPouWeight_mul_le
-    (α : M) (f : EuclN → ℝ) :
-    eLpNorm (fun y => chartPushedPouWeight (I := I) (M := M) α y * f y) 2
-        (chartLebesgueMeasure (I := I) (M := M) α) ≤
-      eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) := by
-  classical
-  have hpt : ∀ y : EuclN,
-      ‖chartPushedPouWeight (I := I) (M := M) α y * f y‖ ≤ ‖f y‖ := by
-    intro y
-    rw [norm_mul]
-    refine (mul_le_mul_of_nonneg_right
-      (chartPushedPouWeight_norm_le_one (I := I) (M := M) α y)
-      (norm_nonneg _)).trans ?_
-    rw [one_mul]
-  by_cases hf : AEStronglyMeasurable f
-    (chartLebesgueMeasure (I := I) (M := M) α)
-  · exact eLpNorm_mono
-      ((chartPushedPouWeight_aestronglyMeasurable
-        (I := I) (M := M) α).mul hf) hpt
-  · rw [eLpNorm_of_not_aestronglyMeasurable hf]
-    exact le_top
-
-private def boundedPouMulLp
-    (α : M) (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-  (chartPushedPouWeight_mul_memLp (I := I) (M := M) α (Lp.memLp f)).toLp
-    (fun y => chartPushedPouWeight (I := I) (M := M) α y *
-      (f : EuclN → ℝ) y)
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma boundedPouMulLp_coeFn
-    (α : M) (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    ((boundedPouMulLp (I := I) (M := M) α f :
-        Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) =ᵐ[
-        chartLebesgueMeasure (I := I) (M := M) α]
-      fun y => chartPushedPouWeight (I := I) (M := M) α y *
-        (f : EuclN → ℝ) y := by
-  unfold boundedPouMulLp
-  exact MemLp.coeFn_toLp _
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma boundedPouMulLp_add
-    (α : M) (f₁ f₂ : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    boundedPouMulLp (I := I) (M := M) α (f₁ + f₂) =
-      boundedPouMulLp (I := I) (M := M) α f₁ +
-        boundedPouMulLp (I := I) (M := M) α f₂ := by
-  classical
-  apply Lp.ext
-  refine (boundedPouMulLp_coeFn (I := I) (M := M) α (f₁ + f₂)).trans ?_
-  refine Filter.EventuallyEq.trans ?_ (Lp.coeFn_add _ _).symm
-  filter_upwards [Lp.coeFn_add f₁ f₂,
-    boundedPouMulLp_coeFn (I := I) (M := M) α f₁,
-    boundedPouMulLp_coeFn (I := I) (M := M) α f₂] with y hy_add hy₁ hy₂
-  rw [Pi.add_apply, hy₁, hy₂, hy_add, Pi.add_apply, mul_add]
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma boundedPouMulLp_smul
-    (α : M) (c : ℝ) (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    boundedPouMulLp (I := I) (M := M) α (c • f) =
-      c • boundedPouMulLp (I := I) (M := M) α f := by
-  classical
-  apply Lp.ext
-  refine (boundedPouMulLp_coeFn (I := I) (M := M) α (c • f)).trans ?_
-  refine Filter.EventuallyEq.trans ?_ (Lp.coeFn_smul c _).symm
-  filter_upwards [Lp.coeFn_smul c f,
-    boundedPouMulLp_coeFn (I := I) (M := M) α f] with y hy_smul hy
-  rw [Pi.smul_apply, hy, hy_smul, Pi.smul_apply, smul_eq_mul, smul_eq_mul,
-    mul_left_comm]
-
-private def boundedPouMulLpLin (α : M) :
-    Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) →ₗ[ℝ]
-      Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) where
-  toFun f := boundedPouMulLp (I := I) (M := M) α f
-  map_add' f₁ f₂ := boundedPouMulLp_add (I := I) (M := M) α f₁ f₂
-  map_smul' c f := boundedPouMulLp_smul (I := I) (M := M) α c f
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-@[simp] private lemma boundedPouMulLpLin_apply
-    (α : M) (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    boundedPouMulLpLin (I := I) (M := M) α f =
-      boundedPouMulLp (I := I) (M := M) α f := rfl
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma boundedPouMulLpLin_norm_le
-    (α : M) (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    ‖boundedPouMulLpLin (I := I) (M := M) α f‖ ≤ 1 * ‖f‖ := by
-  classical
-  rw [one_mul, boundedPouMulLpLin_apply]
-  unfold boundedPouMulLp
-  rw [MeasureTheory.Lp.norm_toLp, Lp.norm_def]
-  refine ENNReal.toReal_mono (Lp.eLpNorm_ne_top f) ?_
-  exact eLpNorm_chartPushedPouWeight_mul_le (I := I) (M := M) α _
-
 def boundedPouMulLpCLM (α : M) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) →L[ℝ]
       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
-  (boundedPouMulLpLin (I := I) (M := M) α).mkContinuous 1
-    (boundedPouMulLpLin_norm_le (I := I) (M := M) α)
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-@[simp] private lemma boundedPouMulLpCLM_apply
-    (α : M) (f : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    boundedPouMulLpCLM (I := I) (M := M) α f =
-      boundedPouMulLp (I := I) (M := M) α f := rfl
+  Lp.smulOfBound (chartPushedPouWeight_aestronglyMeasurable (I := I) α)
+    (Filter.Eventually.of_forall (chartPushedPouWeight_norm_le_one (I := I) α))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma boundedPouMulLpCLM_coeFn
@@ -210,8 +91,7 @@ private lemma boundedPouMulLpCLM_coeFn
         chartLebesgueMeasure (I := I) (M := M) α]
       fun y => chartPushedPouWeight (I := I) (M := M) α y *
         (f : EuclN → ℝ) y := by
-  rw [boundedPouMulLpCLM_apply]
-  exact boundedPouMulLp_coeFn (I := I) (M := M) α f
+  exact Lp.coeFn_smulOfBound _ _ f
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma pou_smul_eq_pou_smul_cutoff_smul

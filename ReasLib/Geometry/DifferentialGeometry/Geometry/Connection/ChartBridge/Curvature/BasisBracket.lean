@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
@@ -8,7 +14,6 @@ import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -102,7 +107,6 @@ theorem mlieBracket_chartBasisVec_self_eq_zero (x₀ : M)
 variable [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
 theorem exists_smooth_chartBasisExtension (x : M) :
@@ -152,7 +156,7 @@ theorem LeviCivita_chartBasisVec_neighborhood_formula
   have hXx : ∀ i, X i x = (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) i := by
     intro i
     have hb : ∀ i, X i x = DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i x := hXnhds.self_of_nhds
-    rw [hb i, chartBasisVecFiber_self (I := I) x i]
+    rw [hb i, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x i]
   have hsec : riemannOp (cov := LeviCivita (I := I) g) x
       ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) j)
       ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)
@@ -557,7 +561,7 @@ theorem chartRiemannBasisIdentity_LeviCivita [I.Boundaryless]
   obtain ⟨X, hX, hXnhds⟩ := exists_smooth_chartBasisExtension (I := I) x
   have hXx : ∀ p, X p x = (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) p := by
     intro p
-    rw [hXnhds.self_of_nhds p, chartBasisVecFiber_self (I := I) x p]
+    rw [hXnhds.self_of_nhds p, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x p]
   have hvec :
       (LeviCivita (I := I) g).toFun
           (DifferentialGeometry.Geometry.Curvature.covApply (LeviCivita (I := I) g) (X k)

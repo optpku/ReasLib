@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.DirichletGap
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.SpectralSeriesSecondOrderSobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
@@ -5,6 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.S
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Analysis.Sobolev
 
 noncomputable section
 
@@ -27,120 +36,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-theorem cc_iter_coeff
-    (g : SmoothRiemannianMetric I M) (s n : ℕ)
-    (U : SmoothCcTensor g 0 s)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) g 0 s) :
-    tensorL2Coeff (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-        (SmoothCcTensor.toL2
-          (oneMinusConnLapSmoothIter (I := I) g 0 s n U)) i =
-      (1 + DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
-          (I := I) (M := M) i) ^ n *
-        tensorL2Coeff (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-          (SmoothCcTensor.toL2 U) i := by
-  induction n with
-  | zero => simp only [oneMinusConnLapSmoothIter_zero, pow_zero, one_mul]
-  | succ n ih =>
-      rw [oneMinusConnLapSmoothIter_succ,
-        oneMinus_coeff (I := I) (M := M) g s
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-          (oneMinusConnLapSmoothIter (I := I) g 0 s n U) i,
-        ih, pow_succ]
-      ring
-
-omit [BoundarylessManifold I M] in
-theorem cc_l2_pair_tsum
-    (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : SmoothCcTensor g 0 s) :
-    tensorL2Inner (I := I) (M := M) g 0 s A.toFun B.toFun =
-      ∑' i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-          (I := I) (M := M) g 0 s,
-        tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-            (SmoothCcTensor.toL2 A) i *
-          tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-            (SmoothCcTensor.toL2 B) i := by
-  classical
-  let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s
-  let b := tensorResolventHilbertEigenbasisSigma (I := I) (M := M) hc
-  have hinner : tensorL2Inner (I := I) (M := M) g 0 s A.toFun B.toFun =
-      (⟪SmoothCcTensor.toL2 A, SmoothCcTensor.toL2 B⟫_ℝ : ℝ) := by
-    rw [DifferentialGeometry.Integral.L2.SmoothCcTensor.inner_toL2
-      (I := I) (M := M) A B]
-    exact (SmoothCcTensor.inner_def (I := I) (M := M) A B).symm
-  rw [hinner]
-  have hparseval := b.tsum_inner_mul_inner
-    (SmoothCcTensor.toL2 A) (SmoothCcTensor.toL2 B)
-  rw [← hparseval]
-  refine tsum_congr (fun i => ?_)
-  rw [tensorL2Coeff_eq_inner (I := I) (M := M) hc,
-    tensorL2Coeff_eq_inner (I := I) (M := M) hc]
-  rw [show (⟪SmoothCcTensor.toL2 A, b i⟫_ℝ : ℝ) =
-      ⟪b i, SmoothCcTensor.toL2 A⟫_ℝ from real_inner_comm _ _]
-
-theorem cc_pair_tsum
-    (g : SmoothRiemannianMetric I M) (s n : ℕ)
-    (U A : SmoothCcTensor g 0 s) :
-    ∑' i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-        (I := I) (M := M) g 0 s,
-        tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-          (tensorL2Coeff (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-              (SmoothCcTensor.toL2 U) i *
-            tensorL2Coeff (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-              (SmoothCcTensor.toL2 A) i) =
-      tensorL2Inner (I := I) (M := M) g 0 s
-        (oneMinusConnLapSmoothIter (I := I) g 0 s n U).toFun A.toFun := by
-  classical
-  rw [cc_l2_pair_tsum (I := I) (M := M) g s
-    (oneMinusConnLapSmoothIter (I := I) g 0 s n U) A]
-  refine tsum_congr (fun i => ?_)
-  rw [cc_iter_coeff (I := I) (M := M) g s n U i]
-  have hweight :
-      tensorSobolevWeight (I := I) (M := M) i (n : ℝ) =
-        (1 + DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
-          (I := I) (M := M) i) ^ n := by
-    unfold tensorSobolevWeight
-    rw [Real.rpow_natCast]
-  rw [hweight]
-  ring
-
-theorem cc_pair_tsum_split
-    (g : SmoothRiemannianMetric I M) (s a b : ℕ)
-    (U A : SmoothCcTensor g 0 s) :
-    ∑' i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-        (I := I) (M := M) g 0 s,
-        tensorSobolevWeight (I := I) (M := M) i (((a + b : ℕ) : ℝ)) *
-          (tensorL2Coeff (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-              (SmoothCcTensor.toL2 U) i *
-            tensorL2Coeff (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-              (SmoothCcTensor.toL2 A) i) =
-      tensorL2Inner (I := I) (M := M) g 0 s
-        (oneMinusConnLapSmoothIter (I := I) g 0 s b U).toFun
-        (oneMinusConnLapSmoothIter (I := I) g 0 s a A).toFun := by
-  classical
-  rw [cc_l2_pair_tsum (I := I) (M := M) g s
-    (oneMinusConnLapSmoothIter (I := I) g 0 s b U)
-    (oneMinusConnLapSmoothIter (I := I) g 0 s a A)]
-  refine tsum_congr (fun i => ?_)
-  rw [cc_iter_coeff (I := I) (M := M) g s b U i,
-    cc_iter_coeff (I := I) (M := M) g s a A i]
-  have hweight :
-      tensorSobolevWeight (I := I) (M := M) i (((a + b : ℕ) : ℝ)) =
-        (1 + DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
-          (I := I) (M := M) i) ^ (a + b) := by
-    unfold tensorSobolevWeight
-    rw [Real.rpow_natCast]
-  rw [hweight, pow_add]
-  ring
 
 theorem finite_pair_split
     (g : SmoothRiemannianMetric I M)
@@ -204,8 +99,7 @@ theorem finite_pair_split
               tensorL2Coeff (I := I) (M := M)
                 (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
                 (SmoothCcTensor.toL2 A) i) := (tsum_eq_sum hzero).symm
-    _ = _ := cc_pair_tsum_split (I := I) (M := M) g 2 a b
-      (finiteEigenCombo (I := I) (M := M) g F c) A
+    _ = _ := ccTensorToHs_inner_split g a b (finiteEigenCombo g F c) A
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem connIter_smul
@@ -338,95 +232,65 @@ theorem finite_symm_scale
 
 theorem finite_repr_norm
     (g : SmoothRiemannianMetric I M) (s m : ℕ)
-    (T : TensorHs (I := I) (M := M) g 0 s 0)
-    (hT : (Function.support T.coeff).Finite) :
-    ‖ccTensorToHs (I := I) (M := M) g s (m : ℝ)
-        (tensorHsSmoothRepr (I := I) (M := M) T hT)‖ ^ 2 =
-      ∑ i ∈ hT.toFinset,
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (T.coeff i) ^ 2 := by
-  classical
-  let U : SmoothCcTensor g 0 s :=
-    tensorHsSmoothRepr (I := I) (M := M) T hT
-  have hrepr
-      (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-        (I := I) (M := M) g 0 s) :
-      (ccTensorToHs (I := I) (M := M) g s (m : ℝ) U).coeff i =
-        T.coeff i := by
-    rw [ccTensorToHs_coeff, SmoothCcTensor.toL2_apply]
-    dsimp only [U]
-    rw [tensorHsSmoothRepr_toL2 (I := I) (M := M) (le_refl (0 : ℝ)) T hT,
-      tensorHsToL2_tensorL2Coeff (I := I) (M := M) (le_refl (0 : ℝ))]
+    (T : TensorHs g 0 s 0) (hT : (Function.support T.coeff).Finite)
+    {S : Finset (Parabolic.TensorHeatEquation.TensorEigenIdx g 0 s)} (hS : hT.toFinset ⊆ S) :
+    ‖ccTensorToHs g s (m : ℝ) (tensorHsSmoothRepr T hT)‖ ^ 2 =
+      ∑ i ∈ S, tensorSobolevWeight i (m : ℝ) * (T.coeff i) ^ 2 := by
   rw [TensorHs.norm_sq_eq_tsum]
-  change
-    (∑' i,
-      tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-        ((ccTensorToHs (I := I) (M := M) g s (m : ℝ) U).coeff i) ^ 2) = _
-  calc
-    _ = ∑' i,
-        tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (T.coeff i) ^ 2 := by
-      apply tsum_congr
-      intro i
-      rw [hrepr i]
-    _ = _ := by
-      rw [tsum_eq_sum (s := hT.toFinset)]
-      intro i hi
-      have hcoeff : T.coeff i = 0 := by
-        by_contra hne
-        exact hi (hT.mem_toFinset.mpr (Function.mem_support.mpr hne))
-      norm_num [hcoeff]
+  simp_rw [ccTensorToHs_coeff, SmoothCcTensor.toL2_apply,
+    tensorHsSmoothRepr_toL2 (le_refl (0 : ℝ)) T hT,
+    tensorHsToL2_tensorL2Coeff (le_refl (0 : ℝ))]
+  refine tsum_eq_sum (fun i hi => ?_)
+  have hz : T.coeff i = 0 := by
+    by_contra hn
+    exact hi (hS (hT.mem_toFinset.mpr (Function.mem_support.mpr hn)))
+  simp [hz]
 
 theorem finite_cc_pair
     (g : SmoothRiemannianMetric I M) (s n : ℕ)
-    (T : TensorHs (I := I) (M := M) g 0 s 0)
-    (hT : (Function.support T.coeff).Finite)
+    (T : TensorHs g 0 s 0) (hT : (Function.support T.coeff).Finite)
+    {S : Finset (Parabolic.TensorHeatEquation.TensorEigenIdx g 0 s)} (hS : hT.toFinset ⊆ S)
     (A : SmoothCcTensor g 0 s) :
-    ∑ i ∈ hT.toFinset,
-        tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-          (T.coeff i *
-            tensorL2Coeff (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s)
-              (SmoothCcTensor.toL2 A) i) =
-      tensorL2Inner (I := I) (M := M) g 0 s
-        (oneMinusConnLapSmoothIter (I := I) g 0 s n
-          (tensorHsSmoothRepr (I := I) (M := M) T hT)).toFun A.toFun := by
-  classical
-  let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s
-  have hrepr
-      (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-        (I := I) (M := M) g 0 s) :
-      tensorL2Coeff (I := I) (M := M) hc
-          (SmoothCcTensor.toL2
-            (tensorHsSmoothRepr (I := I) (M := M) T hT)) i = T.coeff i := by
-    rw [SmoothCcTensor.toL2_apply,
-      tensorHsSmoothRepr_toL2 (I := I) (M := M) (le_refl (0 : ℝ)) T hT,
-      tensorHsToL2_tensorL2Coeff (I := I) (M := M) (le_refl (0 : ℝ))]
-  have hzero : ∀ i ∉ hT.toFinset,
-      tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-          (T.coeff i * tensorL2Coeff (I := I) (M := M) hc
-            (SmoothCcTensor.toL2 A) i) = 0 := by
-    intro i hi
-    have hcoeff : T.coeff i = 0 := by
-      by_contra hne
-      exact hi (hT.mem_toFinset.mpr (Function.mem_support.mpr hne))
-    rw [hcoeff, zero_mul, mul_zero]
-  calc
-    ∑ i ∈ hT.toFinset,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-            (T.coeff i * tensorL2Coeff (I := I) (M := M) hc
-              (SmoothCcTensor.toL2 A) i) =
-        ∑' i,
-          tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
-            (T.coeff i * tensorL2Coeff (I := I) (M := M) hc
-              (SmoothCcTensor.toL2 A) i) :=
-      (tsum_eq_sum hzero).symm
-    _ = tensorL2Inner (I := I) (M := M) g 0 s
-          (oneMinusConnLapSmoothIter (I := I) g 0 s n
-            (tensorHsSmoothRepr (I := I) (M := M) T hT)).toFun A.toFun := by
-      simpa only [hrepr] using
-        (cc_pair_tsum (I := I) (M := M) g s n
-          (tensorHsSmoothRepr (I := I) (M := M) T hT) A)
+    ∑ i ∈ S, tensorSobolevWeight i (n : ℝ) *
+      (T.coeff i * tensorL2Coeff (tensorResolventL2_isCompactOperator g 0 s)
+        (SmoothCcTensor.toL2 A) i) =
+      tensorL2Inner g 0 s
+        (oneMinusConnLapSmoothIter g 0 s n (tensorHsSmoothRepr T hT)).toFun A.toFun := by
+  have h := ccTensorToHs_inner_split g 0 n (tensorHsSmoothRepr T hT) A
+  rw [zero_add, oneMinusConnLapSmoothIter_zero, TensorHs.inner_def] at h
+  simp_rw [ccTensorToHs_coeff, SmoothCcTensor.toL2_apply (tensorHsSmoothRepr T hT),
+    tensorHsSmoothRepr_toL2 (le_refl (0 : ℝ)) T hT,
+    tensorHsToL2_tensorL2Coeff (le_refl (0 : ℝ))] at h
+  rw [← h]
+  refine (tsum_eq_sum (s := S) (fun i hi => ?_)).symm
+  have hz : T.coeff i = 0 := by
+    by_contra hn
+    exact hi (hS (hT.mem_toFinset.mpr (Function.mem_support.mpr hn)))
+  simp [hz]
+
+/-- A jet energy bound on the smooth core gives one constant for every Galerkin
+space. The finite set may strictly contain the support of the coefficients. -/
+theorem finite_cc_energy_le (g : SmoothRiemannianMetric I M) (s n : ℕ)
+    {κ C ε : ℝ} (hκ : 0 ≤ κ) (hC : 0 ≤ C) (hε : 0 < ε) :
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ (S : Finset (Parabolic.TensorHeatEquation.TensorEigenIdx g 0 s)) (T : TensorHs g 0 s 0)
+      (hT : (Function.support T.coeff).Finite), hT.toFinset ⊆ S →
+      ∀ A : SmoothCcTensor g 0 s,
+        (let U := tensorHsSmoothRepr T hT
+         tensorL2Inner g 0 s (oneMinusConnLapSmoothIter g 0 s n U).toFun A.toFun ≤
+           κ * ‖SmoothCcTensor.toL2 (iteratedCovGrad g 0 s (n + 1) U)‖ ^ 2 +
+            C * ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad g 0 s j U‖) *
+              (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad g 0 s j U‖))) →
+        2 * ∑ i ∈ S, tensorSobolevWeight i (n : ℝ) *
+          (T.coeff i * tensorL2Coeff (tensorResolventL2_isCompactOperator g 0 s)
+            (SmoothCcTensor.toL2 A) i) ≤
+        2 * (κ + ε) * (∑ i ∈ S, tensorSobolevWeight i ((n + 1 : ℕ) : ℝ) * (T.coeff i) ^ 2) +
+          D * ∑ i ∈ S, tensorSobolevWeight i (n : ℝ) * (T.coeff i) ^ 2 := by
+  obtain ⟨D, hD, habsorb⟩ := cc_dirichlet_jet_energy_le g s n hκ hC hε
+  refine ⟨2 * D, by positivity, fun S T hT hS A hA => ?_⟩
+  rw [finite_cc_pair g s n T hT hS A, ← finite_repr_norm g s (n + 1) T hT hS,
+    ← finite_repr_norm g s n T hT hS, Nat.cast_add, Nat.cast_one, mul_assoc, mul_assoc,
+    ← mul_add]
+  exact mul_le_mul_of_nonneg_left (hA.trans (habsorb _)) (by norm_num)
 
 end DifferentialGeometry.Analysis.Spectral
 

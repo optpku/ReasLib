@@ -1,3 +1,11 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.HuaIntegral
+import ReasLib.Analysis.Matrix.OperatorNorm
+import ReasLib.Analysis.Normed.Group.Square
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.LinkPairing
 
 set_option autoImplicit false
@@ -116,7 +124,7 @@ lemma HasLevel.exists_frameImage_toRows₂_eq_add [StablyUnram E]
     have v b hb r : L r b = 0 := col_eq_zero_of_norm_lt_one (by simpa [L] using k' · ·) r (by
       simp_intro v [L, x, t, ξ, sub_mul, ← mul_sum, -map_sum, by simpa using
         (h.middle_shared_vector_le b hb).1]
-      grw [norm_sub_le, add_sq_le, ← mul_sum, sum_add_distrib,
+      grw [norm_sub_sq_le_two_mul, ← mul_sum, sum_add_distrib,
         ← (by simp : S.g ≠ 0).pos.nat_succ_le]
       linarith! [(h.middle_shared_vector_le b hb).2 v, (e ▸ h'.middle_shared_vector_le b hb).2 v])
     use L.submatrix id (castSucc ∘ q) + μ, (by simpa [mul_add, L] using add_mem (k' _ _) <| k · ·)
@@ -216,12 +224,12 @@ lemma exists_kernel_frameVolume_le {y θ} (hθ : besselSize y ≤ θ) {σ j} [Fi
     det_of_isLowerTriangular (of _), BlockTriangular] at n
   grw [show ∑ i, _ = Gᴴ * G by ext; apply Matrix.sum_apply, det_one_add_mul_comm, show _ / _ = _ by
     simp [B, field, -conjTranspose_sub].trans congr($n⁻¹), (det_one_add_mul_comm W _ ▸
-    ostrowski_taussky (Θ := -C * t * Tᴴ) (.add .one W.posSemidef_conjTranspose_mul_self)
-    ?_ :).trans' (norm_det_le_norm_det_of_posSemidef P.posSemidef ?_)]
+    Matrix.PosSemidef.ostrowski_taussky (Θ := -C * t * Tᴴ) (.add .one W.posSemidef_conjTranspose_mul_self)
+    ?_ :).trans' (Matrix.PosSemidef.norm_det_le_of_sub_posSemidef P.posSemidef ?_)]
   iterate 2 simp [C, *, det_neg, pow_two, mul_pow, field, ↓det_mul, div_pow, P.det_pos.ne']
   let D := C * y.1.1
   let Q := θ⁻¹ • (ω * y)⁻¹.1.1 * I
-  convert (posSemidef_bessel (E := Q) (by grw [l2_opNorm_mul, norm_smul, U.norm_inv, g,
+  convert (Matrix.posSemidef_bessel (E := Q) (by grw [l2_opNorm_mul, norm_smul, U.norm_inv, g,
     norm_inclMatrix_le_one] <;> simp [*, i, besselFrame_injective]) D).add
     (𝔰.zColᴴ * I * z⁻¹ * Tᴴ).posSemidef_conjTranspose_mul_self
   simp [(by simp +contextual [W, ← ext_iff, inclMatrix, J₁_eq] : 𝔰.frameColsᴴ * Y = 0 → Wᴴ * W =
@@ -235,7 +243,7 @@ lemma exists_kernel_frameVolume_le {y θ} (hθ : besselSize y ≤ θ) {σ j} [Fi
     rw [mul_apply, sum_of_injective i] <;> simp [frameVector, field,
       i]; grind [frameMatrix_unitriangular, one_apply_ne]]]
   simp [k, J₁_eq]; abel
-  convert posSemidef_bessel (norm_inclMatrix_le_one e.2) W
+  convert Matrix.posSemidef_bessel (norm_inclMatrix_le_one e.2) W
   simp [W, Y, G, S, c, t, k, ← sub_eq_of_eq_add v, hD, J₁_eq]; abel
 
 lemma frameX₀Part_unipotentOf_inv_mul q : frameX₀Part ((unipotentOf q)⁻¹ * γ) =

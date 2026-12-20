@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,10 +10,11 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import ReasLib.CategoryTheory.Sites.Simplicial.TotalMorphism
-public import ReasLib.CategoryTheory.Sites.Simplicial.Injective
+public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
 
 /-!
 # Derived mixed identity for a morphism of simplicial sites

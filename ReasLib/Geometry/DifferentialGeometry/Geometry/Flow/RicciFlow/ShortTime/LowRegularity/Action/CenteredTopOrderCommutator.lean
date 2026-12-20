@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.CenteredDecomposition
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.LowerScale
 
 noncomputable section
-
 
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff RealInnerProductSpace BigOperators
@@ -101,7 +106,7 @@ theorem ricciDeTurck_remainder_centered_commutator_decomposition
         pointwiseTensorCurv (I := I) (M := M) g 3
           (covGrad (I := I) (M := M) g 0 2 T)
     let Tr : SmoothCcTensor g 4 2 :=
-      DeTurck.cometricDoubleTraceField (I := I) g 2
+      pureTrace g g 2
     let P20 : SmoothCcTensor g 0 2 :=
       operatorFieldApply (I := I) (M := M) g 4 2 Tr
         (operatorFieldApply (I := I) (M := M) g 4 4
@@ -169,7 +174,7 @@ theorem ricciDeTurck_remainder_centered_commutator_decomposition
       pointwiseTensorCurv (I := I) (M := M) g 3
         (covGrad (I := I) (M := M) g 0 2 T)
   let Tr : SmoothCcTensor g 4 2 :=
-    DeTurck.cometricDoubleTraceField (I := I) g 2
+    pureTrace g g 2
   let P20 : SmoothCcTensor g 0 2 :=
     operatorFieldApply (I := I) (M := M) g 4 2 Tr
       (operatorFieldApply (I := I) (M := M) g 4 4

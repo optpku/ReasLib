@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,7 +12,8 @@ public import Mathlib.Algebra.Category.ModuleCat.AB
 public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
 public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear
-public import ReasLib.LinearAlgebra.TensorProduct.Contraction
+public import Mathlib.LinearAlgebra.Contraction
+public import ReasLib.RingTheory.Finiteness.Projective
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
 import Mathlib.Tactic.CrossRefAttribute
 

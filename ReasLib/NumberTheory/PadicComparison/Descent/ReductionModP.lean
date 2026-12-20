@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RingTheory.MultivariateHensel
 import ReasLib.NumberTheory.PadicComparison.Crystalline.CrystallineTests
 import ReasLib.NumberTheory.PadicHodge.PeriodRings.ThetaKernel

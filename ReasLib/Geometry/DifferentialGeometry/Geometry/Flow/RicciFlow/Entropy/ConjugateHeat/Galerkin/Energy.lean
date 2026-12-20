@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.Energy
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Critical.Tame
@@ -102,7 +108,7 @@ private theorem galerkin_crit_nf
   rw [hleft, hhigh, hlow] at hcrit
   exact hcrit
 
-private def GalerkinCriticalBound
+def GalerkinCriticalBound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) (tau : Real) (Cmid : Nat → Real) : Prop :=
   let q := S.family.metric (T : Real)
@@ -136,7 +142,7 @@ private def GalerkinCriticalBound
                 tensorSobolevWeight (I := I) (M := M) i (n : Real) *
                   (v.coeff i) ^ 2)
 
-private def GalerkinCoreCompatibility
+def GalerkinCoreCompatibility
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) (tau : Real) : Prop :=
   let q := S.family.metric (T : Real)
@@ -149,6 +155,7 @@ private def GalerkinCoreCompatibility
         lapDiffCore (I := I) (M := M) q
           (S.family.metric ((T : Real) - s)) v
 
+set_option maxHeartbeats 500000 in
 open scoped Classical in
 private theorem galerkin_closure
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -198,28 +205,15 @@ private theorem galerkin_closure
   have hforce (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
       (scalarGalerkinPert (I := I) (M := M) S T t
         (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i = R i := by
-    simpa only [R, q, v, hv] using
-      galerkinPert_fin_of (I := I) (M := M) S T t
-        (hcore t (Set.Ico_subset_Icc_self ht)) (Fs N) (V N t) i
-  have hcritR :
-      2 * ∑ i ∈ Fs N,
-          tensorSobolevWeight (I := I) (M := M) i (k : Real) *
-            (v.coeff i * R i) ≤
-        ((23 : Real) / 12) *
-            (∑ i ∈ Fs N,
-              tensorSobolevWeight (I := I) (M := M) i
-                ((k + 1 : Nat) : Real) * (v.coeff i) ^ 2) +
-          Cmid k * ∑ i ∈ Fs N,
-            tensorSobolevWeight (I := I) (M := M) i (k : Real) *
-              (v.coeff i) ^ 2 := by
-    simpa only [R, q] using hcrit'
+    exact galerkinPert_fin_of S T t
+      (hcore t (Set.Ico_subset_Icc_self ht)) (Fs N) (V N t) i
   have hnf := galerkin_crit_nf (I := I) (M := M) q (Fs N)
     (V N t)
     (fun i =>
       (scalarGalerkinPert (I := I) (M := M) S T t
         (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i)
-    R k (Cmid k) hforce (by simpa only [v] using hcritR)
-  simpa only [galerkinEnergy, q] using hnf
+    R k (Cmid k) hforce hcrit'
+  exact hnf
 
 open scoped Classical in
 private theorem galerkin_initial_energy_bound
@@ -248,77 +242,38 @@ private theorem galerkin_initial_energy_bound
     _ ≤ ‖ccTensorToHs (I := I) (M := M) q 0 (k : Real) u0‖ ^ 2 :=
       cc_partial_le_norm (I := I) (M := M) q 0 (k : Real) u0 (Fs N)
 
+/-- Uniform energy bounds for families of finite dimensional solutions.
+The same family satisfies the estimates at every Sobolev order. -/
+def HasUniformGalerkinEnergy {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
+    (T : D.RegularTime) (τ : ℝ) : Prop :=
+  let q := S.family.metric (T : ℝ)
+  ∀ (u₀ : SmoothCcTensor q 0 0) (Fs : ℕ → Finset (TensorEigenIdx q 0 0)),
+    ∃ V : ℕ → ℝ → TensorEigenIdx q 0 0 → ℝ,
+      (∀ N, IsConjGalerkinSolution S T τ (ccTensorToHs q 0 0 u₀) (Fs N) (V N)) ∧
+      ∀ k : ℕ, ∃ C : ℝ, ∀ N t, t ∈ Set.Icc 0 τ →
+        galerkinEnergy (Fs N) (V N) (k : ℝ) t ≤ C
+
+theorem HasUniformGalerkinEnergy.mono {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D}
+    {T : D.RegularTime} {τ τ' : ℝ} (hE : HasUniformGalerkinEnergy S T τ) (h : τ' ≤ τ) :
+    HasUniformGalerkinEnergy S T τ' := by
+  intro u₀ Fs
+  obtain ⟨V, hV, hbound⟩ := hE u₀ Fs
+  refine ⟨V, fun N => (hV N).mono h, fun k => ?_⟩
+  obtain ⟨C, hC⟩ := hbound k
+  exact ⟨C, fun N t ht => hC N t ⟨ht.1, ht.2.trans h⟩⟩
+
+set_option maxHeartbeats 500000 in
 open scoped Classical in
 theorem galerkin_bound_on
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (T : D.RegularTime) {tau : Real}
-    (hG : IsConjGalerkinTime (I := I) (M := M) S T ⟨tau⟩) :
-    let q := S.family.metric (T : Real)
-    ∀ (Cmid : Nat → Real), (∀ n, 0 ≤ Cmid n) →
-      (∀ (n : Nat) s, s ∈ Set.Icc (0 : Real) tau →
-        ∀ (F : Finset (TensorEigenIdx (I := I) (M := M) q 0 0))
-          (v : TensorHs (I := I) (M := M) q 0 0 0)
-          (hv : (Function.support v.coeff).Finite),
-          hv.toFinset ⊆ F →
-            2 * ∑ i ∈ F,
-                tensorSobolevWeight (I := I) (M := M) i (n : Real) *
-                  (v.coeff i *
-                    tensorL2Coeff (I := I) (M := M)
-                      (tensorResolventL2_isCompactOperator
-                        (I := I) (M := M) q 0 0)
-                      (SmoothCcTensor.toL2
-                        (scalarLapDiffCc (I := I) q
-                            (S.family.metric ((T : Real) - s))
-                            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
-                              (I := I) (M := M) v hv) +
-                          DifferentialGeometry.Analysis.Parabolic.TensorSpectral.scalarSmul
-                            (I := I) (M := M) q 0 0
-                            (conjCoeff (I := I) (M := M) S
-                              ((T : Real) - s))
-                            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorHsSmoothRepr
-                              (I := I) (M := M) v hv))) i) ≤
-              ((23 : Real) / 12) *
-                  (∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i
-                      ((n + 1 : Nat) : Real) * (v.coeff i) ^ 2) +
-                Cmid n *
-                  (∑ i ∈ F,
-                    tensorSobolevWeight (I := I) (M := M) i (n : Real) *
-                      (v.coeff i) ^ 2)) →
-      (∀ s ∈ Set.Icc (0 : Real) tau,
-        ∀ v : ScalarH2Core (I := I) (M := M) q,
-          tensorHsZeroEquivL2 (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator
-                (I := I) (M := M) q 0 0)
-              (lapDiffA20 (I := I) (M := M) S.family.metric T s v.1) =
-            lapDiffCore (I := I) (M := M) q
-              (S.family.metric ((T : Real) - s)) v) →
-      ∀ (u0 : SmoothCcTensor q 0 0)
-        (Fs : Nat → Finset (TensorEigenIdx (I := I) (M := M) q 0 0)),
-        ∃ V : Nat → Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
-          (∀ N i, i ∈ Fs N →
-            ContinuousOn (fun t => V N t i) (Set.Icc (0 : Real) tau)) ∧
-          (∀ N t, t ∈ Set.Ico (0 : Real) tau → ∀ i, i ∈ Fs N →
-            HasDerivWithinAt (fun r => V N r i)
-              (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
-                (scalarGalerkinPert (I := I) (M := M) S T t
-                  (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i)
-              (Set.Ici t) t) ∧
-          (∀ N i, i ∈ Fs N →
-            V N 0 i =
-              tensorL2Coeff (I := I) (M := M)
-                (tensorResolventL2_isCompactOperator
-                  (I := I) (M := M) q 0 0)
-                (SmoothCcTensor.toL2 u0) i) ∧
-          (∀ N t i, i ∉ Fs N → V N t i = 0) ∧
-          ∀ k : Nat, ∃ Bound : Real, ∀ N t,
-            t ∈ Set.Icc (0 : Real) tau →
-              galerkinEnergy (I := I) (M := M) (Fs N) (V N)
-                (k : Real) t ≤ Bound := by
+    (hG : IsConjGalerkinTime (I := I) (M := M) S T ⟨tau⟩)
+    (Cmid : ℕ → ℝ) (hCmid : ∀ n, 0 ≤ Cmid n)
+    (hcrit : GalerkinCriticalBound S T tau Cmid)
+    (hcore : GalerkinCoreCompatibility S T tau) :
+    HasUniformGalerkinEnergy S T tau := by
   classical
-  dsimp only
-  intro Cmid hCmid hcrit hcore
-  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let q := S.family.metric (T : ℝ)
   intro u0 Fs
   let uInitial : TensorHs (I := I) (M := M) q 0 0 0 :=
     ccTensorToHs (I := I) (M := M) q 0 0 u0
@@ -344,11 +299,6 @@ theorem galerkin_bound_on
           (SmoothCcTensor.toL2 u0) i := by
     intro N i hi
     simpa only [uInitial, ccTensorToHs_coeff] using (hV N).initial i hi
-  have hsupp : ∀ N t i, i ∉ Fs N → V N t i = 0 := by
-    intro N t i hi
-    exact (hV N).support t i hi
-  change GalerkinCriticalBound (I := I) (M := M) S T tau Cmid at hcrit
-  change GalerkinCoreCompatibility (I := I) (M := M) S T tau at hcore
   have hclosure : ∀ (N k : Nat), ∀ t ∈ Set.Ico (0 : Real) tau,
       2 * ∑ i ∈ Fs N,
           tensorSobolevWeight (I := I) (M := M) i (k : Real) *
@@ -356,9 +306,7 @@ theorem galerkin_bound_on
           ((23 : Real) / 12) *
             galerkinEnergy (I := I) (M := M) (Fs N) (V N) ((k : Real) + 1) t +
           Cmid k * galerkinEnergy (I := I) (M := M) (Fs N) (V N) (k : Real) t := by
-    intro N k t ht
-    simpa only [Fseq, q] using
-      galerkin_closure (I := I) (M := M) S T Cmid hcrit hcore Fs V N k t ht
+    exact galerkin_closure S T Cmid hcrit hcore Fs V
   have hinitEnergy : ∀ (N k : Nat),
       galerkinEnergy (I := I) (M := M) (Fs N) (V N) (k : Real) 0 ≤
         ‖ccTensorToHs (I := I) (M := M) q 0 (k : Real) u0‖ ^ 2 := by
@@ -375,41 +323,15 @@ theorem galerkin_bound_on
     (by
       intro N k
       simpa only [zero_add] using hinitEnergy N k)
-  refine ⟨V, hcont, ?_, hinit, hsupp, ?_⟩
-  · intro N t ht i hi
-    simpa only [Fseq] using hderiv N t ht i hi
-  · simpa only [zero_add] using hbounds
+  exact ⟨V, hV, by simpa only [zero_add] using hbounds⟩
 
+set_option maxHeartbeats 500000 in
 open scoped Classical in
 theorem scalar_galerkin_bound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (T : D.RegularTime) :
-    let q := S.family.metric (T : Real)
-    ∃ tau : Real, 0 < tau ∧ tau ≤ 1 ∧
-      ∀ (u0 : SmoothCcTensor q 0 0)
-        (Fs : Nat → Finset (TensorEigenIdx (I := I) (M := M) q 0 0)),
-        ∃ V : Nat → Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
-          (∀ N i, i ∈ Fs N →
-            ContinuousOn (fun t => V N t i) (Set.Icc (0 : Real) tau)) ∧
-          (∀ N t, t ∈ Set.Ico (0 : Real) tau → ∀ i, i ∈ Fs N →
-            HasDerivWithinAt (fun r => V N r i)
-              (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
-                (scalarGalerkinPert (I := I) (M := M) S T t
-                  (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i)
-              (Set.Ici t) t) ∧
-          (∀ N i, i ∈ Fs N →
-            V N 0 i =
-              tensorL2Coeff (I := I) (M := M)
-                (tensorResolventL2_isCompactOperator
-                  (I := I) (M := M) q 0 0)
-                (SmoothCcTensor.toL2 u0) i) ∧
-          (∀ N t i, i ∉ Fs N → V N t i = 0) ∧
-          ∀ k : Nat, ∃ Bound : Real, ∀ N t,
-            t ∈ Set.Icc (0 : Real) tau →
-              galerkinEnergy (I := I) (M := M) (Fs N) (V N)
-                (k : Real) t ≤ Bound := by
+    ∃ tau : Real, 0 < tau ∧ tau ≤ 1 ∧ HasUniformGalerkinEnergy S T tau := by
   classical
-  dsimp only
   obtain ⟨G, hG⟩ := exists_scalar_galerkin_solution (I := I) (M := M) S hS T
   let tauG : Real := G.tau
   have htauG : 0 < tauG := by simpa only [tauG] using hG.pos

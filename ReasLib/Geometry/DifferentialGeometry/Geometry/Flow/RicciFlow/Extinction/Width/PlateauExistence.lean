@@ -1,8 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactConformalDisk
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
 
 noncomputable section
+
+open DifferentialGeometry.Topology (diskBoundary)
 
 open Manifold Set
 open scoped Manifold ContDiff Topology
@@ -24,7 +32,7 @@ private theorem conformal_disk_producer_standard_model
       (∀ θ, u.map (diskBoundary θ) = γ (σ.map θ)) ∧
       u.IsConformal g ∧ u.IsHarmonic g ∧
       ∀ v : SmoothDisk (I := 𝓘(ℝ, E)) (Q := M),
-        (∀ θ, v.map (diskBoundary θ) = γ θ) → diskArea g u.map ≤ diskArea g v.map := by
+        (∀ θ, v.map (diskBoundary θ) = γ θ) → Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map := by
   obtain ⟨q, τ, Q, hq⟩ := Geometry.exists_conformalMinimizingDisk_of_compact g hdim
     γ.toContinuousLoop (isSmoothEmbeddedLoop_of_regularLoop γ hγ hemb himm) hctr
   let u := smoothDiskOfSmoothDiskExtension hq.extension
@@ -37,14 +45,13 @@ private theorem conformal_disk_producer_standard_model
       increment := hinc
       lift_eq := fun t => (hlift t).symm }
   refine ⟨u, σ, ?_, ?_, ?_, ?_⟩
-  · exact (diskTrace_eq_iff q (γ.toContinuousLoop.comp τ)).mp hq.trace
+  · exact (Geometry.diskTrace_eq_iff q (γ.toContinuousLoop.comp τ)).mp hq.trace
   · exact (u.isConformal_iff_diskMapConformalAt g hq.extension).mpr hq.conformal
   · exact u.isHarmonic_of_diskMapTension_eq_zero_on_ball g hq.extension
       (fun z hz => hq.harmonic z (Metric.ball_subset_closedBall hz))
   · intro v hv
-    rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea]
     exact hq.minimizesSmooth v.map v.diskSmoothUpToBoundary
-      ((diskTrace_eq_iff v.map γ.toContinuousLoop).mpr hv)
+      ((Geometry.diskTrace_eq_iff v.map γ.toContinuousLoop).mpr hv)
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
@@ -61,7 +68,7 @@ theorem conformal_disk_producer (g : SmoothRiemannianMetric I Q)
       (∀ θ, u.map (diskBoundary θ) = γ (σ.map θ)) ∧
       u.IsConformal g ∧ u.IsHarmonic g ∧
       ∀ v : SmoothDisk (I := I) (Q := Q),
-        (∀ θ, v.map (diskBoundary θ) = γ θ) → diskArea g u.map ≤ diskArea g v.map := by
+        (∀ θ, v.map (diskBoundary θ) = γ θ) → Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map := by
   let c : Geometry.Topology.StandardModelCopy I Q E :=
     Geometry.Topology.standardModelCopy (I := I) (M := Q)
       (e := ContinuousLinearEquiv.refl ℝ E)
@@ -91,11 +98,11 @@ theorem conformal_disk_producer (g : SmoothRiemannianMetric I Q)
     have htracew (θ) : (SmoothDisk.compDiffeomorph Φ w).map (diskBoundary θ) = γ' θ :=
       congrArg Φ (hw θ)
     calc
-      diskArea g v.map = diskArea g' u.map :=
-        (diskArea_pullbackMetricCross g Φ.symm u.map).symm
-      _ ≤ diskArea g' (SmoothDisk.compDiffeomorph Φ w).map := hmin _ htracew
-      _ = diskArea g w.map := by
-        rw [diskArea_pullbackMetricCross]
+      Geometry.riemannianDiskArea g v.map = Geometry.riemannianDiskArea g' u.map :=
+        (Geometry.riemannianDiskArea_pullbackMetricCross g Φ.symm u.map).symm
+      _ ≤ Geometry.riemannianDiskArea g' (SmoothDisk.compDiffeomorph Φ w).map := hmin _ htracew
+      _ = Geometry.riemannianDiskArea g w.map := by
+        rw [Geometry.riemannianDiskArea_pullbackMetricCross]
         congr 1
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Width

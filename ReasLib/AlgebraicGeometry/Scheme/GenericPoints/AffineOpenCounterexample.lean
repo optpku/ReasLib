@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,6 @@ module
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.AffineOpen
 public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong
 
 /-!

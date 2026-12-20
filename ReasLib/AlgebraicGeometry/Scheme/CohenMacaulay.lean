@@ -2,13 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.Data.List.TFAE
-public import ReasLib.AlgebraicGeometry.Noetherian.ClosedPoints
 public import ReasLib.AlgebraicGeometry.Scheme.LocalRingProperty.Basic
 public import ReasLib.RingTheory.CohenMacaulay.Ring
 

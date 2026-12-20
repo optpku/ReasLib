@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
 
 noncomputable section
 open Set
@@ -20,9 +26,7 @@ private theorem tensor02_norm_eq_iterCov
     tensor02CovDerivNormWith j A g g x =
       Real.sqrt (normSq0S g x (2 + j) (iterCov g 2 A j x)) := by
   classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  exact tensor02CovDerivNormWith_eq_iterCov A g j b
-    (metricInverseInBasis_identity_of_orthonormal g b hb)
+  exact tensor02CovDerivNormWith_eq_iterCov A g j
 
 theorem exists_uniform_tensor02_covariant_norm_reference_bound
     (p : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B) :

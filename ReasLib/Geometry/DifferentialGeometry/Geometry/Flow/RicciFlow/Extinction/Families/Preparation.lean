@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Seam
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Product
@@ -35,7 +41,6 @@ structure FlatteningProfile where
   symmetric : ∀ x ∈ Icc (0 : ℝ) 1, psi (1 - x) = psi x
   monotone_first_half : MonotoneOn psi (Icc (0 : ℝ) (1 / 2))
 
-
 def FlatteningProfile.beta (P : FlatteningProfile) (x : ℝ) : ℝ :=
   ∫ w in (0 : ℝ)..x, P.psi w
 
@@ -54,7 +59,6 @@ private theorem zero_jets_right {f : ℝ → ℝ} {x : ℝ} (hf : ContDiff ℝ �
     simpa only [iteratedDeriv_fun_const_zero] using (hz.iteratedDeriv_of_isOpen isOpen_Ioi m) hy
   exact heq.closure (ContDiff.continuous_iteratedDeriv' m (contDiff_infty.mp hf m)) continuous_const
     (by simp only [closure_Ioi, mem_Ici, le_refl])
-
 
 theorem flatteningProfile_exists : Nonempty FlatteningProfile := by
   let raw : ℝ → ℝ := fun x => expNegInvGlue (x * (1 - x))
@@ -127,7 +131,6 @@ def IsShortSegment (g : SmoothRiemannianMetric I Q) (p q : Q) (c : ℝ → Q) : 
 def shortSegment (g : SmoothRiemannianMetric I Q) (p q : Q) : ℝ → Q := by
   classical
   exact if h : ∃ c : ℝ → Q, IsShortSegment g p q c then Classical.choose h else fun _ => p
-
 
 def polygonVertex (γ : Surgery.Topology.Circle → Q) (N : ℕ) (i : ℤ) : Q :=
   γ (((i : ℝ) / N : ℝ) : Surgery.Topology.Circle)
@@ -698,7 +701,6 @@ theorem flatPolygon_add_int (g : SmoothRiemannianMetric I Q) (P : FlatteningProf
   have hx : (x + (k : ℝ) : ℝ) = x + k • (1 : ℝ) := by simp
   rw [hx, AddCircle.coe_add, AddCircle.coe_zsmul, AddCircle.coe_period, zsmul_zero, add_zero]
 
-
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
 theorem flatPolygon_coe_apply (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) (N : ℕ)
     (γ : Surgery.Topology.Circle → Q) {x : ℝ} (hx : x ∈ Ico (0 : ℝ) 1) :
@@ -1083,9 +1085,8 @@ theorem flatPolygon_loopLength_eq_sum (g : SmoothRiemannianMetric I Q) (P : Flat
           (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I
           (fun y : ℝ => flatPolygon g P N γ (y : Surgery.Topology.Circle)) x (1 : ℝ))) := by
-    rw [loopLength]
-    simp only [loopVelocity]
-    rw [hlift]
+    rw [loopLength, hlift]
+    rfl
   rw [hloop, ← MeasureTheory.restrict_Ioc_eq_restrict_Icc,
     ← intervalIntegral.integral_of_le zero_le_one]
   have hpieceInt : ∀ k < N, IntervalIntegrable (fun x : ℝ => Real.sqrt
@@ -1217,7 +1218,6 @@ private theorem flatPolygon_eventuallyEq_left_zero (g : SmoothRiemannianMetric I
     have harg : (N : ℝ) * (x + 1) - ((((N : ℤ) - 1 : ℤ)) : ℝ) = (N : ℝ) * x - (-1) := by
       push_cast; ring
     rw [hpvL, hpvR, harg]
-
 
 omit [CompleteSpace E] hT2 hCompact hConnected hBoundary in
 theorem contDiffAt_map_flatPolygon_and_iteratedDeriv_eq_zero (g : SmoothRiemannianMetric I Q)

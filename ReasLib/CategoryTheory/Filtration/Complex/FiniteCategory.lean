@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -27,13 +34,13 @@ namespace CategoryTheory
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 
-namespace DecreasingFilteredObject.Finite
+namespace FilteredObject.Finite
 
 /-- The category of cochain complexes whose terms carry finite filtrations. -/
 @[stacks 05TW "finite filtered complex category"]
 abbrev CochainComplex (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
     [HasZeroObject C] :=
-  _root_.CochainComplex (DecreasingFilteredObject.Finite.category C) ℤ
+  _root_.CochainComplex (FilteredObject.Finite C ℤᵒᵖ) ℤ
 
 namespace CochainComplex
 
@@ -41,11 +48,11 @@ namespace CochainComplex
 @[stacks 05TW "finite filtered complex inclusion"]
 abbrev inclusion (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
     [HasZeroObject C] :
-    DecreasingFilteredObject.Finite.CochainComplex C ⥤ FilteredComplex C :=
-  (DecreasingFilteredObject.Finite.inclusion C).mapHomologicalComplex (ComplexShape.up ℤ)
+    FilteredObject.Finite.CochainComplex C ⥤ FilteredComplex C :=
+  (FilteredObject.Finite.inclusion C ℤᵒᵖ).mapHomologicalComplex (ComplexShape.up ℤ)
 
 end CochainComplex
-end DecreasingFilteredObject.Finite
+end FilteredObject.Finite
 
 namespace FilteredComplex.Finite
 
@@ -53,7 +60,7 @@ namespace FilteredComplex.Finite
 objects. -/
 @[stacks 05TW "termwise finite filtered complex"]
 def lift (K : FilteredComplex C) (hK : K.HasFiniteFiltrations) :
-    DecreasingFilteredObject.Finite.CochainComplex C :=
+    FilteredObject.Finite.CochainComplex C :=
   { X n := ⟨K.X n, hK n⟩
     d i j := ObjectProperty.homMk (K.d i j)
     shape i j hij := by
@@ -70,24 +77,20 @@ def liftMap {K L : FilteredComplex C} (hK : K.HasFiniteFiltrations)
     lift K hK ⟶ lift L hL :=
   { f n := ObjectProperty.homMk (f.f n)
     comm' i j hij := by
-      ext
+      ext1
       exact f.comm' i j hij }
 
 /-- Lift a map from a termwise finite filtered complex to a complex already presented in the
 finite filtered complex category. -/
 @[stacks 05TW "termwise finite filtered complex lift"]
 def liftMapTo {K : FilteredComplex C} (hK : K.HasFiniteFiltrations)
-    {L : DecreasingFilteredObject.Finite.CochainComplex C}
-    (f : K ⟶ (DecreasingFilteredObject.Finite.CochainComplex.inclusion C).obj L) :
+    {L : FilteredObject.Finite.CochainComplex C}
+    (f : K ⟶ (FilteredObject.Finite.CochainComplex.inclusion C).obj L) :
     lift K hK ⟶ L :=
   { f n := ObjectProperty.homMk (f.f n)
     comm' i j hij := by
-      ext
+      ext1
       exact f.comm' i j hij }
-
-namespace Lift
-
-end Lift
 
 end FilteredComplex.Finite
 

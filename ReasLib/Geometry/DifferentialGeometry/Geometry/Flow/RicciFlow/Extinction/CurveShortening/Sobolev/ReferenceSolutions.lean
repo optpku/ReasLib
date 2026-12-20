@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.CoefficientPrecomposition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleCoefficientPrecomposition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
@@ -282,7 +288,6 @@ private def referenceCircleSolutionFacts
             L (field t) + gforce t =
               m (C (alpha t (K (field t)))) (Q (f + field t)) +
                 Cpi (reaction t (K (field t))))
-
 
 private theorem precomposed_circle_uniform_solutions
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -662,7 +667,6 @@ private theorem ambient_reference_composition
   exact exists_scalar_vectorH1_time_composition_on_translated_closedBall
     g₀ n P f₀ F G hF hG' hS hreference hε
 
-
 omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem ambientFirstJet_eq_reference_jet
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -827,6 +831,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
+set_option maxHeartbeats 600000 in
 private theorem ambient_reference_uniform_solutions_le
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
@@ -1134,6 +1139,7 @@ private theorem eventually_coefficients_comp_eq_of_state_eq
     exact ⟨congrArg L₁ h₁.symm, congrArg L₂ h₂.symm⟩
   exact ⟨ha.trans (hpair.mono (fun _ h => h.1)), hb.trans (hpair.mono (fun _ h => h.2))⟩
 
+set_option maxHeartbeats 600000 in
 private theorem reference_coefficient_lifts_with_margin_at_ae_state
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
@@ -1275,7 +1281,6 @@ private theorem reference_coefficients_h2_lifts_and_margin_of_continuous_state
   dsimp only [f₀, J₀, K₀, P, J, K, F, G, S] at hcoeff
   exact htransfer hTρ (hρ.trans hδC) alpha reaction hcoeff
     f field w hwu hbound hJw hlifts
-
 
 private theorem reference_coefficients_h2_lifts_and_margin_for_selected_solution
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -1702,7 +1707,6 @@ private theorem ambient_reference_uniform_solutions_with_parameterDerivative
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
-
 noncomputable section
 
 open Set Filter
@@ -1778,7 +1782,6 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -2145,7 +2148,6 @@ private theorem timeL2_piLp_eq_of_inclusion_ae_eq
   apply tensorHsInclusion_injective (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
   exact congrArg (fun z => z i) hxy
 
-
 private theorem timeL2_parameter_coefficient_pair_eq_of_inclusion_ae_eq
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
@@ -2372,6 +2374,7 @@ private theorem parameterDerivative_forcing_lift_norm_le_of_coefficient_bounds
         (mul_le_mul_of_nonneg_left (add_le_add hanorm hbnorm) (norm_nonneg _)) (by norm_num)
     _ = _ := by ring
 
+set_option maxHeartbeats 600000 in
 private theorem reference_coefficients_h2_margin_and_norm_le_for_selected_solution
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)

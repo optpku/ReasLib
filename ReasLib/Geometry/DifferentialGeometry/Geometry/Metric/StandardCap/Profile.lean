@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -81,7 +87,7 @@ private theorem integral_transitionStart_transitionEnd :
       Real.smoothTransition (transitionEnd - t)) = 1 / 2 := by
   rw [intervalIntegral.integral_comp_sub_left]
   simp only [sub_self, transitionEnd, add_sub_cancel_left]
-  exact DifferentialGeometry.Analysis.integral_smoothTransition
+  exact Real.smoothTransition.integral_zero_one
 
 theorem angle_transitionEnd : angle transitionEnd = Real.pi / 2 := by
   have hsplit := intervalIntegral.integral_add_adjacent_intervals

@@ -2,9 +2,12 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Siyuan Shao, Yijie Wang, Feiming Wang, Weiran Shi, Yuhao Jiang, Zebo Liu, Wentao Long
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
+
+import ReasLib.Analysis.InnerProductSpace.Positive
 
 public import ReasLib.Analysis.Convex.SeminormSmooth
 public import ReasLib.Analysis.Convex.Hessian.Operator
@@ -72,15 +75,9 @@ private theorem mixed_pairing_le_of_isPositive_and_quadratic_form_bound
     (hAupper : ∀ v : E, inner ℝ (A v) v ≤ (L : ℝ) * (p v) ^ 2) :
     ∀ d u : E, |inner ℝ (A d) u| ≤ (L : ℝ) * p d * p u := by
   intro d u
-  let B : LinearMap.BilinForm ℝ E := (innerₗ E).comp A.toLinearMap
-  have hnonneg : ∀ v, 0 ≤ B v v := fun v ↦ hApos.inner_nonneg_left v
-  have hsymm : LinearMap.IsSymm B := by
-    rw [LinearMap.isSymm_def]
-    intro v w
-    change inner ℝ (A v) w = inner ℝ (A w) v
-    exact (hApos.inner_left_eq_inner_right v w).trans (real_inner_comm _ _)
   have hsq : (inner ℝ (A d) u) ^ 2 ≤ inner ℝ (A d) d * inner ℝ (A u) u :=
-    B.apply_sq_le_of_symm hnonneg hsymm d u
+    by simpa only [Real.norm_eq_abs, sq_abs, RCLike.re_to_real, ContinuousLinearMap.coe_coe] using
+      hApos.toLinearMap.norm_inner_map_sq_le d u
   have hprod :
       inner ℝ (A d) d * inner ℝ (A u) u ≤ ((L : ℝ) * p d * p u) ^ 2 := by
     calc

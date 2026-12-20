@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ContDiff.Support
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.SpacetimeUpperContact
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.LipschitzProductIntegrationByParts
 
@@ -12,21 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {ν : Measure ℝ} {μ : Measure E}
   [IsFiniteMeasureOnCompacts ν] [Measure.IsAddHaarMeasure μ]
   {κ : Type*} [Fintype κ] {f : ℝ × E → ℝ} {S : Set ℝ} {U : Set E}
-
-private theorem contDiff_mul_of_tsupport_subset
-    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-    {W : Set P} (hW : IsOpen W) {a φ : P → ℝ}
-    (ha : ContDiffOn ℝ 2 a W) (hφ : ContDiff ℝ 2 φ)
-    (hφc : HasCompactSupport φ) (hφW : tsupport φ ⊆ W) :
-    ContDiff ℝ 2 (fun p => a p * φ p) := by
-  obtain ⟨aExt, haExt, _, heq⟩ := exists_contDiff_compactSupport_extension_on_isCompact
-    hφc.isCompact hW hφW ha
-  have hproduct : (fun p => aExt p * φ p) = (fun p => a p * φ p) := by
-    funext p
-    by_cases hp : p ∈ tsupport φ
-    · exact congrArg (fun z => z * φ p) (heq.self_of_nhdsSet hp)
-    · simp only [image_eq_zero_of_notMem_tsupport hp, mul_zero]
-  exact hproduct ▸ haExt.mul hφ
 
 private theorem fderiv_mul_of_tsupport_subset
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -102,7 +94,8 @@ theorem integral_add_sum_spatial_derivative_mul_nonneg_of_ae_approximate_upper_c
     (hB.sub hdrift) hcontact φ hφ hφc hφU hφnonneg
   let w : κ → ℝ × E → ℝ := fun k p => a k p * φ p
   have hw : ∀ k, ContDiff ℝ 2 (w k) := fun k =>
-    contDiff_mul_of_tsupport_subset (hS.prod hU) (ha k) hφ hφc hφU
+    ((ha k).mul hφ.contDiffOn).contDiff_of_tsupport_subset (hS.prod hU)
+      (tsupport_mul_subset_right.trans hφU)
   have hwc : ∀ k, HasCompactSupport (w k) := fun _ => hφc.mul_left
   have hwU : ∀ k, tsupport (w k) ⊆ S ×ˢ U :=
     fun _ => tsupport_mul_subset_right.trans hφU

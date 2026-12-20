@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -40,7 +47,8 @@ def localizedExactFunctor (S : Submonoid R) :
 /-- The exact functor induced on the Serre quotient of `S`-torsion modules by localization. -/
 def inducedLocalizedFunctor (S : Submonoid R) :
     (isTorsion' S).isoModSerre.Localization ⥤ ModuleCat.{v} (Localization S) :=
-  SerreClassLocalization.inducedFunctor (isTorsion' S) (localizedExactFunctor S) le_rfl
+  SerreClassLocalization.liftOfLeKernel (isTorsion' S).isoModSerre.Q
+    (isTorsion' S) (localizedModuleFunctor.{v} S) le_rfl
 
 /-- Restriction of scalars, then the Serre quotient by `S`-torsion. -/
 def quotientRestrictScalars (S : Submonoid R) :
@@ -51,8 +59,7 @@ def quotientRestrictScalars (S : Submonoid R) :
 def inducedLocalizedFunctor_fac (S : Submonoid R) :
     (isTorsion' S).isoModSerre.Q ⋙ inducedLocalizedFunctor S ≅
       localizedModuleFunctor.{v} S :=
-  CategoryTheory.Localization.fac (localizedExactFunctor S).obj
-    (((isTorsion' S).isoModSerre_isInvertedBy_iff (localizedExactFunctor S).obj).2 le_rfl)
-    (isTorsion' S).isoModSerre.Q
+  SerreClassLocalization.liftOfLeKernelFac (isTorsion' S).isoModSerre.Q
+    (isTorsion' S) (localizedModuleFunctor.{v} S) le_rfl
 
 end ModuleCat

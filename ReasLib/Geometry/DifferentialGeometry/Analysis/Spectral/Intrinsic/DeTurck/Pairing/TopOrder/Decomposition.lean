@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.TameEstimates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.SlotInsertSelfAdjointPairing
@@ -111,9 +117,9 @@ theorem metricComparisonEndomorphism_pairing_balance
     {s : Real} (hs : s ∈ Set.Icc (0 : Real) 1) :
     metricPerturbationPathFromZero (I := I) (M := M) g W hdelta s =
       metricPerturbationPath (I := I) g W 0 hdelta hdeltaZ s := by
-  have hs0 : s ∈ metricPerturbationPathDomain (δ := delta) (δ' := 0) :=
+  have hs0 : s ∈ metricPerturbationPathDomain delta 0 :=
     Icc_subset_metricPerturbationPathDomain hdelta_lt (by norm_num) hs
-  have hsdelta : s ∈ metricPerturbationPathDomain (δ := delta) (δ' := delta) :=
+  have hsdelta : s ∈ metricPerturbationPathDomain delta delta :=
     Icc_subset_metricPerturbationPathDomain hdelta_lt hdelta_lt hs
   apply riemannianMetric_eq_of_inner
   intro x v w
@@ -278,10 +284,10 @@ omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
 omit [I.Boundaryless] in
 theorem metricComparison_trace_contraction (g gm : SmoothRiemannianMetric I M) (s : Nat) :
-    secondMetricCometricDoubleTraceField (I := I) (M := M) g gm s =
+    pureTrace g gm s =
       ccOperatorFieldComp (I := I) (M := M) g (s + 2) (s + 2) s
-        (cometricDoubleTraceField (I := I) g s)
-        (endoSlotZeroCcTensor (I := I) (M := M) g (s + 1)
+        (pureTrace g g s)
+        (slotInsertEndoCc (I := I) (M := M) g (s + 1)
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)) := by
   exact pairTrace_decomposition (I := I) (M := M) g gm s
 
@@ -402,7 +408,7 @@ def secondSlotInsertionCoefficient (g : SmoothRiemannianMetric I M)
     (j : Fin 2) (S : SmoothCcTensor g 0 2) : SmoothCcTensor g 0 2 :=
   domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j)
     (operatorFieldApply (I := I) (M := M) g 2 2
-      (endoSlotZeroCcTensor (I := I) (M := M) g 1 Lambda)
+      (slotInsertEndoCc (I := I) (M := M) g 1 Lambda)
       (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) j) S))
 
 def secondSlotMetricComparisonCoefficient (g gm : SmoothRiemannianMetric I M)
@@ -428,8 +434,8 @@ def topOrderPairingCoefficient (g gm : SmoothRiemannianMetric I M)
     (G : SmoothCcTensor g 0 4) (σ : Equiv.Perm (Fin 4)) :
     SmoothCcTensor g 2 2 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 6 2
-    (secondMetricPairTraceOperator (I := I) (M := M) g gm)
-    (rsDomDomCongrSection (I := I) (M := M) g 2 6 ricciContractionRemainderSlotPerm
+    (cometricDoublePairTraceCoefficient g gm)
+    (rsDomDomCongrSection (I := I) (M := M) g 2 6 pairTracePermutation
       (slotExtendIter (I := I) (M := M) g 0 4 2
         (domDomCongrSection (I := I) g
           (σ.trans (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3)) G)))
@@ -462,7 +468,7 @@ theorem topOrderPairingCoefficient_decomposition (g gm : SmoothRiemannianMetric 
     smul_apply, smul_eq_mul]
   congr 1
   rw [topOrderPairingCoefficient]
-  rw [secondMetricPairTraceOperator_apply_toModel (I := I) (M := M) g gm
+  rw [cometricDoublePairTraceCoefficient_apply g gm
     (domDomCongrSection (I := I) g
       (σ.trans (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3)) G) x
     ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace 2 I x from S.toSection x)
@@ -619,7 +625,7 @@ private lemma edge_extend2_eval (g : SmoothRiemannianMetric I M)
       (T := D) (v0 := u 0)
       (vs := Fin.cons (u 1) (fun i : Fin 0 => i.elim0))]
     congr 1
-  have hdecomp := tensor0S_rank0_eq_smul_unit (I := I) (M := M) x t
+  have hdecomp := DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.tensor0S_zero_rank_decomp (I := I) (M := M) x t
   rw [htval] at hdecomp
   rw [hdecomp, map_smul]
   rw [Tensor0SSpace.toModel_smul, smul_apply,

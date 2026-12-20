@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,12 +11,14 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion
 import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KernelIdeal
-import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalProperties.Covers
-import ReasLib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous.LocalGeneration
-import ReasLib.AlgebraicGeometry.LocallyRingedSpace.ClosedImmersion.Scheme
-import ReasLib.AlgebraicGeometry.RingedSite.Basic
-import ReasLib.AlgebraicGeometry.RingedSite.Module.Intrinsic
-import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite
+import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.Presentation
+import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+import ReasLib.AlgebraicGeometry.LocallyRingedSpace.ClosedImmersion.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Immersion
+import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
+import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite.Basic
 import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 import Mathlib.Tactic.CrossRefAttribute

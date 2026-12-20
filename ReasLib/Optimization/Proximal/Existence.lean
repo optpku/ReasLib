@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,7 @@ public import ReasLib.Optimization.Proximal.Optimality
 public import ReasLib.Optimization.Proximal.Envelope
 public import ReasLib.Analysis.Normed.Coercive
 public import ReasLib.Topology.Semicontinuity.EReal
-public import ReasLib.Analysis.Convex.Subdifferential.Existence
+public import ReasLib.Analysis.Convex.SubdifferentialExistence
 public import ReasLib.Analysis.Convex.AffineMinorant
 import Mathlib.Geometry.Euclidean.Triangle
 import Mathlib.Tactic.FunProp

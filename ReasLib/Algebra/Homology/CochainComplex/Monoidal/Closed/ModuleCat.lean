@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -14,7 +16,7 @@ public import Mathlib.CategoryTheory.Monoidal.Limits.Preserves
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Homology.CochainComplex.HomComplex.Module
 public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
-public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Symmetric
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
 
 /-!
 # Closed cochain complexes of modules

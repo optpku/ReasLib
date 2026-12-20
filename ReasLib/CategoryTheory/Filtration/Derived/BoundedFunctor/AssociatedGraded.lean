@@ -2,13 +2,21 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Derived.BoundedLocalization.Lift
 public import ReasLib.CategoryTheory.Filtration.Derived.AssociatedGraded
-public import ReasLib.Algebra.Homology.HomotopyCategory.Bounded
+public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+public import ReasLib.CategoryTheory.Filtration.Derived.BoundedQuasiIso
+public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -28,7 +36,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived
+namespace CategoryTheory.FilteredObject.FiniteDerived
 
 variable (C : Type u) [_root_.CategoryTheory.Category.{v} C] [Abelian C]
 variable [HasDerivedCategory (GradedObject ℤ C)]
@@ -38,19 +46,11 @@ namespace Plus.AssociatedGraded
 /-- The bounded-below homotopy-to-derived associated-graded functor. -/
 @[stacks 05S6 "bounded-below finite filtered associated-graded functor"]
 noncomputable def homotopy :
-    HomotopyCategory.Plus (DecreasingFilteredObject.Finite.category C) ⥤
+    HomotopyCategory.Plus (FilteredObject.Finite C ℤᵒᵖ) ⥤
       DerivedCategory.Plus (GradedObject ℤ C) :=
-  (DecreasingFilteredObject.Finite.AssociatedGraded.functor C).mapHomotopyCategoryPlus ⋙
+  (FilteredObject.Finite.AssociatedGraded.functor C).mapHomotopyCategoryPlus ⋙
     DerivedCategory.Plus.Qh
 
 end Plus.AssociatedGraded
 
-namespace Minus.AssociatedGraded
-
-end Minus.AssociatedGraded
-
-namespace Bounded.AssociatedGraded
-
-end Bounded.AssociatedGraded
-
-end CategoryTheory.DecreasingFilteredObject.FiniteDerived
+end CategoryTheory.FilteredObject.FiniteDerived

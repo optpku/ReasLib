@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Quotient
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevQuot
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
@@ -663,7 +669,6 @@ theorem fineLocal_mem_univ
   · exact ((fineLocal_joint (I := I) (M := M) r s k hp hp_top
       φ α P).choose_spec.2 S).1
   · exact fineLocal_support (I := I) (M := M) r s φ S.1 α P
-  · exact fineLocal_compact (I := I) (M := M) r s φ S.1 α P
 
 theorem fineLocal_norm_univ
     (r s k : ℕ)
@@ -676,13 +681,12 @@ theorem fineLocal_norm_univ
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
         (fineLocalComp (I := I) (M := M) r s φ S.1 α P)
         (Chart.chartTargetEuclid (I := I) (M := M) α) := by
-  exact wkpNorm_extend_zero (d := Module.finrank ℝ E) hp
+  exact MemWkp.norm_extend_zero (d := Module.finrank ℝ E) hp
     (Chart.chartTargetEuclid_isOpen (I := I) (M := M) α)
     isOpen_univ (subset_univ _)
     ((fineLocal_joint (I := I) (M := M) r s k hp hp_top
       φ α P).choose_spec.2 S).1
     (fineLocal_support (I := I) (M := M) r s φ S.1 α P)
-    (fineLocal_compact (I := I) (M := M) r s φ S.1 α P)
 
 noncomputable def fineLocalWkp
     (r s k : ℕ)

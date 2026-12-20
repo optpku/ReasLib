@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.Topology.Instances.Matrix
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Matrix.Rank
 import Mathlib.Topology.Order.Basic
 
 set_option autoImplicit false
@@ -12,35 +16,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 open Filter
 open scoped Matrix _root_.Topology
 
-theorem matrix_rank_le_eventually_of_tendsto
-    {α : Type*} {l : Filter α}
-    {A : α → Matrix (Fin 3) (Fin 3) ℝ} {B : Matrix (Fin 3) (Fin 3) ℝ}
-    (hA : Tendsto A l (𝓝 B)) : ∀ᶠ t in l, B.rank ≤ (A t).rank := by
-  classical
-  let R := LinearMap.range B.mulVecLin
-  let β := Module.finBasis ℝ R
-  let v : Fin (Module.finrank ℝ R) → Fin 3 → ℝ :=
-    fun i => Classical.choose (β i).property
-  have hv (i : Fin (Module.finrank ℝ R)) : B *ᵥ v i = (β i : Fin 3 → ℝ) :=
-    Classical.choose_spec (β i).property
-  have hLI : LinearIndependent ℝ (fun i => B *ᵥ v i) := by
-    have heq : (fun i => B *ᵥ v i) = (fun i => (β i : Fin 3 → ℝ)) := funext hv
-    rw [heq]
-    exact β.linearIndependent.map' R.subtype
-      (LinearMap.ker_eq_bot.mpr Subtype.val_injective)
-  have hlim : Tendsto (fun t => fun i => A t *ᵥ v i) l
-      (𝓝 (fun i => B *ᵥ v i)) := by
-    refine tendsto_pi_nhds.mpr fun i => ?_
-    have hc : Continuous (fun C : Matrix (Fin 3) (Fin 3) ℝ => C *ᵥ v i) :=
-      continuous_id.matrix_mulVec continuous_const
-    exact (hc.tendsto B).comp hA
-  filter_upwards [hlim.eventually hLI.eventually] with t ht
-  have hLIrange : LinearIndependent ℝ
-      (fun i : Fin (Module.finrank ℝ R) =>
-        (⟨A t *ᵥ v i, ⟨v i, rfl⟩⟩ : LinearMap.range (A t).mulVecLin)) :=
-    LinearIndependent.of_comp (LinearMap.range (A t).mulVecLin).subtype ht
-  simpa only [Fintype.card_fin, Matrix.rank, R] using hLIrange.fintype_card_le_finrank
-
 theorem curvatureRank_terminal_constancy_of_spreading
     {X : Type*} (A : X → ℝ → Matrix (Fin 3) (Fin 3) ℝ)
     {T : ℝ} (hT : 0 < T) (p : X)
@@ -51,12 +26,12 @@ theorem curvatureRank_terminal_constancy_of_spreading
       ∃ a ∈ Set.Ioo 0 T, ∀ t ∈ Set.Ioc a T, ∀ x,
         (A x t).rank = (A p T).rank := by
   have hle (x y : X) : (A x T).rank ≤ (A y T).rank := by
-    have hpersist := matrix_rank_le_eventually_of_tendsto (hcont x)
+    have hpersist := (hcont x).tendsto.eventually_matrix_rank_ge
     obtain ⟨s, hs, hsIoo⟩ := (hpersist.and (Ioo_mem_nhdsLT hT)).exists
     exact hs.trans (hspread s T hsIoo.1 hsIoo.2 le_rfl x y)
   have hterminal (x : X) : (A x T).rank = (A p T).rank :=
     le_antisymm (hle x p) (hle p x)
-  have hpersist := matrix_rank_le_eventually_of_tendsto (hcont p)
+  have hpersist := (hcont p).tendsto.eventually_matrix_rank_ge
   obtain ⟨a, haRank, ha⟩ := (hpersist.and (Ioo_mem_nhdsLT hT)).exists
   refine ⟨hterminal, a, ha, ?_⟩
   intro t ht x

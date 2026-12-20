@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.TopOrderH3Bounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderPermutationH4Bounds
 
@@ -11,9 +17,8 @@ open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.TensorMetric
-  (abs_tensorInnerPointwise_le_mul riemannianFiberNormSq
-    riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg tensorInnerPointwise
-    tensorPointwiseNorm)
+  (abs_tensorInnerPointwise_le_mul riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise
+    riemannianFiberNormSq_nonneg tensorInnerPointwise tensorPointwiseNorm)
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Sobolev
@@ -340,7 +345,7 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
             oneMinusConnLapSmooth (I := I) g 0 2
               (oneMinusConnLapSmooth (I := I) g 0 2 T)
           let Tr : SmoothCcTensor g 4 2 :=
-            DeTurck.cometricDoubleTraceField (I := I) g 2
+            pureTrace g g 2
           let P20 : SmoothCcTensor g 0 2 :=
             operatorFieldApply (I := I) (M := M) g 4 2 Tr
               (operatorFieldApply (I := I) (M := M) g 4 4
@@ -366,8 +371,8 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
   classical
   obtain ⟨rhoB, CB, hrhoB, hCB, hedge⟩ :=
     ricciDeTurckTopOrderCoefficient_h3_uniform_bound (I := I) (M := M) hDim gBase hΛ
-  obtain ⟨rhoTr, Cp, Cj, hrhoTr, hCp, hCj, hpure⟩ :=
-    pureTrace_h3_uniform (I := I) (M := M) hDim gBase hΛ
+  let Cp := Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 3)
+  have hCp : 0 ≤ Cp := Real.sqrt_nonneg _
   obtain ⟨C6B, hC6B, h6B⟩ :=
     h1Lp6RS_uniform (I := I) (M := M) hDim gBase hΛ 4 4
   obtain ⟨C6T, hC6T, h6T⟩ :=
@@ -392,7 +397,7 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
   have hC20 : 0 ≤ C20 := by dsimp only [C20]; positivity
   have hC11 : 0 ≤ C11 := by dsimp only [C11]; positivity
   have hC : 0 ≤ C := by dsimp only [C]; positivity
-  refine ⟨min rhoB rhoTr, C, lt_min hrhoB hrhoTr, hC, ?_⟩
+  refine ⟨rhoB, C, hrhoB, hC, ?_⟩
   intro g hEq hjet T hTsymm delta hdelta_le hdelta0 hdelta hdeltaZ
     a ha R hR hRrho hT2
   let gm : SmoothRiemannianMetric I M :=
@@ -422,7 +427,7 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
     oneMinusConnLapSmooth (I := I) g 0 2
       (oneMinusConnLapSmooth (I := I) g 0 2 T)
   let Tr : SmoothCcTensor g 4 2 :=
-    DeTurck.cometricDoubleTraceField (I := I) g 2
+    pureTrace g g 2
   let P20 : SmoothCcTensor g 0 2 :=
     operatorFieldApply (I := I) (M := M) g 4 2 Tr
       (operatorFieldApply (I := I) (M := M) g 4 4 A20 HT)
@@ -450,41 +455,19 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
       (covsum_hs_three (I := I) (M := M) g 2 hact2 hact3 T)
   have hT2B :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ rhoB :=
-    hT2.trans (hRrho.trans (min_le_left _ _))
+    hT2.trans hRrho
   have hBjet :
       (∑ j ∈ Finset.range 4,
         ‖iteratedCovGrad (I := I) g 4 2 j B‖ ^ 2) ≤
           (CB * y) ^ 2 := by
     simpa only [B, gm, y] using
       hedge g hEq hjet T hTsymm hdelta_le hdelta0 hdelta hdeltaZ hT2B ha
-  have hzero2 :
-      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-        (0 : SmoothCcTensor g 0 2)‖ ≤ rhoTr := by
-    rw [show (0 : SmoothCcTensor g 0 2) =
-        (0 : ℝ) • (0 : SmoothCcTensor g 0 2) by simp,
-      ccTensorToHs_smul, zero_smul, norm_zero]
-    exact le_of_lt hrhoTr
-  have hzeroTie : ∀ (p : M) (u v : TangentSpace I p),
-      g.inner p u v = g.inner p u v +
-        ccTensorBilinSymm (I := I) g
-          (0 : SmoothCcTensor g 0 2) p u v := by
-    intro p u v
-    rw [ccTensorBilinSymm_apply, ccTensorBilin_zero,
-      ccTensorBilin_zero]
-    ring
-  have hTrpure : Tr = pureTrace (I := I) (M := M) g g 2 := by
-    apply SmoothCcTensor.ext
-    apply ContMDiffSection.ext
-    intro x
-    rw [pureTrace_toSection,
-      DifferentialGeometry.Analysis.Spectral.DeTurck.cometricDoubleTraceField_toSection]
   have hTr : ∀ p : M,
       riemannianFiberNormSq (I := I) (M := M) g 4 2 p
         (Tr.toSection p) ≤ Cp ^ 2 := by
-    have hp := hpure g hEq hjet (0 : SmoothCcTensor g 0 2) g
-      hdelta_le hdelta0 hdeltaZ hzero2 hzeroTie
-    rw [hTrpure]
-    exact hp.1
+    intro p
+    rw [show Cp ^ 2 = _ from Real.sq_sqrt (by positivity)]
+    exact (riemannianFiberNormSq_iteratedCovGrad_pureTrace_self g 2 0 p).le
   have hA20H1sq :
       ‖(⟨A20⟩ : SmoothCcTensorH1 g 4 4)‖ ^ 2 ≤ (CB * y) ^ 2 := by
     have hshift := iter_two_h1_le_jet_four
@@ -626,12 +609,12 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
           (fun j _ => norm_nonneg _) (show 3 ∈ Finset.range 4 by norm_num)
       _ ≤ C3 * y := hsum3
   have hVnorm : ‖V‖ = z := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 2 T
-    change ‖smoothCcToTensorHs (I := I) (M := M) g (4 : ℝ) T‖ =
+    change ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ =
       ‖SmoothCcTensor.toL2 V‖ at heven
     rw [SmoothCcTensor.norm_toL2] at heven
-    simpa only [z, norm_ccHs_eq_smoothHs] using heven.symm
+    simpa only [z] using heven.symm
   have hP20point : ∀ p : M,
       fiberLpFun g 0 2 P20 p ≤
         Cp * fiberLpFun g 4 4 A20 p * fiberLpFun g 0 4 HT p := by

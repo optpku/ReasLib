@@ -2,20 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fppf
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Composition
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Fiber
-public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.Reindex.MapIso.Basic
 public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
-public import ReasLib.CategoryTheory.Fibered.Fiber.Isomorphism
 public import ReasLib.CategoryTheory.Fibered.StronglyCartesian.Comparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StackInSets.Comparison
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Comparison
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Isom
 
 /-!

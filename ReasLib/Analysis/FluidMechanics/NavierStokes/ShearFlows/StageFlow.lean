@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/StageFlow.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.MaterialFlow
 
 namespace OAI
@@ -52,14 +57,14 @@ theorem other_periodPulse_zero (j k : Fin 7) (hjk : k ≠ j) {t : ℝ}
   rw [periodPulse_eq_on_period k ht01]
   have hab : (stageStart k : ℝ) < stageFinish k := by exact_mod_cast (stage_intervals k).2.1
   rcases lt_or_gt_of_ne hjk with h | h
-  · apply smoothPulse_after hab
+  · apply Real.smoothPulse.eq_zero_of_ge hab
     have h' : (stageFinish k : ℝ) ≤ blockStart j := by
       have : (k.val : ℝ) + 1 ≤ j.val := by exact_mod_cast h
       simp only [stageFinish, blockStart, Rat.cast_div, Rat.cast_add, Rat.cast_mul,
         Rat.cast_natCast, Rat.cast_ofNat]
       linarith
     exact h'.trans ht.1
-  · apply smoothPulse_before hab
+  · apply Real.smoothPulse.eq_zero_of_le hab
     have h' : blockFinish j ≤ (stageStart k : ℝ) := by
       have : (j.val : ℝ) + 1 ≤ k.val := by exact_mod_cast h
       simp only [stageStart, blockFinish, Rat.cast_div, Rat.cast_add, Rat.cast_mul,
@@ -69,7 +74,7 @@ theorem other_periodPulse_zero (j k : Fin 7) (hjk : k ≠ j) {t : ℝ}
 
 theorem realizingVelocity_on_block (d : Input) (j : Fin 7) {t : ℝ}
     (ht : t ∈ Icc (blockStart j) (blockFinish j)) (x : Space) :
-    d.realizingVelocity (t,x) = smoothPulse (stageStart j) (stageFinish j) t •
+    d.realizingVelocity (t,x) = Real.smoothPulse (stageStart j) (stageFinish j) t •
       d.spatialFields j x := by
   unfold Input.realizingVelocity pulsedSum
   rw [Finset.sum_eq_single j]
@@ -114,7 +119,7 @@ theorem materialFlow_on_block {d : Input} (hd : ValidInput d)
   have hγ (s : ℝ) (hs : s ∈ Ico (blockStart j) (blockFinish j)) :
       HasDerivAt γ (d.realizingVelocity (s,γ s)) s := by
     rw [realizingVelocity_on_block d j ⟨hs.1,hs.2.le⟩, spatialFields_invariant]
-    exact (((smoothRamp_smooth (stageStart j) (stageFinish j)).differentiable
+    exact (((Real.smoothStep.contDiff (stageStart j) (stageFinish j)).differentiable
       (by simp) s).hasDerivAt.smul_const (d.spatialFields j A)).const_add A
   exact hΦ.eqOn_of_candidate hV x γ hc.continuousOn he hγ ht
 

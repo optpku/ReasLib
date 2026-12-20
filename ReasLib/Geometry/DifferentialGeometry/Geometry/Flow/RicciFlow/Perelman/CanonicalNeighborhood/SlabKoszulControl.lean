@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SlabCovariantChangeBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
@@ -202,14 +208,8 @@ theorem metric_component_succ_le_metric_error
     rw [DifferentialGeometry.CheegerGromovCompactness.covDeriv_self_succ (I := I) gRef a]
     simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sub_zero]
     rfl
-  obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) gRef y
-  have hinv : MetricInverseInBasis (I := I) gRef y basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I y)))) := by
-    have h := metricInverseInBasis_of_orthonormal (I := I) gRef basis hON
-    intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h i j
   rw [hnorm, DifferentialGeometry.CheegerGromovCompactness.metricCovDerivNorm_eq_iterCov
-    (I := I) gK gRef (a + 1) basis hinv]
+    (I := I) gK gRef (a + 1)]
   exact compL2_tower_le gRef gRef (metricTensorField (I := I) gK)
     frame hframe hu hy hcomp (a + 1)
 

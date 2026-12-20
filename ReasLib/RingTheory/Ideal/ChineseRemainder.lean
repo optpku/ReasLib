@@ -4,18 +4,26 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/RingTheory/Ideal/Operations.lean
+  StacksCore/RingTheory/Ideal/Quotient/Operations.lean
+-/
+
 module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
-/-!
-# Chinese remainder interfaces for finite ideal families
-
-For a finite pairwise-comaximal family of ideals, the product equals the
-intersection, and the quotient by this product is equivalent to the product
-of the individual quotients.
+/-! # The Chinese remainder theorem for a product of ideals
 -/
+
+add_to_stacks 00DT "(1)" Ideal.prod_eq_iInf_of_pairwise_isCoprime
+add_to_stacks 00DT "(2)" Ideal.isCoprime_of_isMaximal
+add_to_stacks 00DT "(2)" Ideal.IsMaximal.coprime_of_ne
+add_to_stacks 00DT "(1)" Ideal.quotientInfRingEquivPiQuotient
 
 @[expose] public section
 
@@ -26,15 +34,6 @@ namespace Ideal.ChineseRemainder
 open Function
 open Ideal
 open scoped BigOperators
-
-section Product
-
-variable {R : Type u} [CommSemiring R]
-variable {ι : Type v} [Fintype ι]
-
-end Product
-
-section Quotient
 
 variable {R : Type u} [CommRing R]
 variable {ι : Type v} [Fintype ι]
@@ -52,7 +51,5 @@ noncomputable def quotientProdEquiv (I : ι → Ideal R)
         ((Finset.inf_eq_iInf (Finset.univ : Finset ι) I).symm.trans
           (Finset.inf_univ_eq_iInf I)))).trans
     (Ideal.quotientInfRingEquivPiQuotient I hI)
-
-end Quotient
 
 end Ideal.ChineseRemainder

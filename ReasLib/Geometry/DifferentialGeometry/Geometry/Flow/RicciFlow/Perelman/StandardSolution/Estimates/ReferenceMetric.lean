@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Estimates.Metric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Lifetime.Value
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
@@ -43,9 +49,7 @@ theorem exists_uniform_standard_metric_deriv_norm_reference_bound
         (iterCov StandardCap.metric 2 (metricTensorField (S.val.metric t)) j y)) ≤ B₀ := by
     have hh := (heq t ht).sqrt_normSq0S_le (mem_univ y)
       (iterCov StandardCap.metric 2 (metricTensorField (S.val.metric t)) j y)
-    obtain ⟨b, hb⟩ := exists_orthonormal_basis StandardCap.metric y
-    rw [← metricCovDerivNorm_eq_iterCov (S.val.metric t) StandardCap.metric j b
-      (metricInverseInBasis_identity_of_orthonormal StandardCap.metric b hb)] at hh
+    rw [← metricCovDerivNorm_eq_iterCov (S.val.metric t) StandardCap.metric j] at hh
     have hfac : Real.sqrt (Λ ^ (2 + j)) ≤ Real.sqrt (Λ ^ (2 + p)) :=
       Real.sqrt_le_sqrt (pow_le_pow_right₀ hΛ (by omega))
     have hCj : C j ≤ Csum := Finset.single_le_sum (fun k _ => hC k)

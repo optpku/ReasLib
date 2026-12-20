@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -38,7 +45,7 @@ variable [CategoryWithHomology C]
 /-- The homology map induced by inclusion of filtration stage `p` in degree `i`. -/
 @[stacks 012E "stagewise homology map"]
 noncomputable abbrev map
-    (K : HomologicalComplex (DecreasingFilteredObject C) c) (p : ℤ) (i : ι) :
+    (K : HomologicalComplex (FilteredObject C ℤᵒᵖ) c) (p : ℤ) (i : ι) :
     (Stage.complex K p).homology i ⟶ (underlying K).homology i :=
   HomologicalComplex.homologyMap (Stage.inclusion K p) i
 

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.ConnectionDifference
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
@@ -80,7 +86,7 @@ theorem metricDifference_unit (q h : SmoothRiemannianMetric I M)
         (metricDifferenceCcTensor (I := I) (M := M) q h) x
           (show TangentSpace I x from slots 0)
           (show TangentSpace I x from slots 1) := by
-        convert unitModel_eq_ccTensorBilin_local (I := I) (M := M) q
+        convert unitModel_eq_ccTensorBilin (I := I) (M := M) q
           (metricDifferenceCcTensor (I := I) (M := M) q h) x
           (show TangentSpace I x from slots 0)
           (show TangentSpace I x from slots 1) using 1
@@ -176,13 +182,8 @@ theorem metricDifference_joint
     (g_fam : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1
-        ((metricDifferenceCcTensor (I := I) (M := M) q
-          (g_fam p.2)).toSection p.1))
-      ((Set.univ : Set M) ×ˢ D.regular) := by
+    JointlySmoothCcTensorFamily q 0 2 D.regular
+      (fun τ => metricDifferenceCcTensor (I := I) (M := M) q (g_fam τ)) := by
   apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
     (F₁ := Tensor0SModel 0 ℝ E) (V₁ := fun x : M => Tensor0SSpace 0 I x)
     (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun x : M => Tensor0SSpace 2 I x)
@@ -264,18 +265,11 @@ theorem metricDifference_shift
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
     (q : SmoothRiemannianMetric I M) (c : ℝ) {S : Set ℝ}
     (hmap : ∀ t ∈ S, c + t ∈ D.regular) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1
-        ((metricDifferenceCcTensor (I := I) (M := M) q
-          (g_fam (c + p.2))).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S) := by
-  have hshift : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun p : M × ℝ => (p.1, c + p.2)) ((Set.univ : Set M) ×ˢ S) :=
-    (contMDiff_fst.prodMk (contMDiff_const.add contMDiff_snd)).contMDiffOn
-  exact (metricDifference_joint (I := I) (M := M) g_fam hG q).comp hshift
-    (fun p hp => ⟨Set.mem_univ p.1, hmap p.2 hp.2⟩)
+    JointlySmoothCcTensorFamily q 0 2 S
+      (fun τ => metricDifferenceCcTensor (I := I) (M := M) q (g_fam (c + τ))) := by
+  exact JointlySmoothCcTensorFamily.reparametrize q (f := fun t => c + t)
+    (metricDifference_joint g_fam hG q) (contMDiffOn_const.add contMDiffOn_id)
+    (fun {t} ht => hmap t ht)
 
 end DifferentialGeometry.Analysis.Spectral
 

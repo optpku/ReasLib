@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.TensorL2SubsequenceExtraction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.SobolevBound
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
@@ -60,41 +66,6 @@ lemma norm_TensorH1ComplToTensorL2_apply_le
     rw [h_coe_norm]
     exact SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) a
 
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma denseRange_smoothToTensorH1Compl
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    DenseRange (smoothToTensorH1Compl (I := I) (M := M) g r s) := by
-  change DenseRange (UniformSpace.Completion.toComplL :
-      SmoothCcTensorH1 g r s →L[ℝ] TensorH1Compl g r s)
-  rw [show (UniformSpace.Completion.toComplL :
-        SmoothCcTensorH1 g r s → TensorH1Compl g r s) =
-      ((↑) : SmoothCcTensorH1 g r s →
-        UniformSpace.Completion (SmoothCcTensorH1 g r s)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_smooth_close_to_TensorH1
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (v : TensorH1Compl g r s) {δ : ℝ} (hδ : 0 < δ) :
-    ∃ S : SmoothCcTensorH1 g r s,
-      ‖v - smoothToTensorH1Compl (I := I) (M := M) g r s S‖ < δ := by
-  have h_dense : DenseRange (smoothToTensorH1Compl (I := I) (M := M) g r s) :=
-    denseRange_smoothToTensorH1Compl (I := I) (M := M) g r s
-  rw [denseRange_iff_closure_range, Set.eq_univ_iff_forall] at h_dense
-  have hv_in : v ∈ closure
-      (Set.range (smoothToTensorH1Compl (I := I) (M := M) g r s)) :=
-    h_dense v
-  rw [Metric.mem_closure_iff] at hv_in
-  obtain ⟨q, ⟨S, hS_eq⟩, hS_close⟩ := hv_in δ hδ
-  refine ⟨S, ?_⟩
-  rw [show smoothToTensorH1Compl (I := I) (M := M) g r s S = q from hS_eq]
-  rw [dist_eq_norm] at hS_close
-  exact hS_close
 
 end TensorSpectral
 end Parabolic

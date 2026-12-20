@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.H2H3
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.SecondOrderSobolevBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
 
@@ -10,7 +16,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
-
 
 noncomputable section
 
@@ -436,78 +441,18 @@ theorem exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
   obtain ⟨ρ, Cinv, hρ, hCinv, hinv⟩ :=
     exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
       (I := I) (M := M) hDim g₀
-  obtain ⟨Cpt, hCpt, hpt⟩ :=
-    exists_deTurckPrincipalCometricCoeff_pointwise_jet_bound
-      (I := I) (M := M) g₀
-  obtain ⟨Cl2, hCl2, hl2⟩ :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.coeff_jet_l2_sq
-      (I := I) (M := M) g₀
-  let S : ℝ := Cpt 0 + ∑ j ∈ Finset.range 3, Cl2 j
-  let K : ℝ := S * Cinv ^ 2
-  have hS : 0 ≤ S := by
-    dsimp [S]
-    exact add_nonneg (hCpt 0) (Finset.sum_nonneg (fun j _ => hCl2 j))
-  have hK : 0 ≤ K := by dsimp [K]; positivity
-  refine ⟨ρ, Real.sqrt K, hρ, Real.sqrt_nonneg _, ?_⟩
+  let K := (Module.finrank ℝ E : ℝ) ^ 3
+  have hK : 0 ≤ K := by unfold K; positivity
+  refine ⟨ρ, Real.sqrt K * Cinv, hρ, mul_nonneg (Real.sqrt_nonneg _) hCinv, ?_⟩
   intro T g₁ hT htie
-  let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
-  have hN : 0 ≤ N := norm_nonneg _
-  obtain ⟨hinv_pt, hinv_l2⟩ := hinv T g₁ (by simpa [N] using hT) htie
-  have hcoeff_pt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
-          ((deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁).toSection x) ≤
-        Cpt 0 * (Cinv * N) ^ 2 := by
-    intro x
-    have hb := hpt g₁ 0 x
-    simp only [Finset.sum_range_one, iteratedCovGrad_zero, Nat.zero_add] at hb
-    exact hb.trans (mul_le_mul_of_nonneg_left (hinv_pt x) (hCpt 0))
-  have hcoeff_j : ∀ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 j
-          (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁)‖ ^ 2 ≤
-        Cl2 j * (Cinv * N) ^ 2 := by
-    intro j hj
-    have hj3 : j + 1 ≤ 3 := by have := Finset.mem_range.mp hj; omega
-    have hpartial : (∑ k ∈ Finset.range (j + 1),
-        ‖iteratedCovGrad (I := I) g₀ 2 2 k
-          (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2) ≤
-          ∑ k ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 k
-              (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 := by
-      refine Finset.sum_le_sum_of_subset_of_nonneg
-        (Finset.range_subset_range.mpr hj3) ?_
-      intro k _ _
-      exact sq_nonneg _
-    exact (hl2 g₁ j).trans
-      (mul_le_mul_of_nonneg_left (hpartial.trans hinv_l2) (hCl2 j))
-  have hcoeff_sum : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 j
-        (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤
-        (∑ j ∈ Finset.range 3, Cl2 j) * (Cinv * N) ^ 2 := by
-    calc
-      ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 4 2 j
-            (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁)‖ ^ 2
-          ≤ ∑ j ∈ Finset.range 3, Cl2 j * (Cinv * N) ^ 2 := by
-            apply Finset.sum_le_sum
-            intro j hj
-            exact hcoeff_j j hj
-      _ = (∑ j ∈ Finset.range 3, Cl2 j) * (Cinv * N) ^ 2 := by
-            rw [Finset.sum_mul]
-  have htarget : (Real.sqrt K * N) ^ 2 = K * N ^ 2 := by
-    rw [mul_pow, Real.sq_sqrt hK]
-  have hCl2sum : 0 ≤ ∑ j ∈ Finset.range 3, Cl2 j :=
-    Finset.sum_nonneg (fun j _ => hCl2 j)
-  refine ⟨fun x => (hcoeff_pt x).trans ?_, hcoeff_sum.trans ?_⟩
-  · rw [htarget]
-    dsimp [K, S]
-    nlinarith [mul_nonneg (hCpt 0) (mul_nonneg (sq_nonneg Cinv) (sq_nonneg N)),
-      mul_nonneg hCl2sum
-        (mul_nonneg (sq_nonneg Cinv) (sq_nonneg N))]
-  · rw [htarget]
-    dsimp [K, S]
-    nlinarith [mul_nonneg (hCpt 0) (mul_nonneg (sq_nonneg Cinv) (sq_nonneg N)),
-      mul_nonneg hCl2sum
-        (mul_nonneg (sq_nonneg Cinv) (sq_nonneg N))]
+  obtain ⟨hpt, hsum⟩ := hinv T g₁ hT htie
+  rw [mul_assoc, mul_pow, Real.sq_sqrt hK]
+  refine ⟨fun x => ?_, ?_⟩
+  · exact (riemannianFiberNormSq_iteratedCovGrad_pureTrace_sub_le g₀ g₁ 2 0 x).trans
+      (mul_le_mul_of_nonneg_left (hpt x) hK)
+  · refine le_trans ?_ (mul_le_mul_of_nonneg_left hsum hK)
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => norm_sq_iteratedCovGrad_pureTrace_sub_le g₀ g₁ 2 i
 
 private theorem convexPerturbation_hsNorm_le
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
@@ -568,7 +513,7 @@ theorem exists_deTurckPrincipalCometricCoefficient_path_secondOrder_bound
   have hP : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) P‖ ≤ R := by
     simpa [P] using
       convexPerturbation_hsNorm_le (I := I) (M := M) g₀ T T' hs0 hs1 hT hT'
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := delta) (δ' := delta') :=
+  have hs_mem : s ∈ metricPerturbationPathDomain delta delta' :=
     Icc_subset_metricPerturbationPathDomain hdelta_lt hdelta'_lt ⟨hs0, hs1⟩
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       (metricPerturbationPath (I := I) g₀ T T' hdelta hdelta' s).inner y v w =
@@ -603,17 +548,18 @@ theorem exists_deTurckPrincipalCometricTerm_firstOrder_bound
     exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
       (I := I) (M := M) hDim g₀
   obtain ⟨Capp, hCapp, happ⟩ :=
-    operatorFieldApplication_h2_h3_h1 (I := I) (M := M) hDim g₀ 2 2
+    exists_ccTensorToHs_operatorFieldApply_iteratedCovGrad_le hDim g₀ 2 2 2 1
+      (σ := 3) (τ := 1) (by decide) (by norm_num) (by norm_num)
   refine ⟨ρ, Capp * Ccoeff, hρ, mul_nonneg hCapp hCcoeff, ?_⟩
   intro T g₁ U hT htie
   let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
   let A : ℝ := Ccoeff * N
   have hN : 0 ≤ N := norm_nonneg _
   have hA : 0 ≤ A := mul_nonneg hCcoeff hN
-  obtain ⟨hpt, hjet⟩ := hcoeff T g₁ (by simpa [N] using hT) htie
+  obtain ⟨_, hjet⟩ := hcoeff T g₁ (by simpa [N] using hT) htie
   have hbound := happ
     (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁) U A
-    hA (by simpa [A, N] using hpt) (by simpa [A, N] using hjet)
+    hA hjet
   simpa [deTurckPrincipalCometricTerm, A, N, mul_assoc] using hbound
 
 end DifferentialGeometry.Analysis.Spectral

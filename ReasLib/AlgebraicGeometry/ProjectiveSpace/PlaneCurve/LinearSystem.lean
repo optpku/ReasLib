@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,8 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ClosedPoint
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.RiemannRochSpace
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ClosedPoint
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.Effective
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.PlaneCurve.CanonicalDivisor
 
 /-!

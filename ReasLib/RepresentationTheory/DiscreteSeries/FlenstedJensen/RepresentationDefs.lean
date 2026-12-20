@@ -1,4 +1,10 @@
-import ReasLib.Analysis.Calculus.PartialDerivComm
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.WeightMinors
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 import ReasLib.RepresentationTheory.DiscreteSeries.Haar.CompactDualMeasure
 
 set_option autoImplicit false
@@ -31,10 +37,6 @@ open Norms.Operator in
 @[simps! coe_val] def expU {J} (X : @unitaryLie n _ J) : U J := ⟨X.1.isUnit_exp.unit, by
   simpa [U, ← exp_conjTranspose] using! SemiconjBy.exp_neg_mul_mul_exp_eq_self
     (neg_mul _ J ▸ eq_neg_of_add_eq_zero_right X.2 :)⟩
-
-/-- The function m_l(g): the product over t ∈ ℤ of the principal minor of g on {i : l_i ≥ t},
-each factor with t ≤ 0 divided by det g. -/
-def weightMinors g := ∏ᶠ t, principalMinor g (t ≤ l ·) / ite (t ≤ 0) g.det 1
 
 /-- For an index set of size n and a natural number A, the real number 500n³+A. -/
 abbrev gapThreshold n [Fintype n] (A : ℕ) : ℝ := 500 * card n ^ 3 + A
@@ -146,10 +148,6 @@ lemma exists_equiv_of_card_neg {a} (h : card α = card β) (h' : negCount a = ne
 /-- For an integer vector w and a complex square matrix b, the product over i of the diagonal
 entries b_ii raised to the power w_i. -/
 def diagChar (w : n → ℤ) (b : Matrix n n ℂ) := ∏ i, b i i ^ w i
-
-/-- The matrix b is invertible and upper triangular for the order o: b_ij = 0 whenever o_j <
-o_i. -/
-def IsBorelMatrix (o : n → ℤ) (b : Matrix n n ℂ) := b.BlockTriangular o ∧ b.det ≠ 0
 
 /-- The weight w is K-dominant for the order o: w_j ≤ w_i whenever ε_i = ε_j and o_i < o_j. -/
 def IsKDominant (ε : n → ℤˣ) (o w : n → ℤ) := ∀ i j, ε i = ε j → o i < o j → w j ≤ w i

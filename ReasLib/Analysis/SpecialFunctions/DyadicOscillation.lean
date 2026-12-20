@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -101,7 +102,7 @@ public lemma eval_eq_of_mem_firstShell {x : ℝ}
   have hindex : index x = 1 :=
     index_eq_one_of_mem_firstShell hx
   -- Use the shell index to evaluate the branch at `k = 1`.
-  rw [eval, if_pos hx_mem, if_neg hx_ne]
+  rw [eval, ite_eq_left hx_mem, ite_eq_right hx_ne]
   simp [nonzeroValue, hindex, abs_of_pos hx_pos]
   norm_num
 
@@ -113,7 +114,7 @@ public lemma eval_one :
   have h_ne : (1 : ℝ) ≠ 0 := by
     norm_num
   -- At `x = 1`, the ceiling-log index collapses to `0`, which determines the branch.
-  rw [eval, if_pos h_mem, if_neg h_ne]
+  rw [eval, ite_eq_left h_mem, ite_eq_right h_ne]
   simp [nonzeroValue, index, Int.clog_one_right]
   norm_num
 
@@ -127,8 +128,8 @@ private lemma eval_neg_eq_of_mem_domain {x : ℝ}
   have hnegx_ne : -x ≠ 0 := by
     exact neg_ne_zero.mpr hx_ne
   -- Both evaluations reduce to the same nonzero branch after `abs_neg`.
-  rw [eval, if_pos hnegx, if_neg hnegx_ne]
-  rw [eval, if_pos hx, if_neg hx_ne]
+  rw [eval, ite_eq_left hnegx, ite_eq_right hnegx_ne]
+  rw [eval, ite_eq_left hx, ite_eq_right hx_ne]
   simp [nonzeroValue, index, abs_neg]
 
 /-- The dyadic oscillation has no Lipschitz bound on `[-1, 1]` because it jumps at `1`. -/

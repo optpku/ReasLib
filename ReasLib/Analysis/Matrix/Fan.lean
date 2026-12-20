@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -94,14 +96,14 @@ every positive-weight permutation remains a rearrangement equality case in the o
 private lemma fan_equality_implies_positive_weight_perm_monovary_ordered
     {X Y : Matrix (Fin n) (Fin n) ℝ} (hX : X.IsHermitian) (hY : Y.IsHermitian)
     (w : Equiv.Perm (Fin n) → ℝ) (σ₀ : Equiv.Perm (Fin n))
-    (hX_reindex : hX.eigenvalues = symmetric_eigenvalue_function (⟨X, hX.isSelfAdjoint⟩ : symmetricMatrices n) ∘ σ₀)
-    (hY_reindex : hY.eigenvalues = symmetric_eigenvalue_function (⟨Y, hY.isSelfAdjoint⟩ : symmetricMatrices n) ∘ σ₀)
+    (hX_reindex : hX.eigenvalues = symmetricMatrices.orderedEigenvalues (⟨X, hX.isSelfAdjoint⟩ : symmetricMatrices n) ∘ σ₀)
+    (hY_reindex : hY.eigenvalues = symmetricMatrices.orderedEigenvalues (⟨Y, hY.isSelfAdjoint⟩ : symmetricMatrices n) ∘ σ₀)
     (hPermMonovary : ∀ σ, 0 < w σ → Monovary hX.eigenvalues (hY.eigenvalues ∘ σ)) :
     ∀ π, 0 < w (σ₀.symm.permCongr π) →
-      Monovary (symmetric_eigenvalue_function (⟨X, hX.isSelfAdjoint⟩ : symmetricMatrices n)) (symmetric_eigenvalue_function (⟨Y, hY.isSelfAdjoint⟩ : symmetricMatrices n) ∘ π) := by
+      Monovary (symmetricMatrices.orderedEigenvalues (⟨X, hX.isSelfAdjoint⟩ : symmetricMatrices n)) (symmetricMatrices.orderedEigenvalues (⟨Y, hY.isSelfAdjoint⟩ : symmetricMatrices n) ∘ π) := by
   intro π hπ
-  let xOrd := symmetric_eigenvalue_function (⟨X, hX.isSelfAdjoint⟩ : symmetricMatrices n)
-  let yOrd := symmetric_eigenvalue_function (⟨Y, hY.isSelfAdjoint⟩ : symmetricMatrices n)
+  let xOrd := symmetricMatrices.orderedEigenvalues (⟨X, hX.isSelfAdjoint⟩ : symmetricMatrices n)
+  let yOrd := symmetricMatrices.orderedEigenvalues (⟨Y, hY.isSelfAdjoint⟩ : symmetricMatrices n)
   have hraw : Monovary hX.eigenvalues (hY.eigenvalues ∘ (σ₀.symm.permCongr π)) :=
     hPermMonovary (σ₀.symm.permCongr π) hπ
   have hraw' : Monovary (xOrd ∘ σ₀) ((yOrd ∘ σ₀) ∘ (σ₀.symm.permCongr π)) := by
@@ -556,8 +558,6 @@ private lemma ordered_fan_equality_common_diagonalization
     (hdiagX : (X : Matrix (Fin n) (Fin n) ℝ) = (U : Matrix (Fin n) (Fin n) ℝ) * diagonal hX.eigenvalues * (U : Matrix (Fin n) (Fin n) ℝ)ᵀ)
     (hdiagY : (Y : Matrix (Fin n) (Fin n) ℝ) = (W : Matrix (Fin n) (Fin n) ℝ) * diagonal hY.eigenvalues * (W : Matrix (Fin n) (Fin n) ℝ)ᵀ)
     (σ₀ : Equiv.Perm (Fin n))
-    (hσ₀ : ∀ {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian),
-      hA.eigenvalues = symmetric_eigenvalue_function (⟨A, hA.isSelfAdjoint⟩ : symmetricMatrices n) ∘ σ₀)
     (wOrd : Equiv.Perm (Fin n) → ℝ)
     (xOrd : Fin n → ℝ) (yOrd : Fin n → ℝ)
     (hX_reindex : hX.eigenvalues = xOrd ∘ σ₀)
@@ -944,13 +944,13 @@ theorem fan_inequality_trace_eq_iff_exists_orthogonal_diagonalization (X Y : sym
       exact fan_equality_implies_positive_weight_perm_monovary
         hX.eigenvalues hY.eigenvalues w hw_nonneg hw_sum
         (hermitian_eigenvalues_monovary hX hY) hEqBirkhoff
-    let xOrd : Fin n → ℝ := symmetric_eigenvalue_function (⟨(X : Matrix (Fin n) (Fin n) ℝ), hX.isSelfAdjoint⟩ : symmetricMatrices n)
-    let yOrd : Fin n → ℝ := symmetric_eigenvalue_function (⟨(Y : Matrix (Fin n) (Fin n) ℝ), hY.isSelfAdjoint⟩ : symmetricMatrices n)
-    have hxOrd_antitone : Antitone xOrd := symmetric_eigenvalue_function_antitone (⟨_, hX.isSelfAdjoint⟩ : symmetricMatrices n)
-    have hyOrd_antitone : Antitone yOrd := symmetric_eigenvalue_function_antitone (⟨_, hY.isSelfAdjoint⟩ : symmetricMatrices n)
-    obtain ⟨σ₀, hσ₀⟩ := exists_ordered_hermitian_eigenvalues_reindex_perm (n := n)
-    have hX_reindex : hX.eigenvalues = xOrd ∘ σ₀ := hσ₀ hX
-    have hY_reindex : hY.eigenvalues = yOrd ∘ σ₀ := hσ₀ hY
+    let xOrd : Fin n → ℝ := symmetricMatrices.orderedEigenvalues (⟨(X : Matrix (Fin n) (Fin n) ℝ), hX.isSelfAdjoint⟩ : symmetricMatrices n)
+    let yOrd : Fin n → ℝ := symmetricMatrices.orderedEigenvalues (⟨(Y : Matrix (Fin n) (Fin n) ℝ), hY.isSelfAdjoint⟩ : symmetricMatrices n)
+    have hxOrd_antitone : Antitone xOrd := symmetricMatrices.orderedEigenvalues_antitone (⟨_, hX.isSelfAdjoint⟩ : symmetricMatrices n)
+    have hyOrd_antitone : Antitone yOrd := symmetricMatrices.orderedEigenvalues_antitone (⟨_, hY.isSelfAdjoint⟩ : symmetricMatrices n)
+    let σ₀ := Matrix.eigenvaluePermutation n
+    have hX_reindex : hX.eigenvalues = xOrd ∘ σ₀ := hX.eigenvalues_eq_ordered_comp_perm
+    have hY_reindex : hY.eigenvalues = yOrd ∘ σ₀ := hY.eigenvalues_eq_ordered_comp_perm
     -- Route correction: the strict-cut API must run on the ordered coordinates `xOrd` and `yOrd`,
     -- not directly on mathlib's arbitrary `eigenvalues` indexing from the theorem statement.
     let wOrd : Equiv.Perm (Fin n) → ℝ := fun π ↦ w (σ₀.symm.permCongr π)
@@ -1007,7 +1007,7 @@ theorem fan_inequality_trace_eq_iff_exists_orthogonal_diagonalization (X Y : sym
     -- Route correction: the last step is now isolated as an ordered common-diagonalization
     -- problem. The Birkhoff transport is finished; what remains is the projector/block argument.
     exact ordered_fan_equality_common_diagonalization X Y hX hY U W Q hQ
-      hdiagX hdiagY σ₀ hσ₀ wOrd xOrd yOrd hX_reindex hY_reindex
+      hdiagX hdiagY σ₀ wOrd xOrd yOrd hX_reindex hY_reindex
       hxOrd_antitone hyOrd_antitone hIndicatorEqOrd hZeroPatternOrd
       QOrd rfl hQOrd_left hQOrd_right hPOrd
   · intro hDiag

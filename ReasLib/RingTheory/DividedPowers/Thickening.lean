@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,9 @@ module
 public import Mathlib.RingTheory.DividedPowers.Basic
 public import Mathlib.RingTheory.Ideal.Int
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
-public import ReasLib.RingTheory.DividedPowers.Category.Quotient
+public import Mathlib.Algebra.Category.Ring.Constructions
+public import ReasLib.RingTheory.DividedPowers.Category
+public import ReasLib.RingTheory.RingHom.Quotient
 
 /-!
 # Divided-power thickenings

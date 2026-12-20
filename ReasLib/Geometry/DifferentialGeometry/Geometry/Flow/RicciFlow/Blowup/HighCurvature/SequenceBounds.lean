@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Blowup.PastMaximum.SlabCompactness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointSelection.Countersequence
@@ -157,9 +163,8 @@ theorem exists_highCurvatureFlowSequence_mixedCurvatureNorm_bound_on_closed_wind
             mixedCurvatureNorm
               ((highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i).S p q s y ≤ C := by
   classical
-  choose P hP using fun j : ℕ => exists_mixed_curvature_jet_polynomials.{u, 0, 0} 3 p j
   let B : ℕ → ℝ := fun j => shiLocalUniformBound 3 j 16 4 * 16
-  refine ⟨1 + curvatureJetPolynomialNormBound (P q) B, ?_, ?_⟩
+  refine ⟨1 + curvatureJetPolynomialNormBound (mixedJetPolynomial 3 p q) B, ?_, ?_⟩
   · exact add_pos_of_pos_of_nonneg zero_lt_one (Real.sqrt_nonneg _)
   intro M _ _ _ _ _ T theta hT S hS x t htmem htpos hpos hmax htheta htlower hscalar A
   have hspatial := highCurvatureFlowSequence_curvDerivNorm_eventually_le_on_closed_window
@@ -168,39 +173,16 @@ theorem exists_highCurvatureFlowSequence_mixedCurvatureNorm_bound_on_closed_wind
     hT S x t htpos hpos htheta htlower hscalar (A + 2)
   filter_upwards [hspatial, hwindow] with i hi hwi s hs y
   let F := (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).term i
-  let : IsManifold I3 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-  let : IsManifold I3 2 F.M := IsManifold.of_le (n := ∞) (by decide)
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hdim : Module.finrank ℝ (TangentSpace I3 y) = 3 := by
-    change Module.finrank ℝ ThreeSpace = 3
-    simp [ThreeSpace]
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I3) (F.S.base.metric s) y hdim
-  have hON : ∀ j k, (F.S.base.metric s).inner y (basis j) (basis k) =
-      if j = k then 1 else 0 := horth
-  have hactual : DifferentiableWithinAt ℝ
-      (fun r => mixedCurvatureTensor F.S p q r y)
-        (highCurvatureInterval hT S x t htpos hpos i).carrier s ∧
-      ∀ slots, component0S (I := I3) basis (mixedCurvatureTensor F.S p q s y) slots =
-        MvPolynomial.eval (curvatureJetPolynomialValues F.S (p + 2 * q) s basis) (P q slots) := by
-    rcases lt_or_eq_of_le hs.2 with hsneg | rfl
-    · have hsr : s ∈ (highCurvatureInterval hT S x t htpos hpos i).regular :=
-        hwi.2 ⟨by linarith [hs.1], hsneg⟩
-      obtain ⟨hdiff, hcomp⟩ := hP q F.S F.isSolution s hsr y basis
-      exact ⟨hdiff.differentiableWithinAt, hcomp⟩
-    · have hA : 0 ≤ A := by linarith [hs.1]
-      have hdeep : -(t i * S.scalar (t i) (x i)) ≤ -(A + 2) :=
-        (hwi.1 ⟨le_rfl, by linarith⟩).1
-      have hreg : Ioo (-1 : ℝ) 0 ⊆ (highCurvatureInterval hT S x t htpos hpos i).regular := by
-        intro r hr
-        exact hwi.2 ⟨by linarith [hr.1], hr.2⟩
-      exact mixedCurvature_polynomial_terminal_of_regular_Icc F.S F.isSolution p
-        (c := -(t i * S.scalar (t i) (x i))) (a := -1) (b := 0)
-        (by linarith) (by norm_num) rfl hreg P y basis
-        (fun j r hr => hP j F.S F.isSolution r (hreg hr) y basis) q
-  refine ⟨hactual.1, ?_⟩
-  have hb := norm_le_curvatureJetPolynomialNormBound F.S s basis hON (P q)
-    (mixedCurvatureTensor F.S p q s y) hactual.2 B (fun j _ => hi j s hs y)
-  exact hb.trans (le_add_of_nonneg_left zero_le_one)
+  have hsreg : s ∈ (highCurvatureInterval hT S x t htpos hpos i).regularWithTerminal := by
+    rcases hs.2.lt_or_eq with hneg | rfl
+    · exact Or.inl (hwi.2 ⟨by linarith [hs.1], hneg⟩)
+    · exact Or.inr ⟨⟨hwi.1 ⟨by linarith [hs.1], le_rfl⟩, fun _ hr => hr.2⟩,
+        Filter.mem_of_superset (Ioo_mem_nhdsLT (show (-1 : ℝ) < 0 by norm_num))
+          (fun _ hr => hwi.2 ⟨by linarith [hs.1, hr.1], hr.2⟩)⟩
+  obtain ⟨hd, hb⟩ := mixedCurvatureNorm_le_of_curvDerivNorm F.S F.isSolution
+    (show Module.finrank ℝ ThreeSpace = 3 from finrank_euclideanSpace_fin)
+    hsreg p q y B (fun j _ => hi j s hs y)
+  exact ⟨hd, hb.trans (le_add_of_nonneg_left zero_le_one)⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 end

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.Connected
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Topology.FiberBundle.Separation
@@ -55,18 +62,67 @@ def IsLRegularizedCurveOn
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
-private theorem lRegularizedState_contOn
+theorem IsLRegularizedGeodesicOn.continuousOn_state
     {S : SolutionOn (I := I) (M := M) D} {T : Real}
-    {alpha : Real → M} {J : Set Real} {x : M}
-    {Z : TangentSpace I x} (halpha : IsLRegularizedCurveOn S T alpha J x Z) :
+    {alpha : Real → M} {J : Set Real} (halpha : IsLRegularizedGeodesicOn S T alpha J) :
     ContinuousOn
       (fun s => (TotalSpace.mk' E (alpha s)
         (lVelocity (I := I) alpha s) : TangentBundle I M)) J := by
   apply sectionAlongCurve_continuousOn_totalSpace (I := I)
   · intro s hs
-    exact (halpha.2.2 s hs).2.1.continuousAt.continuousWithinAt
+    exact (halpha s hs).2.1.continuousAt.continuousWithinAt
   · intro s hs
-    exact (halpha.2.2 s hs).2.2.1
+    exact (halpha s hs).2.2.1
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem lRegularizedSolution_eqOn
+    (S : SolutionOn (I := I) (M := M) D)
+    (hS : IsSolutionOn (I := I) S) (T : Real)
+    {alpha beta : Real → M} {J K : Set Real} {s0 : Real}
+    (hJopen : IsOpen J) (hJconn : IsPreconnected J) (hs0J : s0 ∈ J)
+    (hKopen : IsOpen K) (hKconn : IsPreconnected K) (hs0K : s0 ∈ K)
+    (halpha : IsLRegularizedGeodesicOn S T alpha J)
+    (hbeta : IsLRegularizedGeodesicOn S T beta K)
+    (hpos : alpha s0 = beta s0)
+    (hvel : lVelocity (I := I) alpha s0 =
+      lVelocity (I := I) beta s0) :
+    Set.EqOn alpha beta (J ∩ K) := by
+  let va : ∀ s, TangentSpace I (alpha s) :=
+    fun s => lVelocity (I := I) alpha s
+  let vb : ∀ s, TangentSpace I (beta s) :=
+    fun s => lVelocity (I := I) beta s
+  let za : Real → TangentBundle I M := fun s => TotalSpace.mk' E (alpha s) (va s)
+  let zb : Real → TangentBundle I M := fun s => TotalSpace.mk' E (beta s) (vb s)
+  have hdom : IsPreconnected (J ∩ K) :=
+    (hJconn.ordConnected.inter hKconn.ordConnected).isPreconnected
+  have hstate : za s0 = zb s0 := by
+    apply TotalSpace.ext hpos
+    exact heq_of_eq hvel
+  have hza : ContinuousOn za (J ∩ K) :=
+    halpha.continuousOn_state.mono inter_subset_left
+  have hzb : ContinuousOn zb (J ∩ K) :=
+    hbeta.continuousOn_state.mono inter_subset_right
+  have heq : EqOn za zb (J ∩ K) := by
+    refine hdom.eqOn_of_eventuallyEq hza hzb ⟨hs0J, hs0K⟩ hstate ?_
+    intro s hs h
+    have hpos' : alpha s = beta s := congrArg TotalSpace.proj h
+    have hvel' : va s = vb s := congrArg (fun q : TangentBundle I M => (q.2 : E)) h
+    have hlocal : alpha =ᶠ[𝓝 s] beta :=
+      lRegularizedCurve_unique_at S hS T s (halpha s hs.1).1 hpos' hvel'
+        ((hJopen.eventually_mem hs.1).mono fun r hr => (halpha r hr).2)
+        ((hKopen.eventually_mem hs.2).mono fun r hr => (hbeta r hr).2)
+    refine Filter.EventuallyEq.filter_mono ?_ nhdsWithin_le_nhds
+    filter_upwards [eventually_eventually_nhds.mpr hlocal] with r hr
+    have hnear : alpha =ᶠ[𝓝 r] beta := hr
+    apply TotalSpace.ext hnear.eq_of_nhds
+    apply heq_of_eq
+    simp only [za, zb, va, vb, lVelocity]
+    rw [hnear.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
+    rfl
+  exact fun _ hs => congrArg TotalSpace.proj (heq hs)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -82,232 +138,9 @@ theorem lRegularizedCurve_eqOn_of_initial_data
     (halpha : IsLRegularizedCurveOn S T alpha J x Z)
     (hbeta : IsLRegularizedCurveOn S T beta K x Z) :
     Set.EqOn alpha beta (J ∩ K) := by
-  let va : ∀ s, TangentSpace I (alpha s) :=
-    fun s => lVelocity (I := I) alpha s
-  let vb : ∀ s, TangentSpace I (beta s) :=
-    fun s => lVelocity (I := I) beta s
-  let za : Real → TangentBundle I M := fun s => TotalSpace.mk' E (alpha s) (va s)
-  let zb : Real → TangentBundle I M := fun s => TotalSpace.mk' E (beta s) (vb s)
-  let U : Set Real := {s | za s = zb s} ∩ (J ∩ K)
-  have hdomOpen : IsOpen (J ∩ K) := hJopen.inter hKopen
-  have hdomConn : IsPreconnected (J ∩ K) :=
-    (hJconn.ordConnected.inter hKconn.ordConnected).isPreconnected
-  have hza : ContinuousOn za (J ∩ K) := by
-    exact (lRegularizedState_contOn (I := I) halpha).mono inter_subset_left
-  have hzb : ContinuousOn zb (J ∩ K) := by
-    exact (lRegularizedState_contOn (I := I) hbeta).mono inter_subset_right
-  have hUopen : IsOpen U := by
-    rw [isOpen_iff_mem_nhds]
-    intro s hs
-    have hsJ : s ∈ J := hs.2.1
-    have hsK : s ∈ K := hs.2.2
-    have hpos : alpha s = beta s := congrArg TotalSpace.proj hs.1
-    have hvel : va s = vb s := by
-      exact congrArg (fun q : TangentBundle I M => (q.2 : E)) hs.1
-    have ha_germ : ∀ᶠ r in 𝓝 s,
-        MDifferentiableAt 𝓘(Real, Real) I alpha r ∧
-          DifferentiableAt Real
-            (chartRepAt (I := I) alpha va r) r ∧
-          covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) alpha va r =
-            lRegularizedAccel S T r (alpha r) (va r) := by
-      filter_upwards [hJopen.mem_nhds hsJ] with r hr
-      obtain ⟨_, hmd, hv, hacc⟩ := halpha.2.2 r hr
-      exact ⟨hmd, by simpa only [va] using hv,
-        by simpa only [va] using hacc⟩
-    have hb_germ : ∀ᶠ r in 𝓝 s,
-        MDifferentiableAt 𝓘(Real, Real) I beta r ∧
-          DifferentiableAt Real
-            (chartRepAt (I := I) beta vb r) r ∧
-          covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) beta vb r =
-            lRegularizedAccel S T r (beta r) (vb r) := by
-      filter_upwards [hKopen.mem_nhds hsK] with r hr
-      obtain ⟨_, hmd, hv, hacc⟩ := hbeta.2.2 r hr
-      exact ⟨hmd, by simpa only [vb] using hv,
-        by simpa only [vb] using hacc⟩
-    have heq : alpha =ᶠ[𝓝 s] beta :=
-      lRegularizedCurve_unique_at S hS T s (halpha.2.2 s hsJ).1 hpos
-        (by simpa only [va, vb] using hvel) ha_germ hb_germ
-    obtain ⟨V, hVsub, hVopen, hsV⟩ := mem_nhds_iff.mp heq
-    apply Filter.mem_of_superset
-      ((hVopen.inter hdomOpen).mem_nhds ⟨hsV, hs.2⟩)
-    intro r hr
-    refine ⟨?_, hr.2⟩
-    have heq_r : alpha =ᶠ[𝓝 r] beta :=
-      Filter.eventuallyEq_of_mem (hVopen.mem_nhds hr.1) hVsub
-    apply TotalSpace.ext heq_r.eq_of_nhds
-    apply heq_of_eq
-    simp only [za, zb, va, vb, lVelocity]
-    rw [heq_r.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
-    rfl
-  have hclosed : closure U ∩ (J ∩ K) ⊆ U := by
-    change closure ({s | za s = zb s} ∩ (J ∩ K)) ∩ (J ∩ K) ⊆
-      {s | za s = zb s} ∩ (J ∩ K)
-    rw [inter_comm (closure ({s | za s = zb s} ∩ (J ∩ K))) (J ∩ K),
-      ← Subtype.image_preimage_val (J ∩ K)
-        (closure ({s | za s = zb s} ∩ (J ∩ K))),
-      inter_comm {s | za s = zb s} (J ∩ K),
-      ← Subtype.image_preimage_val (J ∩ K) {s | za s = zb s},
-      image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq]
-    intro s hs
-    rw [mem_preimage, ← closure_subtype] at hs
-    revert hs s
-    apply IsClosed.closure_subset (isClosed_eq _ _)
-    · rw [continuous_iff_continuousAt]
-      rintro ⟨s, hs⟩
-      have hza_at : ContinuousAt za s :=
-        (hza s hs).continuousAt (hdomOpen.mem_nhds hs)
-      apply ContinuousAt.comp'
-      · simpa using hza_at
-      · exact continuousAt_subtype_val
-    · rw [continuous_iff_continuousAt]
-      rintro ⟨s, hs⟩
-      have hzb_at : ContinuousAt zb s :=
-        (hzb s hs).continuousAt (hdomOpen.mem_nhds hs)
-      apply ContinuousAt.comp'
-      · simpa using hzb_at
-      · exact continuousAt_subtype_val
-  have hzero : za 0 = zb 0 := by
-    apply TotalSpace.ext (halpha.1.trans hbeta.1.symm)
-    exact heq_of_eq (by
-      simpa only [za, zb, va, vb] using halpha.2.1.trans hbeta.2.1.symm)
-  have hsub : J ∩ K ⊆ U := by
-    apply hdomConn.subset_of_closure_inter_subset hUopen
-    · exact ⟨0, ⟨⟨h0J, h0K⟩, hzero, h0J, h0K⟩⟩
-    · exact hclosed
-  intro s hs
-  exact congrArg TotalSpace.proj (hsub hs).1
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem lRegularizedSolution_eqOn
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
-    {alpha beta : Real → M} {J K : Set Real} {s0 : Real}
-    (hJopen : IsOpen J) (hJconn : IsPreconnected J) (hs0J : s0 ∈ J)
-    (hKopen : IsOpen K) (hKconn : IsPreconnected K) (hs0K : s0 ∈ K)
-    (halpha : ∀ s ∈ J,
-      T - s ^ 2 ∈ D.regular ∧
-        MDifferentiableAt 𝓘(Real, Real) I alpha s ∧
-        DifferentiableAt Real
-          (chartRepAt (I := I) alpha
-            (fun r : Real => lVelocity (I := I) alpha r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
-            (fun r : Real => lVelocity (I := I) alpha r) s =
-          lRegularizedAccel S T s (alpha s) (lVelocity (I := I) alpha s))
-    (hbeta : ∀ s ∈ K,
-      T - s ^ 2 ∈ D.regular ∧
-        MDifferentiableAt 𝓘(Real, Real) I beta s ∧
-        DifferentiableAt Real
-          (chartRepAt (I := I) beta
-            (fun r : Real => lVelocity (I := I) beta r) s) s ∧
-        covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) beta
-            (fun r : Real => lVelocity (I := I) beta r) s =
-          lRegularizedAccel S T s (beta s) (lVelocity (I := I) beta s))
-    (hpos : alpha s0 = beta s0)
-    (hvel : lVelocity (I := I) alpha s0 =
-      lVelocity (I := I) beta s0) :
-    Set.EqOn alpha beta (J ∩ K) := by
-  let va : ∀ s, TangentSpace I (alpha s) :=
-    fun s => lVelocity (I := I) alpha s
-  let vb : ∀ s, TangentSpace I (beta s) :=
-    fun s => lVelocity (I := I) beta s
-  let za : Real → TangentBundle I M := fun s => TotalSpace.mk' E (alpha s) (va s)
-  let zb : Real → TangentBundle I M := fun s => TotalSpace.mk' E (beta s) (vb s)
-  let U : Set Real := {s | za s = zb s} ∩ (J ∩ K)
-  have hdomOpen : IsOpen (J ∩ K) := hJopen.inter hKopen
-  have hdomConn : IsPreconnected (J ∩ K) :=
-    (hJconn.ordConnected.inter hKconn.ordConnected).isPreconnected
-  have hza : ContinuousOn za (J ∩ K) := by
-    apply sectionAlongCurve_continuousOn_totalSpace (I := I)
-    · intro s hs
-      exact (halpha s hs.1).2.1.continuousAt.continuousWithinAt
-    · intro s hs
-      exact (halpha s hs.1).2.2.1
-  have hzb : ContinuousOn zb (J ∩ K) := by
-    apply sectionAlongCurve_continuousOn_totalSpace (I := I)
-    · intro s hs
-      exact (hbeta s hs.2).2.1.continuousAt.continuousWithinAt
-    · intro s hs
-      exact (hbeta s hs.2).2.2.1
-  have hUopen : IsOpen U := by
-    rw [isOpen_iff_mem_nhds]
-    intro s hs
-    have hsJ : s ∈ J := hs.2.1
-    have hsK : s ∈ K := hs.2.2
-    have hpos' : alpha s = beta s := congrArg TotalSpace.proj hs.1
-    have hvel' : va s = vb s := by
-      exact congrArg (fun q : TangentBundle I M => (q.2 : E)) hs.1
-    have ha_germ : ∀ᶠ r in 𝓝 s,
-        MDifferentiableAt 𝓘(Real, Real) I alpha r ∧
-          DifferentiableAt Real (chartRepAt (I := I) alpha va r) r ∧
-          covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) alpha va r =
-            lRegularizedAccel S T r (alpha r) (va r) := by
-      filter_upwards [hJopen.mem_nhds hsJ] with r hr
-      obtain ⟨_, hmd, hv, hacc⟩ := halpha r hr
-      exact ⟨hmd, by simpa only [va] using hv,
-        by simpa only [va] using hacc⟩
-    have hb_germ : ∀ᶠ r in 𝓝 s,
-        MDifferentiableAt 𝓘(Real, Real) I beta r ∧
-          DifferentiableAt Real (chartRepAt (I := I) beta vb r) r ∧
-          covDerivAlong (I := I) (S.base.metric (T - r ^ 2)) beta vb r =
-            lRegularizedAccel S T r (beta r) (vb r) := by
-      filter_upwards [hKopen.mem_nhds hsK] with r hr
-      obtain ⟨_, hmd, hv, hacc⟩ := hbeta r hr
-      exact ⟨hmd, by simpa only [vb] using hv,
-        by simpa only [vb] using hacc⟩
-    have heq : alpha =ᶠ[𝓝 s] beta :=
-      lRegularizedCurve_unique_at S hS T s (halpha s hsJ).1 hpos'
-        (by simpa only [va, vb] using hvel') ha_germ hb_germ
-    obtain ⟨V, hVsub, hVopen, hsV⟩ := mem_nhds_iff.mp heq
-    apply Filter.mem_of_superset
-      ((hVopen.inter hdomOpen).mem_nhds ⟨hsV, hs.2⟩)
-    intro r hr
-    refine ⟨?_, hr.2⟩
-    have heq_r : alpha =ᶠ[𝓝 r] beta :=
-      Filter.eventuallyEq_of_mem (hVopen.mem_nhds hr.1) hVsub
-    apply TotalSpace.ext heq_r.eq_of_nhds
-    apply heq_of_eq
-    simp only [za, zb, va, vb, lVelocity]
-    rw [heq_r.mfderiv_eq (I := 𝓘(Real, Real)) (I' := I)]
-    rfl
-  have hclosed : closure U ∩ (J ∩ K) ⊆ U := by
-    change closure ({s | za s = zb s} ∩ (J ∩ K)) ∩ (J ∩ K) ⊆
-      {s | za s = zb s} ∩ (J ∩ K)
-    rw [inter_comm (closure ({s | za s = zb s} ∩ (J ∩ K))) (J ∩ K),
-      ← Subtype.image_preimage_val (J ∩ K)
-        (closure ({s | za s = zb s} ∩ (J ∩ K))),
-      inter_comm {s | za s = zb s} (J ∩ K),
-      ← Subtype.image_preimage_val (J ∩ K) {s | za s = zb s},
-      image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq]
-    intro s hs
-    rw [mem_preimage, ← closure_subtype] at hs
-    revert hs s
-    apply IsClosed.closure_subset (isClosed_eq _ _)
-    · rw [continuous_iff_continuousAt]
-      rintro ⟨s, hs⟩
-      have hza_at : ContinuousAt za s :=
-        (hza s hs).continuousAt (hdomOpen.mem_nhds hs)
-      apply ContinuousAt.comp'
-      · simpa using hza_at
-      · exact continuousAt_subtype_val
-    · rw [continuous_iff_continuousAt]
-      rintro ⟨s, hs⟩
-      have hzb_at : ContinuousAt zb s :=
-        (hzb s hs).continuousAt (hdomOpen.mem_nhds hs)
-      apply ContinuousAt.comp'
-      · simpa using hzb_at
-      · exact continuousAt_subtype_val
-  have hstate : za s0 = zb s0 := by
-    apply TotalSpace.ext hpos
-    exact heq_of_eq (by simpa only [za, zb, va, vb] using hvel)
-  have hsub : J ∩ K ⊆ U := by
-    apply hdomConn.subset_of_closure_inter_subset hUopen
-    · exact ⟨s0, ⟨⟨hs0J, hs0K⟩, hstate, hs0J, hs0K⟩⟩
-    · exact hclosed
-  intro s hs
-  exact congrArg TotalSpace.proj (hsub hs).1
+  exact lRegularizedSolution_eqOn S hS T hJopen hJconn h0J hKopen hKconn h0K
+    halpha.2.2 hbeta.2.2 (halpha.1.trans hbeta.1.symm)
+    (halpha.2.1.trans hbeta.2.1.symm)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -380,283 +213,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
-theorem exists_lPhaseFlow
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (T : Real) (x0 : M) (z0 : E × E)
-    (hT : T ∈ D.regular)
-    (hz0 : z0.1 ∈ interior (extChartAt I x0).target) :
-    ∃ epsilon : Real, 0 < epsilon ∧
-      ∃ U : Set (E × E), IsOpen U ∧ z0 ∈ U ∧
-        ∃ Phi : (E × E) × Real → E × E,
-          (∀ z ∈ U, Phi (z, 0) = z) ∧
-          ContDiffOn Real ∞ Phi (U ×ˢ Set.Ioo (-epsilon) epsilon) ∧
-          (∀ z ∈ U, ∀ s ∈ Set.Ioo (-epsilon) epsilon,
-            HasDerivAt (fun r => Phi (z, r))
-              (lPhaseField S T x0 s (Phi (z, s))) s) ∧
-          MapsTo (fun q : (E × E) × Real => (q.2, Phi q))
-            (U ×ˢ Set.Ioo (-epsilon) epsilon)
-            {p : Real × (E × E) |
-              T - p.1 ^ 2 ∈ D.regular ∧
-                p.2.1 ∈ interior (extChartAt I x0).target} := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
-  let Omega : Set (Real × (E × E)) :=
-    {p | T - p.1 ^ 2 ∈ D.regular ∧
-      p.2.1 ∈ interior (extChartAt I x0).target}
-  let vf : Real × (E × E) → Real × (E × E) := fun p =>
-    ((1 : Real), lPhaseField S T x0 p.1 p.2)
-  let p0 : Real × (E × E) := (0, z0)
-  have hOmegaOpen : IsOpen Omega := by
-    exact (D.regular_isOpen.preimage
-      (continuous_const.sub (continuous_fst.pow 2))).inter
-        (isOpen_interior.preimage continuous_snd.fst)
-  have hp0 : p0 ∈ Omega := by
-    change T - (0 : Real) ^ 2 ∈ D.regular ∧
-      z0.1 ∈ interior (extChartAt I x0).target
-    exact ⟨by norm_num; exact hT, hz0⟩
-  have hvf : ContDiffOn Real ∞ vf Omega := by
-    intro p hp
-    have hphase := lPhaseField_smoothAt S hS T x0 hp.1 hp.2
-    change ContDiffWithinAt Real ∞
-      (fun q : Real × (E × E) =>
-        ((1 : Real), Function.uncurry (lPhaseField S T x0) q)) Omega p
-    exact (contDiffAt_const.prodMk hphase).contDiffWithinAt
-  have hsingleton : ({p0} : Set (Real × (E × E))) ⊆ Omega := by
-    intro p hp
-    have hp_eq : p = p0 := by simpa using hp
-    rw [hp_eq]
-    exact hp0
-  obtain ⟨epsilon, hepsilon, hlocal⟩ :=
-    exists_flow_on hOmegaOpen hvf isCompact_singleton hsingleton
-  obtain ⟨W, hWopen, hp0W, Psi, hPsi0, hPsiSmooth, hPsiDeriv, hPsiMap⟩ :=
-    hlocal p0 (Set.mem_singleton p0)
-  let U : Set (E × E) := (fun z => ((0 : Real), z)) ⁻¹' W
-  let lift : (E × E) × Real → (Real × (E × E)) × Real := fun q =>
-    (((0 : Real), q.1), q.2)
-  let Phi : (E × E) × Real → E × E := fun q => (Psi (lift q)).2
-  have hUopen : IsOpen U :=
-    hWopen.preimage (continuous_const.prodMk continuous_id)
-  have hz0U : z0 ∈ U := by
-    change ((0 : Real), z0) ∈ W
-    exact hp0W
-  refine ⟨epsilon, hepsilon, U, hUopen, hz0U, Phi, ?_, ?_, ?_, ?_⟩
-  · intro z hz
-    have hstart := hPsi0 ((0 : Real), z) hz
-    simpa only [Phi, lift] using congrArg Prod.snd hstart
-  · have hlift : ContDiff Real ∞ lift :=
-      (contDiff_const.prodMk contDiff_fst).prodMk contDiff_snd
-    have hliftMap : MapsTo lift (U ×ˢ Set.Ioo (-epsilon) epsilon)
-        (W ×ˢ Set.Ioo (-epsilon) epsilon) := by
-      rintro ⟨z, s⟩ ⟨hz, hs⟩
-      exact ⟨hz, hs⟩
-    have hcomp := hPsiSmooth.comp hlift.contDiffOn hliftMap
-    simpa only [Phi, lift, Function.comp_apply] using hcomp.snd
-  · intro z hz s hs
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi (((0 : Real), z), r)).1 = r := by
-      apply DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        (fun r => (Psi (((0 : Real), z), r)).1) hzero
-      · intro r hr
-        have hderiv := hPsiDeriv ((0 : Real), z) hz r hr
-        simpa [vf, Function.comp_def] using
-          hasFDerivAt_fst.comp_hasDerivAt r hderiv
-      · have hstart := hPsi0 ((0 : Real), z) hz
-        exact congrArg Prod.fst hstart
-    have hderiv := hPsiDeriv ((0 : Real), z) hz s hs
-    simpa [Phi, lift, vf, htime s hs, Function.comp_def] using
-      hasFDerivAt_snd.comp_hasDerivAt s hderiv
-  · rintro ⟨z, s⟩ ⟨hz, hs⟩
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi (((0 : Real), z), r)).1 = r := by
-      apply DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        (fun r => (Psi (((0 : Real), z), r)).1) hzero
-      · intro r hr
-        have hderiv := hPsiDeriv ((0 : Real), z) hz r hr
-        simpa [vf, Function.comp_def] using
-          hasFDerivAt_fst.comp_hasDerivAt r hderiv
-      · have hstart := hPsi0 ((0 : Real), z) hz
-        exact congrArg Prod.fst hstart
-    have hzW : ((0 : Real), z) ∈ W := by
-      change ((0 : Real), z) ∈ W at hz
-      exact hz
-    have hinput : ((((0 : Real), z), s) :
-        (Real × (E × E)) × Real) ∈
-        W ×ˢ Set.Ioo (-epsilon) epsilon := ⟨hzW, hs⟩
-    have hmem := hPsiMap hinput
-    change T - (Psi (((0 : Real), z), s)).1 ^ 2 ∈ D.regular ∧
-      (Psi (((0 : Real), z), s)).2.1 ∈
-        interior (extChartAt I x0).target at hmem
-    rw [htime s hs] at hmem
-    change T - s ^ 2 ∈ D.regular ∧
-      (Phi (z, s)).1 ∈ interior (extChartAt I x0).target
-    exact hmem
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [SigmaCompactSpace M] in
-theorem exists_lPhaseAt
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (T : Real) (x0 : M) (s0 : Real) (z0 : E × E)
-    (hT : T - s0 ^ 2 ∈ D.regular)
-    (hz0 : z0.1 ∈ interior (extChartAt I x0).target) :
-    ∃ epsilon : Real, 0 < epsilon ∧
-      ∃ U : Set (E × E), IsOpen U ∧ z0 ∈ U ∧
-        ∃ Phi : (E × E) × Real → E × E,
-          (∀ z ∈ U, Phi (z, s0) = z) ∧
-          ContDiffOn Real ∞ Phi
-            (U ×ˢ Set.Ioo (s0 - epsilon) (s0 + epsilon)) ∧
-          (∀ z ∈ U, ∀ s ∈ Set.Ioo (s0 - epsilon) (s0 + epsilon),
-            HasDerivAt (fun r => Phi (z, r))
-              (lPhaseField S T x0 s (Phi (z, s))) s) ∧
-          MapsTo (fun q : (E × E) × Real => (q.2, Phi q))
-            (U ×ˢ Set.Ioo (s0 - epsilon) (s0 + epsilon))
-            {p : Real × (E × E) |
-              T - p.1 ^ 2 ∈ D.regular ∧
-                p.2.1 ∈ interior (extChartAt I x0).target} := by
-  let : CompleteSpace E := FiniteDimensional.complete Real E
-  let Omega : Set (Real × (E × E)) :=
-    {p | T - p.1 ^ 2 ∈ D.regular ∧
-      p.2.1 ∈ interior (extChartAt I x0).target}
-  let vf : Real × (E × E) → Real × (E × E) := fun p =>
-    ((1 : Real), lPhaseField S T x0 p.1 p.2)
-  let p0 : Real × (E × E) := (s0, z0)
-  have hOmegaOpen : IsOpen Omega := by
-    exact (D.regular_isOpen.preimage
-      (continuous_const.sub (continuous_fst.pow 2))).inter
-        (isOpen_interior.preimage continuous_snd.fst)
-  have hp0 : p0 ∈ Omega := by
-    exact ⟨hT, hz0⟩
-  have hvf : ContDiffOn Real ∞ vf Omega := by
-    intro p hp
-    have hphase := lPhaseField_smoothAt S hS T x0 hp.1 hp.2
-    change ContDiffWithinAt Real ∞
-      (fun q : Real × (E × E) =>
-        ((1 : Real), Function.uncurry (lPhaseField S T x0) q)) Omega p
-    exact (contDiffAt_const.prodMk hphase).contDiffWithinAt
-  have hsingleton : ({p0} : Set (Real × (E × E))) ⊆ Omega := by
-    intro p hp
-    have hp_eq : p = p0 := by simpa using hp
-    rw [hp_eq]
-    exact hp0
-  obtain ⟨epsilon, hepsilon, hlocal⟩ :=
-    exists_flow_on hOmegaOpen hvf isCompact_singleton hsingleton
-  obtain ⟨W, hWopen, hp0W, Psi, hPsi0, hPsiSmooth, hPsiDeriv, hPsiMap⟩ :=
-    hlocal p0 (Set.mem_singleton p0)
-  let U : Set (E × E) := (fun z => (s0, z)) ⁻¹' W
-  let lift : (E × E) × Real → (Real × (E × E)) × Real := fun q =>
-    ((s0, q.1), q.2 - s0)
-  let Phi : (E × E) × Real → E × E := fun q => (Psi (lift q)).2
-  have hUopen : IsOpen U :=
-    hWopen.preimage (continuous_const.prodMk continuous_id)
-  have hz0U : z0 ∈ U := by
-    change (s0, z0) ∈ W
-    exact hp0W
-  refine ⟨epsilon, hepsilon, U, hUopen, hz0U, Phi, ?_, ?_, ?_, ?_⟩
-  · intro z hz
-    have hstart := hPsi0 (s0, z) hz
-    simpa only [Phi, lift, sub_self] using congrArg Prod.snd hstart
-  · have hlift : ContDiff Real ∞ lift :=
-      (contDiff_const.prodMk contDiff_fst).prodMk
-        (contDiff_snd.sub contDiff_const)
-    have hliftMap : MapsTo lift
-        (U ×ˢ Set.Ioo (s0 - epsilon) (s0 + epsilon))
-        (W ×ˢ Set.Ioo (-epsilon) epsilon) := by
-      rintro ⟨z, s⟩ ⟨hz, hs⟩
-      refine ⟨hz, ?_⟩
-      change s - s0 ∈ Set.Ioo (-epsilon) epsilon
-      exact ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have hcomp := hPsiSmooth.comp hlift.contDiffOn hliftMap
-    simpa only [Phi, lift, Function.comp_apply] using hcomp.snd
-  · intro z hz s hs
-    rcases hs with ⟨hslo, hshi⟩
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi ((s0, z), r)).1 = s0 + r := by
-      let phi : Real → Real := fun r => (Psi ((s0, z), r)).1 - s0
-      have hphi : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-          HasDerivAt phi 1 r := by
-        intro r hr
-        have hderiv := hPsiDeriv (s0, z) hz r hr
-        have hfst := hasFDerivAt_fst.comp_hasDerivAt r hderiv
-        simpa [phi, vf, Function.comp_def] using hfst.sub_const s0
-      have hphi0 : phi 0 = 0 := by
-        have hstart := hPsi0 (s0, z) hz
-        simp only [phi]
-        rw [congrArg Prod.fst hstart]
-        ring
-      intro r hr
-      have h := DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        phi hzero hphi hphi0 r hr
-      change (Psi ((s0, z), r)).1 - s0 = r at h
-      linarith
-    have hsrel : s - s0 ∈ Set.Ioo (-epsilon) epsilon :=
-      ⟨by linarith, by linarith⟩
-    have hderiv := hPsiDeriv (s0, z) hz (s - s0) hsrel
-    have hsnd0 : HasDerivAt (fun r => (Psi ((s0, z), r)).2)
-        (lPhaseField S T x0 (Psi ((s0, z), s - s0)).1
-          (Psi ((s0, z), s - s0)).2) (s - s0) := by
-      simpa [vf, Function.comp_def] using
-        hasFDerivAt_snd.comp_hasDerivAt (s - s0) hderiv
-    have hsnd := hsnd0.comp_sub_const s s0
-    have htime_s : (Psi ((s0, z), s - s0)).1 = s := by
-      rw [htime (s - s0) hsrel]
-      ring
-    simpa [Phi, lift, vf, htime_s, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.toSpanSingleton_apply] using hsnd
-  · rintro ⟨z, s⟩ ⟨hz, hs⟩
-    rcases hs with ⟨hslo, hshi⟩
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi ((s0, z), r)).1 = s0 + r := by
-      let phi : Real → Real := fun r => (Psi ((s0, z), r)).1 - s0
-      have hphi : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-          HasDerivAt phi 1 r := by
-        intro r hr
-        have hderiv := hPsiDeriv (s0, z) hz r hr
-        have hfst := hasFDerivAt_fst.comp_hasDerivAt r hderiv
-        simpa [phi, vf, Function.comp_def] using hfst.sub_const s0
-      have hphi0 : phi 0 = 0 := by
-        have hstart := hPsi0 (s0, z) hz
-        simp only [phi]
-        rw [congrArg Prod.fst hstart]
-        ring
-      intro r hr
-      have h := DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        phi hzero hphi hphi0 r hr
-      change (Psi ((s0, z), r)).1 - s0 = r at h
-      linarith
-    have hsrel : s - s0 ∈ Set.Ioo (-epsilon) epsilon :=
-      ⟨by linarith, by linarith⟩
-    have hzW : (s0, z) ∈ W := by
-      change (s0, z) ∈ W at hz
-      exact hz
-    have hinput : (((s0, z), s - s0) :
-        (Real × (E × E)) × Real) ∈
-        W ×ˢ Set.Ioo (-epsilon) epsilon := ⟨hzW, hsrel⟩
-    have hmem := hPsiMap hinput
-    change T - (Psi ((s0, z), s - s0)).1 ^ 2 ∈ D.regular ∧
-      (Psi ((s0, z), s - s0)).2.1 ∈
-        interior (extChartAt I x0).target at hmem
-    have htime_s : (Psi ((s0, z), s - s0)).1 = s := by
-      rw [htime (s - s0) hsrel]
-      ring
-    rw [htime_s] at hmem
-    change T - s ^ 2 ∈ D.regular ∧
-      (Phi (z, s)).1 ∈ interior (extChartAt I x0).target
-    exact hmem
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [SigmaCompactSpace M] in
 theorem exists_lPhaseComp
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S) (T : Real) (x0 : M)
@@ -684,127 +240,67 @@ theorem exists_lPhaseComp
   let Omega : Set (Real × (E × E)) :=
     {p | T - p.1 ^ 2 ∈ D.regular ∧
       p.2.1 ∈ interior (extChartAt I x0).target}
-  let vf : Real × (E × E) → Real × (E × E) := fun p =>
-    ((1 : Real), lPhaseField S T x0 p.1 p.2)
   have hOmegaOpen : IsOpen Omega := by
     exact (D.regular_isOpen.preimage
       (continuous_const.sub (continuous_fst.pow 2))).inter
         (isOpen_interior.preimage continuous_snd.fst)
-  have hvf : ContDiffOn Real ∞ vf Omega := by
-    intro p hp
-    have hphase := lPhaseField_smoothAt S hS T x0 hp.1 hp.2
-    change ContDiffWithinAt Real ∞
-      (fun q : Real × (E × E) =>
-        ((1 : Real), Function.uncurry (lPhaseField S T x0) q)) Omega p
-    exact (contDiffAt_const.prodMk hphase).contDiffWithinAt
-  have hCOmega : C ⊆ Omega := by
-    simpa only [Omega] using hCreg
-  obtain ⟨epsilon, hepsilon, hlocal⟩ :=
-    exists_flow_on hOmegaOpen hvf hC hCOmega
-  refine ⟨epsilon, hepsilon, ?_⟩
-  intro p0 hp0
-  obtain ⟨W, hWopen, hp0W, Psi, hPsi0, hPsiSmooth, hPsiDeriv, hPsiMap⟩ :=
-    hlocal p0 hp0
-  let U : Set (E × E) := (fun z => (p0.1, z)) ⁻¹' W
-  let lift : (E × E) × Real → (Real × (E × E)) × Real := fun q =>
-    ((p0.1, q.1), q.2 - p0.1)
-  let Phi : (E × E) × Real → E × E := fun q => (Psi (lift q)).2
-  have hUopen : IsOpen U :=
-    hWopen.preimage (continuous_const.prodMk continuous_id)
-  have hp0U : p0.2 ∈ U := by
-    change (p0.1, p0.2) ∈ W
-    exact hp0W
-  refine ⟨U, hUopen, hp0U, Phi, ?_, ?_, ?_, ?_⟩
-  · intro z hz
-    have hstart := hPsi0 (p0.1, z) hz
-    simpa only [Phi, lift, sub_self] using congrArg Prod.snd hstart
-  · have hlift : ContDiff Real ∞ lift :=
-      (contDiff_const.prodMk contDiff_fst).prodMk
-        (contDiff_snd.sub contDiff_const)
-    have hliftMap : MapsTo lift
-        (U ×ˢ Set.Ioo (p0.1 - epsilon) (p0.1 + epsilon))
-        (W ×ˢ Set.Ioo (-epsilon) epsilon) := by
-      rintro ⟨z, s⟩ ⟨hz, hs⟩
-      exact ⟨hz, ⟨by linarith [hs.1], by linarith [hs.2]⟩⟩
-    have hcomp := hPsiSmooth.comp hlift.contDiffOn hliftMap
-    simpa only [Phi, lift, Function.comp_apply] using hcomp.snd
-  · intro z hz s hs
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi ((p0.1, z), r)).1 = p0.1 + r := by
-      let phi : Real → Real := fun r => (Psi ((p0.1, z), r)).1 - p0.1
-      have hphi : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-          HasDerivAt phi 1 r := by
-        intro r hr
-        have hderiv := hPsiDeriv (p0.1, z) hz r hr
-        have hfst := hasFDerivAt_fst.comp_hasDerivAt r hderiv
-        simpa [phi, vf, Function.comp_def] using hfst.sub_const p0.1
-      have hphi0 : phi 0 = 0 := by
-        have hstart := hPsi0 (p0.1, z) hz
-        simp only [phi]
-        rw [congrArg Prod.fst hstart]
-        ring
-      intro r hr
-      have h := DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        phi hzero hphi hphi0 r hr
-      change (Psi ((p0.1, z), r)).1 - p0.1 = r at h
-      linarith
-    have hsrel : s - p0.1 ∈ Set.Ioo (-epsilon) epsilon :=
-      ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have hderiv := hPsiDeriv (p0.1, z) hz (s - p0.1) hsrel
-    have hsnd0 : HasDerivAt (fun r => (Psi ((p0.1, z), r)).2)
-        (lPhaseField S T x0 (Psi ((p0.1, z), s - p0.1)).1
-          (Psi ((p0.1, z), s - p0.1)).2) (s - p0.1) := by
-      simpa [vf, Function.comp_def] using
-        hasFDerivAt_snd.comp_hasDerivAt (s - p0.1) hderiv
-    have hsnd := hsnd0.comp_sub_const s p0.1
-    have htime_s : (Psi ((p0.1, z), s - p0.1)).1 = s := by
-      rw [htime (s - p0.1) hsrel]
-      ring
-    simpa [Phi, lift, vf, htime_s, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.toSpanSingleton_apply] using hsnd
-  · rintro ⟨z, s⟩ ⟨hz, hs⟩
-    have hzero : (0 : Real) ∈ Set.Ioo (-epsilon) epsilon := by
-      constructor <;> linarith
-    have htime : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-        (Psi ((p0.1, z), r)).1 = p0.1 + r := by
-      let phi : Real → Real := fun r => (Psi ((p0.1, z), r)).1 - p0.1
-      have hphi : ∀ r ∈ Set.Ioo (-epsilon) epsilon,
-          HasDerivAt phi 1 r := by
-        intro r hr
-        have hderiv := hPsiDeriv (p0.1, z) hz r hr
-        have hfst := hasFDerivAt_fst.comp_hasDerivAt r hderiv
-        simpa [phi, vf, Function.comp_def] using hfst.sub_const p0.1
-      have hphi0 : phi 0 = 0 := by
-        have hstart := hPsi0 (p0.1, z) hz
-        simp only [phi]
-        rw [congrArg Prod.fst hstart]
-        ring
-      intro r hr
-      have h := DifferentialGeometry.Analysis.ODE.hasDerivAt_one_eq_self_on_Ioo
-        phi hzero hphi hphi0 r hr
-      change (Psi ((p0.1, z), r)).1 - p0.1 = r at h
-      linarith
-    have hsrel : s - p0.1 ∈ Set.Ioo (-epsilon) epsilon :=
-      ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have hzW : (p0.1, z) ∈ W := by
-      change (p0.1, z) ∈ W at hz
-      exact hz
-    have hinput : (((p0.1, z), s - p0.1) :
-        (Real × (E × E)) × Real) ∈
-        W ×ˢ Set.Ioo (-epsilon) epsilon := ⟨hzW, hsrel⟩
-    have hmem := hPsiMap hinput
-    change T - (Psi ((p0.1, z), s - p0.1)).1 ^ 2 ∈ D.regular ∧
-      (Psi ((p0.1, z), s - p0.1)).2.1 ∈
-        interior (extChartAt I x0).target at hmem
-    have htime_s : (Psi ((p0.1, z), s - p0.1)).1 = s := by
-      rw [htime (s - p0.1) hsrel]
-      ring
-    rw [htime_s] at hmem
-    change T - s ^ 2 ∈ D.regular ∧
-      (Phi (z, s)).1 ∈ interior (extChartAt I x0).target
-    exact hmem
+  have hf : ContDiffOn Real ∞ (Function.uncurry (lPhaseField S T x0)) Omega :=
+    fun _ hp => (lPhaseField_smoothAt S hS T x0 hp.1 hp.2).contDiffWithinAt
+  exact exists_time_dependent_flow_on hOmegaOpen hf hC hCreg
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
+  [SigmaCompactSpace M] in
+theorem exists_lPhaseAt
+    (S : SolutionOn (I := I) (M := M) D)
+    (hS : IsSolutionOn (I := I) S)
+    (T : Real) (x0 : M) (s0 : Real) (z0 : E × E)
+    (hT : T - s0 ^ 2 ∈ D.regular)
+    (hz0 : z0.1 ∈ interior (extChartAt I x0).target) :
+    ∃ epsilon : Real, 0 < epsilon ∧
+      ∃ U : Set (E × E), IsOpen U ∧ z0 ∈ U ∧
+        ∃ Phi : (E × E) × Real → E × E,
+          (∀ z ∈ U, Phi (z, s0) = z) ∧
+          ContDiffOn Real ∞ Phi
+            (U ×ˢ Set.Ioo (s0 - epsilon) (s0 + epsilon)) ∧
+          (∀ z ∈ U, ∀ s ∈ Set.Ioo (s0 - epsilon) (s0 + epsilon),
+            HasDerivAt (fun r => Phi (z, r))
+              (lPhaseField S T x0 s (Phi (z, s))) s) ∧
+          MapsTo (fun q : (E × E) × Real => (q.2, Phi q))
+            (U ×ˢ Set.Ioo (s0 - epsilon) (s0 + epsilon))
+            {p : Real × (E × E) |
+              T - p.1 ^ 2 ∈ D.regular ∧
+                p.2.1 ∈ interior (extChartAt I x0).target} := by
+  obtain ⟨ε, hε, h⟩ := exists_lPhaseComp S hS T x0
+    (isCompact_singleton (x := (s0, z0))) (singleton_subset_iff.mpr ⟨hT, hz0⟩)
+  exact ⟨ε, hε, h (s0, z0) (mem_singleton _)⟩
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
+  [SigmaCompactSpace M] in
+theorem exists_lPhaseFlow
+    (S : SolutionOn (I := I) (M := M) D)
+    (hS : IsSolutionOn (I := I) S)
+    (T : Real) (x0 : M) (z0 : E × E)
+    (hT : T ∈ D.regular)
+    (hz0 : z0.1 ∈ interior (extChartAt I x0).target) :
+    ∃ epsilon : Real, 0 < epsilon ∧
+      ∃ U : Set (E × E), IsOpen U ∧ z0 ∈ U ∧
+        ∃ Phi : (E × E) × Real → E × E,
+          (∀ z ∈ U, Phi (z, 0) = z) ∧
+          ContDiffOn Real ∞ Phi (U ×ˢ Set.Ioo (-epsilon) epsilon) ∧
+          (∀ z ∈ U, ∀ s ∈ Set.Ioo (-epsilon) epsilon,
+            HasDerivAt (fun r => Phi (z, r))
+              (lPhaseField S T x0 s (Phi (z, s))) s) ∧
+          MapsTo (fun q : (E × E) × Real => (q.2, Phi q))
+            (U ×ˢ Set.Ioo (-epsilon) epsilon)
+            {p : Real × (E × E) |
+              T - p.1 ^ 2 ∈ D.regular ∧
+                p.2.1 ∈ interior (extChartAt I x0).target} := by
+  simpa only [zero_sub, zero_add] using
+    exists_lPhaseAt S hS T x0 0 z0 (by simpa using hT) hz0
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] in

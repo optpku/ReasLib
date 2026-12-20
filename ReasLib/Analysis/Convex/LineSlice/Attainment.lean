@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -268,7 +269,7 @@ theorem mem_recessionCone_of_right_ray_no_min
   have hαeq : (α : EReal) = h (x + s0 • y) :=
     EReal.coe_toReal hs0Top.ne (hproper.2.2 _ (Set.mem_univ _))
   have hs0S : s0 ∈ S := by
-    simpa only [hg, extendedIndicator_of_mem hs0C, add_zero, hαeq, Set.mem_setOf_eq, S] using
+    simpa only [hg, extendedIndicator_of_mem hs0C, add_zero, hαeq, Set.mem_ofPred_eq, S] using
       (le_rfl : h (x + s0 • y) ≤ h (x + s0 • y))
   obtain ⟨hSclosed, hSconv⟩ := line_sublevel_closed_convex hgClosed x y α
   change IsClosed S at hSclosed
@@ -424,7 +425,7 @@ theorem mem_recessionCone_or_neg_of_line_no_min
   have hαeq : (α : EReal) = h (x + s0 • y) :=
     EReal.coe_toReal hs0Top.ne (hproper.2.2 _ (Set.mem_univ _))
   have hs0S : s0 ∈ S := by
-    simpa only [hg, extendedIndicator_of_mem hs0C, add_zero, hαeq, Set.mem_setOf_eq, S] using
+    simpa only [hg, extendedIndicator_of_mem hs0C, add_zero, hαeq, Set.mem_ofPred_eq, S] using
       (le_rfl : h (x + s0 • y) ≤ h (x + s0 • y))
   obtain ⟨hSclosed, hSconv⟩ := line_sublevel_closed_convex hgClosed x y α
   change IsClosed S at hSclosed

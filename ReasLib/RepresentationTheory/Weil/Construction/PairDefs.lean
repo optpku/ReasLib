@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.Theta.OscillatorDefs
 import ReasLib.RepresentationTheory.Weil.Construction.ThetaFunctional
 
@@ -145,11 +150,11 @@ def finHeisOp x := stdLattice.semichar x • V.ϱ (finVec x)
 
 /-- For a set S of finite places, the operator P^S on 𝒮(V): the mean over y in Ô^n of
 `Space.finHeisOp` at the part of y above S ∪ S̄. -/
-def projOn (S : Set (FinPlace E)) := strongIntegral ((latticeMeasure E n).restrict (stdLattice E n))
+def projOn (S : Set (FinPlace E)) := ContinuousLinearMap.strongIntegral ((latticeMeasure E n).restrict (stdLattice E n))
   fun y ↦ V.finHeisOp (idem S.conjClosure • y)
 
 /-- The real vacuum projection: the bounded operator f ↦ ∫ exp(−|y|²/2) ϱ(y)f dy on 𝒮(V), y over
-real vectors in Fock coordinates with measure `realMeasure`. -/
+real vectors in Fock coordinates with measure `GaussianFourier.normalizedVolume`. -/
 abbrev projReal := V.integrated vacVector
 
 /-- For a matrix i over E and spaces V, V' with adelic frames x, x', the adelic matrix x⁻¹ i x'. -/

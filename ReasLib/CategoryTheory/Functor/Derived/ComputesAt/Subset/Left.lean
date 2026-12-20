@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Existence
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt
 public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Equivalence.Cover
+public import Mathlib.CategoryTheory.Localization.Resolution
+public import Mathlib.CategoryTheory.ObjectProperty.InheritedFromHom
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.FullSubcategory
 public import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 import ReasLib.StatisticalLearning.GaussianLSI.TensorizedGLSI
 import ReasLib.StatisticalLearning.LipschitzProperty
@@ -576,7 +577,7 @@ theorem cgf_bound {f : (Fin n → ℝ) → ℝ} {σ L_lip : ℝ}
   rw [h_mgf_def]
   have h_intExpSet : integrableExpSet f_c μ = Set.univ := by
     ext s
-    simp only [integrableExpSet, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+    simp only [integrableExpSet, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
     exact lipschitz_exp_integrable (le_of_lt hL_lip) hf_lip s
 
   have h_in_interior : ∀ s, s ∈ interior (integrableExpSet f_c (stdGaussianPi n)) := by
@@ -1263,8 +1264,8 @@ theorem gaussian_lipschitz_concentration {f : EuclideanSpace ℝ (Fin n) → ℝ
   have h_union : {x : EuclideanSpace ℝ (Fin n) | t ≤ |f x - ∫ y, f y ∂μ|} ⊆
       {x | t ≤ f x - ∫ y, f y ∂μ} ∪ {x | t ≤ -(f x - ∫ y, f y ∂μ)} := by
     intro x hx
-    simp only [Set.mem_setOf_eq] at hx ⊢
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq] at hx ⊢
+    simp only [Set.mem_union, Set.mem_ofPred_eq]
     rcases le_or_gt 0 (f x - ∫ y, f y ∂μ) with hpos | hneg
     · left; rwa [abs_of_nonneg hpos] at hx
     · right; rw [abs_of_neg hneg] at hx; linarith
@@ -1284,7 +1285,7 @@ theorem gaussian_lipschitz_concentration {f : EuclideanSpace ℝ (Fin n) → ℝ
   have h_neg : (μ {x | t ≤ -(f x - ∫ y, f y ∂μ)}).toReal ≤ exp (-t^2 / (2 * (L : ℝ)^2)) := by
     have h := gaussian_lipschitz_concentration_one_sided hn hL h_neg_lip t ht
     have h_eq : {x : EuclideanSpace ℝ (Fin n) | t ≤ -f x - ∫ y, -f y ∂μ} = {x | t ≤ -(f x - ∫ y, f y ∂μ)} := by
-      ext x; simp only [Set.mem_setOf_eq, h_neg_mean]; ring_nf
+      ext x; simp only [Set.mem_ofPred_eq, h_neg_mean]; ring_nf
     simp only [μ] at h h_eq ⊢
     convert h using 1
     exact congrArg (fun s => (stdGaussianE n s).toReal) h_eq.symm

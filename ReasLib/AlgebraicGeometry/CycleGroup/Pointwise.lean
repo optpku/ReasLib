@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Group.Equiv.Basic
-public import ReasLib.AlgebraicGeometry.CycleGroup
+public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
 public import ReasLib.Algebra.KTheory.Milnor.DegreeZero
 
 /-!

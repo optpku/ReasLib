@@ -1,8 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.OpenConnection
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentDisk
 
-
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk)
+
 open Bundle Manifold Set Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
@@ -85,30 +93,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q] [T2Space Q]
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ Q] [T2Space Q] in
-theorem mfderiv_subtypeVal (U : TopologicalSpace.Opens Q) (F : ℂ → U) (z : ℂ) :
-    (mfderiv 𝓘(ℝ, ℂ) I (Subtype.val ∘ F) z : ℂ →L[ℝ] E) =
-      (mfderiv 𝓘(ℝ, ℂ) I F z : ℂ →L[ℝ] E) := by
-  have hi : MDifferentiableAt 𝓘(ℝ, ℂ) I (Subtype.val ∘ F) z ↔
-      MDifferentiableAt 𝓘(ℝ, ℂ) I F z := by
-    simpa only [mdifferentiableWithinAt_univ] using
-      mdifferentiableWithinAt_subtypeVal_iff U F univ z
-  by_cases hF : MDifferentiableAt 𝓘(ℝ, ℂ) I F z
-  · have hd := mfderiv_comp z (hasMFDerivAt_subtype_val (I := I) U (F z)).mdifferentiableAt hF
-    rw [mfderiv_subtype_val] at hd
-    exact hd.trans (by ext v; rfl)
-  · rw [mfderiv_zero_of_not_mdifferentiableAt hF,
-      mfderiv_zero_of_not_mdifferentiableAt (fun h => hF (hi.mp h))]
-    rfl
-
-
 theorem tension_subtypeVal (g : SmoothRiemannianMetric I Q)
     (U : TopologicalSpace.Opens Q) (F : ℂ → U) (z : ℂ) (hF : ContinuousAt F z) :
     letI : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
     (diskLocalTension (g.restrictOpen U) F z : E) =
       (diskLocalTension g (Subtype.val ∘ F) z : E) := by
   let : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
-  have hd := mfderiv_subtypeVal (I := I) U F
+  have hd := DifferentialGeometry.Topology.mfderiv_subtypeVal_comp (I := 𝓘(ℝ, ℂ)) (J := I) U F
   have heq (v : ℂ) :
       (covDerivAlong (g.restrictOpen U) (fun t : ℝ => F (z + t • v))
         (fun t => mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v) 0 : E) =
@@ -136,17 +127,17 @@ theorem harmonic_subtypeVal (g : SmoothRiemannianMetric I Q)
     v.IsHarmonic (g.restrictOpen U) ↔ u.IsHarmonic g := by
   classical
   let : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
-  have hext : diskExtension u.map = Subtype.val ∘ diskExtension v.map := by
-    rw [show (u.map : Disk → Q) = (fun z => (v.map z : Q)) from funext hmap]
-    exact diskExtension_subtypeVal U v.map
+  have hext : Geometry.diskExtension u.map = Subtype.val ∘ Geometry.diskExtension v.map := by
+    rw [show (u.map : closedDisk → Q) = (fun z => (v.map z : Q)) from funext hmap]
+    rfl
   constructor
   · intro hv z F
     let S := F.domain ∩ F.map ⁻¹' (U : Set Q)
     have hS : IsOpen S := F.smooth.continuousOn.isOpen_inter_preimage F.isOpen_domain U.isOpen
     have hFz : F.map z = (v.map z : Q) := by
       calc
-        F.map z = diskExtension u.map z := F.agrees ⟨F.mem_domain, z.property⟩
-        _ = u.map z := diskExtension_coe u.map z
+        F.map z = Geometry.diskExtension u.map z := F.agrees ⟨F.mem_domain, z.property⟩
+        _ = u.map z := Geometry.diskExtension_coe u.map z
         _ = (v.map z : Q) := hmap z
     have hzS : (z : ℂ) ∈ S := ⟨F.mem_domain, by
       change F.map (z : ℂ) ∈ U
@@ -171,7 +162,7 @@ theorem harmonic_subtypeVal (g : SmoothRiemannianMetric I Q)
       agrees := by
         intro y hy
         apply Subtype.ext
-        have hyF : F.map y = diskExtension u.map y := F.agrees ⟨hy.1.1, hy.2⟩
+        have hyF : F.map y = Geometry.diskExtension u.map y := F.agrees ⟨hy.1.1, hy.2⟩
         have hy0 : (F0 y : Q) = F.map y := hF0 hy.1
         rw [hy0, hyF, hext]
         rfl }

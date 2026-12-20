@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.ConormalAtlas
-public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.UniversalProperty
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Localization.Monoidal
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.StandardOpen
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
 
 /-!
 # Canonical conormal comparisons for projective bundles

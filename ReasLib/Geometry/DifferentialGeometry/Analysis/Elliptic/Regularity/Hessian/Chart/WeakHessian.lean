@@ -1,5 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.LocalRegularity
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.TensorChartSmooth
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 open DifferentialGeometry.Geometry.Curvature
@@ -59,7 +64,7 @@ private lemma chartPushedPouFun_memWkp_two_two
       (chartPushedPouFun (I := I) (M := M) g α u_h)
       (chartTargetEuclid (I := I) (M := M) α) := by
   unfold chartPushedPouFun
-  exact chartPushed_memWkp_two_of_laplacianDomain
+  exact laplacianDomain_memWkpChart_two
     (I := I) (M := M) g hu_h α
 
 private lemma chartPushedPouFun_memW1p

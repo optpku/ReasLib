@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,12 +12,8 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Pushforward.Coherence
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
-public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Additive
-public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Composition
-public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Composition.Coherence
-public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Identity
+public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction.Naturality
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

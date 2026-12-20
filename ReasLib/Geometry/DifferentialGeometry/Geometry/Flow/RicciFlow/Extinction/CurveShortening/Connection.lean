@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
@@ -186,34 +192,13 @@ theorem Field.smoothOn_inner {D : RealTimeInterval}
   exact happ.2.contDiffWithinAt
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem Field.smoothOn_const_smul (c : CurveMap M) {J : Set ℝ} (hc : c.SmoothOn (I := I) J)
+theorem Field.smoothOn_smul (c : CurveMap M) {J : Set ℝ}
     (a : ℝ → ℝ → ℝ)
     (ha : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => a p.1 p.2) (univ ×ˢ J))
     (V : c.Field (I := I)) (hV : V.SmoothOn (I := I) J) :
-    CurveMap.Field.SmoothOn (I := I) (fun x t => a x t • V x t) J := by
-  intro p hp
-  let e := trivializationAt E (TangentSpace I) (c.lift p.1 p.2)
-  have hbase : c.lift p.1 p.2 ∈ e.baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (c.lift p.1 p.2)
-  have hlift : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) I ∞ (fun q : ℝ × ℝ => c.lift q.1 q.2)
-      (univ ×ˢ J) p := hc p hp
-  have hVrep : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) ∞
-      (fun q : ℝ × ℝ =>
-        (e (⟨c.lift q.1 q.2, V q.1 q.2⟩ : TangentBundle I M)).2) (univ ×ˢ J) p :=
-    (Bundle.contMDiffWithinAt_totalSpace.mp (hV p hp)).2
-  have hsm : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) ∞
-      (fun q : ℝ × ℝ =>
-        a q.1 q.2 • (e (⟨c.lift q.1 q.2, V q.1 q.2⟩ : TangentBundle I M)).2)
-      (univ ×ˢ J) p :=
-    ((contMDiffWithinAt_iff_contDiffWithinAt.mpr (ha.contDiffWithinAt hp)).smul hVrep)
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨hlift, ?_⟩
-  refine hsm.congr_of_eventuallyEq ?_ ?_
-  · have hneigh : (fun q : ℝ × ℝ => c.lift q.1 q.2) ⁻¹' e.baseSet ∈ 𝓝[univ ×ˢ J] p :=
-      hlift.continuousWithinAt.preimage_mem_nhdsWithin (e.open_baseSet.mem_nhds hbase)
-    filter_upwards [hneigh, self_mem_nhdsWithin] with q hq _
-    exact (e.linear ℝ hq).map_smul (a q.1 q.2) (V q.1 q.2)
-  · exact (e.linear ℝ hbase).map_smul (a p.1 p.2) (V p.1 p.2)
+    CurveMap.Field.SmoothOn (I := I) (fun x t => a x t • V x t) J :=
+  ContMDiffOn.smul_bundle (b := fun p : ℝ × ℝ => c.lift p.1 p.2)
+    (contMDiffOn_iff_contDiffOn.mpr ha) hV
 
 omit [CompleteSpace E] in
 theorem Field.smoothOn_speed {D : RealTimeInterval}
@@ -246,8 +231,7 @@ theorem Field.smoothOn_unitTangent {D : RealTimeInterval}
     exact ne_of_gt (c.speed_pos g hi p.1 p.2 hp.2)
   have htan : c.unitTangent g = fun x t => (c.speed g x t)⁻¹ • c.X x t := rfl
   rw [htan]
-  exact Field.smoothOn_const_smul c hc (fun x t => (c.speed g x t)⁻¹) hinv (c.X) hX
-
+  exact Field.smoothOn_smul c (fun x t => (c.speed g x t)⁻¹) hinv (c.X) hX
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem Field.smoothOn_velocity (c : CurveMap M) {J : Set ℝ}
@@ -267,29 +251,10 @@ theorem Field.smoothOn_velocity (c : CurveMap M) {J : Set ℝ}
   congr 1
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem Field.smoothOn_sub {c : CurveMap M} {J : Set ℝ} (hc : c.SmoothOn (I := I) J)
+theorem Field.smoothOn_sub {c : CurveMap M} {J : Set ℝ}
     (V W : c.Field (I := I)) (hV : V.SmoothOn (I := I) J) (hW : W.SmoothOn (I := I) J) :
-    CurveMap.Field.SmoothOn (I := I) (fun x t => V x t - W x t) J := by
-  intro p hp
-  let e := trivializationAt E (TangentSpace I) (c.lift p.1 p.2)
-  have hbase : c.lift p.1 p.2 ∈ e.baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) (c.lift p.1 p.2)
-  have hVrep : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) ∞
-      (fun q : ℝ × ℝ => (e (⟨c.lift q.1 q.2, V q.1 q.2⟩ : TangentBundle I M)).2)
-      (univ ×ˢ J) p := (Bundle.contMDiffWithinAt_totalSpace.mp (hV p hp)).2
-  have hWrep : ContMDiffWithinAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) ∞
-      (fun q : ℝ × ℝ => (e (⟨c.lift q.1 q.2, W q.1 q.2⟩ : TangentBundle I M)).2)
-      (univ ×ˢ J) p := (Bundle.contMDiffWithinAt_totalSpace.mp (hW p hp)).2
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨hc p hp, ?_⟩
-  refine (hVrep.sub hWrep).congr_of_eventuallyEq ?_ ?_
-  · have hneigh : (fun q : ℝ × ℝ => c.lift q.1 q.2) ⁻¹' e.baseSet ∈ 𝓝[univ ×ˢ J] p :=
-      (hc p hp).continuousWithinAt.preimage_mem_nhdsWithin
-        (e.open_baseSet.mem_nhds hbase)
-    filter_upwards [hneigh, self_mem_nhdsWithin] with q hq _
-    exact (e.linear ℝ hq).map_sub (V q.1 q.2) (W q.1 q.2)
-  · exact (e.linear ℝ hbase).map_sub (V p.1 p.2) (W p.1 p.2)
-
+    CurveMap.Field.SmoothOn (I := I) (fun x t => V x t - W x t) J :=
+  ContMDiffOn.sub_bundle (b := fun p : ℝ × ℝ => c.lift p.1 p.2) hV hW
 
 omit [CompleteSpace E] in
 theorem Dt_eq_covDerivAlong (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -300,7 +265,6 @@ theorem Dt_eq_covDerivAlong (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric
 end CurveMap
 
 variable [SigmaCompactSpace M] [T2Space M]
-
 
 def connectionVariation (G : SolutionFamily (I := I) (M := M)) (J : Set ℝ)
     (t : ℝ) (p : M) (A B : TangentSpace I p) : TangentSpace I p :=
@@ -421,7 +385,6 @@ theorem rfs_csf_connection [_sigmaCompactM : SigmaCompactSpace M]
   rw [hpair, nablaRicci_last_two_symm B.family t p Z V A]
   ring
 
-
 theorem connectionVariation_tensor {D : RealTimeInterval} {a b : ℝ}
     (B : RicciBackground (I := I) (M := M) D a b) (t : ℝ) (ht : t ∈ Icc a b)
     (p : M) :
@@ -452,7 +415,6 @@ theorem connectionVariation_tensor {D : RealTimeInterval} {a b : ℝ}
     simp only [map_smul]
     exact derivWithin_fun_const_smul r
       (hasDerivWithinAt_spatialConnection B t ht p A V).differentiableWithinAt
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem chartGramOnE_sum_eq_inner
@@ -593,8 +555,6 @@ theorem Dt_eq_symmL_chart (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I
               (chartRepAtBase (I := I) (c.lift x t) (fun r => c.lift x r)
                 (fun r => V x r) t)
               (chartCurve (I := I) (c.lift x t) (fun r => c.lift x r) t)) := rfl
-
-
 
 omit [CompleteSpace E] [TopologicalSpace H] [I.Boundaryless] in
 theorem chartCoord_comp_differentiableWithinAt
@@ -894,7 +854,6 @@ theorem hasDerivWithinAt_chartChristoffel_metricFamily_fixed
   rw [hcomp'.derivWithin huniq]
   exact hcomp'
 
-
 omit [SigmaCompactSpace M] hBoundary in
 theorem hasDerivWithinAt_chartChristoffel_metricFamily_comp
     {D : RealTimeInterval} {a b : ℝ} (B : RicciBackground (I := I) (M := M) D a b)
@@ -1003,7 +962,6 @@ theorem hasDerivWithinAt_chartChristoffel_metricFamily_comp
   rw [hval] at hcomp'
   exact hcomp'
 
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [TopologicalSpace H] hBoundary in
 theorem hasDerivAt_derivWithin_slice
     (F : ℝ × ℝ → E) (x t : ℝ) {J : Set ℝ}
@@ -1091,7 +1049,6 @@ theorem hasDerivAt_derivWithin_slice
   have hval2 : derivWithin (fun v : ℝ => deriv (fun u : ℝ => F (u, v)) x) J t = D (1, 0) (0, 1) :=
     hcl.trans hderiv_eq
   rwa [hval2]
-
 
 omit [CompleteSpace E] [TopologicalSpace H] hBoundary in
 theorem hasDerivWithinAt_chartCoord_comp {P : ℝ → E} {P' : E} {J : Set ℝ} {t : ℝ}
@@ -1346,7 +1303,6 @@ theorem trivToE_connectionVariation
     hhas.congr (fun r _ => hpoint r) (hpoint t)
   rw [connectionVariation, hderiv.derivWithin huniq, trivToE_trivFromE (I := I) β hbase]
 
-
 omit [SigmaCompactSpace M] in
 theorem trivToE_connectionVariation_curveMap
     {D : RealTimeInterval} {a b s u : ℝ}
@@ -1365,8 +1321,6 @@ theorem trivToE_connectionVariation_curveMap
             ((trivializationAt E (TangentSpace I) (c.lift x t)).continuousLinearMapAt ℝ (c.lift x t) W))
       • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k :=
   trivToE_connectionVariation (I := I) (M := M) B hsu hwindow (c.lift x t) t ht A W
-
-
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 theorem chartRep_field_contDiffWithinAt
@@ -1416,8 +1370,6 @@ theorem chartRep_field_contDiffWithinAt
       (trivializationAt E (TangentSpace I) (c.lift x t) (F p)).2) (univ ×ˢ J) z :=
     contMDiffWithinAt_iff_contDiffWithinAt.mp hiff.2
   exact hcd.congr_of_eventuallyEq heq.symm (heq.symm.eq_of_nhdsWithin hzS)
-
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] hBoundary in
 theorem connectionForm_leviCivita_apply_chart
@@ -1485,7 +1437,6 @@ theorem Dx_eq_derivAlongWithin (g : ℝ → SmoothRiemannianMetric I M) (c : Cur
   exact (Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
     (I := I) hγ (c.lift x t) (mem_chart_source H (c.lift x t))).symm
 
-
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem trivToE_Dx_eq_chart
     (g : ℝ → SmoothRiemannianMetric I M) (c : CurveMap M) (V : c.Field (I := I))
@@ -1524,7 +1475,6 @@ theorem trivToE_Dx_eq_chart
   simp only [derivWithin_univ, mfderivWithin_univ]
   rw [connectionForm_leviCivita_apply_chart (I := I) (M := M) (g s) β hgood, hvel]
   rfl
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem trivToE_Dt_eq_chart
@@ -1730,7 +1680,6 @@ theorem hasDerivWithinAt_chartChristoffelContraction_metricFamily_joint
   apply Finset.sum_congr rfl
   intro j _
   ring
-
 
 omit [SigmaCompactSpace M] in
 theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
@@ -2614,7 +2563,7 @@ theorem Field.smoothOn_Ds {D : RealTimeInterval}
     (Field.smoothOn_speed g hG hJ c hc hi).inv
       (fun p hp => (c.speed_pos g hi p.1 p.2 hp.2).ne')
   change Field.SmoothOn (fun x t => (c.speed g x t)⁻¹ • c.Dx g V x t) J
-  exact Field.smoothOn_const_smul c hc (fun x t => (c.speed g x t)⁻¹) hinv
+  exact Field.smoothOn_smul c (fun x t => (c.speed g x t)⁻¹) hinv
     (c.Dx g V) (Field.smoothOn_Dx g hG hJ hJun c hc V hV)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
@@ -2651,7 +2600,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M]
 variable [hBoundary : I.Boundaryless] {D : RealTimeInterval} {a b s u : ℝ}
 include hBoundary
-
 
 omit [SigmaCompactSpace M] in
 theorem connectionVariation_congr_set

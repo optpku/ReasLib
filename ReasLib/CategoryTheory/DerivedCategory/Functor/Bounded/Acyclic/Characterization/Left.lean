@@ -2,12 +2,22 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Comparison
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.LeftDerived.Properties
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Basic
+public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded.Refinement
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.FullSubcategory.Comparison
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor.Localization
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor.Homology
+public import ReasLib.CategoryTheory.Functor.Derived.AcyclicClass.BoundedAbove
+public import ReasLib.CategoryTheory.Functor.Derived.AcyclicClass.BoundedBelow
+public import ReasLib.CategoryTheory.Functor.Derived.Total.Triangulated
+public import Mathlib.CategoryTheory.Abelian.LeftDerived
 
 /-!
 # Vanishing characterizations of left-acyclic objects

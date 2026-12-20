@@ -2,11 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.FormalSpectrum.StructureSheaf
+public import Mathlib.AlgebraicGeometry.Spec
+public import ReasLib.AlgebraicGeometry.LocallyTopologicallyRingedSpace
+public import ReasLib.AlgebraicGeometry.FormalSpectrum.OpenPrime
+public import ReasLib.RingTheory.Topology.Adic.Complete
 public import Mathlib.Topology.UniformSpace.Cauchy
 public import Mathlib.Topology.Algebra.Ring.Ideal
 

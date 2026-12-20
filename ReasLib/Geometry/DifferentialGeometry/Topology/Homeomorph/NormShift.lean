@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Diffeomorph.Perturbation
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothTransition
+import ReasLib.Analysis.SpecialFunctions.SmoothAbs
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
 open Set
@@ -60,11 +66,9 @@ theorem Homeomorph.isLocalDiffeomorphAt_smoothAbsNormShift
     exact (((Real.smoothAbs.contDiff ε).contDiffAt.comp y hn).sub hn).smul
       contDiffAt_const |>.contDiffWithinAt
   have hfAt := hf.contDiffAt (isClosed_singleton.isOpen_compl.mem_nhds hx)
-  have hb : ‖-fderiv ℝ f x‖ < 1 := by
-    rw [norm_neg]
-    exact (norm_fderiv_le_of_lipschitz ℝ (lipschitz_smoothAbs_norm_shift hε v)).trans_lt hv
-  have hi : IsUnit (1 + fderiv ℝ f x) := by
-    simpa only [sub_neg_eq_add] using isUnit_one_sub_of_norm_lt_one hb
+  have hi : IsUnit (1 + fderiv ℝ f x) :=
+    Ring.isUnit_one_add_of_norm_lt_one
+      ((norm_fderiv_le_of_lipschitz ℝ (lipschitz_smoothAbs_norm_shift hε v)).trans_lt hv)
   let L : E ≃L[ℝ] E := ContinuousLinearEquiv.ofUnit hi.unit
   have hL : (L : E →L[ℝ] E) = 1 + fderiv ℝ f x := hi.unit_spec
   apply

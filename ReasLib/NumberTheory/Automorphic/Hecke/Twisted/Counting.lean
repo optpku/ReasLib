@@ -1,4 +1,10 @@
-import ReasLib.MeasureTheory.Haar.MatrixUniqueness
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Constructions.Pi
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 import ReasLib.MeasureTheory.Volume.InterlacingCone
 import ReasLib.NumberTheory.Automorphic.Hecke.Twisted.FrobeniusFactors
 import ReasLib.RepresentationTheory.LocalGL.Green.CuspidalAtScalars
@@ -193,7 +199,7 @@ lemma TwistingData.index_mul_finrank_excessCond_le [CharP K T.p] (ha : a.1 + 1 =
     pieriCone, excessWeight_dotProduct_permStep, ← le_div_iff₀', inv_lt_one_iff₀,
     ↓one_lt_q, -cast_pow, -cast_npow]), Measure.real, (measure_mono (by exact fun β g j _ ↦
     ⟨(g.1 ⟨·, j⟩), g.2 j⟩)).trans
-    (((measurePreserving_flip.comp measurePreserving_curry).measure_preimage_le _).trans
+    (((MeasureTheory.measurePreserving_flip.comp MeasureTheory.measurePreserving_curry).measure_preimage_le _).trans
     ((volume_pi_pi _).trans_le (prod_le_pow_card _ _ _ fun j _ ↦ volume_sum_mem_Icc_le (show _ + _
     ≤ h⁻¹.exp * n by simp [τ]; grw [σ2 _, ← add_one_le_exp]; simp; grind))))] <;> try simp [
     relIndex, card_finsuppAntidiag_nat_eq_choose, mul_pow, mul_div_assoc, -enorm_mul, ← exp_nat_mul,

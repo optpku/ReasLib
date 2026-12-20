@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -232,8 +234,8 @@ theorem legendreTypeOn_interior_iff_fenchelConjugate
       invFun := fun y => ⟨gradStar y.1, hmapsStar y.1 y.2⟩
       left_inv := fun x => Subtype.ext (hinv x.1 x.2)
       right_inv := fun y => Subtype.ext (hinvStar y.1 y.2)
-      continuous_toFun := hcont.restrict.subtype_mk fun x => hmaps x.1 x.2
-      continuous_invFun := hcontStar.restrict.subtype_mk fun y => hmapsStar y.1 y.2 }
+      continuous_toFun := hcont.domRestrict.subtype_mk fun x => hmaps x.1 x.2
+      continuous_invFun := hcontStar.domRestrict.subtype_mk fun y => hmapsStar y.1 y.2 }
   refine ⟨L, L.image_eq.trans himage, fun _ _ => rfl,
     LStar, LStar.image_eq.trans himageStar, ?_, grad, gradStar, rfl, rfl,
     hgrad, huniq, hgradStar, huniqStar, homeo, fun _ => rfl, fun _ => rfl⟩

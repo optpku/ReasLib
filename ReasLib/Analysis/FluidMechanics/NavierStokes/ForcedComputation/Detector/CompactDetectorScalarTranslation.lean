@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/CompactDetectorScalarTranslation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.CompactDetectorCenter
 
@@ -91,7 +95,7 @@ theorem integral_translated {f : Plane → ℝ} (hf : ContDiff ℝ ∞ f)
       rw [integral_const_mul]
       change δ j * (∫ x in Icc (0 : Plane) (fun _ => 1),
         fderiv ℝ g x (PlanarHamiltonian.basis j)) = 0
-      rw [integral_planar_periodic_derivative hg hpg j, mul_zero]
+      rw [hpg.integral_fderiv_eq_zero (hg.of_le (by simp)) j, mul_zero]
     · intro j _
       exact ((spatialD_smooth j hg).continuous.const_mul _).integrableOn_Icc
   have hm (s : ℝ) : HasDerivAt (scalarMass W) 0 s := by

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.SmoothCutoff
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
 
 
@@ -53,23 +60,14 @@ lemma exists_manifold_cutoff_one_on_tsupport_pou
       (∀ x ∈ tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
         I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ), η x = 1) ∧
       tsupport η ⊆ K := by
-  classical
-  set s : Set M := interior K with hs_def
-  set t : Set M := tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
-    I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) with ht_def
-  have hs_open : IsOpen s := isOpen_interior
-  have ht_closed : IsClosed t := isClosed_tsupport _
-  have htls : t ⊆ s := h_tsupp_in_int_K
-  rcases exists_contMDiff_support_eq_eq_one_iff (I := I) (n := (⊤ : ℕ∞))
-      hs_open ht_closed htls with
-    ⟨η, hη_smooth, hη_range, hη_support, hη_one_iff⟩
-  refine ⟨η, hη_smooth, hη_range, hη_support, ?_, ?_⟩
-  · intro x hx
-    exact (hη_one_iff x).mp hx
-  · have h_closed_K : IsClosed K := hK_compact.isClosed
-    change closure (Function.support η) ⊆ K
-    rw [hη_support]
-    exact (closure_mono interior_subset).trans h_closed_K.closure_subset
+  have hc := hK_compact.of_isClosed_subset (isClosed_tsupport _)
+    (h_tsupp_in_int_K.trans interior_subset)
+  obtain ⟨η, hd, hr, hs, ho⟩ :=
+    SmoothCutoff.exists_contMDiff_support_eq_one_near I hc isOpen_interior h_tsupp_in_int_K
+  refine ⟨η, hd, hr, hs, fun x hx ↦ ?_, ?_⟩
+  · exact interior_subset (s := {y | η y = 1}) (ho hx)
+  · rw [tsupport, hs]
+    exact closure_minimal interior_subset hK_compact.isClosed
 
 def chartCutoffEuclidean (α : M) (η_M : M → ℝ) : EuclN → ℝ := by
   classical
@@ -354,188 +352,6 @@ lemma exists_grad_bound_etaEuclid [I.Boundaryless] (α : M) (η_M : M → ℝ)
   have hf_compact : HasCompactSupport f :=
     hasCompactSupport_etaEuclid (I := I) (M := M) α η_M hη_compact h_tsupp_chart
   exact exists_grad_bound_of_compactSupport_smooth hf_smooth hf_compact
-
-theorem exists_strict_strong_support_approx
-    [I.Boundaryless] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞))
-    (α : M) :
-    ∃ K_α : Set M, IsCompact K_α ∧ K_α ⊆ (chartAt H α).source ∧
-      tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆ interior K_α ∧
-      ∀ {u : M → ℝ}, MemWkpChart (I := I) (M := M) 1 p u →
-        ∀ ε_per > 0,
-          ∃ χ : EuclN → ℝ,
-            ContDiff ℝ (⊤ : ℕ∞) χ ∧ HasCompactSupport χ ∧
-            tsupport χ ⊆
-              (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' K_α ∧
-            DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-              (d := Module.finrank ℝ E) 1 p
-              (fun y => chartPushed (I := I) (M := M)
-                  (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u y - χ y)
-              (chartTargetEuclid (I := I) (M := M) α) ≤
-              ENNReal.ofReal ε_per := by
-  classical
-  obtain ⟨K_α, hK_compact, hK_chart, h_tsupp_in_int_K⟩ :=
-    exists_compact_neighborhood_of_tsupport_pou (I := I) (M := M) α
-  obtain ⟨η_M, hη_smooth_M, hη_range_M, hη_support_eq, hη_one_M, hη_tsupp_chart_K⟩ :=
-    exists_manifold_cutoff_one_on_tsupport_pou (I := I) (M := M) α hK_compact
-      h_tsupp_in_int_K
-  have hη_tsupp_chart_α : tsupport η_M ⊆ (chartAt H α).source :=
-    hη_tsupp_chart_K.trans hK_chart
-  have hη_compact_M : HasCompactSupport η_M :=
-    hK_compact.of_isClosed_subset (isClosed_tsupport _) hη_tsupp_chart_K
-  set ηE : EuclN → ℝ := chartCutoffEuclidean (I := I) (M := M) α η_M with hηE_def
-  have hηE_smooth : ContDiff ℝ (⊤ : ℕ∞) ηE :=
-    contDiff_etaEuclid (I := I) (M := M) α η_M hη_smooth_M hη_compact_M hη_tsupp_chart_α
-  have hηE_compact : HasCompactSupport ηE :=
-    hasCompactSupport_etaEuclid (I := I) (M := M) α η_M hη_compact_M hη_tsupp_chart_α
-  have hηE_range : Set.range ηE ⊆ Set.Icc (0 : ℝ) 1 :=
-    etaEuclid_range_Icc (I := I) (M := M) α η_M hη_range_M
-  have hηE_norm_one : ∀ y : EuclN, ‖ηE y‖ ≤ 1 :=
-    norm_le_one_of_range_Icc hηE_range
-  have hηE_tsupp_in_image_K : tsupport ηE ⊆
-      (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' K_α := by
-    refine subset_trans
-      (tsupport_etaEuclid_subset_chartImage (I := I) (M := M) α η_M
-        hη_compact_M hη_tsupp_chart_α) ?_
-    exact Set.image_mono hη_tsupp_chart_K
-  have hηE_one_on_pou_image :
-      ∀ y ∈ (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) ''
-        tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ),
-      ηE y = 1 := fun y hy =>
-    etaEuclid_eq_one_of_eta_eq_one (I := I) (M := M) α η_M hη_one_M hy
-  obtain ⟨Cη, _hCη_pos, hCη_grad⟩ :=
-    exists_grad_bound_etaEuclid (I := I) (M := M) α η_M
-      hη_smooth_M hη_compact_M hη_tsupp_chart_α
-  set C : ℝ := max Cη 1 with hC_def
-  have hC_one : ∀ y : EuclN, ‖ηE y‖ ≤ C :=
-    fun y => (hηE_norm_one y).trans (le_max_right _ _)
-  have hC_grad : ∀ y : EuclN, ‖fderiv ℝ ηE y‖ ≤ C :=
-    fun y => (hCη_grad y).trans (le_max_left _ _)
-  set Ωα : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩα_def
-  have hΩα_open : IsOpen Ωα := chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hC_one_on_Ωα : ∀ y ∈ Ωα, ‖ηE y‖ ≤ C := fun y _ => hC_one y
-  have hC_grad_on_Ωα : ∀ y ∈ Ωα, ‖fderiv ℝ ηE y‖ ≤ C := fun y _ => hC_grad y
-  have hC_nonneg : 0 ≤ C := le_trans zero_le_one (le_max_right _ _)
-  have hηE_iter_bound :
-      ∀ j ≤ 1, ∀ y ∈ Ωα, ‖iteratedFDeriv ℝ j ηE y‖ ≤ C := by
-    intro j hj y hy
-    interval_cases j
-    · rw [norm_iteratedFDeriv_zero]; exact hC_one_on_Ωα y hy
-    · rw [norm_iteratedFDeriv_one]; exact hC_grad_on_Ωα y hy
-  obtain ⟨K_leib, hK_leib_pos, hK_leib_bound⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_smul_smooth_bounded_le_one
-      1 (le_refl _) (d := Module.finrank ℝ E) hp_one hp_top hΩα_open hηE_smooth
-      hC_nonneg hηE_iter_bound
-  refine ⟨K_α, hK_compact, hK_chart, h_tsupp_in_int_K, ?_⟩
-  intro u hu ε_per hε_per
-  classical
-  set ε_inner : ℝ := ε_per / (K_leib + 1) with hε_inner_def
-  have hε_inner_pos : 0 < ε_inner := by
-    apply div_pos hε_per
-    linarith
-  obtain ⟨ψ, hψ_smooth, hψ_compact, hψ_support, hψ_close⟩ :=
-    exists_smooth_strong_support_approx (I := I) (M := M) hp_one hp_top hu α ε_inner
-      hε_inner_pos
-  set χ : EuclN → ℝ := fun y => ηE y * ψ y with hχ_def
-  have hχ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ := hηE_smooth.mul hψ_smooth
-  have hχ_support_in : tsupport χ ⊆ tsupport ηE := by
-    change tsupport (fun y => ηE y * ψ y) ⊆ tsupport ηE
-    refine closure_mono ?_
-    intro y hy
-    simp only [Function.mem_support, ne_eq] at hy
-    have hηE_ne : ηE y ≠ 0 := by
-      intro h0
-      apply hy
-      rw [h0]; ring
-    exact Function.mem_support.mpr hηE_ne
-  have hχ_compact : HasCompactSupport χ :=
-    hηE_compact.of_isClosed_subset (isClosed_tsupport _) hχ_support_in
-  have hχ_support_image_K : tsupport χ ⊆
-      (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' K_α :=
-    hχ_support_in.trans hηE_tsupp_in_image_K
-  refine ⟨χ, hχ_smooth, hχ_compact, hχ_support_image_K, ?_⟩
-  set f : EuclN → ℝ := chartPushed (I := I) (M := M)
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u with hf_def
-  have h_one_minus_ηE_f_zero : ∀ y ∈ Ωα, (1 - ηE y) * f y = 0 := by
-    intro y hy
-    by_cases hf_zero : f y = 0
-    · rw [hf_zero]; ring
-    · have hy_in_image : y ∈ chartImagePOUTsupport (I := I) (M := M) α := by
-        by_contra hy_off
-        apply hf_zero
-        exact chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M)
-          α u hy hy_off
-      have hy_in_image' :
-          y ∈ (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) ''
-            tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-              : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
-        unfold chartImagePOUTsupport at hy_in_image
-        rcases hy_in_image with ⟨z, ⟨x, hx_support, hxz⟩, hzy⟩
-        exact ⟨x, hx_support, by rw [← hzy, ← hxz]⟩
-      have hηEy : ηE y = 1 := hηE_one_on_pou_image y hy_in_image'
-      rw [hηEy]; ring
-  have h_decomp : ∀ y ∈ Ωα, f y - χ y = ηE y * (f y - ψ y) := by
-    intro y hy
-    have h0 : (1 - ηE y) * f y = 0 := h_one_minus_ηE_f_zero y hy
-    change f y - ηE y * ψ y = ηE y * (f y - ψ y)
-    have : f y - ηE y * ψ y = ηE y * (f y - ψ y) + (1 - ηE y) * f y := by ring
-    rw [this, h0, add_zero]
-  have h_target_meas : MeasurableSet Ωα := hΩα_open.measurableSet
-  have h_diff_eq : (fun y => f y - χ y) =ᵐ[volume.restrict Ωα]
-      (fun y => ηE y * (f y - ψ y)) := by
-    refine (ae_restrict_iff' h_target_meas).mpr ?_
-    refine Filter.Eventually.of_forall ?_
-    intro y hy
-    exact h_decomp y hy
-  have h_norm_eq :
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-        (d := Module.finrank ℝ E) 1 p (fun y => f y - χ y) Ωα =
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-        (d := Module.finrank ℝ E) 1 p (fun y => ηE y * (f y - ψ y)) Ωα :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_congr_ae
-      (d := Module.finrank ℝ E) hp_one hΩα_open h_diff_eq
-  have hf_mem :
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := Module.finrank ℝ E) 1 p f Ωα := hu α
-  have hψ_mem :
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := Module.finrank ℝ E) 1 p ψ Ωα :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_of_smooth_compactSupport
-      (d := Module.finrank ℝ E) hΩα_open hψ_smooth hψ_compact hψ_support hp_one 1
-  have hfψ_mem :
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := Module.finrank ℝ E) 1 p (fun y => f y - ψ y) Ωα :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.sub
-      (d := Module.finrank ℝ E) hp_one hΩα_open hf_mem hψ_mem
-  have h_leib_bound :
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-        (d := Module.finrank ℝ E) 1 p (fun y => ηE y * (f y - ψ y)) Ωα ≤
-      ENNReal.ofReal K_leib *
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-          (d := Module.finrank ℝ E) 1 p (fun y => f y - ψ y) Ωα :=
-    hK_leib_bound hfψ_mem
-  rw [h_norm_eq]
-  refine h_leib_bound.trans ?_
-  have h_step : ENNReal.ofReal K_leib *
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-        (d := Module.finrank ℝ E) 1 p (fun y => f y - ψ y) Ωα ≤
-      ENNReal.ofReal K_leib * ENNReal.ofReal ε_inner := by
-    exact mul_le_mul_of_nonneg_left hψ_close (by simp : (0 : ℝ≥0∞) ≤ ENNReal.ofReal K_leib)
-  refine h_step.trans ?_
-  have hK_leib_nn : 0 ≤ K_leib := hK_leib_pos.le
-  have hε_inner_nn : 0 ≤ ε_inner := hε_inner_pos.le
-  rw [← ENNReal.ofReal_mul hK_leib_nn]
-  apply ENNReal.ofReal_le_ofReal
-  rw [hε_inner_def]
-  rw [mul_div_assoc']
-  have hK1_pos : 0 < K_leib + 1 := by linarith
-  rw [div_le_iff₀ hK1_pos]
-  have : K_leib * ε_per ≤ (K_leib + 1) * ε_per := by
-    refine mul_le_mul_of_nonneg_right ?_ hε_per.le
-    linarith
-  linarith
 
 end Chart
 end Sobolev

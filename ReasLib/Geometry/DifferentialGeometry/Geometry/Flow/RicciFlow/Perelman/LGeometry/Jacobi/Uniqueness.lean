@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.Connected
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Regularized
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
@@ -367,7 +374,6 @@ theorem lRegularizedJacobi_unique
     (TotalSpace.mk' E (alpha s) (Y s), TotalSpace.mk' E (alpha s) (P s))
   let zb : Real → TangentBundle I M × TangentBundle I M := fun s ↦
     (TotalSpace.mk' E (alpha s) (Y' s), TotalSpace.mk' E (alpha s) (P' s))
-  let U : Set Real := {s | za s = zb s} ∩ J
   have halpha : ContinuousOn alpha J := by
     intro s hs
     exact (hY s hs).1.continuousAt.continuousWithinAt
@@ -399,10 +405,13 @@ theorem lRegularizedJacobi_unique
     · apply sectionAlongCurve_continuousOn_totalSpace (I := I) alpha P' halpha
       intro s hs
       simpa only [P'] using hPgerm Y' hY' s hs
-  have hUopen : IsOpen U := by
-    rw [isOpen_iff_mem_nhds]
-    intro s hs
-    have hsJ : s ∈ J := hs.2
+  have hstate : za s0 = zb s0 := by
+    apply Prod.ext
+    · exact TotalSpace.mk_inj.mpr h0
+    · exact TotalSpace.mk_inj.mpr (by simpa only [P, P'] using hD0)
+  have heq : EqOn za zb J := by
+    refine hJconn.eqOn_of_eventuallyEq hza hzb hs0 hstate ?_
+    intro s hsJ h
     let x0 := alpha s
     have hsrcs : alpha s ∈ (chartAt H x0).source := by
       exact mem_chart_source H (alpha s)
@@ -466,18 +475,17 @@ theorem lRegularizedJacobi_unique
             exact (hY' q hq).1)
           (hvel r (hsubJ hr)) (hY' r (hsubJ hr))
     have hYs : Y s = Y' s :=
-      TotalSpace.mk_inj.mp (congrArg Prod.fst hs.1)
+      TotalSpace.mk_inj.mp (congrArg Prod.fst h)
     have hPs : P s = P' s :=
-      TotalSpace.mk_inj.mp (congrArg Prod.snd hs.1)
+      TotalSpace.mk_inj.mp (congrArg Prod.snd h)
     have hzs : z s = z' s := by
       apply Prod.ext
       · simp only [z, z', y, y', chartRepAtBase_apply, hYs]
       · simp only [z, z', p, p', chartRepAtBase_apply, hPs]
     have heq : Set.EqOn z z' (Ioo c d) :=
       linearODE_unique_on_Ioo hscd hC hz hz' hzs
-    apply Filter.mem_of_superset (isOpen_Ioo.mem_nhds hscd)
-    intro r hr
-    refine ⟨?_, hsubJ hr⟩
+    refine Filter.EventuallyEq.filter_mono ?_ nhdsWithin_le_nhds
+    filter_upwards [isOpen_Ioo.mem_nhds hscd] with r hr
     have hbase : alpha r ∈
         (trivializationAt E (TangentSpace I) x0).baseSet := by
       rw [TangentBundle.trivializationAt_baseSet]
@@ -496,41 +504,8 @@ theorem lRegularizedJacobi_unique
     apply Prod.ext
     · exact TotalSpace.mk_inj.mpr hYr
     · exact TotalSpace.mk_inj.mpr hPr
-  have hclosed : closure U ∩ J ⊆ U := by
-    change closure ({s | za s = zb s} ∩ J) ∩ J ⊆ {s | za s = zb s} ∩ J
-    rw [inter_comm (closure ({s | za s = zb s} ∩ J)) J,
-      ← Subtype.image_preimage_val J (closure ({s | za s = zb s} ∩ J)),
-      inter_comm {s | za s = zb s} J,
-      ← Subtype.image_preimage_val J {s | za s = zb s},
-      image_subset_image_iff Subtype.val_injective, preimage_ofPred_eq]
-    intro s hs
-    rw [mem_preimage, ← closure_subtype] at hs
-    revert hs s
-    apply IsClosed.closure_subset (isClosed_eq _ _)
-    · rw [continuous_iff_continuousAt]
-      rintro ⟨s, hs⟩
-      have hza_at : ContinuousAt za s :=
-        (hza s hs).continuousAt (hJopen.mem_nhds hs)
-      apply ContinuousAt.comp'
-      · simpa using hza_at
-      · exact continuousAt_subtype_val
-    · rw [continuous_iff_continuousAt]
-      rintro ⟨s, hs⟩
-      have hzb_at : ContinuousAt zb s :=
-        (hzb s hs).continuousAt (hJopen.mem_nhds hs)
-      apply ContinuousAt.comp'
-      · simpa using hzb_at
-      · exact continuousAt_subtype_val
-  have hstate : za s0 = zb s0 := by
-    apply Prod.ext
-    · exact TotalSpace.mk_inj.mpr h0
-    · exact TotalSpace.mk_inj.mpr (by simpa only [P, P'] using hD0)
-  have hsub : J ⊆ U := by
-    apply hJconn.subset_of_closure_inter_subset hUopen
-    · exact ⟨s0, ⟨hs0, hstate, hs0⟩⟩
-    · exact hclosed
   intro s hs
-  exact TotalSpace.mk_inj.mp (congrArg Prod.fst (hsub hs).1)
+  exact TotalSpace.mk_inj.mp (congrArg Prod.fst (heq hs))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

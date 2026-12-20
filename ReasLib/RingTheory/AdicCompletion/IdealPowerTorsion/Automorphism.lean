@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.RingTheory.AdicCompletion.IdealPowerTorsion.Action
-public import ReasLib.Algebra.Module.Injective.MaximalIdeal
-public import ReasLib.Algebra.Module.MatlisDuality.Completion
+public import ReasLib.Algebra.Module.IdealPower.Directed
+public import ReasLib.Algebra.Module.Injective.KernelAnnihilator
+public import ReasLib.RingTheory.LocalRing.Quotient
+public import ReasLib.Algebra.Module.Reflexive.Relative
 
 /-!
 # Completion units acting on ideal-power torsion

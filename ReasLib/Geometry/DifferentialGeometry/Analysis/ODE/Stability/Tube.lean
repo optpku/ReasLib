@@ -1,8 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.ODE.Gronwall
+import ReasLib.Analysis.ODE.Gronwall.Interval
 import Mathlib.Topology.Order.Compact
 
 set_option autoImplicit false
@@ -117,38 +123,7 @@ theorem tendsto_gronwallBound_zero_zero (L T : ℝ) :
     Tendsto
       (fun z : ℝ × ℝ => gronwallBound z.1 L z.2 T)
       (𝓝 (0, 0)) (𝓝 0) := by
-  have hcont : Continuous (fun z : ℝ × ℝ => gronwallBound z.1 L z.2 T) := by
-    by_cases hL : L = 0
-    · subst L
-      simp only [gronwallBound_K0]
-      fun_prop
-    · simp only [gronwallBound_of_K_ne_0 hL]
-      fun_prop
-  have hzero : ContinuousAt
-      (fun z : ℝ × ℝ => gronwallBound z.1 L z.2 T) (0, 0) :=
-    hcont.continuousAt
-  simpa only [gronwallBound_ε0_δ0] using hzero.tendsto
-
-private theorem exists_pos_gronwallBound_lt
-    (L T R : ℝ) (hR : 0 < R) :
-    ∃ θ : ℝ, 0 < θ ∧ θ < R ∧ gronwallBound θ L θ T < R := by
-  let e : ℕ → ℝ := fun n => 1 / (n + 1 : ℝ)
-  have he : Tendsto e atTop (𝓝 0) := by
-    simpa [e] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
-  have hePair : Tendsto (fun n => (e n, e n)) atTop (𝓝 (0, 0)) :=
-    he.prodMk_nhds he
-  have hbound : Tendsto (fun n => gronwallBound (e n) L (e n) T) atTop (𝓝 0) :=
-    (tendsto_gronwallBound_zero_zero L T).comp hePair
-  have hev :=
-    (Metric.tendsto_nhds.mp hbound R hR).and
-      (Metric.tendsto_nhds.mp he R hR)
-  obtain ⟨n, hnBound, hnSmall⟩ := hev.exists
-  have hen : 0 < e n := by
-    dsimp [e]
-    positivity
-  refine ⟨e n, hen, ?_, ?_⟩
-  · simpa [Real.dist_eq, abs_of_pos hen] using hnSmall
-  · exact (le_abs_self _).trans_lt (by simpa [Real.dist_eq] using hnBound)
+  exact gronwallBound_tendsto_zero L T
 
 theorem integralCurve_tendstoUniformlyOn_of_limit_tube
     {ι P X : Type*} {l : Filter ι}

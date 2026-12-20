@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.MasterInequalityNonSmooth
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.DifferenceQuotient.WeakDerivativeBound
@@ -20,26 +27,6 @@ private lemma sq_le_finset_sum_sq
     (f i x)^2 ≤ ∑ l : Fin n, (f l x)^2 :=
   Finset.single_le_sum (f := fun l => (f l x)^2)
     (fun _ _ => sq_nonneg _) (Finset.mem_univ i)
-
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} [MeasurableSpace α] (μ : Measure α) (f : α → ℝ)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-  classical
-  have h2_ne_zero : (2 : ℝ≥0∞) ≠ 0 := by norm_num
-  have h2_ne_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) h2_ne_zero h2_ne_top hf]
-  have h2_toReal : ((2 : ℝ≥0∞)).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-  rw [h2_toReal]
-  have h_inner_eq : ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
-      ∫⁻ x, (‖f x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    refine lintegral_congr_ae ?_
-    filter_upwards with x
-    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-  rw [h_inner_eq]
-  rw [← ENNReal.rpow_natCast _ 2]
-  rw [← ENNReal.rpow_mul]
-  norm_num
 
 private lemma lintegral_ofReal_eq_ofReal_integral
     {α : Type*} [MeasurableSpace α] {μ : Measure α}
@@ -79,38 +66,10 @@ private lemma sq_eLpNorm_two_le_of_integral_sum_sq_le
       ∫⁻ x, ENNReal.ofReal (∑ l : Fin n, (f l x)^2) ∂μ =
         ENNReal.ofReal (∫ x, ∑ l : Fin n, (f l x)^2 ∂μ) :=
     lintegral_ofReal_eq_ofReal_integral h_sum_int h_sum_nn
-  rw [sq_eLpNorm_two_eq_lintegral_enorm_sq μ (f i) hfi]
+  rw [eLpNorm_two_pow_two (f := (f i)) hfi]
   refine h_lint_le.trans ?_
   rw [h_sum_int_eq]
   exact ENNReal.ofReal_le_ofReal h_sum_le
-
-private lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
-    x ≤ y ^ ((1 : ℝ) / 2) := by
-  have h_xpow : x = (x^ 2) ^ ((1 : ℝ) / 2) := by
-    rw [← ENNReal.rpow_natCast x 2]
-    rw [← ENNReal.rpow_mul]
-    norm_num
-  conv_lhs => rw [h_xpow]
-  exact ENNReal.rpow_le_rpow h (by norm_num)
-
-private lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
-    (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt S) := by
-  rw [show S = Real.sqrt S * Real.sqrt S from (Real.mul_self_sqrt hS).symm]
-  rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
-  rw [show (ENNReal.ofReal (Real.sqrt S)) * (ENNReal.ofReal (Real.sqrt S)) =
-    (ENNReal.ofReal (Real.sqrt S))^ 2 from by ring]
-  rw [← ENNReal.rpow_natCast _ 2]
-  rw [← ENNReal.rpow_mul]
-  norm_num
-
-private lemma eLpNorm_two_le_ofReal_sqrt
-    {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : α → ℝ}
-    {S : ℝ} (hS : 0 ≤ S)
-    (h_sq : (eLpNorm f 2 μ) ^ 2 ≤ ENNReal.ofReal S) :
-    eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt S) := by
-  have h_pow := le_sqrt_of_sq_le h_sq
-  rw [sqrt_ofReal_eq_ofReal_sqrt hS] at h_pow
-  exact h_pow
 
 theorem uniform_diffQuot_bound
     (B : SmoothEllipticBilinearForm
@@ -329,7 +288,7 @@ theorem uniform_diffQuot_bound
           (d := d) k h (g_g i)) 2
           ((volume : Measure Eucl).restrict Ω'') ≤
           ENNReal.ofReal (Real.sqrt S) :=
-      eLpNorm_two_le_ofReal_sqrt hS_nn h_per_i_sq
+      ENNReal.le_ofReal_sqrt_of_sq_le hS_nn h_per_i_sq
     have hM_eq : MBound i k = Real.sqrt S := by rw [hM_bound_def, hS_def]
     rw [hM_eq]
     exact h_concl
@@ -539,6 +498,6 @@ theorem uniform_diffQuot_bound_quantitative
         (d := d) k h (g_g l)) h_sum_int i
       ((memLp_diffQuot_two (d := d) k h (hg_g_l2 i)).restrict Ω'').aestronglyMeasurable ?_
     exact h_sumInt_le_S
-  exact eLpNorm_two_le_ofReal_sqrt hS_nn h_per_i_sq
+  exact ENNReal.le_ofReal_sqrt_of_sq_le hS_nn h_per_i_sq
 
 end DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,15 +13,33 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.Topology.KrullDimension
-public import ReasLib.AlgebraicGeometry.Scheme.HigherDirectImage.AtWorstNodal
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.GlobalSections
+public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded.Refinement
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.FullSubcategory.Comparison
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Cochain
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.BoundedBelow
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Degree.InjectiveResolution
+public import ReasLib.Algebra.Homology.CochainComplex.Nat.Derived
+public import ReasLib.Algebra.Homology.Embedding.Functor
+public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
+public import ReasLib.CategoryTheory.Adjunction.BaseChange
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDegree
+public import ReasLib.AlgebraicGeometry.Scheme.TorIndependence
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CohomologyBaseChange.Comparison
+public import ReasLib.Algebra.Homology.CochainComplex.Determinant.CanonicalElement
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Subcategory
+public import ReasLib.RingTheory.PicardGroup.Invertible
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.RelativeRestriction
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Support.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PseudoCoherent
+public import ReasLib.RingTheory.RingHom.Perfect.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Derived
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.AtWorstNodal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.RationalTail
 public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.ArithmeticGenus
-public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve.Genus
 
 /-!
 # Semistable morphisms of schemes

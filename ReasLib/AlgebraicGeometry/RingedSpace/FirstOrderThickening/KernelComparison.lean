@@ -2,14 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Conormal.Map
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ScalarDescent
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.SquareZero
+public import ReasLib.CategoryTheory.Sites.LocalIsoDescent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Quotient.Module
 
 /-!
 # Kernel comparisons for first-order thickenings

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,10 @@ import ReasLib.LinearAlgebra.AffineIndependent
 import ReasLib.Optimization.IntegerProgramming.KnapsackCoverFacets
 import ReasLib.Optimization.IntegerProgramming.LastCoordinateLifting
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Topology.Algebra.Module.Equiv
+import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import Mathlib.Topology.Algebra.Module.Equiv.Pi
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
+import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import Mathlib.Data.Finset.Sort
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.Linarith

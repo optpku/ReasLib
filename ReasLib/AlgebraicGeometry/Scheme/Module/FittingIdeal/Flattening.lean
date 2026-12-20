@@ -2,15 +2,35 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.TorDimension
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KFlatResolution
+public import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntMonoidal
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Subset.Left
+public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Blowup
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.FinitePresentation
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+public import ReasLib.Algebra.Module.LocalizedModule.AtPrime
+public import Mathlib.Algebra.Module.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Locus
+public import ReasLib.AlgebraicGeometry.Scheme.StrictTransform
+import Mathlib.Algebra.Module.Torsion.PrimaryComponent
+import ReasLib.AlgebraicGeometry.PrimeSpectrum.Notation
+import ReasLib.RingTheory.Flatness.LocallyFree.Finite
+import ReasLib.RingTheory.Ideal.Principal
+import ReasLib.RingTheory.ReesAlgebra.BlowupChart.Localization
 
 /-!
 # Flattening by a Fitting-ideal blowup

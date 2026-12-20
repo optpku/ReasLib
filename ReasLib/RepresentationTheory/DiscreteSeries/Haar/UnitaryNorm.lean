@@ -1,4 +1,10 @@
-import ReasLib.Analysis.Matrix.HuaIntegral
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.PrincipalMinor
+import ReasLib.GroupTheory.Unitary.HermitianForm
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -53,3 +59,18 @@ lemma U.norm_inv : ‖g⁻¹.1.1‖ = ‖g.1.1‖ := by simp [↓coe_inv IsHermI
 
 lemma U.one_le_norm [Nonempty n] : 1 ≤ ‖g.1.1‖ := by
   simpa [← pow_two, ↓norm_inv] using norm_mul_le g⁻¹.1.1 g
+
+open Matrix ComplexConjugate
+
+variable {ε : n → ℤˣ} (g : USign ε) {p} [@DecidablePred n p]
+
+/-- For g in U(diag ε), each principal minor of g⁻¹ is the complex conjugate of the same
+principal minor of g. -/
+lemma U.principalMinor_coe_inv : principalMinor ↑g⁻¹ p = conj
+  (principalMinor g.1.1 p) := by rw [coe_inv, principalMinor_mul, principalMinor_mul, mul_right_comm,
+  ← principalMinor_mul] <;> simp [↓signMatrix_mul_self, signMatrix, diagonal] <;> lia
+
+/-- For g in U(diag ε), the principal minor on the complement of p is det g times the conjugate
+of the principal minor on p. -/
+lemma U.principalMinor_compl : principalMinor g.1.1 (¬p ·) = g.1.1.det * conj (principalMinor g.1.1 p) := by
+  simp [↓← principalMinor_coe_inv, jacobi_complementary_minor, g.1.det_ne_zero, field]

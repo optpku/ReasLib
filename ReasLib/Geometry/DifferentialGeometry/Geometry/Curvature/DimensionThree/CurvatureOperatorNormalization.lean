@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.LeastEigenvalue
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
@@ -7,23 +14,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.QuadraticContrac
 set_option autoImplicit false
 
 noncomputable section
-
-namespace Matrix
-
-def secondElementarySymmetric {n : Type*} [Fintype n]
-    (A : Matrix n n Real) : Real :=
-  (A.trace ^ 2 - (A * A).trace) / 2
-
-theorem adjugate_fin_three_eq_sq_sub_trace_smul_add_secondElementarySymmetric
-    (A : Matrix (Fin 3) (Fin 3) Real) :
-    A.adjugate = A * A - A.trace • A + A.secondElementarySymmetric • 1 := by
-  rw [Matrix.adjugate_fin_three]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [secondElementarySymmetric, Matrix.trace, Matrix.diag, Matrix.mul_apply,
-      Fin.sum_univ_succ] <;> ring
-
-end Matrix
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
@@ -96,7 +86,7 @@ theorem traceNormalizedCurvatureOperatorMatrixAt_eigenvalues
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
     (traceNormalizedCurvatureOperatorMatrixAt_isHermitian (I := I) x basis A).eigenvalues₀ =
       (2 : Real) • orderedSectionalCurvaturesAt (I := I) x basis A := by
-  exact DifferentialGeometry.Analysis.Convex.eigenvalues₀_smul_of_nonneg
+  exact Matrix.IsHermitian.eigenvalues₀_smul_of_nonneg
     (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A) (by norm_num)
     (traceNormalizedCurvatureOperatorMatrixAt_isHermitian (I := I) x basis A)
 
@@ -212,19 +202,8 @@ theorem curvatureOperatorReaction3_traceNormalizedCurvatureOperatorMatrix3
     (A : Matrix (Fin 3) (Fin 3) Real) :
     curvatureOperatorReaction3 (traceNormalizedCurvatureOperatorMatrix3 A) =
       (2 : Real) • hamiltonIveyMatrixReaction A := by
-  calc
-    curvatureOperatorReaction3 (traceNormalizedCurvatureOperatorMatrix3 A) =
-        (4 : Real) • curvatureOperatorReaction3 A := by
-      unfold curvatureOperatorReaction3 traceNormalizedCurvatureOperatorMatrix3
-      rw [Matrix.adjugate_smul, Matrix.smul_mul, Matrix.mul_smul]
-      norm_num [smul_add, smul_smul]
-    _ = (2 : Real) • hamiltonIveyMatrixReaction A := by
-      have hham : hamiltonIveyMatrixReaction A =
-          (2 : Real) • curvatureOperatorReaction3 A := by
-        unfold hamiltonIveyMatrixReaction curvatureOperatorReaction3
-        norm_num [two_smul]
-      rw [hham]
-      norm_num [smul_smul]
+  rw [traceNormalizedCurvatureOperatorMatrix3, curvatureOperatorReaction3_smul,
+    hamiltonIveyMatrixReaction, smul_smul, sq]
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 
@@ -233,6 +212,22 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Dim3Reaction
 open DifferentialGeometry.PDE.RicciFlow
 open scoped BigOperators
+
+def curvatureOperatorMatrixOfRicci (R : Fin 3 → Fin 3 → ℝ) :
+    Matrix (Fin 3) (Fin 3) ℝ :=
+  fun i j => rm R (bivectorIndex3 i).1 (bivectorIndex3 i).2 (bivectorIndex3 j).2 (bivectorIndex3 j).1
+
+lemma curvatureOperatorReactionMatrix_eq_hamiltonIveyMatrixReaction
+    (R : Fin 3 → Fin 3 → ℝ) (hR : ∀ i j, R i j = R j i) :
+    (fun i j : Fin 3 => -2 * Bsharp R (bivectorIndex3 i).1 (bivectorIndex3 i).2
+        (bivectorIndex3 j).2 (bivectorIndex3 j).1) =
+      hamiltonIveyMatrixReaction (curvatureOperatorMatrixOfRicci R) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Bsharp, Bt, rm, curvatureOperatorMatrixOfRicci, hamiltonIveyMatrixReaction, curvatureOperatorReaction3, Matrix.mul_apply,
+      Matrix.adjugate_apply, bivectorIndex3, kd, sc, Fin.sum_univ_three,
+      Matrix.det_fin_three, Matrix.updateRow_apply,
+      hR] <;> ring
 
 theorem curvatureOperatorReaction3_apply_eq_negative_b_comp
     (R : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)

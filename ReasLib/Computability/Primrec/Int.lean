@@ -2,8 +2,13 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
+Source: https://github.com/openai/math
 -/
 
+/-
+The integer encoding equations are adapted from the OpenAI Navier–Stokes
+formalization at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0).
+-/
 module
 
 public import Mathlib.Computability.Primrec.Basic
@@ -19,6 +24,25 @@ integer operations derived from it, and a basic primitive-recursive list family.
 -/
 
 @[expose] public section
+
+/-- Integer encoding records a nonnegative sign by an even code. -/
+theorem Encodable.encode_int_ofNat (n : ℕ) :
+    Encodable.encode (Int.ofNat n) = 2 * n := rfl
+
+/-- Integer encoding records a negative sign by an odd code. -/
+theorem Encodable.encode_int_negSucc (n : ℕ) :
+    Encodable.encode (Int.negSucc n) = 2 * n + 1 := rfl
+
+/-- Decode an integer from the parity and quotient of its code. -/
+theorem Denumerable.ofNat_int_eq (n : ℕ) : Denumerable.ofNat ℤ n =
+    if n % 2 = 0 then Int.ofNat (n / 2) else Int.negSucc (n / 2) := by
+  apply Encodable.encode_injective
+  rw [Denumerable.encode_ofNat]
+  split_ifs with hn
+  · rw [Encodable.encode_int_ofNat]
+    omega
+  · rw [Encodable.encode_int_negSucc]
+    omega
 
 namespace Int
 

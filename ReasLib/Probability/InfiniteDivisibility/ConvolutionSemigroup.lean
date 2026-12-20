@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -42,7 +43,7 @@ theorem exists_convolutionSemigroup_unitTime
     if n = 0 then diracProba 0 else Classical.choose (hμ.exists_root n.toPNat')
   have hρpow : ∀ᶠ n : ℕ in atTop, ρ n ^ n = μ := by
     filter_upwards [eventually_gt_atTop 0] with n hn
-    simpa only [ρ, if_neg hn.ne', PNat.toPNat'_coe hn] using
+    simpa only [ρ, ite_eq_right hn.ne', PNat.toPNat'_coe hn] using
       Classical.choose_spec (hμ.exists_root n.toPNat')
   have hφs : ∀ n : ℕ, IsCFP (charFun (ρ n : Measure ℝ)) :=
     fun n ↦ isCFP_charFun (ρ n)
@@ -66,7 +67,7 @@ theorem exists_convolutionSemigroup_unitTime
     · subst t
       funext x
       simp [ν, MeasureTheory.diracProba, MeasureTheory.charFun_dirac]
-    · simpa only [ν, dif_neg ht] using Classical.choose_spec (hscaled t ht)
+    · simpa only [ν, dite_eq_right ht] using Classical.choose_spec (hscaled t ht)
   refine ⟨ν, ⟨?_⟩, ?_⟩
   · intro s t
     apply ProbabilityMeasure.toMeasure_injective

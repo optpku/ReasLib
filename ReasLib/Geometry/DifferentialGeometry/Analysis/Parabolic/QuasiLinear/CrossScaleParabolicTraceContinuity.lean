@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTraceEnergy
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regularity.DominatedConvergence
 
@@ -29,24 +35,5 @@ private theorem coeffFun_sq_le_initial_add_integral_norm (hT : 0 < T)
     ∫ s in (0 : ℝ)..t, u.energyIntegrand i s ≤ ‖∫ s in (0 : ℝ)..t, u.energyIntegrand i s‖ := Real.le_norm_self _
     _ ≤ ∫ s in Ioc (0 : ℝ) T, ‖u.energyIntegrand i s‖ :=
       u.norm_intervalIntegral_energyIntegrand_le hT i ht
-
-theorem continuousOn_repr : ContinuousOn u.repr (Icc 0 T) := by
-  rcases lt_or_ge 0 T with hT | hT
-  swap
-  · exact (subsingleton_Icc_of_ge hT).continuousOn _
-  have hzero : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT.le⟩
-  refine TensorHs.continuousOn_of_coeff_of_summable_bound
-    (f := u.repr) (σ := a + 1) (K := Icc (0 : ℝ) T)
-    (B := fun i => tensorSobolevWeight (I := I) (M := M) i (a + 1) *
-      (u.coeffFun i 0) ^ 2 + ∫ τ in Ioc 0 T, ‖u.energyIntegrand i τ‖) ?_ ?_ ?_
-  · intro i
-    refine (u.continuousOn_coeffFun i).congr ?_
-    intro t ht
-    exact u.repr_coeff hT ht i
-  · exact (u.summable_coeffFun_sq hT hzero).add
-      (u.summable_integral_norm_energyIntegrand ⟨hT.le, le_rfl⟩)
-  · intro t ht i
-    rw [u.repr_coeff hT ht i]
-    exact u.coeffFun_sq_le_initial_add_integral_norm hT i ht
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleField

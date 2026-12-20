@@ -2,17 +2,33 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
-public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections.Proper
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Curve.Degree
+public import Mathlib.AlgebraicGeometry.Geometrically.Connected
+public import Mathlib.AlgebraicGeometry.Geometrically.Integral
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.ClosedPoints
-public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Point
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
+public import ReasLib.AlgebraicGeometry.Scheme.CohenMacaulay
+public import ReasLib.RingTheory.LocalProperty
+public import ReasLib.RingTheory.Catenary.FiniteType
 
 /-!
 # Degrees of global-sections fields

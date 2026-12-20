@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.LinearTransport
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
 
@@ -11,6 +17,7 @@ private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 variable {ι : Type*} [Fintype ι]
 
+set_option maxHeartbeats 300000 in
 def parameterDerivativeDuhamelForcing
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
     {T : ℝ} (hT : 0 < T)
@@ -36,6 +43,7 @@ def parameterDerivativeDuhamelForcing
     D.compLpL 2 (timeMeasure T) F +
       (D.comp L₁ - L₀.comp Dh).compLpL 2 (timeMeasure T) U
 
+set_option maxHeartbeats 300000 in
 theorem parameterDerivative_duhamel_vector_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
     {T : ℝ} (hT : 0 < T)

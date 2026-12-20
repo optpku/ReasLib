@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSpace.Transport
 import Mathlib.MeasureTheory.Measure.OpenPos
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedDerivativeNorm
@@ -5,6 +12,12 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevSca
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleIteratedDifferentiation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Inclusion
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ContinuousRepresentative
+
+-- These identities use the spectral coordinates only. Keep the underlying construction
+-- of the resolvent folded when comparing inclusions at equal Sobolev exponents.
+attribute [local irreducible]
+  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorResolventL2
+  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorH1ComplToTensorL2
 
 noncomputable section
 open MeasureTheory Set Filter
@@ -418,16 +431,10 @@ private theorem compLpL_eq_of_injective_commutation
     (V : timeL2 X T) (U : timeL2 Z T)
     (hfield : D.compLpL 2 (timeMeasure T) (K.compLpL 2 (timeMeasure T) V) =
       J.compLpL 2 (timeMeasure T) U) : H.compLpL 2 (timeMeasure T) V = U := by
-  apply Lp.ext
-  filter_upwards [H.coeFn_compLpL V,
-    D.coeFn_compLpL (K.compLpL 2 (timeMeasure T) V), K.coeFn_compLpL V,
-    J.coeFn_compLpL U] with t hH hD hK hJU
-  rw [hH]
-  apply hJ
-  have heq : D (K (V t)) = J (U t) := by
-    rw [← hK, ← hD, hfield, hJU]
-  have hc := DFunLike.congr_fun hcomm (V t)
-  exact hc.symm.trans heq
+  apply J.compLpL_injective hJ
+  rw [← ContinuousLinearMap.compLpL_comp_apply, hcomm.symm,
+    ContinuousLinearMap.compLpL_comp_apply]
+  exact hfield
 
 private theorem iteratedDerivative_high_field_eq
     {ι : Type*} [Fintype ι]
@@ -699,33 +706,6 @@ private theorem tendsto_compLpL
       (𝓝 (A.compLpL 2 (timeMeasure T) f₀)) :=
   ((A.compLpL 2 (timeMeasure T)).continuous.tendsto f₀).comp hf
 
-private theorem compLpL_commutation
-    {X Y Z Q : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    [NormedAddCommGroup Q] [NormedSpace ℝ Q] {T : ℝ}
-    (A : X →L[ℝ] Y) (B : Y →L[ℝ] Z) (C : X →L[ℝ] Q) (D : Q →L[ℝ] Z)
-    (h : ∀ x, B (A x) = D (C x)) (f : timeL2 X T) :
-    B.compLpL 2 (timeMeasure T) (A.compLpL 2 (timeMeasure T) f) =
-      D.compLpL 2 (timeMeasure T) (C.compLpL 2 (timeMeasure T) f) := by
-  apply Lp.ext
-  filter_upwards [B.coeFn_compLpL (A.compLpL 2 (timeMeasure T) f),
-    A.coeFn_compLpL f, D.coeFn_compLpL (C.compLpL 2 (timeMeasure T) f),
-    C.coeFn_compLpL f] with t hB hA hD hC
-  rw [hB, hA, hD, hC]
-  exact h (f t)
-
-private theorem compLpL_leftInverse
-    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] {T : ℝ}
-    (A : X →L[ℝ] Y) (B : Y →L[ℝ] X) (h : ∀ x, B (A x) = x)
-    (f : timeL2 X T) :
-    B.compLpL 2 (timeMeasure T) (A.compLpL 2 (timeMeasure T) f) = f := by
-  apply Lp.ext
-  filter_upwards [B.coeFn_compLpL (A.compLpL 2 (timeMeasure T) f),
-    A.coeFn_compLpL f] with t hB hA
-  rw [hB, hA]
-  exact h (f t)
-
 private def stateProjection {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (m : ℕ) :=
   ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
@@ -785,7 +765,7 @@ private theorem projectionNormalization_compLpL
         ((stateNormalization (ι := ι) g m).compLpL 2 (timeMeasure T) x) =
       (projectionNormalization (ι := ι) g m).compLpL 2 (timeMeasure T)
         ((stateProjection (ι := ι) g m).compLpL 2 (timeMeasure T) x) := by
-  refine compLpL_commutation (T := T) (stateNormalization (ι := ι) g m)
+  refine ContinuousLinearMap.compLpL_commutation (stateNormalization (ι := ι) g m)
     (naturalStateProjection (ι := ι) g m)
     (stateProjection (ι := ι) g m) (projectionNormalization (ι := ι) g m) ?_ x
   intro y
@@ -802,7 +782,7 @@ private theorem derivativeNormalization_compLpL
         ((stateNormalization (ι := ι) g m).compLpL 2 (timeMeasure T) x) =
       (derivativeNormalization (ι := ι) g).compLpL 2 (timeMeasure T)
         ((stateDerivative (ι := ι) g m).compLpL 2 (timeMeasure T) x) := by
-  refine compLpL_commutation (T := T) (stateNormalization (ι := ι) g m)
+  refine ContinuousLinearMap.compLpL_commutation (stateNormalization (ι := ι) g m)
     (naturalStateDerivative (ι := ι) g m)
     (stateDerivative (ι := ι) g m) (derivativeNormalization (ι := ι) g) ?_ x
   intro y
@@ -818,7 +798,7 @@ private theorem stateDenormalization_compLpL
     (x : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((m : ℝ) + 3))) T) :
     (stateDenormalization (ι := ι) g m).compLpL 2 (timeMeasure T)
       ((stateNormalization (ι := ι) g m).compLpL 2 (timeMeasure T) x) = x := by
-  refine compLpL_leftInverse (T := T) (stateNormalization (ι := ι) g m)
+  refine ContinuousLinearMap.compLpL_leftInverse (stateNormalization (ι := ι) g m)
     (stateDenormalization (ι := ι) g m) ?_ x
   intro y
   apply PiLp.ext

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Counting.Diagonal
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
@@ -36,20 +42,6 @@ private noncomputable def scalarCombo
     SmoothCcTensor g 0 0 :=
   ∑ i ∈ F, c i • eigenvectorSmooth (I := I) (M := M) g 0 0 i
 
-private lemma combo_hs
-    (g : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0))
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ)
-    (σ : ℝ) (hσ : 0 ≤ σ) :
-    ccTensorToHs (I := I) (M := M) g 0 σ
-        (scalarCombo (I := I) (M := M) g F c) =
-      ∑ i ∈ F, c i •
-        tensorHsBasisVec (I := I) (M := M)
-          (g := g) (r := 0) (s := 0) σ i := by
-  rw [← ccToHsLin_apply]
-  simp only [scalarCombo, map_sum, map_smul, ccToHsLin_apply,
-    ccToHs_eigen (I := I) (M := M) g 0 hσ]
-
 omit [BoundarylessManifold I M] in
 private lemma combo_val
     (g : SmoothRiemannianMetric I M)
@@ -67,56 +59,6 @@ private lemma combo_val
   | @insert i F hi ih =>
       unfold scalarCombo at ih ⊢
       simp [hi, ih, smul_eq_mul]
-
-omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
-open scoped Classical in
-private lemma basis_sum_coeff
-    (g : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0))
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ)
-    (σ : ℝ) (i : TensorEigenIdx (I := I) (M := M) g 0 0) :
-    (∑ j ∈ F, c j •
-      tensorHsBasisVec (I := I) (M := M)
-        (g := g) (r := 0) (s := 0) σ j).coeff i =
-      if i ∈ F then c i else 0 := by
-  classical
-  induction F using Finset.induction_on with
-  | empty =>
-      simp
-  | @insert j F hj ih =>
-      rw [Finset.sum_insert hj]
-      simp only [TensorHs.add_coeff, TensorHs.smul_coeff,
-        tensorHsBasisVec_coeff]
-      by_cases hij : i = j
-      · subst i
-        rw [ih, ite_eq_right hj]
-        simp [hj]
-      · simp [hij, ih]
-
-private lemma combo_norm_sq
-    (g : SmoothRiemannianMetric I M)
-    (F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0))
-    (c : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ)
-    (σ : ℝ) (hσ : 0 ≤ σ) :
-    ‖ccTensorToHs (I := I) (M := M) g 0 σ
-        (scalarCombo (I := I) (M := M) g F c)‖ ^ 2 =
-      ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i σ * (c i) ^ 2 := by
-  rw [combo_hs (I := I) (M := M) g F c σ hσ,
-    TensorHs.norm_sq_eq_tsum]
-  rw [tsum_eq_sum (s := F) (f := fun i =>
-    tensorSobolevWeight (I := I) (M := M) i σ *
-      ((∑ j ∈ F, c j •
-        tensorHsBasisVec (I := I) (M := M)
-          (g := g) (r := 0) (s := 0) σ j).coeff i) ^ 2) ?_]
-  · refine Finset.sum_congr rfl (fun i hi => ?_)
-    rw [basis_sum_coeff (I := I) (M := M), ite_eq_left hi]
-  · intro i hi
-    change tensorSobolevWeight (I := I) (M := M) i σ *
-      ((∑ j ∈ F, c j •
-        tensorHsBasisVec (I := I) (M := M)
-          (g := g) (r := 0) (s := 0) σ j).coeff i) ^ 2 = 0
-    rw [basis_sum_coeff (I := I) (M := M), ite_eq_right hi]
-    ring
 
 theorem scalar_diag_le
     (g : SmoothRiemannianMetric I M) :
@@ -167,7 +109,6 @@ theorem scalar_diag_le
         refine Finset.sum_congr rfl (fun i _ => ?_)
         change c i * c i = c i ^ 2
         ring
-      have hk_nonneg : (0 : ℝ) ≤ (k : ℝ) := by positivity
       have hpoint' :
           S ≤ C * ‖ccTensorToHs (I := I) (M := M) g 0 (k : ℝ)
             (scalarCombo (I := I) (M := M) g F c)‖ := by
@@ -188,7 +129,7 @@ theorem scalar_diag_le
           ‖ccTensorToHs (I := I) (M := M) g 0 (k : ℝ)
               (scalarCombo (I := I) (M := M) g F c)‖ ^ 2 ≤
             Λ ^ k * S := by
-        rw [combo_norm_sq (I := I) (M := M) g F c (k : ℝ) hk_nonneg]
+        rw [scalarCombo, ccToHs_sum_eigen_norm_sq]
         unfold S
         calc
           ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (k : ℝ) *

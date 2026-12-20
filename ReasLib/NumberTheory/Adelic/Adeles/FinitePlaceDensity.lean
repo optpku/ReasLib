@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.Bruhat.BigCell
 import ReasLib.NumberTheory.SiegelWeil.Mass.TorusMajorant
 import ReasLib.NumberTheory.Adelic.Adeles.ExtensionByZero
@@ -210,7 +215,7 @@ noncomputable def IntegralPlace.contentIndex i (p : ι → A) := ⨅ _ : IsUnit 
   volume {c | ∀ j, c * p j ∈ R}
 
 @[fun_prop] lemma IntegralPlace.measurable_contentIndex : Measurable (P.contentIndex i) := (funext
-  fun _ ↦ iInf_eq_if _).symm.subst (.ite (measurableEmbedding_units_val.measurableSet_range.preimage
+  fun _ ↦ iInf_eq_if _).symm.subst (.ite (Units.measurableEmbedding_val.measurableSet_range.preimage
   (by fun_prop)) (measurable_measure_prodMk_right
   (measurable_smul intVectors_open_compact_vol.1.measurableSet)) (by simp))
 

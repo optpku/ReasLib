@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -469,7 +470,7 @@ lemma coalescentRow_map_sub
         have hcompl_zero :
             discreteMatrixKernel (independentCoalescentMatrix stepMatrix)
               (x, x) ({s : ℤ × ℤ | s.1 = s.2}ᶜ) = 0 := by
-          simpa [Set.compl_setOf, not_not] using hOff
+          simpa [Set.compl_ofPred, not_not] using hOff
         calc
           discreteMatrixKernel (independentCoalescentMatrix stepMatrix)
               (x, x) {s : ℤ × ℤ | s.1 = s.2}

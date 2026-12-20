@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Complex.Phase
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.GaugeRescale.Lipschitz
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.Algebra.ConstMulAction
@@ -375,8 +382,7 @@ theorem unit_sphere_inter_closedBall_eq_outer_arc_image {ρ : ℝ}
     have hφ : |φ| ≤ Real.pi - 2 * a :=
       arg_abs_le_of_cos_le (by linarith) (by linarith) hcos
     refine ⟨Real.pi + φ, ⟨by linarith [(abs_le.mp hφ).1], by linarith [(abs_le.mp hφ).2]⟩, ?_⟩
-    have he := Complex.norm_mul_exp_arg_mul_I (-z)
-    rw [norm_neg, hzn, Complex.ofReal_one, one_mul] at he
+    have he := Complex.exp_arg_mul_I_of_norm_eq_one ((norm_neg z).trans hzn)
     simp only [circleMap, zero_add, Complex.ofReal_one, one_mul]
     rw [Complex.ofReal_add, add_mul, Complex.exp_add, Complex.exp_pi_mul_I, he]
     ring

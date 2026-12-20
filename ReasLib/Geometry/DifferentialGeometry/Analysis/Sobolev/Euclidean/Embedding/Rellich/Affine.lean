@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Vector
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
@@ -9,7 +15,7 @@ open scoped ENNReal Topology
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-variable {d : ℕ} [NeZero d]
+variable {d : ℕ}
 
 theorem rellich_kondrachov_W01p_sub_seq_euclidean_closed_image
     {ι : Type*} [Fintype ι]
@@ -42,12 +48,7 @@ theorem rellich_kondrachov_W01p_sub_seq_euclidean_closed_image
   have hv : MemLp v p (volume.restrict Ω) := hw.add hb
   have hlimv : Tendsto (fun n => eLpNorm (fun x => u (φ n) x - v x) p
       (volume.restrict Ω)) atTop (𝓝 0) := by
-    have heq (n : ℕ) : (fun x => u (φ n) x - b x - w x) =
-        (fun x => u (φ n) x - v x) := by
-      funext x
-      dsimp only [v]
-      abel
-    simpa only [heq] using hlim
+    simpa only [v, sub_add_eq_sub_sub_swap] using hlim
   have hmeasure := tendstoInMeasure_of_tendsto_eLpNorm
     (ne_of_gt (lt_of_lt_of_le zero_lt_one hp_one))
     hlimv
@@ -56,18 +57,7 @@ theorem rellich_kondrachov_W01p_sub_seq_euclidean_closed_image
   filter_upwards [hae, ae_all_iff.mpr huK] with x hx hKx
   exact hK.mem_of_tendsto hx (Eventually.of_forall fun n => hKx (φ (ψ n)))
 
-end DifferentialGeometry.Analysis.Sobolev
-
-end
-
-noncomputable section
-
-open MeasureTheory Filter Set
-open scoped ENNReal Topology
-
-namespace DifferentialGeometry.Analysis.Sobolev
-
-variable {d : ℕ} [NeZero d]
+variable [NeZero d]
 
 theorem rellich_kondrachov_H01_sub_seq_euclidean_closed_image
     {ι : Type*} [Fintype ι]
@@ -101,5 +91,3 @@ theorem rellich_kondrachov_H01_sub_seq_euclidean_closed_image
     (fun _ => ENNReal.ofReal_ne_top) (fun i n => hu_bdd_grad i (φ n)) hlim
 
 end DifferentialGeometry.Analysis.Sobolev
-
-end

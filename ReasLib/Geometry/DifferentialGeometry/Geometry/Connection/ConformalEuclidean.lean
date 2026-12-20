@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Conformal
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Metric
 import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -26,7 +32,7 @@ private local instance conformalBilinearNormedSpace :
 
 def conformalEuclideanMetric (f : V → ℝ) (hf : ContDiff ℝ ∞ f) :
     SmoothRiemannianMetric 𝓘(ℝ, V) V :=
-  conformalMetric (euclideanMetric V) f hf.contMDiff
+  conformalMetric (DifferentialGeometry.euclideanMetric (E := V)) f hf.contMDiff
 
 @[simp] theorem conformalEuclideanMetric_inner (f : V → ℝ)
     (hf : ContDiff ℝ ∞ f) (x v w : V) :

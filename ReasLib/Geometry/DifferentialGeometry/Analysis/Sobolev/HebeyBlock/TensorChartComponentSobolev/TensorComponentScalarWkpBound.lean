@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrictMemWkpHigherOrder
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.Sobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBound
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.Pushforward
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -21,7 +27,6 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open Analysis.Laplacian.SmoothFChartResidualBilinearBound
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -77,15 +82,15 @@ private lemma chartPushed_pou_mul_smooth_compactSupport
   refine ⟨v, ?_, ?_, ?_, ?_⟩
   · rw [hv_def]
     exact
-      Analysis.Laplacian.SmoothFChartResidualBilinearBound.chartPushedRaw_contDiff
+      DifferentialGeometry.Analysis.Sobolev.Chart.contDiff_chartPushedRaw
       (I := I) (M := M) (α := β) (u := g_M) hg_M_smooth hg_M_support
   · rw [hv_def]
     exact
-      chartPushedRaw_smooth_hasCompactSupport_local
+      DifferentialGeometry.Analysis.Sobolev.Chart.hasCompactSupport_chartPushedRaw
       (I := I) (M := M) (α := β) (u := g_M) hg_M_support
   · rw [hv_def]
     exact
-      tsupport_chartPushedRaw_subset_chartTargetEuclid
+      DifferentialGeometry.Analysis.Sobolev.Chart.tsupport_chartPushedRaw_subset_target
       (I := I) (M := M) (α := β) (u := g_M) hg_M_support
   · refine (ae_restrict_iff'
       (chartTargetEuclid_measurableSet (I := I) (M := M) β)).mpr ?_

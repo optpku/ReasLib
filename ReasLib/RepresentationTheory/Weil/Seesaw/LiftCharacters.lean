@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.AlgebraicGeometry.Curve.Theta.JetDivisibility
 import ReasLib.NumberTheory.Automorphic.Hecke.Columns.ChainValuation
 
@@ -34,7 +39,7 @@ lemma Data.GaugeLe.restrictToY_of_diag {d : Gf _ _} (hs : ∀ τ, .map (adeleExt
     [inducedPlace, placeOfEmb_comp_star, ← v_algebraMap_eq_valuation, v_algebraMap_eq_intValuation,
     intValuation_pi, D.isSplitLevel_piPlaces.3, piPlaces])).1⁻¹ ^ D.branchExp τ)
   simp [← map_inv, ← ext_iff, borderU, PolyRep.blockScalar, hs _ ▸ map_inv ..])
-    (norm_mulVec_le (by simp [IsUltrametricDist.norm_intCast_le_one]) _))
+    (Matrix.norm_mulVec_le_of_isUltrametricDist (by simp [IsUltrametricDist.norm_intCast_le_one]) _))
 
 /-- Let p ≠ N be prime and ι : ℂ → ℂ_p. If the gauge at ι of φ(g) on the lattice of g is at most
 c for all g, the same holds for the restriction of φ to Y_m. -/

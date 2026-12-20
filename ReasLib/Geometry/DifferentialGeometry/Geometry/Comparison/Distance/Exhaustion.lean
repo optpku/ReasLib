@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Distance.Hessian
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
@@ -265,7 +271,7 @@ private theorem hessFun_comp_of_contMDiffOn
           g.inner x (gradientFun (I := I) g f x) v *
           g.inner x (gradientFun (I := I) g f x) w := by
   obtain ⟨F, hF, hFf⟩ :=
-    DifferentialGeometry.exists_contMDiff_eventuallyEq_of_contMDiffOn (I := I) hU hx hf
+    hf.exists_contMDiff_eventuallyEq hU hx
   have hcomp : (fun y ↦ phi (F y)) =ᶠ[nhds x] fun y ↦ phi (f y) :=
     hFf.fun_comp phi
   have hvalue : F x = f x := hFf.eq_of_nhds

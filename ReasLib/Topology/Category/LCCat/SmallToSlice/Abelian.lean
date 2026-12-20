@@ -2,18 +2,23 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Topology.Category.LCCat.SmallToSlice
+public import ReasLib.Topology.Category.LCCat.Sites
+public import ReasLib.Topology.Sheaves.Pullback.Sections
+public import ReasLib.Topology.Sheaf.ExtensionByInitial.Constant
 public import ReasLib.CategoryTheory.Sites.TopologyComparison.Sheaf
-public import ReasLib.CategoryTheory.Sites.AlmostCocontinuous.Exactness
-public import ReasLib.CategoryTheory.Sites.FullyFaithful
+public import ReasLib.CategoryTheory.Sites.SheafTheoreticEmpty.Sections
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
 public import ReasLib.CategoryTheory.Sites.Cohomology.Objectwise
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Restriction
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.TStructure
 public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
 public import ReasLib.Algebra.Homology.DerivedCategory.Adjunction
 

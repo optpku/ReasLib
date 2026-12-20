@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -25,7 +26,8 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 public import Mathlib.RingTheory.Polynomial.Basic
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
 public import ReasLib.AlgebraicGeometry.Scheme.Automorphism.UniversalFamily
-public import ReasLib.AlgebraicGeometry.Scheme.Pushout.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Pushout.AdmissibleSpan
+public import ReasLib.AlgebraicGeometry.Scheme.Pushout.StructureSheaf
 public import ReasLib.CategoryTheory.Limits.Shapes.Equalizer
 
 /-!

@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Rows.NaturalFormNear
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.AlgebraicPartConjugates
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.DegreeBounds

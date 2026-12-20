@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/TropicalFatFish/ReasBook-integer-programming
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Ziyu Wang, Zaiwen Wen
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -127,7 +132,7 @@ lemma even_sum_of_zero_one_neg_one_even_support
     rw [← Set.ncard_eq_toFinset_card']
     simpa [Function.support] using hs
   have hs' : Even ((Finset.univ.filter fun i ↦ f i ≠ 0).card) := by
-    simpa [Set.toFinset_setOf] using hsToFinset
+    simpa [Set.toFinset_ofPred] using hsToFinset
   -- Work modulo `2`, where every nonzero `(0, ±1)` entry becomes `1`.
   rw [← ZMod.intCast_eq_zero_iff_even]
   calc
@@ -1479,7 +1484,7 @@ lemma even_support_of_zero_one_neg_one_even_sum
       _ = (((∑ i, f i : ℤ) : ZMod 2)) := by simp
       _ = 0 := Even.intCast_zmod_two hs
   have hEvenToFinset : Even ({i | f i ≠ 0}.toFinset.card) := by
-    simpa [Set.toFinset_setOf] using (ZMod.natCast_eq_zero_iff_even.1 hCardZero)
+    simpa [Set.toFinset_ofPred] using (ZMod.natCast_eq_zero_iff_even.1 hCardZero)
   -- Convert the finitary support cardinality back to `Function.support`.
   simpa [Function.support, Set.ncard_eq_toFinset_card'] using hEvenToFinset
 

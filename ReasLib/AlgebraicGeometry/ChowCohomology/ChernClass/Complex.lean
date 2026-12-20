@@ -2,17 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.ChernCharacter
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernPolynomial.Newton.Evaluation
-public import ReasLib.AlgebraicGeometry.ChowCohomology.Restriction
+public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernPolynomial.Newton
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Biproduct
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.AlgebraicGeometry.ChowGroup.ProjectiveBundle.FormulaMap
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveLineFamily
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Conditions
 public import ReasLib.AlgebraicGeometry.BivariantClass.OpenRestriction.Completion
-public import ReasLib.AlgebraicGeometry.ChowCohomology.Completion
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.RankDecomposition
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Reanchor
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Representative.LocallyFree
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
 import Mathlib.RingTheory.PowerSeries.Inverse

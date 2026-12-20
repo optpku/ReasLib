@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
 public import ReasLib.CategoryTheory.Functor.Exactness.Additive
-public import ReasLib.CategoryTheory.Preadditive.Injective.Resolution.Map
+public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
 public import Mathlib.Tactic.CrossRefAttribute
 
 /-!

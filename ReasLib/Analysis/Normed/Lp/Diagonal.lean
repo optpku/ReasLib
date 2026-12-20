@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,9 +13,11 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import ReasLib.Analysis.InnerProductSpace.L2
 
 /-!
-# Diagonal operators on real ℓ²
+# Diagonal operators on ℓ²
 
-Coordinatewise multiplication by a real sequence defines a bounded operator
+A uniformly bounded scalar function acts on an arbitrary Hilbert sum of copies
+of the field by coordinatewise multiplication. On a real sequence space,
+multiplication by a real sequence defines a bounded operator
 on ℓ² exactly when the sequence is bounded. The operator norm is the supremum
 of the absolute diagonal entries, and the operator is self-adjoint. It is
 injective exactly when every diagonal entry is nonzero, and its quadratic
@@ -29,17 +32,33 @@ form is nonnegative when all entries are nonnegative.
 
 open scoped ENNReal
 
+namespace lp
+
+variable {ι 𝕜 : Type*} [RCLike 𝕜] (m : ι → 𝕜) {K : ℝ}
+  (hK : 0 ≤ K) (hm : ∀ i, ‖m i‖ ≤ K)
+
+/-- The diagonal map on ℓ² with uniformly bounded entries. -/
+noncomputable def diagonalCLM :
+    lp (fun _ : ι ↦ 𝕜) 2 →L[𝕜] lp (fun _ : ι ↦ 𝕜) 2 :=
+  mapCLM 2 (fun i ↦ ContinuousLinearMap.mul 𝕜 𝕜 (m i)) hK
+    (fun i ↦ (ContinuousLinearMap.opNorm_mul_apply 𝕜 𝕜 (m i)).le.trans (hm i))
+
+@[simp] theorem diagonalCLM_apply (x : lp (fun _ : ι ↦ 𝕜) 2) (i : ι) :
+    diagonalCLM m hK hm x i = m i * x i :=
+  rfl
+
+theorem norm_diagonalCLM_le : ‖diagonalCLM m hK hm‖ ≤ K :=
+  norm_mapCLM_le 2 (fun i ↦ ContinuousLinearMap.mul 𝕜 𝕜 (m i)) hK
+    (fun i ↦ (ContinuousLinearMap.opNorm_mul_apply 𝕜 𝕜 (m i)).le.trans (hm i))
+
+end lp
+
 namespace RealL2
 
 /-- The bounded diagonal operator on real `lp (fun _ : ℕ ↦ ℝ) 2` determined by `d`. -/
 noncomputable def diagonal (d : lp (fun _ : ℕ ↦ ℝ) ∞) :
     lp (fun _ : ℕ ↦ ℝ) 2 →L[ℝ] lp (fun _ : ℕ ↦ ℝ) 2 :=
-  lp.mapCLM 2
-    (fun j => ContinuousLinearMap.mul ℝ ℝ (d j))
-    (norm_nonneg d)
-    (fun j =>
-      (ContinuousLinearMap.opNorm_mul_apply ℝ ℝ (d j)).le.trans
-        (lp.norm_apply_le_norm ENNReal.top_ne_zero d j))
+  lp.diagonalCLM d (norm_nonneg d) (lp.norm_apply_le_norm ENNReal.top_ne_zero d)
 
 /-- The diagonal operator acts by coordinatewise multiplication. -/
 theorem diagonal_apply (d : lp (fun _ : ℕ ↦ ℝ) ∞) (f : lp (fun _ : ℕ ↦ ℝ) 2) (j : ℕ) :
@@ -183,10 +202,7 @@ private lemma diagonalIsSymmetric (d : lp (fun _ : ℕ ↦ ℝ) ∞) :
 coefficient sequence. -/
 theorem norm_diagonal_le (d : lp (fun _ : ℕ ↦ ℝ) ∞) :
     ‖diagonal d‖ ≤ ‖d‖ := by
-  exact lp.norm_mapCLM_le 2
-    (fun j => ContinuousLinearMap.mul ℝ ℝ (d j))
-    (norm_nonneg d)
-    (mulCoordinateOpNorm_le d)
+  exact lp.norm_diagonalCLM_le d (norm_nonneg d) (lp.norm_apply_le_norm ENNReal.top_ne_zero d)
 
 /-- The operator norm of a bounded diagonal operator on real `ℓ²` equals the `ℓ∞` norm of its
 coefficient sequence. -/

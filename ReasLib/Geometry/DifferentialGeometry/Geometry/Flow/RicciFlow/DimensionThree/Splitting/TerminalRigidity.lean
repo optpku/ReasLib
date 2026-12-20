@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Splitting.GlobalProduct
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Splitting.TerminalProduct
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.AffinePullback
@@ -6,7 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.S
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank.TerminalRankOne
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ProductSlice
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CompletenessPullback
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SmallDiffeomorph
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator

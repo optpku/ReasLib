@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,7 @@ public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf.Abelian
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.EllAdicSheaf.Limits
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
 
 /-!

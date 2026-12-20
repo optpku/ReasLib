@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Triangulated
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
 public import ReasLib.CategoryTheory.Abelian.GrothendieckGroup.Property
 public import ReasLib.CategoryTheory.Pretriangulated.K0.GrothendieckGroup
 

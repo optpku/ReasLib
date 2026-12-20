@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
@@ -11,7 +17,6 @@ open DifferentialGeometry.Geometry.Curvature
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry.PDE.RicciFlow
 
@@ -30,10 +35,6 @@ variable [IsManifold I 1 M] [IsManifold I 2 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-
-def shiftEquivC (r : ℕ) : (m : ℕ) → Fin ((r + 1) + m) ≃ Fin (r + (m + 1))
-  | 0 => Equiv.refl _
-  | (m + 1) => frontExtendEquiv (shiftEquivC r m)
 
 omit [DecidableEq Idx] in
 theorem covDerivStepComp_compReindex {s s' : ℕ} (e : Fin s ≃ Fin s')
@@ -68,28 +69,28 @@ theorem iterCovComp_shift {r : ℕ}
     iterCovComp (I := I) frame chr base (m + 1) x =
       fun n : Fin (r + (m + 1)) → Idx =>
         iterCovComp (I := I) frame chr (fun y => iterCovComp (I := I) frame chr base 1 y) m x
-          (fun j => n (shiftEquivC r m j)) := by
+          (fun j => n (shiftEquiv r m j)) := by
   induction m generalizing x with
   | zero =>
     funext n
-    simp only [shiftEquivC, iterCovComp_zero, Equiv.refl_apply]
+    simp only [shiftEquiv, iterCovComp_zero, Equiv.refl_apply]
   | succ m ih =>
     funext n
     rw [iterCovComp_succ,
       show iterCovComp (I := I) frame chr base (m + 1) =
           (fun y (nn : Fin (r + (m + 1)) → Idx) =>
             iterCovComp (I := I) frame chr (fun z => iterCovComp (I := I) frame chr base 1 z) m y
-              (fun j => nn (shiftEquivC r m j))) from funext ih,
+              (fun j => nn (shiftEquiv r m j))) from funext ih,
       show frameDirectionalDerivatives (I := I) frame
             (fun y (nn : Fin (r + (m + 1)) → Idx) =>
               iterCovComp (I := I) frame chr (fun z => iterCovComp (I := I) frame chr base 1 z) m y
-                (fun j => nn (shiftEquivC r m j))) x =
+                (fun j => nn (shiftEquiv r m j))) x =
           fun (m' : Fin (r + (m + 1)) → Idx) d =>
             frameDirectionalDerivatives (I := I) frame
               (iterCovComp (I := I) frame chr
                 (fun z => iterCovComp (I := I) frame chr base 1 z) m) x
-              (fun i => m' (shiftEquivC r m i)) d from rfl,
-      covDerivStepComp_compReindex (shiftEquivC r m), ← iterCovComp_succ]
+              (fun i => m' (shiftEquiv r m i)) d from rfl,
+      covDerivStepComp_compReindex (shiftEquiv r m), ← iterCovComp_succ]
     rfl
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
@@ -104,12 +105,7 @@ theorem compL2_iterCovComp_shift {r : ℕ}
   rw [iterCovComp_shift]
   exact compL2_comp_equiv
     (iterCovComp (I := I) frame chr (fun y => iterCovComp (I := I) frame chr base 1 y) m x)
-    (shiftEquivC r m)
-
-def frontExtendIterC {s s' : ℕ} (e : Fin s ≃ Fin s') :
-    (m : ℕ) → Fin (s + m) ≃ Fin (s' + m)
-  | 0 => e
-  | (m + 1) => frontExtendEquiv (frontExtendIterC e m)
+    (shiftEquiv r m)
 
 def rotEquiv (p q : ℕ) : Fin (p + (q + 1)) ≃ Fin (p + q + 1) :=
   (finCongr (by omega)).trans (Fin.cycleRange ⟨p, by omega⟩)
@@ -248,7 +244,7 @@ theorem iterCovComp_compReindex {s s' : ℕ} (e : Fin s ≃ Fin s')
     (F : M → (Fin s → Idx) → Real) (m : ℕ) (x : M) :
     iterCovComp (I := I) frame chr (fun y (nn : Fin s' → Idx) => F y (fun i => nn (e i))) m x =
       fun n : Fin (s' + m) → Idx =>
-        iterCovComp (I := I) frame chr F m x (fun j => n (frontExtendIterC e m j)) := by
+        iterCovComp (I := I) frame chr F m x (fun j => n (frontExtendIter e m j)) := by
   induction m generalizing x with
   | zero =>
     funext n
@@ -259,15 +255,15 @@ theorem iterCovComp_compReindex {s s' : ℕ} (e : Fin s ≃ Fin s')
       show iterCovComp (I := I) frame chr (fun y (nn : Fin s' → Idx) => F y (fun i => nn (e i)))
             m =
           (fun y (nn : Fin (s' + m) → Idx) =>
-            iterCovComp (I := I) frame chr F m y (fun j => nn (frontExtendIterC e m j)))
+            iterCovComp (I := I) frame chr F m y (fun j => nn (frontExtendIter e m j)))
         from funext ih,
       show frameDirectionalDerivatives (I := I) frame
             (fun y (nn : Fin (s' + m) → Idx) =>
-              iterCovComp (I := I) frame chr F m y (fun j => nn (frontExtendIterC e m j))) x =
+              iterCovComp (I := I) frame chr F m y (fun j => nn (frontExtendIter e m j))) x =
           fun (m' : Fin (s' + m) → Idx) d =>
             frameDirectionalDerivatives (I := I) frame (iterCovComp (I := I) frame chr F m) x
-              (fun i => m' (frontExtendIterC e m i)) d from rfl,
-      covDerivStepComp_compReindex (frontExtendIterC e m), ← iterCovComp_succ]
+              (fun i => m' (frontExtendIter e m i)) d from rfl,
+      covDerivStepComp_compReindex (frontExtendIter e m), ← iterCovComp_succ]
     rfl
 
 def iterCovCompU {r : ℕ}
@@ -314,29 +310,29 @@ theorem iterCovCompU_shift {r : ℕ}
     iterCovCompU (I := I) frame chr base (m + 1) x =
       fun n : Fin (r + (m + 1) + 1) → Idx =>
         iterCovCompU (I := I) frame chr (fun y => iterCovCompU (I := I) frame chr base 1 y) m x
-          (fun j => n (extendLastEquiv (shiftEquivC r m) j)) := by
+          (fun j => n (extendLastEquiv (shiftEquiv r m) j)) := by
   induction m generalizing x with
   | zero =>
     funext n
-    simp only [shiftEquivC, extendLastEquiv_refl, iterCovCompU_zero, Equiv.refl_apply]
+    simp only [shiftEquiv, extendLastEquiv_refl, iterCovCompU_zero, Equiv.refl_apply]
   | succ m ih =>
     funext n
     rw [iterCovCompU_succ,
       show iterCovCompU (I := I) frame chr base (m + 1) =
           (fun y (nn : Fin (r + (m + 1) + 1) → Idx) =>
             iterCovCompU (I := I) frame chr (fun z => iterCovCompU (I := I) frame chr base 1 z) m y
-              (fun j => nn (extendLastEquiv (shiftEquivC r m) j))) from funext ih,
+              (fun j => nn (extendLastEquiv (shiftEquiv r m) j))) from funext ih,
       show frameDirectionalDerivatives (I := I) frame
             (fun y (nn : Fin (r + (m + 1) + 1) → Idx) =>
               iterCovCompU (I := I) frame chr (fun z => iterCovCompU (I := I) frame chr base 1 z) m
                 y
-                (fun j => nn (extendLastEquiv (shiftEquivC r m) j))) x =
+                (fun j => nn (extendLastEquiv (shiftEquiv r m) j))) x =
           fun (m' : Fin (r + (m + 1) + 1) → Idx) d =>
             frameDirectionalDerivatives (I := I) frame
               (iterCovCompU (I := I) frame chr
                 (fun z => iterCovCompU (I := I) frame chr base 1 z) m) x
-              (fun i => m' (extendLastEquiv (shiftEquivC r m) i)) d from rfl,
-      covDerivStepCompU_compReindex (shiftEquivC r m), ← iterCovCompU_succ,
+              (fun i => m' (extendLastEquiv (shiftEquiv r m) i)) d from rfl,
+      covDerivStepCompU_compReindex (shiftEquiv r m), ← iterCovCompU_succ,
       extendLast_frontExtend_comm]
     rfl
 
@@ -353,7 +349,7 @@ theorem compL2_iterCovCompU_shift {r : ℕ}
   rw [iterCovCompU_shift]
   exact compL2_comp_equiv
     (iterCovCompU (I := I) frame chr (fun y => iterCovCompU (I := I) frame chr base 1 y) m x)
-    (extendLastEquiv (shiftEquivC r m))
+    (extendLastEquiv (shiftEquiv r m))
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -713,7 +709,7 @@ theorem compL2_iterCovComp_compReindex {s s' : ℕ} (e : Fin s ≃ Fin s')
         (fun y (nn : Fin s' → Idx) => F y (fun i => nn (e i))) m x) =
       compL2 (iterCovComp (I := I) frame chr F m x) := by
   rw [iterCovComp_compReindex]
-  exact compL2_comp_equiv (iterCovComp (I := I) frame chr F m x) (frontExtendIterC e m)
+  exact compL2_comp_equiv (iterCovComp (I := I) frame chr F m x) (frontExtendIter e m)
 
 omit [DecidableEq Idx] in
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
@@ -875,11 +871,11 @@ theorem iterCovComp_contrTail_succ {p q : ℕ} {u : Set M} (hu : IsOpen u)
       fun n : Fin (p + q + (m + 1)) → Idx =>
         iterCovComp (I := I) frame chr
             (fun z => contrTail (iterCovCompU (I := I) frame chr A 1 z) (B z)) m x
-            (fun j => n ((frontExtendIterC (finCongr (show p + 1 + q = p + q + 1 by omega)) m).trans
-              (shiftEquivC (p + q) m) j)) +
+            (fun j => n ((frontExtendIter (finCongr (show p + 1 + q = p + q + 1 by omega)) m).trans
+              (shiftEquiv (p + q) m) j)) +
           iterCovComp (I := I) frame chr
             (fun z => contrTail (A z) (iterCovComp (I := I) frame chr B 1 z)) m x
-            (fun j => n ((frontExtendIterC (rotEquiv p q) m).trans (shiftEquivC (p + q) m) j)) := by
+            (fun j => n ((frontExtendIter (rotEquiv p q) m).trans (shiftEquiv (p + q) m) j)) := by
     set HL : M → (Fin (p + 1 + q) → Idx) → Real :=
       fun z => contrTail (iterCovCompU (I := I) frame chr A 1 z) (B z) with hHL
     set HR : M → (Fin (p + (q + 1)) → Idx) → Real :=
@@ -910,8 +906,8 @@ theorem iterCovComp_contrTail_succ {p q : ℕ} {u : Set M} (hu : IsOpen u)
     simp only [Equiv.trans_apply]
 
 def isoReindex (p q m : ℕ) : Fin (p + 1 + q + m) ≃ Fin (p + q + (m + 1)) :=
-  (frontExtendIterC (finCongr (show p + 1 + q = p + q + 1 by omega)) m).trans
-    (shiftEquivC (p + q) m)
+  (frontExtendIter (finCongr (show p + 1 + q = p + q + 1 by omega)) m).trans
+    (shiftEquiv (p + q) m)
 
 def isoTop {q : ℕ} (g : M → (Fin (q + 1) → Idx) → Real)
     (frame : Idx → (x : M) → TangentSpace I x) (chr : M → Idx → Idx → Idx → Real) :
@@ -989,7 +985,7 @@ theorem compL2_isoResidual_le {q : ℕ} {u : Set M} (hu : IsOpen u)
               (fun j => n (isoReindex p q m j))) +
           iterCovComp (I := I) frame chr
               (fun z => contrTail (A z) (iterCovComp (I := I) frame chr g 1 z)) m x
-              (fun j => n ((frontExtendIterC (rotEquiv p q) m).trans (shiftEquivC (p + q) m)
+              (fun j => n ((frontExtendIter (rotEquiv p q) m).trans (shiftEquiv (p + q) m)
                 j)) := by
       funext n
       rw [iterCovComp_contrTail_succ hu frame chr hframe hchr A g hA hg m hx, isoTop_succ]
@@ -1015,13 +1011,13 @@ theorem compL2_isoResidual_le {q : ℕ} {u : Set M} (hu : IsOpen u)
     have hψR : compL2 (fun n : Fin (p + q + (m + 1)) → Idx =>
           iterCovComp (I := I) frame chr
               (fun z => contrTail (A z) (iterCovComp (I := I) frame chr g 1 z)) m x
-              (fun j => n ((frontExtendIterC (rotEquiv p q) m).trans (shiftEquivC (p + q) m) j))) =
+              (fun j => n ((frontExtendIter (rotEquiv p q) m).trans (shiftEquiv (p + q) m) j))) =
         compL2 (iterCovComp (I := I) frame chr
           (fun z => contrTail (A z) (iterCovComp (I := I) frame chr g 1 z)) m x) :=
       compL2_comp_equiv
         (iterCovComp (I := I) frame chr
           (fun z => contrTail (A z) (iterCovComp (I := I) frame chr g 1 z)) m x)
-        ((frontExtendIterC (rotEquiv p q) m).trans (shiftEquivC (p + q) m))
+        ((frontExtendIter (rotEquiv p q) m).trans (shiftEquiv (p + q) m))
     rw [hψ, hψR]
     have hL : compL2 (fun nn : Fin (p + 1 + q + m) → Idx =>
           iterCovComp (I := I) frame chr
@@ -1124,12 +1120,12 @@ theorem compL2_isoTop_eq {q : ℕ}
         fun idx : Fin (p + (m + 1) + q) → Idx =>
           contrTail (iterCovCompU (I := I) frame chr
               (fun y => iterCovCompU (I := I) frame chr A 1 y) m x) (g x)
-            (fun j => idx (blockLeftEquiv (shiftEquivC p m) q j)) from by
+            (fun j => idx (blockLeftEquiv (shiftEquiv p m) q j)) from by
         rw [iterCovCompU_shift frame chr A m x, contrTail_extendLast]]
     exact (compL2_comp_equiv
       (contrTail (iterCovCompU (I := I) frame chr
         (fun y => iterCovCompU (I := I) frame chr A 1 y) m x) (g x))
-      (blockLeftEquiv (shiftEquivC p m) q)).symm
+      (blockLeftEquiv (shiftEquiv p m) q)).symm
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [DecidableEq Idx] in

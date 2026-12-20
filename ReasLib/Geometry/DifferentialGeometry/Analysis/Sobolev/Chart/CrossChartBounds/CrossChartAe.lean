@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrictMemWkpHigherOrder
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.Sobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartTransfer
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.QuasiMeasurePreserving
 
@@ -23,30 +29,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-def compactRep (K : Set EuclN) (v : EuclN → ℝ) : EuclN → ℝ :=
-  K.indicator v
-
-omit [FiniteDimensional ℝ E] in
-lemma compactRep_support {K : Set EuclN} (hK : IsClosed K) (v : EuclN → ℝ) :
-    tsupport (compactRep K v) ⊆ K := by
-  change closure (Function.support (K.indicator v)) ⊆ K
-  calc
-    closure (Function.support (K.indicator v)) ⊆ closure K :=
-      closure_mono Set.support_indicator_subset
-    _ = K := hK.closure_eq
-
-omit [FiniteDimensional ℝ E] in
-lemma compactRep_ae {Ω K : Set EuclN} (hK : MeasurableSet K)
-    {v : EuclN → ℝ}
-    (hv : v =ᵐ[(volume : Measure EuclN).restrict (Ω \ K)] 0) :
-    compactRep K v =ᵐ[(volume : Measure EuclN).restrict Ω] v := by
-  have hv' : v =ᵐ[((volume : Measure EuclN).restrict Ω).restrict Kᶜ] 0 := by
-    rw [Measure.restrict_restrict hK.compl]
-    simpa only [Set.sdiff_eq, Set.inter_comm] using hv
-  simpa only [compactRep] using
-    (indicator_ae_eq_of_restrict_compl_ae_eq_zero
-      (μ := (volume : Measure EuclN).restrict Ω) hK hv')
 
 omit [IsManifold I ∞ M] in
 lemma rawPullback_self (α : M) (v : EuclN → ℝ) {y : EuclN}
@@ -183,10 +165,10 @@ theorem crossChartAeJoint
     k hp_one hp_top γ α hK_compact hK_α_in_α
   refine ⟨C, hC, ?_⟩
   intro v hv hvzero
-  let vK : EuclN → ℝ := compactRep K_E v
+  let vK : EuclN → ℝ := K_E.indicator v
   have hvK_ae : vK =ᵐ[(volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) α)] v := by
-    exact compactRep_ae hKE_compact.measurableSet hvzero
+    exact indicator_ae_eq_of_ae_zero_on_sdiff hKE_compact.measurableSet hvzero
   have hvK_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) k p vK
       (chartTargetEuclid (I := I) (M := M) α) :=
@@ -195,7 +177,7 @@ theorem crossChartAeJoint
       (chartTargetEuclid_isOpen (I := I) (M := M) α) hvK_ae).mpr hv
   have hvK_support : tsupport vK ⊆
       (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' K_α := by
-    exact compactRep_support hKE_closed v
+    exact closure_minimal (support_indicator_subset ..) hKE_closed
   have hj := hjoint hvK_mem hvK_support
   have hout_ae := crossPullback_ae (I := I) (M := M)
     (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) γ α hvK_ae

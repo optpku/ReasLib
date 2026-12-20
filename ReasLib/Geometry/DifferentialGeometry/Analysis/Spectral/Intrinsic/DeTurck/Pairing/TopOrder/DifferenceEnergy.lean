@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.EnergyPairing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.L2JetBound
@@ -40,23 +46,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem edge_riemannianFiberNormSq_neg (g : SmoothRiemannianMetric I M)
-    (r s : ℕ) (x : M) (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise
-      (I := I) (M := M) g r s x (-v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise
-      (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_neg]
-  rw [← neg_one_smul ℝ
-    (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-      (r := r) (s := s) (x := x) v),
-    tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-  ring
-
 theorem topOrderDifferenceCoefficient_riemannianFiberNormSq (g₀ : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
@@ -74,7 +63,7 @@ theorem topOrderDifferenceCoefficient_riemannianFiberNormSq (g₀ : SmoothRieman
                 ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) := by
   classical
   let Φ : SmoothCcTensor g₀ 4 2 :=
-    DeTurck.cometricDoubleTraceField (I := I) g₀ 2
+    pureTrace g₀ g₀ 2
   obtain ⟨K, hK0, hK⟩ :=
     exists_uniform_riemannianFiberNormSq_operatorFieldComposition_le
       (I := I) (M := M) g₀ 3 4 2 Φ
@@ -94,12 +83,12 @@ theorem topOrderDifferenceCoefficient_riemannianFiberNormSq (g₀ : SmoothRieman
   let Λ := metricComparisonDifferenceEndomorphismField (I := I) (M := M) g₀ g₁
   let W : SmoothCcTensor g₀ 3 4 :=
     covGrad (I := I) (M := M) g₀ 3 3
-      (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 Λ)
+      (slotInsertEndoCc (I := I) (M := M) g₀ 2 Λ)
   have hgrid := hA g₁ T htie (le_of_lt hδ) hδ0 hbound 1 x
   have hgrid' :
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
           ((covGrad (I := I) (M := M) g₀ 1 1
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x) ≤
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0 Λ)).toSection x) ≤
         A 1 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
           ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) := by
     dsimp only [Λ]
@@ -144,14 +133,14 @@ theorem topOrderDifferenceCoefficient_riemannianFiberNormSq (g₀ : SmoothRieman
           fr ^ 2 *
             riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
               ((covGrad (I := I) (M := M) g₀ 1 1
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x) := by
+                (slotInsertEndoCc (I := I) (M := M) g₀ 0 Λ)).toSection x) := by
       simpa [W, fr] using hslot
     calc
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 4 x (W.toSection x)
           ≤ fr ^ 2 *
               riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
                 ((covGrad (I := I) (M := M) g₀ 1 1
-                  (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 Λ)).toSection x) := hslot'
+                  (slotInsertEndoCc (I := I) (M := M) g₀ 0 Λ)).toSection x) := hslot'
       _ ≤ fr ^ 2 *
           (A 1 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
             ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x)) :=
@@ -163,7 +152,7 @@ theorem topOrderDifferenceCoefficient_riemannianFiberNormSq (g₀ : SmoothRieman
   rw [edgeTermCoeff, SmoothCcTensor.toSection_neg]
   change riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x
       (-((ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 2 Φ W).toSection x)) ≤ _
-  rw [edge_riemannianFiberNormSq_neg (I := I) (M := M) g₀ 3 2 x]
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_neg (I := I) (M := M) g₀ 3 2 x]
   calc
     riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 2 Φ W).toSection x)
@@ -228,8 +217,7 @@ private theorem edgePair_point_le
           riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x F * q := by
       dsimp only [U, F, q]
       rw [operatorFieldApplication_toSection]
-      exact riemannianFiberNormSq_comp_le_mul
-        (I := I) (M := M) g₀ 3 2 x _ _
+      exact riemannianFiberNormSq_compRS_le_mul g₀ 0 3 2 x _ _
     calc
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x U
           ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 3 2 x F * q := happ
@@ -293,7 +281,7 @@ theorem topOrderDifference_remainder_bound (g₀ : SmoothRiemannianMetric I M) :
       (edgeTermCoeff (I := I) (M := M) g₀ g₁)
       (iteratedCovGrad (I := I) g₀ 0 2 1 T)
   let μ := riemannianVolumeMeasure (I := I) (M := M) g₀
-  have hTpt := symmC0_riemannianFiberNormSq_le (I := I) (M := M) g₀ T hδ0 hbound
+  have hTpt := riemannianFiberNormSq_tensorSymmetrization_le_finrank_sq_mul_sq g₀ T hbound
   have hFpt := hC₀ g₁ T hδ hδ0 htie hbound
   have hpt : ∀ x : M,
       |tensorInnerPointwise (I := I) (M := M) g₀ 0 2 x
@@ -361,26 +349,10 @@ theorem topOrderDifference_energy_bound
   obtain ⟨C, hC0, hres⟩ := topOrderDifference_remainder_bound (I := I) (M := M) g₀
   refine ⟨C, hC0, ?_⟩
   intro g₁ T δ hδ hδ0 htie hbound hsymm
-  have hslot := edgeTerm_slot_le (I := I) (M := M) g₀ g₁ 0
-    (ccTensorBilinSymm (I := I) g₀ T) htie (by linarith) hδ0 hbound T
+  have hslot := metricSlotPairing_le g₀ g₁
+    (ccTensorBilinSymm g₀ T) htie (by linarith) hδ0 hbound 2 0 T
   have hibp := edgeTerm_ibp (I := I) (M := M) g₀ g₁ T
   have hres0 := hres g₁ T hδ hδ0 htie hbound hsymm
-  have hinner :
-      (⟪iteratedCovGrad (I := I) g₀ 0 2 0 T,
-          operatorFieldApply (I := I) (M := M) g₀ 3 2
-            (edgeTermCoeff (I := I) (M := M) g₀ g₁)
-            (iteratedCovGrad (I := I) g₀ 0 2 1 T)⟫_ℝ : ℝ) =
-        tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
-          (operatorFieldApply (I := I) (M := M) g₀ 3 2
-            (edgeTermCoeff (I := I) (M := M) g₀ g₁)
-            (iteratedCovGrad (I := I) g₀ 0 2 1 T)).toFun := by
-    simpa only [iteratedCovGrad_zero] using
-      SmoothCcTensor.inner_def (I := I) (M := M)
-      (iteratedCovGrad (I := I) g₀ 0 2 0 T)
-      (operatorFieldApply (I := I) (M := M) g₀ 3 2
-        (edgeTermCoeff (I := I) (M := M) g₀ g₁)
-        (iteratedCovGrad (I := I) g₀ 0 2 1 T))
-  rw [hinner] at hibp
   have hresle :
       tensorL2Inner (I := I) (M := M) g₀ 0 2 T.toFun
           (operatorFieldApply (I := I) (M := M) g₀ 3 2
@@ -390,7 +362,6 @@ theorem topOrderDifference_energy_bound
           ‖SmoothCcTensor.toL2
             (iteratedCovGrad (I := I) g₀ 0 2 1 T)‖ ^ 2 :=
     le_trans (le_abs_self _) hres0
-  simp only [oneMinusConnLapSmoothIter_zero] at hibp
   linarith only [hibp, hslot, hresle]
 
 theorem principalDifference_pairing_half_bound

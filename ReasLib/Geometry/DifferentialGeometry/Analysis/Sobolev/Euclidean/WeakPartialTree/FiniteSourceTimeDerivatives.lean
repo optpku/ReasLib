@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.SmoothFiniteSource
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WeakDerivativeFiniteSum
+import ReasLib.Analysis.Distribution.WeakDerivative
 
 noncomputable section
 
@@ -59,7 +65,7 @@ theorem exists_lp_time_weak_derivative_tree_of_smooth_finite_sum
       (prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
     rw [← Measure.prod_restrict] at hm
     exact hm
-  obtain ⟨R, hR, hRtime⟩ := Sobolev.exists_lp_weak_deriv_of_ae_eq_finite_sum
+  obtain ⟨R, hR, hRtime⟩ := MeasureTheory.exists_lp_weak_deriv_of_ae_eq_finite_sum
     Finset.univ (isOpen_Ioo.prod hΩ) hp (1, 0) f (fun j => Y j 0 e) (fun j => Z j 0 e) A
     (fun j _ => hlift _ (hA j).continuousOn) (fun j _ => hlift _ (hDA j).continuousOn)
     (fun j _ => (hA j).mono (prod_mono (Ioo_subset_Icc_self.trans hIcc)
@@ -84,6 +90,6 @@ theorem exists_lp_time_weak_derivative_tree_of_smooth_finite_sum
     hp hI.uniqueDiffOn isCompact_Icc hIcc hO hΩ hΩc hΩO m R B V hB hV hRsum
   refine ⟨W, ?_, hWweak, ?_⟩
   · simpa only [hW] using hR
-  · simpa only [hW] using hRtime
+  · simpa only [hW, HasWeakDerivOn] using hRtime
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

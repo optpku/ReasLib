@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.FieldIdentification
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Interpolation.TimeL2Limit
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTraceContinuity
@@ -24,95 +30,27 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-private theorem norm_homModeCoeff_sq_eq
-    (u₀ : TensorHs g r s (a + 2)) (i : TensorEigenIdx g r s) :
-    ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 =
-      ∫ t in Icc (0 : ℝ) T, Real.exp (-(2 * i.lambda) * t) * (u₀.coeff i) ^ 2 := by
-  rw [TimeSobolev.norm_sq_eq_integral]
-  refine integral_congr_ae ?_
-  filter_upwards [TimeSobolev.coeFn_ofContinuousOn
-    (Continuous.continuousOn (by fun_prop) :
-      ContinuousOn (fun t : ℝ => Real.exp (-i.lambda * t) * u₀.coeff i) (Icc 0 T))]
-    with t ht
-  change ‖(TimeSobolev.ofContinuousOn (X := ℝ) (T := T)
-    (f := fun t => Real.exp (-i.lambda * t) * u₀.coeff i)
-    (Continuous.continuousOn (by fun_prop)) : timeL2 ℝ T) t‖ ^ 2 = _
-  rw [ht, Real.norm_eq_abs, sq_abs, mul_pow, pow_two, ← Real.exp_add]
-  congr 2
-  ring
-
-private theorem lambda_mul_norm_homModeCoeff_sq_le (hT : 0 ≤ T)
-    (u₀ : TensorHs g r s (a + 2)) (i : TensorEigenIdx g r s) :
-    i.lambda * ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
-      (1 / 2 : ℝ) * (u₀.coeff i) ^ 2 := by
-  rw [norm_homModeCoeff_sq_eq, ← MeasureTheory.integral_const_mul]
-  have hconvert :
-      (∫ t in Icc (0 : ℝ) T,
-        i.lambda * (Real.exp (-(2 * i.lambda) * t) * (u₀.coeff i) ^ 2)) =
-        (1 / 2 : ℝ) * (u₀.coeff i) ^ 2 *
-          (∫ t in (0 : ℝ)..T, (2 * i.lambda) * Real.exp (-((2 * i.lambda) * (t - 0)))) := by
-    rw [intervalIntegral.integral_of_le hT,
-      ← MeasureTheory.integral_Icc_eq_integral_Ioc, ← MeasureTheory.integral_const_mul]
-    refine integral_congr_ae (Eventually.of_forall fun t => ?_)
-    ring_nf
-  rw [hconvert]
-  have hkernel := kernelIntegral_time_le_one (2 * i.lambda) 0 T
-  have hfactor : 0 ≤ (1 / 2 : ℝ) * (u₀.coeff i) ^ 2 :=
-    mul_nonneg (by norm_num) (sq_nonneg _)
-  nlinarith
-
-private theorem tensorSobolevWeight_succ (i : TensorEigenIdx g r s) (b : ℝ) :
-    tensorSobolevWeight i (b + 1) = tensorSobolevWeight i b * (1 + i.lambda) := by
-  have hbase : (0 : ℝ) < 1 + i.lambda := by
-    have h := tensor_lambda_nonneg i
-    linarith
-  rw [tensorSobolevWeight, tensorSobolevWeight, Real.rpow_add hbase, Real.rpow_one]
-
-private theorem weighted_homModeCoeff_succ_le (hT : 0 ≤ T)
-    (u₀ : TensorHs g r s (a + 2)) (i : TensorEigenIdx g r s) :
-    tensorSobolevWeight i ((a + 2) + 1) *
-        ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
-      (T + 1 / 2) * (tensorSobolevWeight i (a + 2) * (u₀.coeff i) ^ 2) := by
-  have htime := norm_homModeCoeff_sq_le hT u₀ i
-  have heigen := lambda_mul_norm_homModeCoeff_sq_le hT u₀ i
-  have hmode : (1 + i.lambda) * ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 ≤
-      (T + 1 / 2) * (u₀.coeff i) ^ 2 := by nlinarith
-  calc
-    tensorSobolevWeight i ((a + 2) + 1) *
-        ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2 =
-      tensorSobolevWeight i (a + 2) *
-        ((1 + i.lambda) * ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2) := by
-      rw [tensorSobolevWeight_succ]
-      ring
-    _ ≤ tensorSobolevWeight i (a + 2) * ((T + 1 / 2) * (u₀.coeff i) ^ 2) :=
-      mul_le_mul_of_nonneg_left hmode (tensorSobolevWeight_nonneg i (a + 2))
-    _ = _ := by ring
-
-private theorem summable_homModeCoeff_succ (hT : 0 ≤ T)
-    (u₀ : TensorHs g r s (a + 2)) :
-    Summable (fun i => tensorSobolevWeight i ((a + 2) + 1) *
-      ‖homModeCoeff (a := a) (T := T) u₀ i‖ ^ 2) := by
-  refine Summable.of_nonneg_of_le
-    (fun i => mul_nonneg (tensorSobolevWeight_nonneg i _) (sq_nonneg _))
-    (weighted_homModeCoeff_succ_le hT u₀) (u₀.weighted_summable.mul_left (T + 1 / 2))
-
-
-private def homogeneousInitial (u₀ : TensorHs g r s (a + 1)) :
-    TensorHs g r s ((a - 1) + 2) :=
-  tensorHsInclusion (g := g) (r := r) (s := s) (by linarith) u₀
+theorem weighted_heatMode_le (hT : 0 ≤ T) (u₀ : TensorHs g r s (a + 1))
+    (i : TensorEigenIdx g r s) :
+    tensorSobolevWeight i (a + 2) * ‖heatMode T i.lambda (u₀.coeff i)‖ ^ 2 ≤
+      heatTraceFactor T * (tensorSobolevWeight i (a + 1) * (u₀.coeff i) ^ 2) := by
+  rw [show a + 2 = a + 1 + 1 by ring]
+  simpa only [Real.norm_eq_abs, sq_abs] using!
+    heatMode_weighted_norm_sq_le_traceFactor hT (tensor_lambda_nonneg i) (a + 1) (u₀.coeff i)
 
 def heatEvolutionField (a T : ℝ) (u₀ : TensorHs g r s (a + 1)) :
     timeL2 (TensorHs g r s (a + 2)) T :=
   timeL2OfModes (σ := a + 2)
-    (homModeCoeff (a := a - 1) (T := T) (homogeneousInitial u₀))
+    (fun i => heatMode T i.lambda (u₀.coeff i))
 
-private theorem heatEvolutionField_timeModeCoeff (hT : 0 ≤ T)
+theorem heatEvolutionField_timeModeCoeff (hT : 0 ≤ T)
     (u₀ : TensorHs g r s (a + 1)) (i : TensorEigenIdx g r s) :
     timeModeCoeff (heatEvolutionField a T u₀) i =
-      homModeCoeff (a := a - 1) (T := T) (homogeneousInitial u₀) i := by
+      heatMode T i.lambda (u₀.coeff i) := by
   apply timeL2OfModes_timeModeCoeff
-  have h := summable_homModeCoeff_succ hT (homogeneousInitial u₀)
-  simpa only [show ((a - 1) + 2) + 1 = a + 2 by ring] using h
+  exact Summable.of_nonneg_of_le
+    (fun i => mul_nonneg (tensorSobolevWeight_nonneg i _) (sq_nonneg _))
+    (weighted_heatMode_le hT u₀) (u₀.weighted_summable.mul_left _)
 
 def heatEvolution (a T : ℝ) (u₀ : TensorHs g r s (a + 1)) :
     timeH1 (TensorHs g r s a) T :=
@@ -127,17 +65,35 @@ theorem heatEvolution_timeDeriv (u₀ : TensorHs g r s (a + 1)) :
     timeH1.timeDeriv _ T (heatEvolution a T u₀) =
       timeScaleLaplacian a (heatEvolutionField a T u₀) := rfl
 
-private theorem heatEvolution_deriv_coeff_ae (hT : 0 ≤ T)
+theorem heatEvolution_deriv_timeModeCoeff (hT : 0 ≤ T)
     (u₀ : TensorHs g r s (a + 1)) (i : TensorEigenIdx g r s) :
-    (fun t => ((heatEvolution a T u₀).deriv t).coeff i) =ᵐ[timeMeasure T]
-      (homDerivModeCoeff (a := a - 1) (T := T) (homogeneousInitial u₀) i) := by
-  have hm : timeModeCoeff (heatEvolution a T u₀).deriv i =
-      homDerivModeCoeff (a := a - 1) (T := T) (homogeneousInitial u₀) i := by
-    change timeModeCoeff (timeScaleLaplacian a (heatEvolutionField a T u₀)) i = _
-    rw [timeModeCoeff_timeScaleLaplacian, heatEvolutionField_timeModeCoeff hT,
-      homDerivModeCoeff_eq_smul]
-  exact (timeModeCoeff_coeFn (heatEvolution a T u₀).deriv i).symm.trans
-    (Filter.Eventually.of_forall fun t => congrArg (fun f : timeL2 ℝ T => f t) hm)
+    timeModeCoeff (heatEvolution a T u₀).deriv i = heatModeDeriv T i.lambda (u₀.coeff i) := by
+  change timeModeCoeff (timeScaleLaplacian a (heatEvolutionField a T u₀)) i = _
+  rw [timeModeCoeff_timeScaleLaplacian, heatEvolutionField_timeModeCoeff hT,
+    heatModeDeriv_eq_smul]
+
+theorem heatEvolutionField_norm_sq_le (hT : 0 ≤ T)
+    (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
+    (u₀ : TensorHs g r s (a + 1)) :
+    ‖heatEvolutionField a T u₀‖ ^ 2 ≤ heatTraceFactor T * ‖u₀‖ ^ 2 := by
+  rw [TensorHs.norm_sq_eq_tsum u₀]
+  refine hasSum_le (fun i => ?_)
+    (hasSum_weight_mul_norm_timeModeCoeff_sq hc (f := heatEvolutionField a T u₀))
+    (u₀.weighted_summable.hasSum.mul_left _)
+  rw [heatEvolutionField_timeModeCoeff hT]
+  exact weighted_heatMode_le hT u₀ i
+
+theorem heatEvolution_deriv_norm_sq_le (hT : 0 ≤ T)
+    (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
+    (u₀ : TensorHs g r s (a + 1)) :
+    ‖(heatEvolution a T u₀).deriv‖ ^ 2 ≤ 1 / 2 * ‖u₀‖ ^ 2 := by
+  rw [TensorHs.norm_sq_eq_tsum u₀]
+  refine hasSum_le (fun i => ?_)
+    (hasSum_weight_mul_norm_timeModeCoeff_sq hc (f := (heatEvolution a T u₀).deriv))
+    (u₀.weighted_summable.hasSum.mul_left _)
+  rw [heatEvolution_deriv_timeModeCoeff hT]
+  simpa only [Real.norm_eq_abs, sq_abs] using!
+    heatModeDeriv_weighted_norm_sq_le hT (tensor_lambda_nonneg i) a (u₀.coeff i)
 
 private theorem heatEvolution_coeff_ae (hT : 0 ≤ T)
     (u₀ : TensorHs g r s (a + 1)) (i : TensorEigenIdx g r s) :
@@ -145,24 +101,14 @@ private theorem heatEvolution_coeff_ae (hT : 0 ≤ T)
       fun t => ((heatEvolution a T u₀).toFun t).coeff i := by
   have hmode := timeModeCoeff_coeFn (heatEvolutionField a T u₀) i
   rw [heatEvolutionField_timeModeCoeff hT] at hmode
-  have hftc := homModeCoeff_eq_initial_add_integral (a := a - 1) (T := T)
-    (homogeneousInitial u₀) i
-  have hd := heatEvolution_deriv_coeff_ae hT u₀ i
+  have hftc := heatMode_eq_initial_add_integral T i.lambda (u₀.coeff i)
+  have hd := timeModeCoeff_coeFn (heatEvolution a T u₀).deriv i
+  rw [heatEvolution_deriv_timeModeCoeff hT] at hd
   filter_upwards [hmode, hftc, ae_restrict_mem (μ := volume) measurableSet_Icc]
     with t ht hft htmem
   rw [← ht, hft]
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) T := ⟨le_rfl, hT⟩
-  have hsub : uIoc (0 : ℝ) t ⊆ Icc (0 : ℝ) T :=
-    uIoc_subset_uIcc.trans (uIcc_subset_Icc h0 htmem)
-  have hint : (∫ z in (0 : ℝ)..t,
-      homDerivModeCoeff (a := a - 1) (T := T) (homogeneousInitial u₀) i z) =
-      ∫ z in (0 : ℝ)..t, ((heatEvolution a T u₀).deriv z).coeff i := by
-    refine intervalIntegral.integral_congr_ae ?_
-    have hh := ae_restrict_of_ae_restrict_of_subset (μ := volume) hsub hd
-    rw [ae_restrict_iff' measurableSet_uIoc] at hh
-    filter_upwards [hh] with z hz hzm
-    exact (hz hzm).symm
-  rw [hint]
+  rw [hd.intervalIntegral_eq_of_mem_Icc h0 htmem]
   have hcomm := ContinuousLinearMap.intervalIntegral_comp_comm
     (tensorHsCoeffL (g := g) (r := r) (s := s) (a := a) i)
     ((heatEvolution a T u₀).intervalIntegrable_deriv h0 htmem)

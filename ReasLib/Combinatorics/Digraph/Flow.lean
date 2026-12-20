@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -60,15 +62,15 @@ theorem incidenceMap_apply (G : FiniteDirectedGraph n) (x : Fin n → ℝ)
           (by rwa [ht]) (by rwa [hh])
       have hsum := sum_digraph_incidence_matrix_column ℝ G.tail G.head e
       rw [Finset.sum_eq_single v (fun w _ hw ↦ hz w hw) (by simp)] at hsum
-      simpa only [incidenceCoeff, hh, ht, if_pos rfl, sub_self] using hsum
+      simpa only [incidenceCoeff, hh, ht, ite_eq_left rfl, sub_self] using hsum
     · have hne : G.tail e ≠ G.head e := by rwa [hh]
-      simpa only [incidenceCoeff, hh, if_pos rfl, if_neg ht, sub_zero] using
+      simpa only [incidenceCoeff, hh, ite_eq_left rfl, ite_eq_right ht, sub_zero] using
         hh ▸ digraph_incidence_matrix_head ℝ G.tail G.head e hne
   · by_cases ht : G.tail e = v
     · have hne : G.tail e ≠ G.head e := by rw [ht]; exact Ne.symm hh
-      simpa only [incidenceCoeff, ht, if_pos rfl, if_neg hh, zero_sub] using
+      simpa only [incidenceCoeff, ht, ite_eq_left rfl, ite_eq_right hh, zero_sub] using
         ht ▸ digraph_incidence_matrix_tail ℝ G.tail G.head e hne
-    · simpa only [incidenceCoeff, if_neg hh, if_neg ht, sub_zero] using
+    · simpa only [incidenceCoeff, ite_eq_right hh, ite_eq_right ht, sub_zero] using
         digraph_incidence_matrix_eq_zero_of_ne_endpoints ℝ G.tail G.head
           (Ne.symm ht) (Ne.symm hh)
 

@@ -1,3 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.SpecialFunctions.Gaussian.Coordinates
+import ReasLib.LinearAlgebra.Determinant.Product
 import ReasLib.RepresentationTheory.DiscreteSeries.Haar.SkewCoordinates
 
 set_option autoImplicit false
@@ -9,8 +16,7 @@ set_option pp.unicode.fun true
 Part of: Haar measure of U(J) in Cayley coordinates, volume of U(n), polynomial volume growth (known
 result; see ReasLib.RepresentationTheory.DiscreteSeries.Haar.RegularRepL2).
 
-This file: Logarithmic derivative on U(J), determinant of congruence, measure-preserving
-isometries. -/
+This file: Logarithmic derivative on U(J), determinant of congruence and the central circle. -/
 
 
 open Matrix MeasureTheory Module Real Complex LinearMap Fintype Norms.L2Operator IsHermInvolution
@@ -54,44 +60,16 @@ first component (v,w) ↦ Av and its W-to-W block has determinant d, then det T 
 lemma Haar.det_eq_mul_of_block_triangular [FiniteDimensional ℝ V]
     {T : End ℝ (V × W)} (A : End ℝ V) (h : ∀ v, (T v).1 =
   A v.1) {B} (h' : B = snd .. ∘ₗ T ∘ₗ inr .. := by rfl) : T.det = A.det * B.det := by
-  simp_rw [← det_toMatrix ((finBasis ℝ V).prod (finBasis ℝ W)), ← det_toMatrix (finBasis ..)]
-  convert det_fromBlocks_zero₁₂' ..; simp_all [← ext_iff, toMatrix_apply]; tauto
+  rw [h']
+  exact LinearMap.det_prod_of_fst A h
 
 variable [IsHermInvolution J] [FiniteDimensional ℝ V]
 
 variable [MeasureSpace V] [BorelSpace V] [(@volume V _).IsAddHaarMeasure] [MeasureSpace W]
-  [BorelSpace W] [(@volume W _).IsAddHaarMeasure] {a b q q'} [h : @HasGaussianIntegral V _ a q]
+  [BorelSpace W] [(@volume W _).IsAddHaarMeasure]
 
 instance : (@volume (V × W) _).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure ..
-
-instance {m} [Fintype m] : @HasGaussianIntegral (Matrix m n V) _ (a * card n * card m)
-    fun x ↦ ∑ a, ∑ b, q (x a b) := h.pi.pi
 
 /-- For real t, the scalar matrix e^{it}·1 as an element of U(J). -/
 noncomputable def circleScalar (t : ℝ) : U J :=
   U.of isUnit ((t * I).exp • 1) (by simp [smul_smul, mul_conj'])
-
-include h
-
-omit [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [BorelSpace V]
-  [(@volume V _).IsAddHaarMeasure] in
-lemma lintegral_gaussian_eq_one : ∫⁻ x, ‖rexp (-π * q x)‖ₑ = 1 := by
-  simp [-neg_mul, h.1 pi_pos, ← ofReal_integral_norm_eq_lintegral_enorm (.of_integral_ne_zero _)]
-
-/-- If the Haar volumes on finite-dimensional real spaces V, W satisfy the Gaussian
-normalisation `HasGaussianIntegral` for q, q', then a linear isomorphism e: V → W with q'(e x) =
-q(x) for all x is measure preserving. -/
-lemma HasGaussianIntegral.measurePreserving (e : V ≃ₗ[ℝ] W) [k : HasGaussianIntegral b q'] (he :
-  ∀ x, q' (e x) = q x) : MeasurePreserving e := have m := isClosedEmbedding_of_injective e.ker
-  ⟨m.measurable, addHaar_eq_of_integral_eq_one (by simpa using integral_exp_eq pi_pos)
-    ((m.integral_map _).trans (by simpa [he] using integral_exp_eq pi_pos))⟩
-
-/-- Let the volume on V satisfy `HasGaussianIntegral` for q and dim V = n². A linear map f from real
-n×n matrices to V with q(f y) = Σ y_ab² is the inverse of a measure preserving linear
-isomorphism from V to real matrices. -/
-lemma HasGaussianIntegral.exists_measurePreserving_equiv (f : Matrix n n ℝ →ₗ[ℝ] V) (hf : ∀ y,
-  q (f y) = ∑ a, ∑ b, y a b ^ 2)
-  (hd : finrank ℝ (Matrix n n ℝ) = finrank ℝ V) : ∃ e : V ≃ₗ[ℝ] _, MeasurePreserving e ∧
-  ⇑e.symm = f := let e := f.linearEquivOfInjective (.of_ker _ fun _ z ↦ ext (by
-    simpa [← z, hf, Finset.sum_eq_zero_iff_of_nonneg, Finset.sum_nonneg, sq_nonneg] using hf 0)) hd
-  ⟨e.symm, measurePreserving _ (hf _ ▸ congr(q $(e.4 ·))), rfl⟩

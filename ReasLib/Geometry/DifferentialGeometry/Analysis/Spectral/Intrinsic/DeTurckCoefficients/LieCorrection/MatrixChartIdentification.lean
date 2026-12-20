@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.SummandLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
@@ -51,36 +57,10 @@ theorem chartCoeff_deTurckVF_eq_chartDeTurckVFComp
     (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
     chartCoeff (I := I) α (deTurckVF (I := I) g g_bg) k x =
       chartDeTurckVFComp (I := I) g g_bg α k (extChartAt I α x) := by
-  classical
-  have hx_base : x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
-  rw [chartCoeff_eq_repr_trivToE (I := I) α (deTurckVF (I := I) g g_bg) k hx_base]
-  rw [deTurckVF_apply_eq_chartDeTurckVFComp_sum (I := I) g g_bg α hx]
-  rw [map_sum]
-  rw [map_sum]
-  simp only [Finsupp.coe_finsetSum, Finset.sum_apply]
-  have hbasis : ∀ p : Fin (Module.finrank ℝ E),
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α x
-          (chartDeTurckVFComp (I := I) g g_bg α p (extChartAt I α x) •
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x))) k =
-        (if p = k then chartDeTurckVFComp (I := I) g g_bg α p (extChartAt I α x)
-          else 0) := by
-    intro p
-    rw [map_smul]
-    have htriv : trivToE (I := I) α x (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x) =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p := by
-      have : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x =
-          trivFromE (I := I) α x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p) := rfl
-      rw [this, trivToE_trivFromE (I := I) α hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)]
-    rw [htriv, map_smul, Finsupp.smul_apply, Module.Basis.repr_self,
-      Finsupp.single_apply, smul_eq_mul]
-    by_cases hpk : p = k
-    · rw [ite_eq_left hpk, ite_eq_left hpk, mul_one]
-    · rw [ite_eq_right hpk, ite_eq_right hpk, mul_zero]
-  rw [Finset.sum_congr rfl (fun p _ => hbasis p)]
-  rw [Finset.sum_ite_eq' Finset.univ k
-    (fun p => chartDeTurckVFComp (I := I) g g_bg α p (extChartAt I α x))]
-  rw [ite_eq_left (Finset.mem_univ k)]
+  rw [chartCoeff_def, deTurckVF_trivSnd_eq_chartModelBasis_sum g g_bg α hx]
+  simp only [map_sum, map_smul, Finsupp.finsetSum_apply, Finsupp.smul_apply,
+    Module.Basis.repr_self, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

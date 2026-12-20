@@ -2,13 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Sites.TopologyComparison
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.LowerShriek
-public import ReasLib.CategoryTheory.Sites.Over.Abelian
+public import ReasLib.CategoryTheory.Sites.Over.Adjunction
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Topos.ContinuousLeftAdjoint
 public import ReasLib.CategoryTheory.Adjunction.BaseChange

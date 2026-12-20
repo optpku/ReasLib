@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -255,7 +256,7 @@ public theorem Martingale.integrable_stoppedValue_of_ui
       AEStronglyMeasurable (stoppedValue X ρbar) μ := by
     have hmeas_rel :
         Measurable[hρ.measurableSpace] (stoppedValue X ρbar) :=
-      measurable_stoppedValue hX.stronglyAdapted.progMeasurable_of_discrete hρ
+      measurable_stoppedValue hX.stronglyAdapted.isStronglyProgressive_of_discrete hρ
     have hmeas : Measurable (stoppedValue X ρbar) :=
       hmeas_rel.mono hρ.measurableSpace_le le_rfl
     exact hmeas.aemeasurable.aestronglyMeasurable
@@ -372,7 +373,7 @@ public theorem Martingale.uniformIntegrable_stoppedValue_truncations
   have hright_UI :
       UniformIntegrable (fun n : ℕ ↦ {ω | (n : ℕ∞) < (τ ω : ℕ∞)}.indicator (X n)) 1 μ :=
     UniformIntegrable.indicator_family hX_UI fun n ↦ by
-      simpa [Set.compl_setOf, not_le] using (hτ_meas n).compl
+      simpa [Set.compl_ofPred, not_le] using (hτ_meas n).compl
   -- Rewrite the truncation into the indicator split and combine the two UI pieces.
   convert hleft_UI.add hright_UI le_rfl using 1
   ext n ω
@@ -577,7 +578,7 @@ public theorem Martingale.condExp_stoppedValue_eq_of_ui
       AEStronglyMeasurable[hσ.measurableSpace] (stoppedValue X (fun ω ↦ (σ ω : ℕ∞))) μ := by
     have hmeas :
         Measurable[hσ.measurableSpace] (stoppedValue X (fun ω ↦ (σ ω : ℕ∞))) :=
-      measurable_stoppedValue hX.stronglyAdapted.progMeasurable_of_discrete hσ
+      measurable_stoppedValue hX.stronglyAdapted.isStronglyProgressive_of_discrete hσ
     exact hmeas.stronglyMeasurable.aestronglyMeasurable
   letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
   -- Identify the conditional expectation by uniqueness on finite-measure test sets.
@@ -619,13 +620,13 @@ public theorem Supermartingale.condExp_stoppedValue_le_of_ui
     stoppedValue_abs_ae_le_of_abs_ae_le_all hg_dom
   have hAτ_meas : AEStronglyMeasurable (stoppedValue A (fun ω ↦ (τ ω : ℕ∞))) μ := by
     have hAτ_measurable_rel : Measurable[hτ.measurableSpace] (stoppedValue A (fun ω ↦ (τ ω : ℕ∞))) :=
-      measurable_stoppedValue hAadp.progMeasurable_of_discrete hτ
+      measurable_stoppedValue hAadp.isStronglyProgressive_of_discrete hτ
     have hAτ_measurable : Measurable (stoppedValue A (fun ω ↦ (τ ω : ℕ∞))) :=
       hAτ_measurable_rel.mono hτ.measurableSpace_le le_rfl
     exact hAτ_measurable.aemeasurable.aestronglyMeasurable
   have hAσ_meas : AEStronglyMeasurable (stoppedValue A (fun ω ↦ (σ ω : ℕ∞))) μ := by
     have hAσ_measurable_rel : Measurable[hσ.measurableSpace] (stoppedValue A (fun ω ↦ (σ ω : ℕ∞))) :=
-      measurable_stoppedValue hAadp.progMeasurable_of_discrete hσ
+      measurable_stoppedValue hAadp.isStronglyProgressive_of_discrete hσ
     have hAσ_measurable : Measurable (stoppedValue A (fun ω ↦ (σ ω : ℕ∞))) :=
       hAσ_measurable_rel.mono hσ.measurableSpace_le le_rfl
     exact hAσ_measurable.aemeasurable.aestronglyMeasurable
@@ -650,7 +651,7 @@ public theorem Supermartingale.condExp_stoppedValue_le_of_ui
     have hmeas :
         μ[stoppedValue A (fun ω ↦ (σ ω : ℕ∞)) | hσ.measurableSpace] = stoppedValue A (fun ω ↦ (σ ω : ℕ∞)) := by
       refine condExp_of_stronglyMeasurable hσ.measurableSpace_le ?_ hAσ_int
-      exact (measurable_stoppedValue hAadp.progMeasurable_of_discrete hσ).stronglyMeasurable
+      exact (measurable_stoppedValue hAadp.isStronglyProgressive_of_discrete hσ).stronglyMeasurable
     filter_upwards [hmono] with ω hω
     simpa [hmeas] using hω
   have hMA : M + A = X := by
@@ -689,7 +690,7 @@ public theorem Martingale.stoppedValue_of_ui_finite {τ : ℕ → Ω → ℕ} {X
       (ℱ.ofStoppingTimes (fun i ω ↦ (τ i ω : ℕ∞)) hτ
         (fun {_ _} hij ω ↦ ENat.coe_le_coe.mpr (hmono hij ω))) μ := by
   refine ⟨hX.stronglyAdapted.stoppedValue_of_monotone hτ
-    (fun {_ _} hij ω ↦ ENat.coe_le_coe.mpr (hmono hij ω)), ?_⟩
+    (fun {_ _} hij ω ↦ ENat.natCast_le_natCast.mpr (hmono hij ω)), ?_⟩
   intro m n hmn
   exact (hX.condExp_stoppedValue_eq_of_ui hUI (hτ m) (hτ n) (hmono hmn)).2
 
@@ -703,7 +704,7 @@ public theorem Supermartingale.stoppedValue_of_ui_finite {τ : ℕ → Ω → �
       (ℱ.ofStoppingTimes (fun i ω ↦ (τ i ω : ℕ∞)) hτ
         (fun {_ _} hij ω ↦ ENat.coe_le_coe.mpr (hmono hij ω))) μ := by
   refine ⟨hX.stronglyAdapted.stoppedValue_of_monotone hτ
-    (fun {_ _} hij ω ↦ ENat.coe_le_coe.mpr (hmono hij ω)), ?_, ?_⟩
+    (fun {_ _} hij ω ↦ ENat.natCast_le_natCast.mpr (hmono hij ω)), ?_, ?_⟩
   · intro m n hmn
     exact (hX.condExp_stoppedValue_le_of_ui hUI (hτ m) (hτ n) (hmono hmn)).2
   · intro n

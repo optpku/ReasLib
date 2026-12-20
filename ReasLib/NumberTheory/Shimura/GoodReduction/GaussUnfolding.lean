@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.SpecialFunctions.Gaussian.Matrix
 import ReasLib.NumberTheory.Shimura.GoodReduction.HermitianAction
 
 set_option autoImplicit false
@@ -71,11 +77,11 @@ lemma isSelfAdjoint_quotMean_pow [IsDomain R] [Module.Finite ℤ R]
     _ ↦ (zero_lt_real.2 (h.3 (F κ (e x)) (by simpa [map_eq_zero_iff, action_injective]))).trans_eq
     (by simp [re_eq_add_conj, h.4, ← h.2, *]; ring)
   let g a x := (B x (F (κ * a) x)).exp
-  have I : ∫ x, g c x ∂(realMeasure _).map e = _ := .trans
-    (by simp (disch := fun_prop) [integral_map, g, ← h.2, *]) (integral_gauss P 0)
+  have I : ∫ x, g c x ∂(GaussianFourier.normalizedVolume _).map e = _ := .trans
+    (by simp (disch := fun_prop) [integral_map, g, ← h.2, *]) (GaussianFourier.integral_cexp_neg_dotProduct_mulVec P 0)
   let a := star β * κ - c
   obtain ⟨n, _, D⟩ := IsAccretive.det_ne_zero P, isFiniteMeasure_addOrbitMeasure
-    ((realMeasure _).map e) (isCocompact_of_isFullRankLattice (L := L)),
+    ((GaussianFourier.normalizedVolume _).map e) (isCocompact_of_isFullRankLattice (L := L)),
     congr(($((ext (by simp [↓Mt, M, k]) : (M κ)ᴴ = -M κ)) ^ 4).det)
   norm_num [(.trans (ext (by simp [M, e])) (LinearMap.toMatrix'_mul ..) :
     M (κ * star c) = M κ * (F (star c)).toMatrix b b)] at n D I; have i z :=

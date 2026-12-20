@@ -1,5 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Kernel.Basic
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Rellich
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ theorem integral_divergence_mul_heatKernel_diagonal_eq_zero_of_conformal
     (HasCompactSupport.of_compactSpace (divergenceG g X))
   rw [integral_mul_heatKernel_diagonal g ht hdiv]
   calc
-    _ = ∑' _i : TensorEigenIdx00 g, (0 : Real) := by
+    _ = ∑' _i : Parabolic.TensorHeatEquation.TensorEigenIdx g 0 0, (0 : Real) := by
       apply tsum_congr
       intro i
       have h := integral_divergence_mul_sq_eq_zero_of_conformal_of_eigenfunction hn g

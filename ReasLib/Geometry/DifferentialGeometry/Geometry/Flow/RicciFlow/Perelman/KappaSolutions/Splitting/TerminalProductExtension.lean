@@ -1,10 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalCurvature
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Product.Completeness
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CompletenessPullback
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 import Mathlib.Geometry.Manifold.Instances.Real
 
@@ -133,8 +139,8 @@ theorem metricComplete_atTime_zero_of_universalCover_product
   have hc : RiemannianMetricComplete
       ((G.S.family.metric 0).prod (euclideanMetric (E := ℝ))) := by
     rw [← heq]
-    exact DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_pullbackMetricCross
-      (J := I) hlift Phi
+    exact DifferentialGeometry.RiemannianMetricComplete.pullbackCross
+      (J := I) _ Phi hlift
   have hfac : RiemannianMetricComplete (I := 𝓡 2) (G.S.family.metric 0) :=
     (RiemannianMetricComplete.prod_iff.mp hc).1
   dsimp only [MetricComplete, PointedFlowData.atTime]

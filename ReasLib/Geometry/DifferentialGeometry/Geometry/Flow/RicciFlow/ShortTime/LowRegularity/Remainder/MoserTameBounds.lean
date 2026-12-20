@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Deviation
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.MetricPath
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CurvatureMonomialJetBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.CompositionJets
@@ -173,48 +181,6 @@ end Window
 section Transfer
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] in
-private theorem norm_sq_le_of_riemannianFiberNormSq_le
-    (g : SmoothRiemannianMetric I M) {a b a' b' : ℕ}
-    (X : SmoothCcTensor g a b) (Y : SmoothCcTensor g a' b') {K : ℝ}
-    (h : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g a b x (X.toSection x) ≤
-      K * riemannianFiberNormSq (I := I) (M := M) g a' b' x (Y.toSection x)) :
-    ‖X‖ ^ 2 ≤ K * ‖Y‖ ^ 2 := by
-  have hF : MeasureTheory.Integrable
-      (fun x => K * riemannianFiberNormSq (I := I) (M := M) g a' b' x
-        (Y.toSection x)) (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    (integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g a' b' Y).const_mul K
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-    (I := I) (M := M) g a b X _ hF h
-  have hint : (∫ x, riemannianFiberNormSq (I := I) (M := M) g a' b' x
-      (Y.toSection x) ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
-      ‖Y‖ ^ 2 := by
-    rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
-  rwa [MeasureTheory.integral_const_mul, hint] at hsq
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le
-    (g : SmoothRiemannianMetric I M) {a b a' b' : ℕ}
-    (X : SmoothCcTensor g a b) (Y : SmoothCcTensor g a' b') {K : ℝ}
-    (h : ∀ (i : ℕ) (x : M),
-      riemannianFiberNormSq (I := I) (M := M) g a (b + i) x
-        ((iteratedCovGrad (I := I) g a b i X).toSection x) ≤
-      K * riemannianFiberNormSq (I := I) (M := M) g a' (b' + i) x
-        ((iteratedCovGrad (I := I) g a' b' i Y).toSection x))
-    (n : ℕ) :
-    covariantJetNormSq (I := I) (M := M) g n X ≤
-      K * covariantJetNormSq (I := I) (M := M) g n Y := by
-  unfold covariantJetNormSq
-  rw [Finset.mul_sum]
-  exact Finset.sum_le_sum fun i _ =>
-    norm_sq_le_of_riemannianFiberNormSq_le (I := I) (M := M) g (iteratedCovGrad (I := I) g a b i X)
-      (iteratedCovGrad (I := I) g a' b' i Y) (h i)
-
-omit [BoundarylessManifold I M] in
 theorem HasMoserTameBounds.operatorFieldComposition
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
     ∃ C : ℕ → ℝ, (∀ n, 0 ≤ C n) ∧
@@ -277,6 +243,29 @@ theorem HasMoserTameBounds.operatorFieldComposition
       _ = C n * (U ^ 2 * A n + S ^ 2 * B n) *
           (1 + covariantJetNormSq (I := I) (M := M) g n T) := by ring
 
+omit [CompactSpace M] in
+omit [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] in
+/-- Pointwise bounds on every derivative transport both parts of a
+Moser estimate with the same constant and no sum over lower orders. -/
+theorem HasMoserTameBounds.of_pointwise_iteratedCovGrad_le
+    {g : SmoothRiemannianMetric I M} {a b a' b' : ℕ}
+    {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S K : ℝ}
+    {X : SmoothCcTensor g a b} {Y : SmoothCcTensor g a' b'}
+    (hK : 0 ≤ K)
+    (hxy : ∀ i x,
+      riemannianFiberNormSq g a (b + i) x ((iteratedCovGrad g a b i X).toSection x) ≤
+        K * riemannianFiberNormSq g a' (b' + i) x ((iteratedCovGrad g a' b' i Y).toSection x))
+    (h : HasMoserTameBounds g T A S Y) :
+    HasMoserTameBounds g T (fun n => K * A n) (Real.sqrt K * S) X := by
+  refine ⟨mul_nonneg (Real.sqrt_nonneg _) h.1, fun x => ?_, fun n => ?_⟩
+  · rw [mul_pow, Real.sq_sqrt hK]
+    exact (hxy 0 x).trans (mul_le_mul_of_nonneg_left (h.2.1 x) hK)
+  · rw [mul_assoc]
+    exact (covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le g X Y hxy n).trans
+      (mul_le_mul_of_nonneg_left (h.2.2 n) hK)
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem HasMoserTameBounds.slotExtend {g : SmoothRiemannianMetric I M} {r c : ℕ}
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S : ℝ} {Φ : SmoothCcTensor g r c}
     (h : HasMoserTameBounds (I := I) (M := M) g T A S Φ) :
@@ -284,68 +273,8 @@ theorem HasMoserTameBounds.slotExtend {g : SmoothRiemannianMetric I M} {r c : �
       (fun n => (Module.finrank ℝ E : ℝ) * A n)
       (Real.sqrt (Module.finrank ℝ E : ℝ) * S)
       (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g r c Φ) := by
-  have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
-  refine ⟨mul_nonneg (Real.sqrt_nonneg _) h.1, fun x => ?_, fun n => ?_⟩
-  · have hpt := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g r c Φ 0 x
-    simp only [iteratedCovGrad_zero, Nat.add_zero] at hpt
-    have hsq : (Real.sqrt (Module.finrank ℝ E : ℝ) * S) ^ 2 =
-        (Module.finrank ℝ E : ℝ) * S ^ 2 := by
-      rw [mul_pow, Real.sq_sqrt hfr]
-    rw [hsq]
-    exact hpt.trans (mul_le_mul_of_nonneg_left (h.2.1 x) hfr)
-  · have hstep := covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le (I := I) (M := M) g
-      (DifferentialGeometry.Analysis.Spectral.slotExtend (I := I) (M := M) g r c Φ) Φ
-      (fun i x => riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
-        (I := I) (M := M) g r c Φ i x) n
-    have hT : (0 : ℝ) ≤ 1 + covariantJetNormSq (I := I) (M := M) g n T := by
-      have := covariantJetNormSq_nonneg (I := I) (M := M) (m := n) g T
-      linarith
-    nlinarith [hstep, h.2.2 n, hfr, hT]
-
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem HasMoserTameBounds.of_pointwise_and_jet_bounds
-    {g : SmoothRiemannianMetric I M} {a b a' b' : ℕ}
-    {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S Cs : ℝ} {Cj : ℕ → ℝ}
-    {X : SmoothCcTensor g a b} {Y : SmoothCcTensor g a' b'}
-    (hCs : 0 ≤ Cs) (hCj : ∀ i, 0 ≤ Cj i)
-    (hsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g a b x
-      (X.toSection x) ≤
-      Cs * riemannianFiberNormSq (I := I) (M := M) g a' b' x (Y.toSection x))
-    (hjet : ∀ i : ℕ, ‖iteratedCovGrad (I := I) g a b i X‖ ^ 2 ≤
-      Cj i * covariantJetNormSq (I := I) (M := M) g i Y)
-    (hY : HasMoserTameBounds (I := I) (M := M) g T A S Y) :
-    HasMoserTameBounds (I := I) (M := M) g T
-      (fun n => (∑ i ∈ Finset.range (n + 1), Cj i) * A n)
-      (Real.sqrt Cs * S) X := by
-  refine ⟨mul_nonneg (Real.sqrt_nonneg _) hY.1, fun x => ?_, fun n => ?_⟩
-  · rw [mul_pow, Real.sq_sqrt hCs]
-    exact (hsup x).trans (mul_le_mul_of_nonneg_left (hY.2.1 x) hCs)
-  · have hT : (0 : ℝ) ≤ 1 + covariantJetNormSq (I := I) (M := M) g n T := by
-      have := covariantJetNormSq_nonneg (I := I) (M := M) (m := n) g T
-      linarith
-    have hstep : covariantJetNormSq (I := I) (M := M) g n X ≤
-        (∑ i ∈ Finset.range (n + 1), Cj i) *
-          covariantJetNormSq (I := I) (M := M) g n Y := by
-      unfold covariantJetNormSq
-      rw [Finset.sum_mul]
-      refine Finset.sum_le_sum fun i hi => ?_
-      refine (hjet i).trans ?_
-      exact mul_le_mul_of_nonneg_left
-        (covariantJetNormSq_mono (I := I) (M := M) g
-          (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) Y) (hCj i)
-    refine hstep.trans ?_
-    have hsum : (0 : ℝ) ≤ ∑ i ∈ Finset.range (n + 1), Cj i :=
-      Finset.sum_nonneg fun i _ => hCj i
-    calc
-      (∑ i ∈ Finset.range (n + 1), Cj i) *
-          covariantJetNormSq (I := I) (M := M) g n Y ≤
-          (∑ i ∈ Finset.range (n + 1), Cj i) *
-            (A n * (1 + covariantJetNormSq (I := I) (M := M) g n T)) :=
-        mul_le_mul_of_nonneg_left (hY.2.2 n) hsum
-      _ = (∑ i ∈ Finset.range (n + 1), Cj i) * A n *
-          (1 + covariantJetNormSq (I := I) (M := M) g n T) := by ring
+  exact HasMoserTameBounds.of_pointwise_iteratedCovGrad_le (Nat.cast_nonneg _)
+    (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le g r c Φ) h
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem HasMoserTameBounds.reindexContravariantSlots
@@ -369,6 +298,7 @@ theorem HasMoserTameBounds.reindexContravariantSlots
     rw [one_mul] at hstep
     exact hstep.trans (h.2.2 n)
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem HasMoserTameBounds.permuteCovariantSlots
     {g : SmoothRiemannianMetric I M} {r c : ℕ}
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S : ℝ} {Φ : SmoothCcTensor g r c}
@@ -427,40 +357,6 @@ theorem HasMoserTameBounds.reference {g : SmoothRiemannianMetric I M}
   have := covariantJetNormSq_nonneg (I := I) (M := M) (m := n) g T
   linarith
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem riemannianFiberNormSq_ccTensor02Symm_le (g : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g 0 2) (j : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g 0 2 j
-          (ccTensor02Symm (I := I) (M := M) g T)).toSection x) ≤
-      1 * riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g 0 2 j T).toSection x) := by
-  have hsec : (iteratedCovGrad (I := I) g 0 2 j
-        (ccTensor02Symm (I := I) (M := M) g T)).toSection x =
-      (1 / 2 : ℝ) • (iteratedCovGrad (I := I) g 0 2 j T).toSection x +
-        (1 / 2 : ℝ) • (iteratedCovGrad (I := I) g 0 2 j
-          (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T)).toSection x := by
-    rw [iteratedCovGrad_ccTensor02Symm_eq (I := I) (M := M) g T j,
-      SmoothCcTensor.toSection_add]
-    rw [show (((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j T).toSection +
-        ((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j
-          (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T)).toSection) x =
-        ((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j T).toSection x +
-          ((1 / 2 : ℝ) • iteratedCovGrad (I := I) g 0 2 j
-            (domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) T)).toSection x from rfl]
-    rw [SmoothCcTensor.toSection_smul, SmoothCcTensor.toSection_smul]
-    rfl
-  rw [hsec, one_mul]
-  refine le_trans (riemannianFiberNormSq_add_le
-    (I := I) (M := M) g 0 (2 + j) x _ _) ?_
-  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g 0 (2 + j) x,
-    DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g 0 (2 + j) x,
-    riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
-      (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1) T j x]
-  nlinarith [riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (2 + j) x
-    ((iteratedCovGrad (I := I) g 0 2 j T).toSection x)]
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem HasMoserTameBounds.symmetrization
     (g : SmoothRiemannianMetric I M) {δ₀ : ℝ}
@@ -475,14 +371,13 @@ theorem HasMoserTameBounds.symmetrization
   intro T hTsup
   refine ⟨mul_nonneg (Nat.cast_nonneg _) hδ₀0, fun x => ?_, fun n => ?_⟩
   · refine le_trans ?_ (hTsup x)
-    simpa only [iteratedCovGrad_zero, Nat.add_zero, one_mul] using
-      riemannianFiberNormSq_ccTensor02Symm_le (I := I) (M := M) g T 0 x
+    simpa only [iteratedCovGrad_zero, Nat.add_zero] using
+      DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_tensorSymmetrization_le g T 0 x
   · rw [one_mul]
-    have hj := covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le (I := I) (M := M) g (ccTensor02Symm (I := I) (M := M) g T) T
-      (fun i x => riemannianFiberNormSq_ccTensor02Symm_le (I := I) (M := M) g T i x) n
-    rw [one_mul] at hj
-    have := covariantJetNormSq_nonneg (I := I) (M := M) (m := n) g T
-    linarith
+    refine le_trans ?_ (le_add_of_nonneg_left zero_le_one)
+    exact Finset.sum_le_sum fun i _ =>
+      pow_le_pow_left₀ (norm_nonneg _)
+        (DifferentialGeometry.Analysis.Spectral.norm_iteratedCovGrad_tensorSymmetrization_le g T i) 2
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem sharpFlatEndomorphism_slot_zero
@@ -561,6 +456,7 @@ theorem HasMoserTameBounds.sharpFlatEndomorphism (g : SmoothRiemannianMetric I M
   refine (hmain n T g₁ P hpert).2.trans ?_
   exact mul_le_mul_of_nonneg_left (by linarith [hpert.2.2.2 n]) (hKf n)
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem HasMoserTameBounds.slotInsertEndomorphism {g : SmoothRiemannianMetric I M}
     {T : SmoothCcTensor g 0 2} {A : ℕ → ℝ} {S : ℝ} (s : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -571,31 +467,8 @@ theorem HasMoserTameBounds.slotInsertEndomorphism {g : SmoothRiemannianMetric I 
       (fun n => (Module.finrank ℝ E : ℝ) ^ s * A n)
       (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ s) * S)
       (slotInsertEndoCc (I := I) (M := M) g s Λ) := by
-  have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ s := by positivity
-  have hpt := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) (M := M) g s Λ
-  refine ⟨mul_nonneg (Real.sqrt_nonneg _) h.1, fun x => ?_, fun n => ?_⟩
-  · have hx := hpt 0 x
-    simp only [iteratedCovGrad_zero, Nat.add_zero] at hx
-    have hsq : (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ s) * S) ^ 2 =
-        (Module.finrank ℝ E : ℝ) ^ s * S ^ 2 := by
-      rw [mul_pow, Real.sq_sqrt hfr]
-    rw [hsq]
-    exact hx.trans (mul_le_mul_of_nonneg_left (h.2.1 x) hfr)
-  · have hstep := covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le (I := I) (M := M) g
-      (slotInsertEndoCc (I := I) (M := M) g s Λ)
-      (slotInsertEndoCc (I := I) (M := M) g 0 Λ)
-      (fun i x => hpt i x) n
-    calc
-      covariantJetNormSq (I := I) (M := M) g n
-          (slotInsertEndoCc (I := I) (M := M) g s Λ) ≤
-          (Module.finrank ℝ E : ℝ) ^ s *
-            covariantJetNormSq (I := I) (M := M) g n
-              (slotInsertEndoCc (I := I) (M := M) g 0 Λ) := hstep
-      _ ≤ (Module.finrank ℝ E : ℝ) ^ s *
-          (A n * (1 + covariantJetNormSq (I := I) (M := M) g n T)) :=
-        mul_le_mul_of_nonneg_left (h.2.2 n) hfr
-      _ = (Module.finrank ℝ E : ℝ) ^ s * A n *
-          (1 + covariantJetNormSq (I := I) (M := M) g n T) := by ring
+  exact HasMoserTameBounds.of_pointwise_iteratedCovGrad_le (by positivity)
+    (riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo g s Λ) h
 
 theorem HasMoserTameBounds.metricComparisonEndomorphismSlot
     (g : SmoothRiemannianMetric I M)
@@ -819,7 +692,7 @@ theorem HasMoserTameBounds.curvatureDecompositionMonomialCoefficient
             (ccTensorUnitValueSection (I := I) (M := M) g Y)
             (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g Y) σ) := by
   obtain ⟨AL, SL, hL⟩ := HasMoserTameBounds.const (I := I) (M := M) g
-    (cometricDoublePairTraceCoefficient (I := I) (M := M) g g)
+    (cometricDoublePairTraceCoefficient g g)
   obtain ⟨C, hC0, happ⟩ := HasMoserTameBounds.operatorFieldComposition (I := I) (M := M) g 4 6 2
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   set sfr : ℝ := Real.sqrt fr with hsfr_def
@@ -906,74 +779,11 @@ theorem HasMoserTameBounds.deTurckMetricPrincipalDefectDifference
           (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g₁ -
             deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g) := by
   obtain ⟨AG, SG, hG⟩ := HasMoserTameBounds.inverseMetricDifferenceCoefficient (I := I) (M := M) g hδ₀0 hδ₀
-  obtain ⟨CTp, hCTp0, hCTp⟩ :=
-    traceHessianCoeff_sub_jet_norm_sq_le
-      (I := I) (M := M) g
-  obtain ⟨CTj, hCTj0, hCTj⟩ :=
-    traceHessianCoeff_sub_background_jetL2_le_inverseMetricDifferenceSlotCoefficient_jetL2
-      (I := I) (M := M) g
-  obtain ⟨CRp, hCRp0, hCRp⟩ :=
-    exists_ricciDeTurckPrincipalCoefficient_sub_pointwise_jet_bound
-      (I := I) (M := M) g
-  obtain ⟨CRj, hCRj0, hCRj⟩ :=
-    ricciDeTurckPrincipalCoefficient_sub_jet_l2_sq_le
-      (I := I) (M := M) g
-  set ρA : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA with hρA
-  set ρAT : Equiv.Perm (Fin 4) :=
-    traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT with hρAT
-  set ATH : ℕ → ℝ :=
-    fun n => (∑ i ∈ Finset.range (n + 1), CTj i) * AG n with hATH
-  set STH : ℝ := Real.sqrt (CTp 0) * SG with hSTH
-  set AR : ℕ → ℝ :=
-    fun n => (∑ i ∈ Finset.range (n + 1), CRj i) * AG n with hAR
-  set SR : ℝ := Real.sqrt (CRp 0) * SG with hSR
-  refine ⟨fun n => 2 * (2 * (ATH n + ATH n) + 2 * (AR n + AR n)),
-    Real.sqrt (2 * Real.sqrt (2 * STH ^ 2 + 2 * STH ^ 2) ^ 2 +
-      2 * Real.sqrt (2 * SR ^ 2 + 2 * SR ^ 2) ^ 2), ?_⟩
+  refine ⟨fun n => principalDefectJetC (E := E) * AG n,
+    Real.sqrt (principalDefectJetC (E := E)) * SG, ?_⟩
   intro T g₁ P hpert
-  have hg := hG T g₁ P hpert
-  have hTH : HasMoserTameBounds (I := I) (M := M) g T ATH STH
-      (traceHessianCoeff (I := I) (M := M) g g₁ -
-        traceHessianCoeff (I := I) (M := M) g g) := by
-    refine HasMoserTameBounds.of_pointwise_and_jet_bounds (I := I) (M := M) (hCTp0 0) hCTj0 (fun x => ?_)
-      (fun i => ?_) hg
-    · simpa only [iteratedCovGrad_zero, Nat.add_zero, Nat.zero_add,
-        Finset.sum_range_one]
-        using hCTp g₁ 0 x
-    · simpa only [covariantJetNormSq] using hCTj g₁ i
-  have hRA : HasMoserTameBounds (I := I) (M := M) g T AR SR
-      (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g₁ -
-        ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g) := by
-    refine HasMoserTameBounds.of_pointwise_and_jet_bounds (I := I) (M := M) (hCRp0 0) hCRj0 (fun x => ?_)
-      (fun i => ?_) hg
-    · simpa only [iteratedCovGrad_zero, Nat.add_zero, Nat.zero_add,
-        Finset.sum_range_one]
-        using hCRp g₁ 0 x
-    · simpa only [covariantJetNormSq] using hCRj g₁ i
-  have hdev : deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g₁ -
-      deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g =
-      (reindexCoefficientInputSlots (I := I) (M := M) g 4 2
-          (traceHessianCoeff (I := I) (M := M) g g₁ -
-            traceHessianCoeff (I := I) (M := M) g g) ρA +
-        reindexCoefficientInputSlots (I := I) (M := M) g 4 2
-          (traceHessianCoeff (I := I) (M := M) g g₁ -
-            traceHessianCoeff (I := I) (M := M) g g) ρAT) -
-      ((ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g₁ -
-          ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g) +
-        (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g₁ -
-          ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g)) := by
-    rw [deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g g₁,
-      deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g g,
-      reindexCoefficientInputSlots_sub (I := I) (M := M) (r := 4) (s := 2) g _ _ ρA,
-      reindexCoefficientInputSlots_sub (I := I) (M := M) (r := 4) (s := 2) g _ _ ρAT]
-    abel
-  rw [hdev]
-  exact HasMoserTameBounds.sub (I := I) (M := M)
-    (HasMoserTameBounds.add (I := I) (M := M)
-      (HasMoserTameBounds.reindexContravariantSlots (I := I) (M := M) ρA hTH)
-      (HasMoserTameBounds.reindexContravariantSlots (I := I) (M := M) ρAT hTH))
-    (HasMoserTameBounds.add (I := I) (M := M) hRA hRA)
+  exact HasMoserTameBounds.of_pointwise_iteratedCovGrad_le principalDefectJetC_nonneg
+    (principalDefect_riemannianFiberNormSq_le g g₁) (hG T g₁ P hpert)
 
 end Families
 
@@ -986,9 +796,9 @@ theorem HasMoserTameBounds.pureTrace (g : SmoothRiemannianMetric I M) (k : ℕ)
         (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (pureTrace (I := I) (M := M) g g₁ k) := by
+          (pureTrace g g₁ k) := by
   obtain ⟨AD, SD, hD⟩ := HasMoserTameBounds.const (I := I) (M := M) g
-    (cometricDoubleTraceField (I := I) g k)
+    (DifferentialGeometry.Analysis.Spectral.pureTrace g g k)
   obtain ⟨AG, SG, hG⟩ := HasMoserTameBounds.inverseMetricDifferenceSlot (I := I) (M := M) g (k + 1) hδ₀0 hδ₀
   obtain ⟨C, hC0, happ⟩ := HasMoserTameBounds.operatorFieldComposition (I := I) (M := M) g (k + 2) (k + 2) k
   refine ⟨fun n => 2 * (C n * (SG ^ 2 * AD n + SD ^ 2 * AG n) + AD n),
@@ -1006,13 +816,13 @@ theorem HasMoserTameBounds.cometricDoublePairTraceCoefficient
         (P : SmoothCcTensor g 0 2),
         IsControlledMetricPerturbation (I := I) (M := M) g g₁ P T δ₀ →
         HasMoserTameBounds (I := I) (M := M) g T A S
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g g₁) := by
+          (cometricDoublePairTraceCoefficient g g₁) := by
   obtain ⟨A2, S2, h2⟩ := HasMoserTameBounds.pureTrace (I := I) (M := M) g 2 hδ₀0 hδ₀
   obtain ⟨A4, S4, h4⟩ := HasMoserTameBounds.pureTrace (I := I) (M := M) g 4 hδ₀0 hδ₀
   obtain ⟨C, hC0, happ⟩ := HasMoserTameBounds.operatorFieldComposition (I := I) (M := M) g 6 4 2
   refine ⟨fun n => C n * (S4 ^ 2 * A2 n + S2 ^ 2 * A4 n), S2 * S4, ?_⟩
   intro T g₁ P hpert
-  rw [pairTrace_eq (I := I) (M := M) g g₁]
+  rw [DifferentialGeometry.Analysis.Spectral.cometricDoublePairTraceCoefficient]
   exact happ T A2 A4 S2 S4 _ _ (h2 T g₁ P hpert) (h4 T g₁ P hpert)
 
 theorem HasMoserTameBounds.movingMetricCurvatureDecompositionMonomialCoefficient
@@ -1057,13 +867,6 @@ theorem HasMoserTameBounds.movingMetricCurvatureDecompositionMonomialCoefficient
     (sfr * (sfr * (sfr * (sfr * S)))) _ _ (hL T g₁ P hpert)
     (HasMoserTameBounds.permuteCovariantSlots (I := I) (M := M) (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.curvatureActionMonomialPairTracePermutation σ) hslots)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma convexPerturbation_zero (g : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g 0 2) (s : ℝ) :
-    convexPerturbation (I := I) g T (0 : SmoothCcTensor g 0 2) s = s • T := by
-  simp [convexPerturbation]
-
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1081,31 +884,14 @@ theorem metricPerturbationPath_isControlledMetricPerturbation
     IsControlledMetricPerturbation (I := I) (M := M) g
       (metricPerturbationPath (I := I) g T 0 hδg hδZ s)
       (convexPerturbation (I := I) g T 0 s) T δ₀ := by
-  have hs0 : (0 : ℝ) ≤ s := hs.1
-  have hs1 : s ≤ 1 := hs.2
-  have hs2 : s ^ 2 ≤ 1 := by nlinarith
-  have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
-    Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
-  have hP : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (convexPerturbation (I := I) g T 0 s)) δ := by
-    intro y v w
-    have hraw := convexPerturbation_gFibreOpBound_abs
-      (I := I) g T 0 hδg hδZ s y v w
-    have heq : |1 - s| * δ + |s| * δ = δ := by
-      rw [abs_of_nonneg (by linarith only [hs1] : (0 : ℝ) ≤ 1 - s),
-        abs_of_nonneg hs0]
-      ring
-    rwa [heq] at hraw
-  refine ⟨⟨δ, hδ0, hδ_le, hP⟩,
-    fun y v w => metricPerturbationPath_inner_of_mem (I := I) g T 0 hδg hδZ hsmem y v w,
-    fun x => ?_, fun n => ?_⟩
-  · rw [convexPerturbation_zero, SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
-      Pi.smul_apply, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
-    nlinarith [hTsup x, riemannianFiberNormSq_nonneg
-      (I := I) (M := M) g 0 2 x (T.toSection x)]
-  · rw [convexPerturbation_zero, covariantJetNormSq_smul]
-    nlinarith [covariantJetNormSq_nonneg (I := I) (M := M) (m := n) g T]
+  obtain ⟨hinner, hP⟩ := MetricPathCoefficient.radial_metric g T hδ_lt hδg hδZ hs
+  simp only [convexPerturbation, smul_zero, zero_add]
+  refine ⟨⟨δ, hδ0, hδ_le, hP⟩, hinner, fun x => ?_, fun n => ?_⟩
+  · rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
+      DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
+    exact (mul_le_of_le_one_left (riemannianFiberNormSq_nonneg g 0 2 x (T.toSection x))
+      (by simpa only [one_pow] using pow_le_pow_left₀ hs.1 hs.2 2)).trans (hTsup x)
+  · exact MetricPathCoefficient.radial_jet_le hs le_rfl
 
 theorem HasMoserTameBounds.lieDecomposition2 (g : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :

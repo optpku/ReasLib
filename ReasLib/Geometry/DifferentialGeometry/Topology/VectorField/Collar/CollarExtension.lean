@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Topology.Order.IntermediateValue
@@ -37,29 +43,6 @@ theorem monotone_collarTransition : Monotone collarTransition := by
 theorem collarTransition_mem_Icc (t : ℝ) : collarTransition t ∈ Icc 0 1 :=
   ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
 
-private theorem hasDerivAt_expNegInvGlue (t : ℝ) :
-    HasDerivAt expNegInvGlue (t⁻¹ ^ 2 * expNegInvGlue t) t := by
-  simpa using expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul 1 t
-
-private theorem deriv_smoothTransition_pos {t : ℝ} (ht : t ∈ Ioo 0 1) :
-    0 < deriv Real.smoothTransition t := by
-  have hA := hasDerivAt_expNegInvGlue t
-  have hB := (hasDerivAt_expNegInvGlue (1 - t)).comp t ((hasDerivAt_id t).const_sub 1)
-  have hD := hA.div (hA.add hB) (Real.smoothTransition.pos_denom t).ne'
-  change HasDerivAt Real.smoothTransition _ t at hD
-  rw [hD.deriv]
-  apply div_pos _ (sq_pos_of_pos (Real.smoothTransition.pos_denom t))
-  have h1 : 0 < t⁻¹ ^ 2 * expNegInvGlue t * expNegInvGlue (1 - t) :=
-    mul_pos (mul_pos (sq_pos_of_pos (inv_pos.mpr ht.1))
-      (expNegInvGlue.pos_of_pos ht.1)) (expNegInvGlue.pos_of_pos (sub_pos.mpr ht.2))
-  have h2 : 0 < expNegInvGlue t * ((1 - t)⁻¹ ^ 2 * expNegInvGlue (1 - t)) :=
-    mul_pos (expNegInvGlue.pos_of_pos ht.1)
-      (mul_pos (sq_pos_of_pos (inv_pos.mpr (sub_pos.mpr ht.2)))
-        (expNegInvGlue.pos_of_pos (sub_pos.mpr ht.2)))
-  simp only [Pi.add_apply, Function.comp_apply] at *
-  nlinarith
-
-
 theorem deriv_collarTransition_pos {t : ℝ} (ht : t ∈ Ioo (1 / 3) (2 / 3)) :
     0 < deriv collarTransition t := by
   have hρ := (Real.smoothTransition.contDiff.differentiable_one (3 * t - 1)).hasDerivAt
@@ -68,7 +51,7 @@ theorem deriv_collarTransition_pos {t : ℝ} (ht : t ∈ Ioo (1 / 3) (2 / 3)) :
   have h := hρ.comp t hlin
   change HasDerivAt collarTransition _ t at h
   rw [h.deriv]
-  exact mul_pos (deriv_smoothTransition_pos ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+  exact mul_pos (Real.smoothTransition.deriv_pos (by linarith [ht.1]) (by linarith [ht.2]))
     (by norm_num)
 
 private theorem collarTransition_strictMonoOn :

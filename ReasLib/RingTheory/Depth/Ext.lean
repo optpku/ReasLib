@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,7 +12,11 @@ public import Mathlib.Algebra.Category.ModuleCat.Ext.Basic
 public import Mathlib.Algebra.Module.ULift
 public import Mathlib.Order.Lattice.Nat
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import ReasLib.RingTheory.Depth.RegularSequence
+public import ReasLib.RingTheory.Depth.Exact
+public import Mathlib.RingTheory.KrullDimension.Regular
+import Mathlib.Algebra.Homology.LocalCohomology
+import ReasLib.Algebra.Module.IdealPower.Predicate
+import Mathlib.RingTheory.Regular.Category
 
 /-!
 # Depth and Residue-Field Ext

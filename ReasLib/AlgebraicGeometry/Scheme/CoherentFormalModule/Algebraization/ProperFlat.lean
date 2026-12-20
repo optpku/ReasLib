@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,9 +11,10 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Restrict
 public import ReasLib.Algebra.Module.Flat.Relative
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.HigherDirectImage
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Completion
 public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.ModuleProRealization
-public import ReasLib.AlgebraicGeometry.Scheme.CoherentFormalModule.Restriction
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Noetherian.Open
+import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
 public import ReasLib.AlgebraicGeometry.Scheme.Depth
 public import ReasLib.AlgebraicGeometry.Scheme.InfinitesimalFiber
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank

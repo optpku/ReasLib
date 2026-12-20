@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ParametricIntervalIntegral
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 
@@ -55,7 +61,7 @@ private theorem slice_inj_small
       exact hlaunch y hy
     have hf := Filter.EventuallyEq.fderiv_eq (𝕜 := Real) heq
     simpa only [B, fderiv_id] using hf
-  have hUniform := DifferentialGeometry.Analysis.Calculus.paramInt_tendstoUniform
+  have hUniform := intervalIntegral.tendstoUniformlyOn_integral_comp_mul
     B K V S hKcpt hKV hS h0S hB
   rw [Metric.tendstoUniformlyOn_iff] at hUniform
   have hnear := hUniform (1 / 2 : Real) (by norm_num)
@@ -110,7 +116,7 @@ private theorem slice_inj_small
       (∫ t in (0 : Real)..1, B (z, t * b)) z := by
     intro z hz
     simpa only [Q, B] using
-      (DifferentialGeometry.Analysis.Calculus.hasFDerivAt_paramInt
+      (intervalIntegral.hasFDerivAt_of_contDiffOn
         (fun z : E ↦ fun t : Real ↦ G (z, t * b)) V hV 0 1 S1 hS1
         hIccS1 z hz hGb)
   have hQinj : Set.InjOn Q K := by

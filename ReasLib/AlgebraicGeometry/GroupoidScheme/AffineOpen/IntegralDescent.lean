@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -9,9 +16,17 @@ module
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Morphisms.Integral
 public import ReasLib.AlgebraicGeometry.GroupoidScheme.Restriction.Comparison
-public import ReasLib.AlgebraicGeometry.GroupoidScheme.Saturation
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversallyClosed.AffineDescent
-public import ReasLib.Topology.Maps.ClosedQuotient
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Hom
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Invariant
+public import ReasLib.AlgebraicGeometry.Scheme.PreRelation.Point
+public import ReasLib.Topology.CompactOpen.Neighborhood
+public import ReasLib.AlgebraicGeometry.Scheme.Limit.MorphismBaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Affine.Diagonal
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import Mathlib.Topology.Maps.Basic
 
 /-!
 # Integral descent of invariant affine opens
@@ -94,15 +109,14 @@ lemma canonicalSaturation_isOpen {S : Scheme.{u}} (G : GroupoidScheme S) {U' : O
   let _ : IsIntegralHom h := by
     change IsIntegralHom (snd ≫ G.s.left)
     infer_instance
-  have h_closed_quotient : IsClosedQuotientMap h := by
-    refine ⟨Scheme.Hom.surjective h, Scheme.Hom.continuous h, Scheme.Hom.isClosedMap h⟩
+  have h_quotient := (Scheme.Hom.isClosedMap h).isQuotientMap
+    (Scheme.Hom.continuous h) (Scheme.Hom.surjective h)
   have h_pullback_open :
       IsOpen
         ((Limits.pullback.snd g G.t ≫ G.s).left ⁻¹'
           (G.t.left '' (G.s.left ⁻¹' (g.left '' (W' : Set U'.left))))) := by
     rw [h_preimage]
     exact W'.2.preimage (Scheme.Hom.continuous pr0)
-  exact (h_closed_quotient.isOpen_iff_preimage
-      (T := G.t.left '' (G.s.left ⁻¹' (g.left '' (W' : Set U'.left))))).2 h_pullback_open
+  exact h_quotient.isCoinducing.isOpen_preimage.mp h_pullback_open
 
 end AlgebraicGeometry.GroupoidScheme

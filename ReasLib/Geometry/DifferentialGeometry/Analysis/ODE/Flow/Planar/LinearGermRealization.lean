@@ -1,7 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Matrix.OrientationPath
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactLinearGerm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
 import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 noncomputable section
@@ -167,11 +173,7 @@ theorem matEnd_eq_toEuclideanCLM (M : Matrix (Fin n) (Fin n) ℝ) :
 
 theorem det_toEuclideanCLM_symm (A : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) :
     ((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm A).det = A.det := by
-  rw [ContinuousLinearMap.det]
-  have h : (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm A
-      = LinearMap.toMatrixOrthonormal (EuclideanSpace.basisFun (Fin n) ℝ) A.toLinearMap := rfl
-  rw [h, LinearMap.toMatrixOrthonormal_apply]
-  exact LinearMap.det_toMatrix _ _
+  exact Matrix.det_toEuclideanCLM_symm A
 
 theorem exists_realizesGerm_of_identity_tangent {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {f : E → E} {U : Set E}

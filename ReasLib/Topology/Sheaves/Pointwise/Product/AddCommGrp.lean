@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,8 @@ public import Mathlib.Algebra.Category.Grp.Colimits
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.Topology.Sheaves.Stalks
-public import ReasLib.Topology.Sheaves.Pointwise.Product
+public import Mathlib.Topology.Sheaves.SheafOfFunctions
+public import ReasLib.CategoryTheory.Functor.Algebraic.Basic
 
 /-!
 # An abelian group family for pointwise products

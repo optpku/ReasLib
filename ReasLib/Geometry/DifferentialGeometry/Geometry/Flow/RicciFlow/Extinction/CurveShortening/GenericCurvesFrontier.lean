@@ -1,6 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.GenericCurves
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
@@ -47,8 +55,8 @@ theorem rfs_csf_generic_curves_of_loopFamilyEmbeddedOffFinset
       ((∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
         (∀ j t, t ∈ Icc a b → ContinuousMap.Nullhomotopic (approximants j t)) ∧
         ∀ ε > 0, ∃ j₀ : ℕ, ∀ j ≥ j₀, ∀ t ∈ Icc a b,
-          |loopFamilyLeastArea B.family.metric (approximants j) t -
-            loopFamilyLeastArea B.family.metric γ t| < ε) := by
+          |leastSpanningAreaAlong B.family.metric (approximants j) t -
+            leastSpanningAreaAlong B.family.metric γ t| < ε) := by
   refine ⟨fun _ => γ, ?_, ?_, ?_, ?_⟩
   · intro j
     exact ⟨hγ, hi, hemb⟩

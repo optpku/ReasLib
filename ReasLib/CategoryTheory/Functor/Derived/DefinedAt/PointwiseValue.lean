@@ -2,12 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Functor.Derived.DefinedAt.Presentation
-public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Functor.Left
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Functor.Right
+public import ReasLib.CategoryTheory.Functor.Derived.DefinedAt.Denominator
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Naturality.Left
+public import ReasLib.CategoryTheory.Functor.Derived.PointwiseValue.Naturality.Right
 
 /-!
 # Comparing Selected Presentations with Pointwise Derived Values

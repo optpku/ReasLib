@@ -2,6 +2,7 @@
 Copyright (c) 2024 Anqing Shen, Yifan Bai, Chenyi Li, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Anqing Shen, Yifan Bai, Chenyi Li, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 module
 public import ReasLib.Optimization.Proximal.RealValued.Basic

@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.RepresentationTheory.Heisenberg.Basic
 import ReasLib.NumberTheory.NumberField.UpsilonValues
 import ReasLib.NumberTheory.Adelic.Adeles.AdeleSelfDual
 import ReasLib.LinearAlgebra.Matrix.ElementOfMatrix

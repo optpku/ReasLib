@@ -1,15 +1,19 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Geometry.Manifold.BumpFunction
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter
 open scoped Manifold Topology ContDiff
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -349,7 +353,6 @@ private lemma g_inner_sum_left
     rw [show ((g.inner b) (c a • v a)) w = c a * ((g.inner b) (v a)) w from by
       rw [map_smul]; rfl]
     rw [ih]
-
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem chartFrameNormFiber_orth_strong
@@ -718,32 +721,45 @@ theorem smoothOrthoFrame_orthonormal
   exact smoothOrthoFrame_orthonormal_of_chartFrameNorm (I := I) g α hb i j
     (chartFrameNorm_orthonormal (I := I) g α hb_base i j)
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
+    [T2Space M] [BoundarylessManifold I M] in
+theorem orthonormalFrame_linearIndependent (g : SmoothRiemannianMetric I M) (x : M)
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι → TangentSpace I x)
+    (horth : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
+    LinearIndependent ℝ e := by
+  rw [Fintype.linearIndependent_iff]
+  intro c hc i
+  have h := congrArg (g.inner x (e i)) hc
+  simpa [map_sum, map_smul, smul_eq_mul, horth] using h
+
+omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+/-- Recover a tangent vector from its inner products with an orthonormal frame. -/
+theorem orthonormalFrame_sum_inner (g : SmoothRiemannianMetric I M) (x : M)
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι → TangentSpace I x)
+    (hn : Fintype.card ι = Module.finrank ℝ (TangentSpace I x))
+    (horth : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0)
+    (u : TangentSpace I x) :
+    u = ∑ i, g.inner x (e i) u • e i := by
+  have : Nonempty ι := Fintype.card_pos_iff.mp (by
+    rw [hn]
+    exact Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
+  have hli := orthonormalFrame_linearIndependent g x e horth
+  let b := basisOfLinearIndependentOfCardEqFinrank hli hn
+  have hb : (b : ι → TangentSpace I x) = e :=
+    coe_basisOfLinearIndependentOfCardEqFinrank hli hn
+  have hu := b.sum_repr u
+  rw [hb] at hu
+  have hc (i : ι) : b.repr u i = g.inner x (e i) u := by
+    simpa [map_sum, map_smul, smul_eq_mul, horth] using congrArg (g.inner x (e i)) hu
+  simpa only [hc] using hu.symm
+
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma smoothOrtho_li
     (g : SmoothRiemannianMetric I M) (α : M)
     {b : M} (hb : b ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) α) :
     LinearIndependent ℝ (fun i : Fin (Module.finrank ℝ E) =>
       smoothOrthoFrame (I := I) g α i b) := by
-  classical
-  rw [Fintype.linearIndependent_iff]
-  intro c hc i
-  have hpair :
-      g.inner b (∑ j, c j • smoothOrthoFrame (I := I) g α j b)
-        (smoothOrthoFrame (I := I) g α i b) = 0 := by
-    rw [hc]
-    simp
-  rw [map_sum, sum_apply] at hpair
-  rw [Finset.sum_eq_single i] at hpair
-  · rw [ContinuousLinearMap.map_smul, smul_apply,
-      smoothOrthoFrame_orthonormal (I := I) g α hb i i,
-      ite_eq_left rfl, smul_eq_mul, mul_one] at hpair
-    exact hpair
-  · intro j _ hji
-    rw [ContinuousLinearMap.map_smul, smul_apply,
-      smoothOrthoFrame_orthonormal (I := I) g α hb j i,
-      ite_eq_right (by simpa using hji), smul_zero]
-  · intro hi
-    exact absurd (Finset.mem_univ i) hi
+  exact orthonormalFrame_linearIndependent g b _ (smoothOrthoFrame_orthonormal g α hb)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -774,6 +790,21 @@ theorem smoothOrthoFrame_orthonormal_at_center
       if i = j then 1 else 0 :=
   smoothOrthoFrame_orthonormal (I := I) g x
     (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x) i j
+
+omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+theorem smoothOrthoFrame_sum_inner (g : SmoothRiemannianMetric I M) (x : M)
+    (u : TangentSpace I x) :
+    u = ∑ i : Fin (Module.finrank ℝ E),
+      g.inner x (smoothOrthoFrame g x i x) u • smoothOrthoFrame g x i x :=
+  orthonormalFrame_sum_inner g x (fun i => smoothOrthoFrame g x i x)
+    (Fintype.card_fin _) (smoothOrthoFrame_orthonormal_at_center g x) u
+
+omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+theorem smoothOrthoFrame_sum_inner_right (g : SmoothRiemannianMetric I M) (x : M)
+    (u : TangentSpace I x) :
+    u = ∑ i : Fin (Module.finrank ℝ E),
+      g.inner x u (smoothOrthoFrame g x i x) • smoothOrthoFrame g x i x := by
+  simpa only [g.symm x u] using smoothOrthoFrame_sum_inner g x u
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
@@ -810,7 +841,6 @@ private lemma chartBasisVec_contMDiffOn_section
   intro x hx
   have h := DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) α i x hx
   exact h
-
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem chartFrameNormFiber_contMDiffOn_strong

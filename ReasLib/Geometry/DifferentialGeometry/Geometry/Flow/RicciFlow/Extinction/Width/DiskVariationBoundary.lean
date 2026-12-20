@@ -1,9 +1,18 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
@@ -62,7 +71,7 @@ theorem SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient
     u.boundarySpeed g x = 2 * Real.pi *
       Real.sqrt (diskMapConformalCoefficient g U (circleMap 0 1 (2 * Real.pi * x))) := by
   simp only [SmoothDisk.boundarySpeed]
-  set z : Disk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
+  set z : closedDisk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
   have hz : (z : ℂ) = circleMap 0 1 (2 * Real.pi * x) := by
     have h := diskBoundary_angle (2 * Real.pi * x)
     have hθ : 2 * Real.pi * x / (2 * Real.pi) = x := by field_simp
@@ -94,7 +103,7 @@ theorem SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient
 omit [FiniteDimensional ℝ E] in
 theorem SmoothDisk.inwardConormal_eq_diskMapInwardConormal
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
-    {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U) (z : Disk) :
+    {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U) (z : closedDisk) :
     (u.inwardConormal g z : E) = (diskMapInwardConormal g U (z : ℂ) : E) := by
   have hpt : U (z : ℂ) = u.map z := hU.1 z
   have hd (v : ℂ) : (u.differential z v : E) = (diskMapPartial (M := Q) U z v : E) :=
@@ -129,7 +138,7 @@ theorem SmoothDisk.boundaryCurvatureDensity_eq_diskMapTraceBoundaryDensity
         (u.inwardConormal g (diskBoundary (x : Surgery.Topology.Circle))) *
         u.boundarySpeed g x := rfl
   rw [hbc]
-  set z : Disk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
+  set z : closedDisk := diskBoundary (x : Surgery.Topology.Circle) with hzdef
   have hz : (z : ℂ) = circleMap 0 1 (2 * Real.pi * x) := by
     have h := diskBoundary_angle (2 * Real.pi * x)
     have hθ : 2 * Real.pi * x / (2 * Real.pi) = x := by field_simp

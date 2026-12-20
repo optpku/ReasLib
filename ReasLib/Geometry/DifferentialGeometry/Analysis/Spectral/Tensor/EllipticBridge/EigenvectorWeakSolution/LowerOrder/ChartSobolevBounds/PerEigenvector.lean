@@ -1,7 +1,9 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Regularity
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.CoefficientLimits
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.ChartSobolevBounds.ProductSum
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.ChartSobolevBounds.VanishingOffKernel
 open DifferentialGeometry.Geometry.Curvature
 
@@ -43,6 +45,112 @@ section LowerOrderWkpNormBounds
 
 variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
 
+section Controls
+
+variable (i : TensorEigenIdx (I := I) g r s) (α : M) (K : ℕ)
+
+def eigenvectorPartialLimitWkpNormSum : ℝ≥0∞ :=
+  ∑ P : TensorCompIdx (E := E) r s,
+    ∑ k : Fin (Module.finrank ℝ E),
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
+        (fun y => ((partialLpLimit (I := I) (M := M)
+            g r s i α P k :
+          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
+        (chartTargetEuclid (I := I) (M := M) α)
+
+def eigenvectorComponentLimitWkpNormSum : ℝ≥0∞ :=
+  ∑ p : TensorCompIdx (E := E) r s,
+    iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
+      (fun y => ((componentLpLimit (I := I) (M := M)
+          g r s i α p :
+        Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
+      (chartTargetEuclid (I := I) (M := M) α)
+
+end Controls
+
+section Families
+
+variable {J : Type*} (idxOf : J → TensorEigenIdx (I := I) g r s)
+  (K : ℕ) (α : M) (P₀ : TensorCompIdx (E := E) r s)
+  (h : ∀ j, eigenvectorResolventChartWkpRegularity g r s (idxOf j) K)
+
+include h
+
+omit [CompleteSpace E] in
+theorem partialLpLimit_hasWkpBound {A : J → ℝ≥0∞}
+    (hA : ∀ j, eigenvectorPartialLimitWkpNormSum g r s (idxOf j) α K ≤ A j)
+    (P : TensorCompIdx (E := E) r s) (k : Fin (Module.finrank ℝ E)) :
+    PouWkpBound (I := I) α K A
+      (fun j => (partialLpLimit g r s (idxOf j) α P k : EuclN → ℝ)) := by
+  refine HasWkpBound.of_le (chartTargetEuclid_isOpen (I := I) α) (chartCutoffSupport_isCompact (I := I) α)
+    (fun j => partialLpLimit_memWkp g r s (idxOf j) α P k K (h j))
+    (fun j => partialLpLimit_ae_zero_off g r s (idxOf j) α P k) fun j => ?_
+  let N := fun Q l => iteratedWeakSobolevNorm K 2 (partialLpLimit g r s (idxOf j) α Q l)
+    (chartTargetEuclid (I := I) α)
+  refine le_trans ?_ (hA j)
+  exact (Finset.single_le_sum (f := N P) (fun _ _ => zero_le) (Finset.mem_univ k)).trans
+    (Finset.single_le_sum (f := fun Q => ∑ l, N Q l) (fun _ _ => zero_le) (Finset.mem_univ P))
+
+omit [CompleteSpace E] in
+theorem componentLpLimit_hasWkpBound {A : J → ℝ≥0∞}
+    (hA : ∀ j, eigenvectorComponentLimitWkpNormSum g r s (idxOf j) α K ≤ A j)
+    (P : TensorCompIdx (E := E) r s) :
+    PouWkpBound (I := I) α K A
+      (fun j => (componentLpLimit g r s (idxOf j) α P : EuclN → ℝ)) := by
+  refine HasWkpBound.of_le (chartTargetEuclid_isOpen (I := I) α) (chartCutoffSupport_isCompact (I := I) α)
+    (fun j => componentLpLimit_memWkp g r s (idxOf j) α P K (h j))
+    (fun j => componentLpLimit_ae_zero_off_chartCutoffSupport g r s (idxOf j) α P) fun j => ?_
+  let N := fun Q => iteratedWeakSobolevNorm K 2 (componentLpLimit g r s (idxOf j) α Q)
+    (chartTargetEuclid (I := I) α)
+  exact (Finset.single_le_sum (f := N) (fun _ _ => zero_le) (Finset.mem_univ P)).trans (hA j)
+
+omit h [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+private theorem pou_indicator (A : J → ℝ≥0∞) :
+    IsClosedUnderIndicator (chartCutoffSupport (I := I) α) (PouWkpBound (I := I) α K A) :=
+  isClosedUnderIndicator_wkp K (by norm_num) (chartTargetEuclid_isOpen (I := I) α)
+    (chartCutoffSupport_isCompact (I := I) α).isClosed _ _
+
+omit [CompleteSpace E] in
+theorem covPrincipalRotationCoeffLimit_hasWkpBound :
+    PouWkpBound (I := I) α K
+      (fun j => eigenvectorPartialLimitWkpNormSum g r s (idxOf j) α K)
+      (fun j => covPrincipalRotationCoeffLimit g r s (idxOf j) α P₀) := by
+  have hs := pouWkpBound_closed (I := I) α K
+    (fun j => eigenvectorPartialLimitWkpNormSum g r s (idxOf j) α K)
+  exact covPrincipalRotationCoeffLimit_of_smoothLinearCombination g r s idxOf α P₀ hs
+    (pou_indicator (I := I) K α _)
+    (partialLpLimit_hasWkpBound g r s idxOf K α h (fun _ => le_rfl))
+
+omit [CompleteSpace E] in
+theorem covLowerOrderRotationValueCoeffLimit_hasWkpBound :
+    PouWkpBound (I := I) α K
+      (fun j => eigenvectorPartialLimitWkpNormSum g r s (idxOf j) α K +
+        eigenvectorComponentLimitWkpNormSum g r s (idxOf j) α K)
+      (fun j => covLowerOrderRotationValueCoeffLimit g r s (idxOf j) α P₀) := by
+  have hs := pouWkpBound_closed (I := I) α K
+    (fun j => eigenvectorPartialLimitWkpNormSum g r s (idxOf j) α K +
+      eigenvectorComponentLimitWkpNormSum g r s (idxOf j) α K)
+  exact covLowerOrderRotationValueCoeffLimit_of_smoothLinearCombination g r s idxOf α P₀ hs
+    (pou_indicator (I := I) K α _)
+    (partialLpLimit_hasWkpBound g r s idxOf K α h (fun _ => le_self_add))
+    (componentLpLimit_hasWkpBound g r s idxOf K α h (fun _ => le_add_self))
+
+omit [CompleteSpace E] in
+theorem weightedGradCoeffDivLimit_hasWkpBound (l : Fin (Module.finrank ℝ E)) :
+    PouWkpBound (I := I) α K
+      (fun j => eigenvectorComponentLimitWkpNormSum g r s (idxOf j) α K +
+        eigenvectorPartialLimitWkpNormSum g r s (idxOf j) α K)
+      (fun j => weightedGradCoeffDivLimit g r s (idxOf j) α P₀ l) := by
+  have hs := pouWkpBound_closed (I := I) α K
+    (fun j => eigenvectorComponentLimitWkpNormSum g r s (idxOf j) α K +
+      eigenvectorPartialLimitWkpNormSum g r s (idxOf j) α K)
+  exact weightedGradCoeffDivLimit_of_smoothLinearCombination g r s idxOf α P₀ hs
+    (pou_indicator (I := I) K α _)
+    (partialLpLimit_hasWkpBound g r s idxOf K α h (fun _ => le_add_self))
+    (componentLpLimit_hasWkpBound g r s idxOf K α h (fun _ => le_self_add)) l
+
+end Families
+
 omit [CompleteSpace E] in
 theorem wkpNorm_covPrincipalRotationCoeffLimit_le
     (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -67,102 +175,9 @@ theorem wkpNorm_covPrincipalRotationCoeffLimit_le
                     g r s i α P k :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
                 (chartTargetEuclid (I := I) (M := M) α)) := by
-  classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  set partAtom : (TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E))
-      → EuclN → ℝ := fun pk y =>
-    ((partialLpLimit (I := I) (M := M) g r s i α pk.1 pk.2 :
-      Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-    with hpartAtom_def
-  set F : (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-      × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)) → EuclN → ℝ :=
-    fun x y =>
-      Set.indicator (chartPouKernel (I := I) (M := M) α)
-          (principalRotationFactor (I := I) (M := M)
-            g r s α P₀ x.1 x.2.1 x.2.2.1 x.2.2.2) y *
-        ((partialLpLimit (I := I) (M := M) g r s i α x.1 x.2.2.1 :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-    with hF_def
-  have h_data : ∀ x ∈ (Finset.univ :
-      Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-        × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E))),
-      MemWkp (d := Module.finrank ℝ E) K 2 (F x) Ω ∧
-        ∃ C : ℝ, 0 ≤ C ∧
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (F x) Ω
-            ≤ ENNReal.ofReal C *
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                (partAtom (x.1, x.2.2.1)) Ω := by
-    intro x _
-    exact wkpNorm_indicatorFactor_mul_atom_le (I := I) (M := M) α K
-      (principalRotationFactor_contDiffOn (I := I) (M := M)
-        g r s α P₀ x.1 x.2.1 x.2.2.1 x.2.2.2)
-      (partialLpLimit_memWkp (I := I) (M := M)
-        g r s i α x.1 x.2.2.1 K h_pou)
-      (partialLpLimit_ae_zero_off_chartPouKernel (I := I) (M := M)
-        g r s i α x.1 x.2.2.1 K h_pou)
-  obtain ⟨Csum, hCsum_nn, hCsum_bd⟩ :=
-    exists_uniform_const_of_finite_wkpNorm_bounds (I := I) (M := M)
-      (α := α) (K := K) F partAtom (fun x => (x.1, x.2.2.1))
-      (fun x => (h_data x (Finset.mem_univ x)).2)
-  have h_bound :
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-          (fun y => ∑ x : TensorCompIdx (E := E) r s
-            × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-            × Fin (Module.finrank ℝ E), F x y) Ω
-        ≤ ENNReal.ofReal (Csum * (Finset.univ :
-            Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-              × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E))).card)
-          * ∑ pk : TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E),
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (partAtom pk) Ω :=
-    wkpNorm_finsetSum_le_const_mul_atomSum (I := I) (M := M)
-      (α := α) (K := K) Finset.univ Finset.univ F partAtom
-      (fun x => (x.1, x.2.2.1)) (fun x _ => Finset.mem_univ _)
-      Csum
-      (fun x hx => (h_data x hx).1)
-      (fun x _ => hCsum_bd x)
-  have h_eq : (fun y => ∑ x : TensorCompIdx (E := E) r s
-      × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-      × Fin (Module.finrank ℝ E), F x y)
-      = (fun y => ∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            ∑ k : Fin (Module.finrank ℝ E),
-              ∑ l : Fin (Module.finrank ℝ E),
-                Set.indicator (chartPouKernel (I := I) (M := M) α)
-                    (principalRotationFactor (I := I) (M := M)
-                      g r s α P₀ P Q k l) y *
-                  (partialLpLimit (I := I) (M := M) g r s i α P k :
-                    EuclN → ℝ) y) := by
-    funext y
-    rw [hF_def]
-    simp only [Fintype.sum_prod_type]
-  have h_atom_eq : ∑ pk : TensorCompIdx (E := E) r s
-      × Fin (Module.finrank ℝ E), iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (partAtom pk) Ω
-      = ∑ P : TensorCompIdx (E := E) r s,
-          ∑ k : Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((partialLpLimit (I := I) (M := M)
-                  g r s i α P k :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-              Ω := by
-    rw [Fintype.sum_prod_type]
-  refine ⟨Csum * (Finset.univ :
-      Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-        × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E))).card,
-    by positivity, ?_⟩
-  rw [show (covPrincipalRotationCoeffLimit (I := I) (M := M)
-        g r s i α P₀ : EuclN → ℝ)
-      = (fun y => ∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            ∑ k : Fin (Module.finrank ℝ E),
-              ∑ l : Fin (Module.finrank ℝ E),
-                Set.indicator (chartPouKernel (I := I) (M := M) α)
-                    (principalRotationFactor (I := I) (M := M)
-                      g r s α P₀ P Q k l) y *
-                  (partialLpLimit (I := I) (M := M) g r s i α P k :
-                    EuclN → ℝ) y) from rfl]
-  rw [← h_eq, hΩ_def, ← h_atom_eq]
-  exact h_bound
+  obtain ⟨C, hC, hb⟩ := (covPrincipalRotationCoeffLimit_hasWkpBound g r s
+    (fun _ : Unit => i) K α P₀ (fun _ => h_pou)).2.2.uniform
+  exact ⟨C, hC, hb ()⟩
 
 omit [CompleteSpace E] in
 theorem wkpNorm_covLowerOrderRotationValueCoeffLimit_le
@@ -196,312 +211,9 @@ theorem wkpNorm_covLowerOrderRotationValueCoeffLimit_le
                     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
                     EuclN → ℝ) y)
                   (chartTargetEuclid (I := I) (M := M) α))) := by
-  classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  set partAtom : (TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E))
-      → EuclN → ℝ := fun pk y =>
-    ((partialLpLimit (I := I) (M := M) g r s i α pk.1 pk.2 :
-      Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-    with hpartAtom_def
-  set compAtom : TensorCompIdx (E := E) r s → EuclN → ℝ := fun p y =>
-    ((componentLpLimit (I := I) (M := M) g r s i α p :
-      Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-    with hcompAtom_def
-  set Fpart : (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-      × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)) → EuclN → ℝ :=
-    fun x y =>
-      Set.indicator (chartPouKernel (I := I) (M := M) α)
-          (valuePartialFactor (I := I) (M := M)
-            g r s α P₀ x.1 x.2.1 x.2.2.1 x.2.2.2) y *
-        ((partialLpLimit (I := I) (M := M) g r s i α x.1 x.2.2.1 :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-    with hFpart_def
-  set Fcomp : (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-      × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)
-      × TensorCompIdx (E := E) r s) → EuclN → ℝ :=
-    fun x y =>
-      Set.indicator (chartPouKernel (I := I) (M := M) α)
-          (valueComponentFactor (I := I) (M := M)
-            g r s α P₀ x.1 x.2.1 x.2.2.1 x.2.2.2.1 x.2.2.2.2) y *
-        ((componentLpLimit (I := I) (M := M) g r s i α x.2.2.2.2 :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-    with hFcomp_def
-  have h_part_data : ∀ x ∈ (Finset.univ :
-      Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-        × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E))),
-      MemWkp (d := Module.finrank ℝ E) K 2 (Fpart x) Ω ∧
-        ∃ C : ℝ, 0 ≤ C ∧
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (Fpart x) Ω
-            ≤ ENNReal.ofReal C *
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                (partAtom (x.1, x.2.2.1)) Ω := by
-    intro x _
-    exact wkpNorm_indicatorFactor_mul_atom_le (I := I) (M := M) α K
-      (valuePartialFactor_contDiffOn (I := I) (M := M)
-        g r s α P₀ x.1 x.2.1 x.2.2.1 x.2.2.2)
-      (partialLpLimit_memWkp (I := I) (M := M)
-        g r s i α x.1 x.2.2.1 K h_pou)
-      (partialLpLimit_ae_zero_off_chartPouKernel (I := I) (M := M)
-        g r s i α x.1 x.2.2.1 K h_pou)
-  have h_comp_data : ∀ x ∈ (Finset.univ :
-      Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-        × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)
-        × TensorCompIdx (E := E) r s)),
-      MemWkp (d := Module.finrank ℝ E) K 2 (Fcomp x) Ω ∧
-        ∃ C : ℝ, 0 ≤ C ∧
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (Fcomp x) Ω
-            ≤ ENNReal.ofReal C *
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                (compAtom x.2.2.2.2) Ω := by
-    intro x _
-    exact wkpNorm_indicatorFactor_mul_atom_le (I := I) (M := M) α K
-      (valueComponentFactor_contDiffOn (I := I) (M := M)
-        g r s α P₀ x.1 x.2.1 x.2.2.1 x.2.2.2.1 x.2.2.2.2)
-      (componentLpLimit_memWkp (I := I) (M := M)
-        g r s i α x.2.2.2.2 K h_pou)
-      (componentLpLimit_ae_zero_off_chartPouKernel (I := I) (M := M)
-        g r s i α x.2.2.2.2)
-  obtain ⟨Cpart, hCpart_nn, hCpart_bd⟩ :=
-    exists_uniform_const_of_finite_wkpNorm_bounds (I := I) (M := M)
-      (α := α) (K := K) Fpart partAtom (fun x => (x.1, x.2.2.1))
-      (fun x => (h_part_data x (Finset.mem_univ x)).2)
-  obtain ⟨Ccomp, hCcomp_nn, hCcomp_bd⟩ :=
-    exists_uniform_const_of_finite_wkpNorm_bounds (I := I) (M := M)
-      (α := α) (K := K) Fcomp compAtom (fun x => x.2.2.2.2)
-      (fun x => (h_comp_data x (Finset.mem_univ x)).2)
-  have h_part_bound :
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-          (fun y => ∑ x : TensorCompIdx (E := E) r s
-            × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-            × Fin (Module.finrank ℝ E), Fpart x y) Ω
-        ≤ ENNReal.ofReal (Cpart * (Finset.univ :
-            Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-              × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E))).card)
-          * ∑ pk : TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E),
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (partAtom pk) Ω :=
-    wkpNorm_finsetSum_le_const_mul_atomSum (I := I) (M := M)
-      (α := α) (K := K) Finset.univ Finset.univ Fpart partAtom
-      (fun x => (x.1, x.2.2.1)) (fun x _ => Finset.mem_univ _)
-      Cpart
-      (fun x hx => (h_part_data x hx).1)
-      (fun x _ => hCpart_bd x)
-  have h_comp_bound :
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-          (fun y => ∑ x : TensorCompIdx (E := E) r s
-            × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-            × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s,
-            Fcomp x y) Ω
-        ≤ ENNReal.ofReal (Ccomp * (Finset.univ :
-            Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-              × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)
-              × TensorCompIdx (E := E) r s)).card)
-          * ∑ p : TensorCompIdx (E := E) r s,
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (compAtom p) Ω :=
-    wkpNorm_finsetSum_le_const_mul_atomSum (I := I) (M := M)
-      (α := α) (K := K) Finset.univ Finset.univ Fcomp compAtom
-      (fun x => x.2.2.2.2) (fun x _ => Finset.mem_univ _)
-      Ccomp
-      (fun x hx => (h_comp_data x hx).1)
-      (fun x _ => hCcomp_bd x)
-  have h_part_eq : (fun y => ∑ x : TensorCompIdx (E := E) r s
-      × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-      × Fin (Module.finrank ℝ E), Fpart x y)
-      = (fun y => ∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            ∑ k : Fin (Module.finrank ℝ E),
-              ∑ l : Fin (Module.finrank ℝ E),
-                Set.indicator (chartPouKernel (I := I) (M := M) α)
-                    (valuePartialFactor (I := I) (M := M)
-                      g r s α P₀ P Q k l) y *
-                  (partialLpLimit (I := I) (M := M) g r s i α P k :
-                    EuclN → ℝ) y) := by
-    funext y
-    rw [hFpart_def]
-    simp only [Fintype.sum_prod_type]
-  have h_comp_eq : (fun y => ∑ x : TensorCompIdx (E := E) r s
-      × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-      × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s, Fcomp x y)
-      = (fun y => ∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            ∑ k : Fin (Module.finrank ℝ E),
-              ∑ l : Fin (Module.finrank ℝ E),
-                ∑ p : TensorCompIdx (E := E) r s,
-                  Set.indicator (chartPouKernel (I := I) (M := M) α)
-                      (valueComponentFactor (I := I) (M := M)
-                        g r s α P₀ P Q k l p) y *
-                    (componentLpLimit (I := I) (M := M) g r s i α p :
-                      EuclN → ℝ) y) := by
-    funext y
-    rw [hFcomp_def]
-    simp only [Fintype.sum_prod_type]
-  have h_part_atom_eq : ∑ pk : TensorCompIdx (E := E) r s
-      × Fin (Module.finrank ℝ E), iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (partAtom pk) Ω
-      = ∑ P : TensorCompIdx (E := E) r s,
-          ∑ k : Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((partialLpLimit (I := I) (M := M)
-                  g r s i α P k :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-              Ω := by
-    rw [Fintype.sum_prod_type]
-  refine ⟨max
-      (Cpart * (Finset.univ :
-        Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-          × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E))).card)
-      (Ccomp * (Finset.univ :
-        Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-          × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)
-          × TensorCompIdx (E := E) r s)).card),
-    le_trans (by positivity) (le_max_left _ _), ?_⟩
-  set Cmax : ℝ := max
-      (Cpart * (Finset.univ :
-        Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-          × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E))).card)
-      (Ccomp * (Finset.univ :
-        Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-          × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)
-          × TensorCompIdx (E := E) r s)).card) with hCmax_def
-  have hpart : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (fun y => ∑ x : TensorCompIdx (E := E) r s
-          × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-          × Fin (Module.finrank ℝ E), Fpart x y) Ω
-      ≤ ENNReal.ofReal Cmax *
-        ∑ P : TensorCompIdx (E := E) r s,
-          ∑ k : Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((partialLpLimit (I := I) (M := M)
-                  g r s i α P k :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-              Ω := by
-    rw [← h_part_atom_eq]
-    refine h_part_bound.trans ?_
-    exact mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal (le_max_left _ _)) (zero_le)
-  have hcomp : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (fun y => ∑ x : TensorCompIdx (E := E) r s
-          × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-          × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s,
-          Fcomp x y) Ω
-      ≤ ENNReal.ofReal Cmax *
-        ∑ p : TensorCompIdx (E := E) r s,
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((componentLpLimit (I := I) (M := M)
-                g r s i α p :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-            Ω := by
-    refine h_comp_bound.trans ?_
-    exact mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal (le_max_right _ _)) (zero_le)
-  have h_part_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => ∑ x : TensorCompIdx (E := E) r s
-        × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-        × Fin (Module.finrank ℝ E), Fpart x y) Ω :=
-    memWkp_finsetSum (I := I) (M := M) _ (fun x hx => (h_part_data x hx).1)
-  have h_comp_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => ∑ x : TensorCompIdx (E := E) r s
-        × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-        × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s,
-        Fcomp x y) Ω :=
-    memWkp_finsetSum (I := I) (M := M) _ (fun x hx => (h_comp_data x hx).1)
-  rw [show (covLowerOrderRotationValueCoeffLimit (I := I) (M := M)
-        g r s i α P₀ : EuclN → ℝ)
-      = (fun y => (∑ P : TensorCompIdx (E := E) r s,
-            ∑ Q : TensorCompIdx (E := E) r s,
-              ∑ k : Fin (Module.finrank ℝ E),
-                ∑ l : Fin (Module.finrank ℝ E),
-                  Set.indicator (chartPouKernel (I := I) (M := M) α)
-                      (valuePartialFactor (I := I) (M := M)
-                        g r s α P₀ P Q k l) y *
-                    (partialLpLimit (I := I) (M := M) g r s i α P k :
-                      EuclN → ℝ) y)
-          + ∑ P : TensorCompIdx (E := E) r s,
-              ∑ Q : TensorCompIdx (E := E) r s,
-                ∑ k : Fin (Module.finrank ℝ E),
-                  ∑ l : Fin (Module.finrank ℝ E),
-                    ∑ p : TensorCompIdx (E := E) r s,
-                      Set.indicator (chartPouKernel (I := I) (M := M) α)
-                          (valueComponentFactor (I := I) (M := M)
-                            g r s α P₀ P Q k l p) y *
-                        (componentLpLimit (I := I) (M := M)
-                          g r s i α p : EuclN → ℝ) y) from rfl]
-  have h_bridge : (fun y => (∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            ∑ k : Fin (Module.finrank ℝ E),
-              ∑ l : Fin (Module.finrank ℝ E),
-                Set.indicator (chartPouKernel (I := I) (M := M) α)
-                    (valuePartialFactor (I := I) (M := M)
-                      g r s α P₀ P Q k l) y *
-                  (partialLpLimit (I := I) (M := M) g r s i α P k :
-                    EuclN → ℝ) y)
-        + ∑ P : TensorCompIdx (E := E) r s,
-            ∑ Q : TensorCompIdx (E := E) r s,
-              ∑ k : Fin (Module.finrank ℝ E),
-                ∑ l : Fin (Module.finrank ℝ E),
-                  ∑ p : TensorCompIdx (E := E) r s,
-                    Set.indicator (chartPouKernel (I := I) (M := M) α)
-                        (valueComponentFactor (I := I) (M := M)
-                          g r s α P₀ P Q k l p) y *
-                      (componentLpLimit (I := I) (M := M)
-                        g r s i α p : EuclN → ℝ) y)
-      = (fun y => (∑ x : TensorCompIdx (E := E) r s
-            × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-            × Fin (Module.finrank ℝ E), Fpart x y)
-          + ∑ x : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-              × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)
-              × TensorCompIdx (E := E) r s, Fcomp x y) := by
-    funext y
-    rw [← congrFun h_part_eq y, ← congrFun h_comp_eq y]
-  rw [h_bridge]
-  calc
-    iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (fun y => (∑ x : TensorCompIdx (E := E) r s
-          × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-          × Fin (Module.finrank ℝ E), Fpart x y)
-        + ∑ x : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-            × Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E)
-            × TensorCompIdx (E := E) r s, Fcomp x y) Ω
-        ≤ iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ∑ x : TensorCompIdx (E := E) r s
-                × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-                × Fin (Module.finrank ℝ E), Fpart x y) Ω
-          + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ∑ x : TensorCompIdx (E := E) r s
-                × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-                × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s,
-                Fcomp x y) Ω :=
-        wkpNorm_add_le (d := Module.finrank ℝ E)
-          (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_part_memWkp h_comp_memWkp
-    _ ≤ ENNReal.ofReal Cmax *
-          (∑ P : TensorCompIdx (E := E) r s,
-            ∑ k : Fin (Module.finrank ℝ E),
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                (fun y => ((partialLpLimit (I := I) (M := M)
-                    g r s i α P k :
-                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                  EuclN → ℝ) y) Ω)
-        + ENNReal.ofReal Cmax *
-          (∑ p : TensorCompIdx (E := E) r s,
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((componentLpLimit (I := I) (M := M)
-                  g r s i α p :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                EuclN → ℝ) y) Ω) :=
-        add_le_add hpart hcomp
-    _ = ENNReal.ofReal Cmax *
-          ((∑ P : TensorCompIdx (E := E) r s,
-              ∑ k : Fin (Module.finrank ℝ E),
-                iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                  (fun y => ((partialLpLimit (I := I) (M := M)
-                      g r s i α P k :
-                    Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                    EuclN → ℝ) y) Ω)
-            + (∑ p : TensorCompIdx (E := E) r s,
-                iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                  (fun y => ((componentLpLimit (I := I) (M := M)
-                      g r s i α p :
-                    Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                    EuclN → ℝ) y) Ω)) := by
-      rw [mul_add]
+  obtain ⟨C, hC, hb⟩ := (covLowerOrderRotationValueCoeffLimit_hasWkpBound g r s
+    (fun _ : Unit => i) K α P₀ (fun _ => h_pou)).2.2.uniform
+  exact ⟨C, hC, hb ()⟩
 
 omit [CompleteSpace E] in
 theorem wkpNorm_weightedGradCoeffDivLimit_le
@@ -536,305 +248,9 @@ theorem wkpNorm_weightedGradCoeffDivLimit_le
                       Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
                       EuclN → ℝ) y)
                     (chartTargetEuclid (I := I) (M := M) α))) := by
-  classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  set compAtom : TensorCompIdx (E := E) r s → EuclN → ℝ := fun p y =>
-    ((componentLpLimit (I := I) (M := M) g r s i α p :
-      Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-    with hcompAtom_def
-  set partAtom : (TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E))
-      → EuclN → ℝ := fun pl y =>
-    ((partialLpLimit (I := I) (M := M) g r s i α pl.1 pl.2 :
-      Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-    with hpartAtom_def
-  set Fcomp : (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-      × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s) → EuclN → ℝ :=
-    fun x y =>
-      Set.indicator (chartPouKernel (I := I) (M := M) α)
-          (euclidPartial (E := E) l
-            (weightedGradFactor (I := I) (M := M)
-              g r s α P₀ l x.1 x.2.1 x.2.2.1 x.2.2.2)) y *
-        ((componentLpLimit (I := I) (M := M) g r s i α x.2.2.2 :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-    with hFcomp_def
-  set Fpart : (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-      × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s) → EuclN → ℝ :=
-    fun x y =>
-      Set.indicator (chartPouKernel (I := I) (M := M) α)
-          (weightedGradFactor (I := I) (M := M)
-            g r s α P₀ l x.1 x.2.1 x.2.2.1 x.2.2.2) y *
-        ((partialLpLimit (I := I) (M := M) g r s i α x.2.2.2 l :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-    with hFpart_def
-  have h_comp_data : ∀ x ∈ (Finset.univ :
-      Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-        × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s)),
-      MemWkp (d := Module.finrank ℝ E) K 2 (Fcomp x) Ω ∧
-        ∃ C : ℝ, 0 ≤ C ∧
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (Fcomp x) Ω
-            ≤ ENNReal.ofReal C *
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                (compAtom x.2.2.2) Ω := by
-    intro x _
-    exact wkpNorm_indicatorFactor_mul_atom_le (I := I) (M := M) α K
-      (euclidPartial_weightedGradFactor_contDiffOn (I := I) (M := M)
-        g r s α P₀ l x.1 x.2.1 x.2.2.1 x.2.2.2)
-      (componentLpLimit_memWkp (I := I) (M := M)
-        g r s i α x.2.2.2 K h_pou)
-      (componentLpLimit_ae_zero_off_chartPouKernel (I := I) (M := M)
-        g r s i α x.2.2.2)
-  have h_part_data : ∀ x ∈ (Finset.univ :
-      Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-        × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s)),
-      MemWkp (d := Module.finrank ℝ E) K 2 (Fpart x) Ω ∧
-        ∃ C : ℝ, 0 ≤ C ∧
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (Fpart x) Ω
-            ≤ ENNReal.ofReal C *
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                (partAtom (x.2.2.2, l)) Ω := by
-    intro x _
-    exact wkpNorm_indicatorFactor_mul_atom_le (I := I) (M := M) α K
-      (weightedGradFactor_contDiffOn (I := I) (M := M)
-        g r s α P₀ l x.1 x.2.1 x.2.2.1 x.2.2.2)
-      (partialLpLimit_memWkp (I := I) (M := M)
-        g r s i α x.2.2.2 l K h_pou)
-      (partialLpLimit_ae_zero_off_chartPouKernel (I := I) (M := M)
-        g r s i α x.2.2.2 l K h_pou)
-  obtain ⟨Ccomp, hCcomp_nn, hCcomp_bd⟩ :=
-    exists_uniform_const_of_finite_wkpNorm_bounds (I := I) (M := M)
-      (α := α) (K := K) Fcomp compAtom (fun x => x.2.2.2)
-      (fun x => (h_comp_data x (Finset.mem_univ x)).2)
-  obtain ⟨Cpart, hCpart_nn, hCpart_bd⟩ :=
-    exists_uniform_const_of_finite_wkpNorm_bounds (I := I) (M := M)
-      (α := α) (K := K) Fpart partAtom (fun x => (x.2.2.2, l))
-      (fun x => (h_part_data x (Finset.mem_univ x)).2)
-  have h_comp_bound :
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-          (fun y => ∑ x : TensorCompIdx (E := E) r s
-            × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-            × TensorCompIdx (E := E) r s, Fcomp x y) Ω
-        ≤ ENNReal.ofReal (Ccomp * (Finset.univ :
-            Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-              × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s)).card)
-          * ∑ p : TensorCompIdx (E := E) r s,
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (compAtom p) Ω :=
-    wkpNorm_finsetSum_le_const_mul_atomSum (I := I) (M := M)
-      (α := α) (K := K) Finset.univ Finset.univ Fcomp compAtom
-      (fun x => x.2.2.2) (fun x _ => Finset.mem_univ _)
-      Ccomp
-      (fun x hx => (h_comp_data x hx).1)
-      (fun x _ => hCcomp_bd x)
-  have h_part_bound :
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-          (fun y => ∑ x : TensorCompIdx (E := E) r s
-            × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-            × TensorCompIdx (E := E) r s, Fpart x y) Ω
-        ≤ ENNReal.ofReal (Cpart * (Finset.univ :
-            Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-              × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s)).card)
-          * ∑ pl : TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E),
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 (partAtom pl) Ω :=
-    wkpNorm_finsetSum_le_const_mul_atomSum (I := I) (M := M)
-      (α := α) (K := K) Finset.univ Finset.univ Fpart partAtom
-      (fun x => (x.2.2.2, l)) (fun x _ => Finset.mem_univ _)
-      Cpart
-      (fun x hx => (h_part_data x hx).1)
-      (fun x _ => hCpart_bd x)
-  have h_comp_eq : (fun y => ∑ x : TensorCompIdx (E := E) r s
-      × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-      × TensorCompIdx (E := E) r s, Fcomp x y)
-      = (fun y => ∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            ∑ k : Fin (Module.finrank ℝ E),
-              ∑ p : TensorCompIdx (E := E) r s,
-                Set.indicator (chartPouKernel (I := I) (M := M) α)
-                    (euclidPartial (E := E) l
-                      (weightedGradFactor (I := I) (M := M)
-                        g r s α P₀ l P Q k p)) y *
-                  (componentLpLimit (I := I) (M := M) g r s i α p :
-                    EuclN → ℝ) y) := by
-    funext y
-    rw [hFcomp_def]
-    simp only [Fintype.sum_prod_type]
-  have h_part_eq : (fun y => ∑ x : TensorCompIdx (E := E) r s
-      × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-      × TensorCompIdx (E := E) r s, Fpart x y)
-      = (fun y => ∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            ∑ k : Fin (Module.finrank ℝ E),
-              ∑ p : TensorCompIdx (E := E) r s,
-                Set.indicator (chartPouKernel (I := I) (M := M) α)
-                    (weightedGradFactor (I := I) (M := M)
-                      g r s α P₀ l P Q k p) y *
-                  (partialLpLimit (I := I) (M := M) g r s i α p l :
-                    EuclN → ℝ) y) := by
-    funext y
-    rw [hFpart_def]
-    simp only [Fintype.sum_prod_type]
-  have h_part_atom_eq : ∑ pl : TensorCompIdx (E := E) r s
-      × Fin (Module.finrank ℝ E), iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (partAtom pl) Ω
-      = ∑ p : TensorCompIdx (E := E) r s,
-          ∑ l' : Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((partialLpLimit (I := I) (M := M)
-                  g r s i α p l' :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-              Ω := by
-    rw [Fintype.sum_prod_type]
-  refine ⟨max
-      (Ccomp * (Finset.univ :
-        Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-          × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s)).card)
-      (Cpart * (Finset.univ :
-        Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-          × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s)).card),
-    le_trans (by positivity) (le_max_left _ _), ?_⟩
-  set Cmax : ℝ := max
-      (Ccomp * (Finset.univ :
-        Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-          × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s)).card)
-      (Cpart * (Finset.univ :
-        Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-          × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s)).card)
-    with hCmax_def
-  have hcomp : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (fun y => ∑ x : TensorCompIdx (E := E) r s
-          × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-          × TensorCompIdx (E := E) r s, Fcomp x y) Ω
-      ≤ ENNReal.ofReal Cmax *
-        ∑ p : TensorCompIdx (E := E) r s,
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-            (fun y => ((componentLpLimit (I := I) (M := M)
-                g r s i α p :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-            Ω := by
-    refine h_comp_bound.trans ?_
-    exact mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal (le_max_left _ _)) (zero_le)
-  have hpart : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (fun y => ∑ x : TensorCompIdx (E := E) r s
-          × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-          × TensorCompIdx (E := E) r s, Fpart x y) Ω
-      ≤ ENNReal.ofReal Cmax *
-        ∑ p : TensorCompIdx (E := E) r s,
-          ∑ l' : Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((partialLpLimit (I := I) (M := M)
-                  g r s i α p l' :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-              Ω := by
-    rw [← h_part_atom_eq]
-    refine h_part_bound.trans ?_
-    exact mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal (le_max_right _ _)) (zero_le)
-  have h_comp_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => ∑ x : TensorCompIdx (E := E) r s
-        × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-        × TensorCompIdx (E := E) r s, Fcomp x y) Ω :=
-    memWkp_finsetSum (I := I) (M := M) _ (fun x hx => (h_comp_data x hx).1)
-  have h_part_memWkp : MemWkp (d := Module.finrank ℝ E) K 2
-      (fun y => ∑ x : TensorCompIdx (E := E) r s
-        × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-        × TensorCompIdx (E := E) r s, Fpart x y) Ω :=
-    memWkp_finsetSum (I := I) (M := M) _ (fun x hx => (h_part_data x hx).1)
-  rw [show (weightedGradCoeffDivLimit (I := I) (M := M)
-        g r s i α P₀ l : EuclN → ℝ)
-      = (fun y => (∑ P : TensorCompIdx (E := E) r s,
-            ∑ Q : TensorCompIdx (E := E) r s,
-              ∑ k : Fin (Module.finrank ℝ E),
-                ∑ p : TensorCompIdx (E := E) r s,
-                  Set.indicator (chartPouKernel (I := I) (M := M) α)
-                      (euclidPartial (E := E) l
-                        (weightedGradFactor (I := I) (M := M)
-                          g r s α P₀ l P Q k p)) y *
-                    (componentLpLimit (I := I) (M := M) g r s i α p :
-                      EuclN → ℝ) y)
-          + ∑ P : TensorCompIdx (E := E) r s,
-              ∑ Q : TensorCompIdx (E := E) r s,
-                ∑ k : Fin (Module.finrank ℝ E),
-                  ∑ p : TensorCompIdx (E := E) r s,
-                    Set.indicator (chartPouKernel (I := I) (M := M) α)
-                        (weightedGradFactor (I := I) (M := M)
-                          g r s α P₀ l P Q k p) y *
-                      (partialLpLimit (I := I) (M := M) g r s i α p l :
-                        EuclN → ℝ) y) from rfl]
-  have h_bridge : (fun y => (∑ P : TensorCompIdx (E := E) r s,
-          ∑ Q : TensorCompIdx (E := E) r s,
-            ∑ k : Fin (Module.finrank ℝ E),
-              ∑ p : TensorCompIdx (E := E) r s,
-                Set.indicator (chartPouKernel (I := I) (M := M) α)
-                    (euclidPartial (E := E) l
-                      (weightedGradFactor (I := I) (M := M)
-                        g r s α P₀ l P Q k p)) y *
-                  (componentLpLimit (I := I) (M := M) g r s i α p :
-                    EuclN → ℝ) y)
-        + ∑ P : TensorCompIdx (E := E) r s,
-            ∑ Q : TensorCompIdx (E := E) r s,
-              ∑ k : Fin (Module.finrank ℝ E),
-                ∑ p : TensorCompIdx (E := E) r s,
-                  Set.indicator (chartPouKernel (I := I) (M := M) α)
-                      (weightedGradFactor (I := I) (M := M)
-                        g r s α P₀ l P Q k p) y *
-                    (partialLpLimit (I := I) (M := M) g r s i α p l :
-                      EuclN → ℝ) y)
-      = (fun y => (∑ x : TensorCompIdx (E := E) r s
-            × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-            × TensorCompIdx (E := E) r s, Fcomp x y)
-          + ∑ x : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-              × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s,
-              Fpart x y) := by
-    funext y
-    rw [← congrFun h_comp_eq y, ← congrFun h_part_eq y]
-  rw [h_bridge]
-  calc
-    iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-        (fun y => (∑ x : TensorCompIdx (E := E) r s
-          × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-          × TensorCompIdx (E := E) r s, Fcomp x y)
-        + ∑ x : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s
-            × Fin (Module.finrank ℝ E) × TensorCompIdx (E := E) r s,
-            Fpart x y) Ω
-        ≤ iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ∑ x : TensorCompIdx (E := E) r s
-                × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-                × TensorCompIdx (E := E) r s, Fcomp x y) Ω
-          + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ∑ x : TensorCompIdx (E := E) r s
-                × TensorCompIdx (E := E) r s × Fin (Module.finrank ℝ E)
-                × TensorCompIdx (E := E) r s, Fpart x y) Ω :=
-        wkpNorm_add_le (d := Module.finrank ℝ E)
-          (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open h_comp_memWkp h_part_memWkp
-    _ ≤ ENNReal.ofReal Cmax *
-          (∑ p : TensorCompIdx (E := E) r s,
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-              (fun y => ((componentLpLimit (I := I) (M := M)
-                  g r s i α p :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                EuclN → ℝ) y) Ω)
-        + ENNReal.ofReal Cmax *
-          (∑ p : TensorCompIdx (E := E) r s,
-            ∑ l' : Fin (Module.finrank ℝ E),
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                (fun y => ((partialLpLimit (I := I) (M := M)
-                    g r s i α p l' :
-                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                  EuclN → ℝ) y) Ω) :=
-        add_le_add hcomp hpart
-    _ = ENNReal.ofReal Cmax *
-          ((∑ p : TensorCompIdx (E := E) r s,
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                (fun y => ((componentLpLimit (I := I) (M := M)
-                    g r s i α p :
-                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                  EuclN → ℝ) y) Ω)
-            + (∑ p : TensorCompIdx (E := E) r s,
-                ∑ l' : Fin (Module.finrank ℝ E),
-                  iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2
-                    (fun y => ((partialLpLimit (I := I) (M := M)
-                        g r s i α p l' :
-                      Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-                      EuclN → ℝ) y) Ω)) := by
-      rw [mul_add]
+  obtain ⟨C, hC, hb⟩ := (weightedGradCoeffDivLimit_hasWkpBound g r s
+    (fun _ : Unit => i) K α P₀ (fun _ => h_pou) l).2.2.uniform
+  exact ⟨C, hC, hb ()⟩
 
 end LowerOrderWkpNormBounds
 

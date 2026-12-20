@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.Reduction.MinkowskiSecond
 
 set_option autoImplicit false
@@ -56,7 +61,7 @@ variable (E n) in
 ∑x_j ≤ c if |det y| ≥ 1, and Y ∈ GL_n(E) with y⁻¹Y·diag(t^{−x_j}) ∈ M; t is 2 at infinity, 1
 elsewhere. -/
 lemma exists_isCompact_profileBases : ∃ M c, IsCompact M ∧ ∀ y : GL n (𝔸 E), ∃ x, ∃ Y ∈ profileBases
-  M x y, 1 ≤ ideleAbs y.det → ∑ i, x i ≤ c := by refine ⟨_, .log (2 ^ (2 * numInfPlaces E)) _,
+  M x y, 1 ≤ ideleAbs y.det → ∑ i, x i ≤ c := by refine ⟨_, .log (2 ^ (2 * NumberField.numInfPlaces E)) _,
   isCompact_setOf_le_ideleAbs_det isCompact_closedBall_prod_integral.matrix ?_,
   (minkowski_second · |>.elim fun Y ⟨x, k, H⟩ ↦ have := H.trans (le_max_left _ 1); ⟨x, .mk'' Yᵀ ?_,
     ⟨fun i j ↦ by simpa [pi_norm_le_iff_of_nonneg, dyadicDiag, twoAtInfinity, field] using!

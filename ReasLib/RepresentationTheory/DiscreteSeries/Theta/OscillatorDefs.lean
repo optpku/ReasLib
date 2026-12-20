@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.RepresentationTheory.Heisenberg.Fock
 import ReasLib.RepresentationTheory.DiscreteSeries.FlenstedJensen.RepresentationDefs
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ omit [Fintype R] in
 lemma canonical_commutation η (a b : R) P : raiseOp η a (raiseOp η b P) =
   raiseOp η b (raiseOp η a P) ∧ lowerOp η a (lowerOp η b P) = lowerOp η b (lowerOp η a P) ∧
   lowerOp η a (raiseOp η b P) = raiseOp η b (lowerOp η a P) + ite (a = b) P 0 := by
-  aesop (add simp [raiseOp, lowerOp, _root_.pderiv_comm, mul_left_comm])
+  aesop (add simp [raiseOp, lowerOp, MvPolynomial.pderiv_comm, mul_left_comm])
 
 /-- For a sign σ, sign vectors ε, ε' and an index pair (r,c), the sign σ ε_r ε'_c. -/
 def pairSign i := σ * ε (Prod.fst i) * ε' i.2

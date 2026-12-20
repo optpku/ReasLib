@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Neck.InsertionChart
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DistancePullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
@@ -83,7 +89,7 @@ private theorem controlledChart_symm_edist (d : normalizedDatum g x₀ δ k)
     riemannianEDistOf d.controlledMetric (d.controlledChart.symm p) (d.controlledChart.symm q) =
       ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)) *
         riemannianEDistOf (g.restrictOpen d.controlledImage) p q := by
-  rw [controlledMetric_eq_pullback_controlledChart, edistOf_pullbackMetricCross,
+  rw [controlledMetric_eq_pullback_controlledChart, DifferentialGeometry.riemannianEDistOf_pullbackMetricCross,
     d.controlledChart.apply_symm_apply, d.controlledChart.apply_symm_apply, edistOf_scale]
 
 theorem positiveSideCollapseMap_local_intrinsic_bound (d : normalizedDatum g x₀ δ k) {A : ℝ}

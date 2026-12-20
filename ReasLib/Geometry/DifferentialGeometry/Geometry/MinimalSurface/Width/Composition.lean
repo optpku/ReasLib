@@ -1,12 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Width.SmoothRepresentatives
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.LeastAreaComposition
-
-
-
-
-
-
-
 
 noncomputable section
 
@@ -23,9 +22,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
   [CompactSpace N] [T3Space N] [Nonempty N] [PreconnectedSpace N]
   {n m : ℕ}
-
-
-
 
 theorem exists_regularized_composed_family
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
@@ -73,17 +69,11 @@ theorem exists_regularized_composed_family
       rfl
     exact ((LoopFamily.classOf_eq_iff _ _).mpr ⟨H.symm⟩).trans hc
   · intro k
-    have heq : (⟨Γ₀ k, L * V, hV₀ k⟩ : lipschitzContractibleLoop h) =
-        postcomposeLipschitzContractibleLoop g h f hf (regularContractibleToLipschitz g (Γ k)) := by
-      apply Subtype.ext
-      rfl
     have ha := (abs_lt.mp (harea k)).2
-    rw [heq] at ha
-    have hb := leastSpanningArea_postcompose_le g h f hf (regularContractibleToLipschitz g (Γ k))
-    change _ ≤ (L : ℝ) ^ 2 * regularLeastArea g (Γ k) at hb
+    have hb := leastSpanningArea_postcompose_le g h fc hf
+      (spanningDiskAreas_nonempty g (regularContractibleToLipschitz g (Γ k)))
+    change leastSpanningArea h (Γ₀ k).val ≤ (L : ℝ) ^ 2 * regularLeastArea g (Γ k) at hb
     linarith
-
-
 
 theorem classWidth_postcompose_le_familyMaximum
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
@@ -112,8 +102,6 @@ theorem classWidth_postcompose_le_familyMaximum
   have hB := mul_le_mul_of_nonneg_left (regularLeastArea_le_familyMaximum g e he hemb hi Γ k)
     (sq_nonneg (L : ℝ))
   linarith [harea k]
-
-
 
 theorem classWidth_postcompose_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)

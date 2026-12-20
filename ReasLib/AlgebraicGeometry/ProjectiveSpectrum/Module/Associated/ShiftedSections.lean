@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Module.Graded.Shift.NatInt
+public import ReasLib.Algebra.Module.Graded.Shift
+public import ReasLib.Algebra.Module.Graded.NatToInt
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.Functorial
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 import Mathlib.Tactic.CrossRefAttribute

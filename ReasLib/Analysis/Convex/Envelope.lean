@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -203,7 +204,7 @@ private theorem envelope_eq_top_of_notMem_closedConvexHull
       exact le_top
   have hle := le_lowerSemicontinuousConvexEnvelope hg_lsc hg_conv hg_le x
   have htop : (⊤ : EReal) ≤ lowerSemicontinuousConvexEnvelope f x := by
-    simpa only [g, if_neg (show x ∉ C from hx)] using hle
+    simpa only [g, ite_eq_right (show x ∉ C from hx)] using hle
   exact le_antisymm le_top htop
 
 /-- The effective domain of the lower semicontinuous convex envelope is contained in the closure

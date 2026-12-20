@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,11 +11,16 @@ module
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cech.Presheaf
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections
 public import ReasLib.Algebra.Homology.Embedding.UpNat
-public import ReasLib.Algebra.Homology.CochainComplex.Bounded.ExtendNat.Homology
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Injective
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Properties
-public import ReasLib.Topology.Opens.Cover
+public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded.Refinement
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.FullSubcategory.Comparison
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Comparison.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.FixedBound
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Horseshoe
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Canonical
+public import ReasLib.Topology.Opens.Instances
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

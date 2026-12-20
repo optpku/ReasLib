@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,7 +15,7 @@ public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Product
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Analysis.Normed.Module.Connected
-public import Mathlib.Topology.Homotopy.Lifting
+public import ReasLib.AlgebraicTopology.FundamentalGroup.Covering
 public import Mathlib.Topology.Homotopy.HSpaces
 public import Mathlib.GroupTheory.EckmannHilton
 public import Mathlib.Topology.Category.TopCat.Opens
@@ -413,16 +414,6 @@ theorem mapOfEq_range_eq_conj_of_path (f : C(X, Y)) {x x' : X} {b : Y}
 end FundamentalGroup
 
 namespace IsCoveringMap
-
-/-- A covering map induces an injective homomorphism on fundamental groups at every basepoint. -/
-theorem fundamentalGroup_map_injective {E : Type u} {B : Type v}
-    [TopologicalSpace E] [TopologicalSpace B] {p : E → B}
-    (hp : IsCoveringMap p) (e : E) :
-    Function.Injective (FundamentalGroup.map ⟨p, hp.continuous⟩ e) := by
-  intro γ₁ γ₂ h
-  apply End.ext
-  exact hp.injective_path_homotopic_map e e
-    (congrArg (fun γ : FundamentalGroup B (p e) ↦ γ.toPath) h)
 
 /-- If two points in the fiber `p ⁻¹' {b}` of a covering map are joined by a path in `E`,
 the image subgroups of the induced maps on fundamental groups are conjugate inside `π₁(B, b)`.

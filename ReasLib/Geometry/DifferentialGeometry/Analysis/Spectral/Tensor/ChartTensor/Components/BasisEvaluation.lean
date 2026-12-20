@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
@@ -69,7 +75,7 @@ theorem cometricLmodel_covectorOfCLM_cDualBasis_eq_chartBasis_sum
   have hself : ∀ t : Fin (Module.finrank ℝ E),
       DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x t x = DifferentialGeometry.Tensor.Coordinates.chartModelBasis E t := fun t =>
     by
-      rw [chartBasisVecFiber_self (I := I) x t, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
+      rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x t, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply,
         DifferentialGeometry.Tensor.Coordinates.centeredChartTangentEquiv_symm_apply]
   apply DifferentialGeometry.Geometry.Operator.metricFlatLinear_injective (I := I) g₁ x
   ext u
@@ -146,7 +152,7 @@ theorem cometricLmodel_covectorOfCLM_cDualBasis_eq_chartBasis_sum
             DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g₁ x x l m from ?_]
       · ring
       · rw [show DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l =
-            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x l x from (chartBasisVecFiber_self (I := I) x l).symm]
+            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x l x from (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x l).symm]
         rw [g_inner_eq_chartGramMatrix_basis (I := I) g₁ x x l m]
     refine Finset.sum_congr rfl (fun m _ => ?_)
     refine congrArg (fun t : ℝ => c m * t) ?_

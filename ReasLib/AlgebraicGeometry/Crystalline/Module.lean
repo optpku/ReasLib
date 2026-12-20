@@ -2,11 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Crystalline.Site
+public import ReasLib.AlgebraicGeometry.Crystalline.Object
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Covering
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Standard.Small
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
@@ -24,7 +27,6 @@ morphisms to be isomorphisms.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.Scheme.Crystalline
 
 namespace CrystallineModuleSheaf
 

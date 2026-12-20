@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -554,7 +555,7 @@ private lemma LatticeTriangle.normalized_height_eq_one
     by_cases hrZero : r = 0
     · have hcq : c = H * q := by omega
       have hAeq : A = 0 := by
-        simp only [A, X, if_pos hrZero]
+        simp only [A, X, ite_eq_left hrZero]
         rw [hcq]
         field_simp
         push_cast
@@ -562,7 +563,7 @@ private lemma LatticeTriangle.normalized_height_eq_one
       rw [hAeq]
     · have hrPos : 0 < r := lt_of_le_of_ne hrNonneg (Ne.symm hrZero)
       have hformula : A = ((H - r : ℤ) : ℝ) / (H : ℝ) := by
-        simp only [A, X, if_neg hrZero]
+        simp only [A, X, ite_eq_right hrZero]
         apply (eq_div_iff hHreal.ne').2
         have hcReal : (r : ℝ) + (H : ℝ) * (q : ℝ) = (c : ℝ) := by
           exact_mod_cast hcDecomp
@@ -577,7 +578,7 @@ private lemma LatticeTriangle.normalized_height_eq_one
     by_cases hrZero : r = 0
     · have hcq : c = H * q := by omega
       have hAeq : A = 0 := by
-        simp only [A, X, if_pos hrZero]
+        simp only [A, X, ite_eq_left hrZero]
         rw [hcq]
         field_simp
         push_cast
@@ -590,7 +591,7 @@ private lemma LatticeTriangle.normalized_height_eq_one
       simpa using hHoneReal
     · have hrOne : 1 ≤ r := by omega
       have hformula : A = ((H - r : ℤ) : ℝ) / (H : ℝ) := by
-        simp only [A, X, if_neg hrZero]
+        simp only [A, X, ite_eq_right hrZero]
         apply (eq_div_iff hHreal.ne').2
         have hcReal : (r : ℝ) + (H : ℝ) * (q : ℝ) = (c : ℝ) := by
           exact_mod_cast hcDecomp

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.FatouMass
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting.HigherOrderAffineBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Solution.FourthOrderBounds
@@ -21,7 +27,7 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.Analysis.Spectral (eigenIdxFinset smoothCcToTensorHs)
+open DifferentialGeometry.Analysis.Spectral (eigenIdxFinset ccTensorToHs)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -108,7 +114,7 @@ theorem exists_uniform_background_lowRegularity_solution_with_all_order_weighted
       lowRegularityStateRadius K.top K.slope K.outer K.realize) < 1 / 4 :=
     (mul_le_mul_of_nonneg_left hsum hKarm).trans_lt hratio
   let hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) S‖ ≤
         lowRegularityStateRadius K.top K.slope K.outer K.realize →
       gFibreOpBound (I := I) (M := M) g
@@ -135,13 +141,13 @@ theorem exists_uniform_background_lowRegularity_solution_with_all_order_weighted
           tensorSobolevWeight (I := I) (M := M) i 4 * (c i) ^ 2) ≤ R4 := hc
       have h := hmass F c hc' m
       have haction :
-          galerkinActionVectorBackground (I := I) (M := M) g gBase
+          galerkinActionVector (I := I) (M := M) g gBase
               (lowRegularityStateRadius_pos K.top_nonneg K.slope_nonneg
                 K.outer_pos K.realize_pos).le K.threshold_lt
               (lowRegularityMetricRealization (I := I) (M := M) g
                 (Ctop := K.top) (B1 := K.slope) (ρ := K.outer)
                 K.realize_pos.le hsolveAt.metric_realization) F c =
-            galerkinActionVectorBackground (I := I) (M := M) g gBase hRpos.le
+            galerkinActionVector (I := I) (M := M) g gBase hRpos.le
               K.threshold_lt hreal F c := by
         rfl
       rw [haction]

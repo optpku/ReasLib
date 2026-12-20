@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ChartConvergence
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 import Mathlib.Topology.UniformSpace.UniformApproximation
 
@@ -133,14 +139,8 @@ theorem tensor02_covariant_norm_tendsto_of_smooth_chart_convergence
       (B : Tensor0SField (I := I) (M := M) (n := ∞) 2) (x : M) :
       tensor02CovDerivNormWith (I := I) a B m m x =
         Real.sqrt (normSq0S (I := I) m x (2 + a) (iterCov (I := I) m 2 B a x)) := by
-    obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) m x
-    have hinv : MetricInverseInBasis (I := I) m x basis
-        (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-      have hh := metricInverseInBasis_of_orthonormal (I := I) m basis hON
-      intro i j
-      simpa [identityInvMetric, diagonalInvMetric] using hh i j
     rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_eq_iterCov,
-      Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr m x basis hinv]
+      Tensor0SField.domDomCongr_apply, normSq0S_domDomCongr m x]
   simpa only [heq] using hv
 
 end DifferentialGeometry.CheegerGromovCompactness

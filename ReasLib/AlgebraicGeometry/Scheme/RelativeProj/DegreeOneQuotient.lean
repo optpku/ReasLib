@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.DegreeOneTwists
-public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.GeneratedByDegreeOne
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.DegreeOpen
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.TwistGluing
 public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.Presentation
 public import ReasLib.CategoryTheory.Monoidal.InvertibleQuotient
 

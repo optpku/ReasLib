@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -90,8 +91,8 @@ lemma sliceWitness_shiftProfile
     simpa [sliceWitness] using ceil_sub_eq_floor_or_ceil_by_fract (b := b) hc_nonneg hc_lt_one i
   rw [hcoord]
   by_cases hfi : mixingFractionalPart b i ≤ c
-  · simp only [if_pos hfi, sub_self]
-  · simp only [if_neg hfi]
+  · simp only [ite_eq_left hfi, sub_self]
+  · simp only [ite_eq_right hfi]
     rw [ceil_eq_floor_add_one_of_mixingFractionalPart_pos b
       (hc_nonneg.trans_lt (lt_of_not_ge hfi))]
     ring
@@ -103,7 +104,7 @@ lemma sliceWitness_shiftProfile_of_le
     (hc_nonneg : 0 ≤ c) (hc_lt_one : c < 1) {i : Fin n}
     (hfi : mixingFractionalPart b i ≤ c) :
     sliceWitness b c i.succ - (⌊b i⌋ : ℝ) = 0 := by
-  rw [sliceWitness_shiftProfile b hc_nonneg hc_lt_one i, if_pos hfi]
+  rw [sliceWitness_shiftProfile b hc_nonneg hc_lt_one i, ite_eq_left hfi]
 
 /-- The slice profile collapses
 to the ceiling branch while the breakpoint still lies ahead. -/
@@ -112,7 +113,7 @@ lemma sliceWitness_shiftProfile_of_lt
     (hc_nonneg : 0 ≤ c) (hc_lt_one : c < 1) {i : Fin n}
     (hfi : c < mixingFractionalPart b i) :
     sliceWitness b c i.succ - (⌊b i⌋ : ℝ) = 1 := by
-  rw [sliceWitness_shiftProfile b hc_nonneg hc_lt_one i, if_neg (not_le.mpr hfi)]
+  rw [sliceWitness_shiftProfile b hc_nonneg hc_lt_one i, ite_eq_right (not_le.mpr hfi)]
 
 /-- Adding the head ray
 preserves the mixed-integer generators. -/
@@ -1035,7 +1036,7 @@ private lemma successorRaySum_apply_zero
     simp
   have hzero_ne_succ : ¬ (0 : Fin (n + 1)) = i.succ := by
     simpa [eq_comm] using hsucc_ne_zero
-  rw [Pi.smul_apply, exercise_3_29_ray_apply, if_neg hsucc_ne_zero, if_neg hzero_ne_succ]
+  rw [Pi.smul_apply, exercise_3_29_ray_apply, ite_eq_right hsucc_ne_zero, ite_eq_right hzero_ne_succ]
   ring
 
 /-- The successor-ray sum
@@ -1047,7 +1048,7 @@ private lemma successorRaySum_apply_succ
   rw [Finset.sum_apply, Finset.sum_eq_single j]
   · have hsucc_ne_zero : ¬ (j.succ : Fin (n + 1)) = 0 := by
       simp
-    rw [Pi.smul_apply, exercise_3_29_ray_apply, if_neg hsucc_ne_zero, if_pos rfl]
+    rw [Pi.smul_apply, exercise_3_29_ray_apply, ite_eq_right hsucc_ne_zero, ite_eq_left rfl]
     ring
   · intro i _hi hij
     have hsucc_ne_zero : ¬ (i.succ : Fin (n + 1)) = 0 := by
@@ -1056,7 +1057,7 @@ private lemma successorRaySum_apply_succ
       intro h
       apply hij
       simpa [eq_comm] using h
-    rw [Pi.smul_apply, exercise_3_29_ray_apply, if_neg hsucc_ne_zero, if_neg hs]
+    rw [Pi.smul_apply, exercise_3_29_ray_apply, ite_eq_right hsucc_ne_zero, ite_eq_right hs]
     ring
   · intro hj
     simp at hj

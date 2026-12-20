@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, ReasLib, ReasBook
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 module
 
@@ -11,8 +13,7 @@ public import ReasLib.Optimization.DFP.Polar.Hermitian
 public import ReasLib.Optimization.DFP.Polar.Recurrence
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 public import Mathlib.Analysis.Analytic.Order
-public import Mathlib.Analysis.Analytic.IsolatedZeros
-public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import ReasLib.Analysis.Analytic.Parity
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import ReasLib.Optimization.DFP.Polar.Normalized.AngularScale
 
@@ -602,7 +603,7 @@ theorem stageAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace �
   have hAngle0 : stageAngle (a z) (t z) = 0 := by
     simp only [stageAngle_def, ht0, mul_zero]
   have hSinc : AnalyticAt ℝ (fun y ↦ Real.sinc (stageAngle (a y) (t y))) z :=
-    Real.analyticAt_sinc_zero.comp_of_eq hAngle hAngle0
+    Real.analyticAt_sinc.comp hAngle
   have hSin : AnalyticAt ℝ (fun y ↦ sinFactor (a y) (t y)) z := ha.mul hSinc
   have hCos : AnalyticAt ℝ (fun y ↦ Real.cos (stageAngle (a y) (t y))) z :=
     Real.analyticAt_cos.comp hAngle
@@ -841,17 +842,6 @@ theorem map_analyticAt (β : ℝ) (aE aO φ : ℝ → ℝ) (x : ℝ × ℝ × �
   exact ((hρ.pow 2).mul hA).prod ((hρ.mul hC').prod hV)
 
 
-/-- An even vector-valued function has zero
-derivative at the origin. This is the differential form of scale cancellation. -/
-theorem deriv_zero_of_even {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {f : ℝ → F} (heven : ∀ t, f (-t) = f t) : deriv f 0 = 0 := by
-  have heq := congrArg (fun g : ℝ → F ↦ deriv g 0) (funext heven)
-  rw [deriv_comp_neg, neg_zero] at heq
-  have hdouble : (2 : ℝ) • deriv f 0 = 0 := by
-    rw [two_smul]
-    exact neg_eq_iff_add_eq_zero.mp heq
-  exact (smul_eq_zero.mp hdouble).resolve_left two_ne_zero
-
 /-- Analyticity and zero first derivative
 give a quadratic scale remainder for a vector-valued map. -/
 private theorem analytic_sub_value_isBigO_sq {F : Type*} [NormedAddCommGroup F]
@@ -883,7 +873,7 @@ theorem map_scale_sub_zero_isBigO_sq (β : ℝ) (aE aO φ : ℝ → ℝ)
   have hslice : AnalyticAt ℝ (fun t : ℝ ↦ map β aE aO φ t 0 x) 0 :=
     hjoint.comp_of_eq hpath rfl
   have hderiv : deriv (fun t : ℝ ↦ map β aE aO φ t 0 x) 0 = 0 :=
-    deriv_zero_of_even (fun t ↦ map_neg β aE aO φ t 0 x)
+    Function.Even.deriv_zero (fun t ↦ map_neg β aE aO φ t 0 x)
   exact analytic_sub_value_isBigO_sq hslice hderiv
 
 

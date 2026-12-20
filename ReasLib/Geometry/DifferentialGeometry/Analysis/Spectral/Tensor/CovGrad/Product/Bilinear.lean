@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Rank
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
 
@@ -10,9 +16,7 @@ open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -38,29 +42,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem covGrad_heq_congr (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ} (h : a = b)
-    {Y : SmoothCcTensor g r a} {Z : SmoothCcTensor g r b} (hYZ : HEq Y Z) :
-    HEq (covGrad g r a Y) (covGrad g r b Z) := by
-  subst h
-  rw [eq_of_heq hYZ]
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private theorem iteratedCovGrad_covGrad_comm_heq (g : SmoothRiemannianMetric I M) (r s m : ℕ)
-    (X : SmoothCcTensor g r s) :
-    HEq (iteratedCovGrad g r (s + 1) m (covGrad g r s X))
-      (iteratedCovGrad g r s (m + 1) X) := by
-  induction m with
-  | zero =>
-      rw [iteratedCovGrad_zero, iteratedCovGrad_succ, iteratedCovGrad_zero]
-      exact HEq.rfl
-  | succ k ih =>
-      rw [iteratedCovGrad_succ (g := g) (r := r) (s := s + 1) (j := k) (covGrad g r s X)]
-      rw [iteratedCovGrad_succ (g := g) (r := r) (s := s) (j := k + 1) X]
-      exact covGrad_heq_congr g r (by omega : (s + 1) + k = s + (k + 1)) ih
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem norm_toSection_heq_congr (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ}
@@ -78,15 +59,11 @@ theorem norm_toSection_iteratedCovGrad_covGrad_comm (g : SmoothRiemannianMetric 
   norm_toSection_heq_congr g r (by omega : (s + 1) + m = s + (m + 1))
     (iteratedCovGrad_covGrad_comm_heq (g := g) (r := r) (s := s) (m := m) X) x
 
-def castRankCc (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ} (h : a = b)
-    (Y : SmoothCcTensor g r a) : SmoothCcTensor g r b :=
-  h ▸ Y
-
 omit [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem norm_toSection_iteratedCovGrad_castRankCc (g : SmoothRiemannianMetric I M) (r : ℕ)
+theorem norm_toSection_iteratedCovGrad_castCcTensorRank (g : SmoothRiemannianMetric I M) (r : ℕ)
     {a b : ℕ} (h : a = b) (Y : SmoothCcTensor g r a) (j : ℕ) (x : M) :
-    ‖(iteratedCovGrad g r b j (castRankCc g r h Y)).toSection x‖ =
+    ‖(iteratedCovGrad g r b j (castCcTensorRank g r h Y)).toSection x‖ =
       ‖(iteratedCovGrad g r a j Y).toSection x‖ := by
   subst h
   rfl
@@ -103,7 +80,7 @@ structure ParallelTensorProduct (g : SmoothRiemannianMetric I M) (r₁ s₁ r₂
         riemannianFiberNormSq (I := I) (M := M) g r₂ (s₂ + b) x (T.toSection x)
   covGrad_prod : ∀ {a b : ℕ} (S : SmoothCcTensor g r₁ (s₁ + a)) (T : SmoothCcTensor g r₂ (s₂ + b)),
     covGrad g r₀ (s₀ + a + b) (prod S T) =
-      castRankCc g r₀ (by omega : s₀ + (a + 1) + b = s₀ + a + b + 1)
+      castCcTensorRank g r₀ (by omega : s₀ + (a + 1) + b = s₀ + a + b + 1)
           (prod (a := a + 1) (b := b) (covGrad g r₁ (s₁ + a) S) T) +
         prod (a := a) (b := b + 1) S (covGrad g r₂ (s₂ + b) T)
 

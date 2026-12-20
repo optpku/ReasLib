@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import ReasLib.RingTheory.LocalRing.Unibranch
-public import ReasLib.RingTheory.LocalRing.Unibranch.Henselization
+public import Mathlib.RingTheory.RingHom.FaithfullyFlat
+public import ReasLib.RingTheory.Henselian.Henselization
+public import ReasLib.RingTheory.Henselian.StrictHenselization
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

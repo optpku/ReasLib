@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.FDeriv.Taylor
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Taylor
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.Proximal
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Sard
@@ -283,7 +290,7 @@ theorem ConvexOn.alexandrov_sub_contDiffOn
     change B w v - C w v = B v w - C v w
     rw [show B w v = B v w from congrArg (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v w) hB,
       show C w v = C v w from congrArg (fun A : E →L[ℝ] E →L[ℝ] ℝ => A v w) hC]
-  · have h := hjet.sub (DifferentialGeometry.Analysis.second_order_taylor_isLittleO hnear hDD)
+  · have h := hjet.sub (hDD.second_order_taylor_isLittleO hnear)
     have heq : (fun y => (f - g) y - (f - g) x - fderiv ℝ (f - g) x (y - x) -
         (1 / 2 : ℝ) * (B - C) (y - x) (y - x)) =
         (fun y => f y - f x - fderiv ℝ f x (y - x) - (1 / 2 : ℝ) * B (y - x) (y - x)) -

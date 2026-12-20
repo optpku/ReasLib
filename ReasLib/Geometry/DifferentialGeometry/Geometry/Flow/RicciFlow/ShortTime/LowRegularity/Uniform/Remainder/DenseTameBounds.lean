@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Dense
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.TameEstimates
 
@@ -51,7 +57,7 @@ theorem coreN_outer_uniform
         ∀ {Q R : ℝ} (_hQ : 0 ≤ Q) (_hQρ : Q ≤ ρ)
           (_hR : 0 ≤ R) (hRQ : R ≤ Q)
           (hrealQ : ∀ T : SmoothCcTensor g 0 2,
-            ‖smoothCcToTensorHs (I := I) (M := M) g
+            ‖ccTensorToHs (I := I) (M := M) g 2
               (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
               gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g T) δ₀)
@@ -89,24 +95,24 @@ theorem coreN_outer_uniform
   let xQ : smoothCore (I := I) (M := M) g Q := ⟨xQ0, x.2⟩
   let yQ : smoothCore (I := I) (M := M) g Q := ⟨yQ0, y.2⟩
   have hxrep : coreRep g xQ = coreRep g x := by
-    apply smoothHs_inj (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2)
+    apply ccToHs_injective g 2 (((1 : ℕ) : ℝ) + 2)
     rw [coreRep_spec, coreRep_spec]
   have hyrep : coreRep g yQ = coreRep g y := by
-    apply smoothHs_inj (I := I) (M := M) g (((1 : ℕ) : ℝ) + 2)
+    apply ccToHs_injective g 2 (((1 : ℕ) : ℝ) + 2)
     rw [coreRep_spec, coreRep_spec]
   have hxN :
       deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt hrealQ xQ =
         deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt
           (realizeOfLE (I := I) (M := M) g hRQ hrealQ) x := by
     unfold deTurckRemainderOnSmoothCore
-    apply deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g gBase 1
+    apply deTurckSmoothRemainderTensorHs_eq_of_ccTensorToHs_eq (I := I) (M := M) g gBase 1
     rw [hxrep]
   have hyN :
       deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt hrealQ yQ =
         deTurckRemainderOnSmoothCore (I := I) (M := M) g gBase hδ₀_lt
           (realizeOfLE (I := I) (M := M) g hRQ hrealQ) y := by
     unfold deTurckRemainderOnSmoothCore
-    apply deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g gBase 1
+    apply deTurckSmoothRemainderTensorHs_eq_of_ccTensorToHs_eq (I := I) (M := M) g gBase 1
     rw [hyrep]
   have hbound := hcore g hEq hjet hQ hQρ hrealQ xQ yQ
   rw [hxN, hyN] at hbound
@@ -127,7 +133,7 @@ theorem deTurckRemainderOnLowerState_outer_uniform_bound
         ∀ {Q R : ℝ} (_hQ : 0 ≤ Q) (_hQρ : Q ≤ ρ)
           (hR : 0 < R) (hRQ : R ≤ Q)
           (hrealQ : ∀ T : SmoothCcTensor g 0 2,
-            ‖smoothCcToTensorHs (I := I) (M := M) g
+            ‖ccTensorToHs (I := I) (M := M) g 2
               (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
               gFibreOpBound (I := I) (M := M) g
                 (ccTensorBilinSymm (I := I) g T) δ₀),

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasilinear
@@ -88,7 +94,7 @@ theorem quasilinear_metric_short_time_existence_of_nemytskii
                   tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
                     (Nat.cast_nonneg a) (timeH1.toFun u t) →
-                  ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) S‖ ≤ R₀) ∧
+                  ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) S‖ ≤ R₀) ∧
             (∀ {T₁ : ℝ} (_hT₁_pos : 0 < T₁) (_hT₁_le : T₁ ≤ T)
                 (_hT₁_le_d2F : T₁ ≤ d₂F)
                 (Ffam : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
@@ -100,7 +106,7 @@ theorem quasilinear_metric_short_time_existence_of_nemytskii
                       (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
                       (Nat.cast_nonneg a) (timeH1.toFun u t))
                 (_hball : ∀ t ∈ Set.Ico (0 : ℝ) T₁,
-                  ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Ffam t)‖ ≤ R₀),
+                  ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (Ffam t)‖ ≤ R₀),
               ∀ t ∈ Set.Ico (0 : ℝ) T₁, ∀ i,
                 f i t = tensorL2Coeff (I := I) (M := M)
                     (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
@@ -141,7 +147,7 @@ theorem quasilinear_metric_short_time_existence_of_nemytskii
                   tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                     (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
                     (Nat.cast_nonneg a) (timeH1.toFun u t) →
-                  ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) S‖ ≤ R₀) ∧
+                  ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) S‖ ≤ R₀) ∧
             (∀ {T₁ : ℝ} (hT₁_pos : 0 < T₁) (hT₁_le : T₁ ≤ T)
                 (hT₁_le_d2F : T₁ ≤ d₂F)
                 (Ffam : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
@@ -153,7 +159,7 @@ theorem quasilinear_metric_short_time_existence_of_nemytskii
                       (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
                       (Nat.cast_nonneg a) (timeH1.toFun u t))
                 (hball : ∀ t ∈ Set.Ico (0 : ℝ) T₁,
-                  ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Ffam t)‖ ≤ R₀),
+                  ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (Ffam t)‖ ≤ R₀),
               ∀ t ∈ Set.Ico (0 : ℝ) T₁, ∀ i,
                 f i t = tensorL2Coeff (I := I) (M := M)
                     (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)

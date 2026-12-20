@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,14 +12,14 @@ public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Sites.Limits
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.ChangeOfRings
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Localization
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.SquareZero
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.CategoryTheory.Functor.Derived.Model
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Presentation.Derived
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Presentation.Map
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.FittingMap
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FirstOrderThickening.KernelMap
 
 /-!
 # Canonical Ext¹ obstruction of a relative first-order thickening diagram

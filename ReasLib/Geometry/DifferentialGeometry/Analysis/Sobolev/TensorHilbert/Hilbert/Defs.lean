@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
 import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.Topology.UniformSpace.Completion
@@ -330,14 +336,14 @@ private lemma hkIntegrand_zero_off_compact
     (j : ℕ) (basisIdx : Fin j → Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hy_off : y ∉ chartImagePOUTsupport (I := I) (M := M) α) :
+    (hy_off : y ∉ chartCutoffSupport (I := I) (M := M) α) :
     hkIntegrand (I := I) (M := M) T S α IJ j basisIdx y = 0 := by
   classical
   have hpush_zero :
       chartPushed (I := I) (M := M)
         (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
         α (fun _ : M => (1 : ℝ)) y = 0 :=
-    chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M)
+    chartPushed_eq_zero_off_chartCutoffSupport (I := I) (M := M)
       α (fun _ => 1) hy_target hy_off
   have hpush_unfold :
       chartPushed (I := I) (M := M)
@@ -402,11 +408,11 @@ private lemma hkIntegrand_integrableOn
         Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) := by
   classical
   set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
-    chartImagePOUTsupport (I := I) (M := M) α with hK_def
+    chartCutoffSupport (I := I) (M := M) α with hK_def
   have hK_compact : IsCompact K :=
-    chartImagePOUTsupport_isCompact (I := I) (M := M) α
+    chartCutoffSupport_isCompact (I := I) (M := M) α
   have hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    chartImagePOUTsupport_subset_target (I := I) (M := M) α
+    chartCutoffSupport_subset_target (I := I) (M := M) α
   have hT_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
   have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet

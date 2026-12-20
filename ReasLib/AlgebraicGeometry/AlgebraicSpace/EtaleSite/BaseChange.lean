@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -19,7 +20,7 @@ public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Restriction
 public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.FMap
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationInclusion
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
 
 /-!
 # Geometric base change on étale sites

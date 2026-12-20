@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.OutputLowering
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.MetricPairing
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
@@ -26,7 +32,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-
 
 section Slots
 
@@ -136,24 +141,21 @@ theorem driftSlots_sub
 
 variable [NeZero (Module.finrank Real E)]
 
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem driftSlotsSq_le (g : SmoothRiemannianMetric I M)
     (T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x) :
     normSq0S (I := I) g x 4 (driftSlots (I := I) T) ≤
       16 * normSq0S (I := I) g x 4 T := by
   classical
-  obtain ⟨basis, hON⟩ := drift_onFrame (I := I) g x
-  have hinv := drift_onFrame_inv (I := I) g basis hON
   have hp1 : normSq0S (I := I) g x 4 (reindexDriftTensor (I := I) driftPermutationCycleZeroTwoOneThree T) =
       normSq0S (I := I) g x 4 T :=
-    normSq0S_domDomCongr (I := I) g x basis hinv driftPermutationCycleZeroTwoOneThree T
+    normSq0S_domDomCongr (I := I) g x driftPermutationCycleZeroTwoOneThree T
   have hp2 : normSq0S (I := I) g x 4 (reindexDriftTensor (I := I) driftPermutationSwapZeroTwoOneThree T) =
       normSq0S (I := I) g x 4 T :=
-    normSq0S_domDomCongr (I := I) g x basis hinv driftPermutationSwapZeroTwoOneThree T
+    normSq0S_domDomCongr (I := I) g x driftPermutationSwapZeroTwoOneThree T
   have hp3 : normSq0S (I := I) g x 4 (reindexDriftTensor (I := I) driftPermutationSwapTwoThree T) =
       normSq0S (I := I) g x 4 T :=
-    normSq0S_domDomCongr (I := I) g x basis hinv driftPermutationSwapTwoThree T
+    normSq0S_domDomCongr (I := I) g x driftPermutationSwapTwoThree T
   have hleft := normSq0S_sub_le (I := I) g x 4 T
     (reindexDriftTensor (I := I) driftPermutationCycleZeroTwoOneThree T)
   have hright := normSq0S_sub_le (I := I) g x 4
@@ -425,7 +427,6 @@ theorem ricciDrift04_apply
     linarith
   rw [h1, h2, h3]
   ring
-
 
 end DifferentialGeometry.PDE.RicciFlow
 

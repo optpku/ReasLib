@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -1980,13 +1981,13 @@ private theorem classifiedPrefixBoundaryEquation_ofOwnerSums
                 have hnot : ¬ hpiece.slope (owner (prefixCell k)) = hpiece.slope jLast := by
                   intro hcontra
                   exact hslopes_ne (hslope.symm.trans hcontra)
-                rw [if_pos hslope, if_neg hnot]
+                rw [ite_eq_left hslope, ite_eq_right hnot]
                 simpa [cellLen, prefixCell, mul_comm, mul_left_comm, mul_assoc] using hφ
               · rcases hright with ⟨hslope, hφ⟩
                 have hnot : ¬ hpiece.slope (owner (prefixCell k)) = hpiece.slope jFirst := by
                   intro hcontra
                   exact hslopes_ne (hcontra.symm.trans hslope)
-                rw [if_neg hnot, if_pos hslope]
+                rw [ite_eq_right hnot, ite_eq_left hslope]
                 simpa [cellLen, prefixCell, mul_comm, mul_left_comm, mul_assoc] using hφ
       _ =
           (Finset.sum Finset.univ
@@ -2124,13 +2125,13 @@ private theorem classifiedSuffixBoundaryEquation_ofOwnerSums
                 have hnot : ¬ hpiece.slope (owner (suffixCell k)) = hpiece.slope jLast := by
                   intro hcontra
                   exact hslopes_ne (hslope.symm.trans hcontra)
-                rw [if_pos hslope, if_neg hnot]
+                rw [ite_eq_left hslope, ite_eq_right hnot]
                 simpa [cellLen, suffixCell, mul_comm, mul_left_comm, mul_assoc] using hφ
               · rcases hright with ⟨hslope, hφ⟩
                 have hnot : ¬ hpiece.slope (owner (suffixCell k)) = hpiece.slope jFirst := by
                   intro hcontra
                   exact hslopes_ne (hcontra.symm.trans hslope)
-                rw [if_neg hnot, if_pos hslope]
+                rw [ite_eq_right hnot, ite_eq_left hslope]
                 simpa [cellLen, suffixCell, mul_comm, mul_left_comm, mul_assoc] using hφ
       _ =
           (Finset.sum Finset.univ

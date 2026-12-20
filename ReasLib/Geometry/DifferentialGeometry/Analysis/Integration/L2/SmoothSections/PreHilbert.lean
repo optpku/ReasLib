@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
 import Mathlib.Analysis.InnerProductSpace.Defs
@@ -77,6 +83,11 @@ noncomputable instance instInnerProductSpace :
 
 theorem SmoothCcTensor.norm_def (S : SmoothCcTensor g r s) :
     ‖S‖ = tensorL2Norm (I := I) (M := M) g r s S.toFun := rfl
+
+theorem SmoothCcTensor.norm_eq_zero_of_isEmpty [IsEmpty M] (S : SmoothCcTensor g r s) :
+    ‖S‖ = 0 := by
+  rw [SmoothCcTensor.norm_def, tensorL2Norm_def, tensorL2Inner,
+    MeasureTheory.integral_of_isEmpty, Real.sqrt_zero]
 
 theorem tensorL2Inner_sub_left_smoothCc
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

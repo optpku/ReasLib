@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -63,7 +64,7 @@ lemma splitRayAdmissibleParameters_eq_piecewise
         {t : ℝ | 0 ≤ t ∧ 0 ≤ ε + t * d ∧ ε + t * d ≤ 1} := by
     ext t
     rw [mem_ray_admissible_parameters_iff, mem_prefixSlab_iff, prefixDot_add_smul,
-      Set.mem_setOf_eq]
+      Set.mem_ofPred_eq]
     dsimp [ε, d]
     rw [lowerGap_def]
     constructor

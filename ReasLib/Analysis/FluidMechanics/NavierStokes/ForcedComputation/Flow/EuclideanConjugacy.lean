@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/EuclideanConjugacy.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.Calculus.Deriv.LinearMap
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.EuclideanReverseVariations
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarVariations
 
@@ -56,8 +61,8 @@ theorem PlanarVariations.euclidean {V : ℝ → Plane → Plane}
   · intro a t
     exact euclideanMap_smooth (hv.smooth a t)
   · intro a x v t
-    have hd := planeCoordinates.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t
-      (hv.first a (planeCoordinates x) (planeCoordinates v) t)
+    have hd := (hv.first a (planeCoordinates x) (planeCoordinates v) t).map_clm
+      planeCoordinates.symm.toContinuousLinearMap
     have he : (fun s => fderiv ℝ (euclideanMap (Ψ a s)) x v) =
         fun s => planeCoordinates.symm
           (fderiv ℝ (Ψ a s) (planeCoordinates x) (planeCoordinates v)) := by
@@ -65,22 +70,22 @@ theorem PlanarVariations.euclidean {V : ℝ → Plane → Plane}
       rw [euclideanMap_fderiv ((hv.smooth a s).differentiable (by simp) _)]
       rfl
     rw [he]
-    simp only [Function.comp_def, ContinuousLinearEquiv.coe_coe] at hd
+    simp only [ContinuousLinearEquiv.coe_coe] at hd
     convert hd using 1
     rw [euclideanMap_fderiv ((hV (a + t)).differentiable (by simp) _),
       euclideanMap_fderiv ((hv.smooth a t).differentiable (by simp) _)]
     simp only [euclideanLinear, euclideanMap, ContinuousLinearMap.comp_apply,
       ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
   · intro a x v w t
-    have hd := planeCoordinates.symm.toContinuousLinearMap.hasFDerivAt.comp_hasDerivAt t
-      (hv.second a (planeCoordinates x) (planeCoordinates v) (planeCoordinates w) t)
+    have hd := (hv.second a (planeCoordinates x) (planeCoordinates v) (planeCoordinates w) t).map_clm
+      planeCoordinates.symm.toContinuousLinearMap
     have he : (fun s => fderiv ℝ (fderiv ℝ (euclideanMap (Ψ a s))) x v w) =
         fun s => planeCoordinates.symm (fderiv ℝ (fderiv ℝ (Ψ a s))
           (planeCoordinates x) (planeCoordinates v) (planeCoordinates w)) := by
       funext s
       exact euclideanMap_second_fderiv (hv.smooth a s) x v w
     rw [he]
-    simp only [Function.comp_def, ContinuousLinearEquiv.coe_coe] at hd
+    simp only [ContinuousLinearEquiv.coe_coe] at hd
     convert hd using 1
     rw [euclideanMap_fderiv ((hV (a + t)).differentiable (by simp) _),
       euclideanMap_second_fderiv (hv.smooth a t),

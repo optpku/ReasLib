@@ -1,5 +1,11 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Norm
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 
 noncomputable section
 
@@ -8,7 +14,6 @@ open scoped Manifold Topology ContDiff BigOperators
 
 namespace DifferentialGeometry
 namespace TensorMetric
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E]
   [NeZero (Module.finrank ℝ E)]
@@ -123,29 +128,31 @@ theorem sqrt_riemannianFiberNormSq_add_le
   rw [Real.sqrt_sq (add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))]
 
 omit [NeZero (Module.finrank ℝ E)] in
+theorem riemannianFiberNormSq_neg (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
+    (T : TensorRSSpace r s I x) :
+    riemannianFiberNormSq g r s x (-T) = riemannianFiberNormSq g r s x T := by
+  rw [← neg_one_smul ℝ T, riemannianFiberNormSq_smul]
+  norm_num
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem sqrt_riemannianFiberNormSq_sub_le (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
+    (a b : TensorRSSpace r s I x) :
+    Real.sqrt (riemannianFiberNormSq g r s x (a - b)) ≤
+      Real.sqrt (riemannianFiberNormSq g r s x a) + Real.sqrt (riemannianFiberNormSq g r s x b) := by
+  rw [sub_eq_add_neg]
+  exact (sqrt_riemannianFiberNormSq_add_le g r s x a (-b)).trans
+    (le_of_eq (by rw [riemannianFiberNormSq_neg]))
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem riemannianFiberNormSq_sub_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (a b : TensorRSSpace r s I x) :
     riemannianFiberNormSq (I := I) (M := M) g r s x (a - b) ≤
       2 * riemannianFiberNormSq (I := I) (M := M) g r s x a +
         2 * riemannianFiberNormSq (I := I) (M := M) g r s x b := by
-  classical
-  have hneg : riemannianFiberNormSq (I := I) (M := M) g r s x (-b) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x b := by
-    rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (-b),
-      riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x b]
-    rw [TensorRSSpace.toModel_neg]
-    rw [← neg_one_smul ℝ (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r)
-          (s := s) (x := x) b)]
-    rw [tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-    ring
   rw [sub_eq_add_neg]
-  calc riemannianFiberNormSq (I := I) (M := M) g r s x (a + (-b))
-      ≤ 2 * riemannianFiberNormSq (I := I) (M := M) g r s x a +
-          2 * riemannianFiberNormSq (I := I) (M := M) g r s x (-b) :=
-        riemannianFiberNormSq_add_le (I := I) (M := M) g r s x a (-b)
-    _ = 2 * riemannianFiberNormSq (I := I) (M := M) g r s x a +
-          2 * riemannianFiberNormSq (I := I) (M := M) g r s x b := by rw [hneg]
+  exact (riemannianFiberNormSq_add_le g r s x a (-b)).trans
+    (le_of_eq (by rw [riemannianFiberNormSq_neg]))
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorInnerPointwise_plain_sum_left

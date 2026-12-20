@@ -2,15 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Torsor.Defs
-public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.Difference
-public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.Translate
+public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.Solution
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Functoriality
 public import ReasLib.AlgebraicGeometry.RingedSite.FirstOrderThickening.MapObstruction
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Identity
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek.Assignment
+public import ReasLib.CategoryTheory.Functor.Derived.Naturality.Left
 
 /-!
 # Isomorphism classes and translations of fixed square-zero extensions

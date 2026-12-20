@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.Absorption
 
 noncomputable section
@@ -30,7 +36,7 @@ structure HasUniformLowRegularityEnergyGate
     MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
     (∀ a : ℕ, a ≤ 3 →
       MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
-    HasEnergyLadderAbsorptionConstants (I := I) (M := M) g K.top K.rad
+    HasEnergyLadderAbsorptionConstants (I := I) (M := M) g g K.top K.rad
 
 end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
 

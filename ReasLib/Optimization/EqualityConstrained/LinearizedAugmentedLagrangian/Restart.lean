@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -147,7 +149,7 @@ theorem successEvent_eq_survivalEvent
     restart.successEvent i = survivalEvent (restart.attempt i) X K := by
   -- Both events require the same one-based finite point prefix.
   ext ω
-  simp only [successEvent, Set.mem_setOf_eq, completionIndicator_eq_true,
+  simp only [successEvent, Set.mem_ofPred_eq, completionIndicator_eq_true,
     mem_survivalEvent, Finset.mem_Icc, Set.mem_Icc]
 
 /-- The coupled success event is exactly the event
@@ -162,7 +164,7 @@ theorem successEvent_eq_firstExitSurvival
   rw [restart.successEvent_eq_survivalEvent]
   ext ω
   rw [StochasticRun.Localization.mem_survivalEvent]
-  simp only [Set.mem_setOf_eq, ← not_le,
+  simp only [Set.mem_ofPred_eq, ← not_le,
     StochasticRun.Localization.exitTime_le_iff]
   simp
 
@@ -175,7 +177,7 @@ theorem mem_successEvent_iff_firstExit
       (K : WithTop ℕ) <
         StochasticRun.Localization.exitTime (restart.attempt i) X ω := by
   rw [restart.successEvent_eq_firstExitSurvival]
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
 
 /-- The zero-based index of the first successful attempt, or `⊤`. -/
 noncomputable def firstAccepted
@@ -190,7 +192,7 @@ theorem firstAccepted_eq_top_iff
     restart.firstAccepted ω = ⊤ ↔ ∀ i, ω ∉ restart.successEvent i := by
   -- Apply the hitting-time characterization without crossing the `ENat` wrapper.
   rw [firstAccepted, MeasureTheory.hittingAfter_eq_top_iff]
-  simp only [Nat.zero_le, true_imp_iff, successEvent, Set.mem_setOf_eq,
+  simp only [Nat.zero_le, true_imp_iff, successEvent, Set.mem_ofPred_eq,
     Set.mem_singleton_iff]
 
 /-- A finite first accepted index belongs to its success event. -/
@@ -209,7 +211,7 @@ theorem firstAccepted_mem_successEvent
       (restart.firstAccepted ω).untop htermination := by
     exact WithTop.untopA_eq_untop htermination
   rw [hindex] at hmem
-  simpa only [successEvent, Set.mem_setOf_eq, Set.mem_singleton_iff] using hmem
+  simpa only [successEvent, Set.mem_ofPred_eq, Set.mem_singleton_iff] using hmem
 
 /-- A finite first accepted index is characterized
 by success there and failure at every earlier index. -/
@@ -242,10 +244,10 @@ theorem firstAccepted_eq_coe_iff
       have hnotMem := MeasureTheory.notMem_of_lt_hittingAfter
         (u := restart.completionIndicator) (s := ({true} : Set Bool))
         (n := 0) (k := j) (ω := ω) hjltHitting (Nat.zero_le j)
-      simpa only [successEvent, Set.mem_setOf_eq, Set.mem_singleton_iff] using hnotMem
+      simpa only [successEvent, Set.mem_ofPred_eq, Set.mem_singleton_iff] using hnotMem
   · rintro ⟨hiSuccess, hprior⟩
     have hiMem : restart.completionIndicator i ω ∈ ({true} : Set Bool) := by
-      simpa only [successEvent, Set.mem_setOf_eq, Set.mem_singleton_iff] using hiSuccess
+      simpa only [successEvent, Set.mem_ofPred_eq, Set.mem_singleton_iff] using hiSuccess
     have hleHitting :=
       MeasureTheory.hittingAfter_le_of_mem (u := restart.completionIndicator)
         (s := ({true} : Set Bool)) (n := 0) (ω := ω) (Nat.zero_le i) hiMem
@@ -277,7 +279,7 @@ theorem attemptCount_eq_top_iff
   | top => simp only [attemptCount, hfirst, WithTop.recTopCoe_top]
   | coe i =>
       simp only [attemptCount, hfirst, WithTop.recTopCoe_coe,
-        ENat.coe_ne_top, WithTop.coe_ne_top]
+        ENat.natCast_ne_top, WithTop.coe_ne_top]
 
 /-- The returned primal point selected from the first successful attempt. -/
 noncomputable def returnedPoint
@@ -350,9 +352,9 @@ private lemma measurableSet_attemptFailureRecords
     induction Finset.Icc 1 K using Finset.induction with
     | empty =>
         simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true,
-          Set.setOf_true, MeasurableSet.univ]
+          Set.ofPred_true, MeasurableSet.univ]
     | insert a s ha hs =>
-        simpa only [Finset.forall_mem_insert, Set.setOf_and] using
+        simpa only [Finset.forall_mem_insert, Set.ofPred_and] using
           (hcoordinate a).inter hs
   exact hsuccess.compl
 
@@ -371,7 +373,7 @@ private lemma attemptFailureRecords_preimage
   -- The record condition is exactly the negation of the completion theorem.
   ext ω
   simp only [Set.mem_preimage, attemptFailureRecords, Set.mem_compl_iff,
-    Set.mem_setOf_eq, successEvent, completionIndicator_eq_true]
+    Set.mem_ofPred_eq, successEvent, completionIndicator_eq_true]
 
 /-- The attempt-count tail is the intersection of
 the first `t` failure events. -/
@@ -382,18 +384,18 @@ private lemma attemptCount_tail_eq_failureInter
       ⋂ i ∈ Finset.range t, (restart.successEvent i)ᶜ := by
   -- Split on the finite first-success index and compare it with `t`.
   ext ω
-  simp only [Set.mem_setOf_eq, Set.mem_iInter, Finset.mem_range,
+  simp only [Set.mem_ofPred_eq, Set.mem_iInter, Finset.mem_range,
     Set.mem_compl_iff]
   cases hfirst : restart.firstAccepted ω using WithTop.recTopCoe with
   | top =>
       have hall := (restart.firstAccepted_eq_top_iff ω).mp hfirst
-      simp only [attemptCount, hfirst, WithTop.recTopCoe_top, ENat.coe_lt_top,
+      simp only [attemptCount, hfirst, WithTop.recTopCoe_top, ENat.natCast_lt_top,
         true_iff]
       exact fun i _hi ↦ hall i
   | coe a =>
       have hcharacterization :=
         (restart.firstAccepted_eq_coe_iff a ω).mp hfirst
-      simp only [attemptCount, hfirst, WithTop.recTopCoe_coe, ENat.coe_lt_coe]
+      simp only [attemptCount, hfirst, WithTop.recTopCoe_coe, ENat.natCast_lt_natCast]
       constructor
       · intro ht i hit
         apply hcharacterization.2 i
@@ -446,7 +448,7 @@ theorem attemptCount_tail_le
         ∏ i ∈ Finset.range t, ℙ (restart.successEvent i)ᶜ := by
       simpa only [attemptFailureRecords_preimage] using hfactor
     _ ≤ ∏ _i ∈ Finset.range t, ENNReal.ofReal confidence :=
-      Finset.prod_le_prod' fun i _hi ↦ hfailure i
+      Finset.prod_le_prod fun i _hi ↦ hfailure i
     _ = ENNReal.ofReal confidence ^ t := by simp
 
 /-- Independent safeguarded restarts terminate almost surely. -/
@@ -471,7 +473,7 @@ theorem terminatesAE
       intro ω hω
       have hcount : restart.attemptCount ω = ⊤ :=
         (restart.attemptCount_eq_top_iff ω).2 hω
-      simp only [Set.mem_setOf_eq, hcount, ENat.coe_lt_top]
+      simp only [Set.mem_ofPred_eq, hcount, ENat.natCast_lt_top]
     _ ≤ ENNReal.ofReal confidence ^ t :=
       restart.attemptCount_tail_le confidence confidence_pos confidence_lt_one
         hX initial_mem h_region t

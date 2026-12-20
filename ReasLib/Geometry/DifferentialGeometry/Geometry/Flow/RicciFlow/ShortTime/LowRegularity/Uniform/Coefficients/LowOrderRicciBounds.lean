@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderZero.KernelJetGrid
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.SecondOrderBounds
@@ -32,28 +38,6 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iteratedCovGrad_smul_real
-    (g : SmoothRiemannianMetric I M) (r s j : ℕ) (c : ℝ)
-    (W : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • W) =
-      c • iteratedCovGrad (I := I) g r s j W := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih =>
-      rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem pure_eq
-    (g₀ g₁ : SmoothRiemannianMetric I M) :
-    cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁ =
-      pureTrace (I := I) (M := M) g₀ g₁ 2 := by
-  rfl
-
-
 theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -86,9 +70,9 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldComposition_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 2 4 2
   obtain ⟨Bt, hBt, htrace⟩ :=
-    trace2_h2_uniform (I := I) (M := M) hDim gBase hΛ0 hδ₀
+    trace_h2_uniform 2 hDim gBase hΛ0 hδ₀
   obtain ⟨Ck, hCk, hkerPt⟩ :=
-    ricci0_ker_grid_uniform (I := I) (M := M) hδ₀
+    ricciOrderZeroKernel_grid_uniform (I := I) (M := M) hδ₀
   obtain ⟨Bk0, Bk1, hBk0, hBk1, hker⟩ :=
     h1_grid_uniform (I := I) (M := M) hDim gBase hΛ0
       (r := 2) (s := 4) Ck hCk
@@ -113,97 +97,13 @@ theorem linearizedRicciConnectionDifferenceOrder0CoeffField_h1_uniform_bound
     intro i hi x
     simpa only [lowJetGrid, Combinatorics.antidiagonalTupleGrid] using
       hkerPt g₀ g₁ P htie hδ_le hδ_nonneg hbound i x
-  let pureF : SmoothCcTensor g₀ 4 2 :=
-    cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁
-  let R1 : SmoothCcTensor g₀ 4 2 :=
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceArgPerm0231
-  let R2 : SmoothCcTensor g₀ 4 2 :=
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceArgPerm0321
-  let R3 : SmoothCcTensor g₀ 4 2 :=
-    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF fourTraceArgPerm2301
-  have hcomb : ricciCometricFourTraceCastG0 (I := I) g₀ g₁ =
-      ((1 : ℝ) / 2) • (R1 + R2 - pureF - R3) := by
-    simpa only [pureF, R1, R2, R3] using
-      ricciCometricFourTraceCastG0_eq_reindex_combination
-        (I := I) (M := M) g₀ g₁
-  have hreindex : ∀ (ρ : Equiv.Perm (Fin 4)) (i : ℕ),
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF ρ)‖ =
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ := by
-    intro ρ i
-    rw [iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M),
-      norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
-  have hpure : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ ^ 2) ≤
-      (Bt R) ^ 2 := by
-    have ht := htrace g₀ hEq hjet1 hjet2 g₁ P htie
-      hδ_le hδ_nonneg hbound (Equiv.refl (Fin 4)) R hR hP2
-    calc
-      _ = ∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 4 2 i
-            (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2
-              (Equiv.refl (Fin 4)))‖ ^ 2 := by
-        apply Finset.sum_congr rfl
-        intro i _
-        rw [reindexedPureTrace, iteratedCovGrad_reindexCoefficientInputSlots
-          (I := I) (M := M),
-          norm_reindexCoefficientInputSlots_eq (I := I) (M := M)]
-        dsimp only [pureF]
-        rw [pure_eq (I := I) (M := M) g₀ g₁]
-      _ ≤ (Bt R) ^ 2 := ht
-  have hcastNorm : ∀ i : ℕ,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ≤
-      2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ := by
-    intro i
-    rw [hcomb, iteratedCovGrad_smul_real,
-      iteratedCovGrad_sub, iteratedCovGrad_sub, iteratedCovGrad_add,
-      norm_smul, Real.norm_eq_abs,
-      show |(1 : ℝ) / 2| = 1 / 2 by norm_num]
-    have h1 := norm_add_le
-      (iteratedCovGrad (I := I) g₀ 4 2 i R1)
-      (iteratedCovGrad (I := I) g₀ 4 2 i R2)
-    have h2 := norm_sub_le
-      (iteratedCovGrad (I := I) g₀ 4 2 i R1 +
-        iteratedCovGrad (I := I) g₀ 4 2 i R2)
-      (iteratedCovGrad (I := I) g₀ 4 2 i pureF)
-    have h3 := norm_sub_le
-      (iteratedCovGrad (I := I) g₀ 4 2 i R1 +
-        iteratedCovGrad (I := I) g₀ 4 2 i R2 -
-        iteratedCovGrad (I := I) g₀ 4 2 i pureF)
-      (iteratedCovGrad (I := I) g₀ 4 2 i R3)
-    rw [show ‖iteratedCovGrad (I := I) g₀ 4 2 i R1‖ =
-        ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ by
-          exact hreindex fourTraceArgPerm0231 i,
-      show ‖iteratedCovGrad (I := I) g₀ 4 2 i R2‖ =
-        ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ by
-          exact hreindex fourTraceArgPerm0321 i] at h1
-    rw [show ‖iteratedCovGrad (I := I) g₀ 4 2 i R3‖ =
-        ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ by
-          exact hreindex fourTraceArgPerm2301 i] at h3
-    linarith [norm_nonneg
-      (iteratedCovGrad (I := I) g₀ 4 2 i pureF)]
-  have hcast : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ^ 2) ≤
-      (2 * Bt R) ^ 2 := by
-    have hsq : ∀ i : ℕ,
-        ‖iteratedCovGrad (I := I) g₀ 4 2 i
-          (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ^ 2 ≤
-        4 * ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ ^ 2 := by
-      intro i
-      have h := pow_le_pow_left₀ (norm_nonneg _) (hcastNorm i) 2
-      nlinarith
-    calc
-      _ ≤ ∑ i ∈ Finset.range 3,
-          4 * ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ ^ 2 :=
-        Finset.sum_le_sum fun i _ => hsq i
-      _ = 4 * (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 4 2 i pureF‖ ^ 2) := by
-        rw [Finset.mul_sum]
-      _ ≤ 4 * (Bt R) ^ 2 :=
-        mul_le_mul_of_nonneg_left hpure (by norm_num)
-      _ = (2 * Bt R) ^ 2 := by ring
+  have ht : covariantJetNormSq g₀ 2 (reindexedPureTrace g₀ g₁ 2 (Equiv.refl (Fin 4))) ≤
+      (Bt R) ^ 2 :=
+    htrace g₀ hEq hjet1 hjet2 g₁ P htie hδ_le hδ_nonneg hbound (Equiv.refl (Fin 4)) R hR hP2
+  rw [reindexedPureTrace, covariantJetNormSq_reindexCoefficientInputSlots] at ht
+  have hcast : covariantJetNormSq g₀ 2 (ricciCometricFourTraceCastG0 g₀ g₁) ≤ (2 * Bt R) ^ 2 :=
+    (covariantJetNormSq_ricciFourTraceCombination_le g₀ 2 (pureTrace g₀ g₁ 2)).trans
+      ((mul_le_mul_of_nonneg_left ht (by norm_num : (0 : ℝ) ≤ 4)).trans_eq (by ring))
   rw [linearizedRicciConnectionDifferenceOrder0CoeffField_eq_ricciCometricFourTrace_comp_kernelField
     (I := I) (M := M) g₀ g₁]
   have hout := happ g₀ hEq hjet1 hjet2

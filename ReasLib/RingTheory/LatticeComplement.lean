@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.Witt.MaximalCompact
 
 set_option autoImplicit false
@@ -28,8 +33,8 @@ variable {E} [Field E] [NumberField E] {A} [CommRing A] {R : Subring A}
   simpa using! genIndex_eq_inv_finIdeleAbs (principalIdele (.mk0 x ‹_›))
 
 lemma genIndex_natCast [NumberField.IsCMField E]
-    (k : ℕ) : genIndex (k : 𝔸f E) = (k ^ numInfPlaces E) ^ 2 := by
-  simpa [Algebra.norm_natCast, finrank_eq_two_mul_card_infinitePlace, pow_mul'] using
+    (k : ℕ) : genIndex (k : 𝔸f E) = (k ^ NumberField.numInfPlaces E) ^ 2 := by
+  simpa [Algebra.norm_natCast, NumberField.finrank_eq_two_mul_card_infinitePlace, pow_mul'] using
     genIndex_algebraMap (k : E)
 
 lemma Filling.submoduleIndex_dvd_of_le (h : D ≤ K.comap P) (h' : K' ≤ M.map P ⊔ K) :

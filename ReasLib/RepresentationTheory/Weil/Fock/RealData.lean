@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Construction.Projections
 
 set_option autoImplicit false
@@ -20,6 +25,6 @@ lemma dataInner_integrated : V.dataInner (V.integrated v f) (V.integrated w f') 
     (.flip _ f) (.flip _ f')) (by simp) (by simp [integrated_realHeisOp]) ..
 
 /-- For v in the Fock space and f in 𝒮(V), θ(v ⊗ f) = ∫ v(y) f̃(y) dy, with f̃(x) = θ(ϱ(x)f), y
-over real vectors in Fock coordinates with the measure `realMeasure`. -/
-lemma theta_integrated : V.θ (V.integrated v f) = ∫ y, v y * f (realVec y) ∂realMeasure
+over real vectors in Fock coordinates with the measure `GaussianFourier.normalizedVolume`. -/
+lemma theta_integrated : V.θ (V.integrated v f) = ∫ y, v y * f (realVec y) ∂GaussianFourier.normalizedVolume
   _ := by simp [integrated, Heisenberg.Rep.map_integrated_eq_integral]

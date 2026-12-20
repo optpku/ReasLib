@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.Class
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Bounds.MetricPerturbationRadius
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderClass
@@ -114,7 +120,7 @@ theorem exists_uniform_low_regularity_bound_parameters
   intro g hEq hjet
   have hreal := hRD.realize g hEq hjet
   have hrealQ : ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) T‖ ≤ Q →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) RD.threshold :=
@@ -130,7 +136,7 @@ theorem exists_uniform_low_regularity_bound_parameters
   have hzero0 := zero_order_nonlinearity_bound_of_uniform_parameters (I := I) (M := M) hZD g hEq hjet
     hRD.threshold_lt hCtop hB1Q hρ hRD.radius_pos hreal hcore'
   have hrealK : ∀ T : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) T‖ ≤ K.realize →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g T) K.threshold := by

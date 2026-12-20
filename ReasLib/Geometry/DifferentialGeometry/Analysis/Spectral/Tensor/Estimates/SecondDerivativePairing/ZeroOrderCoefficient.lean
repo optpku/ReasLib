@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.ApplicationJetWindow
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.LaplacianIterateLadder
@@ -69,15 +75,14 @@ theorem operator_field_application_second_covariant_derivative_pairing_h2_bound
       (iteratedCovGrad (I := I) g 0 2 2 W) B hB hΦ
     exact happ.trans (mul_le_mul_of_nonneg_left hW2 hB)
   have hL : ‖L‖ = H2 := by
-    have heven := smoothCcToTensorHs_even_norm_eq_toL2_iter
+    have heven := ccTensorToHs_even_norm_eq_toL2_iter
       (I := I) (M := M) g 1 W
     rw [show (1 : ℕ) = 0 + 1 from rfl,
       oneMinusConnLapSmoothIter_succ,
       oneMinusConnLapSmoothIter_zero,
       SmoothCcTensor.norm_toL2] at heven
     rw [show (((2 * (0 + 1) : ℕ) : ℝ)) = 2 by norm_num] at heven
-    simpa only [L, H2, Nat.zero_add, Nat.reduceMul, Nat.cast_ofNat,
-      norm_ccHs_eq_smoothHs] using heven.symm
+    simpa only [L, H2, Nat.zero_add, Nat.reduceMul, Nat.cast_ofNat] using heven.symm
   have hpair :
       |tensorL2Inner (I := I) (M := M) g 0 2 L.toFun A.toFun| ≤
         ‖L‖ * ‖A‖ := by
@@ -114,9 +119,8 @@ theorem operator_field_application_second_covariant_derivative_pairing_h4_bound
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (oneMinusConnLapSmooth (I := I) g 0 2 U)‖ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) U‖ := by
-    rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
-    exact (smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap
-      (I := I) (M := M) g 2 U).symm
+    exact (ccTensorToHs_add_two_mul_norm_eq_oneMinusIter
+      (I := I) (M := M) g 2 1 U).symm
   rwa [hshift] at hpair
 
 end DifferentialGeometry.Analysis.Spectral

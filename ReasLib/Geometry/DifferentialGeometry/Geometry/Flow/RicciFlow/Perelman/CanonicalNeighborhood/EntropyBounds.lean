@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.SmoothMembership
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.ScalarControl
@@ -19,6 +26,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.Fini
 open DifferentialGeometry.Geometry.Curvature MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
+open DifferentialGeometry.Analysis.Sobolev.Equivalence (hasWeakRiemannianGradLp_gradFun)
 open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -53,26 +61,6 @@ def muSobolev (g : SmoothRiemannianMetric I M) (tau : ℝ) : EReal :=
 def muSmooth (g : SmoothRiemannianMetric I M) (tau : ℝ) : EReal :=
   ⨅ (w : EntropyTest g) (_ : ContMDiff I 𝓘(ℝ, ℝ) ∞ w.value)
     (_ : ∀ x, 0 < w.value x), (entropyValue g tau w : EReal)
-
-omit [CompleteSpace E] in
-private lemma hasWeakRiemannianGradLp_gradFun_of_contMDiff [I.Boundaryless]
-    {g : SmoothRiemannianMetric I M} {u : M → ℝ}
-    (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
-    HasWeakRiemannianGradLp (I := I) (M := M) g u
-      (fun x => DifferentialGeometry.Geometry.Operator.gradFun g u x) := by
-  let G₀ : M → E := fun x =>
-    ((DifferentialGeometry.Geometry.Operator.gradG (I := I) g ⟨u, hu⟩ :
-      Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x : E)
-  have hbase : HasWeakRiemannianGradLp (I := I) (M := M) g u G₀ :=
-    hasWeakRiemannianGradLp_of_smooth (I := I) (M := M)
-      (DifferentialGeometry.Analysis.Sobolev.Intrinsic.hasWeakRiemannianGrad_grad_g_of_contMDiff
-        (I := I) (M := M) g hu)
-  refine DifferentialGeometry.Analysis.Sobolev.IntrinsicH1Lp.hasWeakRiemannianGradLp_congr_ae
-    (I := I) (M := M) (g := g) (u := u) (u' := u) (G := G₀)
-    (G' := fun x => DifferentialGeometry.Geometry.Operator.gradFun g u x)
-    (Filter.EventuallyEq.refl _ u) ?_ hbase
-  filter_upwards with x
-  exact DifferentialGeometry.Geometry.Operator.grad_g_apply (I := I) g ⟨u, hu⟩ x
 
 private lemma exists_entropyTest_approx [I.Boundaryless] [Nonempty M]
     (g : SmoothRiemannianMetric I M)
@@ -109,7 +97,7 @@ private lemma exists_entropyTest_approx [I.Boundaryless] [Nonempty M]
     { value := v'
       gradient := fun x => DifferentialGeometry.Geometry.Operator.gradFun g v' x
       value_memLp := hv'2
-      weak_gradient := hasWeakRiemannianGradLp_gradFun_of_contMDiff (I := I) (M := M) hv'
+      weak_gradient := hasWeakRiemannianGradLp_gradFun _ hv'
       gradient_memLp := hgrad2
       nonnegative := Filter.Eventually.of_forall fun x => (hv'pos x).le
       normalized := hv'mass }
@@ -244,7 +232,7 @@ theorem entropyValue_eq_wFunctional [I.Boundaryless]
       (G := fun x : M => (w.gradient x : TangentSpace I x))
       (G' := fun x => DifferentialGeometry.Geometry.Operator.gradFun g v x)
       w.weak_gradient
-      (hasWeakRiemannianGradLp_gradFun_of_contMDiff (I := I) (M := M) hv)
+      (hasWeakRiemannianGradLp_gradFun _ hv)
       (by
         have h2 : MemLp (fun x => Real.sqrt
             (g.inner x (w.gradient x) (w.gradient x))) 2 μ := w.gradient_memLp
@@ -330,7 +318,7 @@ theorem exists_entropyTest_of_contMDiff [I.Boundaryless]
   exact ⟨{ value := v
            gradient := fun x => DifferentialGeometry.Geometry.Operator.gradFun g v x
            value_memLp := hvmLp
-           weak_gradient := hasWeakRiemannianGradLp_gradFun_of_contMDiff (I := I) (M := M) hv
+           weak_gradient := hasWeakRiemannianGradLp_gradFun _ hv
            gradient_memLp :=
              DifferentialGeometry.Analysis.Sobolev.Equivalence.memLp_g_norm_gradFun_smooth
                (I := I) (M := M) g 2 hv
@@ -487,7 +475,7 @@ theorem exists_muSmooth_step [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
       gradient := fun x => DifferentialGeometry.Geometry.Operator.gradFun (S.base.metric s)
         (fun y => Real.sqrt (u (t - s) y)) x
       value_memLp := hsqrtMemLp
-      weak_gradient := hasWeakRiemannianGradLp_gradFun_of_contMDiff (I := I) (M := M) hsqrtDiff
+      weak_gradient := hasWeakRiemannianGradLp_gradFun _ hsqrtDiff
       gradient_memLp := hgradMemLp
       nonnegative := Filter.Eventually.of_forall fun x => Real.sqrt_nonneg _
       normalized := by
@@ -708,7 +696,7 @@ theorem mu_compact_scale_lower [I.Boundaryless]
       (G := fun x : M => (w.gradient x : TangentSpace I x))
       (G' := fun x => DifferentialGeometry.Geometry.Operator.gradFun g v x)
       w.weak_gradient
-      (hasWeakRiemannianGradLp_gradFun_of_contMDiff (I := I) (M := M) hv)
+      (hasWeakRiemannianGradLp_gradFun _ hv)
       (by
         have h2 : MemLp (fun x => Real.sqrt
             (g.inner x (w.gradient x) (w.gradient x))) 2

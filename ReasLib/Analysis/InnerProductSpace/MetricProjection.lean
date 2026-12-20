@@ -2,11 +2,12 @@
 Copyright (c) 2026 Wanli Ma. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wanli Ma
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+public import ReasLib.Analysis.InnerProductSpace.ProjectionInequalities
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import ReasLib.Analysis.Convex.Set
 public import ReasLib.Analysis.Normed.Projection
@@ -42,43 +43,14 @@ open Metric
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
--- Proof sketch: two points of `P[C] x` both realize the same infimum distance. The Hilbert-space
--- characterization `norm_eq_iInf_iff_real_inner_le_zero` turns each minimizing property into a
--- variational inequality. Evaluating these inequalities against the other point and combining them
--- forces the squared distance between the two points to be nonpositive, hence zero.
 /-- For a convex set `C`, any two points in the projection set `P[C] x` coincide. -/
 theorem eq_of_mem_projection_mapping {C : Set E} (hC_convex : Convex ℝ C) {x u v : E}
     (hu : u ∈ P[C] x) (hv : v ∈ P[C] x) : u = v := by
-  have huC : u ∈ C := mem_of_mem_projection_mapping hu
-  have hvC : v ∈ C := mem_of_mem_projection_mapping hv
-  have hu_inner : ∀ w ∈ C, inner ℝ (x - u) (w - u) ≤ 0 :=
-    (norm_eq_iInf_iff_real_inner_le_zero hC_convex huC).1
-      (norm_eq_iInf_of_mem_projection_mapping hu)
-  have hv_inner : ∀ w ∈ C, inner ℝ (x - v) (w - v) ≤ 0 :=
-    (norm_eq_iInf_iff_real_inner_le_zero hC_convex hvC).1
-      (norm_eq_iInf_of_mem_projection_mapping hv)
-  have huv : inner ℝ (x - u) (v - u) ≤ 0 := hu_inner v hvC
-  have hvu : inner ℝ (x - v) (u - v) ≤ 0 := hv_inner u huC
-  have hnorm : ‖v - u‖ ^ (2 : ℕ) ≤ 0 := by
-    calc
-      ‖v - u‖ ^ (2 : ℕ) = inner ℝ (v - u) (v - u) := by
-        rw [real_inner_self_eq_norm_sq]
-      _ = inner ℝ ((x - u) - (x - v)) (v - u) := by
-        congr 1
-        abel
-      _ = inner ℝ (x - u) (v - u) - inner ℝ (x - v) (v - u) := by
-        rw [inner_sub_left]
-      _ ≤ 0 := by
-        have hvu' : 0 ≤ inner ℝ (x - v) (v - u) := by
-          have hvu'' : inner ℝ (x - v) (-(v - u)) ≤ 0 := by
-            simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hvu
-          rw [inner_neg_right] at hvu''
-          linarith
-        linarith
-  have hzero : ‖v - u‖ = 0 := by
-    nlinarith [sq_nonneg ‖v - u‖, hnorm]
-  exact sub_eq_zero.mp <| norm_eq_zero.mp <| by
-    simpa [norm_sub_rev] using hzero
+  obtain ⟨huC, hu'⟩ := mem_projection_mapping_iff_mem_norm_eq_iInf.mp hu
+  obtain ⟨hvC, hv'⟩ := mem_projection_mapping_iff_mem_norm_eq_iInf.mp hv
+  exact InnerProductSpace.eq_of_projection_inequalities
+    ((norm_eq_iInf_iff_real_inner_le_zero hC_convex huC).mp hu' v hvC)
+    ((norm_eq_iInf_iff_real_inner_le_zero hC_convex hvC).mp hv' u huC)
 
 /-- For a convex set `C`, the projection set `P[C] x` is a subsingleton. -/
 theorem projection_mapping_subsingleton
@@ -92,28 +64,8 @@ is equivalent to the variational inequality `inner ℝ (x - u) (y - u) ≤ 0` fo
 theorem mem_projection_mapping_iff_inner_le_zero
     (C : Set E) (hC_convex : Convex ℝ C) (x : E) {u : E} (hu : u ∈ C) :
     u ∈ P[C] x ↔ ∀ y ∈ C, inner ℝ (x - u) (y - u) ≤ 0 := by
-  constructor
-  · intro hu_proj
-    -- Convert projection membership into the canonical infimum characterization, then apply the
-    -- Hilbert-space first-order criterion.
-    exact (norm_eq_iInf_iff_real_inner_le_zero hC_convex hu).1
-      (norm_eq_iInf_of_mem_projection_mapping hu_proj)
-  · intro hu_inner
-    -- The variational inequality recovers the infimum formula for `‖x - u‖`.
-    have hu_eq_iInf : ‖x - u‖ = ⨅ z : C, ‖x - z‖ :=
-      (norm_eq_iInf_iff_real_inner_le_zero hC_convex hu).2 hu_inner
-    rw [mem_projection_mapping_iff, isMinOn_iff]
-    constructor
-    · exact hu
-    · intro y hy
-      -- The infimum over `C` is bounded below by `0`, so it is below each sampled distance.
-      have h_bdd : BddBelow (Set.range fun z : C ↦ ‖x - z‖) := by
-        refine ⟨0, ?_⟩
-        rintro _ ⟨z, rfl⟩
-        exact norm_nonneg _
-      have h_inf_le : (⨅ z : C, ‖x - z‖) ≤ ‖x - y‖ := by
-        simpa using ciInf_le h_bdd ⟨y, hy⟩
-      simpa [norm_sub_rev] using le_trans hu_eq_iInf.le h_inf_le
+  rw [mem_projection_mapping_iff_mem_norm_eq_iInf, and_iff_right hu]
+  exact norm_eq_iInf_iff_real_inner_le_zero hC_convex hu
 
 /-- If `p` and `q` are nearest points in a convex set `C` to `x` and `y`, respectively,
 their squared distance is bounded by `inner ℝ (p - q) (x - y)`. -/
@@ -124,12 +76,8 @@ theorem norm_sq_le_inner_of_mem_projection_mapping {C : Set E} (hC : Convex ℝ 
   have hqC := mem_of_mem_projection_mapping hq
   have h₁ := (mem_projection_mapping_iff_inner_le_zero C hC x hpC).1 hp q hqC
   have h₂ := (mem_projection_mapping_iff_inner_le_zero C hC y hqC).1 hq p hpC
-  have hneg : q - p = -(p - q) := by abel
-  rw [hneg, inner_neg_right, real_inner_comm (p - q) (x - p)] at h₁
-  rw [real_inner_comm (p - q) (y - q)] at h₂
-  have hdiff : x - y = (p - q) + (x - p) - (y - q) := by abel
-  rw [hdiff, inner_sub_right, inner_add_right, real_inner_self_eq_norm_sq]
-  linarith
+  rw [real_inner_comm]
+  exact InnerProductSpace.norm_sub_sq_le_inner_sub_of_residuals (add_nonpos h₁ h₂)
 
 /-- For a convex set `C` and a point `u ∈ C`, the projection set `P[C] x` equals `{u}`
 if and only if `inner ℝ (x - u) (y - u) ≤ 0` for every `y ∈ C`. -/
@@ -146,15 +94,6 @@ theorem projection_mapping_eq_singleton_iff_inner_le_zero
       (mem_projection_mapping_iff_inner_le_zero C hC_convex x hu).2 hu_inner
     exact (projection_mapping_subsingleton C hC_convex x).eq_singleton_of_mem hu_proj
 
-/-- The metric projection onto a nonempty closed convex subset of a complete real inner product
-space, valued in the set itself. -/
-noncomputable def metricProjection [CompleteSpace E] (C : Set E) (hC_nonempty : C.Nonempty)
-    (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) : E → C :=
-  fun x ↦
-    let hp :=
-      exists_norm_eq_iInf_of_complete_convex hC_nonempty hC_closed.isComplete hC_convex x
-    ⟨Classical.choose hp, (Classical.choose_spec hp).1⟩
-
 /-- The metric projection onto a nonempty complete convex subset of a real inner product space,
 valued in the set itself. -/
 noncomputable def metricProjectionOfComplete (C : Set E) (hC_nonempty : C.Nonempty)
@@ -162,6 +101,12 @@ noncomputable def metricProjectionOfComplete (C : Set E) (hC_nonempty : C.Nonemp
   fun x ↦
     let hp := exists_norm_eq_iInf_of_complete_convex hC_nonempty hC_complete hC_convex x
     ⟨Classical.choose hp, (Classical.choose_spec hp).1⟩
+
+/-- The metric projection onto a nonempty closed convex subset of a complete real inner product
+space, valued in the set itself. -/
+noncomputable def metricProjection [CompleteSpace E] (C : Set E) (hC_nonempty : C.Nonempty)
+    (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) : E → C :=
+  metricProjectionOfComplete C hC_nonempty hC_closed.isComplete hC_convex
 
 noncomputable section AlternatingProjection
 
@@ -261,47 +206,49 @@ theorem infDist_eq_dist_metricProjectionOfComplete (x : E) :
   simpa [dist_eq_norm] using
     (norm_sub_metricProjectionOfComplete_eq_iInf C hC_nonempty hC_complete hC_convex x).symm
 
+/-- The complete metric projection belongs to the set-valued projection mapping onto `C`. -/
+lemma metricProjection_mem_projection_mapping (x : E) :
+    (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) ∈ P[C] x :=
+  mem_projection_mapping_iff_mem_norm_eq_iInf.mpr
+    ⟨(metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x).property,
+      norm_sub_metricProjectionOfComplete_eq_iInf C hC_nonempty hC_complete hC_convex x⟩
+
+/-- Projection is constant along the outward ray from a nearest point. -/
+theorem metricProjection_eq_along_projection_ray (x : E) (t : ℝ) (ht : 0 ≤ t) :
+    metricProjectionOfComplete C hC_nonempty hC_complete hC_convex
+        ((metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) +
+          t • (x - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x)) =
+      metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x := by
+  let p := metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x
+  let y := (p : E) + t • (x - p)
+  apply Subtype.ext
+  refine eq_of_mem_projection_mapping hC_convex
+    (metricProjection_mem_projection_mapping C hC_nonempty hC_complete hC_convex y) ?_
+  apply (mem_projection_mapping_iff_inner_le_zero C hC_convex y p.property).2
+  intro w hw
+  have hy : y - p = t • (x - p) := add_sub_cancel_left _ _
+  rw [hy, real_inner_smul_left]
+  exact mul_nonpos_of_nonneg_of_nonpos ht
+    (inner_sub_metricProjectionOfComplete_le_zero C hC_nonempty hC_complete hC_convex x w hw)
+
+/-- A point of `C` at the same distance from `x` as the complete metric projection
+coincides with that projection. -/
+lemma metricProjection_eq_of_norm_eq_norm_sub_metricProjection
+    (x c : E) (hc : c ∈ C)
+    (hcmin : ‖x - c‖ = ‖x - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x‖) :
+    c = (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) :=
+  eq_of_mem_projection_mapping hC_convex
+    (mem_projection_mapping_iff_mem_norm_eq_iInf.mpr ⟨hc, hcmin.trans
+      (norm_sub_metricProjectionOfComplete_eq_iInf C hC_nonempty hC_complete hC_convex x)⟩)
+    (metricProjection_mem_projection_mapping C hC_nonempty hC_complete hC_convex x)
+
 /-- The closed-set and complete-subset metric projections agree on a nonempty closed convex set
 in a complete real inner product space. -/
 theorem metricProjection_eq_metricProjectionOfComplete [CompleteSpace E]
     (hC_closed : IsClosed C) (x : E) :
     metricProjection C hC_nonempty hC_closed hC_convex x =
-      metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x := by
-  let p : C := metricProjection C hC_nonempty hC_closed hC_convex x
-  let q : C := metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x
-  have hp_eq_iInf : ‖x - (p : E)‖ = ⨅ w : C, ‖x - w‖ := by
-    -- The closed-set projection is defined from the same minimizing existence theorem.
-    simpa [metricProjection, p] using
-      (Classical.choose_spec
-        (exists_norm_eq_iInf_of_complete_convex hC_nonempty hC_closed.isComplete hC_convex x)).2
-  have hp_nonneg : 0 ≤ inner ℝ (x - (p : E)) ((p : E) - (q : E)) := by
-    have hp_le :
-        inner ℝ (x - (p : E)) ((q : E) - (p : E)) ≤ 0 :=
-      (norm_eq_iInf_iff_real_inner_le_zero hC_convex p.property).mp hp_eq_iInf (q : E) q.property
-    have hqp : ((q : E) - (p : E)) = -((p : E) - (q : E)) := by
-      abel_nf
-    rw [hqp, inner_neg_right] at hp_le
-    linarith
-  have hq_le : inner ℝ (x - (q : E)) ((p : E) - (q : E)) ≤ 0 := by
-    simpa [q] using
-      inner_sub_metricProjectionOfComplete_le_zero
-        C hC_nonempty hC_complete hC_convex x (p : E) p.property
-  have hsq : ‖(p : E) - (q : E)‖ ^ (2 : ℕ) ≤ 0 := by
-    -- Compare the two optimality inequalities to force the residual between the projections to
-    -- vanish.
-    have hq_expanded :
-        inner ℝ (x - (p : E)) ((p : E) - (q : E)) + ‖(p : E) - (q : E)‖ ^ (2 : ℕ) ≤ 0 := by
-      have hxq : x - (q : E) = (x - (p : E)) + ((p : E) - (q : E)) := by
-        abel
-      rw [hxq, inner_add_left, real_inner_self_eq_norm_sq] at hq_le
-      exact hq_le
-    nlinarith
-  have hpq : (p : E) = (q : E) := by
-    have hnorm : ‖(p : E) - (q : E)‖ = 0 := by
-      nlinarith [hsq, norm_nonneg ((p : E) - (q : E))]
-    exact sub_eq_zero.mp (norm_eq_zero.mp hnorm)
-  -- Equality in the ambient space gives equality in the subtype.
-  exact Subtype.ext hpq
+      metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x :=
+  rfl
 
 /-- The ambient-valued closed-set projection equals the complete-subset projection coerced to
 the ambient space. -/
@@ -421,26 +368,9 @@ theorem norm_sub_metricProjection_eq_iInf (x : E) :
 /-- If `C` is a nonempty closed convex subset of a complete real inner product space,
 then the projection set `P[C] x` is the singleton containing its canonical metric projection. -/
 theorem projection_mapping_eq_singleton_of_nonempty_closed_convex
-    (x : E) : P[C] x = {projectionPoint C hC_nonempty hC_closed hC_convex x} := by
-  let p : C := metricProjection C hC_nonempty hC_closed hC_convex x
-  have hp_eq_iInf : ‖x - p‖ = ⨅ z : C, ‖x - z‖ := by
-    simpa [p] using norm_sub_metricProjection_eq_iInf C hC_nonempty hC_closed hC_convex x
-  have hp_mem : projectionPoint C hC_nonempty hC_closed hC_convex x ∈ C := by
-    change (p : E) ∈ C
-    exact p.2
-  have h_bdd : BddBelow (Set.range fun w : C ↦ ‖x - w‖) := by
-    refine ⟨0, ?_⟩
-    rintro _ ⟨w, rfl⟩
-    exact norm_nonneg _
-  have hp_proj : (p : E) ∈ P[C] x := by
-    rw [mem_projection_mapping_iff, isMinOn_iff]
-    constructor
-    · exact hp_mem
-    · intro z hz
-      have h_inf_le : (⨅ w : C, ‖x - w‖) ≤ ‖x - z‖ := by
-        simpa using ciInf_le h_bdd ⟨z, hz⟩
-      simpa [norm_sub_rev] using le_trans hp_eq_iInf.le h_inf_le
-  exact (projection_mapping_subsingleton C hC_convex x).eq_singleton_of_mem hp_proj
+    (x : E) : P[C] x = {projectionPoint C hC_nonempty hC_closed hC_convex x} :=
+  (projection_mapping_subsingleton C hC_convex x).eq_singleton_of_mem
+    (metricProjection_mem_projection_mapping C hC_nonempty hC_closed.isComplete hC_convex x)
 
 -- Proof sketch: combine the minimizing property of `P_C x` from
 -- `norm_sub_metricProjection_eq_iInf` with mathlib's Hilbert-space characterization
@@ -472,47 +402,9 @@ theorem metricProjection_add_smul_sub_metricProjection_eq (x : E) (lam : ℝ) (h
     projectionPoint C hC_nonempty hC_closed hC_convex
         (projectionPoint C hC_nonempty hC_closed hC_convex x +
           lam • (x - projectionPoint C hC_nonempty hC_closed hC_convex x)) =
-      projectionPoint C hC_nonempty hC_closed hC_convex x := by
-  let Pₛ := metricProjection C hC_nonempty hC_closed hC_convex
-  let P : E → E := projectionPoint C hC_nonempty hC_closed hC_convex
-  let y : E := P x + lam • (x - P x)
-  have hPx : P x ∈ C := (Pₛ x).2
-  have hy_Px : ∀ w ∈ C, inner ℝ (y - P x) (w - P x) ≤ 0 := by
-    intro w hw
-    have hx := inner_sub_metricProjection_le_zero C hC_nonempty hC_closed hC_convex x w hw
-    have hy : y - P x = lam • (x - P x) := by
-      dsimp [y]
-      abel
-    rw [hy, real_inner_smul_left]
-    exact mul_nonpos_of_nonneg_of_nonpos hlam hx
-  have hPx_min : ‖y - P x‖ = ⨅ z : C, ‖y - z‖ :=
-    (norm_eq_iInf_iff_real_inner_le_zero hC_convex hPx).2 hy_Px
-  have hPy_min : ‖y - P y‖ = ⨅ z : C, ‖y - z‖ := by
-    simpa [y] using norm_sub_metricProjection_eq_iInf C hC_nonempty hC_closed hC_convex y
-  have hPy : ∀ w ∈ C, inner ℝ (y - P y) (w - P y) ≤ 0 :=
-    (norm_eq_iInf_iff_real_inner_le_zero hC_convex (Pₛ y).2).1 hPy_min
-  have h1 : inner ℝ (y - P y) (P x - P y) ≤ 0 := hPy (P x) hPx
-  have h2 : inner ℝ (y - P x) (P y - P x) ≤ 0 := hy_Px (P y) (Pₛ y).2
-  have hnorm : ‖P y - P x‖ ^ 2 ≤ 0 := by
-    calc
-      ‖P y - P x‖ ^ 2 = inner ℝ (P y - P x) (P y - P x) := by
-        rw [real_inner_self_eq_norm_sq]
-      _ = inner ℝ ((y - P x) - (y - P y)) (P y - P x) := by
-        congr 1
-        abel
-      _ = inner ℝ (y - P x) (P y - P x) - inner ℝ (y - P y) (P y - P x) := by
-        rw [inner_sub_left]
-      _ ≤ 0 := by
-        have h1' : 0 ≤ inner ℝ (y - P y) (P y - P x) := by
-          have h1'' : inner ℝ (y - P y) (-(P y - P x)) ≤ 0 := by
-            simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h1
-          rw [inner_neg_right] at h1''
-          linarith
-        linarith
-  have hzero : ‖P y - P x‖ = 0 := by
-    nlinarith [sq_nonneg ‖P y - P x‖, hnorm]
-  exact sub_eq_zero.mp (norm_eq_zero.mp hzero)
-
+      projectionPoint C hC_nonempty hC_closed hC_convex x :=
+  congrArg Subtype.val (metricProjection_eq_along_projection_ray
+    C hC_nonempty hC_closed.isComplete hC_convex x lam hlam)
 
 end Projection
 
@@ -526,10 +418,8 @@ variable (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C)
 -- values lie in `C` by construction.
 /-- The point projection onto a nonempty closed convex set belongs to that set. -/
 theorem Set.ClosedConvex.projectionPoint_mem (x : E) :
-    projectionPoint C hC_nonempty hC_closed hC_convex x ∈ C := by
-  -- `projectionPoint` is just the ambient coercion of the subtype-valued metric projection.
-  simpa [projectionPoint] using
-    (_root_.metricProjection C hC_nonempty hC_closed hC_convex x).property
+    projectionPoint C hC_nonempty hC_closed hC_convex x ∈ C :=
+  (_root_.metricProjection C hC_nonempty hC_closed hC_convex x).property
 
 export Set.ClosedConvex (projectionPoint_mem)
 
@@ -594,73 +484,16 @@ theorem eq_projectionPoint_of_mem_isMinOn (x : E) {y : E} (hy : y ∈ C)
     have hnorm_eq' : ‖y - x‖ = ‖projectionPoint C hC_nonempty hC_closed hC_convex x - x‖ := by
       nlinarith [hsq_eq, norm_nonneg (y - x), norm_nonneg (projectionPoint C hC_nonempty hC_closed hC_convex x - x)]
     simpa [norm_sub_rev] using hnorm_eq'
-  have hy_eq_iInf : ‖x - y‖ = ⨅ w : C, ‖x - w‖ := by
-    calc
-      ‖x - y‖ = ‖x - projectionPoint C hC_nonempty hC_closed hC_convex x‖ := hnorm_eq
-      _ = ⨅ w : C, ‖x - w‖ := norm_sub_metricProjection_eq_iInf C hC_nonempty hC_closed hC_convex x
-  have hy_nonneg : 0 ≤ inner ℝ (x - y) (y - projectionPoint C hC_nonempty hC_closed hC_convex x) := by
-    have hy_opt :
-        inner ℝ (x - y) (projectionPoint C hC_nonempty hC_closed hC_convex x - y) ≤ 0 :=
-      (norm_eq_iInf_iff_real_inner_le_zero hC_convex hy).mp hy_eq_iInf (projectionPoint C hC_nonempty hC_closed hC_convex x) hp
-    have hpy : projectionPoint C hC_nonempty hC_closed hC_convex x - y = -(y - projectionPoint C hC_nonempty hC_closed hC_convex x) := by
-      abel_nf
-    rw [hpy, inner_neg_right] at hy_opt
-    linarith
-  have hp_opt : inner ℝ (x - projectionPoint C hC_nonempty hC_closed hC_convex x) (y - projectionPoint C hC_nonempty hC_closed hC_convex x) ≤ 0 := by
-    simpa using inner_sub_metricProjection_le_zero C hC_nonempty hC_closed hC_convex x y hy
-  have hsq : ‖y - projectionPoint C hC_nonempty hC_closed hC_convex x‖ ^ (2 : ℕ) ≤ 0 := by
-    -- The two optimality conditions force the residual `y - P_C(x)` to vanish.
-    have hp_expanded :
-        inner ℝ (x - y) (y - projectionPoint C hC_nonempty hC_closed hC_convex x) + ‖y - projectionPoint C hC_nonempty hC_closed hC_convex x‖ ^ (2 : ℕ) ≤ 0 := by
-      have hxy : x - projectionPoint C hC_nonempty hC_closed hC_convex x = (x - y) + (y - projectionPoint C hC_nonempty hC_closed hC_convex x) := by
-        abel
-      rw [hxy, inner_add_left, real_inner_self_eq_norm_sq] at hp_opt
-      exact hp_opt
-    nlinarith
-  have hnorm : ‖y - projectionPoint C hC_nonempty hC_closed hC_convex x‖ = 0 := by
-    nlinarith [hsq, norm_nonneg (y - projectionPoint C hC_nonempty hC_closed hC_convex x)]
-  exact sub_eq_zero.mp (norm_eq_zero.mp hnorm)
+  exact metricProjection_eq_of_norm_eq_norm_sub_metricProjection
+    C hC_nonempty hC_closed.isComplete hC_convex x y hy hnorm_eq
 
 /-- The point projection onto a nonempty closed convex set in a complete real inner product
 space is firmly nonexpansive. -/
 theorem metricProjection_firmly_nonexpansive (v w : E) :
-    inner ℝ (projectionPoint C hC_nonempty hC_closed hC_convex v - projectionPoint C hC_nonempty hC_closed hC_convex w) (v - w) ≥ ‖projectionPoint C hC_nonempty hC_closed hC_convex v - projectionPoint C hC_nonempty hC_closed hC_convex w‖ ^ 2 := by
-  let p := projectionPoint C hC_nonempty hC_closed hC_convex v
-  let q := projectionPoint C hC_nonempty hC_closed hC_convex w
-  have hp : p ∈ C := by
-    simpa [p] using projectionPoint_mem C hC_nonempty hC_closed hC_convex v
-  have hq : q ∈ C := by
-    simpa [q] using projectionPoint_mem C hC_nonempty hC_closed hC_convex w
-  have hv : inner ℝ (v - p) (q - p) ≤ 0 := by
-    -- The variational inequality at `v` is tested against the feasible point `q = P_C(w)`.
-    simpa [p, q] using
-      inner_sub_metricProjection_le_zero C hC_nonempty hC_closed hC_convex v q hq
-  have hw : inner ℝ (w - q) (p - q) ≤ 0 := by
-    -- The symmetric variational inequality at `w` is tested against `p = P_C(v)`.
-    simpa [p, q] using
-      inner_sub_metricProjection_le_zero C hC_nonempty hC_closed hC_convex w p hp
-  have hv' : 0 ≤ inner ℝ (p - q) (v - p) := by
-    -- Rewrite the first inequality so both terms involve the same residual `p - q`.
-    have hneg : inner ℝ (v - p) (-(p - q)) ≤ 0 := by
-      simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hv
-    rw [inner_neg_right] at hneg
-    have hcomm : 0 ≤ inner ℝ (v - p) (p - q) := by
-      linarith
-    rwa [real_inner_comm] at hcomm
-  have hw' : inner ℝ (p - q) (w - q) ≤ 0 := by
-    rwa [real_inner_comm] at hw
-  have hsum : 0 ≤ inner ℝ (p - q) ((v - p) - (w - q)) := by
-    -- Adding the two optimality inequalities yields the nonnegative residual pairing.
-    rw [inner_sub_right]
-    linarith
-  have hdiff : (v - p) - (w - q) = (v - w) - (p - q) := by
-    abel
-  have hrewrite :
-      inner ℝ (p - q) ((v - p) - (w - q)) =
-        inner ℝ (p - q) (v - w) - ‖p - q‖ ^ 2 := by
-    -- Normalize the residual pairing to the firm nonexpansiveness gap.
-    rw [hdiff, inner_sub_right, real_inner_self_eq_norm_sq]
-  linarith [hsum, hrewrite]
+    inner ℝ (projectionPoint C hC_nonempty hC_closed hC_convex v - projectionPoint C hC_nonempty hC_closed hC_convex w) (v - w) ≥ ‖projectionPoint C hC_nonempty hC_closed hC_convex v - projectionPoint C hC_nonempty hC_closed hC_convex w‖ ^ 2 :=
+  norm_sq_le_inner_of_mem_projection_mapping hC_convex
+    (metricProjection_mem_projection_mapping C hC_nonempty hC_closed.isComplete hC_convex v)
+    (metricProjection_mem_projection_mapping C hC_nonempty hC_closed.isComplete hC_convex w)
 
 /-- The distance between two point projections onto a nonempty closed convex set is at most
 the distance between the original points. -/
@@ -793,116 +626,6 @@ theorem metricProjection_sqdist_drop_le._abel_1_1 {C : Set E}
 end SquaredDistanceDescent
 
 end
-
-section ProjectionRay
-
-variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-variable (C : Set E) (hC_nonempty : C.Nonempty) (hC_complete : IsComplete C)
-    (hC_convex : Convex ℝ C)
-
-/-- Points on a nonnegative ray from the metric projection retain that projection onto a complete convex set. -/
-theorem metricProjection_eq_along_projection_ray
-    (x : E) (t : ℝ) (ht : 0 ≤ t) :
-    metricProjectionOfComplete C hC_nonempty hC_complete hC_convex ((metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) + t • (x - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x)) = metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x := by
-  let y : E := (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) + t • (x - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x)
-  have hPx : (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) ∈ C := (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x).2
-  -- The projection inequality at `x` transfers to every point on the projection ray.
-  have hy_Px : ∀ w ∈ C, inner ℝ (y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) (w - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) ≤ 0 := by
-    intro w hw
-    have hx :=
-      inner_sub_metricProjectionOfComplete_le_zero
-        C hC_nonempty hC_complete hC_convex x w hw
-    have hy : y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x = t • (x - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) := by
-      dsimp [y]
-      abel
-    rw [hy, real_inner_smul_left]
-    exact mul_nonpos_of_nonneg_of_nonpos ht hx
-  have hPx_min : ‖y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x‖ = ⨅ z : C, ‖y - z‖ :=
-    (norm_eq_iInf_iff_real_inner_le_zero hC_convex hPx).2 hy_Px
-  have hPy_min : ‖y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y‖ = ⨅ z : C, ‖y - z‖ := by
-    simpa [y] using
-      norm_sub_metricProjectionOfComplete_eq_iInf C hC_nonempty hC_complete hC_convex y
-  have hPy : ∀ w ∈ C, inner ℝ (y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y) (w - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y) ≤ 0 :=
-    (norm_eq_iInf_iff_real_inner_le_zero hC_convex (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y).2).1 hPy_min
-  have h1 : inner ℝ (y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y) (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y) ≤ 0 := hPy (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) hPx
-  have h2 : inner ℝ (y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) ≤ 0 := hy_Px (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y) (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y).2
-  -- Comparing the two variational inequalities forces the projection points to coincide.
-  have hnorm : ‖(metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y : E) - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x‖ ^ 2 ≤ 0 := by
-    calc
-      ‖(metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y : E) - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x‖ ^ 2 = inner ℝ ((metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y : E) - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) ((metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y : E) - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) := by
-        rw [real_inner_self_eq_norm_sq]
-      _ = inner ℝ ((y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) - (y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y)) ((metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y : E) - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) := by
-        congr 1
-        abel
-      _ = inner ℝ (y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) ((metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y : E) - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) - inner ℝ (y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y) ((metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y : E) - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) := by
-        rw [inner_sub_left]
-      _ ≤ 0 := by
-        have h1' : 0 ≤ inner ℝ (y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y) ((metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y : E) - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) := by
-          have h1'' : inner ℝ (y - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y) (-(((metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y : E) - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x))) ≤ 0 := by
-            simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h1
-          rw [inner_neg_right] at h1''
-          linarith
-        linarith
-  have hzero : ‖(metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y : E) - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x‖ = 0 := by
-    nlinarith [sq_nonneg ‖(metricProjectionOfComplete C hC_nonempty hC_complete hC_convex y : E) - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x‖, hnorm]
-  apply Subtype.ext
-  exact sub_eq_zero.mp <| norm_eq_zero.mp hzero
-
-/-- The complete metric projection belongs to the set-valued projection mapping onto `C`. -/
-lemma metricProjection_mem_projection_mapping (x : E) :
-    (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) ∈ P[C] x := by
-  rw [mem_projection_mapping_iff, isMinOn_iff]
-  constructor
-  · exact (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x).2
-  · intro z hz
-    -- Compare the chosen projection distance with the ambient infimum over `C`.
-    have h_bdd : BddBelow (Set.range fun w : C ↦ ‖x - w‖) := by
-      refine ⟨0, ?_⟩
-      rintro _ ⟨w, rfl⟩
-      exact norm_nonneg _
-    have h_inf_le : (⨅ w : C, ‖x - w‖) ≤ ‖x - z‖ := by
-      simpa using ciInf_le h_bdd ⟨z, hz⟩
-    have hproj :
-        ‖x - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x‖ =
-          ⨅ w : C, ‖x - w‖ :=
-      norm_sub_metricProjectionOfComplete_eq_iInf C hC_nonempty hC_complete hC_convex x
-    simpa [norm_sub_rev] using le_trans hproj.le h_inf_le
-
-/-- A point of `C` at the same distance from `x` as the complete metric projection
-coincides with that projection. -/
-lemma metricProjection_eq_of_norm_eq_norm_sub_metricProjection
-    (x c : E) (hc : c ∈ C)
-    (hcmin : ‖x - c‖ = ‖x - metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x‖) :
-    c = (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) := by
-  have hp_proj :
-      (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) ∈ P[C] x :=
-    metricProjection_mem_projection_mapping
-      (C := C) (hC_nonempty := hC_nonempty) (hC_complete := hC_complete)
-      (hC_convex := hC_convex) x
-  have hc_proj : c ∈ P[C] x := by
-    rw [mem_projection_mapping_iff, isMinOn_iff]
-    constructor
-    · exact hc
-    · intro z hz
-      have hp_min :
-          IsMinOn (fun w ↦ ‖w - x‖) C (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) :=
-        (mem_projection_mapping_iff.mp hp_proj).2
-      have hp_le :
-          ‖(metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) - x‖ ≤
-            ‖z - x‖ :=
-        (isMinOn_iff.mp hp_min) z hz
-      have hcmin' :
-          ‖c - x‖ = ‖(metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) - x‖ := by
-        simpa [norm_sub_rev] using hcmin
-      calc
-        ‖c - x‖ = ‖(metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x : E) - x‖ :=
-          hcmin'
-        _ ≤ ‖z - x‖ := hp_le
-  -- Convex projection sets are subsingletons, so the two minimizing points agree.
-  exact eq_of_mem_projection_mapping hC_convex hc_proj hp_proj
-
-
-end ProjectionRay
 
 section ClosedConvexProjection
 

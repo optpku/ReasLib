@@ -1,13 +1,12 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ParametricIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
 import Mathlib.Analysis.Complex.CauchyIntegral
-
-
-
-
-
-
-
 
 noncomputable section
 
@@ -16,35 +15,25 @@ open scoped Topology ContDiff ComplexConjugate RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis
 
-
-
 def diskImageComplexPotential (κ : ℂ → ℝ) (z : ℂ) : ℂ :=
   ∫ w : ℂ, (κ w : ℂ) * Complex.log (1 - conj w * z)
-
 
 def diskImageComplexDerivative (κ : ℂ → ℝ) (z w : ℂ) : ℂ :=
   (κ w : ℂ) * ((1 - conj w * z)⁻¹ * (-conj w))
 
-
-
 theorem diskImageComplexKernel_argument_mem_slitPlane {w z : ℂ}
     (h : ‖w‖ * ‖z‖ < 1) : 1 - conj w * z ∈ Complex.slitPlane := by
-  have hn : ‖-(conj w * z)‖ < 1 := by
-    simpa only [norm_neg, norm_mul, Complex.norm_conj] using h
-  simpa only [sub_eq_add_neg] using Complex.mem_slitPlane_of_norm_lt_one hn
-
+  exact Or.inl (Complex.Disc.one_sub_conj_mul_re_pos h)
 
 theorem hasDerivAt_weighted_diskImageComplexKernel {κ : ℂ → ℝ} {w z : ℂ}
     (h : ‖w‖ * ‖z‖ < 1) :
     HasDerivAt (fun q : ℂ => (κ w : ℂ) * Complex.log (1 - conj w * q))
       (diskImageComplexDerivative κ z w) z := by
-  have harg := ((hasDerivAt_id z).const_mul (conj w)).const_sub 1
+  have harg := Complex.Disc.hasDerivAt_one_sub_conj_mul w z
   have hlog := (Complex.hasDerivAt_log
     (diskImageComplexKernel_argument_mem_slitPlane h)).comp z harg
-  simpa only [diskImageComplexDerivative, Function.comp_apply, id_eq, neg_mul, mul_one] using!
+  simpa only [diskImageComplexDerivative, Function.comp_apply] using!
     HasDerivAt.const_mul (κ w : ℂ) hlog
-
-
 
 theorem continuousOn_weighted_diskImageComplexKernel {κ : ℂ → ℝ}
     (hκ : ContDiff ℝ ∞ κ) {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
@@ -75,7 +64,6 @@ theorem continuousOn_weighted_diskImageComplexKernel {κ : ℂ → ℝ}
       simp only [hk, Complex.ofReal_zero, zero_mul, Pi.zero_apply]
     exact (continuousAt_const.congr_of_eventuallyEq he).continuousWithinAt
 
-
 theorem continuousOn_diskImageComplexDerivative {κ : ℂ → ℝ}
     (hκ : ContDiff ℝ ∞ κ) {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
     (hs : ∀ w ∈ tsupport κ, ‖w‖ ≤ ρ) :
@@ -86,7 +74,8 @@ theorem continuousOn_diskImageComplexDerivative {κ : ℂ → ℝ}
   · have hp : ‖q.2‖ * ‖q.1‖ < 1 :=
       (mul_le_mul_of_nonneg_right (hs q.2 hw) (norm_nonneg q.1)).trans_lt
         ((mul_lt_mul_of_pos_left (mem_ball_zero_iff.mp hq.1) hρ).trans hρR)
-    have hne : 1 - conj q.2 * q.1 ≠ 0 := diskImageLogKernel_argument_ne_zero hp
+    have hne : 1 - conj q.2 * q.1 ≠ 0 :=
+      Complex.ne_zero_of_re_pos (Complex.Disc.one_sub_conj_mul_re_pos hp)
     have hsource : ContinuousAt (fun p : ℂ × ℂ => (κ p.2 : ℂ)) q :=
       Complex.continuous_ofReal.continuousAt.comp
         (hκ.continuous.continuousAt.comp continuousAt_snd)
@@ -103,15 +92,13 @@ theorem continuousOn_diskImageComplexDerivative {κ : ℂ → ℝ}
       simp only [diskImageComplexDerivative, hk, Complex.ofReal_zero, zero_mul, Pi.zero_apply]
     exact (continuousAt_const.congr_of_eventuallyEq he).continuousWithinAt
 
-
-
 theorem differentiableOn_diskImageComplexPotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
     {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
     (hs : ∀ w ∈ tsupport κ, ‖w‖ ≤ ρ) :
     DifferentiableOn ℂ (diskImageComplexPotential κ) (Metric.ball (0 : ℂ) R) := by
   intro z hz
-  have hd := hasDerivAt_planeIntegral_of_compact_support_rclike
+  have hd := hasDerivAt_integral_of_compact_support (μ := volume)
     (𝕜 := ℂ)
     (f := fun z w => (κ w : ℂ) * Complex.log (1 - conj w * z))
     (f' := diskImageComplexDerivative κ)
@@ -136,8 +123,6 @@ theorem differentiableOn_diskImageComplexPotential {κ : ℂ → ℝ}
     hz
   exact hd.differentiableAt.differentiableWithinAt
 
-
-
 theorem integrable_weighted_diskImageComplexKernel {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
     {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
@@ -155,8 +140,6 @@ theorem integrable_weighted_diskImageComplexKernel {κ : ℂ → ℝ}
       exact hw (subset_closure hne)
     simp only [hk, Complex.ofReal_zero, zero_mul]
 
-
-
 theorem diskImagePotential_eq_re_diskImageComplexPotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
     {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
@@ -166,16 +149,14 @@ theorem diskImagePotential_eq_re_diskImageComplexPotential {κ : ℂ → ℝ}
   rw [diskImagePotential, diskImageComplexPotential]
   congr 1
   calc
-    ∫ w : ℂ, κ w * diskImageLogKernel w z =
+    ∫ w : ℂ, κ w * Complex.Disc.imageLogKernel 1 w z =
         ∫ w : ℂ, ((κ w : ℂ) * Complex.log (1 - conj w * z)).re := by
       apply integral_congr_ae
       filter_upwards with w
       simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
-        Complex.log_re, diskImageLogKernel]
+        Complex.log_re, Complex.Disc.imageLogKernel, Complex.Disc.reflected_one]
     _ = (∫ w : ℂ, (κ w : ℂ) * Complex.log (1 - conj w * z)).re :=
       integral_re (integrable_weighted_diskImageComplexKernel hc hκ hρ hρR hs hz)
-
-
 
 theorem harmonicAt_diskImagePotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
@@ -193,15 +174,12 @@ theorem harmonicAt_diskImagePotential {κ : ℂ → ℝ}
   exact (harmonicAt_congr_nhds heq).2
     (hanalytic.harmonicAt_re.const_smul (c := -(1 / (2 * Real.pi))))
 
-
 theorem laplacian_diskImagePotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)
     {ρ R : ℝ} (hρ : 0 < ρ) (hρR : ρ * R < 1)
     (hs : ∀ w ∈ tsupport κ, ‖w‖ ≤ ρ) {z : ℂ} (hz : z ∈ Metric.ball (0 : ℂ) R) :
     Laplacian.laplacian (diskImagePotential κ) z = 0 :=
   (harmonicAt_diskImagePotential hc hκ hρ hρR hs hz).2.self_of_nhds
-
-
 
 theorem exists_harmonicOnNhd_diskImagePotential {κ : ℂ → ℝ}
     (hc : HasCompactSupport κ) (hκ : ContDiff ℝ ∞ κ)

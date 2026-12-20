@@ -2,14 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Sites.Topos.Composition
-public import ReasLib.CategoryTheory.Sites.Family.Simplicial
-public import ReasLib.CategoryTheory.Sites.Family.Topos
+public import ReasLib.CategoryTheory.Sites.Grothendieck.SimplicialTopos
 public import ReasLib.CategoryTheory.Sites.Localization.SemiRepresentable
 public import ReasLib.CategoryTheory.Sites.Simplicial.Augmentation
 

@@ -1,3 +1,8 @@
+/-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -61,13 +66,13 @@ noncomputable def finiteOnOpenInterval (f : ℝ → ℝ) (α β : EReal) :
 theorem finiteOnOpenInterval_apply_of_mem (f : ℝ → ℝ) (α β : EReal) {x : ℝ}
     (hx : x ∈ erealOpenInterval α β) :
     (finiteOnOpenInterval f α β x : EReal) = (f x : EReal) := by
-  rw [finiteOnOpenInterval, if_pos hx, Function.toERealIoi_apply]
+  rw [finiteOnOpenInterval, ite_eq_left hx, Function.toERealIoi_apply]
 
 /-- Outside the open interval, the seed takes the value `+∞`. -/
 theorem finiteOnOpenInterval_apply_of_not_mem (f : ℝ → ℝ) (α β : EReal) {x : ℝ}
     (hx : x ∉ erealOpenInterval α β) :
     (finiteOnOpenInterval f α β x : EReal) = ⊤ := by
-  rw [finiteOnOpenInterval, if_neg hx]
+  rw [finiteOnOpenInterval, ite_eq_right hx]
 
 /-- The effective domain of the finite open-interval seed is its open interval. -/
 theorem effectiveDomain_finiteOnOpenInterval (f : ℝ → ℝ) (α β : EReal) :

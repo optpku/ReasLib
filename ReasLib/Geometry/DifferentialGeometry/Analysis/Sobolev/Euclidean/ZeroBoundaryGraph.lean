@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+import ReasLib.MeasureTheory.Function.LpConvergence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.WeakCompactness
 import Mathlib.Analysis.LocallyConvex.WeakSpace
 import Mathlib.MeasureTheory.Function.L2Space
@@ -34,26 +40,6 @@ private def smoothTestGraph (hΩ : IsOpen Ω) : Submodule ℝ (X × Y) where
     exact Prod.ext (DeGiorgi.smoothFunToLp_smul hΩ c hf).symm
       (DeGiorgi.smoothGradToLp_smul hΩ c hf).symm
 
-private theorem eLpNorm_euclidean_le_sum {ι : Type*} [Fintype ι]
-    {α : Type*} [MeasurableSpace α] {μ : Measure α}
-    (f : α → EuclideanSpace ℝ ι) (hf : MemLp f 2 μ) :
-    eLpNorm f 2 μ ≤ ∑ i, eLpNorm (fun x => f x i) 2 μ := by
-  classical
-  have hn (v : EuclideanSpace ℝ ι) : ‖v‖ ≤ ∑ i, ‖v i‖ := by
-    have heq : (∑ i, EuclideanSpace.single i (v i)) = v := by ext; simp
-    calc
-      ‖v‖ = ‖∑ i, EuclideanSpace.single i (v i)‖ := by rw [heq]
-      _ ≤ ∑ i, ‖EuclideanSpace.single i (v i)‖ := norm_sum_le _ _
-      _ = ∑ i, ‖v i‖ := by simp only [PiLp.norm_single]
-  calc
-    eLpNorm f 2 μ ≤ eLpNorm (∑ i, fun x => ‖f x i‖) 2 μ :=
-      eLpNorm_mono_real hf.aestronglyMeasurable
-        (fun x => by simpa only [Finset.sum_apply] using hn (f x))
-    _ ≤ ∑ i, eLpNorm (fun x => ‖f x i‖) 2 μ :=
-      eLpNorm_sum_le (by norm_num)
-    _ = _ := Finset.sum_congr rfl fun i _ =>
-      eLpNorm_norm _ (hf.eval_piLp i).aestronglyMeasurable
-
 private theorem mem_smoothTestGraph_closure (hΩ : IsOpen Ω)
     {f : E → ℝ} (hf : DeGiorgi.MemW01p 2 f Ω) :
     (hf.1.1.toLp f, DeGiorgi.gradLpOfWitness (Classical.choose hf.2)) ∈
@@ -61,25 +47,15 @@ private theorem mem_smoothTestGraph_closure (hΩ : IsOpen Ω)
   let hw := Classical.choose hf.2
   obtain ⟨φ, hφs, hφc, hφΩ, hφf, hφg⟩ := Classical.choose_spec hf.2
   let ht (n : ℕ) : DeGiorgi.IsSmoothTestOn Ω (φ n) := ⟨hφs n, hφc n, hφΩ n⟩
+  obtain ⟨hf', hg'⟩ := hw.tendstoInLp_of_approximation hφs hφc hφf hφg
   have hF : Tendsto (fun n => DeGiorgi.smoothFunToLp hΩ (ht n)) atTop
-      (𝓝 (hf.1.1.toLp f)) :=
-    (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (f_ℒp := fun n =>
-      (DeGiorgi.smoothTestWitness hΩ (ht n)).memLp) (f_lim_ℒp := hf.1.1)).mpr hφf
+      (𝓝 (hf.1.1.toLp f)) := hf'.tendsto_toLp
   have hG : Tendsto (fun n => DeGiorgi.smoothGradToLp hΩ (ht n)) atTop
       (𝓝 (DeGiorgi.gradLpOfWitness hw)) := by
-    apply (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (f_ℒp := fun n =>
-      (DeGiorgi.smoothTestWitness hΩ (ht n)).weakGrad_memLp)
-      (f_lim_ℒp := hw.weakGrad_memLp)).mpr
-    have hsum : Tendsto (fun n => ∑ i : Fin d, eLpNorm
-        (fun x => DeGiorgi.smoothGradField (φ n) x i - hw.weakGrad x i)
-        2 (volume.restrict Ω)) atTop (𝓝 0) := by
-      simpa only [Finset.sum_const_zero, DeGiorgi.smoothGradField, PiLp.toLp_apply, hw] using
-        tendsto_finsetSum Finset.univ (fun i _ => hφg i)
-    apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hsum
-      (fun _ => zero_le)
-    intro n
-    exact eLpNorm_euclidean_le_sum _
-      ((DeGiorgi.smoothTestWitness hΩ (ht n)).weakGrad_memLp.sub hw.weakGrad_memLp)
+    have hg : TendstoInLp 2 (volume.restrict Ω)
+        (fun n => DeGiorgi.smoothGradField (φ n)) hw.weakGrad := by
+      simpa only [DeGiorgi.smoothGradField_eq_gradient] using hg'
+    exact hg.tendsto_toLp
   exact (smoothTestGraph hΩ).isClosed_topologicalClosure.mem_of_tendsto
     (hF.prodMk_nhds hG) (Eventually.of_forall fun n =>
       (smoothTestGraph hΩ).le_topologicalClosure ⟨φ n, ht n, rfl⟩)
@@ -100,41 +76,20 @@ private theorem memW01p_of_mem_smoothTestGraph_closure (hΩ : IsOpen Ω)
       (𝓝 G) := by
     exact Tendsto.congr' (Eventually.of_forall fun n => congrArg Prod.snd (heq n))
       ((continuous_snd.tendsto (hf.toLp f, G)).comp hlim)
-  have hfun : Tendsto (fun n => eLpNorm (fun x => φ n x - f x) 2
-      (volume.restrict Ω)) atTop (𝓝 0) :=
-    (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (f_ℒp := fun n =>
-      (DeGiorgi.smoothTestWitness hΩ (hφ n)).memLp) (f_lim_ℒp := hf)).mp hF
-  have hgrad : Tendsto (fun n => eLpNorm (fun x =>
-      DeGiorgi.smoothGradField (φ n) x - G x) 2 (volume.restrict Ω)) atTop (𝓝 0) := by
-    apply (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (f_ℒp := fun n =>
-      (DeGiorgi.smoothTestWitness hΩ (hφ n)).weakGrad_memLp)
-      (f_lim_ℒp := Lp.memLp G)).mp
-    simpa only [Lp.toLp_coeFn, DeGiorgi.smoothGradToLp, DeGiorgi.gradLpOfWitness] using hV
-  have hcoord (i : Fin d) : Tendsto (fun n => eLpNorm (fun x =>
-      fderiv ℝ (φ n) x (EuclideanSpace.single i 1) - G x i)
-      2 (volume.restrict Ω)) atTop (𝓝 0) := by
-    apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hgrad
-      (fun _ => zero_le)
-    intro n
-    apply eLpNorm_mono_ae
-      (((DeGiorgi.smoothTestWitness hΩ (hφ n)).weakGrad_component_memLp i).sub
-        ((Lp.memLp G).eval_piLp i)).aestronglyMeasurable
-    exact Eventually.of_forall fun x => PiLp.norm_apply_le
-      (DeGiorgi.smoothGradField (φ n) x - G x) i
-  have hweak (i : Fin d) : DeGiorgi.HasWeakPartialDeriv i (fun x => G x i) f Ω := by
-    apply hasWeakPartialDeriv_of_tendsto_eLpNorm (by norm_num) i
-      (fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).memLp)
-      (fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).weakGrad_component_memLp i)
-      hf ((Lp.memLp G).eval_piLp i)
-      (fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).isWeakGrad i) hfun
-    exact hcoord i
-  let hwf : DeGiorgi.MemW1pWitness 2 f Ω :=
-    { memLp := hf
-      weakGrad := G
-      weakGrad_component_memLp := fun i => (Lp.memLp G).eval_piLp i
-      isWeakGrad := hweak }
-  exact ⟨⟨hwf.memW1p, hwf, φ, fun n => (hφ n).1,
-    fun n => (hφ n).2.1, fun n => (hφ n).2.2, hfun, hcoord⟩, hweak⟩
+  have hu : TendstoInLp 2 (volume.restrict Ω) φ f :=
+    ⟨fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).memLp, hf, hF⟩
+  have hg₀ : TendstoInLp 2 (volume.restrict Ω)
+      (fun n => DeGiorgi.smoothGradField (φ n)) G := by
+    refine ⟨fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).weakGrad_memLp, Lp.memLp G, ?_⟩
+    rw [Lp.toLp_coeFn]
+    exact hV
+  have hg : TendstoInLp 2 (volume.restrict Ω) (fun n => gradient (φ n)) G := by
+    simpa only [DeGiorgi.smoothGradField_eq_gradient] using hg₀
+  let w := DeGiorgi.MemW1pWitness.of_tendstoInLp_gradient
+    (fun n => (hφ n).1.of_le (by simp)) hu hg
+  exact ⟨DeGiorgi.memW01p_iff_tendstoInLp.mpr
+    ⟨w, φ, fun n => (hφ n).1, fun n => (hφ n).2.1, fun n => (hφ n).2.2, hu, hg⟩,
+    w.isWeakGrad⟩
 
 omit [NeZero d] in
 private theorem tendsto_weak_prod_of_tendsto_inner
@@ -220,27 +175,20 @@ theorem memW01p_sub_of_tendsto_L2
     (hlim : Tendsto (fun n => eLpNorm (fun x => u n x - v x) 2
       (volume.restrict Ω)) atTop (𝓝 0)) :
     ∀ i, DeGiorgi.MemW01p 2 (fun x => v x i - b x i) Ω := by
+  have ht : TendstoInLp 2 (volume.restrict Ω) (fun n => u n - b) (v - b) := by
+    refine tendstoInLp_iff_tendsto_eLpNorm.mpr
+      ⟨fun n => MemLp.of_eval_piLp (fun i => (hu i n).1.1), hv.sub hb, ?_⟩
+    simp only [sub_sub_sub_cancel_right]
+    exact hlim
   intro i
-  have hvb : MemLp (fun x => v x i - b x i) 2 (volume.restrict Ω) :=
-    (hv.eval_piLp i).sub (hb.eval_piLp i)
   have hnorm (n : ℕ) :
       ‖DeGiorgi.gradLpOfWitness (Classical.choose (hu i n).2)‖ ≤ (R i).toReal := by
     rw [DeGiorgi.gradLpOfWitness, Lp.norm_toLp]
     exact ENNReal.toReal_mono (hR i)
-      ((eLpNorm_euclidean_le_sum _ (Classical.choose (hu i n).2).weakGrad_memLp).trans
+      ((eLpNorm_piLp_le_sum (by norm_num)
+        (Classical.choose (hu i n).2).weakGrad_memLp.aestronglyMeasurable).trans
         (hbound i n))
-  have ht : Tendsto (fun n => eLpNorm
-      (fun x => (u n x i - b x i) - (v x i - b x i)) 2
-      (volume.restrict Ω)) atTop (𝓝 0) := by
-    apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim
-      (fun _ => zero_le)
-    intro n
-    apply eLpNorm_mono_ae
-      ((hu i n).1.1.aestronglyMeasurable.fun_sub hvb.aestronglyMeasurable)
-    filter_upwards with x
-    have heq : (u n x i - b x i) - (v x i - b x i) = u n x i - v x i := by ring
-    rw [heq]
-    exact PiLp.norm_apply_le (u n x - v x) i
-  exact (exists_weakly_convergent_gradients_of_tendsto_L2 hΩ (hu i) hvb hnorm ht).1
+  exact (exists_weakly_convergent_gradients_of_tendsto_L2 hΩ (hu i) (ht.eval_piLp i).memLp
+    hnorm (ht.eval_piLp i).tendsto_eLpNorm).1
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

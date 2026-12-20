@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.RicciEndomorphism
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
@@ -594,9 +600,9 @@ theorem tensorCovDerivAt_ricTraceSection_eq_nablaRicTrace_add
                 (covGrad (I := I) (M := M) g 0 s S) x
                   (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x)))) := by
   rw [show ricTraceSection (I := I) (M := M) g s S =
-      operatorFieldApply (I := I) (M := M) g (s + 1) (s + 1) (ricSlotOpField (I := I) (M := M) g s)
+      ccOperatorFieldComp g 0 (s + 1) (s + 1) (ricSlotOpField (I := I) (M := M) g s)
         (covGrad (I := I) (M := M) g 0 s S) from rfl]
-  rw [tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g (s + 1) (s + 1)
+  rw [tensorCovDerivAt_operatorFieldComposition_eq g 0 (s + 1) (s + 1)
     (ricSlotOpField (I := I) (M := M) g s) (covGrad (I := I) (M := M) g 0 s S) x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))]
   congr 1

@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.LinearChangeOfVariables
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Matrix.Order
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import ReasLib.Analysis.SpecialFunctions.Gaussian.Normalization
+import ReasLib.MeasureTheory.Measure.Haar.LinearEquiv
 
 noncomputable section
 
@@ -111,52 +118,41 @@ theorem spdSqrt_det (A : Matrix n n ℝ) (hA : A.PosDef) :
     _ = (CFC.sqrt A).det := by rw [hlin, LinearMap.toMatrix_toLin]
     _ = Real.sqrt A.det := by simpa using hA.posSemidef.det_sqrt
 
+open MeasureTheory in
+/-- The determinant density normalizes every positive-definite Gaussian, for all scales. -/
+theorem gaussSPD_volume (A : Matrix n n ℝ) (hA : A.PosDef) :
+    IsGaussianVolume
+      (ENNReal.ofReal (Real.sqrt A.det) • (volume : Measure (EuclideanSpace ℝ n)))
+      (Fintype.card n / 2 : ℝ) (fun x => inner ℝ x (matrixCLM A x)) := by
+  have hp := Measure.measurePreserving_det_smul_addHaar volume (spdSqrtEquiv A hA)
+  erw [spdSqrt_det A hA, abs_of_nonneg (Real.sqrt_nonneg _)] at hp
+  have h := (IsGaussianVolume.norm_sq (EuclideanSpace ℝ n)).comp hp
+    (spdSqrtEquiv A hA).toHomeomorph.measurableEmbedding
+  simpa only [finrank_euclideanSpace, Function.comp_def, spdSqrt_norm_sq] using h
+
 theorem gaussSPD_int (A : Matrix n n ℝ) (hA : A.PosDef) :
     ∫ x : EuclideanSpace ℝ n,
         Real.exp (-inner ℝ x (matrixCLM A x)) =
       (Real.sqrt A.det)⁻¹ *
         (Real.pi : ℝ) ^ (Fintype.card n / 2 : ℝ) := by
-  let L := spdSqrtEquiv A hA
-  let f : EuclideanSpace ℝ n → ℝ := fun y => Real.exp (-‖y‖ ^ 2)
-  have hdet : LinearMap.det (L : EuclideanSpace ℝ n →ₗ[ℝ]
-      EuclideanSpace ℝ n) = Real.sqrt A.det := spdSqrt_det A hA
-  have hdet_pos : 0 < LinearMap.det (L : EuclideanSpace ℝ n →ₗ[ℝ]
-      EuclideanSpace ℝ n) := hdet ▸ Real.sqrt_pos.2 hA.det_pos
-  have hmap : MeasureTheory.Measure.map
-      (L : EuclideanSpace ℝ n →ₗ[ℝ] EuclideanSpace ℝ n)
-      (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ n)) =
-        ENNReal.ofReal ((LinearMap.det (L : EuclideanSpace ℝ n →ₗ[ℝ]
-          EuclideanSpace ℝ n))⁻¹) • MeasureTheory.volume := by
-    simpa [abs_of_pos hdet_pos] using
-      MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar
-        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ n)) hdet_pos.ne'
-  calc
-    ∫ x : EuclideanSpace ℝ n, Real.exp (-inner ℝ x (matrixCLM A x)) =
-        ∫ x : EuclideanSpace ℝ n, f (L x) := by
-          congr 1
-          funext x
-          simp only [f, L, spdSqrt_norm_sq]
-    _ = ∫ y : EuclideanSpace ℝ n, f y ∂MeasureTheory.Measure.map
-          (L : EuclideanSpace ℝ n →ₗ[ℝ] EuclideanSpace ℝ n)
-          MeasureTheory.volume := by
-            rw [MeasureTheory.integral_map]
-            · rfl
-            · exact (L : EuclideanSpace ℝ n →L[ℝ]
-                EuclideanSpace ℝ n).continuous.aemeasurable
-            · exact Real.continuous_exp.comp
-                (continuous_neg.comp (continuous_norm.pow 2)) |>.aestronglyMeasurable
-    _ = (LinearMap.det (L : EuclideanSpace ℝ n →ₗ[ℝ]
-          EuclideanSpace ℝ n))⁻¹ * ∫ y : EuclideanSpace ℝ n, f y := by
-            rw [hmap, MeasureTheory.integral_smul_measure]
-            simp [ENNReal.toReal_ofReal, hdet_pos.le, smul_eq_mul]
-    _ = (Real.sqrt A.det)⁻¹ *
-        (Real.pi : ℝ) ^ (Fintype.card n / 2 : ℝ) := by
-          rw [hdet]
-          simp only [f]
-          have hg := GaussianFourier.integral_rexp_neg_mul_sq_norm
-            (V := EuclideanSpace ℝ n) (b := 1) zero_lt_one
-          simpa only [neg_one_mul, div_one, finrank_euclideanSpace] using
-            congrArg (fun z => (Real.sqrt A.det)⁻¹ * z) hg
+  have h := (gaussSPD_volume A hA).integral_exp_eq one_pos
+  rw [MeasureTheory.integral_smul_measure, ENNReal.toReal_ofReal (sqrt_nonneg _),
+    smul_eq_mul, div_one] at h
+  rw [← h, inv_mul_cancel_left₀ (sqrt_pos.mpr hA.det_pos).ne']
+  simp only [neg_mul, one_mul]
+
+open MeasureTheory in
+/-- Density form of the normalized Gaussian, including the determinant of the metric. -/
+theorem gaussSPD_lintegral (A : Matrix n n ℝ) (hA : A.PosDef) :
+    ∫⁻ x : EuclideanSpace ℝ n, ENNReal.ofReal
+      (((Real.pi : ℝ) ^ (Fintype.card n / 2 : ℝ))⁻¹ * Real.sqrt A.det *
+        Real.exp (-inner ℝ x (matrixCLM A x))) = 1 := by
+  have he := (gaussSPD_volume A hA).lintegral_normalized one_pos
+  rw [lintegral_smul_measure, smul_eq_mul, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+    div_one] at he
+  refine Eq.trans (lintegral_congr fun x ↦ ?_) he
+  rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), neg_one_mul, mul_left_comm,
+    mul_assoc]
 
 theorem spdSqrt_apply_le (A : Matrix n n ℝ) (hA : A.PosDef)
     {ellMax : ℝ} (hMax : 0 ≤ ellMax)

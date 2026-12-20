@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Constructions.Pi
 import ReasLib.NumberTheory.NumberField.FundamentalDomains
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.BesselOrthonormal
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.BoxPartition
@@ -50,8 +56,8 @@ lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [St
     (by simp [Pi.isUnit_iff]) (.mk'' (m a) (by simp [d, b]))
   choose F' hF' vF' uF' using fun a ↦
     exists_fundamental_domain_im_skew (S.g / S.frameScaleSq · (Fin.val a)) (by simp)
-  have p := ((((measurePreserving_sigma (.symm (.subtypeProdEquivSigmaSubtype
-    (@IsFreeEntry 𝔰 ⟨·, ·⟩)))).comp measurePreserving_flip).prod measurePreserving_flip).comp
+  have p := ((((MeasureTheory.measurePreserving_sigma (.symm (.subtypeProdEquivSigmaSubtype
+    (@IsFreeEntry 𝔰 ⟨·, ·⟩)))).comp MeasureTheory.measurePreserving_flip).prod MeasureTheory.measurePreserving_flip).comp
     (measurePreserving_arrowProdEquivProdArrow ..)).comp
     (measurePreserving_pi _ _ fun _ : InfinitePlace E ↦ measurePreserving_freeEntries_besselHaar)
   have hB := (MeasurableSet.univ_pi hF).prod (.univ_pi hF')

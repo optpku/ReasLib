@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -77,7 +78,7 @@ lemma triangle_eq_halfspaces :
     · intro x hx y hy a b ha hb hab
       rcases hx with ⟨hx0, hx1, hx2⟩
       rcases hy with ⟨hy0, hy1, hy2⟩
-      simp only [Set.mem_setOf_eq, Pi.add_apply, Pi.smul_apply]
+      simp only [Set.mem_ofPred_eq, Pi.add_apply, Pi.smul_apply]
       refine ⟨add_nonneg (mul_nonneg ha hx0) (mul_nonneg hb hy0), ?_, ?_⟩
       · calc
           (-2 : ℝ) * (a * x 0 + b * y 0) + (a * x 1 + b * y 1) =
@@ -133,7 +134,7 @@ theorem shiftedTriangle_eq_facets :
   ext r
   -- Translate the facet description by the fixed point `f = (1/2,1/2)`.
   rw [shiftedTriangle, triangle_eq_halfspaces]
-  simp only [Set.mem_setOf_eq, Pi.add_apply]
+  simp only [Set.mem_ofPred_eq, Pi.add_apply]
   dsimp [center]
   constructor
   · rintro ⟨h0, h1, h2⟩

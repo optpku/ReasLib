@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -13,7 +15,7 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.RingTheory.LocalRing.DimensionOne
-public import ReasLib.RingTheory.OrderOfVanishing.Power
+public import Mathlib.RingTheory.OrderOfVanishing.Basic
 
 /-!
 # Minimal-prime localizations of one-dimensional local rings

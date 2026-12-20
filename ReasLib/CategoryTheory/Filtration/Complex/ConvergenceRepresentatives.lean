@@ -2,13 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Filtration.Complex.Convergence
 public import ReasLib.CategoryTheory.Filtration.Complex.Representatives
-public import ReasLib.CategoryTheory.Filtration.Lattice
 
 /-!
 # Representative Criteria for Filtered-Complex Convergence
@@ -41,14 +47,14 @@ namespace Cohomology.Representative
 @[stacks 012V "eventual cohomology boundary representative"]
 noncomputable abbrev eventualBoundary (K : FilteredComplex C) (n p : ℤ)
     [HasCoproducts.{v} C] :
-    Subobject ((K.X n).obj) :=
+    Subobject ((K.X n).X) :=
   (K.d (n - 1) n).eventualBoundaryRepresentative p
 
 /-- The eventual cycle representative in degree `n` and filtration index `p`. -/
 @[stacks 012V "eventual cohomology cycle representative"]
 noncomputable abbrev eventualCycle (K : FilteredComplex C) (n p : ℤ)
     [HasWidePullbacks.{v} C] :
-    Subobject ((K.X n).obj) :=
+    Subobject ((K.X n).X) :=
   (K.d n (n + 1)).eventualCycleRepresentative p
 
 end Cohomology.Representative
@@ -83,7 +89,7 @@ exhaustive in every degree. -/
 @[stacks 012V "representative criterion for the induced cohomology filtration"]
 def Cohomology.Representative.IsSeparatedExhaustive (K : FilteredComplex C) : Prop :=
   ∀ n : ℤ,
-    Order.Filtration.Subquotient.IsSeparatedExhaustive (K.X n).filtration
+    Order.Filtration.Subquotient.IsSeparatedExhaustive (K.X n).filtration.toDecreasing
       (imageSubobject ((K.d (n - 1) n).hom)) (kernelSubobject ((K.d n (n + 1)).hom))
 
 namespace Cohomology.Representative.IsSeparatedExhaustive

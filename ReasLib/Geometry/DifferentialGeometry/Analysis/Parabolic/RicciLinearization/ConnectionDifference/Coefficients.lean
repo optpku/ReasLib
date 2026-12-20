@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.PathLinearization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.ConnectionDifference.CovariantDerivative
@@ -9,9 +15,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory intervalIntegral
 open scoped Manifold Topology ContDiff BigOperators Matrix Interval
@@ -41,7 +45,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -2220,7 +2223,7 @@ private theorem lichnerowicz_velocitySecondCovGrad_eq_covariantJet_symm
   rw [horder1, horder0]
   ring
 
-omit [SigmaCompactSpace M] in
+omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 theorem linearizedRicciAt_eq_covariantJet_connectionDifferenceCoeff (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
     (hTsymm : ∀ (x : M) (v w : TangentSpace I x),
@@ -2236,14 +2239,10 @@ theorem linearizedRicciAt_eq_covariantJet_connectionDifferenceCoeff (g₀ : Smoo
         linearizedRicciAt (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x (v 0) (v 1) s =
           unitModel (I := I) (M := M) g₀ 2
             (operatorFieldApply (I := I) (M := M) g₀ 2 2
-                (linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s
-                  + (linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s
-                      - linearizedRicciOrderZeroBaseCoeff (I := I) g₀ T T' hδ hδ' s))
+                (linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s)
                 (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))
               + operatorFieldApply (I := I) (M := M) g₀ 3 2
-                (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s
-                  + (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s
-                      - linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s))
+                (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s)
                 (iteratedCovGrad (I := I) g₀ 0 2 1 (T - T'))
               + operatorFieldApply (I := I) (M := M) g₀ 4 2
                 (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s)
@@ -2257,8 +2256,6 @@ theorem linearizedRicciAt_eq_covariantJet_connectionDifferenceCoeff (g₀ : Smoo
     rw [ccTensorBilin_sub_two, ccTensorBilin_sub_two, hTsymm b p q, hT'symm b p q]
   have hcollapse : ccTensor02Symm (I := I) (M := M) g₀ (T - T') = T - T' :=
     ccTensor02Symm_eq_self (I := I) (M := M) g₀ (T - T') hsubsymm
-  rw [← linearizedRicciConnectionDifferenceOrder0Coeff_eq_base_add_sub (I := I) g₀ T T' hδ hδ' s,
-    ← linearizedRicciConnectionDifferenceOrder1Coeff_eq_base_add_sub (I := I) g₀ T T' hδ hδ' s]
   let A := operatorFieldApply (I := I) (M := M) g₀ 2 2
     (linearizedRicciConnectionDifferenceOrder0Coeff (I := I) g₀ T T' hδ hδ' s)
     (iteratedCovGrad (I := I) g₀ 0 2 0 (T - T'))

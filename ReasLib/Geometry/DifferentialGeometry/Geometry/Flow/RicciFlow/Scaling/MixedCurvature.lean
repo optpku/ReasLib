@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ParabolicScaling
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomials
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TimeDerivatives.TerminalMixedDerivatives
@@ -32,8 +38,8 @@ theorem mixedCurvatureTensor_parabolicSolution
       (Q * Q⁻¹ ^ q) • mixedCurvatureTensor S p q (parabolicTime t₀ Q s) x := by
   have hdiff (j : ℕ) (v : ℝ) (hv : v ∈ D.regular) :
       DifferentiableAt ℝ (fun u => mixedCurvatureTensor S p j u x) v := by
-    obtain ⟨P, hP⟩ := exists_mixed_curvature_jet_polynomials (Module.finrank ℝ E) p j
-    exact (hP S hS v hv x (Module.finBasis ℝ (TangentSpace I x))).1
+    exact (mixedJetPolynomial_eval_of_regular (Module.finrank ℝ E) p j S hS v hv x
+      (Module.finBasis ℝ (TangentSpace I x))).1
   induction q generalizing s with
   | zero =>
       simp only [mixedCurvatureTensor_zero, pow_zero, mul_one]
@@ -49,6 +55,7 @@ theorem mixedCurvatureTensor_parabolicSolution
         exact ih hu
       have hpoint := ih hs
       have hderiv := (heq.filter_mono (nhdsWithin_le_nhds (s := D'.carrier))).derivWithin_eq hpoint
+      rw [mixedCurvatureTensor_succ]
       change metricTimeDerivWithin T.base.metric D'.carrier
           (fun u => mixedCurvatureTensor T p q u x) s = _
       rw [metricTimeDerivWithin]
@@ -64,7 +71,7 @@ theorem mixedCurvatureTensor_parabolicSolution
         (hdiff q (parabolicTime t₀ Q s) hs).differentiableWithinAt]
       have hc : (Q * Q⁻¹ ^ q) * Q⁻¹ = Q * Q⁻¹ ^ (q + 1) := by
         rw [pow_succ, mul_assoc]
-      rw [hc]
+      rw [hc, mixedCurvatureTensor_succ]
       rfl
 
 theorem mixedCurvatureNormSq_parabolicSolution

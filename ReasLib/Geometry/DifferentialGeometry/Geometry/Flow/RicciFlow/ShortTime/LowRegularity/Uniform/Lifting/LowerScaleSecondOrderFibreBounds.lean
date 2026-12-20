@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.PrincipalDefect
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.RicciTopOrderBounds
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.DeviationSecondOrderBounds
 
 set_option autoImplicit false
 
@@ -67,7 +73,7 @@ theorem secondOrderCoefficient_fibre_bound_uniform
   obtain ⟨Ktop, hKtop, htop⟩ :=
     RicciDeTurckLowOrder.exists_topOrderKernel_path_riemannianFiberNormSq_le (I := I) (M := M)
   obtain ⟨ρ, Cdev, hρ, hCdev, hdev⟩ :=
-    phi_dev_h2_uniform (I := I) (M := M) hDim gBase hΛ
+    principalDefect_path_h2_uniform (I := I) (M := M) hDim gBase hΛ
   let K : ℝ := 2 * (Ktop + Cdev)
   have hK : 0 ≤ K := by dsimp only [K]; positivity
   refine ⟨ρ, K, hρ, hK, ?_⟩
@@ -77,14 +83,14 @@ theorem secondOrderCoefficient_fibre_bound_uniform
   let Ψ := RicciDeTurckLowOrder.ricciDeTurckSelfTopOrderCoefficient (I := I) (M := M) g T hδ hδZ
   let C := deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆
-      metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
+      metricPerturbationPathDomain δ δ := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
   have hΦ := rhsDecompositionTop_joint (I := I) (M := M) g T hδ_lt hδ hδZ
   have hΨ := RicciDeTurckLowOrder.selfTop_joint (I := I) (M := M) g T hδ hδZ
-  have hC := covariantJetJoint_const (I := I) (M := M) g (δ := δ) (δ' := δ) C
-  have hKern := covariantJetJoint_sub (I := I) (M := M) g _ _
-    (covariantJetJoint_add (I := I) (M := M) g _ _ hΦ hΨ) hC
+  have hC := JointlySmoothCcTensorFamily.const g (S := metricPerturbationPathDomain δ δ) C
+  have hKern := JointlySmoothCcTensorFamily.sub g
+    (JointlySmoothCcTensorFamily.add g hΦ hΨ) hC
   rw [RicciDeTurckLowOrder.secondOrderCoefficient_eq (I := I) (M := M) g gBase T hδ_lt hδ hδZ]
   apply path_add_sub_cap (I := I) (M := M) g 4 hSI Φ Ψ C
     hΦ hΨ hKern x (K * (δ / (1 - δ) ^ 2 + R))

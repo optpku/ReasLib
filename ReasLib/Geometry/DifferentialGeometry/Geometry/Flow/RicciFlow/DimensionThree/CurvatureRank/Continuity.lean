@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
-import ReasLib.Geometry.DifferentialGeometry.Analysis.FiniteDimensional.Rank
+import ReasLib.Analysis.Matrix.Rank
 
 noncomputable section
 
@@ -58,18 +64,8 @@ theorem curvatureOperatorImageAt_finrank_eventually_ge
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric r) x⟩) := by
   obtain ⟨b, hb⟩ := exists_orthonormalBasisAt (S.family.metric t) x hdim
   let A := fun r => tensor04CurvatureOperatorMatrixAt b (metricRm04At (S.family.metric r) x)
-  let L : Matrix (Fin 3) (Fin 3) ℝ →ₗ[ℝ]
-      (EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)) :=
-    LinearMap.toContinuousLinearMap.toLinearMap.comp Matrix.toEuclideanLin.toLinearMap
-  have hc : ContinuousOn (fun r => L (A r)) D.carrier :=
-    L.continuous_of_finiteDimensional.comp_continuousOn
-      (tensor04CurvatureOperatorMatrixAt_continuousOn_time S hS x b)
-  have hlower := (hc t ht).eventually_finrank_range_ge
-  have heq (r : ℝ) : (A r).rank = Module.finrank ℝ (L (A r)).range :=
-    Matrix.rank_eq_finrank_range_toLin (A r) (PiLp.basisFun 2 ℝ (Fin 3))
-      (PiLp.basisFun 2 ℝ (Fin 3))
-  filter_upwards [hlower] with r hr
-  have hraw : (A t).rank ≤ (A r).rank := by simpa only [heq] using hr
+  have hc : ContinuousOn A D.carrier := tensor04CurvatureOperatorMatrixAt_continuousOn_time S hS x b
+  filter_upwards [(hc t ht).tendsto.eventually_matrix_rank_ge] with r hraw
   have htEq : Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric t) x
       ⟨metricRm04At (S.family.metric t) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) =

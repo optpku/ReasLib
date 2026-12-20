@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MetricDivergence.Interior.TimeRegularity
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Commutation
+import ReasLib.Analysis.Distribution.WeakDerivative
 
 noncomputable section
 
@@ -121,7 +127,7 @@ theorem exists_local_lp_weak_gradient_equation_of_weighted_weak_equation
   have hHcomm (i k) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
       (fun x => H i k (t, x)) (fun x => K k (t, x)) Ω₀ := by
     filter_upwards [hfirst k, hfirst i, hH i k] with t hk hi hik
-    exact hk.comm hi hik
+    exact HasWeakDerivOn.swap hk hi hik
   let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
   have hOt : O ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
@@ -209,7 +215,7 @@ theorem exists_local_lp_weak_gradient_equation_of_weighted_weak_equation
       (hV.locallyIntegrable (by norm_num)) (hW.locallyIntegrable (by norm_num)) i hw
       φ hφ hφc (hφs.trans (Set.prod_mono (subset_univ _) Subset.rfl))
   have hex (k : Fin (Module.finrank ℝ EuN)) :=
-    Sobolev.exists_lp_weak_deriv_weighted_divergence
+    MeasureTheory.exists_lp_weak_deriv_weighted_divergence
       (μ := ν) (Ω := Ioo c d ×ˢ Ω₀)
       (U := U) (W := K k) (R := R) (ρ := ρ) (F := F) (DF := DF k)
       (V := fun ij : Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN) => K ij.1)

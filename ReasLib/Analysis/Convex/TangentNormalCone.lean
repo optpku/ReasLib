@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -343,7 +348,7 @@ theorem posTangentConeAt_eq_polar_innerNormalConeAt {S : Set E} {xbar : E}
   constructor
   · intro hd
     -- A tangent direction pairs nonpositively with every normal vector.
-    rw [Set.mem_setOf_eq]
+    rw [Set.mem_ofPred_eq]
     intro y hy
     have hy' : -y ∈ ProperCone.innerDual (C : Set E) := by
       simpa [hnormal] using hy

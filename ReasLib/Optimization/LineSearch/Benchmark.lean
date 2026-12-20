@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -185,14 +186,14 @@ theorem expAddExpNeg_isMinOn_Icc :
 `0`. -/
 theorem expAddExpNeg_isMinOn_goldenLeftInterval :
     IsMinOn expAddExpNeg goldenLeftInterval 0 := by
-  exact expAddExpNeg_isMinOn_Icc.on_subset
+  exact expAddExpNeg_isMinOn_Icc.of_subset
     goldenLeftInterval_subset
 
 /-- `expAddExpNeg` attains its minimum on the right retained `0.618` interval at
 `0`. -/
 theorem expAddExpNeg_isMinOn_goldenRightInterval :
     IsMinOn expAddExpNeg goldenRightInterval 0 := by
-  exact expAddExpNeg_isMinOn_Icc.on_subset
+  exact expAddExpNeg_isMinOn_Icc.of_subset
     goldenRightInterval_subset
 
 end LineSearch

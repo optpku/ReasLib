@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/LocalNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.FieldPrograms
 
@@ -7,22 +11,22 @@ section LocalNamesDevelopment
 
 open scoped BigOperators Topology ContDiff
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 variable {A : Type*} [Primcodable A]
 
 lemma Named.nat (f : A → ℕ) (hf : Computable f) : Named (fun a => (f a : ℝ)) :=
-  (Named.rational (Arithmetic.rat_natCast.to_comp.comp hf)).congr (fun _ => Rat.cast_natCast _)
+  (Named.rational (Primrec.rat_nat.to_comp.comp hf)).congr (fun _ => Rat.cast_natCast _)
 
 lemma Named.natPow (b n : A → ℕ) (hb : Computable b) (hn : Computable n) :
     Named (fun a => (b a : ℝ) ^ n a) :=
-  (Named.rational (Arithmetic.rat_pow.to_comp.comp
-    (Arithmetic.rat_natCast.to_comp.comp hb) hn)).congr (by intro a; simp)
+  (Named.rational (Primrec.rat_pow.to_comp.comp
+    (Primrec.rat_nat.to_comp.comp hb) hn)).congr (by intro a; simp)
 
 lemma Named.invNatPow (b n : A → ℕ) (hb : Computable b) (hn : Computable n) :
     Named (fun a => ((b a : ℝ) ^ n a)⁻¹) :=
-  (Named.rational (Arithmetic.rat_inv.to_comp.comp (Arithmetic.rat_pow.to_comp.comp
-    (Arithmetic.rat_natCast.to_comp.comp hb) hn))).congr (by intro a; simp)
+  (Named.rational (Primrec.rat_inv.to_comp.comp (Primrec.rat_pow.to_comp.comp
+    (Primrec.rat_nat.to_comp.comp hb) hn))).congr (by intro a; simp)
 
 lemma Named.divNat {f : A → ℝ} (hf : Named f) (b : A → ℕ) (hb : Computable b) :
     Named (fun a => f a / b a) :=

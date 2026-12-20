@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -303,7 +304,7 @@ private theorem relativeEntropyHull_le_relativeEntropy (N : ℕ) :
       -- Every coordinate belongs to both positive-index sets in this branch.
       ext i
       simp [positiveScaleIndices, hx i, hy i]
-    simp only [relativeEntropyHull_apply, if_pos hbranch,
+    simp only [relativeEntropyHull_apply, ite_eq_left hbranch,
       relativeEntropy_apply_of_pos N x y hx hy, hpositive_univ, le_refl]
   · rw [relativeEntropy_apply_of_not_pos N x y hpos]
     exact le_top
@@ -461,8 +462,8 @@ theorem coordinatePhiDivergence_entropy_eq_hull
           Finset.mem_union.mpr (Or.inr hi')
         rw [hbranch] at this
         simpa using this
-    rw [if_pos ⟨hneg_empty, hzero_branch⟩, relativeEntropyHull_apply,
-      if_pos hbranch]
+    rw [ite_eq_left ⟨hneg_empty, hzero_branch⟩, relativeEntropyHull_apply,
+      ite_eq_left hbranch]
     have hsum_terms :
         ∀ i ∈ positiveScaleIndices y,
           (y i : EReal) * (closed_relative_entropy_generator (x i / y i) : EReal) =
@@ -512,7 +513,7 @@ theorem coordinatePhiDivergence_entropy_eq_hull
         ∀ i ∈ zeroScaleIndices y, x i = 0
     · -- If the reduced branch is still active, the only possible obstruction is a positive
       -- coordinate with `x i < 0`, which forces one summand to be `+∞`.
-      rw [if_pos hreduced, relativeEntropyHull_apply, if_neg hbranch]
+      rw [ite_eq_left hreduced, relativeEntropyHull_apply, ite_eq_right hbranch]
       have hex :
           ∃ i, x i < 0 ∧ 0 < y i := by
         have hunion_nonempty :
@@ -555,7 +556,7 @@ private theorem relativeEntropyHull_ne_bot (N : ℕ)
   rcases p with ⟨x, y⟩
   rw [relativeEntropyHull_apply]
   by_cases hbranch : negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y = ∅
-  · rw [if_pos hbranch]
+  · rw [ite_eq_left hbranch]
     exact
       EReal.finset_sum_ne_bot (positiveScaleIndices x ∩ positiveScaleIndices y)
         (fun i ↦ ((x i * Real.log (x i / y i) : ℝ) : EReal))
@@ -716,7 +717,7 @@ private theorem regularized_kullbackLeibler_sum_tendsto
         ∑ i, (x i + eps ^ 2) * Real.log ((x i + eps ^ 2) / (y i + eps)))
         (nhdsWithin 0 (Set.Ioi 0))
         (nhds (∑ i, if 0 < y i then x i * Real.log (x i / y i) else 0)) := by
-    exact tendsto_finset_sum Finset.univ (fun i _ ↦ hcoord i)
+    exact tendsto_finsetSum Finset.univ (fun i _ ↦ hcoord i)
   let term : Fin N → ℝ := fun i ↦ x i * Real.log (x i / y i)
   have htarget :
       Finset.sum Finset.univ (fun i ↦ if 0 < y i then term i else 0) =
@@ -766,7 +767,7 @@ theorem mem_closure_relativeEntropy_epigraph
       simpa [sigma] using
         ereal_sum_coe (positiveScaleIndices x ∩ positiveScaleIndices y)
           (fun i ↦ x i * Real.log (x i / y i))
-    rw [relativeEntropyHull_apply, if_pos hbranch, hsigma_eq] at hξ
+    rw [relativeEntropyHull_apply, ite_eq_left hbranch, hsigma_eq] at hξ
     exact EReal.coe_le_coe_iff.mp hξ
   have hx_nonneg_all : ∀ i, 0 ≤ x i := by
     -- Every coordinate of `x` is nonnegative: either `y_i > 0` and the finite-branch condition

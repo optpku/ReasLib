@@ -2,14 +2,30 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.BivariantClass.Cospan
-public import ReasLib.AlgebraicGeometry.ChowGroup.Relative.Reindex
-public import ReasLib.AlgebraicGeometry.ChowGroup.Pushforward.Composition
-public import ReasLib.AlgebraicGeometry.CycleGroup.FlatPullback.BaseChange
+public import Mathlib.CategoryTheory.Limits.EpiMono
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import ReasLib.Topology.IrreducibleCloseds.Soberification.Basic
+public import ReasLib.Topology.Noetherian.Basic
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FunctionField.Units
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure.Finiteness
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Fundamental
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.ClassGroup
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.OrderOfVanishing.MeromorphicSection
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.MeromorphicSection
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Lattice
+public import ReasLib.AlgebraicGeometry.Scheme.Module.ZeroScheme
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.ResidueField
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 
 /-!
 # Base change of proper maps for cospan pushforward

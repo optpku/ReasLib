@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.SmoothStrongPair
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Gronwall.ClosedEdge
 open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
@@ -54,9 +60,9 @@ structure StrongSpectralSolution
   highRegularity_ae_eq :
     (highRegularity : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
       =ᵐ[timeMeasure T] fun t =>
-        smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Phi t)
+        ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (Phi t)
   path_rep : ∀ t ∈ Icc (0 : ℝ) T,
-    lowRegularity.toFun t = smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Phi t)
+    lowRegularity.toFun t = ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (Phi t)
 
 attribute [-simp] StrongSpectralSolution.mk.sizeOf_spec
 
@@ -68,29 +74,29 @@ noncomputable def strongSpectralSolutionOfSmoothPath
     (Phi : ℝ → SmoothCcTensor g₀ 0 2)
     (D : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
     (hhi : MemLp
-      (fun t => smoothCcToTensorHs (I := I) (M := M) g₀
+      (fun t => ccTensorToHs (I := I) (M := M) g₀ 2
         ((a : ℝ) + 2) (Phi t)) 2 (timeMeasure T))
     (hD : MemLp D 2 (timeMeasure T))
     (hlo : ContinuousOn
-      (fun t => smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Phi t))
+      (fun t => ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (Phi t))
       (Icc (0 : ℝ) T))
-    (hzero : smoothCcToTensorHs (I := I) (M := M) g₀
+    (hzero : ccTensorToHs (I := I) (M := M) g₀ 2
       (a : ℝ) (Phi 0) = 0)
     (hderiv : ∀ t ∈ Ioo (0 : ℝ) T,
       HasDerivAt
-        (fun s => smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Phi s))
+        (fun s => ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (Phi s))
         (D t) t)
     (hpde : ∀ t ∈ Ioo (0 : ℝ) T,
       D t = tensorScaleLaplacian (I := I) (M := M) (a : ℝ)
-          (smoothCcToTensorHs (I := I) (M := M) g₀
+          (ccTensorToHs (I := I) (M := M) g₀ 2
             ((a : ℝ) + 2) (Phi t)) +
-        Nfun (smoothCcToTensorHs (I := I) (M := M) g₀
+        Nfun (ccTensorToHs (I := I) (M := M) g₀ 2
           ((a : ℝ) + 2) (Phi t))) :
     StrongSpectralSolution (I := I) (M := M) (T := T) g₀ a Nfun hLip Phi := by
   let Fhi : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2) := fun t =>
-    smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Phi t)
+    ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (Phi t)
   let Flow : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) := fun t =>
-    smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Phi t)
+    ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (Phi t)
   let hi : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T :=
     hhi.toLp Fhi
   let derivL2 : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T :=
@@ -166,7 +172,7 @@ noncomputable def strongSpectralSolutionOfSmoothPath
         lo.continuousOn_toFun
     filter_upwards [hinclAE, hhiRep, hloAE, hmem] with t hit hhit hlot ht
     rw [hit, hhit, hlot, htoFun t (Set.mem_Icc_of_Ioo ht)]
-    exact tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀
+    exact tensorHsInclusion_ccTensorToHs (I := I) (M := M) g₀ 2
       (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) (Phi t)
   · refine Lp.ext ?_
     have hderivAE :
@@ -220,7 +226,7 @@ theorem smooth_paths_eq_of_strong_spectral_solutions
   change d₁.lowRegularity.toFun t = d₂.lowRegularity.toFun t at hu
   rw [d₁.path_rep t ht, d₂.path_rep t ht] at hu
   apply ccToHs_injective (I := I) (M := M) g₀ 2 (a : ℝ)
-  simpa only [ccHs_eq_smoothHs] using hu
+  exact hu
 
 end DifferentialGeometry.Analysis.Spectral
 

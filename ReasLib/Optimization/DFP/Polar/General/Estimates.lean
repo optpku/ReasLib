@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, ReasLib, ReasBook
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 module
 
@@ -423,7 +425,7 @@ theorem fderiv_scale_eq_zero_of_even {F : Type*}
     (hasDerivAt_id (0 : ℝ)).prodMk (hasDerivAt_const (0 : ℝ) (0 : ℝ))
   have hderiv := hf.hasFDerivAt.comp_hasDerivAt (f := fun t : ℝ ↦ (t, 0)) 0 hpath
   have hzero : deriv (fun t : ℝ ↦ f (t, 0)) 0 = 0 :=
-    Normalized.deriv_zero_of_even heven
+    Function.Even.deriv_zero heven
   exact hderiv.deriv.symm.trans hzero
 
 /-- The parameter-plane norm squared is bounded

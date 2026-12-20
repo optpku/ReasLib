@@ -1,10 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ParabolicScaling
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TimeDerivatives.MixedFields
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TimeJetFields
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-
 
 set_option autoImplicit false
 noncomputable section
@@ -27,7 +32,6 @@ private local instance mixedScalingC1 : IsManifold I 1 M :=
 private local instance mixedScalingC2 : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
-
 theorem mixedCurvatureTensor_curvatureNormalizedSolution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -38,12 +42,12 @@ theorem mixedCurvatureTensor_curvatureNormalizedSolution
   have ht₀b : t₀ ≤ b := by simpa only [hcarrier, mem_Iic] using ht₀
   have htime (u : ℝ) (hu : u ≤ 0) : parabolicTime t₀ Q u ≤ b :=
     (add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hu hQ.le)).trans ht₀b
-  obtain ⟨A, hA⟩ := exists_ancient_mixed_curvature_fields S hS hcarrier hregular p
   have hdiff (j : ℕ) (u : ℝ) (hu : u ≤ b) :
       DifferentiableWithinAt ℝ (fun v => mixedCurvatureTensor S p j v x) (Iic b) u := by
-    exact ((hA j u hu x).2.congr_of_eventuallyEq
-      (Filter.eventuallyEq_of_mem self_mem_nhdsWithin
-        fun v hv => (hA j v hv x).1.symm) (hA j u hu x).1.symm).differentiableWithinAt
+    rw [← hcarrier]
+    exact (mixedJetPolynomial_eval S hS
+      (RealTimeInterval.Iic_subset_regularWithTerminal hcarrier hregular hu)
+      p j x (Module.finBasis ℝ (TangentSpace I x))).1
   induction q generalizing s with
   | zero =>
       simp only [mixedCurvatureTensor_zero, pow_zero, mul_one]
@@ -61,6 +65,7 @@ theorem mixedCurvatureTensor_curvatureNormalizedSolution
         Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun u hu => ih hu
       have hpoint := ih hs
       have hderiv := heq.derivWithin_eq hpoint
+      rw [mixedCurvatureTensor_succ]
       change metricTimeDerivWithin T.base.metric (Iic 0)
           (fun u => mixedCurvatureTensor T p q u x) s = _
       rw [metricTimeDerivWithin]
@@ -75,9 +80,8 @@ theorem mixedCurvatureTensor_curvatureNormalizedSolution
       have hc : (Q * Q⁻¹ ^ q) * Q⁻¹ = Q * Q⁻¹ ^ (q + 1) := by
         rw [pow_succ, mul_assoc]
       rw [hc]
-      simp only [mixedCurvatureTensor, iteratedMetricTimeDerivWithin_succ,
+      simp only [mixedCurvatureTensor_succ,
         metricTimeDerivWithin, hcarrier, parabolicTime]
-
 
 theorem mixedCurvatureNormSq_curvatureNormalizedSolution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -104,7 +108,6 @@ theorem mixedCurvatureNormSq_curvatureNormalizedSolution
       rw [← mul_pow, inv_mul_cancel₀ hQ.ne', one_pow, one_mul, ← pow_add]
       congr 1
       omega
-
 
 theorem mixedCurvatureNorm_curvatureNormalizedSolution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

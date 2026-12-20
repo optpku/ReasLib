@@ -1,10 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian.Calculus
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.LaplacianTests
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Schauder.Holder.Cutoff
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Schauder.Holder.IteratedDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
 
 noncomputable section
 open MeasureTheory Set Filter Metric

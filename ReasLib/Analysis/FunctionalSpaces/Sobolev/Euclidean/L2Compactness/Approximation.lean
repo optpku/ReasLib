@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/abenenson/rellich-kondrachov
+-/
+
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.Translation
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Smoothing
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -8,7 +12,8 @@ import Mathlib.MeasureTheory.Group.Prod
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Probability.Moments.Variance
+import ReasLib.Probability.Moments.Variance
+import ReasLib.MeasureTheory.Function.L2
 
 /-
 Copyright (c) 2026 Adam Benenson. All rights reserved.
@@ -152,22 +157,7 @@ lemma sq_integral_le_integral_sq_of_isProbabilityMeasure {α : Type*} [Measurabl
     (μ : Measure α) [MeasureTheory.IsProbabilityMeasure μ] (f : α → ℝ)
     (hf : MeasureTheory.MemLp f 2 μ) :
     (∫ x, f x ∂μ) ^ 2 ≤ ∫ x, (f x) ^ 2 ∂μ := by
-  have hvar := ProbabilityTheory.variance_nonneg (X := f) μ
-  have hvar' :
-      0 ≤ (∫ x, (f x) ^ 2 ∂μ) - (∫ x, f x ∂μ) ^ 2 := by
-    simpa [ProbabilityTheory.variance_eq_sub (μ := μ) hf] using hvar
-  linarith
-
-private lemma norm_sq_eq_integral_sq (v : (E →₂[(volume : Measure E)] ℝ)) :
-    ‖v‖ ^ 2 = ∫ x, (v x) ^ 2 ∂(volume : Measure E) := by
-  have hn : ‖v‖ ^ 2 = RCLike.re (inner ℝ v v) :=
-    norm_sq_eq_re_inner (𝕜 := ℝ) v
-  -- Unfold the `L²` inner product as an integral; for `ℝ`, `re` is the identity.
-  rw [hn]
-  -- `L²` inner product is an integral of pointwise inner products.
-  rw [MeasureTheory.L2.inner_def (𝕜 := ℝ) (μ := (volume : Measure E)) v v]
-  -- For `ℝ`, `RCLike.re` is the identity and `inner` simplifies to a square.
-  simp [pow_two]
+  exact ProbabilityTheory.sq_integral_le_integral_sq hf
 
 lemma norm_sq_translateL2_sub_extendByZeroL2_eq_integral_sq (t : E)
     (u : MeasureTheory.Lp ℝ (2 : ℝ≥0∞) (volume.restrict K)) :
@@ -215,7 +205,7 @@ lemma norm_sq_translateL2_sub_extendByZeroL2_eq_integral_sq (t : E)
       ‖(translateL2 (μ := (volume : Measure E)) (-t)) F - F‖ ^ 2 =
         ∫ x, (f (x - t) - f x) ^ 2 ∂(volume : Measure E) := by
     have h1 :=
-      norm_sq_eq_integral_sq (E := E) (v := ((translateL2 (μ := (volume : Measure E)) (-t)) F - F))
+      MeasureTheory.L2.norm_sq_eq_integral_sq (f := ((translateL2 (μ := (volume : Measure E)) (-t)) F - F))
     have h2 :
         ∫ x, (((translateL2 (μ := (volume : Measure E)) (-t)) F - F) x) ^ 2
             ∂(volume : Measure E) =
@@ -262,9 +252,8 @@ lemma smoothFun_sub_extendByZeroFun_sq_le_integral_sq
           ∂kernelMeasure (E := E) ψ := by
   classical
   let μ : Measure E := kernelMeasure (E := E) ψ
-  haveI : MeasureTheory.IsProbabilityMeasure μ :=
+  let : MeasureTheory.IsProbabilityMeasure μ :=
     isProbabilityMeasure_kernelMeasure (E := E) (ψ := ψ) hψc hψcs hψ0 hψint
-  haveI : MeasureTheory.IsFiniteMeasure μ := by infer_instance
   rcases kernelMeasure_le_smul_volume (E := E) (ψ := ψ) hψc hψcs hψ0 with ⟨c, hc_top, hμle⟩
   let f : E → ℝ := extendByZeroFun (E := E) (K := K) u
   have hf_vol : MeasureTheory.MemLp f (2 : ℝ≥0∞) (volume : Measure E) := by
@@ -324,10 +313,8 @@ lemma norm_sq_smoothL2_sub_extendByZeroL2_le_integral_norm_sq_translateL2_sub_ex
           ∂kernelMeasure (E := E) ψ := by
   classical
   let μ : Measure E := kernelMeasure (E := E) ψ
-  haveI : MeasureTheory.IsProbabilityMeasure μ :=
+  let : MeasureTheory.IsProbabilityMeasure μ :=
     isProbabilityMeasure_kernelMeasure (E := E) (ψ := ψ) hψc hψcs hψ0 hψint
-  haveI : MeasureTheory.IsFiniteMeasure μ := by infer_instance
-  haveI : MeasureTheory.SFinite μ := by infer_instance
   let F : (E →₂[(volume : Measure E)] ℝ) := extendByZeroL2 (E := E) (K := K) hKm u
   let f : E → ℝ := extendByZeroFun (E := E) (K := K) u
   let S : (E →₂[(volume : Measure E)] ℝ) := smoothL2 (E := E) (K := K) ψ hK hKm hψc hψcs u
@@ -346,7 +333,7 @@ lemma norm_sq_smoothL2_sub_extendByZeroL2_le_integral_norm_sq_translateL2_sub_ex
   have hnorm_sq :
       ‖S - F‖ ^ 2 =
         ∫ x, (smoothFun (E := E) (K := K) ψ u x - f x) ^ 2 ∂(volume : Measure E) := by
-    have h1 := norm_sq_eq_integral_sq (E := E) (v := (S - F))
+    have h1 := MeasureTheory.L2.norm_sq_eq_integral_sq (f := (S - F))
     have h2 :
         (∫ x, ((S - F) x) ^ 2 ∂(volume : Measure E)) =
           ∫ x, (smoothFun (E := E) (K := K) ψ u x - f x) ^ 2 ∂(volume : Measure E) := by

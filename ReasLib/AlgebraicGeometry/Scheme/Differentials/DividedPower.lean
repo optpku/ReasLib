@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.DividedPowers.Scheme
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Affine
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
 public import ReasLib.RingTheory.Kaehler.DeRham.DividedPowers
 
 /-!

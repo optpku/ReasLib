@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.Gaussian.Normalization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Monotonicity
@@ -173,19 +180,7 @@ theorem euclidean_gaussian_density_integral
     (n : ℕ) (tau : ℝ) (htau : 0 < tau) :
     ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x‖ ^ 2) / (4 * tau)) =
       (4 * Real.pi * tau) ^ ((n : ℝ) / 2) := by
-  have hb : 0 < 1 / (4 * tau) := by positivity
-  calc
-    ∫ x : EuclideanSpace ℝ (Fin n), Real.exp (-(‖x‖ ^ 2) / (4 * tau)) =
-        ∫ x : EuclideanSpace ℝ (Fin n),
-          Real.exp (-(1 / (4 * tau)) * ‖x‖ ^ 2) := by
-      refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-      ring_nf
-    _ = (Real.pi / (1 / (4 * tau))) ^
-        (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) / 2 : ℝ) :=
-      GaussianFourier.integral_rexp_neg_mul_sq_norm hb
-    _ = (4 * Real.pi * tau) ^ ((n : ℝ) / 2) := by
-      simp
-      field_simp
+  simpa using (MeasureTheory.IsGaussianVolume.norm_sq (EuclideanSpace ℝ (Fin n))).integral_exp_div_four_mul htau
 
 theorem euclidean_gaussian_reducedDensity_integral_eq_one
     (n : ℕ) (tau : ℝ) (htau : 0 < tau) (p : EuclideanSpace ℝ (Fin n)) :

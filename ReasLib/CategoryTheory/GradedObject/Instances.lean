@@ -4,31 +4,37 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/CategoryTheory/GradedObject/Abelian.lean
+-/
+
 module
 
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Abelian.Transfer
-public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.CategoryTheory.GradedObject
+public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
-public import Mathlib.CategoryTheory.Preadditive.Transfer
 
 /-!
 # Instances for graded objects
 
-This file transfers categorical structure from `C` to `GradedObject β C` through the canonical
-equivalence with `Discrete β ⥤ C`.  Evaluation is registered as the pointwise additive,
-finite-limit-preserving, and finite-colimit-preserving functor.
+Limits and colimits are constructed from the corresponding limits and colimits in each degree.
+Addition and scalar multiplication are pointwise. The equivalence with `Discrete β ⥤ C`
+transfers the abelian structure.
 -/
 
 @[expose] public section
 
-open CategoryTheory Limits
+open CategoryTheory Category Limits
 open scoped CategoryTheory
 
-universe w w' v' v u
+universe w v' u' v u w'
 
 namespace CategoryTheory
 
@@ -41,6 +47,7 @@ variable {β : Type w} {C : Type u} [Category.{v} C]
 
 /-- Graded objects inherit their preadditive structure pointwise.  Its induced zero morphisms
 agree definitionally with the canonical pointwise zero morphisms of `GradedObject`. -/
+@[stacks 0126 "the preadditive structure, for an arbitrary index type"]
 noncomputable instance preadditive [Preadditive C] : Preadditive (GradedObject β C) where
   homGroup := fun X Y ↦
     inferInstanceAs (AddCommGroup (∀ b : β, X b ⟶ Y b))
@@ -62,48 +69,125 @@ noncomputable instance linear {R : Type w'} [Semiring R] [Preadditive C] [Linear
     funext p
     exact Linear.comp_smul _ _ _ (f p) r (g p)
 
-namespace Preadditive
+section Limits
 
-/-- The zero morphisms induced by the canonical pointwise preadditive structure on graded
-objects. This is a named non-instance for APIs that require this exact presentation. -/
-noncomputable abbrev zeroMorphisms [Preadditive C] : HasZeroMorphisms (GradedObject β C) :=
-  @Preadditive.preadditiveHasZeroMorphisms (GradedObject β C) _ GradedObject.preadditive
+variable {J : Type u'} [Category.{v'} J] (F : J ⥤ GradedObject β C)
 
-end Preadditive
+/-- A cone of graded objects is limit if it is so in each degree. -/
+def isLimitOfEval (s : Cone F) (hs : ∀ b, IsLimit ((eval b).mapCone s)) : IsLimit s where
+  lift t b := (hs b).lift ((eval b).mapCone t)
+  fac t j := funext fun b => (hs b).fac ((eval b).mapCone t) j
+  uniq t m hm := funext fun b => (hs b).uniq ((eval b).mapCone t) (m b) fun j => congr($(hm j) b)
 
-/-- Limits of graded objects are computed pointwise. -/
-noncomputable instance hasLimitsOfShape (J : Type w') [Category.{v'} J]
-    [HasLimitsOfShape J C] : HasLimitsOfShape J (GradedObject β C) :=
-  Adjunction.hasLimitsOfShape_of_equivalence (piEquivalenceFunctorDiscrete β C).functor
+variable [∀ b, HasLimit (F ⋙ eval b)]
 
-/-- Colimits of graded objects are computed pointwise. -/
-noncomputable instance hasColimitsOfShape (J : Type w') [Category.{v'} J]
-    [HasColimitsOfShape J C] : HasColimitsOfShape J (GradedObject β C) :=
-  Adjunction.hasColimitsOfShape_of_equivalence (piEquivalenceFunctorDiscrete β C).functor
+/-- A cone for a functor `F : J ⥤ GradedObject β C` given in each degree `b` by the limit
+of `F ⋙ eval b`. -/
+@[simps]
+noncomputable def coneOfHasLimitEval : Cone F where
+  pt b := limit (F ⋙ eval b)
+  π :=
+    { app := fun j b => limit.π (F ⋙ eval b) j
+      naturality := fun _ _ φ => funext fun b => (id_comp _).trans (limit.w (F ⋙ eval b) φ).symm }
 
-/-- Finite products of graded objects are computed pointwise. -/
-noncomputable instance hasFiniteProducts [HasFiniteProducts C] :
-    HasFiniteProducts (GradedObject β C) :=
-  ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence
-    (piEquivalenceFunctorDiscrete β C).functor⟩
+/-- The cone `coneOfHasLimitEval F` is limit. -/
+noncomputable def isLimitConeOfHasLimitEval : IsLimit (coneOfHasLimitEval F) :=
+  isLimitOfEval _ _ (fun _ => limit.isLimit _)
 
-/-- Finite coproducts of graded objects are computed pointwise. -/
-noncomputable instance hasFiniteCoproducts [HasFiniteCoproducts C] :
-    HasFiniteCoproducts (GradedObject β C) :=
-  ⟨fun _ => Adjunction.hasColimitsOfShape_of_equivalence
-    (piEquivalenceFunctorDiscrete β C).functor⟩
+instance : HasLimit F := ⟨⟨⟨_, isLimitConeOfHasLimitEval F⟩⟩⟩
 
-/-- Finite limits of graded objects are computed pointwise. -/
-noncomputable instance hasFiniteLimits [HasFiniteLimits C] :
-    HasFiniteLimits (GradedObject β C) :=
-  ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence
-    (piEquivalenceFunctorDiscrete β C).functor⟩
+instance (b : β) : PreservesLimit F (eval b) :=
+  preservesLimit_of_preserves_limit_cone (isLimitConeOfHasLimitEval F) (limit.isLimit _)
 
-/-- Finite colimits of graded objects are computed pointwise. -/
-noncomputable instance hasFiniteColimits [HasFiniteColimits C] :
-    HasFiniteColimits (GradedObject β C) :=
-  ⟨fun _ => Adjunction.hasColimitsOfShape_of_equivalence
-    (piEquivalenceFunctorDiscrete β C).functor⟩
+end Limits
+
+section Colimits
+
+variable {J : Type u'} [Category.{v'} J] (F : J ⥤ GradedObject β C)
+
+/-- A cocone of graded objects is colimit if it is so in each degree. -/
+def isColimitOfEval (s : Cocone F) (hs : ∀ b, IsColimit ((eval b).mapCocone s)) : IsColimit s where
+  desc t b := (hs b).desc ((eval b).mapCocone t)
+  fac t j := funext fun b => (hs b).fac ((eval b).mapCocone t) j
+  uniq t m hm := funext fun b => (hs b).uniq ((eval b).mapCocone t) (m b) fun j => congr($(hm j) b)
+
+variable [∀ b, HasColimit (F ⋙ eval b)]
+
+/-- A cocone for a functor `F : J ⥤ GradedObject β C` given in each degree `b` by the colimit
+of `F ⋙ eval b`. -/
+@[simps]
+noncomputable def coconeOfHasColimitEval : Cocone F where
+  pt b := colimit (F ⋙ eval b)
+  ι :=
+    { app := fun j b => colimit.ι (F ⋙ eval b) j
+      naturality := fun _ _ φ => funext fun b => (colimit.w (F ⋙ eval b) φ).trans (comp_id _).symm }
+
+/-- The cocone `coconeOfHasColimitEval F` is colimit. -/
+noncomputable def isColimitCoconeOfHasColimitEval : IsColimit (coconeOfHasColimitEval F) :=
+  isColimitOfEval _ _ (fun _ => colimit.isColimit _)
+
+instance : HasColimit F := ⟨⟨⟨_, isColimitCoconeOfHasColimitEval F⟩⟩⟩
+
+instance (b : β) : PreservesColimit F (eval b) := preservesColimit_of_preserves_colimit_cocone
+  (isColimitCoconeOfHasColimitEval F) (colimit.isColimit _)
+
+end Colimits
+
+section Shapes
+
+variable {J : Type u'} [Category* J]
+
+instance hasLimitsOfShape [HasLimitsOfShape J C] : HasLimitsOfShape J (GradedObject β C) :=
+  ⟨inferInstance⟩
+instance hasColimitsOfShape [HasColimitsOfShape J C] : HasColimitsOfShape J (GradedObject β C) :=
+  ⟨inferInstance⟩
+instance hasFiniteLimits [HasFiniteLimits C] : HasFiniteLimits (GradedObject β C) :=
+  ⟨fun _ => inferInstance⟩
+instance hasFiniteColimits [HasFiniteColimits C] : HasFiniteColimits (GradedObject β C) :=
+  ⟨fun _ => inferInstance⟩
+
+/-- Finite products require only the corresponding products in the ambient category. -/
+instance hasFiniteProducts [HasFiniteProducts C] : HasFiniteProducts (GradedObject β C) :=
+  ⟨fun _ => inferInstance⟩
+
+/-- Finite coproducts require only the corresponding coproducts in the ambient category. -/
+instance hasFiniteCoproducts [HasFiniteCoproducts C] : HasFiniteCoproducts (GradedObject β C) :=
+  ⟨fun _ => inferInstance⟩
+
+variable (b : β)
+
+instance [HasLimitsOfShape J C] : PreservesLimitsOfShape J (eval (C := C) b) := ⟨inferInstance⟩
+instance [HasColimitsOfShape J C] : PreservesColimitsOfShape J (eval (C := C) b) :=
+  ⟨inferInstance⟩
+instance evalPreservesFiniteLimits [HasFiniteLimits C] : PreservesFiniteLimits (eval (C := C) b) :=
+  ⟨fun _ => inferInstance⟩
+instance evalPreservesFiniteColimits [HasFiniteColimits C] :
+    PreservesFiniteColimits (eval (C := C) b) :=
+  ⟨fun _ => inferInstance⟩
+
+instance [HasFiniteLimits C] {X Y : GradedObject β C} (f : X ⟶ Y) [Mono f] (b : β) :
+    Mono (f b) := inferInstanceAs (Mono ((eval b).map f))
+
+instance [HasFiniteColimits C] {X Y : GradedObject β C} (f : X ⟶ Y) [Epi f] (b : β) :
+    Epi (f b) := inferInstanceAs (Epi ((eval b).map f))
+
+/-- A morphism of graded objects which is a monomorphism in each degree is a monomorphism. -/
+lemma mono_of_mono_apply {X Y : GradedObject β C} (f : X ⟶ Y) (hf : ∀ b, Mono (f b)) : Mono f where
+  right_cancellation g h eq := funext fun b => (hf b).right_cancellation (g b) (h b) congr($eq b)
+
+/-- A morphism of graded objects which is an epimorphism in each degree is an epimorphism. -/
+lemma epi_of_epi_apply {X Y : GradedObject β C} (f : X ⟶ Y) (hf : ∀ b, Epi (f b)) : Epi f where
+  left_cancellation g h eq := funext fun b => (hf b).left_cancellation (g b) (h b) congr($eq b)
+
+/-- A morphism of graded objects is a monomorphism iff it is so in each degree. -/
+lemma mono_iff_mono_apply [HasFiniteLimits C] {X Y : GradedObject β C} (f : X ⟶ Y) :
+    Mono f ↔ ∀ b, Mono (f b) := ⟨fun _ _ => inferInstance, mono_of_mono_apply f⟩
+
+/-- A morphism of graded objects is an epimorphism iff it is so in each degree. -/
+lemma epi_iff_epi_apply [HasFiniteColimits C] {X Y : GradedObject β C} (f : X ⟶ Y) :
+    Epi f ↔ ∀ b, Epi (f b) := ⟨fun _ _ => inferInstance, epi_of_epi_apply f⟩
+
+end Shapes
 
 /-- Evaluation at a degree is additive. -/
 instance evalAdditive [Preadditive C] (p : β) : (eval p : GradedObject β C ⥤ C).Additive where
@@ -119,36 +203,8 @@ instance evalLinear {R : Type w'} [Semiring R] [Preadditive C] [Linear R C] (p :
     Functor.Linear R (eval p : GradedObject β C ⥤ C) where
   map_smul _ _ := rfl
 
-/-- Evaluation at a degree preserves finite limits. -/
-noncomputable instance evalPreservesFiniteLimits [HasFiniteLimits C] (p : β) :
-    PreservesFiniteLimits (eval p : GradedObject β C ⥤ C) := by
-  refine @preservesFiniteLimits_of_natIso _ _ _ _ _ _
-    (piEquivalenceFunctorDiscreteCompEvaluationIso C p) ?_
-  exact comp_preservesFiniteLimits _ _
-
-/-- Evaluation at a degree preserves finite colimits. -/
-noncomputable instance evalPreservesFiniteColimits [HasFiniteColimits C] (p : β) :
-    PreservesFiniteColimits (eval p : GradedObject β C ⥤ C) := by
-  refine @preservesFiniteColimits_of_natIso _ _ _ _ _ _
-    (piEquivalenceFunctorDiscreteCompEvaluationIso C p) ?_
-  exact comp_preservesFiniteColimits _ _
-
-/-- A morphism of graded objects is monic when every homogeneous component is monic. -/
-theorem mono_of_mono_apply {X Y : GradedObject β C} (f : X ⟶ Y)
-    [∀ p : β, Mono (f p)] : Mono f where
-  right_cancellation g h w := by
-    funext p
-    exact (cancel_mono (f p)).1 (congrFun w p)
-
-/-- A morphism of graded objects is epic when every homogeneous component is epic. -/
-theorem epi_of_epi_apply {X Y : GradedObject β C} (f : X ⟶ Y)
-    [∀ p : β, Epi (f p)] : Epi f where
-  left_cancellation g h w := by
-    funext p
-    exact (cancel_epi (f p)).1 (congrFun w p)
-
 /-- Graded objects in an abelian category form an abelian category. -/
-@[stacks 0126]
+@[stacks 0126 "for an arbitrary index type"]
 noncomputable instance abelian [Abelian C] : Abelian (GradedObject β C) :=
   abelianOfEquivalence (piEquivalenceFunctorDiscrete β C).functor
 

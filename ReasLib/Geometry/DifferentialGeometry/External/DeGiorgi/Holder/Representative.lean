@@ -1,5 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
+import ReasLib.MeasureTheory.Measure.Haar.Average
+import ReasLib.Analysis.SpecificLimits.Dyadic
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Holder.OscillationDecay
 
 /-!
@@ -325,79 +334,13 @@ theorem moserRepresentative_ae_eq
     (hInt : IntegrableOn (fun z => |u z| ^ p₀) (Metric.ball (0 : E) 1) volume) :
     moserRepresentative u =ᵐ[μ1] u := by
   classical
-  let outer : Set E := Metric.ball (0 : E) 1
-  let inner : Set E := Metric.ball (0 : E) (1 / 2 : ℝ)
-  let ρ : ℝ := (1 / 4 : ℝ)
-  let f : E → ℝ := outer.indicator u
-  have hρ : 0 < ρ := by norm_num [ρ]
-  have houter_int : IntegrableOn u outer volume :=
-    solution_integrableOn_unitBall (d := d) A hsol
-  have hf_int : Integrable f volume := houter_int.integrable_indicator measurableSet_ball
-  have hdiff_ae :
-      ∀ᵐ x ∂volume,
-        Tendsto (fun n : ℕ => ⨍ y in Metric.closedBall x (ρ / (2 : ℝ) ^ n), f y ∂volume)
-          atTop (nhds (f x)) := by
-    filter_upwards
-        [((IsUnifLocDoublingMeasure.vitaliFamily (μ := volume) (K := 0)).ae_tendsto_average
-          hf_int.locallyIntegrable)] with x hdx
-    exact Tendsto.comp hdx <|
-      IsUnifLocDoublingMeasure.tendsto_closedBall_filterAt (μ := volume) (K := 0)
-        (fun _ : ℕ => x) (fun n : ℕ => ρ / (2 : ℝ) ^ n)
-        (tendsto_dyadic_radius_nhdsWithin_zero hρ)
-        (Eventually.of_forall fun n => by
-          exact Metric.mem_closedBall_self (x := x) (by positivity))
-  have hinner_eq_ae :
-      ∀ᵐ x ∂volume.restrict inner, dyadicBallAverageLimit u x ρ = u x := by
-    rw [ae_restrict_iff' measurableSet_ball]
-    filter_upwards [hdiff_ae] with x hdx hx_inner
-    have hx_outer : x ∈ outer := by
-      exact Metric.ball_subset_ball (by norm_num : (1 / 2 : ℝ) ≤ 1) hx_inner
-    have hx_closed : x ∈ Metric.closedBall (0 : E) (1 / 2 : ℝ) := by
-      exact Metric.mem_closedBall.2 (le_of_lt (by simpa using hx_inner))
-    have hlimit_u :
-        Tendsto (dyadicBallAverage u x ρ) atTop (nhds (dyadicBallAverageLimit u x ρ)) :=
-      tendsto_moserDyadicAverageLimit (d := d) hd A hp₀ hsol hInt hx_inner
-    have hclosed_to_u :
-        Tendsto (fun n : ℕ => ⨍ y in Metric.closedBall x (ρ / (2 : ℝ) ^ n), f y ∂volume)
-          atTop (nhds (u x)) := by
-      simpa [f, outer, hx_outer] using hdx
-    have hclosed_eq :
-        (fun n : ℕ => ⨍ y in Metric.closedBall x (ρ / (2 : ℝ) ^ n), f y ∂volume)
-          =ᶠ[atTop] dyadicBallAverage u x ρ := by
-      refine Eventually.of_forall fun n => ?_
-      have hrn_nonneg : 0 ≤ ρ / (2 : ℝ) ^ n := by positivity
-      have hrn_quarter : ρ / (2 : ℝ) ^ n ≤ (1 / 4 : ℝ) := by
-        calc
-          ρ / (2 : ℝ) ^ n ≤ ρ := by
-            exact div_le_self hρ.le (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 2))
-          _ = (1 / 4 : ℝ) := by rfl
-      have hclosedsub :
-          Metric.closedBall x (ρ / (2 : ℝ) ^ n) ⊆ outer :=
-        closedBall_subset_unitBall_of_mem_closedBall_half hx_closed hrn_nonneg hrn_quarter
-      calc
-        ⨍ y in Metric.closedBall x (ρ / (2 : ℝ) ^ n), f y ∂volume
-            = ⨍ y in Metric.closedBall x (ρ / (2 : ℝ) ^ n), u y ∂volume := by
-                apply MeasureTheory.setAverage_congr_fun Metric.isClosed_closedBall.measurableSet
-                exact Eventually.of_forall fun z hz => by
-                  simp [f, outer, hclosedsub hz]
-        _ = ⨍ y in Metric.ball x (ρ / (2 : ℝ) ^ n), u y ∂volume := by
-              exact setAverage_closedBall_eq_ball_of_pos x (by positivity)
-        _ = dyadicBallAverage u x ρ n := by
-              simp [dyadicBallAverage]
-    have hdyad_to_u :
-        Tendsto (dyadicBallAverage u x ρ) atTop (nhds (u x)) :=
-      Tendsto.congr' hclosed_eq hclosed_to_u
-    exact tendsto_nhds_unique hlimit_u hdyad_to_u
-  change ∀ᵐ x ∂ volume.restrict outer, moserRepresentative u x = u x
-  rw [ae_restrict_iff' measurableSet_ball] at hinner_eq_ae
-  rw [ae_restrict_iff' measurableSet_ball]
-  filter_upwards [hinner_eq_ae] with x hx hx_outer
-  by_cases hx_half : x ∈ inner
-  · unfold moserRepresentative
-    rw [ite_eq_left hx_half]
-    exact hx hx_half
-  · unfold moserRepresentative
-    rw [ite_eq_right hx_half]
+  have hi := solution_integrableOn_unitBall (d := d) A hsol
+  filter_upwards [hi.ae_tendsto_setAverage_ball Metric.isOpen_ball] with x hx
+  by_cases h : x ∈ Metric.ball (0 : E) (1 / 2 : ℝ)
+  · simpa only [moserRepresentative, ite_eq_left h] using
+      tendsto_nhds_unique (tendsto_moserDyadicAverageLimit hd A hp₀ hsol hInt h)
+        (hx.comp (Real.tendsto_div_two_pow_nhdsGT (by norm_num : (0 : ℝ) < 1 / 4)))
+  · unfold moserRepresentative; rw [ite_eq_right h]
 
 theorem pointwise_abs_le_moserRepresentative_on_halfBall
     (hd : 2 < (d : ℝ))

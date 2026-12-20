@@ -1,4 +1,9 @@
-import ReasLib.RepresentationTheory.Weil.Construction.SubmoduleNormedSpace
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Function.LocallyIntegrable
 import ReasLib.RepresentationTheory.DiscreteSeries.CuspKernel.CircleMean
 
 set_option autoImplicit false

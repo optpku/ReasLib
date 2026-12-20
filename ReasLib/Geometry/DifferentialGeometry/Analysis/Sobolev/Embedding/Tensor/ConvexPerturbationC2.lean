@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.HebeyToHilbertSobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
@@ -25,47 +31,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
-private theorem iteratedCovGrad_smul_local (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (c : ℝ) (w : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s j (c • w) = c • iteratedCovGrad (I := I) g r s j w := by
-  induction j with
-  | zero => simp only [iteratedCovGrad_zero]
-  | succ j ih =>
-    rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih, covGrad_smul]
-
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem iteratedCovGrad_convexPerturbation_norm_le
-    (g₀ : SmoothRiemannianMetric I M)
-    (T T' : SmoothCcTensor g₀ 0 2) {R : ℝ} (j : ℕ)
-    (hT : ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R)
-    (hT' : ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R)
-    (s : ℝ) (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤ 2 * R := by
-  rw [Set.mem_Icc] at hs
-  obtain ⟨hs0, hs1⟩ := hs
-  rw [convexPerturbation, iteratedCovGrad_add, iteratedCovGrad_smul_local,
-    iteratedCovGrad_smul_local]
-  have habs_s : |s| ≤ 1 := by rw [abs_of_nonneg hs0]; exact hs1
-  have habs_1s : |1 - s| ≤ 1 := by
-    rw [abs_of_nonneg (by linarith)]; linarith
-  calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T' +
-          s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-      ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖ +
-          ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-    _ = |1 - s| * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ +
-          |s| * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-        rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
-    _ ≤ 1 * R + 1 * R := by
-        refine add_le_add ?_ ?_
-        · exact mul_le_mul habs_1s hT' (norm_nonneg _) zero_le_one
-        · exact mul_le_mul habs_s hT (norm_nonneg _) zero_le_one
-    _ = 2 * R := by ring
-
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
@@ -90,15 +55,11 @@ theorem exists_Csob_convexPerturbation_pointwise_C2_le
     iteratedCovGrad_toSobolev_embedding_C2_singleNorm (I := I) (M := M) g₀ k hk_super
   obtain ⟨Ch, hCh_nn, hCh⟩ :=
     exists_toHs_norm_le_iteratedCovGrad_tensorL2Norm_sum (I := I) (M := M) g₀ 0 2 (2 * k)
-  refine ⟨Cc * Ch * ((4 * k + 1 : ℕ) : ℝ) * 2, ?_, ?_⟩
+  refine ⟨Cc * Ch * ((4 * k + 1 : ℕ) : ℝ), ?_, ?_⟩
   · positivity
   intro T T' R _hR hbudgetT hbudgetT' s hs x
   set W : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T T' s with hW_def
-  have hWbudget : ∀ j : ℕ, j ≤ a + 2 →
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ ≤ 2 * R := by
-    intro j hj
-    exact iteratedCovGrad_convexPerturbation_norm_le (I := I) (M := M) g₀ T T' j
-      (hbudgetT j hj) (hbudgetT' j hj) s hs
+  have hWbudget := convexPerturbation_iteratedCovGrad_bounds hbudgetT hbudgetT' hs
   have hCol := hCc W x
   set Mn : ℝ := ‖SmoothCcTensor.toHs (g := g₀) (r := 0) (s := 2) (2 * k) W‖ with hMn_def
   have hMn_nn : 0 ≤ Mn := norm_nonneg _
@@ -109,22 +70,22 @@ theorem exists_Csob_convexPerturbation_pointwise_C2_le
     refine le_of_eq (Finset.sum_congr rfl (fun j _ => ?_))
     exact (SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g₀ 0 2 j W)).symm
   have hSumBudget : ∑ j ∈ Finset.range (2 * (2 * k) + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ ≤ ((4 * k + 1 : ℕ) : ℝ) * (2 * R) := by
+      ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ ≤ ((4 * k + 1 : ℕ) : ℝ) * R := by
     have hterm : ∀ j ∈ Finset.range (2 * (2 * k) + 1),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ ≤ 2 * R := by
+        ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ ≤ R := by
       intro j hj
       have hjle : j ≤ a + 2 := by
         have := Finset.mem_range.mp hj; omega
       exact hWbudget j hjle
     calc ∑ j ∈ Finset.range (2 * (2 * k) + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖
-        ≤ ∑ _j ∈ Finset.range (2 * (2 * k) + 1), (2 * R) := Finset.sum_le_sum hterm
-      _ = ((2 * (2 * k) + 1 : ℕ) : ℝ) * (2 * R) := by
+        ≤ ∑ _j ∈ Finset.range (2 * (2 * k) + 1), R := Finset.sum_le_sum hterm
+      _ = ((2 * (2 * k) + 1 : ℕ) : ℝ) * R := by
           rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-      _ = ((4 * k + 1 : ℕ) : ℝ) * (2 * R) := by
+      _ = ((4 * k + 1 : ℕ) : ℝ) * R := by
           congr 2
           omega
-  have hMn_le : Mn ≤ Ch * (((4 * k + 1 : ℕ) : ℝ) * (2 * R)) := by
+  have hMn_le : Mn ≤ Ch * (((4 * k + 1 : ℕ) : ℝ) * R) := by
     refine le_trans hHebey ?_
     exact mul_le_mul_of_nonneg_left hSumBudget hCh_nn
   calc (∑ j ∈ Finset.range 3,
@@ -132,9 +93,9 @@ theorem exists_Csob_convexPerturbation_pointwise_C2_le
             Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
           ‖(iteratedCovGrad (I := I) g₀ 0 2 j W).toSection x‖))
       ≤ Cc * Mn := hCol
-    _ ≤ Cc * (Ch * (((4 * k + 1 : ℕ) : ℝ) * (2 * R))) :=
+    _ ≤ Cc * (Ch * (((4 * k + 1 : ℕ) : ℝ) * R)) :=
         mul_le_mul_of_nonneg_left hMn_le hCc_pos.le
-    _ = (Cc * Ch * ((4 * k + 1 : ℕ) : ℝ) * 2) * R := by ring
+    _ = (Cc * Ch * ((4 * k + 1 : ℕ) : ℝ)) * R := by ring
 
 end DifferentialGeometry.Analysis.Parabolic
 

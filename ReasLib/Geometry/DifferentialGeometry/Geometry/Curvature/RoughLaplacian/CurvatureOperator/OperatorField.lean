@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrameIndependentOperator
 
 open DifferentialGeometry.TensorMetric
@@ -498,13 +504,13 @@ theorem exists_proportional_pureRGenuineDiffOp_highOrder (g : SmoothRiemannianMe
   classical
   obtain ⟨Φ₀, hΦ₀⟩ := exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (I := I) (M := M) g
   have hNF : ∀ (p r : ℕ),
-      IsIteratedCovGradNormalForm (I := I) (M := M) g (pureRGenuineDiffOp (I := I) (M := M) g) p
+      IsIteratedCovGradNormalForm g 0 (pureRGenuineDiffOp (I := I) (M := M) g) p
         r :=
-    fun p => normalForm_of_base (I := I) (M := M) g
+    fun p => normalForm_of_base g 0
       (pureRGenuineDiffOp (I := I) (M := M) g)
       (covGrad_pureRGenuineDiffOp_eq (I := I) (M := M) g) Φ₀ hΦ₀ p
   choose kap hkap_nn hkap using fun p r =>
-    exists_jet_bound_of_normalForm (I := I) (M := M) g
+    exists_jet_bound_of_normalForm g 0
       (pureRGenuineDiffOp (I := I) (M := M) g) p r (hNF p r)
   refine ⟨fun p r => kap (p + 1) r, fun p r => hkap_nn (p + 1) r, fun p r W x => ?_⟩
   have h := hkap (p + 1) r W x

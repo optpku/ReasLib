@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SRSCovariantDerivativeAgreement
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorCommutator
@@ -7,8 +13,9 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperato
 open DifferentialGeometry.TensorMetric
   (coframeS
     coframeS_apply
-    dualTensorFrameS
-    dualTensorFrameS_apply
+    dualTensorFrameRS
+    dualTensorFrameRS_apply
+    tensorEvalAtFrame_apply
     fiberNormSqComponent
     fiberNormSqSummand
     riemannianFiberNormSq
@@ -20,9 +27,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -48,14 +53,6 @@ private local instance tensor0SModelNormedSpace_local {s : ℕ} :
 
 private local instance tensor0SModelNormedAddCommGroup_local {s : ℕ} :
     NormedAddCommGroup (Tensor0SModel s ℝ E) := inferInstance
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
-private lemma metric_inner_self_nonneg' (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv0 | hv0
-  · rw [hv0]; simp
-  · exact (g.pos x v hv0).le
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] in
@@ -351,9 +348,9 @@ theorem abs_toModel_riemannOp_tensor0SCov_coframeS_le
     rw [← hnorm_sq] at hg
     have hbound : ‖riemannOp (cov := LeviCivita (I := I) g) x v w (m s)‖ ^ 2 ≤ Kbase := by
       refine le_trans hg ?_
-      have hvv' : 0 ≤ g.inner x v v := metric_inner_self_nonneg' (I := I) g x v
-      have hww' : 0 ≤ g.inner x w w := metric_inner_self_nonneg' (I := I) g x w
-      have hmm' : 0 ≤ g.inner x (m s) (m s) := metric_inner_self_nonneg' (I := I) g x (m s)
+      have hvv' : 0 ≤ g.inner x v v := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v
+      have hww' : 0 ≤ g.inner x w w := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x w
+      have hmm' : 0 ≤ g.inner x (m s) (m s) := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x (m s)
       calc Kbase * g.inner x v v * g.inner x w w * g.inner x (m s) (m s)
           ≤ Kbase * 1 * 1 * 1 := by
             apply mul_le_mul
@@ -423,7 +420,7 @@ theorem abs_toModel_riemannOp_tensor0SCov_coframeS_le
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem riemannianFiberNormSq_riemannOp_tensorCov_dualTensorFrameS_le
+theorem riemannianFiberNormSq_riemannOp_tensorCov_coframe_le
     (g : SmoothRiemannianMetric I M) (t : ℕ) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x) (i j : Fin n) (J : Fin t → Fin n)
     (Kbase : ℝ) (hKbase : 0 ≤ Kbase)
@@ -434,7 +431,7 @@ theorem riemannianFiberNormSq_riemannOp_tensorCov_dualTensorFrameS_le
     (horth : ∀ i j : Fin n, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0) :
     riemannianFiberNormSq (I := I) (M := M) g 0 t x
         (riemannOp (tensorCov (I := I) g 0 t) x (e i) (e j)
-          (dualTensorFrameS (I := I) (M := M) g x t e J)) ≤
+          (dualTensorFrameRS g x 0 t e default J)) ≤
       (Module.finrank ℝ E : ℝ) ^ t * ((t : ℝ) * Real.sqrt Kbase) ^ 2 := by
   classical
   have hii : g.inner x (e i) (e i) ≤ 1 := by rw [horth i i, ite_eq_left rfl]
@@ -464,16 +461,17 @@ theorem riemannianFiberNormSq_riemannOp_tensorCov_dualTensorFrameS_le
           fiberNormSqSummand (I := I) (M := M) g x 0 t S nb eb K Jp := fun S => rfl
   set V : TensorRSSpace 0 t I x :=
     riemannOp (tensorCov (I := I) g 0 t) x (e i) (e j)
-      (dualTensorFrameS (I := I) (M := M) g x t e J) with hV_def
+      (dualTensorFrameRS g x 0 t e default J) with hV_def
   rw [riemannianFiberNormSq_eq_sum_componentRS_sq (I := I) (M := M) g x 0 t eb hreprT V]
-  have hdual : dualTensorFrameS (I := I) (M := M) g x t e J =
+  have hdual : dualTensorFrameRS g x 0 t e default J =
       unitScalarRSLift (I := I) (M := M) x (coframeS (I := I) (M := M) g x t e J) := by
     apply tensorRSSpace_ext (𝕜 := ℝ) 0 t x
     intro τ
     rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
-          dualTensorFrameS (I := I) (M := M) g x t e J) τ =
-        tensor00Scalar (I := I) (M := M) x τ • coframeS (I := I) (M := M) g x t e J from
-      dualTensorFrameS_apply (I := I) (M := M) g x t e J τ]
+          dualTensorFrameRS g x 0 t e default J) τ =
+        tensor00Scalar (I := I) (M := M) x τ • coframeS g x t e J from by
+          rw [dualTensorFrameRS_apply, tensorEvalAtFrame_apply,
+            DifferentialGeometry.TensorMetric.tensor00Scalar_apply x τ (fun k => e ((default : Fin 0 → Fin n) k))]]
     rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
           unitScalarRSLift (I := I) (M := M) x (coframeS (I := I) (M := M) g x t e J)) τ =
         (tensor0Iso (I := I) M x τ) • coframeS (I := I) (M := M) g x t e J from
@@ -551,13 +549,13 @@ theorem
         ∀ (i j : Fin n) (J : Fin t → Fin n),
           riemannianFiberNormSq (I := I) (M := M) g 0 t x
             (riemannOp (tensorCov (I := I) g 0 t) x (e i) (e j)
-              (dualTensorFrameS (I := I) (M := M) g x t e J)) ≤ K := by
+              (dualTensorFrameRS g x 0 t e default J)) ≤ K := by
   obtain ⟨Kbase, hKbase, hKb⟩ :=
     exists_uniform_riemannOp_LeviCivita_gNorm_bound (g := g)
   refine ⟨(Module.finrank ℝ E : ℝ) ^ t * ((t : ℝ) * Real.sqrt Kbase) ^ 2, ?_, ?_⟩
   · exact mul_nonneg (pow_nonneg (Nat.cast_nonneg _) _) (sq_nonneg _)
   intro x n e horth i j J
-  exact riemannianFiberNormSq_riemannOp_tensorCov_dualTensorFrameS_le (I := I) (M := M) g t x
+  exact riemannianFiberNormSq_riemannOp_tensorCov_coframe_le (I := I) (M := M) g t x
     e i j J Kbase hKbase (fun a b c => hKb x a b c) horth
 
 end Curvature

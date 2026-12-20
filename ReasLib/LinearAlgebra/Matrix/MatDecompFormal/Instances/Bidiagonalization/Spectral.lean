@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Wanli Ma. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
+Source: https://github.com/wl-ma/MatDecompFormal
 -/
 import ReasLib.Analysis.Matrix.OrthonormalBasis
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Bidiagonalization.Existence
@@ -308,7 +309,7 @@ lemma realBidiagonalizationLeftBasis_head_col_zero_of_head_eq_positive
       rw [← hhead]
     _ = 0 := by
       have hdot : ⇑(b i) ⬝ᵥ ⇑(b leftHead) = 0 := by
-        simpa only [star_trivial, if_neg hi] using
+        simpa only [star_trivial, ite_eq_right hi] using
           star_dotProduct_orthonormalBasis_apply b i leftHead
       rw [hdot, mul_zero]
 
@@ -324,7 +325,7 @@ lemma realBidiagonalizationLeftHeadVectorOfPositive_singleton_orthonormal
   rw [orthonormal_iff_ite]
   intro i j
   have hij : i = j := Subtype.ext (i.2.trans j.2.symm)
-  rw [if_pos hij]
+  rw [ite_eq_left hij]
   change
     inner ℝ (realBidiagonalizationLeftHeadVectorOfPositive A rightHead)
       (realBidiagonalizationLeftHeadVectorOfPositive A rightHead) = 1

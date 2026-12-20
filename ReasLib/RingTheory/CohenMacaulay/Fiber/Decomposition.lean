@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -177,9 +179,13 @@ variable [Algebra.FiniteType R S]
 variable (D : Algebra.CohenMacaulayFiber.Decomposition R S)
 variable (d : D.dimensions) (p : PrimeSpectrum R)
 
+#guard_msgs(drop info) in
 #synth Algebra.FinitePresentation R (S ⧸ D.ideal d)
+#guard_msgs(drop info) in
 #synth Module.Flat R (S ⧸ D.ideal d)
+#guard_msgs(drop info) in
 #synth CohenMacaulayRing (p.asIdeal.Fiber (S ⧸ D.ideal d))
+#guard_msgs(drop info) in
 #synth EquidimensionalSpace (PrimeSpectrum (p.asIdeal.Fiber (S ⧸ D.ideal d)))
 
 end

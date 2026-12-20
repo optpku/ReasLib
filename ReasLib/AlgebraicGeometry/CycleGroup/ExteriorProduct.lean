@@ -2,18 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Basic
-public import ReasLib.AlgebraicGeometry.CycleGroup.Total
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.PointClosure
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType.Product
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
-public import ReasLib.AlgebraicGeometry.Scheme.UniversallyCatenary.Affine
-public import ReasLib.RingTheory.Catenary.Field
+public import ReasLib.RingTheory.Catenary.Universally
 
 /-!
 # Exterior products of cycles over a field

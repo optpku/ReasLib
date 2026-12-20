@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,9 +10,9 @@ module
 public import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import ReasLib.LinearAlgebra.Matrix.Conjugation
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
+import ReasLib.Analysis.Matrix.OrderedSpectrum
 
 /-!
 # Eigenvalue interlacing for rank-one updates
@@ -19,7 +20,7 @@ import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
 A real symmetric matrix `A` remains symmetric after the update
 `A + σ uuᵀ`. The sign of `σ` determines the direction of monotonicity,
 and adjacent ordered eigenvalues give the other side of the interlacing
-bounds. In an eigenbasis the update becomes a diagonal matrix plus an
+bounds through the rank of the perturbation. In an eigenbasis the update becomes a diagonal matrix plus an
 outer product, with the same characteristic polynomial as the update
 in the original basis.
 
@@ -95,15 +96,6 @@ private theorem eigenbasisRankOneUpdateModel
   rw [Matrix.mul_add, Matrix.add_mul]
   rw [hDiag, hUpdate]
 
-/-- Conjugation by a real unitary matrix preserves the characteristic polynomial. -/
-private theorem explicitStarUnitaryConjCharpoly
-    {n : Type*} [Fintype n] [DecidableEq n] (Q : Matrix.unitaryGroup n ℝ)
-    (M : Matrix n n ℝ) :
-    ((star (Q : Matrix n n ℝ)) * M * Q).charpoly = M.charpoly := by
-  -- Cycle the unitary factor to the front, then cancel the identity `Q * star Q = 1`.
-  rw [Matrix.charpoly_mul_comm, ← mul_assoc, ← Unitary.coe_star, Unitary.coe_mul_star_self,
-    one_mul]
-
 /-- The explicit eigenbasis model has the same characteristic
 polynomial as the original rank-one update. -/
 private theorem eigenbasisRankOneUpdateCharpoly
@@ -115,21 +107,8 @@ private theorem eigenbasisRankOneUpdateCharpoly
             Matrix.vecMulVec
               ((star (hA.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ)) *ᵥ u)
               ((star (hA.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ)) *ᵥ u)).charpoly := by
-  -- Transport the characteristic polynomial across the explicit unitary conjugation first.
-  calc
-    (A + σ • Matrix.vecMulVec u u).charpoly =
-        ((star (hA.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ)) *
-          (A + σ • Matrix.vecMulVec u u) * hA.eigenvectorUnitary).charpoly := by
-      symm
-      exact explicitStarUnitaryConjCharpoly hA.eigenvectorUnitary (A + σ • Matrix.vecMulVec u u)
-    _ =
-        (Matrix.diagonal hA.eigenvalues +
-          σ •
-            Matrix.vecMulVec
-              ((star (hA.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ)) *ᵥ u)
-              ((star (hA.eigenvectorUnitary : Matrix (Fin n) (Fin n) ℝ)) *ᵥ u)).charpoly := by
-      -- Then rewrite the conjugated matrix into the diagonal-plus-rank-one model.
-      rw [eigenbasisRankOneUpdateModel (hA := hA) (σ := σ) (u := u)]
+  rw [← eigenbasisRankOneUpdateModel (hA := hA) (σ := σ) (u := u)]
+  exact (Matrix.charpoly_conj_of_mul_eq_one (Unitary.coe_mul_star_self hA.eigenvectorUnitary)).symm
 
 /-- Reindexing a diagonal-plus-rank-one model permutes both
 the diagonal data and the update vector in the expected way. -/
@@ -197,55 +176,6 @@ private theorem orderedEigenbasisRankOneUpdateCharpoly
         (Matrix.diagonal hA.eigenvalues₀ + σ • Matrix.vecMulVec w w).charpoly := by
       rw [Matrix.charpoly_reindex]
 
-/-- Real Hermitian matrices with the same characteristic
-polynomial have the same ordered eigenvalue list. -/
-private theorem orderedEigenvalues₀_list_eq_of_charpoly_eq
-    {m k : Type*} [Fintype m] [Fintype k] [DecidableEq m] [DecidableEq k]
-    {B : Matrix m m ℝ} {C : Matrix k k ℝ}
-    (hB : B.IsHermitian) (hC : C.IsHermitian) (hChar : B.charpoly = C.charpoly) :
-    List.ofFn hB.eigenvalues₀ = List.ofFn hC.eigenvalues₀ := by
-  -- Compare the sorted real roots of the shared characteristic polynomial.
-  rw [← hB.sort_roots_charpoly_eq_eigenvalues₀,
-    ← hC.sort_roots_charpoly_eq_eigenvalues₀, hChar]
-
-/-- The ordered diagonal-plus-rank-one model is Hermitian. -/
-private theorem diagonalAddSmulVecMulVec_isHermitian
-    {m : Type*} [Fintype m] [DecidableEq m] (d : m → ℝ) (σ : ℝ) (w : m → ℝ) :
-    (Matrix.diagonal d + σ • Matrix.vecMulVec w w).IsHermitian := by
-  -- The diagonal part is Hermitian, and the rank-one self-update preserves Hermitianity.
-  simpa using (Matrix.isHermitian_diagonal (v := d)).add_smul_vecMulVec_self σ w
-
-/-- A nonnegative scalar multiple of `Matrix.vecMulVec u u`
-is positive semidefinite. -/
-private theorem rankOneSelfUpdatePosSemidef
-    {n : Type*} [Finite n] {σ : ℝ} (hσ : 0 ≤ σ) (u : n → ℝ) :
-    (σ • Matrix.vecMulVec u u).PosSemidef := by
-  -- Start from the standard positivity of a rank-one self outer product.
-  have hRankOne : (Matrix.vecMulVec u u).PosSemidef := by
-    simpa using (Matrix.posSemidef_vecMulVec_self_star u)
-  -- Positive semidefiniteness is preserved by nonnegative scalar multiplication.
-  simpa using hRankOne.smul hσ
-
-/-- A nonnegative rank-one self-update is nonnegative in the
-Loewner order on real matrices. -/
-private theorem rankOneSelfUpdate_nonneg
-    {n : Type*} [Finite n] {σ : ℝ} (hσ : 0 ≤ σ) (u : n → ℝ) :
-    0 ≤ σ • Matrix.vecMulVec u u := by
-  -- Repackage positive semidefiniteness as matrix nonnegativity for later order comparisons.
-  exact (rankOneSelfUpdatePosSemidef hσ u).nonneg
-
-/-- Adding a nonnegative rank-one self-update increases a
-real matrix in the Loewner order. -/
-private theorem le_add_rankOneSelfUpdate
-    {n : Type*} [Finite n] (A : Matrix n n ℝ) {σ : ℝ} (hσ : 0 ≤ σ)
-    (u : n → ℝ) :
-    A ≤ A + σ • Matrix.vecMulVec u u := by
-  -- The difference between the updated matrix and the original matrix is exactly the update term.
-  rw [Matrix.le_iff]
-  simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
-    rankOneSelfUpdatePosSemidef hσ u
-
-
 variable {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}
 variable (hA : A.IsHermitian) (u : Fin n → ℝ) {σ : ℝ}
 
@@ -256,16 +186,9 @@ theorem eigenvalues₀_le_rankOneUpdate_of_pos
     hA.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i) ≤
       (hA.add_smul_vecMulVec_self σ u).eigenvalues₀
         (Fin.cast (Fintype.card_fin n).symm i) := by
-  refine LinearMap.IsSymmetric.eigenvalues_le_of_quadraticForm_le_on_submodule
-    (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA)
-    (Matrix.isSymmetric_toEuclideanLin_iff.mpr (hA.add_smul_vecMulVec_self σ u))
-    finrank_euclideanSpace ⊤ _ _ (by simp) ?_
-  intro x _
-  simp only [EuclideanSpace.inner_eq_star_dotProduct, Matrix.ofLp_toLpLin, Matrix.toLin'_apply,
-    Matrix.add_mulVec, add_dotProduct]
-  apply le_add_of_nonneg_right
-  rw [dotProduct_comm]
-  exact (rankOneSelfUpdatePosSemidef hσ.le u).dotProduct_mulVec_nonneg _
+  refine hA.eigenvalues₀_le_of_sub_posSemidef (hA.add_smul_vecMulVec_self σ u) ?_ _
+  rw [add_sub_cancel_left]
+  simpa using (Matrix.posSemidef_vecMulVec_self_star u).smul hσ.le
 
 /-- If `σ < 0`, then each ordered eigenvalue of
 `A + σ • Matrix.vecMulVec u u` is bounded above by the corresponding ordered eigenvalue of `A`. -/
@@ -273,16 +196,10 @@ theorem rankOneUpdate_eigenvalues₀_le_of_neg
     (hσ : σ < 0) (i : Fin n) :
     (hA.add_smul_vecMulVec_self σ u).eigenvalues₀
         (Fin.cast (Fintype.card_fin n).symm i) ≤
-      hA.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i) :=
-    by
-  -- Rewrite the original matrix as a positive update of the negatively updated matrix.
-  have hPos : 0 < -σ := by linarith
-  have hStep :=
-    eigenvalues₀_le_rankOneUpdate_of_pos
-      (hA := hA.add_smul_vecMulVec_self σ u) (u := u) (σ := -σ) hPos i
-  -- The second update cancels the first one, so the comparison is with `A` again.
-  simpa [show A + σ • Matrix.vecMulVec u u + (-σ) • Matrix.vecMulVec u u = A by
-    rw [add_assoc, ← add_smul, add_neg_cancel, zero_smul, add_zero]] using hStep
+      hA.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i) := by
+  refine (hA.add_smul_vecMulVec_self σ u).eigenvalues₀_le_of_sub_posSemidef hA ?_ _
+  rw [sub_add_eq_sub_sub, sub_self, zero_sub, ← neg_smul]
+  simpa using (Matrix.posSemidef_vecMulVec_self_star u).smul (neg_nonneg.mpr hσ.le)
 
 end
 
@@ -361,26 +278,6 @@ private theorem charpoly_lastCoordinateUpdate
 variable {n : ℕ} {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
 variable (hA : A.IsHermitian) (u : Fin (n + 1) → ℝ) {σ : ℝ}
 
-/-- On `Fin (n + 1)`, the public `eigenvalues` indexing
-is the ordered `eigenvalues₀` list reindexed by the hidden cardinality equivalence. -/
-private theorem eigenvalues_eq_eigenvalues₀_reindex
-    {n : ℕ} {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ} (hA : A.IsHermitian)
-    (i : Fin (n + 1)) :
-    hA.eigenvalues i =
-      hA.eigenvalues₀ ((Fintype.equivOfCardEq (Fintype.card_fin _)).symm i) := by
-  -- Expose the hidden reindexing once so later work can separate ordered and public indices.
-  rfl
-
-/-- In the ordered `eigenvalues₀` indexing on
-`Fin (n + 1)`, the predecessor position `Fin.castSucc i` comes before the successor position
-`i.succ`. -/
-private theorem orderedIndexCastSucc_le_orderedIndexSucc
-    {n : ℕ} (i : Fin n) :
-    Fin.cast (Fintype.card_fin (n + 1)).symm (Fin.castSucc i) ≤
-      Fin.cast (Fintype.card_fin (n + 1)).symm i.succ := by
-  -- This is the exact index comparison needed to invoke `eigenvalues₀_antitone`.
-  simpa using Fin.castSucc_le_succ i
-
 /-- If `0 < σ`, then every nonterminal ordered eigenvalue of
 `A + σ • Matrix.vecMulVec u u` is bounded above by the preceding ordered eigenvalue of `A`. -/
 theorem rankOneUpdate_eigenvalues₀_succ_le_of_pos
@@ -389,26 +286,11 @@ theorem rankOneUpdate_eigenvalues₀_succ_le_of_pos
         (Fin.cast (Fintype.card_fin (n + 1)).symm i.succ) ≤
       hA.eigenvalues₀
         (Fin.cast (Fintype.card_fin (n + 1)).symm (Fin.castSucc i)) := by
-  -- On the kernel of the update functional, the operators agree for every scalar.
-  clear hσ
-  let f : EuclideanSpace ℝ (Fin (n + 1)) →ₗ[ℝ] ℝ :=
-    (dotProductBilin ℝ ℝ u).comp (WithLp.linearEquiv 2 ℝ _).toLinearMap
-  have hdim := f.finrank_range_add_finrank_ker
-  rw [finrank_euclideanSpace] at hdim
-  have hrange : Module.finrank ℝ (LinearMap.range f) ≤ 1 := by
-    simpa using (LinearMap.range f).finrank_le
-  refine LinearMap.IsSymmetric.eigenvalues_le_of_quadraticForm_le_on_submodule
-    (Matrix.isSymmetric_toEuclideanLin_iff.mpr (hA.add_smul_vecMulVec_self σ u))
-    (Matrix.isSymmetric_toEuclideanLin_iff.mpr hA)
-    finrank_euclideanSpace (LinearMap.ker f) _ _ ?_ ?_
-  · change Fintype.card (Fin (n + 1)) + i.val ≤
-      Module.finrank ℝ (LinearMap.ker f) + (i.val + 1)
-    omega
-  · intro x hx
-    have hzero : dotProduct u (WithLp.ofLp x) = 0 := LinearMap.mem_ker.mp hx
-    simp only [EuclideanSpace.inner_eq_star_dotProduct, Matrix.ofLp_toLpLin, Matrix.toLin'_apply,
-      Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.vecMulVec_mulVec,
-      hzero, MulOpposite.op_zero, zero_smul, smul_zero, add_zero, le_refl]
+  refine (hA.add_smul_vecMulVec_self σ u).eigenvalues₀_le_of_rank_sub_le hA _ _ ?_
+  rw [add_sub_cancel_left, Matrix.rank_smul_of_mem_nonZeroDivisors _
+    (mem_nonZeroDivisors_of_ne_zero hσ.ne')]
+  exact (Nat.add_le_add_right (Matrix.rank_vecMulVec_le u u) i.val).trans
+    (Nat.add_comm 1 i.val).le
 
 /-- If `σ < 0`, then every nonterminal ordered eigenvalue of `A` is
 bounded above by the preceding ordered eigenvalue of `A + σ • Matrix.vecMulVec u u`. -/
@@ -417,16 +299,12 @@ theorem eigenvalues₀_succ_le_rankOneUpdate_of_neg
     hA.eigenvalues₀
         (Fin.cast (Fintype.card_fin (n + 1)).symm i.succ) ≤
       (hA.add_smul_vecMulVec_self σ u).eigenvalues₀
-        (Fin.cast (Fintype.card_fin (n + 1)).symm (Fin.castSucc i)) :=
-    by
-  -- Rewrite the original matrix as a positive update of the negatively updated matrix.
-  have hPos : 0 < -σ := by linarith
-  have hStep :=
-    rankOneUpdate_eigenvalues₀_succ_le_of_pos
-      (hA := hA.add_smul_vecMulVec_self σ u) (u := u) (σ := -σ) hPos i
-  -- The second update cancels the first one, leaving the original Hermitian matrix.
-  simpa [show A + σ • Matrix.vecMulVec u u + (-σ) • Matrix.vecMulVec u u = A by
-    rw [add_assoc, ← add_smul, add_neg_cancel, zero_smul, add_zero]] using hStep
+        (Fin.cast (Fintype.card_fin (n + 1)).symm (Fin.castSucc i)) := by
+  refine hA.eigenvalues₀_le_of_rank_sub_le (hA.add_smul_vecMulVec_self σ u) _ _ ?_
+  rw [sub_add_eq_sub_sub, sub_self, zero_sub, ← neg_smul,
+    Matrix.rank_smul_of_mem_nonZeroDivisors _ (mem_nonZeroDivisors_of_ne_zero (neg_ne_zero.mpr hσ.ne))]
+  exact (Nat.add_le_add_right (Matrix.rank_vecMulVec_le u u) i.val).trans
+    (Nat.add_comm 1 i.val).le
 
 end
 

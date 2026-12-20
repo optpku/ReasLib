@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +11,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
-# Product integrals and Fubini on the real plane
+# Product integrals, skew products and Fubini on the real plane
 
 For a measurable nonnegative integrand, a pushforward on the right factor of a
 product measure can be replaced by composition with the map in the second
@@ -30,6 +32,56 @@ absolute value.
 open scoped ENNReal
 
 namespace MeasureTheory
+
+section SkewProduct
+
+variable {Z W Y F : Type*} [MeasurableSpace Z] [MeasurableSpace W] [MeasurableSpace Y]
+  {μ : Measure Z} {ν : Measure W} [SFinite μ] [SFinite ν]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- Fubini along a map carrying a product measure to the target measure. -/
+lemma MeasurePreserving.fubini {ρ : Measure Y} {T : W × Z → Y} {f : Y → F}
+    (m : MeasurePreserving T (ν.prod μ) ρ) (h : Integrable f ρ) :
+    Integrable (f ∘ T) (ν.prod μ) ∧
+      ∫ k, ∫ g, f (T (k, g)) ∂μ ∂ν = ∫ y, f y ∂ρ := by
+  have hi := (m.integrable_comp h.1).mpr h
+  refine ⟨hi, (integral_prod _ hi).symm.trans ?_⟩
+  rw [← m.map_eq, integral_map m.measurable.aemeasurable (by rw [m.map_eq]; exact h.1)]
+  rfl
+
+/-- A family of measure-preserving maps on the second factor can be applied
+under the integral before reversing the order of integration. -/
+theorem integral_comp_skewProduct {T : W → Z → Z}
+    (ht : Measurable (Function.uncurry T)) (h : ∀ᵐ k ∂ν, μ.map (T k) = μ)
+    {f : W × Z → F} (hf : Integrable f (ν.prod μ)) :
+    Integrable (fun g => ∫ k, f (k, T k g) ∂ν) μ ∧
+      (∫ g, ∫ k, f (k, T k g) ∂ν ∂μ) = ∫ k, ∫ g, f (k, g) ∂μ ∂ν := by
+  have hm := ((MeasurePreserving.id ν).skew_product ht h).comp μ.measurePreserving_swap
+  obtain ⟨hi, he⟩ := hm.fubini hf
+  exact ⟨hi.integral_prod_left, he.trans (integral_prod _ hf)⟩
+
+/-- Averaging an integrable function over a probability family of symmetries
+preserves its integral. No action law on the parameters is required. -/
+theorem Integrable.integral_eq_of_average [CompleteSpace F] [IsProbabilityMeasure ν] {T : W → Z → Z}
+    {f g : Z → F} (hf : Integrable f μ) (ht : Measurable (Function.uncurry T))
+    (h : ∀ᵐ k ∂ν, μ.map (T k) = μ)
+    (hg : ∀ᵐ z ∂μ, ∫ k, f (T k z) ∂ν = g z) :
+    ∫ z, f z ∂μ = ∫ z, g z ∂μ := by
+  refine Eq.trans ?_ (integral_congr_ae hg)
+  simpa [integral_const, Measure.real] using (integral_comp_skewProduct ht h (hf.comp_snd ν)).2.symm
+
+/-- A nonnegative function dominated by an average over measure-preserving
+transformations has at most the integral of the original function. -/
+theorem Integrable.integral_le_of_le_average [IsProbabilityMeasure ν] {T : W → Z → Z}
+    {f g : Z → ℝ} (hf : Integrable f μ) (ht : Measurable (Function.uncurry T))
+    (h : ∀ᵐ k ∂ν, μ.map (T k) = μ) (h0 : 0 ≤ᵐ[μ] g)
+    (hg : ∀ᵐ z ∂μ, g z ≤ ∫ k, f (T k z) ∂ν) :
+    ∫ z, g z ∂μ ≤ ∫ z, f z ∂μ := by
+  obtain ⟨hi, he⟩ := integral_comp_skewProduct ht h (hf.comp_snd ν)
+  refine (integral_mono_of_nonneg h0 hi hg).trans_eq ?_
+  simpa [integral_const, Measure.real] using he
+
+end SkewProduct
 
 /-- Pulling a measurable nonnegative integrand back along the right coordinate
 preserves its lower integral against the corresponding product measures. Only the

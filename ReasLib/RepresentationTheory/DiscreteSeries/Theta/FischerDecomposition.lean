@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.GLn.SchurModule.Nabla
 import ReasLib.RepresentationTheory.DiscreteSeries.Theta.OscillatorDefs
 import ReasLib.RepresentationTheory.DiscreteSeries.Rigidity.HighestVectors
@@ -98,7 +103,7 @@ lemma fockLaplacian_eq_zero_of_isKHighest (W : l.IsKHighest T.oscRows ν P) (H :
     (T.oscRows.E x z P) + ite (z = a) (T.fockLaplacian x b P) 0 - ite (b = x) (T.fockLaplacian a z
     P) 0 := by simp +contextual [oscRows, h, glOp, canonical_commutation, -raiseOp, -lowerOp,
     -zsmul_eq_mul, apply_ite (raiseOp ..), apply_ite (lowerOp ..), sum_comm (t := univ)]; abel
-  Prod.forall'.1 (Finite.int_weight_induction (fun i ↦ l i.2 - l i.1) fun i m o ↦
+  Prod.forall'.1 (Finite.inductionOnWeight (fun i ↦ l i.2 - l i.1) fun i m o ↦
     H _ _ o (by simp_all [add_smul, sub_smul, -fockLaplacian, -H]; grind))
 
 lemma mapsTo_perpInDegree (h : ε a = ε b) (S : N ≤ G.comap (T.oscRows.E b a)) :

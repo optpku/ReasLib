@@ -1,8 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseCometricMultiplier
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.CometricSlotPairing
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParsevalFrameField
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqComponent tensorInnerPointwise tensorInnerPointwise_eq_sum_componentS_mul)
@@ -12,9 +18,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -36,7 +40,6 @@ variable
       [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem tensorL2Inner_slotΛ_le
@@ -87,7 +90,6 @@ theorem tensorL2Inner_gInvDiffSlot_le
     (fun x => ?_) hWS_int hWW_int
   exact tensorInnerPointwise_gInvDiffSlot_le g₀ g₁ h htie hδ_lt hδ_nn hδ s x (W x)
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem neg_gInvDiffSlot_le
@@ -116,7 +118,6 @@ theorem neg_gInvDiffSlot_le
     (fun x => -TensorRSSpace.toModel (gInvDiffSlotApplied (I := I) g₀ g₁ s x (W x)))
     (fun x => ?_) hWS_int hWW_int
   exact negDiffSlot_point_le g₀ g₁ h htie hδ_lt hδ_nn hδ s x (W x)
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in

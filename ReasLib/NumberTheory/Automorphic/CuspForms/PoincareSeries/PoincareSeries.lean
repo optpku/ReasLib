@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.BesselExistence
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.AmplitudeSums
 import ReasLib.RepresentationTheory.Weil.Seesaw.GradingsOfY

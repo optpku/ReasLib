@@ -2,11 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.RingTheory.Etale.Weakly.MaximalSubalgebra.Functoriality
+public import Mathlib.Algebra.Category.CommAlgCat.Basic
+public import Mathlib.Algebra.Algebra.Subalgebra.Pi
+public import ReasLib.RingTheory.Etale.Weakly.MaximalSubalgebra
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

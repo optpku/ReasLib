@@ -1,10 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartLeviCivitaParallelExtend
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -14,7 +19,6 @@ open scoped Manifold Topology ContDiff Matrix
 namespace DifferentialGeometry
 namespace PDE
 namespace DeTurck
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -429,6 +433,48 @@ theorem deTurckVF_apply_eq_chartDeTurckVFComp_sum
   rw [← deTurckChartLocal_eq_deTurckFun (I := I) g g' α hxα_base]
   exact deTurckChartLocal_eq_chartDeTurckVFComp_sum (I := I) g g' α hx
 
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+lemma deTurckVF_trivSnd_eq_chartModelBasis_sum
+    (g g_bg : SmoothRiemannianMetric I M) (α : M)
+    {x : M} (hx : x ∈ chartLeviCivitaGoodSet (I := I) α) :
+    (trivializationAt E (TangentSpace I) α
+        ⟨x, (deTurckVF (I := I) g g_bg :
+          Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x⟩).2
+      = ∑ p : Fin (Module.finrank ℝ E),
+          DeTurckLinearization.chartDeTurckVFComp (I := I) g g_bg α p (extChartAt I α x) •
+            (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p := by
+  classical
+  have hbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
+    chartLeviCivitaGoodSet_mem_baseSet (I := I) hx
+  set L : TangentSpace I x ≃L[ℝ] E :=
+    (trivializationAt E (TangentSpace I) α).continuousLinearEquivAt ℝ x hbase with hL
+  have hL_apply : ∀ v : TangentSpace I x,
+      (trivializationAt E (TangentSpace I) α ⟨x, v⟩).2 = L v := fun _ => rfl
+  rw [deTurckVF_apply_eq_chartDeTurckVFComp_sum (I := I) g g_bg α hx]
+  rw [hL_apply, map_sum]
+  refine Finset.sum_congr rfl (fun p _ => ?_)
+  rw [map_smul]
+  congr 1
+  rw [← hL_apply (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x)]
+  exact DifferentialGeometry.Tensor.Coordinates.trivializationAt_chartBasisVec_snd (I := I) α p hbase
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+lemma connectionDifference_chartBasis_pair_eq_sum_self
+    (gA gB : SmoothRiemannianMetric I M) (x : M)
+    (j k : Fin (Module.finrank ℝ E)) :
+    connectionDifference (I := I) gA gB x
+        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)
+        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) =
+      ∑ p : Fin (Module.finrank ℝ E),
+        (DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gA x k j p
+            (extChartAt I x x) -
+          DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I) gB x k j p
+            (extChartAt I x x)) •
+          DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x p := by
+  simpa only [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center] using
+    connectionDifference_chartBasis_pair_eq_sum gA gB x
+      (self_mem_chartLeviCivitaGoodSet (I := I) (α := x)) j k
+
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem deTurckVF_apply_eq_chartDeTurckVFComp_sum_self
@@ -440,7 +486,7 @@ theorem deTurckVF_apply_eq_chartDeTurckVFComp_sum_self
           (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) p := by
   rw [deTurckVF_apply_eq_chartDeTurckVFComp_sum (I := I) g g' x
     (self_mem_chartLeviCivitaGoodSet (I := I) (α := x))]
-  exact Finset.sum_congr rfl (fun p _ ↦ congrArg _ (chartBasisVecFiber_self (I := I) x p))
+  exact Finset.sum_congr rfl (fun p _ ↦ congrArg _ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x p))
 
 end DeTurck
 end PDE

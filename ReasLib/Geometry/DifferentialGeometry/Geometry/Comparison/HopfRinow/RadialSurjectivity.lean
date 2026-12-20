@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.CompactBall
@@ -90,14 +96,6 @@ private theorem p_mem_radialMinSet [T2Space (TangentBundle I M)]
   rw [h0, Real.sqrt_zero, ENNReal.ofReal_zero, riemannianEDist_self]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [I.Boundaryless] [RiemannianBundle (fun x : M => TangentSpace I x)] in
-private lemma gInner_self_nonneg (g : SmoothRiemannianMetric I M) (p : M)
-    (v : TangentSpace I p) : 0 ≤ g.inner p v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · subst hv; simp
-  · exact (g.pos p v hv).le
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in
 private lemma continuous_gInner_self (g : SmoothRiemannianMetric I M) (p : M) :
     Continuous (fun v : TangentSpace I p => g.inner p v v) :=
@@ -135,7 +133,7 @@ private lemma isBounded_gBall (g : SmoothRiemannianMetric I M) (p : M)
     rw [isBounded_iff_forall_norm_le]
     refine ⟨(R + 1) * r, fun v hv => ?_⟩
     have hsqrt : Real.sqrt (g.inner p v v) ≤ R := hv
-    have hnonneg : 0 ≤ g.inner p v v := gInner_self_nonneg (I := I) g p v
+    have hnonneg : 0 ≤ g.inner p v v := DifferentialGeometry.metric_inner_self_nonneg (I := I) g p v
     have hgvv : g.inner p v v ≤ R ^ 2 := by
       nlinarith [Real.sq_sqrt hnonneg, Real.sqrt_nonneg (g.inner p v v), hsqrt]
     have hRpos : (0 : ℝ) < R + 1 := by linarith
@@ -343,7 +341,7 @@ private theorem sphere_jump_raw
     have hgvz : g.inner x (show TangentSpace I x from vz)
         (show TangentSpace I x from vz) = δ ^ 2 := by
       have hsquare := Real.sq_sqrt
-        (gInner_self_nonneg (I := I) g x (show TangentSpace I x from vz))
+        (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x (show TangentSpace I x from vz))
       rw [hvz_norm] at hsquare
       linarith
     have hwz_unit : g.inner x wz wz = 1 := by

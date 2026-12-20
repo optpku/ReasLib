@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/ExpNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.EffectiveProfiles
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Names
@@ -10,12 +14,12 @@ open scoped BigOperators ContDiff Topology
 open Filter
 
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 lemma rat_sum_range {A : Type*} [Primcodable A] {f : A → ℕ → ℚ}
     (hf : Computable₂ f) : Computable₂ (fun a n => ∑ i ∈ Finset.range n, f a i) := by
   have hs : Computable₂ (fun a : A => fun z : ℕ × ℚ => z.2 + f a z.1) :=
-    Arithmetic.rat_add.to_comp.comp (Computable.snd.comp Computable.snd)
+    Primrec.rat_add.to_comp.comp (Computable.snd.comp Computable.snd)
       (hf.comp Computable.fst (Computable.fst.comp Computable.snd))
   have h := Computable.nat_rec (Computable.snd : Computable (fun z : A × ℕ => z.2))
     (Computable.const (0 : ℚ))
@@ -36,18 +40,18 @@ lemma exp_named : Named (fun q : ℚ => Real.exp (q : ℝ)) := by
   let N (z : ℚ × ℕ) : ℕ := 2 * z.1.num.natAbs + z.2 + 1
   have hN : Computable N := (Primrec.nat_add.comp
     (Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.const 2)
-      (Primrec.int_natAbs.comp (Arithmetic.rat_num.comp Primrec.fst))) Primrec.snd)
+      (Primrec.int_natAbs.comp (Primrec.rat_num.comp Primrec.fst))) Primrec.snd)
     (Primrec.const 1)).to_comp
   let a (z : ℚ × ℕ) : ℚ := ∑ i ∈ Finset.range (N z), z.1 ^ i / i.factorial
   let err (z : ℚ × ℕ) : ℚ := |z.1| ^ N z / (N z).factorial * 2
   have ht : Computable₂ (fun q : ℚ => fun i : ℕ => q ^ i / i.factorial) :=
-    Arithmetic.rat_div.to_comp.comp Arithmetic.rat_pow.to_comp
-      (Arithmetic.rat_natCast.to_comp.comp (Primrec.nat_factorial.to_comp.comp Computable.snd))
+    Primrec.rat_div.to_comp.comp Primrec.rat_pow.to_comp
+      (Primrec.rat_nat.to_comp.comp (Primrec.nat_factorial.to_comp.comp Computable.snd))
   have ha : Computable a := (rat_sum_range ht).comp Computable.fst hN
-  have he : Computable err := Arithmetic.rat_mul.to_comp.comp
-    (Arithmetic.rat_div.to_comp.comp
-      (Arithmetic.rat_pow.to_comp.comp (Arithmetic.rat_abs.to_comp.comp Computable.fst) hN)
-      (Arithmetic.rat_natCast.to_comp.comp (Primrec.nat_factorial.to_comp.comp hN))) (Computable.const 2)
+  have he : Computable err := Primrec.rat_mul.to_comp.comp
+    (Primrec.rat_div.to_comp.comp
+      (Primrec.rat_pow.to_comp.comp (Primrec.rat_abs.to_comp.comp Computable.fst) hN)
+      (Primrec.rat_nat.to_comp.comp (Primrec.nat_factorial.to_comp.comp hN))) (Computable.const 2)
   apply Named.of_certificate _ a err ha he
   · intro q n
     have hl : ‖(q : ℂ)‖ / (N (q,n)).succ ≤ 1 / 2 := by

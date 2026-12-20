@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Fock.CoefficientDecay
 import ReasLib.RepresentationTheory.DiscreteSeries.Holomorphic.NearMaximum
 
@@ -108,7 +113,7 @@ lemma firstMinimum_mul_le_hom {N} [NeZero N] (hd : ↑N ∈ differentIdeal ℤ (
     ← Nat.cast_mul], fun z _ o ↦ ?_
   choose Y hY hY' using S.exists_short_basis hd
   choose a b using (T.mem_and_norm_le_of_vecAtPoint _ S · (vecToMat (vecAtPoint _ z)) 1 (fun w ↦
-    l2_opNorm_le_of_apply ((archCoords _ z).norm_apply_le ⟨w, ·, ·⟩)) (by erw [one_smul,
+    Matrix.l2_opNorm_le_card_mul_of_apply ((archCoords _ z).norm_apply_le ⟨w, ·, ·⟩)) (by erw [one_smul,
     vecAtPoint_hom _ _ (vecToMat z), ratMap_mulVec_vecAtPoint]))
   have := S.firstMinimum_pos
   grw [firstMinimum_le (a _ (by simp_all [baseLattice]) (hY _)) (Function.ne_iff.1 fun H :
@@ -154,7 +159,7 @@ lemma norm_modKernel_sub_realInner_le [WeilData E] {a b γ γ' ψ ψ' 𝔪 g} (h
     (hasSum_sum (s := ⊤) fun t _ ↦ let φ := ω _ (G.onHom (g, h)) ∘ modDatum S T 𝔪 (traceChar t)
     hasSum_dataInner _ (φ (realPairWeil γ γ' (u, u') v)) (φ v)).mul_left
     (Fintype.card (Matrix n n' 𝔪.ResRing) : ℂ)⁻¹
-  simp [dataInner_omega_left, ω_ϱ, rep_apply_apply, dataInner_traceChar, finCoord, ← Finset.sum_mul,
+  simp [dataInner_omega_left, ω_ϱ, MonoidHom.apply_apply_eq_mul, dataInner_traceChar, finCoord, ← Finset.sum_mul,
     sum_addChar_trace_mul, Modulus.isPrimitive_primAddChar, ← ext_iff] at h4
   refine ((((hasSum_subtype_iff_of_support_subset ?_).2 (hasSum_ite_sub_hasSum h4
     0)).norm_le_of_bounded (p.hasSum.mul_left _) fun y ↦ .trans ?_ (norm_realInner_realHeisOp_le

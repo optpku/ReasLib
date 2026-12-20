@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Shimura.IntegralModel.NeatLevel
 import ReasLib.RepresentationTheory.LocalGL.Green.LabelIdempotents
 import ReasLib.NumberTheory.ComplexMultiplication.FormalGroup.FormalHeight
@@ -104,7 +109,7 @@ lemma isThetaLift_thetaKernel [CMType E] [WeilData E] [Fintype n] [Fintype n'] {
     Finsupp.mem_span_range_iff_exists_finsupp.1 (FiniteDimensional.mem_span_of_iInf_ker_le_ker
     (L := (_ ∘ₗ conjWeylRep κ e ·)) (highestVector_cyclic (g · |>.1) e t · ∘ by aesop))
   apply Exists.intro (∑ x ∈ _,
-    (strongIntegral _ (.mk <| (_ : ℂ) • _ ∘ₗ conjWeylRep κ ea ·⁻¹)).1); introv
+    (ContinuousLinearMap.strongIntegral _ (.mk <| (_ : ℂ) • _ ∘ₗ conjWeylRep κ ea ·⁻¹)).1); introv
   simp_rw [algFormCoeff_apply, Finsupp.sum, LinearMap.sum_apply, ← algFormCoeff_apply,
     Finset.mul_sum]
   rw [integral_finsetSum]; rcongr x
@@ -114,7 +119,7 @@ lemma isThetaLift_thetaKernel [CMType E] [WeilData E] [Fintype n] [Fintype n'] {
     ← map_smul])).choose_spec (pairThetaKer ..) W (isForm_ofAlgForm g φ)).2
   rw [Prod.mk_one_one, ThetaKernel.lift_omega_left,
     (exists_lift_ofAlgForm_eq_smul g k hκ hc).choose_spec K _ rfl] at this
-  erw [algFormCoeff_apply, strongIntegral_apply]
+  erw [algFormCoeff_apply, ContinuousLinearMap.strongIntegral_apply]
   simpa [realConv, algFormCoeff, ← mul_assoc, lift,
     mul_comm _ (r x)] using congr($this h); all_goals intros
   simpa using integrable_of_compactSpace
@@ -162,14 +167,14 @@ lemma seesaw_periods [WeilData E]
   have I o i := (pairThetaKer _ _ (a' o m') (a' o n')).swap.integrable_prod_weightFn (hf o i)
     (N o i) (h.1.form_mem_rapidFunctions (y o i))
   let L (v : ∀ _ _, _) := ContinuousLinearMap.pi fun o ↦ ∑ z ∈ W o, u o z •
-    let i := ι o z; strongIntegral (S.quotMeasure.prod S'.quotMeasure) (fun (g, x) ↦
+    let i := ι o z; ContinuousLinearMap.strongIntegral (S.quotMeasure.prod S'.quotMeasure) (fun (g, x) ↦
       ((N o i).weightFn g * y o i g) • (θ _).smulRight (f o i x) ∘L pairWeil T' S' (a' o m')
       (a' o n') ((N o i).groupMap g, x)) ∘L (integrated _).flip (v o z)
   replace H v G u : L v u ∈ ℂ ∙ c :=
     denseRange_polyVector.induction_on u ((closed_of_finiteDimensional
     _).preimage (L v).2) fun _ ↦ span_le (p := (ℂ ∙ c).comap ((L v).1 ∘ₗ polyVector _)).2 G (H ⟨⟩)
   simp_all [-integral_const_mul, L, periodPairing, subset_def, mem_span_singleton, funext_iff,
-    strongIntegral_apply, integral_prod, lift, ↓lift_mul_right, h'.isArrow_modDatum.2.coe_formLift,
+    ContinuousLinearMap.strongIntegral_apply, integral_prod, lift, ↓lift_mul_right, h'.isArrow_modDatum.2.coe_formLift,
     modDatum, ← Prod.mk_one_one, pairWeil_integrated, ← integral_const_mul (_ * _)]
   refine (H _ (fun p Q Ψ M β hM ↦ ?_) _).imp fun _ ↦ (· · |>.symm)
   choose β H using β; choose α e using h.exists_lift_eq_realConv Q

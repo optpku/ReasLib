@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Adelic.Cartan.ProjectiveModules
 import ReasLib.NumberTheory.ClassFieldTheory.GaloisCohomology.CyclicNorm
 import ReasLib.NumberTheory.ClassFieldTheory.Places.TameInertia

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.ConnectionBicontraction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
@@ -106,40 +112,10 @@ theorem exists_curvatureCoeff_riemannianFiberNormSq_le_of_metricPerturbationPath
   refine ⟨Λ, hΛ_nn, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' s hs x henv
   set δ₁ : ℝ := max δ₀ 0 with hδ₁_def
-  have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
-  have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
-    abs_convex_smallConstant_lt_one hδ_lt hδ'_lt hs
   set g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s with hg₁
-  have htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w +
-        ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s) y v w := by
-    intro y v w
-    rw [hg₁, metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ' hs_mem y v w]
-  have hδs_raw : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s))
-      (|1 - s| * δ' + |s| * δ) :=
-    convexPerturbation_gFibreOpBound_abs (I := I) g₀ T T' hδ hδ' s
-  obtain ⟨hs0, hs1⟩ := hs
-  have habs_eq : |1 - s| * δ' + |s| * δ = (1 - s) * δ' + s * δ := by
-    rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ 1 - s), abs_of_nonneg hs0]
-  have hsmall_le : (1 - s) * δ' + s * δ ≤ δ₁ := by
-    have h1 : (1 - s) * δ' ≤ (1 - s) * δ₀ :=
-      mul_le_mul_of_nonneg_left hδ'_le (by linarith)
-    have h2 : s * δ ≤ s * δ₀ :=
-      mul_le_mul_of_nonneg_left hδ_le hs0
-    have hδ₀_le : δ₀ ≤ δ₁ := le_max_left _ _
-    nlinarith [h1, h2, hδ₀_le]
-  have hδs : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s)) δ₁ := by
-    intro y v w
-    refine le_trans (hδs_raw y v w) ?_
-    have hsv : 0 ≤ Real.sqrt (g₀.inner y v v) := Real.sqrt_nonneg _
-    have hsw : 0 ≤ Real.sqrt (g₀.inner y w w) := Real.sqrt_nonneg _
-    have hprod : 0 ≤ Real.sqrt (g₀.inner y v v) * Real.sqrt (g₀.inner y w w) :=
-      mul_nonneg hsv hsw
-    have hle' : |1 - s| * δ' + |s| * δ ≤ δ₁ := by rw [habs_eq]; exact hsmall_le
-    nlinarith [hle', hprod]
+  obtain ⟨htie, h, hle⟩ :=
+    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_pointwise hδ₀ hδ_le hδ'_le hδ hδ' hs
+  have hδs := metricCauchySchwarzBound_mono g₀ _ (hle.trans (le_max_left δ₀ 0)) h
   exact hΛ g₁ (convexPerturbation (I := I) g₀ T T' s) (le_of_eq hδ₁_def) hδs htie x henv
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup

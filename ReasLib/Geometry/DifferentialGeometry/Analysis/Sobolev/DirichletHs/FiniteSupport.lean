@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.DirichletHs.Inclusion
 
 noncomputable section
@@ -67,30 +73,9 @@ open scoped Classical in
       (if j = i then (1 : ℝ) else 0) := rfl
 
 def finiteSupportSubmodule (g : SmoothRiemannianMetric (I_half n) M) (σ : ℝ) :
-    Submodule ℝ (DirichletHs g σ) where
-  carrier := {T | (Function.support T.coeff).Finite}
-  add_mem' := by
-    intro S T hS hT
-    refine Set.Finite.subset (hS.union hT) ?_
-    intro i hi
-    simp only [Function.mem_support, add_coeff, ne_eq] at hi
-    by_contra hcon
-    simp only [Set.mem_union, Function.mem_support, ne_eq, not_or,
-      not_not] at hcon
-    exact hi (by rw [hcon.1, hcon.2, add_zero])
-  zero_mem' := by
-    simp only [Set.mem_ofPred_eq, zero_coeff]
-    refine Set.finite_empty.subset ?_
-    intro i hi
-    simp only [Function.mem_support, ne_eq, not_true_eq_false] at hi
-  smul_mem' := by
-    intro c T hT
-    refine Set.Finite.subset hT ?_
-    intro i hi
-    simp only [Function.mem_support, smul_coeff, ne_eq] at hi
-    simp only [Function.mem_support, ne_eq]
-    intro hcon
-    exact hi (by rw [hcon, mul_zero])
+    Submodule ℝ (DirichletHs g σ) :=
+  (DirichletHs.coordinates (g := g) (σ := σ)).finiteSupport
+
 
 @[simp] lemma mem_finiteSupportSubmodule
     (T : DirichletHs g σ) :
@@ -103,30 +88,8 @@ theorem hasSum_smul_basisVec_of_finite
     T = ∑ i ∈ ((mem_finiteSupportSubmodule T).mp hT).toFinset,
       T.coeff i • basisVec g σ i := by
   classical
-  set hT' := (mem_finiteSupportSubmodule T).mp hT
-  refine DirichletHs.ext ?_
-  funext j
-  have h_sum : (∑ i ∈ hT'.toFinset,
-        T.coeff i • basisVec g σ i).coeff j =
-      ∑ i ∈ hT'.toFinset,
-        (if j = i then T.coeff i else 0) := by
-    induction hT'.toFinset using Finset.induction with
-    | empty => simp
-    | insert a t ha ih =>
-        rw [Finset.sum_insert ha, Finset.sum_insert ha, ← ih,
-          DirichletHs.add_coeff]
-        simp only [DirichletHs.smul_coeff, basisVec_coeff,
-          mul_ite, mul_one, mul_zero]
-  rw [h_sum]
-  rw [Finset.sum_eq_single j]
-  · simp
-  · intro i _ hij
-    simp [Ne.symm hij]
-  · intro hj
-    have hzero : T.coeff j = 0 := by
-      by_contra hne
-      exact hj (hT'.mem_toFinset.mpr (Function.mem_support.mpr hne))
-    simp [hzero]
+  exact (DirichletHs.coordinates (g := g) (σ := σ)).eq_sum_of_finiteSupport
+    (b := DirichletHs.basisVec g σ) (DirichletHs.basisVec_coeff g σ) T hT
 
 open scoped Classical in
 lemma rescaleEquivL2_smul_basisVec
@@ -137,39 +100,17 @@ lemma rescaleEquivL2_smul_basisVec
       lp.single 2 i
         (Real.sqrt (dirichletSobolevWeight i σ) *
           T.coeff i) := by
-  classical
-  apply lp.ext
-  funext j
-  rw [rescaleEquivL2_apply, lp.single_apply]
-  simp only [smul_coeff, basisVec_coeff]
-  by_cases h : j = i
-  · subst h; simp
-  · simp [h]
+  exact (DirichletHs.coordinates (g := g) (σ := σ)).rescale_smul_single
+    (b := DirichletHs.basisVec g σ) (DirichletHs.basisVec_coeff g σ) (T.coeff i) i
 
 theorem hasSum_smul_basisVec
     (T : DirichletHs g σ) :
     HasSum (fun i : DirichletLaplacianEigenIndex g =>
       T.coeff i • basisVec g σ i) T := by
   classical
-  rw [← ContinuousLinearEquiv.hasSum'
-    (e := (rescaleEquivL2
-      (g := g) (σ := σ)).toContinuousLinearEquiv)]
-  have h_l2 : HasSum
-      (fun i : DirichletLaplacianEigenIndex g =>
-        lp.single 2 i
-          (Real.sqrt (dirichletSobolevWeight i σ) *
-            T.coeff i))
-      (rescaleEquivL2
-        (g := g) (σ := σ) T) := by
-    have h := lp.hasSum_single (α := DirichletLaplacianEigenIndex g)
-      (E := fun _ => ℝ) (p := 2) (by norm_num)
-      (rescaleEquivL2
-        (g := g) (σ := σ) T)
-    refine h.congr_fun (fun i => ?_)
-    rw [rescaleEquivL2_apply]
-  refine h_l2.congr_fun (fun i => ?_)
-  rw [LinearIsometryEquiv.coe_toContinuousLinearEquiv,
-    rescaleEquivL2_smul_basisVec]
+  exact (DirichletHs.coordinates (g := g) (σ := σ)).hasSum_smul
+    (DirichletHs.norm_sq_eq_tsum) (b := DirichletHs.basisVec g σ)
+    (DirichletHs.basisVec_coeff g σ) T
 
 theorem mem_closure_finiteSupportSubmodule
     (T : DirichletHs g σ) :
@@ -177,17 +118,9 @@ theorem mem_closure_finiteSupportSubmodule
       (finiteSupportSubmodule g σ :
         Set (DirichletHs g σ)) := by
   classical
-  refine mem_closure_of_tendsto
-    (hasSum_smul_basisVec T) ?_
-  refine Filter.Eventually.of_forall (fun u => ?_)
-  refine Submodule.sum_mem _ (fun i _ => ?_)
-  refine Submodule.smul_mem _ _ ?_
-  rw [mem_finiteSupportSubmodule]
-  refine Set.Finite.subset (Set.finite_singleton i) ?_
-  intro j hj
-  simp only [Function.mem_support, basisVec_coeff, ne_eq,
-    ite_eq_right_iff, one_ne_zero, imp_false, not_not] at hj
-  simpa using hj
+  exact (DirichletHs.coordinates (g := g) (σ := σ)).dense_finiteSupport
+    (DirichletHs.norm_sq_eq_tsum) (b := DirichletHs.basisVec g σ)
+    (DirichletHs.basisVec_coeff g σ) T
 
 end DirichletHs
 

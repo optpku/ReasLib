@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.DualPair.TwoEdgesOnePair
 
 set_option autoImplicit false
@@ -76,14 +81,14 @@ omit [WeilData E] in
 lemma Grading.agreesWithT_mul_iff {w γ} (hγ : γ ∈ Y.besselGroup) (hw : Y.AgreesWithT Y' w) : ∀ δ,
   Y.AgreesWithT Y' (V'.ratCoordMatrix δ * (w * V.ratCoordMatrix γ)) ↔
   δ ∈ Y'.besselGroup := suffices ∀ {δ}, _ from (⟨fun h ↦ Y'.mem_besselGroup_iff_sub_one.2 fun b ↦
-    int_weight_induction (-Y'.gradeOf ·) fun k o p _ ↦ (Y.exists_gradeOf_succ_isUnit_stringMap _ k
+    inductionOnWeight (-Y'.gradeOf ·) fun k o p _ ↦ (Y.exists_gradeOf_succ_isUnit_stringMap _ k
     p).elim fun a ⟨_, t, e⟩ ↦ by rw [← t.mul_left_eq_zero, ← e (this (one_mem
     _)), ← mul_apply'] <;> simp <;> grind [by simpa using this (one_mem _) b a], @this ·⟩)
   by grind [→ hasDegreeGe_zero_of_mem_besselGroup, → hasDegreeGe_zero_mul_stringMap_mul_sub,
     Matrix.mul_apply, -sum_eq_zero]
 
 lemma Grading.hasDegreeGe_of_survives {w} (hw : Y.AgreesWithT Y' w) (H : Y.Survives Y' Y'.gradeOf
-  w) : HasDegreeGe Y'.gradeOf Y.gradeOf 0 (w - Y.stringMap Y') := int_weight_induction Y'.gradeOf
+  w) : HasDegreeGe Y'.gradeOf Y.gradeOf 0 (w - Y.stringMap Y') := inductionOnWeight Y'.gradeOf
   fun b m a l ↦ sub_eq_zero.2 (by_contra (· ((Y.exists_gradeOf_succ_isUnit_stringMap Y'
   (Y'.stringReversal b) (by grind)).elim fun i ⟨n, t, e⟩ ↦ by rw [← V.formAdjoint_formAdjoint _ w,
   Y'.formAdjoint_apply Y, ← (by simpa (disch := grind [Y.formAdjoint_apply Y']) [mul_apply', e,
@@ -98,7 +103,7 @@ lemma Grading.exists_agreesWithT : ∀ w ∈ ratMatrices .., Y.Survives Y' 0 w �
   rintro _ ⟨_, rfl⟩ H
   have L {x} (H : Y.Survives Y' 0 (map x toAdele)) : HasLeftInv (k := univ.filter (0 < Y.gradeOf ·))
       (x.submatrix id (↑)) := .of_ker_le_bot fun u hu ↦
-    funext (int_weight_induction (Y.gradeOf ·.1) (by
+    funext (inductionOnWeight (Y.gradeOf ·.1) (by
     simp [reindex_equiv Y.indexEquiv]
     by_contra! ⟨a, l, _⟩
     have e : x.map (↑) *ᵥ toAdele ∘ Finsupp.indicator _ (u ⟨·, ·⟩) = 0 := by
@@ -252,7 +257,7 @@ lemma constTerm_mul (o : γ ∈ Y.ratBessel ∧ δ ∈ V'.ratParabolic d ∨ γ 
     (Y.mem_unipotent.1 p), det_eq_one_of_hasDegreeGe_one U, zeroTerm_omega_of_inclMatrix _ H
     (g₀ := 1) (fun _ _ _ ↦ sub_self _) (U · · ∘ by simp) (det_ratCoordMatrix _)
     (by simpa using U.mul (d' := 0) (by simpa [HasDegreeGe, ← ext_iff] using congr($P.symm * D.i)))]
-  simp [L, ← t (homHeisOp (_ * _) _), pairWeil_homHeisOp, rep_apply_apply, ← Matrix.mul_assoc,
+  simp [L, ← t (homHeisOp (_ * _) _), pairWeil_homHeisOp, MonoidHom.apply_apply_eq_mul, ← Matrix.mul_assoc,
     ← map_mul, w.mul_assoc]
 
 lemma IsGeneric.unipotent_mul_constTerm (hP : Y.IsGeneric P) {u w} (hu : u ∈ Y.unipotent) (h₁ :
@@ -281,11 +286,11 @@ step). -/
 lemma isGeneric_unfoldStep (hP : Y.IsGeneric P) (hc : Y'.c = Y.c) :
   Y'.IsGeneric (Y.unfoldStep Y' α f P x) := by
   obtain ⟨_, _, _, U, D, _, _, L⟩ := hP.1, Y.exists_splitting_constTerm Y'.gradeOf_stringReversal
-  use .congr (by fun_prop) fun h ↦ (strongIntegral_apply Y.besselMeasure (fun r ↦
+  use .congr (by fun_prop) fun h ↦ (ContinuousLinearMap.strongIntegral_apply Y.besselMeasure (fun r ↦
     P (r * x) • θ _ ∘L D.zeroTerm ∘L homHeisOp (Y.stringMap Y') ∘L twistedPairWeil α (r * x, 1))
     (fun f ↦ integrable_of_cocompact Y.isCocompact_ratBessel (by simp; fun_prop) fun
     γ o r ↦ by simp [← L, mul_assoc, hP.2 γ o, ← constTermAtT_rat_mul ⟨_, o⟩ 1 (r * x)])
-    (twistedPairWeil α (1, h) f)).trans (by simp [unfoldStep, L, rep_apply_apply]), fun _ o ↦
+    (twistedPairWeil α (1, h) f)).trans (by simp [unfoldStep, L, MonoidHom.apply_apply_eq_mul]), fun _ o ↦
     (by simp [unfoldStep, ← constTermAtT_rat_mul 1 ⟨_, o⟩ _ ·]), fun _ _ _ hb ↦ ?_
   erw [← integral_const_mul, unfoldStep]; congr! 2
   rw [constTermAtT, constTerm_eq_homBicharacter_mul Y'.gradeOf_stringReversal _ _
@@ -335,7 +340,7 @@ lemma tsum_integral_eq_of_not_survives (hd : ∀ b, d (Y'.stringReversal b) = -d
   simp [← (e (⟨_, n r⟩, δ) _).1 h]
   apply (tsum_comp_le_tsum_of_injective (MulAction.injective _).injOn.injective (‖k · ..‖ₑ)).trans
   grw [mul_left_comm, ← ha ⟨_, i r, rfl⟩, ← enorm_eq_nnnorm, ← le_opENorm, ← s]
-  simp [*, rep_apply_apply, hy.2 _ δ.2.1]; ac_nf
+  simp [*, MonoidHom.apply_apply_eq_mul, hy.2 _ δ.2.1]; ac_nf
   have l S := IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal Y.besselMeasure ⟨_, hb h 1 S⟩
   have s S := hasSum_integral_of_lintegral (l S)
   let := compHom (_ ⧸ Y.nonnegMaps d) (.inl Y.ratBessel (V'.ratParabolic d))

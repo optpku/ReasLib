@@ -2,13 +2,44 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernPolynomial
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Tensor
-public import ReasLib.AlgebraicGeometry.ChowCohomology.ChernClass.Dual
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import ReasLib.AlgebraicGeometry.BivariantClass.OpenRestriction.Completion
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Biproduct
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.AlgebraicGeometry.ChowGroup.ProjectiveBundle.FormulaMap
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveLineFamily
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Conditions
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleComponent
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Spectral.ConstructibleTopology
+import ReasLib.AlgebraicGeometry.Scheme.Topology.Valuation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Stalk
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Composition
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Sections
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Localization
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Dominant.Integral
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Support
+public import ReasLib.AlgebraicGeometry.Scheme.Topology.MinimalSpecialization
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.ZeroDivisor
+import ReasLib.RingTheory.Localization.TotalQuotient
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree
+import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.GenericPoints
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.PullbackStalk
+public import ReasLib.RingTheory.LocalRing.TameSymbol.Determinant
+import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.MeromorphicSection.Denominator
 
 /-!
 # Chern polynomial for an endomorphism bundle

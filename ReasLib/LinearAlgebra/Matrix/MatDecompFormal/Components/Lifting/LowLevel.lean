@@ -2,8 +2,9 @@
 Copyright (c) 2026 Wanli Ma, Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Wanli Ma, Zichen Wang
+Source: https://github.com/wl-ma/MatDecompFormal
 -/
-import Mathlib.Data.Sum.Order
+import Mathlib.Order.Sum.Order
 import Mathlib.LinearAlgebra.Matrix.Block
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Components.BlockAlgebra
 

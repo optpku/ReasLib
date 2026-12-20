@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.AlgebraicGeometry.ProperSchemes
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ lemma IsProperOver.isCohomEquiv_field_extension {a b} {φ : S ⟶ T} (e : a ≫ 
   IsField S) (hT : IsField T) (iS : IsAIC S) (iT : IsAIC T) :
   Components ⟨ZMod ℓ⟩ (baseChangeTransition s _ e) := e.rec fun n ↦ by
   algebraize [φ.1]; let := hS.toField; let := hT.toField
-  rcases iS.isAlgClosed, iT.isAlgClosed; have β (t : Finset T) := (nullstellensatz_exists_le_ker
+  rcases iS.isAlgClosed, iT.isAlgClosed; have β (t : Finset T) := (Ideal.exists_le_ker_of_finiteType
     (f := .adjoin_of_finite (R := S) t.finite_toSet) bot_ne_top).choose
   let b t : fibreProd s (reprMap a) ⟶ _ :=
     (baseChangeFunctor s).map ((Under.map a).map (β t).toUnder).op

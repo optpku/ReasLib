@@ -1,12 +1,18 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SecondDerivative.Equiv
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.ContDiff.Lipschitz
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Viscosity.SupConvolution
 import Mathlib.Topology.MetricSpace.Thickening
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.Distribution
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Viscosity.Differentiability
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+import ReasLib.Analysis.Calculus.ContDiff.Support
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
+import ReasLib.MeasureTheory.Function.LocallyIntegrable
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Lipschitz
 
 noncomputable section

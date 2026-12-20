@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,8 +15,19 @@ import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 public import ReasLib.AlgebraicGeometry.PuncturedAffineSpace
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Rees.Blowup
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Curve.Degree
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Sections
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
 
 /-!
 # Exceptional divisor of the affine-plane blowup

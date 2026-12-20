@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.CovariantDerivativeGrid
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -117,7 +123,7 @@ theorem operatorFieldApplication_slotExtend_curvOpField_covGrad_unit_eval
       (curvOpField (I := I) (M := M) g s).toSection x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 0 + 1) I x from
       (covGrad (I := I) (M := M) g 0 (s + 0) S).toSection x) d) v0 vs]
-  rw [tensor0S_curry_covGrad_operatorFieldApplication_eq (I := I) (M := M) g (s + 0) S x d v0]
+  rw [tensor0S_curry_covGrad_operatorFieldComposition_eq g 0 (s + 0) S x d v0]
 
 theorem covGrad_pureRGenuineDiffOp_unit_eval_eq_genuineDiffCurv_add_spectator
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
@@ -240,7 +246,7 @@ theorem operatorFieldApplication_slotExtend_covGrad_curvOpField_covGrad_unit_eva
       (covGrad (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s)).toSection x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 0 + 1) I x from
       (covGrad (I := I) (M := M) g 0 (s + 0) S).toSection x) d) v0 vs]
-  rw [tensor0S_curry_covGrad_operatorFieldApplication_eq (I := I) (M := M) g (s + 0) S x d v0]
+  rw [tensor0S_curry_covGrad_operatorFieldComposition_eq g 0 (s + 0) S x d v0]
 
 theorem operatorFieldApplication_covGrad_covGrad_curvOpField_unit_eval
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)

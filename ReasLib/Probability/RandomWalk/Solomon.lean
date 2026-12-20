@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -427,7 +428,7 @@ private theorem path_mem_firstHitPathEvent_iff
     (fun n : ℕ ↦ u n ω) ∈ firstHitPathEvent A b ↔
       (hittingAfter u (insert b A) 0 ω < ⊤ ∧
         stoppedValue u (hittingAfter u (insert b A) 0) ω = b) := by
-  simpa [firstHitPathEvent, Set.mem_setOf_eq] using
+  simpa [firstHitPathEvent, Set.mem_ofPred_eq] using
     (firstHitEvent_iff_exists u A b ω).symm
 
 /-- If the start state already lies outside `insert b A`, then the
@@ -1292,7 +1293,7 @@ private theorem rightEdgeConductanceInverseSum_eq_rightPrefixSum_toReal
     intro i hi
     have hi_nonneg : (0 : ℤ) ≤ (i : ℤ) := by
       exact_mod_cast Nat.zero_le i
-    rw [randomEnvironmentEdgeConductance, if_pos hi_nonneg]
+    rw [randomEnvironmentEdgeConductance, ite_eq_left hi_nonneg]
     simpa using congrArg Inv.inv
       (ENNReal.toReal_inv (randomEnvironmentRightSeriesTerm W i))
   · intro i hi
@@ -3086,7 +3087,7 @@ private theorem finiteVisits_of_iteratedEntranceTime_eq_top
             have hτlt : (iteratedEntranceTime Y x k) ω < n := by
               have hNlt' : ((N : ℕ) : ℕ∞) < n := by
                 exact_mod_cast hNlt
-              simpa [N, ENat.coe_toNat hkprev] using hNlt'
+              simpa [N, ENat.natCast_toNat hkprev] using hNlt'
             have : n ∈ ({n : ℕ | (iteratedEntranceTime Y x k) ω < n ∧ Y n ω = x} : Set ℕ) := ⟨hτlt, hn⟩
             simpa [hTailEmpty] using this
         -- Proof comment: if the `(k + 1)`st entrance never occurs, every hit lies before the

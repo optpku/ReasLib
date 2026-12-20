@@ -1,5 +1,11 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.LSeries.DirichletZeros
 import ReasLib.NumberTheory.LSeries.ZeroSymmetry
+import ReasLib.NumberTheory.LSeries.ZetaZeros
 
 /-! Deduce critical-line statements from half-plane nonvanishing. -/
 open DirichletCharacter
@@ -16,10 +22,12 @@ lemma DirichletLNonvanishingRightOfHalf.zerosOnLine
     grind [h N, Complex.one_re, Complex.sub_re, → LFunction_one_sub_eq_zero,
       Complex.ext_iff, DirichletCharacter.gammaFactor, Complex.Gammaℝ_ne_zero_of_re_pos]
 
-/-- Assume h: no Dirichlet L-function vanishes in Re s > 1/2 (the pole at s = 1 excepted). Then
-the Riemann hypothesis holds: every zero s ≠ 1 of ζ other than −2, −4, … has Re s = 1/2. -/
-lemma DirichletLNonvanishingRightOfHalf.riemannHypothesis
-    (h : DirichletLNonvanishingRightOfHalf) : RiemannHypothesis := fun s ↦ by
-  obtain _ := h 1 1 s, h 1 1 (1 - s), @Nat.or_exists_add_one, riemannZeta_zero
-  simp_all
-  grind [riemannZeta_def_of_ne_zero, completedRiemannZeta_one_sub, Complex.Gammaℝ_eq_zero_iff]
+/-- The trivial character modulo one recovers zeta in the open critical strip. -/
+theorem DirichletLZerosOnLine.zeta (h : DirichletLZerosOnLine) {s : ℂ}
+    (hs : s.re ∈ Set.Ioo (0 : ℝ) 1) (hz : riemannZeta s = 0) : s.re = 1 / 2 :=
+  h 1 1 s hs.1 hs.2 (by simpa only [DirichletCharacter.LFunction_modOne_eq] using hz)
+
+/-- Every nontrivial zeta zero lies in the open strip by the functional equation. -/
+theorem DirichletLZerosOnLine.riemannHypothesis (h : DirichletLZerosOnLine) :
+    RiemannHypothesis :=
+  fun _ hz ht _ ↦ h.zeta (riemannZeta.re_mem_Ioo_of_zero_of_not_trivial hz ht) hz

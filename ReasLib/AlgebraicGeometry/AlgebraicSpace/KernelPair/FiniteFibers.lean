@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.KernelPair
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 
 /-!
 # Finite fibres of étale morphisms with quasi-compact kernel-pair projections

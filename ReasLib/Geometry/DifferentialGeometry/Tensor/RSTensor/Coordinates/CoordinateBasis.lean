@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Multilinear.Bundle.Basis
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Defs
 open DifferentialGeometry.Tensor.Multilinear
@@ -192,6 +198,15 @@ theorem coordEquiv0S_apply
   change (tensor0SBasis (I := I) basis s).repr A slots =
     component0S (I := I) basis A slots
   exact tensor0SBasis_repr (I := I) basis A slots
+
+omit [DecidableEq Idx] in
+@[simp]
+theorem coordEquiv0S_symm_apply
+    (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
+    (c : (Fin s → Idx) → 𝕜) (slots : Fin s → Idx) :
+    (coordEquiv0S (I := I) basis s).symm c (fun i => basis (slots i)) = c slots := by
+  change component0S basis ((coordEquiv0S basis s).symm c) slots = c slots
+  rw [← coordEquiv0S_apply, LinearEquiv.apply_symm_apply]
 
 omit [Fintype Idx] [DecidableEq Idx] in
 theorem ext0S_basis [Finite Idx]

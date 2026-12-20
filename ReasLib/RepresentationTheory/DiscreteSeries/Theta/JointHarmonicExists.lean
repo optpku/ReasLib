@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.FlenstedJensen.FlenstedJensenInvariance
 import ReasLib.RepresentationTheory.DiscreteSeries.Theta.JointHarmonicUnique
 
@@ -53,7 +58,7 @@ lemma IsLayering.isKHighest_and_isHarmonic {P} (hP : P = ∏ t, det (of fun i j 
     κ t i) = s) 1 0) _ (by obtain ⟨_, rfl⟩ | _ := em <| ∃ j, ρ · j = a <;> simp [(H.1 _).eq_iff] <;>
     grind) :)), H.4, ← sub_mul, ← add_mul, ← sum_sub_distrib, -sum_boole, add_comm, sum_filter]
   use ⟨fun _ ↦ .inl (by congr!; split_ifs <;> simp_all), by grind⟩
-  grind [_root_.pderiv_comm, units_ne_neg_self (R := ℤ), show ∀ x,
+  grind [MvPolynomial.pderiv_comm, units_ne_neg_self (R := ℤ), show ∀ x,
     (∀ t i j, (ρ t i, κ t j) ≠ x) → pderiv (T.varEquiv x) P = 0 by
     simp_all [derivation_prod_det _ 0]]
 

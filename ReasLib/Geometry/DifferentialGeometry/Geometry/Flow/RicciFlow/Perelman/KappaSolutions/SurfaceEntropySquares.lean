@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ScalarEntropy.PoissonPairing
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRicciAlgebra
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
@@ -87,7 +93,7 @@ theorem surfaceEntropy_hessian_norm_eq_chart
     have hb : cbasis i = chartBasisVecFiber (I := I) x i x :=
       chartBasisFamily_apply (I := I) x hbase i
     rw [hb]
-    exact chartBasisVecFiber_self (I := I) x i
+    exact chartBasisVecFiber_center (I := I) x i
   have hvec : ∀ i j : Fin (Module.finrank Real E),
       (fun a : Fin 2 => cbasis (if a = 0 then i else j)) = vec2 (cbasis i) (cbasis j) := by
     intro i j

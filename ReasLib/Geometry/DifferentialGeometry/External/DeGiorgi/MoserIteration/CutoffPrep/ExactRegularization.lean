@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Profiles
 
@@ -22,22 +29,7 @@ noncomputable def moserPosPartWitnessUnitBall
     {u : E → ℝ}
     (hu1 : MemW1pWitness 2 u (Metric.ball (0 : E) 1)) :
     MemW1pWitness 2 (fun x => max (u x) 0) (Metric.ball (0 : E) 1) := by
-  let happrox0 :=
-    moser_shiftApprox_on_ball_of_unitBall (d := d) (u := u) (s := (1 : ℝ)) (θ := 0)
-      (by norm_num) (by norm_num) hu1
-  let hw0 : MemW1pWitness 2 (positivePartSub u 0) (Metric.ball (0 : E) 1) :=
-    positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := (1 : ℝ))
-      (by norm_num) hu1 0 happrox0
-  have hEq : positivePartSub u 0 = fun x => max (u x) 0 := by
-    funext x
-    simp [positivePartSub]
-  refine
-    { memLp := by
-        simpa [hEq] using hw0.memLp
-      weakGrad := hw0.weakGrad
-      weakGrad_component_memLp := hw0.weakGrad_component_memLp
-      isWeakGrad := by
-        simpa [hEq] using hw0.isWeakGrad }
+  exact hu1.positivePart Metric.isOpen_ball (by norm_num)
 
 lemma moserPosPartWitnessUnitBall_grad_eq_on_pos
     {u : E → ℝ}
@@ -45,22 +37,7 @@ lemma moserPosPartWitnessUnitBall_grad_eq_on_pos
     ∀ᵐ x ∂(volume.restrict (Metric.ball (0 : E) 1)),
       0 < u x →
         (moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x = hu1.weakGrad x := by
-  let _ : IsFiniteMeasure (volume.restrict (Metric.ball (0 : E) 1)) := by
-    rw [isFiniteMeasure_restrict]
-    exact measure_ball_lt_top.ne
-  let happrox0 :=
-    moser_shiftApprox_on_ball_of_unitBall (d := d) (u := u) (s := (1 : ℝ)) (θ := 0)
-      (by norm_num) (by norm_num) hu1
-  let hw0 : MemW1pWitness 2 (positivePartSub u 0) (Metric.ball (0 : E) 1) :=
-    positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := (1 : ℝ))
-      (by norm_num) hu1 0 happrox0
-  have hEq : positivePartSub u 0 = fun x => max (u x) 0 := by
-    funext x
-    simp [positivePartSub]
-  have hgrad_eq :=
-    positivePartSub_grad_eq_on_superlevel (d := d) Metric.isOpen_ball hu1 hw0
-  filter_upwards [hgrad_eq] with x hx hxpos
-  simpa [moserPosPartWitnessUnitBall, happrox0, hw0, hEq] using (hx hxpos).symm
+  exact Eventually.of_forall fun x h => by simp [moserPosPartWitnessUnitBall, h]
 
 lemma moserPosPartWitnessUnitBall_grad_zero_on_nonpos
     {u : E → ℝ}
@@ -68,19 +45,7 @@ lemma moserPosPartWitnessUnitBall_grad_zero_on_nonpos
     ∀ᵐ x ∂(volume.restrict (Metric.ball (0 : E) 1)),
       u x ≤ 0 →
         (moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x = 0 := by
-  let happrox0 :=
-    moser_shiftApprox_on_ball_of_unitBall (d := d) (u := u) (s := (1 : ℝ)) (θ := 0)
-      (by norm_num) (by norm_num) hu1
-  let hw0 : MemW1pWitness 2 (positivePartSub u 0) (Metric.ball (0 : E) 1) :=
-    positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := (1 : ℝ))
-      (by norm_num) hu1 0 happrox0
-  have hEq : positivePartSub u 0 = fun x => max (u x) 0 := by
-    funext x
-    simp [positivePartSub]
-  have hgrad_zero :=
-    positivePartSub_grad_zero_on_sublevel (d := d) Metric.isOpen_ball hw0
-  filter_upwards [hgrad_zero] with x hx hxnonpos
-  simpa [moserPosPartWitnessUnitBall, happrox0, hw0, hEq] using hx hxnonpos
+  exact Eventually.of_forall fun x h => by simp [moserPosPartWitnessUnitBall, h.not_gt]
 
 lemma moserPosPartWitness_restrict_grad_eq_on_pos
     {Ω : Set E} {u : E → ℝ}
@@ -91,14 +56,7 @@ lemma moserPosPartWitness_restrict_grad_eq_on_pos
       0 < u x →
         ((moserPosPartWitnessUnitBall (d := d) (u := u) hu1).restrict hΩ hsub).weakGrad x =
           (hu1.restrict hΩ hsub).weakGrad x := by
-  have hbig :
-      ∀ᵐ x ∂(volume.restrict Ω),
-        0 < u x →
-          (moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x = hu1.weakGrad x := by
-    exact ae_restrict_of_ae_restrict_of_subset hsub <|
-      moserPosPartWitnessUnitBall_grad_eq_on_pos (d := d) (u := u) hu1
-  filter_upwards [hbig] with x hx hxpos
-  exact hx hxpos
+  exact ae_restrict_of_ae_restrict_of_subset hsub (moserPosPartWitnessUnitBall_grad_eq_on_pos hu1)
 
 lemma moserPosPartWitness_restrict_grad_zero_on_nonpos
     {Ω : Set E} {u : E → ℝ}
@@ -108,14 +66,8 @@ lemma moserPosPartWitness_restrict_grad_zero_on_nonpos
     ∀ᵐ x ∂(volume.restrict Ω),
       u x ≤ 0 →
         ((moserPosPartWitnessUnitBall (d := d) (u := u) hu1).restrict hΩ hsub).weakGrad x = 0 := by
-  have hbig :
-      ∀ᵐ x ∂(volume.restrict Ω),
-        u x ≤ 0 →
-          (moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x = 0 := by
-    exact ae_restrict_of_ae_restrict_of_subset hsub <|
-      moserPosPartWitnessUnitBall_grad_zero_on_nonpos (d := d) (u := u) hu1
-  filter_upwards [hbig] with x hx hxnonpos
-  exact hx hxnonpos
+  exact ae_restrict_of_ae_restrict_of_subset hsub
+    (moserPosPartWitnessUnitBall_grad_zero_on_nonpos hu1)
 
 noncomputable def moserExactRegPosPartWitness
     {u : E → ℝ} {ε N p : ℝ}
@@ -394,60 +346,8 @@ lemma moserExactRegPowerCutoffWitness_norm_sq_le
         ‖(moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x‖ ^ 2) +
       2 * (‖fderiv ℝ η x‖ ^ 2 *
         (moserExactRegPow ε N p (max (u x) 0)) ^ 2) := by
-  have hterm : ∀ i : Fin d,
-      (moserExactRegPowerCutoffWitness (d := d) (u := u) (η := η) (ε := ε) (N := N) (p := p)
-        (Cη := Cη) hε hN hu1 hη hη_bound hη_grad_bound).weakGrad x i ^ 2 ≤
-      2 * (η x * deriv (moserExactRegPow ε N p) (max (u x) 0) *
-        (moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x i) ^ 2 +
-      2 * ((fderiv ℝ η x) (EuclideanSpace.single i 1) *
-        moserExactRegPow ε N p (max (u x) 0)) ^ 2 := by
-    intro i
-    rw [moserExactRegPowerCutoffWitness_grad (d := d) (u := u) (η := η) (ε := ε) (N := N)
-      (p := p) (Cη := Cη) hε hN hu1 hη hη_bound hη_grad_bound x i]
-    nlinarith [sq_nonneg
-      (η x * deriv (moserExactRegPow ε N p) (max (u x) 0) *
-        (moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x i -
-        (fderiv ℝ η x) (EuclideanSpace.single i 1) *
-          moserExactRegPow ε N p (max (u x) 0))]
-  rw [EuclideanSpace.norm_eq (𝕜 := ℝ),
-    Real.sq_sqrt (Finset.sum_nonneg fun i _ => by positivity)]
-  simp_rw [Real.norm_eq_abs, sq_abs]
-  rw [EuclideanSpace.norm_eq (𝕜 := ℝ)
-      ((moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x),
-    Real.sq_sqrt (Finset.sum_nonneg fun i _ => by positivity)]
-  simp_rw [Real.norm_eq_abs, sq_abs]
-  rw [show ‖fderiv ℝ η x‖ ^ 2 = ∑ i : Fin d,
-      ((fderiv ℝ η x) (EuclideanSpace.single i 1)) ^ 2 by
-    rw [← moser_norm_fderivVec_eq_norm_fderiv (d := d) (η := η) (x := x),
-      EuclideanSpace.norm_eq (𝕜 := ℝ),
-      Real.sq_sqrt (Finset.sum_nonneg fun i _ => by positivity)]
-    simp_rw [Real.norm_eq_abs, sq_abs, moserFderivVec_apply]]
-  calc
-    ∑ i, (moserExactRegPowerCutoffWitness (d := d) (u := u) (η := η) (ε := ε) (N := N)
-          (p := p) (Cη := Cη) hε hN hu1 hη hη_bound hη_grad_bound).weakGrad x i ^ 2
-        ≤ ∑ i,
-            (2 * (η x * deriv (moserExactRegPow ε N p) (max (u x) 0) *
-              (moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x i) ^ 2 +
-            2 * ((fderiv ℝ η x) (EuclideanSpace.single i 1) *
-              moserExactRegPow ε N p (max (u x) 0)) ^ 2) := by
-            exact Finset.sum_le_sum fun i _ => hterm i
-    _ = 2 * (η x ^ 2 * deriv (moserExactRegPow ε N p) (max (u x) 0) ^ 2 *
-          ∑ i, (moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x i ^ 2) +
-        2 * ((∑ i, ((fderiv ℝ η x) (EuclideanSpace.single i 1)) ^ 2) *
-          moserExactRegPow ε N p (max (u x) 0) ^ 2) := by
-          have : ∀ i : Fin d,
-              2 * (η x * deriv (moserExactRegPow ε N p) (max (u x) 0) *
-                (moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x i) ^ 2 +
-              2 * ((fderiv ℝ η x) (EuclideanSpace.single i 1) *
-                moserExactRegPow ε N p (max (u x) 0)) ^ 2 =
-              2 * (η x ^ 2 * deriv (moserExactRegPow ε N p) (max (u x) 0) ^ 2 *
-                ((moserPosPartWitnessUnitBall (d := d) (u := u) hu1).weakGrad x i ^ 2)) +
-              2 * (((fderiv ℝ η x) (EuclideanSpace.single i 1)) ^ 2 *
-                moserExactRegPow ε N p (max (u x) 0) ^ 2) := by
-            intro i
-            ring
-          simp_rw [this, Finset.sum_add_distrib, ← Finset.mul_sum]
-          simp [mul_comm, mul_left_comm, mul_assoc, ← Finset.mul_sum]
+  exact norm_sq_le_of_apply_eq_mul_add_fderiv
+    (moserExactRegPowerCutoffWitness_grad (p := p) hε hN hu1 hη hη_bound hη_grad_bound x)
 
 theorem moserExactRegPow_hasDerivAt_shifted
     {ε N p t : ℝ} (hε : 0 < ε) (ht0 : 0 < t) (htN : t < N) :
@@ -927,7 +827,6 @@ theorem moser_weighted_absorb
             2 * Λ * ζ x ^ 2 * (|ψ x| ^ 2 / ψd x)) μ := by
     convert (hleft_int.const_mul (1 / 2 : ℝ)).add
       (hbound_int.const_mul (2 * Λ)) using 1
-    try rfl
     ring_nf
     funext x
     rfl

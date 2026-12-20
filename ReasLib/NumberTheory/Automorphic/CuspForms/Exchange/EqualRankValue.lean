@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.DualPair.Flip
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.SquareLawFourier
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.RealPair

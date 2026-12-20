@@ -2,12 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.TorsorProjection
-public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.ExactSquare
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Bilinear
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.EtaleBaseChange
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesTopos
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IntegerModules
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.GlobalSections
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FreeQuotient.Torsor
+public import ReasLib.CategoryTheory.Abelian.Injective.Resolution.ExactMap
 
 /-!
 # Abelian étale cohomology of algebraic spaces and restriction

@@ -1,7 +1,13 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/SheetFlows/EffectiveForcing.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.FormulaProfiles
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.CircuitPrograms
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -32,30 +38,30 @@ def precision (L ε : ℚ) : Part ℕ :=
 
 theorem precision_pr : Partrec₂ precision := by
   exact Partrec.rfind
-    ((rat_lt.comp (rat_mul.comp (Primrec.fst.comp .fst)
-      (rat_pow.comp (.const (1/2)) .snd))
-      (rat_div.comp (Primrec.snd.comp .fst) (.const 2))).decide.to_comp.partrec.to₂)
+    ((Primrec.rat_lt.comp (Primrec.rat_mul.comp (Primrec.fst.comp .fst)
+      (Primrec.rat_pow.comp (.const (1/2)) .snd))
+      (Primrec.rat_div.comp (Primrec.snd.comp .fst) (.const 2))).decide.to_comp.partrec.to₂)
 
-abbrev BallVector := Fin 3 → QBall
+abbrev BallVector := Fin 3 → RatBall
 abbrev RationalPoint := Fin 4 → ℚ
 abbrev JetRequest := List (Fin 4) × RationalPoint × ℕ
 abbrev BallOracle := JetRequest →. BallVector
 
-def radiusSum (b : BallVector) : ℚ := ∑ j, (b j).2
+def radiusSum (b : BallVector) : ℚ := ∑ j, (b j).radius
 
-def centers (b : BallVector) : Fin 3 → ℚ := fun j => (b j).1
+def centers (b : BallVector) : Fin 3 → ℚ := fun j => (b j).center
 
 theorem radiusSum_pr : Primrec radiusSum :=
-  fin_sum_rat (fun j => Primrec.snd.comp (Primrec.fin_app.comp .id (.const j)))
+  fin_sum_rat (fun j => Primrec.ratBall_radius.comp (Primrec.fin_app.comp .id (.const j)))
 
 theorem centers_pr : Primrec centers := by
   apply Primrec.fin_curry.mpr
-  exact (Primrec.fst.comp Primrec.fin_app).to₂
+  exact (Primrec.ratBall_center.comp Primrec.fin_app).to₂
 
 def ballTest (ε : ℚ) (b : BallVector) : Bool := decide (radiusSum b < ε/2)
 
 theorem ballTest_pr : Primrec₂ ballTest :=
-  (rat_lt.comp (radiusSum_pr.comp .snd) (rat_div.comp .fst (.const 2))).decide.to₂
+  (Primrec.rat_lt.comp (radiusSum_pr.comp .snd) (Primrec.rat_div.comp .fst (.const 2))).decide.to₂
 
 def improve (A : BallOracle) (p : List (Fin 4) × RationalPoint × ℚ) : Part (Fin 3 → ℚ) :=
   (Nat.rfind (fun n => (A (p.1,p.2.1,n)).map (ballTest p.2.2))).bind fun n =>
@@ -120,17 +126,17 @@ theorem precision_correct (L ε : ℚ) (hε : 0 < ε) :
 
 def OracleCorrect (A : BallOracle) (u : Field) : Prop := ∀ a q,
   ∃ b : ℕ → BallVector, (∀ n, b n ∈ A (a,q,n)) ∧
-    ∀ j, QBall.Approximates (fun n => b n j) (mixedDerivative u a (Circuit.ofRational q) j)
+    ∀ j, RatBall.Approximates (fun n => b n j) (mixedDerivative u a (Circuit.ofRational q) j)
 
 theorem radiusSum_nonneg {b : BallVector} {v : Space} (h : ∀ j, (b j).Contains (v j)) :
-    0 ≤ radiusSum b := Finset.sum_nonneg (fun j _ => QBall.radius_nonneg (h j))
+    0 ≤ radiusSum b := Finset.sum_nonneg (fun j _ => RatBall.Contains.radius_nonneg (h j))
 
 theorem centers_error {b : BallVector} {v : Space} (h : ∀ j, (b j).Contains (v j)) :
     ‖(fun j => (centers b j:ℝ)) - v‖ ≤ (radiusSum b:ℝ) := by
   apply (pi_norm_le_iff_of_nonneg (by exact_mod_cast radiusSum_nonneg h)).mpr
   intro j
-  exact (h j).trans (by exact_mod_cast
-    Finset.single_le_sum (fun k _ => QBall.radius_nonneg (h k)) (Finset.mem_univ j))
+  apply (h j).abs_center_sub.trans
+  exact_mod_cast Finset.single_le_sum (fun k _ => (h k).radius_nonneg) (Finset.mem_univ j)
 
 theorem improve_correct {A : BallOracle} {u : Field} (hA : OracleCorrect A u)
     (a : List (Fin 4)) (q : RationalPoint) (ε : ℚ) (hε : 0 < ε) :
@@ -251,31 +257,31 @@ theorem mixedDerivative_linear {u v : Field} (hu : Smooth u) (hv : Smooth v)
 
 namespace Computing
 
-def realBall (c : Nat.Partrec.Code) (n : ℕ) : Part QBall :=
-  (@readCode ℚ _ _ c n).map (fun q => (q,(1/2:ℚ)^n))
+def realBall (c : Nat.Partrec.Code) (n : ℕ) : Part RatBall :=
+  (@readCode ℚ _ _ c n).map (fun q => ⟨q, (1/2:ℚ)^n⟩)
 
 theorem realBall_pr : Partrec₂ realBall :=
-  (readCode_pr.map (Primrec.snd.pair
-    (rat_pow.comp (.const (1/2)) (Primrec.snd.comp .fst))).to_comp.to₂)
+  (readCode_pr.map (Primrec.ratBall_mk.comp .snd
+    (Primrec.rat_pow.comp (.const (1/2)) (Primrec.snd.comp .fst))).to_comp.to₂)
 
 theorem realBall_correct {c : Nat.Partrec.Code} {r : ℝ} (h : NamesReal c r) :
-    ∃ b : ℕ → QBall, (∀ n, b n ∈ realBall c n) ∧ QBall.Approximates b r := by
+    ∃ b : ℕ → RatBall, (∀ n, b n ∈ realBall c n) ∧ RatBall.Approximates b r := by
   classical
   choose q hq he using h
-  refine ⟨fun n => (q n,(1/2:ℚ)^n),fun n => Part.mem_map _ (readCode_mem (hq n)),?_,?_⟩
+  refine ⟨fun n => ⟨q n, (1/2:ℚ)^n⟩,fun n => Part.mem_map _ (readCode_mem (hq n)),?_,?_⟩
   · intro n
-    simpa [QBall.Contains] using he n
+    simpa [RatBall.Contains, abs_sub_comm] using he n
   · simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one
       (by norm_num : (0:ℝ)≤1/2) (by norm_num : (1/2:ℝ)<1))
 
-def linearBalls (r : QBall) (a b : BallVector) : BallVector := fun j => (a j).add (r.mul (b j))
+def linearBalls (r : RatBall) (a b : BallVector) : BallVector := fun j => (a j).add (r.mul (b j))
 
-theorem linearBalls_pr : Primrec (fun p : QBall × BallVector × BallVector => linearBalls p.1 p.2.1 p.2.2) := by
+theorem linearBalls_pr : Primrec (fun p : RatBall × BallVector × BallVector => linearBalls p.1 p.2.1 p.2.2) := by
   apply Primrec.fin_curry.mpr
   apply Primrec₂.mk
-  exact ball_add.comp
+  exact Primrec.ratBall_add.comp
     (Primrec.fin_app.comp (Primrec.fst.comp (Primrec.snd.comp .fst)) .snd)
-    (ball_mul.comp (Primrec.fst.comp .fst)
+    (Primrec.ratBall_mul.comp (Primrec.fst.comp .fst)
       (Primrec.fin_app.comp (Primrec.snd.comp (Primrec.snd.comp .fst)) .snd))
 
 def linearOracle (c : Nat.Partrec.Code) (A B : BallOracle) (p : JetRequest) : Part BallVector :=
@@ -286,8 +292,8 @@ theorem linearOracle_pr (c : Nat.Partrec.Code) {A B : BallOracle}
     (hA : Partrec A) (hB : Partrec B) : Partrec (linearOracle c A B) := by
   have hr : Partrec (fun p : JetRequest => realBall c p.2.2) :=
     realBall_pr.comp (.const c) (Primrec.snd.comp .snd).to_comp
-  have ha : Partrec (fun p : JetRequest × QBall => A p.1) := hA.comp .fst
-  have hb : Partrec (fun p : (JetRequest × QBall) × BallVector => B p.1.1) :=
+  have ha : Partrec (fun p : JetRequest × RatBall => A p.1) := hA.comp .fst
+  have hb : Partrec (fun p : (JetRequest × RatBall) × BallVector => B p.1.1) :=
     hB.comp (Primrec.fst.comp .fst).to_comp
   exact hr.bind (ha.bind (hb.map
     (linearBalls_pr.comp ((Primrec.snd.comp (Primrec.fst.comp .fst)).pair
@@ -324,7 +330,7 @@ theorem NamesReal.rationalBound {c : Nat.Partrec.Code} {r : ℝ} (h : NamesReal 
 def linearBound (M : ℚ) (B C : List (Fin 4) → ℚ) (a : List (Fin 4)) : ℚ := B a + M * C a
 
 theorem linearBound_pr (M : ℚ) {B C : List (Fin 4) → ℚ} (hb : Primrec B) (hc : Primrec C) :
-    Primrec (linearBound M B C) := Computing.rat_add.comp hb (Computing.rat_mul.comp (.const M) hc)
+    Primrec (linearBound M B C) := Primrec.rat_add.comp hb (Primrec.rat_mul.comp (.const M) hc)
 
 theorem linearBound_nonneg {M : ℚ} (hM : 0 ≤ M) {B C : List (Fin 4) → ℚ}
     (hb : ∀ a, 0 ≤ B a) (hc : ∀ a, 0 ≤ C a) (a : List (Fin 4)) :

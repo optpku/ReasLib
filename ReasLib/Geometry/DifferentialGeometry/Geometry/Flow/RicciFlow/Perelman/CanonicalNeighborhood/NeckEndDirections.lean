@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngleKernel
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckPacking
@@ -8,7 +14,7 @@ import ReasLib.Geometry.DifferentialGeometry.Topology.MetricSpace.TotallyBounded
 set_option autoImplicit false
 noncomputable section
 open Set Filter
-open scoped Manifold ContDiff Topology ENNReal
+open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
@@ -25,8 +31,7 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 
   (havoid : ∀ (beta : ℝ → UniformSpace.Completion M) (u v w : ℝ), u < v → v < w →
     (∀ s ∈ Icc u w, ∀ t ∈ Icc u w, dist (beta s) (beta t) = |s - t|) → beta v ≠ q)
 
-include hmetric hsec hq hcompact hcover havoid in
-theorem exists_card_bound_of_separated_radial_segments
+variable
     {A : ℕ → Set M} (hA : ∀ n, IsCompact (A n))
     (hlim : ∀ U ∈ 𝓝 q, ∀ᶠ n in atTop,
       (fun x : M => (x : UniformSpace.Completion M)) '' A n ⊆ U)
@@ -37,17 +42,21 @@ theorem exists_card_bound_of_separated_radial_segments
     (hx : Tendsto (fun n => (x n : UniformSpace.Completion M)) atTop (𝓝 q))
     (hscalar : Tendsto (fun n => metricScalarAt g (x n)) atTop atTop)
     (hquant : ∀ᶠ n in atTop, 196 < metricScalarAt g (x n) * dist q (x n : UniformSpace.Completion M) ^ 2)
+
+include hmetric hsec hq hcompact hcover havoid hA hlim hnhds hnecks hx hscalar hquant
+
+/-- The cardinal estimate is independent of the neck sequence and segment lengths. -/
+theorem card_le_of_separated_radial_segments
     {delta : ℝ} (hdelta : 0 < delta) (hdeltapi : delta ≤ Real.pi) :
-    ∃ N : ℕ, ∀ {ι : Type*} [Finite ι] (L : ι → ℝ) (gamma : ι → C(ℝ, UniformSpace.Completion M)),
+    ∀ {ι : Type*} [Finite ι] (L : ι → ℝ) (gamma : ι → C(ℝ, UniformSpace.Completion M)),
       (∀ i, 0 < L i) → (∀ i, L i < r / 3) → (∀ i, gamma i 0 = q) →
       (∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|) →
-      (Pairwise fun i j => delta ≤ limitingRadialAngle L (fun i => gamma i) i j) → Nat.card ι ≤ N := by
+      (Pairwise fun i j => delta ≤ limitingRadialAngle L (fun i => gamma i) i j) →
+        Nat.card ι ≤ ⌊2 + 6 * (Real.pi / (7 * Real.sin (delta / 4))) ^ 2⌋₊ := by
   classical
   have hsin : 0 < Real.sin (delta / 4) :=
     Real.sin_pos_of_pos_of_lt_pi (by positivity) (by linarith [Real.pi_pos])
-  obtain ⟨N, hpack⟩ := exists_uniform_central_sphere_packing_bound
-    (show 0 < 14 * Real.sin (delta / 4) by positivity)
-  refine ⟨N, fun {ι} _ L gamma hL hLr hzero hdist hsep => ?_⟩
+  intro ι _ L gamma hL hLr hzero hdist hsep
   let _ : Fintype ι := Fintype.ofFinite ι
   have hrad : IsRadialFamily q L (fun i => gamma i) := by
     intro i s hs
@@ -140,72 +149,47 @@ theorem exists_card_bound_of_separated_radial_segments
       simp only [radialComparisonAngle, hgy, UniformSpace.Completion.dist_eq]
     rw [heq] at hlow
     exact (not_lt_of_ge hup) hlow
-  have hyinj : Function.Injective y := by
-    intro i j heq
-    by_contra hij
-    have hh := hseparated i j hij
-    rw [heq, dist_self, mul_zero] at hh
-    exact (not_le.mpr (by positivity : 0 < 14 * Real.sin (delta / 4))) hh
-  let S : Finset M := Finset.univ.image y
-  have hS : (S : Set M) ⊆ nk.map '' (univ ×ˢ {(0 : ℝ)}) := by
-    intro z hz
-    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hz
-    exact hysphere i
-  have hSsep : (S : Set M).Pairwise (fun a b =>
-      14 * Real.sin (delta / 4) ≤ Real.sqrt (metricScalarAt g (x n)) * dist a b) := by
-    intro a ha b hb hab
-    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp ha
-    obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hb
-    exact hseparated i j (fun hij => hab (congrArg y hij))
-  have hcard := hpack nk hmetric S hS hSsep
-  simpa only [S, Finset.card_image_of_injective _ hyinj, Finset.card_univ, Nat.card_eq_fintype_card] using hcard
+  have hcard := card_le_of_separated_central_sphere
+    (by positivity : 0 < 14 * Real.sin (delta / 4)) nk hmetric y hysphere
+    (fun i j hij => hseparated i j hij)
+  rwa [show 2 * Real.pi / (14 * Real.sin (delta / 4)) =
+    Real.pi / (7 * Real.sin (delta / 4)) by field_simp; ring] at hcard
 
-end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+theorem exists_card_bound_of_separated_radial_segments
+    {delta : ℝ} (hdelta : 0 < delta) (hdeltapi : delta ≤ Real.pi) :
+    ∃ N : ℕ, ∀ {ι : Type*} [Finite ι] (L : ι → ℝ) (gamma : ι → C(ℝ, UniformSpace.Completion M)),
+      (∀ i, 0 < L i) → (∀ i, L i < r / 3) → (∀ i, gamma i 0 = q) →
+      (∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|) →
+      (Pairwise fun i j => delta ≤ limitingRadialAngle L (fun i => gamma i) i j) → Nat.card ι ≤ N := by
+  exact ⟨_, card_le_of_separated_radial_segments g hmetric hsec hq hcompact hcover havoid
+    hA hlim hnhds hnecks hx hscalar hquant hdelta hdeltapi⟩
 
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.Toponogov
-
-theorem totallyBounded_limiting_directions_of_convergent_neck_separators
-    {M : Type*} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    [SigmaCompactSpace M] (g : SmoothRiemannianMetric I3 M)
-    (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
-    (hsec : HasNonnegativeSectionalCurvature g)
-    {q : UniformSpace.Completion M} (hq : q ∉ range (fun x : M => (x : UniformSpace.Completion M)))
-    {r : ℝ} (hcompact : IsCompact (Metric.closedBall q r))
-    (hcover : Metric.closedBall q r ⊆ insert q (range (fun x : M => (x : UniformSpace.Completion M))))
-    (havoid : ∀ (beta : ℝ → UniformSpace.Completion M) (u v w : ℝ), u < v → v < w →
-      (∀ s ∈ Icc u w, ∀ t ∈ Icc u w, dist (beta s) (beta t) = |s - t|) → beta v ≠ q)
-    {A : ℕ → Set M} (hA : ∀ n, IsCompact (A n))
-    (hlim : ∀ U ∈ 𝓝 q, ∀ᶠ n in atTop,
-      (fun x : M => (x : UniformSpace.Completion M)) '' A n ⊆ U)
-    (hnhds : insert q (⋃ n, (fun x : M => (x : UniformSpace.Completion M)) '' A n) ∈ 𝓝 q)
-    {eps : ℝ} {x : ℕ → M}
-    (hnecks : ∀ᶠ N in atTop, ∃ nk : SpatialNeck g eps (x N),
-      frontier (⋃ n, A (n + N)) ⊆ nk.map '' (univ ×ˢ {(0 : ℝ)}))
-    (hx : Tendsto (fun n => (x n : UniformSpace.Completion M)) atTop (𝓝 q))
-    (hscalar : Tendsto (fun n => metricScalarAt g (x n)) atTop atTop)
-    (hquant : ∀ᶠ n in atTop, 196 < metricScalarAt g (x n) * dist q (x n : UniformSpace.Completion M) ^ 2)
+variable
     {ι : Type*} (L : ι → ℝ) (gamma : ι → C(ℝ, UniformSpace.Completion M))
     (hL : ∀ i, 0 < L i) (hLr : ∀ i, L i < r / 3) (hzero : ∀ i, gamma i 0 = q)
     (hdist : ∀ i, ∀ s ∈ Icc 0 (L i), ∀ t ∈ Icc 0 (L i), dist (gamma i s) (gamma i t) = |s - t|)
-    (K : AngleKernel ι) (hK : ∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j) :
+    (K : AngleKernel ι) (hK : ∀ i j, K.angle i j = limitingRadialAngle L (fun i => gamma i) i j)
+
+include hL hLr hzero hdist hK
+
+/-- The metric quotient of limiting directions has at most quadratic packing growth. -/
+theorem packingNumber_limiting_directions_le {η : ℝ≥0} (hη : 0 < η) :
     let _ := K.metricSpace
-    TotallyBounded (univ : Set (Quotient K.setoid)) := by
+    Metric.packingNumber η (univ : Set (Quotient K.setoid)) ≤
+      (⌊2 + 6 * (Real.pi / (7 * Real.sin (min (η : ℝ) Real.pi / 4))) ^ 2⌋₊ : ℕ) := by
   classical
   let _ := K.metricSpace
-  apply Metric.totallyBounded_of_finset_card_le
-  intro eta heta
-  obtain ⟨N, hN⟩ := exists_card_bound_of_separated_radial_segments g hmetric hsec hq hcompact hcover havoid
-    hA hlim hnhds hnecks hx hscalar hquant (lt_min heta Real.pi_pos) (min_le_right eta Real.pi)
-  refine ⟨N, fun S _ hS => ?_⟩
+  apply Metric.packingNumber_le_iff_finset_card_le.mpr
+  intro S _ hS
+  have hsepS := Metric.isSeparated_iff_pairwise_dist.mp hS
+  let eta : ℝ := η
+  have heta : 0 < eta := hη
   choose rep hrep using K.classOf_surjective
   have hsep : Pairwise fun i j : S => min eta Real.pi ≤
       limitingRadialAngle (fun i : S => L (rep i)) (fun i : S => gamma (rep i)) i j := by
     intro i j hij
     have hne : (i : Quotient K.setoid) ≠ j := fun h => hij (Subtype.ext h)
-    have hh := hS i.property j.property hne
+    have hh := (hsepS i.property j.property hne).le
     have heq : dist (i : Quotient K.setoid) (j : Quotient K.setoid) = K.angle (rep i) (rep j) := by
       change K.dist i j = _
       calc
@@ -214,9 +198,21 @@ theorem totallyBounded_limiting_directions_of_convergent_neck_separators
     change eta ≤ dist (i : Quotient K.setoid) (j : Quotient K.setoid) at hh
     rw [heq, hK] at hh
     exact (min_le_left eta Real.pi).trans hh
-  have hh := hN (fun i : S => L (rep i)) (fun i : S => gamma (rep i))
+  have hh := card_le_of_separated_radial_segments g hmetric hsec hq hcompact hcover havoid
+    hA hlim hnhds hnecks hx hscalar hquant (lt_min heta Real.pi_pos) (min_le_right eta Real.pi)
+    (fun i : S => L (rep i)) (fun i : S => gamma (rep i))
     (fun i => hL (rep i)) (fun i => hLr (rep i)) (fun i => hzero (rep i))
     (fun i => hdist (rep i)) hsep
   simpa only [Nat.card_eq_fintype_card, Fintype.card_coe] using hh
+
+theorem totallyBounded_limiting_directions_of_convergent_neck_separators :
+    let _ := K.metricSpace
+    TotallyBounded (univ : Set (Quotient K.setoid)) := by
+  let _ := K.metricSpace
+  apply Metric.totallyBounded_iff_packingNumber_ne_top.mpr
+  intro η hη
+  exact ne_top_of_le_ne_top (ENat.natCast_ne_top _) (packingNumber_limiting_directions_le
+    g hmetric hsec hq hcompact hcover havoid hA hlim hnhds hnecks hx hscalar hquant
+    L gamma hL hLr hzero hdist K hK (pos_iff_ne_zero.mpr hη))
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

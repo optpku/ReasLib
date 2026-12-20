@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Data.List.TFAE
 public import Mathlib.Order.Filter.CountablyGenerated
-public import ReasLib.RingTheory.Topology.Adic.Weakly.Taut
+public import ReasLib.RingTheory.Topology.Adic.Weakly
+public import ReasLib.Topology.Algebra.Ring.Taut
 
 /-!
 # Taut pre-adic presentations and weak pre-adicity

@@ -2,38 +2,34 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Filtration.Functors
-public import Mathlib.Tactic.CrossRefAttribute
 
-/-!
-# Comparisons between filtration quotients
-
-For a decreasing filtration and `p ≤ q`, the inclusion `F^q A ⟶ F^p A` induces a
-canonical map `A / F^q A ⟶ A / F^p A`. This file packages these maps as natural
-transformations between the quotient functors and records their basic category laws.
--/
+/-! # The quotient projection as a natural transformation -/
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace CategoryTheory.FilteredObject
 
-noncomputable section
+open Limits
 
-universe v u
+variable {C : Type*} [Category* C] [HasZeroMorphisms C] [HasCokernels C]
+  {I : Type*} [Category* I]
 
-namespace CategoryTheory.DecreasingFilteredObject.Quotient
+/-- Projection to the quotient by a given filtration step. -/
+@[stacks 0121 "projection to a filtration quotient", simps]
+noncomputable def forgetToQuot (i : I) : forget (C := C) ⟶ quot i where
+  app A := quotπ i A
+  naturality _ _ f := (quotπ_map i f).symm
 
-variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasCokernels C]
-
-/-- The quotient projection, natural in the filtered object. -/
-@[stacks 0121 "projection to a filtration quotient"]
-def fromForget (p : ℤ) :
-    (DecreasingFilteredObject.forget : DecreasingFilteredObject C ⥤ C) ⟶ DecreasingFilteredObject.quotientFunctor p where
-  app A := cokernel.π (A.filtration.stage p).arrow
-  naturality := fun {_ _} f ↦ (DecreasingFilteredObject.Hom.quotientMap_comm f p).symm
-
-end CategoryTheory.DecreasingFilteredObject.Quotient
+end CategoryTheory.FilteredObject

@@ -1,8 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Neck.Spatial
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Distance.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Models.Cylinder.BallCapture
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBoundary
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Distance.Ball
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Sphere.Round.Distance
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
@@ -22,26 +29,6 @@ universe u
 
 private instance neckOuterSphereDimension : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
   ⟨by simp [ThreeSpace]⟩
-
-private theorem sphere_two_path_length_lt_four (x y : Sphere 2) :
-    ∃ gamma : ℝ → Sphere 2, gamma 0 = x ∧ gamma 1 = y ∧
-      ContMDiffOn 𝓘(ℝ, ℝ) I2 1 gamma (Icc (0 : ℝ) 1) ∧
-      metricPathELength (roundMetric (E := ThreeSpace) (n := 2)) gamma 0 1 <
-        ENNReal.ofReal (4 : ℝ) := by
-  let _ : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank
-      (by simp [ThreeSpace] : 1 < Module.finrank ℝ ThreeSpace)) (0 : ThreeSpace)
-      (by norm_num : (0 : ℝ) ≤ 1))
-  let g := roundMetric (E := ThreeSpace) (n := 2)
-  have hRic := ricciBound_of_sec g 1 (fun z v w => by
-    simpa only [one_mul] using roundMetric_sec_value (E := ThreeSpace) (n := 2) z v w)
-  have hd : riemannianEDistOf (I := I2) g x y ≤ ENNReal.ofReal (Real.pi / Real.sqrt 1) :=
-    BonnetMyers.bonnet_myers_pairwise_edist_le_of_complete_metric (I := I2) g
-    (RiemannianMetricComplete.of_compact g) (by simp) zero_lt_one hRic x y
-  have hdist : riemannianEDistOf g x y ≤ ENNReal.ofReal Real.pi := by
-    simpa only [Real.sqrt_one, div_one] using hd
-  exact exists_lt_of_edistOf_lt g
-    (hdist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr Real.pi_lt_four))
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M]
@@ -65,7 +52,8 @@ private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
     (nk : StrongNeck S eps x t) (p q : Sphere 2) :
     riemannianEDistOf (rescaledMetric S t (S.scalar t x) nk.Q_pos 0)
       (nk.map (p, 0)) (nk.map (q, 0)) ≤ ENNReal.ofReal (6 * Real.sqrt (1 + eps)) := by
-  obtain ⟨gamma, hstart, hend, hgamma, hlength⟩ := sphere_two_path_length_lt_four p q
+  obtain ⟨gamma, hstart, hend, hgamma, hlength⟩ :=
+    exists_roundMetric_path_length_lt (n := 2) le_rfl Real.pi_lt_four p q
   have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 (fun s => (gamma s, (0 : ℝ))) (Icc (0 : ℝ) 1) :=
     hgamma.prodMk contMDiffOn_const
   have hinside : ∀ s ∈ Icc (0 : ℝ) 1,
@@ -100,7 +88,8 @@ private theorem spatial_neck_transverse_edist_le
     (nk : SpatialNeck g eps x) (p q : Sphere 2) :
     riemannianEDistOf (scaleMetric (metricScalarAt g x) nk.Q_pos g)
       (nk.map (p, 0)) (nk.map (q, 0)) ≤ ENNReal.ofReal (6 * Real.sqrt (1 + eps)) := by
-  obtain ⟨gamma, hstart, hend, hgamma, hlength⟩ := sphere_two_path_length_lt_four p q
+  obtain ⟨gamma, hstart, hend, hgamma, hlength⟩ :=
+    exists_roundMetric_path_length_lt (n := 2) le_rfl Real.pi_lt_four p q
   have hcyl : ContMDiffOn 𝓘(ℝ, ℝ) IC 1 (fun s => (gamma s, (0 : ℝ))) (Icc (0 : ℝ) 1) :=
     hgamma.prodMk contMDiffOn_const
   have hinside : ∀ s ∈ Icc (0 : ℝ) 1,

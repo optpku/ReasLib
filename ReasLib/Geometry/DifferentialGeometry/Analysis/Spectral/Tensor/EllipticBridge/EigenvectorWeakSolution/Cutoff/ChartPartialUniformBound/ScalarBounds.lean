@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.UniformBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.CovL2BoundFromH1
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChristoffelCorrection.ChristoffelBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartFormLowerOrder
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBound
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.Pushforward
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -37,18 +43,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-lemma eLpNorm_add_add_sub_le
-    {β : Type*} [MeasurableSpace β] {ν : Measure β} {a b c : β → ℝ} :
-    eLpNorm (fun y => a y + b y - c y) 2 ν ≤
-      eLpNorm a 2 ν + eLpNorm b 2 ν + eLpNorm c 2 ν := by
-  have h_ab : eLpNorm (fun y => a y + b y) 2 ν ≤
-      eLpNorm a 2 ν + eLpNorm b 2 ν :=
-    eLpNorm_add_le (by norm_num)
-  have h_full : eLpNorm (fun y => (a y + b y) - c y) 2 ν ≤
-      eLpNorm (fun y => a y + b y) 2 ν + eLpNorm c 2 ν :=
-    eLpNorm_sub_le (by norm_num)
-  exact h_full.trans (by gcongr)
 
 lemma abs_prod_kronecker_le_one
     {ι : Type*} (t : Finset ι) (f : ι → Prop) [DecidablePred f] :

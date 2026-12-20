@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Tower
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 
@@ -45,18 +51,6 @@ theorem ricciSection_restrictOpen
   simpa only [metricRicci, metricCov, mfderiv_subtype_val_apply] using
     metricRicci_restrictOpen_eval (I := I) g U x slots
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [I.Boundaryless] [IsManifold I 2 M] in
-omit [SigmaCompactSpace M] in
-private theorem covDerivOfField_apply_eq_iterCov'
-    (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
-      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (m : ℕ) (x : M) (slots : Fin (m + 2) → TangentSpace I x) :
-    covDerivOfField (I := I) gRef A0 m x slots
-      = iterCov (I := I) gRef 2 A0 m x (slots ∘ ⇑(acEquiv m)) := by
-  rw [covDerivOfField_eq_iterCov]
-  rfl
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -68,10 +62,10 @@ theorem ricCovTower_restrictOpen
     ricCovTower (I := I) (g.restrictOpen (I := I) U)
         (g.restrictOpen (I := I) U) s x slots
       = ricCovTower (I := I) g g s (x : M) slots := by
-  let slotsU : Fin (s + 2) → TangentSpace I x := slots ∘ (acEquiv s).symm
+  let slotsU : Fin (s + 2) → TangentSpace I x := slots ∘ (finCongr (Nat.add_comm 2 s)).symm
   let slotsM : Fin (2 + s) → TangentSpace I (x : M) := fun i => slots i
   let slotsCovM : Fin (s + 2) → TangentSpace I (x : M) :=
-    slotsM ∘ (acEquiv s).symm
+    slotsM ∘ (finCongr (Nat.add_comm 2 s)).symm
   let slotsUCoe : Fin (s + 2) → TangentSpace I (x : M) := fun i => slotsU i
   have hrestrict := covDerivOfField_restrictOpen (I := I) g U
     (CovariantDerivative.ricciSection (I := I)
@@ -96,25 +90,9 @@ theorem ricCovTower_restrictOpen
     funext i
     rfl
   rw [hslots] at hrestrict
-  rw [covDerivOfField_apply_eq_iterCov' (I := I),
-    covDerivOfField_apply_eq_iterCov' (I := I)] at hrestrict
-  change
-    (iterCov (I := I) (g.restrictOpen (I := I) U) 2
-      (CovariantDerivative.ricciSection (I := I)
-        (leviCivitaConnectionOfMetric (I := I) (g.restrictOpen (I := I) U))
-        (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I)
-          (g.restrictOpen (I := I) U))) s x) slots =
-      (iterCov (I := I) g 2
-        (CovariantDerivative.ricciSection (I := I)
-          (leviCivitaConnectionOfMetric (I := I) g)
-          (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally (I := I) g))
-        s (x : M)) slotsM
-  convert hrestrict using 2 <;>
-    funext i
-  · change slots i = slots ((acEquiv s).symm ((acEquiv s) i))
-    rw [Equiv.symm_apply_apply]
-  · change slotsM i = slotsM ((acEquiv s).symm ((acEquiv s) i))
-    rw [Equiv.symm_apply_apply]
+  simp only [covDerivOfField_eq_iterCov, Tensor0SBundle.Tensor0SField.domDomCongr_apply] at hrestrict
+  simp [slotsU, slotsCovM, slotsM, Function.comp] at hrestrict
+  exact hrestrict
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

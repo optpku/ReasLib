@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,8 @@ public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.JacobsonSpace
 public import Mathlib.Topology.Spectral.Basic
-public import ReasLib.Topology.ConnectedComponents.Profinite
+public import Mathlib.Topology.Category.Profinite.Basic
+public import ReasLib.Topology.ConnectedComponents.Clopen
 
 /-!
 # Closed points and connected components

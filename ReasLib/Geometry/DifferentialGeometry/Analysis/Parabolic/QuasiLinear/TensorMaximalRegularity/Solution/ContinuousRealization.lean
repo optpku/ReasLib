@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleClassicalDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ContinuousRepresentative
 
@@ -24,6 +30,7 @@ private theorem continuousOn_scalarH1PiToContinuous_apply
   exact (((scalarH1PiToContinuous g).continuous.comp_continuousOn hf).comp
     continuousOn_snd (fun _ h => h.2)).eval continuousOn_fst
 
+set_option maxHeartbeats 300000 in
 theorem exists_continuousOn_parameterDerivative_representative
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
     (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 1)) T)

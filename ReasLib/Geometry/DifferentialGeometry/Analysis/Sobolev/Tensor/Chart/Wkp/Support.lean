@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.SectionLimit
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartAe
 open DifferentialGeometry.Geometry.Curvature
@@ -36,10 +42,10 @@ theorem secComp_zero_kernel
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hy_off : y ∉ chartImagePOUTsupport (I := I) (M := M) α) :
+    (hy_off : y ∉ chartCutoffSupport (I := I) (M := M) α) :
     secChartComp (I := I) (M := M) r s S α Idx Jdx y = 0 := by
   rw [secComp_apply_mem (I := I) (M := M) r s S α Idx Jdx hy_target]
-  have hzero := chartPushed_eq_zero_off_chartImagePOUTsupport
+  have hzero := chartPushed_eq_zero_off_chartCutoffSupport
     (I := I) (M := M) α
     (secCompRaw (I := I) (M := M) r s S α Idx Jdx)
     hy_target hy_off
@@ -61,7 +67,7 @@ theorem secCompLimit_ae_zero
         h_cauchy α Idx Jdx =ᵐ[
       (volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α)] 0 := by
+          chartCutoffSupport (I := I) (M := M) α)] 0 := by
   have h_v := secCompLimit_tendsto (I := I) (M := M)
     r s k hp u h_cauchy α Idx Jdx
   have h_eLp : Tendsto
@@ -102,14 +108,14 @@ theorem secCompLimit_ae_zero
   obtain ⟨ns, _hns, h_ae⟩ := h_meas.exists_seq_tendsto_ae
   have h_off_meas : MeasurableSet
       (chartTargetEuclid (I := I) (M := M) α \
-        chartImagePOUTsupport (I := I) (M := M) α) :=
+        chartCutoffSupport (I := I) (M := M) α) :=
     (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet.diff
-      (chartImagePOUTsupport_isCompact (I := I) (M := M) α).measurableSet
+      (chartCutoffSupport_isCompact (I := I) (M := M) α).measurableSet
   have h_ae_off :
       ∀ᵐ y ∂(volume : Measure
           (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
         (chartTargetEuclid (I := I) (M := M) α \
-          chartImagePOUTsupport (I := I) (M := M) α),
+          chartCutoffSupport (I := I) (M := M) α),
         Tendsto
           (fun i => secChartComp (I := I) (M := M)
             r s (u (ns i)).1 α Idx Jdx y)
@@ -151,8 +157,8 @@ theorem secCompRep_ae
       secCompLimit (I := I) (M := M) r s k hp u
         h_cauchy α Idx Jdx := by
   unfold secCompRep
-  exact compactRep_ae
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).measurableSet
+  exact indicator_ae_eq_of_ae_zero_on_sdiff
+    (chartCutoffSupport_isCompact (I := I) (M := M) α).measurableSet
     (secCompLimit_ae_zero (I := I) (M := M)
       r s k hp hp_top u h_cauchy α Idx Jdx)
 
@@ -236,10 +242,10 @@ theorem secCompRep_support
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     tsupport (secCompRep (I := I) (M := M) r s k hp u
       h_cauchy α Idx Jdx) ⊆
-      chartImagePOUTsupport (I := I) (M := M) α := by
+      chartCutoffSupport (I := I) (M := M) α := by
   unfold secCompRep
-  exact compactRep_support
-    (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed _
+  exact closure_minimal (Set.support_indicator_subset ..)
+    (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed
 
 end Tensor
 end Sobolev

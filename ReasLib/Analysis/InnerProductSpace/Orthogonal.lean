@@ -2,11 +2,13 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Orthogonal
+public import Mathlib.Analysis.InnerProductSpace.Subspace
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
@@ -72,10 +74,10 @@ lemma forall_inner_nonneg_iff_mem_orthogonal (C : Submodule ℝ H) {u : H} :
   · intro hu x hx
     exact (hu x hx).ge
 
-/-- In a real inner product space, a vector lies in the orthogonal complement of the
-linear span of a set if and only if its inner product with every generator vanishes. -/
-theorem mem_orthogonal_span_iff {C : Set H} {u : H} :
-    u ∈ (Submodule.span ℝ C)ᗮ ↔ ∀ x ∈ C, inner ℝ x u = 0 := by
+/-- Orthogonality to generators is sufficient over either scalar field. -/
+theorem mem_orthogonal_span_iff_inner_eq_zero {𝕜 E : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {C : Set E} {u : E} :
+    u ∈ (Submodule.span 𝕜 C)ᗮ ↔ ∀ x ∈ C, inner 𝕜 x u = 0 := by
   rw [Submodule.mem_orthogonal]
   constructor
   · intro hu x hx
@@ -87,6 +89,12 @@ theorem mem_orthogonal_span_iff {C : Set H} {u : H} :
       (fun x y _ _ hx hy ↦ by simp [inner_add_left, hx, hy])
       (fun a x _ hx ↦ by simp [inner_smul_left, hx])
       hx
+
+/-- In a real inner product space, a vector lies in the orthogonal complement of the
+linear span of a set if and only if its inner product with every generator vanishes. -/
+theorem mem_orthogonal_span_iff {C : Set H} {u : H} :
+    u ∈ (Submodule.span ℝ C)ᗮ ↔ ∀ x ∈ C, inner ℝ x u = 0 := by
+  exact mem_orthogonal_span_iff_inner_eq_zero
 
 /-- In a real inner product space of rank greater than one, the orthogonal complement of the
 line spanned by a nonzero vector `u` contains a nonzero vector. -/
@@ -156,6 +164,35 @@ end ClosedSubmodule
 
 open scoped BigOperators InnerProductSpace
 
+section OrthogonalSums
+
+open Submodule
+
+variable {𝕜 ι H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
+    {v : ι → H}
+
+/-- Orthogonality passes to the individual spans, even for zero vectors. -/
+theorem Pairwise.orthogonalFamily_span (hv : Pairwise fun i j => inner 𝕜 (v i) (v j) = 0) :
+    OrthogonalFamily 𝕜 (fun i => ↥(𝕜 ∙ v i)) (fun i => (𝕜 ∙ v i).subtypeₗᵢ) := by
+  rintro i j hij ⟨x, hx⟩ ⟨y, hy⟩
+  obtain ⟨a, rfl⟩ := mem_span_singleton.mp hx
+  obtain ⟨b, rfl⟩ := mem_span_singleton.mp hy
+  change inner 𝕜 (a • v i) (b • v j) = 0
+  rw [inner_smul_left, inner_smul_right, hv hij, mul_zero, mul_zero]
+
+theorem Pairwise.norm_sum_sq (hv : Pairwise fun i j => inner 𝕜 (v i) (v j) = 0)
+    (s : Finset ι) :
+    ‖∑ i ∈ s, v i‖ ^ 2 = ∑ i ∈ s, ‖v i‖ ^ 2 :=
+  hv.orthogonalFamily_span.norm_sum (fun i => ⟨v i, mem_span_singleton_self _⟩) s
+
+theorem Pairwise.summable_iff_norm_sq [CompleteSpace H]
+    (hv : Pairwise fun i j => inner 𝕜 (v i) (v j) = 0) :
+    Summable v ↔ Summable fun i => ‖v i‖ ^ 2 :=
+  hv.orthogonalFamily_span.summable_iff_norm_sq_summable
+    (fun i => ⟨v i, mem_span_singleton_self _⟩)
+
+end OrthogonalSums
+
 namespace Module.Basis
 
 variable {n : ℕ} {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -168,32 +205,9 @@ lemma norm_sum_smul_sq_of_orthogonal
     (horth : ∀ i j : Fin n, i ≠ j → ⟪b i, b j⟫_ℝ = 0)
     (c : Fin n → ℝ) :
     ‖∑ i, c i • b i‖ ^ 2 = ∑ i, ‖c i • b i‖ ^ 2 := by
-  classical
-  -- Prove the identity on an arbitrary finite subset, then specialize to `univ`.
-  have haux (s : Finset (Fin n)) :
-      ‖Finset.sum s (fun i ↦ c i • b i)‖ ^ 2 =
-        Finset.sum s (fun i ↦ ‖c i • b i‖ ^ 2) := by
-    refine Finset.induction_on s ?_ ?_
-    · simp
-    · intro i s hi hs
-      have horth_sum : ⟪c i • b i, Finset.sum s (fun j ↦ c j • b j)⟫_ℝ = 0 := by
-        -- Each new summand is orthogonal to the previous partial sum.
-        rw [inner_sum]
-        apply Finset.sum_eq_zero
-        intro j hj
-        have hij : i ≠ j := fun hij_eq => hi (hij_eq ▸ hj)
-        simp [inner_smul_left, inner_smul_right, horth i j hij]
-      calc
-        ‖Finset.sum (insert i s) (fun j ↦ c j • b j)‖ ^ 2
-            = ‖c i • b i + Finset.sum s (fun j ↦ c j • b j)‖ ^ 2 := by
-                simp [hi]
-        _ = ‖c i • b i‖ ^ 2 + ‖Finset.sum s (fun j ↦ c j • b j)‖ ^ 2 := by
-              simpa [pow_two] using norm_add_sq_eq_norm_sq_add_norm_sq_real horth_sum
-        _ = ‖c i • b i‖ ^ 2 + Finset.sum s (fun j ↦ ‖c j • b j‖ ^ 2) := by
-              rw [hs]
-        _ = Finset.sum (insert i s) (fun j ↦ ‖c j • b j‖ ^ 2) := by
-              simp [hi]
-  simpa using haux Finset.univ
+  refine Pairwise.norm_sum_sq (𝕜 := ℝ) (v := fun i => c i • b i) ?_ Finset.univ
+  intro i j hij
+  rw [inner_smul_left, inner_smul_right, horth i j hij, mul_zero, mul_zero]
 
 end Module.Basis
 

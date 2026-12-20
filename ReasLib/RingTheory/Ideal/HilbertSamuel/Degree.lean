@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.RingTheory.Ideal.HilbertSamuel.Finiteness
 public import ReasLib.RingTheory.Ideal.HilbertSamuel.Polynomial
-public import ReasLib.RingTheory.Polynomial.EventualOrder
+public import Mathlib.Analysis.Polynomial.Basic
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Algebra
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.Affine
-public import ReasLib.RingTheory.Ideal.AssociatedGraded.Functoriality
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Quasicoherent
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KernelIdeal.AssociatedGraded
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.ClosedImmersion
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
 /-!
 # Conormal algebras on affine charts

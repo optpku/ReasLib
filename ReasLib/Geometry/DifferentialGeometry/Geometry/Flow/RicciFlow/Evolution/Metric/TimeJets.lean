@@ -1,10 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TimeDerivatives.PolynomialFields
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.TimeJetFields
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ModelChange.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Naturality.TensorTimeJets
-
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +19,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 open Bundle _root_.Manifold Filter Set
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
 open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
-
 
 def ordinaryMetricJetPolynomial {n : ℕ} (q : ℕ) (slots : Fin 2 → Fin n) :
     MvPolynomial (CurvatureTimePolynomialVariable n) ℝ :=
@@ -88,7 +92,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance ordinaryClosedMetricC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 omit [SigmaCompactSpace M] in
 private theorem ordinary_metric_time_jets_of_mixed_fields
@@ -197,7 +200,8 @@ theorem exists_ancient_ordinary_metric_time_jets
         B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.base.metric s) x) (Iic b) t ∧
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Iic b) t := by
   classical
-  obtain ⟨A, hA⟩ := exists_ancient_mixed_curvature_fields S hS hcarrier hregular 0
+  obtain ⟨A, hA⟩ := exists_mixed_curvature_fields S hS 0
+    (RealTimeInterval.Iic_subset_regularWithTerminal hcarrier hregular)
   exact (ordinary_metric_time_jets_of_mixed_fields S (uniqueDiffOn_Iic b) A hA
     (fun t ht x v w => ancient_metric_hasDerivWithinAt S hS hcarrier hregular ht x v w)).1
 
@@ -212,7 +216,8 @@ theorem ordinary_metric_time_jet_component_eq_polynomial
       (curvatureTimePolynomialValues S.base.metric
         (fun r s => mixedCurvatureTensor S 0 r s x) basis t)
       (ordinaryMetricJetPolynomial q slots) := by
-  obtain ⟨A, hA⟩ := exists_ancient_mixed_curvature_fields S hS hcarrier hregular 0
+  obtain ⟨A, hA⟩ := exists_mixed_curvature_fields S hS 0
+    (RealTimeInterval.Iic_subset_regularWithTerminal hcarrier hregular)
   exact (ordinary_metric_time_jets_of_mixed_fields S (uniqueDiffOn_Iic b) A hA
     (fun t ht x v w => ancient_metric_hasDerivWithinAt S hS hcarrier hregular ht x v w)).2
       q t ht x basis slots
@@ -226,7 +231,9 @@ private theorem exists_ordinary_metric_time_jets_on_closed_interval_of_inner_pro
       ∀ q t, t ∈ Icc c b → ∀ x,
         B q t x = iteratedDerivWithin q (fun s => metricTensorField (S.base.metric s) x) (Icc c b) t ∧
         HasDerivWithinAt (fun s => B q s x) (B (q + 1) t x) (Icc c b) t := by
-  obtain ⟨A, hA⟩ := exists_mixed_curvature_fields_on_closed_interval S hS hac hcb hcarrier hregular 0
+  obtain ⟨A, hA⟩ := exists_mixed_curvature_fields S hS 0 (J := Icc c b)
+    (fun _ ht => RealTimeInterval.Ioc_subset_regularWithTerminal hcarrier hregular
+      ⟨hac.trans_le ht.1, ht.2⟩)
   exact (ordinary_metric_time_jets_of_mixed_fields S (uniqueDiffOn_Icc hcb) A hA
     (fun t ht x v w => metric_inner_hasDerivWithinAt_on_closed_interval S hS hcb
       (by rw [hcarrier]; exact Icc_subset_Icc_left hac.le)
@@ -244,7 +251,9 @@ theorem ordinary_metric_time_jet_component_eq_polynomial_on_closed_interval
       (curvatureTimePolynomialValues S.base.metric
         (fun r s => mixedCurvatureTensor S 0 r s x) basis t)
       (ordinaryMetricJetPolynomial q slots) := by
-  obtain ⟨A, hA⟩ := exists_mixed_curvature_fields_on_closed_interval S hS hac hcb hcarrier hregular 0
+  obtain ⟨A, hA⟩ := exists_mixed_curvature_fields S hS 0 (J := Icc c b)
+    (fun _ ht => RealTimeInterval.Ioc_subset_regularWithTerminal hcarrier hregular
+      ⟨hac.trans_le ht.1, ht.2⟩)
   exact (ordinary_metric_time_jets_of_mixed_fields S (uniqueDiffOn_Icc hcb) A hA
     (fun t ht x v w => metric_inner_hasDerivWithinAt_on_closed_interval S hS hcb
       (by rw [hcarrier]; exact Icc_subset_Icc_left hac.le)
@@ -301,6 +310,5 @@ theorem exists_ordinary_metric_time_jets_on_closed_interval
       (fun s => metricTensorField (U.base.metric s)) (A q t) q (uniqueDiffOn_Icc hcb) ht
       (fun y => (hA q t ht y).1) x
     simpa only [hmetric] using hjet
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

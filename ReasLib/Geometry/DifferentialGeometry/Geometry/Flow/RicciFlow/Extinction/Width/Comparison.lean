@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.EMetricSpace.Variation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ClassWidth
 
 noncomputable section
@@ -16,7 +23,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P Q : Type*} [TopologicalSpace P] [TopologicalSpace Q]
   [ChartedSpace H P] [ChartedSpace G Q] [IsManifold I ∞ P] [IsManifold J ∞ Q]
 
-
 theorem IsLipschitzLoop.postcompose (g : SmoothRiemannianMetric I P)
     (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
@@ -24,34 +30,8 @@ theorem IsLipschitzLoop.postcompose (g : SmoothRiemannianMetric I P)
     (γ : DifferentialGeometry.Topology.freeLoop P) (hγ : IsLipschitzLoop g γ) :
     IsLipschitzLoop h (f.comp γ) := by
   obtain ⟨V, hV⟩ := hγ
-  refine ⟨L * V, fun x y => ?_⟩
-  exact (hf (γ x) (γ y)).trans (by
-    simpa only [ENNReal.coe_mul, mul_assoc] using
-      mul_le_mul' (le_refl (L : ℝ≥0∞)) (hV x y))
 
-
-def LipschitzDisk.postcompose (g : SmoothRiemannianMetric I P)
-    (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
-    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
-      (L : ℝ≥0∞) * riemannianEDistOf g x y)
-    (u : LipschitzDisk g) : LipschitzDisk h where
-  map := f.comp u.map
-  isLipschitz := by
-    obtain ⟨V, hV⟩ := u.isLipschitz
-    refine ⟨L * V, fun z w => ?_⟩
-    exact (hf (u.map z) (u.map w)).trans (by
-      simpa only [ENNReal.coe_mul, mul_assoc] using
-        mul_le_mul' (le_refl (L : ℝ≥0∞)) (hV z w))
-
-
-def DiskCompetitor.postcompose (g : SmoothRiemannianMetric I P)
-    (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
-    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
-      (L : ℝ≥0∞) * riemannianEDistOf g x y)
-    (γ : DifferentialGeometry.Topology.freeLoop P) (u : DiskCompetitor g γ) :
-    DiskCompetitor h (f.comp γ) := by
-  refine ⟨u.1.postcompose g h f L hf, fun θ => ?_⟩
-  exact congrArg f (u.2 θ)
+  exact ⟨L * V, Geometry.riemannian_lipschitz_comp g h hV hf⟩
 
 variable [finiteDimensionalE : FiniteDimensional ℝ E]
   [finiteDimensionalF : FiniteDimensional ℝ F]
@@ -61,38 +41,24 @@ variable [finiteDimensionalE : FiniteDimensional ℝ E]
   [connectedP : ConnectedSpace P] [connectedQ : ConnectedSpace Q]
 
 omit connectedP connectedQ in
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
 theorem loopLength_le_of_lipschitz (h : SmoothRiemannianMetric J Q)
     (γ : DifferentialGeometry.Topology.freeLoop Q) (V : ℝ≥0)
     (hV : ∀ x y, riemannianEDistOf h (γ x) (γ y) ≤ (V : ℝ≥0∞) * edist x y) :
     loopLength h γ ≤ (V : ℝ) := by
   apply (ENNReal.ofReal_le_ofReal_iff V.coe_nonneg).mp
-  rw [loopLength_eq_riemannianCurveLength h γ ⟨V, hV⟩,
-    ENNReal.ofReal_coe_nnreal]
-  unfold DifferentialGeometry.Geometry.riemannianCurveVariation
-  refine iSup_le fun p => ?_
-  have hstep (i : ℕ) : edist ((p.2.1 (i + 1) : ℝ) : Surgery.Topology.Circle)
-      ((p.2.1 i : ℝ) : Surgery.Topology.Circle) ≤
-        ENNReal.ofReal (p.2.1 (i + 1) - p.2.1 i) := by
-    rw [edist_dist]
-    apply ENNReal.ofReal_le_ofReal
-    rw [dist_eq_norm, ← AddCircle.coe_sub]
-    exact QuotientAddGroup.norm_mk_le_norm.trans_eq
-      (Real.norm_of_nonneg (sub_nonneg.mpr (p.2.2.1 (Nat.le_succ i))))
-  calc
-    _ ≤ ∑ i ∈ Finset.range p.1,
-        (V : ℝ≥0∞) * ENNReal.ofReal (p.2.1 (i + 1) - p.2.1 i) := by
-      apply Finset.sum_le_sum
-      intro i _
-      exact (hV _ _).trans (mul_le_mul' le_rfl (hstep i))
-    _ = (V : ℝ≥0∞) * ENNReal.ofReal (p.2.1 p.1 - p.2.1 0) := by
-      rw [← Finset.mul_sum, ← ENNReal.ofReal_sum_of_nonneg
-        (fun i _ => sub_nonneg.mpr (p.2.2.1 (Nat.le_succ i))), Finset.sum_range_sub]
-    _ ≤ (V : ℝ≥0∞) * 1 := by
-      apply mul_le_mul' le_rfl
-      rw [← ENNReal.ofReal_one]
-      apply ENNReal.ofReal_le_ofReal
-      linarith [(p.2.2.2 p.1).2, (p.2.2.2 0).1]
-    _ = _ := mul_one _
+
+  rw [ofReal_loopLength_eq_variation h γ ⟨V, hV⟩, ENNReal.ofReal_coe_nnreal]
+  let : RiemannianBundle (TangentSpace J : Q → Type _) := ⟨h.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle F (TangentSpace J : Q → Type _) :=
+    ⟨h.inner, h.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
+  let : PseudoEMetricSpace Q := .ofRiemannianMetric J Q
+  have hv : LipschitzWith V (loopLift γ) := fun x y ↦
+    (hV _ _).trans (mul_le_mul_right (by
+      simpa using DifferentialGeometry.Topology.loopCircle_projection_lipschitz x y) _)
+  rw [Geometry.riemannianCurveVariation_eq_eVariationOn]
+  simpa using (hv.lipschitzOnWith (s := Set.Icc (0 : ℝ) 1)).eVariationOn_Icc_le
 
 omit connectedP connectedQ finiteDimensionalF boundarylessJ in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -105,7 +71,7 @@ theorem eventually_loopUniformDistance_lt {K α : Type*}
     ∀ᶠ ε in p, ∀ k, loopUniformDistance h (Γ k) (S ε k) < δ := by
   let : RiemannianBundle (TangentSpace J : Q → Type _) := ⟨h.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle F (TangentSpace J : Q → Type _) :=
-    ⟨h.inner, h.contMDiff.continuous, fun _ _ _ => rfl⟩
+    ⟨h.inner, h.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
   let : PseudoEMetricSpace Q := PseudoEMetricSpace.ofRiemannianMetric J Q
   have hu := ContinuousMap.continuous_uncurry.tendsto Γ |>.comp hS
   have hv := (EMetric.tendstoUniformly_iff.mp
@@ -128,41 +94,10 @@ theorem loopLength_postcompose_le (g : SmoothRiemannianMetric I P)
   apply (ENNReal.ofReal_le_ofReal_iff
     (mul_nonneg L.coe_nonneg (loopLength_nonneg g γ))).mp
   rw [ENNReal.ofReal_mul L.coe_nonneg, ENNReal.ofReal_coe_nnreal,
-    loopLength_eq_riemannianCurveLength g γ hlip,
-    loopLength_eq_riemannianCurveLength h (f.comp γ)
+    ofReal_loopLength_eq_variation g γ hlip,
+    ofReal_loopLength_eq_variation h (f.comp γ)
       (IsLipschitzLoop.postcompose g h f L hf γ hlip)]
   exact DifferentialGeometry.Geometry.riemannianCurveVariation_comp_le g h f L hf (loopLift γ) 0 1
-
-omit connectedQ connectedP in
-theorem leastArea_postcompose_le (g : SmoothRiemannianMetric I P)
-    (h : SmoothRiemannianMetric J Q) (f : C(P, Q)) (L : ℝ≥0)
-    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
-      (L : ℝ≥0∞) * riemannianEDistOf g x y)
-    (γ : DifferentialGeometry.Topology.freeLoop P) (hctr : ContinuousMap.Nullhomotopic γ)
-    (hlip : IsLipschitzLoop g γ) :
-    leastArea h (f.comp γ) (hctr.comp_right f)
-      (IsLipschitzLoop.postcompose g h f L hf γ hlip) ≤
-        (L : ℝ) ^ 2 * leastArea g γ hctr hlip := by
-  have hcomp (u : DiskCompetitor g γ) :
-      leastArea h (f.comp γ) (hctr.comp_right f)
-        (IsLipschitzLoop.postcompose g h f L hf γ hlip) ≤
-          (L : ℝ) ^ 2 * diskArea g u.1.map := by
-    exact (leastArea_le_competitor h (f.comp γ) (hctr.comp_right f)
-      (IsLipschitzLoop.postcompose g h f L hf γ hlip)
-      (DiskCompetitor.postcompose g h f L hf γ u)).trans
-        (diskArea_lipschitz_comp g h f L hf u.1)
-  by_cases hzero : (L : ℝ) = 0
-  · obtain ⟨u⟩ := rfs_disk_competitor_exists g γ hctr hlip
-    simpa only [hzero, zero_pow (by norm_num : (2 : ℕ) ≠ 0), zero_mul] using hcomp u
-  · have hpos : 0 < (L : ℝ) ^ 2 := sq_pos_of_ne_zero hzero
-    have hdiv : leastArea h (f.comp γ) (hctr.comp_right f)
-        (IsLipschitzLoop.postcompose g h f L hf γ hlip) / (L : ℝ) ^ 2 ≤
-          leastArea g γ hctr hlip := by
-      apply le_csInf (competitorAreas_nonempty g γ hctr hlip)
-      rintro _ ⟨u, rfl⟩
-      apply (div_le_iff₀ hpos).mpr
-      simpa only [mul_comm] using hcomp u
-    simpa only [mul_comm] using (div_le_iff₀ hpos).mp hdiv
 
 include finiteDimensionalE finiteDimensionalF boundarylessI boundarylessJ
   t2P t2Q compactP compactQ connectedQ in
@@ -247,10 +182,10 @@ theorem rfs_composed_family_regularization (g : SmoothRiemannianMetric I P)
           have hh := (le_div_iff₀ (mul_pos hC hB)).mp
             (show δ ≤ η / (C * B) from min_le_right _ _)
           nlinarith
-    have harea := hnearby (Γ₀ k) (S ε k).toContinuousLoop (Γc k).2 (hctrS k)
+    have harea := hnearby (Γ₀ k) (S ε k).toContinuousLoop (Γc k).2
       ⟨V, hV k⟩ hlipS ((hclose k).trans_le (min_le_left _ _))
-    have hcomp := leastArea_postcompose_le g h f L hf (Γ.1 k).1.toContinuousLoop
-      (Γ.1 k).2 ((Γ.1 k).1.isLipschitz g)
+    have hcomp := Geometry.leastSpanningArea_postcompose_le g h f hf
+      (competitorAreas_nonempty g (Γ.1 k).1.toContinuousLoop (Γ.1 k).2 ((Γ.1 k).1.isLipschitz g))
     exact harea.trans (add_le_add hcomp herror)
   · simpa only [HasContinuousSmoothLoopJets, HasContinuousSmoothJets, T,
       ContinuousMap.coe_mk] using hjets ε hε

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coefficient.L2JetBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.RadiusFree
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
@@ -57,9 +63,9 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
     deTurckLieConnectionDifferenceDerivCoeffField_covariant_pointwise_tame_bound (I := I) (M := M) g₀ g_bg hδ₀
   obtain ⟨K_rf, hK_rf_nn, hK_rf⟩ :=
     antidiagonalTupleGrid_integral_radiusFree (I := I) (M := M) g₀ hΛ₀0
-  refine ⟨fun i => Ktop_a * operatorFieldApplicationGdiag (E := E) i * operatorFieldApplicationGdiag (E := E) i,
-    fun i => mul_nonneg (mul_nonneg hKtop_a_nn (operatorFieldApplicationGdiag_nonneg (E := E) i))
-      (operatorFieldApplicationGdiag_nonneg (E := E) i),
+  refine ⟨fun i => Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i,
+    fun i => mul_nonneg (mul_nonneg hKtop_a_nn (diagonalGridGrowthFactor_nonneg (E := E) i))
+      (diagonalGridGrowthFactor_nonneg (E := E) i),
     fun i => Kc_a i * ∑ k ∈ Finset.range (i + 3), K_rf k,
     fun i => mul_nonneg (hKc_a_nn i) (Finset.sum_nonneg fun k _ => hK_rf_nn k), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hsup i
@@ -72,7 +78,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
           ((iteratedCovGrad (I := I) g₀ 2 2 i
             (deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ g₁ g_bg)).toSection x) ≤
-        (Ktop_a * operatorFieldApplicationGdiag (E := E) i * operatorFieldApplicationGdiag (E := E) i) *
+        (Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i) *
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) +
           Kc_a i * antidiagonalTupleGridPartialSum
@@ -120,16 +126,16 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
       (iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P)
   have hbridge := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ 2 (2 + i)
     (iteratedCovGrad (I := I) g₀ 2 2 i (deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ g₁ g_bg))
-    (fun x => (Ktop_a * operatorFieldApplicationGdiag (E := E) i * operatorFieldApplicationGdiag (E := E) i) *
+    (fun x => (Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x)
       + Kc_a i * antidiagonalTupleGridPartialSum
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3))
-    ((htop_int.const_mul (Ktop_a * operatorFieldApplicationGdiag (E := E) i * operatorFieldApplicationGdiag (E := E) i)).add
+    ((htop_int.const_mul (Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i)).add
       (hwin_int.const_mul (Kc_a i))) hpt
   rw [MeasureTheory.integral_add
-      (htop_int.const_mul (Ktop_a * operatorFieldApplicationGdiag (E := E) i * operatorFieldApplicationGdiag (E := E) i))
+      (htop_int.const_mul (Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i))
       (hwin_int.const_mul (Kc_a i)),
     MeasureTheory.integral_const_mul, MeasureTheory.integral_const_mul] at hbridge
   have hnormsq : ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P‖ ^ 2 =
@@ -158,7 +164,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
     refine mul_le_mul_of_nonneg_left ?_ (hK_rf_nn k)
     linarith
   calc ‖iteratedCovGrad (I := I) g₀ 2 2 i (deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ g₁ g_bg)‖ ^ 2
-      ≤ (Ktop_a * operatorFieldApplicationGdiag (E := E) i * operatorFieldApplicationGdiag (E := E) i) *
+      ≤ (Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i) *
           (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x)
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀))
@@ -166,18 +172,18 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3)
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) := hbridge
-    _ = (Ktop_a * operatorFieldApplicationGdiag (E := E) i * operatorFieldApplicationGdiag (E := E) i) *
+    _ = (Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i) *
           ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P‖ ^ 2
         + Kc_a i * (∫ x, antidiagonalTupleGridPartialSum
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3)
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) := by rw [hnormsq]
-    _ ≤ (Ktop_a * operatorFieldApplicationGdiag (E := E) i * operatorFieldApplicationGdiag (E := E) i) *
+    _ ≤ (Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i) *
           ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P‖ ^ 2
         + Kc_a i * ((∑ k ∈ Finset.range (i + 3), K_rf k) * (1 + S')) := by
         have hmul := mul_le_mul_of_nonneg_left hwin_bd (hKc_a_nn i)
         linarith [hmul]
-    _ = Ktop_a * operatorFieldApplicationGdiag (E := E) i * operatorFieldApplicationGdiag (E := E) i *
+    _ = Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i *
           ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P‖ ^ 2
         + (Kc_a i * ∑ k ∈ Finset.range (i + 3), K_rf k) * (1 + S') := by ring
 

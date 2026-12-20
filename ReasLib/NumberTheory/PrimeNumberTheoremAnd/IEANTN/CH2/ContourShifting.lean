@@ -1,6 +1,9 @@
+/-
+Source: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+-/
+
 import Mathlib.Analysis.Meromorphic.NormalForm
 import ReasLib.NumberTheory.PrimeNumberTheoremAnd.IEANTN.CH2.CH2_part1
-import ReasLib.NumberTheory.PrimeNumberTheoremAnd.ZetaConj
 open Real MeasureTheory FourierTransform Chebyshev Asymptotics
 open ArithmeticFunction hiding log
 open Complex hiding log
@@ -57,15 +60,10 @@ contour $C$.
 Each contour integral carries the orientation just described; the prefactors $\frac{1}{2\pi i}$ and
 $\frac{1}{\pi} \Im$ are written explicitly at each occurrence rather than baked into the contours.
 
-\textbf{Residues (temporary scaffold).} Mathlib has no general residue theorem yet, so
-$\mathrm{Res}_{s=\rho}$ denotes the simple-pole residue $\lim_{s \to \rho} (s - \rho) f(s)$, and a
-sum $\sum_{\rho \in S} \mathrm{Res}_{s=\rho}$ is the sum of these over the poles of the integrand in
-$S$. Over the bounded off-axis region $R \setminus R_C$ this is a finite sum (we assume finitely
-many poles there). Over $R_C$, which may contain infinitely many poles on the real axis (e.g. the
-trivial zeros of $\zeta$), it is taken in the \emph{improper} sense
-$\lim_{n \to \infty} \sum_{\rho \in R_C,\ \Re\rho > \sigma_n} \mathrm{Res}_{s=\rho}$. We also assume
-throughout that every pole in $R$ is at most simple. These last conventions are scaffolding to be
-removed once Mathlib gains a general (higher-order) residue theorem.
+\textbf{Residues.} The residue at $\rho$ is the normalized integral on any
+sufficiently small circle about $\rho$. We assume finitely many poles in
+$R \setminus R_C$. The central region may contain infinitely many, so we use
+the improper limit of the sums over $R_C \cap \{\Re s > \sigma_n\}$.
 -/
 
 /-- To state the contour integral results of CH2 cleanly we introduce the concept of a "LadderParams" which generates a
@@ -100,7 +98,6 @@ def LadderParams.admissible_contour (l : LadderParams) : Set ℂ :=
 
 /-- Describes the property that a function is bounded with no poles on a given set -/
 def IsBoundedNoPolesOn (f : ℂ → ℂ) (s : Set ℂ) : Prop := ∃ M, ∀ z ∈ s, ‖f z‖ ≤ M ∧ 0 ≤ meromorphicOrderAt f z
-
 
 /-- The main rectangle the ladder and contour lie in -/
 def LadderParams.R (l : LadderParams) : Set ℂ := { z | z.re ≤ 1 ∧ |z.im| ≤ l.T }
@@ -473,13 +470,9 @@ def LadderParams.IntegrableOnCn1Minus (l : LadderParams) (n : ℕ) (F : ℂ → 
 
 /-! ## Residues and sums of residues (Stage 3)
 
-There is no general complex `residue` in Mathlib, so we define the simple-pole residue as a limit
-(matching the convention of `Phi_circ.residue`/`Phi_star.residue`), and the sum of residues over a
-region as a `tsum`. The `tsum` is robust to the (mathematically delicate) possibility of infinitely
-many poles: points of analyticity contribute `0`, and when only finitely many poles lie in the
-region the sum collapses to the finite sum of their residues. Summability — i.e. finiteness of the
-pole set in the region — is the implicit hypothesis to supply when formalizing Lemma 5.1. -/
-
+Residues at regular points vanish. On a compact rectangle the poles are
+automatically finite. For the unbounded central region we take a limit
+along the ladder. -/
 
 /-- The improper sum of residues of `f` over `S`, in the sense of the ladder `l`: sum the residues
 in the truncation `S ∩ {z | σ n < ℜ z}` and let `n → ∞` (so `σ n → -∞` exhausts `S` from the
@@ -504,22 +497,6 @@ section ContourShifting
 on each lemma. -/
 variable {l : LadderParams} {G G_circ G_star : ℂ → ℂ} {x₀ x : ℝ}
 
-
-private lemma ae_eq_of_codiscreteWithin_along_path
-    {f g : ℂ → ℂ} {R : Set ℂ}
-    (heq : f =ᶠ[Filter.codiscreteWithin R] g)
-    {a b : ℝ} {φ : ℝ → ℂ}
-    (hφ_an : AnalyticOnNhd ℝ φ (Set.uIcc a b))
-    (hφ_nonconst : ∀ x ∈ Set.uIcc a b, ¬Filter.EventuallyConst φ (nhds x))
-    (hφ_maps : Set.MapsTo φ (Set.uIcc a b) R) :
-    (fun x ↦ f (φ x)) =ᵐ[MeasureTheory.volume.restrict (Set.uIoc a b)] (fun x ↦ g (φ x)) := by
-  apply ae_restrict_le_codiscreteWithin measurableSet_uIoc
-  change {x : ℝ | f (φ x) = g (φ x)} ∈ Filter.codiscreteWithin (Set.uIoc a b)
-  simpa [Set.preimage] using Filter.codiscreteWithin_mono Set.uIoc_subset_uIcc
-    (hφ_an.preimage_mem_codiscreteWithin hφ_nonconst
-      (Filter.codiscreteWithin_mono
-        (by intro s hs; rcases hs with ⟨x, hx, rfl⟩; exact hφ_maps hx) heq))
-
 private lemma continuousOn_cpow_vertical_path (hx₀ : 1 ≤ x₀) (hx : x₀ < x) (c : ℝ) (s : Set ℝ) :
     ContinuousOn (fun t : ℝ ↦ (x : ℂ) ^ (c + t * Complex.I)) s :=
   ((continuous_iff_continuousAt.mpr (fun _ ↦ continuousAt_const_cpow
@@ -531,16 +508,6 @@ private lemma continuousOn_cpow_horizontal_path (hx₀ : 1 ≤ x₀) (hx : x₀ 
   ((continuous_iff_continuousAt.mpr (fun _ ↦ continuousAt_const_cpow
       (Complex.ofReal_ne_zero.mpr (ne_of_gt (by linarith : x > 0))))).comp
     (Complex.continuous_ofReal.add continuous_const)).continuousOn
-
-private lemma horizontalPath_not_eventuallyConst (h : ℝ) (x : ℝ) :
-    ¬Filter.EventuallyConst (fun r : ℝ ↦ (r : ℂ) + (h : ℂ) * Complex.I) (nhds x) := by
-  intro hc
-  obtain ⟨c, hc⟩ := Filter.eventuallyConst_iff_exists_eventuallyEq.1 hc
-  have := hc.deriv.eq_of_nhds
-  simp at this
-
-
-
 
 lemma analyticAt_rpow {x : ℝ} (hx : 0 < x) (s : ℂ) : AnalyticAt ℂ (fun t : ℂ ↦ (x : ℂ) ^ t) s := by
   rw [show (fun t : ℂ ↦ (x : ℂ) ^ t) = fun t : ℂ ↦ Complex.exp (Complex.log (x : ℂ) * t) by
@@ -555,7 +522,6 @@ lemma meromorphicOrderAt_rpow {x : ℝ} (hx : 0 < x) (s : ℂ) : meromorphicOrde
   rw [← tendsto_ne_zero_iff_meromorphicOrderAt_eq_zero (meromorphicAt_rpow hx s)]
   refine ⟨_, ?_, (analyticAt_rpow hx s).continuousAt.continuousWithinAt⟩
   exact (Complex.cpow_ne_zero_iff).2 (Or.inl (Complex.ofReal_ne_zero.mpr hx.ne'))
-
 
 private lemma meromorphicOrderAt_nonneg_of_isBoundedNoPolesOn {z : ℂ} {F H : ℂ → ℂ} {S : Set ℂ}
     (hF_mero : MeromorphicAt F z) (hH_mero : MeromorphicAt H z) (hH_order : meromorphicOrderAt H z = 0)
@@ -575,32 +541,6 @@ private lemma meromorphicOrderAt_add_nonneg {F G H : ℂ → ℂ} {z : ℂ}
   have h_sum_order : 0 ≤ meromorphicOrderAt (F + G) z := by
     exact (le_min hF_nonneg hG_nonneg).trans (meromorphicOrderAt_add hF hG)
   rwa [← meromorphicOrderAt_congr (hH_eq.filter_mono nhdsWithin_le_nhds)] at h_sum_order
-
-private lemma upperRectangle_poles_subset_R_minus_RC (l : LadderParams) (n : ℕ) {P : Set ℂ}
-    (h_no_poles_boundary : Disjoint (RectangleBorder ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I)) P) :
-    Rectangle ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I) ∩ P ⊆ (l.R \ l.RC) ∩ P := by
-  rintro z ⟨hz_rect, hz_pole⟩
-  have hz_not_boundary : z ∉ RectangleBorder ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I) :=
-    fun h_bound => Set.disjoint_left.mp h_no_poles_boundary h_bound hz_pole
-  have hz_R : z ∈ l.R :=
-    (Set.Subset.trans (l.upperRectangle_subset_Rpos n) l.Rpos_subset_R) hz_rect
-  have hδ_le_T : l.δ ≤ l.T := by linarith [l.hδ.2, l.hT]
-  obtain ⟨hz_re_left, hz_re_right, hz_im_low, hz_im_high⟩ :=
-    (mem_Rect (by simpa using l.hσ n) (by simpa using hδ_le_T) z).mp hz_rect
-  have hz_im_gt_delta : l.δ < z.im := by
-    refine lt_of_le_of_ne (by simpa using hz_im_low) ?_
-    intro heq
-    apply hz_not_boundary
-    simp only [RectangleBorder, Set.mem_union, Complex.mem_reProdIm, Set.mem_singleton_iff]
-    refine Or.inl (Or.inl (Or.inl ?_))
-    have hz_re_bounds : z.re ∈ Set.uIcc ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I).re (1 + (l.T : ℂ) * Complex.I).re := by
-      rw [Set.uIcc_of_le (by simpa using l.hσ n), Set.mem_Icc]
-      exact ⟨by simpa using hz_re_left, by simpa using hz_re_right⟩
-    have hz_im_eq : z.im = ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I).im := by simpa using heq.symm
-    exact ⟨hz_re_bounds, hz_im_eq⟩
-  have hz_not_RC : z ∉ l.RC :=
-    fun h_RC => by linarith [(le_abs_self z.im).trans h_RC.2, hz_im_gt_delta]
-  exact ⟨⟨hz_R, hz_not_RC⟩, hz_pole⟩
 
 private lemma rectangle_left_edge_mem_border_of_re_eq {z z0 w : ℂ}
     (hz_rect : z ∈ Rectangle z0 w) (hz0w_re : z0.re ≤ w.re) (hz0w_im : z0.im ≤ w.im)
@@ -786,7 +726,6 @@ lemma upperRectangle_meromorphicOn (n : ℕ)
   have hx_pos : 0 < x := by linarith
   exact ((hG_circ_mero s hs_R).add (hG_star_mero s hs_R)).mul (meromorphicAt_rpow hx_pos s)
 
-
 private lemma sumResiduesIn_eq_of_inter_poles_eq_and_subset {F : ℂ → ℂ} {Rn S2 : Set ℂ}
     (hRn_mero : MeromorphicOn F Rn)
     (h_set_eq : Rn ∩ {z | meromorphicOrderAt F z < 0} = S2 ∩ {z | meromorphicOrderAt F z < 0})
@@ -796,31 +735,7 @@ private lemma sumResiduesIn_eq_of_inter_poles_eq_and_subset {F : ℂ → ℂ} {R
   intro s hs_S2 hs_not_pole
   have hs_not_pole' : ¬ meromorphicOrderAt F s < 0 := by
     simpa only [Set.mem_ofPred_eq] using hs_not_pole
-  exact residue_eq_zero_of_not_pole_of_meromorphicAt (hRn_mero s (hS2_subset hs_S2))
-    (le_of_not_gt hs_not_pole')
-
-lemma upperRectangleIntegral'_eq_sumResiduesIn (n : ℕ)
-    (h_rect_mero : MeromorphicOn (fun s ↦ G s * (x : ℂ) ^ s)
-      (Rectangle ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I)))
-    (h_no_poles_boundary : Disjoint (RectangleBorder ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I))
-      {z | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0})
-    (hfin : {z ∈ l.R \ l.RC | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}.Finite)
-    (hsimple : HasSimplePolesOn (fun s ↦ G s * (x : ℂ) ^ s) l.R) :
-    RectangleIntegral' (fun s ↦ G s * (x : ℂ) ^ s) ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I) =
-      sumResiduesIn (fun s ↦ G s * (x : ℂ) ^ s) (Rectangle ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I) ∩ {z | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}) := by
-  have h_rect_subset_Rpos :
-      Rectangle ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I) ⊆ l.Rpos :=
-    l.upperRectangle_subset_Rpos n
-  have h_rect_subset_R :
-      Rectangle ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I) ⊆ l.R :=
-    Set.Subset.trans h_rect_subset_Rpos l.Rpos_subset_R
-  apply RectangleIntegral'_eq_sumResiduesIn
-  · simpa using l.hσ n
-  · simpa using show l.δ ≤ l.T by linarith [l.hδ.2, l.hT]
-  · exact h_rect_mero
-  · exact h_no_poles_boundary
-  · exact Set.Finite.subset hfin (upperRectangle_poles_subset_R_minus_RC l n h_no_poles_boundary)
-  · exact HasSimplePolesOn.mono hsimple h_rect_subset_R
+  exact (hRn_mero s (hS2_subset hs_S2)).residue_eq_zero (le_of_not_gt hs_not_pole')
 
 lemma intVSeg_eq_intCnPlus_add_rectangleIntegral (l : LadderParams) (n : ℕ) (F : ℂ → ℂ)
     (h_integrable1 : IntervalIntegrable (fun t : ℝ ↦ F (1 + t * Complex.I) * Complex.I) volume 0 l.δ)
@@ -1240,9 +1155,7 @@ theorem lemma_5_1_a (n : ℕ)
     (hGc_contour : IsBoundedNoPolesOn (fun s ↦ G_circ s * (x₀ : ℂ) ^ s) l.admissible_contour)
     (hGs_L : IsBoundedNoPolesOn (fun s ↦ G_star s * (x₀ : ℂ) ^ s) l.L)
     (hGs_contour : IsBoundedNoPolesOn (fun s ↦ G_star s * (x₀ : ℂ) ^ s) l.admissible_contour)
-    (hx : x₀ < x)
-    (hfin : {z ∈ l.R \ l.RC | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}.Finite)
-    (hsimple : HasSimplePolesOn (fun s ↦ G s * (x : ℂ) ^ s) l.R) :
+    (hx : x₀ < x) :
     (2 * (π : ℂ) * Complex.I)⁻¹ * intVSeg 1 0 l.T (fun s ↦ G s * (x : ℂ) ^ s) =
       (2 * (π : ℂ) * Complex.I)⁻¹ * l.intCnPlus n (fun s ↦ G s * (x : ℂ) ^ s) +
       sumResiduesIn (fun s ↦ G s * (x : ℂ) ^ s) (l.Rpos ∩ {z | l.σ n < z.re}) := by
@@ -1272,7 +1185,8 @@ theorem lemma_5_1_a (n : ℕ)
       upperRectangle_no_poles_boundary l n hG hG_circ_mero hG_star_mero hx₀ hG_bdd hGc_L hGc_contour hGs_L hGs_contour hx
   have h_residue_thm : RectangleIntegral' (fun s ↦ G s * (x : ℂ) ^ s) ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I) =
     sumResiduesIn (fun s ↦ G s * (x : ℂ) ^ s) (Rectangle ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I) ∩ {z | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}) :=
-      upperRectangleIntegral'_eq_sumResiduesIn n h_rect_mero h_no_poles_boundary hfin hsimple
+      RectangleIntegral'_eq_sumResiduesIn (by simpa using l.hσ n)
+        (by simpa using show l.δ ≤ l.T by linarith [l.hδ.2, l.hT]) h_rect_mero h_no_poles_boundary
   have h_residue_set_eq : sumResiduesIn (fun s ↦ G s * (x : ℂ) ^ s) (Rectangle ((l.σ n : ℂ) + (l.δ : ℂ) * Complex.I) (1 + (l.T : ℂ) * Complex.I) ∩ {z | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}) =
     sumResiduesIn (fun s ↦ G s * (x : ℂ) ^ s) (l.Rpos ∩ {z | l.σ n < z.re}) :=
       sumResiduesIn_upperRectangle_eq_sumResiduesIn_Rpos l n (fun s ↦ G s * (x : ℂ) ^ s) h_rect_mero h_no_poles_boundary
@@ -1605,34 +1519,6 @@ lemma lowerRectangle_no_poles_boundary (l : LadderParams) (n : ℕ)
     meromorphicOrderAt_rpow (show 0 < x by linarith) z, add_zero] at hz_pole
   exact not_lt.mpr h_nonneg_G hz_pole
 
-private lemma lowerRectangle_poles_subset_R_minus_RC (l : LadderParams) (n : ℕ) {P : Set ℂ}
-    (h_no_poles_boundary : Disjoint (RectangleBorder ((l.σ n : ℂ) - (l.T : ℂ) * Complex.I) (1 - (l.δ : ℂ) * Complex.I)) P) :
-    Rectangle ((l.σ n : ℂ) - (l.T : ℂ) * Complex.I) (1 - (l.δ : ℂ) * Complex.I) ∩ P ⊆ (l.R \ l.RC) ∩ P := by
-  rintro z ⟨hz_rect, hz_pole⟩
-  have hz_not_boundary := fun h ↦ Set.disjoint_left.mp h_no_poles_boundary h hz_pole
-  have hz_R : z ∈ l.R := l.RposBar_subset_R (l.lowerRectangle_subset_RposBar n hz_rect)
-  obtain ⟨hz_re_left, hz_re_right, -, hz_im_high⟩ :=
-    (mem_Rect (by simpa using l.hσ n) (by simpa using show -l.T ≤ -l.δ by linarith [l.hδ.2, l.hT]) z).mp hz_rect
-  have hz_im_lt_neg_delta : z.im < -l.δ := by
-    refine lt_of_le_of_ne (by simpa using hz_im_high) (fun heq ↦ hz_not_boundary ?_)
-    simp only [RectangleBorder, Set.mem_union, Complex.mem_reProdIm, Set.mem_singleton_iff]
-    exact Or.inl <| Or.inr ⟨by rw [Set.uIcc_of_le (by simpa using l.hσ n), Set.mem_Icc]; exact ⟨by simpa using hz_re_left, by simpa using hz_re_right⟩, by simpa using heq⟩
-  have hz_not_RC : z ∉ l.RC := fun h_RC ↦ by linarith [h_RC.2, neg_le_abs z.im]
-  exact ⟨⟨hz_R, hz_not_RC⟩, hz_pole⟩
-
-lemma lowerRectangleIntegral'_eq_sumResiduesIn (n : ℕ)
-    (h_rect_mero : MeromorphicOn (fun s ↦ G s * (x : ℂ) ^ s)
-      (Rectangle ((l.σ n : ℂ) - (l.T : ℂ) * Complex.I) (1 - (l.δ : ℂ) * Complex.I)))
-    (h_no_poles_boundary : Disjoint (RectangleBorder ((l.σ n : ℂ) - (l.T : ℂ) * Complex.I) (1 - (l.δ : ℂ) * Complex.I))
-      {z | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0})
-    (hfin : {z ∈ l.R \ l.RC | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}.Finite)
-    (hsimple : HasSimplePolesOn (fun s ↦ G s * (x : ℂ) ^ s) l.R) :
-    RectangleIntegral' (fun s ↦ G s * (x : ℂ) ^ s) ((l.σ n : ℂ) - (l.T : ℂ) * Complex.I) (1 - (l.δ : ℂ) * Complex.I) =
-      sumResiduesIn (fun s ↦ G s * (x : ℂ) ^ s) (Rectangle ((l.σ n : ℂ) - (l.T : ℂ) * Complex.I) (1 - (l.δ : ℂ) * Complex.I) ∩ {z | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}) := by
-  apply RectangleIntegral'_eq_sumResiduesIn (by simpa using l.hσ n) (by simpa using show -l.T ≤ -l.δ by linarith [l.hδ.2, l.hT]) h_rect_mero h_no_poles_boundary
-  · exact Set.Finite.subset hfin (lowerRectangle_poles_subset_R_minus_RC l n h_no_poles_boundary)
-  · exact HasSimplePolesOn.mono hsimple (Set.Subset.trans (l.lowerRectangle_subset_RposBar n) l.RposBar_subset_R)
-
 private lemma lowerRectangle_inter_poles_eq (l : LadderParams) (n : ℕ) {P : Set ℂ}
     (h_no_poles_boundary : Disjoint
       (RectangleBorder ((l.σ n : ℂ) - (l.T : ℂ) * Complex.I) (1 - (l.δ : ℂ) * Complex.I)) P) :
@@ -1685,7 +1571,6 @@ lemma sumResiduesIn_lowerRectangle_eq_sumResiduesIn_RposBar (l : LadderParams) (
     exact ⟨by simpa using le_of_lt hs_S2'.2, by simpa using hs_S2'.1.1,
       by simpa using hs_S2'.1.2.1, by simpa using hs_S2'.1.2.2⟩
   exact sumResiduesIn_eq_of_inter_poles_eq_and_subset hRn_mero h_set_eq hS2_subset
-
 
 private lemma lower_Rboundary_no_poles (l : LadderParams)
     (hG : ∀ s, G s = G_circ s + (Real.sign s.im : ℂ) * G_star s)
@@ -1756,9 +1641,7 @@ theorem lemma_5_1_b (n : ℕ)
     (hGc_contour : IsBoundedNoPolesOn (fun s ↦ G_circ s * (x₀ : ℂ) ^ s) l.admissible_contour)
     (hGs_L : IsBoundedNoPolesOn (fun s ↦ G_star s * (x₀ : ℂ) ^ s) l.L)
     (hGs_contour : IsBoundedNoPolesOn (fun s ↦ G_star s * (x₀ : ℂ) ^ s) l.admissible_contour)
-    (hx : x₀ < x)
-    (hfin : {z ∈ l.R \ l.RC | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}.Finite)
-    (hsimple : HasSimplePolesOn (fun s ↦ G s * (x : ℂ) ^ s) l.R) :
+    (hx : x₀ < x) :
     (2 * (π : ℂ) * Complex.I)⁻¹ * intVSeg 1 (-l.T) 0 (fun s ↦ G s * (x : ℂ) ^ s) =
       (2 * (π : ℂ) * Complex.I)⁻¹ * l.intCnMinus n (fun s ↦ G s * (x : ℂ) ^ s) +
       sumResiduesIn (fun s ↦ G s * (x : ℂ) ^ s) (l.RposBar ∩ {z | l.σ n < z.re}) := by
@@ -1793,7 +1676,8 @@ theorem lemma_5_1_b (n : ℕ)
     lowerRectangle_no_poles_boundary l n hG hG_circ_mero hG_star_mero hG_circ_symm hG_star_symm hx₀ hG_bdd hGc_L hGc_contour hGs_L hGs_contour hx
   have h_residue_thm : RectangleIntegral' (fun s ↦ G s * (x : ℂ) ^ s) ((l.σ n : ℂ) - (l.T : ℂ) * Complex.I) (1 - (l.δ : ℂ) * Complex.I) =
     sumResiduesIn (fun s ↦ G s * (x : ℂ) ^ s) (Rectangle ((l.σ n : ℂ) - (l.T : ℂ) * Complex.I) (1 - (l.δ : ℂ) * Complex.I) ∩ {z | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}) :=
-    lowerRectangleIntegral'_eq_sumResiduesIn n h_rect_mero h_no_poles_boundary hfin hsimple
+    RectangleIntegral'_eq_sumResiduesIn (by simpa using l.hσ n)
+      (by simpa using show -l.T ≤ -l.δ by linarith [l.hδ.2, l.hT]) h_rect_mero h_no_poles_boundary
   have h_residue_set_eq : sumResiduesIn (fun s ↦ G s * (x : ℂ) ^ s) (Rectangle ((l.σ n : ℂ) - (l.T : ℂ) * Complex.I) (1 - (l.δ : ℂ) * Complex.I) ∩ {z | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}) =
     sumResiduesIn (fun s ↦ G s * (x : ℂ) ^ s) (l.RposBar ∩ {z | l.σ n < z.re}) :=
     sumResiduesIn_lowerRectangle_eq_sumResiduesIn_RposBar l n (fun s ↦ G s * (x : ℂ) ^ s) h_rect_mero h_no_poles_boundary
@@ -1953,32 +1837,6 @@ private lemma centralRectangle_boundary_order_nonneg (l : LadderParams) (n : ℕ
     exact hGc_contour_order (starRingEnd ℂ z) hz_star
   · exact hGc_L_order z hz_L
 
-private lemma centralRectangle_poles_finite (l : LadderParams) (n : ℕ) (G_circ : ℂ → ℂ) (x : ℝ)
-    (h_rect_mero : MeromorphicOn (fun s ↦ G_circ s * (x : ℂ) ^ s)
-      (Rectangle ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I))) :
-    (Rectangle ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I) ∩
-      {z | meromorphicOrderAt (fun s ↦ G_circ s * (x : ℂ) ^ s) z < 0}).Finite := by
-  have h_rect_compact :
-      IsCompact (Rectangle ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I)) := by
-    apply IsCompact.reProdIm <;> apply isCompact_uIcc
-  have hdiv_finite :
-      (MeromorphicOn.divisor (fun s ↦ G_circ s * (x : ℂ) ^ s)
-        (Rectangle ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I))).support.Finite :=
-    (MeromorphicOn.divisor (fun s ↦ G_circ s * (x : ℂ) ^ s)
-      (Rectangle ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I))).finiteSupport
-        h_rect_compact
-  refine Set.Finite.subset hdiv_finite ?_
-  intro z hz
-  rcases hz with ⟨hz_rect, hz_pole⟩
-  have hz_pole_lt : meromorphicOrderAt (fun s ↦ G_circ s * (x : ℂ) ^ s) z < 0 := by
-    simpa only [Set.mem_ofPred_eq] using hz_pole
-  simp only [Function.mem_support, ne_eq]
-  rw [MeromorphicOn.divisor_apply h_rect_mero hz_rect]
-  rw [WithTop.untop₀_eq_zero]
-  rintro (hz_zero | hz_top)
-  · exact hz_pole_lt.ne hz_zero
-  · simp [hz_top] at hz_pole_lt
-
 lemma centralRectangle_no_poles_boundary (l : LadderParams) (n : ℕ) (G_circ : ℂ → ℂ) (x x₀ : ℝ)
     (hn : 1 ≤ n)
     (hG_circ_mero : MeromorphicOn G_circ l.R) (hG_circ_symm : ConjSymm G_circ)
@@ -1994,17 +1852,6 @@ lemma centralRectangle_no_poles_boundary (l : LadderParams) (n : ℕ) (G_circ : 
     (centralRectangle_boundary_order_nonneg l n G_circ x x₀ hn hG_circ_mero hG_circ_symm hx₀
       hGc_L hGc_contour hx z hz)
     (by simpa only [Set.mem_ofPred_eq] using hz_pole)
-
-lemma centralRectangleIntegral'_eq_sumResiduesIn (l : LadderParams) (n : ℕ) (G_circ : ℂ → ℂ) (x : ℝ)
-    (h_rect_mero : MeromorphicOn (fun s ↦ G_circ s * (x : ℂ) ^ s) (Rectangle ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I)))
-    (h_no_poles_boundary : Disjoint (RectangleBorder ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I)) {z | meromorphicOrderAt (fun s ↦ G_circ s * (x : ℂ) ^ s) z < 0})
-    (hsimple_circ : HasSimplePolesOn (fun s ↦ G_circ s * (x : ℂ) ^ s) l.R) :
-    RectangleIntegral' (fun s ↦ G_circ s * (x : ℂ) ^ s) ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I) =
-    sumResiduesIn (fun s ↦ G_circ s * (x : ℂ) ^ s) (Rectangle ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I) ∩ {z | meromorphicOrderAt (fun s ↦ G_circ s * (x : ℂ) ^ s) z < 0}) := by
-  refine RectangleIntegral'_eq_sumResiduesIn (by simpa using l.hσ n)
-    (by simpa using show -l.δ ≤ l.δ by linarith [l.hδ.1]) h_rect_mero h_no_poles_boundary
-    (centralRectangle_poles_finite l n G_circ x h_rect_mero) ?_
-  exact HasSimplePolesOn.mono hsimple_circ (l.centralRectangle_subset_R n)
 
 private lemma centralRectangle_inter_poles_eq (l : LadderParams) (n : ℕ) {P : Set ℂ}
     (h_no_poles_boundary : Disjoint
@@ -2139,8 +1986,7 @@ theorem lemma_5_1_c (n : ℕ) (hn : 1 ≤ n)
     (hx₀ : 1 ≤ x₀)
     (hGc_L : IsBoundedNoPolesOn (fun s ↦ G_circ s * (x₀ : ℂ) ^ s) l.L)
     (hGc_contour : IsBoundedNoPolesOn (fun s ↦ G_circ s * (x₀ : ℂ) ^ s) l.admissible_contour)
-    (hx : x₀ < x)
-    (hsimple_circ : HasSimplePolesOn (fun s ↦ G_circ s * (x : ℂ) ^ s) l.R) :
+    (hx : x₀ < x) :
     (2 * (π : ℂ) * Complex.I)⁻¹ *
         (l.intCn1Plus n (fun s ↦ G_circ s * (x : ℂ) ^ s) +
           l.intCn1Minus n (fun s ↦ G_circ s * (x : ℂ) ^ s)) =
@@ -2167,7 +2013,8 @@ theorem lemma_5_1_c (n : ℕ) (hn : 1 ≤ n)
     intCn1Plus_add_intCn1Minus_eq_rectangleIntegral_add_verticalAt l n F h_int_σ1 h_int_σ2 h_int_σ3 h_int_11 h_int_12
   have h_residue_thm : RectangleIntegral' F ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I) =
       sumResiduesIn F (Rectangle ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I) ∩ {z | meromorphicOrderAt F z < 0}) :=
-    centralRectangleIntegral'_eq_sumResiduesIn l n G_circ x h_rect_mero h_no_poles_boundary hsimple_circ
+    RectangleIntegral'_eq_sumResiduesIn (by simpa using l.hσ n)
+      (by simpa using show -l.δ ≤ l.δ by linarith [l.hδ.1]) h_rect_mero h_no_poles_boundary
   have h_residue_set_eq : sumResiduesIn F (Rectangle ((l.σ n : ℂ) - (l.δ : ℂ) * Complex.I) (1 + (l.δ : ℂ) * Complex.I) ∩ {z | meromorphicOrderAt F z < 0}) =
       sumResiduesIn F (l.RC ∩ {z | l.σ n < z.re}) :=
     sumResiduesIn_centralRectangle_eq_sumResiduesIn_RC l n G_circ x h_rect_mero h_no_poles_boundary
@@ -2178,7 +2025,7 @@ theorem lemma_5_1_c (n : ℕ) (hn : 1 ≤ n)
 lemma conj_intVSeg_of_antisymm (c a b : ℝ) (F : ℂ → ℂ) (hF : ∀ s, starRingEnd ℂ (F s) = -F (starRingEnd ℂ s)) :
     starRingEnd ℂ (intVSeg c a b F) = intVSeg c (-b) (-a) F := by
   unfold intVSeg
-  rw [← intervalIntegral_conj]
+  rw [← intervalIntegral.intervalIntegral_conj]
   have h_integrand : ∀ t : ℝ, starRingEnd ℂ (F (↑c + ↑t * I) * I) = F (↑c + ↑(-t) * I) * I := by
     intro t
     rw [map_mul, conj_I]
@@ -2196,7 +2043,7 @@ lemma conj_intVSeg_of_antisymm (c a b : ℝ) (F : ℂ → ℂ) (hF : ∀ s, star
 lemma conj_intHSeg_of_antisymm (h a b : ℝ) (F : ℂ → ℂ) (hF : ∀ s, starRingEnd ℂ (F s) = -F (starRingEnd ℂ s)) :
     starRingEnd ℂ (intHSeg h a b F) = intHSeg (-h) b a F := by
   unfold intHSeg
-  rw [← intervalIntegral_conj]
+  rw [← intervalIntegral.intervalIntegral_conj]
   have h_integrand : ∀ t : ℝ, starRingEnd ℂ (F (↑t + ↑h * I)) = - F (↑t + ↑(-h) * I) := by
     intro t
     have h1 : starRingEnd ℂ (↑t + ↑h * I) = ↑t + ↑(-h) * I := by
@@ -2557,7 +2404,7 @@ theorem lemma_5_1_g (f : ℂ → ℂ) (S : Set ℂ)
     obtain ⟨B, hB⟩ := (hP_fin.image Complex.re).exists_ge
     exact ⟨B, fun z hz ↦ hB z.re ⟨z, hz, rfl⟩⟩
   have h_residue_zero : ∀ s ∈ S, s ∉ P → residue f s = 0 := fun s hsS hs_not_pole ↦
-    residue_eq_zero_of_not_pole_of_meromorphicAt (hmero s hsS)
+    MeromorphicAt.residue_eq_zero (hmero s hsS)
       (le_of_not_gt (fun h ↦ hs_not_pole h))
   have h_eventually_eq : ∀ᶠ n in Filter.atTop, sumResiduesIn f (S ∩ {z | l.σ n < z.re}) = sumResiduesIn f S := by
     filter_upwards [l.hlim.eventually_lt_atBot B] with n hn
@@ -2774,13 +2621,13 @@ private lemma sumResiduesIn_Rpos_add_RposBar (l : LadderParams) (f : ℂ → ℂ
   set P : Set ℂ := {z | meromorphicOrderAt f z < 0} with hP
   have h_pos : sumResiduesIn f (l.Rpos ∩ P) = sumResiduesIn f l.Rpos :=
     sumResiduesIn_inter_eq_of_set_eq rfl (fun s hs hsP ↦
-      residue_eq_zero_of_not_pole_of_meromorphicAt (hmero_pos s hs) (le_of_not_gt hsP))
+      MeromorphicAt.residue_eq_zero (hmero_pos s hs) (le_of_not_gt hsP))
   have h_neg : sumResiduesIn f (l.RposBar ∩ P) = sumResiduesIn f l.RposBar :=
     sumResiduesIn_inter_eq_of_set_eq rfl (fun s hs hsP ↦
-      residue_eq_zero_of_not_pole_of_meromorphicAt (hmero_neg s hs) (le_of_not_gt hsP))
+      MeromorphicAt.residue_eq_zero (hmero_neg s hs) (le_of_not_gt hsP))
   have h_diff : sumResiduesIn f ((l.R \ l.RC) ∩ P) = sumResiduesIn f (l.R \ l.RC) :=
     sumResiduesIn_inter_eq_of_set_eq rfl (fun s hs hsP ↦
-      residue_eq_zero_of_not_pole_of_meromorphicAt (hmero_diff s hs) (le_of_not_gt hsP))
+      MeromorphicAt.residue_eq_zero (hmero_diff s hs) (le_of_not_gt hsP))
   have h_disj : Disjoint (l.Rpos ∩ P) (l.RposBar ∩ P) := by
     rw [Set.disjoint_left]
     rintro z ⟨hz_pos, _⟩ ⟨hz_neg, _⟩
@@ -2848,10 +2695,7 @@ private lemma sumResiduesIn_Rpos_add_RposBar (l : LadderParams) (f : ℂ → ℂ
   $n \to \infty$. The improper sum allows infinitely many poles on the real axis (e.g.\ the trivial
   zeros of $\zeta$), where an ordinary sum need not converge.
 
-  \emph{Temporary scaffold:} we additionally assume every pole of $G$ (resp.\ $G^\circ$) in $R$ is
-  at most simple ($\mathrm{HasSimplePolesOn}$). The formalised residue and the current Mathlib
-  residue-theorem API are only valid for simple poles; this hypothesis holds in the intended
-  applications and is to be dropped once higher-order residue support lands. -/)
+  Residues include poles of arbitrary order. -/)
   (proof := /-- Assemble from the sub-lemmas. Split the central line into its upper half $[1,1+iT]$
   and lower half $[1-iT,1]$, and apply Lemmas \ref{ch2-lemma-5-1-a} and \ref{ch2-lemma-5-1-b} to
   rewrite each as the truncated contour $C_n^+$ (resp.\ $C_n^-$) plus the residues of $G$ over
@@ -2885,12 +2729,7 @@ theorem lemma_5_1
     -- finitely many poles in the bounded strip `R \ R_C`). The `R_C` residue sum is taken in the
     -- improper `sumResiduesLim` sense, allowing infinitely many poles on the real line (e.g. the
     -- trivial zeros of `ζ`), so no finiteness is assumed there.
-    (hfin : {z ∈ l.R \ l.RC | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}.Finite)
-    -- temporary scaffold: the placeholder `residue` and Mathlib's current residue-theorem API only
-    -- handle simple poles, so we assume all poles in `R` are simple (true in the applications;
-    -- remove once higher-order residue support lands):
-    (hsimple : HasSimplePolesOn (fun s ↦ G s * (x : ℂ) ^ s) l.R)
-    (hsimple_circ : HasSimplePolesOn (fun s ↦ G_circ s * (x : ℂ) ^ s) l.R) :
+    (hfin : {z ∈ l.R \ l.RC | meromorphicOrderAt (fun s ↦ G s * (x : ℂ) ^ s) z < 0}.Finite) :
     (2 * (π : ℂ) * Complex.I)⁻¹ * l.intVerticalAt 1 (fun s ↦ G s * (x : ℂ) ^ s) =
       (2 * (π : ℂ) * Complex.I)⁻¹ * l.intCinf (fun s ↦ G s * (x : ℂ) ^ s) +
       (↑(π⁻¹ * (l.intC (fun s ↦ G_star s * (x : ℂ) ^ s)).im) : ℂ) +
@@ -3042,11 +2881,11 @@ theorem lemma_5_1
         (fun t ht ↦ ⟨by simp, by simpa using ht⟩)
     have ha := lemma_5_1_a (l := l) (G := G) (G_circ := G_circ)
       (G_star := G_star) (x₀ := x₀) (x := x) n hG hG_circ_mero hG_star_mero hx₀
-      hG_bdd hGc_L hGc_contour hGs_L hGs_contour hx hfin hsimple
+      hG_bdd hGc_L hGc_contour hGs_L hGs_contour hx
     have hb := lemma_5_1_b (l := l) (G := G) (G_circ := G_circ)
       (G_star := G_star) (x₀ := x₀) (x := x) n hG hG_circ_mero hG_star_mero
       hG_circ_symm hG_star_symm hx₀ hG_bdd hGc_L hGc_contour hGs_L hGs_contour
-      hx hfin hsimple
+      hx
     have hG_nopoles : ∀ s ∈ l.Rboundary, 0 ≤ s.im →
         0 ≤ meromorphicOrderAt (G_circ + G_star) s :=
       upper_Rboundary_no_poles l hG hG_circ_mero hG_star_mero hx₀ hG_bdd
@@ -3095,7 +2934,7 @@ theorem lemma_5_1
         (iL3 G_circ hG_circ_mero (Or.inl hG_circ_symm) hGc_contour_ord)
         (iL3 G_star hG_star_mero (Or.inr hG_star_symm) hGs_contour_ord)
     have hc := lemma_5_1_c (l := l) (G_circ := G_circ) (x₀ := x₀) (x := x)
-      n hn hG_circ_mero hG_circ_symm hx₀ hGc_L hGc_contour hx hsimple_circ
+      n hn hG_circ_mero hG_circ_symm hx₀ hGc_L hGc_contour hx
     have hd := lemma_5_1_d (l := l) (G_star := G_star) (x₀ := x₀) (x := x)
       n hG_star_symm hx₀ hx
     have hscal : (2 * (π : ℂ) * Complex.I)⁻¹ *
@@ -4011,11 +3850,7 @@ theorem prop_5_2_a
       (l.Rboundary ∪ l.admissible_contour ∪ l.L))
     (hx : x₀ < x)
     (hfin : {z ∈ l.R \ l.RC |
-        meromorphicOrderAt (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) z < 0}.Finite)
-    (hsimple : HasSimplePolesOn (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) l.R)
-    (hsimple_circ :
-        HasSimplePolesOn
-          (fun s ↦ Phi_circ |lam| ε ((Real.sign lam : ℂ) * l.zOf s) * F s * (x : ℂ) ^ s) l.R) :
+        meromorphicOrderAt (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) z < 0}.Finite) :
     (2 * (π : ℂ) * Complex.I)⁻¹ *
         l.intVerticalAt 1 (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) =
       (2 * (π : ℂ) * Complex.I)⁻¹ *
@@ -4031,10 +3866,8 @@ theorem prop_5_2_a
     (G_star := fun s ↦ (Real.sign lam : ℂ) *
         Phi_star |lam| ε ((Real.sign lam : ℂ) * l.zOf s) * F s)
     ?hG ?hGc_mero ?hGs_mero ?hGs_symm ?hGc_symm hx₀ ?hG_bdd ?hGc_L ?hGc_contour
-    ?hGs_L ?hGs_contour hx ?hfin ?hsimple ?hsimple_circ
+    ?hGs_L ?hGs_contour hx ?hfin
   case hfin => exact hfin
-  case hsimple => exact hsimple
-  case hsimple_circ => exact hsimple_circ
   -- remaining genuine subgoals (to be discharged):
   case hG =>
     intro s
@@ -4103,27 +3936,16 @@ theorem prop_5_2_a
   (discussion := 1458)]
 theorem prop_5_2_b
     (hF_mero : MeromorphicOn F l.R)
-    (hF_symm : ConjSymm F)
     (hlam : lam ≠ 0) (hε : ε = 1 ∨ ε = -1)
     (hx₀ : 1 ≤ x₀)
     (hF_bdd : IsBoundedNoPolesOn (fun s ↦ F s * (x₀ : ℂ) ^ s)
       (l.Rboundary ∪ l.admissible_contour ∪ l.L))
-    (hx : x₀ < x)
-    (hfin : {z ∈ l.R \ l.RC |
-        meromorphicOrderAt (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) z < 0}.Finite)
-    (hsimple : HasSimplePolesOn (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) l.R)
-    (hsimple_circ :
-        HasSimplePolesOn
-          (fun s ↦ Phi_circ |lam| ε ((Real.sign lam : ℂ) * l.zOf s) * F s * (x : ℂ) ^ s) l.R) :
+    (hx : x₀ < x) :
     ‖(2 * (π : ℂ) * Complex.I)⁻¹ *
         l.intCinf (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s)‖ ≤
       (1 / (2 * π)) * ((1 / l.T) *
         ((∫ t in Set.Ioi (0 : ℝ), t * ‖F (1 - t + l.T * Complex.I)‖ * x ^ (1 - t)) +
           ∫ t in Set.Ioi (0 : ℝ), t * ‖F (1 - t - l.T * Complex.I)‖ * x ^ (1 - t))) := by
-  have _ := hF_symm
-  have _ := hfin
-  have _ := hsimple
-  have _ := hsimple_circ
   let G : ℂ → ℂ := fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s
   let Itop : ℝ :=
     ∫ t in Set.Ioi (0 : ℝ), t * ‖F (1 - t + l.T * Complex.I)‖ * x ^ (1 - t)
@@ -4237,9 +4059,7 @@ theorem prop_5_2_c (hlam : lam ≠ 0) :
   integral of Lemma \ref{ch2-lemma-5-1} (via $|\Phi^\varepsilon_\lambda(\pm 1 + ir)| \leq |r|$ on
   the lines $\Re s = \pm 1$), and the second is its $\frac{1}{\pi} \Im \int_C G^\star$ term.
 
-  \emph{Temporary scaffold:} as in Lemma \ref{ch2-lemma-5-1}, we assume every pole in $R$ is at most
-  simple ($\mathrm{HasSimplePolesOn}$), since the formalised residue is only valid for simple poles;
-  this is to be removed once Mathlib gains higher-order residue support. -/)
+  Residues include poles of arbitrary order. -/)
   (proof := /-- By \ref{ch2-prop-5-2-a} the left side equals the $C_\infty$ integral, the
   $\frac{1}{\pi} \Im \int_C G^\star$ term, and the two residue sums; subtracting the residue sums
   (which match exactly) and applying the triangle inequality with \ref{ch2-prop-5-2-b} and
@@ -4256,11 +4076,7 @@ theorem prop_5_2
       (l.Rboundary ∪ l.admissible_contour ∪ l.L))
     (hx : x₀ < x)
     (hfin : {z ∈ l.R \ l.RC |
-        meromorphicOrderAt (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) z < 0}.Finite)
-    (hsimple : HasSimplePolesOn (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) l.R)
-    (hsimple_circ :
-        HasSimplePolesOn
-          (fun s ↦ Phi_circ |lam| ε ((Real.sign lam : ℂ) * l.zOf s) * F s * (x : ℂ) ^ s) l.R) :
+        meromorphicOrderAt (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) z < 0}.Finite) :
     ‖(2 * (π : ℂ) * Complex.I)⁻¹ *
           l.intVerticalAt 1 (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) -
         sumResiduesIn (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) (l.R \ l.RC) -
@@ -4281,12 +4097,12 @@ theorem prop_5_2
             l.intCinf (fun s ↦ Phi_lambda lam ε (l.zOf s) * F s * (x : ℂ) ^ s) +
           (↑(π⁻¹ * (l.intC (fun s ↦ (Real.sign lam : ℂ) *
               Phi_star |lam| ε ((Real.sign lam : ℂ) * l.zOf s) * F s * (x : ℂ) ^ s)).im) : ℂ) := by
-    rw [prop_5_2_a hF_mero hF_symm hlam hε hx₀ hF_bdd hFw_bdd hx hfin hsimple hsimple_circ]
+    rw [prop_5_2_a hF_mero hF_symm hlam hε hx₀ hF_bdd hFw_bdd hx hfin]
     ring
   rw [hLHS]
   refine le_trans (norm_add_le _ _) ?_
   refine le_trans (add_le_add
-    (prop_5_2_b hF_mero hF_symm hlam.ne' hε hx₀ hF_bdd hx hfin hsimple hsimple_circ)
+    (prop_5_2_b hF_mero hlam.ne' hε hx₀ hF_bdd hx)
     (prop_5_2_c hlam.ne')) ?_
   apply le_of_eq
   ring

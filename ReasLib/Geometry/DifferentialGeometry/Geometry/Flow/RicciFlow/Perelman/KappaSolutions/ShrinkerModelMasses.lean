@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.Gaussian.Product
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Product.Curvature
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalQuotientVolume
@@ -139,23 +146,13 @@ theorem riemannianVolumeMeasure_roundTwoSphereShrinkerMetric_univ_eq :
 theorem lintegral_exp_neg_sq_div_four :
     ∫⁻ t : ℝ, ENNReal.ofReal (Real.exp (-(t ^ 2 / 4))) ∂(volume : Measure ℝ) =
       ENNReal.ofReal (2 * Real.sqrt Real.pi) := by
-  rw [← ofReal_integral_eq_lintegral_ofReal
-    (f := fun t : ℝ => Real.exp (-(t ^ 2 / 4)))]
-  · rw [show (∫ t : ℝ, Real.exp (-(t ^ 2 / 4))) = 2 * Real.sqrt Real.pi by
-      rw [show (∫ t : ℝ, Real.exp (-(t ^ 2 / 4))) =
-          ∫ t : ℝ, Real.exp (-(1 / 4) * t ^ 2) by
-        apply integral_congr_ae
-        filter_upwards with t
-        rw [show -(t ^ 2 / 4) = -(1 / 4) * t ^ 2 by ring]]
-      rw [integral_gaussian]
-      rw [show Real.pi / (1 / 4) = 4 * Real.pi by ring]
-      rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
-      rw [show Real.sqrt 4 = 2 by
-        rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq_eq_abs]
-        norm_num]]
-  · exact (integrable_exp_neg_mul_sq (b := 1 / 4) (by norm_num)).congr
-      (Filter.Eventually.of_forall (fun t => congrArg Real.exp (by ring)))
-  · exact Filter.Eventually.of_forall (fun t => Real.exp_nonneg _)
+  have h := IsGaussianVolume.realSq.lintegral_exp_eq
+    (by norm_num : (0 : ℝ) < 1 / 4)
+  rw [show Real.pi / (1 / 4 : ℝ) = 4 * Real.pi by ring, ← Real.sqrt_eq_rpow,
+    Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4), show Real.sqrt 4 = 2 by norm_num] at h
+  refine Eq.trans (lintegral_congr fun t => ?_) h
+  congr 2
+  ring
 
 private local instance rpTwoFact :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩

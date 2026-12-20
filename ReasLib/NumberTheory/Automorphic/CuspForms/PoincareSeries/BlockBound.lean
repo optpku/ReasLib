@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.OpenCellBound
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.ThinClasses
 
@@ -25,7 +30,7 @@ and f counts infinite places, τ = `Filling.tailScale`. -/
 lemma sum_latticeDisc_inv_le [StablyUnram E]
     [ok : S.IsAdmissible] s : ∑ c, ∑' T : {T : Submodule E _ // finrank E
   T + s = 𝔰.k}, ENNReal.ofReal (S.latticeDisc c T.1 ^ (𝔰.k + 1))⁻¹ ≤ .ofReal
-  (card S.Classes / S.N ^ (𝔰.k * numInfPlaces E) * S.tailScale ^ (s + 1)) := S.of_size_bounds (by
+  (card S.Classes / S.N ^ (𝔰.k * NumberField.numInfPlaces E) * S.tailScale ^ (s + 1)) := S.of_size_bounds (by
   intros; rw [mul_comm_div]; set b : ℝ := _ / _
   set f := fun _ ↦ _; let A := Kf .. ⧸ (S.latStabilizer.comap S.inclHFin).subgroupOf _
   have := Subgroup.fintypeOfIndexNeZero (Nat.cast_pos.1 (ok.le_relIndex.trans_lt' (by bound))).ne'
@@ -120,7 +125,7 @@ lemma HasLevel.norm_shared_vector_lt (h : S.IsNear γ ∧ S.HasLevel j γ) {u b 
   erw [mulVec_smul, map_mul, ← mulVec_mulVec, ← e, ← frameImage_mulVec, ← one_mul u,
     frameImage_mul_of_mem_besselU0 U, frameImage_one_mulVec,
     RingHom.map_det, mul_comm (det _), ← k (_ ∘ (w ⊕ᵥ Y⁻¹ᵀ b))]
-  grw [← le_levelPrime, norm_det_le_norm_pow, l2_opNorm_le_of_apply (M := M) (by
+  grw [← le_levelPrime, norm_det_le_norm_pow, Matrix.l2_opNorm_le_card_mul_of_apply (M := M) (by
     simp [updateCol_apply, E, by simpa [H] using congr(Φ v ∘ $(h.2.paddedLeading_mul_inv)ᵀ b)]
     simp [← H, paddedLeading]
     grind [norm_one, norm_zero, one_le_pow₀, one_le_b, IsNear.norm_frameProducts_le]), ← sq,
@@ -135,7 +140,7 @@ lemma tsum_invPowWeight_le_of_codim_le [StablyUnram E]
     {t} s (h : A ⊆ {p | S.IsLabelledTerm j c t p}) T {n : _ → ℕ}
     (hQ : ∀ p ∈ A, S.frameValueIndex c (S.termElem c p) S.gIdele T ∣ n (S.termElem c p)) (hT : 𝔰.k ≤
   finrank E T + s) : ∑' p : A, S.invPowWeight c n p ≤
-  .ofReal (S.b ^ (2000 * 𝔰.n ^ 6 * (s + 1) * numInfPlaces E)) := S.of_size_bounds fun _ _ _ o ↦ by
+  .ofReal (S.b ^ (2000 * 𝔰.n ^ 6 * (s + 1) * NumberField.numInfPlaces E)) := S.of_size_bounds fun _ _ _ o ↦ by
   cases' T.finrank_le.dest with l hl; simp at hl
   intros; have K {p} a := (@h p a).2.choose_spec.1
   grw [tsum_le_of_encard_range_le (R := (S.frameProducts ·.2 = S.frameProducts ·.2)) _
@@ -373,7 +378,7 @@ lemma enorm_amplitudeSum_le_classSize (hT : S.IsStable T) {j} (h : ∀ γ ∈ T,
   c' : ‖S.amplitudeSum T c s c'‖ₑ ≤ ∑' γ : {γ ∈ T ∩ S.termsOver c s c' | S.Agrees s ∧
   S.IsNearRep c c' γ}, .ofReal (S.unipCovolume * S.classSize j (S.classGauge j c c' γ)) := by
   by_cases! ¬S.Agrees s; simp [amplitudeSum_eq_zero_of_not_agrees, *]
-  let K := {γ | S.N ^ numInfPlaces E * S.minorNorm j γ < S.termDiscNorm γ}
+  let K := {γ | S.N ^ NumberField.numInfPlaces E * S.minorNorm j γ < S.termDiscNorm γ}
   have sK : S.IsStable (T \ K) := by simp_all [IsStable, K, minorNorm, termDiscNorm,
     frameDisc_frameGram_besselU_mul, leadingMinor_frameGram_besselU_mul]
   have ι k : S.xRowsIndex ⊤ k = 1 :=

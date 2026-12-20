@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpacetimeWeakDerivative
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+import ReasLib.Analysis.Distribution.WeakDerivative.Divergence
 
 noncomputable section
 
@@ -95,7 +101,7 @@ theorem IsWeakEvolutionSolution.exists_lp_mixed_weak_time_deriv
     filter_upwards [(hasWeakPartialDeriv_dirichletLocalSpacetimeWeakPartialLp q α
       hΩ hΩc hΩs (timeMeasure T) i u).filter_mono (ae_mono Measure.restrict_le_self)] with t ht
     exact ht.restrict hΩ₀ hsub
-  exact Sobolev.integral_weak_deriv_fderiv_comm
+  exact MeasureTheory.integral_weak_deriv_fderiv_comm
     (0, EuclideanSpace.single i 1) (1, 0) hspace hR hφ hφc hφs
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

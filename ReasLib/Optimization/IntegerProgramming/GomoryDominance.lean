@@ -1,3 +1,8 @@
+/-
+Project credit: https://github.com/TropicalFatFish/ReasBook-integer-programming
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-

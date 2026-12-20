@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
+-/
+
+/-
 Copyright (c) 2024 Kei Tsukamoto. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -8,7 +12,7 @@ import Mathlib.Topology.Bases
 import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 import Mathlib.Topology.Order.IsLUB
 import Mathlib.Topology.Order.Lattice
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.Topology.UniformSpace.Cauchy

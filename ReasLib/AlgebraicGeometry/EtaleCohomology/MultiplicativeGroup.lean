@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -24,9 +25,14 @@ public import ReasLib.AlgebraicGeometry.PuncturedAffineSpace
 public import ReasLib.AlgebraicGeometry.RootsOfUnity.GroupScheme
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Monoidal.Grp.MulBy
-public import ReasLib.Algebra.Category.Ring.Sheaf.Units.Map
+public import ReasLib.Algebra.Category.Ring.Sheaf.Units
 public import ReasLib.CategoryTheory.Sites.Torsor.Cohomology
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Kummer
+public import ReasLib.Algebra.Category.CommRingCat.ULift
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
 
 /-!
 # Étale cohomology of the multiplicative group

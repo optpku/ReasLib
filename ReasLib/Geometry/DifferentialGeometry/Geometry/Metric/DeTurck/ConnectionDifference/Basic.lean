@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.MathlibBridge
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -11,7 +17,6 @@ namespace DifferentialGeometry
 namespace PDE
 namespace DeTurck
 
-
 open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -24,13 +29,6 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 def connectionDifference (g g' : SmoothRiemannianMetric I M) :
     Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
   CovariantDerivative.difference (mathlibLeviCivitaOf g) (mathlibLeviCivitaOf g')
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem connectionDifference_eq_mathlib (g g' : SmoothRiemannianMetric I M) :
-    connectionDifference (I := I) g g' =
-      CovariantDerivative.difference (mathlibLeviCivitaOf g) (mathlibLeviCivitaOf g') :=
-  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -69,26 +67,39 @@ theorem connectionDifference_eq_difference_leviCivita (g g' : SmoothRiemannianMe
   simpa only [CovariantDerivative.difference, sub_apply] using
     (congrArg (fun A : TangentSpace I x →L[ℝ] TangentSpace I x => A v) h).symm
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] in
-@[simp]
-theorem connectionDifference_self (g : SmoothRiemannianMetric I M) :
-    connectionDifference (I := I) g g = 0 := by
+/- A change of reference metric splits the difference additively. -/
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+theorem connectionDifference_cocycle (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
+    (w v : TangentSpace I x) :
+    connectionDifference (I := I) g₁ g₂ x w v =
+      connectionDifference (I := I) g₁ g₀ x w v + connectionDifference (I := I) g₀ g₂ x w v := by
   classical
-  funext x
-  apply ContinuousLinearMap.ext
-  intro w
-  apply ContinuousLinearMap.ext
-  intro v
   obtain ⟨σ, hσx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x w
   have hσ : MDiffAt (T% fun y => σ y) x := σ.mdifferentiableAt
-  have hval : connectionDifference (I := I) g g x (σ x) v =
-      (LeviCivita (I := I) g).toFun (fun y => σ y) x v -
-        (LeviCivita (I := I) g).toFun (fun y => σ y) x v :=
-    connectionDifference_apply (I := I) g g hσ v
-  rw [sub_self] at hval
-  simpa [hσx] using hval
+  have h12 := connectionDifference_apply (I := I) g₁ g₂ hσ v
+  have h10 := connectionDifference_apply (I := I) g₁ g₀ hσ v
+  have h02 := connectionDifference_apply (I := I) g₀ g₂ hσ v
+  rw [hσx] at h12 h10 h02
+  rw [h12, h10, h02]
+  abel
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+@[simp]
+theorem connectionDifference_self (g : SmoothRiemannianMetric I M) :
+    connectionDifference (I := I) g g = 0 := by
+  funext x
+  ext u v
+  have h := connectionDifference_cocycle g g g x u v
+  exact add_left_cancel (h.symm.trans (add_zero _).symm)
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+theorem connectionDifference_antisymm (g h : SmoothRiemannianMetric I M) (x : M)
+    (u v : TangentSpace I x) :
+    connectionDifference g h x u v = -connectionDifference h g x u v := by
+  have hcycle := connectionDifference_cocycle h g g x u v
+  rw [connectionDifference_self] at hcycle
+  exact eq_neg_of_add_eq_zero_left hcycle.symm
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

@@ -1,12 +1,18 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GoodWindows
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GapComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAngleWindows
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.RampDeformation.AreaVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamily
 
-
-
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -77,12 +83,12 @@ theorem rfs_uniform_ramp_alternative_of_window_data
       c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
       ∀ γ : ℝ → DifferentialGeometry.Topology.freeLoop Q, (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
       (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
-      loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-      ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
-      (∀ t ∈ Icc a b, 0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-        loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
+      leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
+      ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
+      (∀ t ∈ Icc a b, 0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+        leastSpanningAreaAlong B.family.metric γ t ≤ Abar) ∧
       (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-        loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+        leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
           Cup * (t - s)))
     (hDini : ∀ (lambda : ℝ), 0 < lambda → lambda ≤ lambda₀ → ∀ c : ProductCurve Q,
       c.IsSolutionOn B.family.metric lambda (Icc a b) →
@@ -91,15 +97,15 @@ theorem rfs_uniform_ramp_alternative_of_window_data
       c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
       ∀ γ : ℝ → DifferentialGeometry.Topology.freeLoop Q, (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
       (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
-      loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+      leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
       ∀ starts : Finset ℝ,
         (∀ x t, t ∈ goodWindowUnion starts d →
           0 < c.angle B.family.metric lambda x t ∧ c.angle B.family.metric lambda x t ≤ eta) →
       ∀ t ∈ Ico a b, t ∈ goodWindowUnion starts d → ∀ eps > 0, ∃ dd > 0,
         ∀ h ∈ Ioo (0 : ℝ) dd, t + h ≤ b →
-          (loopFamilyLeastArea B.family.metric γ (t + h) -
-              loopFamilyLeastArea B.family.metric γ t) / h ≤
-            -2 * Real.pi - halfScalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t +
+          (leastSpanningAreaAlong B.family.metric γ (t + h) -
+              leastSpanningAreaAlong B.family.metric γ t) / h ≤
+            -2 * Real.pi - halfScalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t +
               eta ^ 2 / Real.sqrt (1 - eta ^ 2) * ThetaBar + eps)
     (herror : Real.exp (2 * scalarComparisonBound B.family a b * (b - a)) *
       (eta ^ 2 / Real.sqrt (1 - eta ^ 2) * ThetaBar * (b - a) +
@@ -113,10 +119,10 @@ theorem rfs_uniform_ramp_alternative_of_window_data
         (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+        leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
         loopLength (B.family.metric b) (γ b) < ell ∨
-          loopFamilyLeastArea B.family.metric γ b ≤
-            affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon := by
+          leastSpanningAreaAlong B.family.metric γ b ≤
+            affineComparison B.family a b (leastSpanningAreaAlong B.family.metric γ a) + epsilon := by
   intro lambda hlambda hlambda_one c hsol hramp hdeg γ hγ hctr hlen0 hcurv0 hAinit
   let _ := hL₀
   let _ := hTheta₀
@@ -148,9 +154,9 @@ theorem rfs_uniform_ramp_alternative_of_window_data
   have hDini' : ∀ uv ∈ starts.image (fun w => (w + 5 * d / 8, w + 7 * d / 8)),
       ∀ v ∈ Ico uv.1 uv.2, ∀ epsilon > 0, ∃ delta > 0,
         ∀ h ∈ Ioo (0 : ℝ) delta, v + h ≤ uv.2 →
-          (loopFamilyLeastArea B.family.metric γ (v + h) -
-              loopFamilyLeastArea B.family.metric γ v) / h ≤
-            -2 * Real.pi - halfScalarMinimum B.family v * loopFamilyLeastArea B.family.metric γ v +
+          (leastSpanningAreaAlong B.family.metric γ (v + h) -
+              leastSpanningAreaAlong B.family.metric γ v) / h ≤
+            -2 * Real.pi - halfScalarMinimum B.family v * leastSpanningAreaAlong B.family.metric γ v +
               err + epsilon := by
     intro uv huv v hv eps heps
     obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp huv
@@ -165,7 +171,7 @@ theorem rfs_uniform_ramp_alternative_of_window_data
       have hb' : v + h ≤ b :=
         le_trans hvu (hwsub ⟨w, hw, ⟨by linarith [hdpos], le_refl _⟩⟩).2.le
       exact hdd' h hh hb'⟩
-  have hmain := rfs_width_gap_comparison B (loopFamilyLeastArea B.family.metric γ) Abar Cup mu err
+  have hmain := rfs_width_gap_comparison B (leastSpanningAreaAlong B.family.metric γ) Abar Cup mu err
     hAbar hCup hmu_nn herr_nn hcont hrange hup
     (starts.image (fun w => (w + 5 * d / 8, w + 7 * d / 8)))
     (by
@@ -226,10 +232,10 @@ theorem rfs_family_deformation_of_prepared_flow
             (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
             c.length B.family.metric lambda a ≤ L →
             c.totalCurvature B.family.metric lambda a ≤ Theta →
-            loopFamilyLeastArea B.family.metric γ a ≤ A →
+            leastSpanningAreaAlong B.family.metric γ a ≤ A →
             loopLength (B.family.metric b) (γ b) < ell ∨
-              loopFamilyLeastArea B.family.metric γ b ≤
-                affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) +
+              leastSpanningAreaAlong B.family.metric γ b ≤
+                affineComparison B.family a b (leastSpanningAreaAlong B.family.metric γ a) +
                   epsilon / 2) :
     ∃ lambda : ℝ, 0 < lambda ∧ lambda ≤ 1 ∧
       ∃ solutions : Sphere 2 → ProductCurve Q,
@@ -306,17 +312,17 @@ theorem rfs_family_deformation_of_prepared_flow
     have hγb0 : γ b = ((projected ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop := by
       rw [hγ]
       simp only [dite_eq_left hb_mem]
-    have hinit : loopFamilyLeastArea B.family.metric γ a ≤ Ainit := by
+    have hinit : leastSpanningAreaAlong B.family.metric γ a ≤ Ainit := by
       have h1 : regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit :=
         (hrampdata p lambda₀ hl₀pos hl₀one).2.2.2.2
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea] at h1 ⊢
+      simp only [leastSpanningAreaAlong, hγa0, regularLeastArea] at h1 ⊢
       exact h1
-    have hγa : loopFamilyLeastArea B.family.metric γ a =
+    have hγa : leastSpanningAreaAlong B.family.metric γ a =
         regularLeastArea (B.family.metric a) (prepared p) := by
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea]
-    have hγb : loopFamilyLeastArea B.family.metric γ b =
+      simp only [leastSpanningAreaAlong, hγa0, regularLeastArea]
+    have hγb : leastSpanningAreaAlong B.family.metric γ b =
         regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p) := by
-      simp only [loopFamilyLeastArea, hγb0, regularLeastArea, leastArea]
+      simp only [leastSpanningAreaAlong, hγb0, regularLeastArea]
     have haff : affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) ≤
         affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon / 2 := by
       have h := (rfs_width_affine_comparison B).2.2.2 a ha_mem b hb_mem
@@ -334,8 +340,8 @@ theorem rfs_family_deformation_of_prepared_flow
     · exact Or.inl (by rw [← hγb0]; exact hshort)
     · right
       calc regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p)
-          = loopFamilyLeastArea B.family.metric γ b := hγb.symm
-        _ ≤ affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon / 2 := hlong
+          = leastSpanningAreaAlong B.family.metric γ b := hγb.symm
+        _ ≤ affineComparison B.family a b (leastSpanningAreaAlong B.family.metric γ a) + epsilon / 2 := hlong
         _ = affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) +
               epsilon / 2 := by rw [hγa]
         _ ≤ affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
@@ -389,10 +395,10 @@ theorem rfs_family_deformation_of_prepared_family
             (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
             c.length B.family.metric lambda a ≤ L →
             c.totalCurvature B.family.metric lambda a ≤ Theta →
-            loopFamilyLeastArea B.family.metric γ a ≤ A →
+            leastSpanningAreaAlong B.family.metric γ a ≤ A →
             loopLength (B.family.metric b) (γ b) < ell ∨
-              loopFamilyLeastArea B.family.metric γ b ≤
-                affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) +
+              leastSpanningAreaAlong B.family.metric γ b ≤
+                affineComparison B.family a b (leastSpanningAreaAlong B.family.metric γ a) +
                   epsilon / 2) :
     ∃ lambda : ℝ, 0 < lambda ∧ lambda ≤ 1 ∧
       ∃ solutions : Sphere 2 → ProductCurve Q,
@@ -456,17 +462,17 @@ theorem rfs_family_deformation_of_prepared_family
     have hγb0 : γ b = ((projected ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop := by
       rw [hγ]
       simp only [dite_eq_left hb_mem]
-    have hinit : loopFamilyLeastArea B.family.metric γ a ≤ Ainit := by
+    have hinit : leastSpanningAreaAlong B.family.metric γ a ≤ Ainit := by
       have h1 : regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit :=
         (hrampdata p lambda₀ hl₀pos hl₀one).2.2.2.2
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea] at h1 ⊢
+      simp only [leastSpanningAreaAlong, hγa0, regularLeastArea] at h1 ⊢
       exact h1
-    have hγa : loopFamilyLeastArea B.family.metric γ a =
+    have hγa : leastSpanningAreaAlong B.family.metric γ a =
         regularLeastArea (B.family.metric a) (prepared p) := by
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea]
-    have hγb : loopFamilyLeastArea B.family.metric γ b =
+      simp only [leastSpanningAreaAlong, hγa0, regularLeastArea]
+    have hγb : leastSpanningAreaAlong B.family.metric γ b =
         regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p) := by
-      simp only [loopFamilyLeastArea, hγb0, regularLeastArea, leastArea]
+      simp only [leastSpanningAreaAlong, hγb0, regularLeastArea]
     have haff : affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) ≤
         affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon / 2 := by
       have h := (rfs_width_affine_comparison B).2.2.2 a ha_mem b hb_mem
@@ -484,8 +490,8 @@ theorem rfs_family_deformation_of_prepared_family
     · exact Or.inl (by rw [← hγb0]; exact hshort)
     · right
       calc regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p)
-          = loopFamilyLeastArea B.family.metric γ b := hγb.symm
-        _ ≤ affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon / 2 := hlong
+          = leastSpanningAreaAlong B.family.metric γ b := hγb.symm
+        _ ≤ affineComparison B.family a b (leastSpanningAreaAlong B.family.metric γ a) + epsilon / 2 := hlong
         _ = affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) +
               epsilon / 2 := by rw [hγa]
         _ ≤ affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
@@ -530,12 +536,12 @@ theorem rfs_uniform_ramp_alternative_of_product_bounds
         ∀ γ : ℝ → DifferentialGeometry.Topology.freeLoop Q,
           (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
           (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
-          loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-          ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
-          (∀ t ∈ Icc a b, 0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-            loopFamilyLeastArea B.family.metric γ t ≤ rampArea B.B₀ B.C L Theta Ainit a b) ∧
+          leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
+          ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
+          (∀ t ∈ Icc a b, 0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+            leastSpanningAreaAlong B.family.metric γ t ≤ rampArea B.B₀ B.C L Theta Ainit a b) ∧
           (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-            loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+            leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
               rampRate B.B₀ B.C L Theta Ainit a b * (t - s)))
     (eta threshold : ℝ) (heta : 0 < eta) (hthreshold : 0 < threshold)
     (d : ℝ) (hdpos : 0 < d)
@@ -560,15 +566,15 @@ theorem rfs_uniform_ramp_alternative_of_product_bounds
       c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
       ∀ γ : ℝ → DifferentialGeometry.Topology.freeLoop Q, (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
       (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
-      loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+      leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
       ∀ starts : Finset ℝ,
         (∀ x t, t ∈ goodWindowUnion starts d →
           0 < c.angle B.family.metric lambda x t ∧ c.angle B.family.metric lambda x t ≤ eta) →
       ∀ t ∈ Ico a b, t ∈ goodWindowUnion starts d → ∀ eps > 0, ∃ dd > 0,
         ∀ h ∈ Ioo (0 : ℝ) dd, t + h ≤ b →
-          (loopFamilyLeastArea B.family.metric γ (t + h) -
-              loopFamilyLeastArea B.family.metric γ t) / h ≤
-            -2 * Real.pi - halfScalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t +
+          (leastSpanningAreaAlong B.family.metric γ (t + h) -
+              leastSpanningAreaAlong B.family.metric γ t) / h ≤
+            -2 * Real.pi - halfScalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t +
               eta ^ 2 / Real.sqrt (1 - eta ^ 2) * rampCurv B.B₀ B.C L₀ Theta₀ a b + eps)
     (herror : Real.exp (2 * scalarComparisonBound B.family a b * (b - a)) *
       (eta ^ 2 / Real.sqrt (1 - eta ^ 2) * rampCurv B.B₀ B.C L₀ Theta₀ a b * (b - a) +
@@ -584,10 +590,10 @@ theorem rfs_uniform_ramp_alternative_of_product_bounds
           (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
           c.length B.family.metric lambda a ≤ L₀ →
           c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-          loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+          leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
           loopLength (B.family.metric b) (γ b) < ell ∨
-            loopFamilyLeastArea B.family.metric γ b ≤
-              affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon := by
+            leastSpanningAreaAlong B.family.metric γ b ≤
+              affineComparison B.family a b (leastSpanningAreaAlong B.family.metric γ a) + epsilon := by
   let _ := hepsilon
   have hThetaBar : 0 ≤ rampCurv B.B₀ B.C L₀ Theta₀ a b :=
     mul_nonneg (by linarith) (Real.exp_nonneg _)
@@ -629,12 +635,12 @@ theorem rfs_uniform_ramp_alternative_of_product_bounds
       c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
       ∀ γ : ℝ → DifferentialGeometry.Topology.freeLoop Q, (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
       (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
-      loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-      ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
-      (∀ t ∈ Icc a b, 0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-        loopFamilyLeastArea B.family.metric γ t ≤ rampArea B.B₀ B.C L₀ Theta₀ Ainit a b) ∧
+      leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
+      ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
+      (∀ t ∈ Icc a b, 0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+        leastSpanningAreaAlong B.family.metric γ t ≤ rampArea B.B₀ B.C L₀ Theta₀ Ainit a b) ∧
       (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-        loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+        leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
           rampRate B.B₀ B.C L₀ Theta₀ Ainit a b * (t - s)) := by
     intro lambda hlambda hlam₀ c hsol _hramp _hdeg hlen hcurv γ hγ hctr hA
     exact harea L₀ Theta₀ hL₀ hTheta₀ lambda hlambda (le_trans hlam₀ hl₀_one) c hsol hlen hcurv
@@ -673,15 +679,15 @@ def RampWindowInput (B : RicciBackground (I := I) (M := Q) D a b)
       c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
       ∀ γ : ℝ → DifferentialGeometry.Topology.freeLoop Q, (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
       (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
-      loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+      leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
       ∀ starts : Finset ℝ,
         (∀ x t, t ∈ goodWindowUnion starts d →
           0 < c.angle B.family.metric lambda x t ∧ c.angle B.family.metric lambda x t ≤ eta) →
       ∀ t ∈ Ico a b, t ∈ goodWindowUnion starts d → ∀ eps > 0, ∃ dd > 0,
         ∀ h ∈ Ioo (0 : ℝ) dd, t + h ≤ b →
-          (loopFamilyLeastArea B.family.metric γ (t + h) -
-              loopFamilyLeastArea B.family.metric γ t) / h ≤
-            -2 * Real.pi - halfScalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t +
+          (leastSpanningAreaAlong B.family.metric γ (t + h) -
+              leastSpanningAreaAlong B.family.metric γ t) / h ≤
+            -2 * Real.pi - halfScalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t +
               eta ^ 2 / Real.sqrt (1 - eta ^ 2) * rampCurv B.B₀ B.C L₀ Theta₀ a b + eps)
 
 omit [SigmaCompactSpace Q] hBoundary in
@@ -703,10 +709,10 @@ theorem rfs_uniform_ramp_alternative_of_frontier
           (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
           c.length B.family.metric lambda a ≤ L₀ →
           c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-          loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+          leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
           loopLength (B.family.metric b) (γ b) < ell ∨
-            loopFamilyLeastArea B.family.metric γ b ≤
-              affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon := by
+            leastSpanningAreaAlong B.family.metric γ b ≤
+              affineComparison B.family a b (leastSpanningAreaAlong B.family.metric γ a) + epsilon := by
   let _ := hdim
   have hΔ : 0 ≤ b - a := sub_nonneg.mpr B.lt.le
   have hM : 0 ≤ scalarComparisonBound B.family a b := (rfs_width_flow_background B).2.2.1
@@ -892,10 +898,10 @@ def RampAlternativeData (B : RicciBackground (I := I) (M := Q) D a b)
           (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
           c.length B.family.metric lambda a ≤ L →
           c.totalCurvature B.family.metric lambda a ≤ Theta →
-          loopFamilyLeastArea B.family.metric γ a ≤ A →
+          leastSpanningAreaAlong B.family.metric γ a ≤ A →
           loopLength (B.family.metric b) (γ b) < ell ∨
-            loopFamilyLeastArea B.family.metric γ b ≤
-              affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) +
+            leastSpanningAreaAlong B.family.metric γ b ≤
+              affineComparison B.family a b (leastSpanningAreaAlong B.family.metric γ a) +
                 epsilon / 2
 
 omit [SigmaCompactSpace Q] hBoundary in
@@ -943,10 +949,10 @@ theorem rfs_uniform_ramp_alternative (B : RicciBackground (I := I) (M := Q) D a 
           (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
           c.length B.family.metric lambda a ≤ L₀ →
           c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-          loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+          leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
           loopLength (B.family.metric b) (γ b) < ell ∨
-            loopFamilyLeastArea B.family.metric γ b ≤
-              affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon := by
+            leastSpanningAreaAlong B.family.metric γ b ≤
+              affineComparison B.family a b (leastSpanningAreaAlong B.family.metric γ a) + epsilon := by
   apply rfs_uniform_ramp_alternative_of_frontier B hdim L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
     ell epsilon hell hepsilon
   · intro L Theta hL hTheta lambda hlambda _ c hc hlen hcurv t ht
@@ -973,7 +979,6 @@ theorem rfs_uniform_ramp_alternative (B : RicciBackground (I := I) (M := Q) D a 
       exact (hu x t hgood).2
     exact projected_leastArea_slope_le_of_angle_le B hdim hlambda heta.le heta_one
       hL₀ hTheta₀ c hc hlen hcurv γ hγ hctr ht hang eps heps
-
 
 theorem rfs_family_deformation (B : RicciBackground (I := I) (M := Q) D a b)
     (hdim : Module.finrank ℝ E = 3) {d : ℕ}
@@ -1065,17 +1070,17 @@ theorem rfs_family_deformation (B : RicciBackground (I := I) (M := Q) D a b)
     have hγb0 : γ b = ((projected ⟨b, B.lt.le, le_rfl⟩) p).1.toContinuousLoop := by
       rw [hγ]
       simp only [dite_eq_left hb_mem]
-    have hinit : loopFamilyLeastArea B.family.metric γ a ≤ Ainit := by
+    have hinit : leastSpanningAreaAlong B.family.metric γ a ≤ Ainit := by
       have h1 : regularLeastArea (B.family.metric a) (prepared p) ≤ Ainit :=
         (hrampdata p lambda₀ hl₀pos hl₀one).2.2.2.2
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea] at h1 ⊢
+      simp only [leastSpanningAreaAlong, hγa0, regularLeastArea] at h1 ⊢
       exact h1
-    have hγa : loopFamilyLeastArea B.family.metric γ a =
+    have hγa : leastSpanningAreaAlong B.family.metric γ a =
         regularLeastArea (B.family.metric a) (prepared p) := by
-      simp only [loopFamilyLeastArea, hγa0, regularLeastArea, leastArea]
-    have hγb : loopFamilyLeastArea B.family.metric γ b =
+      simp only [leastSpanningAreaAlong, hγa0, regularLeastArea]
+    have hγb : leastSpanningAreaAlong B.family.metric γ b =
         regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p) := by
-      simp only [loopFamilyLeastArea, hγb0, regularLeastArea, leastArea]
+      simp only [leastSpanningAreaAlong, hγb0, regularLeastArea]
     have haff : affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) ≤
         affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon / 2 := by
       have h := (rfs_width_affine_comparison B).2.2.2 a ha_mem b hb_mem
@@ -1093,12 +1098,11 @@ theorem rfs_family_deformation (B : RicciBackground (I := I) (M := Q) D a b)
     · exact Or.inl (by rw [← hγb0]; exact hshort)
     · right
       calc regularLeastArea (B.family.metric b) ((projected ⟨b, B.lt.le, le_rfl⟩) p)
-          = loopFamilyLeastArea B.family.metric γ b := hγb.symm
-        _ ≤ affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) + epsilon / 2 := hlong
+          = leastSpanningAreaAlong B.family.metric γ b := hγb.symm
+        _ ≤ affineComparison B.family a b (leastSpanningAreaAlong B.family.metric γ a) + epsilon / 2 := hlong
         _ = affineComparison B.family a b (regularLeastArea (B.family.metric a) (prepared p)) +
               epsilon / 2 := by rw [hγa]
         _ ≤ affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
             linarith [haff]
-
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Families

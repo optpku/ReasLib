@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.LogConvexSequence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.IntegratedSecondOrder
@@ -595,219 +602,6 @@ theorem exists_moserTameProduct_pi_iteratedCovGrad_l2Norm_le
                 Integral.L2.tensorL2Norm_nonneg (I := I) (M := M) g 0 _ _)))
             (Finset.mem_univ i₀)
 
-section DiscreteLogConvex
-
-private lemma slope_spread (Δ : ℕ → ℝ) (d : ℝ) (N : ℕ)
-    (hstep : ∀ i, i < N → Δ i ≤ Δ (i + 1) + d) :
-    ∀ i i' : ℕ, i ≤ i' → i' ≤ N → Δ i ≤ Δ i' + (i' - i : ℕ) * d := by
-  intro i i' hii' hiN
-  induction i' with
-  | zero => interval_cases i; simp
-  | succ n ih =>
-      rcases Nat.lt_or_ge i (n + 1) with hlt | hge
-      · have hin : i ≤ n := Nat.lt_succ_iff.mp hlt
-        have h1 := ih hin (by omega)
-        have h2 := hstep n (by omega)
-        have hbody : Δ i ≤ Δ (n + 1) + d + (n - i : ℕ) * d := by
-          calc Δ i ≤ Δ n + (n - i : ℕ) * d := h1
-            _ ≤ (Δ (n + 1) + d) + (n - i : ℕ) * d := by linarith
-        have hcast : ((n + 1 - i : ℕ) : ℝ) = (n - i : ℕ) + 1 := by
-          have hn : n + 1 - i = (n - i) + 1 := by omega
-          rw [hn]; push_cast; ring
-        rw [hcast]; nlinarith only [hbody]
-      · have hie : i = n + 1 := le_antisymm hii' hge
-        subst hie; simp
-
-private lemma chord_bound (Δ : ℕ → ℝ) (d : ℝ) (hd : 0 ≤ d) (j k : ℕ)
-    (hstep : ∀ i, i + 1 < k → Δ i ≤ Δ (i + 1) + d) (hj : 0 < j) (hjk : j < k) :
-    (k : ℝ) * (∑ i ∈ Finset.range j, Δ i)
-      ≤ (j : ℝ) * (∑ i ∈ Finset.range k, Δ i) + (k ^ 3 : ℕ) * d := by
-  have hsplit : (∑ i ∈ Finset.range k, Δ i)
-      = (∑ i ∈ Finset.range j, Δ i) + ∑ i ∈ Finset.Ico j k, Δ i := by
-    rw [← Finset.sum_range_add_sum_Ico Δ (le_of_lt hjk)]
-  rw [hsplit, mul_add]
-  set Sj : ℝ := ∑ i ∈ Finset.range j, Δ i with hSj
-  set Sjk : ℝ := ∑ i ∈ Finset.Ico j k, Δ i with hSjk
-  have hcard1 : (Finset.Ico j k).card = k - j := by rw [Nat.card_Ico]
-  have hcard2 : (Finset.range j).card = j := by rw [Finset.card_range]
-  have hLHS : ((k : ℝ) - j) * Sj = ∑ _i' ∈ Finset.Ico j k, Sj := by
-    rw [Finset.sum_const, hcard1, nsmul_eq_mul]
-    have hc : ((k - j : ℕ) : ℝ) = (k : ℝ) - j := by rw [Nat.cast_sub (le_of_lt hjk)]
-    rw [hc]
-  have hRHS : (j : ℝ) * Sjk = ∑ _i ∈ Finset.range j, Sjk := by
-    rw [Finset.sum_const, hcard2, nsmul_eq_mul]
-  have key : ((k : ℝ) - j) * Sj - (j : ℝ) * Sjk ≤ (k ^ 3 : ℕ) * d := by
-    rw [hLHS, hRHS]
-    have e1 : (∑ _i' ∈ Finset.Ico j k, Sj)
-        = ∑ p ∈ (Finset.range j) ×ˢ (Finset.Ico j k), Δ p.1 := by
-      rw [hSj, Finset.sum_product' (f := fun (a : ℕ) (_ : ℕ) => Δ a)]
-      exact (Finset.sum_comm).symm
-    have e2 : (∑ _i ∈ Finset.range j, Sjk)
-        = ∑ p ∈ (Finset.range j) ×ˢ (Finset.Ico j k), Δ p.2 := by
-      rw [hSjk, Finset.sum_product' (f := fun (_ : ℕ) (b : ℕ) => Δ b)]
-    rw [e1, e2, ← Finset.sum_sub_distrib]
-    have hbound : ∀ p ∈ (Finset.range j) ×ˢ (Finset.Ico j k),
-        Δ p.1 - Δ p.2 ≤ (k : ℝ) * d := by
-      intro p hp
-      rw [Finset.mem_product] at hp
-      obtain ⟨hp1, hp2⟩ := hp
-      have hi : p.1 < j := Finset.mem_range.mp hp1
-      have hi' : j ≤ p.2 := (Finset.mem_Ico.mp hp2).1
-      have hi'k : p.2 < k := (Finset.mem_Ico.mp hp2).2
-      have hle : p.1 ≤ p.2 := le_trans (le_of_lt hi) hi'
-      have hstep' : ∀ i, i < k - 1 → Δ i ≤ Δ (i + 1) + d := fun i hik => hstep i (by omega)
-      have hsp := slope_spread Δ d (k - 1) hstep' p.1 p.2 hle (by omega)
-      have hdiff : ((p.2 - p.1 : ℕ) : ℝ) ≤ (k : ℝ) := by
-        have hpp : p.2 - p.1 ≤ k := by omega
-        exact_mod_cast hpp
-      have hstep2 : Δ p.1 - Δ p.2 ≤ (p.2 - p.1 : ℕ) * d := by linarith [hsp]
-      calc Δ p.1 - Δ p.2 ≤ (p.2 - p.1 : ℕ) * d := hstep2
-        _ ≤ (k : ℝ) * d := mul_le_mul_of_nonneg_right hdiff hd
-    calc ∑ p ∈ (Finset.range j) ×ˢ (Finset.Ico j k), (Δ p.1 - Δ p.2)
-        ≤ ∑ _p ∈ (Finset.range j) ×ˢ (Finset.Ico j k), (k : ℝ) * d :=
-          Finset.sum_le_sum hbound
-      _ = ((Finset.range j) ×ˢ (Finset.Ico j k)).card * ((k : ℝ) * d) := by
-          rw [Finset.sum_const, nsmul_eq_mul]
-      _ = ((j * (k - j) : ℕ) : ℝ) * ((k : ℝ) * d) := by
-          rw [Finset.card_product, hcard1, hcard2]
-      _ ≤ (k ^ 3 : ℕ) * d := by
-          have hjk_le : j * (k - j) ≤ k * k := by
-            calc j * (k - j) ≤ k * (k - j) := by apply Nat.mul_le_mul_right; omega
-              _ ≤ k * k := by apply Nat.mul_le_mul_left; omega
-          have hcastjk : ((j * (k - j) : ℕ) : ℝ) ≤ (k : ℝ) * (k : ℝ) := by exact_mod_cast hjk_le
-          have hcast3 : ((k ^ 3 : ℕ) : ℝ) = (k : ℝ) * (k : ℝ) * (k : ℝ) := by push_cast; ring
-          have hkd : 0 ≤ (k : ℝ) * d := mul_nonneg (by positivity) hd
-          have hknn : (0 : ℝ) ≤ (k : ℝ) := by positivity
-          rw [hcast3]
-          nlinarith only [hcastjk, hkd, hknn, hd, mul_le_mul_of_nonneg_right hcastjk hkd]
-  nlinarith only [key]
-
-private lemma pos_propagate (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) (M : ℝ)
-    (hlc : ∀ i, (a (i + 1)) ^ 2 ≤ M * a i * a (i + 2)) (j : ℕ) (hpos : 0 < a j) :
-    ∀ i, i ≤ j → 0 < a i := by
-  have hL : ∀ i, 0 < a (i + 1) → 0 < a i := by
-    intro i hi
-    by_contra h
-    rw [not_lt] at h
-    have hai : a i = 0 := le_antisymm h (ha i)
-    have hh := hlc i
-    rw [hai] at hh
-    simp only [mul_zero, zero_mul] at hh
-    nlinarith only [hh, hi, sq_nonneg (a (i + 1))]
-  have key0 : ∀ s, s ≤ j → 0 < a (j - s) := by
-    intro s
-    induction s with
-    | zero => intro _; simpa using hpos
-    | succ m ihm =>
-        intro hs
-        have hjm : 0 < a (j - m) := ihm (by omega)
-        have hidx : j - m = (j - (m + 1)) + 1 := by omega
-        rw [hidx] at hjm
-        exact hL (j - (m + 1)) hjm
-  intro i hi
-  have heq : i = j - (j - i) := by omega
-  rw [heq]
-  exact key0 (j - i) (by omega)
-
-private lemma pos_propagate_up (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) (M : ℝ)
-    (hlc : ∀ i, (a (i + 1)) ^ 2 ≤ M * a i * a (i + 2)) (j : ℕ) (hj : 0 < j)
-    (hpos : 0 < a j) :
-    ∀ i, j ≤ i → 0 < a i := by
-  have hR : ∀ i, 0 < a (i + 1) → 0 < a (i + 2) := by
-    intro i hi
-    by_contra h
-    rw [not_lt] at h
-    have hai : a (i + 2) = 0 := le_antisymm h (ha (i + 2))
-    have hh := hlc i
-    rw [hai] at hh
-    simp only [mul_zero] at hh
-    nlinarith only [hh, hi, sq_nonneg (a (i + 1))]
-  intro i hji
-  obtain ⟨t, rfl⟩ : ∃ t, i = j + t := ⟨i - j, by omega⟩
-  clear hji
-  induction t with
-  | zero => simpa using hpos
-  | succ n ih =>
-      have hjn : 0 < a (j + n) := ih
-      have hidx : j + n = (j + n - 1) + 1 := by omega
-      rw [hidx] at hjn
-      have hRr := hR (j + n - 1) hjn
-      have hidx2 : j + n - 1 + 2 = j + (n + 1) := by omega
-      rw [hidx2] at hRr
-      exact hRr
-
-private theorem hlp_real (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) (M : ℝ) (hM : 1 ≤ M)
-    (hlc : ∀ i, (a (i + 1)) ^ 2 ≤ M * a i * a (i + 2)) (j k : ℕ) (hj : 0 < j) (hjk : j < k) :
-    (a j) ^ k ≤ M ^ (k ^ 3) * (a 0) ^ (k - j) * (a k) ^ j := by
-  have hM0 : 0 < M := lt_of_lt_of_le one_pos hM
-  rcases eq_or_lt_of_le (ha j) with hzero | hpos
-  · rw [← hzero, zero_pow (by omega)]
-    have h0 : 0 ≤ a 0 := ha 0
-    have hk : 0 ≤ a k := ha k
-    have hMnn : 0 ≤ M := le_of_lt hM0
-    positivity
-  · have hposj : 0 < a j := hpos
-    have hpL : ∀ i, i ≤ j → 0 < a i := pos_propagate a ha M hlc j hposj
-    have hpU : ∀ i, j ≤ i → 0 < a i := pos_propagate_up a ha M hlc j hj hposj
-    have hpall : ∀ i, i ≤ k → 0 < a i := by
-      intro i hik
-      rcases Nat.lt_or_ge i j with h | h
-      · exact hpL i (le_of_lt h)
-      · exact hpU i h
-    set L : ℕ → ℝ := fun i => Real.log (a i) with hLdef
-    set Δ : ℕ → ℝ := fun i => L (i + 1) - L i with hΔdef
-    have hlogM : 0 ≤ Real.log M := Real.log_nonneg hM
-    have hstep : ∀ i, i + 1 < k → Δ i ≤ Δ (i + 1) + Real.log M := by
-      intro i hik
-      have hi0 : 0 < a i := hpall i (by omega)
-      have hi1 : 0 < a (i + 1) := hpall (i + 1) (by omega)
-      have hi2 : 0 < a (i + 2) := hpall (i + 2) (by omega)
-      have hlci := hlc i
-      have hlog : Real.log ((a (i + 1)) ^ 2) ≤ Real.log (M * a i * a (i + 2)) :=
-        Real.log_le_log (by positivity) hlci
-      rw [Real.log_pow] at hlog
-      rw [Real.log_mul (by positivity) (ne_of_gt hi2),
-          Real.log_mul (ne_of_gt hM0) (ne_of_gt hi0)] at hlog
-      simp only [hΔdef, hLdef]
-      push_cast at hlog
-      nlinarith only [hlog]
-    have hchord := chord_bound Δ (Real.log M) hlogM j k hstep hj hjk
-    have htel : ∀ n, (∑ i ∈ Finset.range n, Δ i) = L n - L 0 := by
-      intro n; simp only [hΔdef]; exact Finset.sum_range_sub L n
-    rw [htel j, htel k] at hchord
-    have hlin : (k : ℝ) * L j ≤
-        ((k - j : ℕ) : ℝ) * L 0 + (j : ℝ) * L k + (k ^ 3 : ℕ) * Real.log M := by
-      have hcastsub : ((k - j : ℕ) : ℝ) = (k : ℝ) - (j : ℝ) := by rw [Nat.cast_sub (le_of_lt hjk)]
-      rw [hcastsub]; nlinarith only [hchord]
-    have hLHSpos : 0 < (a j) ^ k := by positivity
-    have h0 : 0 < a 0 := hpall 0 (by omega)
-    have hk : 0 < a k := hpall k (le_refl k)
-    have hRHSpos : 0 < M ^ (k ^ 3) * (a 0) ^ (k - j) * (a k) ^ j := by positivity
-    rw [← Real.log_le_log_iff hLHSpos hRHSpos]
-    rw [Real.log_pow]
-    rw [Real.log_mul (ne_of_gt (by positivity)) (ne_of_gt (by positivity)),
-        Real.log_mul (ne_of_gt (by positivity)) (ne_of_gt (by positivity))]
-    rw [Real.log_pow, Real.log_pow, Real.log_pow]
-    simp only [hLdef] at hlin ⊢
-    push_cast at hlin ⊢
-    nlinarith only [hlin]
-
-end DiscreteLogConvex
-
-omit [CompactSpace M] in
-private theorem exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm
-    (g : SmoothRiemannianMetric I M) :
-    ∃ K : ℝ, 1 ≤ K ∧
-      ∀ (s' : ℕ) (S : Integral.L2.SmoothCcTensor g 0 s'),
-        Integral.L2.tensorL2Norm (I := I) g 0 s'
-            (rawTensorConnLapSmooth (I := I) g 0 s' S).toFun ≤
-          K * Integral.L2.tensorL2Norm (I := I) g 0 (s' + 1 + 1)
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad (I := I) g 0 (s' + 1)
-              (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad (I := I) g 0 s'
-                S)).toFun :=
-  DifferentialGeometry.Analysis.Elliptic.exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm_covariantTensor
-    (I := I) (M := M) g
-
 private theorem l2jet_logConvex_iteratedCovGrad
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
     ∃ K : ℝ, 1 ≤ K ∧
@@ -821,36 +615,17 @@ private theorem l2jet_logConvex_iteratedCovGrad
               (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 s
                 (i + 2) u).toFun := by
   classical
-  obtain ⟨K, hK1, htrace⟩ := exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm (I := I) (M := M) g
-  refine ⟨K, hK1, ?_⟩
-  intro u i
-  simp only [DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_succ (I := I) g 0 s (i + 1) u,
-    DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_succ (I := I) g 0 s i u]
-  set S : Integral.L2.SmoothCcTensor g 0 (s + i) :=
-    DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 s i u with hS_def
-  set aGrad : ℝ := Integral.L2.tensorL2Norm (I := I) g 0 (s + (i + 1))
-    (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad (I := I) g 0 (s + i) S).toFun
-    with haGrad_def
-  set aS : ℝ := Integral.L2.tensorL2Norm (I := I) g 0 (s + i) S.toFun with haS_def
-  set aHess : ℝ := Integral.L2.tensorL2Norm (I := I) g 0 (s + (i + 2))
-    (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad (I := I) g 0 (s + (i + 1))
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad (I := I) g 0 (s + i) S)).toFun
-    with haHess_def
-  have haS_nn : 0 ≤ aS := Integral.L2.tensorL2Norm_nonneg (I := I) (M := M) g 0 (s + i) _
-  have hibp : aGrad ^ 2 ≤
-      Integral.L2.tensorL2Norm (I := I) g 0 (s + i)
-          (rawTensorConnLapSmooth (I := I) g 0 (s + i) S).toFun * aS := by
-    rw [haGrad_def, haS_def]
-    exact covGrad_l2NormSq_le_rawConnLap_mul_self_covariantTensor (I := I) (M := M) g (s + i) S
-  have htr : Integral.L2.tensorL2Norm (I := I) g 0 (s + i)
-        (rawTensorConnLapSmooth (I := I) g 0 (s + i) S).toFun ≤ K * aHess := by
-    rw [haHess_def]
-    exact htrace (s + i) S
-  calc aGrad ^ 2
-      ≤ Integral.L2.tensorL2Norm (I := I) g 0 (s + i)
-          (rawTensorConnLapSmooth (I := I) g 0 (s + i) S).toFun * aS := hibp
-    _ ≤ (K * aHess) * aS := mul_le_mul_of_nonneg_right htr haS_nn
-    _ = K * aS * aHess := by ring
+  let K := (Module.finrank ℝ E : ℝ)
+  have hK1 : 1 ≤ K := by
+    dsimp only [K]
+    exact_mod_cast (show 1 ≤ Module.finrank ℝ E from Nat.pos_of_ne_zero (NeZero.ne _))
+  refine ⟨K, hK1, fun u i => ?_⟩
+  let S := iteratedCovGrad g 0 s i u
+  have h := covGrad_l2NormSq_le_rawConnLap_mul_self_covariantTensor g (s + i) S
+  have htrace := rawConnLap_norm_le_finrank_mul_secondCovGrad g (s + i) S
+  refine h.trans ((mul_le_mul_of_nonneg_right htrace
+    (Integral.L2.tensorL2Norm_nonneg g 0 (s + i) S.toFun)).trans ?_)
+  exact le_of_eq (mul_right_comm K _ _)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem l2Norm_le_sup_mul_sqrt_vol
@@ -861,32 +636,10 @@ private theorem l2Norm_le_sup_mul_sqrt_vol
       Λ₀ * Real.sqrt
         ((DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) Set.univ).toReal
         := by
-  classical
-  have hfin : MeasureTheory.IsFiniteMeasure
-    (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) :=
-    DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  set μ := DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g with hμ
-  set V : ℝ := (μ Set.univ).toReal with hV
-  have hVnn : 0 ≤ V := ENNReal.toReal_nonneg
-  have hsq := tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq (I := I) (M := M) g s u
-  have hint_mono : (∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 s x (u.toSection x) ∂μ)
-      ≤ ∫ _x : M, Λ₀ ^ 2 ∂μ := by
-    apply MeasureTheory.integral_mono
-    · exact integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 s u
-    · exact MeasureTheory.integrable_const _
-    · exact hsup
-  have hconst : (∫ _x : M, Λ₀ ^ 2 ∂μ) = V * Λ₀ ^ 2 := by
-    rw [MeasureTheory.integral_const, smul_eq_mul, hV, MeasureTheory.measureReal_def]
-  have hsq_le : Integral.L2.tensorL2Norm (I := I) g 0 s u.toFun ^ 2 ≤ V * Λ₀ ^ 2 := by
-    rw [hsq]; rw [hconst] at hint_mono; exact hint_mono
-  have hnn : 0 ≤ Integral.L2.tensorL2Norm (I := I) g 0 s u.toFun :=
-    Integral.L2.tensorL2Norm_nonneg (I := I) (M := M) g 0 s _
-  have hrhs_nn : 0 ≤ Λ₀ * Real.sqrt V := mul_nonneg hΛ₀ (Real.sqrt_nonneg V)
-  rw [← Real.sqrt_sq hnn]
-  rw [show Λ₀ * Real.sqrt V = Real.sqrt (Λ₀ ^ 2 * V) by
-    rw [Real.sqrt_mul (by positivity), Real.sqrt_sq hΛ₀]]
-  apply Real.sqrt_le_sqrt
-  rw [mul_comm (Λ₀ ^ 2) V]; exact hsq_le
+  refine le_of_sq_le_sq ?_ (mul_nonneg hΛ₀ (Real.sqrt_nonneg _))
+  rw [mul_pow, Real.sq_sqrt ENNReal.toReal_nonneg]
+  rw [← Integral.L2.SmoothCcTensor.norm_def]
+  exact DifferentialGeometry.Analysis.Sobolev.norm_le_of_pointwise_fiberNormSq_bound_rs g 0 s u _ hsup
 
 private theorem l2Interp_pow_iteratedCovGrad
     (g : SmoothRiemannianMetric I M) (s k : ℕ) (_hk : 1 ≤ k) :
@@ -922,7 +675,8 @@ private theorem l2Interp_pow_iteratedCovGrad
     Integral.L2.tensorL2Norm_nonneg (I := I) (M := M) g 0 (s + i) _
   have ha_lc : ∀ i, (a (i + 1)) ^ 2 ≤ K * a i * a (i + 2) := fun i => hlc u i
   have hpow : (a j) ^ k ≤ K ^ (k ^ 3) * (a 0) ^ (k - j) * (a k) ^ j :=
-    hlp_real a ha_nn K hK1 ha_lc j k hj0 hjk
+    DifferentialGeometry.Analysis.Convex.discrete_log_convex_power_interpolation
+      a ha_nn K hK1 j k (fun i _ => ha_lc i) hj0 hjk
   have ha0_eq : a 0 = Integral.L2.tensorL2Norm (I := I) g 0 s u.toFun := by
     rw [ha_def]
     simp only [Nat.add_zero]

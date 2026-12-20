@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SmoothGerm
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
 
 noncomputable section
 
@@ -44,7 +50,7 @@ theorem laplacian_eq_chartVossWeyl_of_contMDiffOn
     (hU : IsOpen U) (hxU : x ∈ U) (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U)
     (hx : x ∈ (chartAt H a).source) :
     laplacian (Connection.LeviCivita g) g f x = chartVossWeylLaplacian g a f x := by
-  obtain ⟨F, hF, hFf⟩ := exists_contMDiff_eventuallyEq_of_contMDiffOn hU hxU hf
+  obtain ⟨F, hF, hFf⟩ := hf.exists_contMDiff_eventuallyEq hU hxU
   calc
     laplacian (Connection.LeviCivita g) g f x =
         laplacian (Connection.LeviCivita g) g F x :=

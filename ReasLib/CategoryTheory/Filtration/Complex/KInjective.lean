@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -21,6 +28,7 @@ the resolving complex, its comparison morphism, and explicit proofs of these pro
 
 @[expose] public section
 
+open CategoryTheory.HomologicalComplex.Filtered
 open CategoryTheory
 
 noncomputable section
@@ -36,9 +44,9 @@ complexes of a filtered complex. -/
 @[stacks 0BKI "termwise injective filtered complex"]
 class IsTermwiseInjective (J : FilteredComplex A) : Prop where
   /-- The underlying complex is termwise injective. -/
-  underlying : ∀ n : ℤ, Injective (J.underlying.X n)
+  underlying : ∀ n : ℤ, Injective ((underlying J).X n)
   /-- Every filtration-stage complex is termwise injective. -/
-  stage : ∀ p n : ℤ, Injective ((J.stage p).X n)
+  stage : ∀ p n : ℤ, Injective ((Stage.complex J p).X n)
   /-- Every quotient by a filtration stage is termwise injective. -/
   quotient : ∀ p n : ℤ, Injective ((J.quotient p).X n)
   /-- Every quotient of two comparable filtration stages is termwise injective. -/
@@ -50,9 +58,9 @@ of a filtered complex. -/
 @[stacks 0BKI "K-injective filtered complex"]
 class IsKInjective (J : FilteredComplex A) : Prop where
   /-- The underlying complex is K-injective. -/
-  underlying : J.underlying.IsKInjective
+  underlying : CochainComplex.IsKInjective (underlying J)
   /-- Every filtration-stage complex is K-injective. -/
-  stage : ∀ p : ℤ, (J.stage p).IsKInjective
+  stage : ∀ p : ℤ, CochainComplex.IsKInjective (Stage.complex J p)
   /-- Every quotient by a filtration stage is K-injective. -/
   quotient : ∀ p : ℤ, (J.quotient p).IsKInjective
   /-- Every quotient of two comparable filtration stages is K-injective. -/

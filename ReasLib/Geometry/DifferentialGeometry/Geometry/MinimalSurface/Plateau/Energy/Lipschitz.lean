@@ -1,4 +1,11 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Directional
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DirectionalEnergy
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 
@@ -18,9 +25,9 @@ variable [FiniteDimensional ℝ E]
 theorem measurable_diskMapEnergyDensity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} (hu : Continuous u) :
     Measurable (diskMapEnergyDensity g u) := by
-  have h1 := measurable_diskMapDirectionalEnergyDensity g hu
+  have h1 := measurable_directionalEnergyDensity g hu
     (V := fun _ => (1 : ℂ)) measurable_const
-  have hI := measurable_diskMapDirectionalEnergyDensity g hu
+  have hI := measurable_directionalEnergyDensity g hu
     (V := fun _ => Complex.I) measurable_const
   exact (h1.add hI).div_const 2
 
@@ -70,7 +77,6 @@ theorem integrable_diskMapEnergyDensity
   let : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
     isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
   exact integrableOn_diskMapEnergyDensity_of_lipschitz g (diskExtension_riemannian_lipschitz g hu) _
-
 
 theorem integral_diskMapEnergyDensity_le_of_lipschitz
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {u : ℂ → M} {C : ℝ≥0}

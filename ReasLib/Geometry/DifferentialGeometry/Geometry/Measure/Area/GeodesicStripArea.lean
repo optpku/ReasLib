@@ -1,8 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ExtendedGeodesicStrip
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CurveLength.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
-
-
 
 noncomputable section
 
@@ -15,10 +19,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M]
-
-
-
-
 
 theorem exists_geodesicStrip_area_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ ρ C : ℝ≥0, 0 < ρ ∧ 0 < C ∧ ∀ (γ₀ γ₁ : ℝ → M) (L₀ L₁ D : ℝ≥0),
@@ -58,8 +58,8 @@ theorem exists_geodesicStrip_area_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E)
       _ ≤ ∫ θ in Icc (0 : ℝ) 1, (C : ℝ) * D *
           (riemannianCurveSpeed g γ₀ θ + riemannianCurveSpeed g γ₁ θ) := by
         apply integral_mono_ae hvint ((hs₀.add hs₁).const_mul ((C : ℝ) * D))
-        filter_upwards [ae_restrict_of_ae (ae_mdifferentiableAt_riemannian_curve g h₀),
-          ae_restrict_of_ae (ae_mdifferentiableAt_riemannian_curve g h₁)] with θ hθ₀ hθ₁
+        filter_upwards [ae_restrict_of_ae (ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g h₀),
+          ae_restrict_of_ae (ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g h₁)] with θ hθ₀ hθ₁
         let z := Complex.measurableEquivRealProd.symm (v, θ)
         have hz : z.re ∈ Ioo (0 : ℝ) 1 := hv
         have h := hdensity γ₀ γ₁ z (Ioo_subset_Icc_self hz) (hnear₁ θ) hθ₀ hθ₁
@@ -82,8 +82,6 @@ theorem exists_geodesicStrip_area_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E)
         (C : ℝ) * D * (riemannianCurveLength g γ₀ 0 1 + riemannianCurveLength g γ₁ 0 1) :=
       integral_mono_ae hprod.integral_prod_left (integrable_const _) hbound
     _ = _ := by simp
-
-
 
 theorem extendedGeodesicStrip_self_area_zero (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     {γ : ℝ → M} {L : ℝ≥0}

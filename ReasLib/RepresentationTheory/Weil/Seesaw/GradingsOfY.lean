@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Seesaw.DoubleLiftValue
 import ReasLib.NumberTheory.SiegelWeil.RallisInner.SharpData
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.AlgebraicPartDefs
@@ -196,7 +201,7 @@ variable {P} {D : Data P}
 indexing `Data.indexEquivY` and the constant c = −(ȷgϖ)⁻¹, ϖ a generator of the different. -/
 def Data.gradingY k (hk : k ≤ 2 * D.ϱ + 1 := by omega) := (⟨D.indexEquivY k (by grind), by grind
   [spaceY], by simp [ne], -(WeilData.j * (D.gProd * P.ϖ D.s) : D.E)⁻¹, by
-    simp [ne, ne_zero_of_differentIdeal_eq_span P.different_eq_span_varpi,
+    simp [ne, NumberField.ne_zero_of_differentIdeal_eq_span P.different_eq_span_varpi,
       ← coe_star_ringOfIntegers, P.star_ϖ]⟩ : Grading (D.spaceY k) D.N _ _)
 
 /-- For M = m, the presentation of Y_M as a space of rank n_M − 1 in grade 0 plus a string of

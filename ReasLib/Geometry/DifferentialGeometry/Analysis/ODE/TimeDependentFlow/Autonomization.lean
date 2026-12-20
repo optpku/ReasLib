@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.ODE.Gronwall.Interval
 import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
@@ -70,26 +77,10 @@ theorem hasDerivAt_one_eq_self_on_Ioo (φ : ℝ → ℝ) {a b : ℝ}
     (h0mem : (0 : ℝ) ∈ Ioo a b)
     (hφ : ∀ s ∈ Ioo a b, HasDerivAt φ 1 s) (hval : φ 0 = 0) :
     ∀ s ∈ Ioo a b, φ s = s := by
-  have hconst : ∀ s ∈ Ioo a b, HasDerivAt (fun u => φ u - u) (0 : ℝ) s := by
-    intro u hu
-    change HasDerivAt (φ - id) 0 u
-    simpa only [sub_self] using (hφ u hu).sub (hasDerivAt_id u)
   intro s hs
-  have hkey : (fun u => φ u - u) s = (fun u => φ u - u) 0 := by
-    apply Convex.is_const_of_fderivWithin_eq_zero (𝕜 := ℝ) (convex_Ioo a b)
-      (f := fun u => φ u - u) (s := Ioo a b)
-    · intro u hu
-      exact (hconst u hu).differentiableAt.differentiableWithinAt
-    · intro u hu
-      have huniq : UniqueDiffWithinAt ℝ (Ioo a b) u :=
-        isOpen_Ioo.uniqueDiffWithinAt hu
-      have hfd : HasFDerivWithinAt (fun u => φ u - u)
-          (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (0 : ℝ)) (Ioo a b) u :=
-        ((hconst u hu).hasDerivWithinAt).hasFDerivWithinAt
-      rw [hfd.fderivWithin huniq]; ext; simp
-    · exact hs
-    · exact h0mem
-  simp only at hkey; rw [hval] at hkey; linarith
+  simpa only [hval, zero_add, sub_zero] using
+    ordConnected_Ioo.eq_add_sub_of_hasDerivWithinAt_one (φ := φ) h0mem
+      (fun t ht => (hφ t ht).hasDerivWithinAt) hs
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 theorem exists_local_integral_curve_of_contMDiffAt_autonomizedField [CompleteSpace E]

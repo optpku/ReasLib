@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -53,7 +55,7 @@ theorem mem_signedPackedSubdifferential_iff (K : (Fin m → ℝ) → (Fin n → 
     (Fin.appendHomeomorph (X := ℝ) m n).symm_apply_apply (u, v)
   have ha : (Fin.appendHomeomorph (X := ℝ) m n).symm (Fin.append a b) = (a, b) :=
     (Fin.appendHomeomorph (X := ℝ) m n).symm_apply_apply (a, b)
-  simp only [signedPackedSubdifferential, Set.mem_setOf_eq, hu, ha]
+  simp only [signedPackedSubdifferential, Set.mem_ofPred_eq, hu, ha]
 
 /-- The signed subdifferential is maximal monotone if its graph is the second-block swap
 of the coordinate subdifferential graph of a closed proper convex function. -/

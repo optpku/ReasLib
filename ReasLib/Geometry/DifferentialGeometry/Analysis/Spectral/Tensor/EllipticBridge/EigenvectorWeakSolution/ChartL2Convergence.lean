@@ -1,3 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionGlobal
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.L2Approximation
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.PartitionOfUnityBridge
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.PartitionOfUnityChartKernel
 open DifferentialGeometry.Geometry.Curvature
 
@@ -181,23 +190,23 @@ lemma tensorChartComponent_contDiff_top
     (tensorChartComponent_contMDiff (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma tensorChartComponent_tsupport_subset_chartPouKernel
+lemma tensorChartComponent_tsupport_subset_chartCutoffSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     tsupport (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) ⊆
-      chartPouKernel (I := I) (M := M) α := by
+      chartCutoffSupport (I := I) (M := M) α := by
   classical
   have hsupp : Function.support
       (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) ⊆
-      chartPouKernel (I := I) (M := M) α := by
+      chartCutoffSupport (I := I) (M := M) α := by
     intro z hz
     by_contra hzk
-    exact hz (tensorChartComponent_eq_zero_off_chartPouKernel
+    exact hz (tensorChartComponent_eq_zero_off_chartCutoffSupport
       (I := I) (M := M) g r s S α Idx Jdx hzk)
   exact closure_minimal hsupp
-    (chartPouKernel_isCompact (I := I) (M := M) α).isClosed
+    (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma chosenWeakPartialOrZero_tensorChartComponent_ae_eq
@@ -220,9 +229,9 @@ lemma chosenWeakPartialOrZero_tensorChartComponent_ae_eq
   have hu_compact : HasCompactSupport u :=
     tensorChartComponent_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx
   have hu_tsupp : tsupport u ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    (tensorChartComponent_tsupport_subset_chartPouKernel
+    (tensorChartComponent_tsupport_subset_chartCutoffSupport
       (I := I) (M := M) g r s S α Idx Jdx).trans
-      (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
+      (chartCutoffSupport_subset_target (I := I) (M := M) α)
   have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
       (I := I) (M := M) α
@@ -334,14 +343,14 @@ lemma memLp_indicatorFactor_mul_lp
     (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α))
     (G : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
     MemLp
-      (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α) c y *
+      (fun y => Set.indicator (chartCutoffSupport (I := I) (M := M) α) c y *
         (G : EuclN → ℝ) y) 2 (chartLebesgueMeasure (I := I) (M := M) α) := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_bound_on_chartPouKernel (I := I) (M := M) α hc
+  obtain ⟨C, hC_nn, hC⟩ := exists_bound_on_chartCutoffSupport (I := I) (M := M) α hc
   have hci_bd : ∀ y : EuclN,
-      ‖Set.indicator (chartPouKernel (I := I) (M := M) α) c y‖ ≤ C := by
+      ‖Set.indicator (chartCutoffSupport (I := I) (M := M) α) c y‖ ≤ C := by
     intro y
-    by_cases hy : y ∈ chartPouKernel (I := I) (M := M) α
+    by_cases hy : y ∈ chartCutoffSupport (I := I) (M := M) α
     · rw [Set.indicator_of_mem hy]; exact hC y hy
     · rw [Set.indicator_of_notMem hy, norm_zero]; exact hC_nn
   exact memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd

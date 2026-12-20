@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -66,7 +68,7 @@ inequalities. -/
 theorem mem_solutionSet {n : ℕ} (S : ConvexInequalitySystem n) {x : Fin n → ℝ} :
     x ∈ S.solutionSet ↔ S.Satisfies x := by
   change (_ ∧ _) ↔ S.Satisfies x
-  simp only [Set.mem_iInter, Set.mem_setOf_eq, Subtype.forall, Satisfies]
+  simp only [Set.mem_iInter, Set.mem_ofPred_eq, Subtype.forall, Satisfies]
 
 /-- The solution set is convex, as an intersection of weak and strict convex sublevel sets. -/
 theorem convex_solutionSet {n : ℕ} (S : ConvexInequalitySystem n) :

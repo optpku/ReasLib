@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Trace.GoodIdempotent
 import ReasLib.NumberTheory.Automorphic.Hecke.Columns.JetExponentBound
 import ReasLib.NumberTheory.Automorphic.CuspForms.Rows.MemberKernels
@@ -83,7 +88,7 @@ lemma detPeriod_insert {𝔪' : Modulus E} [h : α.HasWeight (-c ·) ψ] (hψ : 
     classIntegral_sum univ (.mulLeft <| heckePolyCoeff (α.frobValue n v)⁻¹ ·)
     (atSplit hw <| transposeGL <| basicCosetRep ·) fun _ ↦ ⟨Set.forall_mem_range.2
     (detKernel_embFin_mul _), Subgroup.isOpen_mono (s hψ) isOpen_Kf⟩] <;> simp [detKernel,
-    modKernel, ← H, pairTheta, rep_apply_apply, detPeriod, classIntegral_eq_classSum (s hψ),
+    modKernel, ← H, pairTheta, MonoidHom.apply_apply_eq_mul, detPeriod, classIntegral_eq_classSum (s hψ),
     ← sum_mul, ← card_ResField, by simpa using q_binomial_submodule n (ResField v) ⊤]
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] {κ} {e :
@@ -144,7 +149,7 @@ lemma span_isShort_eq_top [Nonempty n] (free : ∀ g, classAut stdRatPoints K g 
   simp [pow_add, ← FitsRanks.refl.sum_diagramWeight_eq_boxes, ← prod_pow_eq_pow_sum, pow_mul,
     ← prod_pow, prod_prod_type, prod_range]
   erw [← prod_const]; gcongr
-  grw [norm_det_le_norm_pow, l2_opNorm_le_of_apply (by apply hZ _ (weightEmbedding σ _)), ← sq,
+  grw [norm_det_le_norm_pow, Matrix.l2_opNorm_le_card_mul_of_apply (by apply hZ _ (weightEmbedding σ _)), ← sq,
     r]; linear_combination
   grw (transparency := default) [(NNReal.coe_mono (single_le_sum_of_canonicallyOrdered (by
     simp))).trans (hρ _), norm_sum_le, norm_mul_le, hZ _ (weightEmbedding σ _), (m σ.toRingHom).2]

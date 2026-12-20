@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.LocalGL.TaylorWiles.HeckeAlgebra
 import ReasLib.NumberTheory.Automorphic.CuspForms.Trace.LabelRigidity
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.LabelledColumns

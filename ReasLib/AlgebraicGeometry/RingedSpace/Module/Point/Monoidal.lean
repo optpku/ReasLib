@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,7 +11,7 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction
 public import Mathlib.CategoryTheory.Adjunction.Unique
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Indiscrete.Monoidal
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Point
 import Mathlib.Tactic.CrossRefAttribute
 

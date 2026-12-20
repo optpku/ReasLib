@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.TriangleLevelExponent
 
 set_option autoImplicit false
@@ -65,7 +70,7 @@ lemma Data.Pair.log_norm_map_norm_sq_trivialLift {P} (D : Data P) n [Fintype n] 
   set ℓ := ν⁻¹.L ..
   have : ℓ ≠ 0 ∧ _ :=
     abs_log_norm_eulerProd_le hν.inv.isHeckeOfType.norm_heckeCoeff_le le_rfl (mod_cast H.2)
-  simp [finrank_eq_two_mul_card_infinitePlace, abs_le, -Set.Sum.elim_range] at this C
+  simp [NumberField.finrank_eq_two_mul_card_infinitePlace, abs_le, -Set.Sum.elim_range] at this C
   use log (Fintype.card (WeylIndex n Y.auxPair.κ)) +
     log ‖ℓ‖, by grw [← log_natCast_nonneg]; linarith!,
     fun d ↦ by grw [Fintype.card_le_one_iff.2 fun _ _ ↦ linearIndependent_nablaBasis

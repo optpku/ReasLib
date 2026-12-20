@@ -1,4 +1,8 @@
 /-
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -180,7 +184,7 @@ theorem lineSearchDenom_pos
     0 < 1 + A.α k * A.δ k := by
   rcases A.alpha_mem_alphaUpperBound k with ⟨hα_pos, hα_lt⟩
   by_cases hδ : A.δ k < 0
-  · rw [alphaUpperBound, CollinearScaling.alphaUpperBound, if_pos hδ] at hα_lt
+  · rw [alphaUpperBound, CollinearScaling.alphaUpperBound, ite_eq_left hδ] at hα_lt
     have hα_lt_bound : A.α k < -(1 / A.δ k) :=
       (lt_min_iff.mp hα_lt).2
     have hmul : -1 < A.α k * A.δ k := by

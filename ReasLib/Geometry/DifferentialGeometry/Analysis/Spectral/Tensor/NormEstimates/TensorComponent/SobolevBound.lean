@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2BoundUniform
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentWkpNormBoundFromH1
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
@@ -104,70 +110,6 @@ private lemma eLpNorm_tensorChartComponentScalar_eq_zero_of_inactive
   rw [h_scalar_zero]
   exact eLpNorm_zero
 
-private noncomputable def perAlphaConstant
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) : ℝ :=
-  Classical.choose (tensorChartComponentScalar_eLpNorm_le_uniform
-    (I := I) (M := M) g r s α)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma perAlphaConstant_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
-    0 ≤ perAlphaConstant (I := I) (M := M) g r s α :=
-  (Classical.choose_spec (tensorChartComponentScalar_eLpNorm_le_uniform
-    (I := I) (M := M) g r s α)).1
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma perAlphaConstant_bound
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensor g r s)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    eLpNorm (tensorChartComponentScalar (I := I) (M := M)
-        g r s S α Idx Jdx) 2
-      (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-      ENNReal.ofReal (perAlphaConstant (I := I) (M := M) g r s α) *
-        ENNReal.ofReal
-          (tensorL2Norm (I := I) (M := M) g r s S.toFun) :=
-  (Classical.choose_spec (tensorChartComponentScalar_eLpNorm_le_uniform
-    (I := I) (M := M) g r s α)).2 S Idx Jdx
-
-private noncomputable def totalActiveConstant
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) : ℝ :=
-  ∑ α ∈ chartAtlasPOUActiveFinset I M,
-    perAlphaConstant (I := I) (M := M) g r s α
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma totalActiveConstant_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    0 ≤ totalActiveConstant (I := I) (M := M) g r s := by
-  classical
-  unfold totalActiveConstant
-  exact Finset.sum_nonneg (fun α _ =>
-    perAlphaConstant_nonneg (I := I) (M := M) g r s α)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma perAlphaConstant_le_totalActiveConstant
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) {α : M}
-    (hα : α ∈ chartAtlasPOUActiveFinset I M) :
-    perAlphaConstant (I := I) (M := M) g r s α ≤
-      totalActiveConstant (I := I) (M := M) g r s := by
-  classical
-  unfold totalActiveConstant
-  have h_split :
-      ∑ β ∈ chartAtlasPOUActiveFinset I M,
-        perAlphaConstant (I := I) (M := M) g r s β =
-        perAlphaConstant (I := I) (M := M) g r s α +
-        ∑ β ∈ (chartAtlasPOUActiveFinset I M).erase α,
-          perAlphaConstant (I := I) (M := M) g r s β := by
-    rw [← Finset.sum_erase_add _ _ hα, add_comm]
-  rw [h_split]
-  have h_rest_nn :
-      0 ≤ ∑ β ∈ (chartAtlasPOUActiveFinset I M).erase α,
-            perAlphaConstant (I := I) (M := M) g r s β :=
-    Finset.sum_nonneg (fun β _ =>
-      perAlphaConstant_nonneg (I := I) (M := M) g r s β)
-  linarith
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem tensorChartComponentScalar_eLpNorm_le_smoothCcTensor
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
@@ -182,33 +124,13 @@ private theorem tensorChartComponentScalar_eLpNorm_le_smoothCcTensor
             ENNReal.ofReal
               (tensorL2Norm (I := I) (M := M) g r s S.toFun) := by
   classical
-  refine ⟨totalActiveConstant (I := I) (M := M) g r s,
-    totalActiveConstant_nonneg (I := I) (M := M) g r s, ?_⟩
+  choose C hC bound using tensorChartComponentScalar_eLpNorm_le_uniform
+    (I := I) (M := M) g r s
+  refine ⟨∑ α ∈ chartAtlasPOUActiveFinset I M, C α, Finset.sum_nonneg fun α _ => hC α, ?_⟩
   intro S α Idx Jdx
   by_cases hα : α ∈ chartAtlasPOUActiveFinset I M
-  · have h_per :
-        eLpNorm (tensorChartComponentScalar (I := I) (M := M)
-            g r s S α Idx Jdx) 2
-          (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-          ENNReal.ofReal (perAlphaConstant (I := I) (M := M) g r s α) *
-            ENNReal.ofReal
-              (tensorL2Norm (I := I) (M := M) g r s S.toFun) :=
-      perAlphaConstant_bound (I := I) (M := M) g r s α S Idx Jdx
-    have h_const_le :
-        ENNReal.ofReal (perAlphaConstant (I := I) (M := M) g r s α) ≤
-          ENNReal.ofReal (totalActiveConstant (I := I) (M := M) g r s) :=
-      ENNReal.ofReal_le_ofReal
-        (perAlphaConstant_le_totalActiveConstant
-          (I := I) (M := M) g r s hα)
-    have h_envelope_le :
-        ENNReal.ofReal (perAlphaConstant (I := I) (M := M) g r s α) *
-            ENNReal.ofReal
-              (tensorL2Norm (I := I) (M := M) g r s S.toFun) ≤
-          ENNReal.ofReal (totalActiveConstant (I := I) (M := M) g r s) *
-            ENNReal.ofReal
-              (tensorL2Norm (I := I) (M := M) g r s S.toFun) :=
-      mul_le_mul_of_nonneg_right h_const_le (by exact zero_le)
-    exact h_per.trans h_envelope_le
+  · exact (bound α S Idx Jdx).trans (mul_le_mul_of_nonneg_right
+      (ENNReal.ofReal_le_ofReal (Finset.single_le_sum (fun β _ => hC β) hα)) zero_le)
   · rw [eLpNorm_tensorChartComponentScalar_eq_zero_of_inactive
       (I := I) (M := M) g r s hα S Idx Jdx]
     exact zero_le
@@ -350,7 +272,7 @@ private lemma sqrt_g_inner_gradFun_eq_zero_of_scalar_zero
   simp
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma eLpNorm_sqrt_g_inner_gradFun_eq_zero_of_inactive
+lemma eLpNorm_sqrt_g_inner_gradFun_eq_zero_of_inactive
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {α : M} (hα : α ∉ chartAtlasPOUActiveFinset I M)
     (S : SmoothCcTensor g r s)

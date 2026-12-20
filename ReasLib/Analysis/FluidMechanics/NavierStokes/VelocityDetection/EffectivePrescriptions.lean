@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/EffectivePrescriptions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.ForceExpressions
 
@@ -22,10 +26,10 @@ theorem eventually_safe (e : Expr n) (he : ∀ x ∈ Q.carrier, e.Valid x) :
   have hκ : Tendsto κ atTop atTop := tendsto_atTop_mono hκle tendsto_id
   obtain ⟨x,hx,σ,hσ,hlim⟩ := Q.compact_carrier.tendsto_subseq (fun k => Q.center_mem (κ k) (j k))
   have hprec := hκ.comp hσ.tendsto_atTop
-  have hc (i) : Ball.Converges (fun k => Q.cell (κ (σ k)) (j (σ k)) i) (x i) := by
+  have hc (i) : RatBall.Converges (fun k => Q.cell (κ (σ k)) (j (σ k)) i) (x i) := by
     refine ⟨?_,Q.radius_tendsto hprec (fun k => j (σ k)) i⟩
     exact (continuous_apply i).continuousAt.tendsto.comp hlim
-  have hs := (e.round_converges_precision hc (he x hx) hprec).2
+  have hs := (e.round_converges hc (he x hx) hprec).2
   obtain ⟨k,hk⟩ := hs.exists
   exact hj (σ k) hk
 
@@ -45,7 +49,8 @@ theorem boundTrial_correct (e : Expr n) (is : List (Fin n)) (k : ℕ) {C : ℚ}
     intro x hx he
     obtain ⟨j,hj⟩ := Q.covers k hx
     rw [e.mixedD_eval he is]
-    have hbound := ((e.jet is).round_certifies hj k (hs j)).2
+    have hbound := (e.jet is).round_contains hj k (hs j)
+    unfold RatBall.Contains at hbound
     have htri := abs_add_le ((e.jet is).eval x-(((e.jet is).round (Q.cell k j) k).center:ℝ))
       (((e.jet is).round (Q.cell k j) k).center:ℝ)
     simp only [sub_add_cancel] at htri

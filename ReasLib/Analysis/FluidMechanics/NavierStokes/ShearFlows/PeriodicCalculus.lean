@@ -1,12 +1,13 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/PeriodicCalculus.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.ForceIdentities
 
 namespace OAI
 
 noncomputable section
-open Set MeasureTheory
-open scoped BigOperators ContDiff Topology
-
 open Set MeasureTheory
 open scoped BigOperators ContDiff Topology
 namespace ShearFlows
@@ -73,21 +74,14 @@ theorem integral_periodic_divergence {L : ℝ} (hL : 0 ≤ L) {U : Space → Spa
   have hd (x : Space) (j : Fin 3) : HasFDerivAt (F j) (F' j x) x :=
     (ContinuousLinearMap.proj j : Space →L[ℝ] ℝ).hasFDerivAt.comp x
       ((hU.differentiable (by norm_num)) x).hasFDerivAt
-  have hc (j : Fin 3) : Continuous (F j) := (continuous_apply j).comp hU.continuous
   have hdiv : Continuous (divergence U) := continuous_finsetSum _ (fun j _ =>
     (continuous_apply j).comp ((hU.continuous_fderiv (by norm_num)).clm_apply continuous_const))
-  have ht := integral_divergence_of_hasFDerivAt_off_countable'
-    (0 : Space) (fun _ => L) (fun _ => hL) F F' ∅ countable_empty (fun j => (hc j).continuousOn)
-    (fun x _ j => hd x j) (by simp only [he]; exact hdiv.integrableOn_Icc)
-  change (∫ x in Icc (0 : Space) (fun _ => L), divergence U x) = 0
-  simp only [he] at ht
-  rw [ht]
-  apply Finset.sum_eq_zero
-  intro j _
-  have hh (x : Fin 2 → ℝ) : F j (j.insertNth L x) = F j (j.insertNth 0 x) := by
-    dsimp [F]
-    rw [opposite_faces_translate, hperiod]
-  simp only [Pi.zero_apply, hh, sub_self]
+  refine integral_divergence_eq_zero_of_periodic
+    (a := (0 : Space)) (b := fun _ => L) (fun _ => hL) F F' hd ?_ ?_
+  · simp only [he]
+    exact hdiv.integrableOn_Icc
+  · intro j x
+    simpa only [F, Pi.zero_apply, sub_zero] using congrFun (hperiod.periodic j x) j
 
 theorem integral_pressure_transport_zero {L : ℝ} (hL : 0 ≤ L)
     {W : Space → Space} {p : Space → ℝ} (hW : ContDiff ℝ 1 W) (hp : ContDiff ℝ 1 p)

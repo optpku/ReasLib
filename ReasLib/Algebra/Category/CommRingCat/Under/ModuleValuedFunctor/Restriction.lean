@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.Algebra.Category.CommRingCat.Under.FinitePresentation
-public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.FilteredColimit
+public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Adequacy
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Filtered
 
 /-!
 # Module-valued functors on finitely presented algebras

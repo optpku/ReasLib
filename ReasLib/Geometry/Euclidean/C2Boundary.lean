@@ -1,4 +1,9 @@
 /-
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
 -/
@@ -9,7 +14,7 @@ public import ReasLib.Analysis.Calculus.SmoothCutoff
 public import Mathlib.Analysis.Complex.Tietze
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Data.Real.Sign
+public import Mathlib.Basic.Real.Sign
 public import Mathlib.Topology.ShrinkingLemma
 
 /-!
@@ -136,7 +141,7 @@ theorem continuousNormalExtension
       C(frontier E, EuclideanSpace ℝ (Fin d)) :=
     ⟨fun x ↦ Real.sign f₀ • h_boundary.outwardNormal x, by
       -- Restrict the boundary `C¹` normal field to a continuous map on `frontier E`.
-      exact continuousOn_iff_continuous_restrict.mp
+      exact continuousOn_iff_continuous_domRestrict.mp
         (h_boundary.isOutwardNormal.contDiffOn_normal.continuousOn.const_smul (Real.sign f₀))⟩
   have hFront_mem :
       ∀ x : frontier E, nFront x ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin d)) 1 := by

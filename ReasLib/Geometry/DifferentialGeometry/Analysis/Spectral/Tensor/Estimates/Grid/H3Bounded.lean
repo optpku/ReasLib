@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Grid.H3Integral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
@@ -30,39 +36,6 @@ variable
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem grad_shift_norm
-    (g : SmoothRiemannianMetric I M) (s j : Nat) (T : SmoothCcTensor g 0 s) :
-    norm (iteratedCovGrad (I := I) g 0 (s + 1) j
-        (covGrad (I := I) (M := M) g 0 s T)) =
-      norm (iteratedCovGrad (I := I) g 0 s (j + 1) T) := by
-  have hsq :
-      norm (iteratedCovGrad (I := I) g 0 (s + 1) j
-          (covGrad (I := I) (M := M) g 0 s T)) ^ 2 =
-        norm (iteratedCovGrad (I := I) g 0 s (j + 1) T) ^ 2 := by
-    rw [← DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
-        (I := I) (M := M) g
-        (iteratedCovGrad (I := I) g 0 (s + 1) j
-          (covGrad (I := I) (M := M) g 0 s T)),
-      ← DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm
-        (I := I) (M := M) g (iteratedCovGrad (I := I) g 0 s (j + 1) T),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
-        (I := I) (M := M) g ((s + 1) + j)
-        (iteratedCovGrad (I := I) g 0 (s + 1) j
-          (covGrad (I := I) (M := M) g 0 s T)),
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq
-        (I := I) (M := M) g (s + (j + 1))
-        (iteratedCovGrad (I := I) g 0 s (j + 1) T)]
-    refine MeasureTheory.integral_congr_ae
-      (Filter.Eventually.of_forall (fun x => ?_))
-    exact riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs
-      (I := I) (M := M) g 0 s j T x
-  nlinarith [norm_nonneg
-    (iteratedCovGrad (I := I) g 0 (s + 1) j
-      (covGrad (I := I) (M := M) g 0 s T)),
-    norm_nonneg (iteratedCovGrad (I := I) g 0 s (j + 1) T)]
 
 private theorem bfg_four_eq (b : Nat -> Real) :
     Combinatorics.boundedFactorGrid b 3 4 =
@@ -284,15 +257,8 @@ private theorem h3_bfg_four_int
   have hVjet :
       (∑ j ∈ Finset.range 3,
         norm (iteratedCovGrad (I := I) g 0 3 j V) ^ 2) <= A ^ 2 := by
-    have hPjet' := hPjet
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add] at hPjet'
-    dsimp [V]
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
-    rw [grad_shift_norm (I := I) (M := M) g 2 0 P,
-      grad_shift_norm (I := I) (M := M) g 2 1 P,
-      grad_shift_norm (I := I) (M := M) g 2 2 P]
-    nlinarith [hPjet', sq_nonneg
-      (norm (iteratedCovGrad (I := I) g 0 2 0 P))]
+    exact (sum_iteratedCovGrad_comp_le g 2 1 P (fun _ Y => norm Y ^ 2)
+      (fun _ _ => sq_nonneg _)).trans hPjet
   have hb1 : forall x : M, b x 1 <= (C1 * A) ^ 2 := by
     intro x
     have hx := hpt1 V x

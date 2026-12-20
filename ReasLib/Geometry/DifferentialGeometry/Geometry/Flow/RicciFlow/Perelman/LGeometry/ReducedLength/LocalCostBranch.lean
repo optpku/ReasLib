@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.EndpointVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ConjugatePoint
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Uniqueness
@@ -6,9 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LG
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.CovariantDerivative.Variation.ChainRule
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 set_option autoImplicit false
 
@@ -82,112 +86,6 @@ theorem not_diff_two_upper
 end Barrier
 
 omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem lRayAct_smooth
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (T : Real) (x : M) (Z : TangentSpace I x) (b : Real)
-    (hb0 : 0 < b) (hb : b ∈ lRegularizedDomain S T x Z) :
-    ∃ U : Set E, IsOpen U ∧ Z ∈ U ∧
-      ContDiffOn Real ∞
-        (fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S T x W) 0 b) U := by
-  obtain ⟨J, hJopen, hJconn, h0J, hbJ, hchosen⟩ :=
-    lRegularizedChosen_spec S T x Z hb
-  obtain ⟨V, hVopen, hZV, K, hKopen, hKconn, h0K, hbK,
-      alpha, _halpha, hcurves⟩ :=
-    lRegularizedFamily_extend S hS T hJopen hJconn h0J hbJ hchosen
-  obtain ⟨rho, a, d, ha0, hbd, hrho, hrho_id, _hrhoDeriv, hrhoK⟩ :=
-    DifferentialGeometry.exists_smooth_time_clamp_range_subset
-      hKopen hb0 (hKconn.ordConnected.out h0K hbK)
-  obtain ⟨eps, heps, hball⟩ := (Metric.isOpen_iff.mp hVopen)
-    (show E from Z) hZV
-  let bump : ContDiffBump (0 : E) :=
-    { rIn := eps / 2
-      rOut := eps
-      rIn_pos := half_pos heps
-      rIn_lt_rOut := half_lt_self heps }
-  let z : E := Z
-  let phi : E → E := fun W ↦ z + bump.radial (W - z)
-  have hphi : ContDiff Real ∞ phi := by
-    exact contDiff_const.add
-      (bump.radial_contDiff.comp (contDiff_id.sub contDiff_const))
-  have hphiV : ∀ W : E, phi W ∈ V := by
-    intro W
-    apply hball
-    have hw := bump.radial_mapsTo (Set.mem_univ (W - z))
-    rw [Metric.mem_ball] at hw ⊢
-    change dist (z + bump.radial (W - z)) z < eps
-    simpa only [dist_eq_norm, add_sub_cancel_left, sub_zero] using hw
-  have hVK : V ×ˢ K ⊆ lRegularizedJointDom S T x := by
-    intro q hq
-    change q.2 ∈ lRegularizedDomain S T x q.1
-    exact ⟨fun s ↦ alpha (q.1, s), K, hKopen, hKconn, h0K, hq.2,
-      hcurves q.1 hq.1⟩
-  have hlag := (contDiffOn_lRegularizedLagrangian_lRegularizedCurve S hS T x).mono hVK
-  let G : E → Real → Real := fun W u ↦
-    b * lRegularizedLagrangian S T (lRegularizedCurve S T x (phi W)) (rho (b * u))
-  have hG : ContDiffOn Real ∞
-      (fun q : E × Real ↦ G q.1 q.2) Set.univ := by
-    intro q _hq
-    have hfirst : ContDiffAt Real ∞ (fun r : E × Real ↦ phi r.1) q :=
-      hphi.contDiffAt.comp q contDiffAt_fst
-    have htime : ContDiffAt Real ∞
-        (fun r : E × Real ↦ rho (b * r.2)) q :=
-      hrho.contDiffAt.comp q (contDiffAt_const.mul contDiffAt_snd)
-    have hpair := hfirst.prodMk htime
-    have hmem : (phi q.1, rho (b * q.2)) ∈ V ×ˢ K :=
-      ⟨hphiV q.1, hrhoK _⟩
-    have hcomp := (hlag.contDiffAt
-      ((hVopen.prod hKopen).mem_nhds hmem)).comp q hpair
-    change ContDiffWithinAt Real ∞
-      (fun r : E × Real ↦
-        b * lRegularizedLagrangian S T (lRegularizedCurve S T x (phi r.1)) (rho (b * r.2)))
-      Set.univ q
-    exact (contDiffAt_const.mul hcomp).contDiffWithinAt
-  let A : E → Real := fun W ↦ ∫ u in (0 : Real)..1, G W u
-  have hA : ContDiffOn Real ∞ A Set.univ :=
-    DifferentialGeometry.Analysis.Calculus.contDiffOn_paramIntervalIntegral
-      (E₀ := E) G hG
-  let U : Set E := Metric.ball z (eps / 2)
-  have hUopen : IsOpen U := Metric.isOpen_ball
-  have hZU : Z ∈ U := by
-    change z ∈ Metric.ball z (eps / 2)
-    simpa only [Metric.mem_ball, dist_self] using half_pos heps
-  have hEq : Set.EqOn A
-      (fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S T x W) 0 b) U := by
-    intro W hWU
-    have hrad : bump.radial (W - z) = W - z := by
-      apply bump.radial_eq_self
-      rw [Metric.mem_closedBall, dist_zero_right]
-      simpa only [Metric.mem_ball, dist_eq_norm] using
-        (Metric.mem_ball.mp hWU).le
-    have hphiW : phi W = W := by
-      change z + bump.radial (W - z) = W
-      rw [hrad]
-      abel
-    have hclamp : Set.EqOn (fun u : Real ↦ rho (b * u))
-        (fun u : Real ↦ b * u) (Set.Icc 0 1) := by
-      intro u hu
-      apply hrho_id
-      exact ⟨ha0.le.trans (mul_nonneg hb0.le hu.1),
-        (mul_le_of_le_one_right hb0.le hu.2).trans hbd.le⟩
-    have hcongr : A W = ∫ u in (0 : Real)..1,
-        b * lRegularizedLagrangian S T (lRegularizedCurve S T x W) (b * u) := by
-      apply intervalIntegral.integral_congr
-      intro u hu
-      have hu' : u ∈ Set.Icc (0 : Real) 1 := by
-        simpa only [Set.uIcc_of_le zero_le_one] using hu
-      simp only [G, hphiW, hclamp hu']
-    rw [hcongr]
-    simp only [lRegularizedAction]
-    simpa only [smul_eq_mul, zero_mul, one_mul, mul_zero, mul_one,
-      intervalIntegral.integral_const_mul] using
-      (intervalIntegral.smul_integral_comp_mul_left
-        (a := (0 : Real)) (b := (1 : Real))
-        (fun s : Real ↦ lRegularizedLagrangian S T (lRegularizedCurve S T x W) s) b)
-  refine ⟨U, hUopen, hZU, ?_⟩
-  exact (hA.mono (Set.subset_univ U)).congr fun W hW ↦ (hEq hW).symm
-
-omit [SigmaCompactSpace M] in
 def lActBranch
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (x : M) (Z : TangentSpace I x) (tau : Real)
@@ -207,11 +105,10 @@ theorem lActBranch_smooth
     ∃ U : Set M, IsOpen U ∧ lExp S T x Z tau ∈ U ∧
       ContMDiffOn I (modelWithCornersSelf Real Real) ∞
         (lActBranch S hS T x Z tau hdom hconj) U := by
-  rcases (mem_lExpPosDom S T x Z tau).1 hdom with
-    ⟨htau, _htime, hb⟩
-  obtain ⟨V, hVopen, hZV, hact⟩ :=
-    lRayAct_smooth S hS T x Z (Real.sqrt tau)
-      (Real.sqrt_pos.2 htau) hb
+  let V : Set E := {W | (W, tau) ∈ lExpPosDom S T x}
+  have hVopen : IsOpen V := (lExpPosDom_open S hS T x).preimage
+    (continuous_id.prodMk continuous_const)
+  have hZV : Z ∈ V := hdom
   let hloc := lExp_localDiffeo S hS T x Z tau hdom hconj
   let U : Set M := hloc.localInverse.source ∩ hloc.localInverse ⁻¹' V
   have hUopen : IsOpen U :=
@@ -228,7 +125,9 @@ theorem lActBranch_smooth
       (modelWithCornersSelf Real Real) ∞
       (fun W : E ↦ lRegularizedAction S T (lRegularizedCurve S T x W) 0
         (Real.sqrt tau)) V :=
-    contMDiffOn_iff_contDiffOn.mpr hact
+    contMDiffOn_iff_contDiffOn.mpr
+      ((contDiffOn_lRegularizedAction_lRegularizedCurve_sqrt S hS T x).comp
+        (contDiffOn_id.prodMk contDiffOn_const) (fun _ h => h))
   have hinvMD := hloc.contMDiffOn_localInverse.mono
     (Set.inter_subset_left : U ⊆ hloc.localInverse.source)
   have hcomp := hray.comp hinvMD
@@ -690,7 +589,7 @@ private theorem lEndVelocity_cov
   have hcovGrad := covDerivAlong_congr_of_eventuallyEq
     (I := I) g eta hgradEv
   obtain ⟨f₀, hf₀, hf₀eq⟩ :=
-    DifferentialGeometry.exists_contMDiff_eventuallyEq_of_contMDiffOn (I := I) hU₀open hyU₀ hsmooth
+    hsmooth.exists_contMDiff_eventuallyEq hU₀open hyU₀
   have hgradEq :
       (T% fun q ↦ gradientFun (I := I) g f₀ q) =ᶠ[nhds y]
         (T% fun q ↦ gradientFun (I := I) g

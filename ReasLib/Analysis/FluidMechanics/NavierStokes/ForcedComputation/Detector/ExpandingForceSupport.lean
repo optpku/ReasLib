@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingForceSupport.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingScalar
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorForceSupport
 
@@ -65,7 +70,7 @@ theorem expandingForce_compact_on_finite_intervals
     apply triangularForce_zero_of_neighborhood ha hL'.isClosed.isOpen_compl _ ν t hx
     intro s y hy
     refine ⟨hz s y (fun h => hy (Or.inl h)), ?_⟩
-    change smoothPulse 0 1 s * spatialImpulse p y = 0
+    change Real.smoothPulse 0 1 s * spatialImpulse p y = 0
     rw [image_eq_zero_of_notMem_tsupport (fun h => hy (Or.inr h)), mul_zero]
   have he : triangularVelocity (expandingDrift M hM blank m σ D K) (fun _ _ => 0) =ᶠ[𝓝 (t,x)]
       triangularVelocity a (fun _ _ => 0) := by

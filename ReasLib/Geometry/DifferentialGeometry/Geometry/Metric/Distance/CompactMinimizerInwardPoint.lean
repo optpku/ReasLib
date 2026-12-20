@@ -1,1 +1,0 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer

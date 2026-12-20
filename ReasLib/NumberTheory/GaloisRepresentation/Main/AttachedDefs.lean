@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.GaloisRepresentation.Main.LocalEmbedding
 import ReasLib.NumberTheory.ClassFieldTheory.Chebotarev.FrobeniusFilter
 import ReasLib.NumberTheory.GaloisRepresentation.LocalGlobal.LocalTranslates

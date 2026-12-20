@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.DifferenceQuotient.LocalBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
@@ -161,8 +167,7 @@ theorem exists_wkpNorm_nirenbergTestFunction_le_local
     hu.smul_smooth_bounded 1 (by norm_num) hΩ hχ (fun j hj x _ => hBd x j hj)
   have hvs : tsupport (fun x => χ x * u x) ⊆ Ω :=
     (tsupport_smul_subset_left χ u).trans hχs
-  have hvc : HasCompactSupport (fun x => χ x * u x) := hχc.mul_right
-  have hvu := hv.extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hvs hvc
+  have hvu := hv.extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hvs
   have heq : nirenbergTestFunction k h η u =
       nirenbergTestFunction k h η (fun x => χ x * u x) := by
     apply nirenbergTestFunction_congr_of_eqOn_cthickening
@@ -175,7 +180,7 @@ theorem exists_wkpNorm_nirenbergTestFunction_le_local
         ENNReal.ofReal (L * |h⁻¹| ^ 2) * iteratedWeakSobolevNorm 1 2 (fun x => χ x * u x) univ :=
       hLb k h hvu
     _ = ENNReal.ofReal (L * |h⁻¹| ^ 2) * iteratedWeakSobolevNorm 1 2 (fun x => χ x * u x) Ω := by
-      rw [wkpNorm_extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hv hvs hvc]
+      rw [MemWkp.norm_extend_zero (by norm_num) hΩ isOpen_univ (subset_univ _) hv hvs]
     _ ≤ ENNReal.ofReal (L * |h⁻¹| ^ 2) * (ENNReal.ofReal K * iteratedWeakSobolevNorm 1 2 u Ω) :=
       mul_le_mul' le_rfl (hKb hu)
     _ = ENNReal.ofReal ((L * K) * |h⁻¹| ^ 2) * iteratedWeakSobolevNorm 1 2 u Ω := by

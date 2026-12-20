@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.GaussianTail
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
@@ -19,53 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-
-private theorem metricGram_eq_gramMatrixAt {H : Type*} [TopologicalSpace H]
-    {I : ModelWithCorners ℝ E H} {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
-    [IsManifold I ∞ X] (g : SmoothRiemannianMetric I X) (x : X) :
-    (Matrix.of fun i k : Fin (Module.finrank ℝ E) =>
-        g.inner x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) =
-      DifferentialGeometry.TensorMetric.gramMatrixAt (I := I) (M := X) g x := by
-  ext i j
-  simp only [Matrix.of_apply, DifferentialGeometry.TensorMetric.gramMatrixAt_apply,
-    DifferentialGeometry.TensorMetric.modelInnerAt_apply]
-  with_unfolding_all
-    simp only [tangentSpaceModelContinuousLinearEquiv_symm_apply]
-
-private theorem metricGram_quadraticForm {H : Type*} [TopologicalSpace H]
-    {I : ModelWithCorners ℝ E H} {X : Type*} [TopologicalSpace X] [ChartedSpace H X]
-    [IsManifold I ∞ X] (g : SmoothRiemannianMetric I X) (x : X) (Z : E) :
-    inner ℝ (toEuclidean Z)
-        (Matrix.toEuclideanCLM (n := Fin (Module.finrank ℝ E)) (𝕜 := ℝ)
-          (Matrix.of fun i k : Fin (Module.finrank ℝ E) =>
-            g.inner x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k))
-          (toEuclidean Z)) =
-      g.inner x Z Z := by
-  classical
-  let b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
-  let v := toEuclidean Z
-  have hw : Z = ∑ i, v i • b i := by
-    have hvsum : v = ∑ i, v i • EuclideanSpace.single i (1 : ℝ) := by
-      let e := (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).toBasis
-      simpa [e, EuclideanSpace.basisFun_apply] using (e.sum_repr v).symm
-    calc
-      Z = (toEuclidean (E := E)).symm v := ((toEuclidean (E := E)).symm_apply_apply Z).symm
-      _ = (toEuclidean (E := E)).symm (∑ i, v i • EuclideanSpace.single i (1 : ℝ)) :=
-        congrArg _ hvsum
-      _ = ∑ i, v i • b i := by
-        rw [map_sum]
-        simp only [b, map_smul, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
-  let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner x
-  change inner ℝ v (Matrix.toEuclideanCLM (n := Fin (Module.finrank ℝ E)) (𝕜 := ℝ)
-      (Matrix.of fun i k => B (b i) (b k)) v) = B Z Z
-  rw [Matrix.inner_toEuclideanCLM, hw]
-  simp only [map_sum, map_smul, _root_.sum_apply, _root_.smul_apply,
-    smul_eq_mul, dotProduct, Matrix.mulVec, Matrix.of_apply, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  ring
 
 theorem exists_uniform_tangent_gaussian_tail_of_finrank_eq {n : ℕ}
     (hn : Module.finrank ℝ E = n) (eps : ℝ≥0∞) (heps : 0 < eps) :
@@ -97,7 +56,7 @@ theorem exists_uniform_tangent_gaussian_tail_of_finrank_eq {n : ℕ}
     Matrix.of fun i k => g.inner x (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
   have hA : A.PosDef := by
-    rw [show A = _ from metricGram_eq_gramMatrixAt g x]
+    rw [show A = _ from DifferentialGeometry.TensorMetric.matrix_inner_chartModelBasis g x]
     exact DifferentialGeometry.TensorMetric.gramMatrixAt_posDef (I := I) (M := X) g x
   let e := toEuclidean (E := E)
   let sE : Set E := {Z | R < Real.sqrt (g.inner x Z Z)}
@@ -115,7 +74,8 @@ theorem exists_uniform_tangent_gaussian_tail_of_finrank_eq {n : ℕ}
   have hquad : ∀ y, g.inner x (e.symm y) (e.symm y) =
       inner ℝ y (Matrix.toEuclideanCLM (n := Fin (Module.finrank ℝ E)) (𝕜 := ℝ) A y) := by
     intro y
-    have h := metricGram_quadraticForm g x (e.symm y)
+    have h := DifferentialGeometry.TensorMetric.inner_gramMatrixAt g x (e.symm y) (e.symm y)
+    rw [← DifferentialGeometry.TensorMetric.matrix_inner_chartModelBasis] at h
     simp only [e, ContinuousLinearEquiv.apply_symm_apply] at h
     exact h.symm
   have hpoint : ∀ y, G (e.symm y) =

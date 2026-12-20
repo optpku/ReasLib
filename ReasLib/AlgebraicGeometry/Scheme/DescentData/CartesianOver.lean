@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
-public import ReasLib.AlgebraicGeometry.Scheme.DescentData
+public import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
 public import ReasLib.AlgebraicGeometry.SimplicialScheme.CechNerve
 public import ReasLib.AlgebraicTopology.Cech.Nerve.LowDegree
 public import ReasLib.AlgebraicTopology.SimplicialObject.CartesianOver

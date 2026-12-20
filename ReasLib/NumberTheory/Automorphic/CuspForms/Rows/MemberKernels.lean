@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Seesaw.MovedVacuumComb
 import ReasLib.NumberTheory.Automorphic.CuspForms.AuxiliaryPair
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.CrudeModularData
@@ -27,6 +32,11 @@ seal Finset.univ Finset.sum Finset.prod
 
 open NumberField.InfinitePlace RingHom ComplexConjugate Finset Fintype MatMul Matrix MeasureTheory
   MvPolynomial NeZero Parameters Real Space
+
+/-- For a natural number l, real x ≥ 0 and real v: x^l ≤ l!·exp(lv + x·e^{−v}). -/
+private lemma pow_le_exp_log_factorial_add (l : ℕ) (x : NNReal) v : x ^ l ≤ Real.exp (.log l.factorial + l *
+  v + x / .exp v) := by grw [Real.exp_add, ← Real.pow_div_factorial_le_exp (_ / _), Real.exp_add,
+  Real.exp_log, Real.exp_nat_mul] <;> simp [field, div_pow, l.factorial_pos]
 
 variable {E L N : Type} [Field E] [CMType E] [Fintype L] [Fintype N] (P : Parameters)
 
@@ -79,14 +89,14 @@ lemma Parameters.norm_jet_le_of_isAdmissibleComb {s n n'} [Fintype n] [Fintype n
     υ.toRingHom, l₁, jet_rename (Equiv.prodCongr _ 1).toEmbedding ((renameEquiv ..).right_inv _),
     jet_jetSeries_eq_theta, theta_integrated, integral_smul_measure, exp_add, exp_nat_mul]
   grw [norm_smul, norm_integral_le_of_norm_le
-    (.const_mul (.of_integral_ne_zero ((HasGaussianIntegral.integral_exp_eq (t :=
-    (2 * L + 2)⁻¹) (by bound)).trans_ne (by positivity))) (A * exp _)) (.of_forall fun y ↦ ?_)]
-  simp (disch := positivity) [↓HasGaussianIntegral.integral_exp_eq, -card_prod, mul_pow,
+    (.const_mul (IsGaussianVolume.complexSq.pi.integrable
+      (t := (2 * L + 2)⁻¹) (by bound)) (A * exp _)) (.of_forall fun y ↦ ?_)]
+  simp (disch := positivity) [↓IsGaussianVolume.complexSq.pi.integral_exp_eq, -card_prod, mul_pow,
     field, stdLattice.semichar, ↓integral_const_mul, exp_log]
   grw [polyVector_apply, norm_mul₃_le, l₃, (H (c • υ.symm ∘ (t • star y) ∘ (placePerm ..).prodCongr
     1) ((∑ i, ‖y i‖ ^ 2) / (2 * L + 2)) (by grw [← le_exp_log]; simp [mul_pow, ← mul_sum, field, *,
     -Equiv.prodCongr_apply, Equiv.sum_comp _ (‖y ·‖ ^ 2)])).trans_eq' (congrArg _ ?_)]
-  simp [realVac, star_dot_self_eq_sum, mul_assoc, sq, ← exp_add]; congr! 2; field
+  simp [realVac, EuclideanSpace.star_dot_self_eq_sum, mul_assoc, sq, ← exp_add]; congr! 2; field
   any_goals rw [Q.as_sum]; simp [monomial_eq, ← C_mul', mul_assoc, holCoord_eq]
   repeat apply_rules [rho_finVec_mem_finitePart, omega_mem_finitePart, Submodule.smul_mem,
     vacElem_mem_finitePart]

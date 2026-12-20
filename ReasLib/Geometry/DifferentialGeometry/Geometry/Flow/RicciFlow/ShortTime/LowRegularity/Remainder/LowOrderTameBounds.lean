@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.ConnectionInsertionFirstOrderBounds
 
 open DifferentialGeometry.TensorMetric
@@ -173,122 +179,6 @@ theorem covariantJetGrid_h1_tame_bound
     _ ≤ (B0 R + B1 R * A) ^ 2 := by
       nlinarith [mul_nonneg (Real.sqrt_nonneg (Q0 R))
         (mul_nonneg (Real.sqrt_nonneg (Q1 R)) hA)]
-
-theorem convex_h2_jet (g₀ : SmoothRiemannianMetric I M) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (T T' : SmoothCcTensor g₀ 0 2) (R : ℝ), 0 ≤ R →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ ≤ R →
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ ≤ R →
-        ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) 1 →
-          (∑ j ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j
-              (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2) ≤
-            (C * R) ^ 2 := by
-  classical
-  obtain ⟨C, hC, hjet⟩ := hsJet_le (I := I) (M := M) g₀ 2 2
-  refine ⟨C, hC, ?_⟩
-  intro T T' R hR hT hT' s hs
-  have hs0 : (0 : ℝ) ≤ s := hs.1
-  have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
-  have hpath :
-      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ)
-          (convexPerturbation (I := I) g₀ T T' s)‖ ≤ R := by
-    rw [show convexPerturbation (I := I) g₀ T T' s =
-        (1 - s) • T' + s • T from rfl,
-      ccTensorToHs_add, ccTensorToHs_smul, ccTensorToHs_smul]
-    calc
-      ‖(1 - s) • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T' +
-          s • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖
-          ≤ ‖(1 - s) • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ +
-            ‖s • ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ :=
-            norm_add_le _ _
-      _ = (1 - s) * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T'‖ +
-            s * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by
-          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-            abs_of_nonneg h1ms, abs_of_nonneg hs0]
-      _ ≤ (1 - s) * R + s * R :=
-        add_le_add (mul_le_mul_of_nonneg_left hT' h1ms)
-          (mul_le_mul_of_nonneg_left hT hs0)
-      _ = R := by ring
-  have hsum : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j
-        (convexPerturbation (I := I) g₀ T T' s)‖) ≤ C * R := by
-    exact (hjet (convexPerturbation (I := I) g₀ T T' s)).trans
-      (mul_le_mul_of_nonneg_left hpath hC)
-  exact (Finset.sum_sq_le_sq_sum_of_nonneg
-    (fun j _ ↦ norm_nonneg
-      (iteratedCovGrad (I := I) g₀ 0 2 j
-        (convexPerturbation (I := I) g₀ T T' s)))).trans
-    (pow_le_pow_left₀
-      (Finset.sum_nonneg fun j _ ↦ norm_nonneg
-        (iteratedCovGrad (I := I) g₀ 0 2 j
-          (convexPerturbation (I := I) g₀ T T' s)))
-      hsum 2)
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem jet_add
-    (g : SmoothRiemannianMetric I M) (r s n : ℕ)
-    (X Y : SmoothCcTensor g r s) (a b : ℝ)
-    (hX : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j X‖ ^ 2) ≤ a ^ 2)
-    (hY : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j Y‖ ^ 2) ≤ b ^ 2) :
-    (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j (X + Y)‖ ^ 2) ≤
-      2 * (a ^ 2 + b ^ 2) := by
-  classical
-  have hper : ∀ j : ℕ,
-      ‖iteratedCovGrad (I := I) g r s j (X + Y)‖ ^ 2 ≤
-        2 * (‖iteratedCovGrad (I := I) g r s j X‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j Y‖ ^ 2) := by
-    intro j
-    rw [iteratedCovGrad_add]
-    have htri := norm_add_le (iteratedCovGrad (I := I) g r s j X)
-      (iteratedCovGrad (I := I) g r s j Y)
-    have hsquare := pow_le_pow_left₀ (norm_nonneg _) htri 2
-    nlinarith [hsquare,
-      sq_nonneg (‖iteratedCovGrad (I := I) g r s j X‖ -
-        ‖iteratedCovGrad (I := I) g r s j Y‖)]
-  calc
-    _ ≤ ∑ j ∈ Finset.range n,
-        2 * (‖iteratedCovGrad (I := I) g r s j X‖ ^ 2 +
-          ‖iteratedCovGrad (I := I) g r s j Y‖ ^ 2) :=
-      Finset.sum_le_sum fun j _ ↦ hper j
-    _ = 2 * ((∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j X‖ ^ 2) +
-        (∑ j ∈ Finset.range n,
-          ‖iteratedCovGrad (I := I) g r s j Y‖ ^ 2)) := by
-      simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
-    _ ≤ 2 * (a ^ 2 + b ^ 2) := by gcongr
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem jet_two
-    (g : SmoothRiemannianMetric I M) (r s n : ℕ)
-    (X : SmoothCcTensor g r s) :
-    (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j ((2 : ℝ) • X)‖ ^ 2) =
-      4 * ∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g r s j X‖ ^ 2 := by
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs]
-  ring
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem jet_neg_two
-    (g : SmoothRiemannianMetric I M) (r s n : ℕ)
-    (X : SmoothCcTensor g r s) :
-    (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j ((-2 : ℝ) • X)‖ ^ 2) =
-      4 * ∑ j ∈ Finset.range n,
-        ‖iteratedCovGrad (I := I) g r s j X‖ ^ 2 := by
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs]
-  ring
 
 private theorem app_h1h2
     (hDim : Module.finrank ℝ E = 3)
@@ -507,7 +397,7 @@ theorem lieCorrectionZeroRiemann_h1_tame_bound
           (B0 R + B1 R * A) ^ 2 := by
   classical
   obtain ⟨Bt, hBt, htrace⟩ :=
-    trace2_h2 (I := I) (M := M) hDim g₀ hδ₀
+    trace_h2 2 hDim g₀ hδ₀
   obtain ⟨Cp, hCp, happ⟩ :=
     operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g₀ 2 4 2
   let Fr : ℝ := ∑ j ∈ Finset.range 3,
@@ -528,25 +418,25 @@ theorem lieCorrectionZeroRiemann_h1_tame_bound
   intro g₁ P htie δ hδ_le hδ_nonneg hbound R A hR hA hP2 htop
   have hTr : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)‖ ^ 2) ≤
+        (reindexedPureTrace g₀ g₁ 2 lieCorrectionZeroRiemPerm2)‖ ^ 2) ≤
       (Bt R) ^ 2 :=
     htrace g₁ P htie hδ_le hδ_nonneg hbound
       lieCorrectionZeroRiemPerm2 R hR hP2
   have hApp := happ
-    (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+    (reindexedPureTrace g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
     (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
     (Bt R) Br (hBt R hR) hBr hTr hRf
   have hAppJet : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-          (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+          (reindexedPureTrace g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
           (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀))‖ ^ 2) ≤
       (B0 R) ^ 2 := by
     calc
       _ ≤ ∑ i ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g₀ 2 2 i
             (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
-              (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
+              (reindexedPureTrace g₀ g₁ 2 lieCorrectionZeroRiemPerm2)
               (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀))‖ ^ 2 :=
         Finset.sum_le_sum_of_subset_of_nonneg
           (Finset.range_subset_range.mpr (by omega))
@@ -555,7 +445,7 @@ theorem lieCorrectionZeroRiemann_h1_tame_bound
       _ = (B0 R) ^ 2 := by rfl
   rw [lieCorrectionZeroRiemann_eq_field (I := I) (M := M) g₀ g₁]
   simpa only [lieCorrectionZeroRiemannField, B1, zero_mul, add_zero,
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real,
+    DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
     norm_smul, Real.norm_eq_abs,
     abs_neg, abs_one, one_mul] using hAppJet
 
@@ -592,9 +482,9 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
   obtain ⟨Co, hCo, hoprod⟩ := app_h2h1
     (I := I) (M := M) hDim g₀ 2 4 2
   let sf : ℕ → ℝ := fun w ↦ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
-  let Vb : ℝ → ℝ → ℝ := fun R J ↦ Cv * Bt1 R * (4 * J)
+  let Vb : ℝ → ℝ → ℝ := fun R J ↦ Cv * Bt1 R * J
   let Ib : ℝ → ℝ → ℝ := fun R J ↦ Ci * Bt1 R * (sf 2 * Vb R J)
-  let Nb : ℝ → ℝ → ℝ := fun R J ↦ Cn * (sf 1 * (4 * R)) * Ib R J
+  let Nb : ℝ → ℝ → ℝ := fun R J ↦ Cn * (sf 1 * R) * Ib R J
   let Ob : ℝ → ℝ → ℝ := fun R J ↦ Co * Bt2 R * Nb R J
   let B0 : ℝ → ℝ := fun R ↦ 2 * Ob R R
   let B1 : ℝ → ℝ := fun R ↦ 2 * Ob R 1
@@ -602,7 +492,7 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
   have hVb : ∀ R : ℝ, 0 ≤ R → ∀ J : ℝ, 0 ≤ J → 0 ≤ Vb R J := by
     intro R hR J hJ
     exact mul_nonneg (mul_nonneg hCv (hBt1 R hR))
-      (mul_nonneg (by norm_num) hJ)
+      hJ
   have hIb : ∀ R : ℝ, 0 ≤ R → ∀ J : ℝ, 0 ≤ J → 0 ≤ Ib R J := by
     intro R hR J hJ
     exact mul_nonneg (mul_nonneg hCi (hBt1 R hR))
@@ -610,7 +500,7 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
   have hNb : ∀ R : ℝ, 0 ≤ R → ∀ J : ℝ, 0 ≤ J → 0 ≤ Nb R J := by
     intro R hR J hJ
     exact mul_nonneg (mul_nonneg hCn
-      (mul_nonneg (hsf 1) (mul_nonneg (by norm_num) hR)))
+      (mul_nonneg (hsf 1) hR))
       (hIb R hR J hJ)
   have hOb : ∀ R : ℝ, 0 ≤ R → ∀ J : ℝ, 0 ≤ J → 0 ≤ Ob R J := by
     intro R hR J hJ
@@ -632,13 +522,13 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
       _ ≤ R ^ 2 + A ^ 2 := add_le_add hP2 htop2
       _ ≤ (R + A) ^ 2 := by nlinarith [mul_nonneg hR hA]
   let T1 : SmoothCcTensor g₀ 3 1 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 1 (Equiv.refl _)
+    reindexedPureTrace g₀ g₁ 1 (Equiv.refl _)
   let T1i : SmoothCcTensor g₀ 3 1 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 1 lieCorrectionZeroIVPerm
+    reindexedPureTrace g₀ g₁ 1 lieCorrectionZeroIVPerm
   let T2 : SmoothCcTensor g₀ 4 2 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation
+    reindexedPureTrace g₀ g₁ 2 lieCorrectionZeroVectorBundleTracePermutation
   let K : SmoothCcTensor g₀ 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀
+    metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀
   let Vf : SmoothCcTensor g₀ 0 1 :=
     ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 T1 K
   let Vs : SmoothCcTensor g₀ 2 3 :=
@@ -664,21 +554,19 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
     simpa only [T2] using htr2 g₁ P htie hδ_le hδ_nonneg hbound
       lieCorrectionZeroVectorBundleTracePermutation R hR hP2
   have hK2 : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i K‖ ^ 2) ≤ (4 * (R + A)) ^ 2 := by
-    simpa only [K] using kappaSelf_h2
-      (I := I) (M := M) g₀ g₁ P htie (R + A) hP3
+      ‖iteratedCovGrad (I := I) g₀ 0 3 i K‖ ^ 2) ≤ (R + A) ^ 2 := by
+    simpa only [K] using (covariantJetNormSq_metricConnectionDifferenceLoweredCoefficient_self_le g₀ g₁ 2 P htie).trans hP3
   have hK1 : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i K‖ ^ 2) ≤ (4 * R) ^ 2 := by
-    simpa only [K] using kappaSelf_h1
-      (I := I) (M := M) g₀ g₁ P htie R hP2
+      ‖iteratedCovGrad (I := I) g₀ 0 3 i K‖ ^ 2) ≤ R ^ 2 := by
+    simpa only [K] using (covariantJetNormSq_metricConnectionDifferenceLoweredCoefficient_self_le g₀ g₁ 1 P htie).trans hP2
   have hVf : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 1 i Vf‖ ^ 2) ≤ (Vb R (R + A)) ^ 2 := by
-    simpa only [Vf, Vb] using hvprod T1 K (Bt1 R) (4 * (R + A))
-      (hBt1 R hR) (mul_nonneg (by norm_num) hRA) hT1 hK2
+    simpa only [Vf, Vb] using hvprod T1 K (Bt1 R) (R + A)
+      (hBt1 R hR) hRA hT1 hK2
   have hVs : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 2 3 i Vs‖ ^ 2) ≤
         (sf 2 * Vb R (R + A)) ^ 2 := by
-    simpa only [Vs, sf] using slotIter_h2b
+    simpa only [Vs, sf] using covariantJetNormSq_slotExtendIter_le_sq (m := 2)
       (I := I) (M := M) g₀ 0 1 2 Vf (Vb R (R + A)) hVf
   have hIv : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 2 1 i Iv‖ ^ 2) ≤
@@ -687,14 +575,14 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
       (hBt1 R hR) (mul_nonneg (hsf 2) (hVb R hR (R + A) hRA)) hT1i hVs
   have hKs : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 1 4 i Ks‖ ^ 2) ≤
-        (sf 1 * (4 * R)) ^ 2 := by
-    simpa only [Ks, sf] using slotIter_h1b
-      (I := I) (M := M) g₀ 0 3 1 K (4 * R) hK1
+        (sf 1 * R) ^ 2 := by
+    simpa only [Ks, sf] using covariantJetNormSq_slotExtendIter_le_sq (m := 1)
+      (I := I) (M := M) g₀ 0 3 1 K R hK1
   have hInn : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 4 i Inn‖ ^ 2) ≤
         (Nb R (R + A)) ^ 2 := by
-    simpa only [Inn, Nb] using hnprod Ks Iv (sf 1 * (4 * R)) (Ib R (R + A))
-      (mul_nonneg (hsf 1) (mul_nonneg (by norm_num) hR))
+    simpa only [Inn, Nb] using hnprod Ks Iv (sf 1 * R) (Ib R (R + A))
+      (mul_nonneg (hsf 1) hR)
       (hIb R hR (R + A) hRA) hKs hIv
   have hOut : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 2 i Out‖ ^ 2) ≤
@@ -702,15 +590,14 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
     simpa only [Out, Ob] using hoprod T2 Inn (Bt2 R) (Nb R (R + A))
       (hBt2 R hR) (hNb R hR (R + A) hRA) hT2 hInn
   rw [lieCorrectionZeroVectorBundle_eq_field (I := I) (M := M) g₀ g₁]
-  have htwo := jet_two (I := I) (M := M) g₀ 2 2 2 Out
-  have hT1_base : lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1 = T1 := by
+  have hT1_base : pureTrace g₀ g₁ 1 = T1 := by
     exact (reindexCoefficientInputSlots_refl_local g₀ 3 1
-      (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1)).symm
+      (pureTrace g₀ g₁ 1)).symm
   have hVFlat : lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ g₀ = Vf := by
     rw [lieCorrectionZeroVFlat, hT1_base]
   have hT1i_def :
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
-        (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1)
+        (pureTrace g₀ g₁ 1)
           lieCorrectionZeroIVPerm = T1i := by
     rfl
   have hVs_def : slotExtendIter (I := I) (M := M) g₀ 0 1 2 Vf = Vs := by
@@ -720,7 +607,9 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
   have hfield : lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁ =
       (2 : ℝ) • Out := by
     rw [lieCorrectionZeroVectorBundleField, hIV]
-  rw [hfield, htwo]
+  rw [hfield]
+  change covariantJetNormSq g₀ 1 ((2 : ℝ) • Out) ≤ _
+  rw [covariantJetNormSq_smul, show (2 : ℝ) ^ 2 = 4 by norm_num]
   change 4 * (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 2 i Out‖ ^ 2) ≤
     (B0 R + B1 R * A) ^ 2
@@ -756,7 +645,9 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
   obtain ⟨Bt2, hBt2, htr2⟩ := trace_h2 (I := I) (M := M) 2 hDim g₀ hδ₀
   obtain ⟨Bt3, hBt3, htr3⟩ := trace_h2 (I := I) (M := M) 3 hDim g₀ hδ₀
   obtain ⟨Bt4, hBt4, htr4⟩ := trace_h2 (I := I) (M := M) 4 hDim g₀ hδ₀
-  obtain ⟨BK, hBK, hkbg⟩ := kappaBackground_h1 (I := I) (M := M) hDim g₀ gB
+  obtain ⟨L, hL, hkbg⟩ := exists_metricConnectionDifferenceLoweredCoefficient_jet_le hDim g₀ gB
+  let BK (R : ℝ) := R + L R
+  have hBK (R : ℝ) (hR : 0 ≤ R) : 0 ≤ BK R := add_nonneg hR (hL R hR)
   obtain ⟨Cq, hCq, hqprod⟩ := operator_field_composition_h2_h2_to_h2_bound
     (I := I) (M := M) hDim g₀ 2 5 3
   obtain ⟨Cn, hCn, hnprod⟩ := app_h1h2
@@ -766,7 +657,7 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
   obtain ⟨Co, hCo, hoprod⟩ := app_h2h1
     (I := I) (M := M) hDim g₀ 2 4 2
   let sf : ℕ → ℝ := fun w ↦ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
-  let Qb : ℝ → ℝ → ℝ := fun R J ↦ Cq * Bt3 R * (sf 2 * (4 * J))
+  let Qb : ℝ → ℝ → ℝ := fun R J ↦ Cq * Bt3 R * (sf 2 * J)
   let Nb : ℝ → ℝ → ℝ := fun R J ↦ Cn * (sf 3 * BK R) * Qb R J
   let Mb : ℝ → ℝ → ℝ := fun R J ↦ Cm * Bt4 R * Nb R J
   let Ob : ℝ → ℝ → ℝ := fun R J ↦ Co * Bt2 R * Mb R J
@@ -776,7 +667,7 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
   have hQb : ∀ R : ℝ, 0 ≤ R → ∀ J : ℝ, 0 ≤ J → 0 ≤ Qb R J := by
     intro R hR J hJ
     exact mul_nonneg (mul_nonneg hCq (hBt3 R hR))
-      (mul_nonneg (hsf 2) (mul_nonneg (by norm_num) hJ))
+      (mul_nonneg (hsf 2) hJ)
   have hNb : ∀ R : ℝ, 0 ≤ R → ∀ J : ℝ, 0 ≤ J → 0 ≤ Nb R J := by
     intro R hR J hJ
     exact mul_nonneg (mul_nonneg hCn (mul_nonneg (hsf 3) (hBK R hR)))
@@ -804,18 +695,18 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
       _ ≤ R ^ 2 + A ^ 2 := add_le_add hP2 htop2
       _ ≤ (R + A) ^ 2 := by nlinarith [mul_nonneg hR hA]
   let T2a : SmoothCcTensor g₀ 4 2 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
+    reindexedPureTrace g₀ g₁ 2 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
   let T2b : SmoothCcTensor g₀ 4 2 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2
+    reindexedPureTrace g₀ g₁ 2
       (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
   let T3 : SmoothCcTensor g₀ 5 3 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
+    reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
   let T4 : SmoothCcTensor g₀ 6 4 :=
-    lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
+    reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
   let K0 : SmoothCcTensor g₀ 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀
+    metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀
   let KB : SmoothCcTensor g₀ 0 3 :=
-    lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB
+    metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB
   let K0s : SmoothCcTensor g₀ 2 5 :=
     slotExtendIter (I := I) (M := M) g₀ 0 3 2 K0
   let Q : SmoothCcTensor g₀ 2 3 :=
@@ -847,26 +738,25 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
     simpa only [T4] using htr4 g₁ P htie hδ_le hδ_nonneg hbound
       lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne R hR hP2
   have hK0 : (∑ i ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 3 i K0‖ ^ 2) ≤ (4 * (R + A)) ^ 2 := by
-    simpa only [K0] using kappaSelf_h2
-      (I := I) (M := M) g₀ g₁ P htie (R + A) hP3
+      ‖iteratedCovGrad (I := I) g₀ 0 3 i K0‖ ^ 2) ≤ (R + A) ^ 2 := by
+    simpa only [K0] using (covariantJetNormSq_metricConnectionDifferenceLoweredCoefficient_self_le g₀ g₁ 2 P htie).trans hP3
   have hKB : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 0 3 i KB‖ ^ 2) ≤ (BK R) ^ 2 := by
-    simpa only [KB] using hkbg g₁ P htie R hR hP2
+    simpa only [KB] using hkbg g₁ P htie 1 (by decide) R R hR hR hP2 hP2
   have hK0s : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 2 5 i K0s‖ ^ 2) ≤
-        (sf 2 * (4 * (R + A))) ^ 2 := by
-    simpa only [K0s, sf] using slotIter_h2b
-      (I := I) (M := M) g₀ 0 3 2 K0 (4 * (R + A)) hK0
+        (sf 2 * (R + A)) ^ 2 := by
+    simpa only [K0s, sf] using covariantJetNormSq_slotExtendIter_le_sq (m := 2)
+      (I := I) (M := M) g₀ 0 3 2 K0 (R + A) hK0
   have hQ : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 2 3 i Q‖ ^ 2) ≤
         (Qb R (R + A)) ^ 2 := by
-    simpa only [Q, Qb] using hqprod T3 K0s (Bt3 R) (sf 2 * (4 * (R + A)))
-      (hBt3 R hR) (mul_nonneg (hsf 2) (mul_nonneg (by norm_num) hRA)) hT3 hK0s
+    simpa only [Q, Qb] using hqprod T3 K0s (Bt3 R) (sf 2 * (R + A))
+      (hBt3 R hR) (mul_nonneg (hsf 2) hRA) hT3 hK0s
   have hKBs : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 3 6 i KBs‖ ^ 2) ≤
         (sf 3 * BK R) ^ 2 := by
-    simpa only [KBs, sf] using slotIter_h1b
+    simpa only [KBs, sf] using covariantJetNormSq_slotExtendIter_le_sq (m := 1)
       (I := I) (M := M) g₀ 0 3 3 KB (BK R) hKB
   have hN : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 6 i N‖ ^ 2) ≤
@@ -888,10 +778,9 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
         (Ob R (R + A)) ^ 2 := by
     simpa only [Ob', Ob] using hoprod T2b Mid (Bt2 R) (Mb R (R + A))
       (hBt2 R hR) (hMb R hR (R + A) hRA) hT2b hMid
-  have hsum := jet_add (I := I) (M := M) g₀ 2 2 2 Oa Ob'
-    (Ob R (R + A)) (Ob R (R + A)) hOa hOb'
+  have hsum := (covariantJetNormSq_add_le g₀ 1 Oa Ob').trans
+    (mul_le_mul_of_nonneg_left (add_le_add hOa hOb') (by norm_num))
   rw [lieCorrectionZeroMixedConnection_eq_lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ gB]
-  have htwo := jet_two (I := I) (M := M) g₀ 2 2 2 (Oa + Ob')
   have hInner : lieCorrectionZeroMixedConnectionInnerField (I := I) (M := M) g₀ g₁ = Q := by
     rw [lieCorrectionZeroMixedConnectionInnerField]
   have hLifted : lieCorrectionZeroMixedConnectionLiftedField (I := I) (M := M) g₀ g₁ gB = N := by
@@ -907,7 +796,9 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
   have hfield : lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ gB =
       (2 : ℝ) • (Oa + Ob') := by
     rw [lieCorrectionZeroMixedConnectionField, hHalfA, hHalfB]
-  rw [hfield, htwo]
+  rw [hfield]
+  change covariantJetNormSq g₀ 1 ((2 : ℝ) • (Oa + Ob')) ≤ _
+  rw [covariantJetNormSq_smul, show (2 : ℝ) ^ 2 = 4 by norm_num]
   change 4 * (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 2 i (Oa + Ob')‖ ^ 2) ≤
     (B0 R + B1 R * A) ^ 2
@@ -956,10 +847,6 @@ theorem deTurckLieLowerOrderTail_h1_tame_bound
     Bd0 R + Bi R + Bv0 R + Ba0 R + Br0 R
   let S1 : ℝ → ℝ := fun R ↦
     Bd1 R + Bv1 R + Ba1 R + Br1 R
-  let c5 : ℝ := Real.sqrt 5
-  let B0 : ℝ → ℝ := fun R ↦ c5 * S0 R
-  let B1 : ℝ → ℝ := fun R ↦ c5 * S1 R
-  have hc5 : 0 ≤ c5 := Real.sqrt_nonneg _
   have hS0 : ∀ R : ℝ, 0 ≤ R → 0 ≤ S0 R := by
     intro R hR
     exact add_nonneg (add_nonneg (add_nonneg (add_nonneg
@@ -968,15 +855,13 @@ theorem deTurckLieLowerOrderTail_h1_tame_bound
     intro R hR
     exact add_nonneg (add_nonneg (add_nonneg
       (hBd1 R hR) (hBv1 R hR)) (hBa1 R hR)) (hBr1 R hR)
-  refine ⟨B0, B1, fun R hR ↦ mul_nonneg hc5 (hS0 R hR),
-    fun R hR ↦ mul_nonneg hc5 (hS1 R hR), ?_⟩
+  refine ⟨S0, S1, hS0, hS1, ?_⟩
   intro g₁ P htie δ hδ_le hδ_nonneg hbound R A hR hA hP2 htop
   let D : ℝ := Bd0 R + Bd1 R * A
   let Ins : ℝ := Bi R
   let V : ℝ := Bv0 R + Bv1 R * A
   let Am : ℝ := Ba0 R + Ba1 R * A
   let Rm : ℝ := Br0 R + Br1 R * A
-  let S : ℝ := D + Ins + V + Am + Rm
   have hD : 0 ≤ D := add_nonneg (hBd0 R hR) (mul_nonneg (hBd1 R hR) hA)
   have hIns : 0 ≤ Ins := hBi R hR
   have hV : 0 ≤ V := add_nonneg (hBv0 R hR) (mul_nonneg (hBv1 R hR) hA)
@@ -995,26 +880,13 @@ theorem deTurckLieLowerOrderTail_h1_tame_bound
     D Ins V Am Rm (by simpa only [D] using hDjet)
     (by simpa only [Ins] using hIjet) (by simpa only [V] using hVjet)
     (by simpa only [Am] using hAjet) (by simpa only [Rm] using hRjet)
-  have hsq : D ^ 2 + Ins ^ 2 + V ^ 2 + Am ^ 2 + Rm ^ 2 ≤ S ^ 2 := by
-    dsimp only [S]
-    nlinarith [mul_nonneg hD hIns, mul_nonneg hD hV, mul_nonneg hD hAm,
-      mul_nonneg hD hRm, mul_nonneg hIns hV, mul_nonneg hIns hAm,
-      mul_nonneg hIns hRm, mul_nonneg hV hAm, mul_nonneg hV hRm,
-      mul_nonneg hAm hRm]
-  have hinside : 0 ≤ 5 * (D ^ 2 + Ins ^ 2 + V ^ 2 + Am ^ 2 + Rm ^ 2) := by
-    positivity
-  rw [Real.sq_sqrt hinside] at hraw
-  have hfactor : c5 * S = B0 R + B1 R * A := by
-    dsimp only [c5, S, D, Ins, V, Am, Rm, B0, B1, S0, S1]
-    ring
-  calc
-    _ ≤ 5 * (D ^ 2 + Ins ^ 2 + V ^ 2 + Am ^ 2 + Rm ^ 2) := hraw
-    _ ≤ 5 * S ^ 2 := mul_le_mul_of_nonneg_left hsq (by norm_num)
-    _ = (c5 * S) ^ 2 := by
-      dsimp only [c5]
-      rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
-    _ = (B0 R + B1 R * A) ^ 2 := by rw [hfactor]
+  rw [abs_of_nonneg hD, abs_of_nonneg hIns, abs_of_nonneg hV,
+    abs_of_nonneg hAm, abs_of_nonneg hRm] at hraw
+  refine hraw.trans_eq ?_
+  dsimp only [S0, S1, D, Ins, V, Am, Rm]
+  ring
 
+set_option backward.isDefEq.respectTransparency true in
 theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_tame_bound_of_segment_bounds
     (hDim : Module.finrank ℝ E = 3)
     (g₀ g_bg : SmoothRiemannianMetric I M)
@@ -1070,8 +942,8 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_tame_bound_of_segment_bound
   let D1 : ℝ → ℝ := fun R ↦ Bd1 (C2 * R) * C3
   let T0 : ℝ → ℝ := fun R ↦ Bt0 (C2 * R)
   let T1 : ℝ → ℝ := fun R ↦ Bt1 (C2 * R) * C3
-  let B0 : ℝ → ℝ := fun R ↦ 4 * (R0 R + D0 R + T0 R)
-  let B1 : ℝ → ℝ := fun R ↦ 4 * (R1 R + D1 R + T1 R)
+  let B0 : ℝ → ℝ := fun R ↦ 2 * R0 R + D0 R + T0 R
+  let B1 : ℝ → ℝ := fun R ↦ 2 * R1 R + D1 R + T1 R
   have hCR : ∀ R : ℝ, 0 ≤ R → 0 ≤ C2 * R := fun R hR ↦
     mul_nonneg hC2 hR
   have hR0 : ∀ R : ℝ, 0 ≤ R → 0 ≤ R0 R := fun R hR ↦
@@ -1086,10 +958,10 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_tame_bound_of_segment_bound
     hBt0 (C2 * R) (hCR R hR)
   have hT1 : ∀ R : ℝ, 0 ≤ R → 0 ≤ T1 R := fun R hR ↦
     mul_nonneg (hBt1 (C2 * R) (hCR R hR)) hC3
-  refine ⟨B0, B1, fun R hR ↦ mul_nonneg (by norm_num)
-      (add_nonneg (add_nonneg (hR0 R hR) (hD0 R hR)) (hT0 R hR)),
-    fun R hR ↦ mul_nonneg (by norm_num)
-      (add_nonneg (add_nonneg (hR1 R hR) (hD1 R hR)) (hT1 R hR)), ?_⟩
+  refine ⟨B0, B1, fun R hR ↦
+      add_nonneg (add_nonneg (mul_nonneg (by norm_num) (hR0 R hR)) (hD0 R hR)) (hT0 R hR),
+    fun R hR ↦
+      add_nonneg (add_nonneg (mul_nonneg (by norm_num) (hR1 R hR)) (hD1 R hR)) (hT1 R hR), ?_⟩
   intro T T' hδ hδ' R A hR hA hT2 hT2' hT3 hT3' s hs
   let P : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T T' s
   let g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
@@ -1155,39 +1027,13 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_tame_bound_of_segment_bound
   have hTail : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 2 i Tail‖ ^ 2) ≤ TB ^ 2 := by
     simpa only [Tail, TB, T0, T1, mul_assoc] using hTailRaw
-  have hMidRaw := jet_add (I := I) (M := M) g₀ 2 2 2 DLa Tail
-    DB TB hDla hTail
-  have hMid : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i (DLa + Tail)‖ ^ 2) ≤
-      (2 * (DB + TB)) ^ 2 := by
-    refine hMidRaw.trans ?_
-    nlinarith [sq_nonneg DB, sq_nonneg TB, mul_nonneg hDB hTB]
-  have hRic2 : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i ((-2 : ℝ) • Ric)‖ ^ 2) ≤
-      (2 * RB) ^ 2 := by
-    rw [jet_neg_two (I := I) (M := M) g₀ 2 2 2 Ric]
-    calc
-      4 * (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i Ric‖ ^ 2)
-          ≤ 4 * RB ^ 2 := mul_le_mul_of_nonneg_left hRic (by norm_num)
-      _ = (2 * RB) ^ 2 := by ring
-  have hout := jet_add (I := I) (M := M) g₀ 2 2 2
-    ((-2 : ℝ) • Ric) (DLa + Tail) (2 * RB) (2 * (DB + TB)) hRic2 hMid
-  have hbound : 2 * ((2 * RB) ^ 2 + (2 * (DB + TB)) ^ 2) ≤
-      (4 * (RB + DB + TB)) ^ 2 := by
-    nlinarith [sq_nonneg RB, sq_nonneg (DB + TB),
-      mul_nonneg hRB (add_nonneg hDB hTB)]
-  have hfactor : 4 * (RB + DB + TB) = B0 R + B1 R * A := by
-    dsimp only [RB, DB, TB, B0, B1]
-    ring
-  have hrhs : ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s =
-      (-2 : ℝ) • Ric + (DLa + Tail) := by
-    simp only [ricciDeTurckRemainderZeroOrderCoefficient, linearizedRicciConnectionDifferenceOrder0Coeff,
-      Ric, DLa, Tail, g₁]
-    rw [← deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField]
-    abel
-  rw [hrhs]
-  exact hout.trans (hbound.trans_eq (by rw [hfactor]))
+  have hraw := ricciDeTurckRemainderZeroOrderCoefficient_h1_bound_of_component_bounds
+    (I := I) (M := M) g₀ g_bg T T' hδ hδ' s RB DB TB (by simpa only [Ric, g₁] using hRic)
+    (by simpa only [DLa, g₁] using hDla) (by simpa only [Tail, g₁] using hTail)
+  rw [abs_of_nonneg hRB, abs_of_nonneg hDB, abs_of_nonneg hTB] at hraw
+  refine hraw.trans_eq ?_
+  dsimp only [RB, DB, TB, B0, B1]
+  ring
 
 theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_tame_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -1212,136 +1058,37 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_tame_bound
               (ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg
                 T T' hδ hδ' s)‖ ^ 2) ≤
             (B0 R + B1 R * A) ^ 2 := by
-  classical
-  obtain ⟨C2, hC2, hpath2⟩ := convex_h2_jet (I := I) (M := M) g₀
-  obtain ⟨C3, hC3, hpath3⟩ := convex_h3_jet (I := I) (M := M) g₀
-  obtain ⟨Br0, Br1, hBr0, hBr1, hric⟩ :=
-    linearizedRicciConnectionDifferenceOrder0CoeffField_h1_tame_bound (I := I) (M := M) hDim g₀ hδ₀_lt
-  obtain ⟨Bd0, Bd1, hBd0, hBd1, hdla⟩ :=
-    exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetNormSq_one_tame_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_lt
-  obtain ⟨Bt0, Bt1, hBt0, hBt1, htail⟩ :=
-    deTurckLieLowerOrderTail_h1_tame_bound (I := I) (M := M) hDim g₀ g_bg hδ₀_lt
-  let R0 : ℝ → ℝ := fun R ↦ Br0 (C2 * R)
-  let R1 : ℝ → ℝ := fun R ↦ Br1 (C2 * R) * C3
-  let D0 : ℝ → ℝ := fun R ↦ Bd0 (C2 * R)
-  let D1 : ℝ → ℝ := fun R ↦ Bd1 (C2 * R) * C3
-  let T0 : ℝ → ℝ := fun R ↦ Bt0 (C2 * R)
-  let T1 : ℝ → ℝ := fun R ↦ Bt1 (C2 * R) * C3
-  let B0 : ℝ → ℝ := fun R ↦ 4 * (R0 R + D0 R + T0 R)
-  let B1 : ℝ → ℝ := fun R ↦ 4 * (R1 R + D1 R + T1 R)
-  have hCR : ∀ R : ℝ, 0 ≤ R → 0 ≤ C2 * R := fun R hR ↦
-    mul_nonneg hC2 hR
-  have hR0 : ∀ R : ℝ, 0 ≤ R → 0 ≤ R0 R := fun R hR ↦
-    hBr0 (C2 * R) (hCR R hR)
-  have hR1 : ∀ R : ℝ, 0 ≤ R → 0 ≤ R1 R := fun R hR ↦
-    mul_nonneg (hBr1 (C2 * R) (hCR R hR)) hC3
-  have hD0 : ∀ R : ℝ, 0 ≤ R → 0 ≤ D0 R := fun R hR ↦
-    hBd0 (C2 * R) (hCR R hR)
-  have hD1 : ∀ R : ℝ, 0 ≤ R → 0 ≤ D1 R := fun R hR ↦
-    mul_nonneg (hBd1 (C2 * R) (hCR R hR)) hC3
-  have hT0 : ∀ R : ℝ, 0 ≤ R → 0 ≤ T0 R := fun R hR ↦
-    hBt0 (C2 * R) (hCR R hR)
-  have hT1 : ∀ R : ℝ, 0 ≤ R → 0 ≤ T1 R := fun R hR ↦
-    mul_nonneg (hBt1 (C2 * R) (hCR R hR)) hC3
-  refine ⟨B0, B1, fun R hR ↦ mul_nonneg (by norm_num)
-      (add_nonneg (add_nonneg (hR0 R hR) (hD0 R hR)) (hT0 R hR)),
-    fun R hR ↦ mul_nonneg (by norm_num)
-      (add_nonneg (add_nonneg (hR1 R hR) (hD1 R hR)) (hT1 R hR)), ?_⟩
-  intro T T' hδ hδ' R A hR hA hT2 hT2' hT3 hT3' s hs
-  let P : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T T' s
-  let g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
-  have hlow : 0 ≤ C2 * R := mul_nonneg hC2 hR
-  have hhigh : 0 ≤ C3 * A := mul_nonneg hC3 hA
-  have hP2 : (∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ (C2 * R) ^ 2 := by
-    simpa only [P] using hpath2 T T' R hR hT2 hT2' s hs
-  have hP3 : (∑ j ∈ Finset.range 4,
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ (C3 * A) ^ 2 := by
-    simpa only [P] using hpath3 T T' A hA hT3 hT3' s hs
-  have hsingle : ‖iteratedCovGrad (I := I) g₀ 0 2 3 P‖ ^ 2 ≤
-      ∑ j ∈ Finset.range 4,
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by
-    rw [show (4 : ℕ) = 3 + 1 by norm_num, Finset.sum_range_succ]
-    exact le_add_of_nonneg_left (Finset.sum_nonneg fun j _ ↦ sq_nonneg _)
-  have htopSq : ‖iteratedCovGrad (I := I) g₀ 0 2 3 P‖ ^ 2 ≤
-      (C3 * A) ^ 2 := hsingle.trans hP3
-  have htop : ‖iteratedCovGrad (I := I) g₀ 0 2 3 P‖ ≤ C3 * A := by
-    nlinarith [htopSq, hhigh,
-      norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 3 P)]
-  have hPbound : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ P) δ₀ := by
-    have h := convexPerturbation_gFibreOpBound
-      (I := I) (M := M) g₀ T T' hδ hδ' hs.1 hs.2
-    have hscalar : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    rw [hscalar] at h
-    simpa only [P] using h
-  have htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w +
-        ccTensorBilinSymm (I := I) g₀ P y v w := by
-    intro y v w
-    simpa only [g₁, P] using metricPerturbationPath_inner_of_mem
-      (I := I) g₀ T T' hδ hδ'
-        (Icc_subset_metricPerturbationPathDomain hδ₀_lt hδ₀_lt hs) y v w
-  let Ric : SmoothCcTensor g₀ 2 2 :=
-    linearizedRicciConnectionDifferenceOrder0CoeffField (I := I) (M := M) g₀ g₁
-  let DLa : SmoothCcTensor g₀ 2 2 :=
-    deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg
-  let Tail : SmoothCcTensor g₀ 2 2 :=
-    deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg +
-      lieCorrectionZeroField (I := I) (M := M) g₀ g₁ g_bg
-  let RB : ℝ := R0 R + R1 R * A
-  let DB : ℝ := D0 R + D1 R * A
-  let TB : ℝ := T0 R + T1 R * A
-  have hRB : 0 ≤ RB := add_nonneg (hR0 R hR) (mul_nonneg (hR1 R hR) hA)
-  have hDB : 0 ≤ DB := add_nonneg (hD0 R hR) (mul_nonneg (hD1 R hR) hA)
-  have hTB : 0 ≤ TB := add_nonneg (hT0 R hR) (mul_nonneg (hT1 R hR) hA)
-  have hRicRaw := hric g₁ P htie (_hδ_le := le_rfl) hδ₀_nonneg hPbound
-    (C2 * R) (C3 * A) hlow hhigh hP2 htop
-  have hRic : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i Ric‖ ^ 2) ≤ RB ^ 2 := by
-    simpa only [Ric, RB, R0, R1, mul_assoc] using hRicRaw
-  have hDlaRaw := hdla g₁ P htie (_hδ_le := le_rfl) hδ₀_nonneg hPbound
-    (C2 * R) (C3 * A) hlow hhigh hP2 htop
-  have hDla : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i DLa‖ ^ 2) ≤ DB ^ 2 := by
-    simpa only [DLa, DB, D0, D1, mul_assoc] using hDlaRaw
-  have hTailRaw := htail g₁ P htie (_hδ_le := le_rfl) hδ₀_nonneg hPbound
-    (C2 * R) (C3 * A) hlow hhigh hP2 htop
-  have hTail : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i Tail‖ ^ 2) ≤ TB ^ 2 := by
-    simpa only [Tail, TB, T0, T1, mul_assoc] using hTailRaw
-  have hMidRaw := jet_add (I := I) (M := M) g₀ 2 2 2 DLa Tail
-    DB TB hDla hTail
-  have hMid : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i (DLa + Tail)‖ ^ 2) ≤
-      (2 * (DB + TB)) ^ 2 := by
-    refine hMidRaw.trans ?_
-    nlinarith [sq_nonneg DB, sq_nonneg TB, mul_nonneg hDB hTB]
-  have hRic2 : (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i ((-2 : ℝ) • Ric)‖ ^ 2) ≤
-      (2 * RB) ^ 2 := by
-    rw [jet_neg_two (I := I) (M := M) g₀ 2 2 2 Ric]
-    calc
-      4 * (∑ i ∈ Finset.range 2,
-          ‖iteratedCovGrad (I := I) g₀ 2 2 i Ric‖ ^ 2)
-          ≤ 4 * RB ^ 2 := mul_le_mul_of_nonneg_left hRic (by norm_num)
-      _ = (2 * RB) ^ 2 := by ring
-  have hout := jet_add (I := I) (M := M) g₀ 2 2 2
-    ((-2 : ℝ) • Ric) (DLa + Tail) (2 * RB) (2 * (DB + TB)) hRic2 hMid
-  have hbound : 2 * ((2 * RB) ^ 2 + (2 * (DB + TB)) ^ 2) ≤
-      (4 * (RB + DB + TB)) ^ 2 := by
-    nlinarith [sq_nonneg RB, sq_nonneg (DB + TB),
-      mul_nonneg hRB (add_nonneg hDB hTB)]
-  have hfactor : 4 * (RB + DB + TB) = B0 R + B1 R * A := by
-    dsimp only [RB, DB, TB, B0, B1]
-    ring
-  have hrhs : ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s =
-      (-2 : ℝ) • Ric + (DLa + Tail) := by
-    simp only [ricciDeTurckRemainderZeroOrderCoefficient, linearizedRicciConnectionDifferenceOrder0Coeff,
-      Ric, DLa, Tail, g₁]
-    rw [← deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField]
-    abel
-  rw [hrhs]
-  exact hout.trans (hbound.trans_eq (by rw [hfactor]))
+  obtain ⟨C2, hC2, hpath2⟩ := exists_covariantJetNormSq_convexPerturbation_le g₀ 2
+  obtain ⟨C3, hC3, hpath3⟩ := exists_covariantJetNormSq_convexPerturbation_le g₀ 3
+  exact ricciDeTurckRemainderZeroOrderCoefficient_h1_tame_bound_of_segment_bounds
+    hDim g₀ g_bg hδ₀_nonneg hδ₀_lt C2 C3 hC2 hC3 hpath2 hpath3
+
+theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound
+    (hDim : Module.finrank ℝ E = 3)
+    (g₀ g_bg : SmoothRiemannianMetric I M)
+    {δ₀ : ℝ} (hδ₀_nonneg : 0 ≤ δ₀) (hδ₀_lt : δ₀ < 1) :
+    ∃ B : ℝ → ℝ,
+      (∀ R : ℝ, 0 ≤ R → 0 ≤ B R) ∧
+      ∀ (T T' : SmoothCcTensor g₀ 0 2)
+        (hδ : metricCauchySchwarzBound g₀
+          (ccTensorBilinSymm g₀ T) δ₀)
+        (hδ' : metricCauchySchwarzBound g₀
+          (ccTensorBilinSymm g₀ T') δ₀)
+        (R : ℝ), 0 ≤ R →
+        ‖ccTensorToHs g₀ 2 (3 : ℝ) T‖ ≤ R →
+        ‖ccTensorToHs g₀ 2 (3 : ℝ) T'‖ ≤ R →
+        ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) 1 →
+          (∑ i ∈ Finset.range 2,
+            ‖iteratedCovGrad g₀ 2 2 i
+              (ricciDeTurckRemainderZeroOrderCoefficient g₀ g_bg
+                T T' hδ hδ' s)‖ ^ 2) ≤ (B R) ^ 2 := by
+  obtain ⟨B₀, B₁, h₀, h₁, h⟩ :=
+    ricciDeTurckRemainderZeroOrderCoefficient_h1_tame_bound hDim g₀ g_bg hδ₀_nonneg hδ₀_lt
+  refine ⟨fun R => B₀ R + B₁ R * R,
+    fun R hR => add_nonneg (h₀ R hR) (mul_nonneg (h₁ R hR) hR), ?_⟩
+  intro T T' hδ hδ' R hR hT hT'
+  exact h T T' hδ hδ' R R hR hR
+    ((ccToHs_norm_mono g₀ 2 (by norm_num : (2 : ℝ) ≤ 3) T).trans hT)
+    ((ccToHs_norm_mono g₀ 2 (by norm_num : (2 : ℝ) ≤ 3) T').trans hT') hT hT'
 
 end DifferentialGeometry.PDE.RicciFlow

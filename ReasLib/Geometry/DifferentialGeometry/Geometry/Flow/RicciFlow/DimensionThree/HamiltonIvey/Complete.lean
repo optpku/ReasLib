@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.OperatorContinuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.CurvatureOperatorSpectrum
@@ -68,9 +74,9 @@ private theorem hamilton_ivey_of_complete_endomorphism_evolution
       (Icc 0 T ×ˢ (univ : Set M)))
     (htrace : ∀ t ∈ Icc 0 T, ∀ x,
       LinearMap.trace ℝ (V x) (A t x).toLinearMap = S.scalar t x)
-    (O : M) (hneg : (⨅ v : {v : V O // v ≠ 0}, (A T O).rayleighQuotient v) < 0) :
-    (-(⨅ v : {v : V O // v ≠ 0}, (A T O).rayleighQuotient v)) *
-      (Real.log (T * (-(⨅ v : {v : V O // v ≠ 0}, (A T O).rayleighQuotient v))) - 3) ≤
+    (O : M) (hneg : ((A T O).rayleighInf) < 0) :
+    (-((A T O).rayleighInf)) *
+      (Real.log (T * (-((A T O).rayleighInf))) - 3) ≤
       S.scalar T O := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
@@ -99,7 +105,7 @@ private theorem hamilton_ivey_of_complete_endomorphism_evolution
   let : IsContinuousRiemannianBundle F V := by
     obtain ⟨g, hg, hinner⟩ := IsContMDiffRiemannianBundle.exists_contMDiff (IB := I) (n := ∞) (F := F) (E := V)
     exact ⟨g, hg.continuous, hinner⟩
-  have hQcont := hAcont.iInf_rayleighQuotient_bundle.neg.sup (continuousOn_const (c := (0 : ℝ)))
+  have hQcont := hAcont.rayleighInf_bundle.neg.sup (continuousOn_const (c := (0 : ℝ)))
   have hscalar (t : ℝ) (ht : t ∈ Ioc 0 T) (x : M) :
       -3 ≤ t * LinearMap.trace ℝ (V x) (A t x).toLinearMap := by
     rw [htrace t ⟨ht.1.le, ht.2⟩ x]
@@ -155,17 +161,16 @@ private theorem actual_curvature_operator_minimum {D : RealTimeInterval}
     (hmetric : ∀ x v w, (S.family.metric t).inner x (ι x v) (ι x w) = ⟪v, w⟫_ℝ)
     (x : M) (hdim : Module.finrank ℝ (V x) = 3) :
     letI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
-    (⨅ v : {v : ⋀[ℝ]^2 (V x) // v ≠ 0},
-      (exteriorPower.traceNormalizedCurvatureEndomorphism
+    (exteriorPower.traceNormalizedCurvatureEndomorphism
         ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι x).toContinuousLinearMap))
         ((mem_algebraicCurvatureTensorSubmodule.mp
           (metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric t) x)).compContinuousLinearMap
-            (ι x).toContinuousLinearMap)).rayleighQuotient v) =
+            (ι x).toContinuousLinearMap)).rayleighInf =
       2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric t) x
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ := by
   let : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
-  exact traceNormalizedCurvatureEndomorphism_metric_pullback_iInf_rayleighQuotient
+  exact traceNormalizedCurvatureEndomorphism_metric_pullback_rayleighInf
     (I := I) (M := M) (E := E) (V := V) (S.family.metric t)
     (RiemannianMetric.ofInnerProductSpace V) ι hmetric x hdim
     ⟨metricRm04At (S.family.metric t) x,
@@ -219,7 +224,7 @@ private theorem hamilton_ivey_of_complete_fixed_inner_product
     exact trace_traceNormalizedCurvatureEndomorphism_metric_pullback (S.family.metric t)
       (RiemannianMetric.ofInnerProductSpace V) (ι t) (hmetric t ht) x
       ((VectorBundle.finrank_eq ℝ F V x).trans hdim)
-  have hmin : (⨅ v : {v : ⋀[ℝ]^2 (V O) // v ≠ 0}, (A T O).rayleighQuotient v) =
+  have hmin : ((A T O).rayleighInf) =
       2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric T) O
         ⟨metricRm04At (S.family.metric T) O,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric T) O⟩ := by

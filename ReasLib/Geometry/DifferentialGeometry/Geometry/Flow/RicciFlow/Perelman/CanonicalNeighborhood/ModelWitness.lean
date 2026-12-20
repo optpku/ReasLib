@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Hamilton
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Interfaces
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
@@ -278,10 +284,8 @@ theorem modelOrder_anti {delta eps : Real} (hd : 0 < delta) (hde : delta ≤ eps
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [T2Space M]
   [SigmaCompactSpace M] in
 theorem inner_self_nonneg (g : SmoothRiemannianMetric I M) (y : M) (v : TangentSpace I y) :
-    0 ≤ g.inner y v v := by
-  rcases eq_or_ne v 0 with rfl | hv
-  · simp
-  · exact (g.pos y v hv).le
+    0 ≤ g.inner y v v :=
+  DifferentialGeometry.metric_inner_self_nonneg g y v
 
 def rescaledMetric (S : SolutionOn (I := I) (M := M) D) (t Q : Real) (hQ : 0 < Q) :
     Real → SmoothRiemannianMetric I M :=

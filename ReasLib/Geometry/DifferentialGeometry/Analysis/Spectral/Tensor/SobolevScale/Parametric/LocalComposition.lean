@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Product
@@ -20,11 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
 local notation "I" => 𝓘(ℝ, ℝ)
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-private theorem ccTensorToHs_sub
-    (g : SmoothRiemannianMetric I M) (S T : SmoothCcTensor g 0 0) :
-    ccTensorToHs g 0 1 (S - T) = ccTensorToHs g 0 1 S - ccTensorToHs g 0 1 T :=
-  (ccToHsLin g 0 1).map_sub S T
 
 private theorem scalar0_sub_norm_le_piLp
     (g : SmoothRiemannianMetric I M) (S T : ι → SmoothCcTensor g 0 0) (x : M) :

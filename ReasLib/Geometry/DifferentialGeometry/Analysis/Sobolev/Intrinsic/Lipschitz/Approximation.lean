@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Preliminaries
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.FirstOrder
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Chart
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.Compact

@@ -2,15 +2,27 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.CompactSupport
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Derived.LowerShriek.Proper
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.ModuleExtensionByZero
+public import ReasLib.AlgebraicGeometry.Scheme.Compactification.FixedInterior
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.ForgetAbelian
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.Module
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.Separated
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.Composition
+public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseImageStalk
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.PresheafPushforward
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.LowerShriek.LocallyQuasiFinite.OpenImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Abelian
+public import ReasLib.CategoryTheory.Adjunction.Derived.Unbounded
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain.ExactFirst
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.FiniteSupport.ExtensionByZero
+public import ReasLib.CategoryTheory.Sites.Pullback.SheafCompose
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pushforward.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Pushforward.Additive
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
 public import Mathlib.AlgebraicGeometry.Sites.AffineEtale

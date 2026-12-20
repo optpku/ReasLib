@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,11 +10,14 @@ module
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Naturality
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.EtaleBaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Homotopy
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import ReasLib.CategoryTheory.Functor.Derived.Exact
+public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Grothendieck
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.LowerShriek
-public import ReasLib.Algebra.Homology.CochainComplex.KInjective.Adjunction
+public import ReasLib.CategoryTheory.Adjunction.HomologicalComplex
 public import Mathlib.Algebra.Homology.DerivedCategory.KInjective
 
 /-! # Derived étale base change for module pushforward

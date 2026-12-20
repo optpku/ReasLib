@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -16,7 +17,8 @@ public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import ReasLib.NumberTheory.Automorphic.RamifiedCuspForm
-public import ReasLib.NumberTheory.Automorphic.UnramifiedHecke
+public import ReasLib.NumberTheory.Automorphic.Eigenform
+public import ReasLib.NumberTheory.Automorphic.Hecke
 
 /-!
 # Spherical Hecke operators for general linear groups

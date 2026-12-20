@@ -2,8 +2,9 @@
 Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
+Source: https://github.com/qinz1yang/differential-geometry
 -/
-import Mathlib.Geometry.Manifold.PartitionOfUnity
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
 
 set_option autoImplicit false
 
@@ -23,27 +24,7 @@ theorem exists_finite_smoothBumpCovering_of_isCompact
     {K : Set M} (hK : IsCompact K) (U : M → Set M) (hU : ∀ x ∈ K, U x ∈ nhds x) :
     ∃ (t : Finset K) (ρ : SmoothBumpCovering t I M K),
       ∀ i, ρ.c i = (i.val : M) ∧ tsupport (ρ i) ⊆ U (i.val : M) := by
-  classical
-  have hb (x : K) : ∃ b : SmoothBumpFunction I (x : M), tsupport b ⊆ U x := by
-    obtain ⟨b, _, hb⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := I) (x : M)).mem_iff.mp
-      (hU x x.property)
-    exact ⟨b, hb⟩
-  choose b hb using hb
-  let W (x : K) := interior {y : M | b x y = 1}
-  have hcover : K ⊆ ⋃ x : K, W x := by
-    intro x hx
-    refine mem_iUnion_of_mem ⟨x, hx⟩ ?_
-    exact mem_interior_iff_mem_nhds.mpr (b ⟨x, hx⟩).eventuallyEq_one
-  obtain ⟨t, ht⟩ := hK.elim_finite_subcover W (fun _ ↦ isOpen_interior) hcover
-  refine ⟨t, {
-    c := fun i ↦ i.val.val
-    toFun := fun i ↦ b i.val
-    c_mem' := fun i ↦ i.val.property
-    locallyFinite' := locallyFinite_of_finite _
-    eventuallyEq_one' := ?_ }, fun i ↦ ⟨rfl, hb i.val⟩⟩
-  intro x hx
-  obtain ⟨i, hi, hxW⟩ := mem_iUnion₂.mp (ht hx)
-  exact ⟨⟨i, hi⟩, mem_interior_iff_mem_nhds.mp hxW⟩
+  exact hK.exists_finite_smoothBumpCovering U hU
 
 variable [IsManifold I ∞ M]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

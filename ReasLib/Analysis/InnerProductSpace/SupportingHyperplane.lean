@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -51,7 +52,7 @@ theorem isSupportingHyperplaneAt_iff_halfSpace {S : Set E} {xbar p : E} :
             (S ⊆ { x | (0 : ℝ) ≤ ⟪p, x - xbar⟫ } ∨
               S ⊆ { x | ⟪p, x - xbar⟫ ≤ (0 : ℝ) }) := by
   rw [isSupportingHyperplaneAt_iff]
-  simp only [Set.subset_def, Set.mem_setOf_eq, mem_upperHalfSpace_iff, mem_halfSpace_iff,
+  simp only [Set.subset_def, Set.mem_ofPred_eq, mem_upperHalfSpace_iff, mem_halfSpace_iff,
     inner_sub_right, sub_nonneg, sub_nonpos]
 
 /-- Support of `S` at `xbar` with normal `p` is proper if `S` is not contained in the

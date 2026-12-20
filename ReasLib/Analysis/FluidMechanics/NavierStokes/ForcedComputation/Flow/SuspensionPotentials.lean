@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/SuspensionPotentials.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.ForceMean
 
@@ -79,10 +83,10 @@ theorem potentialSuspension_mean_zero {L : ℝ} (hL : 0 ≤ L) {H G : Space → 
   rw [← (ContinuousLinearMap.proj j : Space →L[ℝ] ℝ).integral_comp_comm hi]
   change (∫ x in fundamentalCube L, potentialSuspension H G x j) = 0
   fin_cases j
-  · exact integral_periodic_derivative hL hH hpH 1
+  · exact hpH.integral_fderiv_eq_zero hL (hH.of_le (by simp)) 1
   · change (∫ x in fundamentalCube L, -fderiv ℝ H x (basis 0)) = 0
-    rw [integral_neg, integral_periodic_derivative hL hH hpH, neg_zero]
-  · exact integral_periodic_derivative hL hG hpG 0
+    rw [integral_neg, hpH.integral_fderiv_eq_zero hL (hH.of_le (by simp)), neg_zero]
+  · exact hpG.integral_fderiv_eq_zero hL (hG.of_le (by simp)) 0
 
 theorem scalarD_clock_one {G : Space → ℝ} {x : Space}
     (hG : G =ᶠ[𝓝 x] fun y => y 0) : scalarD 0 G x = 1 := by

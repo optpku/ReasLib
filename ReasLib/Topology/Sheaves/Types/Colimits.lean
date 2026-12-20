@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -39,7 +40,9 @@ noncomputable instance hasTypeCoequalizers :
   (inferInstance : HasColimitsOfShape WalkingParallelPair
     (CategoryTheory.Sheaf (Opens.grothendieckTopology X) (Type u)))
 
+#guard_msgs(drop info) in
 #synth HasColimitsOfShape (Discrete (ULift.{u} PUnit)) (TopCat.Sheaf (Type u) X)
+#guard_msgs(drop info) in
 #synth HasColimitsOfShape WalkingParallelPair (TopCat.Sheaf (Type u) X)
 
 end TopCat.Sheaf

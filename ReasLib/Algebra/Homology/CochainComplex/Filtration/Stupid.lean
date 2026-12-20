@@ -2,16 +2,28 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.Embedding.StupidTrunc
 public import Mathlib.CategoryTheory.Subobject.Limits
+public import ReasLib.CategoryTheory.Filtration.Single
 public import ReasLib.CategoryTheory.Filtration.Complex.Finite
-public import ReasLib.CategoryTheory.Filtration.Complex.Functors
+public import ReasLib.CategoryTheory.Filtration.Complex.Definition
+public import ReasLib.CategoryTheory.Filtration.HomologicalComplex.Functors
 
 @[expose] public section
+
+open CategoryTheory.HomologicalComplex.Filtered
+open Opposite
 
 /-!
 # The Stupid (Brutal Truncation) Filtration on a Cochain Complex
@@ -22,17 +34,8 @@ agreeing with `K` in degrees `≥ p` and vanishing in degrees `< p`.
 
 ## Main definitions
 
-* `CochainComplex.stupidFiltrationSubobject K p n` — the degreewise subobject of `K.X n`
-  cutting out the stupid filtration: `⊤` when `p ≤ n`, and `⊥` otherwise.
-* `CochainComplex.stupidFiltration K` — the resulting filtered cochain complex
-  `K.stupidFiltration : FilteredComplex 𝒜`.
-
-## Main results
-
-* `CochainComplex.stupidFiltration_hasFiniteFiltrations` — the stupid filtration has finite
-  filtrations in every degree.
-* `CochainComplex.StupidFiltration.stageIso` — the `p`-th stage of the stupid filtration is
-isomorphic to Mathlib's brutal truncation `K.stupidTrunc (embeddingUpIntGE p)`.
+* `CochainComplex.stupidFiltration K` uses the single-step filtration at `n` on `K.X n`.
+* `CochainComplex.stupidFiltration_hasFiniteFiltrations` proves termwise finiteness.
 
 ## Implementation notes
 
@@ -58,64 +61,37 @@ section Filtrations
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
-/-- The degreewise subobject defining the stupid filtration `F^p(K^n) = σ≥p(K^n)`. -/
-def stupidFiltrationSubobject (K : CochainComplex 𝒜 ℤ) (p n : ℤ) :
-    Subobject (K.X n) :=
-  if p ≤ n then ⊤ else ⊥
-
-theorem stupidFiltration_decreasing (K : CochainComplex 𝒜 ℤ) {p q n : ℤ}
-    (hpq : p ≤ q) :
-    stupidFiltrationSubobject K q n ≤ stupidFiltrationSubobject K p n := by
-  by_cases hqn : q ≤ n
-  · have hpn : p ≤ n := le_trans hpq hqn
-    simp [stupidFiltrationSubobject, hqn, hpn]
-  · simp [stupidFiltrationSubobject, hqn]
-
+/-- The differential respects the single-step filtrations in each degree. -/
 theorem stupidFiltration_d_preserves (K : CochainComplex 𝒜 ℤ) (p i j : ℤ) :
-    stupidFiltrationSubobject K p i ≤
-      (Subobject.pullback (K.d i j)).obj (stupidFiltrationSubobject K p j) := by
-  by_cases hpi : p ≤ i
+    Filtration.singleSubobject i (K.X i) p ≤
+      (Subobject.pullback (K.d i j)).obj (Filtration.singleSubobject j (K.X j) p) := by
+  rcases le_or_gt p i with hpi | hpi
   · by_cases hij : j = i + 1
-    · have hpj : p ≤ j := by omega
-      simp [stupidFiltrationSubobject, hpi, hpj, Subobject.pullback_top]
+    · rw [Filtration.singleSubobject_eq_top_of_le _ (show p ≤ j by omega),
+        Subobject.pullback_top]
+      exact le_top
     · apply Subobject.le_of_factors
-      rw [pullback_factors_iff]
-      have hd : K.d i j = 0 := by
-        have hshape : ¬ (ComplexShape.up ℤ).Rel i j := by
-          simpa [ComplexShape.up, eq_comm] using hij
-        exact K.shape i j hshape
-      rw [hd, comp_zero]
+      rw [pullback_factors_iff, K.shape i j (by simpa [ComplexShape.up, eq_comm] using hij),
+        comp_zero]
       exact Subobject.factors_zero
-  · simp [stupidFiltrationSubobject, hpi]
+  · rw [Filtration.singleSubobject_eq_bot_of_lt _ hpi]
+    exact bot_le
 
-/-- The filtered complex with stages `F^p(K^•) = σ≥p(K^•)`. -/
+/-- The stupid filtration of a cochain complex is concentrated at degree `n` on `K.X n`. -/
 def stupidFiltration (K : CochainComplex 𝒜 ℤ) : FilteredComplex 𝒜 where
-  X n :=
-    { obj := K.X n
-      filtration :=
-        { toFun := fun p ↦ stupidFiltrationSubobject K p n
-          monotone' := fun _ _ hpq ↦ stupidFiltration_decreasing K hpq } }
-  d i j :=
-    { hom := K.d i j
-      preserves := fun p ↦
-        (pullback_factors_iff (K.d i j) (stupidFiltrationSubobject K p j)
-          (stupidFiltrationSubobject K p i).arrow).1 <|
-          (Subobject.factors_iff _ _).2
-            ⟨Subobject.ofLE _ _ (stupidFiltration_d_preserves K p i j),
-              Subobject.ofLE_arrow (stupidFiltration_d_preserves K p i j)⟩ }
-  shape := fun i j hij ↦ DecreasingFilteredObject.forget.map_injective (K.shape i j hij)
-  d_comp_d' := fun i j k hij hjk ↦
-    DecreasingFilteredObject.forget.map_injective (K.d_comp_d' i j k hij hjk)
+  X n := FilteredObject.single n (K.X n)
+  d i j := FilteredObject.homOfLE (K.d i j) fun ⟨p⟩ => by
+    change (Filtration.single i (K.X i)).subobject (op p) ≤
+      (Subobject.pullback (K.d i j)).obj ((Filtration.single j (K.X j)).subobject (op p))
+    rw [Filtration.subobject_single, Filtration.subobject_single]
+    exact stupidFiltration_d_preserves K p i j
+  shape i j h := FilteredObject.hom_ext (K.shape i j h)
+  d_comp_d' i j k hij hjk := FilteredObject.hom_ext (K.d_comp_d' i j k hij hjk)
 
-/-- The stupid filtration has finite filtrations in every degree. -/
+/-- The stupid filtration is finite in every degree. -/
 theorem stupidFiltration_hasFiniteFiltrations (K : CochainComplex 𝒜 ℤ) :
-    (stupidFiltration K).HasFiniteFiltrations := by
-  intro n
-  refine ⟨n, n + 1, ?_, ?_⟩
-  · change stupidFiltrationSubobject K n n = ⊤
-    simp [stupidFiltrationSubobject]
-  · change stupidFiltrationSubobject K (n + 1) n = ⊥
-    simp [stupidFiltrationSubobject]
+    (stupidFiltration K).HasFiniteFiltrations :=
+  fun n => Filtration.isFinite_single n (K.X n)
 
 namespace StupidFiltration
 
@@ -123,18 +99,15 @@ namespace StupidFiltration
 identified with the original term. -/
 noncomputable def stageActiveIso
     (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hpn : p ≤ n) :
-    ((K.stupidFiltration).stage p).X n ≅ K.X n := by
-  change (stupidFiltrationSubobject K p n : 𝒜) ≅ K.X n
-  rw [stupidFiltrationSubobject, ite_eq_left hpn, Subobject.top_eq_id]
-  exact Subobject.underlyingIso (𝟙 (K.X n))
+    (Stage.complex K.stupidFiltration p).X n ≅ K.X n := by
+  exact @asIso 𝒜 _ _ _ ((Filtration.single n (K.X n)).ι.app (op p))
+    (Filtration.isIso_single_ι_app_of_le (K.X n) hpn)
 
 /-- A stupid-filtration stage vanishes below its cutoff. -/
 theorem termIsZero_of_lt
     (K : CochainComplex 𝒜 ℤ) (p n : ℤ) (hnp : n < p) :
-    IsZero (((K.stupidFiltration).stage p).X n) := by
-  change IsZero ((stupidFiltrationSubobject K p n : 𝒜))
-  rw [stupidFiltrationSubobject, ite_eq_right (not_le_of_gt hnp)]
-  exact (isZero_zero _).of_iso Subobject.botCoeIsoZero
+    IsZero ((Stage.complex K.stupidFiltration p).X n) := by
+  exact Filtration.isZero_single_obj_of_lt (K.X n) hnp
 
 end StupidFiltration
 
@@ -192,14 +165,10 @@ namespace StupidFiltration
 complex. -/
 theorem d_comp_inclusion
     (K : CochainComplex 𝒜 ℤ) (p i j : ℤ) :
-    ((K.stupidFiltration).stage p).d i j ≫
-      ((K.stupidFiltration).stageInclusion p).f j =
-        ((K.stupidFiltration).stageInclusion p).f i ≫ K.d i j := by
-  change DecreasingFilteredObject.Hom.stageMap ((K.stupidFiltration).d i j) p ≫
-      (DecreasingFilteredObject.Stage.toForget p).app ((K.stupidFiltration).X j) =
-    (DecreasingFilteredObject.Stage.toForget p).app ((K.stupidFiltration).X i) ≫
-      ((K.stupidFiltration).d i j).hom
-  exact (DecreasingFilteredObject.Stage.toForget p).naturality ((K.stupidFiltration).d i j)
+    (Stage.complex K.stupidFiltration p).d i j ≫
+      (Stage.inclusion K.stupidFiltration p).f j =
+        (Stage.inclusion K.stupidFiltration p).f i ≫ K.d i j := by
+  exact ((K.stupidFiltration).d i j).comm (op p)
 
 end StupidFiltration
 

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.Tower
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Kaehler.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Stalk
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.Differentials
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.Basic
 
 /-!
 # Cotangent spaces of scheme-theoretic fibres

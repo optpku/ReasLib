@@ -2,19 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Equivalence
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.SmallCarrierUniverseLift
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Standard
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.PullbackSections
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Module.DerivedAdeq.Comparison
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.HigherDirectImage
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Acyclic.Characterization
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ModuleEmbedding.GabrielPopescu
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections.Composition
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.UniverseLift
 
 /-!
 # Pullback of sections over an étale object

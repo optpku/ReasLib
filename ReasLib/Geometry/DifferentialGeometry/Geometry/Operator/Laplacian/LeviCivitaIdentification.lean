@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Divergence.FrameInvariance
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Regularity
@@ -123,6 +129,21 @@ theorem Δ_g_congr_of_eventuallyEq
   rw [← laplacian_levi_eq (I := I) g hh x]
   exact laplacian_congr_of_eventuallyEq (I := I)
     (LeviCivita (I := I) g) g hf.contMDiffAt hh.contMDiffAt heq
+
+open Filter in
+omit [NeZero (Module.finrank Real E)] [CompactSpace M] [SigmaCompactSpace M] in
+/-- The Laplace–Beltrami operator is local on smooth functions. -/
+theorem tsupport_laplacian_subset
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; Real⟯) :
+    tsupport (ΔG g φ) ⊆ tsupport (φ : M → Real) := by
+  refine closure_minimal ?_ (isClosed_tsupport _)
+  intro x hx
+  by_contra hn
+  apply hx
+  have he : (φ : M → Real) =ᶠ[nhds x] (fun _ : M => (0 : Real)) :=
+    notMem_tsupport_iff_eventuallyEq.mp hn
+  exact (Δ_g_congr_of_eventuallyEq (I := I) g φ.contMDiff contMDiff_const he).trans
+    (Δ_g_const g 0 x)
 
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in

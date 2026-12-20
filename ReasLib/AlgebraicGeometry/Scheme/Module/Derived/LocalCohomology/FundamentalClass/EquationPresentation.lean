@@ -2,30 +2,43 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.LocalCohomology.FundamentalClass.Functors
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Determinant
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorAlgebra.Decomposition
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Coproduct
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.Multiplication
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.GradedObject.Monoid
+public import ReasLib.CategoryTheory.GradedObject.Total.Monoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.Quotient
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricAlgebra.CommRing
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Symmetric
+public import ReasLib.AlgebraicGeometry.Scheme.QuasiCoherentAlgebra.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.DegreeOne
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Multiplication
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Tensor
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Exterior
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Monoidal
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.BaseChange
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Derived
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpenSubspace.Restriction
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.InternalHom
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Sections.Pushforward
-public import ReasLib.Algebra.Homology.CochainComplex.Nat.Derived.Exact
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Homology.Embedding.Functor
+public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.LeftDerived
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.LocalCohomology.ChangeOfGenerators
 
 /-!
 # Affine equation charts for the local cohomology fundamental class
@@ -44,7 +57,6 @@ pullback composites for the coefficient sheaf.
 open AlgebraicGeometry CategoryTheory CategoryTheory.MonoidalCategory ComplexShape Opposite
   TopologicalSpace
 open SheafOfModules.ClosedSubset
-open SheafOfModules.RingedSite.ExteriorPower
 open scoped MonoidalCategory
 
 noncomputable section

@@ -1,9 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.LocalComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Basic
-
-
 
 noncomputable section
 
@@ -18,24 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M] {n : ℕ}
 
-
-
-theorem leastSpanningArea_metric_relative_error
-    (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
-    (hlo : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), (1 - δ) * g.inner x v v ≤ h.inner x v v)
-    (hhi : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), h.inner x v v ≤ (1 + δ) * g.inner x v v)
-    (γ : lipschitzContractibleLoop g) (σ : lipschitzContractibleLoop h) (htrace : γ.val = σ.val) :
-    |leastSpanningArea h σ - leastSpanningArea g γ| ≤ δ * leastSpanningArea g γ := by
-  have hpos : 0 < 1 - δ := sub_pos.mpr hδ1
-  have hu := leastSpanningArea_metric_upper g h (by positivity : 0 < 1 + δ) hhi γ σ htrace
-  have hl := leastSpanningArea_metric_upper h g (inv_pos.mpr hpos)
-    (metric_lower_inverse_upper g h hpos hlo) σ γ htrace.symm
-  rw [← div_eq_inv_mul] at hl
-  have hl' := (le_div_iff₀ hpos).mp hl
-  rw [abs_le]
-  constructor <;> nlinarith
-
-
+omit [CompactSpace M] [Nonempty M] [PreconnectedSpace M] in
 theorem regularLeastArea_metric_relative_error
     (g h : SmoothRiemannianMetric 𝓘(ℝ, E) M) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
     (hlo : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E) x), (1 - δ) * g.inner x v v ≤ h.inner x v v)
@@ -43,10 +30,7 @@ theorem regularLeastArea_metric_relative_error
     (γ : regularContractibleLoop E M) :
     |regularLeastArea h γ - regularLeastArea g γ| ≤ δ * regularLeastArea g γ :=
   leastSpanningArea_metric_relative_error g h hδ hδ1 hlo hhi
-    (regularContractibleToLipschitz g γ) (regularContractibleToLipschitz h γ) rfl
-
-
-
+    (regularContractibleLoopInclusion γ).val
 
 theorem continuous_regularLeastArea_metric_loop_family {T : Type*} [TopologicalSpace T]
     (G : T → SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -97,8 +81,6 @@ theorem continuous_regularLeastArea_metric_loop_family {T : Type*} [TopologicalS
   change |regularLeastArea (G t) (Γ t) - A| < ε
   rw [sub_add_sub_cancel] at htri
   linarith
-
-
 
 theorem continuous_regularLeastArea_of_metricFamilySmoothOn
     {D : RealTimeInterval} (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M)

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleLpCompositionContinuity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeTameComposition
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
@@ -253,6 +259,7 @@ private theorem firstJet_normalized_projection_ae
     (P (scalarHsTimeCoordinate g _ (t, firstJetHs g _ (v + z t)))) = _
   exact (hnormalize _).trans (congrArg C ht)
 
+set_option maxHeartbeats 600000 in
 private theorem exists_eventually_firstJet_lower_order_bound
     {X ι : Type*} [Fintype ι] {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
@@ -385,6 +392,7 @@ private theorem tendsto_timeL2_piLp_of_coord
   have h := E.symm.continuous.tendsto (E a₀) |>.comp hE
   simpa only [Function.comp_def, LinearIsometryEquiv.symm_apply_apply] using h
 
+set_option maxHeartbeats 600000 in
 theorem tendsto_timeL2_vectorHs_composition_firstJet_of_tendstoUniformlyOn
     {X ι κ : Type*} [Fintype ι] [Fintype κ] {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
@@ -732,6 +740,7 @@ theorem tendsto_timeL2_scalarHs_composition_firstJet_timeShift_of_tendstoUniform
     g k T σ σ₀ hσ F hF hU hK hKU R f f₀ u u₀ a a₀ hf hu
     hRange hRange₀ hR hR₀ hEval hEval₀
 
+set_option maxHeartbeats 600000 in
 theorem tendsto_timeL2_vectorHs_composition_firstJet_timeShift_of_tendstoUniformlyOn
     {X ι κ : Type*} [Fintype ι] [Fintype κ] {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)

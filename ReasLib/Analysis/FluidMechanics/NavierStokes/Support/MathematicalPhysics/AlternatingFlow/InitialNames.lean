@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/InitialNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.ConstructiveBounds
 
@@ -7,7 +11,7 @@ section InitialNamesDevelopment
 
 open scoped BigOperators Topology ContDiff
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 def ratCode (b : ℕ) (ds : List ℕ) : ℚ :=
   ds.foldr (fun (d : ℕ) (q : ℚ) => ((d : ℚ) + q) / b) 0
@@ -21,10 +25,10 @@ lemma ratCode_cast (b : ℕ) (ds : List ℕ) :
 
 lemma ratCode_primrec : Primrec₂ ratCode :=
   Primrec.list_foldr Primrec.snd (Primrec.const 0)
-    ((Arithmetic.rat_div.comp (Arithmetic.rat_add.comp
-      (Arithmetic.rat_natCast.comp (Primrec.fst.comp Primrec.snd))
+    ((Primrec.rat_div.comp (Primrec.rat_add.comp
+      (Primrec.rat_nat.comp (Primrec.fst.comp Primrec.snd))
       (Primrec.snd.comp Primrec.snd))
-      (Arithmetic.rat_natCast.comp (Primrec.fst.comp Primrec.fst)))).to₂
+      (Primrec.rat_nat.comp (Primrec.fst.comp Primrec.fst)))).to₂
 
 lemma digits_eq_map (K : ℕ) (f : ℕ → ℕ) :
     Encoding.digits K f = (List.range K).map f := by
@@ -64,9 +68,9 @@ lemma initialBlock_cast (M : Machine) (w : List ℕ) :
     (initialBlock M w : ℝ) = M.recordedBlock w 0 := ratCode_cast _ _
 
 lemma epsilon_named : Named (fun z : (Machine × ℕ) × ℕ => Scales.ε z.1.1.base z.1.2 z.2) := by
-  have h := Named.rational (Arithmetic.rat_inv.to_comp.comp
-    (Arithmetic.rat_pow.to_comp.comp
-      (Arithmetic.rat_natCast.to_comp.comp (base.to_comp.comp (Computable.fst.comp Computable.fst)))
+  have h := Named.rational (Primrec.rat_inv.to_comp.comp
+    (Primrec.rat_pow.to_comp.comp
+      (Primrec.rat_nat.to_comp.comp (base.to_comp.comp (Computable.fst.comp Computable.fst)))
       (exponent.to_comp.comp (Computable.snd.comp Computable.fst) Computable.snd)))
   exact h.congr (by intros; simp only [Scales.ε, Rat.cast_inv, Rat.cast_pow, Rat.cast_natCast])
 
@@ -76,7 +80,7 @@ lemma loadingPotential_scaled : Scaled (fun _ : Machine × List ℕ => fun _ => 
         (fun _ => 1 - Scales.ε z.1.base z.2.length 0) x) := by
   let B := fun z : Machine × List ℕ => (initialBlock z.1 z.2).num.natAbs
   have hB : Computable B := Primrec.int_natAbs.to_comp.comp
-    (Arithmetic.rat_num.to_comp.comp initialBlock_primrec.to_comp)
+    (Primrec.rat_num.to_comp.comp initialBlock_primrec.to_comp)
   have he (z : Machine × List ℕ) : 0 ≤ Scales.ε z.1.base z.2.length 0 ∧
       Scales.ε z.1.base z.2.length 0 ≤ 1 := by
     refine ⟨Scales.ε_nonneg _ _ _ (by have := z.1.base_ge_four; omega), ?_⟩

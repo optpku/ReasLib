@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -208,7 +209,7 @@ private theorem crossedLadderVoltage_eqOn_boundary :
   -- The boundary has only the two marked vertices, whose voltage values are known.
   intro z hz
   rcases (show z = ladder7Upper ∨ z = ladder7Lower by simpa using hz) with rfl | rfl
-  · simpa only [if_neg (show ladder7Upper ≠ ladder7Lower by decide)]
+  · simpa only [ite_eq_right (show ladder7Upper ≠ ladder7Lower by decide)]
       using crossedLadderVoltage_at_a
   · simp [crossedLadderVoltage_at_z]
 

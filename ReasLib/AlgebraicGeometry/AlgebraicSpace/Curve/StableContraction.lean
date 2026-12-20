@@ -2,17 +2,31 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback.OverMap
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.StableContraction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.Semistable
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Stable
+public import ReasLib.AlgebraicGeometry.Curve.StableCurves
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.OverField
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.AtWorstNodal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Semistable
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fiber.Point
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Curve.HigherDirectImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricallyReducedFibres
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.RestrictToScheme.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.CohomologyBaseChange.Chart
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Composition
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Stalk
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtaleFiber
+public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
+public import ReasLib.CategoryTheory.Sites.Point.Construction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.LocalPresentation
+public import ReasLib.CategoryTheory.DerivedCategory.Bounded.SingleFunctor.Homology
 
 /-!
 # Global contraction of a prestable family of curves to a stable family

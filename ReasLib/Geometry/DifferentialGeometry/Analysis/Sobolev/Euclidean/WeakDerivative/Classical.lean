@@ -1,10 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification.Local
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 import Mathlib.Analysis.InnerProductSpace.Dual
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 
 noncomputable section
 open MeasureTheory Set Filter Metric
@@ -212,23 +217,8 @@ theorem MemW1pWitness.weakGrad_ae_eq_smoothGradField_on_ball
     (hu : MemW1pWitness p u Ω) (hc : ContDiffOn ℝ 1 u Ω)
     {c : V} {R : ℝ} (hball : Metric.closedBall c R ⊆ Ω) :
     hu.weakGrad =ᵐ[volume.restrict (Metric.ball c R)] smoothGradField u := by
-  have hsub : Metric.ball c R ⊆ Ω := Metric.ball_subset_closedBall.trans hball
-  have hcomp (j : Fin d) : (fun x => hu.weakGrad x j) =ᵐ[
-      volume.restrict (Metric.ball c R)] (fun x => fderiv ℝ u x (EuclideanSpace.single j 1)) := by
-    have hfirst := HasWeakPartialDeriv.restrict Metric.isOpen_ball hsub (hu.isWeakGrad j)
-    have hsecond := hasWeakPartialDeriv_of_contDiffOn Metric.isOpen_ball (hc.mono hsub) j
-    have hDc : ContinuousOn (fun x => fderiv ℝ u x (EuclideanSpace.single j 1)) Ω :=
-      (hc.continuousOn_fderiv_of_isOpen hΩ le_rfl).clm_apply continuousOn_const
-    have hDi : IntegrableOn (fun x => fderiv ℝ u x (EuclideanSpace.single j 1))
-        (Metric.ball c R) :=
-      ((hDc.mono hball).integrableOn_compact (isCompact_closedBall _ _)).mono_set
-        Metric.ball_subset_closedBall
-    exact HasWeakPartialDeriv.ae_eq Metric.isOpen_ball hfirst hsecond
-      (((hu.weakGrad_component_memLp j).mono_measure
-        (Measure.restrict_mono_set volume hsub)).locallyIntegrable hp) hDi.locallyIntegrable
-  filter_upwards [ae_all_iff.mpr hcomp] with x hx
-  ext j
-  exact hx j
+  exact ae_restrict_of_ae_restrict_of_subset
+    (Metric.ball_subset_closedBall.trans hball) (hu.weakGrad_ae_eq_smoothGradField hp hΩ hc)
 
 end DeGiorgi
 

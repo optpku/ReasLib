@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.LocalExistence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.SobolevBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleDerivativeForcingLift
@@ -102,6 +108,7 @@ private theorem graph_h3_inclusion_comp
   intro i
   exact tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (v i)
 
+set_option maxHeartbeats 400000 in
 private theorem graph_high_field_h2_lift
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -384,6 +391,7 @@ private theorem ae_circle_component_equation_of_coefficient_lift
   simpa only [PiLp.add_apply, ContinuousLinearMap.piLpMap_apply,
     AddCircle.parameterSecondDerivativeHsPi_apply] using hi
 
+set_option maxHeartbeats 400000 in
 private theorem exists_circle_solution_with_h2_diffusion
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -535,6 +543,7 @@ private theorem graph_fixed_point_with_h2_diffusion
     (fun _ v hv => hsmall v hv) hlift
 
 
+set_option maxHeartbeats 400000 in
 private theorem graph_ae_equation_of_sobolev_evolution
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -656,6 +665,7 @@ private theorem graph_parameterDerivative_forcing_lift
     (by norm_num) (by norm_num) hpde₄
   exact ⟨FH, hFH⟩
 
+set_option maxHeartbeats 400000 in
 private theorem graph_exists_derivative_forcing_lift_of_coefficients
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -801,6 +811,7 @@ private theorem contDiff_two_of_circle_h3_representative
   rw [hV] at h
   exact h
 
+set_option maxHeartbeats 400000 in
 theorem exists_graphical_curve_shortening_with_continuous_h3_representative_of_metric_coefficient
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

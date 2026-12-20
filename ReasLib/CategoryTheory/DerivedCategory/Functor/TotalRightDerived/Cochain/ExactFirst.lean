@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,7 +12,7 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.C
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Naturality
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
-public import ReasLib.CategoryTheory.Functor.Derived.Exact.Cochain
+public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
 public import ReasLib.CategoryTheory.Functor.Exactness.Additive
 public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
 import Mathlib.Tactic.CrossRefAttribute

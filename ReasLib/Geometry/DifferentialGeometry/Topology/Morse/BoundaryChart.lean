@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.BoundaryIsotopy
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.BoundaryModification
 import ReasLib.Geometry.DifferentialGeometry.Topology.Diffeomorph.Extension

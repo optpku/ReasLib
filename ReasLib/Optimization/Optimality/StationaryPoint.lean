@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,8 +15,6 @@ public import ReasLib.Analysis.Convex.Function
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Topology.Order.LocalExtr
 public import Mathlib.Tactic.FunProp
-public import ReasLib.Analysis.Convex.Subdifferential.Basic
-public import ReasLib.Analysis.Convex.Subdifferential.Gradient
 public import ReasLib.Lean.PrivateAccess
 
 /-!

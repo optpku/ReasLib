@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -325,7 +327,7 @@ theorem MeasureTheory.map_withDensity_area_of_compact_convex {n m : ℕ}
   have hfa : AEMeasurable f (volume.restrict C) := hfc.aemeasurable hC.measurableSet
   have hfw : AEMeasurable f
       ((volume.restrict C).withDensity (fun x ↦ ENNReal.ofReal (w x))) :=
-    hfa.mono' (withDensity_absolutelyContinuous _ _)
+    hfa.mono_ac (withDensity_absolutelyContinuous _ _)
   have hfC := hfc.measurableEmbedding hC.measurableSet hf
   have hcoe := MeasurableEmbedding.subtype_coe hC.measurableSet
   ext t ht

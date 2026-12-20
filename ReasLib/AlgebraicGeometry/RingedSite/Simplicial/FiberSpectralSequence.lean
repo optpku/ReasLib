@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -13,8 +20,15 @@ public import ReasLib.Algebra.Homology.DerivedCategory.AddCommGrpCat
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Canonical
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Naturality
-public import ReasLib.CategoryTheory.Filtration.Complex.Realization.Abutment
-public import ReasLib.AlgebraicGeometry.RingedSite.Simplicial.FiberCech
+public import ReasLib.CategoryTheory.Filtration.Complex.Convergence
+public import Mathlib.Algebra.Homology.Embedding.Connect
+public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.LowerShriek
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.CategoryTheory.Sites.Grothendieck.LowerShriek
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings.Equivalence
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings.Small
+public import Mathlib.RingTheory.Nilpotent.Defs
 
 /-!
 # Module hypercohomology spectral sequences on a fiberwise simplicial site
@@ -29,7 +43,6 @@ stage hypercohomology `H^q(C_p, K_p)`, realized as the right-derived functor of
 
 open CategoryTheory CategoryTheory.Limits Opposite Functor AlgebraicTopology
 open HomologicalComplex ComplexShape DerivedCategory RingedSite ZeroObject
-open FilteredComplex.SpectralSequence.Realization
 open scoped Simplicial
 
 noncomputable section

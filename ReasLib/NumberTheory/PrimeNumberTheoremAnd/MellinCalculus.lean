@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+-/
+
 import Architect
+import ReasLib.Analysis.MellinTransform.Bounds
 import Batteries.Tactic.Lemma
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Analysis.MellinTransform
@@ -513,61 +518,30 @@ power.]
   -/)]
 lemma MellinOfPsi {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
     (suppν : ν.support ⊆ Set.Icc (1 / 2) 2) :
-    ∃ C > 0, ∀ (σ₁ : ℝ) (_ : 0 < σ₁) (s : ℂ) (_ : σ₁ ≤ s.re) (_ : s.re ≤ 2),
+    ∃ C > 0, ∀ s : ℂ, s.re ∈ Ioc 0 2 →
     ‖𝓜 (fun x ↦ (ν x : ℂ)) s‖ ≤ C * ‖s‖⁻¹ := by
-  let f := fun (x : ℝ) ↦ ‖deriv ν x‖
-  have cont : ContinuousOn f (Icc (1 / 2) 2) :=
-    (Continuous.comp (by continuity) <| diffν.continuous_deriv (by norm_num)).continuousOn
-  obtain ⟨a, _, max⟩ := isCompact_Icc.exists_isMaxOn (f := f) (by norm_num) cont
-  let σ₂ : ℝ := 2
-  let C : ℝ := f a * 2 ^ σ₂ * (3 / 2)
-  have mainBnd : ∀ (σ₁ : ℝ), 0 < σ₁ → ∀ (s : ℂ), σ₁ ≤ s.re → s.re ≤ 2 →
-      ‖𝓜 (fun x ↦ (ν x : ℂ)) s‖ ≤ C * ‖s‖⁻¹ := by
-    intro σ₁ σ₁pos s hs₁ hs₂
-    have s_ne_zero: s ≠ 0 := fun h ↦ by linarith [zero_re ▸ h ▸ hs₁]
-    simp only [mellin, f, MellinOfPsi_aux diffν suppν s_ne_zero, norm_mul, smul_eq_mul, mul_comm]
-    gcongr
-    · simp
-    calc
-      _ ≤ ∫ (x : ℝ) in Ioi 0, ‖(deriv ν x * (x : ℂ) ^ s)‖ := ?_
-      _ = ∫ (x : ℝ) in Icc (1 / 2) 2, ‖(deriv ν x * (x : ℂ) ^ s)‖ := ?_
-      _ ≤ ‖∫ (x : ℝ) in Icc (1 / 2) 2, ‖(deriv ν x * (x : ℂ) ^ s)‖‖ :=
-          le_abs_self _
-      _ ≤ _ := ?_
-    · simp_rw [norm_integral_le_integral_norm]
-    · apply SetIntegral.integral_eq_integral_inter_of_support_subset_Icc
-      · simp only [Function.support_abs, Function.support_mul, Function.support_ofReal]
-        apply subset_trans (by apply inter_subset_left) <| Function.support_deriv_subset_Icc suppν
-      · exact (Icc_subset_Ioi_iff (by norm_num)).mpr (by norm_num)
-    · have := intervalIntegral.norm_integral_le_of_norm_le_const' (C := f a * 2 ^ σ₂)
-        (f := fun x ↦ f x * ‖(x : ℂ) ^ s‖) (a := (1 / 2 : ℝ)) ( b := 2) (by norm_num) ?_
-      · simp only [Real.norm_eq_abs, norm_real, norm_mul] at this ⊢
-        rwa [(by norm_num: |(2 : ℝ) - 1 / 2| = 3 / 2),
-            intervalIntegral.integral_of_le (by norm_num), ← integral_Icc_eq_integral_Ioc] at this
-      · intro x hx;
-        have f_bound := isMaxOn_iff.mp max x hx
-        have pow_bound : ‖(x : ℂ) ^ s‖ ≤ 2 ^ σ₂ := by
-          rw [norm_cpow_eq_rpow_re_of_pos (by linarith [mem_Icc.mp hx])]
-          have xpos : 0 ≤ x := by linarith [(mem_Icc.mp hx).1]
-          have h := rpow_le_rpow xpos (mem_Icc.mp hx).2 (by linarith : 0 ≤ s.re)
-          exact le_trans h <| rpow_le_rpow_of_exponent_le (by norm_num) hs₂
-        convert! mul_le_mul f_bound pow_bound (norm_nonneg _) ?_ using 1 <;> simp [f]
-  have Cnonneg : 0 ≤ C := by
-    have hh := mainBnd 1 (by norm_num) ((3 : ℂ) / 2) (by norm_num) (by norm_num)
-    have hhh : 0 ≤ ‖𝓜 (fun x ↦ (ν x : ℂ)) ((3 : ℂ) / 2)‖ := by positivity
-    have hhhh : 0 < ‖(3 : ℂ) / 2‖⁻¹ := by norm_num
-    have := hhh.trans hh
-    exact (mul_nonneg_iff_of_pos_right hhhh).mp this
-  by_cases CeqZero : C = 0
-  · refine ⟨1, by linarith, ?_⟩
-    intro ε εpos s hs₁ hs₂
-    have := mainBnd ε εpos s hs₁ hs₂
-    rw [CeqZero, zero_mul] at this
-    have : 0 ≤ 1 * ‖s‖⁻¹ := by positivity
-    linarith
-  · exact ⟨C, lt_of_le_of_ne Cnonneg fun a ↦ CeqZero (id (Eq.symm a)), mainBnd⟩
-
-
+  let d := fun x : ℝ ↦ Complex.ofReal (deriv ν x)
+  have hd : Function.support d ⊆ Icc (1 / 2) 2 :=
+    fun x hx ↦ Function.support_deriv_subset_Icc suppν (by simpa [d] using hx)
+  have hc : Continuous d := continuous_ofReal.comp (diffν.continuous_deriv le_rfl)
+  have hi : Integrable d :=
+    hc.integrable_of_hasCompactSupport (HasCompactSupport.of_support_subset_isCompact
+      isCompact_Icc hd)
+  let M := ∫ x in Ioi (0 : ℝ), ‖d x‖
+  have hM : 0 ≤ M := integral_nonneg fun _ ↦ norm_nonneg _
+  refine ⟨M * 4 + 1, by positivity, fun s hs ↦ ?_⟩
+  have h := norm_integral_mul_cpow_le (B := 2) hi.integrableOn hs.1.le
+    fun _ _ hz ↦ (hd hz).2
+  have hpow : (2 : ℝ) ^ s.re ≤ 4 :=
+    (Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) hs.2).trans
+      (by norm_num)
+  unfold mellin
+  simp_rw [smul_eq_mul, mul_comm _ (↑(ν _) : ℂ)]
+  rw [MellinOfPsi_aux diffν suppν (ne_zero_of_re_pos hs.1), Complex.norm_mul, norm_neg,
+    one_div, norm_inv, mul_comm]
+  exact mul_le_mul_of_nonneg_right
+    (h.trans ((mul_le_mul_of_nonneg_left hpow hM).trans (le_add_of_nonneg_right zero_le_one)))
+    (by positivity)
 
 blueprint_comment /--
 We can make a delta spike out of this bumpfunction, as follows.
@@ -1322,10 +1296,26 @@ lemma MellinOfSmooth1a {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
 
 
 
+/-- On a fixed strip the Mellin transform of the smoothed step decays as
+`1/|s|` uniformly in the smoothing width. -/
+theorem norm_mellin_smooth1_le {ν : ℝ → ℝ} (hd : ContDiff ℝ 1 ν)
+    (hs : ν.support ⊆ Icc (1 / 2) 2) (hp : ∀ x > 0, 0 ≤ ν x)
+    (hm : ∫ x in Ioi 0, ν x / x = 1) {s : ℂ} (hz : s.re ∈ Ioc 0 2)
+    {ε : ℝ} (hε : ε ∈ Ioc 0 1) :
+    ‖𝓜 (fun x ↦ (Smooth1 ν ε x : ℂ)) s‖ ≤ 4 / ‖s‖ := by
+  rw [MellinOfSmooth1a hd hs hε.1 hz.1, Complex.norm_mul, norm_inv, div_eq_inv_mul]
+  have h : (ε * s).re ∈ Ioc (0 : ℝ) 2 := by
+    simp only [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero]
+    exact ⟨mul_pos hε.1 hz.1, (mul_le_of_le_one_left hz.1.le hε.2).trans hz.2⟩
+  refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+  refine (norm_mellin_le_of_mass_one (B := 2) hp hm h.1.le (fun _ _ hx ↦ (hs hx).2)).trans ?_
+  exact (Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) h.2).trans
+    (by norm_num)
+
 @[blueprint
   (title := "MellinOfSmooth1b")
   (statement := /--
-  Given $0<\sigma_1\le\sigma_2$, for any $s$ such that $\sigma_1\le\mathcal Re(s)\le\sigma_2$,
+  For $0<\Re(s)\le 2$,
   we have
   $$\mathcal{M}(\widetilde{1_{\epsilon}})(s) = O\left(\frac{1}{\epsilon|s|^2}\right).$$
   -/)
@@ -1333,32 +1323,17 @@ lemma MellinOfSmooth1a {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
   (latexEnv := "lemma")]
 lemma MellinOfSmooth1b {ν : ℝ → ℝ} (diffν : ContDiff ℝ 1 ν)
     (suppν : ν.support ⊆ Set.Icc (1 / 2) 2) :
-    ∃ (C : ℝ) (_ : 0 < C), ∀ (σ₁ : ℝ) (_ : 0 < σ₁)
-    (s) (_ : σ₁ ≤ s.re) (_ : s.re ≤ 2) (ε : ℝ) (_ : 0 < ε) (_ : ε < 1),
+    ∃ C > 0, ∀ s : ℂ, s.re ∈ Ioc 0 2 → ∀ ε ∈ Ioo (0 : ℝ) 1,
     ‖𝓜 (fun x ↦ (Smooth1 ν ε x : ℂ)) s‖ ≤ C * (ε * ‖s‖ ^ 2)⁻¹ := by
   obtain ⟨C, Cpos, hC⟩ := MellinOfPsi diffν suppν
-  refine ⟨C, Cpos, ?_⟩
-  intro σ₁ σ₁pos s hs1 hs2 ε εpos ε_lt_one
-  rw [MellinOfSmooth1a diffν suppν εpos <| lt_of_le_of_lt' hs1 σ₁pos]
-  have hh1 : ε * σ₁ ≤ (ε * s).re := by
+  refine ⟨C, Cpos, fun s hs ε hε ↦ ?_⟩
+  have h : (ε * s).re ∈ Ioc (0 : ℝ) 2 := by
     simp only [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero]
-    nlinarith
-  have hh2 : (ε * s).re ≤ 2 := by
-    simp only [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero]
-    nlinarith
-  calc
-    ‖s⁻¹ * 𝓜 (fun x ↦ (ν x : ℂ)) (ε * s)‖ =
-        ‖s⁻¹‖ * ‖𝓜 (fun x ↦ (ν x : ℂ)) (ε * s)‖ := by simp
-    _                        ≤ ‖s⁻¹‖ * (C * (ε * ‖s‖)⁻¹) := by
-      gcongr
-      convert! hC (ε * σ₁) (by positivity) (ε * s) hh1 hh2
-      simp [abs_eq_self.mpr εpos.le]
-    _                        = C * (ε * ‖s‖ ^ 2)⁻¹ := by
-      simp only [norm_inv, mul_inv_rev]
-      ring
-
-
-
+    exact ⟨mul_pos hε.1 hs.1, (mul_le_of_le_one_left hs.1.le hε.2.le).trans hs.2⟩
+  rw [MellinOfSmooth1a diffν suppν hε.1 hs.1, Complex.norm_mul, norm_inv]
+  refine (mul_le_mul_of_nonneg_left (hC _ h) (inv_nonneg.mpr (norm_nonneg s))).trans_eq ?_
+  rw [Complex.norm_mul, norm_real, Real.norm_of_nonneg hε.1.le]
+  ring
 
 @[blueprint
   (title := "MellinOfSmooth1c")

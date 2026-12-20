@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -157,7 +158,7 @@ private lemma quadraticOverLinearPlusSquare_nonnegative
     simpa [quadraticOverLinearPlusSquare, hbranch'] using hsumE
   · by_cases hx0 : x = 0
     · simp [quadraticOverLinearPlusSquare, hx0]
-    · rw [quadraticOverLinearPlusSquare, if_neg hbranch, if_neg hx0]
+    · rw [quadraticOverLinearPlusSquare, ite_eq_right hbranch, ite_eq_right hx0]
       simp
 
 /-- The ordinary interior of the explicit domain

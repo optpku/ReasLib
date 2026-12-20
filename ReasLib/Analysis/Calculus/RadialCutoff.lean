@@ -2,12 +2,17 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
 
 module
 
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import ReasLib.Analysis.SpecialFunctions.SmoothAbs
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import ReasLib.Analysis.Calculus.ContDiff.SupportBounds
@@ -25,6 +30,105 @@ gives a compactly supported smooth cutoff at each positive radius.
 open Filter Topology
 open scoped Topology
 
+section Radial
+
+open scoped ContDiff NNReal
+
+variable {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- A smooth profile constant on a right neighborhood of zero defines a
+smooth radial map, including at its center. -/
+theorem ContDiff.comp_norm_sub_of_constant {n : WithTop ℕ∞} {f : ℝ → F}
+    (hf : ContDiff ℝ n f) (c : H) {r : ℝ} (hr : 0 < r) {v : F}
+    (h : ∀ t, 0 ≤ t → t < r → f t = v) :
+    ContDiff ℝ n (fun x => f ‖x - c‖) := by
+  rw [contDiff_iff_contDiffAt]
+  intro x
+  by_cases hx : x = c
+  · subst x
+    have hc : ContDiffAt ℝ n (fun _ : H => v) c := contDiffAt_const
+    refine hc.congr_of_eventuallyEq ?_
+    filter_upwards [Metric.ball_mem_nhds c hr] with y hy
+    exact h _ (norm_nonneg _) (by simpa only [Metric.mem_ball, dist_eq_norm] using hy)
+  · have hg : ContDiffAt ℝ n (fun y : H => ‖y - c‖) x :=
+      (contDiffAt_norm ℝ (sub_ne_zero.mpr hx)).comp x
+        (contDiffAt_id.sub contDiffAt_const)
+    exact hf.contDiffAt.comp x hg
+
+omit [InnerProductSpace ℝ H] [NormedSpace ℝ F] in
+/-- An inward distance profile preserves the Lipschitz constant. -/
+theorem LipschitzWith.comp_const_sub_norm {K : ℝ≥0} {f : ℝ → F}
+    (hf : LipschitzWith K f) (c : H) (R : ℝ) :
+    LipschitzWith K (fun x => f (R - ‖x - c‖)) := by
+  refine LipschitzWith.of_dist_le_mul fun x y =>
+    (hf.dist_le_mul _ _).trans (mul_le_mul_of_nonneg_left ?_ K.coe_nonneg)
+  rw [Real.dist_eq, sub_sub_sub_cancel_left, abs_sub_comm, dist_eq_norm]
+  simpa only [sub_sub_sub_cancel_right] using abs_norm_sub_norm_le (x - c) (y - c)
+
+/-- A smooth cutoff on any pair of concentric balls with derivative bound
+arbitrarily close to the reciprocal of the gap. The support lies strictly
+inside the outer ball. -/
+theorem SmoothCutoff.exists_contDiff_on_concentric_balls (c : H)
+    {r R δ : ℝ} (hr : 0 < r) (hδ : 0 < δ) (hgap : δ < R - r) :
+    ∃ η : H → ℝ, ContDiff ℝ ∞ η ∧ (∀ x, η x ∈ Set.Icc (0 : ℝ) 1) ∧
+      (∀ x ∈ Metric.closedBall c r, η x = 1) ∧ tsupport η ⊆ Metric.ball c R ∧
+      LipschitzWith ⟨δ⁻¹, inv_nonneg.mpr hδ.le⟩ η := by
+  let ε := (R - r - δ) / 4
+  let b := r + δ + 2 * ε
+  have he : 0 < ε := by dsimp [ε]; linarith
+  have hb : b < R := by dsimp [b, ε]; linarith
+  let f (t : ℝ) := Real.smoothClippedRamp ε δ (b - t)
+  have hf : ContDiff ℝ ∞ f :=
+    (Real.smoothClippedRamp.contDiff ε δ).comp (contDiff_const.sub contDiff_id)
+  have h1 (t : ℝ) (ht : t ≤ r) : f t = 1 :=
+    Real.smoothClippedRamp.one_of_le he hδ (by dsimp [b]; linarith)
+  refine ⟨fun x => f ‖x - c‖, hf.comp_norm_sub_of_constant c hr (v := 1)
+    (fun t _ ht => h1 t ht.le), fun x => Real.smoothClippedRamp.mem_Icc ε hδ _,
+    fun x hx => h1 _ (by simpa only [Metric.mem_closedBall, dist_eq_norm] using hx),
+    ?_, (Real.smoothClippedRamp.lipschitzWith he hδ).comp_const_sub_norm c b⟩
+  refine Set.Subset.trans (closure_minimal ?_ Metric.isClosed_closedBall)
+    (Metric.closedBall_subset_ball hb)
+  intro x hx
+  rw [Metric.mem_closedBall, dist_eq_norm]
+  exact le_of_not_gt fun h => hx
+    (Real.smoothClippedRamp.zero_of_nonpos he hδ (sub_nonpos.mpr h.le))
+
+/-- A property independent of the cutoff and a continuous bound at the limiting
+gradient constant, proved simultaneously with one family of smooth cutoffs. -/
+theorem SmoothCutoff.and_le_of_forall_contDiff_on_concentric_balls (c : H)
+    {r R : ℝ} (hr : 0 < r) (hrR : r < R) {P : Prop} {a : ℝ} {g : ℝ → ℝ}
+    (hg : ContinuousAt g (R - r)⁻¹)
+    (h : ∀ η : H → ℝ, ∀ C : ℝ, ContDiff ℝ ∞ η → (∀ x, 0 ≤ η x) →
+      (∀ x ∈ Metric.ball c r, η x = 1) → (∀ x, |η x| ≤ 1) → 0 ≤ C →
+      (∀ x, ‖fderiv ℝ η x‖ ≤ C) → tsupport η ⊆ Metric.ball c R → P ∧ a ≤ g C) :
+    P ∧ a ≤ g (R - r)⁻¹ := by
+  have hp := sub_pos.mpr hrR
+  have ht : Tendsto (fun δ : ℝ => g δ⁻¹) (𝓝[<] (R - r)) (𝓝 (g (R - r)⁻¹)) :=
+    hg.tendsto.comp ((tendsto_inv₀ hp.ne').mono_left nhdsWithin_le_nhds)
+  have hb : ∀ᶠ δ in 𝓝[<] (R - r), P ∧ a ≤ g δ⁻¹ := by
+    filter_upwards [Ioo_mem_nhdsLT hp] with δ hδ
+    obtain ⟨η, hs, he, h1, hc, hl⟩ :=
+      SmoothCutoff.exists_contDiff_on_concentric_balls c hr hδ.1 hδ.2
+    exact h η δ⁻¹ hs (fun x => (he x).1) (fun x hx => h1 x (Metric.ball_subset_closedBall hx))
+      (fun x => by rw [abs_of_nonneg (he x).1]; exact (he x).2) (inv_nonneg.mpr hδ.1.le)
+      (fun x => norm_fderiv_le_of_lipschitz (𝕜 := ℝ) (x₀ := x) hl) hc
+  exact ⟨hb.exists.choose_spec.1, ge_of_tendsto ht (hb.mono fun _ he => he.2)⟩
+
+/-- Pass a bound obtained with smooth cutoffs to the reciprocal of the
+radius gap, without a loss in the derivative constant. -/
+theorem SmoothCutoff.le_of_forall_contDiff_on_concentric_balls (c : H)
+    {r R : ℝ} (hr : 0 < r) (hrR : r < R) {a : ℝ} {g : ℝ → ℝ}
+    (hg : ContinuousAt g (R - r)⁻¹)
+    (h : ∀ η : H → ℝ, ∀ C : ℝ, ContDiff ℝ ∞ η → (∀ x, 0 ≤ η x) →
+      (∀ x ∈ Metric.ball c r, η x = 1) → (∀ x, |η x| ≤ 1) → 0 ≤ C →
+      (∀ x, ‖fderiv ℝ η x‖ ≤ C) → tsupport η ⊆ Metric.ball c R → a ≤ g C) :
+    a ≤ g (R - r)⁻¹ := by
+  exact (SmoothCutoff.and_le_of_forall_contDiff_on_concentric_balls c hr hrR
+    (P := True) hg (fun η C hs hn h1 hb hp hd ht => ⟨trivial, h η C hs hn h1 hb hp hd ht⟩)).2
+
+end Radial
+
 namespace GaussianSobolev
 
 variable {n : ℕ}
@@ -41,24 +145,13 @@ lemma smoothCutoff_eq_smoothTransition (x : ℝ) :
 
 /-- The scalar cutoff is infinitely differentiable on the real line. -/
 lemma smoothCutoff_contDiff : ContDiff ℝ (⊤ : ℕ∞) smoothCutoff := by
-  rw [contDiff_iff_contDiffAt]
-  intro x
-  have hmem : ((2 : ℝ), x) ∈ (Set.Ioi (1 : ℝ) ×ˢ (Set.univ : Set ℝ)) := by
-    refine ⟨?_, by simp⟩
-    norm_num
-  have hnhds : (Set.Ioi (1 : ℝ) ×ˢ (Set.univ : Set ℝ)) ∈ 𝓝 ((2 : ℝ), x) := by
-    have hopen : IsOpen (Set.Ioi (1 : ℝ) ×ˢ (Set.univ : Set ℝ)) :=
-      IsOpen.prod isOpen_Ioi isOpen_univ
-    exact hopen.mem_nhds hmem
-  have h_at :
-      ContDiffAt ℝ (⊤ : ℕ∞)
-        (Function.uncurry (ContDiffBumpBase.ofInnerProductSpace ℝ).toFun) ((2 : ℝ), x) :=
-    (ContDiffBumpBase.ofInnerProductSpace ℝ).smooth.contDiffAt hnhds
-  have h_comp : ContDiffAt ℝ (⊤ : ℕ∞) (fun y : ℝ => ((2 : ℝ), y)) x :=
-    (contDiffAt_const (c := (2 : ℝ))).prodMk contDiffAt_id
-  change ContDiffAt ℝ (⊤ : ℕ∞)
-    (fun y : ℝ => Function.uncurry (ContDiffBumpBase.ofInnerProductSpace ℝ).toFun ((2 : ℝ), y)) x
-  exact h_at.comp x h_comp
+  have h : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => Real.smoothTransition (2 - t)) :=
+    Real.smoothTransition.contDiff.comp (contDiff_const.sub contDiff_id)
+  simp_rw [show smoothCutoff = (fun t => Real.smoothTransition (2 - |t|)) from
+    funext smoothCutoff_eq_smoothTransition]
+  simpa only [sub_zero, Real.norm_eq_abs] using!
+    h.comp_norm_sub_of_constant (0 : ℝ) zero_lt_one (v := 1)
+      (fun t _ ht => Real.smoothTransition.one_of_one_le (by linarith : 1 ≤ 2 - t))
 
 /-- The scalar cutoff equals one on the closed unit interval `[-1, 1]`. -/
 lemma smoothCutoff_eq_one_of_le {x : ℝ} (hx : |x| ≤ 1) : smoothCutoff x = 1 := by
@@ -147,103 +240,41 @@ lemma smoothCutoffR_nonneg (R : ℝ) (x : EuclideanSpace ℝ (Fin n)) : 0 ≤ sm
 lemma smoothCutoffR_le_one (R : ℝ) (x : EuclideanSpace ℝ (Fin n)) : smoothCutoffR R x ≤ 1 :=
   smoothCutoff_le_one _
 
+theorem contDiff_smoothCutoff_norm_div {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] {R : ℝ} (hR : 0 < R) :
+    ContDiff ℝ (⊤ : ℕ∞) (fun x : H => smoothCutoff (‖x‖ / R)) := by
+  have h : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => smoothCutoff (t / R)) :=
+    smoothCutoff_contDiff.comp (contDiff_id.div_const R)
+  simpa only [sub_zero] using h.comp_norm_sub_of_constant (0 : H) hR (v := 1)
+    (fun t ht ht' => smoothCutoff_eq_one_of_le
+      (by rw [abs_of_nonneg (div_nonneg ht hR.le)]; exact (div_le_one hR).mpr ht'.le))
+
 /-- The radial cutoff at positive radius is infinitely differentiable. -/
 lemma smoothCutoffR_contDiff {R : ℝ} (hR : 0 < R) : ContDiff ℝ (⊤ : ℕ∞) (smoothCutoffR R : EuclideanSpace ℝ (Fin n) → ℝ) := by
-  rw [contDiff_iff_contDiffAt]
-  intro x
-  by_cases hx : ‖x‖ < R
-  · -- Case: ‖x‖ < R, so smoothCutoffR R is locally constant = 1
-    have h_eq : ∀ᶠ y in nhds x, smoothCutoffR R y = 1 := by
-      have hmem : Metric.ball x (R - ‖x‖) ∈ nhds x := Metric.ball_mem_nhds x (by linarith)
-      filter_upwards [hmem] with y hy
-      apply smoothCutoffR_eq_one_of_norm_le hR
-      rw [Metric.mem_ball, dist_eq_norm] at hy
-      have h2 : ‖y‖ ≤ ‖x‖ + ‖y - x‖ := by
-        calc ‖y‖ = ‖x + (y - x)‖ := by congr 1; abel
-          _ ≤ ‖x‖ + ‖y - x‖ := norm_add_le x (y - x)
-      linarith
-    have h_const : ContDiffAt ℝ (⊤ : ℕ∞) (fun _ : EuclideanSpace ℝ (Fin n) => (1 : ℝ)) x := contDiffAt_const
-    apply h_const.congr_of_eventuallyEq
-    filter_upwards [h_eq] with y hy
-    simp [hy]
-  · -- Case: ‖x‖ ≥ R, so x ≠ 0 and norm is smooth at x (EuclideanSpace has InnerProductSpace)
-    push Not at hx
-    have hx_ne : x ≠ 0 := by
-      intro h
-      rw [h, norm_zero] at hx
-      linarith
-    unfold smoothCutoffR
-    -- Compose: smoothCutoff ∘ (· / R) ∘ norm
-    -- norm is smooth at x ≠ 0 for InnerProductSpace
-    have h_norm : ContDiffAt ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin n) => ‖y‖) x := contDiffAt_norm ℝ hx_ne
-    have h_div : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t / R) := contDiff_id.div_const R
-    have h_comp1 : ContDiffAt ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin n) => ‖y‖ / R) x :=
-      h_div.contDiffAt.comp x h_norm
-    exact smoothCutoff_contDiff.contDiffAt.comp x h_comp1
+  exact contDiff_smoothCutoff_norm_div hR
 
-/-- The smooth scalar cutoff has a globally bounded derivative because it has compact support. -/
-private lemma smoothCutoff_deriv_bounded :
-    ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, ‖deriv smoothCutoff x‖ ≤ C := by
-  have hcompact : HasCompactSupport smoothCutoff := by
-    rw [hasCompactSupport_def]
-    exact isCompact_Icc.of_isClosed_subset isClosed_closure
-      ((closure_mono smoothCutoff_support).trans_eq isClosed_Icc.closure_eq)
-  obtain ⟨C, hC, hbound⟩ :=
-    hcompact.exists_norm_fderiv_le (smoothCutoff_contDiff.of_le (by simp))
-  refine ⟨C + 1, by linarith, fun x ↦ ?_⟩
-  exact (norm_deriv_eq_norm_fderiv.trans_le (hbound x)).trans (by linarith)
+/-- The same explicit Lipschitz constant works in every dimension. -/
+lemma smoothCutoffR_lipschitzWith {R : ℝ} (hR : 0 < R) :
+    LipschitzWith (2 * ⟨R⁻¹, inv_nonneg.mpr hR.le⟩)
+      (smoothCutoffR R : EuclideanSpace ℝ (Fin n) → ℝ) := by
+  have hl : LipschitzWith 2 smoothCutoff := by
+    have h := Real.smoothTransition.lipschitzWith.comp_const_sub_norm (0 : ℝ) 2
+    simpa only [sub_zero, Real.norm_eq_abs, ← smoothCutoff_eq_smoothTransition] using h
+  refine hl.comp (g := fun x => ‖x‖ / R) ?_
+  refine LipschitzWith.of_dist_le_mul fun x y => ?_
+  change dist (‖x‖ / R) (‖y‖ / R) ≤ R⁻¹ * dist x y
+  rw [Real.dist_eq, ← sub_div, abs_div, abs_of_pos hR, inv_mul_eq_div, dist_eq_norm]
+  exact div_le_div_of_nonneg_right (abs_norm_sub_norm_le x y) hR.le
 
-/-- Scaling the norm by the reciprocal of a positive radius gives a function whose Fréchet
-derivative has operator norm at most that reciprocal, by the Lipschitz bound. -/
-private lemma fderiv_norm_div_bound {R : ℝ} (hR : 0 < R) (x : EuclideanSpace ℝ (Fin n)) :
-    ‖fderiv ℝ (fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖ / R) x‖ ≤ 1 / R := by
-  have hLip :
-      LipschitzWith ⟨1 / R, by positivity⟩ (fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖ / R) :=
-    LipschitzWith.of_dist_le_mul fun y z ↦ by
-      have hnorm : dist ‖y‖ ‖z‖ ≤ dist y z := by
-        simpa using (lipschitzWith_one_norm.dist_le_mul y z)
-      change dist (‖y‖ / R) (‖z‖ / R) ≤ (1 / R) * dist y z
-      rw [Real.dist_eq] at hnorm ⊢
-      rw [← sub_div, abs_div, abs_of_pos hR, one_div_mul_eq_div]
-      exact div_le_div_of_nonneg_right hnorm hR.le
-  exact norm_fderiv_le_of_lipschitz ℝ hLip
+lemma smoothCutoffR_norm_fderiv_le {R : ℝ} (hR : 0 < R) (x : EuclideanSpace ℝ (Fin n)) :
+    ‖fderiv ℝ (smoothCutoffR R) x‖ ≤ 2 / R := by
+  simpa only [NNReal.coe_mul, NNReal.coe_ofNat, NNReal.coe_mk, div_eq_mul_inv] using!
+    norm_fderiv_le_of_lipschitz (𝕜 := ℝ) (x₀ := x) (smoothCutoffR_lipschitzWith hR)
 
-/-- The operator norm of the radial cutoff derivative is bounded by `C / R`, uniformly in
-the point and the positive radius `R`. The cutoff is locally constant inside the radius,
-and outside that region the chain rule combines the scalar bound with the scaled norm bound. -/
 lemma smoothCutoffR_fderiv_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ R : ℝ, 0 < R → ∀ x : EuclideanSpace ℝ (Fin n),
       ‖fderiv ℝ (smoothCutoffR R) x‖ ≤ C / R := by
-  obtain ⟨C, hC, hbound⟩ := smoothCutoff_deriv_bounded
-  refine ⟨C, hC, fun R hR x ↦ ?_⟩
-  by_cases hx : ‖x‖ < R
-  · have heq : smoothCutoffR R =ᶠ[𝓝 x] fun _ ↦ (1 : ℝ) := by
-      filter_upwards [Metric.ball_mem_nhds x (sub_pos.mpr hx)] with y hy
-      rw [Metric.mem_ball, dist_eq_norm] at hy
-      exact smoothCutoffR_eq_one_of_norm_le hR (by linarith [norm_le_insert' y x])
-    rw [heq.fderiv_eq (𝕜 := ℝ), fderiv_const_apply, norm_zero]
-    exact div_nonneg hC.le hR.le
-  · have hx_ne : x ≠ 0 := by
-      rintro rfl
-      exact hx (by simpa using hR)
-    have hnorm_diff : DifferentiableAt ℝ (fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖) x :=
-      (contDiffAt_norm ℝ hx_ne).differentiableAt (n := 1) (by simp)
-    have hnorm : DifferentiableAt ℝ (fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖ / R) x := by
-      simpa only [div_eq_mul_inv] using hnorm_diff.mul_const R⁻¹
-    have hscalar : DifferentiableAt ℝ smoothCutoff (‖x‖ / R) :=
-      smoothCutoff_contDiff.differentiable (by simp) _
-    have hscalar_bound : ‖fderiv ℝ smoothCutoff (‖x‖ / R)‖ ≤ C := by
-      rw [← norm_deriv_eq_norm_fderiv]
-      exact hbound (‖x‖ / R)
-    change ‖fderiv ℝ (smoothCutoff ∘ fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖ / R) x‖ ≤ C / R
-    rw [fderiv_comp x hscalar hnorm]
-    calc
-      _ ≤ ‖fderiv ℝ smoothCutoff (‖x‖ / R)‖ *
-          ‖fderiv ℝ (fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖ / R) x‖ :=
-        ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ C * (1 / R) :=
-        mul_le_mul hscalar_bound (fderiv_norm_div_bound hR x) (norm_nonneg _) hC.le
-      _ = C / R := by ring
+  exact ⟨2, by norm_num, fun _ hR => smoothCutoffR_norm_fderiv_le hR⟩
 
 /-- At positive radius `R`, the function support of the radial cutoff lies in the closed ball
 of radius `2 * R`. -/
@@ -315,52 +346,8 @@ lemma smoothCutoffRReal_le_one (R : ℝ) (x : ℝ) : smoothCutoffRReal R x ≤ 1
 /-- At positive radius, the real cutoff is infinitely differentiable. -/
 lemma smoothCutoffRReal_contDiff {R : ℝ} (hR : 0 < R) :
     ContDiff ℝ (⊤ : ℕ∞) (smoothCutoffRReal R) := by
-  rw [contDiff_iff_contDiffAt]
-  intro x
-  by_cases hx : |x| < R
-  · -- Case: |x| < R, so smoothCutoffRReal R is locally constant = 1
-    have h_eq : ∀ᶠ y in nhds x, smoothCutoffRReal R y = 1 := by
-      have hmem : Metric.ball x (R - |x|) ∈ nhds x := Metric.ball_mem_nhds x (by linarith)
-      filter_upwards [hmem] with y hy
-      apply smoothCutoffRReal_eq_one_of_abs_le hR
-      rw [Metric.mem_ball, Real.dist_eq] at hy
-      -- |y| ≤ |x| + |y - x| < |x| + (R - |x|) = R
-      have h1 : |y| ≤ |x| + |y - x| := by
-        calc |y| = |y - x + x| := by ring_nf
-          _ ≤ |y - x| + |x| := abs_add_le _ _
-          _ = |x| + |y - x| := add_comm _ _
-      linarith
-    have h_const : ContDiffAt ℝ (⊤ : ℕ∞) (fun _ : ℝ => (1 : ℝ)) x := contDiffAt_const
-    apply h_const.congr_of_eventuallyEq
-    filter_upwards [h_eq] with y hy
-    simp [hy]
-  · -- Case: |x| ≥ R, so x ≠ 0 and |·| is smooth at x
-    push Not at hx
-    have hx_ne : x ≠ 0 := by
-      intro h
-      rw [h, abs_zero] at hx
-      linarith
-    unfold smoothCutoffRReal
-    -- Compose: smoothCutoff ∘ (· / R) ∘ |·|
-    -- |·| is smooth at x ≠ 0
-    have h_abs : ContDiffAt ℝ (⊤ : ℕ∞) (fun y : ℝ => |y|) x := by
-      rcases abs_cases x with ⟨habs, hpos⟩ | ⟨habs, hneg⟩
-      · -- x ≥ 0, so x > 0 (since x ≠ 0), and |·| = id locally
-        have hpos' : 0 < x := lt_of_le_of_ne hpos (Ne.symm hx_ne)
-        have h_eq : ∀ᶠ y in nhds x, |y| = y := by
-          filter_upwards [Ioi_mem_nhds hpos'] with y hy
-          exact abs_of_pos hy
-        exact contDiffAt_id.congr_of_eventuallyEq h_eq
-      · -- x < 0, so |·| = -id locally
-        have hneg' : x < 0 := hneg
-        have h_eq : ∀ᶠ y in nhds x, |y| = -y := by
-          filter_upwards [Iio_mem_nhds hneg'] with y hy
-          exact abs_of_neg hy
-        exact contDiff_neg.contDiffAt.congr_of_eventuallyEq h_eq
-    have h_div : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => t / R) := contDiff_id.div_const R
-    have h_comp1 : ContDiffAt ℝ (⊤ : ℕ∞) (fun y : ℝ => |y| / R) x :=
-      h_div.contDiffAt.comp x h_abs
-    exact GaussianSobolev.smoothCutoff_contDiff.contDiffAt.comp x h_comp1
+  simpa only [smoothCutoffRReal, Real.norm_eq_abs] using!
+    (GaussianSobolev.contDiff_smoothCutoff_norm_div (H := ℝ) hR)
 
 /-- At positive radius `R`, the real cutoff has compact topological support
 contained in `[-2 * R, 2 * R]`. -/

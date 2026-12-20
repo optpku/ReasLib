@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -119,3 +120,51 @@ theorem Convex.exists_subseq_tendsto_weakly_mem {C : Set H}
   rcases hw with ⟨x, hxC, hwx⟩
   subst w
   exact ⟨x, hxC, φ, hφ, hφw⟩
+
+/-- A closed convex relation with Hilbert-space values passes to limits of the
+first coordinate under convergent upper bounds on the norms of the second.
+This applies in particular to graphs of closed, possibly unbounded operators. -/
+theorem Convex.exists_snd_of_tendsto_of_norm_le
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {S : Set (X × H)}
+    (hconv : Convex ℝ S) (hclosed : IsClosed S)
+    {x : ℕ → X} {x₀ : X} {y : ℕ → H} {b : ℕ → ℝ} {b₀ : ℝ}
+    (hxy : ∀ n, (x n, y n) ∈ S)
+    (hx : Tendsto x atTop (nhds x₀)) (hb : Tendsto b atTop (nhds b₀))
+    (hle : ∀ n, ‖y n‖ ≤ b n) :
+    ∃ y₀ : H, (x₀, y₀) ∈ S ∧ ‖y₀‖ ≤ b₀ := by
+  obtain ⟨R, hR⟩ := hb.bddAbove_range
+  obtain ⟨y₀, -, φ, hφ, hy⟩ := (convex_closedBall (0 : H) R).exists_subseq_tendsto_weakly_mem
+    (Metric.isBounded_closedBall) Metric.isClosed_closedBall y (fun n => by
+      rw [Metric.mem_closedBall, dist_zero_right]
+      exact (hle n).trans (hR (Set.mem_range_self n)))
+  refine ⟨y₀, ?_, ?_⟩
+  · let L := toWeakSpace ℝ (X × H)
+    have hcs : IsClosed (L '' S) := by
+      rw [← closure_eq_iff_isClosed]
+      simpa [L, hclosed.closure_eq] using (hconv.toWeakSpace_closure ℝ).symm
+    have h₁ := (((toWeakSpaceCLM ℝ (X × H)).comp (ContinuousLinearMap.inl ℝ X H)).continuous.tendsto
+      x₀).comp (hx.comp hφ.tendsto_atTop)
+    have h₂ := ((WeakSpace.map (ContinuousLinearMap.inr ℝ X H)).continuous.tendsto _).comp hy
+    have he (a : X) (z : H) :
+        L (a, 0) + L (0, z) = L (a, z) := by rw [← map_add]; simp
+    have ht := h₁.add h₂
+    change Tendsto (fun n => L (x (φ n), 0) + L (0, y (φ n))) atTop
+      (nhds (L (x₀, 0) + L (0, y₀))) at ht
+    simp only [he] at ht
+    have hm := hcs.mem_of_tendsto ht (Eventually.of_forall fun n =>
+      Set.mem_image_of_mem L (hxy (φ n)))
+    obtain ⟨w, hw, he⟩ := hm
+    exact L.injective he ▸ hw
+  · refine le_of_forall_gt fun t ht => ?_
+    obtain ⟨r, hr, hrt⟩ := exists_between ht
+    have hcs := (isClosed_iff_weak_image_isClosed_of_convex
+      (convex_closedBall (0 : H) r)).mp Metric.isClosed_closedBall
+    have hmem := hcs.mem_of_tendsto hy (by
+      filter_upwards [(hb.comp hφ.tendsto_atTop).eventually (gt_mem_nhds hr)] with n hn
+      apply Set.mem_image_of_mem
+      rw [Metric.mem_closedBall, dist_zero_right]
+      exact (hle (φ n)).trans (le_of_lt hn))
+    obtain ⟨z, hz, he⟩ := hmem
+    have he' : z = y₀ := (toWeakSpace ℝ H).injective he
+    rw [he', Metric.mem_closedBall, dist_zero_right] at hz
+    exact hz.trans_lt hrt

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -154,11 +155,11 @@ theorem sum_flipNeighbors {n : ℕ} {α : Type*} [AddCommMonoid α]
       symm
       apply Finset.sum_subset (Finset.subset_univ s)
       intro y _ hy
-      exact if_neg (fun h ↦ hy ((hmem y).mpr h))
+      exact ite_eq_right (fun h ↦ hy ((hmem y).mpr h))
     _ = ∑ y ∈ s, F y := by
       apply Finset.sum_congr rfl
       intro y hy
-      exact if_pos ((hmem y).mp hy)
+      exact ite_eq_left ((hmem y).mp hy)
     _ = ∑ i : Fin n, F (flipAt x i) := by
       dsimp [s]
       rw [Finset.sum_image]

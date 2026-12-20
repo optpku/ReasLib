@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -10,12 +17,10 @@ public import ReasLib.CategoryTheory.Homology.SpectralSequence.PositivePage
 public import ReasLib.CategoryTheory.Homology.PageTower
 public import ReasLib.CategoryTheory.Homology.ShortComplex.Cycles
 
-/-!
-# Page Filtrations of Spectral Sequences
+/-! # Cycles, boundaries and the transition on a positive page
 
-Each graded entry of a spectral sequence determines a `HomologyPageTower`.  The cycle and
-boundary filtrations, page quotients, and infinity page in this module are the graded-entry
-specializations of the neutral tower API.
+The local cycles and boundaries live in the current page. The descending cycles and
+ascending boundaries of `SpectralSequence.Tower` live in the first page.
 -/
 
 @[expose] public section
@@ -59,51 +64,6 @@ noncomputable def cyclesToNext
     (PositivePage.homologyIso E pq r).hom
 
 end PositivePage
-
-namespace HomologyTower
-
-namespace Map
-
-end Map
-
-section Functor
-
-namespace Functor
-
-end Functor
-
-end Functor
-
-end HomologyTower
-
-namespace Cycle
-
-end Cycle
-
-namespace Boundary
-
-end Boundary
-
-section Infinity
-
-variable [LocallySmall.{v} C] [WellPowered.{v} C]
-  [HasWidePullbacks.{v} C] [HasCoproducts.{v} C]
-
-namespace InfinityPage
-
-end InfinityPage
-
-namespace InfinityPage
-
-end InfinityPage
-
-end Infinity
-
-/-- A spectral sequence degenerates at `E_r` when every differential on page `r` and later
-pages vanishes. -/
-@[stacks 011O]
-def degeneratesAt (E : SpectralSequence C c 1) (r : ℕ+) : Prop :=
-  ∀ (pq : κ) (s : ℕ+), r ≤ s → (E.positivePage s).dFrom pq = 0
 
 end SpectralSequence
 end CategoryTheory

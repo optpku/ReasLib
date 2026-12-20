@@ -1,6 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TimeDerivatives.MixedConvergence
-
 
 set_option autoImplicit false
 noncomputable section
@@ -18,69 +23,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M]
 
 private local instance ordinaryConvergenceC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
-omit [BoundarylessManifold I M] in
-theorem mixed_curvature_components_contDiffOn_on_Ioc {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    {a b t : ℝ} (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
-    (ht : t ∈ Ioc a b) (p q : ℕ) (x₀ : M) {W : Set E}
-    (hWt : W ⊆ (extChartAt I x₀).target)
-    (slots : Fin (4 + p) → CoordinateIdx (𝕜 := ℝ) E) :
-    ContDiffOn ℝ ∞ (fun y => mixedCurvatureTensor S p q t ((extChartAt I x₀).symm y)
-      (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y))) W := by
-  obtain ⟨A, hA⟩ := exists_curvature_polynomial_field S (p + 2 * q) (4 + p) t
-    (mixedJetPolynomial (Module.finrank ℝ E) p q) (fun x => mixedCurvatureTensor S p q t x)
-    (fun x basis slots => (mixed_curvature_polynomial_on_Ioc S hS hcarrier hregular ht p q x basis).2 slots)
-  apply (tensor_field_chart_components_contDiffOn A x₀ hWt slots).congr
-  intro y _hy
-  rw [hA]
-
-theorem mixed_curvature_components_mapCInf_of_gram_on_closed_interval {D D₀ : RealTimeInterval}
-    (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
-    (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
-    {a b a₀ b₀ : ℝ} (hcarrier : D.carrier = Icc a b) (hregular : Ioo a b ⊆ D.regular)
-    (hcarrier₀ : D₀.carrier = Icc a₀ b₀) (hregular₀ : Ioo a₀ b₀ ⊆ D₀.regular)
-    (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ Ioc a b) (t₀ : ℝ) (ht₀ : t₀ ∈ Ioc a₀ b₀) (x₀ : M)
-    {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I x₀).target)
-    (hgram : ∀ i j : CoordinateIdx (𝕜 := ℝ) E, MapCInfConvergenceOnCompacts W
-      (fun n => chartGramOnE (I := I) ((S n).base.metric (τ n)) x₀ i j)
-      (chartGramOnE (I := I) (S₀.base.metric t₀) x₀ i j)) (p q : ℕ)
-    (slots : Fin (4 + p) → CoordinateIdx (𝕜 := ℝ) E) :
-    MapCInfConvergenceOnCompacts W
-      (fun n y => mixedCurvatureTensor (S n) p q (τ n) ((extChartAt I x₀).symm y)
-        (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y)))
-      (fun y => mixedCurvatureTensor S₀ p q t₀ ((extChartAt I x₀).symm y)
-        (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y))) := by
-  classical
-  let P := mixedJetPolynomial (Module.finrank ℝ E) p
-  have hpoly := curvature_jet_polynomial_mapCInf_of_gram S S₀ τ t₀ x₀ hW hWt hgram
-    (p + 2 * q) (P q slots)
-  have hcomp {D' : RealTimeInterval} (T : SolutionOn (I := I) (M := M) D')
-      (hT : IsSolutionOn T) {a c s : ℝ}
-      (hcar : D'.carrier = Icc a c) (hreg : Ioo a c ⊆ D'.regular) (hs : s ∈ Ioc a c)
-      (y : E) (hy : y ∈ W) :
-      mixedCurvatureTensor T p q s ((extChartAt I x₀).symm y)
-        (fun j => chartBasisVecFiber (I := I) x₀ (slots j) ((extChartAt I x₀).symm y)) =
-      MvPolynomial.eval (chartCurvatureJetPolynomialValues T (p + 2 * q) s x₀ y) (P q slots) := by
-    have hb : (extChartAt I x₀).symm y ∈
-        (trivializationAt E (TangentSpace I) x₀).baseSet := by
-      rw [trivializationAt_baseSet_eq_chartAt_source]
-      have hh := (extChartAt I x₀).map_target (hWt hy)
-      rwa [extChartAt_source_eq_chartAt_source (I := I)] at hh
-    have hh := (mixed_curvature_polynomial_on_Ioc T hT hcar hreg hs p q
-      ((extChartAt I x₀).symm y) (chartBasisFamily (I := I) x₀ hb)).2 slots
-    rw [curvatureJetPolynomialValues_eq_chart T (p + 2 * q) s x₀ hb] at hh
-    simpa only [component0S_apply, chartBasisFamily_apply] using hh
-  exact hpoly.congr hW
-    (fun n y hy => hcomp (S n) (hS n) hcarrier hregular (hτ n) y hy)
-    (fun y hy => hcomp S₀ hS₀ hcarrier₀ hregular₀ ht₀ y hy)
-
-
-omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ordinary_metric_time_jet_components_contDiffOn {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -96,8 +43,8 @@ theorem ordinary_metric_time_jet_components_contDiffOn {D : RealTimeInterval}
   intro y _hy
   rw [(hB q t ht ((extChartAt I x₀).symm y)).1]
 
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [CompleteSpace E] in
 private theorem ordinary_metric_time_jet_components_mapCInf_of_jets {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D)
     (S₀ : SolutionOn (I := I) (M := M) D₀)
@@ -237,14 +184,17 @@ theorem ordinary_metric_time_jet_components_mapCInf_of_gram {D D₀ : RealTimeIn
   · intro q x basis slots
     exact ordinary_metric_time_jet_component_eq_polynomial S₀ hS₀ hcarrier₀ hregular₀ ht₀ x basis q slots
   · intro r slots
-    exact mixed_curvature_components_mapCInf_of_gram S hS S₀ hS₀
-      hcarrier hregular hcarrier₀ hregular₀ τ hτ t₀ ht₀ x₀ hW hWt hgram 0 r slots
+    exact mixed_curvature_components_mapCInf_of_gram S hS S₀ hS₀ τ
+      (fun n => RealTimeInterval.Iic_subset_regularWithTerminal hcarrier hregular (hτ n))
+      t₀ (RealTimeInterval.Iic_subset_regularWithTerminal hcarrier₀ hregular₀ ht₀)
+      x₀ hW hWt hgram 0 r slots
   · intro n r slots
-    exact mixed_curvature_components_contDiffOn (S n) (hS n) hcarrier hregular (hτ n) 0 r x₀ hWt slots
+    exact mixed_curvature_components_contDiffOn (S n) (hS n)
+      (RealTimeInterval.Iic_subset_regularWithTerminal hcarrier hregular (hτ n)) 0 r x₀ hWt slots
   · intro r slots
-    exact mixed_curvature_components_contDiffOn S₀ hS₀ hcarrier₀ hregular₀ ht₀ 0 r x₀ hWt slots
+    exact mixed_curvature_components_contDiffOn S₀ hS₀
+      (RealTimeInterval.Iic_subset_regularWithTerminal hcarrier₀ hregular₀ ht₀) 0 r x₀ hWt slots
 
-omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem ordinary_metric_time_jet_components_contDiffOn_of_closed_interval {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -261,7 +211,7 @@ theorem ordinary_metric_time_jet_components_contDiffOn_of_closed_interval {D : R
   intro y _hy
   rw [(hB q t ht ((extChartAt I x₀).symm y)).1]
 
-
+omit [NeZero (Module.finrank ℝ E)] in
 theorem ordinary_metric_time_jet_components_mapCInf_of_gram_on_closed_interval {D D₀ : RealTimeInterval}
     (S : ℕ → SolutionOn (I := I) (M := M) D) (hS : ∀ n, IsSolutionOn (S n))
     (S₀ : SolutionOn (I := I) (M := M) D₀) (hS₀ : IsSolutionOn S₀)
@@ -291,15 +241,18 @@ theorem ordinary_metric_time_jet_components_mapCInf_of_gram_on_closed_interval {
     exact ordinary_metric_time_jet_component_eq_polynomial_on_closed_interval
       S₀ hS₀ hac₀ hcb₀ hcarrier₀ hregular₀ ht₀ x basis q slots
   · intro r slots
-    exact mixed_curvature_components_mapCInf_of_gram_on_closed_interval S hS S₀ hS₀
-      hcarrier hregular hcarrier₀ hregular₀ τ
-      (fun n => ⟨hac.trans_le (hτ n).1, (hτ n).2⟩) t₀ ⟨hac₀.trans_le ht₀.1, ht₀.2⟩
-      x₀ hW hWt hgram 0 r slots
+    exact mixed_curvature_components_mapCInf_of_gram S hS S₀ hS₀ τ
+      (fun n => RealTimeInterval.Ioc_subset_regularWithTerminal hcarrier hregular
+        ⟨hac.trans_le (hτ n).1, (hτ n).2⟩)
+      t₀ (RealTimeInterval.Ioc_subset_regularWithTerminal hcarrier₀ hregular₀
+        ⟨hac₀.trans_le ht₀.1, ht₀.2⟩) x₀ hW hWt hgram 0 r slots
   · intro n r slots
-    exact mixed_curvature_components_contDiffOn_on_Ioc (S n) (hS n) hcarrier hregular
-      ⟨hac.trans_le (hτ n).1, (hτ n).2⟩ 0 r x₀ hWt slots
+    exact mixed_curvature_components_contDiffOn (S n) (hS n)
+      (RealTimeInterval.Ioc_subset_regularWithTerminal hcarrier hregular
+        ⟨hac.trans_le (hτ n).1, (hτ n).2⟩) 0 r x₀ hWt slots
   · intro r slots
-    exact mixed_curvature_components_contDiffOn_on_Ioc S₀ hS₀ hcarrier₀ hregular₀
-      ⟨hac₀.trans_le ht₀.1, ht₀.2⟩ 0 r x₀ hWt slots
+    exact mixed_curvature_components_contDiffOn S₀ hS₀
+      (RealTimeInterval.Ioc_subset_regularWithTerminal hcarrier₀ hregular₀
+        ⟨hac₀.trans_le ht₀.1, ht₀.2⟩) 0 r x₀ hWt slots
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

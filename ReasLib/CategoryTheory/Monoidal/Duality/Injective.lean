@@ -2,12 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
-public import ReasLib.CategoryTheory.Adjunction.Abelian
+public import Mathlib.CategoryTheory.Preadditive.Injective.Preserves
+public import Mathlib.CategoryTheory.Abelian.SerreClass.Localization
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
 public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
 import Mathlib.Tactic.CrossRefAttribute
 

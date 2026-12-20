@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Strong
 
 noncomputable section
@@ -42,7 +48,7 @@ theorem strongSolutionAt_smooth_representatives_satisfy_heat_equation
       smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) u_smooth⟩
   have hu_h_eq : u_h = u_smooth_h := by
     apply Subtype.ext
-    apply H1ComplToLp_injective_on_laplacianDomain (I := I) (M := M) g
+    apply H1ComplToLp_injective (I := I) (M := M) g
     rw [hu_h, ← hu, H1ComplToLp_smoothToH1Compl]
   have hderiv_eq :
       smoothToLp (I := I) (M := M) g du_smooth =

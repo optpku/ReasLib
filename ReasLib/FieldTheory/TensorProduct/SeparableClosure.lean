@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,7 @@ public import Mathlib.FieldTheory.Galois.Profinite
 public import Mathlib.FieldTheory.IsSepClosed
 public import Mathlib.RingTheory.Invariant.Profinite
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.FieldTheory.TensorProduct.Galois
+public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 
 /-!
@@ -62,6 +63,7 @@ open scoped Algebra.TensorProduct.SeparableClosure.Galois
 variable {k : Type u} {K : Type v}
 variable [Field k] [Field K] [Algebra k K]
 
+#guard_msgs(drop info) in
 #synth Algebra K (SeparableClosure k ⊗[k] K)
 
 end

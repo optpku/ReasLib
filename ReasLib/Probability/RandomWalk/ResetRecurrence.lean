@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -518,7 +519,7 @@ theorem resetWalk_isRecurrentMarkovChain_iff_not_summable_one_sub
         · intro hω
           by_contra htop
           have hfinite : ((iteratedEntranceTime X 0 1 ω).toNat : ℕ∞) = iteratedEntranceTime X 0 1 ω :=
-            (ENat.coe_toNat_eq_self).2 htop
+            (ENat.natCast_toNat_eq_self).2 htop
           have hlt : ((iteratedEntranceTime X 0 1 ω).toNat : ℕ∞) < iteratedEntranceTime X 0 1 ω := by
             simpa [tailEvent] using Set.mem_iInter.1 hω (iteratedEntranceTime X 0 1 ω).toNat
           rw [← hfinite] at hlt

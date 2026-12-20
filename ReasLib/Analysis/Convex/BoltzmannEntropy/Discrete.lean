@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -58,14 +59,14 @@ theorem discreteEntropy_eq_if_nonneg (N : ℕ) (x : Fin N → ℝ) :
     (discreteEntropy N x : EReal) =
       if ∀ i, 0 ≤ x i then ((∑ i, (x i * Real.log (x i) - x i) : ℝ) : EReal) else ⊤ := by
   by_cases hnonneg : ∀ i, 0 ≤ x i
-  · rw [if_pos hnonneg, discreteEntropy_apply]
+  · rw [ite_eq_left hnonneg, discreteEntropy_apply]
     calc
       ∑ i, (boltzmannEntropy (x i) : EReal)
           = ∑ i, ((x i * Real.log (x i) - x i : ℝ) : EReal) :=
             Finset.sum_congr rfl (fun i _ ↦ boltzmannEntropy_apply_of_nonneg (hnonneg i))
       _ = ((∑ i, (x i * Real.log (x i) - x i) : ℝ) : EReal) :=
         ereal_sum_coe Finset.univ (fun i : Fin N ↦ x i * Real.log (x i) - x i)
-  · rw [if_neg hnonneg, discreteEntropy_apply]
+  · rw [ite_eq_right hnonneg, discreteEntropy_apply]
     obtain ⟨i, hi⟩ := not_forall.mp hnonneg
     exact EReal.finset_sum_eq_top_of_mem_eq_top Finset.univ
       (fun j : Fin N ↦ boltzmannEntropy (x j)) (Finset.mem_univ i)

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Real.FiniteSum
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.SecondOrderPerIndex
 
 noncomputable section
@@ -41,7 +48,7 @@ private theorem sumPairLe (f : ℕ → ℝ) (hf : ∀ i, 0 ≤ f i) (a b : ℕ) 
     linarith only [hf a]
   · exact le_of_eq (Finset.sum_pair hab)
 
-private theorem a1Term0Background (hDim : Module.finrank ℝ E = 3)
+private theorem zeroOrderJetBound (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
     ∃ C K : ℕ → ℝ, (∀ q, 0 ≤ C q) ∧ (∀ i, 0 ≤ K i) ∧
       ∀ (T : SmoothCcTensor g 0 2)
@@ -96,10 +103,10 @@ private theorem a1Term0Background (hDim : Module.finrank ℝ E = 3)
   have hSp_nn : ∀ i : ℕ, (0 : ℝ) ≤
       ∑ p ∈ Finset.range 3, (K0t (i + p) + K2t (i + p)) := fun i =>
     Finset.sum_nonneg (fun p _ => add_nonneg (hK0_nn _) (hK2_nn _))
-  refine ⟨fun q => operatorFieldApplicationGdiag (E := E) q * (1 + (Cd0 ^ 2 + Cd1 ^ 2)),
+  refine ⟨fun q => diagonalGridGrowthFactor (E := E) q * (1 + (Cd0 ^ 2 + Cd1 ^ 2)),
     fun i => Cs i ^ 2 * (∑ p ∈ Finset.range 3, (K0t (i + p) + K2t (i + p))) +
       (K0t i + K2t i),
-    fun q => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) q) (by positivity),
+    fun q => mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) q) (by positivity),
     fun i => by
       have h1 : (0 : ℝ) ≤ Cs i ^ 2 *
           ∑ p ∈ Finset.range 3, (K0t (i + p) + K2t (i + p)) :=
@@ -142,8 +149,7 @@ private theorem a1Term0Background (hDim : Module.finrank ℝ E = 3)
       ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) ≤ J 4 := by
     refine le_trans (le_of_eq ?_) (iteratedCovGradWinShift (I := I) (M := M) g 0 2 1 2 T)
     exact Finset.sum_congr rfl (fun l _ => by
-      rw [DifferentialGeometry.Integral.Connection.iteratedCovGrad_norm_comp
-        (I := I) (M := M) g 0 2 1 l T])
+      rw [Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 1 l T])
   have hcoeff : ∀ i : ℕ,
       ‖iteratedCovGrad (I := I) g 2 2 i A.zeroOrderCoefficient‖ ^ 2 ≤
         (K0t i + K2t i) * (1 + J 4) * (1 + J (i + 2)) := by
@@ -173,8 +179,7 @@ private theorem a1Term0Background (hDim : Module.finrank ℝ E = 3)
           (K0t (i + p) + K2t (i + p)) * ((1 + J 4) * (1 + J (i + 4))) := by
       intro p hp
       rw [Finset.mem_range] at hp
-      rw [DifferentialGeometry.Integral.Connection.iteratedCovGrad_norm_comp
-        (I := I) (M := M) g 2 2 i p A.zeroOrderCoefficient]
+      rw [Analysis.Sobolev.norm_iteratedCovGrad_comp g 2 2 i p A.zeroOrderCoefficient]
       refine (hcoeff (i + p)).trans ?_
       have hmono : 1 + J (i + p + 2) ≤ 1 + J (i + 4) := by
         have h := hJ_mono (a := i + p + 2) (b := i + 4) (by omega)
@@ -346,10 +351,10 @@ private theorem a1Term0Background (hDim : Module.finrank ℝ E = 3)
             (K q * (1 + J 4) * (1 + J (q + 2)) * J 3) := by ring
   refine le_trans (mul_le_mul_of_nonneg_left
     (add_le_add hSum (hPair.trans (add_le_add hMid hTop)))
-    (operatorFieldApplicationGdiag_nonneg (E := E) q)) (le_of_eq ?_)
+    (diagonalGridGrowthFactor_nonneg (E := E) q)) (le_of_eq ?_)
   ring
 
-private theorem a1Term1Background (hDim : Module.finrank ℝ E = 3)
+private theorem firstOrderJetBound (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
     ∃ C K : ℕ → ℝ, (∀ q, 0 ≤ C q) ∧ (∀ i, 0 ≤ K i) ∧
       ∀ (T : SmoothCcTensor g 0 2)
@@ -389,9 +394,9 @@ private theorem a1Term1Background (hDim : Module.finrank ℝ E = 3)
   have hwin : Module.finrank ℝ E / 2 + 2 = 3 := by rw [hDim]
   have hSp_nn : ∀ i : ℕ, (0 : ℝ) ≤ ∑ p ∈ Finset.range 3, Kc (i + p) := fun i =>
     Finset.sum_nonneg (fun p _ => hKc_nn _)
-  refine ⟨fun q => operatorFieldApplicationGdiag (E := E) q * (1 + Cd ^ 2),
+  refine ⟨fun q => diagonalGridGrowthFactor (E := E) q * (1 + Cd ^ 2),
     fun i => Cs i ^ 2 * (∑ p ∈ Finset.range 3, Kc (i + p)) + Kc i,
-    fun q => mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) q) (by positivity),
+    fun q => mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) q) (by positivity),
     fun i => by
       have h1 : (0 : ℝ) ≤ Cs i ^ 2 * ∑ p ∈ Finset.range 3, Kc (i + p) :=
         mul_nonneg (sq_nonneg _) (hSp_nn i)
@@ -444,8 +449,7 @@ private theorem a1Term1Background (hDim : Module.finrank ℝ E = 3)
           Kc (i + p) * (1 + J (i + 4)) := by
       intro p hp
       rw [Finset.mem_range] at hp
-      rw [DifferentialGeometry.Integral.Connection.iteratedCovGrad_norm_comp
-        (I := I) (M := M) g 3 2 i p A.firstOrderCoefficient]
+      rw [Analysis.Sobolev.norm_iteratedCovGrad_comp g 3 2 i p A.firstOrderCoefficient]
       refine (hcoeff (i + p)).trans ?_
       refine mul_le_mul_of_nonneg_left ?_ (hKc_nn _)
       have h := hJ_mono (a := i + p + 2) (b := i + 4) (by omega)
@@ -540,7 +544,7 @@ private theorem a1Term1Background (hDim : Module.finrank ℝ E = 3)
           nlinarith only [hnn, sq_nonneg Cd]
       _ = (1 + Cd ^ 2) * (K q * (1 + J (q + 2)) * J 4) := by ring
   refine le_trans (mul_le_mul_of_nonneg_left (add_le_add hSum hTop)
-    (operatorFieldApplicationGdiag_nonneg (E := E) q)) (le_of_eq ?_)
+    (diagonalGridGrowthFactor_nonneg (E := E) q)) (le_of_eq ?_)
   ring
 
 private theorem sqAddLe {a b s : ℝ} (h0 : 0 ≤ s) (h : s ≤ a + b) :
@@ -552,7 +556,7 @@ private theorem combine2 {a b c d u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v)
     2 * a + 2 * b ≤ 2 * (c + d) * (u + v) := by
   nlinarith [mul_nonneg hc hv, mul_nonneg hd hu]
 
-theorem firstOrderAction_perIndex_jet_bound_background (hDim : Module.finrank ℝ E = 3)
+theorem firstOrderAction_perIndex_jet_bound (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
     ∃ Cq K0 K1 : ℕ → ℝ, (∀ q, 0 ≤ Cq q) ∧ (∀ i, 0 ≤ K0 i) ∧ (∀ i, 0 ≤ K1 i) ∧
       ∀ (T : SmoothCcTensor g 0 2)
@@ -603,9 +607,9 @@ theorem firstOrderAction_perIndex_jet_bound_background (hDim : Module.finrank �
                     ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2))) := by
   classical
   obtain ⟨C0, K0, hC0_nn, hK0_nn, harm0⟩ :=
-    a1Term0Background (I := I) (M := M) hDim g g_bg
+    zeroOrderJetBound (I := I) (M := M) hDim g g_bg
   obtain ⟨C1, K1, hC1_nn, hK1_nn, harm1⟩ :=
-    a1Term1Background (I := I) (M := M) hDim g g_bg
+    firstOrderJetBound (I := I) (M := M) hDim g g_bg
   refine ⟨fun q => 2 * (C0 q + C1 q), K0, K1,
     fun q => by linarith only [hC0_nn q, hC1_nn q], hK0_nn, hK1_nn, ?_⟩
   intro T hT δ hδ0 hδ_le hδg hδZ q
@@ -638,57 +642,6 @@ theorem firstOrderAction_perIndex_jet_bound_background (hDim : Module.finrank �
     · exact mul_nonneg (mul_nonneg (hK1_nn q)
         (by linarith only [hJ_nn (q + 2)])) (hJ_nn _)
 
-theorem firstOrderAction_perIndex_jet_bound (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ Cq K0 K1 : ℕ → ℝ, (∀ q, 0 ≤ Cq q) ∧ (∀ i, 0 ≤ K0 i) ∧ (∀ i, 0 ≤ K1 i) ∧
-      ∀ (T : SmoothCcTensor g 0 2)
-        (hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
-        (hδg : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g
-            (0 : SmoothCcTensor g 0 2)) δ)
-        (q : ℕ),
-        ‖iteratedCovGrad (I := I) g 0 2 q
-            ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-              (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).firstOrderAction
-                (I := I) (M := M) T)‖ ^ 2 ≤
-          Cq q * ((∑ i ∈ Finset.range (q - 1), K0 i *
-                  (1 + ∑ j ∈ Finset.range 4,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
-                  (1 + ∑ j ∈ Finset.range (i + 4),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
-                  (∑ j ∈ Finset.range (q - i + 1),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
-                K0 (q - 1) *
-                  (1 + ∑ j ∈ Finset.range 4,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
-                  (1 + ∑ j ∈ Finset.range (q - 1 + 2),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
-                  (∑ j ∈ Finset.range 4,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
-                K0 q *
-                  (1 + ∑ j ∈ Finset.range 4,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
-                  (1 + ∑ j ∈ Finset.range (q + 2),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
-                  (∑ j ∈ Finset.range 3,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) +
-            (∑ i ∈ Finset.range q, K1 i *
-                  (1 + ∑ j ∈ Finset.range (i + 4),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
-                  (∑ j ∈ Finset.range (q - i + 2),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
-                K1 q *
-                  (1 + ∑ j ∈ Finset.range (q + 2),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
-                  (∑ j ∈ Finset.range 4,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2))) :=
-  firstOrderAction_perIndex_jet_bound_background (I := I) (M := M) hDim g g
-
 private theorem sqrtOnePlus (x : ℝ) (hx : 0 ≤ x) :
     Real.sqrt (1 + x) ≤ 1 + Real.sqrt x := by
   have hle : (1 : ℝ) + x ≤ (1 + Real.sqrt x) ^ 2 := by
@@ -698,7 +651,7 @@ private theorem sqrtOnePlus (x : ℝ) (hx : 0 ≤ x) :
         Real.sqrt_le_sqrt hle
     _ = 1 + Real.sqrt x := Real.sqrt_sq (by positivity)
 
-theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank ℝ E = 3)
+theorem firstOrderAction_perIndex_linear_bound (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
     ∃ Cq K0 K1 : ℕ → ℝ, (∀ q, 0 ≤ Cq q) ∧ (∀ i, 0 ≤ K0 i) ∧ (∀ i, 0 ≤ K1 i) ∧
       ∀ (T : SmoothCcTensor g 0 2)
@@ -749,7 +702,7 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
                     ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2))) := by
   classical
   obtain ⟨Cq, K0, K1, hCq_nn, hK0_nn, hK1_nn, hsq⟩ :=
-    firstOrderAction_perIndex_jet_bound_background (I := I) (M := M) hDim g g_bg
+    firstOrderAction_perIndex_jet_bound (I := I) (M := M) hDim g g_bg
   refine ⟨fun q => Real.sqrt (Cq q), fun i => Real.sqrt (K0 i),
     fun i => Real.sqrt (K1 i), fun q => Real.sqrt_nonneg _,
     fun i => Real.sqrt_nonneg _, fun i => Real.sqrt_nonneg _, ?_⟩
@@ -813,12 +766,12 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
     exact hs
   refine hroot.trans ?_
   refine mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _)
-  refine le_trans (sqrtAdd2 _ _ hA0_nn hA1_nn) ?_
+  refine le_trans (Real.sqrt_add_le_add_sqrt _ _ hA0_nn hA1_nn) ?_
   refine add_le_add ?_ ?_
-  · refine le_trans (sqrtAdd2 _ _ hSM0_nn htop0) ?_
-    refine add_le_add (le_trans (sqrtAdd2 _ _ hS0_nn hmid0) ?_) ?_
+  · refine le_trans (Real.sqrt_add_le_add_sqrt _ _ hSM0_nn htop0) ?_
+    refine add_le_add (le_trans (Real.sqrt_add_le_add_sqrt _ _ hS0_nn hmid0) ?_) ?_
     · refine add_le_add ?_ ?_
-      · refine le_trans (sqrtFinSum (Finset.range (q - 1)) _ hterm0) ?_
+      · refine le_trans (Real.sqrt_sum_le_sum_sqrt (Finset.range (q - 1)) _ (fun i _ => hterm0 i)) ?_
         refine Finset.sum_le_sum (fun i _ => ?_)
         have h1 : Real.sqrt (K0 i * (1 + J 4) * (1 + J (i + 4)) *
               J (q - i + 1)) =
@@ -871,9 +824,9 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
           (Real.sqrt_nonneg _)
       · exact mul_nonneg (Real.sqrt_nonneg _)
           (by linarith only [Real.sqrt_nonneg (J 4)])
-  · refine le_trans (sqrtAdd2 _ _ hS1_nn htop1) ?_
+  · refine le_trans (Real.sqrt_add_le_add_sqrt _ _ hS1_nn htop1) ?_
     refine add_le_add ?_ ?_
-    · refine le_trans (sqrtFinSum (Finset.range q) _ hterm1) ?_
+    · refine le_trans (Real.sqrt_sum_le_sum_sqrt (Finset.range q) _ (fun i _ => hterm1 i)) ?_
       refine Finset.sum_le_sum (fun i _ => ?_)
       have h1 : Real.sqrt (K1 i * (1 + J (i + 4)) * J (q - i + 2)) =
           Real.sqrt (K1 i) * Real.sqrt (1 + J (i + 4)) *
@@ -893,57 +846,6 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
       refine mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _)
       exact mul_le_mul_of_nonneg_left (sqrtOnePlus _ (hJ_nn (q + 2)))
         (Real.sqrt_nonneg _)
-
-theorem firstOrderAction_perIndex_linear_bound (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ Cq K0 K1 : ℕ → ℝ, (∀ q, 0 ≤ Cq q) ∧ (∀ i, 0 ≤ K0 i) ∧ (∀ i, 0 ≤ K1 i) ∧
-      ∀ (T : SmoothCcTensor g 0 2)
-        (hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
-        (hδg : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g
-            (0 : SmoothCcTensor g 0 2)) δ)
-        (q : ℕ),
-        ‖iteratedCovGrad (I := I) g 0 2 q
-            ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-              (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).firstOrderAction
-                (I := I) (M := M) T)‖ ≤
-          Cq q * ((∑ i ∈ Finset.range (q - 1), K0 i *
-                  (1 + Real.sqrt (∑ j ∈ Finset.range 4,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) *
-                  (1 + Real.sqrt (∑ j ∈ Finset.range (i + 4),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) *
-                  Real.sqrt (∑ j ∈ Finset.range (q - i + 1),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
-                K0 (q - 1) *
-                  (1 + Real.sqrt (∑ j ∈ Finset.range 4,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) *
-                  (1 + Real.sqrt (∑ j ∈ Finset.range (q - 1 + 2),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) *
-                  Real.sqrt (∑ j ∈ Finset.range 4,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
-                K0 q *
-                  (1 + Real.sqrt (∑ j ∈ Finset.range 4,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) *
-                  (1 + Real.sqrt (∑ j ∈ Finset.range (q + 2),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) *
-                  Real.sqrt (∑ j ∈ Finset.range 3,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) +
-            (∑ i ∈ Finset.range q, K1 i *
-                  (1 + Real.sqrt (∑ j ∈ Finset.range (i + 4),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) *
-                  Real.sqrt (∑ j ∈ Finset.range (q - i + 2),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
-                K1 q *
-                  (1 + Real.sqrt (∑ j ∈ Finset.range (q + 2),
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) *
-                  Real.sqrt (∑ j ∈ Finset.range 4,
-                    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2))) :=
-  firstOrderAction_perIndex_linear_bound_background (I := I) (M := M) hDim g g
 
 end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
 

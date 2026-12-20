@@ -2,17 +2,42 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.OppositeLocallyDiscrete
-public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeOver.Base
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeOver
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback.Composition
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KFlatResolution
+public import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntMonoidal
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Subset.Left
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Composition
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.NormalizedDualizing.Relative
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Bounded
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Koszul.PrincipalOpen
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Intrinsic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Bounded.Local
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Cohomology.Basic
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Complex.Perfect
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Quasicoherent
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.NormalizedDualizing
+public import ReasLib.Algebra.Homology.DerivedCategory.Dualizing.Normalized
 
 /-!
 # Bounded-below coherent complexes for exceptional inverse image

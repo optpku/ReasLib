@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.HoleFilling
 import ReasLib.Geometry.DifferentialGeometry.Geometry.HarmonicMap.WeakGradientBound
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 
 noncomputable section
 open Set Filter MeasureTheory
@@ -78,7 +84,7 @@ theorem exists_weak_energy_hole_filling_factor
     rintro y ⟨p, rfl⟩
     exact congrArg Φ (hleft p)
   obtain ⟨V, T, L, hV, hKV, _, _, hT, _, _, hL, hTK, hfix⟩ :=
-    exists_contDiff_retraction_extension_fderiv_bound hK hU hΦU (Φ ∘ ρ) hret hretK hretfix
+    hret.exists_retraction_extension hK hU hΦU hretK hretfix
   obtain ⟨η, hη, hηV⟩ := hK.exists_thickening_subset_open hV hKV
   have htube : ∀ p ∈ K, Metric.ball p η ⊆ V :=
     fun p hp => (Metric.ball_subset_thickening hp η).trans hηV

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.InitialMetricTimeBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.CurvatureMetricComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
@@ -397,9 +403,7 @@ private theorem sqrt_normSq_iterCov_metricTensorField_eq_metricDerivNorm [Comple
     Real.sqrt (normSq0S g x (2 + j) (iterCov g 2 (metricTensorField h) j x)) =
       metricDerivNorm j h g g x := by
   classical
-  obtain ⟨b, hb⟩ := exists_orthonormal_basis g x
-  rw [metricDerivNorm_eq_iterCov h g g j b
-    (metricInverseInBasis_identity_of_orthonormal g b hb)]
+  rw [metricDerivNorm_eq_iterCov h g g j]
   obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
   rw [iterCov_sub, iterCov_metric_zero, sub_zero]
 

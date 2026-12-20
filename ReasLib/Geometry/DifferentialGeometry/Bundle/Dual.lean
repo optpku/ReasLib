@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+/-
 Authors: Jack McCarthy
 -/
 import Mathlib.Geometry.Manifold.VectorBundle.Hom

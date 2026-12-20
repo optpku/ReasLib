@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.RingTheory.CotangentComplex.Functoriality
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Functoriality
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Adjunction
 public import ReasLib.CategoryTheory.Endofunctor.ComonadResolution.ExtraDegeneracy
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
@@ -30,7 +32,7 @@ extension of the cotangent complex of `B` over `A`.
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open HomologicalComplex Opposite AlgebraicTopology ComplexShape
 open CochainComplex CochainComplex.HomComplex
-open CommRingCat.Under.FreeAlgebra CommRingCat.Under.CotangentComplex
+open CommRingCat.Under.FreeAlgebra
 open scoped Simplicial CategoryTheory.IteratedEndofunctor
 
 noncomputable section

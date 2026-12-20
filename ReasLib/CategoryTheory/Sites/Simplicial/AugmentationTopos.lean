@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,7 +15,7 @@ public import ReasLib.CategoryTheory.Sites.Topos.Composition
 public import ReasLib.CategoryTheory.Sites.Topos.TwoMorphism
 public import ReasLib.CategoryTheory.Sites.Simplicial.Augmentation
 public import ReasLib.CategoryTheory.Sites.Simplicial.SheafComparison
-public import ReasLib.CategoryTheory.Sites.Simplicial.Stage
+public import Mathlib.Algebra.Category.Grp.Basic
 
 /-!
 # Augmentation morphisms of topoi, covariant case

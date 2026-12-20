@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.TwoFactorSetup
 import ReasLib.RepresentationTheory.Weil.DualPair.ModularDataDecay
 
@@ -29,9 +34,9 @@ gap bounds, φ = conj ψ_l(α⁻¹·ω): φ is integrable on U(V)_∞, and the p
 lemma norm_poincare_period_sub_le {E n s} [Field E] [CMType E] [Fintype n] {V : Space E n s}
   [StablyUnram E] {F S a R A d} (hF : V.IsAutomorphic F) (hS : ∀ g, ‖F g‖ ≤ S) (ha : a ≠ 0) {l : _ →
     @HCParam (n ⊕ Unit) (s ⊕ᵥ 1)} (hl : HasLevel F (principalLevel n a)) (hR : ∀ w,
-  R ≤ ‖Φ w a.val‖) (hA : 2 * numInfPlaces E * (card n + 1) + 2 ≤
+  R ≤ ‖Φ w a.val‖) (hA : 2 * NumberField.numInfPlaces E * (card n + 1) + 2 ≤
   A) (hB : 8 * (card n + 1) ^ 2 < A) (hg : ∀ w, (l w).HasLargeGap (2 * A)) (R0 : 0 ≤ R) x (hx :
-  d ^ 2 ≤ R * (V.move x).firstMinimum) (hd : numInfPlaces E ≤ d) (hD : 10 ≤ d)
+  d ^ 2 ≤ R * (V.move x).firstMinimum) (hd : NumberField.numInfPlaces E ≤ d) (hD : 10 ≤ d)
   (ω α : GInf ..) : let φ (g : GInf ..) := ∏ w, conj ((l w).dsCoeff ((α w)⁻¹ * g w * ω w :))
   let ψ g (r : GInf E s) := φ (g * inl s _ ∘ r)
   let L := ∏ w, (2 * (‖(α w).1.1‖ * ‖(ω w).1.1‖) ^ 2) ^ A *
@@ -228,7 +233,7 @@ lemma IsSteep.exists_isTwoFactor_restriction {n X} [Fintype n] [Fintype X] {ε B
       Matrix.diagonal, f,
       H.sign_inl, H.sign_inr, pow_add, apply_ite, *] at k ⊢; grind [neg_one_pow_eq_ite]))
   ⟨ω, by
-  refine ⟨sq (_ : ℝ) ▸ l2_opNorm_le_of_apply ((reindex_equiv f).1.2 ?_), have A s := ?_; ⟨⟨H,
+  refine ⟨sq (_ : ℝ) ▸ Matrix.l2_opNorm_le_card_mul_of_apply ((reindex_equiv f).1.2 ?_), have A s := ?_; ⟨⟨H,
       fun s ↦ ?_, by simp [trace_conj']; simp [trace], by simp, by simp, by simp [H'.sign_inl,
       H'.weight_eq_zero], by
               simp [↓reindex_equiv e', H'.weight_eq_zero]; rify; grind [IsSteep], fun u hu ↦

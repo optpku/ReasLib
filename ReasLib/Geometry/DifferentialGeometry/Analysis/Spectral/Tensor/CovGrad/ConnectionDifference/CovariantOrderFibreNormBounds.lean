@@ -1,17 +1,26 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Evaluation
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.TensorSymmetrizationNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
 
+open DifferentialGeometry.TensorMetric (riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic
   metric_inner_cauchy_schwarz_sq)
-open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
-  exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq)
+open DifferentialGeometry.TensorMetric
+  (coframeS exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -43,25 +52,9 @@ private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
     (E := fun y : M => TensorRSSpace r s I y) x
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma coframeS_one_eq_g0FlatCLM (g₀ : SmoothRiemannianMetric I M) (x : M)
-    {n : ℕ} (e : Fin n → TangentSpace I x) (K : Fin 1 → Fin n) :
-    coframeS (I := I) (M := M) g₀ x 1 e K = g0FlatCLM (I := I) g₀ x (e (K 0)) := by
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  apply LinearMap.ext
-  intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply, cotangentToDual_apply,
-    cotangentToDual_apply]
-  rw [show coframeS (I := I) (M := M) g₀ x 1 e K (fun _ : Fin 1 => w) =
-      ∏ k : Fin 1, g₀.inner x (e (K k)) w from coframeS_apply (I := I) (M := M) g₀ x 1 e K _]
-  rw [Fin.prod_univ_one]
-  rw [g0FlatCLM_apply, dualToCotangent_apply]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma fiberNormSqComponent_sharpFlatEndoCc
+theorem fiberNormSqComponent_sharpFlatEndoCc
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) {n : ℕ}
     (e : Fin n → TangentSpace I x)
     (K : Fin 1 → Fin n) (J : Fin 1 → Fin n) :
@@ -75,7 +68,7 @@ private lemma fiberNormSqComponent_sharpFlatEndoCc
           (sharpFlatEndoCc (I := I) g₀ g₁).toSection x)
         (coframeS (I := I) (M := M) g₀ x 1 e K))
         (fun k => e (J k)) from rfl]
-  rw [coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
+  rw [TensorMetric.coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
   rw [sharpFlatEndoCc_toSection]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
         TensorRSSpace.ofCLM
@@ -115,12 +108,12 @@ theorem riemannianFiberNormSq_sharpFlatEndoCc_le_of_lt_one
   have hceil0 : 0 < 1 - δ₀ := by linarith
   have hcoeff : 0 < 1 - δ := by linarith
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   have hg₁ : ∀ (b : M) (u₁ u₂ : TangentSpace I b),
       g₁.inner b u₁ u₂ = g₀.inner b u₁ u₂ + ccTensorBilinSymm (I := I) g₀ T b u₁ u₂ :=
     fun b u₁ u₂ => h b u₁ u₂
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 1 1 x
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 1 1 x
     ((sharpFlatEndoCc (I := I) g₀ g₁).toSection x) e bse hnE hbse horth]
   have hinv_le : 1 / (1 - δ) ≤ 1 / (1 - δ₀) := by
     rw [div_le_div_iff₀ hcoeff hceil0]; linarith
@@ -282,7 +275,7 @@ private lemma fiberNormSqComponent_raisedKoszul
           (raisedKoszul (I := I) g₀ g₁).toSection x)
         (coframeS (I := I) (M := M) g₀ x 1 e K))
         (fun k => e (J k)) from rfl]
-  rw [coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
+  rw [TensorMetric.coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
   rw [raisedKoszul_toSection]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         raisedKoszulFib (I := I) g₀ g₁ x) (g0FlatCLM (I := I) g₀ x (e (K 0)))
@@ -330,13 +323,13 @@ theorem riemannianFiberNormSq_raisedKoszul_le_of_lt_one
   refine ⟨Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 3) * ((1 + δ₀) * C₀), by positivity, ?_⟩
   intro g₁ T h δ hδ hδ0 hbound x
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   set G : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
       Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hG_def
   have hG_nn : 0 ≤ G := norm_nonneg _
   have hδ_lt1 : δ < 1 := by linarith
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 1 2 x
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 1 2 x
     ((raisedKoszul (I := I) g₀ g₁).toSection x) e bse hnE hbse horth]
   have heach : ∀ (K : Fin 1 → Fin n) (J : Fin 2 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 1 2
@@ -458,53 +451,13 @@ private lemma fiberNormSqComponent_covGrad_raisedKoszul
         · exact j'.elim0
   rw [hcomp]
   rw [raisedKoszul_covGrad_eq_covDerivRaisedKoszulVec (I := I) g₀ g₁ om X Y Z x]
-  rw [homx, coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
+  rw [homx, TensorMetric.coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
   rw [show (g0FlatCLM (I := I) g₀ x (e (K 0)))
         (fun _ : Fin 1 => covDerivRaisedKoszulVec (I := I) g₀ g₁ X Y Z x) =
       cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x (e (K 0)))
         (covDerivRaisedKoszulVec (I := I) g₀ g₁ X Y Z x) from
     (cotangentToDual_apply (I := I) (x := x) _ _).symm]
   rw [cotangentToDual_g0FlatCLM (I := I) g₀ x (e (K 0))]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma sqrt_g0_inner_add_le
-    (g₀ : SmoothRiemannianMetric I M) (x : M) (a b : TangentSpace I x) :
-    Real.sqrt (g₀.inner x (a + b) (a + b)) ≤
-      Real.sqrt (g₀.inner x a a) + Real.sqrt (g₀.inner x b b) := by
-  set na := Real.sqrt (g₀.inner x a a) with hna
-  set nb := Real.sqrt (g₀.inner x b b) with hnb
-  have haa_nn : 0 ≤ g₀.inner x a a := metric_inner_self_nonneg (I := I) (M := M) g₀ x a
-  have hbb_nn : 0 ≤ g₀.inner x b b := metric_inner_self_nonneg (I := I) (M := M) g₀ x b
-  have hna_nn : 0 ≤ na := Real.sqrt_nonneg _
-  have hnb_nn : 0 ≤ nb := Real.sqrt_nonneg _
-  have hna_sq : na ^ 2 = g₀.inner x a a := by rw [hna, Real.sq_sqrt haa_nn]
-  have hnb_sq : nb ^ 2 = g₀.inner x b b := by rw [hnb, Real.sq_sqrt hbb_nn]
-  have hcross : g₀.inner x a b ≤ na * nb := by
-    have habs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x a b
-    rw [← hna, ← hnb] at habs
-    exact le_trans (le_abs_self _) habs
-  have hexpand : g₀.inner x (a + b) (a + b) =
-      g₀.inner x a a + 2 * g₀.inner x a b + g₀.inner x b b := by
-    have h1 : g₀.inner x (a + b) (a + b)
-        = g₀.inner x a (a + b) + g₀.inner x b (a + b) := by
-      rw [map_add (g₀.inner x), add_apply]
-    have h2 : g₀.inner x a (a + b) = g₀.inner x a a + g₀.inner x a b :=
-      map_add (g₀.inner x a) a b
-    have h3 : g₀.inner x b (a + b) = g₀.inner x b a + g₀.inner x b b :=
-      map_add (g₀.inner x b) a b
-    have h4 : g₀.inner x b a = g₀.inner x a b := g₀.symm x b a
-    rw [h1, h2, h3, h4]; ring
-  have hle_sq : g₀.inner x (a + b) (a + b) ≤ (na + nb) ^ 2 := by
-    rw [hexpand]
-    have hsq : (na + nb) ^ 2 = na ^ 2 + 2 * (na * nb) + nb ^ 2 := by ring
-    rw [hsq, hna_sq, hnb_sq]
-    linarith [hcross]
-  have hsum_pos_nn : 0 ≤ na + nb := add_nonneg hna_nn hnb_nn
-  calc Real.sqrt (g₀.inner x (a + b) (a + b))
-      ≤ Real.sqrt ((na + nb) ^ 2) := Real.sqrt_le_sqrt hle_sq
-    _ = na + nb := by rw [Real.sqrt_sq hsum_pos_nn]
 
 def sharpFlatRaiseEndoField (g₀ g₁ : SmoothRiemannianMetric I M) :
     ContMDiffSection I (E →L[ℝ] E) ∞
@@ -611,7 +564,8 @@ private lemma covDerivRaisedKoszulVec_eq_endoCov_add_sharpFlat
   have hcovApplyY : covApply (LeviCivita (I := I) g₀) (fun b => X b) (fun b => Y b) x = gradY := by
     rw [covApply_apply, hgradY_def]
   rw [hcovApplyZ, hcovApplyY]
-  rw [← PDE.DeTurck.connectionDifference_eq_difference_leviCivita] <;> abel_nf
+  rw [← PDE.DeTurck.connectionDifference_eq_difference_leviCivita]
+  abel_nf
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -1057,18 +1011,12 @@ private lemma abs_unitModel4_iteratedCovGrad_ccTensor02Symm_le
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
   set W : Tensor0SBundle.TensorRSSpace 0 4 I x :=
     (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) g₀ T)).toSection x with hW_def
-  have hunit : unitModel (I := I) (M := M) g₀ 4
-        (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) g₀ T)) x ![a, b, c, d] =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from W)
-          (unitZeroSec (I := I) (M := M) x))
-        (Fin.cons a (Fin.cons b (Fin.cons c ![d]))) := by
-    rw [unitModel]
-    rfl
-  rw [hunit]
-  have hprim := abs_tensor04_unit_eval_le_fibreNorm_mul_sqrt (I := I) (M := M) g₀ x W a b c d
+  have hprim := TensorMetric.abs_unit_eval_le_sqrt_riemannianFiberNormSq g₀ x W ![a, b, c, d]
+  rw [riemannianFiberNormSq_eq_bundle_norm_sq, Real.sqrt_sq (norm_nonneg W),
+    Fin.prod_univ_four] at hprim
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, ← mul_assoc] at hprim
   refine le_trans hprim ?_
-  have hnorm_le := norm_iteratedCovGrad_two_ccTensor02Symm_le (I := I) (M := M) g₀ T x
+  have hnorm_le := norm_iteratedCovGrad_tensorSymmetrization_pointwise_le g₀ T 2 x
   rw [← hW_def] at hnorm_le
   have hsqrt_nn : 0 ≤ Real.sqrt (g₀.inner x a a) * Real.sqrt (g₀.inner x b b) *
       Real.sqrt (g₀.inner x c c) * Real.sqrt (g₀.inner x d d) := by positivity
@@ -1706,7 +1654,7 @@ private lemma sqrt_inner_covDerivRaisedKoszulVec_le
       (Real.sqrt (g₀.inner x D D)) hδ0 hδ hCcdc0 hR1Q_nn hneumann hDbound'
   have htri : Real.sqrt (g₀.inner x (A + B) (A + B)) ≤ NA + NB := by
     rw [hNA_def, hNB_def]
-    exact sqrt_g0_inner_add_le (I := I) (M := M) g₀ x A B
+    exact SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g₀ x A B
   rw [hsplit]
   refine htri.trans ?_
   have hG1sq_le := sq_le_one_add_mul_of_le G1 Q R hG1_nn hR0 hjet' hG1_le_Q
@@ -1760,7 +1708,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_one_raisedKoszul_le_of_lt_one
   refine ⟨Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 4) * Carm, by positivity, ?_⟩
   intro g₁ T h δ hδ hδ0 hbound x R hR0 hjet
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   set G1 : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
       Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hG1_def
@@ -1775,7 +1723,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_one_raisedKoszul_le_of_lt_one
       covGrad (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) := by
     rw [iteratedCovGrad_succ, iteratedCovGrad_zero]
   rw [hiter1]
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 1 3 x
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 1 3 x
     ((covGrad (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁)).toSection x)
     e bse hnE hbse horth]
   have hR1_nn : 0 ≤ 1 + R := by linarith
@@ -1868,7 +1816,7 @@ private lemma fiberNormSqComponent_flatTermCc
           (flatTermCc (I := I) g₀ g₁ kind).toSection x)
         (coframeS (I := I) (M := M) g₀ x 1 e K))
         (fun k => e (J k)) from rfl]
-  rw [coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
+  rw [TensorMetric.coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
   rw [flatTermCc_toSection]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         flatTermFib (I := I) g₀ g₁ kind x) (g0FlatCLM (I := I) g₀ x (e (K 0)))
@@ -2080,12 +2028,12 @@ theorem riemannianFiberNormSq_flatTermCc_le_of_lt_one
   refine ⟨Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 3) * Carm, by positivity, ?_⟩
   intro g₁ T h δ hδ hδ0 hbound x
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   set G : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
       Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hG_def
   have hG_nn : 0 ≤ G := norm_nonneg _
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 1 2 x
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 1 2 x
     ((flatTermCc (I := I) g₀ g₁ kind).toSection x) e bse hnE hbse horth]
   have heach : ∀ (K : Fin 1 → Fin n) (J : Fin 2 → Fin n),
       (fiberNormSqComponent (I := I) (M := M) g₀ x 1 2

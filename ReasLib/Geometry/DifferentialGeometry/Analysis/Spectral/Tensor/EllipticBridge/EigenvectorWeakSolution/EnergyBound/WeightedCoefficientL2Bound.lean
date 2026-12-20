@@ -1,7 +1,14 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.WeightedIntegrability
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Basic
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
 
 noncomputable section
 
@@ -38,7 +45,6 @@ section ExplicitNormBound
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-
 theorem eLpNorm_weighted_contDiffOn_mul_le
     (g : SmoothRiemannianMetric I M) (α : M)
     {c : EuclN → ℝ}
@@ -57,52 +63,9 @@ theorem eLpNorm_weighted_contDiffOn_mul_le
           eLpNorm w 2
             ((chartPulledWeightedMeasure (I := I) g α).restrict
               (chartTargetEuclid (I := I) (M := M) α)) := by
-  classical
-  set μw : Measure EuclN :=
-    (chartPulledWeightedMeasure (I := I) g α).restrict
-      (chartTargetEuclid (I := I) (M := M) α) with hμw_def
-  by_cases hw : MemLp w 2 μw
-  swap
-  · refine ⟨1, zero_le_one, ?_⟩
-    have htop : eLpNorm w 2 μw = (⊤ : ℝ≥0∞) := top_unique (not_lt.mp hw)
-    change eLpNorm (fun y => c y * w y) 2 μw ≤ ENNReal.ofReal 1 * eLpNorm w 2 μw
-    rw [htop, ENNReal.ofReal_one, one_mul]
-    exact le_top
-  have hcontOn_K : ContinuousOn c K := hc.continuousOn.mono hK_in
-  have hbdd : ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ‖c y‖ ≤ C := by
-    by_cases hK_empty : K = ∅
-    · exact ⟨0, le_refl _, fun y hy => absurd (hK_empty ▸ hy) (Set.notMem_empty y)⟩
-    · obtain ⟨C₀, hC₀⟩ := hK_compact.bddAbove_image hcontOn_K.norm
-      exact ⟨max C₀ 0, le_max_right _ _,
-        fun y hy => (hC₀ ⟨y, hy, rfl⟩).trans (le_max_left _ _)⟩
-  obtain ⟨C, hC_nn, hC_bd⟩ := hbdd
-  refine ⟨C, hC_nn, ?_⟩
-  have h_dom : ∀ᵐ y ∂μw, ‖c y * w y‖ ≤ ‖(C : ℝ) • w y‖ := by
-    filter_upwards [hw_zero] with y hy
-    by_cases hyK : y ∈ K
-    · have hlhs : ‖c y * w y‖ = ‖c y‖ * ‖w y‖ := norm_mul _ _
-      have hrhs : ‖(C : ℝ) • w y‖ = C * ‖w y‖ := by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hC_nn]
-      rw [hlhs, hrhs]
-      exact mul_le_mul_of_nonneg_right (hC_bd y hyK) (norm_nonneg _)
-    · rw [hy hyK, mul_zero, smul_zero, norm_zero]
-  have h_mono :
-      eLpNorm (fun y => c y * w y) 2 μw ≤ eLpNorm (fun y => (C : ℝ) • w y) 2 μw :=
-    eLpNorm_mono_ae (μ := μw)
-      (memLp_weighted_contDiffOn_mul (I := I) (M := M) g α hc hK_compact
-        hK_compact.isClosed.measurableSet hK_in hw hw_zero).aestronglyMeasurable h_dom
-  have h_smul :
-      eLpNorm (fun y => (C : ℝ) • w y) 2 μw
-        = ENNReal.ofReal C * eLpNorm w 2 μw := by
-    have h := eLpNorm_const_smul (μ := μw) (p := 2) (C : ℝ) w
-    rw [Real.enorm_of_nonneg hC_nn] at h
-    change eLpNorm (fun y => (C : ℝ) • w y) 2 μw =
-      ENNReal.ofReal C * eLpNorm w 2 μw at h
-    exact h
-  calc
-    eLpNorm (fun y => c y * w y) 2 μw
-        ≤ eLpNorm (fun y => (C : ℝ) • w y) 2 μw := h_mono
-    _ = ENNReal.ofReal C * eLpNorm w 2 μw := h_smul
+  obtain ⟨C, hC, h⟩ := hK_compact.exists_eLpNorm_smul_le_of_ae_zero_off
+    (E := ℝ) hK_compact.measurableSet (hc.continuousOn.mono hK_in)
+  exact ⟨C, hC.le, h _ 2 w hw_zero⟩
 
 theorem eLpNorm_weighted_contDiffOn_mul_le_uniform
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -124,47 +87,148 @@ theorem eLpNorm_weighted_contDiffOn_mul_le_uniform
             eLpNorm w 2
               ((chartPulledWeightedMeasure (I := I) g α).restrict
                 (chartTargetEuclid (I := I) (M := M) α)) := by
-  classical
-  set μw : Measure EuclN :=
-    (chartPulledWeightedMeasure (I := I) g α).restrict
-      (chartTargetEuclid (I := I) (M := M) α) with hμw_def
-  have hcontOn_K : ContinuousOn c K := hc.continuousOn.mono hK_in
-  have hbdd : ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ‖c y‖ ≤ C := by
-    by_cases hK_empty : K = ∅
-    · exact ⟨0, le_refl _, fun y hy => absurd (hK_empty ▸ hy) (Set.notMem_empty y)⟩
-    · obtain ⟨C₀, hC₀⟩ := hK_compact.bddAbove_image hcontOn_K.norm
-      exact ⟨max C₀ 0, le_max_right _ _,
-        fun y hy => (hC₀ ⟨y, hy, rfl⟩).trans (le_max_left _ _)⟩
-  obtain ⟨C, hC_nn, hC_bd⟩ := hbdd
-  refine ⟨C, hC_nn, fun w hw hw_zero => ?_⟩
-  have h_dom : ∀ᵐ y ∂μw, ‖c y * w y‖ ≤ ‖(C : ℝ) • w y‖ := by
-    filter_upwards [hw_zero] with y hy
-    by_cases hyK : y ∈ K
-    · have hlhs : ‖c y * w y‖ = ‖c y‖ * ‖w y‖ := norm_mul _ _
-      have hrhs : ‖(C : ℝ) • w y‖ = C * ‖w y‖ := by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hC_nn]
-      rw [hlhs, hrhs]
-      exact mul_le_mul_of_nonneg_right (hC_bd y hyK) (norm_nonneg _)
-    · rw [hy hyK, mul_zero, smul_zero, norm_zero]
-  have h_mono :
-      eLpNorm (fun y => c y * w y) 2 μw ≤ eLpNorm (fun y => (C : ℝ) • w y) 2 μw :=
-    eLpNorm_mono_ae (μ := μw)
-      (memLp_weighted_contDiffOn_mul (I := I) (M := M) g α hc hK_compact
-        hK_compact.isClosed.measurableSet hK_in hw hw_zero).aestronglyMeasurable h_dom
-  have h_smul :
-      eLpNorm (fun y => (C : ℝ) • w y) 2 μw
-        = ENNReal.ofReal C * eLpNorm w 2 μw := by
-    have h := eLpNorm_const_smul (μ := μw) (p := 2) (C : ℝ) w
-    rw [Real.enorm_of_nonneg hC_nn] at h
-    change eLpNorm (fun y => (C : ℝ) • w y) 2 μw =
-      ENNReal.ofReal C * eLpNorm w 2 μw at h
-    exact h
-  calc
-    eLpNorm (fun y => c y * w y) 2 μw
-        ≤ eLpNorm (fun y => (C : ℝ) • w y) 2 μw := h_mono
-    _ = ENNReal.ofReal C * eLpNorm w 2 μw := h_smul
+  obtain ⟨C, hC, h⟩ := hK_compact.exists_eLpNorm_smul_le_of_ae_zero_off
+    (E := ℝ) hK_compact.measurableSet (hc.continuousOn.mono hK_in)
+  exact ⟨C, hC.le, fun w _ hw => h _ 2 w hw⟩
 
 end ExplicitNormBound
+
+/-- Weighted measure on the chart target used in the energy estimates. -/
+abbrev chartEnergyMeasure (g : SmoothRiemannianMetric I M) (α : M) : Measure EuclN :=
+  (chartPulledWeightedMeasure (I := I) g α).restrict (chartTargetEuclid (I := I) α)
+
+/-- Bound the family on the compact support of the partition. The inputs can
+have larger supports. Only the output needs to vanish outside the partition. -/
+def ChartELpBound {J : Type*} (g : SmoothRiemannianMetric I M) (α : M)
+    (A : J → ℝ≥0∞) (f : J → EuclN → ℝ) : Prop :=
+  ENNReal.HasPolynomialBound (fun _ => 1) A
+    (fun i => eLpNorm (f i) 2 ((chartEnergyMeasure g α).restrict (chartCutoffSupport (I := I) α)))
+
+namespace ChartELpBound
+
+variable {J : Type*} (g : SmoothRiemannianMetric I M) (α : M) (A : J → ℝ≥0∞)
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+
+theorem closed : IsClosedUnderSmoothLinearCombinations (chartTargetEuclid (I := I) α)
+    (ChartELpBound g α A) :=
+  IsClosedUnderSmoothLinearCombinations.eLpNorm (chartEnergyMeasure g α)
+    (chartCutoffSupport_isCompact (I := I) α) (chartCutoffSupport_measurableSet (I := I) α)
+    (chartCutoffSupport_subset_target (I := I) α) (p := 2) (by norm_num)
+    (w := fun _ => 1) (fun _ => le_rfl) A
+
+theorem indicator : IsClosedUnderIndicator (chartCutoffSupport (I := I) α) (ChartELpBound g α A) :=
+  IsClosedUnderIndicator.eLpNorm ((chartEnergyMeasure g α).restrict (chartCutoffSupport (I := I) α))
+    (chartCutoffSupport_measurableSet (I := I) α).nullMeasurableSet 2 (fun _ => 1) A
+
+variable {g α A} {f : J → EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
+
+omit [CompactSpace M] in
+theorem of_le (h : ∀ i, eLpNorm (f i) 2 (chartEnergyMeasure g α) ≤ A i) :
+    ChartELpBound g α A f :=
+  ENNReal.HasPolynomialBound.of_le fun i =>
+    (eLpNorm_mono_measure (f i) Measure.restrict_le_self).trans (h i)
+
+theorem uniform (hf : ChartELpBound g α A f)
+    (hz : ∀ i, ∀ᵐ x ∂chartEnergyMeasure g α, x ∉ chartCutoffSupport (I := I) α → f i x = 0) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ i,
+      eLpNorm (f i) 2 (chartEnergyMeasure g α) ≤ ENNReal.ofReal C * A i := by
+  obtain ⟨C, hC, h⟩ := ENNReal.HasPolynomialBound.uniform hf
+  refine ⟨C, hC, fun i => ?_⟩
+  rw [eLpNorm_eq_restrict_of_ae_zero_off
+    (chartCutoffSupport_measurableSet (I := I) α).nullMeasurableSet (hz i)]
+  exact h i
+
+end ChartELpBound
+
+section Limits
+
+variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
+  (i : TensorEigenIdx (I := I) g r s) (α : M)
+
+def crossLeftLimitELpNormSum : ℝ≥0∞ :=
+  ∑ P : TensorCompIdx (E := E) r (s + 1),
+    eLpNorm (crossLeftLimitComponent g r s i α P : EuclN → ℝ) 2 (chartEnergyMeasure g α)
+
+def crossRightLimitELpNormSum : ℝ≥0∞ :=
+  ∑ P : TensorCompIdx (E := E) r s,
+    eLpNorm (crossRightLimitComponent g r s i α P : EuclN → ℝ) 2 (chartEnergyMeasure g α)
+
+def partialLimitELpNormSum : ℝ≥0∞ :=
+  ∑ P : TensorCompIdx (E := E) r s, ∑ k : Fin (Module.finrank ℝ E),
+    eLpNorm (partialLpLimit g r s i α P k : EuclN → ℝ) 2 (chartEnergyMeasure g α)
+
+def componentLimitELpNormSum : ℝ≥0∞ :=
+  ∑ P : TensorCompIdx (E := E) r s,
+    eLpNorm (componentLpLimit g r s i α P : EuclN → ℝ) 2 (chartEnergyMeasure g α)
+
+def cutoffPartialLimitELpNormSum : ℝ≥0∞ :=
+  ∑ P : TensorCompIdx (E := E) r s, ∑ k : Fin (Module.finrank ℝ E),
+    eLpNorm (cutoffPartialLpLimit g r s i α P k : EuclN → ℝ) 2 (chartEnergyMeasure g α)
+
+/-- The six input norms in the weighted right-hand side bound. -/
+def eigenvectorChartRHSELpControl (P₀ : TensorCompIdx (E := E) r s) : ℝ≥0∞ :=
+  eLpNorm (eigenvectorChartComponentFun g r s i α P₀) 2 (chartEnergyMeasure g α) +
+    crossLeftLimitELpNormSum g r s i α + crossRightLimitELpNormSum g r s i α +
+    partialLimitELpNormSum g r s i α + componentLimitELpNormSum g r s i α +
+    cutoffPartialLimitELpNormSum g r s i α
+
+end Limits
+
+namespace ChartELpBound
+
+private theorem summand_le {ι : Type*} [Fintype ι] (f : ι → ℝ≥0∞) (k : ι) :
+    f k ≤ ∑ j, f j :=
+  Finset.single_le_sum (f := f) (fun _ _ => zero_le) (Finset.mem_univ k)
+
+variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
+  {A : TensorEigenIdx (I := I) g r s → ℝ≥0∞}
+
+omit [CompleteSpace E]
+
+theorem crossLeftLimitComponent_of_le (h : ∀ i, crossLeftLimitELpNormSum g r s i α ≤ A i)
+    (P : TensorCompIdx (E := E) r (s + 1)) :
+    ChartELpBound g α A (fun i => (crossLeftLimitComponent g r s i α P : EuclN → ℝ)) := by
+  refine ChartELpBound.of_le fun i => le_trans ?_ (h i)
+  unfold crossLeftLimitELpNormSum
+  exact summand_le (fun P =>
+    eLpNorm (crossLeftLimitComponent g r s i α P : EuclN → ℝ) 2 (chartEnergyMeasure g α)) P
+
+theorem crossRightLimitComponent_of_le (h : ∀ i, crossRightLimitELpNormSum g r s i α ≤ A i)
+    (P : TensorCompIdx (E := E) r s) :
+    ChartELpBound g α A (fun i => (crossRightLimitComponent g r s i α P : EuclN → ℝ)) := by
+  refine ChartELpBound.of_le fun i => le_trans ?_ (h i)
+  unfold crossRightLimitELpNormSum
+  exact summand_le (fun P =>
+    eLpNorm (crossRightLimitComponent g r s i α P : EuclN → ℝ) 2 (chartEnergyMeasure g α)) P
+
+theorem partialLpLimit_of_le (h : ∀ i, partialLimitELpNormSum g r s i α ≤ A i)
+    (P : TensorCompIdx (E := E) r s) (k : Fin (Module.finrank ℝ E)) :
+    ChartELpBound g α A (fun i => (partialLpLimit g r s i α P k : EuclN → ℝ)) := by
+  refine ChartELpBound.of_le fun i => le_trans ?_ (h i)
+  unfold partialLimitELpNormSum
+  let N (P : TensorCompIdx (E := E) r s) (k : Fin (Module.finrank ℝ E)) :=
+    eLpNorm (partialLpLimit g r s i α P k : EuclN → ℝ) 2 (chartEnergyMeasure g α)
+  exact (summand_le (N P) k).trans (summand_le (fun P => ∑ k, N P k) P)
+
+theorem componentLpLimit_of_le (h : ∀ i, componentLimitELpNormSum g r s i α ≤ A i)
+    (P : TensorCompIdx (E := E) r s) :
+    ChartELpBound g α A (fun i => (componentLpLimit g r s i α P : EuclN → ℝ)) := by
+  refine ChartELpBound.of_le fun i => le_trans ?_ (h i)
+  unfold componentLimitELpNormSum
+  exact summand_le (fun P =>
+    eLpNorm (componentLpLimit g r s i α P : EuclN → ℝ) 2 (chartEnergyMeasure g α)) P
+
+theorem cutoffPartialLpLimit_of_le (h : ∀ i, cutoffPartialLimitELpNormSum g r s i α ≤ A i)
+    (P : TensorCompIdx (E := E) r s) (k : Fin (Module.finrank ℝ E)) :
+    ChartELpBound g α A (fun i => (cutoffPartialLpLimit g r s i α P k : EuclN → ℝ)) := by
+  refine ChartELpBound.of_le fun i => le_trans ?_ (h i)
+  unfold cutoffPartialLimitELpNormSum
+  let N (P : TensorCompIdx (E := E) r s) (k : Fin (Module.finrank ℝ E)) :=
+    eLpNorm (cutoffPartialLpLimit g r s i α P k : EuclN → ℝ) 2 (chartEnergyMeasure g α)
+  exact (summand_le (N P) k).trans (summand_le (fun P => ∑ k, N P k) P)
+
+end ChartELpBound
 
 end TensorSpectral
 end Parabolic

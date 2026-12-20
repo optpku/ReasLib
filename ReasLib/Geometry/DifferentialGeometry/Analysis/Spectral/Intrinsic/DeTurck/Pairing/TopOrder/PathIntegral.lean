@@ -1,6 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Polarization
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.PathIntegral
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.TensorFamily
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.RiemannianBundle
 
 open DifferentialGeometry.TensorMetric (
@@ -38,267 +43,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
-private abbrev JointRS
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : Set Real)
-    (A : Real → SmoothCcTensor g r s) : Prop :=
-  ContMDiffOn (I.prod 𝓘(Real, Real))
-    (I.prod 𝓘(Real, TensorRSModel r s Real E)) ∞
-    (fun p : M × Real => TotalSpace.mk' (TensorRSModel r s Real E)
-      (E := fun x : M => TensorRSSpace r s I x) p.1
-      ((A p.2).toSection p.1))
-    ((Set.univ : Set M) ×ˢ S)
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem joint_const
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} {S : Set Real}
-    (A : SmoothCcTensor g r s) :
-    JointRS (I := I) g r s S (fun _ => A) := by
-  exact (A.toSection.contMDiff.comp_contMDiffOn contMDiffOn_fst).mono
-    (Set.subset_univ _)
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem joint_add
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} {S : Set Real}
-    (A B : Real → SmoothCcTensor g r s)
-    (hA : JointRS (I := I) g r s S A)
-    (hB : JointRS (I := I) g r s S B) :
-    JointRS (I := I) g r s S (fun t => A t + B t) := by
-  have h := joint_rs_add (I := I) (r := r) (s := s) (S := S)
-    (fun p : M × Real => (A p.2).toSection p.1)
-    (fun p : M × Real => (B p.2).toSection p.1) hA hB
-  refine h.congr (fun p _ => ?_)
-  refine congrArg (fun z => TotalSpace.mk' (TensorRSModel r s Real E)
-    (E := fun x : M => TensorRSSpace r s I x) p.1 z) ?_
-  rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem joint_sub
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} {S : Set Real}
-    (A B : Real → SmoothCcTensor g r s)
-    (hA : JointRS (I := I) g r s S A)
-    (hB : JointRS (I := I) g r s S B) :
-    JointRS (I := I) g r s S (fun t => A t - B t) := by
-  have h := joint_rs_sub (I := I) (r := r) (s := s) (S := S)
-    (fun p : M × Real => (A p.2).toSection p.1)
-    (fun p : M × Real => (B p.2).toSection p.1) hA hB
-  refine h.congr (fun p _ => ?_)
-  refine congrArg (fun z => TotalSpace.mk' (TensorRSModel r s Real E)
-    (E := fun x : M => TensorRSSpace r s I x) p.1 z) ?_
-  rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem joint_smul
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} {S : Set Real}
-    (c : Real) (A : Real → SmoothCcTensor g r s)
-    (hA : JointRS (I := I) g r s S A) :
-    JointRS (I := I) g r s S (fun t => c • A t) := by
-  intro p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x := p.1 with hx
-  set e := trivializationAt (TensorRSModel r s Real E)
-    (fun z : M => TensorRSSpace r s I z) x with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace
-    (F := TensorRSModel r s Real E)
-    (E := fun z : M => TensorRSSpace r s I z)).mp (hA p hp)
-  have hc : ContMDiffWithinAt (I.prod 𝓘(Real, Real)) 𝓘(Real, Real) ∞
-      (fun _ : M × Real => c) ((Set.univ : Set M) ×ˢ S) p :=
-    contMDiffWithinAt_const
-  refine (hc.smul hA'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ q : M × Real in nhdsWithin p ((Set.univ : Set M) ×ˢ S),
-        q.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p))
-        (e.open_baseSet.mem_nhds (by
-          rw [he]
-          exact mem_baseSet_trivializationAt _ _ x))
-    filter_upwards [hbase] with q hq
-    exact (e.linear Real hq).map_smul c ((A q.2).toSection q.1)
-  · exact (e.linear Real (by
-      rw [he, ← hx]
-      exact mem_baseSet_trivializationAt _ _ x)).map_smul
-        c ((A p.2).toSection p.1)
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem joint_param_smul
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} {S : Set Real}
-    (A : Real → SmoothCcTensor g r s)
-    (hA : JointRS (I := I) g r s S A) :
-    JointRS (I := I) g r s S (fun t => t • A t) := by
-  intro p hp
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  set x := p.1 with hx
-  set e := trivializationAt (TensorRSModel r s Real E)
-    (fun z : M => TensorRSSpace r s I z) x with he
-  have hA' := (Bundle.contMDiffWithinAt_totalSpace
-    (F := TensorRSModel r s Real E)
-    (E := fun z : M => TensorRSSpace r s I z)).mp (hA p hp)
-  refine (contMDiffWithinAt_snd.smul hA'.2).congr_of_eventuallyEq ?_ ?_
-  · have hbase : ∀ᶠ q : M × Real in nhdsWithin p ((Set.univ : Set M) ×ˢ S),
-        q.1 ∈ e.baseSet :=
-      (continuousWithinAt_fst (s := (Set.univ : Set M) ×ˢ S) (p := p))
-        (e.open_baseSet.mem_nhds (by
-          rw [he]
-          exact mem_baseSet_trivializationAt _ _ x))
-    filter_upwards [hbase] with q hq
-    exact (e.linear Real hq).map_smul q.2 ((A q.2).toSection q.1)
-  · exact (e.linear Real (by
-      rw [he, ← hx]
-      exact mem_baseSet_trivializationAt _ _ x)).map_smul
-        p.2 ((A p.2).toSection p.1)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem joint_app
-    (g : SmoothRiemannianMetric I M) {a b c : ℕ} {S : Set Real}
-    (A : Real → SmoothCcTensor g b c) (B : Real → SmoothCcTensor g a b)
-    (hA : JointRS (I := I) g b c S A)
-    (hB : JointRS (I := I) g a b S B) :
-    JointRS (I := I) g a c S
-      (fun t => ccOperatorFieldComp (I := I) (M := M) g a b c (A t) (B t)) := by
-  apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
-    (F₁ := Tensor0SModel a Real E) (V₁ := fun x : M => Tensor0SSpace a I x)
-    (F₂ := Tensor0SModel c Real E) (V₂ := fun x : M => Tensor0SSpace c I x)
-    (φ := fun p : M × Real =>
-      (show Tensor0SSpace a I p.1 →L[Real] Tensor0SSpace c I p.1 from
-        (ccOperatorFieldComp (I := I) (M := M) g a b c (A p.2) (B p.2)).toSection p.1))
-    (S := S)
-  intro Y
-  have hY : ContMDiffOn (I.prod 𝓘(Real, Real))
-      (I.prod 𝓘(Real, Tensor0SModel a Real E)) ∞
-      (fun p : M × Real => TotalSpace.mk' (Tensor0SModel a Real E)
-        (E := fun x : M => Tensor0SSpace a I x) p.1 (Y p.1))
-      ((Set.univ : Set M) ×ˢ S) :=
-    Y.contMDiff.comp_contMDiffOn contMDiffOn_fst
-  have hBY := ContMDiffOn.clm_bundle_apply (b := Prod.fst) hB hY
-  have hABY := ContMDiffOn.clm_bundle_apply (b := Prod.fst) hA hBY
-  refine hABY.congr (fun p _ => ?_)
-  refine congrArg (fun z => TotalSpace.mk' (Tensor0SModel c Real E)
-    (E := fun x : M => Tensor0SSpace c I x) p.1 z) ?_
-  rw [operatorFieldComposition_toSection]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem perm_app
-    (g : SmoothRiemannianMetric I M) {d : ℕ}
-    (rho : Equiv.Perm (Fin d)) (A : SmoothCcTensor g 0 d) :
-    ccOperatorFieldComp (I := I) (M := M) g 0 d d
-        (permCoeff (I := I) (M := M) g rho) A =
-      domDomCongrSection (I := I) g rho A := by
-  refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g fun x => ?_
-  rw [domDomCongrSection_unitModel]
-  rw [unitModel, operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply]
-  change Tensor0SSpace.toModel
-      (slotPermCLM (I := I) rho x
-        ((show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace d I x from
-          A.toSection x) (unitTensor (I := I) (M := M) x))) = _
-  rw [slotPermCLM_apply, Tensor0SSpace.toModel_ofModel]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem joint_perm
     (g : SmoothRiemannianMetric I M) {d : ℕ} {S : Set Real}
     (rho : Equiv.Perm (Fin d)) (A : Real → SmoothCcTensor g 0 d)
-    (hA : JointRS (I := I) g 0 d S A) :
-    JointRS (I := I) g 0 d S
+    (hA : JointlySmoothCcTensorFamily (I := I) g 0 d S A) :
+    JointlySmoothCcTensorFamily (I := I) g 0 d S
       (fun t => domDomCongrSection (I := I) g rho (A t)) := by
-  have hP := joint_const (I := I) (M := M) (S := S) g
+  have hP := JointlySmoothCcTensorFamily.const (I := I) (M := M) (S := S) g
     (permCoeff (I := I) (M := M) g rho)
-  have h := joint_app (I := I) (M := M)
-    (a := 0) (b := d) (c := d) g
-    (fun _ => permCoeff (I := I) (M := M) g rho) A hP hA
-  simpa only [perm_app (I := I) (M := M)] using h
-
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private theorem fullRaised_joint
-    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
-    {delta : Real}
-    (hdelta : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) delta)
-    (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta) :
-    ContMDiffOn (I.prod 𝓘(Real, Real)) (I.prod 𝓘(Real, E →L[Real] E)) ∞
-      (fun p : M × Real => TotalSpace.mk' (E →L[Real] E)
-        (E := fun x : M => TangentSpace I x →L[Real] TangentSpace I x) p.1
-        (metricComparisonEndomorphismField (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ p.2) p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := delta) (δ' := delta)) := by
-  apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
-    (F₁ := E) (V₁ := fun x : M => TangentSpace I x)
-    (F₂ := E) (V₂ := fun x : M => TangentSpace I x)
-    (φ := fun p : M × Real =>
-      metricComparisonEndomorphismField (I := I) (M := M) g
-        (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ p.2) p.1)
-    (S := metricPerturbationPathDomain (δ := delta) (δ' := delta))
-  intro Y
-  have hY : ContMDiffOn (I.prod 𝓘(Real, Real)) (I.prod 𝓘(Real, E)) ∞
-      (fun p : M × Real => TotalSpace.mk' E
-        (E := fun x : M => TangentSpace I x) p.1 (Y p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := delta) (δ' := delta)) :=
-    Y.contMDiff.comp_contMDiffOn contMDiffOn_fst
-  have hflat : ContMDiffOn (I.prod 𝓘(Real, Real))
-      (I.prod 𝓘(Real, E →L[Real] Tensor0SModel 1 Real E)) ∞
-      (fun p : M × Real => TotalSpace.mk' (E →L[Real] Tensor0SModel 1 Real E)
-        (E := fun x : M => TangentSpace I x →L[Real] Tensor0SSpace 1 I x) p.1
-        (g0FlatCLM (I := I) g p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := delta) (δ' := delta)) :=
-    (g0FlatField_contMDiff (I := I) g).comp_contMDiffOn contMDiffOn_fst
-  have hflatY := ContMDiffOn.clm_bundle_apply (b := Prod.fst) hflat hY
-  have hsharp := inverseMetricSharpField_metricPerturbationPath_jointContMDiffOn
-    (I := I) (M := M) g T 0 hdelta hdeltaZ
-  have hout := ContMDiffOn.clm_bundle_apply (b := Prod.fst) hsharp hflatY
-  refine hout.congr (fun p _ => ?_)
-  rfl
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private theorem slotInsert_joint
-    (g : SmoothRiemannianMetric I M) (d : ℕ)
-    (T : SmoothCcTensor g 0 2) {delta : Real}
-    (hdelta : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) delta)
-    (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta) :
-    JointRS (I := I) g (d + 1) (d + 1)
-      (metricPerturbationPathDomain (δ := delta) (δ' := delta))
-      (fun t => slotInsertEndoCc (I := I) (M := M) g d
-        (metricComparisonEndomorphismField (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t))) := by
-  apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
-    (F₁ := Tensor0SModel (d + 1) Real E)
-    (V₁ := fun x : M => Tensor0SSpace (d + 1) I x)
-    (F₂ := Tensor0SModel (d + 1) Real E)
-    (V₂ := fun x : M => Tensor0SSpace (d + 1) I x)
-    (φ := fun p : M × Real =>
-      (show Tensor0SSpace (d + 1) I p.1 →L[Real]
-          Tensor0SSpace (d + 1) I p.1 from
-        (slotInsertEndoCc (I := I) (M := M) g d
-          (metricComparisonEndomorphismField (I := I) (M := M) g
-            (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ p.2))).toSection p.1))
-    (S := metricPerturbationPathDomain (δ := delta) (δ' := delta))
-  intro Y
-  have hY : ContMDiffOn (I.prod 𝓘(Real, Real))
-      (I.prod 𝓘(Real, Tensor0SModel (d + 1) Real E)) ∞
-      (fun p : M × Real => TotalSpace.mk' (Tensor0SModel (d + 1) Real E)
-        (E := fun x : M => Tensor0SSpace (d + 1) I x) p.1 (Y p.1))
-      ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := delta) (δ' := delta)) :=
-    Y.contMDiff.comp_contMDiffOn contMDiffOn_fst
-  have hout := slotInsertEndo0Field_apply_jointContMDiffOn
-    (I := I) (M := M) (d := d)
-    (fun p : M × Real => metricComparisonEndomorphismField (I := I) (M := M) g
-      (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ p.2) p.1)
-    (fullRaised_joint (I := I) (M := M) g T hdelta hdeltaZ)
-    (fun p : M × Real => Y p.1) hY
-  refine hout.congr (fun p _ => ?_)
-  refine congrArg (fun z => TotalSpace.mk' (Tensor0SModel (d + 1) Real E)
-    (E := fun x : M => Tensor0SSpace (d + 1) I x) p.1 z) ?_
-  rw [slotInsertEndoCc_toSection]
+  have h := JointlySmoothCcTensorFamily.comp (I := I) (M := M)
+    (a := 0) (b := d) (c := d) g hP hA
+  simpa only [operatorFieldComposition_permCoeff_zero (I := I) (M := M)] using h
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem edgeSlot_joint
@@ -309,18 +65,18 @@ private theorem edgeSlot_joint
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
     (j : Fin 2) (A : Real → SmoothCcTensor g 0 2)
-    (hA : JointRS (I := I) g 0 2
-      (metricPerturbationPathDomain (δ := delta) (δ' := delta)) A) :
-    JointRS (I := I) g 0 2
-      (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+    (hA : JointlySmoothCcTensorFamily (I := I) g 0 2
+      (metricPerturbationPathDomain delta delta) A) :
+    JointlySmoothCcTensorFamily (I := I) g 0 2
+      (metricPerturbationPathDomain delta delta)
       (fun t => secondSlotInsertionCoefficient (I := I) (M := M) g
         (metricComparisonEndomorphismField (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t)) j (A t)) := by
   let rho : Equiv.Perm (Fin 2) := Equiv.swap (0 : Fin 2) j
   have hAperm := joint_perm (I := I) (M := M) g rho A hA
-  have hOp := slotInsert_joint (I := I) (M := M) g 1 T hdelta hdeltaZ
-  have hApp := joint_app (I := I) (M := M)
-    (a := 0) (b := 2) (c := 2) g _ _ hOp hAperm
+  have hOp := JointlySmoothCcTensorFamily.slotInsertComparison (I := I) (M := M) g 1 T hdelta hdeltaZ
+  have hApp := JointlySmoothCcTensorFamily.comp (I := I) (M := M)
+    (a := 0) (b := 2) (c := 2) g hOp hAperm
   have hOut := joint_perm (I := I) (M := M) g rho _ hApp
   simpa only [secondSlotInsertionCoefficient, rho, operatorFieldComposition_zero_eq_operatorFieldApply] using hOut
 
@@ -332,12 +88,12 @@ private theorem edgeRaise_joint
       (ccTensorBilinSymm (I := I) g T) delta)
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta) :
-    JointRS (I := I) g 0 2
-      (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+    JointlySmoothCcTensorFamily (I := I) g 0 2
+      (metricPerturbationPathDomain delta delta)
       (fun t => secondSlotMetricComparisonCoefficient (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P) := by
-  have hP := joint_const (I := I) (M := M)
-    (S := metricPerturbationPathDomain (δ := delta) (δ' := delta)) g P
+  have hP := JointlySmoothCcTensorFamily.const (I := I) (M := M)
+    (S := metricPerturbationPathDomain delta delta) g P
   have h0 := edgeSlot_joint (I := I) (M := M)
     g T hdelta hdeltaZ 0 (fun _ => P) hP
   have h1 := edgeSlot_joint (I := I) (M := M)
@@ -348,13 +104,13 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
 private theorem edgeProd_joint
     (g : SmoothRiemannianMetric I M) {S : Set Real}
     (A : Real → SmoothCcTensor g 0 2) (V : SmoothCcTensor g 0 2)
-    (hA : JointRS (I := I) g 0 2 S A) :
-    JointRS (I := I) g 0 4 S
+    (hA : JointlySmoothCcTensorFamily (I := I) g 0 2 S A) :
+    JointlySmoothCcTensorFamily (I := I) g 0 4 S
       (fun t => fourTensorProductCoefficient (I := I) (M := M) g (A t) V) := by
-  have hC := joint_const (I := I) (M := M) (S := S) g
+  have hC := JointlySmoothCcTensorFamily.const (I := I) (M := M) (S := S) g
     (slotExtendIter (I := I) (M := M) g 0 2 2 V)
-  have h := joint_app (I := I) (M := M)
-    (a := 0) (b := 2) (c := 4) g _ A hC hA
+  have h := JointlySmoothCcTensorFamily.comp (I := I) (M := M)
+    (a := 0) (b := 2) (c := 4) g hC hA
   simpa only [fourTensorProductCoefficient, operatorFieldComposition_zero_eq_operatorFieldApply] using h
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -366,8 +122,8 @@ private theorem edgePartner_joint
     (hdeltaZ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
     (sigma : Equiv.Perm (Fin 4)) :
-    JointRS (I := I) g 0 4
-      (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+    JointlySmoothCcTensorFamily (I := I) g 0 4
+      (metricPerturbationPathDomain delta delta)
       (fun t => topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V sigma) := by
   have hRaise := edgeRaise_joint (I := I) (M := M)
@@ -387,38 +143,38 @@ theorem ricciDeTurckTopOrderPairingCoefficient_joint_contDiff
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
     (qA qB : Fin 4 → Equiv.Perm (Fin 4))
     (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real) :
-    JointRS (I := I) g 2 2
-      (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+    JointlySmoothCcTensorFamily (I := I) g 2 2
+      (metricPerturbationPathDomain delta delta)
       (ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
         qA qB q epsilon) := by
   let G := iteratedCovGrad (I := I) g 0 2 2 U
   have hmono : ∀ sigma : Equiv.Perm (Fin 4),
-      JointRS (I := I) g 2 2
-        (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+      JointlySmoothCcTensorFamily (I := I) g 2 2
+        (metricPerturbationPathDomain delta delta)
         (fun t => topOrderPairingCoefficient (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) G sigma) :=
     fun sigma => edgePairMono_joint (I := I) (M := M)
       g T hdelta hdeltaZ G sigma
   have hkernel : ∀ qs : Fin 4 → Equiv.Perm (Fin 4),
-      JointRS (I := I) g 2 2
-        (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+      JointlySmoothCcTensorFamily (I := I) g 2 2
+        (metricPerturbationPathDomain delta delta)
         (fun t => riemannTopOrderPairingCoefficient (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) G qs) := by
     intro qs
-    have hsum := joint_sub (I := I) (M := M) g _ _
-      (joint_sub (I := I) (M := M) g _ _
-        (joint_add (I := I) (M := M) g _ _ (hmono (qs 0)) (hmono (qs 1)))
+    have hsum := JointlySmoothCcTensorFamily.sub (I := I) (M := M) g
+      (JointlySmoothCcTensorFamily.sub (I := I) (M := M) g
+        (JointlySmoothCcTensorFamily.add (I := I) (M := M) g (hmono (qs 0)) (hmono (qs 1)))
         (hmono (qs 2)))
       (hmono (qs 3))
     simpa only [riemannTopOrderPairingCoefficient] using
-      joint_smul (I := I) (M := M) g (1 / 2 : Real) _ hsum
-  have hR0 := joint_add (I := I) (M := M) g _ _ (hkernel qA) (hkernel qB)
-  have hR1 := joint_smul (I := I) (M := M) g (1 / 2 : Real) _ hR0
-  have hR2 := joint_param_smul (I := I) (M := M) g _ hR1
-  have hR := joint_smul (I := I) (M := M) g (2 : Real) _ hR2
+      JointlySmoothCcTensorFamily.smul (I := I) (M := M) g (1 / 2 : Real) hsum
+  have hR0 := JointlySmoothCcTensorFamily.add (I := I) (M := M) g (hkernel qA) (hkernel qB)
+  have hR1 := JointlySmoothCcTensorFamily.smul (I := I) (M := M) g (1 / 2 : Real) hR0
+  have hR2 := JointlySmoothCcTensorFamily.param_smul (I := I) (M := M) g hR1
+  have hR := JointlySmoothCcTensorFamily.smul (I := I) (M := M) g (2 : Real) hR2
   have hterm : ∀ i : Fin 3,
-      JointRS (I := I) g 2 2
-        (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+      JointlySmoothCcTensorFamily (I := I) g 2 2
+        (metricPerturbationPathDomain delta delta)
         (fun t => epsilon i • ((1 / 2 : Real) •
           (topOrderPairingCoefficient (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) G (q i) +
@@ -426,17 +182,17 @@ theorem ricciDeTurckTopOrderPairingCoefficient_joint_contDiff
               (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) G
               ((q i).trans (Equiv.swap (0 : Fin 4) 1))))) := by
     intro i
-    exact joint_smul (I := I) (M := M) g (epsilon i) _
-      (joint_smul (I := I) (M := M) g (1 / 2 : Real) _
-        (joint_add (I := I) (M := M) g _ _
+    exact JointlySmoothCcTensorFamily.smul (I := I) (M := M) g (epsilon i)
+      (JointlySmoothCcTensorFamily.smul (I := I) (M := M) g (1 / 2 : Real)
+        (JointlySmoothCcTensorFamily.add (I := I) (M := M) g
           (hmono (q i))
           (hmono ((q i).trans (Equiv.swap (0 : Fin 4) 1)))))
-  have hL0 := joint_add (I := I) (M := M) g _ _
-    (joint_add (I := I) (M := M) g _ _ (hterm 0) (hterm 1)) (hterm 2)
-  have hL := joint_param_smul (I := I) (M := M) g _ hL0
-  have hall := joint_add (I := I) (M := M) g _ _ hR hL
-  change JointRS (I := I) g 2 2
-    (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+  have hL0 := JointlySmoothCcTensorFamily.add (I := I) (M := M) g
+    (JointlySmoothCcTensorFamily.add (I := I) (M := M) g (hterm 0) (hterm 1)) (hterm 2)
+  have hL := JointlySmoothCcTensorFamily.param_smul (I := I) (M := M) g hL0
+  have hall := JointlySmoothCcTensorFamily.add (I := I) (M := M) g hR hL
+  change JointlySmoothCcTensorFamily (I := I) g 2 2
+    (metricPerturbationPathDomain delta delta)
     (fun t =>
       (2 : Real) • (t • ((1 / 2 : Real) •
         (riemannTopOrderPairingCoefficient (I := I) (M := M) g
@@ -461,20 +217,20 @@ private theorem edgeTopPartner_joint
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
     (qA qB : Fin 4 → Equiv.Perm (Fin 4))
     (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real) :
-    JointRS (I := I) g 0 4
-      (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+    JointlySmoothCcTensorFamily (I := I) g 0 4
+      (metricPerturbationPathDomain delta delta)
       (ricciDeTurckTopOrderBilinearPairingAdjoint (I := I) (M := M) g T P V hdelta hdeltaZ
         qA qB q epsilon) := by
   have hmono : ∀ sigma : Equiv.Perm (Fin 4),
-      JointRS (I := I) g 0 4
-        (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+      JointlySmoothCcTensorFamily (I := I) g 0 4
+        (metricPerturbationPathDomain delta delta)
         (fun t => topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
           (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V sigma) :=
     fun sigma => edgePartner_joint (I := I) (M := M)
       g T P V hdelta hdeltaZ sigma
   have hkernel : ∀ qs : Fin 4 → Equiv.Perm (Fin 4),
-      JointRS (I := I) g 0 4
-        (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+      JointlySmoothCcTensorFamily (I := I) g 0 4
+        (metricPerturbationPathDomain delta delta)
         (fun t => (1 / 2 : Real) •
           (topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
                 (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V (qs 0) +
@@ -485,19 +241,19 @@ private theorem edgeTopPartner_joint
             topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V (qs 3))) := by
     intro qs
-    have hsum := joint_sub (I := I) (M := M) g _ _
-      (joint_sub (I := I) (M := M) g _ _
-        (joint_add (I := I) (M := M) g _ _ (hmono (qs 0)) (hmono (qs 1)))
+    have hsum := JointlySmoothCcTensorFamily.sub (I := I) (M := M) g
+      (JointlySmoothCcTensorFamily.sub (I := I) (M := M) g
+        (JointlySmoothCcTensorFamily.add (I := I) (M := M) g (hmono (qs 0)) (hmono (qs 1)))
         (hmono (qs 2)))
       (hmono (qs 3))
-    exact joint_smul (I := I) (M := M) g (1 / 2 : Real) _ hsum
-  have hR0 := joint_add (I := I) (M := M) g _ _ (hkernel qA) (hkernel qB)
-  have hR1 := joint_smul (I := I) (M := M) g (1 / 2 : Real) _ hR0
-  have hR2 := joint_param_smul (I := I) (M := M) g _ hR1
-  have hR := joint_smul (I := I) (M := M) g (2 : Real) _ hR2
+    exact JointlySmoothCcTensorFamily.smul (I := I) (M := M) g (1 / 2 : Real) hsum
+  have hR0 := JointlySmoothCcTensorFamily.add (I := I) (M := M) g (hkernel qA) (hkernel qB)
+  have hR1 := JointlySmoothCcTensorFamily.smul (I := I) (M := M) g (1 / 2 : Real) hR0
+  have hR2 := JointlySmoothCcTensorFamily.param_smul (I := I) (M := M) g hR1
+  have hR := JointlySmoothCcTensorFamily.smul (I := I) (M := M) g (2 : Real) hR2
   have hterm : ∀ i : Fin 3,
-      JointRS (I := I) g 0 4
-        (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+      JointlySmoothCcTensorFamily (I := I) g 0 4
+        (metricPerturbationPathDomain delta delta)
         (fun t => epsilon i • ((1 / 2 : Real) •
           (topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
               (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V (q i) +
@@ -505,15 +261,15 @@ private theorem edgeTopPartner_joint
               (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V
               ((q i).trans (Equiv.swap (0 : Fin 4) 1))))) := by
     intro i
-    exact joint_smul (I := I) (M := M) g (epsilon i) _
-      (joint_smul (I := I) (M := M) g (1 / 2 : Real) _
-        (joint_add (I := I) (M := M) g _ _
+    exact JointlySmoothCcTensorFamily.smul (I := I) (M := M) g (epsilon i)
+      (JointlySmoothCcTensorFamily.smul (I := I) (M := M) g (1 / 2 : Real)
+        (JointlySmoothCcTensorFamily.add (I := I) (M := M) g
           (hmono (q i))
           (hmono ((q i).trans (Equiv.swap (0 : Fin 4) 1)))))
-  have hL0 := joint_add (I := I) (M := M) g _ _
-    (joint_add (I := I) (M := M) g _ _ (hterm 0) (hterm 1)) (hterm 2)
-  have hL := joint_param_smul (I := I) (M := M) g _ hL0
-  have hall := joint_add (I := I) (M := M) g _ _ hR hL
+  have hL0 := JointlySmoothCcTensorFamily.add (I := I) (M := M) g
+    (JointlySmoothCcTensorFamily.add (I := I) (M := M) g (hterm 0) (hterm 1)) (hterm 2)
+  have hL := JointlySmoothCcTensorFamily.param_smul (I := I) (M := M) g hL0
+  have hall := JointlySmoothCcTensorFamily.add (I := I) (M := M) g hR hL
   refine hall.congr (fun p _ => ?_)
   refine congrArg (fun z => TotalSpace.mk' (TensorRSModel 0 4 Real E)
     (E := fun x : M => TensorRSSpace 0 4 I x) p.1 z) ?_
@@ -532,7 +288,7 @@ def ricciDeTurckTopOrderPathIntegralCoefficient
   pathIntegralCoeffField (I := I) (M := M) g 2 2
     (ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
       qA qB q epsilon)
-    (metricPerturbationPathDomain (δ := delta) (δ' := delta)) metricPerturbationPathDomain_isOpen
+    (metricPerturbationPathDomain delta delta) metricPerturbationPathDomain_isOpen
     (by
       rw [Set.uIcc_of_le zero_le_one]
       exact Icc_subset_metricPerturbationPathDomain hdelta_lt hdelta_lt)
@@ -552,74 +308,12 @@ def ricciDeTurckTopOrderPathIntegralAdjoint
   pathIntegralCoeffField (I := I) (M := M) g 0 4
     (ricciDeTurckTopOrderBilinearPairingAdjoint (I := I) (M := M) g T P V hdelta hdeltaZ
       qA qB q epsilon)
-    (metricPerturbationPathDomain (δ := delta) (δ' := delta)) metricPerturbationPathDomain_isOpen
+    (metricPerturbationPathDomain delta delta) metricPerturbationPathDomain_isOpen
     (by
       rw [Set.uIcc_of_le zero_le_one]
       exact Icc_subset_metricPerturbationPathDomain hdelta_lt hdelta_lt)
     (edgeTopPartner_joint (I := I) (M := M)
       g T P V hdelta hdeltaZ qA qB q epsilon)
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem path_app_zero
-    (g : SmoothRiemannianMetric I M) {b c : ℕ}
-    (A : Real → SmoothCcTensor g b c) (W : SmoothCcTensor g 0 b)
-    (S : Set Real) (hS : IsOpen S) (hSI : Set.uIcc (0 : Real) 1 ⊆ S)
-    (hA : JointRS (I := I) g b c S A)
-    (hApp : JointRS (I := I) g 0 c S
-      (fun t => ccOperatorFieldComp (I := I) (M := M) g 0 b c (A t) W)) :
-    pathIntegralCoeffField (I := I) (M := M) g 0 c
-        (fun t => ccOperatorFieldComp (I := I) (M := M) g 0 b c (A t) W)
-        S hS hSI hApp =
-      operatorFieldApply (I := I) (M := M) g b c
-        (pathIntegralCoeffField (I := I) (M := M) g b c
-          A S hS hSI hA) W := by
-  classical
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
-  intro x
-  apply ContinuousMultilinearMap.ext
-  intro v
-  have hcontA : ∀ y : M, ContinuousOn
-      (fun t : Real => TensorRSSpace.toModel ((A t).toSection y)) S :=
-    fun y => jointContMDiff_toModel_continuous_slice
-      (I := I) g b c A S hA y
-  rw [pathIntegralCoeffField_operatorFieldApplication_eq
-    (I := I) (M := M) g b c A W S hS hSI hA hcontA x v]
-  let Psi : Real → SmoothCcTensor g 0 c :=
-    fun t => ccOperatorFieldComp (I := I) (M := M) g 0 b c (A t) W
-  let u : Tensor0SModel 0 Real E :=
-    Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x)
-  have hcontPsi : ContinuousOn
-      (fun t : Real => TensorRSSpace.toModel ((Psi t).toSection x)) S :=
-    jointContMDiff_toModel_continuous_slice
-      (I := I) g 0 c Psi S hApp x
-  have hPsiInt : IntervalIntegrable
-      (fun t : Real => TensorRSSpace.toModel ((Psi t).toSection x))
-      volume 0 1 :=
-    (hcontPsi.mono hSI).intervalIntegrable
-  have hcontApp : ContinuousOn
-      (fun t : Real => (TensorRSSpace.toModel ((Psi t).toSection x)) u) S :=
-    (ContinuousLinearMap.apply Real (Tensor0SModel c Real E) u).continuous.comp_continuousOn
-      hcontPsi
-  have hPsiAppInt : IntervalIntegrable
-      (fun t : Real => (TensorRSSpace.toModel ((Psi t).toSection x)) u)
-      volume 0 1 :=
-    (hcontApp.mono hSI).intervalIntegrable
-  let L : Tensor0SModel c Real E →L[Real] Real :=
-    ContinuousMultilinearMap.apply Real (fun _ : Fin c => E) Real v
-  rw [unitModel, toModel_tensorRS_apply (I := I) 0 c x]
-  change L (TensorRSSpace.toModel
-    ((pathIntegralCoeffField (I := I) (M := M) g 0 c Psi
-      S hS hSI hApp).toSection x) u) = _
-  rw [pathIntegralCoeffField_toModel]
-  rw [ContinuousLinearMap.intervalIntegral_apply hPsiInt u]
-  change L (∫ t in (0 : Real)..1,
-    (TensorRSSpace.toModel ((Psi t).toSection x)) u) = _
-  rw [← ContinuousLinearMap.intervalIntegral_comp_comm L hPsiAppInt]
-  refine intervalIntegral.integral_congr (fun t _ => ?_)
-  change unitModel (I := I) (M := M) g c (Psi t) x v =
-    unitModel (I := I) (M := M) g c
-      (operatorFieldApply (I := I) (M := M) g b c (A t) W) x v
-  simp only [Psi, operatorFieldComposition_zero_eq_operatorFieldApply]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -639,21 +333,19 @@ theorem ricciDeTurckTopOrderPathIntegralCoefficient_apply
         (fun t => ccOperatorFieldComp (I := I) (M := M) g 0 2 2
           (ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
             qA qB q epsilon t) P)
-        (metricPerturbationPathDomain (δ := delta) (δ' := delta)) metricPerturbationPathDomain_isOpen
+        (metricPerturbationPathDomain delta delta) metricPerturbationPathDomain_isOpen
         (by
           rw [Set.uIcc_of_le zero_le_one]
           exact Icc_subset_metricPerturbationPathDomain hdelta_lt hdelta_lt)
         (by
           have hA := ricciDeTurckTopOrderPairingCoefficient_joint_contDiff (I := I) (M := M)
             g T U hdelta hdeltaZ qA qB q epsilon
-          have hP := joint_const (I := I) (M := M)
-            (S := metricPerturbationPathDomain (δ := delta) (δ' := delta)) g P
-          simpa only using joint_app (I := I) (M := M)
-            (a := 0) (b := 2) (c := 2) g
-            (ricciDeTurckTopOrderBilinearPairingCoefficient (I := I) (M := M) g T U hdelta hdeltaZ
-              qA qB q epsilon) (fun _ => P) hA hP) := by
+          have hP := JointlySmoothCcTensorFamily.const (I := I) (M := M)
+            (S := metricPerturbationPathDomain delta delta) g P
+          simpa only using JointlySmoothCcTensorFamily.comp (I := I) (M := M)
+            (a := 0) (b := 2) (c := 2) g hA hP) := by
   classical
-  let S : Set Real := metricPerturbationPathDomain (δ := delta) (δ' := delta)
+  let S : Set Real := metricPerturbationPathDomain delta delta
   have hS : IsOpen S := metricPerturbationPathDomain_isOpen
   have hSI : Set.uIcc (0 : Real) 1 ⊆ S := by
     rw [Set.uIcc_of_le zero_le_one]
@@ -663,16 +355,16 @@ theorem ricciDeTurckTopOrderPathIntegralCoefficient_apply
       qA qB q epsilon
   let AP : Real → SmoothCcTensor g 0 2 := fun t =>
     ccOperatorFieldComp (I := I) (M := M) g 0 2 2 (A t) P
-  have hA : JointRS (I := I) g 2 2 S A := by
+  have hA : JointlySmoothCcTensorFamily (I := I) g 2 2 S A := by
     simpa only [S, A] using ricciDeTurckTopOrderPairingCoefficient_joint_contDiff (I := I) (M := M)
       g T U hdelta hdeltaZ qA qB q epsilon
-  have hP := joint_const (I := I) (M := M) (S := S) g P
-  have hAP : JointRS (I := I) g 0 2 S AP := by
-    simpa only [AP] using joint_app (I := I) (M := M)
-      (a := 0) (b := 2) (c := 2) g A (fun _ => P) hA hP
-  have happ := path_app_zero (I := I) (M := M)
-    g A P S hS hSI hA hAP
-  simpa only [S, A, AP, ricciDeTurckTopOrderPathIntegralCoefficient] using happ.symm
+  have hP := JointlySmoothCcTensorFamily.const (I := I) (M := M) (S := S) g P
+  have hAP : JointlySmoothCcTensorFamily (I := I) g 0 2 S AP := by
+    simpa only [AP] using JointlySmoothCcTensorFamily.comp (I := I) (M := M)
+      (a := 0) (b := 2) (c := 2) g hA hP
+  have happ := pathIntegralCoeffField_comp_right g A P S hS hSI hA
+  simpa only [S, A, AP, ricciDeTurckTopOrderPathIntegralCoefficient,
+    operatorFieldComposition_zero_eq_operatorFieldApply] using happ
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem path_inner_point
@@ -681,8 +373,8 @@ private theorem path_inner_point
     (A : Real → SmoothCcTensor g 0 2)
     (Z : Real → SmoothCcTensor g 0 4)
     (S : Set Real) (hS : IsOpen S) (hSI : Set.uIcc (0 : Real) 1 ⊆ S)
-    (hA : JointRS (I := I) g 0 2 S A)
-    (hZ : JointRS (I := I) g 0 4 S Z)
+    (hA : JointlySmoothCcTensorFamily (I := I) g 0 2 S A)
+    (hZ : JointlySmoothCcTensorFamily (I := I) g 0 4 S Z)
     (hpoint : ∀ t : Real, ∀ x : M,
       tensorInnerPointwise (I := I) (M := M) g 0 2 x
           (V.toFun x) ((A t).toFun x) =
@@ -749,7 +441,7 @@ theorem ricciDeTurckTopOrderPathIntegral_inner
         (ricciDeTurckTopOrderPathIntegralAdjoint (I := I) (M := M) g T P V hdelta_lt
           hdelta hdeltaZ qA qB q epsilon)
         (iteratedCovGrad (I := I) g 0 2 2 U) := by
-  let S : Set Real := metricPerturbationPathDomain (δ := delta) (δ' := delta)
+  let S : Set Real := metricPerturbationPathDomain delta delta
   have hS : IsOpen S := metricPerturbationPathDomain_isOpen
   have hSI : Set.uIcc (0 : Real) 1 ⊆ S := by
     rw [Set.uIcc_of_le zero_le_one]
@@ -762,26 +454,26 @@ theorem ricciDeTurckTopOrderPathIntegral_inner
       qA qB q epsilon
   let AP : Real → SmoothCcTensor g 0 2 := fun t =>
     ccOperatorFieldComp (I := I) (M := M) g 0 2 2 (A t) P
-  have hA : JointRS (I := I) g 2 2 S A := by
+  have hA : JointlySmoothCcTensorFamily (I := I) g 2 2 S A := by
     simpa only [S, A] using ricciDeTurckTopOrderPairingCoefficient_joint_contDiff (I := I) (M := M)
       g T U hdelta hdeltaZ qA qB q epsilon
-  have hZ : JointRS (I := I) g 0 4 S Z := by
+  have hZ : JointlySmoothCcTensorFamily (I := I) g 0 4 S Z := by
     simpa only [S, Z] using edgeTopPartner_joint (I := I) (M := M)
       g T P V hdelta hdeltaZ qA qB q epsilon
-  have hP := joint_const (I := I) (M := M) (S := S) g P
-  have hAP : JointRS (I := I) g 0 2 S AP := by
-    simpa only [AP] using joint_app (I := I) (M := M)
-      (a := 0) (b := 2) (c := 2) g A (fun _ => P) hA hP
+  have hP := JointlySmoothCcTensorFamily.const (I := I) (M := M) (S := S) g P
+  have hAP : JointlySmoothCcTensorFamily (I := I) g 0 2 S AP := by
+    simpa only [AP] using JointlySmoothCcTensorFamily.comp (I := I) (M := M)
+      (a := 0) (b := 2) (c := 2) g hA hP
   have hpath := path_inner_point (I := I) (M := M) g V
     (iteratedCovGrad (I := I) g 0 2 2 U) AP Z S hS hSI hAP hZ
     (fun t x => by
       simpa only [AP, A, Z, operatorFieldComposition_zero_eq_operatorFieldApply] using
         ricciDeTurckTopOrderBilinearPairing_pointwise (I := I) (M := M) g T P U V
           hdelta hdeltaZ qA qB q epsilon t x)
-  have happ := path_app_zero (I := I) (M := M)
-    g A P S hS hSI hA hAP
+  have happ := pathIntegralCoeffField_comp_right g A P S hS hSI hA
   rw [ricciDeTurckTopOrderPathIntegralCoefficient, ricciDeTurckTopOrderPathIntegralAdjoint]
-  rw [← happ]
+  rw [operatorFieldComposition_zero_eq_operatorFieldApply] at happ
+  rw [happ]
   exact hpath
 
 end IntrinsicSpectral

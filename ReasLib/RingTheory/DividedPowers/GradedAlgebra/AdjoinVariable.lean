@@ -2,11 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.RingTheory.DividedPowers.GradedAlgebra
+public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra
+public import Mathlib.RingTheory.DividedPowers.Basic
 public import Mathlib.Algebra.Order.Antidiag.Finsupp
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Tactic.CrossRefAttribute

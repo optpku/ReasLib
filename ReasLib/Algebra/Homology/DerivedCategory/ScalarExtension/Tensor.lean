@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,7 +12,6 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor
 public import ReasLib.Algebra.Homology.HomotopyCategory.Monoidal.Cochain
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Bifunctor
-public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Bifunctor.Monoidal
 public import ReasLib.CategoryTheory.Functor.Derived.TensorComparison
 public import ReasLib.CategoryTheory.Monoidal.Functor.TensorComparison
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction

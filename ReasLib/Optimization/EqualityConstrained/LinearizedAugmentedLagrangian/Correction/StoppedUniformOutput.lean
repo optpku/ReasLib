@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -425,7 +430,7 @@ theorem stoppedResidualIntegrand_ae_eq
     by_contra hk
     have hpZero : p k = 0 := by
       simp only [p, LALM.StochasticRun.UniformOutput.indexLaw_def,
-        PMF.uniformOnFinset_apply, if_neg hk]
+        PMF.uniformOnFinset_apply, ite_eq_right hk]
     have hsingleton : p.toMeasure {k} = p k :=
       PMF.toMeasure_apply_singleton p k (MeasurableSet.singleton k)
     exact hkMeasure (hsingleton.trans hpZero)

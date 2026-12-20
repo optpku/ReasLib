@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,9 +13,17 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.Topology.Sheaves.Abelian
 public import Mathlib.Topology.Sheaves.Functors
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Grothendieck
 public import ReasLib.Topology.Category.TopCat.Subset
-public import ReasLib.Topology.Sheaf.Cohomology.ClosedEmbedding
+public import ReasLib.Topology.Sheaf.Pushforward
+public import ReasLib.Topology.Sheaf.Subset.General
+public import ReasLib.Topology.Sheaf.Support
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+public import ReasLib.CategoryTheory.Sites.Cohomology.Map
+public import ReasLib.Topology.Sheaves.Pullback.Composition
+public import ReasLib.CategoryTheory.Functor.Exactness.Additive
+public import ReasLib.Topology.Sheaves.Abelian
+public import ReasLib.Topology.Sheaves.Pullback.FreeAbelianYoneda
 public import ReasLib.Topology.Sheaf.GlobalSections.ConstantInteger
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 

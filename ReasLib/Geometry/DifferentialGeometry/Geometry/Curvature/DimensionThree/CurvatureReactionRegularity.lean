@@ -1,4 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.Algebra.Module.Kernel
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+import ReasLib.Analysis.Matrix.FrobeniusCoordinates
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
@@ -29,6 +37,42 @@ theorem curvatureOperatorReactionEndomorphism3_contDiff :
   funext A
   ext x
   rfl
+
+open scoped Matrix.Norms.Frobenius
+
+/-- The coordinate reaction is the same polynomial on endomorphisms, transported
+along the equivalence attached to a basis. -/
+theorem curvatureOperatorReaction3_contDiff :
+    ContDiff ℝ ∞ curvatureOperatorReaction3 := by
+  let b := Pi.basisFun ℝ (Fin 3)
+  let e := LinearMap.toContinuousLinearMap.symm.trans (LinearMap.toMatrix b b)
+  have h := (e.toContinuousLinearEquiv.contDiff.comp
+    (curvatureOperatorReactionEndomorphism3_contDiff.comp e.symm.toContinuousLinearEquiv.contDiff))
+  convert h using 1
+  funext A
+  change curvatureOperatorReaction3 A = LinearMap.toMatrix b b
+    (curvatureOperatorReactionEndomorphism3 (e.symm A).toLinearMap)
+  rw [curvatureOperatorReactionEndomorphism3_toMatrix]
+  exact congrArg curvatureOperatorReaction3 (e.apply_symm_apply A).symm
+
+def hamiltonIveyMatrixReactionEuclidean (A : EuclideanSpace ℝ (Fin 3 × Fin 3)) :
+    EuclideanSpace ℝ (Fin 3 × Fin 3) :=
+  Matrix.frobeniusEuclidean (hamiltonIveyMatrixReaction (Matrix.frobeniusEuclidean.symm A))
+
+theorem hamiltonIveyMatrixReaction_contDiff : ContDiff ℝ ∞ hamiltonIveyMatrixReaction :=
+  (contDiff_const : ContDiff ℝ ∞ (fun _ : Matrix (Fin 3) (Fin 3) ℝ => (2 : ℝ))).smul
+    curvatureOperatorReaction3_contDiff
+
+theorem hamiltonIveyMatrixReactionEuclidean_contDiff :
+    ContDiff ℝ ∞ hamiltonIveyMatrixReactionEuclidean := by
+  let e := (Matrix.frobeniusEuclidean (m := Fin 3) (n := Fin 3)).toContinuousLinearEquiv
+  exact e.contDiff.comp (hamiltonIveyMatrixReaction_contDiff.comp e.symm.contDiff)
+
+theorem hamiltonIveyMatrixReactionEuclidean_lipschitzOn_closedBall (R : ℝ) :
+    ∃ L : NNReal, LipschitzOnWith L hamiltonIveyMatrixReactionEuclidean
+      (Metric.closedBall 0 R) :=
+  hamiltonIveyMatrixReactionEuclidean_contDiff.contDiffOn.exists_lipschitzOnWith
+    (by simp) (convex_closedBall _ _) (isCompact_closedBall _ _)
 
 theorem curvatureOperatorReactionEndomorphism3_exists_lipschitzOn_closedBall
     (R : ℝ) :
@@ -101,6 +145,32 @@ theorem curvatureOperatorReactionEndomorphism3_exists_uniform_lipschitzOn_closed
     (stdOrthonormalBasis ℝ (V i)).reindex (finCongr (hdim i))
   exact curvatureOperatorReactionEndomorphism3_lipschitzOn_closedBall_of_linearIsometryEquiv
     basis.repr hL
+
+open Filter
+open scoped Topology
+
+theorem curvatureKernel_endpoint_of_rank_stable
+    (A : ℝ → Matrix (Fin 3) (Fin 3) ℝ) (b : ℝ)
+    (hA : ContinuousWithinAt A (Set.Iio b) b)
+    (hself : (A b).IsHermitian)
+    (K : Submodule ℝ (Fin 3 → ℝ))
+    (hfixed : ∀ᶠ t in 𝓝[<] b, LinearMap.ker (A t).mulVecLin = K)
+    (hdim : Module.finrank ℝ K = Module.finrank ℝ (LinearMap.ker (A b).mulVecLin))
+    (hnull : ∀ᶠ t in 𝓝[<] b, LinearMap.ker (A t).mulVecLin ≤
+      LinearMap.ker (hamiltonIveyMatrixReaction (A t)).mulVecLin) :
+    K = LinearMap.ker (A b).mulVecLin ∧
+      LinearMap.ker (A b).mulVecLin ≤
+        LinearMap.ker (hamiltonIveyMatrixReaction (A b)).mulVecLin ∧
+      ((A b).rank = 0 ∨ (A b).rank = 1 ∨ (A b).rank = 3) := by
+  have hQ := hamiltonIveyMatrixReaction_contDiff.continuous.continuousAt.comp_continuousWithinAt hA
+  obtain ⟨he, hn⟩ := LinearMap.ker_eq_and_le_of_tendsto
+    (A := fun t => (A t).mulVecLin) (a := (A b).mulVecLin)
+    (B := fun t => (hamiltonIveyMatrixReaction (A t)).mulVecLin)
+    (b := (hamiltonIveyMatrixReaction (A b)).mulVecLin)
+    (fun v => ((continuous_id.matrix_mulVec (continuous_const (y := v))).tendsto _).comp hA)
+    (fun v => ((continuous_id.matrix_mulVec (continuous_const (y := v))).tendsto _).comp hQ)
+    hfixed hdim hnull
+  exact ⟨he, hn, curvatureOperator_rank_trichotomy_of_null_reaction (A b) hself hn⟩
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree
 

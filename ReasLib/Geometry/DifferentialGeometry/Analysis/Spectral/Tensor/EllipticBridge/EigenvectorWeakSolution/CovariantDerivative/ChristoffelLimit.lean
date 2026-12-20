@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.CoefficientLimits
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -94,7 +100,7 @@ noncomputable def covGradChristoffelLimit
     (k : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   fun y =>
     ∑ p : TensorCompIdx (E := E) r s,
-      Set.indicator (chartPouKernel (I := I) (M := M) α)
+      Set.indicator (chartCutoffSupport (I := I) (M := M) α)
           (covDerivLowerOrderCoeff (I := I) (M := M)
             g r s α k P₀.1 p.1 P₀.2 p.2) y *
         (tensorL2ChartComponent (I := I) (M := M) g r s
@@ -131,7 +137,7 @@ private noncomputable def covGradChristoffelUnscaledLimit
     (k : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   fun y =>
     ∑ p : TensorCompIdx (E := E) r s,
-      Set.indicator (chartPouKernel (I := I) (M := M) α)
+      Set.indicator (chartCutoffSupport (I := I) (M := M) α)
           (covDerivLowerOrderCoeff (I := I) (M := M)
             g r s α k P₀.1 p.1 P₀.2 p.2) y *
         (componentLpLimit (I := I) (M := M) g r s i α p :
@@ -178,7 +184,7 @@ private theorem covDerivLowerOrderTerm_pouSmul_tendsto
       (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M)
         g r s α k P₀.1 p.1 P₀.2 p.2)
   have hflim : ∀ p : TensorCompIdx (E := E) r s,
-      MemLp (fun y => Set.indicator (chartPouKernel (I := I) (M := M) α)
+      MemLp (fun y => Set.indicator (chartCutoffSupport (I := I) (M := M) α)
             (covDerivLowerOrderCoeff (I := I) (M := M)
               g r s α k P₀.1 p.1 P₀.2 p.2) y *
           (componentLpLimit (I := I) (M := M) g r s i α p :
@@ -220,7 +226,7 @@ private theorem covDerivLowerOrderTerm_pouSmul_tendsto
           g r s i α P₀ k
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
         fun y => ∑ p : TensorCompIdx (E := E) r s,
-          Set.indicator (chartPouKernel (I := I) (M := M) α)
+          Set.indicator (chartCutoffSupport (I := I) (M := M) α)
               (covDerivLowerOrderCoeff (I := I) (M := M)
                 g r s α k P₀.1 p.1 P₀.2 p.2) y *
             (componentLpLimit (I := I) (M := M) g r s i α p :

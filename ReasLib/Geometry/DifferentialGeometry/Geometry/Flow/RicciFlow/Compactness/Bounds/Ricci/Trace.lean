@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeFields
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
@@ -27,7 +33,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
-
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_ric_trace
@@ -76,18 +81,11 @@ theorem iterRic_normSq_le
     ((Tensor0SField.domDomCongr (I := I) (∞ : WithTop ℕ∞) e
       (iterCov (I := I) g 4 Rm k)) x)
   rw [Tensor0SField.domDomCongr_apply] at htrace
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
-    intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h' i j
   have hperm :
       normSq0S (I := I) g x ((2 + k) + 2)
           ((iterCov (I := I) g 4 Rm k x).domDomCongr e) =
         normSq0S (I := I) g x (4 + k) (iterCov (I := I) g 4 Rm k x) :=
-    normSq0S_domDomCongr (I := I) g x basis hinv e
+    normSq0S_domDomCongr (I := I) g x e
       (iterCov (I := I) g 4 Rm k x)
   rw [metricTraceFirstTwoField_apply]
   exact htrace.trans_eq

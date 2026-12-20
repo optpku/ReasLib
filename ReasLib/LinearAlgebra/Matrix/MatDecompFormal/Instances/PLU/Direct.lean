@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Wanli Ma. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
+Source: https://github.com/wl-ma/MatDecompFormal
 -/
 import ReasLib.LinearAlgebra.Matrix.UnitLowerTriangular
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.DecompositionDriver
@@ -421,7 +422,7 @@ theorem pluHeadTailSubmatrixLift [DivisionRing R] :
         dsimp [pluHeadTailSubmatrixStrategyCore, pluHeadTailReduction,
           pluPivotSchurReduction, pluZeroColumnReduction,
           MatDecompFormal.Abstractions.ReductionMethod.try_else]
-        exact dif_pos hPivot
+        exact dite_eq_left hPivot
       exact @nontrivial_pivotReady_pluHeadTailSchurLift _ _ _ fι dι oι nι
         (not_subsingleton_iff_nontrivial.mp h_sub) A hPivot (hslice ▸ hP)
     · have hZero : PLUZeroColumnReady ι A := hA.resolve_left hPivot
@@ -433,7 +434,7 @@ theorem pluHeadTailSubmatrixLift [DivisionRing R] :
         dsimp [pluHeadTailSubmatrixStrategyCore, pluHeadTailReduction,
           pluPivotSchurReduction, pluZeroColumnReduction,
           MatDecompFormal.Abstractions.ReductionMethod.try_else]
-        exact dif_neg hPivot
+        exact dite_eq_right hPivot
       exact zeroColumn_pluHeadTailSubmatrixLift A hZero (hslice ▸ hP)
 
 end MatDecompFormal.Instances

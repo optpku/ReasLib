@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.CovariantDerivative
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
-
 
 open DifferentialGeometry.Geometry.Connection.Realization DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Analysis.Sobolev
@@ -33,7 +38,7 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
   (metricCauchySchwarzBound ccTensorBilinSymm)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -43,7 +48,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 section NormedDomReindexing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -51,7 +56,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 theorem rsDomDomCongrFib_contMDiff (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (σ : Equiv.Perm (Fin s)) (R : SmoothCcTensor g r s) :
@@ -114,14 +119,14 @@ def rsDomDomCongrSection (g : SmoothRiemannianMetric I M) (r s : ℕ)
       contMDiff_toFun := rsDomDomCongrFib_contMDiff (I := I) (M := M) g r s σ R }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+omit [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 @[simp] lemma rsDomDomCongrSection_toSection (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (σ : Equiv.Perm (Fin s)) (R : SmoothCcTensor g r s) (x : M) :
     (rsDomDomCongrSection (I := I) (M := M) g r s σ R).toSection x =
       tensorRSDomDomCongr σ (R.toSection x) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 lemma rsDomDomCongr_sub (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (σ : Equiv.Perm (Fin s)) (X Y : SmoothCcTensor g r s) :
     rsDomDomCongrSection (I := I) (M := M) g r s σ (X - Y) =
@@ -163,11 +168,11 @@ lemma rsDomDomCongr_sub (g : SmoothRiemannianMetric I M) (r s : ℕ)
   rw [rsDomDomCongr_apply_eval (I := I) (M := M) σ
     (X.toSection x - Y.toSection x) D m]
   rw [show ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-      rsDomDomCongr σ (X.toSection x) - rsDomDomCongr σ (Y.toSection x)) D) =
+      tensorRSDomDomCongr σ (X.toSection x) - tensorRSDomDomCongr σ (Y.toSection x)) D) =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-        rsDomDomCongr σ (X.toSection x)) D -
+        tensorRSDomDomCongr σ (X.toSection x)) D -
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-        rsDomDomCongr σ (Y.toSection x)) D from rfl]
+        tensorRSDomDomCongr σ (Y.toSection x)) D from rfl]
   rw [show ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
       (X.toSection x - Y.toSection x : TensorRSSpace r s I x)) D) =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from X.toSection x) D -
@@ -186,7 +191,7 @@ def termSlotEndoPassZeroCc (g : SmoothRiemannianMetric I M)
   rsDomDomCongrSection (I := I) (M := M) g 2 3 (finRotate 3)
     (bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term)
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+omit [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 @[simp] lemma termSlotEndoPassZeroCc_toSection (g : SmoothRiemannianMetric I M)
     (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
@@ -196,7 +201,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
       tensorRSDomDomCongr (finRotate 3)
         ((bilinearSlotInsertionCoefficient (I := I) (M := M) g 1 Term).toSection x) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
+omit [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 theorem toModel_operatorFieldComposition_termSlotEndoPassZeroCc_eval (g : SmoothRiemannianMetric I M)
     (Term : ContMDiffSection I (E →L[ℝ] (E →L[ℝ] E)) ∞
@@ -274,7 +279,6 @@ theorem toModel_operatorFieldComposition_termSlotEndoPassZeroCc_eval (g : Smooth
     change vt (finRotate 3 2) = vt 0
     rw [hr2]
 
-omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private lemma exists_iteratedCovGrad_termSlotEndoPassZeroCc_toSection_eq
     (g : SmoothRiemannianMetric I M)
@@ -344,7 +348,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_termSlotEndoPassZeroCc_eq
   rw [hsec]
   exact riemannianFiberNormSq_domDomCongr_covariant (I := I) (M := M) g 2 (3 + j) x τ _
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma metricCovDeriv_symm_right
     (g : SmoothRiemannianMetric I M)
@@ -357,7 +361,7 @@ private lemma metricCovDeriv_symm_right
   rw [g.symm x (cov.toFun Y x (X x)) (Z x), g.symm x (Y x) (cov.toFun Z x (X x))]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma metricDiffCovDeriv_symm_right
     (g₁ g₀ : SmoothRiemannianMetric I M)
@@ -369,7 +373,6 @@ private lemma metricDiffCovDeriv_symm_right
     metricCovDeriv_symm_right (I := I) g₀ (LeviCivita (I := I) g₀) X Y Z x]
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem endoCovariantDerivative_metricComparisonDifferenceEndomorphismField_resolvent
     (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -397,7 +400,7 @@ theorem endoCovariantDerivative_metricComparisonDifferenceEndomorphismField_reso
     rw [map_add, add_apply, map_neg, neg_apply,
       inverseMetricSharpFib_inner, cotangentToDualLinear_apply, cotangentToDual_dualToCotangent]
     simp only [ContinuousLinearMap.coe_coe, neg_apply,
-      ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
+      ContinuousLinearMap.comp_apply]
     erw [show (cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x (W x)))
             (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) =
           g₀.inner x (W x) (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Z x) (V x)) from

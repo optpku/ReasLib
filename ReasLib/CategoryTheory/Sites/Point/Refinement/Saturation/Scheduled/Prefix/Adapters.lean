@@ -2,11 +2,12 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.Scheduled.Prefix.Operations
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.Target.Basic
 
 /-!
 # Adapters between scheduled diagrams and closed prefixes

@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ParametricIntervalIntegral
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.FirstVariation.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.Curve.SpeedDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.CovariantDerivative.Variation.CurvatureCommutation
@@ -78,7 +84,7 @@ lemma hasDerivAt_intervalIntegral_fst_of_contDiff
     HasDerivAt (fun u : ℝ => ∫ t in a..b, F (u, t))
       (∫ t in a..b, fderiv ℝ F (s, t) (1, 0)) s := by
   have hparam :=
-    DifferentialGeometry.Analysis.Calculus.hasFDerivAt_paramInt
+    intervalIntegral.hasFDerivAt_of_contDiffOn
       (fun u t : ℝ => F (u, t)) Set.univ isOpen_univ a b Set.univ isOpen_univ
       (by simp) s (by simp) hF.contDiffOn
   have hslice : ∀ t : ℝ,

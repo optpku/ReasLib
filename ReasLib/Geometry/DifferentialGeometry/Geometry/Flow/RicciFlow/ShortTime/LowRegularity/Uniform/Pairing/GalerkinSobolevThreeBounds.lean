@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.LowerScaleFourthOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.FirstOrder.FixedPairing
 
@@ -18,8 +24,8 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral
   (ccTensorToHs finiteEigenComboHs finiteEigenComboHs_coeff oneMinusConnLapSmoothIter
-    norm_ccHs_eq_smoothHs oneMinusConnLapSmoothIter_succ
-    oneMinusConnLapSmoothIter_zero smoothCcToTensorHs)
+    oneMinusConnLapSmoothIter_succ
+    oneMinusConnLapSmoothIter_zero )
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -46,7 +52,7 @@ theorem galerkin_background_action_sobolev_three_pairing_bound_for_smaller_metri
             ∀ {R : ℝ} (hR : 0 ≤ R) (_hRR0 : R ≤ R0)
               (hdelta_lt : delta < 1)
               (hreal : ∀ T : SmoothCcTensor g 0 2,
-                ‖smoothCcToTensorHs (I := I) (M := M) g
+                ‖ccTensorToHs (I := I) (M := M) g 2
                     (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
                   gFibreOpBound (I := I) (M := M) g
                     (ccTensorBilinSymm (I := I) g T) delta),
@@ -62,7 +68,7 @@ theorem galerkin_background_action_sobolev_three_pairing_bound_for_smaller_metri
                   tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2
                 2 * |theta * (∑ i ∈ F,
                     tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
-                      (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+                      (c i * (galerkinActionVector (I := I) (M := M) g gBase
                         hR hdelta_lt hreal F c).coeff i))| ≤
                   eta * E4 + G * (E3 + E3 ^ 2) := by
   intro eta heta
@@ -101,14 +107,13 @@ theorem galerkin_background_action_sobolev_three_pairing_bound_for_smaller_metri
       mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i 4)
         (sq_nonneg (c i))
   have hT2smooth :
-      ‖smoothCcToTensorHs (I := I) (M := M) g (2 : ℝ) T‖ ≤ R := by
+      ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R := by
     have hraw := symm_h2_of_state (I := I) (M := M) g
       (galerkinCoreRep (I := I) (M := M) g R F c)
       (galerkinCoreRep_ball (I := I) (M := M) g hR F c)
     rw [show (2 : ℝ) = (((1 : ℕ) : ℝ) + 1) by norm_num]
     simpa only [T] using hraw
   have hT2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R := by
-    rw [norm_ccHs_eq_smoothHs]
     exact hT2smooth
   have hTsymm : ∀ (x : M) (u v : TangentSpace I x),
       ccTensorBilin (I := I) g T x u v =
@@ -121,11 +126,9 @@ theorem galerkin_background_action_sobolev_three_pairing_bound_for_smaller_metri
     hdelta_lt hdelta.le hdeltathird hreal F c
   have hT3 : ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ≤
       Real.sqrt E3 := by
-    rw [norm_ccHs_eq_smoothHs]
     simpa only [T, E3] using galerkinRepHs_le (I := I) (M := M) g 3 hR F c
   have hT4 : ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ≤
       Real.sqrt E4 := by
-    rw [norm_ccHs_eq_smoothHs]
     simpa only [T, E4] using galerkinRepHs_le (I := I) (M := M) g 4 hR F c
   have hT3sq : ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2 ≤ E3 := by
     calc
@@ -150,7 +153,7 @@ theorem galerkin_background_action_sobolev_three_pairing_bound_for_smaller_metri
       (mul_le_mul_of_nonneg_left (add_le_add hT3sq hT3four) hG)
   change 2 * |theta * (∑ i ∈ F,
       tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
-        (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase hR
+        (c i * (galerkinActionVector (I := I) (M := M) g gBase hR
           hdelta_lt hreal F c).coeff i))| ≤ eta * E4 + G * (E3 + E3 ^ 2)
   calc
     _ = 2 * |tensorL2Inner (I := I) (M := M) g 0 2
@@ -183,7 +186,7 @@ theorem galerkin_background_action_sobolev_three_pairing_bound
             ∀ {R : ℝ} (hR : 0 ≤ R) (_hRR0 : R ≤ R0)
               (hdelta_lt : delta < 1)
               (hreal : ∀ T : SmoothCcTensor g 0 2,
-                ‖smoothCcToTensorHs (I := I) (M := M) g
+                ‖ccTensorToHs (I := I) (M := M) g 2
                     (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
                   gFibreOpBound (I := I) (M := M) g
                     (ccTensorBilinSymm (I := I) g T) delta),
@@ -199,7 +202,7 @@ theorem galerkin_background_action_sobolev_three_pairing_bound
                   tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2
                 2 * |theta * (∑ i ∈ F,
                     tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
-                      (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+                      (c i * (galerkinActionVector (I := I) (M := M) g gBase
                         hR hdelta_lt hreal F c).coeff i))| ≤
                   eta * E4 + G * (E3 + E3 ^ 2) := by
   intro eta heta
@@ -225,7 +228,7 @@ theorem galerkin_background_action_sobolev_three_pairing_bound_of_low_view_norm_
             ∀ {R : ℝ} (hR : 0 ≤ R) (_hRR0 : R ≤ R0)
               (hdelta_lt : delta < 1)
               (hreal : ∀ T : SmoothCcTensor g 0 2,
-                ‖smoothCcToTensorHs (I := I) (M := M) g
+                ‖ccTensorToHs (I := I) (M := M) g 2
                     (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
                   gFibreOpBound (I := I) (M := M) g
                     (ccTensorBilinSymm (I := I) g T) delta),
@@ -236,7 +239,7 @@ theorem galerkin_background_action_sobolev_three_pairing_bound_of_low_view_norm_
                       (((1 : ℕ) : ℝ) + 2))‖ ≤ R →
                 2 * |∑ i ∈ F,
                     tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
-                      (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+                      (c i * (galerkinActionVector (I := I) (M := M) g gBase
                         hR hdelta_lt hreal F c).coeff i)| ≤
                   eta * (∑ i ∈ F,
                     tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) +
@@ -308,7 +311,7 @@ theorem galerkin_background_action_sobolev_three_pairing_bound_of_low_view_norm_
             ∀ {R : ℝ} (hR : 0 ≤ R) (_hRR0 : R ≤ R0)
               (hdelta_lt : delta < 1)
               (hreal : ∀ T : SmoothCcTensor g 0 2,
-                ‖smoothCcToTensorHs (I := I) (M := M) g
+                ‖ccTensorToHs (I := I) (M := M) g 2
                     (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
                   gFibreOpBound (I := I) (M := M) g
                     (ccTensorBilinSymm (I := I) g T) delta),
@@ -319,7 +322,7 @@ theorem galerkin_background_action_sobolev_three_pairing_bound_of_low_view_norm_
                       (((1 : ℕ) : ℝ) + 2))‖ ≤ R →
                 2 * |∑ i ∈ F,
                     tensorSobolevWeight (I := I) (M := M) i (3 : ℝ) *
-                      (c i * (galerkinActionVectorBackground (I := I) (M := M) g gBase
+                      (c i * (galerkinActionVector (I := I) (M := M) g gBase
                         hR hdelta_lt hreal F c).coeff i)| ≤
                   eta * (∑ i ∈ F,
                     tensorSobolevWeight (I := I) (M := M) i (4 : ℝ) * (c i) ^ 2) +

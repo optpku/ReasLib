@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.RadiusFree
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.L2JetBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.TermJets
@@ -85,14 +91,14 @@ private theorem omegaDiffAntidiagonalTupleGridWindow
       (Combinatorics.one_le_antidiagonalTupleGridWindow _
         (covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P y) (by omega))
   have hfold := operatorFieldComposition_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ 0 0
-    (cometricCastG0 (I := I) g₀ g₁) Wfix P hKcg_nn hS_nn
+    (pureTrace g₀ g₁ 1) Wfix P hKcg_nn hS_nn
     (fun l y => hcg g₁ P htie hδ_le hδ0 hδ l y) hW i x
   rw [insOmegaDiff, deTurckVectorFieldCovector_base_sub (I := I) (M := M) g₀ g₁ g_bg,
     show operatorFieldApply (I := I) (M := M) g₀ 3 1
-        (cometricCastG0 (I := I) g₀ g₁)
+        (pureTrace g₀ g₁ 1)
         (metricLoweredConnectionDifference (I := I) (M := M) g₀ g_bg g₀) =
       operatorFieldApply (I := I) (M := M) g₀ 3 1
-        (cometricCastG0 (I := I) g₀ g₁)
+        (pureTrace g₀ g₁ 1)
         (metricLoweredConnectionDifference (I := I) (M := M) g₀ g_bg g₀) from rfl,
     ← operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 3 1]
   simpa only [Wfix, Nat.add_zero] using hfold
@@ -137,7 +143,7 @@ private theorem alphaDiffAntidiagonalTupleGridWindow
       ccOperatorFieldComp (I := I) (M := M) g₀ 0 1 2
         (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
         (insOmegaDiff (I := I) (M := M) g₀ g₁ g_bg) := by
-    rw [insAlphaDiff, insOmegaDiff, deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference, deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference,
+    rw [insAlphaDiff, insOmegaDiff, deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference_eq_apply, deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference_eq_apply,
       show operatorFieldApply (I := I) (M := M) g₀ 1 2
           (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)
           (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g₀) =
@@ -152,7 +158,7 @@ private theorem alphaDiffAntidiagonalTupleGridWindow
           (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg) from rfl,
       ← operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 1 2,
       ← operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g₀ 1 2,
-      ccOperatorFieldComp_sub_right]
+      operatorFieldComposition_sub_right]
   rw [hform]
   exact hfold
 
@@ -199,7 +205,7 @@ theorem lieCorrectionZeroInsDiffAntidiagonalTupleGridWindow
     rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
       sub_apply]
     rfl
-  have hslot : endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 N =
+  have hslot : slotInsertEndoCc (I := I) (M := M) g₀ 0 N =
       cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 AD := by
     dsimp only [N]
     change slotInsertEndoCc (I := I) (M := M) g₀ 0
@@ -211,13 +217,13 @@ theorem lieCorrectionZeroInsDiffAntidiagonalTupleGridWindow
   have hslot_bound :
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + i) x
           ((iteratedCovGrad (I := I) g₀ 1 1 i
-            (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 N)).toSection x) ≤
+            (slotInsertEndoCc (I := I) (M := M) g₀ 0 N)).toSection x) ≤
         Kα i * Combinatorics.antidiagonalTupleGridWindow
           (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 2) := by
     rw [hslot, riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq
       (I := I) (M := M) g₀ 0 AD i x]
     exact hα g₁ P htie hδ_le hδ0 hδ i x
-  let A := endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 N
+  let A := slotInsertEndoCc (I := I) (M := M) g₀ 1 N
   let B := reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
     (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2
       (Equiv.swap (0 : Fin 2) 1) A) (Equiv.swap (0 : Fin 2) 1)

@@ -1,6 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
 import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+import ReasLib.MeasureTheory.Function.LpConvergence
 
 /-!
 # Weak Formulation: Coefficient Operator
@@ -260,83 +268,6 @@ theorem coeffBilinSubmodule_coercive
     _ = coeffBilinSubmodule A H g g := hright_eq
 
 omit [NeZero d] in
-private theorem eLpNorm_vector_le_sum_component_eLpNorm
-    {Ω : Set E} {g : E → E}
-    (hg : AEStronglyMeasurable g (volume.restrict Ω)) :
-    eLpNorm g 2 (volume.restrict Ω) ≤
-      ∑ i : Fin d, eLpNorm (fun x => g x i) 2 (volume.restrict Ω) := by
-  let μ : Measure E := volume.restrict Ω
-  let s : E → ℝ := ∑ i : Fin d, fun x => ‖g x i‖
-  change eLpNorm g 2 μ ≤ ∑ i : Fin d, eLpNorm (fun x => g x i) 2 μ
-  have hg_ofLp :
-      AEStronglyMeasurable (fun x => (WithLp.ofLp (g x) : Fin d → ℝ)) μ := by
-    have hcont : Continuous (fun y : E => (WithLp.ofLp y : Fin d → ℝ)) := by
-      simpa using (PiLp.continuous_ofLp 2 (fun _ : Fin d => ℝ))
-    exact hcont.comp_aestronglyMeasurable hg
-  have hpoint :
-      ∀ᵐ x ∂μ, ‖g x‖ ≤ s x := by
-    filter_upwards with x
-    have hsum_nonneg : 0 ≤ ∑ i : Fin d, ‖g x i‖ :=
-      Finset.sum_nonneg fun i hi => norm_nonneg (g x i)
-    have hsq :
-        ‖g x‖ ^ 2 = ∑ i : Fin d, ‖g x i‖ ^ 2 := by
-      simpa using (PiLp.norm_sq_eq_of_L2 (β := fun _ : Fin d => ℝ) (g x))
-    have hsum_ge :
-        ∀ i : Fin d, ‖g x i‖ ≤ ∑ j : Fin d, ‖g x j‖ := by
-      intro i
-      exact Finset.single_le_sum (fun j hj => norm_nonneg (g x j)) (by simp)
-    have hsq_le :
-        ∑ i : Fin d, ‖g x i‖ ^ 2 ≤ (∑ i : Fin d, ‖g x i‖) ^ 2 := by
-      calc
-        ∑ i : Fin d, ‖g x i‖ ^ 2 = ∑ i : Fin d, ‖g x i‖ * ‖g x i‖ := by
-          simp [pow_two]
-        _ ≤ ∑ i : Fin d, ‖g x i‖ * ∑ j : Fin d, ‖g x j‖ := by
-              refine Finset.sum_le_sum ?_
-              intro i hi
-              gcongr
-              exact hsum_ge i
-        _ = (∑ i : Fin d, ‖g x i‖) * ∑ j : Fin d, ‖g x j‖ := by
-              rw [← Finset.sum_mul]
-        _ = (∑ i : Fin d, ‖g x i‖) ^ 2 := by
-              ring
-    have hnorm_le : ‖g x‖ ≤ ∑ i : Fin d, ‖g x i‖ := by
-      nlinarith [hsq, hsq_le, norm_nonneg (g x), hsum_nonneg]
-    calc
-      ‖g x‖ ≤ ∑ i : Fin d, ‖g x i‖ := hnorm_le
-      _ = s x := by simp [s]
-  have hs_meas :
-      AEStronglyMeasurable s μ := by
-    refine Finset.aestronglyMeasurable_sum (s := (Finset.univ : Finset (Fin d)))
-      (f := fun i x => ‖g x i‖) ?_
-    intro i hi
-    exact ((continuous_apply i).comp_aestronglyMeasurable hg_ofLp).norm
-  have hmono :
-      eLpNorm g 2 μ ≤ eLpNorm s 2 μ := by
-    exact eLpNorm_mono_ae_real hg hpoint
-  have hsum :
-      eLpNorm s 2 μ ≤ ∑ i : Fin d, eLpNorm (fun x => ‖g x i‖) 2 μ := by
-    let p : ENNReal := 2
-    have hfs :
-        ∀ i : Fin d, i ∈ (Finset.univ : Finset (Fin d)) →
-          AEStronglyMeasurable (fun x => ‖g x i‖) μ := by
-      intro i hi
-      exact ((continuous_apply i).comp_aestronglyMeasurable hg_ofLp).norm
-    have hp1 : (1 : ENNReal) ≤ p := by simp [p]
-    have hsum' :
-        eLpNorm (Finset.sum (Finset.univ : Finset (Fin d)) fun i => fun x => ‖g x i‖) p μ ≤
-          Finset.sum (Finset.univ : Finset (Fin d)) fun i => eLpNorm (fun x => ‖g x i‖) p μ := by
-      exact eLpNorm_sum_le (μ := μ) hp1
-    simpa [s, p] using hsum'
-  calc
-    eLpNorm g 2 μ ≤ eLpNorm s 2 μ := hmono
-    _ ≤ ∑ i : Fin d, eLpNorm (fun x => ‖g x i‖) 2 μ := hsum
-    _ = ∑ i : Fin d, eLpNorm (fun x => g x i) 2 μ := by
-          refine Finset.sum_congr rfl ?_
-          intro i hi
-          simpa using (eLpNorm_norm (μ := μ) (p := (2 : ENNReal)) (fun x => g x i)
-            ((continuous_apply i).comp_aestronglyMeasurable hg_ofLp))
-
-omit [NeZero d] in
 theorem tendsto_eLpNorm_vector_of_componentwise
     {Ω : Set E} {g : E → E} {gseq : ℕ → E → E}
     (hcomp_mem : ∀ n : ℕ, ∀ i : Fin d,
@@ -346,22 +277,8 @@ theorem tendsto_eLpNorm_vector_of_componentwise
         atTop (nhds 0)) :
     Tendsto (fun n => eLpNorm (fun x => gseq n x - g x) 2 (volume.restrict Ω))
       atTop (nhds 0) := by
-  have hupper :
-      ∀ n,
-        eLpNorm (fun x => gseq n x - g x) 2 (volume.restrict Ω) ≤
-          ∑ i : Fin d,
-            eLpNorm (fun x => gseq n x i - g x i) 2 (volume.restrict Ω) := by
-    intro n
-    exact eLpNorm_vector_le_sum_component_eLpNorm
-      ((MeasureTheory.MemLp.of_eval_piLp (fun i => hcomp_mem n i)).aestronglyMeasurable)
-  have hsum :
-      Tendsto
-        (fun n => ∑ i : Fin d,
-          eLpNorm (fun x => gseq n x i - g x i) 2 (volume.restrict Ω))
-        atTop (nhds 0) := by
-    simpa using tendsto_finsetSum (Finset.univ : Finset (Fin d)) (fun i _ => hcomp i)
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hsum (fun _ => bot_le)
-    hupper
+  exact tendsto_eLpNorm_piLp_zero (g := fun n x => gseq n x - g x) (by norm_num)
+    (fun n => (MemLp.of_eval_piLp (fun i => hcomp_mem n i)).aestronglyMeasurable) hcomp
 
 theorem coeffMulLpL_inner_gradLpOfWitness_eq_bilinFormOfCoeff
     {Ω : Set E} (A : EllipticCoeff d Ω)

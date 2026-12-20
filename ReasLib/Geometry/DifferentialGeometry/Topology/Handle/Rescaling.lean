@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Rescaling
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.Hadamard
 import ReasLib.Geometry.DifferentialGeometry.Topology.Attachment.Basic
 import ReasLib.Geometry.DifferentialGeometry.Topology.Embedding.LinearEquiv
 import ReasLib.Geometry.DifferentialGeometry.Topology.Embedding.Stability
@@ -24,7 +30,7 @@ theorem exists_closedCell_rescaling_eventually_isSmoothEmbedding (m : ℕ)
       ∀ᶠ s in 𝓝 (0 : ℝ), Manifold.IsSmoothEmbedding (𝓡∂ (m + 1)) (𝓡 (m + 1)) ∞
         (fun x => L (s, x)) := by
   obtain ⟨R, hR, hzero, hscale, hnonzero, _⟩ :=
-    DifferentialGeometry.Analysis.Calculus.exists_contDiff_rescaling hf a
+    exists_contDiff_rescaling hf a
   let L : ℝ × ClosedCell (m + 1) → EuclideanSpace ℝ (Fin (m + 1)) :=
     fun p => R (p.1, p.2.val)
   have hL : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ (m + 1))) (𝓡 (m + 1)) ∞ L :=

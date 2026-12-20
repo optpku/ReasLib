@@ -4,10 +4,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/RingTheory/Morita/End.lean
+-/
+
 module
 
 public import ReasLib.Algebra.CentralSimple.SimpleModule.Endomorphism
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
+public import ReasLib.Algebra.Module.LinearMap.DoubleCentralizer
+public import ReasLib.Algebra.Algebra.Subalgebra.ScalarTower
 
 @[expose] public section
 
@@ -28,35 +37,26 @@ variable {k : Type u} {A : Type v} {M : Type w}
 variable [Field k] [Ring A] [Algebra k A] [FiniteDimensional k A] [IsSimpleRing A]
 variable [AddCommGroup M] [Module A M] [IsSimpleModule A M]
 
-theorem moduleFinite_over_end
-    (A : Type v) (M : Type w)
-    [Ring A] [IsSimpleRing A] [IsArtinianRing A]
-    [AddCommGroup M] [Module A M] [IsSimpleModule A M] :
-    Module.Finite (Module.End A M) M :=
-  _root_.simple_module_moduleFinite_over_end' A M
-
-noncomputable def doubleCentralizerRingEquiv
-    (A : Type v) (M : Type w) [Ring A] [IsSimpleRing A] [AddCommGroup M] [Module A M]
-    [Nontrivial M] [IsSemisimpleModule A M] [Module.Finite (Module.End A M) M] :
-    A ≃+* Module.End (Module.End A M) M :=
-  RingEquiv.ofBijective (Module.toModuleEnd (Module.End A M) M)
-    ⟨RingHom.injective _, Module.Finite.toModuleEnd_moduleEnd_surjective⟩
+theorem isBalanced [IsArtinianRing A] : Module.IsBalanced A M := by
+  have : IsSemisimpleRing A := IsSimpleRing.isSemisimpleRing_iff_isArtinianRing.mpr inferInstance
+  have := moduleFinite_over_end A M
+  exact Module.IsBalanced.of_finite A M
 
 /-- For a simple left module over a simple Artinian ring, the bicommutant
 recovers the original ring as a `k`-algebra equivalence. -/
-@[stacks 074E]
+@[stacks 074E "(6)"]
 noncomputable def doubleCentralizerAlgEquiv [Module k M] [IsScalarTower k A M] :
     A ≃ₐ[k] Module.End (Module.End A M) M :=
   let _ : IsArtinianRing A := IsArtinianRing.of_finite k A
-  let _ : Nontrivial M := IsSimpleModule.nontrivial A M
-  let _ : IsSemisimpleRing A := IsSimpleRing.isSemisimpleRing_iff_isArtinianRing.mpr inferInstance
-  let _ : Module.Finite (Module.End A M) M := moduleFinite_over_end A M
-  let e : A ≃+* Module.End (Module.End A M) M := doubleCentralizerRingEquiv A M
-  { __ := e
-    commutes' c := by
-      ext m
-      change (algebraMap k A c) • m = c • m
-      exact IsScalarTower.algebraMap_smul A c m }
+  let _ := IsSimpleModule.nontrivial A M
+  AlgEquiv.ofBijective (Algebra.lsmul k (Module.End A M) M)
+    ⟨RingHom.injective _, (isBalanced (A := A) (M := M)).surjective⟩
+
+/-- The canonical double centralizer identification preserves the center as a base algebra. -/
+@[stacks 074E "(5) part 3"]
+noncomputable def doubleCentralizerCenterEquiv [Module k M] [IsScalarTower k A M] :
+    Subalgebra.center k (Module.End (Module.End A M) M) ≃ₐ[k] Subalgebra.center k A :=
+  Subalgebra.centerCongr (doubleCentralizerAlgEquiv (k := k) (A := A) (M := M)).symm
 
 end
 
@@ -97,7 +97,7 @@ section
 open Module (End toModuleEnd)
 open scoped BigOperators
 
-variable {A : Type u} [Ring A] [IsSimpleRing A]
+variable {A : Type u} [Ring A]
 
 private lemma rightIdeal_left_mul_mem {M : Submodule Aᵐᵒᵖ A} (m x : M) :
     ((m : A) * x : A) ∈ M := by
@@ -113,7 +113,7 @@ private lemma rightIdeal_span_mul_mem {M : Submodule Aᵐᵒᵖ A} {x : A}
   refine Submodule.span_induction (p := fun y _ ↦ y * a ∈ Ideal.span (M : Set A)) ?_ ?_ ?_ ?_ hx
   · intro y hy
     exact Ideal.subset_span (rightIdeal_mul_right_mem ⟨y, hy⟩ a)
-  · simpa using (Ideal.zero_mem (Ideal.span (M : Set A)))
+  · simp
   · intro y z _ _ hy hz
     simpa [add_mul] using Ideal.add_mem (Ideal.span (M : Set A)) hy hz
   · intro b y _ hy
@@ -160,6 +160,8 @@ private lemma bicommutant_map_left_mul {M : Submodule Aᵐᵒᵖ A} (f : End (En
     f (left_mul_endomorphism m x) = left_mul_endomorphism m (f x) := by
   simpa [Module.End.smul_def] using f.map_smul (left_mul_endomorphism m) x
 
+variable [IsSimpleRing A]
+
 private lemma rightIdeal_span_eq_top_of_nonzero (M : Submodule Aᵐᵒᵖ A) (hM : M ≠ ⊥) :
     Ideal.span (M : Set A) = ⊤ := by
   let J : Ideal A := Ideal.span (M : Set A)
@@ -170,7 +172,7 @@ private lemma rightIdeal_span_eq_top_of_nonzero (M : Submodule Aᵐᵒᵖ A) (hM
     have hmBot : m ∈ (⊥ : Ideal A) := by
       simpa [J, hJ] using hmJ
     exact hm0 (by simpa using hmBot)
-  letI : J.IsTwoSided := by
+  let : J.IsTwoSided := by
     simpa [J] using rightIdeal_span_isTwoSided M
   rcases IsSimpleRing.simple.eq_bot_or_eq_top J.toTwoSided with hJ | hJ
   · have hJ' : J = ⊥ := by
@@ -189,6 +191,7 @@ private lemma exists_unit_relation_of_nonzero_right_ideal (M : Submodule Aᵐᵒ
   obtain ⟨c, -, hc⟩ := Submodule.mem_span_finset.1 hOne
   exact ⟨s, hs, c, by simpa [smul_eq_mul] using hc⟩
 
+omit [IsSimpleRing A] in
 private lemma bicommutant_reconstruct_of_unit_relation {M : Submodule Aᵐᵒᵖ A}
     (f : End (End Aᵐᵒᵖ M) M) (s : Finset A) (hs : ↑s ⊆ (M : Set A)) (c : A → A)
     (hc : Finset.sum s (fun m ↦ c m * m) = 1) :

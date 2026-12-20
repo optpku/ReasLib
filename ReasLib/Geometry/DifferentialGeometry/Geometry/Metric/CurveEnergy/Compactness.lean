@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Interval.TraceCompactness
 
@@ -31,7 +37,7 @@ theorem tendstoUniformlyOn_of_ae_tendsto_of_intrinsic_curve_energy_bound
       dist (γ n s) (γ n t) ≤ Real.sqrt (B * (t - s)) := by
     obtain ⟨K, hK⟩ := hLip n
     have hsub : Icc s t ⊆ Icc a b := Icc_subset_Icc hs.1 ht.2
-    have h := riemannianEDistOf_toReal_sq_le_interval_energy g hK hst ((hint n).mono_set hsub)
+    have h := riemannianEDistOf_toReal_sq_le_interval_energy g hK hst
     have hmono : (∫ z in Icc s t, (riemannianCurveSpeed g (ι ∘ γ n) z) ^ 2) ≤ B :=
       (setIntegral_mono_set (hint n) (Eventually.of_forall fun _ => sq_nonneg _)
         (Eventually.of_forall hsub)).trans (hbound n)

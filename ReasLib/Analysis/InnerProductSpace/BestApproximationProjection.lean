@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,6 +10,7 @@ module
 public import Mathlib.Dynamics.FixedPoints.Defs
 public import ReasLib.Analysis.InnerProductSpace.Chebyshev
 public import ReasLib.Analysis.InnerProductSpace.FirmlyNonexpansive
+import ReasLib.Analysis.InnerProductSpace.ProjectionInequalities
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 
@@ -38,12 +40,10 @@ theorem IsBestApproximation.norm_sq_sub_le_inner {C : Set E} (hC : Convex ℝ C)
     ‖p - q‖ ^ 2 ≤ inner ℝ (p - q) (x - y) := by
   obtain ⟨hpC, hpv⟩ := (isBestApproximation_iff_mem_and_inner_sub_right_nonpos hC).1 hp
   obtain ⟨hqC, hqv⟩ := (isBestApproximation_iff_mem_and_inner_sub_right_nonpos hC).1 hq
-  have h₁ := hpv q hqC
-  have h₂ := hqv p hpC
-  rw [show q - p = -(p - q) by abel, inner_neg_left] at h₁
-  rw [show x - y = (x - p) + (p - q) - (y - q) by abel,
-    inner_sub_right, inner_add_right, real_inner_self_eq_norm_sq]
-  linarith
+  rw [real_inner_comm]
+  apply InnerProductSpace.norm_sub_sq_le_inner_sub_of_residuals
+  exact add_nonpos (by rw [real_inner_comm]; exact hpv q hqC)
+    (by rw [real_inner_comm]; exact hqv p hpC)
 
 namespace SubtypeFirmness
 

@@ -2,15 +2,28 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Module.Graded.Shift.NatInt
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification.Tensor
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.ShiftedSections
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Module.Associated.TwistedSections
-public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Associated
+public import ReasLib.Algebra.Module.Graded.Left.Category
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
+public import ReasLib.Algebra.DirectSum.NatToInt
+public import ReasLib.Algebra.Module.Graded.Reindex
+public import ReasLib.Algebra.Module.Graded.Decomposition
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.Sections
+public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.GlobalSections
+public import ReasLib.Algebra.Module.Graded.TensorProduct.NatInt
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Stalk.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Stalk.Sheafification
+public import ReasLib.RingTheory.Localization.TensorProduct
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.BasicOpen
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.Twist.GradedSections
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.DegreeOpen

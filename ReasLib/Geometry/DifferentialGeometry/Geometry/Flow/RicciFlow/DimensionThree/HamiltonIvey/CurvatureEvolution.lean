@@ -1,7 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorHeatReaction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.NormHeatEquation
+
+open scoped Matrix.Norms.Frobenius
 
 set_option autoImplicit false
 
@@ -10,8 +19,6 @@ noncomputable section
 namespace DifferentialGeometry.PDE.RicciFlow
 
 open Bundle Set
-open DifferentialGeometry.Analysis.Convex
-open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Dim3Reaction
@@ -61,20 +68,20 @@ private lemma uhlenbeckCurvatureOperatorReaction_eq_reactionState
         bTensorDown (fun a' b' c' d' => pulledRm t x a' b' c' d') a b d c +
         bTensorDown (fun a' b' c' d' => pulledRm t x a' b' c' d') a c b d -
         bTensorDown (fun a' b' c' d' => pulledRm t x a' b' c' d') a d b c) =
-    (hamiltonIveyMatrixReaction (euclideanToMatrix (uhlenbeckCurvatureOperatorMatrix pulledRm t x))) i j
+    (hamiltonIveyMatrixReaction (Matrix.frobeniusEuclidean.symm (uhlenbeckCurvatureOperatorMatrix pulledRm t x))) i j
   rw [hB a b c d, hB a b d c, hB a c b d, hB a d b c]
   have hmain := curvatureOperatorReactionMatrix_eq_hamiltonIveyMatrixReaction R hR
   have hentry : -2 * Bsharp R a b c d =
       (hamiltonIveyMatrixReaction (curvatureOperatorMatrixOfRicci R)) i j := by
     have h := congrFun (congrFun hmain i) j
     simpa [a, b, c, d, bivectorIndex3] using h
-  have hA : euclideanToMatrix (uhlenbeckCurvatureOperatorMatrix pulledRm t x) =
+  have hA : Matrix.frobeniusEuclidean.symm (uhlenbeckCurvatureOperatorMatrix pulledRm t x) =
       curvatureOperatorMatrixOfRicci R := by
     ext p q
-    dsimp [euclideanToMatrix, uhlenbeckCurvatureOperatorMatrix, curvatureOperatorMatrixOfRicci]
+    simp only [PiLp.toLp_apply, Matrix.frobeniusEuclidean_symm_apply, uhlenbeckCurvatureOperatorMatrix, curvatureOperatorMatrixOfRicci]
     rw [hrm (bivectorIndex3 p).1 (bivectorIndex3 p).2 (bivectorIndex3 q).2 (bivectorIndex3 q).1]
   have hrhs : (hamiltonIveyMatrixReaction
-      (euclideanToMatrix (uhlenbeckCurvatureOperatorMatrix pulledRm t x))) i j =
+      (Matrix.frobeniusEuclidean.symm (uhlenbeckCurvatureOperatorMatrix pulledRm t x))) i j =
       (hamiltonIveyMatrixReaction (curvatureOperatorMatrixOfRicci R)) i j := by
     rw [hA]
   have hlhs : -2 * (Bt R a b c d - Bt R a b d c + Bt R a c b d - Bt R a d b c) =
@@ -86,7 +93,7 @@ private lemma uhlenbeckCurvatureOperatorReaction_eq_reactionState
     -2 * Bsharp R a b c d =
       (hamiltonIveyMatrixReaction (curvatureOperatorMatrixOfRicci R)) i j := hentry
     _ = (hamiltonIveyMatrixReaction
-        (euclideanToMatrix (uhlenbeckCurvatureOperatorMatrix pulledRm t x))) i j := hrhs.symm
+        (Matrix.frobeniusEuclidean.symm (uhlenbeckCurvatureOperatorMatrix pulledRm t x))) i j := hrhs.symm
 
 omit [TopologicalSpace M] in
 lemma uhlenbeckReaction_eq_reactionState_at

@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/BalancedFiniteCode.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.BalancedExpressions
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.BalancedVelocity
 
@@ -63,7 +68,7 @@ def verticalCode : NonperiodicExpr :=
 theorem verticalCode_val (y : SpaceTime) :
     verticalCode.val y = BalancedBody.verticalCutoff (y.2 2) := by
   rw [verticalCode, NonperiodicExpr.val_composeProfile, ProfileExpr.val_cutoff]
-  change closedCutoff ((-2 : ℚ) : ℝ) ((-1 : ℚ) : ℝ) ((1 : ℚ) : ℝ)
+  change Real.smoothWindow ((-2 : ℚ) : ℝ) ((-1 : ℚ) : ℝ) ((1 : ℚ) : ℝ)
     ((2 : ℚ) : ℝ) (y.2 2) = _
   norm_num [BalancedBody.verticalCutoff]
 
@@ -123,7 +128,7 @@ theorem loaderCode_val (q : Fin 2 → ℚ) :
   have hp : (NonperiodicExpr.composeProfile (ProfileExpr.ramp (1/8) (1/4)).diff
       (.coord 0)).val (y.1,BalancedStretch.stretch.symm y.2) = BalancedLoader.pulse y.1 := by
     rw [NonperiodicExpr.val_composeProfile, ProfileExpr.val_diff, ProfileExpr.val_ramp]
-    change deriv (smoothRamp ((1/8 : ℚ) : ℝ) ((1/4 : ℚ) : ℝ)) y.1 = _
+    change deriv (Real.smoothStep ((1/8 : ℚ) : ℝ) ((1/4 : ℚ) : ℝ)) y.1 = _
     norm_num only [Rat.cast_div, Rat.cast_one, Rat.cast_ofNat]
     rfl
   have hv : NonperiodicVector.val (fun j => (.mul

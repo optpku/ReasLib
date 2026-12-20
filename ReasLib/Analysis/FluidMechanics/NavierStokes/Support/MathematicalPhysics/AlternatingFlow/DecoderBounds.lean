@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/DecoderBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.EffectiveProfiles
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Names
@@ -27,9 +31,9 @@ lemma transition_affine (r : ℕ) (a d : ℝ) :
 lemma periodizer_jet_bound (r : ℕ) (a c : ℝ) (ha : 0 < a) (hac : a < c) (hc : c < 1)
     (x : ℝ) :
     ‖iteratedFDeriv ℝ r (Profiles.periodizer a c) x‖ ≤
-      1 + (c-a)⁻¹ ^ r * transitionBound r := by
+      1 + (c-a)⁻¹ ^ r * Real.smoothTransition.derivBound r := by
   rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, Real.norm_eq_abs]
-  have hnon : 0 ≤ (c-a)⁻¹ ^ r * (transitionBound r : ℝ) := by positivity
+  have hnon : 0 ≤ (c-a)⁻¹ ^ r * (Real.smoothTransition.derivBound r : ℝ) := by positivity
   by_cases hx : x = (⌊x⌋ : ℝ)
   · have he : Profiles.periodizer a c =ᶠ[𝓝 x] (fun y => y - (⌊x⌋ : ℝ)) := by
       have hlo : (⌊x⌋ : ℝ) + (c - 1) < x := by linarith
@@ -70,10 +74,10 @@ lemma periodizer_jet_bound (r : ℕ) (a c : ℝ) (ha : 0 < a) (hac : a < c) (hc 
           linarith [Int.lt_floor_add_one x]))
         (mul_le_mul_of_nonneg_left
           (by simpa only [norm_iteratedFDeriv_eq_norm_iteratedDeriv, Real.norm_eq_abs] using
-            transition_jet_bound r ((x - (⌊x⌋:ℝ)-a)/(c-a)))
+            Real.smoothTransition.norm_iteratedFDeriv_le r ((x - (⌊x⌋:ℝ)-a)/(c-a)))
           (pow_nonneg (inv_nonneg.mpr (sub_pos.mpr hac).le) r))
 
-def decoderBound (b r : ℕ) : ℕ := 1 + (3 * (b - 1)) ^ r * transitionBound r
+def decoderBound (b r : ℕ) : ℕ := 1 + (3 * (b - 1)) ^ r * Real.smoothTransition.derivBound r
 
 lemma decoder_jet_bound (b : ℕ) (hb : 2 ≤ b) (r : ℕ) (x : ℝ) :
     ‖iteratedFDeriv ℝ r (Profiles.decoder b) x‖ ≤ decoderBound b r := by

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.H0MultiplicationInclusion
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.H0SmoothMultiplier
@@ -83,7 +89,6 @@ theorem parameterDerivativeParabolicForcing_eq_principal_add_drift
   simp only [map_sub, sub_apply]
   abel
 
-
 section
 open DifferentialGeometry.Integral.L2
 
@@ -168,6 +173,7 @@ open TensorHeatEquation TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
+set_option maxHeartbeats 600000 in
 theorem parameterSecondDerivativeDuhamelForcing_ae_eq
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -545,6 +551,7 @@ private theorem compLpL_ae_eq_of_eq
   filter_upwards [D.coeFn_compLpL U] with t ht
   exact ht.symm.trans (congrArg (fun z : Lp Y 2 μ => z t) h)
 
+set_option maxHeartbeats 600000 in
 theorem iteratedParameterDerivativeDuhamelForcing_ae_eq
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)

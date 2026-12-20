@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.MassUniformBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.InteriorTimeSmoothing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Spectral.SmoothRepresentativeRealization
@@ -85,26 +91,6 @@ theorem ccTensorBilinSymm_add (g : SmoothRiemannianMetric I M)
   rw [hbilin v w, hbilin w v]; ring
 
 omit [BoundarylessManifold I M] in
-private theorem tensorL2_ext_of_tensorL2Coeff'
-    (g : SmoothRiemannianMetric I M)
-    {S T : TensorL2 0 2 g}
-    (h : ∀ i, tensorL2Coeff (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) S i =
-        tensorL2Coeff (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) T i) :
-    S = T := by
-  classical
-  set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2 with hhc
-  set b :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorResolventHilbertEigenbasisSigma
-    (I := I) (M := M) hc with hb
-  apply b.repr.injective
-  ext i
-  have hS : (b.repr S) i = tensorL2Coeff (I := I) (M := M) hc S i := rfl
-  have hT : (b.repr T) i = tensorL2Coeff (I := I) (M := M) hc T i := rfl
-  rw [hS, hT, h i]
-
-omit [BoundarylessManifold I M] in
 theorem allHs_of_weighted_summable
     (g : SmoothRiemannianMetric I M) (u : TensorL2 0 2 g)
     (hsum : ∀ σ : ℝ, 0 ≤ σ →
@@ -123,7 +109,8 @@ theorem allHs_of_weighted_summable
     { coeff := fun i => tensorL2Coeff (I := I) (M := M) hc u i
       weighted_summable := hsum σ hσ } with hv
   refine ⟨v, ?_⟩
-  refine tensorL2_ext_of_tensorL2Coeff' (I := I) (M := M) g (fun i => ?_)
+  refine tensorL2_ext_of_tensorL2Coeff
+    (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2) fun i => ?_
   rw [tensorHsToL2_tensorL2Coeff]
 
 omit [BoundarylessManifold I M] in

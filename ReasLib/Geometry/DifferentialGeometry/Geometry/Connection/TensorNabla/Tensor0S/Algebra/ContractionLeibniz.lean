@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Algebra.Product
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
 
@@ -7,7 +14,6 @@ namespace DifferentialGeometry
 namespace Tensor0SBundle
 
 noncomputable section
-
 
 open scoped Manifold ContDiff BigOperators
 open Bundle
@@ -53,6 +59,14 @@ theorem tensor0SField_product_apply {s q : ℕ}
   rw [Bundle.continuousMultilinearMap.product_fun_apply]
   simp only [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
 
+theorem tensor0SField_product_eq {s q : ℕ}
+    (A : Tensor0SField (I := I) (M := M) (n := ∞) s)
+    (B : Tensor0SField (I := I) (M := M) (n := ∞) q) (x : M) :
+    tensor0SFieldProduct ∞ A B x = Tensor0SSpace.product (A x) (B x) := by
+  apply tensor0SSpace_ext (𝕜 := ℝ) (s + q) x
+  intro v
+  rw [tensor0SField_product_apply, Tensor0SSpace.product_apply]
+
 theorem tensor0SField_product_eval {s q : ℕ}
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
@@ -62,11 +76,7 @@ theorem tensor0SField_product_eval {s q : ℕ}
     Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x) V =
       Tensor0SSpace.eval (A x) (V ∘ Fin.castAdd q) *
         Tensor0SSpace.eval (B x) (V ∘ Fin.natAdd s) := by
-  have h := tensor0SField_product_apply A B x V
-  change Tensor0SSpace.eval (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x) V =
-    Tensor0SSpace.eval (A x) (V ∘ Fin.castAdd q) *
-      Tensor0SSpace.eval (B x) (V ∘ Fin.natAdd s) at h
-  exact h
+  exact tensor0SField_product_apply A B x V
 
 theorem nabla0SFun_product_eval {s q : ℕ}
     [IsManifold I 1 M] [IsManifold I 2 M]

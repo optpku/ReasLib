@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
 
 set_option autoImplicit false
@@ -16,49 +23,6 @@ def compL2Sq {r : ℕ} (T : (Fin r → Idx) → Real) : Real :=
 omit [DecidableEq Idx] in
 theorem compL2Sq_nonneg {r : ℕ} (T : (Fin r → Idx) → Real) : 0 ≤ compL2Sq T :=
   Finset.sum_nonneg fun _ _ => sq_nonneg _
-
-omit [DecidableEq Idx] in
-private theorem sum_snoc_split {p : ℕ} (F : (Fin (p + 1) → Idx) → Real) :
-    (∑ f : Fin (p + 1) → Idx, F f) =
-      ∑ g : Fin p → Idx, ∑ c : Idx, F (Fin.snoc g c) := by
-  classical
-  let e : (Fin (p + 1) → Idx) ≃ (Fin p → Idx) × Idx :=
-    { toFun := fun f => (Fin.init f, f (Fin.last p))
-      invFun := fun gc => Fin.snoc gc.1 gc.2
-      left_inv := fun f => Fin.snoc_init_self f
-      right_inv := fun gc => by simp [Fin.init_snoc, Fin.snoc_last] }
-  rw [show (∑ g : Fin p → Idx, ∑ c : Idx, F (Fin.snoc g c))
-      = ∑ gc : (Fin p → Idx) × Idx, F (Fin.snoc gc.1 gc.2) from
-    (Fintype.sum_prod_type (fun gc : (Fin p → Idx) × Idx => F (Fin.snoc gc.1 gc.2))).symm]
-  exact Fintype.sum_equiv e F (fun gc => F (Fin.snoc gc.1 gc.2))
-    (fun f => by simp only [e, Equiv.coe_fn_mk, Fin.snoc_init_self])
-
-omit [DecidableEq Idx] in
-private theorem sum_append_split {p q : ℕ} (F : (Fin (p + q) → Idx) → Real) :
-    (∑ idx : Fin (p + q) → Idx, F idx) =
-      ∑ a : Fin p → Idx, ∑ b : Fin q → Idx, F (Fin.append a b) := by
-  classical
-  rw [show (∑ a : Fin p → Idx, ∑ b : Fin q → Idx, F (Fin.append a b))
-      = ∑ ab : (Fin p → Idx) × (Fin q → Idx), F (Fin.append ab.1 ab.2) from
-    (Fintype.sum_prod_type (fun ab => F (Fin.append ab.1 ab.2))).symm]
-  refine Fintype.sum_equiv
-    { toFun := fun idx => (fun i => idx (Fin.castAdd q i), fun j => idx (Fin.natAdd p j))
-      invFun := fun ab => Fin.append ab.1 ab.2
-      left_inv := fun idx => by
-        funext k
-        refine Fin.addCases (fun i => ?_) (fun j => ?_) k
-        · simp [Fin.append_left]
-        · simp [Fin.append_right]
-      right_inv := fun ab => by
-        refine Prod.ext ?_ ?_
-        · funext i; simp [Fin.append_left]
-        · funext j; simp [Fin.append_right] } F (fun ab => F (Fin.append ab.1 ab.2)) ?_
-  intro idx
-  congr 1
-  funext k
-  refine Fin.addCases (fun i => ?_) (fun j => ?_) k
-  · simp [Fin.append_left]
-  · simp [Fin.append_right]
 
 omit [DecidableEq Idx] in
 theorem compL2Sq_contrTail_le {p q : ℕ}
@@ -81,15 +45,11 @@ theorem compL2Sq_contrTail_le {p q : ℕ}
           Finset.sum_le_sum fun idx _ => hcs idx
     _ = (∑ a : Fin p → Idx, ∑ c : Idx, A (Fin.snoc a c) ^ 2) *
           (∑ b : Fin q → Idx, ∑ c : Idx, B (Fin.snoc b c) ^ 2) := by
-          rw [sum_append_split
-            (F := fun idx =>
-              (∑ c : Idx, A (Fin.snoc (fun i : Fin p => idx (Fin.castAdd q i)) c) ^ 2) *
-                (∑ c : Idx, B (Fin.snoc (fun j : Fin q => idx (Fin.natAdd p j)) c) ^ 2))]
+          rw [Fintype.sum_fin_append]
           simp only [Fin.append_left, Fin.append_right]
           rw [← Finset.sum_mul_sum]
     _ = compL2Sq A * compL2Sq B := by
-          rw [compL2Sq, compL2Sq, sum_snoc_split (F := fun f => A f ^ 2),
-            sum_snoc_split (F := fun f => B f ^ 2)]
+          rw [compL2Sq, compL2Sq, Fintype.sum_fin_snoc, Fintype.sum_fin_snoc]
 
 def compL2 {r : ℕ} (T : (Fin r → Idx) → Real) : Real := Real.sqrt (compL2Sq T)
 

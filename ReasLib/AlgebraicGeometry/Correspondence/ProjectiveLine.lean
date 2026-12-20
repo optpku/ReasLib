@@ -2,15 +2,43 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Correspondence.Transpose.Graph
-public import ReasLib.AlgebraicGeometry.ChowCohomology.FirstChern
-public import ReasLib.AlgebraicGeometry.ChowGroup.Degree
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Twist.Invertible
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Variety
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.IrreducibleComponent
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+import Mathlib.Topology.Connected.Separation
+import Mathlib.Topology.Spectral.ConstructibleTopology
+import ReasLib.AlgebraicGeometry.Scheme.Topology.Valuation
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Stalk
+public import ReasLib.AlgebraicGeometry.LocallyRingedSpace.MeromorphicFunction.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Composition
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Pullback.Sections
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Localization
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Dominant.Integral
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Support
+public import ReasLib.AlgebraicGeometry.Scheme.Topology.MinimalSpecialization
+import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection
+import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak.ZeroDivisor
+import ReasLib.RingTheory.Localization.TotalQuotient
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.FunctionFieldDegree
+import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.GenericPoints
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.PullbackStalk
+public import ReasLib.RingTheory.LocalRing.TameSymbol.Determinant
+import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.MeromorphicSection.Denominator
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.GlobalSections.Degree
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Coordinate
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
 public import Mathlib.Algebra.Ring.MinimalAxioms
 
 /-!

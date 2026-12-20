@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -42,8 +43,10 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {O : Sheaf J CommRingCat.{max u v}}
 
+#guard_msgs(drop info) in
 #synth HasEqualizers
   (GradedObject ℤ (ringedSiteModuleCategory J O))
+#guard_msgs(drop info) in
 #synth HasCoequalizers
   (GradedObject ℤ (ringedSiteModuleCategory J O))
 

@@ -2,6 +2,8 @@
 Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/TauCetiProject/TauCeti
 -/
 import ReasLib.Geometry.DifferentialGeometry.External.TauCeti.Analysis.Calculus.Sard.EqualDimension
 import Mathlib.Analysis.Calculus.ContDiff.Operations

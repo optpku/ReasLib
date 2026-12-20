@@ -2,13 +2,23 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.StructureSheaf
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Dual
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.Tensor
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Perfect.StrictlyPerfect
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Bifunctor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Grothendieck
+public import ReasLib.Algebra.Homology.CochainComplex.KInjective.Construction
 
 /-! # Integral tensor powers of derived modules on algebraic spaces -/
 

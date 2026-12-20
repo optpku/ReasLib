@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.ConnectionDifferenceDerivative.TopOrderBounds
 
 open DifferentialGeometry.TensorMetric
@@ -127,8 +133,8 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_perturbation_
   obtain ⟨K, hK_nn, hK⟩ :=
     antidiagonalTupleGrid_integral_ballUniform_tameWindow (I := I) (M := M) g₀ a ha_super hR
   refine ⟨Ktop_field * diagonalGridGrowthFactor (E := E) a * diagonalGridGrowthFactor (E := E) a,
-      mul_nonneg (mul_nonneg hKtop_field_nn (operatorFieldApplicationGdiag_nonneg (E := E) a))
-        (operatorFieldApplicationGdiag_nonneg (E := E) a),
+      mul_nonneg (mul_nonneg hKtop_field_nn (diagonalGridGrowthFactor_nonneg (E := E) a))
+        (diagonalGridGrowthFactor_nonneg (E := E) a),
     fun i => Kc_field i * ∑ k ∈ Finset.range (i + 3), K k,
     fun i => mul_nonneg (hKc_field_nn i) (Finset.sum_nonneg fun k _ => hK_nn k), ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs i hi
@@ -295,8 +301,8 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_perturbation_
     exact pow_le_pow_right₀ (by
       have : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
       linarith) hi
-  have happ_nn : 0 ≤ diagonalGridGrowthFactor (E := E) i := operatorFieldApplicationGdiag_nonneg (E := E) i
-  have happa_nn : 0 ≤ diagonalGridGrowthFactor (E := E) a := operatorFieldApplicationGdiag_nonneg (E := E) a
+  have happ_nn : 0 ≤ diagonalGridGrowthFactor (E := E) i := diagonalGridGrowthFactor_nonneg (E := E) i
+  have happa_nn : 0 ≤ diagonalGridGrowthFactor (E := E) a := diagonalGridGrowthFactor_nonneg (E := E) a
   have htop_le : Ktop_field * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor
     (E := E) i *
         ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) Pc‖ ^ 2 ≤

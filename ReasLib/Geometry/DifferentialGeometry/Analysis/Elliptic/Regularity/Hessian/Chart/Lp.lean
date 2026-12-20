@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Frobenius
 open DifferentialGeometry.Geometry.Curvature
 
@@ -57,8 +63,6 @@ theorem smoothTensorPairing_eq_hessPairingChart_on_chartSource
     (extChartAt I α).map_source hx_source_ext
   have h_toE_mem : (toEuclidean (E := E)) (extChartAt I α x) ∈
       chartTargetEuclid (I := I) (M := M) α := by
-    unfold chartTargetEuclid
-    simp only [Set.mem_image]
     exact ⟨extChartAt I α x, hx_target_ext, rfl⟩
   have h_bridge := smoothTensorPairingChart_eq_hessPairingChart_pullback
     (I := I) (M := M) g α φ v h_toE_mem

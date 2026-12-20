@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalComparison
 import ReasLib.Geometry.DifferentialGeometry.Topology.LoopSpace.AffineLift
 import ReasLib.Geometry.DifferentialGeometry.Topology.Circle.WeaklyMonotone.Defs
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryRecovery
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Continuity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
@@ -150,7 +156,7 @@ theorem exists_weakly_monotone_disks_tendsto_energy_of_continuous_disk
     rintro y ⟨x, rfl⟩
     exact congrArg Φ (hleft x)
   obtain ⟨V, T, L, hV, hKV, _, _, hT, _, hL0, hL, hTK, hfix⟩ :=
-    exists_contDiff_retraction_extension_fderiv_bound hK hU hΦU (Φ ∘ r) hret hretK hretfix
+    hret.exists_retraction_extension hK hU hΦU hretK hretfix
   obtain ⟨ψ₀, hψc, hψlift, hψmono, hψper, hψ0, hψ1, hψ2⟩ :=
     hτ.exists_monotone_lift_of_three_fixed_points (by norm_num : (0 : ℝ) < 1 / 3)
       (by norm_num : (1 / 3 : ℝ) < 2 / 3) (by norm_num : (2 / 3 : ℝ) < 1)
@@ -469,7 +475,7 @@ theorem exists_weakly_monotone_disks_tendsto_energy_in_embedding_neighborhood
     rintro y ⟨z, rfl⟩
     exact congrArg Φ (hleft _ (hqN (mem_range_self z)))
   obtain ⟨V, K', T, L, hV, hKV, _, _, hT, _, _, hL, hK', hK'U₀, hK'R, hTK', hfix⟩ :=
-    exists_contDiff_extension_compact_image_fderiv_bound hK hU₀ hKU₀ (Φ ∘ r) hret hretfix
+    hret.exists_extension_compact_image hK hU₀ hKU₀ hretfix
   have hK'U : K' ⊆ U := fun y hy => (hK'U₀ hy).1
   have hright (y : F) (hy : y ∈ K') : Φ (r y) = y := by
     obtain ⟨x, hx, rfl⟩ := hK'R hy

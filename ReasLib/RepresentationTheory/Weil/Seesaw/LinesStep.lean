@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Seesaw.EdgePair
 import ReasLib.RepresentationTheory.Weil.Periods.UnfoldingStep
 import ReasLib.RepresentationTheory.Weil.Seesaw.EqualLinesOrbit

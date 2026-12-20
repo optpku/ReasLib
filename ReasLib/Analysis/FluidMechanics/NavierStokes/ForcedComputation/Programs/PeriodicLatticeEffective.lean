@@ -1,5 +1,11 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/PeriodicLatticeEffective.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.PeriodicLatticeTransform
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -11,7 +17,6 @@ local instance {n : ℕ} {A : Type*} [Encodable A] : Encodable (Fin n → A) := 
 noncomputable section
 open Quantitative TorusCalculus EffectiveFields CertifiedReal RecursiveArithmetic
 open scoped ContDiff
-local instance : Primcodable ℚ := ratPrimcodable
 local instance : DecidablePred Input.WellFormed := Classical.decPred _
 local instance : Primcodable ValidInput := Primcodable.subtype inputWellFormed
 
@@ -38,7 +43,7 @@ def rationalShift (p : RationalPoint) : RationalPoint :=
 @[fun_prop] theorem rationalShift_computable : Computable rationalShift := by
   have hc (i : Fin 3) : Primrec (fun p : RationalPoint =>
       p.2 i + if i = 1 then (1 / 4 : ℚ) else 0) :=
-    rat_add.comp ((Primrec.fin_app.comp Primrec.snd (Primrec.const i)).pair
+    Primrec.rat_add_pair.comp ((Primrec.fin_app.comp Primrec.snd (Primrec.const i)).pair
       (Primrec.const (if i = 1 then (1 / 4 : ℚ) else 0)))
   have hcoords : Primrec (fun p : RationalPoint => fun i : Fin 3 =>
       p.2 i + if i = 1 then (1 / 4 : ℚ) else 0) :=

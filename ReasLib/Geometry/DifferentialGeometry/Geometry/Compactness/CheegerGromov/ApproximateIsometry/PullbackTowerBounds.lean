@@ -1,6 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -66,30 +71,6 @@ noncomputable def PartialDiffeomorph.trans {P : Type u} [TopologicalSpace P]
 
 end PartialTrans
 
-section TowerZero
-
-omit [SigmaCompactSpace M] in
-theorem t02Norm_eq_iterCov {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (A : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (gRef : SmoothRiemannianMetric I M) (a : ℕ) {x : M}
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hinv : Tensor0SBundle.MetricInverseInBasis (I := I) gRef x basis
-      (Tensor0SBundle.identityInvMetric (Idx := Idx))) :
-    tensor02CovDerivNormWith (I := I) a A gRef gRef x
-      = Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (2 + a)
-          (iterCov (I := I) gRef 2 A a x)) := by
-  unfold tensor02CovDerivNormWith
-  rw [tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_eq_iterCov]
-  change Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (a + 2)
-      ((iterCov (I := I) gRef 2 A a x).domDomCongr (acEquiv a)))
-    = Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef x (2 + a)
-        (iterCov (I := I) gRef 2 A a x))
-  rw [Tensor0SBundle.normSq0S_domDomCongr (I := I) gRef x basis hinv (acEquiv a)
-      (iterCov (I := I) gRef 2 A a x)]
-
-end TowerZero
-
 section C0Equiv
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
@@ -142,7 +123,6 @@ theorem inner_le_of_c0
   constructor
   · nlinarith [abs_le.mp habs]
   · nlinarith [abs_le.mp habs]
-
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem sqrt_normSq_two_le

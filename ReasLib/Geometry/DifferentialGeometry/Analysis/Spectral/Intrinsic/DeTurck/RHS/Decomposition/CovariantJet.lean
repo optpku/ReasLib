@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.AtZero
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.PathIntegral
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.JointAlgebra
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetIntegral
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
@@ -50,9 +57,8 @@ theorem lieDecomposition2_joint
       (ccTensorBilinSymm (I := I) g T) δ)
     (hδZ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 4
-      (lieDecomposition2 (I := I) (M := M) g T hδ hδZ)
-      (δ := δ) (δ' := δ) := by
+    JointlySmoothCcTensorFamily g 4 2 (metricPerturbationPathDomain δ δ)
+      (lieDecomposition2 (I := I) (M := M) g T hδ hδZ) := by
   classical
   let a := 2 * Module.finrank ℝ E + 10
   let R : ℝ :=
@@ -77,7 +83,7 @@ theorem lieDecomposition2_joint
   obtain ⟨K, hK, hmain⟩ :=
     exists_deTurckLieCovariantDerivativeDecompositionC2Family_cap_l2JetWindow
       (I := I) (M := M) g a ha hR hδ_lt lieDecompositionQ lieDecompositionEps hε
-  simpa only [linearizedRicciCovariantJetJointSmoothness, lieDecomposition2] using
+  simpa only [JointlySmoothCcTensorFamily, lieDecomposition2] using
     (hmain T le_rfl hδ hδZ hball).1
 
 theorem rhsDecompositionTop_joint
@@ -87,18 +93,17 @@ theorem rhsDecompositionTop_joint
       (ccTensorBilinSymm (I := I) g T) δ)
     (hδZ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 4
-      (rhsDecompositionTop (I := I) (M := M) g T hδ hδZ)
-      (δ := δ) (δ' := δ) := by
+    JointlySmoothCcTensorFamily g 4 2 (metricPerturbationPathDomain δ δ)
+      (rhsDecompositionTop (I := I) (M := M) g T hδ hδZ) := by
   have hRic0 :=
     riemannPalatiniDecompositionC2Family_covariantJetJointSmoothness
       (I := I) (M := M) g T hδ hδZ ricciDecompositionQA ricciDecompositionQB
-  have hRic := covariantJetJoint_smul (I := I) (M := M) g (2 : ℝ) _ hRic0
+  have hRic := JointlySmoothCcTensorFamily.smul g (2 : ℝ) hRic0
   have hLie := lieDecomposition2_joint (I := I) (M := M) g T hδ_lt hδ hδZ
-  have hDecomposition := covariantJetJoint_add (I := I) (M := M) g _ _ hRic hLie
+  have hDecomposition := JointlySmoothCcTensorFamily.add g hRic hLie
   have hTop := rhs_top_path_joint (I := I) (M := M) g T 0 hδ hδZ
-  have hAll := covariantJetJoint_add (I := I) (M := M) g _ _ hDecomposition hTop
-  simpa only [linearizedRicciCovariantJetJointSmoothness, rhsDecompositionTop, rhsDecomposition2,
+  have hAll := JointlySmoothCcTensorFamily.add g hDecomposition hTop
+  simpa only [JointlySmoothCcTensorFamily, rhsDecompositionTop, rhsDecomposition2,
     ricciDecomposition2, lieDecomposition2] using hAll
 
 omit [BoundarylessManifold I M] in
@@ -141,12 +146,6 @@ theorem rhsSlope_decomposition
   rw [ricciDeTurckRemainderSlope_eq_terms (I := I) (M := M) g g_bg T 0 hT
     (zero_symm (I := I) (M := M) g) hδ_lt hδ hδ_lt hδZ x v w hs]
   simp only [sub_zero, iteratedCovGrad_zero]
-  have hCoeff :
-      DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient
-          (I := I) (M := M) g g_bg T 0 hδ hδZ s =
-        DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral.DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient
-          (I := I) (M := M) g g_bg T 0 hδ hδZ s := rfl
-  rw [hCoeff]
   rw [rhsLow0_decomposition (I := I) (M := M) g g_bg T hT hδ_lt hδ hδZ
     ⟨le_of_lt hs.1, le_of_lt hs.2⟩]
   simp only [rhsDecompositionTop, operatorFieldApplication_add_left]

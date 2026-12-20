@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Support
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.Transport
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrictMemWkpHigherOrder
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.Sobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.CompactNeighborhood
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.HigherOrderBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.ChartTransitionTransportCLM
@@ -127,7 +133,7 @@ theorem secTermJoint
     ∃ K : ℝ, 0 < K ∧ ∀ {v : EuclN → ℝ},
       MemWkp (d := Module.finrank ℝ E) 2 p v
           (chartTargetEuclid (I := I) (M := M) β) →
-      tsupport v ⊆ chartImagePOUTsupport (I := I) (M := M) β →
+      tsupport v ⊆ chartCutoffSupport (I := I) (M := M) β →
       MemWkp (d := Module.finrank ℝ E) 2 p
           (secTransTerm (I := I) (M := M) r s β α P Q v)
           (chartTargetEuclid (I := I) (M := M) α) ∧
@@ -157,7 +163,7 @@ theorem secTermJoint
     have hs := (tsupport_mul_subset_right
       (f := transCoeffE (I := I) (M := M) r s β α P Q)
       (g := v)).trans hv_support
-    simpa only [chartImagePOUTsupport, Set.image_image, Function.comp_apply] using hs
+    simpa only [chartCutoffSupport, Set.image_image, Function.comp_apply] using hs
   have hcross := hK_cross hmul.1 hprod_support
   refine ⟨hcross.1, ?_⟩
   calc

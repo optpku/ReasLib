@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingGateCollars.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingGateMotion
 
 namespace OAI
@@ -14,18 +19,18 @@ open scoped Topology
 theorem scheduledCenter_before (a : ℝ) {T : ℝ} (hT : 0 < T)
     (S S' : ℝ) (k target : ℕ) (terminal : Bool) {t : ℝ} (ht : t ≤ a + T / 12) :
     scheduledCenter a T S S' k target terminal t = ![S * k, -S] := by
-  have h₁ : firstWeight a T t = 0 := smoothRamp_before (by linarith) ht
-  have h₂ : secondWeight a T t = 0 := smoothRamp_before (by linarith) (by linarith)
-  have h₃ : thirdWeight a T t = 0 := smoothRamp_before (by linarith) (by linarith)
+  have h₁ : firstWeight a T t = 0 := Real.smoothStep.eq_zero (by linarith) ht
+  have h₂ : secondWeight a T t = 0 := Real.smoothStep.eq_zero (by linarith) (by linarith)
+  have h₃ : thirdWeight a T t = 0 := Real.smoothStep.eq_zero (by linarith) (by linarith)
   rw [scheduledCenter, h₁, h₂, h₃, gateCenter_initial]
 
 theorem scheduledCenter_after (a : ℝ) {T : ℝ} (hT : 0 < T)
     (S S' : ℝ) (k target : ℕ) (terminal : Bool) {t : ℝ} (ht : a + 11 * T / 12 ≤ t) :
     scheduledCenter a T S S' k target terminal t =
       ![S' * target, if terminal then S' else -S'] := by
-  have h₁ : firstWeight a T t = 1 := smoothRamp_after (by linarith) (by linarith)
-  have h₂ : secondWeight a T t = 1 := smoothRamp_after (by linarith) (by linarith)
-  have h₃ : thirdWeight a T t = 1 := smoothRamp_after (by linarith) ht
+  have h₁ : firstWeight a T t = 1 := Real.smoothStep.eq_one (by linarith) (by linarith)
+  have h₂ : secondWeight a T t = 1 := Real.smoothStep.eq_one (by linarith) (by linarith)
+  have h₃ : thirdWeight a T t = 1 := Real.smoothStep.eq_one (by linarith) ht
   rw [scheduledCenter, h₁, h₂, h₃, gateCenter_final]
 
 theorem scheduledGate_zero_before (R a : ℝ) {T : ℝ} (hT : 0 < T)

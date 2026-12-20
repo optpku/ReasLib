@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Smoothness.Tsum
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Regularity.ScalarEigenfunctionJets
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.SmoothRepresentative
@@ -63,9 +69,6 @@ theorem scalarSpec_cc
       TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection := by
   classical
   let σ : ℝ := ((Module.finrank ℝ E / 2 + 1 : ℕ) : ℝ)
-  have hσ : 0 ≤ σ := by
-    dsimp only [σ]
-    positivity
   let V : TensorHs (I := I) (M := M) g 0 0 σ :=
     ccTensorToHs (I := I) (M := M) g 0 σ S
   let P : Finset (TensorEigenIdx (I := I) (M := M) g 0 0) →
@@ -79,7 +82,7 @@ theorem scalarSpec_cc
             (g := g) (r := 0) (s := 0) σ i := by
     rw [← ccToHsLin_apply]
     simp only [P, map_sum, map_smul, ccToHsLin_apply,
-      ccToHs_eigen (I := I) (M := M) g 0 hσ]
+      ccToHs_eigen g 0 σ]
   have hP_tendsto : Tendsto
       (fun F : Finset (TensorEigenIdx (I := I) (M := M) g 0 0) =>
         ccTensorToHs (I := I) (M := M) g 0 σ (P F))

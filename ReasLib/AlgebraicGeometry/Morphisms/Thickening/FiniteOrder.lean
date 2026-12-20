@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,8 +13,11 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import ReasLib.AlgebraicGeometry.Morphisms.Thickening
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Differentials
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials.InverseImage
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Differentials.Conormal.InverseImage
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
 
 /-!
 # Local quasi-finiteness across finite-order thickenings

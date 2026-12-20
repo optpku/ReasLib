@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Algebra.BigOperators.ZPow
 import ReasLib.NumberTheory.GaloisRepresentation.BaseChange.OrbitClassSum
 import ReasLib.NumberTheory.Adelic.Witt.SpaceOperations
 
@@ -147,7 +153,7 @@ lemma isCompact_closedBall_prod_integral (r := 1) :
     @IsCompact (𝔸 E) _ (closedBall 0 r ×ˢ Ô E) := (isCompact_closedBall ..).prod isCompact_Ô
 
 lemma ideleAbs_det_dyadicDiag : @ideleAbs E _ _ (dyadicDiag x).det = (2 ^ (2 * numInfPlaces E)) ^
-  ∑ i, x i := by simp [dyadicDiag, ideleAbs, ← zpow_sum_of_ne_zero]; group
+  ∑ i, x i := by simp [dyadicDiag, ideleAbs, ← Finset.zpow_sum₀]; group
 
 lemma ideleAbs_det_dyadicDiag_natCast (x : n → ℕ) : @ideleAbs E _ _ (dyadicDiag (x ·)).det =
   ((2 ^ numInfPlaces E) ^ ∑ i, x i) ^ 2 := (ideleAbs_det_dyadicDiag _).trans (mod_cast by ring)

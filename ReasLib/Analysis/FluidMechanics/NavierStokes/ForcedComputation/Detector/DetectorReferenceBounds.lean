@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/DetectorReferenceBounds.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorReference
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorBumpDerivatives
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.ScalarEuclideanLaplacian
@@ -26,7 +31,7 @@ theorem scalar_second_const_mul {f : EuclideanPlane → ℝ}
 
 theorem detectorPhase_range (C L n : ℕ) (t : ℝ) :
     0 ≤ detectorPhase C L n t ∧ detectorPhase C L n t ≤ (n : ℝ) + 1 := by
-  have h := smoothRamp_range 0 1
+  have h := Real.smoothStep.mem_Icc 0 1
     ((t - 2 * ((n : ℝ) + 1) - (duration C L n : ℝ)) / (duration C L n : ℝ))
   unfold detectorPhase
   constructor
@@ -69,7 +74,7 @@ theorem detectorReference_laplacian_bound {V : ℝ → Plane → Plane}
     funext y
     simp only [scalarEuclidean, detectorReference, pullbackScalar, g, φ, θ, σ, b,
       euclideanMap, Function.comp_apply, ContinuousLinearEquiv.apply_symm_apply]
-  have hθ := smoothRamp_range 0 1
+  have hθ := Real.smoothStep.mem_Icc 0 1
     ((t - 2 * ((n : ℝ) + 1)) / (duration C L n : ℝ))
   change θ ∈ Set.Icc (0 : ℝ) 1 at hθ
   have hnorm : ‖fderiv ℝ (fderiv ℝ

@@ -1,9 +1,19 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacian
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ApplicationInclusion
 
 noncomputable section
 open scoped Manifold ContDiff
+
+attribute [local irreducible]
+  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorResolventL2
+  DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorH1ComplToTensorL2
 
 namespace AddCircle
 

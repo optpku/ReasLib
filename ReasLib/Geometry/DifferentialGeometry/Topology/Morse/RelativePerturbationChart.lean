@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.RelativePerturbationFamily
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.HessianNaturality
 import ReasLib.Geometry.DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
@@ -15,20 +22,9 @@ theorem exists_contDiff_extensions_on_nhds {ι : Type*} {g : ι → E → ℝ}
     {S : Set E} (hS : IsOpen S) (hg : ∀ i, ContDiffOn ℝ ∞ (g i) S) {x : E} (hx : x ∈ S) :
     ∃ (W : Set E) (F : ι → E → ℝ), IsOpen W ∧ x ∈ W ∧ W ⊆ S ∧
       ∀ i, ContDiff ℝ ∞ (F i) ∧ HasCompactSupport (F i) ∧ tsupport (F i) ⊆ S ∧ EqOn (F i) (g i) W := by
-  obtain ⟨b,_,hb⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := 𝓘(ℝ, E)) x).mem_iff.mp (hS.mem_nhds hx)
-  let W := interior {y : E | b y = 1} ∩ S
-  refine ⟨W,fun i y => b y * g i y,isOpen_interior.inter hS,
-    ⟨mem_interior_iff_mem_nhds.mpr b.eventuallyEq_one,hx⟩,inter_subset_right,fun i => ?_⟩
-  have hsupp : tsupport (fun y => b y * g i y) ⊆ tsupport b := tsupport_mul_subset_left
-  refine ⟨?_,b.hasCompactSupport.mono (support_mul_subset_left _ _),hsupp.trans hb,?_⟩
-  · apply contMDiff_iff_contDiff.mp
-    apply contMDiff_of_tsupport
-    intro y hy
-    exact b.contMDiffAt.mul ((hg i).contDiffAt (hS.mem_nhds (hb (hsupp hy)))).contMDiffAt
-  · intro y hy
-    have hb1 : b y = 1 := interior_subset (s := {y : E | b y = 1}) hy.1
-    change b y * g i y = g i y
-    rw [hb1,one_mul]
+  obtain ⟨W, F, hW, hxW, hWS, hF⟩ := isCompact_singleton.exists_contMDiff_extensions hS
+    (singleton_subset_iff.mpr hx) (fun i => (hg i).contMDiffOn)
+  exact ⟨W, F, hW, hxW rfl, hWS, fun i => ⟨(hF i).1.contDiff, (hF i).2⟩⟩
 
 section Manifold
 variable {H M : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]

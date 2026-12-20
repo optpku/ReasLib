@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MetricDivergenceGradient
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
 
@@ -366,7 +372,7 @@ theorem exists_local_weak_partial_trees_of_metric_divergence_equation
       apply (Measure.ae_prod_iff_ae_ae (measurableSet_Ioo.prod hΩ₁.measurableSet)).mpr
       filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
       exact (ae_restrict_mem hΩ₁.measurableSet).mono fun z hz => ⟨ht, hz⟩
-    have hQalign : Q₁ 0 e = R := Sobolev.lp_eq_of_weak_deriv_integral
+    have hQalign : Q₁ 0 e = R := MeasureTheory.lp_eq_of_weak_deriv_integral
       (isOpen_Ioo.prod hΩ₁) hmem (by norm_num) (1, 0) hQ₁time hR
     let W := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
     let O := D.regular ×ˢ W
@@ -635,7 +641,7 @@ theorem exists_local_weak_partial_trees_of_all_orders_of_metric_divergence_equat
     apply (Measure.ae_prod_iff_ae_ae (measurableSet_Ioo.prod hΩ₀.measurableSet)).mpr
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
     exact (ae_restrict_mem hΩ₀.measurableSet).mono fun z hz => ⟨ht, hz⟩
-  have hQroot (N : ℕ) : Q N 0 e = R := Sobolev.lp_eq_of_weak_deriv_integral
+  have hQroot (N : ℕ) : Q N 0 e = R := MeasureTheory.lp_eq_of_weak_deriv_integral
     (isOpen_Ioo.prod hΩ₀) hmem (by norm_num) (1, 0) (hQtime N) (hQtime 0)
   obtain ⟨P₀, hP₀, hP₀weak⟩ := exists_lp_weak_partial_tree_of_finite_orders
     (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ₀ (fun p => U p)

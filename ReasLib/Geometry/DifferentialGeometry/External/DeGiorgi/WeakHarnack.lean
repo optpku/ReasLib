@@ -1,9 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
 -- Modified 2026-08-12: merged isolated tactic bullets
 -- Modified 2026-08-23: migrated volume preservation and rescaling to the Mathlib 4.33 API
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Supersolutions
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Crossover
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Supersolutions.StageOne
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Crossover.PublicEstimate
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
 
 

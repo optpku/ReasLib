@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/RhoAlgorithms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.FlatBounds
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.EffectiveExp
@@ -22,7 +26,7 @@ lemma primrec_rhoCoeffStep : Primrec rhoCoeffStep := by
   have h : Primrec₂ (fun cs : List ℤ => fun j : ℕ =>
       cs.getD j 0 - (j + 1 : ℤ) * cs.getD (j + 1) 0) := by
     have h₁ : Primrec (fun p : List ℤ × ℕ => (p.2 + 1 : ℤ)) := by
-      exact (primrec_int_ofNat.comp (Primrec.succ.comp Primrec.snd)).of_eq
+      exact (Primrec.int_natCast.comp (Primrec.succ.comp Primrec.snd)).of_eq
         (fun _ => by simp)
     exact (Primrec.int_add.comp (Primrec.list_getD 0)
       (Primrec.int_neg.comp (Primrec.int_mul.comp h₁

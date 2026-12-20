@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Orthonormal
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
@@ -266,42 +273,14 @@ theorem abs_nablaLapComm_T2_orthoBasis_le
       basis horth (nablaRm04Field (I := I) S t x₀) a c sidx
   simpa using hmain
 
-private theorem sum_pi_fin_succ {Idx : Type*} [Fintype Idx] {k : ℕ}
-    (f : (Fin (k + 1) → Idx) → Real) :
-    (∑ idx : Fin (k + 1) → Idx, f idx) =
-      ∑ a : Idx, ∑ rest : Fin k → Idx, f (Fin.cons a rest) := by
-  classical
-  rw [← (Fin.consEquiv (fun _ : Fin (k + 1) => Idx)).sum_comp f]
-  rw [Fintype.sum_prod_type]
-  rfl
-
 theorem compNormSqMulti_eq_compNormSq5
     {Idx : Type*} [Fintype Idx] (A : (Fin 5 → Idx) → Real) :
     compNormSqMulti A =
       compNormSq5 (fun m a b c d : Idx => A ![m, a, b, c, d]) := by
-  classical
   unfold compNormSqMulti compNormSq5
-  rw [sum_pi_fin_succ (fun idx => (A idx) ^ 2)]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons m idx)) ^ 2)]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons m (Fin.cons a idx))) ^ 2)]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons m (Fin.cons a (Fin.cons b idx)))) ^ 2)]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [sum_pi_fin_succ (fun idx => (A (Fin.cons m (Fin.cons a (Fin.cons b (Fin.cons c idx))))) ^ 2)]
-  refine Finset.sum_congr rfl fun d _ => ?_
-  rw [Finset.sum_eq_single (default : Fin 0 → Idx)]
-  · have htuple :
-        (Fin.cons m (Fin.cons a (Fin.cons b (Fin.cons c
-          (Fin.cons d (default : Fin 0 → Idx))))) : Fin 5 → Idx) =
-          ![m, a, b, c, d] := by
-      funext p
-      fin_cases p <;> rfl
-    rw [htuple]
-  · intro y _ hy
-    exact absurd (Subsingleton.elim y default) hy
-  · intro h; exact absurd (Finset.mem_univ _) h
+  rw [Fintype.sum_fin_cons]
+  simp_rw [Fintype.sum_fin_four]
+  rfl
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem abs_nablaLapComm_T2_orthoFrame_le

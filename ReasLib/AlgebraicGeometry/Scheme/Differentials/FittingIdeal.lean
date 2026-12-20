@@ -2,15 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.FiniteType
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Quasicoherent
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal.Isomorphism
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FittingIdeal
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalGeneration
 
 /-!
 # Fitting ideal sheaves of relative differentials

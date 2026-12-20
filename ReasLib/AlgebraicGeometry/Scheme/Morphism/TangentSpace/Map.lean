@@ -2,11 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.Differentials
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Stalk
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.Basic
 
 /-!
 # Maps on relative tangent spaces

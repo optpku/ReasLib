@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, ReasBook, Yifan Bai, Wanli Ma, Zichen Wang
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -18,6 +20,7 @@ import ReasLib.Analysis.SpecialFunctions.Logarithm
 
 For positive inputs, asymptotic equivalence can be recovered from real powers or,
 at zero, from a positive power multiplied by the negative logarithm.
+Exponential decay in a positive power of the logarithm absorbs any logarithmic power.
 -/
 
 public section
@@ -112,6 +115,38 @@ lemma log_inv_logPower_equivalent {ι : Type*} {l : Filter ι} {α : ι → ℝ}
   field_simp [ne_of_lt (neg_pos.1 hun)]
   ring
 
+/-- An exponential of any positive power dominates every real power. -/
+theorem isLittleO_rpow_exp_mul_rpow (p : ℝ) {c r : ℝ} (hc : 0 < c) (hr : 0 < r) :
+    (fun x : ℝ ↦ x ^ p) =o[atTop] fun x ↦ exp (c * x ^ r) := by
+  refine ((isLittleO_rpow_exp_pos_mul_atTop (p / r) hc).comp_tendsto
+    (tendsto_rpow_atTop hr)).congr' ?_ EventuallyEq.rfl
+  filter_upwards [eventually_ge_atTop (0 : ℝ)] with x hx
+  simp only [Function.comp_apply, ← rpow_mul hx, mul_div_cancel₀ p hr.ne']
+
+/-- Trading a strict amount of exponential decay absorbs an arbitrary
+logarithmic power. The common factor `f` need not be positive. -/
+theorem isLittleO_mul_exp_log_rpow_of_lt (f : ℝ → ℝ) (p : ℝ) {c d r : ℝ}
+    (h : c < d) (hr : 0 < r) :
+    (fun x ↦ f x * exp (-d * log x ^ r) * log x ^ p)
+      =o[atTop] fun x ↦ f x * exp (-c * log x ^ r) := by
+  have hl := (isLittleO_rpow_exp_mul_rpow p (sub_pos.mpr h) hr).comp_tendsto tendsto_log_atTop
+  refine ((isBigO_refl (fun x ↦ f x * exp (-d * log x ^ r)) atTop).mul_isLittleO hl).congr
+    (fun _ ↦ rfl) ?_
+  intro x
+  simp only [Function.comp_apply, mul_assoc, ← exp_add]
+  ring_nf
+
+/-- Exponential decay in a positive power of `log x` beats any power of
+`log x`, even after multiplication by a common factor. -/
+theorem isLittleO_mul_exp_log_rpow_div (f : ℝ → ℝ) (p : ℝ) {d r : ℝ}
+    (hd : 0 < d) (hr : 0 < r) :
+    (fun x ↦ f x * exp (-d * log x ^ r)) =o[atTop] fun x ↦ f x / log x ^ p := by
+  refine (isLittleO_mul_exp_log_rpow_of_lt (fun x ↦ f x / log x ^ p) p hd hr).congr' ?_ ?_
+  · filter_upwards [eventually_gt_atTop (1 : ℝ)] with x hx
+    have hl := rpow_pos_of_pos (log_pos hx) p
+    field_simp
+  · exact Eventually.of_forall (by simp)
+
 end Real
 
 namespace Asymptotics.IsEquivalent
@@ -167,3 +202,81 @@ lemma of_logPower {ι : Type*} {l : Filter ι} {α β : ι → ℝ} {a : ℝ} (h
     mul_one_div_cancel ha.ne', Real.rpow_one]
 
 end Asymptotics.IsEquivalent
+
+/-- A strictly smaller real power is negligible at infinity. -/
+theorem Real.isLittleO_rpow_of_lt {r q : ℝ} (hr : r < q) :
+    (fun x : ℝ ↦ x ^ r) =o[atTop] fun x ↦ x ^ q := by
+  have hl := isLittleO_log_rpow_rpow_atTop 0 (sub_pos.mpr hr)
+  refine ((isBigO_refl (fun x : ℝ ↦ x ^ r) atTop).mul_isLittleO hl).congr' ?_ ?_
+  · exact Eventually.of_forall (by simp)
+  filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
+  rw [← Real.rpow_add hx, add_sub_cancel]
+
+/-- A sublinear power of the logarithm in the exponent costs an arbitrarily
+small positive power of the original variable. -/
+theorem Real.eventually_exp_mul_log_rpow_le_rpow {p ε : ℝ} (hp : p < 1) (hε : 0 < ε) (C : ℝ) :
+    ∀ᶠ x : ℝ in atTop, Real.exp (C * (Real.log x) ^ p) ≤ x ^ ε := by
+  have h := ((Real.isLittleO_rpow_of_lt hp).const_mul_left C).bound hε
+  filter_upwards [Real.tendsto_log_atTop.eventually h, eventually_gt_atTop (1 : ℝ)] with x hx hx'
+  simp only [Real.norm_eq_abs, Real.rpow_one, abs_of_pos (Real.log_pos hx')] at hx
+  rw [Real.rpow_def_of_pos (zero_lt_one.trans hx'), Real.exp_le_exp, mul_comm _ ε]
+  exact (le_abs_self _).trans hx
+
+/-- A power of order between zero and one stays dominated by an increment
+when the argument is shifted by that increment. -/
+theorem Asymptotics.IsBigO.rpow_add {h : ℝ → ℝ} {r : ℝ}
+    (ho : (fun x : ℝ ↦ x ^ r) =O[atTop] h) (hr : r ∈ Set.Icc (0 : ℝ) 1)
+    (hp : ∀ᶠ x in atTop, 0 < h x) :
+    (fun x : ℝ ↦ (x + h x) ^ r) =O[atTop] h := by
+  obtain ⟨C, hC⟩ := ho.bound
+  refine IsBigO.of_bound (2 ^ r * max 1 C) ?_
+  filter_upwards [eventually_ge_atTop (1 : ℝ), hC, hp] with x hx he hp
+  have hx₀ := zero_le_one.trans hx
+  rw [Real.norm_of_nonneg (Real.rpow_nonneg (add_nonneg hx₀ hp.le) r),
+    Real.norm_of_nonneg hp.le, mul_assoc]
+  rw [Real.norm_of_nonneg (Real.rpow_nonneg hx₀ r), Real.norm_of_nonneg hp.le] at he
+  have hm : max x (h x) ^ r ≤ max 1 C * h x := by
+    rcases le_total x (h x) with hl | hl
+    · rw [max_eq_right hl]
+      refine le_trans (b := h x) ?_ (le_mul_of_one_le_left hp.le (le_max_left ..))
+      simpa using Real.rpow_le_rpow_of_exponent_le (hx.trans hl) hr.2
+    rw [max_eq_left hl]
+    exact he.trans (mul_le_mul_of_nonneg_right (le_max_right ..) hp.le)
+  refine (Real.rpow_le_rpow (add_nonneg hx₀ hp.le) (show x + h x ≤ 2 * max x (h x) by
+    rw [two_mul]; exact add_le_add (le_max_left ..) (le_max_right ..)) hr.1).trans ?_
+  rw [Real.mul_rpow zero_le_two (le_max_of_le_left hx₀)]
+  exact mul_le_mul_of_nonneg_left hm (by positivity)
+
+/-- Logarithmic improvements to a linear bound also persist at the shifted
+argument, even if the shift grows faster than the argument. -/
+theorem Asymptotics.IsBigO.div_log_rpow_add {h : ℝ → ℝ} {p : ℝ}
+    (ho : (fun x : ℝ ↦ x / Real.log x ^ p) =O[atTop] h) (hp : 0 ≤ p)
+    (hh : ∀ᶠ x in atTop, 0 < h x) :
+    (fun x : ℝ ↦ (x + h x) / Real.log (x + h x) ^ p) =O[atTop] h := by
+  refine IsBigO.trans ?_ (ho.add (isBigO_refl h atTop))
+  refine IsBigO.of_bound 1 ?_
+  filter_upwards [eventually_gt_atTop (0 : ℝ), Real.tendsto_log_atTop.eventually
+    (eventually_ge_atTop (1 : ℝ)), hh] with x hx hl hu
+  have hpow := Real.one_le_rpow hl hp
+  have hlog := Real.rpow_le_rpow (zero_le_one.trans hl)
+    (Real.log_le_log hx (le_add_of_nonneg_right hu.le)) hp
+  have h₁ := zero_lt_one.trans_le hpow
+  have h₂ := h₁.trans_le hlog
+  rw [one_mul, Real.norm_of_nonneg (div_nonneg (add_pos hx hu).le h₂.le),
+    Real.norm_of_nonneg (add_nonneg (div_nonneg hx.le h₁.le) hu.le)]
+  refine (div_le_div_of_nonneg_left (add_pos hx hu).le h₁ hlog).trans ?_
+  rw [add_div]
+  exact add_le_add le_rfl (div_le_self hu.le hpow)
+
+/-- If a cumulative function has error o(g), then the increment is
+asymptotic to its width whenever g at both endpoints is O(width). -/
+theorem Asymptotics.IsLittleO.isEquivalent_increment {f g h : ℝ → ℝ}
+    (hf : (f - id) =o[atTop] g) (hp : ∀ᶠ x in atTop, 0 < h x) (ho : g =O[atTop] h)
+    (ho' : (fun x ↦ g (x + h x)) =O[atTop] h) :
+    (fun x ↦ f (x + h x) - f x) ~[atTop] h := by
+  have ht : Tendsto (fun x ↦ x + h x) atTop atTop :=
+    tendsto_atTop_mono' _ (hp.mono fun x hx ↦ le_add_of_nonneg_right hx.le) tendsto_id
+  refine (((hf.comp_tendsto ht).trans_isBigO ho').sub (hf.trans_isBigO ho)).congr ?_ fun _ ↦ rfl
+  intro x
+  simp only [Function.comp_apply, Pi.sub_apply, id_eq]
+  ring

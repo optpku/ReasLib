@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/abenenson/rellich-kondrachov
+-/
+
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.ArzelaAscoli
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.Topology.MetricSpace.Pseudo.Basic

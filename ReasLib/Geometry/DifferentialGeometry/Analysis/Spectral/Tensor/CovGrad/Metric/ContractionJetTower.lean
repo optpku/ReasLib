@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.DifferentiatedTower
 
@@ -7,7 +13,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -68,23 +73,22 @@ theorem fixedCoeffTower_base_operatorFieldApply (g : SmoothRiemannianMetric I M)
 
 def fixedCoeffDiffOp (g : SmoothRiemannianMetric I M)
     (Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0)) :
-    DiffBilinOp (I := I) (M := M) g :=
+    DiffBilinOp (I := I) (M := M) g 0 :=
   let op := fixedCoeffTowerOp (I := I) (M := M) g Φ₀
   let covGrad_op := fixedCoeffTower_covGrad_op (I := I) (M := M) g Φ₀
-  let hNF : ∀ (p r : ℕ), IsIteratedCovGradNormalForm (I := I) (M := M) g op p r :=
-    fun p => normalForm_of_base (I := I) (M := M) g op covGrad_op Φ₀
+  let hNF : ∀ (p r : ℕ), IsIteratedCovGradNormalForm g 0 op p r :=
+    fun p => normalForm_of_base g 0 op covGrad_op Φ₀
       (fun r W => fixedCoeffTower_base_operatorFieldApply (I := I) (M := M) g Φ₀ r W) p
   { op := op
     covGrad_op := covGrad_op
     kappa := fun p r => Classical.choose
-      (exists_jet_bound_of_normalForm (I := I) (M := M) g op p r (hNF p r))
+      (exists_jet_bound_of_normalForm g 0 op p r (hNF p r))
     kappa_nonneg := fun p r =>
       (Classical.choose_spec
-        (exists_jet_bound_of_normalForm (I := I) (M := M) g op p r (hNF p r))).1
+        (exists_jet_bound_of_normalForm g 0 op p r (hNF p r))).1
     riemannianFiberNormSq_op_le := fun p r W x =>
       (Classical.choose_spec
-        (exists_jet_bound_of_normalForm (I := I) (M := M) g op p r (hNF p r))).2 W x }
-
+        (exists_jet_bound_of_normalForm g 0 op p r (hNF p r))).2 W x }
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 theorem fixedCoeffDiffOp_iteratedCovGrad_singleSum_le (g : SmoothRiemannianMetric I M)
@@ -96,13 +100,9 @@ theorem fixedCoeffDiffOp_iteratedCovGrad_singleSum_le (g : SmoothRiemannianMetri
       ((4 : ℝ) ^ a * gridWindowSum (fixedCoeffDiffOp (I := I) (M := M) g Φ₀).kappa 0 r a) *
         ∑ q ∈ Finset.range (a + 1),
           riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x₀
-            ((iteratedCovGrad g 0 r q W).toSection x₀) :=
-  DiffBilinOp.exists_riemannianFiberNormSq_iteratedCovGrad_singleSum_le_at
-    (fixedCoeffDiffOp (I := I) (M := M) g Φ₀).op
-    (fixedCoeffDiffOp (I := I) (M := M) g Φ₀).covGrad_op
-    (fixedCoeffDiffOp (I := I) (M := M) g Φ₀).kappa
-    (fixedCoeffDiffOp (I := I) (M := M) g Φ₀).kappa_nonneg x₀
-    (fun p r W => (fixedCoeffDiffOp (I := I) (M := M) g Φ₀).riemannianFiberNormSq_op_le p r W x₀) r W a
+            ((iteratedCovGrad g 0 r q W).toSection x₀) := by
+  simpa only [Nat.add_zero, Nat.zero_add] using
+    (fixedCoeffDiffOp g Φ₀).riemannianFiberNormSq_iteratedCovGrad_grid a 0 r W x₀
 
 end Spectral
 end Analysis

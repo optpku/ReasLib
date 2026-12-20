@@ -2,12 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AffineOver.Spec
-public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.TensorComplex
+public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
+public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor
+public import Mathlib.Algebra.Homology.Additive
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.Algebra.Category.Grp.Abelian

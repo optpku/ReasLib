@@ -2,14 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.RingTheory.Extension.Cotangent.JacobiZariski.FilteredColimit
+public import ReasLib.Algebra.RingHom.ULift
+public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
+public import ReasLib.RingTheory.Extension.Cotangent.JacobiZariski
 public import ReasLib.RingTheory.Henselian.Henselization
 public import ReasLib.RingTheory.Henselian.StrictHenselization
-public import ReasLib.RingTheory.RingHom.IndEtale.Colimit
+public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import ReasLib.RingTheory.Kaehler.Unramified
 import Mathlib.Tactic.CrossRefAttribute
 

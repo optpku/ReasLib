@@ -1,9 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.RicciContractionKernel
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Decomposition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.LowCoefficient
 
 noncomputable section
-
 
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Sobolev
@@ -180,7 +185,7 @@ theorem ricciDecomposition_app
         operatorFieldApply (I := I) (M := M) g 4 2
           (ricciDecomposition2 (I := I) (M := M) g T hδ hδZ s)
           (iteratedCovGrad (I := I) g 0 2 2 T) := by
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
+  have hs_mem : s ∈ metricPerturbationPathDomain δ δ :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       (metricPerturbationPath (I := I) g T 0 hδ hδZ s).inner y v w =
@@ -201,7 +206,7 @@ theorem ricciDecomposition_app
   have hC2 := ricciDecomposition2_eq (I := I) (M := M) g T hT hδ hδZ s
   rw [ricciDecomposition0, hC2, operatorFieldApplication_add_left, operatorFieldApplication_smul_left,
     operatorFieldApplication_smul_left]
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real,
+  rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
     operatorFieldApplication_smul_right] at hprim
   have htwice :
       operatorFieldApply (I := I) (M := M) g 2 2
@@ -254,7 +259,7 @@ theorem rhsLow0_decomposition
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
     {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
     operatorFieldApply (I := I) (M := M) g 2 2
-        (DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient
+        (DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient
           (I := I) (M := M) g g_bg T 0 hδ hδZ s) T =
       operatorFieldApply (I := I) (M := M) g 2 2
           (rhsDecomposition0 (I := I) (M := M) g g_bg T hδ hδZ s) T +
@@ -264,7 +269,7 @@ theorem rhsLow0_decomposition
   have hRic := ricciDecomposition_app (I := I) (M := M) g T hT hδ_lt hδ hδZ hs
   have hLie := lieDecomposition_app (I := I) (M := M) g
     (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g_bg T hδ hδZ s
-  rw [DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient, rhsDecomposition0, rhsDecomposition2,
+  rw [DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient, rhsDecomposition0, rhsDecomposition2,
     deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm,
     ricciPalatiniHalfCoefficient]
   change

@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FunctionField
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Skyscraper
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Zero
 public import Mathlib.Algebra.Module.Torsion.Basic

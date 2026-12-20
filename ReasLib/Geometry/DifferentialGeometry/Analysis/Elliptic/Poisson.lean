@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.HarmonicRigidity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.SpectralGap
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.PoissonSolvability
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.Polarised
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.SmoothRepresentative
@@ -140,20 +146,6 @@ private theorem smoothScalar_coe_toContMDiffMap (g : SmoothRiemannianMetric I M)
     (f : SmoothScalar g) :
     (⟨f.toFun, f.smooth⟩ : C^∞⟮I, M; ℝ⟯) = f.toContMDiffMap := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem inner_smoothToLp_eq_integral_mul
-    (g : SmoothRiemannianMetric I M) (f h : SmoothScalar g) :
-    ⟪smoothToLp (I := I) (M := M) g f, smoothToLp (I := I) (M := M) g h⟫_ℝ =
-      ∫ x, f.toFun x * h.toFun x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  rw [MeasureTheory.L2.inner_def]
-  apply integral_congr_ae
-  filter_upwards [MemLp.coeFn_toLp (p := (2 : ℝ≥0∞))
-      (μ := riemannianVolumeMeasure (I := I) (M := M) g) f.memLp_two,
-    MemLp.coeFn_toLp (p := (2 : ℝ≥0∞))
-      (μ := riemannianVolumeMeasure (I := I) (M := M) g) h.memLp_two] with x hx₁ hx₂
-  rw [smoothToLp_apply, smoothToLp_apply, hx₁, hx₂, Real.inner_apply]
-
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
 private theorem ΔG_const (g : SmoothRiemannianMetric I M) (c : ℝ) (x : M) :
     ΔG (I := I) g (⟨(fun _ : M => c), contMDiff_const⟩ : C^∞⟮I, M; ℝ⟯) x = 0 := by
@@ -212,9 +204,9 @@ private theorem summable_even_weighted_coeff_of_smooth (g : SmoothRiemannianMetr
       (1 + EigenIdx.lambda (I := I) (M := M) i) ^ (2 * m) *
         ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i,
           smoothToLp (I := I) (M := M) g u⟫_ℝ ^ 2) := by
-  have h0 := DifferentialGeometry.Analysis.HeatEquation.summable_basis_coeff_sq (I := I) (M := M) g
+  have h0 := ((resolventHilbertEigenbasisSigma g).hasSum_inner_sq
     (smoothToLp (I := I) (M := M) g
-      ((SmoothScalar.oneSubLapClassical (g := g))^[m] u))
+      ((SmoothScalar.oneSubLapClassical (g := g))^[m] u))).summable
   refine Summable.congr h0 (fun i => ?_)
   rw [inner_oneSubLapClassical_iterate, mul_pow, ← pow_mul, Nat.mul_comm m 2]
 
@@ -249,7 +241,7 @@ private theorem summable_coeff_of_laplacianOp_eq_smooth (g : SmoothRiemannianMet
       ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i,
         H1ComplToLp (I := I) (M := M) g
           (u_h : H1Compl (I := I) (M := M) g)⟫_ℝ ^ 2) :=
-    DifferentialGeometry.Analysis.HeatEquation.summable_basis_coeff_sq (I := I) (M := M) g _
+    ((resolventHilbertEigenbasisSigma g).hasSum_inner_sq _).summable
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_)
     ((hsum_q.mul_left (c₀⁻¹ ^ 2)).add hsum_u)
   · exact mul_nonneg
@@ -332,10 +324,7 @@ private theorem mem_laplacianDomainPow_of_laplacianOp_eq_smooth (g : SmoothRiema
         (H1ComplToLp (I := I) (M := M) g (u_h : H1Compl (I := I) (M := M) g)) j
         (summable_coeff_of_laplacianOp_eq_smooth (I := I) (M := M) g h (j + 1))
     have h_eq : u_h' = (u_h : H1Compl (I := I) (M := M) g) :=
-      H1ComplToLp_injective_on_laplacianDomain (I := I) (M := M) g
-        (u := ⟨u_h', laplacianDomainPow_succ_subset_laplacianDomain
-          (I := I) (M := M) g j hu_h'_mem⟩)
-        (v := u_h) hu_h'_eq
+      H1ComplToLp_injective (I := I) (M := M) g hu_h'_eq
     rwa [h_eq] at hu_h'_mem
 
 theorem exists_smooth_representative_of_laplacianOp_eq_smoothToLp
@@ -367,7 +356,7 @@ theorem exists_smooth_representative_of_laplacianOp_eq_smoothToLp
   have hsub : (⟨smoothToH1Compl (I := I) (M := M) g f,
       smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) f⟩ :
         laplacianDomain (I := I) (M := M) g) = u_h :=
-    Subtype.ext (H1ComplToLp_injective_on_laplacianDomain (I := I) (M := M) g hclass)
+    Subtype.ext (H1ComplToLp_injective (I := I) (M := M) g hclass)
   have hfq : f.laplacian = q :=
     smoothToLp_injective (I := I) (M := M) g (by
       rw [← laplacianOp_smoothToH1Compl_eq_smoothToLp_laplacian (I := I) (M := M) f, hsub, h])
@@ -391,40 +380,15 @@ theorem exists_mean_zero_smooth_poisson
     riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
   have hfin : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  have horth : ∀ i : Σ μ : NonzeroResolventEigenvalue (I := I) (M := M) g,
-      Fin (Module.finrank ℝ (resolventEigenspace (I := I) (M := M) g μ.val)),
+  have horth : ∀ i : Spectral.EigenIdx g,
       laplacianEigenvalueOf i.1.val = 0 →
       ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i,
         smoothToLp (I := I) (M := M) g q⟫_ℝ = 0 := by
     intro i hi
-    let b := resolventEigenbasisSigma (I := I) (M := M) g i
-    have hbridge : b = resolventHilbertEigenbasisSigma (I := I) (M := M) g i := rfl
-    have hμ1 : i.1.val = 1 := by
-      have hne : i.1.val ≠ 0 := i.1.val_ne_zero
-      unfold laplacianEigenvalueOf at hi
-      rw [div_eq_zero_iff] at hi
-      rcases hi with h | h
-      · linarith
-      · exact absurd h hne
-    have hmem : b ∈ resolventEigenspace (I := I) (M := M) g i.1.val := by
-      rw [hbridge]
-      simpa only [resolventHilbertEigenbasisSigma_apply] using
-        resolventEigenbasisVec_mem (I := I) (M := M) g i
-    have hRu : resolventL2 (I := I) (M := M) g b = b := by
-      have h := (mem_resolventEigenspace_iff (I := I) (M := M) g i.1.val b).mp hmem
-      rw [hμ1, one_smul] at h
-      exact h
-    let v : laplacianDomain (I := I) (M := M) g :=
-      ⟨resolvent (I := I) (M := M) g b,
-        (laplacianDomain_mem_iff (I := I) (M := M) g).mpr ⟨b, rfl⟩⟩
-    have hv : (v : H1Compl (I := I) (M := M) g) = resolvent (I := I) (M := M) g b := rfl
-    have hpre : laplacianDomain.preimage (I := I) (M := M) g v = b := by
-      apply resolvent_injective (I := I) (M := M) g
-      rw [resolvent_laplacianDomain_preimage_eq (I := I) (M := M) g v, hv]
-    have hlap : laplacianOp (I := I) (M := M) g v = 0 := by
-      rw [laplacianOp_apply, hpre, hv, ← resolventL2_apply, hRu, sub_self]
+    have hlap : laplacianOp g (laplacianEigenfunction g i) = 0 := by
+      rw [laplacianOp_laplacianEigenfunction, hi, neg_zero, zero_smul]
     obtain ⟨f, hfΔ, hfcls⟩ := exists_smooth_representative_of_laplacianOp_eq_smoothToLp
-      (I := I) (M := M) g (0 : SmoothScalar g) v (by rw [hlap, map_zero])
+      g (0 : SmoothScalar g) (laplacianEigenfunction g i) (by rw [hlap, map_zero])
     have hfΔzero : ∀ x : M, ΔG (I := I) g (⟨f.toFun, f.smooth⟩ : C^∞⟮I, M; ℝ⟯) x = 0 := by
       intro x
       have := hfΔ x
@@ -435,14 +399,9 @@ theorem exists_mean_zero_smooth_poisson
       apply SmoothScalar.ext
       funext x
       exact hc x
-    have hcls : smoothToLp (I := I) (M := M) g f = b := by
-      rw [← H1ComplToLp_smoothToH1Compl (I := I) (M := M) g f]
-      rw [hfcls, hv, ← resolventL2_apply, hRu]
-    have hb : resolventHilbertEigenbasisSigma (I := I) (M := M) g i =
-        smoothToLp (I := I) (M := M) g
-          (⟨(fun _ : M => c), contMDiff_const⟩ : SmoothScalar g) := by
-      rw [← hbridge, ← hcls, hfconst]
-    rw [hb, inner_smoothToLp_eq_integral_mul]
+    have hcls : smoothToLp g f = resolventHilbertEigenbasisSigma g i := by
+      rw [← H1ComplToLp_smoothToH1Compl, hfcls, H1ComplToLp_laplacianEigenfunction]
+    rw [← hcls, hfconst, smoothToLp_inner_eq_integral_mul]
     have hint : (∫ x, (fun _ : M => c) x * q.toFun x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = c * ∫ x, q.toFun x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by

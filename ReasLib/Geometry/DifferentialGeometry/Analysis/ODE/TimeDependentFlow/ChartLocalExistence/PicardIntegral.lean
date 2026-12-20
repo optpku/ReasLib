@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import ReasLib.Analysis.Calculus.IntervalExtension
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Gronwall.Integral
@@ -18,24 +24,10 @@ theorem ode_right_solution_ftc_integral
     (hvcont : ContinuousOn v (Set.Icc 0 T)) :
     ∀ s ∈ Set.Icc (0 : ℝ) T, γ s = γ 0 + ∫ r in (0 : ℝ)..s, v r := by
   intro s hs
-  have hsT : s ≤ T := hs.2
-  have hs0 : (0 : ℝ) ≤ s := hs.1
-  have hγcont_s : ContinuousOn γ (Set.Icc 0 s) :=
-    hγcont.mono (Set.Icc_subset_Icc le_rfl hsT)
-  have hderiv_right : ∀ x ∈ Set.Ioo (0 : ℝ) s, HasDerivWithinAt γ (v x) (Set.Ioi x) x := by
-    intro x hx
-    have hxIco : x ∈ Set.Ico (0 : ℝ) T :=
-      ⟨le_of_lt hx.1, lt_of_lt_of_le hx.2 hsT⟩
-    have hsub : Set.Ioi x ⊆ Set.Ici (0 : ℝ) := fun y hy =>
-      le_of_lt (lt_of_le_of_lt (le_of_lt hx.1) hy)
-    exact (hγderiv x hxIco).mono hsub
-  have hint : IntervalIntegrable v volume 0 s := by
-    apply ContinuousOn.intervalIntegrable
-    rw [Set.uIcc_of_le hs0]
-    exact hvcont.mono (Set.Icc_subset_Icc le_rfl hsT)
-  have hftc : ∫ r in (0 : ℝ)..s, v r = γ s - γ 0 :=
-    intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le hs0 hγcont_s hderiv_right hint
-  rw [hftc]; abel
+  have hd (t : ℝ) (ht : t ∈ Ioo 0 T) : HasDerivWithinAt γ (v t) (Ioi t) t :=
+    (hγderiv t (Ioo_subset_Ico_self ht)).mono (Ioi_subset_Ici_self.trans (Ici_subset_Ici.mpr ht.1.le))
+  rw [hγcont.integral_eq_sub_of_hasDeriv_right_Icc hvcont hd
+    (left_mem_Icc.mpr (hs.1.trans hs.2)) hs, add_sub_cancel]
 
 theorem ode_field_ftc_integral
     {γ : ℝ → E} {f : ℝ → E → E} {T : ℝ}
@@ -108,23 +100,9 @@ theorem ode_right_ftc
     (hvcont : ContinuousOn v (Set.Icc 0 T)) :
     ∀ s ∈ Set.Icc (0 : ℝ) T, γ s = γ 0 + ∫ r in (0 : ℝ)..s, v r := by
   intro s hs
-  have hγcont_s : ContinuousOn γ (Set.Icc 0 s) :=
-    hγcont.mono (Set.Icc_subset_Icc le_rfl hs.2)
-  have hderiv_right : ∀ x ∈ Set.Ioo (0 : ℝ) s,
-      HasDerivWithinAt γ (v x) (Set.Ioi x) x := by
-    intro x hx
-    have hxIco : x ∈ Set.Ico (0 : ℝ) T :=
-      ⟨hx.1.le, hx.2.trans_le hs.2⟩
-    exact (hγderiv x hxIco).mono Set.Ioi_subset_Ici_self
-  have hint : IntervalIntegrable v volume 0 s := by
-    apply ContinuousOn.intervalIntegrable
-    rw [Set.uIcc_of_le hs.1]
-    exact hvcont.mono (Set.Icc_subset_Icc le_rfl hs.2)
-  have hftc : ∫ r in (0 : ℝ)..s, v r = γ s - γ 0 :=
-    intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le hs.1 hγcont_s
-      hderiv_right hint
-  rw [hftc]
-  abel
-
+  have hd (t : ℝ) (ht : t ∈ Ioo 0 T) : HasDerivWithinAt γ (v t) (Ioi t) t :=
+    (hγderiv t (Ioo_subset_Ico_self ht)).mono Ioi_subset_Ici_self
+  rw [hγcont.integral_eq_sub_of_hasDeriv_right_Icc hvcont hd
+    (left_mem_Icc.mpr (hs.1.trans hs.2)) hs, add_sub_cancel]
 
 end DifferentialGeometry.Analysis.ODE

@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.InnerProductSpace.Multilinear
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.OffCentreFibreCore
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local.BallL2
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
@@ -131,113 +139,6 @@ theorem hsBlock_le_hsNorm_sq
       ∑ j ∈ Finset.range (2 * k + 1),
         ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E), F α IJ j basisIdx) α₀
   exact le_trans h_order (le_trans h_comp h_tsum)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclN_coord_le_norm (v : EuclN) (i : Fin (Module.finrank ℝ E)) :
-    |v i| ≤ ‖v‖ := by
-  classical
-  have h_sq : (v i) ^ 2 ≤ ‖v‖ ^ 2 := by
-    rw [EuclideanSpace.real_norm_sq_eq]
-    exact Finset.single_le_sum (f := fun j : Fin (Module.finrank ℝ E) => (v j) ^ 2)
-      (fun j _ => sq_nonneg _) (Finset.mem_univ i)
-  have hv_norm_nn : 0 ≤ ‖v‖ := norm_nonneg _
-  rw [show |v i| = Real.sqrt ((v i) ^ 2) from (Real.sqrt_sq_eq_abs _).symm,
-    show ‖v‖ = Real.sqrt (‖v‖ ^ 2) from (Real.sqrt_sq hv_norm_nn).symm]
-  exact Real.sqrt_le_sqrt h_sq
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private theorem continuousMultilinearMap_norm_le_sum_abs_basis_apply
-    {j : ℕ}
-    (f : ContinuousMultilinearMap ℝ (fun _ : Fin j => EuclN) ℝ) :
-    ‖f‖ ≤ ∑ β : Fin j → Fin (Module.finrank ℝ E),
-        |f (fun i => EuclideanSpace.single (β i) (1 : ℝ))| := by
-  classical
-  set Mb : ℝ := ∑ β : Fin j → Fin (Module.finrank ℝ E),
-      |f (fun i => EuclideanSpace.single (β i) (1 : ℝ))| with hMb_def
-  have hMb_nn : 0 ≤ Mb := Finset.sum_nonneg (fun β _ => abs_nonneg _)
-  refine ContinuousMultilinearMap.opNorm_le_bound hMb_nn ?_
-  intro m
-  have h_expand : ∀ i : Fin j, m i =
-      ∑ a : Fin (Module.finrank ℝ E), (m i a) • EuclideanSpace.single a (1 : ℝ) := by
-    intro i
-    have h := (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).sum_repr (m i)
-    rw [show (fun a : Fin (Module.finrank ℝ E) => (m i a) • EuclideanSpace.single a (1 : ℝ)) =
-      (fun a : Fin (Module.finrank ℝ E) =>
-        (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).repr (m i) a •
-          (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ) a) from ?_, h]
-    funext a
-    rw [EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply]
-  have h_f_expand :
-      f m = ∑ β : Fin j → Fin (Module.finrank ℝ E),
-        (∏ i : Fin j, m i (β i)) *
-          f (fun i => EuclideanSpace.single (β i) (1 : ℝ)) := by
-    have h_step1 : f m = f (fun i : Fin j =>
-        ∑ a : Fin (Module.finrank ℝ E), (m i a) • EuclideanSpace.single a (1 : ℝ)) := by
-      congr; funext i; exact h_expand i
-    rw [h_step1]
-    have h_mult_sum :
-        (f.toMultilinearMap fun i : Fin j =>
-          ∑ a : Fin (Module.finrank ℝ E), (m i a) • EuclideanSpace.single a (1 : ℝ)) =
-        ∑ β : Fin j → Fin (Module.finrank ℝ E),
-          f.toMultilinearMap fun i : Fin j =>
-            (m i (β i)) • EuclideanSpace.single (β i) (1 : ℝ) :=
-      f.toMultilinearMap.map_sum
-        (fun (i : Fin j) (a : Fin (Module.finrank ℝ E)) =>
-          (m i a) • EuclideanSpace.single a (1 : ℝ))
-    change f.toMultilinearMap _ = _
-    rw [h_mult_sum]
-    refine Finset.sum_congr rfl ?_
-    intro β _
-    rw [f.toMultilinearMap.map_smul_univ
-      (c := fun i : Fin j => m i (β i))
-      (m := fun i : Fin j => EuclideanSpace.single (β i) (1 : ℝ))]
-    rw [smul_eq_mul]; rfl
-  rw [Real.norm_eq_abs, h_f_expand]
-  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  have h_inner_bound : ∀ β : Fin j → Fin (Module.finrank ℝ E),
-      |(∏ i : Fin j, m i (β i)) *
-          f (fun i => EuclideanSpace.single (β i) (1 : ℝ))| ≤
-        (∏ i : Fin j, ‖m i‖) *
-          |f (fun i => EuclideanSpace.single (β i) (1 : ℝ))| := by
-    intro β
-    rw [abs_mul]
-    have h_prod_le : |∏ i : Fin j, m i (β i)| ≤ ∏ i : Fin j, ‖m i‖ := by
-      rw [Finset.abs_prod]
-      refine Finset.prod_le_prod₀ (fun i _ => abs_nonneg _)
-        (fun i _ => euclN_coord_le_norm (m i) (β i))
-    exact mul_le_mul_of_nonneg_right h_prod_le (abs_nonneg _)
-  refine (Finset.sum_le_sum (fun β _ => h_inner_bound β)).trans ?_
-  have h_factor :
-      ∑ β : Fin j → Fin (Module.finrank ℝ E),
-        (∏ i : Fin j, ‖m i‖) *
-          |f (fun i => EuclideanSpace.single (β i) (1 : ℝ))| =
-      (∏ i : Fin j, ‖m i‖) * Mb := by rw [← Finset.mul_sum]
-  rw [h_factor]; exact le_of_eq (mul_comm _ _)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private theorem continuousMultilinearMap_norm_sq_le_finrank_pow_mul_sum_basisFun_sq
-    {j : ℕ}
-    (f : ContinuousMultilinearMap ℝ (fun _ : Fin j => EuclN) ℝ) :
-    ‖f‖ ^ 2 ≤
-      ((Module.finrank ℝ E) ^ j : ℕ) *
-        ∑ β : Fin j → Fin (Module.finrank ℝ E),
-          |f (fun i => EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ (β i))| ^ 2 := by
-  classical
-  simp only [EuclideanSpace.basisFun_apply]
-  have h1 := continuousMultilinearMap_norm_le_sum_abs_basis_apply (E := E) f
-  have h1' : ‖f‖ ^ 2 ≤
-      (∑ β : Fin j → Fin (Module.finrank ℝ E),
-        |f (fun i => EuclideanSpace.single (β i) (1 : ℝ))|) ^ 2 := by
-    have hf_nn : 0 ≤ ‖f‖ := norm_nonneg _
-    nlinarith [h1, hf_nn, Finset.sum_nonneg
-      (fun (β : Fin j → Fin (Module.finrank ℝ E)) (_ : β ∈ Finset.univ) => abs_nonneg
-        (f (fun i => EuclideanSpace.single (β i) (1 : ℝ))))]
-  refine h1'.trans ?_
-  have hcs := sq_sum_le_card_mul_sum_sq
-    (s := (Finset.univ : Finset (Fin j → Fin (Module.finrank ℝ E))))
-    (f := fun β => |f (fun i => EuclideanSpace.single (β i) (1 : ℝ))|)
-  rw [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, Fintype.card_fin] at hcs
-  exact hcs
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -402,6 +303,8 @@ private theorem hsIntegrandReal_continuousOn
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
+/-- The Hilbert–Schmidt square bounds the operator norm without a dimension
+factor at any order. Only the lower bound on the partition weight enters the comparison. -/
 theorem eLpNorm_sq_iteratedFDeriv_le_hsBlock
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
@@ -416,7 +319,7 @@ theorem eLpNorm_sq_iteratedFDeriv_le_hsBlock
             ∘ (extChartAt I α).symm
             ∘ (toEuclidean (E := E)).symm) z‖) 2
         ((volume : Measure EuclN).restrict (Metric.ball y₀ R))) ^ 2
-      ≤ ENNReal.ofReal (((Module.finrank ℝ E) ^ j : ℕ) * c⁻¹) *
+      ≤ ENNReal.ofReal c⁻¹ *
           ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
             ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
               ENNReal.ofReal
@@ -437,145 +340,24 @@ theorem eLpNorm_sq_iteratedFDeriv_le_hsBlock
       ∘ (extChartAt I α).symm
       ∘ (toEuclidean (E := E)).symm with hf_def
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hΩ_meas : MeasurableSet Ω :=
-    (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-      (I := I) (M := M) α).measurableSet
-  have hball_meas : MeasurableSet (Metric.ball y₀ R) := measurableSet_ball
-  set cardj : ℝ := (((Module.finrank ℝ E) ^ j : ℕ) : ℝ) with hcardj_def
-  have hcardj_nn : 0 ≤ cardj := by positivity
-  have h_eLp_sq :
-      (eLpNorm (fun z => ‖iteratedFDeriv ℝ j f z‖) 2
-          ((volume : Measure EuclN).restrict (Metric.ball y₀ R))) ^ 2 =
-        ∫⁻ z in Metric.ball y₀ R, ‖(‖iteratedFDeriv ℝ j f z‖)‖ₑ ^ 2 ∂(volume : Measure EuclN) := by
-    have h_cdOn := rawPull_contDiffOn (I := I) (M := M) g r s T α IJ.1 IJ.2
-    have h_open : IsOpen Ω :=
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-        (I := I) (M := M) α
-    have h_iter_contOn : ContinuousOn (fun z => iteratedFDeriv ℝ j f z) Ω := by
-      intro z hz
-      have h_cd : ContDiffAt ℝ ∞ f z := h_cdOn.contDiffAt (h_open.mem_nhds hz)
-      exact (h_cd.continuousAt_iteratedFDeriv (k := j)
-        (by exact_mod_cast le_top)).continuousWithinAt
-    have h_meas : AEStronglyMeasurable (fun z => ‖iteratedFDeriv ℝ j f z‖)
-        ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) := by
-      exact (continuous_norm.comp_continuousOn h_iter_contOn).mono hball_sub |>.aestronglyMeasurable hball_meas
-    have h := eLpNorm_nnreal_pow_eq_lintegral
-      (μ := (volume : Measure EuclN).restrict (Metric.ball y₀ R))
-      (f := fun z => ‖iteratedFDeriv ℝ j f z‖) (p := (2 : ℝ≥0)) (by norm_num) h_meas
-    rw [show ((2 : ℝ≥0) : ℝ≥0∞) = (2 : ℝ≥0∞) by norm_num] at h
-    rw [show ((2 : ℝ≥0) : ℝ) = ((2 : ℕ) : ℝ) by norm_num] at h
-    rw [ENNReal.rpow_natCast] at h
-    simp only [ENNReal.rpow_natCast] at h
-    exact h
-  rw [h_eLp_sq]
-  have h_int_le :
-      (∫⁻ z in Metric.ball y₀ R, ‖(‖iteratedFDeriv ℝ j f z‖)‖ₑ ^ 2 ∂(volume : Measure EuclN))
-        ≤ ∫⁻ z in Metric.ball y₀ R,
-            ENNReal.ofReal cardj *
-              (ENNReal.ofReal c⁻¹ *
-                ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-                  ENNReal.ofReal
-                    (((chartAtlasPOU I M α : M → ℝ)
-                        ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) *
-                      |(iteratedFDeriv ℝ j f z)
-                          (fun i => EuclideanSpace.basisFun
-                            (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2))
-                              ∂(volume : Measure EuclN) := by
-    refine lintegral_mono_ae ?_
-    refine (ae_restrict_iff' hball_meas).2 ?_
-    filter_upwards with z hz
-    have hLHS : ‖(‖iteratedFDeriv ℝ j f z‖)‖ₑ ^ 2 =
-        ENNReal.ofReal (‖iteratedFDeriv ℝ j f z‖ ^ 2) := by
-      rw [Real.enorm_eq_ofReal (norm_nonneg _), ← ENNReal.ofReal_pow (norm_nonneg _)]
-    rw [hLHS]
-    have hρz : c ≤ (chartAtlasPOU I M α : M → ℝ)
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := hρ_lb z hz
-    have hρz_pos : 0 < (chartAtlasPOU I M α : M → ℝ)
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := lt_of_lt_of_le hc_pos hρz
-    have h_hs := continuousMultilinearMap_norm_sq_le_finrank_pow_mul_sum_basisFun_sq (E := E)
-      (iteratedFDeriv ℝ j f z)
-    have h_weight :
-        (∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-            |(iteratedFDeriv ℝ j f z)
-                (fun i => EuclideanSpace.basisFun
-                  (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)
-          ≤ c⁻¹ * ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-              ((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) *
-                |(iteratedFDeriv ℝ j f z)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2 := by
-      rw [Finset.mul_sum]
-      refine Finset.sum_le_sum (fun b _ => ?_)
-      have h_one_le : (1 : ℝ) ≤ c⁻¹ *
-          (chartAtlasPOU I M α : M → ℝ)
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) := by
-        rw [inv_mul_eq_div, le_div_iff₀ hc_pos, one_mul]; exact hρz
-      have hsq_nn : (0 : ℝ) ≤ |(iteratedFDeriv ℝ j f z)
-            (fun i => EuclideanSpace.basisFun
-              (Fin (Module.finrank ℝ E)) ℝ (b i))| ^ 2 := by positivity
-      calc |(iteratedFDeriv ℝ j f z)
-              (fun i => EuclideanSpace.basisFun
-                (Fin (Module.finrank ℝ E)) ℝ (b i))| ^ 2
-          = 1 * |(iteratedFDeriv ℝ j f z)
-              (fun i => EuclideanSpace.basisFun
-                (Fin (Module.finrank ℝ E)) ℝ (b i))| ^ 2 := by ring
-        _ ≤ (c⁻¹ * (chartAtlasPOU I M α : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) *
-            |(iteratedFDeriv ℝ j f z)
-              (fun i => EuclideanSpace.basisFun
-                (Fin (Module.finrank ℝ E)) ℝ (b i))| ^ 2 :=
-            mul_le_mul_of_nonneg_right h_one_le hsq_nn
-        _ = c⁻¹ * ((chartAtlasPOU I M α : M → ℝ)
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) *
-            |(iteratedFDeriv ℝ j f z)
-              (fun i => EuclideanSpace.basisFun
-                (Fin (Module.finrank ℝ E)) ℝ (b i))| ^ 2) := by ring
-    have h_real : ‖iteratedFDeriv ℝ j f z‖ ^ 2 ≤
-        cardj *
-          (c⁻¹ *
-            ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-              ((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) *
-                |(iteratedFDeriv ℝ j f z)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2) := by
-      refine h_hs.trans ?_
-      rw [hcardj_def]
-      exact mul_le_mul_of_nonneg_left h_weight (by positivity)
-    have h_sum_eq :
-        (∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-            ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) *
-                |(iteratedFDeriv ℝ j f z)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)) =
-          ENNReal.ofReal (∑ basisIdx : Fin j → Fin (Module.finrank ℝ E),
-              ((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))) *
-                |(iteratedFDeriv ℝ j f z)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2) := by
-      rw [ENNReal.ofReal_sum_of_nonneg]
-      intro b _
-      exact mul_nonneg (le_of_lt hρz_pos) (by positivity)
-    rw [h_sum_eq, ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul hcardj_nn]
-    exact ENNReal.ofReal_le_ofReal h_real
-  refine h_int_le.trans ?_
-  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
-    lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  rw [ENNReal.ofReal_mul hcardj_nn, mul_assoc]
-  refine mul_le_mul_of_nonneg_left ?_ (zero_le)
-  refine mul_le_mul_of_nonneg_left ?_ (zero_le)
-  rw [lintegral_finsetSum']
-  swap
-  · intro b _
-    refine ContinuousOn.aemeasurable ?_ hball_meas
-    refine ENNReal.continuous_ofReal.comp_continuousOn ?_
-    exact (hsIntegrandReal_continuousOn (I := I) (M := M) g r s T α IJ j b).mono hball_sub
-  refine Finset.sum_le_sum (fun b _ => ?_)
-  exact lintegral_mono_set hball_sub
+  have h_open : IsOpen Ω :=
+    DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
+  have h_cdOn := rawPull_contDiffOn (I := I) (M := M) g r s T α IJ.1 IJ.2
+  have hcont : ContinuousOn (fun z => iteratedFDeriv ℝ j f z) Ω := by
+    intro z hz
+    have hcd : ContDiffAt ℝ ∞ f z := h_cdOn.contDiffAt (h_open.mem_nhds hz)
+    exact (hcd.continuousAt_iteratedFDeriv (k := j) (by exact_mod_cast le_top)).continuousWithinAt
+  refine eLpNorm_two_sq_le_sum_lintegral (Measure.restrict_mono hball_sub le_rfl)
+    (inv_nonneg.mpr hc_pos.le) ((hcont.norm.mono hball_sub).aestronglyMeasurable measurableSet_ball)
+    (fun i => ((hsIntegrandReal_continuousOn (I := I) (M := M) g r s T α IJ j i).mono
+      hball_sub).aemeasurable measurableSet_ball) ?_
+  filter_upwards [ae_restrict_mem measurableSet_ball] with z hz
+  rw [Real.norm_eq_abs, sq_abs, ← Finset.mul_sum, ← mul_assoc]
+  have hs := (iteratedFDeriv ℝ j f z).opNorm_sq_le_sum_norm_sq_basis
+    (ι := fun _ => Fin (Module.finrank ℝ E)) (fun _ => EuclideanSpace.basisFun _ ℝ)
+  simp only [Real.norm_eq_abs] at hs
+  exact hs.trans (le_mul_of_one_le_left (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    ((one_le_inv_mul₀ hc_pos).mpr (hρ_lb z hz)))
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem smooth_eLpNorm_iteratedFDeriv_ball_ne_top
@@ -625,7 +407,7 @@ private theorem rawPullCenter_le_hsNorm
   obtain ⟨Cloc, hCloc_nn, hCloc⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.smooth_localBall_L2_pointwise_embedding
       (d := Module.finrank ℝ E) (K := 2 * k) hk' (x₀ := y₀) (R := R) hR
-  set A : ℝ := Real.sqrt (((Module.finrank ℝ E) ^ (2 * (2 * k)) : ℕ) * c⁻¹) with hA_def
+  set A := Real.sqrt c⁻¹ with hA_def
   have hA_nn : 0 ≤ A := Real.sqrt_nonneg _
   refine ⟨Cloc * ((2 * (2 * k) + 1 : ℕ) * A), by positivity, ?_⟩
   intro T' y₁ hy₁
@@ -677,50 +459,21 @@ private theorem rawPullCenter_le_hsNorm
           ∘ (extChartAt I α).symm
           ∘ (toEuclidean (E := E)).symm) z‖) 2
       ((volume : Measure EuclN).restrict (Metric.ball y₀ R)) with hX_def
-    have hX_ne_top : X ≠ ⊤ := by
-      rw [hX_def, ← h_eLp_eq j]
-      exact smooth_eLpNorm_iteratedFDeriv_ball_ne_top (j := j) hftil_smooth
     have h_key := eLpNorm_sq_iteratedFDeriv_le_hsBlock (I := I) (M := M)
       g r s T' α IJ j hc_pos hball_open hρ_lb
     rw [← hX_def] at h_key
     have h_blk_le := hsBlock_le_hsNorm_sq (I := I) (M := M) g (2 * k) T' α IJ j hj
-    have hcard_nn : (0 : ℝ) ≤ ((Module.finrank ℝ E) ^ (2 * (2 * k)) : ℕ) := by positivity
     have h_X_sq_le :
-        X ^ 2 ≤ ENNReal.ofReal (((Module.finrank ℝ E) ^ j : ℕ) * c⁻¹) *
+        X ^ 2 ≤ ENNReal.ofReal c⁻¹ *
           (tensorPouSobolevHsNorm (I := I) (M := M) g (2 * k) T') ^ 2 :=
       h_key.trans (mul_le_mul_of_nonneg_left h_blk_le (zero_le))
     have h_hsn_ne_top : (tensorPouSobolevHsNorm (I := I) (M := M) g (2 * k) T') ≠ ⊤ :=
       (tensorPouSobolevHsNorm_lt_top (I := I) (M := M) g (2 * k) T').ne
-    have h_rhs_ne_top :
-        ENNReal.ofReal (((Module.finrank ℝ E) ^ j : ℕ) * c⁻¹) *
-          (tensorPouSobolevHsNorm (I := I) (M := M) g (2 * k) T') ^ 2 ≠ ⊤ :=
-      ENNReal.mul_ne_top ENNReal.ofReal_ne_top
-        (ENNReal.pow_ne_top h_hsn_ne_top)
-    have h_toReal := ENNReal.toReal_mono h_rhs_ne_top h_X_sq_le
-    rw [ENNReal.toReal_pow, ENNReal.toReal_mul, ENNReal.toReal_ofReal
-      (by positivity), ENNReal.toReal_pow] at h_toReal
-    have h_hsn_eq : (tensorPouSobolevHsNorm (I := I) (M := M) g (2 * k) T').toReal = hsn := by
-      rw [hhsn_def, tensorPouSobolevHilbert_norm_eq]
-    rw [h_hsn_eq] at h_toReal
-    have hX_toReal_nn : 0 ≤ X.toReal := ENNReal.toReal_nonneg
-    have h_card_mono : (((Module.finrank ℝ E) ^ j : ℕ) : ℝ) * c⁻¹ ≤ A ^ 2 := by
-      rw [hA_def, Real.sq_sqrt (by positivity)]
-      have hjle : j ≤ 2 * (2 * k) := by rw [Finset.mem_range] at hj; omega
-      have : ((Module.finrank ℝ E) ^ j : ℕ) ≤ ((Module.finrank ℝ E) ^ (2 * (2 * k)) : ℕ) :=
-        Nat.pow_le_pow_right (NeZero.pos _) hjle
-      have hcast : (((Module.finrank ℝ E) ^ j : ℕ) : ℝ) ≤
-          (((Module.finrank ℝ E) ^ (2 * (2 * k)) : ℕ) : ℝ) := by exact_mod_cast this
-      exact mul_le_mul_of_nonneg_right hcast (by positivity)
-    have h_Xsq_le_Asq : X.toReal ^ 2 ≤ (A * hsn) ^ 2 := by
-      refine h_toReal.trans ?_
-      have hhsn_sq_nn : 0 ≤ hsn ^ 2 := by positivity
-      calc (((Module.finrank ℝ E) ^ j : ℕ) : ℝ) * c⁻¹ * hsn ^ 2
-          ≤ A ^ 2 * hsn ^ 2 := mul_le_mul_of_nonneg_right h_card_mono hhsn_sq_nn
-        _ = (A * hsn) ^ 2 := by ring
-    have hAhsn_nn : 0 ≤ A * hsn := mul_nonneg hA_nn hhsn_nn
-    calc X.toReal = Real.sqrt (X.toReal ^ 2) := (Real.sqrt_sq hX_toReal_nn).symm
-      _ ≤ Real.sqrt ((A * hsn) ^ 2) := Real.sqrt_le_sqrt h_Xsq_le_Asq
-      _ = A * hsn := Real.sqrt_sq hAhsn_nn
+    have h := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top h_hsn_ne_top)
+      (ENNReal.le_ofReal_sqrt_mul_of_sq_le (by positivity) h_X_sq_le)
+    rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at h
+    rw [hhsn_def, tensorPouSobolevHilbert_norm_eq]
+    exact h
   rw [← hftil_y0, ← Real.norm_eq_abs]
   refine h_local.trans ?_
   have h_sum_le :

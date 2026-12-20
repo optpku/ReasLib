@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Trace.LabelRigidity
 
 set_option autoImplicit false
@@ -81,7 +86,7 @@ lemma trace_heckeOnGood_eq p : trace ℂ _ (D.heckeOnGood V p) = trace ℂ _ (D.
   congr! 5 with q _ g h k
   let ⟨i, hi⟩ : ∃ i, Irreducible (g i).1.charpoly := by contrapose! h; simp [e₀, tupleIdem, ← c, h]
   refine (Space.exists_trace_eq (h := k.1 * _) (B := D.h₂) (by cases D.m_pow; simp [towerDeg,
-    P.card_infinitePlace_E, parity_simps, *]) (finrank_eq_two_mul_card_infinitePlace D.E ▸
+    P.card_infinitePlace_E, parity_simps, *]) (NumberField.finrank_eq_two_mul_card_infinitePlace D.E ▸
     D.nat_le_of_hasLogBound) ?_ _ D.h D.le_of_hasLogBound).elim fun _ Z ↦ by
     simp at Z; erw [Z, Z] <;> apply_rules [isCuspKernel_paramW]
   rintro _ ⟨_, ⟨b, hb, ⟨⟩⟩, ⟨⟩⟩

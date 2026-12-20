@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.BesselExistence
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.OpenCellBound
 
@@ -54,7 +59,7 @@ lemma IsBesselFunction.hasSchurBound_of_convolve_eq (hg : l.HasLargeGap A) (hL :
   · refine w.rec ⟨_, GlModule.self_mem_filtration, u.le, hβ⟩ fun q w ⟨x, m, b, s⟩ ↦ ⟨_,
       ((isKHighest_dsGenerator hg).norm_apply_le_of_mem_filtration o (abs_lowestKType_le hg hL) m
       _).imp_right (⟨·.trans ?_, rightDeriv_smear _ _ s _⟩)⟩
-    simp [inv_eq_left_inv p.2.1, p.2, l2_opNorm_single, pow_succ' _ w.length]
+    simp [inv_eq_left_inv p.2.1, p.2, Matrix.l2_opNorm_single_eq, pow_succ' _ w.length]
     grw [b]; gcongr <;> simp
   use ?_, fun g Z r h ↦ a ▸ .congr_deriv (hasDerivAt_smear _ _ c ?_) (by
     erw [(bumpDeriv.adTwist p.p⁻¹).apply_eq_sum Z]; simp [t, -smear_apply]; rfl), fun hw φ i ↦ ?_

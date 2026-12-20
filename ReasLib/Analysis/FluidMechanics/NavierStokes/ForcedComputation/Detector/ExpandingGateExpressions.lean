@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingGateExpressions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingCenterExpressions
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingGateMotion
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarDerivativeBounds
@@ -37,8 +42,8 @@ def gateCutoffCode (R : ℚ) (z : Fin 2 → NonperiodicExpr) : NonperiodicExpr :
 theorem gateCutoffCode_val (R : ℚ) (z : Fin 2 → NonperiodicExpr) (y : SpaceTime) :
     (gateCutoffCode R z).val y = gateCutoff R (fun j => (z j).val y) := by
   have he : gateCutoff R (fun j => (z j).val y) =
-      closedCutoff (-3) (-2) 2 3 ((z 0).val y / R) *
-      closedCutoff (-3) (-2) 2 3 ((z 1).val y / R) := by
+      Real.smoothWindow (-3) (-2) 2 3 ((z 0).val y / R) *
+      Real.smoothWindow (-3) (-2) 2 3 ((z 1).val y / R) := by
     exact gateCutoff_eq_profiles R (fun j => (z j).val y)
   rw [he]
   simp only [gateCutoffCode, NonperiodicExpr.val, NonperiodicExpr.val_composeProfile,

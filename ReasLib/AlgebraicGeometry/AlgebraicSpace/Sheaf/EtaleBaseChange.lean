@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,11 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Mates
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.DirectImage
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Grothendieck
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+public import ReasLib.CategoryTheory.Abelian.FunctorialInjectives.Grothendieck
 
 /-!
 # Base-change comparison for étale restriction of small étale sheaves

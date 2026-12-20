@@ -2,11 +2,12 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
+public import ReasLib.RingTheory.DividedPowers.Envelope
 public import ReasLib.RingTheory.Localization.AtPrime.Int
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 

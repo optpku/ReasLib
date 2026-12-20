@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, ReasBook, ReasBook Team, Yifan Bai, Wanli Ma, Zichen Wang
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -38,7 +40,7 @@ public theorem secondOrderTaylorFormulaAt
           (1 / 2 : ℝ) * inner ℝ (hessian J f h) h + r h := by
   let r : H → ℝ := fun h ↦
     J (f + h) - J f - fderiv ℝ J f h - (1 / 2 : ℝ) * fderiv ℝ (fderiv ℝ J) f h h
-  refine ⟨r, hJ₂.second_order_taylor_isLittleO hJ₁, ?_⟩
+  refine ⟨r, hJ₂.second_order_taylor_isLittleO_zero hJ₁, ?_⟩
   intro h
   rw [inner_gradient_left, hessian_inner]
   dsimp [r]

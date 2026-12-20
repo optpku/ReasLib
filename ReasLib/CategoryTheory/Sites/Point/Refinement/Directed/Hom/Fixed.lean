@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Sites.Point.OrderedRefinement.EssentiallySmall.Fiber
+public import ReasLib.CategoryTheory.Sites.Point.OrderedRefinement.Basic
+public import ReasLib.CategoryTheory.Sites.Point.Reindexing.OrderEmbedding.EssentiallySmall
 public import ReasLib.CategoryTheory.Sites.Point.Reindexing.OrderEmbedding.Basic
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.Directed.Basic
 

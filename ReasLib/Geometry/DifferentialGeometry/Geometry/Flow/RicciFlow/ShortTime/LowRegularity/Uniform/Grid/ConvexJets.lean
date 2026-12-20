@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.UniformBochner
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.AllTimes
@@ -139,33 +145,6 @@ structure HasUniformConvexPerturbationJetBounds
             (convexPerturbation (I := I) g T T' s)‖ ^ 2) ≤
           (C.thirdOrder * R) ^ 2)
 
-private theorem convex_hs_norm_le
-    (g : SmoothRiemannianMetric I M) (q : ℝ)
-    (T T' : SmoothCcTensor g 0 2) {R s : ℝ} (_hR : 0 ≤ R)
-    (hT : ‖ccTensorToHs (I := I) (M := M) g 2 q T‖ ≤ R)
-    (hT' : ‖ccTensorToHs (I := I) (M := M) g 2 q T'‖ ≤ R)
-    (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    ‖ccTensorToHs (I := I) (M := M) g 2 q
-      (convexPerturbation (I := I) g T T' s)‖ ≤ R := by
-  have hs0 : (0 : ℝ) ≤ s := hs.1
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith [hs.2]
-  rw [show convexPerturbation (I := I) g T T' s =
-      (1 - s) • T' + s • T from rfl,
-    ccTensorToHs_add, ccTensorToHs_smul, ccTensorToHs_smul]
-  calc
-    ‖(1 - s) • ccTensorToHs (I := I) (M := M) g 2 q T' +
-        s • ccTensorToHs (I := I) (M := M) g 2 q T‖
-        ≤ ‖(1 - s) • ccTensorToHs (I := I) (M := M) g 2 q T'‖ +
-          ‖s • ccTensorToHs (I := I) (M := M) g 2 q T‖ := norm_add_le _ _
-    _ = (1 - s) * ‖ccTensorToHs (I := I) (M := M) g 2 q T'‖ +
-          s * ‖ccTensorToHs (I := I) (M := M) g 2 q T‖ := by
-        rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-          abs_of_nonneg h1ms, abs_of_nonneg hs0]
-    _ ≤ (1 - s) * R + s * R :=
-      add_le_add (mul_le_mul_of_nonneg_left hT' h1ms)
-        (mul_le_mul_of_nonneg_left hT hs0)
-    _ = R := by ring
-
 theorem convex_h23_of_act
     (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) (K : CurvatureActionParameters)
     (hK : HasUniformCurvatureActionBounds (I := I) (M := M) gBase Λ K) :
@@ -175,8 +154,8 @@ theorem convex_h23_of_act
   intro g hEq hjet
   obtain ⟨hact₂, hact₃⟩ := hK.bounds g hEq hjet
   constructor
-  · intro T T' R hR hT hT' s hs
-    have hpath := convex_hs_norm_le (I := I) (M := M) g 2 T T' hR hT hT' hs
+  · intro T T' R _ hT hT' s hs
+    have hpath := norm_map_convexPerturbation_le g (ccToHsLin g 2 2) T T' hs hT hT'
     have hsum := covsum_hs_two (I := I) (M := M) g 2 hact₂
       (convexPerturbation (I := I) g T T' s)
     have hsum' : (∑ j ∈ Finset.range 3,
@@ -193,8 +172,8 @@ theorem convex_h23_of_act
         (Finset.sum_nonneg fun j _ => norm_nonneg
           (iteratedCovGrad (I := I) g 0 2 j
             (convexPerturbation (I := I) g T T' s))) hsum' 2)
-  · intro T T' R hR hT hT' s hs
-    have hpath := convex_hs_norm_le (I := I) (M := M) g 3 T T' hR hT hT' hs
+  · intro T T' R _ hT hT' s hs
+    have hpath := norm_map_convexPerturbation_le g (ccToHsLin g 2 3) T T' hs hT hT'
     have hsum := covsum_hs_three (I := I) (M := M) g 2 hact₂ hact₃
       (convexPerturbation (I := I) g T T' s)
     have hsum' : (∑ j ∈ Finset.range 4,

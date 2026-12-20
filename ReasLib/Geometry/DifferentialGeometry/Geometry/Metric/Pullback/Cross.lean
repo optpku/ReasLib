@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Basic
 import ReasLib.Geometry.DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
@@ -219,6 +225,38 @@ theorem Diffeomorph.pullbackMetricCross_inner
     (Diffeomorph.pullbackMetricCross g Φ).inner x v w
       = g.inner (Φ x) (mfderiv I J Φ x v) (mfderiv I J Φ x w) :=
   pullbackInnerCross_eval g Φ x v w
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [IsManifold J ∞ N] in
+/-- Postcomposition with a diffeomorphism obeys the pointwise chain rule even
+when the inner map is not differentiable. In that case both derivatives vanish. -/
+theorem Diffeomorph.mfderiv_comp_apply
+    {V A P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [TopologicalSpace A] {K : ModelWithCorners ℝ V A} [TopologicalSpace P] [ChartedSpace A P]
+    (Φ : M ≃ₘ⟮I, J⟯ N) (u : P → M) (x : P) (v : TangentSpace K x) :
+    mfderiv I J Φ (u x) (mfderiv K I u x v) =
+      mfderiv K J (fun z ↦ Φ (u z)) x v := by
+  by_cases hu : MDifferentiableAt K I u x
+  · exact (_root_.mfderiv_comp_apply x
+      (Φ.contMDiff.contMDiffAt.mdifferentiableAt (by simp)) hu v).symm
+  have hn : ¬ MDifferentiableAt K J (fun z ↦ Φ (u z)) x := by
+    intro h
+    have h' := (Φ.symm.contMDiff.contMDiffAt.mdifferentiableAt (by simp)).comp x h
+    apply hu
+    simpa only [Function.comp_def, Φ.symm_apply_apply] using h'
+  rw [mfderiv_zero_of_not_mdifferentiableAt hn, mfderiv_zero_of_not_mdifferentiableAt hu]
+  simp
+
+omit [FiniteDimensional ℝ F] in
+theorem Diffeomorph.pullbackMetricCross_inner_mfderiv
+    {V A P : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [TopologicalSpace A] {K : ModelWithCorners ℝ V A} [TopologicalSpace P] [ChartedSpace A P]
+    [T2Space M] (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) (u : P → M)
+    (x : P) (v w : TangentSpace K x) :
+    (Diffeomorph.pullbackMetricCross g Φ).inner (u x) (mfderiv K I u x v) (mfderiv K I u x w) =
+      g.inner (Φ (u x)) (mfderiv K J (fun z ↦ Φ (u z)) x v)
+        (mfderiv K J (fun z ↦ Φ (u z)) x w) := by
+  rw [Diffeomorph.pullbackMetricCross_inner, Diffeomorph.mfderiv_comp_apply,
+    Diffeomorph.mfderiv_comp_apply]
 
 theorem Diffeomorph.pullbackMetricCross_eq_pullbackMetric
     {P : Type*} [TopologicalSpace P] [ChartedSpace H P]

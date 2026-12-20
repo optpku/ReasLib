@@ -2,13 +2,33 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Godement.DoubleComplex
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Godement.Step
+public import ReasLib.AlgebraicTopology.CosimplicialObject.Augmented.AlternatingCoface
+public import ReasLib.AlgebraicTopology.CosimplicialObject.Homotopy.AlternatingCoface
+public import ReasLib.Algebra.Homology.Homotopy.Whisker
+public import ReasLib.AlgebraicTopology.DoldKan.DegenerateSubobject
+public import ReasLib.AlgebraicTopology.CosimplicialObject.DoldKan.QImage.Degenerate
+public import ReasLib.AlgebraicTopology.CosimplicialObject.Augmented.Composition.Whiskering
+public import ReasLib.AlgebraicTopology.CosimplicialObject.Augmented.LastExtraCodegeneracy
+public import ReasLib.CategoryTheory.Endofunctor.MonadResolution.ExtraCodegeneracy
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.TotalHomotopy
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Support
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Total.FiniteSupport
+public import ReasLib.CategoryTheory.ObjectProperty.FiniteCoproductClosure
+public import Mathlib.Data.Int.Interval
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Flasque
-public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Map
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Map.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Variable.Horseshoe
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.ForgetBound
+public import ReasLib.Algebra.Homology.CochainComplex.BoundedBelowReplacement.Resolution.Comparison
+public import ReasLib.CategoryTheory.ObjectProperty.Cover
 public import ReasLib.CategoryTheory.ObjectProperty.FullSubcategory.Naturality
 public import Mathlib.Tactic.CrossRefAttribute
 

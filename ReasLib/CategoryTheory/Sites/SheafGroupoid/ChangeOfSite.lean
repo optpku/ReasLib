@@ -2,14 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Sites.SheafGroupoid.Quotient
+public import ReasLib.CategoryTheory.Sites.SheafGroupoid
+public import ReasLib.CategoryTheory.Fibered.CoGrothendieck.Presheaf
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Functor.Equivalence.QuasiInverse.Lift.Diagram
+public import ReasLib.CategoryTheory.Sites.Sheafification.Map
+public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.LocalConditions
+public import ReasLib.CategoryTheory.Sites.TypeSheafification
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.FullSubbicategory
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Precomposition
 public import ReasLib.CategoryTheory.Fibered.Pushforward.InGroupoids
-public import ReasLib.CategoryTheory.Fibered.Stack.InverseImage.Existence
-public import ReasLib.CategoryTheory.Fibered.Stack.InverseImage.Stackification
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Map
+public import ReasLib.CategoryTheory.Fibered.Pushforward.Unit
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Basic
 public import Mathlib.CategoryTheory.Localization.Construction
 

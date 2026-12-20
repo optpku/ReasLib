@@ -1,8 +1,13 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.Solution.MildEquation
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.DuhamelTimeRegularity
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.Solution.Duhamel
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Smoothing.Regularity.ClosedManifold
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
 noncomputable section
 
@@ -22,6 +27,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian
+open DifferentialGeometry.Analysis.Laplacian.Spectral
+open DifferentialGeometry.Analysis.Parabolic DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -147,52 +154,6 @@ theorem mildSolution_zero_forcing_isStrongSolutionOn
   exact mildSolution_zero_forcing_isStrongSolutionAt
     (I := I) (M := M) g u_0 ht
 
-private lemma exp_convolution_derivative_identity
-    (lam : ℝ) {t : ℝ}
-    {h dh : ℝ → ℝ}
-    (hderiv : ∀ s : ℝ, HasDerivAt h (dh s) s)
-    (hdh : Continuous dh) :
-    Real.exp (-lam * t) * h 0 +
-        ∫ s in (0 : ℝ)..t, Real.exp (-lam * (t - s)) * dh s =
-      -lam * (∫ s in (0 : ℝ)..t, Real.exp (-lam * (t - s)) * h s) + h t := by
-  let phi : ℝ → ℝ := fun s => Real.exp (-lam * (t - s))
-  have hh : Continuous h := continuous_iff_continuousAt.mpr fun s => (hderiv s).continuousAt
-  have hphi : Continuous phi := by
-    unfold phi
-    fun_prop
-  have hphi_deriv : ∀ s : ℝ, HasDerivAt phi (lam * phi s) s := by
-    intro s
-    have harg : HasDerivAt (fun r : ℝ => -lam * (t - r)) lam s := by
-      convert ((hasDerivAt_const s t).sub (hasDerivAt_id s)).const_mul (-lam) using 1
-      all_goals (try rfl)
-      all_goals ring
-    have hexp := harg.exp
-    simpa [phi, mul_comm] using hexp
-  have hprod : ∀ s : ℝ, HasDerivAt (fun r => phi r * h r)
-      (lam * (phi s * h s) + phi s * dh s) s := by
-    intro s
-    convert (hphi_deriv s).mul (hderiv s) using 1
-    all_goals ring
-  have hfirst : Continuous (fun s => lam * (phi s * h s)) :=
-    continuous_const.mul (hphi.mul hh)
-  have hsecond : Continuous (fun s => phi s * dh s) := hphi.mul hdh
-  have hsum : Continuous (fun s => lam * (phi s * h s) + phi s * dh s) := by
-    exact hfirst.add hsecond
-  have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (a := (0 : ℝ)) (b := t) (fun s _ => hprod s) (hsum.intervalIntegrable 0 t)
-  rw [intervalIntegral.integral_add (hfirst.intervalIntegrable 0 t)
-      (hsecond.intervalIntegrable 0 t),
-    intervalIntegral.integral_const_mul] at hftc
-  have hphi_zero : phi 0 = Real.exp (-lam * t) := by simp [phi]
-  have hphi_t : phi t = 1 := by simp [phi]
-  rw [hphi_zero, hphi_t, one_mul] at hftc
-  have hphi_identity : phi 0 * h 0 + ∫ s in (0 : ℝ)..t, phi s * dh s =
-      -lam * (∫ s in (0 : ℝ)..t, phi s * h s) + h t := by
-    rw [hphi_zero]
-    ring_nf at hftc ⊢
-    linarith
-  simpa [phi] using hphi_identity
-
 private theorem mildSolution_strongDerivative_inner_basis
     (g : SmoothRiemannianMetric I M)
     (u_0 : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
@@ -207,34 +168,11 @@ private theorem mildSolution_strongDerivative_inner_basis
         ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i,
           mildSolution (I := I) (M := M) g u_0 f t⟫_ℝ +
         ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i, f t⟫_ℝ := by
-  set b := resolventHilbertEigenbasisSigma (I := I) (M := M) g
-  set lam := EigenIdx.lambda (I := I) (M := M) i
-  let h : ℝ → ℝ := fun s => ⟪b i, f s⟫_ℝ
-  let dh : ℝ → ℝ := fun s => ⟪b i, f' s⟫_ℝ
-  have hf_cont : Continuous f := continuous_iff_continuousAt.mpr fun s => (hf s).continuousAt
-  have hderiv : ∀ s : ℝ, HasDerivAt h (dh s) s := by
-    intro s
-    have hcomp := (innerSL (𝕜 := ℝ)
-      (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-      (b i)).hasFDerivAt.comp_hasDerivAt s (hf s)
-    simpa [h, dh, Function.comp_def, innerSL_apply_apply] using hcomp
-  have hdh : Continuous dh := by
-    exact (innerSL (𝕜 := ℝ)
-      (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-      (b i)).continuous.comp hf'
-  have hconv := exp_convolution_derivative_identity (t := t) lam hderiv hdh
-  have horig := mildSolution_inner_basis (I := I) (M := M) g u_0 hf_cont ht.le i
-  have hder := mildSolution_inner_basis (I := I) (M := M) g (f 0) hf' ht.le i
-  rw [inner_add_right, inner_neg_right,
-    heatPower_inner_eigenbasis (I := I) (M := M) g 1 ht i u_0,
-    pow_one, hder, horig]
-  change -(lam * Real.exp (-lam * t) * ⟪b i, u_0⟫_ℝ) +
-      (Real.exp (-lam * t) * h 0 +
-        ∫ s in (0 : ℝ)..t, Real.exp (-lam * (t - s)) * dh s) =
-    -lam * (Real.exp (-lam * t) * ⟪b i, u_0⟫_ℝ +
-      ∫ s in (0 : ℝ)..t, Real.exp (-lam * (t - s)) * h s) + h t
-  rw [hconv]
-  ring
+  have h := abstractSpectralDuhamelDeriv_repr_apply (resolventHilbertEigenbasisSigma g)
+    (fun j => EigenIdx.lambda_nonneg j) u_0 hf hf' ht i
+  rw [abstractSpectralDuhamelDeriv, HilbertBasis.heatDerivative_eq_neg_heatPower _
+    (fun j => EigenIdx.lambda_nonneg j) ht] at h
+  simpa only [HilbertBasis.repr_apply_apply] using! h
 
 theorem mildSolution_hasDerivAt_of_hasDerivAt_forcing
     (g : SmoothRiemannianMetric I M)
@@ -245,28 +183,11 @@ theorem mildSolution_hasDerivAt_of_hasDerivAt_forcing
     HasDerivAt (mildSolution (I := I) (M := M) g u_0 f)
       (-(heatPower (I := I) (M := M) g 1 t u_0) +
         mildSolution (I := I) (M := M) g (f 0) f' t) t := by
-  let v : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    fun s => -(heatPower (I := I) (M := M) g 1 s u_0) +
-      mildSolution (I := I) (M := M) g (f 0) f' s
-  have hpow : ContinuousOn
-      (fun s : ℝ => heatPower (I := I) (M := M) g 1 s u_0) (Set.Ioi 0) :=
-    (continuousOn_heatPower_Ioi (I := I) (M := M) g 1).clm_apply continuousOn_const
-  have hmild : ContinuousOn
-      (mildSolution (I := I) (M := M) g (f 0) f') (Set.Ioi 0) :=
-    (mildSolution_continuous (I := I) (M := M) g (f 0) hf').mono Ioi_subset_Ici_self
-  have hv : ContinuousOn v (Set.Ioi 0) := hpow.neg.add hmild
-  have hf_cont : Continuous f := continuous_iff_continuousAt.mpr fun s => (hf s).continuousAt
-  apply hasDerivAt_of_inner_hilbertBasis
-    (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
-    isOpen_Ioi hv
-  · intro s hs i
-    have hmodal := hasDerivAt_mildSolution_inner_basis
-      (I := I) (M := M) g u_0 hf_cont hs i
-    have hcoeff := mildSolution_strongDerivative_inner_basis
-      (I := I) (M := M) g u_0 hf hf' hs i
-    rw [hcoeff]
-    exact hmodal
-  · exact ht
+  have h := abstractSpectralDuhamel_hasDerivAt_of_hasDerivAt
+    (resolventHilbertEigenbasisSigma g) (fun j => EigenIdx.lambda_nonneg j) u_0 hf hf' ht
+  rw [abstractSpectralDuhamelDeriv, HilbertBasis.heatDerivative_eq_neg_heatPower _
+    (fun j => EigenIdx.lambda_nonneg j) ht] at h
+  exact h
 
 theorem mildSolution_isStrongSolutionAt_of_hasDerivAt_forcing
     (g : SmoothRiemannianMetric I M)

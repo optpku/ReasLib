@@ -1,9 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyContinuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolutionFrontier
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolutionCountermodel
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
@@ -32,8 +40,8 @@ theorem areaIntegratingFactor_eq_exp_integral_div (G : SolutionFamily (I := I) (
 def LoopFamilyWindowComparison (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop M) : Prop :=
   ∀ s ∈ Icc a b, ∀ u ∈ Icc s b,
-    areaIntegratingFactor B.family s u * loopFamilyLeastArea B.family.metric γ u ≤
-      loopFamilyLeastArea B.family.metric γ s +
+    areaIntegratingFactor B.family s u * leastSpanningAreaAlong B.family.metric γ u ≤
+      leastSpanningAreaAlong B.family.metric γ s +
         ∫ v in s..u, areaIntegratingFactor B.family s v *
           (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)
 
@@ -44,21 +52,21 @@ theorem rfs_csf_immersed_area_of_window (B : RicciBackground (I := I) (M := M) D
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
     (hctr : ∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t))
     (hwindow : LoopFamilyWindowComparison (I := I) (M := M) B γ) :
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+    ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
       (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-        areaIntegratingFactor B.family s t * loopFamilyLeastArea B.family.metric γ t ≤
-          loopFamilyLeastArea B.family.metric γ s +
+        areaIntegratingFactor B.family s t * leastSpanningAreaAlong B.family.metric γ t ≤
+          leastSpanningAreaAlong B.family.metric γ s +
             ∫ v in s..t, areaIntegratingFactor B.family s v *
               (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ∧
       (∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-        (loopFamilyLeastArea B.family.metric γ (t + h) -
-            loopFamilyLeastArea B.family.metric γ t) / h ≤
-          -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+        (leastSpanningAreaAlong B.family.metric γ (t + h) -
+            leastSpanningAreaAlong B.family.metric γ t) / h ≤
+          -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
             (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) := by
   have hwindow' : ∀ s ∈ Icc a b, ∀ u ∈ Icc s b,
       Real.exp (∫ w in s..u, scalarMinimum B.family w / 2) *
-          loopFamilyLeastArea B.family.metric γ u ≤
-        loopFamilyLeastArea B.family.metric γ s +
+          leastSpanningAreaAlong B.family.metric γ u ≤
+        leastSpanningAreaAlong B.family.metric γ s +
           ∫ v in s..u, Real.exp (∫ w in s..v, scalarMinimum B.family w / 2) *
             (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) := by
     intro s hs u hu
@@ -73,7 +81,7 @@ theorem rfs_csf_immersed_area_iff_window (B : RicciBackground (I := I) (M := M) 
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
     (hctr : ∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) :
-    (ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+    (ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
         LoopFamilyWindowComparison (I := I) (M := M) B γ ∧
         LoopFamilyLeastAreaSlopeBound (I := I) (M := M) B γ) ↔
       LoopFamilyWindowComparison (I := I) (M := M) B γ := by
@@ -97,30 +105,30 @@ theorem rfs_csf_embedded_area_of_window (B : RicciBackground (I := I) (M := M) D
     (hctr : ∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t))
     (hwindow : LoopFamilyWindowComparison (I := I) (M := M) B γ) :
     ∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric γ (t + h) -
-          loopFamilyLeastArea B.family.metric γ t) / h ≤
-        -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+      (leastSpanningAreaAlong B.family.metric γ (t + h) -
+          leastSpanningAreaAlong B.family.metric γ t) / h ≤
+        -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε :=
   (rfs_csf_immersed_area_of_window B γ hγ hi hctr hwindow).2.2
 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_embedded_area_of_immersed_area_conclusion
     (B : RicciBackground (I := I) (M := M) D a b) (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
-    (h : ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+    (h : ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
       (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-        areaIntegratingFactor B.family s t * loopFamilyLeastArea B.family.metric γ t ≤
-          loopFamilyLeastArea B.family.metric γ s +
+        areaIntegratingFactor B.family s t * leastSpanningAreaAlong B.family.metric γ t ≤
+          leastSpanningAreaAlong B.family.metric γ s +
             ∫ v in s..t, areaIntegratingFactor B.family s v *
               (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ∧
       (∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-        (loopFamilyLeastArea B.family.metric γ (t + h) -
-            loopFamilyLeastArea B.family.metric γ t) / h ≤
-          -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+        (leastSpanningAreaAlong B.family.metric γ (t + h) -
+            leastSpanningAreaAlong B.family.metric γ t) / h ≤
+          -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
             (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε)) :
     ∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (loopFamilyLeastArea B.family.metric γ (t + h) -
-          loopFamilyLeastArea B.family.metric γ t) / h ≤
-        -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+      (leastSpanningAreaAlong B.family.metric γ (t + h) -
+          leastSpanningAreaAlong B.family.metric γ t) / h ≤
+        -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
           (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε :=
   h.2.2
 
@@ -133,8 +141,8 @@ theorem two_pi_add_half_scalarMinimum_mul_le_areaError_of_localMin
     (hwindow : LoopFamilyWindowComparison (I := I) (M := M) B γ)
     {t : ℝ} (ht : t ∈ Ioo a b)
     (hmin : ∀ s ∈ Ioo a b,
-      loopFamilyLeastArea B.family.metric γ t ≤ loopFamilyLeastArea B.family.metric γ s) :
-    2 * Real.pi + scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 ≤
+      leastSpanningAreaAlong B.family.metric γ t ≤ leastSpanningAreaAlong B.family.metric γ s) :
+    2 * Real.pi + scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 ≤
       (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t := by
   have hslope :=
     (rfs_csf_immersed_area_of_window B γ hγ hi hctr hwindow).2.2
@@ -148,8 +156,8 @@ theorem two_pi_add_half_scalarMinimum_mul_le_areaError_of_localMin
     linarith
   have hmem : t + k ∈ Ioo a b := ⟨by linarith [hkpos, ht.1], hkb⟩
   have hle := hδ k ⟨hkpos, hkδ⟩ hkb.le
-  have hnonneg : 0 ≤ (loopFamilyLeastArea B.family.metric γ (t + k) -
-      loopFamilyLeastArea B.family.metric γ t) / k :=
+  have hnonneg : 0 ≤ (leastSpanningAreaAlong B.family.metric γ (t + k) -
+      leastSpanningAreaAlong B.family.metric γ t) / k :=
     div_nonneg (sub_nonneg.mpr (hmin (t + k) hmem)) hkpos.le
   linarith
 
@@ -162,8 +170,8 @@ theorem loopFamilyLeastArea_integral_decay_of_window_comparison
     (hforce : ∀ v ∈ Icc a b,
       -2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v ≤ 0) :
     ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-      areaIntegratingFactor B.family s t * loopFamilyLeastArea B.family.metric γ t ≤
-        loopFamilyLeastArea B.family.metric γ s := by
+      areaIntegratingFactor B.family s t * leastSpanningAreaAlong B.family.metric γ t ≤
+        leastSpanningAreaAlong B.family.metric γ s := by
   intro s hs t ht
   have hst : s ≤ t := ht.1
   have hFcont : ContinuousOn (fun v : ℝ => -2 * Real.pi +
@@ -216,7 +224,7 @@ theorem loopFamilyLeastArea_le_of_window_comparison_of_scalarMinimum_nonneg
       -2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v ≤ 0)
     (hS : ∀ v ∈ Icc a b, 0 ≤ scalarMinimum B.family v) :
     ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-      loopFamilyLeastArea B.family.metric γ t ≤ loopFamilyLeastArea B.family.metric γ s := by
+      leastSpanningAreaAlong B.family.metric γ t ≤ leastSpanningAreaAlong B.family.metric γ s := by
   intro s hs t ht
   have h1 := loopFamilyLeastArea_integral_decay_of_window_comparison
     B γ hγ hi hwindow hforce s hs t ht
@@ -226,10 +234,10 @@ theorem loopFamilyLeastArea_le_of_window_comparison_of_scalarMinimum_nonneg
   have hE1 : 1 ≤ areaIntegratingFactor B.family s t := by
     rw [areaIntegratingFactor]
     exact Real.one_le_exp (mul_nonneg (by norm_num) hint)
-  have hAs : 0 ≤ loopFamilyLeastArea B.family.metric γ s :=
-    loopFamilyLeastArea_nonneg B.family.metric γ hγ hctr s hs
-  have hAt : 0 ≤ loopFamilyLeastArea B.family.metric γ t :=
-    loopFamilyLeastArea_nonneg B.family.metric γ hγ hctr t ⟨le_trans hs.1 ht.1, ht.2⟩
+  have hAs : 0 ≤ leastSpanningAreaAlong B.family.metric γ s :=
+    Geometry.leastSpanningArea_nonneg (B.family.metric s) (γ s)
+  have hAt : 0 ≤ leastSpanningAreaAlong B.family.metric γ t :=
+    Geometry.leastSpanningArea_nonneg (B.family.metric t) (γ t)
   simpa using (mul_le_mul_of_nonneg_right hE1 hAt).trans h1
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] hBoundary hT2 hCompact

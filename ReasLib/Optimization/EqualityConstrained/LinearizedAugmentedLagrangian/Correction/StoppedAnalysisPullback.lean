@@ -1,3 +1,8 @@
+/-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 module
 
 /-
@@ -49,8 +54,8 @@ theorem activeGradientErrorIntegrand_pullback
       activeGradientErrorIntegrand attempt k (φ ω) := by
   unfold StoppedAttemptAnalysis.activeGradientErrorIntegrand
   by_cases hk : k < K
-  · simp only [dif_pos hk, StoppedAttempt.pullback_state_apply, StoppedAttempt.batch_pullback]
-  · simp only [dif_neg hk]
+  · simp only [dite_eq_left hk, StoppedAttempt.pullback_state_apply, StoppedAttempt.batch_pullback]
+  · simp only [dite_eq_right hk]
 
 /-- The base-step integrand commutes with a
 measure-preserving stopped-attempt pullback. -/
@@ -61,8 +66,8 @@ theorem activeBaseStepIntegrand_pullback
       activeBaseStepIntegrand attempt k (φ ω) := by
   unfold StoppedAttemptAnalysis.activeBaseStepIntegrand
   by_cases hk : k < K
-  · simp only [dif_pos hk, StoppedAttempt.baseStep_pullback]
-  · simp only [dif_neg hk]
+  · simp only [dite_eq_left hk, StoppedAttempt.baseStep_pullback]
+  · simp only [dite_eq_right hk]
 
 /-- The displacement integrand commutes with a
 measure-preserving stopped-attempt pullback. -/
@@ -73,8 +78,8 @@ theorem activeDisplacementIntegrand_pullback
       activeDisplacementIntegrand attempt k (φ ω) := by
   unfold StoppedAttemptAnalysis.activeDisplacementIntegrand
   by_cases hk : k < K
-  · simp only [dif_pos hk, StoppedAttempt.point_pullback]
-  · simp only [dif_neg hk]
+  · simp only [dite_eq_left hk, StoppedAttempt.point_pullback]
+  · simp only [dite_eq_right hk]
 
 /-- The analysis success event also pulls back under
     a measure-preserving stopped-attempt map. -/

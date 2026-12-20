@@ -2,15 +2,30 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Basic
+public import ReasLib.CategoryTheory.Monoidal.InvertibleQuotient.IsoClass
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.DegreeOne
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricPower
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.Multiplication
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Lift
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.DegreeOneQuotient
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.CanonicalAction
-public import ReasLib.AlgebraicGeometry.Scheme.DeRham.LogarithmicForms.Realization
-public import ReasLib.AlgebraicGeometry.Scheme.DeRham.LerayHirsch.Absolute
+public import ReasLib.Topology.Sheaf.GlobalSections.ConstantInteger
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.GeneratedSubobject.AddCommGrp
+public import ReasLib.Algebra.Category.Ring.Sheaf.Units
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Picard
+public import ReasLib.CategoryTheory.Sites.Torsor.Cohomology
+public import Mathlib.CategoryTheory.Sites.Point.Conservative
+public import ReasLib.Algebra.Category.Ring.Sheaf.Point
+public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
+public import ReasLib.AlgebraicGeometry.Scheme.Module.DifferentialOperator.FiniteOrder
 
 /-!
 # First Chern class degrees for the projective bundle formula

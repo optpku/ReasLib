@@ -1,5 +1,11 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/EffectiveReals.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.RationalArithmetic
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -13,33 +19,6 @@ noncomputable section
 
 namespace RecursiveArithmetic
 open Encodable Primrec
-local instance effectiveRealsLocal1 : Primcodable ℚ := ratPrimcodable
-
-@[fun_prop] theorem rat_abs : Primrec (abs : ℚ → ℚ) := by
-  have hn : PrimrecPred (fun q : ℚ => q < 0) :=
-    (intNegative.comp ratNum).of_eq (fun q => Rat.num_neg)
-  exact (Primrec.ite hn ratNeg Primrec.id).of_eq (fun q => by split_ifs with h; exact (abs_of_neg h).symm; exact (abs_of_nonneg (not_lt.mp h)).symm)
-
-theorem ratLE : PrimrecRel (fun a b : ℚ => a ≤ b) := by
-  exact (Primrec.int_le.comp (by fun_prop : Primrec (fun p : ℚ × ℚ => p.1.num * p.2.den))
-    (by fun_prop : Primrec (fun p : ℚ × ℚ => p.2.num * p.1.den))).of_eq (fun p => (Rat.le_iff p.1 p.2).symm)
-
-theorem ratLT : PrimrecRel (fun a b : ℚ => a < b) :=
-  (ratLE.comp Primrec.snd Primrec.fst).not.of_eq (fun _ => not_le)
-
-@[fun_prop] theorem rat_floor : Primrec (fun q : ℚ => ⌊q⌋) :=
-  (int_div.comp (ratNum.pair (intOfNat.comp ratDen))).of_eq (fun q => (Rat.floor_def q).symm)
-
-@[fun_prop] theorem listSumRat : Primrec (List.sum : List ℚ → ℚ) := by
-  exact (Primrec.list_foldr Primrec.id (Primrec.const 0)
-    (rat_add.comp ((Primrec.fst.comp Primrec.snd).pair (Primrec.snd.comp Primrec.snd))).to₂).of_eq
-    (fun l => by dsimp only; induction l <;> simp_all)
-
-@[fun_prop] theorem sumRangeRat {α : Type*} [Primcodable α] {f : α → ℕ} {g : α → ℕ → ℚ}
-    (hf : Primrec f) (hg : Primrec₂ g) : Primrec (fun a => ∑ i ∈ Finset.range (f a), g a i) :=
-  (listSumRat.comp (Primrec.list_map (Primrec.list_range.comp hf) hg)).of_eq
-    (fun a => by simpa only [List.toFinset_range] using (List.sum_toFinset (g a) List.nodup_range).symm)
-
 theorem allList {α β : Type*} [Primcodable α] [Primcodable β]
     {p : α × β → Prop} {l : α → List β} (hp : PrimrecPred p) (hl : Primrec l) :
     PrimrecPred (fun a => ∀ b ∈ l a, p (a,b)) :=
@@ -94,7 +73,6 @@ local instance validInputCode : Primcodable ValidInput := Primcodable.subtype Re
 
 namespace CertifiedReal
 open Encodable Filter Topology
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 def error (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
 def qerror (n : ℕ) : ℚ := 1 / ((n : ℚ) + 1)
@@ -136,7 +114,7 @@ theorem of_enclosures {f : A → ℝ} {q e : A × ℕ → ℚ}
     obtain ⟨k,hk⟩ := hh.exists
     exact ⟨k, by exact_mod_cast (show (e (an.1,k) : ℝ) ≤ (qerror an.2 : ℝ) by simpa using hk.le)⟩
   have hc : Computable (fun p : (A × ℕ) × ℕ => decide (e (p.1.1,p.2) ≤ qerror p.1.2)) :=
-    RecursiveArithmetic.ratLE.decide.to_comp.comp
+    Primrec.rat_le.decide.to_comp.comp
       (he.comp ((Computable.fst.comp Computable.fst).pair Computable.snd))
       (qerror_primrec.to_comp.comp (Computable.snd.comp Computable.fst))
   let pick (an : A × ℕ) := Nat.find (existsSmall an)
@@ -177,7 +155,6 @@ attribute [fun_prop] Primrec.to_comp
 
 namespace CertifiedReal
 open Encodable Filter Topology
-attribute [local instance] OAI.PeriodicLattice.RecursiveArithmetic.effectiveRealsLocal1
 
 section
 variable {A B : Type*} [Primcodable A] [Primcodable B]

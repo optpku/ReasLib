@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Source: https://github.com/ShangtongZhang/rl-theory-in-lean
+See LICENSES/LeanRLTheory.LICENSE for the MIT terms.
 -/
 
 /-
@@ -14,6 +16,7 @@ Authors: Shangtong Zhang
 module
 
 public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.Module.Submodule.LinearMap
 public import Mathlib.Basic.Real.Basic
 
 /-!
@@ -63,5 +66,34 @@ lemma vecMul_diagonal_dotProduct {m : Type*} [Fintype m] [DecidableEq m]
     (d x y : m → ℝ) :
     x ᵥ* Matrix.diagonal d ⬝ᵥ y = ∑ i, d i * x i * y i := by
   simp [dotProduct, vecMul_diagonal, mul_comm (x _) (d _)]
+
+/-- The matrix of pairings between two families computes the bilinear form
+on linear combinations. Neither family needs to be independent. -/
+theorem dotProduct_mulVec_of_bilinear
+    {𝕜 ι κ X Y : Type*} [CommSemiring 𝕜]
+    [AddCommMonoid X] [Module 𝕜 X]
+    [AddCommMonoid Y] [Module 𝕜 Y] [Fintype ι] [Fintype κ]
+    (B : X →ₗ[𝕜] Y →ₗ[𝕜] 𝕜) (x : ι → X) (y : κ → Y) (c : ι → 𝕜) (d : κ → 𝕜) :
+    c ⬝ᵥ (Matrix.of fun i j => B (x i) (y j)) *ᵥ d =
+      B (∑ i, c i • x i) (∑ j, d j • y j) := by
+  simp only [dotProduct, Matrix.mulVec, Matrix.of_apply, map_sum, map_smul,
+    LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  refine Finset.sum_congr rfl fun j _ => ?_
+  ac_rfl
+
+/-- Recombine the two families of a bilinear pairing independently. Neither
+family needs to be a basis and the coefficient matrices can be rectangular. -/
+theorem of_bilinear_sum_smul {𝕜 ι κ α β X Y : Type*} [CommSemiring 𝕜]
+    [AddCommMonoid X] [Module 𝕜 X] [AddCommMonoid Y] [Module 𝕜 Y]
+    [Fintype ι] [Fintype κ]
+    (B : X →ₗ[𝕜] Y →ₗ[𝕜] 𝕜) (x : ι → X) (y : κ → Y)
+    (C : Matrix ι α 𝕜) (D : Matrix κ β 𝕜) :
+    (Matrix.of fun i j => B (∑ k, C k i • x k) (∑ l, D l j • y l)) =
+      C.transpose * (Matrix.of fun k l => B (x k) (y l)) * D := by
+  rw [Matrix.mul_assoc]
+  ext i j
+  exact (dotProduct_mulVec_of_bilinear B x y (C · i) (D · j)).symm
 
 end Matrix

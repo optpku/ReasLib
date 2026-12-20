@@ -1,6 +1,12 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/NamePrograms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.NamedForce
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.FormulaPrograms
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -19,11 +25,11 @@ private lemma computable_lipMul : Computable (fun p : (Formula d × ℚ) ×
     (Formula d × Formula d × ℚ × ℚ) => (p.2.1, p.1.2)) by fun_prop)
   have hb := (@computable_bound d).comp (show Computable (fun p : (Formula d × ℚ) ×
     (Formula d × Formula d × ℚ × ℚ) => (p.2.2.1, p.1.2)) by fun_prop)
-  have hm₁ := computable_rat_mul.comp (ha.pair (show Computable (fun p : (Formula d × ℚ) ×
+  have hm₁ := Primrec.rat_mul_pair.to_comp.comp (ha.pair (show Computable (fun p : (Formula d × ℚ) ×
     (Formula d × Formula d × ℚ × ℚ) => p.2.2.2.2) by fun_prop))
-  have hm₂ := computable_rat_mul.comp (hb.pair (show Computable (fun p : (Formula d × ℚ) ×
+  have hm₂ := Primrec.rat_mul_pair.to_comp.comp (hb.pair (show Computable (fun p : (Formula d × ℚ) ×
     (Formula d × Formula d × ℚ × ℚ) => p.2.2.2.1) by fun_prop))
-  exact (computable_rat_add.comp (hm₁.pair hm₂)).of_eq (fun _ => rfl)
+  exact (Primrec.rat_add_pair.to_comp.comp (hm₁.pair hm₂)).of_eq (fun _ => rfl)
 
 @[fun_prop] lemma computable_lipBound : Computable (fun p : Formula d × ℚ => p.1.lipBound p.2) := by
   have h := computable_recOn (e := fun p : Formula d × ℚ => p.1) (by fun_prop)
@@ -43,9 +49,9 @@ abbrev NameArgs (d : ℕ) := Formula d × Code × ℚ
 private def nameLip (p : NameArgs d × (Fin d → ℚ)) : ℚ :=
   p.1.1.lipBound (2 + ∑ i, |p.2 i|)
 private lemma computable_nameLip : Computable (@nameLip d) := by
-  have h := computable_fin_sum computable_rat_add (f := fun q : Fin d → ℚ => fun i => |q i|)
-    (fun i => computable_rat_abs.comp (Computable.fin_app.comp Computable.id (Computable.const i)))
-  have ht := computable_rat_add.comp ((Computable.const 2).pair h)
+  have h := computable_fin_sum Primrec.rat_add_pair.to_comp (f := fun q : Fin d → ℚ => fun i => |q i|)
+    (fun i => Primrec.rat_abs.to_comp.comp (Computable.fin_app.comp Computable.id (Computable.const i)))
+  have ht := Primrec.rat_add_pair.to_comp.comp ((Computable.const 2).pair h)
   have hR := ht.comp (show Computable (fun p : NameArgs d × (Fin d → ℚ) => p.2) by fun_prop)
   exact ((@computable_lipBound d).comp ((show Computable (fun p : NameArgs d × (Fin d → ℚ) => p.1.1) by fun_prop).pair hR)).of_eq (fun _ => rfl)
 
@@ -60,10 +66,10 @@ lemma partrec_evalName : Partrec (fun p : NameArgs d =>
   have hb := partrec_evalAt.comp (show Computable
     (fun p : ((NameArgs d × (Fin d → ℚ)) × ℕ) × (Fin d → ℚ) =>
        (p.1.1.1.1, p.2, p.1.1.1.2.2 / 2)) by fun_prop)
-  have hf : Computable (fun p : (((NameArgs d × (Fin d → ℚ)) × ℕ) × (Fin d → ℚ)) × Ball =>
-      (⟨p.2.center, p.2.radius + (1 / 2 : ℚ) ^ p.1.1.2 * nameLip p.1.1.1⟩ : Ball)) := by
+  have hf : Computable (fun p : (((NameArgs d × (Fin d → ℚ)) × ℕ) × (Fin d → ℚ)) × RatBall =>
+      (⟨p.2.center, p.2.radius + (1 / 2 : ℚ) ^ p.1.1.2 * nameLip p.1.1.1⟩ : RatBall)) := by
     have hL := computable_nameLip.comp (show Computable (fun p :
-      (((NameArgs d × (Fin d → ℚ)) × ℕ) × (Fin d → ℚ)) × Ball => p.1.1.1) by fun_prop)
+      (((NameArgs d × (Fin d → ℚ)) × ℕ) × (Fin d → ℚ)) × RatBall => p.1.1.1) by fun_prop)
     fun_prop (disch := assumption)
   exact (h₀.bind (hn.bind (hq.bind (hb.bind hf.partrec.to₂).to₂).to₂).to₂).of_eq (fun _ => rfl)
 

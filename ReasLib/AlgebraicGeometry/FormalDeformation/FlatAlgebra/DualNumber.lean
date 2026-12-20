@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,8 @@ module
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.CategoryTheory.FiberedCategory.Cocartesian
 public import ReasLib.AlgebraicGeometry.FormalDeformation.DualNumber
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Over
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Fiber
 public import ReasLib.AlgebraicGeometry.FormalDeformation.FlatAlgebra.AdicCompletion
 
 /-!

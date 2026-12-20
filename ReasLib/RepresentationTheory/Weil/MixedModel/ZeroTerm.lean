@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.MixedModel.HyperbolicSpace
 import ReasLib.RepresentationTheory.Weil.MixedModel.NameWeilAction
 
@@ -373,12 +378,12 @@ lemma IsAdapted.omega_projReal_of_isMixedLaw a f : T (t.1⁻¹ᴴ *ᵥ realVec a
   have k := (measurePreserving_equiv (realHeis 1) (realHeis 1) (φ :=
     {toLin'OfInv r (by simp +arith [D.card_eq, r, mul_eq_one_comm_of_card_eq]) with}) o).comp
     (realCoordSum (realSigns_comp_split (@signs_comp_refl _ (1 ⊕ᵥ s₀)))).measurePreserving_equiv
-  have γ y := And.intro ((integral_add_right_eq_self _ y).trans (integral_gauss (A := scalar _ 2⁻¹)
+  have γ y := And.intro ((integral_add_right_eq_self _ y).trans (GaussianFourier.integral_cexp_neg_dotProduct_mulVec (A := scalar _ 2⁻¹)
     (by simp [IsAccretive, add_pos]) (y + y))) ((adelicSum E (n := p) 1).2 (y, 0) ⟨·, 0⟩)
   simp [realHeis, signMatrix, adelicHeis] at γ
   let N x := T (t.1⁻¹ᴴ *ᵥ realVec x) ∘L V.ω g
   have i x (M : _ →L[ℂ] 𝒮 V₀) : M (N x (V.projReal f)) = (-star x ⬝ᵥ x).exp • ∫ a,
-    (realVac a ^ 2 * 2 ^ .card (InfinitePlace E × p)) • M (V₀.projReal (N a f)) ∂realMeasure _ := by
+    (realVac a ^ 2 * 2 ^ .card (InfinitePlace E × p)) • M (V₀.projReal (N a f)) ∂GaussianFourier.normalizedVolume _ := by
     erw [← integral_add_left_eq_self _ x, ← integral_smul, map_integrated_eq_integral _ (M ∘L _),
       ← (k.fubini ?i).2, ← ((realCoordSum (realSigns_comp_split (@signs_comp_refl _
       (hypSigns p)))).measurePreserving_equiv.fubini (k.fubini ?i).1.integral_prod_left).2]
@@ -406,7 +411,7 @@ lemma IsAdapted.exists_real_zeroTerm : ∃ L : _ →L[ℂ] _, ∀ v f,
       rw [← realVec_realMatrix_mulVec (D.iCoord * _), ← integrated_realHeisOp,
         ← V₀.integrated.map_smul₂]) v)
   fun_prop
-  swap; simp_intro .. [norm_smul]; grw [← norm_sq_le_re_star_dot, ← sq_nonneg]
+  swap; simp_intro .. [norm_smul]; rw [← RCLike.re_eq_complex_re]; grw [← EuclideanSpace.norm_sq_le_re_star_dot, ← sq_nonneg]
 
 end
 
@@ -499,7 +504,7 @@ lemma IsAdapted.exists_omega_vacElem_of_isMixedLaw : ∃ c : ℂ, ∀ x, T x (V.
        h.omega_projReal_of_isMixedLaw hT a (V.finHeisOp (D.finFrameVector g t z 0 0) V.vacElem)
      by_cases z ∈ stdLattice .. <;> simp_all [e ▸ (adelicSum ..).3 _, ↓integrated_finHeisOp,
        finFrameVector, ↓star_dot_finFrameVector, ↓idem_compl,
-      stdLattice.finVac, sq, ω_ϱ, star_dot_self_eq_sum, realVac, show realVec a + finVec z =
+      stdLattice.finVac, sq, ω_ϱ, EuclideanSpace.star_dot_self_eq_sum, realVac, show realVec a + finVec z =
        _ by simpa [realVec, finVec] using! e]; ring⟩
 
 /-- For S disjoint from S̄, Ψ Schwartz–Bruhat above S, g adapted to t, T obeying
@@ -539,7 +544,7 @@ lemma isContPeriodic_along_k y : IsContPeriodic (_root_.ratVectors ..) (f <| D.i
 lemma exists_zeroTerm : ∃ L : 𝒮 V →L[ℂ] 𝒮 V₀,
     ∀ f y, L f y = quotMean (_root_.ratVectors ..) (f <| D.iAdelic *ᵥ y + D.kAdelic *ᵥ ·) := by
   have ⟨g, _, e, hs, h⟩ := D.exists_isAdapted_and_frame_eq 1
-  have H := strongIntegral_apply _ (fun _ ↦ _ ∘L _ ∘L V.ω g) fun _ ↦
+  have H := ContinuousLinearMap.strongIntegral_apply _ (fun _ ↦ _ ∘L _ ∘L V.ω g) fun _ ↦
     (D.isContPeriodic_along_k _ 0).integrable_out
   have k := (by simpa [submatrix_mulVec_equiv, frameAt] using congr($h *ᵥ Sum.elim 0 ·))
   apply (exists_lift ..).imp' (· ∘L V.ω g⁻¹) fun _ hT f y ↦ (hT (_ ∘L _) _ (fun _ ↦
@@ -548,11 +553,11 @@ lemma exists_zeroTerm : ∃ L : 𝒮 V →L[ℂ] 𝒮 V₀,
     ..) 0 _)) (by rintro _ ⟨_, ⟨⟩⟩ v; erw [H, H, boxProd_rho]; congr! 2; simpa [← k,
     D.beta_eq_coords, ← iAdelic.eq_1, ← V₀.ratMap_mulVec_vecAtPoint, add_comm (D.kAdelic *ᵥ _)]
     using! V.apply_vecAtPoint_add _ (D.i *ᵥ _) (D.kAdelic *ᵥ _))) _).symm.trans
-    (by erw [(strongIntegral ..).comp_apply, boxProd_rho, ← rho_boxProd, boxProd_vacElem,
-          ← (strongIntegral ..).comp_apply]
-        rfl))) _).trans (by erw [H]; simp [← k, D.beta_eq_coords, rep_apply_apply]; ac_nf)
+    (by erw [(ContinuousLinearMap.strongIntegral ..).comp_apply, boxProd_rho, ← rho_boxProd, boxProd_vacElem,
+          ← (ContinuousLinearMap.strongIntegral ..).comp_apply]
+        rfl))) _).trans (by erw [H]; simp [← k, D.beta_eq_coords, MonoidHom.apply_apply_eq_mul]; ac_nf)
   fun_prop; swap; intro
-  erw [norm_smul, (strongIntegral ..).comp_apply, ← (boxProd hs (V₂ := V₀)).flip_apply]
+  erw [norm_smul, (ContinuousLinearMap.strongIntegral ..).comp_apply, ← (boxProd hs (V₂ := V₀)).flip_apply]
   grw [le_opNorm, le_opNorm]; aesop
 
 /-- The zero term along k: the bounded map 𝒮(V) → 𝒮(V₀) with (ev f)(y) the mean of f(ιy + kb)

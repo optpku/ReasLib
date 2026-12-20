@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CompleteMetricExists
@@ -142,78 +148,6 @@ theorem sectionalBoundedBelowAt_congr_metric (g g' : SmoothRiemannianMetric I M)
   · intro h v w
     have hv := h v w
     rwa [← hinner, ← metricRm04StandardAt_congr_metric (I := I) g g' hW heq hy v w w v] at hv
-
-
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-def metricPathELength (g : SmoothRiemannianMetric I M)
-    (γ : Real → M) (a b : Real) : ℝ≥0∞ :=
-  letI : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
-  Manifold.pathELength I γ a b
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem metricPathELength_eq (g : SmoothRiemannianMetric I M)
-    (γ : Real → M) (a b : Real) :
-    metricPathELength (I := I) g γ a b =
-      ∫⁻ t in Set.Ioo a b, ENNReal.ofReal (Real.sqrt
-        (g.inner (γ t) (mfderiv% γ t 1) (mfderiv% γ t 1))) := by
-  let _ : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
-  change Manifold.pathELength I γ a b = _
-  rw [Manifold.pathELength_eq_lintegral_mfderiv_Ioo]
-  refine lintegral_congr fun t => ?_
-  rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-  congr 2
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem metricPathELength_congr (g g' : SmoothRiemannianMetric I M)
-    {γ : Real → M} {a b : Real}
-    (h : ∀ t ∈ Set.Ioo a b, g'.inner (γ t) = g.inner (γ t)) :
-    metricPathELength (I := I) g' γ a b = metricPathELength (I := I) g γ a b := by
-  rw [metricPathELength_eq, metricPathELength_eq]
-  refine setLIntegral_congr_fun measurableSet_Ioo fun t ht => ?_
-  rw [h t ht]
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem metricPathELength_mono (g : SmoothRiemannianMetric I M)
-    (γ : Real → M) {a b a' b' : Real} (ha : a' ≤ a) (hb : b ≤ b') :
-    metricPathELength (I := I) g γ a b ≤ metricPathELength (I := I) g γ a' b' := by
-  let _ : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.pathELength_mono ha hb
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem edistOf_le_metricPathELength (g : SmoothRiemannianMetric I M)
-    {γ : Real → M} {a b : Real} (hab : a ≤ b)
-    (hγ : ContMDiffOn 𝓘(Real, Real) I 1 γ (Set.Icc a b)) :
-    riemannianEDistOf (I := I) g (γ a) (γ b) ≤
-      metricPathELength (I := I) g γ a b := by
-  let _ : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
-  change Manifold.riemannianEDist I (γ a) (γ b) ≤ Manifold.pathELength I γ a b
-  exact Manifold.riemannianEDist_le_pathELength hγ rfl rfl hab
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_lt_of_edistOf_lt (g : SmoothRiemannianMetric I M)
-    {x y : M} {r : ℝ≥0∞} (hr : riemannianEDistOf (I := I) g x y < r) :
-    ∃ γ : Real → M, γ 0 = x ∧ γ 1 = y ∧
-      ContMDiffOn 𝓘(Real, Real) I 1 γ (Set.Icc 0 1) ∧
-      metricPathELength (I := I) g γ 0 1 < r := by
-  let _ : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.exists_lt_of_riemannianEDist_lt hr
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in

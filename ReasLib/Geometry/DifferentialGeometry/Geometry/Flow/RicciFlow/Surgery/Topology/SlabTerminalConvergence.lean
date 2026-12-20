@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Restriction.Completeness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Distance.Ball
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
@@ -28,7 +34,7 @@ private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.metr
     metricCovDeriv g gRef a x (fun k => frame (n k) x) =
       iterCovComp (I := ThreeModel) frame
         (fun y => christoffelSymbolInFrame (leviCivitaConnectionOfMetric gRef) frame hframe y)
-        (frameComp0S (metricTensorField g) frame) a x (fun k => n (acEquiv a k)) := by
+        (frameComp0S (metricTensorField g) frame) a x (fun k => n (finCongr (Nat.add_comm 2 a) k)) := by
   rw [metricCovDeriv_eq_covDerivOfField, covDerivOfField_eq_iterCov,
     Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
   exact (iterCovComp_eq_iterCov gRef (metricTensorField g) frame hframe hU a hx _).symm
@@ -65,7 +71,7 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.MetricSmooth
         simp only [metricTensorField_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at h
         exact h
       · intro n
-        have hFirst := (hA (fun k => n (acEquiv a k))).continuousOn.mono
+        have hFirst := (hA (fun k => n (finCongr (Nat.add_comm 2 a) k))).continuousOn.mono
           (show (V ∩ J) ×ˢ U ⊆ V ×ˢ U from fun _ hz => ⟨hz.1.1, hz.2⟩)
         have hSecond := (P.tensorFamily_frame_continuousOn hInf q.2 b n).mono
           (show (V ∩ J) ×ˢ U ⊆ (V ∩ J) ×ˢ e.baseSet from fun _ hz => ⟨hz.1, hUb hz.2⟩)
@@ -164,7 +170,6 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.ClosedSlab.e
     rfl
   · rw [IncomingSlab.TerminalLimitMetric.extendedMetric_terminal]
     rfl
-
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
 

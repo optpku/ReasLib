@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -1065,7 +1066,7 @@ private lemma cubeFiberAnchor_card
     Fintype.card (cubeFiberAnchor (d := d) T n i) = (TimePartition.dyadicCutoff (2 * T) n + 1) ^ (d - 1) := by
   have hdomain : Fintype.card {j : Fin d // j ≠ i} = d - 1 := by
     rw [Fintype.card_of_subtype {j : Fin d | j ≠ i}]
-    · rw [Finset.filter_not, Finset.filter_eq' _ i, if_pos (Finset.mem_univ _),
+    · rw [Finset.filter_not, Finset.filter_eq' _ i, ite_eq_left (Finset.mem_univ _),
         Finset.card_sdiff, Finset.card_univ]
       simp
     · simp

@@ -1,7 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Laplacian
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
 
 set_option autoImplicit false
 
@@ -27,6 +35,16 @@ noncomputable def scalarEigenFunction (g : SmoothRiemannianMetric I M)
   ⟨TensorRSField.scalar0 (eigenvectorSmooth g 0 0 i).toSection,
     TensorRSField.scalar0_smooth (eigenvectorSmooth g 0 0 i).toSection⟩
 
+theorem scalarEigenFunction_laplacian_eq
+    (g : SmoothRiemannianMetric I M) (i : TensorEigenIdx g 0 0) :
+    (scalarEigenFunction g i).laplacian =
+      (-TensorEigenIdx.lambda i) • scalarEigenFunction g i := by
+  apply SmoothScalar.ext
+  funext x
+  have h := (rawLap_cc_scalar g (eigenvectorSmooth g 0 0 i) x).symm
+  rw [rawTensorConnLapSmooth_eigenvectorSmooth] at h
+  exact h.trans (by simp [scalarEigenFunction])
+
 theorem scalarEigenFunction_abs_le
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 0) (x : M),
@@ -44,7 +62,7 @@ theorem scalarEigenFunction_abs_le
         (eigenvectorSmooth g 0 0 i).toSection x := rfl
   have hnorm : ‖ccTensorToHs (I := I) (M := M) g 0 σ (eigenvectorSmooth g 0 0 i)‖ =
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) := by
-    rw [ccToHs_eigen g 0 (by dsimp [σ]; positivity),
+    rw [ccToHs_eigen g 0 σ,
       Parabolic.MaximalRegularity.norm_tensorHsBasisVec]
   rw [hnorm] at h1
   have hsqrt : Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) =

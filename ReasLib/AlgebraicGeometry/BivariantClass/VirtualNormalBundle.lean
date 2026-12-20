@@ -2,15 +2,21 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.BivariantClass.FlatPullback
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.ResidueField
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat.Over.Composition
 public import ReasLib.AlgebraicGeometry.BivariantClass.OpenRestriction.Completion
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.VirtualNormalBundle
-public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.RankLocus
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.OpenImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Conditions
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
 /-!
 # Bivariant classes of virtual normal bundles

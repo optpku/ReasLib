@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.ReverseZerothOrderBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
@@ -36,12 +42,12 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
-private lemma mem_chartImagePOUTsupport_of_pou_pos
+private lemma mem_chartCutoffSupport_of_pou_pos
     (α : M) {y : EuclN}
     (hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α)
     (hpos : 0 < (chartAtlasPOU I M α : M → ℝ)
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) :
-    y ∈ chartImagePOUTsupport (I := I) (M := M) α := by
+    y ∈ chartCutoffSupport (I := I) (M := M) α := by
   obtain ⟨z, hz_target, hz_eq⟩ := hy_target
   set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
   have hx_support : x ∈ tsupport
@@ -98,7 +104,7 @@ private theorem eLpNorm_abs_rawPullR_ball_le_tensorL2Norm
   have h_blk := hsBlock_le_hsNorm_sq (I := I) (M := M) g 0 S α ⟨Idx, Jdx⟩ 0
     (Finset.mem_range.mpr (by omega))
   have hX_sq : X ^ 2 ≤
-      ENNReal.ofReal (((Module.finrank ℝ E ^ 0 : ℕ) : ℝ) * c⁻¹) *
+      ENNReal.ofReal c⁻¹ *
         (tensorPouSobolevHsNorm (I := I) (M := M) g 0 S) ^ 2 := by
     rw [hX_def]
     exact h_key.trans (mul_le_mul_of_nonneg_left h_blk (zero_le))
@@ -106,49 +112,10 @@ private theorem eLpNorm_abs_rawPullR_ball_le_tensorL2Norm
   have hL_nn : 0 ≤ L := tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun
   have h_hs_ne : tensorPouSobolevHsNorm (I := I) (M := M) g 0 S ≠ ⊤ :=
     (tensorPouSobolevHsNorm_lt_top (I := I) (M := M) g 0 S).ne
-  have h_rhs_ne :
-      ENNReal.ofReal (((Module.finrank ℝ E ^ 0 : ℕ) : ℝ) * c⁻¹) *
-        (tensorPouSobolevHsNorm (I := I) (M := M) g 0 S) ^ 2 ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.pow_ne_top h_hs_ne)
-  have hX_ne : X ≠ ⊤ := by
-    intro hX_top
-    have : X ^ 2 = ⊤ := by rw [hX_top]; simp
-    rw [this] at hX_sq
-    exact h_rhs_ne (top_le_iff.mp hX_sq)
-  have h_toReal := ENNReal.toReal_mono h_rhs_ne hX_sq
-  rw [ENNReal.toReal_pow, ENNReal.toReal_mul,
-    ENNReal.toReal_ofReal (by positivity), ENNReal.toReal_pow] at h_toReal
-  have h_hs_le : (tensorPouSobolevHsNorm (I := I) (M := M) g 0 S).toReal ≤
-      CA * L := hCA S
-  have hone : ((Module.finrank ℝ E ^ 0 : ℕ) : ℝ) = 1 := by norm_num
-  have h_hs_toReal_nn :
-      0 ≤ (tensorPouSobolevHsNorm (I := I) (M := M) g 0 S).toReal :=
-    ENNReal.toReal_nonneg
-  have hXr_sq : X.toReal ^ 2 ≤ c⁻¹ * (CA * L) ^ 2 := by
-    have h_sq_le : (tensorPouSobolevHsNorm (I := I) (M := M) g 0 S).toReal ^ 2 ≤
-        (CA * L) ^ 2 := pow_le_pow_left₀ h_hs_toReal_nn h_hs_le 2
-    calc X.toReal ^ 2
-        ≤ ((Module.finrank ℝ E ^ 0 : ℕ) : ℝ) * c⁻¹ *
-            (tensorPouSobolevHsNorm (I := I) (M := M) g 0 S).toReal ^ 2 := h_toReal
-      _ = c⁻¹ * (tensorPouSobolevHsNorm (I := I) (M := M) g 0 S).toReal ^ 2 := by
-          rw [hone, one_mul]
-      _ ≤ c⁻¹ * (CA * L) ^ 2 := by
-          refine mul_le_mul_of_nonneg_left h_sq_le ?_
-          positivity
-  have hc_inv_nn : (0 : ℝ) ≤ c⁻¹ := by positivity
-  have hXr_le : X.toReal ≤ Real.sqrt c⁻¹ * (CA * L) := by
-    have h_sq : X.toReal ^ 2 ≤ (Real.sqrt c⁻¹ * (CA * L)) ^ 2 := by
-      have hs : Real.sqrt c⁻¹ ^ 2 = c⁻¹ := Real.sq_sqrt hc_inv_nn
-      nlinarith [hXr_sq, hs]
-    have hXr_nn : 0 ≤ X.toReal := ENNReal.toReal_nonneg
-    calc X.toReal = Real.sqrt (X.toReal ^ 2) := (Real.sqrt_sq hXr_nn).symm
-      _ ≤ Real.sqrt ((Real.sqrt c⁻¹ * (CA * L)) ^ 2) := Real.sqrt_le_sqrt h_sq
-      _ = Real.sqrt c⁻¹ * (CA * L) := Real.sqrt_sq (by positivity)
-  calc X = ENNReal.ofReal X.toReal := (ENNReal.ofReal_toReal hX_ne).symm
-    _ ≤ ENNReal.ofReal ((Real.sqrt c⁻¹ * CA) * L) := by
-        refine ENNReal.ofReal_le_ofReal ?_
-        calc X.toReal ≤ Real.sqrt c⁻¹ * (CA * L) := hXr_le
-          _ = (Real.sqrt c⁻¹ * CA) * L := by ring
+  refine (ENNReal.le_ofReal_sqrt_mul_of_sq_le (by positivity) hX_sq).trans ?_
+  rw [mul_assoc, ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
+  refine mul_le_mul_of_nonneg_left ?_ zero_le
+  exact (ENNReal.ofReal_toReal h_hs_ne).symm.le.trans (ENNReal.ofReal_le_ofReal (hCA S))
 
 omit [BoundarylessManifold I M] in
 private theorem sharpRawPullCenter_le_jetSum
@@ -177,9 +144,9 @@ private theorem sharpRawPullCenter_le_jetSum
     Analysis.Sobolev.Euclidean.smooth_localBall_L2_pointwise_embedding_supercritical
       (d := Module.finrank ℝ E) m hdm (x₀ := y₀) (R := R) hR
   have h_mem_pou : ∀ y ∈ Metric.ball y₀ R,
-      y ∈ chartImagePOUTsupport (I := I) (M := M) α := by
+      y ∈ chartCutoffSupport (I := I) (M := M) α := by
     intro y hy
-    refine mem_chartImagePOUTsupport_of_pou_pos (I := I) (M := M) α
+    refine mem_chartCutoffSupport_of_pou_pos (I := I) (M := M) α
       (hball_open hy) ?_
     exact lt_of_lt_of_le hc_pos (hρ_lb y hy)
   have h_decomposition : ∀ j : ℕ, ∃ Cj : ℝ, 0 ≤ Cj ∧ (j ≤ m →

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,10 +13,19 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Locality.Criteria
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Surjective
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ZariskiCover.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.EtaleLocal.Flat
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
+public import ReasLib.AlgebraicGeometry.AffineScheme.StandardMorphisms
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.AffineDescent
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardFpqc
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Etale
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardSmooth
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.StandardSyntomic.Basic
 
 /-!
 # Flat morphisms of algebraic spaces

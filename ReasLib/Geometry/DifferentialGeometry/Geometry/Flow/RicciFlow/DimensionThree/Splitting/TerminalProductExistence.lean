@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Splitting.GlobalPositiveSurface
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank.TerminalRankOne
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
@@ -61,7 +67,7 @@ theorem exists_surface_product_on_closed_interval_of_terminal_rank_one
   let U : SolutionOn (I := J) (M := M) D := S.pullback Psi.symm
   have hU : IsSolutionOn U := hS.pullback S Psi.symm
   have hcompU (t : ℝ) (ht : t ∈ Icc a b) : RiemannianMetricComplete (U.base.metric t) :=
-    Geometry.Metric.riemannianMetricComplete_pullbackMetricCross (hcomp t ht) Psi.symm
+    DifferentialGeometry.RiemannianMetricComplete.pullbackCross _ Psi.symm (hcomp t ht)
   have hRU (t : ℝ) (ht : t ∈ Ioo a b) (x : M) :
       metricAlgebraicCurvatureTensorAt (U.family.metric t) x ∈
         algebraicCurvatureOperatorNonnegativeCone := by
@@ -102,7 +108,7 @@ theorem exists_surface_product_on_closed_interval_of_terminal_rank_one
     rw [hp,Diffeomorph.pullbackMetricCross_prodCongr,Diffeomorph.pullbackMetricCross_refl]
   refine ⟨N,htop,inferInstance,inferInstance,ht2,hSigma,k,Phi,hconn,hsimply,hk,?_,?_⟩
   · intro t ht
-    have hh := Geometry.Metric.riemannianMetricComplete_pullbackMetricCross (hcomp t ht) Phi
+    have hh := DifferentialGeometry.RiemannianMetricComplete.pullbackCross _ Phi (hcomp t ht)
     rw [hk t ht] at hh
     exact RiemannianMetricComplete.fst_of_prod hh (0 : ℝ)
   · intro t ht y

@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.MixedModel.Names
 import ReasLib.RepresentationTheory.Weil.Construction.FinitePart
 
@@ -202,5 +207,5 @@ lemma Space.ω_name_on {g} (hg : g ∈ Gf.supportedOn n S) f : V.ω g (V.name S 
     V.eq_zero_of_dataInner_self (by rw [← dataInner_projOn, map_sub _ _ ((_ : ℂ) • _), ←
     name_boxIndicator, dataInner_name hS (Ψ' := (boxIndicator n S <| g *ᵥ ·)),
     localInner_boxIndicator_mulVec, name_boxIndicator] <;> aesop), (V.projOn_ω (inv_mem hg) h).symm
-  simp_all [finMultiplier_eq_of_supportedOn hS, rep_apply_apply, chiFin, detOn, mul_comm, mul_smul,
+  simp_all [finMultiplier_eq_of_supportedOn hS, MonoidHom.apply_apply_eq_mul, chiFin, detOn, mul_comm, mul_smul,
     inv_smul_eq_iff₀]

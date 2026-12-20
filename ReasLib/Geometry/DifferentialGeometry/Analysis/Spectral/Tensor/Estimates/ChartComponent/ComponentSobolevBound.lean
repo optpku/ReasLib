@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
@@ -79,22 +85,7 @@ theorem tensorChartComponentScalar_add
           g r s S₁ α Idx Jdx x +
         tensorChartComponentScalar (I := I) (M := M)
           g r s S₂ α Idx Jdx x) := by
-  funext x
-  unfold tensorChartComponentScalar tensorChartComponentPou
-  have hraw_add :
-      tensorChartComponentRaw (I := I) (M := M) g r s (S₁ + S₂) α Idx Jdx x =
-        tensorChartComponentRaw (I := I) (M := M) g r s S₁ α Idx Jdx x +
-          tensorChartComponentRaw (I := I) (M := M) g r s S₂ α Idx Jdx x := by
-    unfold tensorChartComponentRaw
-    rw [show tensorTrivProj (I := I) (M := M) g r s (S₁ + S₂) α x =
-          tensorTrivProj (I := I) (M := M) g r s S₁ α x +
-            tensorTrivProj (I := I) (M := M) g r s S₂ α x from by
-      unfold tensorTrivProj
-      rw [show (S₁ + S₂).toSection x = S₁.toSection x + S₂.toSection x from
-        by rw [SmoothCcTensor.toSection_add]; rfl]
-      exact ContinuousLinearMap.map_add _ _ _]
-    exact ContinuousLinearMap.map_add _ _ _
-  rw [hraw_add]; ring
+  exact (localizedTensorScalar g r s α (chartAtlasPOU I M α) Idx Jdx).map_add S₁ S₂
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartComponentScalar_smul
@@ -105,21 +96,7 @@ theorem tensorChartComponentScalar_smul
     tensorChartComponentScalar (I := I) (M := M) g r s (c • S) α Idx Jdx =
       (fun x => c * tensorChartComponentScalar (I := I) (M := M)
         g r s S α Idx Jdx x) := by
-  funext x
-  unfold tensorChartComponentScalar tensorChartComponentPou
-  have hraw_smul :
-      tensorChartComponentRaw (I := I) (M := M) g r s (c • S) α Idx Jdx x =
-        c * tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x := by
-    unfold tensorChartComponentRaw
-    rw [show tensorTrivProj (I := I) (M := M) g r s (c • S) α x =
-          c • tensorTrivProj (I := I) (M := M) g r s S α x from by
-      unfold tensorTrivProj
-      rw [show (c • S).toSection x = c • S.toSection x from
-        by rw [SmoothCcTensor.toSection_smul]; rfl]
-      exact ContinuousLinearMap.map_smul _ _ _]
-    rw [ContinuousLinearMap.map_smul]
-    rfl
-  rw [hraw_smul]; ring
+  exact (localizedTensorScalar g r s α (chartAtlasPOU I M α) Idx Jdx).map_smul c S
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComponent_memWkpChart_one_two
@@ -162,33 +139,11 @@ theorem tensorChartComponent_wkpNormChart_le_per_section
         (tensorChartComponentScalar (I := I) (M := M)
           g r s S.toCcTensor α Idx Jdx) ≤
         ENNReal.ofReal C * (‖S‖₊ + 1) := by
-  classical
-  have h_lhs_lt_top := tensorChartComponentScalar_wkpNormChart_lt_top
-    (I := I) (M := M) g r s S α Idx Jdx
-  have h_lhs_ne_top : wkpNormChart (I := I) (M := M) 1 2
-      (tensorChartComponentScalar (I := I) (M := M)
-        g r s S.toCcTensor α Idx Jdx) ≠ ⊤ := h_lhs_lt_top.ne
-  set a : ℝ := (wkpNormChart (I := I) (M := M) 1 2
-      (tensorChartComponentScalar (I := I) (M := M)
-        g r s S.toCcTensor α Idx Jdx)).toReal with ha_def
-  have ha_nn : 0 ≤ a := ENNReal.toReal_nonneg
-  refine ⟨a + 1, by linarith, ?_⟩
-  have h_lhs_eq : wkpNormChart (I := I) (M := M) 1 2
-      (tensorChartComponentScalar (I := I) (M := M)
-        g r s S.toCcTensor α Idx Jdx) = ENNReal.ofReal a := by
-    rw [ha_def]
-    exact (ENNReal.ofReal_toReal h_lhs_ne_top).symm
-  rw [h_lhs_eq]
-  have h1 : ENNReal.ofReal a ≤ ENNReal.ofReal (a + 1) := by
-    apply ENNReal.ofReal_le_ofReal; linarith
-  have h2 : ENNReal.ofReal (a + 1) ≤ ENNReal.ofReal (a + 1) * (‖S‖₊ + 1) := by
-    have h_one_le : (1 : ℝ≥0∞) ≤ ((‖S‖₊ : ℝ≥0∞) + 1) := by
-      exact le_add_self
-    calc ENNReal.ofReal (a + 1)
-        = ENNReal.ofReal (a + 1) * 1 := by rw [mul_one]
-      _ ≤ ENNReal.ofReal (a + 1) * (‖S‖₊ + 1) :=
-          mul_le_mul_of_nonneg_left h_one_le (by exact zero_le)
-  exact h1.trans h2
+  have h := tensorChartComponentScalar_wkpNormChart_lt_top g r s S α Idx Jdx
+  refine ⟨(wkpNormChart (I := I) (M := M) 1 2
+    (tensorChartComponentScalar g r s S.toCcTensor α Idx Jdx)).toReal, ENNReal.toReal_nonneg, ?_⟩
+  rw [ENNReal.ofReal_toReal h.ne]
+  exact le_mul_of_one_le_right zero_le le_add_self
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComponent_wkpNormChart_le_per_section_forall

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -504,7 +505,7 @@ theorem binary_last_coordinate_lifting_face_dimension_lower_bound
   have hAff_lt : affineSpan ℝ F0 < affineSpan ℝ F := by
     -- The zero-slice face spans a proper affine subspace because `xbar` lies in `F` but not in
     -- the zero-slice hyperplane containing `affineSpan ℝ F0`.
-    refine SetLike.lt_iff_le_and_exists.mpr ?_
+    refine IsConcreteLE.lt_iff_le_and_exists.mpr ?_
     refine ⟨affineSpan_mono ℝ hF0_subset_F, xbar, ?_, hxbar_not_mem_affF0⟩
     exact subset_affineSpan ℝ F hxbarF
   have hAffF0_nonempty :

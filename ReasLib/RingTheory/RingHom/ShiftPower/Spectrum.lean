@@ -2,14 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.RingTheory.RingHom.Fiber.PurelyInseparable
-public import ReasLib.RingTheory.RingHom.ShiftPower.BaseChange
-public import ReasLib.RingTheory.RingHom.ShiftPower.Spectrum.Homeomorph
-public import ReasLib.RingTheory.RingHom.ShiftPower.PowerSurjective
+public import ReasLib.RingTheory.RingHom.ShiftPower
+public import ReasLib.RingTheory.RingHom.Spectrum.PowerRange
 public import ReasLib.RingTheory.Ideal.LocallyNilpotent
 public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 public import Mathlib.RingTheory.Spectrum.Prime.Topology

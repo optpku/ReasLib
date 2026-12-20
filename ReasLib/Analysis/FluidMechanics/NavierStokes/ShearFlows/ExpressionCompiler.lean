@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/ExpressionCompiler.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.FieldExpressions
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Localization
 
@@ -31,7 +36,7 @@ theorem cutoff_valid {L a b c d : ℚ} (hL : 0<L) (hab : a<b) (hcd : c<d) :
   refine ⟨hL, ?_⟩
   dsimp [cutoff]
   rw [ProfileExpr.val_cutoff]
-  exact (closedCutoff_support (by exact_mod_cast hab) (by exact_mod_cast hcd)).trans Ioo_subset_Icc_self
+  exact (Real.smoothWindow.support_subset (by exact_mod_cast hab) (by exact_mod_cast hcd)).trans Ioo_subset_Icc_self
 
 theorem potential_valid {L a b c d p : ℚ} (hL : 0<L) (hab : a<b) (hcd : c<d) :
     (potential L a b c d p).Valid := by
@@ -48,7 +53,7 @@ theorem cutoff_val (L a b c d : ℚ) :
   simp only [val,cutoff,ProfileExpr.val_cutoff,circleCutoff]
 
 theorem potential_val (L a b c d p : ℚ) :
-    (potential L a b c d p).val = periodize L (fun x => (x-(p : ℝ))*closedCutoff a b c d x) := by
+    (potential L a b c d p).val = periodize L (fun x => (x-(p : ℝ))*Real.smoothWindow a b c d x) := by
   simp only [val,potential,ProfileExpr.val_potential]
 
 theorem mask_val {L a b c d p : ℚ} (hL : 0<L) (hab : a<b) (hcd : c<d) :
@@ -63,10 +68,10 @@ theorem pulse_valid (j : Fin 7) : (pulse j).Valid := by
   refine ⟨by norm_num [pulse], ?_⟩
   dsimp [pulse]
   rw [ProfileExpr.val_diff,ProfileExpr.val_ramp]
-  exact (smoothPulse_support (by exact_mod_cast (stage_intervals j).2.1)).trans Ioo_subset_Icc_self
+  exact (Real.smoothPulse.support_subset (by exact_mod_cast (stage_intervals j).2.1)).trans Ioo_subset_Icc_self
 
 theorem pulse_val (j : Fin 7) : (pulse j).val = periodPulse j := by
-  simp only [pulse,val,ProfileExpr.val_diff,ProfileExpr.val_ramp,periodPulse,smoothPulse,Rat.cast_one]
+  simp only [pulse,val,ProfileExpr.val_diff,ProfileExpr.val_ramp,periodPulse,Real.smoothPulse,Rat.cast_one]
 
 end PeriodicExpr
 

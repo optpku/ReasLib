@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.ChartIdentity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.PartitionOfUnityLeibniz
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.CovariantDerivative.ChristoffelLimit
@@ -40,8 +46,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma chartPushedRaw_chartAtlasPOU_eq_zero_off_chartPouKernel
-    (β : M) {y : EuclN} (hy : y ∉ chartPouKernel (I := I) (M := M) β) :
+private lemma chartPushedRaw_chartAtlasPOU_eq_zero_off_chartCutoffSupport
+    (β : M) {y : EuclN} (hy : y ∉ chartCutoffSupport (I := I) (M := M) β) :
     chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) y = 0 := by
   classical
   by_cases htar : y ∈ chartTargetEuclid (I := I) (M := M) β
@@ -57,25 +63,25 @@ private lemma chartPushedRaw_chartAtlasPOU_eq_zero_off_chartPouKernel
   · exact chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ htar
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma euclidPartial_chartPushedRaw_chartAtlasPOU_eq_zero_off_chartPouKernel
+private lemma euclidPartial_chartPushedRaw_chartAtlasPOU_eq_zero_off_chartCutoffSupport
     (β : M) (k : Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∉ chartPouKernel (I := I) (M := M) β) :
+    {y : EuclN} (hy : y ∉ chartCutoffSupport (I := I) (M := M) β) :
     euclidPartial (E := E) k
         (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y =
       0 := by
   classical
   have hsupp : Function.support
       (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆
-      chartPouKernel (I := I) (M := M) β := by
+      chartCutoffSupport (I := I) (M := M) β := by
     intro z hz
     by_contra hzk
-    exact hz (chartPushedRaw_chartAtlasPOU_eq_zero_off_chartPouKernel
+    exact hz (chartPushedRaw_chartAtlasPOU_eq_zero_off_chartCutoffSupport
       (I := I) (M := M) β hzk)
   have htsupp : tsupport
       (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆
-      chartPouKernel (I := I) (M := M) β :=
+      chartCutoffSupport (I := I) (M := M) β :=
     closure_minimal hsupp
-      (chartPouKernel_isCompact (I := I) (M := M) β).isClosed
+      (chartCutoffSupport_isCompact (I := I) (M := M) β).isClosed
   have hy_compl : y ∈ (tsupport
       (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)))ᶜ :=
     fun hc => hy (htsupp hc)
@@ -130,16 +136,16 @@ private lemma contDiffOn_euclidPartial_chartPushedRaw_chartAtlasPOU
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma exists_bound_euclidPartial_chartPushedRaw_chartAtlasPOU
     (β : M) (k : Fin (Module.finrank ℝ E)) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ chartPouKernel (I := I) (M := M) β,
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ chartCutoffSupport (I := I) (M := M) β,
       ‖euclidPartial (E := E) k
         (chartPushedRaw I β
           ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y‖ ≤ C :=
-  exists_bound_on_chartPouKernel (I := I) (M := M) β
+  exists_bound_on_chartCutoffSupport (I := I) (M := M) β
     (contDiffOn_euclidPartial_chartPushedRaw_chartAtlasPOU (I := I) (M := M) β k)
 
 private def crossMultiplier
     (β : M) (k : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
-  Set.indicator (chartPouKernel (I := I) (M := M) β)
+  Set.indicator (chartCutoffSupport (I := I) (M := M) β)
     (euclidPartial (E := E) k
       (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)))
 
@@ -151,10 +157,10 @@ private lemma crossMultiplier_eq
         (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y := by
   classical
   unfold crossMultiplier
-  by_cases hy : y ∈ chartPouKernel (I := I) (M := M) β
+  by_cases hy : y ∈ chartCutoffSupport (I := I) (M := M) β
   · rw [Set.indicator_of_mem hy]
   · rw [Set.indicator_of_notMem hy]
-    exact (euclidPartial_chartPushedRaw_chartAtlasPOU_eq_zero_off_chartPouKernel
+    exact (euclidPartial_chartPushedRaw_chartAtlasPOU_eq_zero_off_chartCutoffSupport
       (I := I) (M := M) β k hy).symm
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
@@ -167,7 +173,7 @@ private lemma exists_bound_crossMultiplier
     exists_bound_euclidPartial_chartPushedRaw_chartAtlasPOU (I := I) (M := M) β k
   refine ⟨C, hC0, fun y => ?_⟩
   unfold crossMultiplier
-  by_cases hy : y ∈ chartPouKernel (I := I) (M := M) β
+  by_cases hy : y ∈ chartCutoffSupport (I := I) (M := M) β
   · rw [Set.indicator_of_mem hy]; exact hC y hy
   · rw [Set.indicator_of_notMem hy, norm_zero]; exact hC0
 
@@ -196,7 +202,7 @@ private lemma crossMultiplier_mul_chartPushedRaw_eq_cutoffComponent
       cutoffComponentEuclid (I := I) (M := M) g r s S β Idx Jdx y := by
   classical
   set b : M := (extChartAt I β).symm ((toEuclidean (E := E)).symm y) with hb_def
-  by_cases hker : y ∈ chartPouKernel (I := I) (M := M) β
+  by_cases hker : y ∈ chartCutoffSupport (I := I) (M := M) β
   · have hb_support : b ∈ tsupport
         (fun x : M => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) := by
       obtain ⟨e, ⟨z, hz_support, hz_eq⟩, he_eq⟩ := hker
@@ -220,7 +226,7 @@ private lemma crossMultiplier_mul_chartPushedRaw_eq_cutoffComponent
       unfold cutoffComponentScalar
       rw [← hb_def, hcut_one, one_mul]
     rw [hcomp_eq]
-  · rw [euclidPartial_chartPushedRaw_chartAtlasPOU_eq_zero_off_chartPouKernel
+  · rw [euclidPartial_chartPushedRaw_chartAtlasPOU_eq_zero_off_chartCutoffSupport
       (I := I) (M := M) β k hker, zero_mul, zero_mul]
 
 omit [CompactSpace M] in

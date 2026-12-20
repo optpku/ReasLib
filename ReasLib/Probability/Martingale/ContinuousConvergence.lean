@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -782,7 +783,7 @@ private theorem lowerCrossingValue_le_of_ltNNReal
   have hs_exists : ∃ j ∈ Set.Icc (upperCrossingTime a b X T k ω) T, X j ω ∈ Set.Iic a := by
     by_contra hs_exists
     have hEq : lowerCrossingTime a b X T k ω = T := by
-      rw [lowerCrossingTime, hittingBtwn, if_neg hs_exists]
+      rw [lowerCrossingTime, hittingBtwn, ite_eq_right hs_exists]
     exact hk.ne hEq
   have hs_nonempty : s.Nonempty := by
     rcases hs_exists with ⟨j, hjIcc, hjmem⟩
@@ -792,7 +793,7 @@ private theorem lowerCrossingValue_le_of_ltNNReal
     exact bddBelow_Icc.inter_of_left
   have hs_eq :
       lowerCrossingTime a b X T k ω = sInf s := by
-    rw [lowerCrossingTime, hittingBtwn, if_pos hs_exists]
+    rw [lowerCrossingTime, hittingBtwn, ite_eq_left hs_exists]
   have hs_closure : lowerCrossingTime a b X T k ω ∈ closure s := by
     rw [hs_eq]
     exact csInf_mem_closure hs_nonempty hs_bddBelow
@@ -825,7 +826,7 @@ private theorem upperCrossingValue_ge_of_ltNNReal
   have hs_exists : ∃ j ∈ Set.Icc (lowerCrossingTime a b X T k ω) T, X j ω ∈ Set.Ici b := by
     by_contra hs_exists
     have hEq : upperCrossingTime a b X T (k + 1) ω = T := by
-      rw [upperCrossingTime_succ_eq, hittingBtwn, if_neg hs_exists]
+      rw [upperCrossingTime_succ_eq, hittingBtwn, ite_eq_right hs_exists]
     exact hk.ne hEq
   have hs_nonempty : s.Nonempty := by
     rcases hs_exists with ⟨j, hjIcc, hjmem⟩
@@ -835,7 +836,7 @@ private theorem upperCrossingValue_ge_of_ltNNReal
     exact bddBelow_Icc.inter_of_left
   have hs_eq :
       upperCrossingTime a b X T (k + 1) ω = sInf s := by
-    rw [upperCrossingTime_succ_eq, hittingBtwn, if_pos hs_exists]
+    rw [upperCrossingTime_succ_eq, hittingBtwn, ite_eq_left hs_exists]
   have hs_closure : upperCrossingTime a b X T (k + 1) ω ∈ closure s := by
     rw [hs_eq]
     exact csInf_mem_closure hs_nonempty hs_bddBelow

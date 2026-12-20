@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/DetectorBurst.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorReferenceBounds
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.DetectorSchedule
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.ScalarTimeWindow
@@ -25,7 +30,7 @@ theorem detectorReference_periodic {V : ℝ → Plane → Plane}
 theorem detectorReference_initial (Ψ : ℝ → ℝ → Plane → Plane) (C L n : ℕ) (x : Plane) :
     detectorReference Ψ C L n (2 * ((n : ℝ) + 1)) x = 0 := by
   simp only [detectorReference, detectorInjectionFraction, sub_self, zero_div]
-  rw [smoothRamp_before (by norm_num : (0 : ℝ) < 1) le_rfl, zero_mul]
+  rw [Real.smoothStep.eq_zero (by norm_num : (0 : ℝ) < 1) le_rfl, zero_mul]
 
 theorem detectorReference_solution {V : ℝ → Plane → Plane}
     {Ψ : ℝ → ℝ → Plane → Plane} (hΨ : IsPlanarTransition V Ψ)

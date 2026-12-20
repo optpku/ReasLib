@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.EMetricSpace.LocalLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Approximation.BallImage
@@ -97,8 +103,8 @@ theorem PartialDiffeomorphMetricApproximation.lipschitzOnWith_symm_comp
     rw [hcoe]
     exact hbound'
   have hLip : LipschitzOnWith (L * C) ((Φ.symm : N → M) ∘ gamma) (Icc a b) := by
-    apply DifferentialGeometry.Topology.lipschitzOnWith_comp_of_locally_lipschitzOn
-      (f := (Φ.symm : N → M)) (gamma := gamma) (a := a) (b := b) (C := C) (L := L) hgamma
+    apply LipschitzOnWith.comp_of_locally_lipschitzOn
+      (f := (Φ.symm : N → M)) (γ := gamma) (a := a) (b := b) (C := C) (L := L) hgamma
     rintro x ⟨s, hs, rfl⟩
     exact hlocal (gamma s) (hmem hs)
   refine ⟨?_, ?_, ?_⟩

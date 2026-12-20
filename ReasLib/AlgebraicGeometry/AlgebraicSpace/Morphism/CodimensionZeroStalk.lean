@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,16 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteComponents
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.SpecStalk
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.RelationFiniteFibre
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.WeaklyAssociatedPoints
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import ReasLib.RingTheory.Ideal.AssociatedPrime.Weak
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Noetherian
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.SmallEtaleFiber
+public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
+public import ReasLib.CategoryTheory.Sites.Point.Construction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Stalk
 
 /-! # Pointed open scheme charts and their stalk spectra -/
 

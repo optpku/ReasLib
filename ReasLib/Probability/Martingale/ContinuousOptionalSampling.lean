@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -824,7 +825,7 @@ private lemma isStoppingTime_piecewise_of_mem_measurableSpace
     have hEq :
         A ∩ {ω | τ ω ≤ t} = (A ∩ {ω | σ ω ≤ t}) ∩ {ω | τ ω ≤ t} := by
       ext ω
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq]
       constructor
       · intro hω
         exact ⟨⟨hω.1, (hστ ω).trans hω.2⟩, hω.2⟩
@@ -839,7 +840,7 @@ private lemma isStoppingTime_piecewise_of_mem_measurableSpace
     have hEq :
         Aᶜ ∩ {ω | σ ω ≤ t} = {ω | σ ω ≤ t} \ (A ∩ {ω | σ ω ≤ t}) := by
       ext ω
-      simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_diff]
+      simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_ofPred_eq, Set.mem_sdiff]
       constructor
       · intro hω
         exact ⟨hω.2, fun hAω ↦ hω.1 hAω.1⟩
@@ -2385,7 +2386,7 @@ private theorem optionalSampling_finite_of_integrableStoppedValues
           MeasurableSet {ω | (σ ω : ENNReal) ≤ (n : ENNReal) ∧ (n : ENNReal) < (τ ω : ENNReal)} := by
       intro n
       have hTauGt : MeasurableSet {ω | (n : ENNReal) < (τ ω : ENNReal)} := by
-        simpa [Set.compl_setOf, not_le] using
+        simpa [Set.compl_ofPred, not_le] using
           ((hτ.measurableSpace_le _ (hτ.measurableSet_le' n)).compl : MeasurableSet {ω |
             ¬ (τ ω : ENNReal) ≤ (n : ENNReal)})
       exact
@@ -2908,7 +2909,7 @@ theorem Supermartingale.stoppedProcess_rightContinuous :
     let B₂ : Set Ω := A ∩ {ω | (s : ENNReal) < τ ω}
     have hA_meas : MeasurableSet A := (ℱ.le s) _ hA
     have hTauGt_fs : MeasurableSet[ℱ s] {ω | (s : ENNReal) < τ ω} := by
-      simpa [Set.compl_setOf, not_le] using (hτ s).compl
+      simpa [Set.compl_ofPred, not_le] using (hτ s).compl
     have hTauGt : MeasurableSet {ω | (s : ENNReal) < τ ω} := (ℱ.le s) _ hTauGt_fs
     have hB₁_meas : MeasurableSet B₁ := hA_meas.inter ((ℱ.le s) _ (hτ s))
     have hB₂_meas : MeasurableSet B₂ := hA_meas.inter hTauGt

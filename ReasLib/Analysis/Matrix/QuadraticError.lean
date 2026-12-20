@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, ReasBook, Chenyi Li, Wanli Ma, Zichen Wang, Yifan Bai
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -90,7 +92,7 @@ theorem gap_eq_energy_of_minimizer
   -- First-order optimality at the minimizer kills the linear term in the quadratic expansion.
   have hGradZero : gradient (quadraticObjective G b c) xStar = 0 := by
     exact gradient_eq_zero_of_isLocalMinOn
-      Set.univ (quadraticObjective G b c) xStar isOpen_univ (by simp) hDiff hMin.localize
+      Set.univ (quadraticObjective G b c) xStar isOpen_univ (by simp) hDiff hMin.isLocalMinOn
   -- Expand around `xStar`; the remaining quadratic remainder is exactly the energy.
   have hExpand :
       quadraticObjective G b c x =
@@ -119,7 +121,7 @@ theorem gradient_eq_displacement_of_minimizer
   -- First-order optimality makes the gradient vanish at the minimizer.
   have hGradZero : gradient (quadraticObjective G b c) xStar = 0 := by
     exact gradient_eq_zero_of_isLocalMinOn
-      Set.univ (quadraticObjective G b c) xStar isOpen_univ (by simp) hDiff hMin.localize
+      Set.univ (quadraticObjective G b c) xStar isOpen_univ (by simp) hDiff hMin.isLocalMinOn
   have hAtStar :
       Matrix.toEuclideanLin G xStar + b = 0 := by
     simpa [gradient_quadraticObjective G b c hGsymm xStar] using hGradZero

@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.Character.LaurentAlternants
 import ReasLib.RepresentationTheory.GLn.SchurModule.SchurOrthogonality
 
@@ -108,7 +113,7 @@ lemma Orbital.exists_conj_diagTorusK : ∃ y x, y * diagTorusK x * y⁻¹ =
 
 open ComplexConjugate GlModule InnerProductSpace MeasureTheory Norms.L2Operator
 
-attribute [local simp] IsKHighest inner_sub_left mul_assoc ne_of_gt rep_apply_apply
+attribute [local simp] IsKHighest inner_sub_left mul_assoc ne_of_gt MonoidHom.apply_apply_eq_mul
 
 variable {n : Type} [Fintype n] {ε : _} {ν : @HCParam n ε} {A} {l : HCParam ε}
 
@@ -143,9 +148,9 @@ lemma Orbital.exists_kType_multiplicity [Nonempty n] [hg : l.HasLargeGap A] (hν
   -- x| ^ 2`
   have key x := by
     let T := innerSL ℂ (hg.toL2 dsGenerator) ∘L rightRegularL2 x
-    let φ := strongIntegral (haarK ε) fun k ↦ conj (weightMinors ν k) • T ∘L rightRegularL2 k
+    let φ := ContinuousLinearMap.strongIntegral (haarK ε) fun k ↦ conj (weightMinors ν k) • T ∘L rightRegularL2 k
     have F : ∀ w, φ w = _ :=
-      strongIntegral_apply _ _ fun _ ↦ by simpa using integrable_of_compactSpace
+      ContinuousLinearMap.strongIntegral_apply _ _ fun _ ↦ by simpa using integrable_of_compactSpace
     let z t := ((φ.1 ∘ₗ hg.toL2).domRestrict (W t)).adjoint 1
     have H {s t y} hy (o : s ≤ t) : ⟪(z t).1, y⟫_ℂ = φ (hg.toL2 y) :=
       (LinearMap.adjoint_inner_left _ (⟨y, filtration_mono o hy⟩ : W t) 1).trans (by simp)

@@ -2,12 +2,56 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LinearSheafHom
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NormalizedKummerTrace
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.SiteExtComparison
+public import ReasLib.Algebra.Category.CommRingCat.ULift
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Picard
+public import ReasLib.CategoryTheory.Sites.Torsor.Cohomology
+public import ReasLib.AlgebraicGeometry.GroupScheme.Subgroup.Factorization
+public import Mathlib.AlgebraicGeometry.Geometrically.Irreducible
+public import Mathlib.Algebra.Homology.EulerCharacteristic
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.Algebra.Homology.DerivedCategory.ResidueField.MinimalFreeModel
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Perfect.LocallyFree
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Perfect.Local
+public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
+public import ReasLib.CategoryTheory.Adjunction.BaseChange
+public import ReasLib.AlgebraicGeometry.Scheme.TorIndependence
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.CohomologyBaseChange.Comparison
+public import ReasLib.Algebra.Homology.CochainComplex.Determinant.CanonicalElement
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Subcategory
+public import ReasLib.RingTheory.PicardGroup.Invertible
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.RelativeRestriction
+public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded.Refinement
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.FullSubcategory.Comparison
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Comparison.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.FixedBound
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Horseshoe
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Cochain
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Support.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
+public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.ToUnbounded
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PseudoCoherent
+public import ReasLib.RingTheory.RingHom.Perfect.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Derived
+public import ReasLib.AlgebraicGeometry.Scheme.Module.FinitePresentation
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.BaseField
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
+public import ReasLib.CategoryTheory.RepresentablePresheaf
+public import ReasLib.CategoryTheory.Functor.Lift.AddCommGrp
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.Sheafification
 public import Mathlib.Algebra.Module.ZMod
 public import Mathlib.Algebra.Ring.ULift
 

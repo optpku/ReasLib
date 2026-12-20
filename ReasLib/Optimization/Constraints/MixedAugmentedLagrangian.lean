@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -89,7 +90,7 @@ theorem augmentedLagrangian_eq_of_eqCount_eq
   apply Finset.sum_congr rfl
   intro i _
   have hi : i.1 < problem.eqCount := by simpa only [hEq] using i.isLt
-  rw [if_pos hi]
+  rw [ite_eq_left hi]
 
 /-- The multiplier update subtracts σᵢ cᵢ(x) from λᵢ in every coordinate and takes the
 maximum with zero on inequality coordinates. -/
@@ -109,7 +110,7 @@ theorem multiplierUpdate_apply_of_lt_eqCount
     (problem : MixedConstraintProblem n m) (lam σ : EuclideanSpace ℝ (Fin m))
     (x : EuclideanSpace ℝ (Fin n)) (i : Fin m) (hi : i.1 < problem.eqCount) :
     problem.multiplierUpdate lam σ x i = lam i - σ i * problem.constraint i x := by
-  rw [multiplierUpdate, PiLp.toLp_apply, if_pos hi]
+  rw [multiplierUpdate, PiLp.toLp_apply, ite_eq_left hi]
 
 /-- On an inequality coordinate, the multiplier update takes the maximum of the
 unprojected update `lam i - σ i * problem.constraint i x` and zero. -/
@@ -118,7 +119,7 @@ theorem multiplierUpdate_apply_of_eqCount_le
     (x : EuclideanSpace ℝ (Fin n)) (i : Fin m) (hi : problem.eqCount ≤ i.1) :
     problem.multiplierUpdate lam σ x i =
       max (lam i - σ i * problem.constraint i x) 0 := by
-  rw [multiplierUpdate, PiLp.toLp_apply, if_neg (not_lt_of_ge hi)]
+  rw [multiplierUpdate, PiLp.toLp_apply, ite_eq_right (not_lt_of_ge hi)]
 
 /-- When every constraint is an equality, each multiplier update subtracts the penalty
 times the constraint value from the corresponding current multiplier. -/
@@ -246,7 +247,7 @@ theorem slackNonnegative_iff
     (problem : MixedConstraintProblem n m) (lam σ : EuclideanSpace ℝ (Fin m))
     (x : EuclideanSpace ℝ (Fin n)) (i : Fin m) (hi : i.1 < problem.eqCount) :
     problem.optimalSlack lam σ x i = 0 := by
-  rw [MixedConstraintProblem.optimalSlack, PiLp.toLp_apply, if_pos hi]
+  rw [MixedConstraintProblem.optimalSlack, PiLp.toLp_apply, ite_eq_left hi]
 
 /-- On an inequality-block coordinate, the canonical slack choice is
 `max (cᵢ(x) - λᵢ / σᵢ) 0`. -/
@@ -255,7 +256,7 @@ theorem slackNonnegative_iff
     (x : EuclideanSpace ℝ (Fin n)) (i : Fin m) (hi : problem.eqCount ≤ i.1) :
     problem.optimalSlack lam σ x i =
       max (problem.constraint i x - lam i / σ i) 0 := by
-  rw [MixedConstraintProblem.optimalSlack, PiLp.toLp_apply, if_neg (not_lt_of_ge hi)]
+  rw [MixedConstraintProblem.optimalSlack, PiLp.toLp_apply, ite_eq_right (not_lt_of_ge hi)]
 
 /-- The canonical slack choice is nonnegative on the inequality block. -/
 theorem optimalSlack_nonneg
@@ -302,7 +303,7 @@ private lemma piecewise_augmented_term_le_slack_term
             (-(lam) * c + (1 / 2 : ℝ) * σ * c ^ (2 : ℕ)) =
           y * (lam - σ * c) + (1 / 2 : ℝ) * σ * y ^ (2 : ℕ) := by
       ring
-    rw [if_pos hcase]
+    rw [ite_eq_left hcase]
     nlinarith [hdiff, hidentity]
   · -- In the inactive branch, the piecewise value is the minimum of the slack quadratic.
     let diff : ℝ :=
@@ -319,7 +320,7 @@ private lemma piecewise_augmented_term_le_slack_term
         rw [hidentity]
         exact hsquare
       exact nonneg_of_mul_nonneg_right hscaled (by positivity)
-    rw [if_neg hcase]
+    rw [ite_eq_right hcase]
     dsimp [diff] at hdiff
     linarith
 
@@ -337,13 +338,13 @@ private lemma piecewise_augmented_term_eq_optimal_slack_term
   · -- When `c < λ / σ`, the optimal slack is `0`, so the mixed quadratic branch is unchanged.
     have hmax : max (c - lam / σ) 0 = 0 := by
       exact max_eq_right (le_of_lt (sub_lt_zero.mpr hcase))
-    rw [hmax, if_pos hcase]
+    rw [hmax, ite_eq_left hcase]
     ring
   · -- When `c ≥ λ / σ`, the optimal slack forces `c - y = λ / σ`, yielding the constant branch.
     have hσ0 : σ ≠ 0 := ne_of_gt hσ
     have hmax : max (c - lam / σ) 0 = c - lam / σ := by
       exact max_eq_left (sub_nonneg.mpr (le_of_not_gt hcase))
-    rw [hmax, if_neg hcase]
+    rw [hmax, ite_eq_right hcase]
     field_simp [hσ0]
     ring
 
@@ -430,7 +431,7 @@ theorem slackAugmentedLagrangian_optimalSlack_eq_augmentedLagrangian
     simp [hi]
   · -- Inequality coordinates match once the canonical slack is rewritten explicitly.
     have hineq : problem.eqCount ≤ i.1 := Nat.le_of_not_gt hi
-    rw [if_neg hi, if_neg hi]
+    rw [ite_eq_right hi, ite_eq_right hi]
     exact optimal_slack_inequality_summand_eq problem lam σ hσ x i hineq
 
 end ReasLib.Optimization.Constraints.MixedConstraintProblem

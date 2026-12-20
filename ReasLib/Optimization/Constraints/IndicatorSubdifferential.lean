@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -97,8 +98,8 @@ theorem subgradientInequalitySet_eq_sum
     apply Finset.sum_congr rfl
     intro i _
     by_cases hi : y ∈ C i
-    · rw [extendedIndicator_of_mem hi, if_pos hi]
-    · rw [extendedIndicator_of_not_mem hi, if_neg hi]
+    · rw [extendedIndicator_of_mem hi, ite_eq_left hi]
+    · rw [extendedIndicator_of_not_mem hi, ite_eq_right hi]
   have hdom :
       effective_domain (fun y => (f₀ y : EReal)) = Set.univ := by
     ext y

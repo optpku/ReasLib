@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousRegularityBridge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousEuclideanCoordinates
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.SourceCoefficients
@@ -97,8 +103,8 @@ def homogeneousCoordinatesOfHomogeneouslyRegularMetric
 
 theorem nonempty_homogeneousCoordinates_of_euclideanMetric :
     Nonempty (HomogeneousCoordinates (I := 𝓘(ℝ, plateauCoordinateSpace))
-      (Q := plateauCoordinateSpace) (euclideanMetric plateauCoordinateSpace) 3) :=
-  ⟨homogeneousCoordinatesOfHomogeneouslyRegularMetric (euclideanMetric plateauCoordinateSpace)
+      (Q := plateauCoordinateSpace) (DifferentialGeometry.euclideanMetric (E := plateauCoordinateSpace)) 3) :=
+  ⟨homogeneousCoordinatesOfHomogeneouslyRegularMetric (DifferentialGeometry.euclideanMetric (E := plateauCoordinateSpace))
     homogeneouslyRegularMetric_euclideanMetric⟩
 
 end DifferentialGeometry.Geometry

@@ -2,19 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Yoneda
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation.FiniteType
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Proper.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoids
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Spaces.Groupoids
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Spaces.Over
 
 /-!

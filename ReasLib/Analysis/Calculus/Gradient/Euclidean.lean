@@ -2,13 +2,17 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.WithLp
+import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import ReasLib.Analysis.Normed.Group.Square
 
 /-!
 # Gradients in the standard Euclidean basis
@@ -50,6 +54,40 @@ theorem gradient_apply_eq_fderiv_single [DecidableEq ι]
     gradient J f i = inner ℝ (gradient J f) (EuclideanSpace.single i (1 : ℝ)) := by
       simpa using (EuclideanSpace.inner_single_right i (1 : ℝ) (gradient J f)).symm
     _ = fderiv ℝ J f (EuclideanSpace.single i (1 : ℝ)) := inner_gradient_left
+
+/-- Riesz duality identifies the gradient norm with the operator norm of the
+derivative, including at points where both have the default value zero. -/
+theorem norm_gradient_eq_norm_fderiv {𝕜 H : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H] (u : H → 𝕜) (x : H) :
+    ‖gradient u x‖ = ‖fderiv 𝕜 u x‖ :=
+  (InnerProductSpace.toDual 𝕜 H).symm.norm_map _
+
+theorem tsupport_gradient_subset {𝕜 H : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H] {u : H → 𝕜} :
+    tsupport (gradient u) ⊆ tsupport u := by
+  apply closure_minimal _ (isClosed_tsupport _)
+  refine Function.support_subset_iff'.mpr fun x hx => ?_
+  rw [← norm_eq_zero, norm_gradient_eq_norm_fderiv, fderiv_of_notMem_tsupport 𝕜 hx, norm_zero]
+
+/-- Recover the entire gradient from the coordinate derivatives. -/
+theorem gradient_eq_toLp_fderiv_single [DecidableEq ι] (u : EuclideanSpace ℝ ι → ℝ) :
+    gradient u = fun x => WithLp.toLp 2 fun i => fderiv ℝ u x (single i 1) := by
+  ext x i
+  exact gradient_apply_eq_fderiv_single u x i
+
+/-- Bound a vector given by the coordinate product rule. No differentiability
+assumption is needed once the coordinate identities are known. -/
+theorem norm_sq_le_of_apply_eq_mul_add_fderiv [DecidableEq ι]
+    {G v x : EuclideanSpace ℝ ι} {a b c : ℝ} {η : EuclideanSpace ℝ ι → ℝ}
+    (h : ∀ i, G i = a * b * v i + fderiv ℝ η x (single i 1) * c) :
+    ‖G‖ ^ 2 ≤ 2 * (a ^ 2 * b ^ 2 * ‖v‖ ^ 2) + 2 * (‖fderiv ℝ η x‖ ^ 2 * c ^ 2) := by
+  have he : G = (a * b) • v + c • gradient η x := by
+    ext i
+    rw [h, PiLp.add_apply, PiLp.smul_apply, PiLp.smul_apply,
+      gradient_apply_eq_fderiv_single, smul_eq_mul, smul_eq_mul, mul_comm c]
+  rw [he, ← mul_pow, mul_comm (‖fderiv ℝ η x‖ ^ 2), ← norm_gradient_eq_norm_fderiv]
+  exact norm_smul_add_smul_sq_le _ _ _ _
+
 
 namespace EuclideanSpace
 

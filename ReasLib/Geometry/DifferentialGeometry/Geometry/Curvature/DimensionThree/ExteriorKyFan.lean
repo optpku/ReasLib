@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.LowerKyFan
 
@@ -71,8 +77,8 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_lowerKyFanSum_one
     rw [← A.toLinearMap.charpoly_toMatrix B.toBasis, hmatrix]
     exact (Matrix.charpoly_toLin Rmat (PiLp.basisFun 2 ℝ (Fin 3))).symm
   change hA.lowerKyFanSum 1 = _
-  rw [hA.lowerKyFanSum_one_eq_iInf_rayleighQuotient,
-    hA.iInf_rayleighQuotient_eq_eigenvalues_last hdA, heigen]
+  rw [hA.lowerKyFanSum_one_eq_rayleighInf,
+    hA.rayleighInf_eq_last hdA, heigen]
   exact traceNormalizedCurvatureOperatorMatrixAt_least_eigenvalue g x b' horth C
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

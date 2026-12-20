@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,9 @@ public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.Basic.Finite.Defs
 public import ReasLib.RingTheory.Topology.Adic.Complete
 public import ReasLib.RingTheory.Topology.CountablyIndexed
-public import ReasLib.RingTheory.Topology.WeakIdealCompletion.Properties
+public import ReasLib.RingTheory.Topology.WeakIdealCompletion
+public import ReasLib.RingTheory.Topology.Adic.Weakly
+public import Mathlib.RingTheory.Noetherian.Defs
 
 /-!
 # Adic rings with a finitely generated ideal of definition

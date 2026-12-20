@@ -2,17 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Correspondence.Tensor
-public import ReasLib.AlgebraicGeometry.Correspondence.Graph
-public import ReasLib.AlgebraicGeometry.Correspondence.Transpose
-public import ReasLib.AlgebraicGeometry.CycleGroup.Fundamental
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.QuasiProjective
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Separated.Product
+public import ReasLib.AlgebraicGeometry.Correspondence.Chow
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Graph
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Ample.Relative
+public import ReasLib.CategoryTheory.MorphismProperty.Over
 
 /-!
 # Degrees for graph and transpose evaluation

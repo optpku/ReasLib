@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -29,7 +36,7 @@ namespace CategoryTheory
 namespace HomologicalComplex.Filtered
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
-variable (K : HomologicalComplex (DecreasingFilteredObject C) (ComplexShape.refl PUnit.{1}))
+variable (K : HomologicalComplex (FilteredObject C ℤᵒᵖ) (ComplexShape.refl PUnit.{1}))
 
 /-- The distinguished filtered endomorphism of a filtered differential object. -/
 @[stacks 012C "filtered differential"]
@@ -40,12 +47,12 @@ namespace Homology.Representative
 
 /-- The intrinsic cycle representative `Homology.Representative.cycle K p`. -/
 @[stacks 012I "intrinsic homology cycle representative"]
-abbrev cycle (p : ℤ) : Subobject ((K.X PUnit.unit).obj) :=
+abbrev cycle (p : ℤ) : Subobject ((K.X PUnit.unit).X) :=
   (differential K).kernelRepresentative p
 
 /-- The intrinsic boundary representative `Homology.Representative.boundary K p`. -/
 @[stacks 012I "intrinsic homology boundary representative"]
-abbrev boundary (p : ℤ) : Subobject ((K.X PUnit.unit).obj) :=
+abbrev boundary (p : ℤ) : Subobject ((K.X PUnit.unit).X) :=
   (differential K).imageRepresentative p
 
 end Homology.Representative
@@ -59,13 +66,13 @@ namespace LimitPage.Representative
 /-- The eventual cycle representative obtained as the infimum of finite cycle stages. -/
 @[stacks 012J "eventual cycle representative"]
 noncomputable abbrev cycle [HasWidePullbacks.{v} C] (p : ℤ) :
-    Subobject ((K.X PUnit.unit).obj) :=
+    Subobject ((K.X PUnit.unit).X) :=
   (differential K).eventualCycleRepresentative p
 
 /-- The eventual boundary representative obtained as the supremum of finite boundary stages. -/
 @[stacks 012J "eventual boundary representative"]
 noncomputable abbrev boundary [HasCoproducts.{v} C] (p : ℤ) :
-    Subobject ((K.X PUnit.unit).obj) :=
+    Subobject ((K.X PUnit.unit).X) :=
   (differential K).eventualBoundaryRepresentative p
 
 end LimitPage.Representative

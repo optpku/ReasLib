@@ -2,12 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Cohomology.DualityStage
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ProperDualizingComplex
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Shift
+public import ReasLib.CategoryTheory.DerivedCategory.Ext
+public import ReasLib.CategoryTheory.DerivedCategory.Ext.TStructure
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Dualizing.NewUpperShriek.Assignment
+public import ReasLib.AlgebraicGeometry.Scheme.FiniteTypeSeparatedOver.Base
+public import ReasLib.AlgebraicGeometry.Scheme.Compactification.UpperShriek.Composition
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import Mathlib.LinearAlgebra.PerfectPairing.Basic
+public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Functoriality
+public import ReasLib.CategoryTheory.Monoidal.Closed.Triangulated
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.DeligneSystem.ExtensionByZero
 public import ReasLib.Algebra.Category.ModuleCat.FiniteDual
 
 /-!
@@ -22,8 +34,8 @@ same ideal stages. Their pairings are the specified normalized proper pairings.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
-open RingedSpace.ModuleDerived.KFlat Scheme.Hom DerivedCategory.TStructure
-open Scheme.DerivedQCoh.ProperDualizingComplex Scheme.ModuleDerived.Cohomology
+open Scheme.Hom DerivedCategory.TStructure
+open Scheme.DerivedQCoh.ProperDualizingComplex
 open Scheme.Modules.IdealPowerComplex
 
 noncomputable section

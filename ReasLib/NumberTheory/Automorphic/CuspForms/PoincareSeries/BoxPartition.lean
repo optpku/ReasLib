@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.LinearAlgebra.Matrix.PartnerAlgebra
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.NearTerms
 
@@ -55,7 +60,7 @@ lemma liouville_gram [Fintype σ] [Fintype τ] [StablyUnram E] {Q : Matrix τ τ
     abs_norm_eq_prod_norm_sq, mul_pow, ← Finset.prod_pow, ← Finset.prod_mul_distrib]
   gcongr
   simpa [map_conjTranspose, RingHom.map_det, ← mul_pow, sq_le_sq] using
-    norm_det_sq_le_of_posSemidef ((fromBlocks_toBlocks
+    Matrix.PosSemidef.norm_det_sq_le_of_fromBlocks ((fromBlocks_toBlocks
     _).substr ((hQ _).posSemidef.conjTranspose_mul_mul_same ((a.fromCols b).map _)))
 
 /-- The matrix ½·diag(T,T) + N⁻¹·L*L on two copies of X₀⊕Ez, where L is `Filling.zFormPair` T and *
@@ -290,7 +295,7 @@ value at most r at every infinite place, then A has at most (1 + 2r)^(2|ι|m) el
 number of infinite places. -/
 lemma encard_integral_le [PlaceEmbedding E'] {r} (f : α → ι → E') (o : 0 ≤ r)
     (h : ∀ᵉ (a ∈ A) (i), IsIntegral ℤ (f a i) ∧ ∀ v, ‖Φ v (f a i)‖ ≤ r) (j : InjOn f A) :
-    A.encard ≤ ENNReal.ofReal ((1 + 2 * r) ^ (card ι * numInfPlaces E' * 2)) := by
+    A.encard ≤ ENNReal.ofReal ((1 + 2 * r) ^ (card ι * NumberField.numInfPlaces E' * 2)) := by
   grw [encard_le_of_separated (f := fun x (i, v) ↦ Φ v (f x i)) _root_.one_pos o fun _ a _ b ↦ by
     simpa [← not_lt, pi_norm_lt_iff] using (j a b ∘ funext ∘ forall_imp fun _ ↦ eq_of_sub_eq_zero ∘
       eq_zero_of_norm_Φ (by grind [IsIntegral.sub])).mt] <;> simp_all [pi_norm_le_iff_of_nonneg]
@@ -363,11 +368,11 @@ abbrev termElem (p : S.Classes × S.G E) := S.termPosition c p.1 p.2
 /-- For j ≤ ϱ+1 and γ, the absolute norm to ℚ of the leading minor D_j of Z(γ), divided by
 N^{2f} when j = ϱ+1. -/
 def minorNorm := |(Algebra.norm ℚ (leadingMinor (S.frameProducts γ₁) j) : ℝ)| / S.N ^
-  (2 * (j - 𝔰.ϱ) * numInfPlaces E)
+  (2 * (j - 𝔰.ϱ) * NumberField.numInfPlaces E)
 
 /-- The gauge 𝗀* = max(∏_v|𝗀(γ)|_v, N^f·`Filling.minorNorm` j γ)/(i(k)·i(k⁻¹)), where k = h_c⁻¹γh_c'
 and i = `Filling.xRowsIndex` j. -/
-def classGauge := (S.termDiscNorm γ ⊔ S.N ^ numInfPlaces E * S.minorNorm j γ) /
+def classGauge := (S.termDiscNorm γ ⊔ S.N ^ NumberField.numInfPlaces E * S.minorNorm j γ) /
   (S.xRowsIndex j (S.termPosition c c' γ) * S.xRowsIndex j (S.termPosition c c' γ)⁻¹)
 
 /-- γ is near (`Filling.IsNear`) and is the chosen representative of its double coset 𝖴⁰_c(g) γ

@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -87,57 +89,19 @@ rectangular diagonal matrix. -/
 theorem singularValues_rectangularDiagonal
     (x : Fin (min m n) → ℝ) (hx_nonneg : ∀ i, 0 ≤ x i) (hx_antitone : Antitone x) :
     singular_value_function (rectangularDiagonal (m := m) (n := n) x) = x := by
-  let y : Fin n → ℝ := fun j ↦ if h : j.1 < min m n then x ⟨j.1, h⟩ ^ 2 else 0
-  have hgram : (rectangularDiagonal (m := m) (n := n) x)ᴴ * rectangularDiagonal (m := m) (n := n) x = Matrix.diagonal y := by
-    -- The Gram matrix is diagonal with squared diagonal entries and a zero tail.
-    simpa [y] using rectangularDiagonal_gram (m := m) (n := n) x
-  have hy_antitone : Antitone y :=
-    squaredProfile_antitone (m := m) (n := n) x hx_nonneg hx_antitone
-  have hy_hermitian : (Matrix.diagonal y).IsHermitian := by
-    simp
-  have hdiag_eigs :
-      ((Matrix.isSymmetric_toEuclideanLin_iff).2 hy_hermitian).eigenvalues finrank_euclideanSpace =
-        fun j : Fin (Fintype.card (Fin n)) ↦ y (Fin.cast (by simp) j) := by
-    -- The ordered eigenvalues of the diagonal Gram matrix are exactly its diagonal entries.
-    simpa [Matrix.IsHermitian.eigenvalues₀] using
-      diagonal_eigenvalues_zero_indexed_of_antitone (n := n) y hy_antitone
+  let D := rectangularDiagonal (m := m) (n := n) x
+  let y : Fin n → ℝ := fun j => if h : j.val < min m n then x ⟨j, h⟩ ^ 2 else 0
+  have h : (isHermitian_conjTranspose_mul_self D).eigenvalues₀ =
+      fun j => y (Fin.cast (Fintype.card_fin n) j) := by
+    rw [(isHermitian_conjTranspose_mul_self D).eigenvalues₀_eq_of_charpoly_eq
+      (isHermitian_diagonal y) (congrArg Matrix.charpoly (rectangularDiagonal_gram x))]
+    exact Matrix.eigenvalues₀_diagonal_of_antitone (squaredProfile_antitone x hx_nonneg hx_antitone)
   ext i
-  have hi_n : (i : ℕ) < n := lt_of_lt_of_le i.2 (Nat.min_le_right _ _)
-  have hsquare : (singular_value_function (rectangularDiagonal (m := m) (n := n) x) i) ^ 2 = x i ^ 2 := by
-    have hgram' : (rectangularDiagonal (m := m) (n := n) x)ᵀ * rectangularDiagonal (m := m) (n := n) x = Matrix.diagonal y := by
-      simpa using hgram
-    have hcomp :
-        LinearMap.adjoint (Matrix.toEuclideanLin (rectangularDiagonal (m := m) (n := n) x)) ∘ₗ
-            Matrix.toEuclideanLin (rectangularDiagonal (m := m) (n := n) x) =
-          Matrix.toEuclideanLin (Matrix.diagonal y) := by
-      -- Translate the Gram matrix identity from matrices to Euclidean linear maps.
-      rw [show LinearMap.adjoint (Matrix.toEuclideanLin (rectangularDiagonal (m := m) (n := n) x)) =
-          Matrix.toEuclideanLin ((rectangularDiagonal (m := m) (n := n) x)ᴴ) by
-        simpa using
-          (Matrix.toEuclideanLin_conjTranspose_eq_adjoint (A := rectangularDiagonal (m := m) (n := n) x)).symm]
-      ext v j
-      simpa [Matrix.toLpLin_apply, Matrix.mulVec_mulVec, hgram'] using
-        congrArg (fun M : Matrix (Fin n) (Fin n) ℝ ↦ (M *ᵥ v.ofLp) j) hgram'
-    have hsq :
-        (Matrix.toEuclideanLin (rectangularDiagonal (m := m) (n := n) x)).singularValues i ^ 2 =
-          ((Matrix.isSymmetric_toEuclideanLin_iff).2 hy_hermitian).eigenvalues
-            finrank_euclideanSpace ⟨i.1, by simpa using hi_n⟩ := by
-      -- Singular values are the square roots of the ordered eigenvalues of the Gram operator.
-      simpa [hcomp] using
-        (LinearMap.sq_singularValues_of_lt
-          (T := Matrix.toEuclideanLin (rectangularDiagonal (m := m) (n := n) x))
-          (hn := finrank_euclideanSpace) (i := i.1) (by simpa using hi_n))
-    rw [singular_value_function_apply]
-    rw [hsq, hdiag_eigs]
-    have hyi : y ⟨i.1, by simpa using hi_n⟩ = x i ^ 2 := by
-      dsimp [y]
-      rw [ite_eq_left i.2]
-    simpa [hyi]
-  have hσ_nonneg : 0 ≤ singular_value_function (rectangularDiagonal (m := m) (n := n) x) i :=
-    singular_value_function_nonneg (rectangularDiagonal (m := m) (n := n) x) i
-  have hx_i_nonneg : 0 ≤ x i := hx_nonneg i
-  -- Nonnegative numbers with the same square are equal.
-  nlinarith
+  rw [← sq_eq_sq₀ (singular_value_function_nonneg D i) (hx_nonneg i)]
+  have hi : i.val < Fintype.card (Fin n) := by simpa using (Nat.lt_min.mp i.isLt).2
+  have hs := D.sq_singularValues_eq_gram_eigenvalues₀ ⟨i, hi⟩
+  rw [h] at hs
+  simpa [y, (Nat.lt_min.mp i.isLt).1, (Nat.lt_min.mp i.isLt).2, D] using hs
 
 end Matrix
 
@@ -174,259 +138,37 @@ lemma exists_orthogonal_svd
           rw [orthogonalRectangularDiagonal_apply,
             singular_value_diagonal_matrix_eq]
 
+/-- The finite profile is unchanged by independent orthogonal transformations. -/
+theorem singularValues_orthogonal_mul_mul {U : Matrix (Fin m) (Fin m) ℝ}
+    {V : Matrix (Fin n) (Fin n) ℝ} (Z : Matrix (Fin m) (Fin n) ℝ)
+    (hU : Uᵀ * U = 1) (hV : V * Vᵀ = 1) :
+    singular_value_function (U * Z * V) = singular_value_function Z := by
+  have h := Z.singularValues_mul_mul_of_unitary (U := U) (V := V)
+    (by simpa using hU) (by simpa using hV)
+  funext i
+  exact congrArg (fun f : ℕ →₀ ℝ => f i) h
+
 /-- The rectangular diagonal realization of a nonnegative antitone profile in any
 two orthogonal bases has that profile as its ordered singular values. -/
 lemma singularValues_orthogonalRectangularDiagonal
     (U : Matrix.orthogonalGroup (Fin m) ℝ) (V : Matrix.orthogonalGroup (Fin n) ℝ)
     (x : Fin (min m n) → ℝ) (hx_nonneg : ∀ i, 0 ≤ x i) (hx_antitone : Antitone x) :
     singular_value_function (orthogonalRectangularDiagonal U V x) = x := by
-  let y : Fin n → ℝ := fun j ↦ if h : j.1 < min m n then x ⟨j.1, h⟩ ^ 2 else 0
-  let Z : Matrix (Fin m) (Fin n) ℝ := orthogonalRectangularDiagonal U V x
-  let A : Matrix (Fin n) (Fin n) ℝ :=
-    (V : Matrix (Fin n) (Fin n) ℝ) *
-      (Matrix.diagonal y * ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ))
-  have hDx :
-      (rectangularDiagonal (m := m) (n := n) x)ᵀ * rectangularDiagonal (m := m) (n := n) x = Matrix.diagonal y := by
-    -- The rectangular diagonal Gram matrix is the diagonal matrix of squared entries.
-    simpa [y] using
-      rectangularDiagonal_gram (m := m) (n := n) x
-  have hU :
-      ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ) * (U : Matrix (Fin m) (Fin m) ℝ) = 1 :=
-    (Matrix.mem_orthogonalGroup_iff' (A := (U : Matrix (Fin m) (Fin m) ℝ)) (R := ℝ)).1 U.2
-  have hZgram :
-      Zᵀ * Z = A := by
-    -- Cancel the left orthogonal factor to compute the Gram matrix.
-    calc
-      Zᵀ * Z
-        = ((V : Matrix (Fin n) (Fin n) ℝ) * (rectangularDiagonal (m := m) (n := n) x)ᵀ *
-            ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)) *
-            ((U : Matrix (Fin m) (Fin m) ℝ) * rectangularDiagonal (m := m) (n := n) x *
-              ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ)) := by
-              simp [Z, orthogonalRectangularDiagonal_apply, Matrix.transpose_mul,
-                Matrix.mul_assoc]
-      _ = (V : Matrix (Fin n) (Fin n) ℝ) *
-            (((rectangularDiagonal (m := m) (n := n) x)ᵀ * ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)) *
-              ((U : Matrix (Fin m) (Fin m) ℝ) * rectangularDiagonal (m := m) (n := n) x)) *
-            ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) := by
-              simp [Matrix.mul_assoc]
-      _ = (V : Matrix (Fin n) (Fin n) ℝ) *
-            ((rectangularDiagonal (m := m) (n := n) x)ᵀ *
-              (((U : Matrix (Fin m) (Fin m) ℝ)ᵀ) *
-                ((U : Matrix (Fin m) (Fin m) ℝ) * rectangularDiagonal (m := m) (n := n) x))) *
-            ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) := by
-              simp [Matrix.mul_assoc]
-      _ = (V : Matrix (Fin n) (Fin n) ℝ) *
-            ((rectangularDiagonal (m := m) (n := n) x)ᵀ *
-              ((((U : Matrix (Fin m) (Fin m) ℝ)ᵀ) * (U : Matrix (Fin m) (Fin m) ℝ)) *
-                rectangularDiagonal (m := m) (n := n) x)) *
-            ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) := by
-              simp [Matrix.mul_assoc]
-      _ = (V : Matrix (Fin n) (Fin n) ℝ) *
-            (((rectangularDiagonal (m := m) (n := n) x)ᵀ * rectangularDiagonal (m := m) (n := n) x)) *
-            ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) := by
-              rw [hU]
-              simp [Matrix.mul_assoc]
-      _ = A := by
-              simp [A, hDx, Matrix.mul_assoc]
-  have hy_antitone : Antitone y :=
-    squaredProfile_antitone (m := m) (n := n) x hx_nonneg hx_antitone
-  have hA : A.IsHermitian := by
-    -- Orthogonal conjugation preserves symmetry of the diagonal Gram matrix.
-    rw [Matrix.IsHermitian]
-    simp [A, Matrix.transpose_mul, Matrix.mul_assoc]
-  have hD : (Matrix.diagonal y).IsHermitian := by
-    simp
-  have hchar : Matrix.charpoly A = Matrix.charpoly (Matrix.diagonal y) := by
-    -- The Gram matrix is orthogonally conjugate to the diagonal model.
-    have hV : ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) * (V : Matrix (Fin n) (Fin n) ℝ) = 1 :=
-      (Matrix.mem_orthogonalGroup_iff' (Fin n) ℝ).1 V.2
-    simpa [A, Matrix.mul_assoc] using
-      _root_.orthogonal_conjugate_diagonal_charpoly_eq y (V : Matrix (Fin n) (Fin n) ℝ)ᵀ
-        (by simpa using hV)
-  have hA_eigenvalues₀ :
-      hA.eigenvalues₀ = fun j : Fin (Fintype.card (Fin n)) ↦ y (Fin.cast (by simp) j) := by
-    have heig0 : hA.eigenvalues₀ = hD.eigenvalues₀ := by
-      -- The ordered Hermitian spectrum depends only on the characteristic polynomial.
-      simp_rw [← List.ofFn_inj, ← hA.sort_roots_charpoly_eq_eigenvalues₀,
-        ← hD.sort_roots_charpoly_eq_eigenvalues₀, hchar]
-    have hdiag :
-        hD.eigenvalues₀ = fun j : Fin (Fintype.card (Fin n)) ↦ y (Fin.cast (by simp) j) := by
-      simpa [Matrix.IsHermitian.eigenvalues₀] using
-        diagonal_eigenvalues_zero_indexed_of_antitone (n := n) y hy_antitone
-    exact heig0.trans hdiag
-  have hA_eigenvalues :
-      ((Matrix.isSymmetric_toEuclideanLin_iff).2 hA).eigenvalues finrank_euclideanSpace =
-        fun j : Fin (Fintype.card (Fin n)) ↦ y (Fin.cast (by simp) j) := by
-    -- Transfer the zero-indexed Hermitian eigenvalue description to the Euclidean-linear-map API.
-    simpa [Matrix.IsHermitian.eigenvalues₀] using hA_eigenvalues₀
-  ext i
-  have hi_n : (i : ℕ) < n := lt_of_lt_of_le i.2 (Nat.min_le_right _ _)
-  have hsquare : (singular_value_function Z i) ^ 2 = x i ^ 2 := by
-    have hcomp :
-        LinearMap.adjoint (Matrix.toEuclideanLin Z) ∘ₗ Matrix.toEuclideanLin Z =
-          Matrix.toEuclideanLin A := by
-      -- Translate the matrix Gram identity to the Euclidean linear map `Z.toEuclideanLin`.
-      rw [show LinearMap.adjoint (Matrix.toEuclideanLin Z) = Matrix.toEuclideanLin (Zᵀ) by
-        simpa using (Matrix.toEuclideanLin_conjTranspose_eq_adjoint (A := Z)).symm]
-      ext v j
-      simpa [Matrix.toLpLin_apply, Matrix.mulVec_mulVec, A] using
-        congrArg (fun M : Matrix (Fin n) (Fin n) ℝ ↦ (M *ᵥ v.ofLp) j) hZgram
-    have hsq :
-        (Matrix.toEuclideanLin Z).singularValues i ^ 2 =
-          ((Matrix.isSymmetric_toEuclideanLin_iff).2 hA).eigenvalues
-            finrank_euclideanSpace ⟨i.1, by simpa using hi_n⟩ := by
-      -- Singular values are square roots of the ordered Gram eigenvalues.
-      simpa [hcomp] using
-        (LinearMap.sq_singularValues_of_lt
-          (T := Matrix.toEuclideanLin Z)
-          (hn := finrank_euclideanSpace) (i := i.1) (by simpa using hi_n))
-    rw [singular_value_function_apply]
-    rw [hsq, hA_eigenvalues]
-    have hyi : y ⟨i.1, by simpa using hi_n⟩ = x i ^ 2 := by
-      dsimp [y]
-      rw [ite_eq_left i.2]
-    simpa [hyi]
-  have hσ_nonneg : 0 ≤ singular_value_function Z i := singular_value_function_nonneg Z i
-  have hx_i_nonneg : 0 ≤ x i := hx_nonneg i
-  -- Nonnegative numbers with the same square are equal.
-  nlinarith
+  rw [orthogonalRectangularDiagonal_apply, singularValues_orthogonal_mul_mul _
+    ((mem_orthogonalGroup_iff' _ _).mp U.2) (by
+      simpa using (mem_orthogonalGroup_iff' _ _).mp V.2)]
+  exact singularValues_rectangularDiagonal x hx_nonneg hx_antitone
 
-/-- If `Y` is realized from its ordered singular values in the bases `U` and `V`, the
-trace pairing with the realization of a nonnegative antitone profile `x` in the same bases
-is the dot product of `x` and the singular values of `Y`. -/
+/-- Pairing two rectangular diagonals in the same bases is the dot product
+of the profiles. The profiles may have arbitrary signs and order. -/
 lemma trace_orthogonalRectangularDiagonal_pair
-    (U : Matrix.orthogonalGroup (Fin m) ℝ) (V : Matrix.orthogonalGroup (Fin n) ℝ) (Y : Matrix (Fin m) (Fin n) ℝ)
-    (hY : Y = orthogonalRectangularDiagonal U V (singular_value_function Y))
-    (x : Fin (min m n) → ℝ) (hx_nonneg : ∀ i, 0 ≤ x i) (hx_antitone : Antitone x) :
-    Matrix.trace ((orthogonalRectangularDiagonal U V x)ᵀ * Y) =
-      dotProduct x (singular_value_function Y) := by
-  have hV :
-      ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) * (V : Matrix (Fin n) (Fin n) ℝ) = 1 :=
-    (Matrix.mem_orthogonalGroup_iff' (A := (V : Matrix (Fin n) (Fin n) ℝ)) (R := ℝ)).1 V.2
-  have hU :
-      ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ) * (U : Matrix (Fin m) (Fin m) ℝ) = 1 :=
-    (Matrix.mem_orthogonalGroup_iff' (A := (U : Matrix (Fin m) (Fin m) ℝ)) (R := ℝ)).1 U.2
-  have hxσ :
-      singular_value_function (rectangularDiagonal (m := m) (n := n) x) = x :=
-    singularValues_rectangularDiagonal (m := m) (n := n)
-      x hx_nonneg hx_antitone
-  have hσYdiag :
-      singular_value_function (rectangularDiagonal (m := m) (n := n) (singular_value_function Y)) =
-        singular_value_function Y := by
-    -- The singular values of the diagonal model of `σ(Y)` are exactly `σ(Y)` again.
-    exact singularValues_rectangularDiagonal (m := m) (n := n)
-      (singular_value_function Y) (singular_value_function_nonneg Y)
-      (singular_value_function_antitone Y)
-  have hDx :
-      singular_value_diagonal_matrix (rectangularDiagonal (m := m) (n := n) x) =
-        rectangularDiagonal (m := m) (n := n) x := by
-    -- Rewrite the imported singular-value diagonal through the already identified profile `x`.
-    simpa [hxσ] using
-      singular_value_diagonal_matrix_eq
-        (rectangularDiagonal (m := m) (n := n) x)
-  have hDY :
-      singular_value_diagonal_matrix (rectangularDiagonal (m := m) (n := n) (singular_value_function Y)) =
-        rectangularDiagonal (m := m) (n := n) (singular_value_function Y) := by
-    -- The same identification applies to the diagonal model of `σ(Y)`.
-    simpa [hσYdiag] using
-      singular_value_diagonal_matrix_eq
-        (rectangularDiagonal (m := m) (n := n) (singular_value_function Y))
-  have hdiag :
-      Matrix.trace
-          ((rectangularDiagonal (m := m) (n := n) x)ᵀ *
-            rectangularDiagonal (m := m) (n := n) (singular_value_function Y)) =
-        dotProduct x (singular_value_function Y) := by
-    -- The diagonal pairing is exactly the trace formula for singular-value diagonals.
-    calc
-      Matrix.trace
-          ((rectangularDiagonal (m := m) (n := n) x)ᵀ *
-            rectangularDiagonal (m := m) (n := n) (singular_value_function Y))
-        = Matrix.trace
-            ((singular_value_diagonal_matrix (rectangularDiagonal (m := m) (n := n) x))ᵀ *
-              singular_value_diagonal_matrix
-                (rectangularDiagonal (m := m) (n := n) (singular_value_function Y))) := by
-                  rw [hDx, hDY]
-      _ = dotProduct
-            (singular_value_function (rectangularDiagonal (m := m) (n := n) x))
-            (singular_value_function
-              (rectangularDiagonal (m := m) (n := n) (singular_value_function Y))) := by
-            exact trace_singular_value_diagonal_matrix_transpose_mul
-              (rectangularDiagonal (m := m) (n := n) x)
-              (rectangularDiagonal (m := m) (n := n) (singular_value_function Y))
-      _ = dotProduct x (singular_value_function Y) := by
-            rw [hxσ, hσYdiag]
-  have hprod :
-      ((orthogonalRectangularDiagonal U V x)ᵀ *
-          orthogonalRectangularDiagonal U V (singular_value_function Y)) =
-        (V : Matrix (Fin n) (Fin n) ℝ) *
-          (((rectangularDiagonal (m := m) (n := n) x)ᵀ) *
-            rectangularDiagonal (m := m) (n := n) (singular_value_function Y)) *
-          ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) := by
-    -- After transposing the left factor, the common orthogonal matrices cancel to the diagonal core.
-    calc
-      ((orthogonalRectangularDiagonal U V x)ᵀ *
-          orthogonalRectangularDiagonal U V (singular_value_function Y))
-        = ((V : Matrix (Fin n) (Fin n) ℝ) * (rectangularDiagonal (m := m) (n := n) x)ᵀ *
-            ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ)) *
-            ((U : Matrix (Fin m) (Fin m) ℝ) *
-              rectangularDiagonal (m := m) (n := n) (singular_value_function Y) *
-              ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ)) := by
-              simp [orthogonalRectangularDiagonal_apply, Matrix.transpose_mul,
-                Matrix.mul_assoc]
-      _ = (V : Matrix (Fin n) (Fin n) ℝ) *
-            ((rectangularDiagonal (m := m) (n := n) x)ᵀ *
-              (((U : Matrix (Fin m) (Fin m) ℝ)ᵀ) *
-                ((U : Matrix (Fin m) (Fin m) ℝ) *
-                  rectangularDiagonal (m := m) (n := n) (singular_value_function Y)))) *
-            ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) := by
-              simp [Matrix.mul_assoc]
-      _ = (V : Matrix (Fin n) (Fin n) ℝ) *
-            (((rectangularDiagonal (m := m) (n := n) x)ᵀ) *
-              rectangularDiagonal (m := m) (n := n) (singular_value_function Y)) *
-            ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) := by
-              rw [show
-                  ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ) *
-                      ((U : Matrix (Fin m) (Fin m) ℝ) *
-                        rectangularDiagonal (m := m) (n := n) (singular_value_function Y)) =
-                    (((U : Matrix (Fin m) (Fin m) ℝ)ᵀ) *
-                      (U : Matrix (Fin m) (Fin m) ℝ)) *
-                      rectangularDiagonal (m := m) (n := n) (singular_value_function Y) by
-                    simp [Matrix.mul_assoc]]
-              rw [hU]
-              simp [Matrix.mul_assoc]
-  -- Substitute the ordered singular-value decomposition of `Y`, then cycle the trace past `V`.
-  calc
-    Matrix.trace ((orthogonalRectangularDiagonal U V x)ᵀ * Y)
-      = Matrix.trace
-          ((orthogonalRectangularDiagonal U V x)ᵀ *
-            orthogonalRectangularDiagonal U V (singular_value_function Y)) := by
-              conv_lhs => rw [hY]
-    _ = Matrix.trace
-          ((V : Matrix (Fin n) (Fin n) ℝ) *
-            (((rectangularDiagonal (m := m) (n := n) x)ᵀ) *
-              rectangularDiagonal (m := m) (n := n) (singular_value_function Y)) *
-            ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ)) := by
-              rw [hprod]
-    _ = Matrix.trace
-          (((rectangularDiagonal (m := m) (n := n) x)ᵀ) *
-            rectangularDiagonal (m := m) (n := n) (singular_value_function Y)) := by
-          rw [show
-              (V : Matrix (Fin n) (Fin n) ℝ) *
-                  (((rectangularDiagonal (m := m) (n := n) x)ᵀ) *
-                    rectangularDiagonal (m := m) (n := n) (singular_value_function Y)) *
-                  ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) =
-                ((V : Matrix (Fin n) (Fin n) ℝ) *
-                    (((rectangularDiagonal (m := m) (n := n) x)ᵀ) *
-                      rectangularDiagonal (m := m) (n := n) (singular_value_function Y))) *
-                  ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) by
-                simp [Matrix.mul_assoc]]
-          rw [Matrix.trace_mul_cycle
-            (V : Matrix (Fin n) (Fin n) ℝ)
-            ((((rectangularDiagonal (m := m) (n := n) x)ᵀ) *
-              rectangularDiagonal (m := m) (n := n) (singular_value_function Y)))
-            ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ)]
-          simp [hV, Matrix.mul_assoc]
-    _ = dotProduct x (singular_value_function Y) := hdiag
+    (U : Matrix.orthogonalGroup (Fin m) ℝ) (V : Matrix.orthogonalGroup (Fin n) ℝ)
+    (x y : Fin (min m n) → ℝ) :
+    Matrix.trace ((orthogonalRectangularDiagonal U V x)ᵀ *
+      orthogonalRectangularDiagonal U V y) = dotProduct x y := by
+  rw [orthogonalRectangularDiagonal_apply, orthogonalRectangularDiagonal_apply,
+    trace_transpose_mul_of_orthogonal ((mem_orthogonalGroup_iff' _ _).mp U.2)
+      ((mem_orthogonalGroup_iff' _ _).mp V.2), trace_rectangularDiagonal_transpose_mul]
 
 /-- Extend the sign pattern by `1` outside the common diagonal block on
 the row index set. -/
@@ -845,14 +587,9 @@ theorem singularValues_orthogonal_transport
     (Z : Matrix (Fin m) (Fin n) ℝ) :
     singular_value_function ((U : Matrix (Fin m) (Fin m) ℝ)ᵀ * Z *
         (V : Matrix (Fin n) (Fin n) ℝ)) = singular_value_function Z := by
-  obtain ⟨U₁, V₁, hZ⟩ := exists_orthogonal_svd Z
-  rw [show (U : Matrix (Fin m) (Fin m) ℝ)ᵀ * Z * (V : Matrix (Fin n) (Fin n) ℝ) =
-      orthogonalRectangularDiagonal (U⁻¹ * U₁) (V⁻¹ * V₁) (singular_value_function Z) by
-    exact (congrArg (fun A ↦ (U : Matrix (Fin m) (Fin m) ℝ)ᵀ * A *
-      (V : Matrix (Fin n) (Fin n) ℝ)) hZ).trans
-        (orthogonalRectangularDiagonal_transport U U₁ V V₁ (singular_value_function Z))]
-  exact singularValues_orthogonalRectangularDiagonal _ _ _
-    (singular_value_function_nonneg Z) (singular_value_function_antitone Z)
+  exact singularValues_orthogonal_mul_mul Z
+    (by simpa using (mem_orthogonalGroup_iff _ _).mp U.2)
+    ((mem_orthogonalGroup_iff _ _).mp V.2)
 
 /-- The ordered singular values of an orthogonal rectangular diagonal realization are the
 decreasing rearrangement of the absolute values of its real profile. -/

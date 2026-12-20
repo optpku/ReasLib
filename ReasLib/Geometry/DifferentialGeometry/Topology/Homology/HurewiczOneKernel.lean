@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homology.HurewiczOneAbelianization
 
 noncomputable section
@@ -18,7 +24,7 @@ theorem mem_stdSimplex_fin_three {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc
   · simpa [Fin.sum_univ_three] using h
 
 theorem unitInterval_sub_nonneg (s : unitInterval) : 0 ≤ 1 - (s : ℝ) :=
-  _root_.unitInterval.one_minus_nonneg s
+  _root_.unitInterval.one_sub_nonneg s
 
 def simplexEdgePoint0 (s : unitInterval) : Convexity.StdSimplex ℝ (Fin 3) :=
   (Convexity.StdSimplex.coordinateEquiv ℝ (Fin 3)).symm

@@ -2,13 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat
-public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Equivalence.Cover
+public import Mathlib.Algebra.Homology.DerivedCategory.Fractions
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import Mathlib.CategoryTheory.Localization.Resolution
+public import Mathlib.CategoryTheory.ObjectProperty.InheritedFromHom
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.FullSubcategory
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

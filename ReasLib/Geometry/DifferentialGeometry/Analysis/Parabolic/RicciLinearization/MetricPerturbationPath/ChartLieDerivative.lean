@@ -1,12 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartRicciDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.LieDerivative.RemainderOrderSplit
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Set Function MeasureTheory Bundle
 open scoped Topology Manifold BigOperators ContDiff
@@ -41,7 +45,7 @@ theorem hasDerivAt_metricPerturbationPath_chartLieDeTurckComp (g₀ : SmoothRiem
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (x : M) (i j : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I x).target) {s₀ : ℝ}
-    (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :
+    (hs₀ : s₀ ∈ metricPerturbationPathDomain δ δ') :
     HasDerivAt
       (fun s : ℝ =>
         chartLieDeTurckComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j y)
@@ -64,79 +68,6 @@ theorem hasDerivAt_metricPerturbationPath_chartLieDeTurckComp (g₀ : SmoothRiem
   exact ((hjoint.comp s₀ ((contDiffAt_id).prodMk contDiffAt_const)).differentiableAt
     (by simp)).hasDerivAt
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma hasDerivAt_fderiv_comm_at' (Φ : ℝ × E → ℝ) (s₀ : ℝ) (y₀ : E) (v : E)
-    (hΦ : ContDiffAt ℝ ∞ Φ (s₀, y₀)) :
-    HasDerivAt
-      (fun s => fderiv ℝ (fun y => Φ (s, y)) y₀ v)
-      (fderiv ℝ (fun y => deriv (fun s => Φ (s, y)) s₀) y₀ v)
-      s₀ := by
-  have hΦ_dfderiv : ContDiffAt ℝ ∞ (fderiv ℝ Φ) (s₀, y₀) := hΦ.fderiv_right (by simp)
-  have get_diff_nhd : ∀ (p₀ : ℝ × E), ContDiffAt ℝ ∞ Φ p₀ →
-      ∀ᶠ p : ℝ × E in nhds p₀, DifferentiableAt ℝ Φ p := fun p₀ hp => by
-    obtain ⟨f', u, hu, _, hfu⟩ :=
-      contDiffAt_one_iff.mp (hp.of_le (by exact_mod_cast le_top : (1 : WithTop ℕ∞) ≤ ∞))
-    exact Filter.eventually_of_mem hu fun p hp => (hfu p hp).differentiableAt
-  have hΦ_s : ∀ᶠ s in nhds s₀, DifferentiableAt ℝ Φ (s, y₀) :=
-    (continuous_id.prodMk (continuous_const (y := y₀))).continuousAt (get_diff_nhd _ hΦ)
-  have hΦ_y : ∀ᶠ y : E in nhds y₀, DifferentiableAt ℝ Φ (s₀, y) :=
-    (continuous_const (y := s₀) |>.prodMk continuous_id).continuousAt (get_diff_nhd _ hΦ)
-  have lhs_eq : (fun s => fderiv ℝ (fun y => Φ (s, y)) y₀ v) =ᶠ[nhds s₀]
-      (fun s => fderiv ℝ Φ (s, y₀) (0, v)) := by
-    filter_upwards [hΦ_s] with s hs
-    have h : HasFDerivAt (fun y => Φ (s, y))
-        ((fderiv ℝ Φ (s, y₀)).comp (ContinuousLinearMap.inr ℝ ℝ E)) y₀ :=
-      hs.hasFDerivAt.comp y₀ (hasFDerivAt_prodMk_right s y₀)
-    rw [h.fderiv]
-    simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply]
-  have h_fderiv_s : HasFDerivAt (fun s : ℝ => fderiv ℝ Φ (s, y₀))
-      ((fderiv ℝ (fderiv ℝ Φ) (s₀, y₀)).comp (ContinuousLinearMap.inl ℝ ℝ E)) s₀ :=
-    (hΦ_dfderiv.differentiableAt (by norm_num)).hasFDerivAt.comp s₀
-      (hasFDerivAt_prodMk_left s₀ y₀)
-  have h_sv : HasDerivAt (fun s => fderiv ℝ Φ (s, y₀) (0, v))
-      (fderiv ℝ (fderiv ℝ Φ) (s₀, y₀) (1, 0) (0, v)) s₀ := by
-    have h_d : HasDerivAt (fun s : ℝ => fderiv ℝ Φ (s, y₀))
-        (fderiv ℝ (fderiv ℝ Φ) (s₀, y₀) (1, 0)) s₀ := by
-      simpa [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply]
-        using h_fderiv_s.hasDerivAt
-    simpa [map_zero] using h_d.clm_apply (hasDerivAt_const s₀ ((0 : ℝ), v))
-  have hsymm : IsSymmSndFDerivAt ℝ Φ (s₀, y₀) :=
-    hΦ.isSymmSndFDerivAt (by
-      rw [minSmoothness_of_isRCLikeNormedField]
-      exact WithTop.coe_le_coe.mpr le_top)
-  have h_sv' : HasDerivAt (fun s => fderiv ℝ Φ (s, y₀) (0, v))
-      (fderiv ℝ (fderiv ℝ Φ) (s₀, y₀) (0, v) (1, 0)) s₀ := by
-    rwa [hsymm ((1 : ℝ), (0 : E)) ((0 : ℝ), v)] at h_sv
-  have rhs_eq : fderiv ℝ (fun y => deriv (fun s => Φ (s, y)) s₀) y₀ v =
-      fderiv ℝ (fderiv ℝ Φ) (s₀, y₀) (0, v) (1, 0) := by
-    have h_eq : (fun y => deriv (fun s => Φ (s, y)) s₀) =ᶠ[nhds y₀]
-        (fun y => fderiv ℝ Φ (s₀, y) (1, 0)) := by
-      filter_upwards [hΦ_y] with y hy
-      have := hy.hasFDerivAt.comp_hasDerivAt (s₀ : ℝ)
-        (hasFDerivAt_prodMk_left s₀ y).hasDerivAt
-      exact this.deriv
-    rw [Filter.EventuallyEq.fderiv_eq h_eq]
-    have h_chain : HasFDerivAt (fun y => fderiv ℝ Φ (s₀, y) ((1 : ℝ), (0 : E)))
-        ((ContinuousLinearMap.apply ℝ ℝ ((1 : ℝ), (0 : E))).comp
-          ((fderiv ℝ (fderiv ℝ Φ) (s₀, y₀)).comp (ContinuousLinearMap.inr ℝ ℝ E))) y₀ :=
-      (ContinuousLinearMap.apply ℝ ℝ ((1 : ℝ), (0 : E))).hasFDerivAt.comp y₀
-        ((hΦ_dfderiv.differentiableAt (by norm_num)).hasFDerivAt.comp y₀
-          (hasFDerivAt_prodMk_right s₀ y₀))
-    simp [h_chain.fderiv, ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply,
-          ContinuousLinearMap.inr_apply]
-  rw [rhs_eq]
-  exact h_sv'.congr_of_eventuallyEq lhs_eq
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma hasDerivAt_partialDeriv_comm_at'
-    (Φ : ℝ × E → ℝ) (p : Fin (Module.finrank ℝ E)) (s₀ : ℝ) (y₀ : E)
-    (hΦ : ContDiffAt ℝ ∞ Φ (s₀, y₀)) :
-    HasDerivAt
-      (fun s => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (fun y => Φ (s, y)) y₀)
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (fun y => deriv (fun s => Φ (s, y)) s₀) y₀) s₀ := by
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  exact hasDerivAt_fderiv_comm_at' Φ s₀ y₀ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E p) hΦ
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem hasDerivAt_metricPerturbationPath_chartDeTurckVFComp (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)
@@ -146,7 +77,7 @@ theorem hasDerivAt_metricPerturbationPath_chartDeTurckVFComp (g₀ : SmoothRiema
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (x : M) (k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I x).target) {s₀ : ℝ}
-    (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :
+    (hs₀ : s₀ ∈ metricPerturbationPathDomain δ δ') :
     HasDerivAt
       (fun s : ℝ =>
         chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y)
@@ -220,7 +151,7 @@ theorem hasDerivAt_metricPerturbationPath_partial_chartDeTurckVFComp (g₀ : Smo
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (x : M) (m k : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I x).target) {s₀ : ℝ}
-    (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :
+    (hs₀ : s₀ ∈ metricPerturbationPathDomain δ δ') :
     HasDerivAt
       (fun s : ℝ => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
         (fun y' => chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k y')
@@ -231,7 +162,7 @@ theorem hasDerivAt_metricPerturbationPath_partial_chartDeTurckVFComp (g₀ : Smo
   have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' x
   have hjoint := chartDeTurckVFComp_joint_contDiffAt (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ')
     x hG g_bg k hs₀ hy
-  have hcomm := hasDerivAt_partialDeriv_comm_at'
+  have hcomm := DifferentialGeometry.Tensor.Coordinates.partialDeriv.time_commute
     (fun r : ℝ × E =>
       chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) g_bg x k r.2)
     m s₀ y hjoint
@@ -274,7 +205,7 @@ theorem hasDerivAt_metricPerturbationPath_chartLieDeTurckComp_chartSlope (g₀ :
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (g_bg : SmoothRiemannianMetric I M) (x : M) (i j : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I x).target) {s₀ : ℝ}
-    (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :
+    (hs₀ : s₀ ∈ metricPerturbationPathDomain δ δ') :
     HasDerivAt
       (fun s : ℝ =>
         chartLieDeTurckComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j y)
@@ -383,7 +314,7 @@ theorem deriv_metricPerturbationPath_chartLieDeTurckComp_eq_chartSlope (g₀ : S
           (extChartAt I x x)) s₀ =
       lieDeTurckChartSlope (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g_bg x i j s₀
         (extChartAt I x x) := by
-  have hmem : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hmem : s₀ ∈ metricPerturbationPathDomain δ δ' :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt ⟨hs₀.1.le, hs₀.2.le⟩
   have hy : (extChartAt I x x) ∈ interior (extChartAt I x).target :=
     extChartAt_target_subset_interior_of_boundaryless (I := I) x (mem_extChartAt_target x)

@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorSpectrum
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, TopologicalSpace (V x)] [∀ x, IsTopologicalAddGroup (V x)]
   [∀ x, ContinuousConstSMul ℝ (V x)]
 
-theorem traceNormalizedCurvatureEndomorphism_metric_pullback_iInf_rayleighQuotient
+theorem traceNormalizedCurvatureEndomorphism_metric_pullback_rayleighInf
     (g : SmoothRiemannianMetric I M) (h : RiemannianMetric V)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
     (hι : ∀ x v w, g.inner x (ι x v) (ι x w) = h.inner x v w) (x : M)
@@ -39,7 +45,7 @@ theorem traceNormalizedCurvatureEndomorphism_metric_pullback_iInf_rayleighQuotie
     let Rbar := exteriorPower.traceNormalizedCurvatureEndomorphism
       (T.compContinuousLinearMap (fun _ => (ι x).toContinuousLinearMap))
       (hT.compContinuousLinearMap (ι x).toContinuousLinearMap)
-    (⨅ v : {v : ⋀[ℝ]^2 (V x) // v ≠ 0}, Rbar.rayleighQuotient v) =
+    Rbar.rayleighInf =
       2 * leastCurvatureOperatorEigenvalueAt (I := I) g x A := by
   intro T hT Rbar
   let _ : FiniteDimensional ℝ (V x) := (ι x).symm.toLinearEquiv.finiteDimensional
@@ -54,7 +60,7 @@ theorem traceNormalizedCurvatureEndomorphism_metric_pullback_iInf_rayleighQuotie
   let hdbar : Module.finrank ℝ (⋀[ℝ]^2 (V x)) = 3 := by
     rw [exteriorPower.finrank_eq, hdim]
     norm_num
-  rw [hRbar.iInf_rayleighQuotient_eq_eigenvalues_last (n := 2) hdbar]
+  rw [hRbar.rayleighInf_eq_last (N := 2) hdbar]
   exact traceNormalizedCurvatureEndomorphism_metric_pullback_eigenvalues_last g h ι hι x hdim A
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

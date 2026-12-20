@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -40,6 +41,7 @@ variable [HasPullbacks C] [HasEqualizers C]
 variable [PreservesLimitsOfShape WalkingCospan u]
 variable [PreservesLimitsOfShape WalkingParallelPair u]
 
+#guard_msgs(drop info) in
 #synth HasSpanCocones (StructuredArrow V u)ᵒᵖ
 
 end
@@ -48,6 +50,7 @@ section
 
 variable (u : C ⥤ D) (V : D) [RepresentablyFlat u]
 
+#guard_msgs(drop info) in
 #synth IsFiltered (StructuredArrow V u)ᵒᵖ
 
 end

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
@@ -13,6 +19,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 def tangentSpaceModelContinuousLinearEquiv (x : M) : TangentSpace I x ≃L[𝕜] E := by
   unfold TangentSpace
   exact ContinuousLinearEquiv.refl 𝕜 E
+
+/-- Write a tuple of tangent vectors in the model space, preserving its index type. -/
+def tangentTupleToModel {ι : Type*} (x : M) (v : ι → TangentSpace I x) : ι → E :=
+  fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)
 
 theorem tangentSpaceModelContinuousLinearEquiv_apply (x : M)
     (v : TangentSpace I x) : tangentSpaceModelContinuousLinearEquiv (I := I) x v = v := by

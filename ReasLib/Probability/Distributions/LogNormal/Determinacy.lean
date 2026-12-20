@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -73,7 +74,7 @@ private lemma standardLogNormalOscillationPosOnWitnessInterval
     · nlinarith [Real.pi_pos, hlogLower]
     · nlinarith [Real.pi_pos, hlogUpper]
   have hdensityPos : 0 < standardLogNormalPDFReal x := by
-    rw [standardLogNormalPDFReal, if_pos hxpos]
+    rw [standardLogNormalPDFReal, ite_eq_left hxpos]
     exact div_pos (ProbabilityTheory.gaussianPDFReal_pos 0 1 (Real.log x) one_ne_zero) hxpos
   -- Proof comment: both the base log-normal density and the sine factor are strictly positive on
   -- this witness interval, so their product is strictly positive as well.

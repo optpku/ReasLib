@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.RadiusFree
 
 open DifferentialGeometry.TensorMetric
@@ -44,7 +50,7 @@ lemma covariantJetFiberNormSqGrid_nonneg (g₀ : SmoothRiemannianMetric I M) {rb
   riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ rb (sb + j) x _
 
 def operatorFieldCompositionGridConstant (u v : ℕ) (KΦ KW : ℕ → ℝ) (n : ℕ) : ℝ :=
-  operatorFieldApplicationGdiag (E := E) n *
+  diagonalGridGrowthFactor (E := E) n *
     ∑ i' ∈ Finset.range (n + 1), ∑ l ∈ Finset.range (n + 1),
       KΦ i' * KW l * Combinatorics.antidiagonalTupleGridWindowMulConst (i' + u) (l + v)
 
@@ -52,12 +58,12 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma operatorFieldCompositionGridConstant_nonneg {u v : ℕ} {KΦ KW : ℕ → ℝ}
     (hKΦ : ∀ i, 0 ≤ KΦ i) (hKW : ∀ l, 0 ≤ KW l) (n : ℕ) :
     0 ≤ operatorFieldCompositionGridConstant (E := E) u v KΦ KW n := by
-  refine mul_nonneg (operatorFieldApplicationGdiag_nonneg _) (Finset.sum_nonneg (fun i' _ =>
+  refine mul_nonneg (diagonalGridGrowthFactor_nonneg _) (Finset.sum_nonneg (fun i' _ =>
     Finset.sum_nonneg (fun l _ => ?_)))
   exact mul_nonneg (mul_nonneg (hKΦ i') (hKW l))
     (Combinatorics.antidiagonalTupleGridWindowMulConst_nonneg _ _)
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem operatorFieldComposition_antidiagonalTupleGridWindow_bound (g₀ : SmoothRiemannianMetric I M) {p a b : ℕ} (u v : ℕ)
     (Φ : SmoothCcTensor g₀ a b) (W : SmoothCcTensor g₀ p a)
     {rb sb : ℕ} (P : SmoothCcTensor g₀ rb sb) {KΦ KW : ℕ → ℝ}
@@ -83,10 +89,10 @@ theorem operatorFieldComposition_antidiagonalTupleGridWindow_bound (g₀ : Smoot
   have hbP : ∀ j, 0 ≤ bP j := covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P x
   have hantidiagonalTupleGridWindown : 0 ≤ Combinatorics.antidiagonalTupleGridWindow bP (n + u + v + 1) :=
     Combinatorics.antidiagonalTupleGridWindow_nonneg bP hbP _
-  refine le_trans (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
+  refine le_trans (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
     (I := I) (M := M) g₀ n p a b Φ W x) ?_
   rw [operatorFieldCompositionGridConstant, mul_assoc]
-  refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) n)
+  refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) n)
   have hterm : ∀ i' ∈ Finset.range (n + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ a (b + i') x
           ((iteratedCovGrad (I := I) g₀ a b i' Φ).toSection x) *

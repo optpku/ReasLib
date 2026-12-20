@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Lift.Staircase
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ noncomputable def multiplierRatio := σ (finMultiplier g) / finMultiplier g
 lemma map_finMultiplier_mul_conj : σ (finMultiplier g) * σ (conj (finMultiplier g)) = finMultiplier
   g * conj (finMultiplier g) := by simp [← map_mul, mul_conj', ← ofReal_pow, norm_finMultiplier_sq]
 
-attribute [local simp] smul_mem_stdLattice omega_mem_finitePart smul_smul rep_apply_apply
+attribute [local simp] smul_mem_stdLattice omega_mem_finitePart smul_smul MonoidHom.apply_apply_eq_mul
   realMultiplier weilMultiplier integralBox projOn_finHeisOp
 
 /-- For an embedding σ of ℂ into itself and a finite point g of the unitary group, the square of

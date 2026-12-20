@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,7 +12,7 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import Mathlib.NumberTheory.RamificationInertia.Galois
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import ReasLib.FieldTheory.Galois.IntegralClosure.Tower.ResidueField
+public import ReasLib.FieldTheory.Galois.IntegralClosure.Tower
 public import ReasLib.RingTheory.Ideal.Inertia
 
 @[expose] public section

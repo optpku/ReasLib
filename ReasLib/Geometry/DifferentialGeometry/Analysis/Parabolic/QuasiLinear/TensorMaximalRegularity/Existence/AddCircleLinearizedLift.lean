@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedBaseline
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedOperators
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LinearTimeDependentInclusion
@@ -392,6 +398,7 @@ private abbrev affineHeatLiftOfCoefficients
       parameterDriftOperator_normalized_compatibility g (a₂ t) v)
     (by unfold timeH1ToH0; rfl)
 
+set_option maxRecDepth 1800 in
 private theorem exists_unique_affineHeatLift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
     (a₂ : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T)
@@ -413,6 +420,7 @@ private theorem exists_unique_affineHeatLift
   exact affineHeatLiftOfCoefficients (ι := ι) g hT a₂ C2h C2l hC2h hC2l
     fhigh hsmallh hsmalll G hG
 
+set_option maxHeartbeats 600000 in
 theorem exists_unique_parameterDerivativeDuhamelForcing_lift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)

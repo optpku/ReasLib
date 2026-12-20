@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.Manifold.ContMDiff.Extension
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import ReasLib.Geometry.DifferentialGeometry.Topology.ClosedBall.Extension
@@ -17,79 +24,6 @@ variable {F G X E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞}
   [IsManifold J n X] [IsManifold I n M]
-
-omit [IsManifold I n M] in
-private theorem smoothBump_contMDiff {x : X} (f : SmoothBumpFunction J x) :
-    ContMDiff J 𝓘(ℝ, ℝ) n f := by
-  refine contMDiff_of_tsupport fun y hy => ?_
-  have hs : y ∈ (chartAt G x).source := f.tsupport_subset_chartAt_source hy
-  apply ContMDiffAt.congr_of_eventuallyEq ?_ (f.eqOn_source.eventuallyEq_of_mem
-    ((chartAt G x).open_source.mem_nhds hs))
-  exact f.contDiffAt.contMDiffAt.comp _ (contMDiffAt_extChartAt' hs)
-
-omit [IsManifold I n M] in
-private theorem compact_cutoff {C W : Set X} (hC : IsCompact C)
-    (hW : IsOpen W) (hCW : C ⊆ W) :
-    ∃ β : X → ℝ, ContMDiff J 𝓘(ℝ, ℝ) n β ∧
-      (∀ x, β x ∈ Icc 0 1) ∧
-      (∀ᶠ x in 𝓝ˢ Wᶜ, β x = 0) ∧ (∀ᶠ x in 𝓝ˢ C, β x = 1) := by
-  classical
-  have hlocal (x : C) : ∃ f : SmoothBumpFunction J x.val, tsupport f ⊆ W := by
-    obtain ⟨f, _, hf⟩ := (SmoothBumpFunction.nhds_basis_tsupport (I := J) x.val).mem_iff.mp
-      (hW.mem_nhds (hCW x.property))
-    exact ⟨f, hf⟩
-  choose f hf using hlocal
-  let V : C → Set X := fun x => interior {y | f x y = 1}
-  have hV (x : C) : x.val ∈ V x :=
-    mem_interior_iff_mem_nhds.mpr (f x).eventuallyEq_one
-  obtain ⟨t, ht⟩ := hC.elim_finite_subcover V (fun _ => isOpen_interior)
-    (fun x hx => mem_iUnion.mpr ⟨⟨x, hx⟩, hV ⟨x, hx⟩⟩)
-  have hind : ∀ t : Finset C, ∃ β : X → ℝ, ContMDiff J 𝓘(ℝ, ℝ) n β ∧
-      (∀ x, β x ∈ Icc 0 1) ∧
-      (∀ᶠ x in 𝓝ˢ Wᶜ, β x = 0) ∧
-      ∀ a ∈ t, ∀ x ∈ V a, ∀ᶠ y in 𝓝 x, β y = 1 := by
-    intro t
-    induction t using Finset.induction with
-    | empty =>
-      exact ⟨fun _ => 0, contMDiff_const, fun _ => ⟨le_rfl, zero_le_one⟩,
-        Filter.Eventually.of_forall (fun _ => rfl), by simp⟩
-    | @insert a t _ ih =>
-      obtain ⟨β, hβ, hβrange, hβzero, hβone⟩ := ih
-      let γ : X → ℝ := fun x => 1 - (1 - β x) * (1 - f a x)
-      have hfa : ∀ᶠ x in 𝓝ˢ Wᶜ, f a x = 0 := by
-        apply eventually_nhdsSet_iff_forall.mpr
-        intro x hx
-        have hx' : x ∉ tsupport (f a) := fun h => hx (hf a h)
-        filter_upwards [(isClosed_tsupport (f a)).isOpen_compl.mem_nhds hx'] with y hy
-        by_contra hne
-        exact hy (subset_closure hne)
-      refine ⟨γ, contMDiff_const.sub ((contMDiff_const.sub hβ).mul
-        (contMDiff_const.sub (smoothBump_contMDiff (f a)))), ?_, ?_, ?_⟩
-      · intro x
-        have hb := hβrange x
-        have ha := (f a).mem_Icc (x := x)
-        have hp := mul_nonneg (sub_nonneg.mpr hb.2) (sub_nonneg.mpr ha.2)
-        have hq := mul_nonneg hb.1 (sub_nonneg.mpr ha.2)
-        change 0 ≤ 1 - (1 - β x) * (1 - f a x) ∧
-          1 - (1 - β x) * (1 - f a x) ≤ 1
-        constructor <;> nlinarith [ha.1, ha.2, hb.1, hb.2]
-      · filter_upwards [hβzero, hfa] with x hx hx'
-        simp only [γ, hx, hx', sub_zero, mul_one, sub_self]
-      · intro b hb x hx
-        rcases Finset.mem_insert.mp hb with hba | hbt
-        · subst b
-          have hfx : ∀ᶠ y in 𝓝 x, f a y = 1 := by
-            filter_upwards [isOpen_interior.mem_nhds hx] with y hy
-            exact interior_subset (s := {z : X | f a z = 1}) hy
-          filter_upwards [hfx] with y hy
-          simp only [γ, hy, sub_self, mul_zero, sub_zero]
-        · filter_upwards [hβone b hbt x hx] with y hy
-          simp only [γ, hy, sub_self, zero_mul, sub_zero]
-  obtain ⟨β, hβ, hβrange, hβzero, hβone⟩ := hind t
-  refine ⟨β, hβ, hβrange, hβzero, eventually_nhdsSet_iff_forall.mpr ?_⟩
-  intro x hx
-  obtain ⟨a, hat, hxa⟩ := mem_iUnion₂.mp (ht hx)
-  exact hβone a hat x hxa
 
 omit [IsManifold I n M] in
 private theorem correction
@@ -118,7 +52,11 @@ private theorem correction
     change f x ∈ O
     rw [← heq ⟨hCK hx, hCA hx⟩]
     exact hUe (hCA hx)
-  obtain ⟨β, hβsmooth, hβ, hβ0, hβ1⟩ := compact_cutoff (J := J) (n := n) hC hW hCW
+  obtain ⟨β, hβsmooth, _, hβ1, hs, hr⟩ := hC.exists_contMDiff_cutoff (I := J) (n := n) hW hCW
+  have hβ := range_subset_iff.mp hr
+  have hβ0 : ∀ᶠ x in 𝓝ˢ Wᶜ, β x = 0 := by
+    filter_upwards [(isClosed_tsupport β).isOpen_compl.mem_nhdsSet.mpr (compl_subset_compl.mpr hs)]
+      with x hx using image_eq_zero_of_notMem_tsupport hx
   let v : X → E := fun x => (1 - β x) • e (f x) + β x • e (U x)
   have hvB {x : X} (hx : x ∈ W) : v x ∈ B :=
     hBc hx.2.2 (hUe hx.1).2 (sub_nonneg.mpr (hβ x).2) (hβ x).1 (sub_add_cancel 1 _)

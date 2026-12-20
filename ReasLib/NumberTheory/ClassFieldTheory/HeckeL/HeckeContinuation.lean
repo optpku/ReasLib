@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.Analysis.Complex.HolomorphicIntegral
 import ReasLib.NumberTheory.ClassFieldTheory.Places.AdeleNorm
 import ReasLib.NumberTheory.ClassFieldTheory.HeckeL.IdelicThetaSum

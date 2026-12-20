@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -13,9 +15,9 @@ public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import ReasLib.Algebra.Category.ModuleCat.TensorProduct
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.DifferentialGraded
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Forget
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Left.Forget
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra
+public import ReasLib.Algebra.Category.ModuleCat.Transport
+public import ReasLib.Algebra.Category.DifferentialGraded
 
 /-!
 # Relative tensor products of differential graded modules

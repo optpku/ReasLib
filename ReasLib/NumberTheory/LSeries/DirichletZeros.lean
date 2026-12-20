@@ -1,10 +1,12 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 
 /-! Zero conditions for the Riemann zeta function and Dirichlet L-functions. -/
-
-/-- The compact proof's name for Mathlib's Riemann hypothesis. -/
-def RiemannZetaZerosOnLine : Prop := RiemannHypothesis
 
 /-- Nonvanishing to the right of the critical line, except at the principal pole. -/
 def DirichletLNonvanishingRightOfHalf : Prop :=

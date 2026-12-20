@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Comparison
+public import ReasLib.CategoryTheory.Localization.LocalizerMorphism.Comma.Basic
 public import ReasLib.CategoryTheory.MorphismProperty.Localization.Denominator.Final
 
 /-!
@@ -46,6 +47,7 @@ namespace structuredArrow
 
 end structuredArrow
 
+#guard_msgs(drop info) in
 #synth (LocalizerMorphism.id W₁).functor.Faithful
 
 end CategoryTheory.LocalizerMorphism

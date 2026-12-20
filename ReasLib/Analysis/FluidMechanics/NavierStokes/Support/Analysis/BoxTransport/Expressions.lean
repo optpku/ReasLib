@@ -1,7 +1,10 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/BoxTransport/Expressions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.BoxTransport.Computation
-import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 
 namespace OAI
 
@@ -31,7 +34,7 @@ def varE : Axis → Expr
 
 noncomputable def unaryValue (m : ℕ) (x : ℝ) : ℝ :=
   if m % 3 = 0 then Qval (Denumerable.ofNat QCode (m / 3))
-  else if m % 3 = 1 then x⁻¹ else flatTerm (m / 3) x
+  else if m % 3 = 1 then x⁻¹ else expNegInvGlue.invPowMul (m / 3) x
 
 noncomputable def value : Expr → SpaceTime → ℝ
   | .zero, p => p.1
@@ -57,7 +60,7 @@ def Valid : Expr → Prop
   rw [unaryValue, ite_eq_left (by omega), Nat.mul_div_right _ (by omega), Denumerable.ofNat_encode]
 @[simp] theorem value_invE (b : ℕ) (e : Expr) (p : SpaceTime) : value (invE b e) p = (value e p)⁻¹ := by
   simp [invE, unaryValue]
-@[simp] theorem value_flatE (m : ℕ) (e : Expr) (p : SpaceTime) : value (flatE m e) p = flatTerm m (value e p) := by
+@[simp] theorem value_flatE (m : ℕ) (e : Expr) (p : SpaceTime) : value (flatE m e) p = expNegInvGlue.invPowMul m (value e p) := by
   simp [flatE, unaryValue, Nat.mul_add_div (by omega : 0 < 3)]
 @[simp] theorem valid_node (m : ℕ) (e : Expr) : Valid (node m e) ↔
     Valid e ∧ (m % 3 = 1 → ∀ p, ((m / 3 : ℕ) + 1 : ℝ)⁻¹ ≤ |value e p|) := by
@@ -97,7 +100,7 @@ theorem smooth_value {e : Expr} (he : Valid e) : ContDiff ℝ ∞ (value e) := b
     split_ifs with h₀ h₁
     · exact contDiff_const
     · exact (ih he.1).inv (fun p => nonzero_of_inverse_bound (he.2 h₁ p))
-    · exact (contDiff_flatTerm _).comp (ih he.1)
+    · exact (expNegInvGlue.contDiff_invPowMul _).comp (ih he.1)
 
 def diffUnary (n : ℕ) (e de : Expr) : Expr :=
   if n % 3 = 0 then cst qZero
@@ -202,8 +205,8 @@ theorem value_diff {e : Expr} (he : Valid e) (j : Axis) (p : SpaceTime) :
       rw [hd]
       simp [pow_two, mul_assoc]
     · simp only [value, value_cst, Qval_nat, Rat.cast_natCast, value_flatE, ih he.1]
-      have hd := ((hasDerivAt_flatTerm (Encodable.encode m / 3) (value e p)).comp_hasFDerivAt p (he' p).hasFDerivAt).fderiv
-      change fderiv ℝ (fun p => flatTerm (Encodable.encode m / 3) (value e p)) p = _ at hd
+      have hd := ((expNegInvGlue.hasDerivAt_invPowMul (Encodable.encode m / 3) (value e p)).comp_hasFDerivAt p (he' p).hasFDerivAt).fderiv
+      change fderiv ℝ (fun p => expNegInvGlue.invPowMul (Encodable.encode m / 3) (value e p)) p = _ at hd
       rw [hd]
       simp only [smul_apply, smul_eq_mul]
       ring
@@ -278,7 +281,7 @@ def boundE (R : ℕ) : Expr → ℕ
 def unaryAmp (m A : ℕ) : ℕ :=
   if m % 3 = 0 then 0
   else if m % 3 = 1 then 2 * (m / 3 + 1) ^ 2 * A
-  else flatLipschitzBound (m / 3) * A + 1
+  else expNegInvGlue.invPowMulLipschitzBound (m / 3) * A + 1
 
 def ampE (R : ℕ) : Expr → ℕ
   | .zero | .succ | .left | .right => 0
@@ -317,7 +320,7 @@ theorem value_bound {e : Expr} (he : Valid e) (R : ℕ) {p : SpaceTime} (hp : �
       have h := (inv_le_iff_one_le_mul₀ (by positivity : 0 < ((Encodable.encode m / 3 : ℕ) : ℝ) + 1)).mp hb
       push_cast
       nlinarith
-    · exact flatTerm_bound _ _
+    · exact expNegInvGlue.abs_invPowMul_le _ _
 
 noncomputable def unaryEval (m : ℕ) (q : QCode) (N : ℕ) : QCode :=
   if m % 3 = 0 then Denumerable.ofNat QCode (m / 3)
@@ -390,17 +393,17 @@ theorem evalE_error {e : Expr} (he : Valid e) (q : RationalPointCode) (N R : ℕ
       push_cast
       simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hchild
         (by positivity : 0 ≤ 2 * ((Encodable.encode m / 3 : ℕ) + 1 : ℝ) ^ 2)
-    · have hl := (flatTerm_lipschitz (Encodable.encode m / 3)).dist_le_mul
+    · have hl := (expNegInvGlue.lipschitzWith_invPowMul (Encodable.encode m / 3)).dist_le_mul
         (value e (codeSpaceTime q)) (Qval (evalE q N e))
       simp only [Real.dist_eq, NNReal.coe_natCast] at hl
       have ht := qFlat_error (Encodable.encode m / 3) (evalE q N e) N
-      have hd := abs_sub_le (flatTerm (Encodable.encode m / 3) (value e (codeSpaceTime q)))
-        (flatTerm (Encodable.encode m / 3) (Qval (evalE q N e)))
+      have hd := abs_sub_le (expNegInvGlue.invPowMul (Encodable.encode m / 3) (value e (codeSpaceTime q)))
+        (expNegInvGlue.invPowMul (Encodable.encode m / 3) (Qval (evalE q N e)))
         (Qval (qFlat (Encodable.encode m / 3, evalE q N e, N)))
       apply hd.trans
       push_cast
       calc
-        _ ≤ (flatLipschitzBound (Encodable.encode m / 3) : ℝ) *
+        _ ≤ (expNegInvGlue.invPowMulLipschitzBound (Encodable.encode m / 3) : ℝ) *
             ((ampE R e : ℝ) * ((N : ℝ) + 1)⁻¹) + ((N : ℝ) + 1)⁻¹ := by
           gcongr
           exact hl.trans (mul_le_mul_of_nonneg_left hchild (Nat.cast_nonneg _))
@@ -497,7 +500,7 @@ theorem boundE_eq_rec (R : ℕ) (e : Expr) : boundE R e =
   apply Code.primrec_recOn Primrec.snd <;> fun_prop
 
 @[fun_prop] theorem primrec_unaryAmp : Primrec (fun p : ℕ × ℕ => unaryAmp p.1 p.2) := by
-  unfold unaryAmp flatLipschitzBound
+  unfold unaryAmp expNegInvGlue.invPowMulLipschitzBound
   apply Primrec.ite (Primrec.eq.comp (by fun_prop) (Primrec.const 0))
   · fun_prop
   apply Primrec.ite (Primrec.eq.comp (by fun_prop) (Primrec.const 1)) <;> fun_prop
@@ -830,13 +833,13 @@ namespace Representable
     Representable (fun p => f p / (ofNat(n) : ℝ)) := hf.div_nat n
 
 @[fun_prop] theorem flat {f : SpaceTime → ℝ} (hf : Representable f) (m : ℕ) :
-    Representable (fun p => flatTerm m (f p)) := by
+    Representable (fun p => expNegInvGlue.invPowMul m (f p)) := by
   obtain ⟨e, he, rfl⟩ := hf
   exact ⟨flatE m e, (valid_flatE _ _).2 he, by funext p; simp⟩
 
 @[fun_prop] theorem glue {f : SpaceTime → ℝ} (hf : Representable f) :
     Representable (fun p => expNegInvGlue (f p)) := by
-  simpa only [flatTerm, pow_zero, one_mul] using hf.flat 0
+  simpa only [expNegInvGlue.invPowMul, pow_zero, one_mul] using hf.flat 0
 
 lemma exists_inv_nat_le {ε : ℝ} (hε : 0 < ε) : ∃ b : ℕ, ((b : ℝ) + 1)⁻¹ ≤ ε := by
   obtain ⟨b, hb⟩ := exists_nat_gt ε⁻¹
@@ -857,16 +860,12 @@ theorem div {f g : SpaceTime → ℝ} (hf : Representable f) (hg : Representable
     (hsep : ∃ ε : ℝ, 0 < ε ∧ ∀ p, ε ≤ |g p|) : Representable (fun p => f p / g p) := by
   simpa only [div_eq_mul_inv] using hf.mul (hg.inv hsep)
 
-theorem transition_denom_lower (x : ℝ) :
-    expNegInvGlue (1 / 2) ≤ expNegInvGlue x + expNegInvGlue (1 - x) :=
-  expNegInvGlue.half_le_denom x
-
 @[fun_prop] theorem transition {f : SpaceTime → ℝ} (hf : Representable f) :
     Representable (fun p => Real.smoothTransition (f p)) := by
   apply hf.glue.div (hf.glue.add ((one.sub hf).glue))
   refine ⟨expNegInvGlue (1 / 2), expNegInvGlue.pos_of_pos (by norm_num), fun p => ?_⟩
   rw [abs_of_nonneg (add_nonneg (expNegInvGlue.nonneg _) (expNegInvGlue.nonneg _))]
-  exact transition_denom_lower _
+  exact expNegInvGlue.half_le_denom _
 
 @[fun_prop] theorem directional {f : SpaceTime → ℝ} (hf : Representable f) (j : Axis) :
     Representable (fun p => fderiv ℝ f p (coordinateDirection j)) := by

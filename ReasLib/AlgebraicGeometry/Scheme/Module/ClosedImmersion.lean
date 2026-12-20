@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion.Pushforward
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedImmersion.Scheme
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
 
 /-!

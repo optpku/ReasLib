@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,7 +12,8 @@ public import Mathlib.Algebra.Category.ModuleCat.AB
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
 public import ReasLib.Algebra.Homology.DerivedCategory.Ext.Functor
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Above.Inclusion
+public import ReasLib.CategoryTheory.DerivedCategory.BoundedLocalization
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Induced
 import Mathlib.Tactic.CrossRefAttribute
 
 @[expose] public section

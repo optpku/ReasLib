@@ -1,46 +1,19 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
-import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
-import Mathlib.Analysis.Normed.Lp.PiLp
+import ReasLib.MeasureTheory.Function.LpConvergence
 
 /-!
-# Lp Bare-Function Toolkit
+# Lᵖ convergence of representatives
 
-Lp completeness and convergence results that work entirely with **bare functions**
-`α → E` and `eLpNorm`, without ever constructing elements of the `Lp E p μ` Banach
-space type.
-
-## Motivation
-
-Lean 4's type class synthesis for `EuclideanSpace ℝ (Fin d)` — which unfolds through
-`PiLp → WithLp → Pi` — is disproportionately expensive when converting between
-bare functions and `Lp` elements via `MemLp.toLp` / `MemLp.coeFn_toLp`.
-
-This toolkit avoids the `Lp` type entirely. Instead of
-```
-bare function → toLp → Lp → CauchySeq → complete → Lp limit → coeFn → bare function
-```
-we use
-```
-bare function → Cauchy in eLpNorm → convergence in measure
-  → a.e. convergent subsequence → a.e. limit (AEStronglyMeasurable)
-  → MemLp (from eLpNorm bound) → bare function
-```
-
-Every step operates on bare functions. No `toLp`, no `coeFn_toLp`.
-
-## Main results
-
-* `BareFunction.exists_memLp_limit_of_cauchy_eLpNorm`: Cauchy in eLpNorm → limit exists
-* `BareFunction.memLp_pi_component`: Pi-valued MemLp → component MemLp
-* `BareFunction.eLpNorm_pi_component_le`: Component eLpNorm ≤ vector eLpNorm
-* `BareFunction.tendsto_eLpNorm_pi_component`: Vector convergence → component convergence
-* `BareFunction.exists_pi_limit_of_cauchy_eLpNorm`: Combined Cauchy → limit + components
+Use the same completeness theorem for scalar, Banach-valued and finite
+product targets. Projection estimates below use the supremum norm.
 -/
 
 noncomputable section
@@ -58,64 +31,32 @@ section General
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- If `f n → g` in eLpNorm and each `f n ∈ Lp`, then `g ∈ Lp`,
-provided `g` is AEStronglyMeasurable. Avoids the `Lp` type entirely.
-
-The key observation: `eLpNorm (f n - g) → 0` means `eLpNorm (f N - g) < 1` for
-some `N`. Then `eLpNorm g ≤ eLpNorm (f N - g) + eLpNorm (f N) < ∞`. -/
+@[deprecated_arg hp _hp (since := "2026-12-15")]
 theorem memLp_of_tendsto_eLpNorm
-    {p : ℝ≥0∞} (hp : 1 ≤ p)
+    {p : ℝ≥0∞} (_hp : 1 ≤ p)
     {f : ℕ → α → E} {g : α → E}
     (hf_memLp : ∀ n, MemLp (f n) p μ)
     (hfg : Tendsto (fun n => eLpNorm (f n - g) p μ) atTop (nhds 0)) :
     MemLp g p μ := by
-  change eLpNorm g p μ < ∞
-  -- Find N with eLpNorm (f N - g) < 1
-  obtain ⟨N, hN⟩ := (hfg.eventually (gt_mem_nhds (by norm_num : (0 : ℝ≥0∞) < 1))).exists
-  -- g = f N - (f N - g), so eLpNorm g ≤ eLpNorm (f N) + eLpNorm (f N - g)
-  calc eLpNorm g p μ
-      = eLpNorm (f N - (f N - g)) p μ := by congr 1; ext x; simp
-    _ ≤ eLpNorm (f N) p μ + eLpNorm (f N - g) p μ :=
-        eLpNorm_sub_le hp
-    _ < ⊤ := ENNReal.add_lt_top.mpr
-        ⟨(hf_memLp N).eLpNorm_lt_top, lt_of_lt_of_le hN (by norm_num)⟩
+  obtain ⟨n, hn⟩ := (hfg.eventually (gt_mem_nhds ENNReal.zero_lt_top)).exists
+  have h : MemLp (f n - g) p μ := hn
+  simpa only [sub_sub_cancel] using (hf_memLp n).sub h
 
-/-- Lp limit uniqueness: if f_n → g₁ and f_n → g₂ in eLpNorm, then g₁ =ᵐ g₂. -/
 theorem ae_eq_of_tendsto_eLpNorm_sub
     {p : ℝ≥0∞} (hp : 1 ≤ p)
     {f : ℕ → α → E} {g₁ g₂ : α → E}
     (h1 : Tendsto (fun n => eLpNorm (f n - g₁) p μ) atTop (nhds 0))
     (h2 : Tendsto (fun n => eLpNorm (f n - g₂) p μ) atTop (nhds 0)) :
     g₁ =ᵐ[μ] g₂ := by
-  -- eLpNorm(g₁ - g₂) is constant, bounded by eLpNorm(g₁ - f n) + eLpNorm(f n - g₂) → 0
-  have hzero : eLpNorm (g₁ - g₂) p μ = 0 := le_antisymm (by
-    have hbound : ∀ n, eLpNorm (g₁ - g₂) p μ ≤
-        eLpNorm (f n - g₁) p μ + eLpNorm (f n - g₂) p μ := by
-      intro n
-      calc eLpNorm (g₁ - g₂) p μ
-          = eLpNorm ((g₁ - f n) + (f n - g₂)) p μ := by
-            congr 1; ext x; simp [sub_add_sub_cancel]
-        _ ≤ eLpNorm (g₁ - f n) p μ + eLpNorm (f n - g₂) p μ :=
-            eLpNorm_add_le hp
-        _ = eLpNorm (f n - g₁) p μ + eLpNorm (f n - g₂) p μ := by
-            congr 1
-            rw [show g₁ - f n = -(f n - g₁) from by
-                  ext x
-                  simp [sub_eq_add_neg],
-                eLpNorm_neg]
-    -- Constant ≤ sum → 0, so constant = 0
-    have hsum_tendsto : Tendsto (fun n => eLpNorm (f n - g₁) p μ + eLpNorm (f n - g₂) p μ)
-        atTop (nhds 0) := by simpa [add_zero] using h1.add h2
-    exact ge_of_tendsto hsum_tendsto (Filter.Eventually.of_forall hbound)) bot_le
-  have hae_zero := (eLpNorm_eq_zero_iff
-    (ne_of_gt (lt_of_lt_of_le (by simp : (0 : ℝ≥0∞) < 1) hp))).mp hzero
-  -- g₁ - g₂ =ᵐ 0 → g₁ =ᵐ g₂
-  exact hae_zero.mono fun x hx => by simpa [sub_eq_zero] using hx
+  have hp₀ := (zero_lt_one.trans_le hp).ne'
+  exact tendstoInMeasure_ae_unique (tendstoInMeasure_of_tendsto_eLpNorm hp₀ h1)
+    (tendstoInMeasure_of_tendsto_eLpNorm hp₀ h2)
 
-/-- **Scalar Cauchy → limit.** Generic over codomain E and domain α. -/
+/-- Completeness expressed directly in terms of representatives. -/
+@[deprecated_arg hp_top _hp_top (since := "2026-12-15")]
 theorem scalar_cauchy_to_limit
     [SecondCountableTopology E] [CompleteSpace E]
-    {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp1 : 1 ≤ p) (_hp_top : p ≠ ⊤)
     {f : ℕ → α → E}
     (hf_memLp : ∀ n, MemLp (f n) p μ)
     (hf_cauchy : Tendsto (fun nm : ℕ × ℕ =>
@@ -123,76 +64,9 @@ theorem scalar_cauchy_to_limit
     ∃ g : α → E,
       MemLp g p μ ∧
       Tendsto (fun n => eLpNorm (f n - g) p μ) atTop (nhds 0) := by
-  let _ := (inferInstance : (SecondCountableTopology E))
-  let _ := hp_top
-  -- Same approach as exists_pi_limit_of_cauchy_eLpNorm:
-  -- extract controlled Cauchy subsequence → cauchy_complete_eLpNorm → upgrade convergence
-  have hp : p ≠ 0 := ne_of_gt (lt_of_lt_of_le (by simp : (0 : ℝ≥0∞) < 1) hp1)
-  -- Step A: pair-Cauchy → controlled bound for each ε = (2⁻¹)^(k+1)
-  have hpair : ∀ k : ℕ, ∃ M : ℕ, ∀ n m, M ≤ n → M ≤ m →
-      eLpNorm (f n - f m) p μ ≤ (2⁻¹ : ℝ≥0∞) ^ (k + 1) := by
-    intro k
-    have hε : (0 : ℝ≥0∞) < (2⁻¹ : ℝ≥0∞) ^ (k + 1) := ENNReal.pow_pos (by norm_num) _
-    obtain ⟨⟨N₁, N₂⟩, hNM⟩ := (ENNReal.tendsto_atTop_zero.mp hf_cauchy _ hε)
-    exact ⟨max N₁ N₂, fun n m hn hm => hNM ⟨n, m⟩
-      ⟨le_trans (le_max_left _ _) hn, le_trans (le_max_right _ _) hm⟩⟩
-  -- Step B: Make bounds nondecreasing
-  choose M_raw hM_raw using hpair
-  let M : ℕ → ℕ := fun k => (Finset.range (k + 1)).sup M_raw
-  have hM_ge : ∀ k, M_raw k ≤ M k :=
-    fun k => Finset.le_sup (f := M_raw) (Finset.mem_range.mpr (Nat.lt_succ_of_le le_rfl))
-  have hM_mono : Monotone M :=
-    fun _ _ hab => Finset.sup_mono (Finset.range_mono (Nat.add_le_add_right hab 1))
-  -- Step C: Controlled Cauchy bound
-  let f_sub : ℕ → α → E := fun k => f (M k)
-  have hf_sub_memLp : ∀ k, MemLp (f_sub k) p μ := fun k => hf_memLp (M k)
-  have hf_sub_cau : ∀ K n m, K ≤ n → K ≤ m →
-      eLpNorm (f_sub n - f_sub m) p μ < (2⁻¹ : ℝ≥0∞) ^ K := by
-    intro K n m hn hm
-    calc eLpNorm (f_sub n - f_sub m) p μ
-        ≤ (2⁻¹ : ℝ≥0∞) ^ (K + 1) :=
-          hM_raw K (M n) (M m) (le_trans (hM_ge K) (hM_mono hn))
-            (le_trans (hM_ge K) (hM_mono hm))
-      _ < (2⁻¹ : ℝ≥0∞) ^ K := by
-          rw [pow_succ']
-          calc (2⁻¹ : ℝ≥0∞) * (2⁻¹ : ℝ≥0∞) ^ K
-              < 1 * (2⁻¹ : ℝ≥0∞) ^ K :=
-                ENNReal.mul_lt_mul_left
-                  (ENNReal.pow_pos (by norm_num : (0 : ℝ≥0∞) < 2⁻¹) K).ne'
-                  (by simp : (2⁻¹ : ℝ≥0∞) ^ K ≠ ⊤)
-                  (by norm_num : (2⁻¹ : ℝ≥0∞) < 1)
-            _ = (2⁻¹ : ℝ≥0∞) ^ K := one_mul _
-  -- Step D: Apply cauchy_complete_eLpNorm
-  have hB_sum : ∑' k, (2⁻¹ : ℝ≥0∞) ^ k ≠ ⊤ := by
-    simp
-  have ⟨g_lim, hg_lim_memLp, hg_lim_tendsto_sub⟩ :=
-    MeasureTheory.Lp.cauchy_complete_eLpNorm hp1 hf_sub_memLp hB_sum hf_sub_cau
-  -- Step E: Full convergence (same as exists_pi_limit_of_cauchy_eLpNorm)
-  refine ⟨g_lim, hg_lim_memLp, ?_⟩
-  rw [ENNReal.tendsto_atTop_zero]
-  intro ε hε
-  obtain ⟨K₁, hK₁⟩ := ENNReal.tendsto_atTop_zero.mp hg_lim_tendsto_sub (ε / 2)
-    (ENNReal.half_pos hε.ne')
-  obtain ⟨K₂, hK₂⟩ := ENNReal.tendsto_atTop_zero.mp
-    (ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (2⁻¹ : ℝ≥0∞) < 1))
-    (ε / 2) (ENNReal.half_pos hε.ne')
-  let K := max K₁ K₂
-  refine ⟨M K, fun n hn => ?_⟩
-  have hn_ge : M_raw K ≤ n := le_trans (hM_ge K) hn
-  have hMK_ge : M_raw K ≤ M K := hM_ge K
-  calc eLpNorm (f n - g_lim) p μ
-      = eLpNorm ((f n - f (M K)) + (f_sub K - g_lim)) p μ := by
-        congr 1; ext x; simp [f_sub, sub_add_sub_cancel]
-    _ ≤ eLpNorm (f n - f (M K)) p μ + eLpNorm (f_sub K - g_lim) p μ :=
-        eLpNorm_add_le hp1
-    _ ≤ ε / 2 + ε / 2 := by
-        gcongr
-        · calc eLpNorm (f n - f (M K)) p μ
-              ≤ (2⁻¹ : ℝ≥0∞) ^ (K + 1) := hM_raw K n (M K) hn_ge hMK_ge
-            _ ≤ ε / 2 := hK₂ (K + 1) (Nat.le_add_right K₂ 1 |>.trans
-                (Nat.add_le_add_right (le_max_right K₁ K₂) 1))
-        · exact hK₁ K (le_max_left K₁ K₂)
-    _ = ε := ENNReal.add_halves ε
+  let _ : Fact (1 ≤ p) := ⟨hp1⟩
+  obtain ⟨g, h⟩ := exists_tendstoInLp_of_cauchy_eLpNorm hf_memLp hf_cauchy
+  exact ⟨g, h.memLp, h.tendsto_eLpNorm⟩
 
 end General
 
@@ -289,15 +163,12 @@ theorem tendsto_eLpNorm_pi_component
     -- Rewrite LHS to match eLpNorm_pi_component_le's input
     change eLpNorm (fun x => (G n - Gext) x i) p μ ≤ _
     exact eLpNorm_pi_component_le i
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hG_tendsto
-    (fun _ => bot_le) hle
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hG_tendsto (fun _ => zero_le) hle
 
-/-- **Combined Cauchy → limit + components for Pi-valued sequences.**
-If G n is Cauchy in eLpNorm and each G n is in Lp, then there exists a bare
-function Gext in Lp with vector and component convergence.
-Reduces to scalar Lp ℝ completeness per component, then reassembles. -/
+/-- Product-valued convergence includes convergence of every coordinate. -/
+@[deprecated_arg hp_top _hp_top (since := "2026-12-15")]
 theorem exists_pi_limit_of_cauchy_eLpNorm
-    {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp_top : p ≠ ⊤)
+    {p : ℝ≥0∞} (hp1 : 1 ≤ p) (_hp_top : p ≠ ⊤)
     {G : ℕ → α → (Fin d → ℝ)}
     (hG_memLp : ∀ n, MemLp (G n) p μ)
     (hG_cauchy : Tendsto (fun nm : ℕ × ℕ =>
@@ -309,128 +180,10 @@ theorem exists_pi_limit_of_cauchy_eLpNorm
       ∀ i : Fin d,
         Tendsto (fun n => eLpNorm (fun x => G n x i - Gext x i) p μ)
           atTop (nhds 0) := by
-  let _ := hp_top
-  have : Fact (1 ≤ p) := ⟨hp1⟩
-  have hp : p ≠ 0 := ne_of_gt (lt_of_lt_of_le (by simp : (0 : ℝ≥0∞) < 1) hp1)
-  have hcomp_cauchy : ∀ i : Fin d,
-      Tendsto (fun nm : ℕ × ℕ =>
-        eLpNorm (fun x => G nm.1 x i - G nm.2 x i) p μ) atTop (nhds 0) := by
-    intro i
-    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hG_cauchy
-      (fun _ => bot_le) (fun nm => by
-        change eLpNorm ((G nm.1 - G nm.2) · i) p μ ≤
-          eLpNorm (fun x => G nm.1 x - G nm.2 x) p μ
-        exact eLpNorm_pi_component_le i)
-  have hcomp_memLp : ∀ n i, MemLp (fun x => G n x i) p μ :=
-    fun n i => memLp_pi_component (hG_memLp n) i
-  -- (Avoids the Lp type entirely — pure bare-function approach)
-  have hcomp_limit : ∀ i : Fin d, ∃ g_i : α → ℝ,
-      MemLp g_i p μ ∧
-      Tendsto (fun n => eLpNorm (fun x => G n x i - g_i x) p μ) atTop (nhds 0) := by
-    intro i
-    -- Component sequence converges in measure (from eLpNorm convergence)
-    -- Extract a.e. convergent subsequence, define limit, show convergence
-    -- Riesz-Fischer via Mathlib's Lp.cauchy_complete_eLpNorm (bare functions, no Lp type).
-    -- Step A: From pair-Cauchy, get controlled bound for each ε = (2⁻¹)^(k+1)
-    have hcauchy_i := hcomp_cauchy i
-    have hpair : ∀ k : ℕ, ∃ M : ℕ, ∀ n m, M ≤ n → M ≤ m →
-        eLpNorm (fun x => G n x i - G m x i) p μ ≤ (2⁻¹ : ℝ≥0∞) ^ (k + 1) := by
-      intro k
-      have hε : (0 : ℝ≥0∞) < (2⁻¹ : ℝ≥0∞) ^ (k + 1) := ENNReal.pow_pos (by norm_num) _
-      obtain ⟨⟨N₁, N₂⟩, hNM⟩ := (ENNReal.tendsto_atTop_zero.mp hcauchy_i _ hε)
-      exact ⟨max N₁ N₂, fun n m hn hm => hNM ⟨n, m⟩
-        ⟨le_trans (le_max_left _ _) hn, le_trans (le_max_right _ _) hm⟩⟩
-    -- Step B: Make bounds nondecreasing
-    choose M_raw hM_raw using hpair
-    let M : ℕ → ℕ := fun k => (Finset.range (k + 1)).sup M_raw
-    have hM_ge : ∀ k, M_raw k ≤ M k :=
-      fun k => Finset.le_sup (f := M_raw) (Finset.mem_range.mpr (Nat.lt_succ_of_le le_rfl))
-    have hM_mono : Monotone M :=
-      fun _ _ hab => Finset.sup_mono (Finset.range_mono (Nat.add_le_add_right hab 1))
-    -- Step C: Reindexed sequence f_sub k = G (M k) · i satisfies controlled Cauchy
-    let f_sub : ℕ → α → ℝ := fun k x => G (M k) x i
-    have hf_sub_memLp : ∀ k, MemLp (f_sub k) p μ := fun k => hcomp_memLp (M k) i
-    have hf_sub_cau : ∀ K n m, K ≤ n → K ≤ m →
-        eLpNorm (f_sub n - f_sub m) p μ < (2⁻¹ : ℝ≥0∞) ^ K := by
-      intro K n m hn hm
-      -- eLpNorm ≤ (2⁻¹)^(K+1) < (2⁻¹)^K
-      calc eLpNorm (f_sub n - f_sub m) p μ
-          ≤ (2⁻¹ : ℝ≥0∞) ^ (K + 1) :=
-            hM_raw K (M n) (M m) (le_trans (hM_ge K) (hM_mono hn))
-              (le_trans (hM_ge K) (hM_mono hm))
-        _ < (2⁻¹ : ℝ≥0∞) ^ K := by
-            rw [pow_succ']
-            calc (2⁻¹ : ℝ≥0∞) * (2⁻¹ : ℝ≥0∞) ^ K
-                < 1 * (2⁻¹ : ℝ≥0∞) ^ K :=
-                  ENNReal.mul_lt_mul_left
-                    (ENNReal.pow_pos (by norm_num : (0 : ℝ≥0∞) < 2⁻¹) K).ne'
-                    (by simp : (2⁻¹ : ℝ≥0∞) ^ K ≠ ⊤)
-                    (by norm_num : (2⁻¹ : ℝ≥0∞) < 1)
-              _ = (2⁻¹ : ℝ≥0∞) ^ K := one_mul _
-    -- Step D: Apply Mathlib's cauchy_complete_eLpNorm (bare-function Riesz-Fischer)
-    have hB_sum : ∑' k, (2⁻¹ : ℝ≥0∞) ^ k ≠ ⊤ := by
-      simp
-    obtain ⟨g_lim, hg_lim_memLp, hg_lim_tendsto_sub⟩ :=
-      MeasureTheory.Lp.cauchy_complete_eLpNorm (E := ℝ) hp1 hf_sub_memLp hB_sum hf_sub_cau
-    -- Step E: Full sequence G n · i → g_lim (not just the subsequence)
-    -- Key: for large K, ∀ n ≥ M K:
-    --   eLpNorm(G n · i - g_lim) ≤ eLpNorm(G n · i - G (M K) · i) + eLpNorm(f_sub K - g_lim)
-    --   where first term ≤ (2⁻¹)^(K+1) (from hM_raw) and second ≤ ε/2 (from hg_lim_tendsto_sub)
-    refine ⟨g_lim, hg_lim_memLp, ?_⟩
-    rw [ENNReal.tendsto_atTop_zero]
-    intro ε hε
-    -- Find K₁ with eLpNorm(f_sub k - g_lim) ≤ ε/2 for k ≥ K₁
-    obtain ⟨K₁, hK₁⟩ := ENNReal.tendsto_atTop_zero.mp hg_lim_tendsto_sub (ε / 2)
-      (ENNReal.half_pos hε.ne')
-    -- Find K₂ with (2⁻¹)^(K₂+1) ≤ ε/2
-    obtain ⟨K₂, hK₂⟩ := ENNReal.tendsto_atTop_zero.mp
-      (ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (2⁻¹ : ℝ≥0∞) < 1))
-      (ε / 2) (ENNReal.half_pos hε.ne')
-    -- Take K = max K₁ K₂, threshold = M K
-    let K := max K₁ K₂
-    refine ⟨M K, fun n hn => ?_⟩
-    -- n ≥ M K ≥ M_raw K, and M K ≥ M_raw K, so both n and M K satisfy the Cauchy bound
-    have hn_ge : M_raw K ≤ n := le_trans (hM_ge K) hn
-    have hMK_ge : M_raw K ≤ M K := hM_ge K
-    calc eLpNorm (fun x => G n x i - g_lim x) p μ
-        = eLpNorm ((fun x => G n x i - G (M K) x i) + (fun x => G (M K) x i - g_lim x)) p μ := by
-          congr 1; ext x; simp [sub_add_sub_cancel]
-      _ ≤ eLpNorm (fun x => G n x i - G (M K) x i) p μ +
-            eLpNorm (fun x => G (M K) x i - g_lim x) p μ :=
-          eLpNorm_add_le hp1
-      _ ≤ ε / 2 + ε / 2 := by
-          gcongr
-          · -- First term: ≤ (2⁻¹)^(K+1) ≤ ε/2
-            calc eLpNorm (fun x => G n x i - G (M K) x i) p μ
-                ≤ (2⁻¹ : ℝ≥0∞) ^ (K + 1) := hM_raw K n (M K) hn_ge hMK_ge
-              _ ≤ ε / 2 := hK₂ (K + 1) (Nat.le_add_right K₂ 1 |>.trans
-                  (Nat.add_le_add_right (le_max_right K₁ K₂) 1))
-          · -- Second term: eLpNorm(f_sub K - g_lim) ≤ ε/2
-            exact hK₁ K (le_max_left K₁ K₂)
-      _ = ε := ENNReal.add_halves ε
-  choose g_i hg_i_memLp hg_i_tendsto using hcomp_limit
-  let Gext : α → (Fin d → ℝ) := fun x i => g_i i x
-  -- ‖G n x - Gext x‖_sup ≤ ∑ i |G n x i - g_i i x| (sup ≤ sum for nonneg)
-  -- so eLpNorm (G n - Gext) ≤ ∑ i eLpNorm (G n · i - g_i i) → 0
-  have hG_tendsto : Tendsto (fun n => eLpNorm (fun x => G n x - Gext x) p μ)
-      atTop (nhds 0) := by
-    have hle : ∀ n, eLpNorm (fun x => G n x - Gext x) p μ ≤
-        ∑ i : Fin d, eLpNorm (fun x => G n x i - g_i i x) p μ := by
-      intro n
-      exact eLpNorm_pi_le_sum_component hp1
-        (fun i => (hcomp_memLp n i).sub (hg_i_memLp i) |>.aestronglyMeasurable)
-    have hsum : Tendsto (fun n => ∑ i : Fin d,
-        eLpNorm (fun x => G n x i - g_i i x) p μ) atTop (nhds 0) := by
-      have h0 : (0 : ℝ≥0∞) = ∑ _i : Fin d, (0 : ℝ≥0∞) := by simp
-      rw [h0]; exact tendsto_finsetSum Finset.univ (fun i _ => hg_i_tendsto i)
-    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hsum
-      (fun _ => bot_le) hle
-  have hGext_memLp : MemLp Gext p μ :=
-    memLp_of_tendsto_eLpNorm hp1 hG_memLp hG_tendsto
-  exact ⟨Gext, hGext_memLp,
-    fun i => memLp_pi_component hGext_memLp i,
-    hG_tendsto,
-    fun i => tendsto_eLpNorm_pi_component hG_tendsto i⟩
+  let _ : Fact (1 ≤ p) := ⟨hp1⟩
+  obtain ⟨g, h⟩ := exists_tendstoInLp_of_cauchy_eLpNorm hG_memLp hG_cauchy
+  exact ⟨g, h.memLp, fun i => memLp_pi_component h.memLp i, h.tendsto_eLpNorm,
+    fun i => tendsto_eLpNorm_pi_component h.tendsto_eLpNorm i⟩
 
 end PiComponent
 

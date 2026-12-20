@@ -1,6 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.MetricCoefficientBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetDifference
+
+open DifferentialGeometry.Analysis.Sobolev (covariantJetNormSq_slotInsertEndoCc_add_le
+  covariantJetNormSq_slotInsertEndoCc_symmRaiseEndo_le)
 
 noncomputable section
 
@@ -27,126 +37,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem exists_covariantJetNormSq_three_operatorFieldComposition_fixed_left_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (p r c : ℕ)
-    (Φ : SmoothCcTensor g r c) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ W : SmoothCcTensor g p r,
-        covariantJetNormSq (I := I) (M := M) g 3
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
-          C * covariantJetNormSq (I := I) (M := M) g 3 W := by
-  obtain ⟨C₀, hC₀, happ⟩ :=
-    exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound (I := I) (M := M) hDim g p r c
-  let C : ℝ := C₀ *
-    (covariantJetNormSq (I := I) (M := M) g 3 Φ +
-      covariantJetNormSq (I := I) (M := M) g 2 Φ)
-  have hC : 0 ≤ C := by
-    dsimp only [C]
-    exact mul_nonneg hC₀
-      (add_nonneg
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g Φ)
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Φ))
-  refine ⟨C, hC, ?_⟩
-  intro W
-  have hW23 :
-      covariantJetNormSq (I := I) (M := M) g 2 W ≤
-        covariantJetNormSq (I := I) (M := M) g 3 W :=
-    covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) W
-  calc
-    covariantJetNormSq (I := I) (M := M) g 3
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
-      C₀ * (covariantJetNormSq (I := I) (M := M) g 3 Φ *
-          covariantJetNormSq (I := I) (M := M) g 2 W +
-        covariantJetNormSq (I := I) (M := M) g 2 Φ *
-          covariantJetNormSq (I := I) (M := M) g 3 W) :=
-      happ Φ W
-    _ ≤ C₀ * (covariantJetNormSq (I := I) (M := M) g 3 Φ *
-          covariantJetNormSq (I := I) (M := M) g 3 W +
-        covariantJetNormSq (I := I) (M := M) g 2 Φ *
-          covariantJetNormSq (I := I) (M := M) g 3 W) := by
-      apply mul_le_mul_of_nonneg_left _ hC₀
-      exact add_le_add
-        (mul_le_mul_of_nonneg_left hW23
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g Φ))
-        le_rfl
-    _ = C * covariantJetNormSq (I := I) (M := M) g 3 W := by
-      simp only [C]
-      ring
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem exists_covariantJetNormSq_three_operatorFieldComposition_fixed_right_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (p r c : ℕ)
-    (W : SmoothCcTensor g p r) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ Φ : SmoothCcTensor g r c,
-        covariantJetNormSq (I := I) (M := M) g 3
-            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
-          C * covariantJetNormSq (I := I) (M := M) g 3 Φ := by
-  obtain ⟨C₀, hC₀, happ⟩ :=
-    exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound (I := I) (M := M) hDim g p r c
-  let C : ℝ := C₀ *
-    (covariantJetNormSq (I := I) (M := M) g 2 W +
-      covariantJetNormSq (I := I) (M := M) g 3 W)
-  have hC : 0 ≤ C := by
-    dsimp only [C]
-    exact mul_nonneg hC₀
-      (add_nonneg
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g W)
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g W))
-  refine ⟨C, hC, ?_⟩
-  intro Φ
-  have hΦ23 :
-      covariantJetNormSq (I := I) (M := M) g 2 Φ ≤
-        covariantJetNormSq (I := I) (M := M) g 3 Φ :=
-    covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) Φ
-  calc
-    covariantJetNormSq (I := I) (M := M) g 3
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
-      C₀ * (covariantJetNormSq (I := I) (M := M) g 3 Φ *
-          covariantJetNormSq (I := I) (M := M) g 2 W +
-        covariantJetNormSq (I := I) (M := M) g 2 Φ *
-          covariantJetNormSq (I := I) (M := M) g 3 W) :=
-      happ Φ W
-    _ ≤ C₀ * (covariantJetNormSq (I := I) (M := M) g 3 Φ *
-          covariantJetNormSq (I := I) (M := M) g 2 W +
-        covariantJetNormSq (I := I) (M := M) g 3 Φ *
-          covariantJetNormSq (I := I) (M := M) g 3 W) := by
-      apply mul_le_mul_of_nonneg_left _ hC₀
-      exact add_le_add le_rfl
-        (mul_le_mul_of_nonneg_right hΦ23
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g W))
-    _ = C * covariantJetNormSq (I := I) (M := M) g 3 Φ := by
-      simp only [C]
-      ring
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem metricComparisonEndomorphismField_sub_eq_differenceEndomorphismField_sub
-    (g gT gU : SmoothRiemannianMetric I M) :
-    metricComparisonEndomorphismField (I := I) (M := M) g gT -
-        metricComparisonEndomorphismField (I := I) (M := M) g gU =
-      metricComparisonDifferenceEndomorphismField (I := I) g gT -
-        metricComparisonDifferenceEndomorphismField (I := I) g gU := by
-  apply ContMDiffSection.ext
-  intro x
-  rw [ContMDiffSection.coe_sub, Pi.sub_apply,
-    ContMDiffSection.coe_sub, Pi.sub_apply]
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [sub_apply, sub_apply,
-    metricComparisonEndomorphismField_apply, metricComparisonEndomorphismField_apply,
-    show metricComparisonDifferenceEndomorphismField (I := I) g gT x =
-      metricComparisonDifferenceEndomorphism (I := I) g gT x from rfl,
-    show metricComparisonDifferenceEndomorphismField (I := I) g gU x =
-      metricComparisonDifferenceEndomorphism (I := I) g gU x from rfl,
-    metricComparisonEndomorphism_eq_diff_add_id (I := I) g gT x v,
-    metricComparisonEndomorphism_eq_diff_add_id (I := I) g gU x v]
-  abel
 
 theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNormSq_difference_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -216,15 +106,6 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
     ccOperatorFieldComp (I := I) (M := M) g 2 2 2 P LT
   let Y : SmoothCcTensor g 2 2 :=
     ccOperatorFieldComp (I := I) (M := M) g 2 2 2 LU X
-  have hsymm : ccTensor02Symm (I := I) (M := M) g (T - U) = T - U := by
-    have hTs := ccTensor02Symm_eq_self
-      (I := I) (M := M) g T hT
-    have hUs := ccTensor02Symm_eq_self
-      (I := I) (M := M) g U hU
-    change ccTensor02Symm (I := I) (M := M) g T = T at hTs
-    change ccTensor02Symm (I := I) (M := M) g U = U at hUs
-    change ccTensor02Symm (I := I) (M := M) g (T - U) = T - U
-    rw [ccTensor02Symm_sub, hTs, hUs]
   have hLT2 :
       covariantJetNormSq (I := I) (M := M) g 2 LT ≤ (Bh R) ^ 2 := by
     simpa only [LT] using
@@ -238,8 +119,8 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
     calc
       covariantJetNormSq (I := I) (M := M) g 2 P ≤
           fr * covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
-        simpa only [P, fr] using
-          covariantJetNormSq_slotInsert_symmRaiseEndo_le (I := I) (M := M) g 2 (T - U) hsymm
+        simpa only [P, fr, pow_one] using
+          covariantJetNormSq_slotInsertEndoCc_symmRaiseEndo_le g 1 2 (T - U)
       _ ≤ fr * D2 ^ 2 :=
         mul_le_mul_of_nonneg_left hTU2 hfr
   have hX2 :
@@ -278,23 +159,7 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
       _ = Z R * D2 ^ 2 := by
         simp only [Z]
         ring
-  have hslot :
-      LT - LU =
-        inverseMetricDifferenceSlotCoefficient (I := I) g gT -
-          inverseMetricDifferenceSlotCoefficient (I := I) g gU := by
-    simp only [LT, LU]
-    rw [inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
-      inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU,
-      ← slotInsertEndoCc_sub, ← slotInsertEndoCc_sub,
-      metricComparisonEndomorphismField_sub_eq_differenceEndomorphismField_sub (I := I) (M := M) g gT gU]
-  rw [show
-      slotInsertEndoCc (I := I) (M := M) g 1
-            (metricComparisonEndomorphismField (I := I) (M := M) g gT) -
-          slotInsertEndoCc (I := I) (M := M) g 1
-            (metricComparisonEndomorphismField (I := I) (M := M) g gU) =
-        LT - LU from rfl,
-    hslot,
-    invSlot_sub_factor (I := I) (M := M) g gT gU T U hTtie hUtie,
+  rw [slotInsertEndoCc_metricComparison_sub 1 g gT gU T U hTtie hUtie,
     covariantJetNormSq_neg (I := I) (M := M) g 2]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
@@ -311,13 +176,6 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
     _ = (B R * D2) ^ 2 := by
       rw [mul_pow, show (B R) ^ 2 = Z R by
         simpa only [B] using Real.sq_sqrt (hZ R)]
-
-private def koszulPermutationCoefficient
-    (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 3 3 :=
-  (1 / 2 : ℝ) •
-    (permCoeff (I := I) (M := M) g (Equiv.swap (0 : Fin 3) 2) +
-      permCoeff (I := I) (M := M) g (finRotate 3) -
-      permCoeff (I := I) (M := M) g (Equiv.swap (1 : Fin 3) 2))
 
 private theorem exists_connectionDifferenceLowOrderOperator_covariantJetNormSq_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -360,116 +218,22 @@ private theorem exists_connectionDifferenceLowOrderOperator_covariantJetNormSq_t
         (B R * (D3 + D2 + A * D2)) ^ 2 := by
   obtain ⟨BF, hBF, hfull⟩ :=
     exists_inverseMetricDifferenceSlotCoefficient_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
-  obtain ⟨CK, hCK, hright⟩ :=
-    exists_covariantJetNormSq_three_operatorFieldComposition_fixed_right_bound (I := I) (M := M) hDim g 3 3 3
-      (koszulPermutationCoefficient (I := I) (M := M) g)
-  obtain ⟨CP, hCP, hleft⟩ :=
-    exists_covariantJetNormSq_three_operatorFieldComposition_fixed_left_bound (I := I) (M := M) hDim g 3 3 3
-      (permCoeff (I := I) (M := M) g RicciDeTurckLowOrder.connectionDifferenceLowOrderPermutation)
-  let Z : ℝ := CP * CK
-  let C : ℝ := Real.sqrt Z
-  let B : ℝ → ℝ := fun R => C * (3 * BF R)
-  have hZ : 0 ≤ Z := mul_nonneg hCP hCK
-  have hC : 0 ≤ C := Real.sqrt_nonneg _
-  have hCsq : C ^ 2 = Z := by
-    simpa only [C] using Real.sq_sqrt hZ
-  refine ⟨B, fun R hR => mul_nonneg hC
-    (mul_nonneg (by norm_num) (hBF R hR)), ?_⟩
+  refine ⟨fun R => (3 / 2 * Real.sqrt 3) * BF R,
+    fun R hR => mul_nonneg (by positivity) (hBF R hR), ?_⟩
   intro gT gU T U hT hU hTtie hUtie
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU
     R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3
-  let Λ : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) :=
-    metricComparisonEndomorphismField (I := I) (M := M) g gT -
-      metricComparisonEndomorphismField (I := I) (M := M) g gU
-  let D : SmoothCcTensor g 3 3 :=
-    slotInsertEndoCc (I := I) (M := M) g 2 Λ
-  let K : SmoothCcTensor g 3 3 :=
-    koszulPermutationCoefficient (I := I) (M := M) g
-  let P : SmoothCcTensor g 3 3 :=
-    permCoeff (I := I) (M := M) g RicciDeTurckLowOrder.connectionDifferenceLowOrderPermutation
-  let Mid : SmoothCcTensor g 3 3 :=
-    ccOperatorFieldComp (I := I) (M := M) g 3 3 3 D K
-  let Q : ℝ := D3 + D2 + A * D2
-  have hQ : 0 ≤ Q :=
-    add_nonneg (add_nonneg hD3 hD2) (mul_nonneg hA hD2)
-  have hslot1 :
-      covariantJetNormSq (I := I) (M := M) g 3
-          (slotInsertEndoCc (I := I) (M := M) g 1 Λ) ≤
-        (BF R * Q) ^ 2 := by
-    change covariantJetNormSq (I := I) (M := M) g 3
-        (slotInsertEndoCc (I := I) (M := M) g 1
-          (metricComparisonEndomorphismField (I := I) (M := M) g gT -
-            metricComparisonEndomorphismField (I := I) (M := M) g gU)) ≤ _
-    rw [metricComparisonEndomorphismField_sub_eq_differenceEndomorphismField_sub
-      (I := I) (M := M) g gT gU, slotInsertEndoCc_sub]
-    have hTslot :
-        slotInsertEndoCc (I := I) (M := M) g 1
-            (metricComparisonDifferenceEndomorphismField (I := I) g gT) =
-          inverseMetricDifferenceSlotCoefficient (I := I) g gT :=
-      (inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT).symm
-    have hUslot :
-        slotInsertEndoCc (I := I) (M := M) g 1
-            (metricComparisonDifferenceEndomorphismField (I := I) g gU) =
-          inverseMetricDifferenceSlotCoefficient (I := I) g gU :=
-      (inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU).symm
-    rw [hTslot, hUslot]
-    exact hfull gT gU T U hT hU hTtie hUtie
-      hδT_le hδT0 hδT hδU_le hδU0 hδU
-      R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3
-  have hslot2 :
-      covariantJetNormSq (I := I) (M := M) g 3 D ≤
-        (3 * BF R * Q) ^ 2 := by
-    calc
-      covariantJetNormSq (I := I) (M := M) g 3 D ≤
-          (Module.finrank ℝ E : ℝ) *
-            covariantJetNormSq (I := I) (M := M) g 3
-              (slotInsertEndoCc (I := I) (M := M) g 1 Λ) := by
-        simpa only [D, Nat.reduceAdd] using
-          covariantJetNormSq_slotInsertEndoCc_succ_le (I := I) (M := M) g 1 3 Λ
-      _ = 3 * covariantJetNormSq (I := I) (M := M) g 3
-            (slotInsertEndoCc (I := I) (M := M) g 1 Λ) := by
-        rw [hDim]
-        norm_num
-      _ ≤ 3 * (BF R * Q) ^ 2 :=
-        mul_le_mul_of_nonneg_left hslot1 (by norm_num)
-      _ ≤ (3 * BF R * Q) ^ 2 := by
-        nlinarith only [sq_nonneg (BF R * Q)]
-  have hMid :
-      covariantJetNormSq (I := I) (M := M) g 3 Mid ≤
-        CK * (3 * BF R * Q) ^ 2 :=
-    (hright D).trans
-      (mul_le_mul_of_nonneg_left hslot2 hCK)
-  have heq :
-      RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gT -
-          RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gU =
-        ccOperatorFieldComp (I := I) (M := M) g 3 3 3 P Mid := by
-    change
-      ccOperatorFieldComp (I := I) (M := M) g 3 3 3 P
-            (ccOperatorFieldComp (I := I) (M := M) g 3 3 3
-              (slotInsertEndoCc (I := I) (M := M) g 2
-                (metricComparisonEndomorphismField (I := I) (M := M) g gT)) K) -
-          ccOperatorFieldComp (I := I) (M := M) g 3 3 3 P
-            (ccOperatorFieldComp (I := I) (M := M) g 3 3 3
-              (slotInsertEndoCc (I := I) (M := M) g 2
-                (metricComparisonEndomorphismField (I := I) (M := M) g gU)) K) =
-        ccOperatorFieldComp (I := I) (M := M) g 3 3 3 P Mid
-    rw [← operatorFieldComposition_sub_right, ← operatorFieldComposition_sub_left]
-    simp only [Mid, D, Λ, slotInsertEndoCc_sub]
-  rw [heq]
-  calc
-    covariantJetNormSq (I := I) (M := M) g 3
-        (ccOperatorFieldComp (I := I) (M := M) g 3 3 3 P Mid) ≤
-      CP * covariantJetNormSq (I := I) (M := M) g 3 Mid :=
-        hleft Mid
-    _ ≤ CP * (CK * (3 * BF R * Q) ^ 2) :=
-      mul_le_mul_of_nonneg_left hMid hCP
-    _ = (B R * Q) ^ 2 := by
-      change C ^ 2 = CP * CK at hCsq
-      dsimp only [B]
-      rw [show CP * (CK * (3 * BF R * Q) ^ 2) =
-          (CP * CK) * (3 * BF R * Q) ^ 2 by ring, ← hCsq]
-      ring
+  have hd := hfull gT gU T U hT hU hTtie hUtie
+    hδT_le hδT0 hδT hδU_le hδU0 hδU
+    R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hU3 hTU2 hTU3
+  have hs := covariantJetNormSq_slotInsertEndoCc_metricComparison_sub_le g gT gU 1 3 hd
+  rw [hDim, pow_one, Nat.cast_ofNat] at hs
+  rw [RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator,
+    RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator,
+    ← operatorFieldComposition_sub_right, ← operatorFieldComposition_sub_left]
+  refine (RicciDeTurckLowOrder.covariantJetNormSq_connectionDifferenceKernel_le g 3 _).trans
+    ((mul_le_mul_of_nonneg_left hs (by norm_num : (0 : ℝ) ≤ 9 / 4)).trans_eq ?_)
+  ring
 
 theorem exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)

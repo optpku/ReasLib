@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Lipschitz.Smooth
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CurveSpeed.Lipschitz
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
@@ -67,7 +73,7 @@ theorem exists_curve_energy_bound_of_contMDiff_of_hasCompactSupport
       ((mul_le_mul_right (hγ s t) (C : ℝ≥0∞)).trans_eq (by rw [ENNReal.coe_mul, mul_assoc]))
   have hae : ∀ᵐ t ∂volume,
       ‖deriv (P ∘ γ) t‖ ^ 2 ≤ (C : ℝ) ^ 2 * (riemannianCurveSpeed g γ t) ^ 2 := by
-    filter_upwards [ae_mdifferentiableAt_riemannian_curve g hγ] with t ht
+    filter_upwards [ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g hγ] with t ht
     have h := norm_deriv_comp_le_mul_riemannianCurveSpeed g hP hbound ht
     simpa only [mul_pow] using pow_le_pow_left₀ (norm_nonneg _) h 2
   refine ⟨hLip, hae, ?_⟩

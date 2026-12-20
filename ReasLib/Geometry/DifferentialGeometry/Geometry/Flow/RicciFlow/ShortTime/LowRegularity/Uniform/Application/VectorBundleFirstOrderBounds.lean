@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.ZeroState
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.JetBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
@@ -86,7 +92,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
   let Ωb : ℝ → ℝ → ℝ := fun R A => Cω * Bt1 R * Cb R A
   let Sb : ℝ → ℝ → ℝ := fun R A => sf * Ωb R A
   let Ib : ℝ → ℝ → ℝ := fun R A => Cip * Bt1 0 * Sb R A
-  let Hb : ℝ → ℝ := fun R => Real.sqrt 3 * (4 * R)
+  let Hb : ℝ → ℝ := fun R => Real.sqrt 3 * R
   let Nb : ℝ → ℝ → ℝ := fun R A => Cn * Hb R * Ib R A
   let Ob : ℝ → ℝ → ℝ := fun R A => Co * Bt2 R * Nb R A
   let F : ℝ → ℝ := fun R =>
@@ -110,7 +116,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
     exact mul_nonneg (mul_nonneg hCip (hBt1 0 le_rfl)) (hSb R hR A hA)
   have hHb : ∀ R : ℝ, 0 ≤ R → 0 ≤ Hb R := by
     intro R hR
-    exact mul_nonneg (Real.sqrt_nonneg _) (mul_nonneg (by norm_num) hR)
+    exact mul_nonneg (Real.sqrt_nonneg _) hR
   have hNb : ∀ R : ℝ, 0 ≤ R → ∀ A : ℝ, 0 ≤ A → 0 ≤ Nb R A := by
     intro R hR A hA
     exact mul_nonneg (mul_nonneg hCn (hHb R hR)) (hIb R hR A hA)
@@ -143,7 +149,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
       _ ≤ R ^ 2 + A ^ 2 := add_le_add hP2 htop2
       _ ≤ (R + A) ^ 2 := by nlinarith [mul_nonneg hR hA]
   let T1 : SmoothCcTensor g₀ 3 1 :=
-    reindexedPureTrace (I := I) (M := M) g₀ g₁ 1 (Equiv.refl _)
+    reindexedPureTrace g₀ g₁ 1 (Equiv.refl _)
   let C : SmoothCcTensor g₀ 0 3 :=
     metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁
   let Ω : SmoothCcTensor g₀ 0 1 :=
@@ -151,7 +157,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
   let Hf : SmoothCcTensor g₀ 1 4 :=
     lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g₀ g₁
   let Carm : SmoothCcTensor g₀ 3 1 :=
-    reindexedPureTrace (I := I) (M := M) g₀ g₀ 1 ipTracePerm
+    reindexedPureTrace g₀ g₀ 1 ipTracePerm
   let Ωs : SmoothCcTensor g₀ 2 3 :=
     slotExtendIter (I := I) (M := M) g₀ 0 1 2 Ω
   let Ip : SmoothCcTensor g₀ 2 1 :=
@@ -179,16 +185,15 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
       (Bt1 R) (Cb R A) (hBt1 R hR) (hCb R hR A hA) hT1 hC
   have hK1 : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 0 3 i
-        (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤ (4 * R) ^ 2 := by
-    simpa only using kappaSelf_h1
-      (I := I) (M := M) g₀ g₁ P htie R hP2
+        (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) ≤ R ^ 2 := by
+    simpa only using (covariantJetNormSq_metricConnectionDifferenceLoweredCoefficient_self_le g₀ g₁ 1 P htie).trans hP2
   have hHterm : ∀ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 1 4 i Hf‖ ^ 2 ≤
         3 * ‖iteratedCovGrad (I := I) g₀ 0 3 i
-          (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 := by
+          (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 := by
     intro i hi
     have h := norm_iteratedCovGrad_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_sq_le (I := I) (M := M) g₀ g₁ i
-    have hκ : lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀ =
+    have hκ : metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀ =
         metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀ := by
       apply SmoothCcTensor.ext
       rfl
@@ -199,13 +204,13 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
     calc
       _ ≤ ∑ i ∈ Finset.range 2,
           3 * ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 :=
+            (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2 :=
         Finset.sum_le_sum hHterm
       _ = 3 * (∑ i ∈ Finset.range 2,
           ‖iteratedCovGrad (I := I) g₀ 0 3 i
-            (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) := by
+            (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)‖ ^ 2) := by
         rw [Finset.mul_sum]
-      _ ≤ 3 * (4 * R) ^ 2 := mul_le_mul_of_nonneg_left hK1 (by norm_num)
+      _ ≤ 3 * R ^ 2 := mul_le_mul_of_nonneg_left hK1 (by norm_num)
       _ = (Hb R) ^ 2 := by
         dsimp only [Hb]
         conv_rhs => rw [mul_pow]
@@ -229,7 +234,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
       _ = 0 := by
         apply Finset.sum_eq_zero
         intro j hj
-        have hz := DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+        have hz := DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
           (I := I) (M := M) g₀ 0 2 j
           (0 : ℝ) (0 : SmoothCcTensor g₀ 0 2)
         have hzero : iteratedCovGrad (I := I) g₀ 0 2 j
@@ -244,7 +249,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
       ipTracePerm 0 le_rfl hzeroJet
   have hΩs : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 2 3 i Ωs‖ ^ 2) ≤ (Sb R A) ^ 2 := by
-    simpa only [Ωs, Sb, sf] using slotIter_h2b
+    simpa only [Ωs, Sb, sf] using covariantJetNormSq_slotExtendIter_le_sq (m := 2)
       (I := I) (M := M) g₀ 0 1 2 Ω (Ωb R A) hΩ
   have hIpForm :
       Ip = ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 1 Carm Ωs := by
@@ -268,7 +273,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
     simpa only [Inn, Nb, Finset.sum_range_succ, Finset.sum_range_zero,
       zero_add, iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add] using hsquare
   have hT2RF :
-      T2 = reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 (Equiv.refl _) := by
+      T2 = reindexedPureTrace g₀ g₁ 2 (Equiv.refl _) := by
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
     intro x
@@ -276,7 +281,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
     change (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
         (reindexedCometricDoubleTrace (I := I) (M := M) g₀ g₁).toSection x) =
       (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 (Equiv.refl _)).toSection x)
+        (reindexedPureTrace g₀ g₁ 2 (Equiv.refl _)).toSection x)
     rw [reindexedCometricDoubleTrace_toSection, reindexedPureTrace_toSection]
     rfl
   have hT2 : (∑ i ∈ Finset.range 3,
@@ -304,7 +309,7 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
     rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j hj
-    rw [DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real,
+    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
       norm_smul, Real.norm_eq_abs]
     rw [mul_pow]
     norm_num

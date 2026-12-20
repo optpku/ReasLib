@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousCoordinatesTransport
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Completeness.Transport
 import ReasLib.Geometry.DifferentialGeometry.Topology.StandardModelChartedSpace
@@ -7,6 +13,9 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
 
 noncomputable section
+
+open DifferentialGeometry.Topology (diskBoundary)
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
@@ -27,17 +36,17 @@ theorem classical_plateau_morrey_of_finite_lipschitz
     (hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (Width.loopLift gamma.toContinuousLoop))
     (hemb : Topology.IsEmbedding (gamma : Surgery.Topology.Circle → Q))
     (himm : ∀ t, Width.loopVelocity (I := I) gamma.toContinuousLoop t ≠ 0)
-    (v : Width.LipschitzDisk g) (htracev : ∀ theta, v.map (Width.diskBoundary theta) = gamma theta) :
+    (v : Geometry.LipschitzDisk g) (htracev : ∀ theta, v.map (diskBoundary theta) = gamma theta) :
     ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
       u.IsConformal g ∧ u.IsHarmonic g ∧
       Width.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop ∧
-      IntegrableOn (Width.diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
-      (∀ w : Width.LipschitzDisk g,
-        (∀ theta, w.map (Width.diskBoundary theta) = gamma theta) →
-        Width.diskArea g u.map ≤ Width.diskArea g w.map) ∧
+      IntegrableOn (Geometry.riemannianDiskAreaDensity g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
+      (∀ w : Geometry.LipschitzDisk g,
+        (∀ theta, w.map (diskBoundary theta) = gamma theta) →
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map) ∧
       ∀ w : Width.SmoothDisk (I := I) (Q := Q),
-        (∀ theta, w.map (Width.diskBoundary theta) = gamma theta) →
-        Width.diskArea g u.map ≤ Width.diskArea g w.map := by
+        (∀ theta, w.map (diskBoundary theta) = gamma theta) →
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map := by
   have hT3 : @T3Space Q d.toUniformSpace.toTopologicalSpace := by
     let _ : EMetricSpace Q := d
     infer_instance
@@ -84,16 +93,15 @@ theorem classical_plateau_morrey
     ∃ u : InteriorSmoothDisk (I := I) (Q := Q),
       u.IsConformal g ∧ u.IsHarmonic g ∧
       Width.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop ∧
-      IntegrableOn (Width.diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
-      (∀ w : Width.LipschitzDisk g,
-        (∀ theta, w.map (Width.diskBoundary theta) = gamma theta) →
-        Width.diskArea g u.map ≤ Width.diskArea g w.map) ∧
+      IntegrableOn (Geometry.riemannianDiskAreaDensity g u.map) (Metric.closedBall (0 : ℂ) 1) ∧
+      (∀ w : Geometry.LipschitzDisk g,
+        (∀ theta, w.map (diskBoundary theta) = gamma theta) →
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map) ∧
       ∀ w : Width.SmoothDisk (I := I) (Q := Q),
-        (∀ theta, w.map (Width.diskBoundary theta) = gamma theta) →
-        Width.diskArea g u.map ≤ Width.diskArea g w.map := by
+        (∀ theta, w.map (diskBoundary theta) = gamma theta) →
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map := by
   obtain ⟨v, hvtrace, _⟩ := finite_lipschitz_spanning_disk g gamma hctr
   exact classical_plateau_morrey_of_finite_lipschitz g d htop hdist hcomplete
     hcoords gamma hsmooth hemb himm v hvtrace
-
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Width

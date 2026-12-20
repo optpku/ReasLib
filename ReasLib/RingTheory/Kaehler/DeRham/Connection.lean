@@ -2,11 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.RingTheory.Kaehler.DeRham.Descent
+public import ReasLib.Algebra.Module.DifferentialOperator.DeRham
+public import ReasLib.LinearAlgebra.Quotient.Descent
+public import Mathlib.RingTheory.Kaehler.Basic
 public import ReasLib.LinearAlgebra.ExteriorPower.Forms
 public import Mathlib.Algebra.Category.Grp.Preadditive
 public import Mathlib.Algebra.Homology.HomologicalComplex

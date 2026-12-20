@@ -2,11 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong.PuncturedAffineSpace
+public import ReasLib.AlgebraicGeometry.PuncturedAffineSpace
+public import ReasLib.AlgebraicGeometry.Scheme.Gluing.DoubleAlong
 public import Mathlib.Topology.Sets.Closeds
 import Mathlib.Tactic.CrossRefAttribute
 

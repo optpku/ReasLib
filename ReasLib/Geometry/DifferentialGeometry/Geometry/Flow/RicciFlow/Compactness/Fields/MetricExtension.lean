@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.SourceDomain
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
@@ -911,7 +917,7 @@ theorem hgLip_gSeqExt
             (sourceOpen (I := I) Φ k))
           ((gSeqExt (I := I) Φ R bf hsrc htgt k t).restrictOpen (I := I)
             (sourceOpen (I := I) Φ k))
-          (sourceMetricRestriction (I := I) Φ R k) a basis hinv,
+          (sourceMetricRestriction (I := I) Φ R k) a,
         hsmul]
       refine le_trans (iterCov_smulF_le (I := I)
         (sourceMetricRestriction (I := I) Φ R k)
@@ -952,7 +958,7 @@ theorem hgLip_gSeqExt
               (a - c) ⟨x, hxU⟩)) <= Ls * |s - t| := by
           rw [← metricDerivNorm_eq_iterCov (I := I) (sourceMetric (I := I) Φ hsrc htgt k s)
             (sourceMetric (I := I) Φ hsrc htgt k t)
-            (sourceMetricRestriction (I := I) Φ R k) (a - c) basis hinv]
+            (sourceMetricRestriction (I := I) Φ R k) (a - c)]
           exact hLs s t hs ht (a - c) (le_trans (Nat.sub_le a c) ha) ⟨x, hxU⟩ hyC
         calc (a.choose c : Real) *
               Real.sqrt (normSq0S (I := I)

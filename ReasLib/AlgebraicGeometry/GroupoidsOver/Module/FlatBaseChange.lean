@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,15 +10,27 @@ module
 public import Mathlib.CategoryTheory.FiberedCategory.Fiber
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 public import Mathlib.CategoryTheory.ObjectProperty.CompleteLattice
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Pushforward
-public import ReasLib.CategoryTheory.Fibered.YonedaEvaluation.Groupoids
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Fibered.CartesianBasedFunctor.YonedaEvaluation.Basic
 public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
-public import ReasLib.CategoryTheory.Sites.MorphismOfSites.Topology
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.StructureSheaf
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.LocallyQuasiCoherent
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Flat
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.FlatBaseChange
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Parasitic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.CategoryTheory.Fibered.Presheaf.Sheaf
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.SmallEtale
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Category.ULift
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Smooth
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 import Mathlib.Tactic.MkIffOfInductiveProp
 
 /-!
@@ -35,7 +48,6 @@ the fppf site are those whose underlying presheaf vanishes on objects whose
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.ObjectProperty
 open FiberedCategoryOver.Groupoids Functor.Fiber Opposite Limits
-open RingedSite.Hom
 open scoped Bicategory ZeroObject
 
 noncomputable section

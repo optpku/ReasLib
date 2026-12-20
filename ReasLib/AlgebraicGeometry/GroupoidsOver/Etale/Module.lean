@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,12 +13,14 @@ public import Mathlib.CategoryTheory.Sites.Equivalence
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import ReasLib.Algebra.Category.CommRingCat.ULift
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Localization
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Pullback
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.LiftedStructureSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Restriction
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Projection
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Sheafification.Sites
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.OverPostScheme

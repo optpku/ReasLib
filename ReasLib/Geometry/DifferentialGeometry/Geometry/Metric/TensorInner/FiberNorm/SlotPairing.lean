@@ -1,8 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.SlotSubstitution
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Duality
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.Tensor02
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Components
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Logic.Equiv.Prod
 import Mathlib.Tactic.Ring
@@ -253,7 +259,7 @@ theorem _root_.DifferentialGeometry.TensorMetric.tensorInnerPointwise_slot_inser
       ≤ κ * tensorInnerPointwise g₀ 0 r x
           (TensorRSSpace.toModel W) (TensorRSSpace.toModel W) := by
   obtain ⟨n, e, bse, hn, hbse, horth, _, _, _⟩ :=
-    TensorMetric.exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    TensorMetric.exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   change n = Module.finrank ℝ E at hn
   subst n
   exact inner_slotAt_le (I := I) (M := M) g₀ r j x Λ hadj hbound W e bse hbse horth
@@ -297,7 +303,7 @@ theorem exists_orthoFrame_basis_E (g : SmoothRiemannianMetric I M) (x : M) :
       (∀ a b : Fin (Module.finrank ℝ E),
         g.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0) := by
   obtain ⟨n, e, bse, hn, hbse, horth, _, _, _⟩ :=
-    TensorMetric.exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g x
+    TensorMetric.exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g 0 2 x
   change n = Module.finrank ℝ E at hn
   subst n
   exact ⟨e, bse, hbse, horth⟩

@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -26,6 +28,49 @@ nearby pairs, and the diameter of the image extends it to all pairs.
 @[expose] public section
 
 open scoped Topology NNReal ENNReal
+
+section Dist
+
+variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
+  {f : X → Y} {s : Set X} {C α : ℝ≥0}
+
+/-- Construct a Hölder estimate from an ordinary distance bound. -/
+theorem HolderOnWith.of_dist_le
+    (h : ∀ x ∈ s, ∀ y ∈ s, dist (f x) (f y) ≤ C * dist x y ^ (α : ℝ)) :
+    HolderOnWith C α f s := by
+  intro x hx y hy
+  simpa [edist_dist, ENNReal.ofReal_mul, ENNReal.ofReal_rpow_of_nonneg] using
+    ENNReal.ofReal_le_ofReal (h x hx y hy)
+
+theorem HolderWith.of_dist_le
+    (h : ∀ x y, dist (f x) (f y) ≤ C * dist x y ^ (α : ℝ)) :
+    HolderWith C α f :=
+  holderOnWith_univ.mp (.of_dist_le fun x _ y _ => h x y)
+
+theorem ContinuousOn.of_dist_le_rpow {C α : ℝ} (hC : 0 ≤ C) (hα : 0 < α)
+    (h : ∀ x ∈ s, ∀ y ∈ s, dist (f x) (f y) ≤ C * dist x y ^ α) :
+    ContinuousOn f s :=
+  (HolderOnWith.of_dist_le (C := ⟨C, hC⟩) (α := ⟨α, hα.le⟩) h).continuousOn hα
+
+/-- A power bound for sufficiently close pairs suffices for uniform continuity. -/
+theorem UniformContinuousOn.of_dist_le_rpow {C α R : ℝ} (hα : 0 < α) (hR : 0 < R)
+    (h : ∀ x ∈ s, ∀ y ∈ s, dist x y < R → dist (f x) (f y) ≤ C * dist x y ^ α) :
+    UniformContinuousOn f s := by
+  have hzero : ContinuousAt (fun r : ℝ => C * r ^ α) 0 :=
+    continuousAt_const.mul (Real.continuousAt_rpow_const 0 α (Or.inr hα.le))
+  apply Metric.uniformContinuousOn_iff.mpr
+  intro ε hε
+  obtain ⟨δ, hδ, hδbound⟩ := Metric.continuousAt_iff.mp hzero ε hε
+  refine ⟨min δ R, lt_min hδ hR, fun x hx y hy hxy => ?_⟩
+  have hclose : dist (dist x y) 0 < δ := by
+    simpa only [Real.dist_eq, sub_zero, abs_of_nonneg dist_nonneg] using
+      hxy.trans_le (min_le_left _ _)
+  have hdist := hδbound hclose
+  rw [Real.zero_rpow hα.ne', mul_zero, Real.dist_eq, sub_zero] at hdist
+  exact (h x hx y hy (hxy.trans_le (min_le_right _ _))).trans_lt
+    ((le_abs_self _).trans_lt hdist)
+
+end Dist
 
 variable {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
 
@@ -205,117 +250,6 @@ theorem LocallyHolderWith.of_lt
     ⟨C', hC'⟩
   refine ⟨Metric.ball x δ, Metric.ball_mem_nhds _ hδ, C', hC'⟩
 
-/-- A locally Hölder map of exponent in `(0, 1]` from a metric space to a pseudometric
-space is continuous. -/
-lemma continuous_of_locallyHolderWith
-    {X : Type*} {Y : Type*} [MetricSpace X] [PseudoMetricSpace Y]
-    {γ : Set.Ioc (0 : ℝ≥0) 1} {f : X → Y}
-    (hf : LocallyHolderWith γ f) :
-    Continuous f := by
-  refine continuous_iff_continuousAt.2 fun x ↦ ?_
-  rcases hf x with ⟨s, hs, C, hC⟩
-  -- Proof comment: a local Hölder witness is continuous on its witness set, hence continuous at
-  -- the center point because the witness set is a neighborhood of that point.
-  have hx : x ∈ s := mem_of_mem_nhds hs
-  exact (hC.continuousOn γ.2.1 x hx).continuousAt hs
-
-/-- On a nonempty compact metric space, a locally Hölder map of exponent in `(0, 1]` into a
-pseudometric space admits one positive radius and one Hölder constant for all pairs closer
-than that radius. -/
-theorem LocallyHolderWith.exists_uniform_dist_bound
-    {X : Type*} {Y : Type*} [MetricSpace X] [PseudoMetricSpace Y] [CompactSpace X] [Nonempty X]
-    {γ : Set.Ioc (0 : ℝ≥0) 1} {f : X → Y}
-    (hf : LocallyHolderWith γ f) :
-    ∃ δ > 0, ∃ C : ℝ≥0, ∀ x y, dist x y < δ →
-      dist (f x) (f y) ≤ C * dist x y ^ (γ : ℝ) := by
-  classical
-  choose ε hε C hC using fun x => hf.exists_holderOnWith_ball x
-  let U : X → Set X := fun x => Metric.ball x (ε x / 2)
-  have hcover : (Set.univ : Set X) ⊆ ⋃ x, U x := by
-    intro x _
-    refine Set.mem_iUnion.2 ⟨x, ?_⟩
-    exact Metric.mem_ball_self (half_pos (hε x))
-  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover U (fun _ => Metric.isOpen_ball) hcover
-  have hcover' : (Set.univ : Set X) ⊆ ⋃ i : {x // x ∈ t}, U i.1 := by
-    intro x hx
-    rcases Set.mem_iUnion.1 (ht hx) with ⟨i, hxi⟩
-    rcases Set.mem_iUnion.1 hxi with ⟨hi, hxU⟩
-    exact Set.mem_iUnion.2 ⟨⟨i, hi⟩, hxU⟩
-  obtain ⟨δ, hδpos, hδ⟩ := lebesgue_number_lemma_of_metric isCompact_univ
-    (fun _ => Metric.isOpen_ball) hcover'
-  let C₀ : ℝ≥0 := t.sup C
-  refine ⟨δ, hδpos, C₀, ?_⟩
-  intro x y hxy
-  -- Proof comment: the Lebesgue radius places both points in one of the finitely many witness
-  -- balls, and the finite supremum of their Hölder constants gives a uniform bound.
-  have hxδ : x ∈ Metric.ball x δ := Metric.mem_ball_self hδpos
-  rcases hδ x (by simp) with ⟨i, hi⟩
-  have hxU : x ∈ U i.1 := hi hxδ
-  have hyU : y ∈ U i.1 := hi (Metric.mem_ball.2 (by rwa [dist_comm]))
-  have hhalf_le : ε i.1 / 2 ≤ ε i.1 := by
-    nlinarith [hε i.1]
-  have hxBall : x ∈ Metric.ball i.1 (ε i.1) := by
-    exact Metric.mem_ball.2 <| (Metric.mem_ball.1 hxU).trans_le hhalf_le
-  have hyBall : y ∈ Metric.ball i.1 (ε i.1) := by
-    exact Metric.mem_ball.2 <| (Metric.mem_ball.1 hyU).trans_le hhalf_le
-  have hlocal : dist (f x) (f y) ≤ C i.1 * dist x y ^ (γ : ℝ) :=
-    (hC i.1).dist_le hxBall hyBall
-  have hCi : C i.1 ≤ C₀ := Finset.le_sup i.2
-  calc
-    dist (f x) (f y) ≤ C i.1 * dist x y ^ (γ : ℝ) := hlocal
-    _ ≤ C₀ * dist x y ^ (γ : ℝ) := by gcongr
-
-/-- A locally Hölder real-valued function on a compact subset of the real line is globally
-Hölder with the same exponent in `(0, 1]`. -/
-theorem LocallyHolderWith.exists_holderWith_of_isCompact
-    {I : Set ℝ} {f : I → ℝ} {γ : Set.Ioc (0 : ℝ≥0) 1}
-    (hI : IsCompact I)
-    (hf : LocallyHolderWith γ f) :
-    ∃ C : ℝ≥0, HolderWith C γ f := by
-  classical
-  by_cases h_nonempty : Nonempty I
-  · have hcompact : CompactSpace I := isCompact_iff_compactSpace.mp hI
-    have hcont : Continuous f := continuous_of_locallyHolderWith hf
-    obtain ⟨δ, hδpos, Cnear, hnear⟩ :=
-      @LocallyHolderWith.exists_uniform_dist_bound I ℝ _ _ hcompact h_nonempty γ f hf
-    let D : ℝ := Metric.diam (Set.range f)
-    have hDnonneg : 0 ≤ D := Metric.diam_nonneg
-    have hbounded := (@isCompact_range I ℝ _ _ hcompact f hcont).isBounded
-    have hdiam : ∀ x y : I, dist (f x) (f y) ≤ D := by
-      intro x y
-      exact Metric.dist_le_diam_of_mem hbounded ⟨x, rfl⟩ ⟨y, rfl⟩
-    let Cfar : ℝ≥0 := ⟨D / δ ^ (γ : ℝ), by positivity⟩
-    let C : ℝ≥0 := max Cnear Cfar
-    refine ⟨C, fun x y => ?_⟩
-    -- Near pairs use the uniform radius. Far pairs use the diameter of the compact image.
-    have hreal : dist (f x) (f y) ≤ (C : ℝ) * dist x y ^ (γ : ℝ) := by
-      by_cases hxy : dist x y < δ
-      · exact (hnear x y hxy).trans <| by
-          gcongr
-          exact le_max_left Cnear Cfar
-      · have hδpow_pos : 0 < δ ^ (γ : ℝ) := Real.rpow_pos_of_pos hδpos _
-        have hpow : δ ^ (γ : ℝ) ≤ dist x y ^ (γ : ℝ) :=
-          Real.rpow_le_rpow hδpos.le (le_of_not_gt hxy) γ.2.1.le
-        calc
-          dist (f x) (f y) ≤ D := hdiam x y
-          _ = (D / δ ^ (γ : ℝ)) * δ ^ (γ : ℝ) :=
-            (div_mul_cancel₀ D hδpow_pos.ne').symm
-          _ ≤ (D / δ ^ (γ : ℝ)) * dist x y ^ (γ : ℝ) :=
-            mul_le_mul_of_nonneg_left hpow Cfar.coe_nonneg
-          _ = (Cfar : ℝ) * dist x y ^ (γ : ℝ) := rfl
-          _ ≤ (C : ℝ) * dist x y ^ (γ : ℝ) := by
-            gcongr
-            exact le_max_right Cnear Cfar
-    have hdistPow : ENNReal.ofReal (dist x y ^ (γ : ℝ)) =
-        ENNReal.ofReal (dist x y) ^ (γ : ℝ) :=
-      (ENNReal.ofReal_rpow_of_nonneg dist_nonneg γ.2.1.le).symm
-    calc
-      edist (f x) (f y) = ENNReal.ofReal (dist (f x) (f y)) := edist_dist _ _
-      _ ≤ ENNReal.ofReal ((C : ℝ) * dist x y ^ (γ : ℝ)) := ENNReal.ofReal_le_ofReal hreal
-      _ = (C : ENNReal) * edist x y ^ (γ : ℝ) := by
-        rw [ENNReal.ofReal_mul C.coe_nonneg, ENNReal.ofReal_coe_nnreal, edist_dist, hdistPow]
-  · exact ⟨0, fun x _ => (h_nonempty ⟨x⟩).elim⟩
-
 /-- A locally Hölder map of positive exponent from a metric space to a pseudometric space
 is continuous. -/
 theorem LocallyHolderWith.continuous
@@ -326,14 +260,21 @@ theorem LocallyHolderWith.continuous
     Continuous f := by
   refine continuous_iff_continuousAt.2 fun x ↦ ?_
   rcases hf x with ⟨s, hs, C, hC⟩
-  -- Proof comment: a local Hölder witness is continuous on its neighborhood, so continuity at the
-  -- center follows immediately.
   have hx : x ∈ s := mem_of_mem_nhds hs
   exact (hC.continuousOn hq x hx).continuousAt hs
 
+/-- A locally Hölder map of exponent in `(0, 1]` from a metric space to a pseudometric
+space is continuous. -/
+lemma continuous_of_locallyHolderWith
+    {X : Type*} {Y : Type*} [MetricSpace X] [PseudoMetricSpace Y]
+    {γ : Set.Ioc (0 : ℝ≥0) 1} {f : X → Y}
+    (hf : LocallyHolderWith γ f) :
+    Continuous f := by
+  exact hf.continuous γ.2.1
+
 /-- On a compact metric space, local Hölder control can be made
 uniform on sufficiently small distances. -/
-private lemma exists_uniformLocalHolderBound_of_compactMetric
+theorem LocallyHolderWith.exists_uniform_dist_bound_of_compactSpace
     {X Y : Type*} [MetricSpace X] [PseudoMetricSpace Y] [CompactSpace X]
     {q : ℝ≥0} {f : X → Y}
     (hf : LocallyHolderWith q f) :
@@ -378,6 +319,17 @@ private lemma exists_uniformLocalHolderBound_of_compactMetric
     _ ≤ C₀ * dist x y ^ (q : ℝ) := by
           gcongr
 
+/-- On a nonempty compact metric space, a locally Hölder map of exponent in `(0, 1]` into a
+pseudometric space admits one positive radius and one Hölder constant for all pairs closer
+than that radius. -/
+theorem LocallyHolderWith.exists_uniform_dist_bound
+    {X : Type*} {Y : Type*} [MetricSpace X] [PseudoMetricSpace Y] [CompactSpace X] [Nonempty X]
+    {γ : Set.Ioc (0 : ℝ≥0) 1} {f : X → Y}
+    (hf : LocallyHolderWith γ f) :
+    ∃ δ > 0, ∃ C : ℝ≥0, ∀ x y, dist x y < δ →
+      dist (f x) (f y) ≤ C * dist x y ^ (γ : ℝ) := by
+  exact hf.exists_uniform_dist_bound_of_compactSpace
+
 /-- On a compact metric space, positive local Hölder control upgrades
 to a global Hölder estimate. -/
 theorem LocallyHolderWith.exists_holderWith_of_compactSpace
@@ -388,44 +340,32 @@ theorem LocallyHolderWith.exists_holderWith_of_compactSpace
     ∃ C : ℝ≥0, HolderWith C q f := by
   classical
   have hcont : Continuous f := hf.continuous hq
-  obtain ⟨δ, hδpos, Cnear, hnear⟩ := exists_uniformLocalHolderBound_of_compactMetric hf
+  obtain ⟨δ, hδpos, Cnear, hnear⟩ := hf.exists_uniform_dist_bound_of_compactSpace
   let D : ℝ := Metric.diam (Set.range f)
   have hdiam : ∀ x y : X, dist (f x) (f y) ≤ D := by
     intro x y
     exact Metric.dist_le_diam_of_mem (isCompact_range hcont).isBounded ⟨x, rfl⟩ ⟨y, rfl⟩
   let Cfar : ℝ≥0 := ⟨D / δ ^ (q : ℝ), by positivity⟩
-  refine ⟨max Cnear Cfar, ?_⟩
+  refine ⟨max Cnear Cfar, HolderWith.of_dist_le ?_⟩
   intro x y
-  -- Proof comment: nearby points use the uniform compactness estimate, while far points are
-  -- controlled by the diameter of the compact image.
   by_cases hxy : dist x y < δ
-  · have hlocal : dist (f x) (f y) ≤ max Cnear Cfar * dist x y ^ (q : ℝ) := by
-      exact (hnear x y hxy).trans <| by
-        gcongr
-        exact le_max_left _ _
-    have hlocal' :
-        ENNReal.ofReal (dist (f x) (f y)) ≤
-          ENNReal.ofReal (max Cnear Cfar * dist x y ^ (q : ℝ)) :=
-      ENNReal.ofReal_le_ofReal hlocal
-    simpa [edist_dist, ENNReal.ofReal_mul, ENNReal.ofReal_rpow_of_nonneg] using hlocal'
-  · have hδle : δ ≤ dist x y := le_of_not_gt hxy
-    have hδpow_pos : 0 < δ ^ (q : ℝ) := by
-      positivity
-    have hpow : δ ^ (q : ℝ) ≤ dist x y ^ (q : ℝ) := by
+  · exact (hnear x y hxy).trans <| by
       gcongr
-    have hfar : dist (f x) (f y) ≤ max Cnear Cfar * dist x y ^ (q : ℝ) := by
-      calc
-        dist (f x) (f y) ≤ D := hdiam x y
-        _ = (D / δ ^ (q : ℝ)) * δ ^ (q : ℝ) := by
-              field_simp [hδpow_pos.ne']
-        _ ≤ (D / δ ^ (q : ℝ)) * dist x y ^ (q : ℝ) := by
-              gcongr
-        _ = Cfar * dist x y ^ (q : ℝ) := rfl
-        _ ≤ max Cnear Cfar * dist x y ^ (q : ℝ) := by
-              gcongr
-              exact le_max_right _ _
-    have hfar' :
-        ENNReal.ofReal (dist (f x) (f y)) ≤
-          ENNReal.ofReal (max Cnear Cfar * dist x y ^ (q : ℝ)) :=
-      ENNReal.ofReal_le_ofReal hfar
-    simpa [edist_dist, ENNReal.ofReal_mul, ENNReal.ofReal_rpow_of_nonneg] using hfar'
+      exact le_max_left _ _
+  · have hδle : δ ≤ dist x y := le_of_not_gt hxy
+    calc
+      dist (f x) (f y) ≤ D := hdiam x y
+      _ = Cfar * δ ^ (q : ℝ) := (div_mul_cancel₀ D (by positivity : δ ^ (q : ℝ) ≠ 0)).symm
+      _ ≤ max Cnear Cfar * dist x y ^ (q : ℝ) := by
+        gcongr
+        exact le_max_right _ _
+
+/-- A locally Hölder real-valued function on a compact subset of the real line is globally
+Hölder with the same exponent in `(0, 1]`. -/
+theorem LocallyHolderWith.exists_holderWith_of_isCompact
+    {I : Set ℝ} {f : I → ℝ} {γ : Set.Ioc (0 : ℝ≥0) 1}
+    (hI : IsCompact I)
+    (hf : LocallyHolderWith γ f) :
+    ∃ C : ℝ≥0, HolderWith C γ f := by
+  have : CompactSpace I := isCompact_iff_compactSpace.mp hI
+  exact hf.exists_holderWith_of_compactSpace γ.2.1

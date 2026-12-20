@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,9 +12,16 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ClosedSubset.Derived
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedSubset
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.ClosedSubset.SectionsWithSupport
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Adjunction
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.ProjectionFormula.ClosedEmbedding
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Tensor
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pullback
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KFlatResolution
+public import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntMonoidal
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Site
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Equivalence
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Exact
 public import ReasLib.CategoryTheory.Monoidal.Adjunction.SupportedTensor

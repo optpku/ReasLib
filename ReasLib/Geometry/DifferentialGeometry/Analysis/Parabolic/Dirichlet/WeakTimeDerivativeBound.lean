@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeDerivativeUniqueness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Multiplication
@@ -195,7 +201,8 @@ theorem IsWeakEvolutionSolution.weak_time_derivative_eq_source
       filter_upwards [hS] with p hp
       rw [hp]
       dsimp only [L, C, C₀, B, τ, ρ, U, V]
-      simp only [MetricExtension.densityOnEuclid, DifferentialGeometry.Integral.DivergenceTheorem.chartDensityOnE]
+      simp only [MetricExtension.densityOnEuclid, chartDensityOnEuclidean, chartInverseEuclidean,
+        DifferentialGeometry.Integral.DivergenceTheorem.chartDensityOnE]
       ring
     have hLint : (∫ p, L p * φ p ∂ν) = (∫ p, S p * φ p ∂ν) - ∫ p, Fdiv p * φ p ∂ν := by
       rw [integral_congr_ae hL, integral_sub hSint hFint]
@@ -259,7 +266,8 @@ theorem IsWeakEvolutionSolution.weak_time_derivative_eq_source
   dsimp only [Rnew]
   rw [hSp, hFp]
   dsimp only [C, C₀, B, τ, ρ, v, U, V, A]
-  simp only [MetricExtension.densityOnEuclid, DifferentialGeometry.Integral.DivergenceTheorem.chartDensityOnE]
+  simp only [MetricExtension.densityOnEuclid, chartDensityOnEuclidean, chartInverseEuclidean,
+    DifferentialGeometry.Integral.DivergenceTheorem.chartDensityOnE]
   ring
 
 private theorem norm_sum_mul_fields_le_lpNorm

@@ -2,15 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorUnit
-public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham.Wedge
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.LocalCohomology
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.RingTheory.Kaehler.DeRham.Wedge
+public import Mathlib.CategoryTheory.GradedObject.Braiding
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Tensor.Restriction
+public import ReasLib.Algebra.Homology.ComplexShapeSigns.Nat
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Component
+public import ReasLib.AlgebraicGeometry.RingedSpace.DeRham
+public import ReasLib.Topology.Sheaves.Abelian.Sheafification
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.Quotient
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Homology
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 
 /-!

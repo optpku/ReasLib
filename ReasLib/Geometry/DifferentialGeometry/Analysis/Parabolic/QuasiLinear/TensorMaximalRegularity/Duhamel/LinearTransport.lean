@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSpace.Transport
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
 
@@ -6,37 +13,6 @@ open MeasureTheory Filter Set
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
-
-private theorem compLpL_comp_apply
-    {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    [NormedAddCommGroup Z] [NormedSpace ℝ Z] {T : ℝ}
-    (A : Y →L[ℝ] Z) (B : X →L[ℝ] Y) (f : timeL2 X T) :
-    (A.comp B).compLpL 2 (timeMeasure T) f =
-      A.compLpL 2 (timeMeasure T) (B.compLpL 2 (timeMeasure T) f) := by
-  apply Lp.ext
-  filter_upwards [(A.comp B).coeFn_compLpL f,
-    A.coeFn_compLpL (B.compLpL 2 (timeMeasure T) f), B.coeFn_compLpL f] with t h₁ h₂ h₃
-  rw [h₁, h₂, h₃, ContinuousLinearMap.comp_apply]
-
-section
-
-private theorem compLpL_injective_of_injective
-    {Ω E F : Type*} [MeasurableSpace Ω]
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure Ω}
-    (A : E →L[ℝ] F) (hA : Function.Injective A) :
-    Function.Injective (A.compLpL p μ) := by
-  intro f₁ f₂ h
-  apply Lp.ext
-  filter_upwards [A.coeFn_compLpL (p := p) (μ := μ) f₁,
-    A.coeFn_compLpL (p := p) (μ := μ) f₂] with x h₁ h₂
-  apply hA
-  rw [← h₁, ← h₂]
-  exact congrArg (fun f : Lp F p μ => f x) h
-
-end
 
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -103,7 +79,7 @@ theorem duhamel_vector_comp_eq (hT : 0 < T)
   have hlink : Ja.compLpL 2 (timeMeasure T) V = v.toFunL2 := by
     rw [hvL2]
     change Ja.compLpL 2 (timeMeasure T) (Dh.compLpL 2 (timeMeasure T) U) = _
-    rw [← compLpL_comp_apply, hD, compLpL_comp_apply]
+    rw [← ContinuousLinearMap.compLpL_comp_apply, hD, ContinuousLinearMap.compLpL_comp_apply]
     rw [show Jb.compLpL 2 (timeMeasure T) U = u.toFunL2 from
       maximalRegularityDuhamelVectorField_toFunL2 hT hc u₀ F]
   have heq : timeH1.timeDeriv _ T v = La.compLpL 2 (timeMeasure T) V + G := by

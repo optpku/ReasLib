@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -785,11 +786,11 @@ lemma not_tendstoUniformlyOn_deriv_quadraticReciprocalSeq_Icc {a b : ℝ}
   have hmem : ∀ᶠ n in atTop, x n ∈ Set.Icc a b := by
     by_cases hb : 0 < b
     · filter_upwards [hlim.eventually_lt_const hb] with n hn
-      simp only [x, if_pos hb, Set.mem_Icc]
+      simp only [x, ite_eq_left hb, Set.mem_Icc]
       exact ⟨hzero.1.trans (ht n).le, hn.le⟩
     · have ha : a < 0 := hab.trans_le (le_of_not_gt hb)
       filter_upwards [hlim.eventually_lt_const (neg_pos.mpr ha)] with n hn
-      simp only [x, if_neg hb, Set.mem_Icc]
+      simp only [x, ite_eq_right hb, Set.mem_Icc]
       exact ⟨by linarith, (neg_nonpos.mpr (ht n).le).trans hzero.2⟩
   obtain ⟨n, hn, hm⟩ := ((Metric.tendstoUniformlyOn_iff.mp hu (1 / 2)
     (by norm_num)).and hmem).exists

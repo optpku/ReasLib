@@ -2,13 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Algebra.Category.DifferentialGraded.Functor.HomComplex
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.Diagonal
-public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.Endomorphism
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.ChangeOfRings
+public import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
+public import Mathlib.CategoryTheory.Shift.Linear
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import ReasLib.Algebra.Homology.DifferentialGradedModule.Biproduct
+public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Triangulated.VerdierQuotient
 
 /-!
 # Cross-Hom Differential Graded Bimodules

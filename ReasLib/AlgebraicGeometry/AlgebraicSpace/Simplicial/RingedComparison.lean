@@ -2,13 +2,12 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.SmallTopos
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fppf.RingedComparison
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.TwoMorphism.Square
 
 /-! # The total fppf–étale square of ringed topoi -/
 
@@ -20,7 +19,7 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 open CategoryTheory.SimplicialObject
-open RingedSite RingedSite.ToposHom CategoryTheory.Sheaf.InternalRing
+open RingedSite CategoryTheory.Sheaf.InternalRing
 open AlgebraicGeometry.AlgebraicSpace.Etale.SmallToBig
 open AlgebraicGeometry.AlgebraicSpace.Fppf
 open scoped Simplicial MorphismOfTopoiIn

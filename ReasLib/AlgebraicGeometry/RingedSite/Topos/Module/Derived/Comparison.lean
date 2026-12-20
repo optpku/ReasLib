@@ -2,12 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Comparison
-public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Pullback
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Homology.CochainComplex.KFlat
+public import Mathlib.Algebra.Homology.BifunctorShift
+public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.QuasiIso
+public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat.QuasiIso
+public import ReasLib.CategoryTheory.MorphismProperty.IsPreservedBy
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived.Composition
 
 /-!

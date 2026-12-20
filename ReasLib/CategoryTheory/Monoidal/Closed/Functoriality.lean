@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -14,7 +16,7 @@ public import ReasLib.CategoryTheory.Monoidal.RightInternalHom.BraidedClosed
 public import ReasLib.CategoryTheory.Adjunction.RightIso
 public import ReasLib.CategoryTheory.Adjunction.Parametrized.Generated
 public import ReasLib.CategoryTheory.Monoidal.Closed.Source
-public import ReasLib.CategoryTheory.Monoidal.Closed.Duality.Source
+public import ReasLib.CategoryTheory.Monoidal.Closed.Duality
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

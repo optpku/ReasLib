@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.PoincareSeries.SchurTest
 
 set_option autoImplicit false
@@ -51,7 +56,7 @@ seal Finset.univ Finset.sum Finset.prod in
 f the number of infinite places. -/
 lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c) (S.classUnip₀ c'),
   S.schurIntegral c c' δ ≤ .ofReal (S.unipCovolume * (card S.BesselCoord * S.tailScale ^ 2 *
-  (S.b ^ 4 * S.g)⁻¹ ^ (min 𝔰.ϱ j * 𝔰.k * numInfPlaces E) * (S.xRowsIndex j (S.termPosition c c'
+  (S.b ^ 4 * S.g)⁻¹ ^ (min 𝔰.ϱ j * 𝔰.k * NumberField.numInfPlaces E) * (S.xRowsIndex j (S.termPosition c c'
   γ) / √(S.minorNorm j γ)) ^ (𝔰.k + 1))) := S.of_size_bounds fun g τ b t _ _ N ν o _ _ ↦ by
   have D v : _ = _ * Φ v (leadingMinor (S.frameProducts γ) j) :=
     det_submatrix_realFrameGram_ratToInf ..
@@ -115,7 +120,7 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
     pow_add _ 𝔰.k, ← ofReal_natCast, ofReal_le_ofReal_iff, prod_mul_distrib]
   have C (x : ℝ) : x ^ j.1 = x ^ (j - 𝔰.ϱ) * x ^ min 𝔰.ϱ j := by simp [← pow_add, min_comm 𝔰.ϱ]
   apply le_of_le_of_eq
-    (by grw [show _ ^ 𝔰.n ≤ S.tailScale / ((∏ v, ‖Φ v _‖) / (S.N ^ numInfPlaces E) ^ (j - 𝔰.ϱ)) by
+    (by grw [show _ ^ 𝔰.n ≤ S.tailScale / ((∏ v, ‖Φ v _‖) / (S.N ^ NumberField.numInfPlaces E) ^ (j - 𝔰.ϱ)) by
     simp
     grw [t, ← one_le_abs_kappa, N_le, le_self_pow₀ this, ← N.nat_succ_le]
     simp [field, ← pow_mul, ← pow_add]; grw [j.is_le, pow_le_tailScale]
@@ -132,11 +137,11 @@ attribute [local instance] Side.cut
 Then the absolute amplitudes, for cut Bessel functions, over the double coset
 𝖴⁰_c(g)γ𝖴⁰_c'(g) sum to at most ν·`Filling.classSize` j (𝗀*), 𝗀* = `Filling.classGauge` j c c' γ,
 ν = `Filling.unipCovolume`. -/
-lemma Filling.tsum_amplitudeAbs_class_le (k : S.termDiscNorm γ ≤ S.N ^ numInfPlaces E * S.minorNorm
+lemma Filling.tsum_amplitudeAbs_class_le (k : S.termDiscNorm γ ≤ S.N ^ NumberField.numInfPlaces E * S.minorNorm
   j γ) : ∑' δ : doubleCoset γ (S.classUnip₀ c) (S.classUnip₀ c'), S.amplitudeAbs c c' δ ≤
   .ofReal (S.unipCovolume * S.classSize j (S.classGauge j c c' γ)) := of_size_bounds (by
   intros; let : MeasurableSpace (S.G E) := ⊤; have := h.minorNorm_pos
-  grw [classSize, classGauge, max_eq_right k, ← show S.N ^ numInfPlaces E * S.tailScale ^ 8 /
+  grw [classSize, classGauge, max_eq_right k, ← show S.N ^ NumberField.numInfPlaces E * S.tailScale ^ 8 /
     (S.tailScale ^ 32) ^ min 𝔰.ϱ j * S.besselEnergy ≤ ite .. by
     grw [N_le, ← pow_mul, pow_le_tailScale (by lia), ← pow_succ']; split
     grw [← IsAdmissible.besselEnergy_le, div_le_self]

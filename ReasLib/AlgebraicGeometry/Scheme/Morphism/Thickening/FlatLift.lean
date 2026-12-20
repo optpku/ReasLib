@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,13 +10,13 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Module.NaiveCotangent
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NaiveCotangent
 public import ReasLib.AlgebraicGeometry.Scheme.Module.RingedSpace
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.Conormal
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening.RingedSpace
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
+public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import ReasLib.AlgebraicGeometry.RingedSpace.FirstOrderThickening.Solution
 public import ReasLib.CategoryTheory.DerivedCategory.Ext
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Basic
 

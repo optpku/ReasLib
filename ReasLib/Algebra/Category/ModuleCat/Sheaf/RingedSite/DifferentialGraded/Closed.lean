@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,8 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.IntClosed
 public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Closed
-public import ReasLib.Algebra.Homology.CochainComplex.Monoidal.Colimit
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Complex.Monoidal
+public import Mathlib.Algebra.Homology.HomologicalComplexLimits
+public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -40,8 +41,10 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {O : Sheaf J CommRingCat.{max u v}}
 
+#guard_msgs(drop info) in
 #synth HasEqualizers
   (CochainComplex (ringedSiteModuleCategory J O) ℤ)
+#guard_msgs(drop info) in
 #synth HasCoequalizers
   (CochainComplex (ringedSiteModuleCategory J O) ℤ)
 

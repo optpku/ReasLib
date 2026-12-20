@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -80,7 +81,7 @@ private lemma mem_effectiveDomain_conjugate_nonneg_mul {n : ℕ} {g : (Fin n →
         z ∈ effectiveDomain Set.univ
           (fenchelConjugate (fun x => ((0 : ℝ) : EReal) * g x)) ↔ z = 0 := by
       simp only [EReal.coe_zero, zero_mul, fenchelConjugate_const_zero, effectiveDomain_eq,
-        Set.mem_setOf_eq, Set.mem_univ, true_and]
+        Set.mem_ofPred_eq, Set.mem_univ, true_and]
       by_cases hz : z = 0
       · simp [hz]
       · simp [extendedIndicator_of_not_mem, hz]
@@ -92,7 +93,7 @@ private lemma mem_effectiveDomain_conjugate_nonneg_mul {n : ℕ} {g : (Fin n →
     · rintro ⟨y, _, rfl⟩
       exact zero_smul ℝ y
   · simp only [(fenchelConjugate_scaling g hg ha.le).1, effectiveDomain_eq,
-      Set.mem_setOf_eq, Set.mem_univ, true_and, rightScalarMultiple_pos hgStar.1 ha,
+      Set.mem_ofPred_eq, Set.mem_univ, true_and, rightScalarMultiple_pos hgStar.1 ha,
       pos_mul_lt_top_iff ha]
     constructor
     · intro hz

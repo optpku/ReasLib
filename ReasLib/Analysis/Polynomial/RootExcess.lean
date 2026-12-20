@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, Chengliang Tan, ReasBook
+Integration reference: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -110,8 +112,8 @@ private lemma scaledAffineRootSet (k a b : ℂ) (hk : k ≠ 0) (ha : a ≠ 0) :
   have hpoly : C k * (C a * X + C b) ≠ 0 := by
     intro hzero
     have hcoeff := congrArg (fun p : ℂ[X] ↦ p.coeff 1) hzero
-    simp only [coeff_C_mul, coeff_add, coeff_X, coeff_C, if_pos, one_ne_zero,
-      if_false, mul_one, add_zero, coeff_zero] at hcoeff
+    simp only [coeff_C_mul, coeff_add, coeff_X, coeff_C, ite_eq_left, one_ne_zero,
+      ite_false, mul_one, add_zero, coeff_zero] at hcoeff
     exact mul_ne_zero hk ha hcoeff
   ext z
   simp only [mem_rootSet_of_ne hpoly, coe_aeval_eq_eval, eval_mul, eval_C,

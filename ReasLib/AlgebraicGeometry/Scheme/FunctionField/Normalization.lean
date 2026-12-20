@@ -2,13 +2,22 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Normalization.Nagata
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Closure
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiSeparated.LocallyOfFiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Normal.Nagata.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.FiniteComponents
+public import ReasLib.AlgebraicGeometry.Scheme.GenericPoints.Normalization
+public import ReasLib.AlgebraicGeometry.Scheme.Normal
 
 /-!
 # Normalization in finite extensions of function fields

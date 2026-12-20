@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Function.LocallyIntegrable
 import ReasLib.RepresentationTheory.DiscreteSeries.Rigidity.CasimirBound
 import ReasLib.RepresentationTheory.DiscreteSeries.Holomorphic.MinorEquivariance
 
@@ -94,7 +100,7 @@ lemma isHolOfWeight_weightMinors a (hw : ∀ τ, IsKDominant ε' o (u τ)) (ha :
 
 lemma IsBorelMatrix.exists_eq_diagonal_exp {t : USign ε} (h : IsBorelMatrix o t) : ∃ θ : n → ℝ, t =
   diagonal (cexp <| θ · * I) := ⟨fun i ↦ (t.1 i i).arg, by ext i j; grind [diagonal_apply,
-  ofReal_one, norm_mul_exp_arg_mul_I, norm_nonneg, @h.1 i j, by simpa [signMatrix, h.diag_ne_zero,
+  exp_arg_mul_I_of_norm_eq_one, norm_nonneg, @h.1 i j, by simpa [signMatrix, h.diag_ne_zero,
   field, inv_mat] using (And.intro congr(‖$(h.inv_apply_diag ho i)‖) (@h.inv.1 j i))]⟩
 
 /-- Let o be injective, x_τ of weight u_τ and killed by the E_ab with ε'_a = ε'_b, o_a < o_b,

@@ -2,14 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.Monoidal.KFlat
-public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat.Monoidal
+public import ReasLib.CategoryTheory.Monoidal.Flat.Coproduct
 public import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.TermwiseFlat.QuasiIso
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Equivalence.Cover
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

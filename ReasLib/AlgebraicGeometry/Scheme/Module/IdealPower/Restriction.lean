@@ -2,18 +2,36 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.IdealPower.ArtinRees
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Coherent
+public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
+public import Mathlib.CategoryTheory.ObjectProperty.Extensions
+public import ReasLib.CategoryTheory.ObjectProperty.Representatives
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree.Rank
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Rank
+public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Spec
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Ideal.Torsion
 public import ReasLib.AlgebraicGeometry.RingedSpace.IdealSubobject.Kernel
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.OpenComplement
-public import ReasLib.AlgebraicGeometry.Scheme.Module.IdealPower.Sections
-public import ReasLib.CategoryTheory.Functor.OfSequence.Colimit
+public import ReasLib.AlgebraicGeometry.Scheme.Module.IdealPower.Hom
+public import ReasLib.AlgebraicGeometry.Scheme.Module.IdealPower.Quotient
 
 /-!
 # Ideal-power Hom colimits and restriction

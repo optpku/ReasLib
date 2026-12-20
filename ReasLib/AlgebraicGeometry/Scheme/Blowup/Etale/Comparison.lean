@@ -2,21 +2,32 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.CommSq
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
-public import ReasLib.AlgebraicGeometry.Scheme.Blowup.ExceptionalProjectiveBundle
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Conormal.ClosedImmersion
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Syntomic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion
+public import ReasLib.CategoryTheory.Monoidal.InvertibleQuotient.IsoClass
+public import ReasLib.CategoryTheory.Limits.Shapes.Pullback.Graph
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.DegreeOne
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SymmetricPower
+public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower.Multiplication
+public import ReasLib.AlgebraicGeometry.Scheme.ProjectiveBundle.Lift
+public import ReasLib.AlgebraicGeometry.Scheme.RelativeProj.DegreeOneQuotient
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
 public import ReasLib.CategoryTheory.Adjunction.Derived.Bounded
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Composition.Plus
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Bounded.Naturality
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import ReasLib.CategoryTheory.Functor.Exactness.Composition
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.BoundedBelow
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.BaseChange.Abelian
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow.Square
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow.Exact
 
 /-!
 # Composition of direct images on the small étale site

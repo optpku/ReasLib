@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.GaloisRepresentation.BaseChange.WeilDataExtension
 import ReasLib.NumberTheory.GaloisRepresentation.BaseChange.ParahoricColumns
 import ReasLib.NumberTheory.GaloisRepresentation.BaseChange.BaseChangeLevel

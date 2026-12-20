@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Deviation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.L2JetMoser
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieHigherOrderCoefficientField
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.FiberNorm
@@ -34,7 +41,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
     deTurckLieTraceCoeff deTurckLieTraceCoeff_toSection deTurckLieTraceFib
     domDomCongrFibPerm domDomCongrFibPerm_apply deTurckLieSecondOrderDivSlotPermA
     deTurckLieSecondOrderDivSlotPermAT deTurckLieSecondOrderPrincipalCoeff
-    exists_lichnerowicz_cometric_metricPerturbationPath_riemannianFiberNormSq_ballUniform)
+    exists_ricci_hessian_trace_bound_on_metricPerturbationPath)
 open DifferentialGeometry.PDE.DeTurck.RicciLinearization (metricPerturbationPath)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -93,20 +100,6 @@ private theorem riemannianFiberNormSq_toSection_reindexCoefficientInputSlots_eq
     (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
       R.toSection x)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_neg_local
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M) (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (-v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_neg]
-  rw [← neg_one_smul ℝ (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-        (r := r) (s := s) (x := x) v),
-    tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-  ring
-
 theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jetL2_perOrder_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -124,8 +117,8 @@ theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jetL2_perOrde
               (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2 ≤ P i := by
   obtain ⟨Q, hQ_nn, hQ⟩ :=
-    traceHessianCoeff_metricPerturbationPath_jetL2_perOrder_ballUniform (I := I) (M := M) g₀ a
-      ha_super hR hδ₀
+    metricCoefficient_path_l2_ballUniform g₀ (traceHessianCoeff g₀)
+      (by positivity) (traceHessianCoeff_sub_riemannianFiberNormSq_le g₀) a ha_super hR hδ₀
   refine ⟨fun i => 9 * Q i, fun i => by linarith [hQ_nn i], ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i hi s hs
   set g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s with hg₁
@@ -171,7 +164,7 @@ theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jetL2_perOrde
     mul_le_mul htri htri (norm_nonneg (X + Y - Z))
       (add_nonneg (add_nonneg (norm_nonneg X) (norm_nonneg Y)) (norm_nonneg Z))]
 
-omit [BoundarylessManifold I M] in
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_riemannianFiberNormSq_order0_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     {R : ℝ}
@@ -189,14 +182,14 @@ theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_riemannianFib
               ((deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
                 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toSection x) ≤ Λ := by
   obtain ⟨Λcom, hΛ_nn, hΛ⟩ :=
-    exists_lichnerowicz_cometric_metricPerturbationPath_riemannianFiberNormSq_ballUniform (I := I) (M := M) g₀ a (R := R) hδ₀
+    exists_ricci_hessian_trace_bound_on_metricPerturbationPath (I := I) (M := M) g₀ hδ₀
   refine ⟨10 * Λcom, by linarith, ?_⟩
-  intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs x
+  intro T T' δ hδ_le hδ δ' hδ'_le hδ' _ _ s hs x
   set g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s with hg₁
   have hH : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
       ((traceHessianCoeff (I := I) (M := M) g₀ g₁).toSection x) ≤ Λcom := by
     rw [hg₁]
-    exact (hΛ T T' hδ_le hδ hδ'_le hδ' hTball hT'ball s hs x).2
+    exact (hΛ T T' hδ_le hδ hδ'_le hδ' s hs x).2
   have hA : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
       ((deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermA).toSection x) ≤ Λcom := by
@@ -233,7 +226,7 @@ theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_riemannianFib
         deTurckLieSecondOrderDivSlotPermA).toSection x)
     ((deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermAT).toSection x)
-  have hneg := riemannianFiberNormSq_neg_local (I := I) (M := M) g₀ 4 2 x
+  have hneg := DifferentialGeometry.TensorMetric.riemannianFiberNormSq_neg (I := I) (M := M) g₀ 4 2 x
     ((traceHessianCoeff (I := I) (M := M) g₀ g₁).toSection x)
   linarith [h1, h2, hneg, hA, hAT, hH]
 

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,7 @@ public import ReasLib.Algebra.DirectSum.NonnegGradedAlgebra.Chain
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Augmentation
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.HomologyAlgebra
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Nonnegative
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.OfPredifferential
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.Predifferential
 
 /-!
 # The extension-by-zero model of a nonnegative chain DGA

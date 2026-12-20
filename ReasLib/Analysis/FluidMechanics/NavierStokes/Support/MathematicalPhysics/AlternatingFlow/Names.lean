@@ -1,6 +1,10 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/Names.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.DerivativeBounds
-import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Arithmetic
+import ReasLib.Computability.Primrec.Rat
 
 namespace OAI
 
@@ -11,7 +15,7 @@ open Filter
 
 namespace AlternatingNS.Effective
 
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 def tolerance (n : ℕ) : ℚ := (1 / 2 : ℚ) ^ n
 
@@ -19,7 +23,7 @@ lemma tolerance_cast (n : ℕ) : (tolerance n : ℝ) = dyadicError n := by
   simp [tolerance, dyadicError]
 
 lemma tolerance_primrec : Primrec tolerance :=
-  Arithmetic.rat_pow.comp (Primrec.const (1 / 2)) Primrec.id
+  Primrec.rat_pow.comp (Primrec.const (1 / 2)) Primrec.id
 
 lemma tolerance_pos (n : ℕ) : (0 : ℝ) < tolerance n := by
   rw [tolerance_cast]; exact pow_pos (by norm_num) _
@@ -51,7 +55,7 @@ lemma Named.of_certificate {A : Type*} [Primcodable A] (f : A → ℝ)
   classical
   let p (z : A × ℕ) (n : ℕ) : Prop := e (z.1,n) ≤ tolerance z.2
   have hp : Computable (fun z : (A × ℕ) × ℕ => decide (p z.1 z.2)) :=
-    Arithmetic.rat_le.decide.to_comp.comp
+    Primrec.rat_le.decide.to_comp.comp
       (he.comp ((Computable.fst.comp Computable.fst).pair Computable.snd))
       (tolerance_primrec.to_comp.comp (Computable.snd.comp Computable.fst))
   have hex (z : A × ℕ) : ∃ n, p z n := by
@@ -96,8 +100,8 @@ lemma Named.add {A : Type*} [Primcodable A] {f g : A → ℝ}
   obtain ⟨a,ha,hae⟩ := hf
   obtain ⟨b,hb,hbe⟩ := hg
   apply Named.of_certificate _ (fun z => a z + b z) (fun z => 2 * tolerance z.2)
-    (Arithmetic.rat_add.to_comp.comp ha hb)
-    (Arithmetic.rat_mul.to_comp.comp (Computable.const 2)
+    (Primrec.rat_add.to_comp.comp ha hb)
+    (Primrec.rat_mul.to_comp.comp (Computable.const 2)
       (tolerance_primrec.to_comp.comp Computable.snd))
   · intro x n
     push_cast
@@ -109,7 +113,7 @@ lemma Named.add {A : Type*} [Primcodable A] {f g : A → ℝ}
 lemma Named.neg {A : Type*} [Primcodable A] {f : A → ℝ} (hf : Named f) :
     Named (fun x => -f x) := by
   obtain ⟨a,ha,h⟩ := hf
-  refine ⟨fun z => -a z, Arithmetic.rat_neg.to_comp.comp ha, fun x n => ?_⟩
+  refine ⟨fun z => -a z, Primrec.rat_neg.to_comp.comp ha, fun x n => ?_⟩
   simpa only [Rat.cast_neg, neg_sub_neg, abs_sub_comm] using h x n
 
 lemma Named.sub {A : Type*} [Primcodable A] {f g : A → ℝ}
@@ -121,14 +125,14 @@ lemma Named.mul {A : Type*} [Primcodable A] {f g : A → ℝ}
   obtain ⟨a,ha,hae⟩ := hf
   obtain ⟨b,hb,hbe⟩ := hg
   let e : A × ℕ → ℚ := fun z => (|a z| + |b z| + tolerance z.2) * tolerance z.2
-  have he : Computable e := Arithmetic.rat_mul.to_comp.comp
-    (Arithmetic.rat_add.to_comp.comp
-      (Arithmetic.rat_add.to_comp.comp (Arithmetic.rat_abs.to_comp.comp ha)
-        (Arithmetic.rat_abs.to_comp.comp hb))
+  have he : Computable e := Primrec.rat_mul.to_comp.comp
+    (Primrec.rat_add.to_comp.comp
+      (Primrec.rat_add.to_comp.comp (Primrec.rat_abs.to_comp.comp ha)
+        (Primrec.rat_abs.to_comp.comp hb))
       (tolerance_primrec.to_comp.comp Computable.snd))
     (tolerance_primrec.to_comp.comp Computable.snd)
   apply Named.of_certificate _ (fun z => a z * b z) e
-    (Arithmetic.rat_mul.to_comp.comp ha hb) he
+    (Primrec.rat_mul.to_comp.comp ha hb) he
   · intro x n
     dsimp [e]; push_cast
     have hf : |f x| ≤ |(a (x,n) : ℝ)| + (tolerance n : ℝ) := by
@@ -169,8 +173,8 @@ lemma Named.apply_lipschitz {A : Type*} [Primcodable A] (g : A → ℝ → ℝ)
   apply Named.of_certificate _ (fun z => b ((z.1,a z),z.2))
     (fun z => (L z.1 + 1) * tolerance z.2)
     (hb.comp ((Computable.fst.pair ha).pair Computable.snd))
-    (Arithmetic.rat_mul.to_comp.comp
-      (Arithmetic.rat_add.to_comp.comp (hL.comp Computable.fst) (Computable.const 1))
+    (Primrec.rat_mul.to_comp.comp
+      (Primrec.rat_add.to_comp.comp (hL.comp Computable.fst) (Computable.const 1))
       (tolerance_primrec.to_comp.comp Computable.snd))
   · intro x n
     push_cast

@@ -1,9 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampFamilySatisfiability
 
 set_option autoImplicit false
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
@@ -47,16 +55,16 @@ theorem rfs_ramp_uniform_bounds_of_input
         (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
         c.length B.family.metric lambda a ≤ L₀ →
         c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-        loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
-        ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+        leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
+        ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
         (∀ t ∈ Icc a b,
           c.length B.family.metric lambda t ≤ Lbar ∧
           c.totalCurvature B.family.metric lambda t ≤ Thetabar ∧
-          0 ≤ loopFamilyLeastArea B.family.metric γ t ∧
-          loopFamilyLeastArea B.family.metric γ t ≤ Abar) ∧
+          0 ≤ leastSpanningAreaAlong B.family.metric γ t ∧
+          leastSpanningAreaAlong B.family.metric γ t ≤ Abar) ∧
         (∫ t in a..b, c.energy B.family.metric lambda t) ≤ Lbar ∧
         ∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-          loopFamilyLeastArea B.family.metric γ t - loopFamilyLeastArea B.family.metric γ s ≤
+          leastSpanningAreaAlong B.family.metric γ t - leastSpanningAreaAlong B.family.metric γ s ≤
             Cup * (t - s) :=
   rfs_ramp_uniform_bounds_of_frontier B L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit h.1 h.2
 
@@ -125,10 +133,10 @@ theorem rfs_uniform_ramp_alternative_of_input
           (∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) →
           c.length B.family.metric lambda a ≤ L₀ →
           c.totalCurvature B.family.metric lambda a ≤ Theta₀ →
-          loopFamilyLeastArea B.family.metric γ a ≤ Ainit →
+          leastSpanningAreaAlong B.family.metric γ a ≤ Ainit →
           loopLength (B.family.metric b) (γ b) < ell ∨
-            loopFamilyLeastArea B.family.metric γ b ≤
-              affineComparison B.family a b (loopFamilyLeastArea B.family.metric γ a) +
+            leastSpanningAreaAlong B.family.metric γ b ≤
+              affineComparison B.family a b (leastSpanningAreaAlong B.family.metric γ a) +
                 epsilon :=
   rfs_uniform_ramp_alternative_of_frontier B hdim L₀ Theta₀ Ainit hL₀ hTheta₀ hAinit
     ell epsilon hell hepsilon h.1 h.2.1 h.2.2

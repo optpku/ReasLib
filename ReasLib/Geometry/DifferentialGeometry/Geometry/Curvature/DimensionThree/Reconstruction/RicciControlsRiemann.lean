@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Pinching
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
@@ -41,67 +48,6 @@ def standardRmNormSq3
     (R : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real) : Real :=
   ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
     (R i j k l) ^ 2
-
-private def fin4SlotsEquiv :
-    (Fin 4 -> Fin 3) ≃ (((Fin 3 × Fin 3) × Fin 3) × Fin 3) where
-  toFun f := (((f 0, f 1), f 2), f 3)
-  invFun p := slots4 p.1.1.1 p.1.1.2 p.1.2 p.2
-  left_inv f := by
-    funext a
-    fin_cases a <;> simp [slots4]
-  right_inv p := by
-    rcases p with ⟨⟨⟨i, j⟩, k⟩, l⟩
-    simp [slots4]
-
-private theorem sum_fin_four_fun {α : Type*} [AddCommMonoid α]
-    (F : (Fin 4 -> Fin 3) -> α) :
-    (∑ I0 : Fin 4 -> Fin 3, F I0) =
-      ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
-        F (slots4 i j k l) := by
-  classical
-  rw [Fintype.sum_equiv fin4SlotsEquiv F
-    (fun p : (((Fin 3 × Fin 3) × Fin 3) × Fin 3) =>
-      F (slots4 p.1.1.1 p.1.1.2 p.1.2 p.2))]
-  · repeat rw [Fintype.sum_prod_type]
-  · intro I0
-    have hslot :
-        slots4 (fin4SlotsEquiv I0).1.1.1 (fin4SlotsEquiv I0).1.1.2
-            (fin4SlotsEquiv I0).1.2 (fin4SlotsEquiv I0).2 = I0 := by
-      change fin4SlotsEquiv.symm (fin4SlotsEquiv I0) = I0
-      exact fin4SlotsEquiv.left_inv I0
-    rw [hslot]
-
-private theorem prod_delta3_slots4_eq_ite
-    (I0 J0 : Fin 4 -> Fin 3) :
-    (∏ a : Fin 4, delta3 (I0 a) (J0 a)) =
-      if I0 = J0 then 1 else 0 := by
-  classical
-  rw [Fin.prod_univ_four]
-  by_cases h : I0 = J0
-  · subst J0
-    simp [delta3]
-  · have hne :
-        I0 0 ≠ J0 0 ∨ I0 1 ≠ J0 1 ∨ I0 2 ≠ J0 2 ∨ I0 3 ≠ J0 3 := by
-      by_contra hslots
-      push Not at hslots
-      apply h
-      funext a
-      fin_cases a <;> simp [hslots]
-    rcases hne with h0 | h1 | h2 | h3
-    · simp [delta3, h, h0]
-    · simp [delta3, h, h1]
-    · simp [delta3, h, h2]
-    · simp [delta3, h, h3]
-
-private theorem sum_delta3_slots4_contract
-    (F : (Fin 4 -> Fin 3) -> Real) :
-    (∑ I0 : Fin 4 -> Fin 3, ∑ J0 : Fin 4 -> Fin 3,
-        (∏ a : Fin 4, delta3 (I0 a) (J0 a)) * F I0 * F J0) =
-      ∑ I0 : Fin 4 -> Fin 3, (F I0) ^ 2 := by
-  classical
-  apply Finset.sum_congr rfl
-  intro I0 _
-  simp [prod_delta3_slots4_eq_ite, pow_two]
 
 def RicciDiagAt
     (Ric : Tensor02At (I := I) (M := M) x)
@@ -619,29 +565,7 @@ theorem orthonormal_invBasis3
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (horth : OrthonormalBasisAt (I := I) g x basis) :
     MetricInverseInBasis (I := I) g x basis delta3 := by
-  have h00 : g.inner x (basis 0) (basis 0) = 1 := by
-    simpa [delta3] using horth 0 0
-  have h01 : g.inner x (basis 0) (basis 1) = 0 := by
-    simpa [delta3] using horth 0 1
-  have h02 : g.inner x (basis 0) (basis 2) = 0 := by
-    simpa [delta3] using horth 0 2
-  have h10 : g.inner x (basis 1) (basis 0) = 0 := by
-    simpa [delta3] using horth 1 0
-  have h11 : g.inner x (basis 1) (basis 1) = 1 := by
-    simpa [delta3] using horth 1 1
-  have h12 : g.inner x (basis 1) (basis 2) = 0 := by
-    simpa [delta3] using horth 1 2
-  have h20 : g.inner x (basis 2) (basis 0) = 0 := by
-    simpa [delta3] using horth 2 0
-  have h21 : g.inner x (basis 2) (basis 1) = 0 := by
-    simpa [delta3] using horth 2 1
-  have h22 : g.inner x (basis 2) (basis 2) = 1 := by
-    simpa [delta3] using horth 2 2
-  intro i j
-  constructor <;>
-    fin_cases i <;> fin_cases j <;>
-      simp [delta3, h00, h01, h02, h10, h11, h12, h20, h21, h22]
-
+  exact metricInverseInBasis_identity_of_orthonormal g basis horth
 
 def sec12Ric3 (l1 l2 l3 : Real) : Real :=
   (l1 + l2 - l3) / 2
@@ -733,12 +657,9 @@ theorem coordInner0S_four_delta3_eq_standardRmNormSq3
     coordInner0S (I := I) (x := x) 4 delta3 Rm04 Rm04 basis =
       standardRmNormSq3 (standardRmCompAt (I := I) basis Rm04) := by
   classical
-  unfold coordInner0S
-  rw [sum_delta3_slots4_contract]
-  rw [sum_fin_four_fun]
-  unfold standardRmNormSq3 standardRmCompAt rm04CompAt component0S
-    tensor0SComponent DifferentialGeometry.Geometry.Curvature.slots4
-  simp [Fin.sum_univ_three]
+  rw [show delta3 = identityInvMetric (Idx := Fin 3) from rfl,
+    coordInner0S_identity_eq_sum_sq, sum_slots4]
+  rfl
 
 theorem normSq0S_four_eq_standardRmNormSq3
     {g : SmoothRiemannianMetric I M}

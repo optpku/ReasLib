@@ -2,89 +2,70 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import Mathlib.Algebra.Homology.ExactSequence
-public import ReasLib.CategoryTheory.Filtration.Strict.Abelian.Graded
+public import ReasLib.CategoryTheory.Filtration.GradedStrict
 
-/-!
-# Graded Exactness and the Coimage-Image Comparison
-
-This file relates exactness of the canonical graded kernel and cokernel rows to the graded
-coimage-image comparison.
--/
+/-! # Exactness of the graded five-term sequence -/
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped ZeroObject
+namespace CategoryTheory.FilteredObject
 
-universe v u
+open Limits ZeroObject
 
-noncomputable section
+variable {C : Type*} {I : Type*} [Category* C] [Abelian C] [Category* I] {A B : FilteredObject C I}
+  (f : A ⟶ B) {i j : I} (φ : i ⟶ j)
 
-namespace CategoryTheory
-
-variable {C : Type u} [Category.{v} C]
-
-namespace DecreasingFilteredObject.Hom
-
-open DecreasingFilteredObject
-
-variable [Abelian C]
-variable {A B : DecreasingFilteredObject C}
-
-namespace CoimageImageComparison
-
-namespace Graded
-
-namespace Kernel
-
-end Kernel
-
-namespace Cokernel
-
-end Cokernel
-
-/-- The five-term graded exactness condition is equivalent to its two three-term exactness
-conditions. -/
-theorem fiveTermExact_iff (f : A ⟶ B) (p : ℤ) :
+/-- The graded five-term sequence is exact precisely when the two interior
+short complexes are exact. The outside maps are always monic and epic. -/
+theorem exact_grMap_mk₅_iff :
     (ComposableArrows.mk₅
-      (0 : 0 ⟶ (kernel f).gradedPiece p)
-      (gradedPieceMap (kernelι f) p)
-      (gradedPieceMap f p)
-      (gradedPieceMap (toCokernel f) p)
-      (0 : (cokernel f).gradedPiece p ⟶ 0)).Exact ↔
-        ((DecreasingFilteredObject.Hom.Graded.Kernel.shortComplex f p).Exact ∧
-          (DecreasingFilteredObject.Hom.Graded.Cokernel.shortComplex f p).Exact) := by
+      (0 : 0 ⟶ (grMap φ).obj (kernel f))
+      ((grMap φ).map (kernel.ι f)) ((grMap φ).map f) ((grMap φ).map (cokernel.π f))
+      (0 : (grMap φ).obj (cokernel f) ⟶ 0)).Exact ↔
+      ((ShortComplex.mk (kernel.ι f) f (kernel.condition f)).map (grMap φ)).Exact ∧
+      ((ShortComplex.mk f (cokernel.π f) (cokernel.condition f)).map (grMap φ)).Exact := by
   constructor
   · intro h
     exact ⟨h.exact 1, h.exact 2⟩
-  · rintro ⟨hKernel, hCokernel⟩
+  · rintro ⟨h₁, h₂⟩
     refine ⟨⟨?_⟩, ?_⟩
-    · intro i hi
-      have hi' : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
-      rcases hi' with rfl | rfl | rfl | rfl
+    · intro k hk
+      have : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by omega
+      rcases this with rfl | rfl | rfl | rfl
       · exact zero_comp
-      · exact (DecreasingFilteredObject.Hom.Graded.Kernel.shortComplex f p).zero
-      · exact (DecreasingFilteredObject.Hom.Graded.Cokernel.shortComplex f p).zero
+      · exact ((ShortComplex.mk (kernel.ι f) f (kernel.condition f)).map (grMap φ)).zero
+      · exact ((ShortComplex.mk f (cokernel.π f) (cokernel.condition f)).map (grMap φ)).zero
       · exact comp_zero
-    · intro i hi
-      have hi' : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
-      rcases hi' with rfl | rfl | rfl | rfl
+    · intro k hk
+      have : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by omega
+      rcases this with rfl | rfl | rfl | rfl
       · exact (ShortComplex.exact_iff_mono _ rfl).2
-          (DecreasingFilteredObject.Hom.Graded.Kernel.mono f p)
-      · exact hKernel
-      · exact hCokernel
+          (inferInstanceAs (Mono ((grMap φ).map (kernel.ι f))))
+      · exact h₁
+      · exact h₂
       · exact (ShortComplex.exact_iff_epi _ rfl).2
-          (DecreasingFilteredObject.Hom.Graded.Cokernel.epi f p)
+          (inferInstanceAs (Epi ((grMap φ).map (cokernel.π f))))
 
-end Graded
+/-- Exactness of the five-term sequence is detected on the coimage-image comparison. -/
+theorem exact_grMap_mk₅_iff_isIso :
+    (ComposableArrows.mk₅
+      (0 : 0 ⟶ (grMap φ).obj (kernel f))
+      ((grMap φ).map (kernel.ι f)) ((grMap φ).map f) ((grMap φ).map (cokernel.π f))
+      (0 : (grMap φ).obj (cokernel f) ⟶ 0)).Exact ↔
+      IsIso ((grMap φ).map (Abelian.coimageImageComparison f)) :=
+  (exact_grMap_mk₅_iff f φ).trans ((exact_grMap_kernel_ι_cokernel_π_iff f φ).symm.trans
+    (exact_grMap_kernel_ι_cokernel_π_iff_isIso f φ))
 
-end CoimageImageComparison
-
-end DecreasingFilteredObject.Hom
-
-end CategoryTheory
+end CategoryTheory.FilteredObject

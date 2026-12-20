@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,10 +10,15 @@ module
 public import Mathlib.CategoryTheory.Sites.Sheafification
 public import ReasLib.Algebra.Category.CommRingCat.ULift
 public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.AffineRealization
-public import ReasLib.AlgebraicGeometry.Scheme.CotangentSite.Fibered
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.FunctionSheaves
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.CommRing
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Projection
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.StandardSmall
+public import ReasLib.CategoryTheory.Sites.Precoverage.CoverLifting
+public import ReasLib.CategoryTheory.Fibered.InheritedTopology
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 
 /-!
 # Associated structure sheaves of polynomial affine diagrams

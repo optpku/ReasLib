@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +13,8 @@ public import Mathlib.Topology.MetricSpace.Defs
 public import ReasLib.Topology.Cover.OpenClosed
 
 import Mathlib.Data.Fintype.EquivFin
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import ReasLib.MeasureTheory.MeasurableSpace.CountableCover
+import Mathlib.Topology.Compactness.Lindelof
 
 /-!
 # Borel measurability and continuity on covers
@@ -47,17 +50,24 @@ theorem measurable_of_continuousOn_countable_cover
     (f : α → β) (pieces : ι → Set α) (hpieces : ∀ i, MeasurableSet (pieces i))
     (hunion : (⋃ i, pieces i) = univ) (hf : ∀ i, ContinuousOn f (pieces i)) :
     Measurable f := by
-  let g : ∀ i, pieces i → β := fun i ↦ (pieces i).domRestrict f
-  have hg : ∀ i, Measurable (g i) := fun i ↦ (hf i).domRestrict.measurable
-  have hcompat : ∀ (i j) (x : α) (hi : x ∈ pieces i) (hj : x ∈ pieces j),
-      g i ⟨x, hi⟩ = g j ⟨x, hj⟩ := fun _ _ _ _ _ ↦ rfl
-  have hlift : Measurable (liftCover pieces g hcompat hunion) :=
-    measurable_liftCover pieces hpieces g hg hcompat hunion
-  have heq : liftCover pieces g hcompat hunion = f := by
-    funext x
-    obtain ⟨i, hi⟩ := iUnion_eq_univ_iff.mp hunion x
-    exact liftCover_of_mem hi
-  rwa [heq] at hlift
+  exact measurable_of_countable_cover f pieces hpieces hunion
+    fun i ↦ (hf i).domRestrict.measurable
+
+/-- On a Lindelöf space it suffices to test measurability on an arbitrary open cover. -/
+theorem measurable_of_open_cover
+    {α β ι : Type*} [TopologicalSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]
+    [LindelofSpace α] [MeasurableSpace β] (f : α → β) (U : ι → Set α)
+    (hU : ∀ i, IsOpen (U i)) (hcover : ∀ x, ∃ i, x ∈ U i)
+    (hf : ∀ i, Measurable ((U i).domRestrict f)) :
+    Measurable f := by
+  obtain ⟨s, hs, h⟩ := isLindelof_univ.elim_countable_subcover U hU
+    (fun x _ ↦ mem_iUnion.mpr (hcover x))
+  let : Countable s := hs.to_subtype
+  refine measurable_of_countable_cover f (fun i : s ↦ U i) (fun i ↦ (hU i).measurableSet)
+    (iUnion_eq_univ_iff.mpr ?_) (fun i ↦ hf i)
+  intro x
+  obtain ⟨i, hi, hx⟩ := mem_iUnion₂.mp (h (mem_univ x))
+  exact ⟨⟨i, hi⟩, hx⟩
 
 /-- A continuous function, or a function continuous on each piece of a finite open-or-closed
 cover, is measurable from a space with measurable opens to a Borel space. -/

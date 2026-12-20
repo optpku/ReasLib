@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -15,7 +16,6 @@ public import Mathlib.Basic.Finite.Defs
 public import Mathlib.GroupTheory.Torsion
 public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import ReasLib.AlgebraicGeometry.Crystalline.Affine
-public import ReasLib.AlgebraicGeometry.Crystalline.Thickening
 public import ReasLib.RingTheory.Kaehler.DeRham.PadicPolynomial
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex

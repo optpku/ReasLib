@@ -4,94 +4,75 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/RingTheory/NormTrace.lean
+-/
+
 module
 
-public import Mathlib.Algebra.Lie.OfAssociative
-public import Mathlib.LinearAlgebra.FreeModule.PID
-public import Mathlib.RingTheory.Norm.Transitivity
-public import Mathlib.RingTheory.Trace.Defs
-public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.RingTheory.Trace.Regular
+import Mathlib.RingTheory.Norm.Transitivity
 
-/-!
-# Trace under restriction of scalars
-
-Let `S` be a commutative `R`-algebra that is free over `R`, and let `A` be a free
-`S`-module with compatible scalar actions. The `R`-linear trace of an endomorphism
-obtained by restricting scalars from `S` to `R` is the algebra trace of the original
-`S`-linear trace.
-
-For finite bases, this follows by replacing each matrix entry by its multiplication
-matrix over `R` and summing the traces of the diagonal blocks. The theorem also covers
-infinite bases using Mathlib's zero convention for the corresponding traces.
--/
+/-! # Trace under restriction of scalars for free modules over commutative semirings -/
 
 @[expose] public section
 
-universe u v w
+open LinearMap (mul)
+open Module Matrix Algebra
 
-open Module
+/-- If `A` is nontrivial, free over `S` and finite over `R` in a tower, then `S` is finite
+over `R`. -/
+theorem Module.Finite.of_free_tower_of_nontrivial (R S A : Type*) [CommSemiring R] [Semiring S]
+    [Algebra R S] [AddCommMonoid A] [Module S A] [Module R A] [IsScalarTower R S A]
+    [Module.Free S A] [Nontrivial A] [Module.Finite R A] : Module.Finite R S := by
+  obtain ⟨i⟩ := (Free.chooseBasis S A).index_nonempty
+  exact .of_surjective (((Free.chooseBasis S A).coord i).restrictScalars R)
+    fun s ↦ ⟨s • Free.chooseBasis S A i, by simp⟩
 
-namespace LinearMap
+/-- **Stacks 0BII** (trace).
+In a tower `R ⊆ S ⊆ A` of free extensions, the `R`-trace of an `S`-linear endomorphism
+`f : A →ₗ[S] A` factors through the `S`-trace: it equals `regularTrace R S` applied to `f.trace S A`.
+This expresses the transitivity of trace at the level of endomorphisms. No finiteness is
+assumed: if `S` is not finite over `R` or `A` is not finite over `S`, both sides are `0`. -/
+@[stacks 0BII "trace"]
+theorem LinearMap.trace_restrictScalars (R : Type*) {S A : Type*}
+    [CommSemiring R] [CommSemiring S] [AddCommMonoid A]
+    [Algebra R S] [Module S A] [Module R A] [IsScalarTower R S A]
+    [Module.Free R S] [Module.Free S A]
+    (f : A →ₗ[S] A) : (f.restrictScalars R).trace R A = regularTrace R S (f.trace S A) := by
+  have hA : ¬ (∃ s : Finset A, Nonempty (Basis s R A)) → LinearMap.trace R A
+      (f.restrictScalars R) = 0 := fun h ↦ by simp [LinearMap.trace, h]
+  by_cases hSA : Module.Finite S A
+  swap
+  · have hS : ¬ ∃ s : Finset A, Nonempty (Basis s S A) := fun ⟨_, ⟨b⟩⟩ ↦ hSA (.of_basis b)
+    rw [hA fun ⟨_, ⟨b⟩⟩ ↦ hSA (have := Module.Finite.of_basis b;
+      .of_restrictScalars_finite R S A)]
+    simp [LinearMap.trace, hS]
+  by_cases hRS : Module.Finite R S
+  swap
+  · cases subsingleton_or_nontrivial A
+    · simp [Subsingleton.elim f 0]
+    have hS : ¬ ∃ s : Finset S, Nonempty (Basis s R S) := fun ⟨_, ⟨b⟩⟩ ↦ hRS (.of_basis b)
+    rw [hA fun ⟨_, ⟨b⟩⟩ ↦ ?_]
+    · simp [regularTrace, LinearMap.trace, hS]
+    have := Module.Finite.of_basis b
+    exact hRS (Module.Finite.of_free_tower_of_nontrivial R S A)
+  let b := Module.finBasis' R S
+  let c := Module.finBasis' S A
+  rw [LinearMap.trace_eq_matrix_trace _ (b.smulTower c), LinearMap.trace_eq_matrix_trace _ c,
+    regularTrace_eq_matrix_trace b]
+  simp [Matrix.trace, LinearMap.toMatrix_apply, leftMulMatrix_apply, Matrix.sum_apply, mul_comm,
+    Fintype.sum_prod_type]
 
-variable (R : Type u) {S : Type v} {A : Type w}
-variable [CommRing R] [CommRing S] [Algebra R S]
-
-/-- Restricting scalars along a free tower sends the trace of an endomorphism to the algebra trace
-of its original trace. -/
-theorem trace_restrictScalars [AddCommMonoid A] [Module R A] [Module S A] [IsScalarTower R S A]
-    [Module.Free R S] [Module.Free S A] (f : A →ₗ[S] A) :
-    trace R A (f.restrictScalars R) = Algebra.trace R S (trace S A f) := by
-  classical
-  by_cases hR : Subsingleton R
-  · exact Subsingleton.elim _ _
-  -- Local instance justification (proof-local temporary data): this nontrivial branch is required
-  -- by the basis-based trace comparison.
-  letI := not_subsingleton_iff_nontrivial.mp hR
-  by_cases hA : Subsingleton A
-  · -- Local instance justification (proof-local temporary data): the singleton module branch
-    -- reduces the endomorphism and both trace expressions definitionally.
-    letI := hA
-    have hf : f = 0 := by ext a; exact Subsingleton.elim _ _
-    subst hf
-    simp
-  -- Local instance justification (proof-local temporary data): the nontrivial module branch is
-  -- required to select the free bases used by the matrix trace formulas.
-  letI := not_subsingleton_iff_nontrivial.mp hA
-  let bS := Free.chooseBasis R S
-  let bA := Free.chooseBasis S A
-  have := Module.nontrivial S A
-  cases fintypeOrInfinite (Free.ChooseBasisIndex R S)
-  · cases fintypeOrInfinite (Free.ChooseBasisIndex S A)
-    · let M := toMatrix bA bA f
-      rw [trace_eq_matrix_trace R (bS.smulTower' bA), restrictScalars_toMatrix,
-        trace_eq_matrix_trace S bA]
-      calc
-        Matrix.trace ((M.map (Algebra.leftMulMatrix bS)).comp _ _ _ _ _)
-            = ∑ y, Matrix.trace (Algebra.leftMulMatrix bS (M y y)) := by
-                simp [Matrix.trace, Matrix.diag, Matrix.comp_apply, Fintype.sum_prod_type]
-        _ = ∑ y, Algebra.trace R S (M y y) := by
-                simp [Algebra.trace_eq_matrix_trace bS]
-        _ = Algebra.trace R S (∑ y, M y y) := by
-                rw [map_sum]
-        _ = Algebra.trace R S (Matrix.trace M) := by
-                simp [Matrix.trace]
-    ·
-      have hA_noBasis : ¬∃ s : Finset A, Nonempty (Basis s S A) := by
-        rintro ⟨s, ⟨b⟩⟩
-        exact Module.not_finite_of_infinite_basis bA (Module.Finite.of_basis b)
-      have hRA_noBasis : ¬∃ s : Finset A, Nonempty (Basis s R A) := by
-        rintro ⟨s, ⟨b⟩⟩
-        exact Module.not_finite_of_infinite_basis (bS.smulTower bA) (Module.Finite.of_basis b)
-      simp [LinearMap.trace, hA_noBasis, hRA_noBasis]
-  ·
-      have hS_noBasis : ¬∃ s : Finset S, Nonempty (Basis s R S) := by
-        rintro ⟨s, ⟨b⟩⟩
-        exact Module.not_finite_of_infinite_basis bS (Module.Finite.of_basis b)
-      have hRA_noBasis : ¬∃ s : Finset A, Nonempty (Basis s R A) := by
-        rintro ⟨s, ⟨b⟩⟩
-        exact Module.not_finite_of_infinite_basis (bS.smulTower bA) (Module.Finite.of_basis b)
-      rw [Algebra.trace_eq_zero_of_not_exists_basis R hS_noBasis,
-        LinearMap.zero_apply]
-      simp [LinearMap.trace, hRA_noBasis]
-
-end LinearMap
+/-- **Stacks 0BIJ** (trace).
+Transitivity of trace in a tower of free extensions:
+`regularTrace R S ∘ regularTrace S A = regularTrace R A`. -/
+@[stacks 0BIJ "trace"]
+theorem Algebra.regularTrace_trans (R S : Type*) {A : Type*}
+    [CommSemiring R] [CommSemiring S] [Semiring A]
+    [Algebra R S] [Algebra S A] [Algebra R A] [IsScalarTower R S A]
+    [Module.Free R S] [Module.Free S A]
+    (x : A) : regularTrace R S (regularTrace S A x) = regularTrace R A x := (LinearMap.trace_restrictScalars R (mul S A x)).symm

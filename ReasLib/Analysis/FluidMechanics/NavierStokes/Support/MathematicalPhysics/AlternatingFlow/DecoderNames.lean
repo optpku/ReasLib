@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/DecoderNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.ProfileNames
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.DecoderBounds
@@ -10,7 +14,7 @@ open scoped BigOperators Topology ContDiff
 open Filter
 
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 lemma decoderBound : Primrec₂ Quantitative.decoderBound :=
   Primrec.nat_add.comp (Primrec.const 1)
@@ -20,7 +24,7 @@ lemma decoderBound : Primrec₂ Quantitative.decoderBound :=
       (transitionBound.comp Primrec.snd))
 
 lemma rat_fract : Primrec (fun q : ℚ => Int.fract q) :=
-  Arithmetic.rat_sub.comp Primrec.id (Arithmetic.rat_intCast.comp Arithmetic.rat_floor)
+  Primrec.rat_sub.comp Primrec.id (Primrec.rat_int.comp Primrec.rat_floor)
 
 lemma frac_cast (q : ℚ) : ((Int.fract q : ℚ) : ℝ) = Int.fract (q : ℝ) := by
   simp only [Int.fract, Rat.cast_sub, Rat.cast_intCast, Rat.floor_cast]
@@ -28,9 +32,9 @@ lemma frac_cast (q : ℚ) : ((Int.fract q : ℚ) : ℝ) = Int.fract (q : ℝ) :=
 lemma periodizer_named : Named (fun z : (ℚ × ℚ) × ℚ => Profiles.periodizer z.1.1 z.1.2 z.2) := by
   have hv : Computable (fun z : (ℚ × ℚ) × ℚ => Int.fract z.2) := rat_fract.to_comp.comp Computable.snd
   have hA : Computable (fun z : (ℚ × ℚ) × ℚ => (Int.fract z.2 - z.1.1)/(z.1.2-z.1.1)) :=
-    Arithmetic.rat_div.to_comp.comp
-      (Arithmetic.rat_sub.to_comp.comp hv (Computable.fst.comp Computable.fst))
-      (Arithmetic.rat_sub.to_comp.comp (Computable.snd.comp Computable.fst)
+    Primrec.rat_div.to_comp.comp
+      (Primrec.rat_sub.to_comp.comp hv (Computable.fst.comp Computable.fst))
+      (Primrec.rat_sub.to_comp.comp (Computable.snd.comp Computable.fst)
         (Computable.fst.comp Computable.fst))
   exact ((Named.rational hv).sub (transition_named.comp hA)).congr (by
     intro z
@@ -39,15 +43,15 @@ lemma periodizer_named : Named (fun z : (ℚ × ℚ) × ℚ => Profiles.periodiz
 
 lemma decoder_named : Named (fun z : ℕ × ℚ => Profiles.decoder z.1 (z.2 : ℝ)) := by
   let m (b : ℕ) : ℚ := ((b : ℚ)-2)/((b : ℚ)-1)
-  have hm : Computable m := Arithmetic.rat_div.to_comp.comp
-    (Arithmetic.rat_sub.to_comp.comp Arithmetic.rat_natCast.to_comp (Computable.const 2))
-    (Arithmetic.rat_sub.to_comp.comp Arithmetic.rat_natCast.to_comp (Computable.const 1))
-  have ha : Computable (fun z : ℕ × ℚ => (2*m z.1+1)/3) := Arithmetic.rat_div.to_comp.comp
-    (Arithmetic.rat_add.to_comp.comp
-      (Arithmetic.rat_mul.to_comp.comp (Computable.const 2) (hm.comp Computable.fst))
+  have hm : Computable m := Primrec.rat_div.to_comp.comp
+    (Primrec.rat_sub.to_comp.comp Primrec.rat_nat.to_comp (Computable.const 2))
+    (Primrec.rat_sub.to_comp.comp Primrec.rat_nat.to_comp (Computable.const 1))
+  have ha : Computable (fun z : ℕ × ℚ => (2*m z.1+1)/3) := Primrec.rat_div.to_comp.comp
+    (Primrec.rat_add.to_comp.comp
+      (Primrec.rat_mul.to_comp.comp (Computable.const 2) (hm.comp Computable.fst))
       (Computable.const 1)) (Computable.const 3)
-  have hc : Computable (fun z : ℕ × ℚ => (m z.1+2)/3) := Arithmetic.rat_div.to_comp.comp
-    (Arithmetic.rat_add.to_comp.comp (hm.comp Computable.fst) (Computable.const 2)) (Computable.const 3)
+  have hc : Computable (fun z : ℕ × ℚ => (m z.1+2)/3) := Primrec.rat_div.to_comp.comp
+    (Primrec.rat_add.to_comp.comp (hm.comp Computable.fst) (Computable.const 2)) (Computable.const 3)
   exact (periodizer_named.comp ((ha.pair hc).pair Computable.snd)).congr (by
     intro z; simp [Profiles.decoder, Encoding.tailMax, m])
 
@@ -55,7 +59,7 @@ lemma Named.decoder {A : Type*} [Primcodable A] (b : A → ℕ) (hb : Computable
     (hbase : ∀ x, 2 ≤ b x) {f : A → ℝ} (hf : Named f) :
     Named (fun x => Profiles.decoder (b x) (f x)) := by
   let L (x : A) : ℚ := Quantitative.decoderBound (b x) 1
-  have hL : Computable L := Arithmetic.rat_natCast.to_comp.comp
+  have hL : Computable L := Primrec.rat_nat.to_comp.comp
     (decoderBound.to_comp.comp hb (Computable.const 1))
   have hg : Named (fun z : A × ℚ => Profiles.decoder (b z.1) (z.2 : ℝ)) :=
     Named.comp (g := fun z : A × ℚ => (b z.1, z.2)) decoder_named

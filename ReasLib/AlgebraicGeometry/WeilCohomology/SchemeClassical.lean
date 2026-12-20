@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,7 +11,12 @@ public import Mathlib.Algebra.DirectSum.Module
 public import ReasLib.AlgebraicGeometry.WeilCohomology.Trace
 public import ReasLib.Topology.KrullDimension.Equidimensional
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
-public import ReasLib.AlgebraicGeometry.WeilCohomology.Classical
+public import Mathlib.RingTheory.GradedAlgebra.AlgHom
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Properties
+public import ReasLib.AlgebraicGeometry.ChowMotive.Duality
+import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.Affine
+public import ReasLib.AlgebraicGeometry.ChowGroup.TotalFundamental
 
 /-!
 # External Tate twists in classical Weil cohomology

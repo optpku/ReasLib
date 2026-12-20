@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Properties
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Rows.Naturality
+public import ReasLib.Algebra.Homology.CochainComplex.CartanEilenberg.Augmentation
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Support
 public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
-public import ReasLib.CategoryTheory.Homology.DoubleComplex.Pages.PreservesHomology
+public import ReasLib.Algebra.Homology.HomologicalComplex.DoubleComplex.PreservesHomology
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Pages
 
 /-!
 # Functorial row homology of Cartan--Eilenberg resolutions

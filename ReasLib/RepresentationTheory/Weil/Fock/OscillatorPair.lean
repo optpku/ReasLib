@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.DeterminantDerivative
 import ReasLib.RepresentationTheory.Weil.Fock.FockHarmonicCoeff
 import ReasLib.RepresentationTheory.Weil.DualPair.Kronecker
 import ReasLib.RepresentationTheory.DiscreteSeries.Rigidity.AnalyticVectors
@@ -27,8 +33,8 @@ Known result: Bargmann–Fock model of the harmonic (oscillator) representation 
 lemma hasDerivAt_realWeil {ι : Type} [Fintype ι] {ε : ι → _} {γ : ℝ → _} {Y} (h0 : γ 0 = 1) (h :
     HasDerivAt (γ · |>.1.1) Y 0) P :
   HasDerivAt (fun t ↦ realWeil (γ t) (polyVector ε P)) (weilDeriv ε Y P) 0 := by
-  obtain ⟨hd, hi, hY⟩ := hasDerivAt_det (by simp [*]) ((h.const_mul (1 - posProj ε)).const_add
-    (posProj ε)), h.differentiableAt.inverse (by simp),
+  obtain ⟨hd, hi, hY⟩ := ((h.const_mul (1 - posProj ε)).const_add
+    (posProj ε)).matrix_det_one (by simp [*]), h.differentiableAt.inverse (by simp),
     ((h.star.mul_const (diagonal _)).mul h).unique (funext (γ · |>.2) ▸ hasDerivAt_const ..)
   have hD P : DifferentiableAt ℝ (fun t ↦ realWeil (γ t) (polyVector ε P)) 0 := by
     have' := hd.differentiableAt.star.smul (((differentiableAt_superposition ε P (fun (a, b) (_,
@@ -103,9 +109,12 @@ lemma isUnitaryRep_detTwist {a} (hn : ∀ {g}, ‖(f g).1.1‖ ≤ a * ‖g.1.1�
 lemma isDerivedAction_detTwist {ρ} F (c : ℤˣ) (hρ : ρ.ρ =
   weilDeriv ε' ∘ₗ F + (γ : ℂ) • (traceLinearMap ..).smulRight 1) (h : ∀ Y, f (expU Y) =
   c • F (NormedSpace.exp (c • Y.1))) : IsDerivedAction (detTwist f γ) (polyVector ε') ρ :=
-  fun _ _ ↦ by apply (((hasDerivAt_zpow ..).comp 0 (hasDerivAt_det _ (hasDerivAt_exp_smul_const
-  ..))).smul (hasDerivAt_realWeil _ (by simpa [h, smul_comm c] using!
-  (hasDerivAt_exp_smul_const ..).map_clm (.mk (c • F))) _)).congr_deriv <;> aesop
+  fun Y P ↦ by
+    apply (((hasDerivAt_zpow γ ..).comp 0
+      (HasDerivAt.matrix_det_one (𝕜 := ℝ) (R := ℂ) (n := R) (hasDerivAt_exp_smul_const ..) _)).smul
+      (hasDerivAt_realWeil _ (by
+        simpa [h, smul_comm c] using! (hasDerivAt_exp_smul_const ..).map_clm (.mk (c • F)))
+        _)).congr_deriv <;> aesop
 
 /-- Suppose z and f(z) are positive definite, diag(d) commutes with f(z), and P ≠ 0 is killed by
 ∂_i∂_j whenever d_i = d_j and ε′_i ≠ ε′_j. Then ⟨v_P, π(z)v_P⟩ is a positive real, π being
@@ -152,6 +161,6 @@ lemma oscillatorPair_detTwist {γ'} : OscillatorPair (.std ε ε' γ γ') (detTw
   PosDef.kronecker, PosDef.one, sum_prod_type, single_apply, ite_and] <;> aesop (add simp [oscRows,
   add_comm, DFunLike.ext_iff, smul_eq_C_mul])
 
-lemma principalMinor_kronecker_one g p [@DecidablePred (R × C) p] : principalMinor (g ⊗ₖ 1) p = ∏ c,
+lemma principalMinor_kronecker_one {𝕜 : Type*} [RCLike 𝕜] (g : Matrix R R 𝕜) p [@DecidablePred (R × C) p] : principalMinor (g ⊗ₖ 1) p = ∏ c,
   principalMinor g (p ⟨·, c⟩) := by
   erw [kronecker_one, ← principalMinor_submatrix (.prodComm ..), principalMinor_blockDiagonal]; rfl

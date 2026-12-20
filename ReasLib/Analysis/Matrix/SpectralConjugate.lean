@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -143,102 +145,24 @@ lemma orthogonal_conjugate_diagonal_mem
   rw [mem_symmetricMatrices_iff]
   simp [Matrix.transpose_mul, mul_assoc]
 
-/-- The zero-indexed Hermitian eigenvalue list of an antitone diagonal matrix is its diagonal. -/
-lemma diagonal_eigenvalues_zero_indexed_of_antitone
-    (x : Fin n → ℝ) (hx : Antitone x) :
-    let A : Mₙ := Matrix.diagonal x
-    let hA : A.IsHermitian := by simp [A]
-    hA.eigenvalues₀ = fun j : Fin (Fintype.card (Fin n)) ↦ x (Fin.cast (by simp) j) := by
-  let A : Mₙ := Matrix.diagonal x
-  let hA : A.IsHermitian := by simp [A]
-  have hcast_anti :
-      Antitone (fun j : Fin (Fintype.card (Fin n)) ↦ x (Fin.cast (by simp) j)) := by
-    -- Transport the monotonicity across the canonical `Fin.cast`.
-    intro a b hab
-    exact hx (by simpa using hab)
-  have hroots :
-      A.charpoly.roots =
-        Multiset.map
-          (RCLike.ofReal ∘ fun j : Fin (Fintype.card (Fin n)) ↦ x (Fin.cast (by simp) j))
-          Finset.univ.val := by
-    -- The roots of a diagonal characteristic polynomial are the diagonal entries.
-    rw [show A.charpoly = ∏ i, (Polynomial.X - Polynomial.C (x i)) by
-      simpa [A] using Matrix.charpoly_diagonal x]
-    rw [Polynomial.roots_prod]
-    · simp
-    · simp [Finset.prod_ne_zero_iff, Polynomial.X_sub_C_ne_zero]
-  have hsort :
-      (A.charpoly.roots.map RCLike.re).sort (· ≥ ·) =
-        List.ofFn (fun j : Fin (Fintype.card (Fin n)) ↦ x (Fin.cast (by simp) j)) := by
-    -- Both sides are the decreasing sort of the same real-root multiset.
-    simp_rw [hroots, Fin.univ_val_map, Multiset.map_coe, List.map_ofFn,
-      Function.comp_def, RCLike.ofReal_re, Multiset.coe_sort]
-    apply List.mergeSort_of_pairwise
-    simp_rw [decide_eq_true_eq, ← List.sortedGE_iff_pairwise]
-    exact hcast_anti.sortedGE_ofFn
-  exact List.ofFn_inj.1 (hA.sort_roots_charpoly_eq_eigenvalues₀.symm.trans hsort)
-
 /-- The ordered eigenvalue map of a diagonal symmetric matrix is its decreasing diagonal. -/
 lemma diagonal_symmetric_eigenvalue_function_eq_of_antitone
     (x : Fin n → ℝ) (hx : Antitone x) :
-    symmetric_eigenvalue_function ⟨Matrix.diagonal x, diagonal_mem_symmetricMatrices x⟩ = x := by
-  ext i
-  rw [symmetric_eigenvalue_function_apply]
-  have hdiag := diagonal_eigenvalues_zero_indexed_of_antitone (n := n) x hx
-  simpa using congrFun hdiag (Fin.cast (Fintype.card_fin n).symm i)
+    symmetricMatrices.orderedEigenvalues ⟨Matrix.diagonal x, diagonal_mem_symmetricMatrices x⟩ = x := by
+  exact Matrix.orderedEigenvalues_diagonal_of_antitone hx
 
 /-- Orthogonal conjugation of a decreasing diagonal preserves its ordered eigenvalue vector. -/
 lemma orthogonal_diagonal_symmetric_eigenvalue_function_eq_of_antitone
     (U : Matrix.orthogonalGroup (Fin n) ℝ) (x : Fin n → ℝ) (hx : Antitone x) :
-    symmetric_eigenvalue_function
+    symmetricMatrices.orderedEigenvalues
         ⟨(U : Mₙ) * Matrix.diagonal x * (U : Mₙ)ᵀ,
           orthogonal_conjugate_diagonal_mem U x⟩ = x := by
   let Z : 𝕊 :=
     ⟨(U : Mₙ) * Matrix.diagonal x * (U : Mₙ)ᵀ, orthogonal_conjugate_diagonal_mem U x⟩
   let D : 𝕊 := ⟨Matrix.diagonal x, diagonal_mem_symmetricMatrices x⟩
-  have hchar : ((Z : Mₙ)).charpoly = ((D : Mₙ)).charpoly := by
-    simpa [Z, D] using
-      (orthogonal_conjugate_diagonal_charpoly_eq x (U : Mₙ)ᵀ
-        ((Matrix.mem_orthogonalGroup_iff' (Fin n) ℝ).1 U.2))
-  have heig0 : Z.property.isHermitian.eigenvalues₀ = D.property.isHermitian.eigenvalues₀ := by
-    -- The ordered zero-indexed Hermitian spectrum is determined by the characteristic polynomial.
-    simp_rw [← List.ofFn_inj, ← Z.property.isHermitian.sort_roots_charpoly_eq_eigenvalues₀,
-      ← D.property.isHermitian.sort_roots_charpoly_eq_eigenvalues₀, hchar]
-  ext i
-  rw [symmetric_eigenvalue_function_apply]
-  have hdiag := diagonal_eigenvalues_zero_indexed_of_antitone (n := n) x hx
-  simpa [D] using congrFun (heig0.trans hdiag) (Fin.cast (Fintype.card_fin n).symm i)
-
-/-- Every real symmetric matrix has an orthogonal diagonalization with the Hermitian eigenvalues on the diagonal. -/
-lemma exists_orthogonal_diagonalization_with_eigenvalues (Y : 𝕊) :
-    ∃ U : Matrix.orthogonalGroup (Fin n) ℝ,
-      (Y : Mₙ) = (U : Mₙ) * Matrix.diagonal Y.property.isHermitian.eigenvalues * (U : Mₙ)ᵀ := by
-  let hY : (Y : Mₙ).IsHermitian := Y.property.isHermitian
-  refine ⟨hY.eigenvectorUnitary, ?_⟩
-  -- Rewrite the Hermitian spectral theorem over `ℝ` into the orthogonal form.
-  simpa [hY, Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose,
-    Matrix.conjTranspose_eq_transpose_of_trivial,
-    Function.comp_apply, mul_assoc] using! hY.spectral_theorem
-
-/-- The Hermitian eigenvalue coordinates and `symmetric_eigenvalue_function` differ by a fixed permutation of `Fin n`. -/
-lemma exists_eigenvalue_reindex_perm :
-    ∃ σ : Equiv.Perm (Fin n), ∀ X : 𝕊,
-      X.property.isHermitian.eigenvalues = symmetric_eigenvalue_function X ∘ σ := by
-  let e : Fin n ≃ Fin (Fintype.card (Fin n)) := (Fintype.equivOfCardEq (Fintype.card_fin _)).symm
-  let c : Fin n ≃ Fin (Fintype.card (Fin n)) :=
-    { toFun := Fin.cast (Fintype.card_fin n).symm
-      invFun := Fin.cast (Fintype.card_fin n)
-      left_inv := by
-        intro i
-        simp
-      right_inv := by
-        intro i
-        simp }
-  refine ⟨e.trans c.symm, ?_⟩
-  intro X
-  -- Rewrite both eigenvalue enumerations to the common zero-indexed spectrum.
-  ext i
-  simp [Matrix.IsHermitian.eigenvalues, symmetric_eigenvalue_function, e, c, Function.comp_def]
+  exact (symmetricMatrices.orderedEigenvalues_eq_of_charpoly_eq Z D
+    (Matrix.charpoly_conj_of_mul_eq_one ((Matrix.mem_orthogonalGroup_iff' (Fin n) ℝ).mp U.2))).trans
+      (diagonal_symmetric_eigenvalue_function_eq_of_antitone x hx)
 
 /-- Reindexing both arguments of the finite Euclidean pairing by the same permutation leaves the dot product unchanged. -/
 lemma dotProduct_comp_perm (σ : Equiv.Perm (Fin n)) (x y : Fin n → ℝ) :
@@ -251,61 +175,12 @@ lemma dotProduct_comp_perm (σ : Equiv.Perm (Fin n)) (x y : Fin n → ℝ) :
 lemma fan_inequality_trace_le_dotProduct_symmetric_eigenvalue_function
     (X Y : 𝕊) :
     Matrix.trace ((X : Mₙ) * (Y : Mₙ)) ≤
-      dotProduct (symmetric_eigenvalue_function X) (symmetric_eigenvalue_function Y) := by
-  obtain ⟨σ, hσ⟩ := exists_eigenvalue_reindex_perm (n := n)
-  let hX : (X : Mₙ).IsHermitian := X.property.isHermitian
-  let hY : (Y : Mₙ).IsHermitian := Y.property.isHermitian
-  let U : Matrix.orthogonalGroup (Fin n) ℝ := hX.eigenvectorUnitary
-  let W : Matrix.orthogonalGroup (Fin n) ℝ := hY.eigenvectorUnitary
-  let Q : Matrix.orthogonalGroup (Fin n) ℝ := star U * W
-  have hQ : ((Q : Mₙ)) = (U : Mₙ)ᵀ * (W : Mₙ) := by
-    change star (U : Mₙ) * (W : Mₙ) = _
-    rw [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial]
-  have hdiagX : (X : Mₙ) = (U : Mₙ) * Matrix.diagonal hX.eigenvalues * (U : Mₙ)ᵀ := by
-    -- Use the Hermitian spectral theorem in real coordinates.
-    simpa [hX, U, Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose,
-      Matrix.conjTranspose_eq_transpose_of_trivial,
-      Function.comp_apply, mul_assoc] using! hX.spectral_theorem
-  have hdiagY : (Y : Mₙ) = (W : Mₙ) * Matrix.diagonal hY.eigenvalues * (W : Mₙ)ᵀ := by
-    -- The same diagonalization applies to `Y`.
-    simpa [hY, W, Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose,
-      Matrix.conjTranspose_eq_transpose_of_trivial,
-      Function.comp_apply, mul_assoc] using! hY.spectral_theorem
-  have htrace : Matrix.trace ((X : Mₙ) * (Y : Mₙ)) =
-      Matrix.trace (Matrix.diagonal hX.eigenvalues * (Q : Mₙ) *
-        Matrix.diagonal hY.eigenvalues * ((Q : Mₙ)ᵀ)) := by
-    -- Cycle the trace so that the relative orthogonal matrix `Q = Uᵀ W` appears explicitly.
-    conv_lhs => rw [hdiagX, hdiagY]
-    rw [show Matrix.trace ((U : Mₙ) * Matrix.diagonal hX.eigenvalues * (U : Mₙ)ᵀ *
-        ((W : Mₙ) * Matrix.diagonal hY.eigenvalues * (W : Mₙ)ᵀ))
-        = Matrix.trace (((U : Mₙ) * Matrix.diagonal hX.eigenvalues) * ((U : Mₙ)ᵀ * (W : Mₙ)) *
-            (Matrix.diagonal hY.eigenvalues * (W : Mₙ)ᵀ)) by
-          simp [mul_assoc]]
-    rw [Matrix.trace_mul_cycle ((U : Mₙ) * Matrix.diagonal hX.eigenvalues) ((U : Mₙ)ᵀ * (W : Mₙ))
-      (Matrix.diagonal hY.eigenvalues * (W : Mₙ)ᵀ)]
-    rw [show Matrix.trace ((Matrix.diagonal hY.eigenvalues * (W : Mₙ)ᵀ) *
-        ((U : Mₙ) * Matrix.diagonal hX.eigenvalues) * ((U : Mₙ)ᵀ * (W : Mₙ)))
-        = Matrix.trace ((Matrix.diagonal hY.eigenvalues * ((W : Mₙ)ᵀ * (U : Mₙ))) *
-            (Matrix.diagonal hX.eigenvalues * ((U : Mₙ)ᵀ * (W : Mₙ)))) by
-          simp [mul_assoc]]
-    rw [Matrix.trace_mul_comm]
-    simp [hQ, mul_assoc]
-  -- Fan's inequality follows from the doubly stochastic reduction, then we reindex to `λ`.
-  calc
-    Matrix.trace ((X : Mₙ) * (Y : Mₙ))
-      = Matrix.trace (Matrix.diagonal hX.eigenvalues * (Q : Mₙ) *
-          Matrix.diagonal hY.eigenvalues * ((Q : Mₙ)ᵀ)) := htrace
-    _ = dotProduct hX.eigenvalues ((fun i j : Fin n ↦ (Q i j)^2 : Mₙ) *ᵥ hY.eigenvalues) := by
-          exact orthogonal_trace_reduction hX.eigenvalues hY.eigenvalues Q
-    _ ≤ dotProduct hX.eigenvalues hY.eigenvalues := by
-          exact doubly_stochastic_dotProduct_le_of_monovary _ _ _
-            (hermitian_eigenvalues_monovary hX hY)
-            (orthogonal_entrywise_sq_mem_doubly_stochastic Q)
-    _ = dotProduct (symmetric_eigenvalue_function X ∘ σ) (symmetric_eigenvalue_function Y ∘ σ) := by
-      rw [hσ X, hσ Y]
-    _ = dotProduct (symmetric_eigenvalue_function X) (symmetric_eigenvalue_function Y) := by
-      exact dotProduct_comp_perm σ
-        (symmetric_eigenvalue_function X) (symmetric_eigenvalue_function Y)
+      dotProduct (symmetricMatrices.orderedEigenvalues X) (symmetricMatrices.orderedEigenvalues Y) := by
+  have h := fan_inequality_trace_le_dotProduct_eigenvalues X Y
+  dsimp only at h
+  rw [symmetricMatrices.eigenvalues_eq_ordered_comp_perm X,
+    symmetricMatrices.eigenvalues_eq_ordered_comp_perm Y, dotProduct_comp_perm] at h
+  exact h
 
 /-- Conjugating a diagonal matrix by the permutation matrix of `σ` reindexes its diagonal entries by `σ`. -/
 lemma diagonal_comp_perm_eq_orthogonal_conjugate
@@ -345,65 +220,52 @@ lemma diagonal_comp_perm_eq_orthogonal_conjugate
     · intro hnot
       simp at hnot
 
-/-- Every real symmetric matrix admits an orthogonal diagonalization with diagonal `symmetric_eigenvalue_function`. -/
+/-- Every real symmetric matrix admits an orthogonal diagonalization with diagonal `symmetricMatrices.orderedEigenvalues`. -/
 lemma exists_orthogonal_diagonalization_with_symmetric_eigenvalue_function
     (Y : 𝕊) :
     ∃ U : Matrix.orthogonalGroup (Fin n) ℝ,
-      (Y : Mₙ) = (U : Mₙ) * Matrix.diagonal (symmetric_eigenvalue_function Y) * (U : Mₙ)ᵀ := by
-  obtain ⟨σ, hσ⟩ := exists_eigenvalue_reindex_perm (n := n)
-  rcases exists_orthogonal_diagonalization_with_eigenvalues Y with ⟨V, hV⟩
-  let P : Matrix.orthogonalGroup (Fin n) ℝ := permutationOrthogonalMatrix σ
-  refine ⟨V * P, ?_⟩
-  -- Route correction: the imported diagonalization uses `eigenvalues`; conjugating the diagonal
-  -- by the fixed permutation matrix converts it to `symmetric_eigenvalue_function`.
-  calc
-    (Y : Mₙ) = (V : Mₙ) * Matrix.diagonal Y.property.isHermitian.eigenvalues * (V : Mₙ)ᵀ := hV
-    _ = (V : Mₙ) *
-        (((P : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ) *
-          Matrix.diagonal (symmetric_eigenvalue_function Y) *
-          ((P : Mₙ)ᵀ)) *
-        (V : Mₙ)ᵀ := by
-          rw [hσ Y, diagonal_comp_perm_eq_orthogonal_conjugate σ (symmetric_eigenvalue_function Y)]
-    _ = ((V * P : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ) *
-        Matrix.diagonal (symmetric_eigenvalue_function Y) *
-        (((V * P : Matrix.orthogonalGroup (Fin n) ℝ) : Mₙ)ᵀ) := by
-          simp [mul_assoc, Matrix.transpose_mul]
+      (Y : Mₙ) = (U : Mₙ) * Matrix.diagonal (symmetricMatrices.orderedEigenvalues Y) * (U : Mₙ)ᵀ := by
+  obtain ⟨U, hU, hd⟩ := Y.property.isHermitian.exists_orthogonal_diagonalization
+  refine ⟨⟨U, (Matrix.mem_orthogonalGroup_iff _ _).mpr hU⟩, ?_⟩
+  change (Y : Mₙ) = U * Matrix.diagonal Y.property.isHermitian.orderedEigenvalues * Uᵀ
+  rw [← hd, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hU, Matrix.one_mul,
+    Matrix.mul_assoc, hU, Matrix.mul_one]
 
-/-- After diagonalizing `Y` in the ordered eigenvalue basis, the trace pairing with an orthogonal conjugate of `diag x` is the Euclidean pairing with `x` and `symmetric_eigenvalue_function Y`. -/
+/-- After diagonalizing `Y` in the ordered eigenvalue basis, the trace pairing with an orthogonal conjugate of `diag x` is the Euclidean pairing with `x` and `symmetricMatrices.orderedEigenvalues Y`. -/
 lemma trace_diagonal_mul_eq_dotProduct
     (U : Matrix.orthogonalGroup (Fin n) ℝ) (Y : 𝕊)
-    (hY : (Y : Mₙ) = (U : Mₙ) * Matrix.diagonal (symmetric_eigenvalue_function Y) * (U : Mₙ)ᵀ)
+    (hY : (Y : Mₙ) = (U : Mₙ) * Matrix.diagonal (symmetricMatrices.orderedEigenvalues Y) * (U : Mₙ)ᵀ)
     (x : Fin n → ℝ) :
     Matrix.trace (((U : Mₙ) * Matrix.diagonal x * (U : Mₙ)ᵀ) * (Y : Mₙ)) =
-      dotProduct x (symmetric_eigenvalue_function Y) := by
+      dotProduct x (symmetricMatrices.orderedEigenvalues Y) := by
   have hU : ((U : Mₙ)ᵀ * (U : Mₙ)) = 1 :=
     (Matrix.mem_orthogonalGroup_iff' (A := (U : Mₙ)) (R := ℝ)).1 U.2
   -- Use the diagonalization of `Y`, cycle the trace, and then evaluate the diagonal trace.
   rw [hY]
   have hmul :
       ((U : Mₙ) * Matrix.diagonal x * (U : Mₙ)ᵀ) *
-          ((U : Mₙ) * Matrix.diagonal (symmetric_eigenvalue_function Y) * (U : Mₙ)ᵀ) =
+          ((U : Mₙ) * Matrix.diagonal (symmetricMatrices.orderedEigenvalues Y) * (U : Mₙ)ᵀ) =
         (U : Mₙ) *
-          (Matrix.diagonal x * Matrix.diagonal (symmetric_eigenvalue_function Y)) *
+          (Matrix.diagonal x * Matrix.diagonal (symmetricMatrices.orderedEigenvalues Y)) *
           (U : Mₙ)ᵀ := by
     calc
       ((U : Mₙ) * Matrix.diagonal x * (U : Mₙ)ᵀ) *
-          ((U : Mₙ) * Matrix.diagonal (symmetric_eigenvalue_function Y) * (U : Mₙ)ᵀ)
+          ((U : Mₙ) * Matrix.diagonal (symmetricMatrices.orderedEigenvalues Y) * (U : Mₙ)ᵀ)
         = (U : Mₙ) * Matrix.diagonal x *
-            (((U : Mₙ)ᵀ * (U : Mₙ)) * Matrix.diagonal (symmetric_eigenvalue_function Y)) *
+            (((U : Mₙ)ᵀ * (U : Mₙ)) * Matrix.diagonal (symmetricMatrices.orderedEigenvalues Y)) *
             (U : Mₙ)ᵀ := by
               simp [mul_assoc]
-      _ = (U : Mₙ) * Matrix.diagonal x * Matrix.diagonal (symmetric_eigenvalue_function Y) *
+      _ = (U : Mₙ) * Matrix.diagonal x * Matrix.diagonal (symmetricMatrices.orderedEigenvalues Y) *
             (U : Mₙ)ᵀ := by
               rw [hU]
               simp
       _ = (U : Mₙ) *
-            (Matrix.diagonal x * Matrix.diagonal (symmetric_eigenvalue_function Y)) *
+            (Matrix.diagonal x * Matrix.diagonal (symmetricMatrices.orderedEigenvalues Y)) *
             (U : Mₙ)ᵀ := by
               simp [mul_assoc]
   rw [hmul]
   rw [Matrix.trace_mul_cycle (U : Mₙ)
-    (Matrix.diagonal x * Matrix.diagonal (symmetric_eigenvalue_function Y)) ((U : Mₙ)ᵀ)]
+    (Matrix.diagonal x * Matrix.diagonal (symmetricMatrices.orderedEigenvalues Y)) ((U : Mₙ)ᵀ)]
   rw [hU]
   simp [Matrix.trace_diagonal, dotProduct]
 
@@ -417,12 +279,12 @@ alias trace_orthogonal_diagonal_mul_eq_dotProduct_symmetric_eigenvalue_function 
 -- `Y`, restrict the left-hand supremum to matrices sharing this eigenbasis, and rewrite those
 -- matrices as conjugates of diagonal matrices so that the spectral term reduces to `f`.
 /-- For a permutation-symmetric function `f` on `ℝ^n`, the Fenchel conjugate of the spectral
-function `f ∘ symmetric_eigenvalue_function` on real symmetric matrices, viewed through the
+function `f ∘ symmetricMatrices.orderedEigenvalues` on real symmetric matrices, viewed through the
 Frobenius Riesz map, is the vector-side conjugate composed with the ordered eigenvalue map. -/
 theorem spectral_conjugate_formula
     (f : (Fin n → ℝ) → EReal) (hf : IsPermutationSymmetricFunction f) :
-    (fun Y : 𝕊 ↦ conjugate_function (f ∘ symmetric_eigenvalue_function) ↑(toDualMap ℝ 𝕊 Y)) =
-      fun Y : 𝕊 ↦ conjugate_function f (dotProductEquiv ℝ (Fin n) (symmetric_eigenvalue_function Y)) :=
+    (fun Y : 𝕊 ↦ conjugate_function (f ∘ symmetricMatrices.orderedEigenvalues) ↑(toDualMap ℝ 𝕊 Y)) =
+      fun Y : 𝕊 ↦ conjugate_function f (dotProductEquiv ℝ (Fin n) (symmetricMatrices.orderedEigenvalues Y)) :=
   by
     ext Y
     rw [conjugate_function_apply, conjugate_function_apply]
@@ -434,29 +296,29 @@ theorem spectral_conjugate_formula
       rintro z ⟨X, rfl⟩
       -- Use the trace pairing formula and Fan's inequality, then insert `λ(X)` as a vector witness.
       calc
-        (((toDualMap ℝ 𝕊 Y : Module.Dual ℝ 𝕊) X : ℝ) : EReal) - f (symmetric_eigenvalue_function X)
-          = ((Matrix.trace ((X : Mₙ) * (Y : Mₙ)) : ℝ) : EReal) - f (symmetric_eigenvalue_function X) := by
+        (((toDualMap ℝ 𝕊 Y : Module.Dual ℝ 𝕊) X : ℝ) : EReal) - f (symmetricMatrices.orderedEigenvalues X)
+          = ((Matrix.trace ((X : Mₙ) * (Y : Mₙ)) : ℝ) : EReal) - f (symmetricMatrices.orderedEigenvalues X) := by
               rw [toDualMap_apply_eq_trace_mul]
-        _ ≤ ((dotProduct (symmetric_eigenvalue_function X) (symmetric_eigenvalue_function Y) : ℝ) : EReal) -
-              f (symmetric_eigenvalue_function X) := by
+        _ ≤ ((dotProduct (symmetricMatrices.orderedEigenvalues X) (symmetricMatrices.orderedEigenvalues Y) : ℝ) : EReal) -
+              f (symmetricMatrices.orderedEigenvalues X) := by
               have hfan :
                   (((Matrix.trace ((X : Mₙ) * (Y : Mₙ)) : ℝ) : EReal)) ≤
-                    (((dotProduct (symmetric_eigenvalue_function X)
-                        (symmetric_eigenvalue_function Y) : ℝ) : EReal)) := by
+                    (((dotProduct (symmetricMatrices.orderedEigenvalues X)
+                        (symmetricMatrices.orderedEigenvalues Y) : ℝ) : EReal)) := by
                 exact_mod_cast
                   fan_inequality_trace_le_dotProduct_symmetric_eigenvalue_function X Y
               simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
-                add_le_add_left hfan (-f (symmetric_eigenvalue_function X))
+                add_le_add_left hfan (-f (symmetricMatrices.orderedEigenvalues X))
         _ ≤ sSup (Set.range fun x : Fin n → ℝ ↦
-              (((dotProductEquiv ℝ (Fin n) (symmetric_eigenvalue_function Y)) x : ℝ) : EReal) -
+              (((dotProductEquiv ℝ (Fin n) (symmetricMatrices.orderedEigenvalues Y)) x : ℝ) : EReal) -
                 f x) := by
               simpa [dotProductEquiv, dotProduct_comm] using
-                (le_sSup (Set.mem_range_self (symmetric_eigenvalue_function X)) :
-                  ((((dotProductEquiv ℝ (Fin n) (symmetric_eigenvalue_function Y))
-                      (symmetric_eigenvalue_function X) : ℝ) : EReal) -
-                      f (symmetric_eigenvalue_function X)) ≤
+                (le_sSup (Set.mem_range_self (symmetricMatrices.orderedEigenvalues X)) :
+                  ((((dotProductEquiv ℝ (Fin n) (symmetricMatrices.orderedEigenvalues Y))
+                      (symmetricMatrices.orderedEigenvalues X) : ℝ) : EReal) -
+                      f (symmetricMatrices.orderedEigenvalues X)) ≤
                     sSup (Set.range fun x : Fin n → ℝ ↦
-                      (((dotProductEquiv ℝ (Fin n) (symmetric_eigenvalue_function Y)) x : ℝ) :
+                      (((dotProductEquiv ℝ (Fin n) (symmetricMatrices.orderedEigenvalues Y)) x : ℝ) :
                         EReal) - f x))
     · refine sSup_le ?_
       rintro z ⟨x, rfl⟩
@@ -465,49 +327,49 @@ theorem spectral_conjugate_formula
         ⟨(U : Mₙ) * Matrix.diagonal (descendingRearrangement x) * (U : Mₙ)ᵀ,
           orthogonal_conjugate_diagonal_mem U (descendingRearrangement x)⟩
       have hdot :
-          dotProduct x (symmetric_eigenvalue_function Y) ≤
-            dotProduct (descendingRearrangement x) (symmetric_eigenvalue_function Y) :=
+          dotProduct x (symmetricMatrices.orderedEigenvalues Y) ≤
+            dotProduct (descendingRearrangement x) (symmetricMatrices.orderedEigenvalues Y) :=
         dotProduct_le_dotProduct_descendingRearrangement x
-          (symmetric_eigenvalue_function Y) (symmetric_eigenvalue_function_antitone Y)
+          (symmetricMatrices.orderedEigenvalues Y) (symmetricMatrices.orderedEigenvalues_antitone Y)
       have hsort :
-          ((((dotProductEquiv ℝ (Fin n) (symmetric_eigenvalue_function Y)) x : ℝ) : EReal) - f x) ≤
-            ((((dotProductEquiv ℝ (Fin n) (symmetric_eigenvalue_function Y)) (descendingRearrangement x) : ℝ) : EReal) -
+          ((((dotProductEquiv ℝ (Fin n) (symmetricMatrices.orderedEigenvalues Y)) x : ℝ) : EReal) - f x) ≤
+            ((((dotProductEquiv ℝ (Fin n) (symmetricMatrices.orderedEigenvalues Y)) (descendingRearrangement x) : ℝ) : EReal) -
               f (descendingRearrangement x)) := by
         -- Sorting increases the linear term against the decreasing eigenvalue vector, while `f`
         -- is unchanged by permutation symmetry.
         rw [hf_desc x]
         have hdotE :
-            ((((dotProductEquiv ℝ (Fin n) (symmetric_eigenvalue_function Y)) x : ℝ) : EReal)) ≤
-              ((((dotProductEquiv ℝ (Fin n) (symmetric_eigenvalue_function Y)) (descendingRearrangement x) : ℝ) : EReal)) := by
+            ((((dotProductEquiv ℝ (Fin n) (symmetricMatrices.orderedEigenvalues Y)) x : ℝ) : EReal)) ≤
+              ((((dotProductEquiv ℝ (Fin n) (symmetricMatrices.orderedEigenvalues Y)) (descendingRearrangement x) : ℝ) : EReal)) := by
           simpa [dotProductEquiv, dotProduct_comm] using (show
-            dotProduct x (symmetric_eigenvalue_function Y) ≤
-              dotProduct (descendingRearrangement x) (symmetric_eigenvalue_function Y) from hdot)
+            dotProduct x (symmetricMatrices.orderedEigenvalues Y) ≤
+              dotProduct (descendingRearrangement x) (symmetricMatrices.orderedEigenvalues Y) from hdot)
         simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
           add_le_add_left hdotE (-f (descendingRearrangement x))
       have htrace :
           Matrix.trace (((U : Mₙ) * Matrix.diagonal (descendingRearrangement x) * (U : Mₙ)ᵀ) * (Y : Mₙ)) =
-            dotProduct (descendingRearrangement x) (symmetric_eigenvalue_function Y) :=
+            dotProduct (descendingRearrangement x) (symmetricMatrices.orderedEigenvalues Y) :=
         trace_diagonal_mul_eq_dotProduct U Y hY (descendingRearrangement x)
       have hspec :
-          symmetric_eigenvalue_function Z = descendingRearrangement x :=
+          symmetricMatrices.orderedEigenvalues Z = descendingRearrangement x :=
         orthogonal_diagonal_symmetric_eigenvalue_function_eq_of_antitone U (descendingRearrangement x)
           (descendingRearrangement_antitone x)
       have hpair :
-          ((((dotProductEquiv ℝ (Fin n) (symmetric_eigenvalue_function Y)) (descendingRearrangement x) : ℝ) : EReal)) =
+          ((((dotProductEquiv ℝ (Fin n) (symmetricMatrices.orderedEigenvalues Y)) (descendingRearrangement x) : ℝ) : EReal)) =
             (((toDualMap ℝ 𝕊 Y : Module.Dual ℝ 𝕊) Z : ℝ) : EReal) := by
         rw [toDualMap_apply_eq_trace_mul Z Y, htrace]
         simp [dotProductEquiv, dotProduct_comm]
       -- Realize the sorted vector witness by an orthogonal conjugate of a diagonal matrix.
       calc
-        ((((dotProductEquiv ℝ (Fin n) (symmetric_eigenvalue_function Y)) x : ℝ) : EReal) - f x)
-          ≤ ((((dotProductEquiv ℝ (Fin n) (symmetric_eigenvalue_function Y)) (descendingRearrangement x) : ℝ) : EReal) -
+        ((((dotProductEquiv ℝ (Fin n) (symmetricMatrices.orderedEigenvalues Y)) x : ℝ) : EReal) - f x)
+          ≤ ((((dotProductEquiv ℝ (Fin n) (symmetricMatrices.orderedEigenvalues Y)) (descendingRearrangement x) : ℝ) : EReal) -
               f (descendingRearrangement x)) := hsort
         _ = (((toDualMap ℝ 𝕊 Y : Module.Dual ℝ 𝕊) Z : ℝ) : EReal) -
-              f (symmetric_eigenvalue_function Z) := by
+              f (symmetricMatrices.orderedEigenvalues Z) := by
               rw [hpair, ← hspec]
         _ ≤ sSup (Set.range fun X : 𝕊 ↦
               (((toDualMap ℝ 𝕊 Y : Module.Dual ℝ 𝕊) X : ℝ) : EReal) -
-                f (symmetric_eigenvalue_function X)) := by
+                f (symmetricMatrices.orderedEigenvalues X)) := by
               exact le_sSup (Set.mem_range_self Z)
 
 end

@@ -2,12 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.DefinedAt.Naturality
-public import ReasLib.CategoryTheory.Functor.Derived.DefinedAt.Functor
+public import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded.Refinement
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Below.Basic
+public import ReasLib.CategoryTheory.Filtered.EssentiallyConstant.FullSubcategory.Comparison
+public import ReasLib.CategoryTheory.Functor.Derived.DefinedAt.Domain
+public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Left
+public import ReasLib.CategoryTheory.Functor.Derived.Definedness.Right
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Family.Defs
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -31,6 +37,27 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+/-- The same chart formula works for vector-valued functions. -/
+theorem integral_chart_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (g : SmoothRiemannianMetric I M) (α : M) (f : M → F)
+    (hf : AEStronglyMeasurable f (chartLocalMeasure g α)) :
+    ∫ x, f x ∂chartLocalMeasure g α =
+      ∫ y in (extChartAt I α).target,
+        chartDensity g α ((extChartAt I α).symm y) • f ((extChartAt I α).symm y)
+          ∂modelHaar (E := E) := by
+  have hw := aemeasurable_chartDensity_symm_pullback g α
+  have hm := (aemeasurable_extChartAt_symm_restrict_target (I := I) α).mono_ac
+    (withDensity_absolutelyContinuous _
+      (fun y ↦ ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y))))
+  unfold chartLocalMeasure at hf ⊢
+  rw [integral_map hm hf, integral_withDensity_eq_integral_toReal_smul₀ hw
+    (Filter.Eventually.of_forall fun _ ↦ ENNReal.ofReal_lt_top)]
+  refine setIntegral_congr_fun (measurableSet_extChartAt_target (I := I) α) fun y hy ↦ ?_
+  have hp := chartDensity_pos g α (x := (extChartAt I α).symm y) (by
+    simpa only [trivializationAt_baseSet_eq_chartAt_source, extChartAt_source_eq_chartAt_source]
+      using (extChartAt I α).map_target hy)
+  rw [ENNReal.toReal_ofReal hp.le]
+
 theorem integral_chart_ae
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (h : M → ℝ)
@@ -40,69 +67,7 @@ theorem integral_chart_ae
           chartDensity g x₀ ((extChartAt I x₀).symm y) *
             h ((extChartAt I x₀).symm y)
           ∂(modelHaar (E := E)) := by
-  have htarget_meas : MeasurableSet (extChartAt I x₀).target :=
-    measurableSet_extChartAt_target (I := I) x₀
-  set μ₀ : MeasureTheory.Measure E :=
-    (modelHaar (E := E)).restrict (extChartAt I x₀).target with hμ₀
-  set w : E → ℝ≥0∞ :=
-    fun y => ENNReal.ofReal
-      (chartDensity g x₀ ((extChartAt I x₀).symm y)) with hw
-  set μ₁ : MeasureTheory.Measure E := μ₀.withDensity w with hμ₁
-  have h_unfold :
-      chartLocalMeasure (I := I) g x₀ =
-        MeasureTheory.Measure.map (extChartAt I x₀).symm μ₁ := rfl
-  have hh_map : AEStronglyMeasurable h
-      (MeasureTheory.Measure.map (extChartAt I x₀).symm μ₁) := by
-    rw [← h_unfold]
-    exact hh_meas
-  rw [h_unfold]
-  have haem_symm : AEMeasurable ((extChartAt I x₀).symm) μ₁ := by
-    have haem_base : AEMeasurable ((extChartAt I x₀).symm) μ₀ :=
-      aemeasurable_extChartAt_symm_restrict_target (I := I) (E := E) x₀
-    have hac : μ₁ ≪ μ₀ := by
-      simpa [hμ₁] using MeasureTheory.withDensity_absolutelyContinuous (μ := μ₀) w
-    exact haem_base.mono_ac hac
-  have h_integral_map :
-      ∫ x, h x ∂(MeasureTheory.Measure.map (extChartAt I x₀).symm μ₁)
-        = ∫ y, h ((extChartAt I x₀).symm y) ∂μ₁ := by
-    exact MeasureTheory.integral_map haem_symm hh_map
-  rw [h_integral_map]
-  have hwd_aem : AEMeasurable w μ₀ :=
-    aemeasurable_chartDensity_symm_pullback (I := I) g x₀
-  have hw_lt_top : ∀ᵐ y ∂μ₀, w y < (⊤ : ℝ≥0∞) := by
-    refine Filter.Eventually.of_forall (fun y => ?_)
-    simp [hw]
-  have h_withDensity :
-      ∫ y, h ((extChartAt I x₀).symm y) ∂μ₁
-        = ∫ y, (w y).toReal • h ((extChartAt I x₀).symm y) ∂μ₀ := by
-    simpa [hμ₁] using
-      integral_withDensity_eq_integral_toReal_smul₀ (μ := μ₀)
-        (f := w) hwd_aem hw_lt_top
-        (g := fun y : E => h ((extChartAt I x₀).symm y))
-  rw [h_withDensity]
-  have hw_toReal : ∀ y ∈ (extChartAt I x₀).target,
-      (w y).toReal = chartDensity g x₀ ((extChartAt I x₀).symm y) := by
-    intro y hy
-    have hsource : (extChartAt I x₀).symm y ∈ (chartAt H x₀).source := by
-      have := (extChartAt I x₀).map_target hy
-      rw [extChartAt_source_eq_chartAt_source (I := I)] at this
-      exact this
-    have hbase : (extChartAt I x₀).symm y ∈
-        (trivializationAt E (TangentSpace I) x₀).baseSet := hsource
-    have hpos : 0 < chartDensity g x₀ ((extChartAt I x₀).symm y) :=
-      chartDensity_pos (I := I) g x₀ hbase
-    change (ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y))).toReal
-        = chartDensity g x₀ ((extChartAt I x₀).symm y)
-    exact ENNReal.toReal_ofReal hpos.le
-  have h_restrict :
-      ∫ y, (w y).toReal • h ((extChartAt I x₀).symm y) ∂μ₀
-        = ∫ y in (extChartAt I x₀).target,
-            (w y).toReal • h ((extChartAt I x₀).symm y)
-          ∂(modelHaar (E := E)) := by
-    simp [hμ₀]
-  rw [h_restrict]
-  refine setIntegral_congr_fun htarget_meas (fun y hy => ?_)
-  rw [hw_toReal y hy, smul_eq_mul]
+  exact integral_chart_smul g x₀ h hh_meas
 
 theorem integral_chartLocalMeasure
     (g : SmoothRiemannianMetric I M) (x₀ : M)
@@ -121,50 +86,27 @@ theorem ae_chart_of_haar
     ∀ᵐ x ∂(chartLocalMeasure (I := I) g α),
       x ∈ (chartAt H α).source → P (extChartAt I α x) := by
   classical
-  let dens : E → ℝ≥0∞ := fun y =>
-    ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y))
-  let μT : Measure E :=
-    (modelHaar (E := E)).restrict (extChartAt I α).target
-  let μD : Measure E := μT.withDensity dens
-  have hrestrict : ∀ᵐ y ∂μT, P y :=
-    (Measure.absolutelyContinuous_of_le Measure.restrict_le_self).ae_le h
-  have hdens : ∀ᵐ y ∂μD, P y :=
-    (withDensity_absolutelyContinuous μT dens).ae_le hrestrict
-  have htarget : ∀ᵐ y ∂μD, y ∈ (extChartAt I α).target := by
-    exact (withDensity_absolutelyContinuous μT dens).ae_le
-      (ae_restrict_mem (measurableSet_extChartAt_target (I := I) α))
-  let coord : M → E := fun x =>
-    if x ∈ (chartAt H α).source then extChartAt I α x else 0
-  have hcoord : Measurable coord := by
-    have hsource : MeasurableSet (chartAt H α).source :=
-      (chartAt H α).open_source.measurableSet
-    have hext : ContinuousOn (fun x : M => extChartAt I α x)
-        (chartAt H α).source := by
-      have hsource_eq : (chartAt H α).source = (extChartAt I α).source :=
-        (extChartAt_source_eq_chartAt_source (I := I) (M := M) α).symm
-      rw [hsource_eq]
-      exact continuousOn_extChartAt α
-    have hcoord_eq : coord = (chartAt H α).source.piecewise
-        (fun x : M => extChartAt I α x) (fun _ => 0) := by
-      funext x
-      simp only [coord, Set.piecewise]
-    rw [hcoord_eq]
-    exact ContinuousOn.measurable_piecewise hext continuousOn_const hsource
-  have hsymm : AEMeasurable (extChartAt I α).symm μD :=
-    (aemeasurable_extChartAt_symm_restrict_target (I := I) (E := E) α).mono_ac
-      (withDensity_absolutelyContinuous μT dens)
-  have hpush : ∀ᵐ x ∂Measure.map (extChartAt I α).symm μD, P (coord x) := by
-    refine (ae_map_iff hsymm (hP.preimage hcoord)).2 ?_
-    filter_upwards [hdens, htarget] with y hy hy_target
-    have hy_source : (extChartAt I α).symm y ∈ (chartAt H α).source := by
-      have hmem : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
-        (extChartAt I α).map_target hy_target
-      rwa [extChartAt_source_eq_chartAt_source (I := I) (M := M)] at hmem
-    simpa only [coord, ite_eq_left hy_source, (extChartAt I α).right_inv hy_target] using hy
-  have hchart : ∀ᵐ x ∂(chartLocalMeasure (I := I) g α), P (coord x) := by
-    simpa only [chartLocalMeasure, μD, μT, dens] using hpush
-  filter_upwards [hchart] with x hx hx_source
-  simpa only [coord, ite_eq_left hx_source] using hx
+  let U := (extChartAt I α).source
+  let coord := U.piecewise (extChartAt I α) (fun _ ↦ (0 : E))
+  have hu : MeasurableSet U := by
+    dsimp only [U]
+    rw [extChartAt_source_eq_chartAt_source]
+    exact (chartAt H α).open_source.measurableSet
+  have hm : Measurable coord :=
+    (continuousOn_extChartAt α).measurable_piecewise continuousOn_const hu
+  have hd := withDensity_absolutelyContinuous
+    ((modelHaar (E := E)).restrict (extChartAt I α).target)
+    (fun y ↦ ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y)))
+  have hsymm := (aemeasurable_extChartAt_symm_restrict_target (I := I) α).mono_ac hd
+  have ha : ∀ᵐ x ∂chartLocalMeasure g α, P (coord x) := by
+    refine (ae_map_iff hsymm (hP.preimage hm)).mpr (hd.ae_le ?_)
+    filter_upwards [ae_restrict_of_ae h, ae_restrict_mem
+      (measurableSet_extChartAt_target (I := I) α)] with y hy hyt
+    rwa [show coord ((extChartAt I α).symm y) = y from (Set.piecewise_eq_of_mem _ _ _
+      ((extChartAt I α).map_target hyt)).trans ((extChartAt I α).right_inv hyt)]
+  filter_upwards [ha] with x hx hxs
+  have hu' : x ∈ U := by simpa only [U, extChartAt_source_eq_chartAt_source] using hxs
+  simpa only [coord, Set.piecewise_eq_of_mem _ _ _ hu'] using hx
 
 lemma chartAtlasPOU_finite_support
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] :

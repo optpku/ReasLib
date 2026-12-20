@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.EndomorphismKernel
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Reaction
 import ReasLib.Geometry.DifferentialGeometry.Bundle.ContinuousLinearMapSection.Spacetime
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.Kernel
+import ReasLib.Analysis.Calculus.Deriv.LinearMap
+import ReasLib.Analysis.InnerProductSpace.Positive
 import ReasLib.Geometry.DifferentialGeometry.Bundle.SmoothSubbundle.Kernel
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
@@ -173,8 +180,10 @@ theorem local_kernel_section_covariantDerivative_mem_and_reaction_inner_eq_zero
   have hv_eq : w (t, x) = w₀ x := (hw₀eq.self_of_nhds).symm
   have hB' : 0 ≤ inner ℝ (B (w₀ x)) (w₀ x) := by
     rwa [← hv_eq]
-  have htime := inner_deriv_apply_eq_zero_of_eventually_mem_ker
-    hAt hv hvker (hA x)
+  have htime : inner ℝ (deriv (fun s => A s x) t (w (t, x))) (w (t, x)) = 0 := by
+    have hp := hAt.hasDerivAt.clm_apply_eq_zero_of_eventually hv.hasDerivAt hvker
+    erw [eq_neg_of_add_eq_zero_left hp, inner_neg_left, (hA x) _ _,
+      hvker.self_of_nhds, inner_zero_right, neg_zero]
   rw [hv_eq] at htime
   have hmain := kernel_covariantDerivatives_mem_and_reaction_inner_eq_zero
     g cov hcov A hA hApos Z w₀ B hB' hW hxW hw₀ker htime hevolution
@@ -540,8 +549,6 @@ theorem kernel_motion_of_isCovariantlyInvariant
     filter_upwards [((hU.preimage (continuous_id.prodMk continuous_const)).mem_nhds htxU)]
       with s hs
     exact hwker (s, x) hs
-  have hprod := hasDerivAt_apply_eq_zero_of_eventually_eq_zero
-    hAt.hasDerivAt hwderiv.hasDerivAt hzero
   have hw₀eq : w₁ x = w (t, x) := hw₁eq.self_of_nhds
   have hderivA : deriv (fun s => A s x) t (w (t, x)) = B (w (t, x)) := by
     have hev := congrArg (fun Q : V x →L[ℝ] V x => Q (w (t, x))) hevolution
@@ -550,11 +557,9 @@ theorem kernel_motion_of_isCovariantlyInvariant
       simpa only [map_add, add_apply, hLapA, hdrift, zero_apply, zero_add,
         add_zero] using hev
     simpa only [hw₀eq] using hev'
-  constructor
-  · rw [← hw₀eq]
-    have hprod' := hprod
-    rw [hderivA] at hprod'
-    simpa only [hw₀eq] using eq_neg_of_add_eq_zero_right hprod'
-  · exact hderivA
+  refine ⟨?_, hderivA⟩
+  rw [← hw₀eq]
+  simpa only [hw₀eq] using
+    (hAt.hasDerivAt.clm_apply_eq_iff hwderiv.hasDerivAt hzero).mp hderivA
 
 end PositiveSystem

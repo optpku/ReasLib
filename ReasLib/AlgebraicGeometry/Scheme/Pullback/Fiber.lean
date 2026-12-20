@@ -2,13 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiFinite.ResidueField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Extension
 
 /-!

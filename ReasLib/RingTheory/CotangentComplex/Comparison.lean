@@ -2,11 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.RingTheory.CotangentComplex.Basic
+public import ReasLib.Algebra.Category.CommRingCat.PolynomialResolution.Construction
+public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import ReasLib.Algebra.Category.CommRingCat.Under.FreeAlgebra
 public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic

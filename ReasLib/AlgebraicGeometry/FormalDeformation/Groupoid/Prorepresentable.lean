@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Elements
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Prorepresentable
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import ReasLib.CategoryTheory.Fibered.InGroupoids.Basic
+public import ReasLib.CategoryTheory.Fibered.Cleavage.Basic.Reindex.Functor
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
 public import ReasLib.CategoryTheory.Groupoid.InFunctors
 public import ReasLib.CategoryTheory.Groupoid.InFunctors.Representability
 public import ReasLib.CategoryTheory.Groupoid.InFunctors.Restriction

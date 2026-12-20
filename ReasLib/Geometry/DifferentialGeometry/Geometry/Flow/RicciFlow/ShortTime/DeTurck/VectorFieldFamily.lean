@@ -1,10 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.DeTurck.Existence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.MetricContinuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
-
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.PDE.RicciFlow
@@ -76,8 +81,8 @@ theorem deturck_vf_time_family_smoothness
       rw [chartGramOnE_def]
       rw [extChartAt_to_inv (I := I) x]
       rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
-      rw [chartBasisVecFiber_self (I := I) x i,
-          chartBasisVecFiber_self (I := I) x j]
+      rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x i,
+          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x j]
     rw [hreduce]
     exact h_metric_cont x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x i)
       (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x j)

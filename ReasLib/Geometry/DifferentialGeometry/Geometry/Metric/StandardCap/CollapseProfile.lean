@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.StandardCap.ConformalCoordinate
 import Mathlib.Analysis.Calculus.MeanValue
 
@@ -73,29 +80,22 @@ def collapseTip (A : ℝ) : ℝ :=
   joinHeight A - 1 - 3 * leftMass A / 2 - (transitionEnd + 1)
 
 private def leftVelocity (A z : ℝ) : ℝ :=
-  Real.smoothTransition (1 - (z - collapseTip A - leftMass A / 2) / leftMass A)
+  1 - Real.smoothStep (collapseTip A + leftMass A / 2) (collapseTip A + 3 * leftMass A / 2) z
 
 private theorem smooth_leftVelocity (A : ℝ) : ContDiff ℝ ∞ (leftVelocity A) :=
-  Real.smoothTransition.contDiff.comp
-    (contDiff_const.sub (((contDiff_id.sub contDiff_const).sub contDiff_const).div_const _))
+  contDiff_const.sub (Real.smoothStep.contDiff _ _)
 
 private theorem leftVelocity_bounds (A z : ℝ) :
     0 ≤ leftVelocity A z ∧ leftVelocity A z ≤ 1 :=
-  ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
+  Real.smoothStep.one_sub_mem_Icc _ _ z
 
 private theorem leftVelocity_one {A z : ℝ}
     (hz : z ≤ collapseTip A + leftMass A / 2) : leftVelocity A z = 1 := by
-  apply Real.smoothTransition.one_of_one_le
-  have hdiv : (z - collapseTip A - leftMass A / 2) / leftMass A ≤ 0 :=
-    div_nonpos_of_nonpos_of_nonneg (by linarith) (leftMass_bounds A).1.le
-  linarith
+  rw [leftVelocity, Real.smoothStep.eq_zero (by linarith [(leftMass_bounds A).1]) hz, sub_zero]
 
 private theorem leftVelocity_zero {A z : ℝ}
     (hz : collapseTip A + 3 * leftMass A / 2 ≤ z) : leftVelocity A z = 0 := by
-  apply Real.smoothTransition.zero_of_nonpos
-  have hdiv : 1 ≤ (z - collapseTip A - leftMass A / 2) / leftMass A :=
-    (le_div_iff₀ (leftMass_bounds A).1).mpr (by linarith)
-  linarith
+  rw [leftVelocity, Real.smoothStep.eq_one (by linarith [(leftMass_bounds A).1]) hz, sub_self]
 
 private theorem left_end_lt_right_start (A : ℝ) :
     collapseTip A + 3 * leftMass A / 2 < joinHeight A - 1 := by
@@ -136,21 +136,8 @@ private theorem collapseVelocity_tail {A z : ℝ} (hz : joinHeight A ≤ z) :
 private theorem integral_leftVelocity_transition (A : ℝ) :
     (∫ z in (collapseTip A + leftMass A / 2)..(collapseTip A + 3 * leftMass A / 2),
       leftVelocity A z) = leftMass A / 2 := by
-  let f : ℝ → ℝ := fun u => Real.smoothTransition (1 - u)
-  have hsub := intervalIntegral.integral_comp_sub_right
-    (fun u => f (u / leftMass A)) (collapseTip A + leftMass A / 2)
-    (a := collapseTip A + leftMass A / 2)
-    (b := collapseTip A + 3 * leftMass A / 2)
-  have harg : collapseTip A + 3 * leftMass A / 2 -
-      (collapseTip A + leftMass A / 2) = leftMass A := by ring
-  rw [sub_self, harg, intervalIntegral.integral_comp_div f (leftMass_bounds A).1.ne',
-    zero_div, div_self (leftMass_bounds A).1.ne'] at hsub
-  change (∫ z in (collapseTip A + leftMass A / 2)..(collapseTip A + 3 * leftMass A / 2),
-      f ((z - collapseTip A - leftMass A / 2) / leftMass A)) = _
-  simp_rw [sub_sub]
-  rw [hsub]
-  change leftMass A * (∫ u in (0 : ℝ)..1, Real.smoothTransition (1 - u)) = _
-  rw [DifferentialGeometry.Analysis.integral_smoothTransition_one_sub]
+  unfold leftVelocity
+  rw [Real.smoothStep.integral_one_sub]
   ring
 
 private theorem integral_leftVelocity_to_join (A : ℝ) :

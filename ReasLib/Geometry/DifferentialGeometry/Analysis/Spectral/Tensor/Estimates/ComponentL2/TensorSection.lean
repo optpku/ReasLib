@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerPointwiseUpperBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentL2Bound
@@ -36,18 +43,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-abbrev MIdxC (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (r : ℕ) :=
-  Fin r → Fin (Module.finrank ℝ E)
-
-noncomputable def midxPairCard (r s : ℕ) : ℝ :=
-  ((Finset.univ : Finset (MIdxC E r × MIdxC E s)).card : ℝ)
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [FiniteDimensional ℝ E] in
-lemma midxPairCard_nonneg (r s : ℕ) :
-    0 ≤ midxPairCard (E := E) r s := Nat.cast_nonneg _
-
 private noncomputable def sumScalarSq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M) (b : M) : ℝ :=
@@ -61,61 +56,6 @@ private lemma sumScalarSq_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ)
     0 ≤ sumScalarSq g r s S α b :=
   Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _))
 
-omit [NeZero (Module.finrank ℝ E)] in
-lemma tensorRSModel_norm_sq_le_sum_projection_sq (r s : ℕ)
-    (T : TensorRSModel r s ℝ E) :
-    ‖T‖ ^ 2 ≤
-      midxPairCard (E := E) r s *
-        (tensorChartBasisNormConstant (E := E) r s) ^ 2 *
-        ∑ Idx : MIdxC E r, ∑ Jdx : MIdxC E s,
-          (tensorChartComponentProjection (E := E) r s Idx Jdx T) ^ 2 := by
-  classical
-  set V : Finset ((MIdxC E r) × (MIdxC E s)) := Finset.univ
-  set N : ℝ := (V.card : ℝ)
-  set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s
-  set P : (MIdxC E r) × (MIdxC E s) → ℝ := fun p =>
-    tensorChartComponentProjection (E := E) r s p.1 p.2 T
-  have hBnorm_nn : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
-  have hprod : V = (Finset.univ : Finset (MIdxC E r)) ×ˢ
-      (Finset.univ : Finset (MIdxC E s)) := Finset.univ_product_univ.symm
-  have hrec_single : T = ∑ p ∈ V,
-      tensorChartComponentProjection (E := E) r s p.1 p.2 T •
-        tensorChartBasisElement (E := E) r s p.1 p.2 := by
-    conv_lhs => rw [tensorRSModel_eq_sum_basis (E := E) r s T]
-    rw [hprod, Finset.sum_product
-      (f := fun p : (MIdxC E r) × (MIdxC E s) =>
-        tensorChartComponentProjection (E := E) r s p.1 p.2 T •
-          tensorChartBasisElement (E := E) r s p.1 p.2)]
-  have h_norm_le : ‖T‖ ≤ (∑ p ∈ V, |P p|) * Bnorm := by
-    rw [Finset.sum_mul]
-    conv_lhs => rw [hrec_single]
-    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun p _ => ?_)
-    rw [norm_smul, Real.norm_eq_abs]
-    exact mul_le_mul_of_nonneg_left
-      (tensorChartBasisElement_norm_le (E := E) r s p.1 p.2) (abs_nonneg _)
-  have hCS : (∑ p ∈ V, |P p|) ^ 2 ≤ N * ∑ p ∈ V, (P p) ^ 2 := by
-    have hbase := Finset.sum_mul_sq_le_sq_mul_sq V
-      (fun _ : _ × _ => (1 : ℝ)) (fun p => |P p|)
-    simp only [one_mul, one_pow] at hbase
-    rw [show (∑ _p ∈ V, (1 : ℝ)) = N from by simp [N, V],
-        show (∑ p ∈ V, |P p| ^ 2) = ∑ p ∈ V, (P p) ^ 2 from
-          Finset.sum_congr rfl (fun _ _ => by rw [sq_abs])] at hbase
-    exact hbase
-  have h_sq : ‖T‖ ^ 2 ≤ N * Bnorm ^ 2 * ∑ p ∈ V, (P p) ^ 2 := by
-    have h_norm_sq : ‖T‖ ^ 2 ≤ ((∑ p ∈ V, |P p|) * Bnorm) ^ 2 := by
-      have := mul_le_mul h_norm_le h_norm_le (norm_nonneg _)
-        (mul_nonneg (Finset.sum_nonneg (fun _ _ => abs_nonneg _)) hBnorm_nn)
-      simpa [sq] using this
-    nlinarith only [h_norm_sq, mul_le_mul_of_nonneg_right hCS (sq_nonneg Bnorm),
-      sq_nonneg Bnorm, sq_nonneg (∑ p ∈ V, |P p|),
-      Finset.sum_nonneg (s := V) (f := fun p => (P p) ^ 2)
-        (fun _ _ => sq_nonneg _)]
-  rw [show (∑ p ∈ V, (P p) ^ 2) =
-      ∑ Idx : MIdxC E r, ∑ Jdx : MIdxC E s,
-        (tensorChartComponentProjection (E := E) r s Idx Jdx T) ^ 2 from by
-    rw [hprod, Finset.sum_product (f := fun p => (P p) ^ 2)]] at h_sq
-  exact h_sq
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma pou_sq_tensorInner_le_sum_scalar_sq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
@@ -128,10 +68,8 @@ private lemma pou_sq_tensorInner_le_sum_scalar_sq
   obtain ⟨K, hK_nn, h_C2b⟩ :=
     exists_tensorInnerPointwise_le_tensorTrivProj_norm_sq_on_pouTsupport
       g r s α
-  set C₁ : ℝ := midxPairCard (E := E) r s *
-    (tensorChartBasisNormConstant (E := E) r s) ^ 2
-  have hC₁_nn : 0 ≤ C₁ :=
-    mul_nonneg (midxPairCard_nonneg _ _) (sq_nonneg _)
+  let C₁ := tensorChartBasisEnergy (E := E) r s
+  have hC₁_nn : 0 ≤ C₁ := tensorChartBasisEnergy_nonneg r s
   refine ⟨K * C₁, mul_nonneg hK_nn hC₁_nn, ?_⟩
   intro S b
   set ρ : ℝ := (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) b with hρ_def
@@ -144,7 +82,7 @@ private lemma pou_sq_tensorInner_le_sum_scalar_sq
   have hQ_nn : 0 ≤ Q := tensorInnerPointwise_nonneg g r s b _
   have h_pou_norm : ρ ^ 2 * ‖T‖ ^ 2 ≤ C₁ * sumScalarSq g r s S α b := by
     have h_alg : ‖T‖ ^ 2 ≤ C₁ * sumProj :=
-      tensorRSModel_norm_sq_le_sum_projection_sq (E := E) r s T
+      tensorRSModel_norm_sq_le_basisEnergy (E := E) r s T
     have h_mul : ρ ^ 2 * ‖T‖ ^ 2 ≤ ρ ^ 2 * (C₁ * sumProj) :=
       mul_le_mul_of_nonneg_left h_alg (sq_nonneg _)
     rw [show ρ ^ 2 * (C₁ * sumProj) = C₁ * sumScalarSq g r s S α b from by
@@ -274,29 +212,6 @@ private lemma tensorChartComponentScalar_sq_integrable :
   funext b
   rw [Real.norm_eq_abs, sq_abs]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma tensorChartComponentScalar_integral_sq_eq_eLpNorm_toReal_sq :
-    ∫ b, (tensorChartComponentScalar g r s S α Idx Jdx b) ^ 2
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ((eLpNorm (tensorChartComponentScalar g r s S α Idx Jdx) 2
-          (riemannianVolumeMeasure (I := I) (M := M) g)).toReal) ^ 2 := by
-  classical
-  set f : M → ℝ := tensorChartComponentScalar g r s S α Idx Jdx
-  set μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g
-  have h_eLp := (tensorChartComponentScalar_memLp_two (E := E) g r s S α Idx Jdx
-    ).eLpNorm_eq_integral_rpow_norm (by norm_num : (2 : ℝ≥0∞) ≠ 0)
-    (by norm_num : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞))
-  rw [show ((2 : ℝ≥0∞)).toReal = 2 from rfl] at h_eLp
-  rw [integral_congr_ae (Filter.Eventually.of_forall (fun b : M =>
-    show (f b) ^ 2 = ‖f b‖ ^ (2 : ℝ) by
-      rw [Real.norm_eq_abs, ← sq_abs, ← Real.rpow_natCast, Nat.cast_ofNat]))]
-  have h_int_nn : 0 ≤ ∫ b, ‖f b‖ ^ (2 : ℝ) ∂μ :=
-    integral_nonneg fun _ => Real.rpow_nonneg (norm_nonneg _) _
-  rw [show (eLpNorm f 2 μ).toReal = (∫ b, ‖f b‖ ^ (2 : ℝ) ∂μ) ^ ((2 : ℝ)⁻¹) from by
-    rw [h_eLp]; exact ENNReal.toReal_ofReal (Real.rpow_nonneg h_int_nn _),
-    ← Real.rpow_two, ← Real.rpow_mul h_int_nn]
-  norm_num
-
 end ScalarHelpers
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -353,8 +268,7 @@ theorem tensorL2Norm_sq_le_const_mul_sum_componentL2Norm_sq
     rw [MeasureTheory.integral_finsetSum _ (fun Jdx _ =>
       tensorChartComponentScalar_sq_integrable g r s S α Idx Jdx)]
     exact Finset.sum_congr rfl (fun Jdx _ =>
-      tensorChartComponentScalar_integral_sq_eq_eLpNorm_toReal_sq
-        g r s S α Idx Jdx)
+      (tensorChartComponentScalar_memLp_two g r s S α Idx Jdx).integral_sq_eq_eLpNorm_toReal_sq)
   rw [Finset.sum_congr rfl (fun α _ => h_int_sumScalarSq α)] at h_int_mono
   change tensorL2Inner g r s S.toFun S.toFun ≤ _
   unfold tensorL2Inner; exact h_int_mono

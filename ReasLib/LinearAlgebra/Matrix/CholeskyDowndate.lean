@@ -2,13 +2,14 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Data.Fin.SuccPred
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import ReasLib.LinearAlgebra.Matrix.UnitLowerTriangular
 import Mathlib.Tactic.SplitIfs
 
@@ -633,7 +634,7 @@ theorem barL_apply
     (r j : Fin n) (hjr : j.1 < r.1) :
     let jNext : Fin n := ⟨j.1 + 1, lt_of_le_of_lt (Nat.succ_le_of_lt hjr) r.is_lt⟩
     barL L d p εM r j = L r j + beta d p εM j * w L p jNext r := by
-  simp only [barL, barLFromP, dif_pos hjr, beta, w]
+  simp only [barL, barLFromP, dite_eq_left hjr, beta, w]
 
 /-- The negative rank-one LDL downdate outputs satisfy the seven backward recurrence laws
 for the terminal scalar, pivot scalar, updated diagonal, correction coefficient,

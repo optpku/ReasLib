@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.RealPlace.Size
 import ReasLib.RepresentationTheory.DiscreteSeries.Bruhat.BigCell
 
@@ -106,7 +111,7 @@ lemma measurePreserving_orbitPoint : MeasurePreserving (orbitPoint b) (F.floorMe
   simp (disch := with_unfolding_all fun_prop) [floorMeasure, heisenbergMeasure, lintegral_map,
     mconv, lintegral_prod, lintegral_withDensity_eq_lintegral_mul, volume_eq_prod]
   rw [lintegral_congr_of_ae_imp ae_isUnit]; rintro _ ⟨t, rfl⟩
-  rw [← lintegral_neg_eq_self, eq_comm, lintegral_eq_mul_lintegral_map (map_mulVec_volume _
+  rw [← lintegral_neg_eq_self, eq_comm, lintegral_eq_mul_of_eq_inv_smul (map_mulVec_volume _
     (t.1 • 1) _), lintegral_map] <;> first | fun_prop | simp [↓card_succ_le_floorOf, orbitPoint,
     heisenbergElem_inv, ← mulVec_mulVec, -mulVec_single]
   congr! 3; rw [lintegral_sub_left_eq_self (Φ <| heisenbergElem a ⟨_, ·⟩ |>.1.1 *ᵥ _)]
@@ -151,7 +156,7 @@ lemma lintegral_weylRatio_mul {p q} : j ≤ 𝔰.ϱ → Measurable Φ → ∫⁻
   rw [Finset.prod_range_succ_comm, mul_assoc, ← ih, upperMeasure, (by lia : _ - 0 =
     j + (𝔰.ϱ - j + 2)), descConv_add, descConv_floorMeasure_succ, mconv_assoc, mconv_assoc]
   repeat rw [lintegral_mconv, lintegral_map, lintegral_withDensity_eq_lintegral_mul]
-  rw [lintegral_eq_mul_lintegral_map (map_mul_volume (p j / q j)), lintegral_map,
+  rw [lintegral_eq_mul_of_eq_inv_smul (map_mul_volume (p j / q j)), lintegral_map,
     ← lintegral_const_mul, ← lintegral_const_mul, lintegral_congr_of_ae_imp ae_isUnit]
   all_goals first | fun_prop | lia | simp [mul_pow, ← mul_assoc]
   congr! 5; grind [=_ pow_succ']; ext

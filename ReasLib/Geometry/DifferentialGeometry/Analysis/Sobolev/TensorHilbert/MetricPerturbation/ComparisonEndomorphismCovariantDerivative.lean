@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.InverseMetricDifferenceCoefficient
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.HebeyToHilbertSobolev
@@ -14,9 +20,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -199,48 +203,6 @@ theorem endoCov_gInvDiffRaisedField_apply
     rw [hβdef, metricComparisonEndomorphism_apply]]
   abel
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma sqrt_g0_inner_add_le'
-    (g₀ : SmoothRiemannianMetric I M) (x : M) (a b : TangentSpace I x) :
-    Real.sqrt (g₀.inner x (a + b) (a + b)) ≤
-      Real.sqrt (g₀.inner x a a) + Real.sqrt (g₀.inner x b b) := by
-  set na := Real.sqrt (g₀.inner x a a) with hna
-  set nb := Real.sqrt (g₀.inner x b b) with hnb
-  have haa_nn : 0 ≤ g₀.inner x a a := metric_inner_self_nonneg (I := I) (M := M) g₀ x a
-  have hbb_nn : 0 ≤ g₀.inner x b b := metric_inner_self_nonneg (I := I) (M := M) g₀ x b
-  have hsum_nn : 0 ≤ g₀.inner x (a + b) (a + b) :=
-    metric_inner_self_nonneg (I := I) (M := M) g₀ x (a + b)
-  have hna_nn : 0 ≤ na := Real.sqrt_nonneg _
-  have hnb_nn : 0 ≤ nb := Real.sqrt_nonneg _
-  have hna_sq : na ^ 2 = g₀.inner x a a := by rw [hna, Real.sq_sqrt haa_nn]
-  have hnb_sq : nb ^ 2 = g₀.inner x b b := by rw [hnb, Real.sq_sqrt hbb_nn]
-  have hcross : g₀.inner x a b ≤ na * nb := by
-    have habs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x a b
-    rw [← hna, ← hnb] at habs
-    exact le_trans (le_abs_self _) habs
-  have hexpand : g₀.inner x (a + b) (a + b) =
-      g₀.inner x a a + 2 * g₀.inner x a b + g₀.inner x b b := by
-    have h1 : g₀.inner x (a + b) (a + b)
-        = g₀.inner x a (a + b) + g₀.inner x b (a + b) := by
-      rw [map_add (g₀.inner x), add_apply]
-    have h2 : g₀.inner x a (a + b) = g₀.inner x a a + g₀.inner x a b :=
-      map_add (g₀.inner x a) a b
-    have h3 : g₀.inner x b (a + b) = g₀.inner x b a + g₀.inner x b b :=
-      map_add (g₀.inner x b) a b
-    have h4 : g₀.inner x b a = g₀.inner x a b := g₀.symm x b a
-    rw [h1, h2, h3, h4]; ring
-  have hle_sq : g₀.inner x (a + b) (a + b) ≤ (na + nb) ^ 2 := by
-    rw [hexpand]
-    have hsq : (na + nb) ^ 2 = na ^ 2 + 2 * (na * nb) + nb ^ 2 := by ring
-    rw [hsq, hna_sq, hnb_sq]
-    nlinarith [hcross]
-  have hsum_pos_nn : 0 ≤ na + nb := add_nonneg hna_nn hnb_nn
-  calc Real.sqrt (g₀.inner x (a + b) (a + b))
-      ≤ Real.sqrt ((na + nb) ^ 2) := Real.sqrt_le_sqrt hle_sq
-    _ = na + nb := by rw [Real.sqrt_sq hsum_pos_nn]
-
 end NormedSpaceModel
 
 section InnerProductSpaceModel
@@ -288,7 +250,8 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
   let instTens : Bundle.RiemannianBundle
       (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
-  obtain ⟨C₀, hC₀0, hpw⟩ := connectionDifference_gFibreNorm_le_iteratedCovGrad (I := I) (M := M) g₀
+  obtain ⟨C₀, hC₀0, hpw⟩ := connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
+    (I := I) (M := M) g₀ (δ₀ := 1 / 2) (by norm_num)
   refine ⟨4 * C₀, by positivity, ?_⟩
   intro g₁ T h δ hδ hδ0 hbound Y x v
   have hcoeff : 0 < 1 - δ := by linarith
@@ -321,7 +284,7 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
     (by linarith : δ < 1) hδ0 hbound x w
   rw [← hNw_def] at hgir
   have hT2_bound : Real.sqrt (g₀.inner x T2 T2) ≤ 2 * C₀ * G * Nv * Nw := by
-    have hraw := hpw g₁ T h hδ hδ0 hbound x (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v
+    have hraw := hpw g₁ T h hδ.le hδ0 hbound x (metricComparisonEndomorphism (I := I) g₀ g₁ x w) v
     rw [← hNv_def] at hraw
     have hT2_sq : g₀.inner x T2 T2 =
         g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
@@ -376,7 +339,7 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
     have hpp_val : g₀.inner x p p =
         - g₀.inner x w (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v) := by
       rw [hpz p, hDval p]
-    have hconn_p := hpw g₁ T h hδ hδ0 hbound x p v
+    have hconn_p := hpw g₁ T h hδ.le hδ0 hbound x p v
     rw [← hNv_def, ← hNpdef] at hconn_p
     have hconnG : Real.sqrt (g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)
           (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v)) ≤ C₀ * G * Np * Nv := hconn_p
@@ -416,7 +379,7 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
   have htri : Real.sqrt (g₀.inner x EC EC) ≤
       Real.sqrt (g₀.inner x T2 T2) + Real.sqrt (g₀.inner x T3 T3) := by
     rw [hEC_eq]
-    exact sqrt_g0_inner_add_le' (I := I) g₀ x T2 T3
+    exact SmoothRiemannianMetric.gNorm_add_le (I := I) g₀ x T2 T3
   refine htri.trans ?_
   have hsum : Real.sqrt (g₀.inner x T2 T2) + Real.sqrt (g₀.inner x T3 T3) ≤
       (2 * C₀ * G * Nv * Nw) + (2 * C₀ * G * Nv * Nw) := add_le_add hT2_bound hT3_bound

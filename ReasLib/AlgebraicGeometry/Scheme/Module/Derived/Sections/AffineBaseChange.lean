@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Perfect.Determinant.AffineRestriction
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Adjunction
+public import ReasLib.CategoryTheory.Functor.Derived.Adjunction.Restriction
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Pushforward
 
 /-!

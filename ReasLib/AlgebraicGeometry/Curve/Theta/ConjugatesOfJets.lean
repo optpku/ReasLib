@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.AlgebraicGeometry.Curve.Theta.IntegralVacuum
 import ReasLib.AlgebraicGeometry.Cohomology.Etale.TestRings
 import ReasLib.NumberTheory.ComplexMultiplication.Reciprocity.SemilinearWeilLaw
@@ -132,8 +137,8 @@ lemma mem_raises_of_jet_bound {Ψ δ} (hΦ : Ψ.1 ∈ standardData _ δ) {x d y}
     exists_mul_mem_integralAbove p (g' * x * d) d
   rw [← weylGauge_embFin, ← Kernel.equivariant _ γ ε, ← weylGauge_mul _ (div_mem hx hd),
     ← weylGauge_embFin _ γ, ← weylGauge_mul _ (inv_mem k)]
-  simp_all (maxDischargeDepth := 4) [-smul_mulVec, thetaKernel, rep_apply_apply, ιₚ.map_mulVec,
-    ← mul_assoc, weylGauge, comp_def, weylRep, norm_mulVec_le, Units.smul_def, mul_mem,
+  simp_all (maxDischargeDepth := 4) [-smul_mulVec, thetaKernel, MonoidHom.apply_apply_eq_mul, ιₚ.map_mulVec,
+    ← mul_assoc, weylGauge, comp_def, weylRep, Matrix.norm_mulVec_le_of_isUltrametricDist, Units.smul_def, mul_mem,
     schur_diagonal_eq_prod, pairWeil_mem_standardData ha hb]
 
 /-- For a theta kernel of scale c·per and δ ≠ 0, a datum Φ ∈ Std_δ multiplies gauges at ι by at
@@ -200,7 +205,7 @@ lemma exists_semilinear_isJetConjugate [i : V.IsStd] {R} (hR : Set.IsConjDisjoin
   have k :=
     sqrt_le_sqrt (norm_dataInner_le (hB.smul_bijective.2.forall.2 (e · ▸ norm_intVacuum_le σ)))
   grw [c, ← le_add_of_nonneg_right (by positivity)]; set C := Exists.choose _
-  simp [*, rep_apply_apply, intVacuum, omega_mem_finitePart, smul_smul, sqrt_mul_self_eq_abs, by
+  simp [*, MonoidHom.apply_apply_eq_mul, intVacuum, omega_mem_finitePart, smul_smul, sqrt_mul_self_eq_abs, by
     simpa [WeilData.upsilonU1_hasWeight.norm_map_eq_one,
       funext_iff] using congr(√‖$(multiplierRatio_sq σ g)‖)] at k ⊢
   -- The supremum of the unit vacuum `ω g vacElem`.
@@ -217,12 +222,12 @@ lemma exists_semilinear_isJetConjugate [i : V.IsStd] {R} (hR : Set.IsConjDisjoin
     (hasSum_dataInner ..).norm_le_of_bounded ((hasSum_extend_zero val_injective).2
     (hs.hasSum.mul_left (√P.d * D ^ 2).exp)) fun γ ↦ ?_, hl, add_comm, add_one_le_exp]
   simp [← exp_nat_mul, ← exp_half, ← exp_add, field]
-  grw [← numInfPlaces, card_infinitePlace_E, Nat.totient_le, sqrt_le_self_iff.2 (mod_cast by lia),
+  grw [← NumberField.numInfPlaces, card_infinitePlace_E, Nat.totient_le, sqrt_le_self_iff.2 (mod_cast by lia),
     ← sub_nonneg]
   cases card n <;> rify <;> ring_nf <;> bound
   by_cases γ ∈ T <;> simp_all [T, -Heisenberg.Rep.mul, ϱ_swap _ _ (y + _),
     vacuumFn, -Complex.ofReal_exp, ← exp_mul, WeilData.j, dataInner_omega_left, ω_ϱ,
-    rep_apply_apply, ← move_vecAtPoint, ← sum_prod_type_right',
+    MonoidHom.apply_apply_eq_mul, ← move_vecAtPoint, ← sum_prod_type_right',
     ← exp_add, ← Finset.mul_sum, extend_val_apply, sqrt_div_self]
   field [pos]
   erw [← (archCoords _ γ).norm_sq_eq]; nlinarith [two_le_pi,

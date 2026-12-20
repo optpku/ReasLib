@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -565,7 +566,7 @@ private theorem path_mem_collapsedBoundaryHitPathEvent_iff
     (fun n : ℕ ↦ u n ω) ∈ collapsedBoundaryHitPathEvent x A ↔
       ω ∈ collapsedBoundaryHitEvent u x A := by
   classical
-  simpa [collapsedBoundaryHitPathEvent, Set.mem_setOf_eq] using!
+  simpa [collapsedBoundaryHitPathEvent, Set.mem_ofPred_eq] using!
     (collapsedBoundaryHitEvent_iff_exists u x A ω).symm
 
 /-- If the start state is already outside `insert x A`, then the
@@ -669,7 +670,7 @@ private theorem collapsedBoundaryHitEvent_measurable
   have hpre :
       path ⁻¹' collapsedBoundaryHitPathEvent x A = collapsedBoundaryHitEvent X x A := by
     ext ω
-    simpa [path, Set.mem_setOf_eq] using
+    simpa [path, Set.mem_ofPred_eq] using
       (path_mem_collapsedBoundaryHitPathEvent_iff (u := X) x A ω)
   rw [← hpre]
   exact (collapsedBoundaryHitPathEvent_measurable x A).preimage hpath_meas
@@ -837,7 +838,7 @@ private theorem collapsedBoundaryVoltageAmbient_eq_pathIntegral
       _ = (P z : Measure Ω).real (collapsedBoundaryHitEvent X x A) := by
             congr 1
             ext ω
-            simpa [pathMap, Set.mem_setOf_eq] using
+            simpa [pathMap, Set.mem_ofPred_eq] using
               (path_mem_collapsedBoundaryHitPathEvent_iff (u := X) x A ω)
   have hIntegralReal :
       ∫ ξ,
@@ -943,7 +944,7 @@ private theorem collapsedBoundaryVoltageAmbient_norm_le_one
       have hprob_nonneg :
           0 ≤ ((P z : Measure Ω).real (collapsedBoundaryHitEvent X x A)) :=
         ENNReal.toReal_nonneg
-      rw [collapsedBoundaryVoltageAmbient, if_neg hzx, if_neg hzA,
+      rw [collapsedBoundaryVoltageAmbient, ite_eq_right hzx, ite_eq_right hzA,
         Real.norm_of_nonneg hprob_nonneg]
       exact hprob_le
 

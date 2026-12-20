@@ -2,13 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Reduced
-import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Pullback
+import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+import ReasLib.AlgebraicGeometry.LocallyRingedSpace.IdealSubobject.Pullback
+import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
 
 /-!
 # Proper closed subsets over a base scheme

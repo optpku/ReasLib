@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.EndomorphismFields
 
 open DifferentialGeometry.TensorMetric
@@ -215,7 +221,7 @@ private theorem termSlotEndoCc_curriedSection_eq
           (bilinearSlotInsertionCoefficient (I := I) (M := M) g s Term).toSection z) (W z)) y (Y y)) =
       (fun y : M => (show Tensor0SSpace (s + 1) I y →L[ℝ]
         Tensor0SSpace (s + 1) I y from
-        (endoSlotZeroCcTensor (I := I) (M := M) g s
+        (slotInsertEndoCc (I := I) (M := M) g s
           (bilinEndoAppliedSection (I := I) (M := M) Term Y)).toSection y) (W y)) := by
   funext y
   rw [Tensor0SNabla.curriedSection_apply, slotInsertEndoCc_toSection]
@@ -253,7 +259,7 @@ private theorem tensorCovDerivAt_termSlotEndoCc_curry_curve
   rw [hT, hbridge, ← hNY, ← hLw]
   have hSI := tensorCovDerivAt_section_apply_add (I := I) (M := M)
     g (s + 1) (s + 1)
-      (endoSlotZeroCcTensor (I := I) (M := M) g s
+      (slotInsertEndoCc (I := I) (M := M) g s
         (bilinEndoAppliedSection (I := I) (M := M) Term Y)) W hW x v
   rw [hSI, hEndoSI, slotInsertEndoCc_toSection,
     Tensor0SNabla.curriedSection_apply,

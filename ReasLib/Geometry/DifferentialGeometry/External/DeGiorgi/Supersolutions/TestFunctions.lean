@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.MoserIteration
+import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.MoserIteration.Linfty
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
 
 
@@ -956,7 +963,7 @@ theorem superExactTestCutoff_core_eq
       have hfdi_zero :
           (fderiv ℝ η x) (EuclideanSpace.single i 1) = 0 := by
         exact fderiv_apply_zero_outside_of_tsupport_subset
-          (Ω := tsupport η) (hf := hη) (hsub := subset_rfl) hx i
+          (Ω := tsupport η) (_hf := hη) (hsub := subset_rfl) hx i
       simp [hηx, hfdi_zero]
     calc
       coreIntegrand x = 0 := by
@@ -992,54 +999,48 @@ lemma superExactShiftPow_nonneg
     linarith
   exact Real.rpow_nonneg hbase_nonneg _
 
+/-- All powers below one use the same decreasing test profile. -/
+lemma superExact_test_deriv_neg_pos {ε q t : ℝ}
+    (hε : 0 < ε) (hq : q < 1) (ht : 0 < t) :
+    0 < -deriv (superExactShiftReg ε (q - 1)) t := by
+  rw [superExactShiftReg_deriv_eq_shifted hε ht, ← neg_mul, neg_sub]
+  exact mul_pos (sub_pos.mpr hq) (Real.rpow_pos_of_pos (add_pos hε ht) _)
+
+lemma superExact_test_ratio {ε q t : ℝ} (hε : 0 < ε) (hq : q < 1) (ht : 0 < t) :
+    (superExactShiftPow ε (q - 1) t) ^ 2 / (-deriv (superExactShiftReg ε (q - 1)) t) =
+      superExactShiftPow ε q t / (1 - q) := by
+  have h := add_pos hε ht
+  rw [div_eq_div_iff (superExact_test_deriv_neg_pos hε hq ht).ne' (sub_pos.mpr hq).ne',
+    superExactShiftPow_eq_shifted_of_nonneg hε ht.le,
+    superExactShiftPow_eq_shifted_of_nonneg hε ht.le,
+    superExactShiftReg_deriv_eq_shifted hε ht, ← neg_mul, neg_sub, sq,
+    ← Real.rpow_add h, mul_comm (1 - q), ← mul_assoc, ← Real.rpow_add h]
+  ring_nf
+
+lemma superExact_power_deriv_sq {ε q t : ℝ} (hε : 0 < ε) (hq : q < 1) (ht : 0 < t) :
+    (deriv (superExactShiftReg ε (q / 2)) t) ^ 2 =
+      q ^ 2 / (4 * (1 - q)) * (-deriv (superExactShiftReg ε (q - 1)) t) := by
+  rw [superExactShiftReg_deriv_eq_shifted hε ht, superExactShiftReg_deriv_eq_shifted hε ht,
+    mul_pow, ← Real.rpow_mul_natCast (add_pos hε ht).le,
+    show (q / 2 - 1) * (↑(2 : ℕ) : ℝ) = q - 1 - 1 by push_cast; ring]
+  have h := sub_pos.mpr hq
+  field_simp
+  ring
+
+lemma superExact_power_sq {ε q t : ℝ} (hε : 0 < ε) (ht : 0 < t) :
+    superExactShiftPow ε (q / 2) t ^ 2 = superExactShiftPow ε q t := by
+  rw [superExactShiftPow_eq_shifted_of_nonneg hε ht.le,
+    superExactShiftPow_eq_shifted_of_nonneg hε ht.le, sq, ← Real.rpow_add (add_pos hε ht),
+    add_halves]
+
 lemma superExactInv_test_ratio
     {ε p t : ℝ} (hε : 0 < ε) (hp : 0 < p) (ht : 0 < t) :
     |superExactShiftPow ε (-(1 + p)) t| ^ 2 /
         (-(deriv (superExactShiftReg ε (-(1 + p))) t)) =
       (ε + t) ^ (-p) / (1 + p) := by
-  have hbase_pos : 0 < ε + t := by positivity
-  have hpow_eq :
-      superExactShiftPow ε (-(1 + p)) t = (ε + t) ^ (-(1 + p)) := by
-    rw [superExactShiftPow_eq_shifted_of_nonneg (ε := ε) (a := -(1 + p)) hε ht.le]
-  have hderiv_eq :
-      -(deriv (superExactShiftReg ε (-(1 + p))) t) =
-        (1 + p) * (ε + t) ^ (-(2 + p)) := by
-    rw [superExactShiftReg_deriv_eq_shifted (ε := ε) (a := -(1 + p)) hε ht]
-    ring_nf
-  have hpow_pos : 0 < superExactShiftPow ε (-(1 + p)) t := by
-    rw [hpow_eq]
-    exact Real.rpow_pos_of_pos hbase_pos _
-  have hnegpow :
-      (ε + t) ^ (-(2 + p)) = ((ε + t) ^ (2 + p))⁻¹ := by
-    rw [Real.rpow_neg hbase_pos.le]
-  calc
-    |superExactShiftPow ε (-(1 + p)) t| ^ 2 /
-        (-(deriv (superExactShiftReg ε (-(1 + p))) t))
-        = (((ε + t) ^ (-(1 + p))) ^ 2) /
-            ((1 + p) * (ε + t) ^ (-(2 + p))) := by
-              rw [hpow_eq, hderiv_eq]
-              congr 1
-              rw [abs_of_pos (Real.rpow_pos_of_pos hbase_pos _)]
-    _ = (((ε + t) ^ (-(1 + p))) ^ 2) /
-          ((1 + p) * ((ε + t) ^ (2 + p))⁻¹) := by
-            rw [hnegpow]
-    _ = ((((ε + t) ^ (-(1 + p))) ^ 2) *
-          (ε + t) ^ (2 + p)) / (1 + p) := by
-            field_simp [show (1 + p : ℝ) ≠ 0 by linarith,
-              show (ε + t) ^ (2 + p) ≠ 0 by
-                exact (Real.rpow_pos_of_pos hbase_pos _).ne']
-    _ = (ε + t) ^ (-p) / (1 + p) := by
-          congr 1
-          calc
-            (((ε + t) ^ (-(1 + p))) ^ 2) * (ε + t) ^ (2 + p)
-                = ((ε + t) ^ (-(1 + p)) * (ε + t) ^ (-(1 + p))) *
-                    (ε + t) ^ (2 + p) := by
-                    rw [pow_two]
-            _ = (ε + t) ^ (-(1 + p) + (-(1 + p))) * (ε + t) ^ (2 + p) := by
-                  rw [← Real.rpow_add hbase_pos]
-            _ = (ε + t) ^ ((-(1 + p) + (-(1 + p))) + (2 + p)) := by
-                  rw [← Real.rpow_add hbase_pos]
-            _ = (ε + t) ^ (-p) := by ring_nf
+  simpa only [sq_abs, show -p - 1 = -(1 + p) by ring, sub_neg_eq_add,
+    superExactShiftPow_eq_shifted_of_nonneg hε ht.le] using
+    superExact_test_ratio (q := -p) hε (by linarith) ht
 
 omit [NeZero d] in
 lemma superExactInv_test_ratio_of_pos
@@ -1059,63 +1060,22 @@ lemma superExactInv_test_ratio_of_pos
 lemma superExactInv_test_deriv_neg_pos
     {ε p t : ℝ} (hε : 0 < ε) (hp : 0 < p) (ht : 0 < t) :
     0 < -(deriv (superExactShiftReg ε (-(1 + p))) t) := by
-  rw [superExactShiftReg_deriv_eq_shifted (ε := ε) (a := -(1 + p)) hε ht]
-  have hp1 : 0 < 1 + p := by linarith
-  have hbase_pos : 0 < ε + t := by linarith
-  have hpos : 0 < (1 + p) * (ε + t) ^ (-(1 + p) - 1) := by
-    exact mul_pos hp1 (Real.rpow_pos_of_pos hbase_pos _)
-  nlinarith
+  simpa only [show -p - 1 = -(1 + p) by ring] using
+    superExact_test_deriv_neg_pos (q := -p) hε (by linarith) ht
 
 lemma superExactInv_power_deriv_sq
     {ε p t : ℝ} (hε : 0 < ε) (hp : 0 < p) (ht : 0 < t) :
     (deriv (superExactShiftReg ε (-(p / 2))) t) ^ 2 =
       (p ^ 2 / (4 * (1 + p))) *
         (-(deriv (superExactShiftReg ε (-(1 + p))) t)) := by
-  have hbase_pos : 0 < ε + t := by positivity
-  have hderiv_pow :
-      deriv (superExactShiftReg ε (-(p / 2))) t =
-        (-(p / 2)) * (ε + t) ^ (-(p / 2) - 1) := by
-    rw [superExactShiftReg_deriv_eq_shifted (ε := ε) (a := -(p / 2)) hε ht]
-  have hderiv_test :
-      -(deriv (superExactShiftReg ε (-(1 + p))) t) =
-        (1 + p) * (ε + t) ^ (-(2 + p)) := by
-    rw [superExactShiftReg_deriv_eq_shifted (ε := ε) (a := -(1 + p)) hε ht]
-    ring_nf
-  calc
-    (deriv (superExactShiftReg ε (-(p / 2))) t) ^ 2
-        = ((p / 2) ^ 2) * (ε + t) ^ (-(2 + p)) := by
-            rw [hderiv_pow]
-            calc
-              ((-(p / 2)) * (ε + t) ^ (-(p / 2) - 1)) ^ 2
-                  = (p / 2) ^ 2 *
-                      ((ε + t) ^ (-(p / 2) - 1) * (ε + t) ^ (-(p / 2) - 1)) := by
-                      ring_nf
-              _ = (p / 2) ^ 2 * ((ε + t) ^ ((-(p / 2) - 1) + (-(p / 2) - 1))) := by
-                    congr 1
-                    rw [← Real.rpow_add hbase_pos]
-              _ = (p / 2) ^ 2 * (ε + t) ^ (-(2 + p)) := by
-                    congr 2
-                    ring_nf
-    _ = (p ^ 2 / (4 * (1 + p))) *
-          ((1 + p) * (ε + t) ^ (-(2 + p))) := by
-            field_simp [show (1 + p : ℝ) ≠ 0 by linarith]
-            ring
-    _ = (p ^ 2 / (4 * (1 + p))) *
-          (-(deriv (superExactShiftReg ε (-(1 + p))) t)) := by
-            rw [hderiv_test]
+  simpa only [show -p - 1 = -(1 + p) by ring, neg_div, sub_neg_eq_add, neg_sq] using
+    superExact_power_deriv_sq (q := -p) hε (by linarith) ht
 
 lemma superExactInv_power_sq
     {ε p t : ℝ} (hε : 0 < ε) (ht : 0 < t) :
     (superExactShiftPow ε (-(p / 2)) t) ^ 2 =
       superExactShiftPow ε (-p) t := by
-  have hbase_pos : 0 < ε + t := by positivity
-  rw [superExactShiftPow_eq_shifted_of_nonneg (ε := ε) (a := -(p / 2)) hε ht.le,
-    superExactShiftPow_eq_shifted_of_nonneg (ε := ε) (a := -p) hε ht.le]
-  calc
-    ((ε + t) ^ (-(p / 2))) ^ 2
-        = (ε + t) ^ (-(p / 2) + -(p / 2)) := by
-            rw [pow_two, ← Real.rpow_add hbase_pos]
-    _ = (ε + t) ^ (-p) := by ring_nf
+  simpa only [neg_div] using superExact_power_sq (q := -p) hε ht
 
 omit [NeZero d] in
 lemma superExactInv_power_sq_of_pos
@@ -1130,54 +1090,8 @@ lemma superExactFwd_test_ratio
     |superExactShiftPow ε (p - 1) t| ^ 2 /
         (-(deriv (superExactShiftReg ε (p - 1)) t)) =
       superExactShiftPow ε p t / (1 - p) := by
-  let _ := _hp
-  have hbase_pos : 0 < ε + t := by positivity
-  have hpow_eq :
-      superExactShiftPow ε (p - 1) t = (ε + t) ^ (p - 1) := by
-    rw [superExactShiftPow_eq_shifted_of_nonneg (ε := ε) (a := p - 1) hε ht.le]
-  have hpow_p_eq :
-      superExactShiftPow ε p t = (ε + t) ^ p := by
-    rw [superExactShiftPow_eq_shifted_of_nonneg (ε := ε) (a := p) hε ht.le]
-  have hpow_pos : 0 < superExactShiftPow ε (p - 1) t := by
-    rw [hpow_eq]
-    exact Real.rpow_pos_of_pos hbase_pos _
-  have habs :
-      |superExactShiftPow ε (p - 1) t| = (ε + t) ^ (p - 1) := by
-    rw [hpow_eq, abs_of_pos (Real.rpow_pos_of_pos hbase_pos _)]
-  have hderiv :
-      deriv (superExactShiftReg ε (p - 1)) t =
-        (p - 1) * (ε + t) ^ (p - 2) := by
-    rw [superExactShiftReg_deriv_eq_shifted (ε := ε) (a := p - 1) hε ht]
-    congr 2
-    ring_nf
-  have hderiv_neg :
-      -(deriv (superExactShiftReg ε (p - 1)) t) =
-        (1 - p) * (ε + t) ^ (p - 2) := by
-    rw [hderiv]
-    ring
-  have hpow_term_ne : (ε + t) ^ (p - 2) ≠ 0 := by
-    exact (Real.rpow_pos_of_pos hbase_pos _).ne'
-  calc
-    |superExactShiftPow ε (p - 1) t| ^ 2 /
-        (-(deriv (superExactShiftReg ε (p - 1)) t))
-        = (((ε + t) ^ (p - 1)) ^ 2) /
-            ((1 - p) * (ε + t) ^ (p - 2)) := by
-              rw [habs, hderiv_neg]
-    _ = (((ε + t) ^ (p - 1)) ^ 2 * ((ε + t) ^ (p - 2))⁻¹) / (1 - p) := by
-          field_simp [show (1 - p : ℝ) ≠ 0 by linarith, hpow_term_ne]
-    _ = ((ε + t) ^ p) / (1 - p) := by
-          congr 1
-          calc
-            ((ε + t) ^ (p - 1)) ^ 2 * ((ε + t) ^ (p - 2))⁻¹
-                = ((ε + t) ^ (p - 1 + (p - 1))) * ((ε + t) ^ (-(p - 2))) := by
-                    rw [pow_two, ← Real.rpow_add hbase_pos]
-                    rw [show ((ε + t) ^ (p - 2))⁻¹ = (ε + t) ^ (-(p - 2)) by
-                      rw [Real.rpow_neg hbase_pos.le]]
-            _ = (ε + t) ^ ((p - 1 + (p - 1)) + (-(p - 2))) := by
-                  rw [← Real.rpow_add hbase_pos]
-            _ = (ε + t) ^ p := by ring_nf
-    _ = superExactShiftPow ε p t / (1 - p) := by
-          rw [hpow_p_eq]
+  rw [sq_abs]
+  exact superExact_test_ratio hε hp1 ht
 
 omit [NeZero d] in
 lemma superExactFwd_test_ratio_of_pos
@@ -1191,67 +1105,21 @@ lemma superExactFwd_test_ratio_of_pos
 lemma superExactFwd_test_deriv_neg_pos
     {ε p t : ℝ} (hε : 0 < ε) (_hp : 0 < p) (hp1 : p < 1) (ht : 0 < t) :
     0 < -(deriv (superExactShiftReg ε (p - 1)) t) := by
-  let _ := _hp
-  have hgap : 0 < 1 - p := by linarith
-  have hbase_pos : 0 < ε + t := by positivity
-  have hpos : 0 < (1 - p) * (ε + t) ^ (p - 2) := by
-    exact mul_pos hgap (Real.rpow_pos_of_pos hbase_pos _)
-  have hderiv_neg :
-      -(deriv (superExactShiftReg ε (p - 1)) t) =
-        (1 - p) * (ε + t) ^ (p - 2) := by
-    rw [superExactShiftReg_deriv_eq_shifted (ε := ε) (a := p - 1) hε ht]
-    ring_nf
-  rw [hderiv_neg]
-  exact hpos
+  exact superExact_test_deriv_neg_pos hε hp1 ht
 
-lemma superExactFwd_power_deriv_sq
-    {ε p t : ℝ} (hε : 0 < ε) (hp : 0 < p) (hp1 : p < 1) (ht : 0 < t) :
+@[deprecated_arg hp _hp (since := "2026-12-15")]
+theorem superExactFwd_power_deriv_sq
+    {ε p t : ℝ} (hε : 0 < ε) (_hp : 0 < p) (hp1 : p < 1) (ht : 0 < t) :
     (deriv (superExactShiftReg ε (p / 2)) t) ^ 2 =
       (p ^ 2 / (4 * (1 - p))) *
         (-(deriv (superExactShiftReg ε (p - 1)) t)) := by
-  have hbase_pos : 0 < ε + t := by positivity
-  have hderiv_pow :
-      deriv (superExactShiftReg ε (p / 2)) t =
-        (p / 2) * (ε + t) ^ (p / 2 - 1) := by
-    rw [superExactShiftReg_deriv_eq_shifted (ε := ε) (a := p / 2) hε ht]
-  have hderiv_test :
-      -(deriv (superExactShiftReg ε (p - 1)) t) =
-        (1 - p) * (ε + t) ^ (p - 2) := by
-    rw [superExactShiftReg_deriv_eq_shifted (ε := ε) (a := p - 1) hε ht]
-    ring_nf
-  calc
-    (deriv (superExactShiftReg ε (p / 2)) t) ^ 2
-        = ((p / 2) ^ 2) * (ε + t) ^ (p - 2) := by
-            rw [hderiv_pow]
-            calc
-              ((p / 2) * (ε + t) ^ (p / 2 - 1)) ^ 2
-                  = (p / 2) ^ 2 *
-                      ((ε + t) ^ (p / 2 - 1) * (ε + t) ^ (p / 2 - 1)) := by
-                      ring_nf
-              _ = (p / 2) ^ 2 * ((ε + t) ^ ((p / 2 - 1) + (p / 2 - 1))) := by
-                    congr 1
-                    rw [← Real.rpow_add hbase_pos]
-              _ = (p / 2) ^ 2 * (ε + t) ^ (p - 2) := by
-                    congr 2
-                    ring_nf
-    _ = (p ^ 2 / (4 * (1 - p))) * ((1 - p) * (ε + t) ^ (p - 2)) := by
-            field_simp [show (1 - p : ℝ) ≠ 0 by linarith]
-            ring
-    _ = (p ^ 2 / (4 * (1 - p))) *
-          (-(deriv (superExactShiftReg ε (p - 1)) t)) := by
-            rw [hderiv_test]
+  exact superExact_power_deriv_sq hε hp1 ht
 
 lemma superExactFwd_power_sq
     {ε p t : ℝ} (hε : 0 < ε) (ht : 0 < t) :
     (superExactShiftPow ε (p / 2) t) ^ 2 =
       superExactShiftPow ε p t := by
-  have hbase_pos : 0 < ε + t := by positivity
-  rw [superExactShiftPow_eq_shifted_of_nonneg (ε := ε) (a := p / 2) hε ht.le,
-    superExactShiftPow_eq_shifted_of_nonneg (ε := ε) (a := p) hε ht.le]
-  calc
-    ((ε + t) ^ (p / 2)) ^ 2 = (ε + t) ^ (p / 2 + p / 2) := by
-      rw [pow_two, ← Real.rpow_add hbase_pos]
-    _ = (ε + t) ^ p := by ring_nf
+  exact superExact_power_sq hε ht
 
 omit [NeZero d] in
 lemma superExactFwd_power_sq_of_pos
@@ -1284,66 +1152,40 @@ theorem superExactShiftPow_comp_aemeasurable
       hu.memLp.aestronglyMeasurable.aemeasurable
 
 omit [NeZero d] in
+theorem superExactShiftPow_integrableOn_ball
+    {u : E → ℝ} {ε q s : ℝ} (hε : 0 < ε) (hq : q < 1)
+    (hu : MemW1pWitness 2 u (Metric.ball (0 : E) s)) :
+    IntegrableOn (fun x => superExactShiftPow ε q (u x)) (Metric.ball (0 : E) s) := by
+  let : IsFiniteMeasure (volume.restrict (Metric.ball (0 : E) s)) :=
+    ⟨by simpa using measure_ball_lt_top (μ := volume) (x := (0 : E)) (r := s)⟩
+  obtain ⟨M, hM⟩ := superExactShiftReg_deriv_bounded hε hq
+  have hl := lipschitz_of_deriv_bound ((superExactShiftReg_contDiff hε).of_le (by simp)) hM
+  have hw := hl.comp_memLp (superExactShiftReg_zero hε) hu.memLp
+  have hi := (hw.integrable (by norm_num)).add (integrable_const (ε ^ q))
+  simpa [IntegrableOn, Function.comp_def, superExactShiftReg, Pi.add_def] using hi
+
+omit [NeZero d] in
 theorem superExactInv_shiftPow_integrableOn_ball
     {u : E → ℝ} {ε p s : ℝ}
     (hε : 0 < ε) (hp : 0 ≤ p) (_hs : 0 < s)
     (hu : MemW1pWitness 2 u (Metric.ball (0 : E) s)) :
     IntegrableOn (fun x => superExactShiftPow ε (-p) (u x))
       (Metric.ball (0 : E) s) volume := by
-  let _ := _hs
-  have h_int :
-      IntegrableOn (fun x => superExactShiftPow ε (-p) (u x))
-        Set.univ (volume.restrict (Metric.ball (0 : E) s)) := by
-    apply Measure.integrableOn_of_bounded (M := (ε / 2) ^ (-p))
-    · simpa using (measure_ball_lt_top (μ := volume) (x := (0 : E)) (r := s)).ne
-    · exact
-        (superExactShiftPow_comp_aemeasurable
-          (Ω := Metric.ball (0 : E) s) (u := u) (ε := ε) (a := -p) hε hu).aestronglyMeasurable
-    · filter_upwards with x
-      have hbound :=
-        superExactInv_pow_abs_le_global (ε := ε) (p := p) (t := u x) hε hp
-      have hfx_nonneg : 0 ≤ superExactShiftPow ε (-p) (u x) :=
-        superExactShiftPow_nonneg (ε := ε) (a := -p) hε
-      have hM_nonneg : 0 ≤ (ε / 2) ^ (-p) := by
-        exact Real.rpow_nonneg (by positivity) _
-      simpa [Real.norm_eq_abs, abs_of_nonneg hfx_nonneg, abs_of_nonneg hM_nonneg] using hbound
-  simpa [IntegrableOn] using h_int
+  exact superExactShiftPow_integrableOn_ball hε (by linarith) hu
 
 omit [NeZero d] in
+@[deprecated_arg hp _hp (since := "2026-12-15"),
+  deprecated_arg hu_pos _hu_pos (since := "2026-12-15"),
+  deprecated_arg hpInt _hpInt (since := "2026-12-15")]
 theorem superExactFwd_shiftPow_integrableOn_ball
     {u : E → ℝ} {ε p s : ℝ}
-    (hε : 0 < ε) (hp : 0 < p) (hp1 : p < 1) (_hs : 0 < s)
-    (hu_pos : ∀ x ∈ Metric.ball (0 : E) s, 0 < u x)
+    (hε : 0 < ε) (_hp : 0 < p) (hp1 : p < 1) (_hs : 0 < s)
+    (_hu_pos : ∀ x ∈ Metric.ball (0 : E) s, 0 < u x)
     (hu : MemW1pWitness 2 u (Metric.ball (0 : E) s))
-    (hpInt : IntegrableOn (fun x => |u x| ^ p) (Metric.ball (0 : E) s) volume) :
+    (_hpInt : IntegrableOn (fun x => |u x| ^ p) (Metric.ball (0 : E) s) volume) :
     IntegrableOn (fun x => superExactShiftPow ε p (u x))
       (Metric.ball (0 : E) s) volume := by
-  let _ := _hs
-  let Ω : Set E := Metric.ball (0 : E) s
-  have hconst_int : IntegrableOn (fun _ : E => ε ^ p) Ω volume := by
-    exact integrableOn_const (measure_ball_lt_top (μ := volume) (x := (0 : E)) (r := s)).ne
-  have hsum_int :
-      Integrable (fun x => ε ^ p + |u x| ^ p) (volume.restrict Ω) := by
-    change Integrable ((fun _ : E => ε ^ p) + fun x => |u x| ^ p)
-      (volume.restrict Ω)
-    exact hconst_int.add hpInt
-  refine Integrable.mono' hsum_int ?_ ?_
-  · exact
-      (superExactShiftPow_comp_aemeasurable
-        (Ω := Ω) (u := u) (ε := ε) (a := p) hε hu).aestronglyMeasurable
-  · filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
-    have hux : 0 < u x := hu_pos x hx
-    have hfx_nonneg : 0 ≤ superExactShiftPow ε p (u x) :=
-      superExactShiftPow_nonneg (ε := ε) (a := p) hε
-    have hrhs_nonneg : 0 ≤ ε ^ p + |u x| ^ p := by
-      exact add_nonneg (Real.rpow_nonneg hε.le _) (Real.rpow_nonneg (abs_nonneg _) _)
-    have hbound :
-        superExactShiftPow ε p (u x) ≤ ε ^ p + |u x| ^ p := by
-      rw [superExactShiftPow_eq_shifted_of_nonneg (ε := ε) (a := p) hε hux.le]
-      have hsubadd :=
-        Real.rpow_add_le_add_rpow hε.le hux.le hp.le hp1.le
-      simpa [abs_of_pos hux] using hsubadd
-    simpa [Real.norm_eq_abs, abs_of_nonneg hfx_nonneg, abs_of_nonneg hrhs_nonneg] using hbound
+  exact superExactShiftPow_integrableOn_ball hε hp1 hu
 
 omit [NeZero d] in
 lemma superExactInv_termB_pointwise
@@ -1419,70 +1261,24 @@ lemma superExactFwd_boundTerm_pointwise
   simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hle
 
 omit [NeZero d] in
+@[deprecated_arg hη _hη (since := "2026-12-15")]
 theorem superExactInv_termB_bound_on_ball
     {u η : E → ℝ} {ε p s Cη : ℝ}
     (hε : 0 < ε) (hp : 0 < p) (hs : 0 < s)
     (hu_pos : ∀ x ∈ Metric.ball (0 : E) s, 0 < u x)
     (hu : MemW1pWitness 2 u (Metric.ball (0 : E) s))
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (_hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hCη_nonneg : 0 ≤ Cη)
     (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ Cη) :
     ∫ x in Metric.ball (0 : E) s,
         ‖fderiv ℝ η x‖ ^ 2 * (superExactShiftPow ε (-(p / 2)) (u x)) ^ 2 ∂volume ≤
       Cη ^ 2 * ∫ x in Metric.ball (0 : E) s, superExactShiftPow ε (-p) (u x) ∂volume := by
-  let Ω : Set E := Metric.ball (0 : E) s
-  have hpow_int :
-      IntegrableOn (fun x => superExactShiftPow ε (-p) (u x)) Ω volume :=
-    superExactInv_shiftPow_integrableOn_ball (u := u) (ε := ε) (p := p) (s := s)
-      hε (by linarith) hs hu
-  have hlhs_aemeas :
-      AEMeasurable
-        (fun x => ‖fderiv ℝ η x‖ ^ 2 * (superExactShiftPow ε (-(p / 2)) (u x)) ^ 2)
-        (volume.restrict Ω) := by
-    have hgrad_aemeas :
-        AEMeasurable (fun x => ‖fderiv ℝ η x‖) (volume.restrict Ω) := by
-      exact (hη.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).norm.aemeasurable
-    have hpow_aemeas :
-        AEMeasurable (fun x => superExactShiftPow ε (-(p / 2)) (u x)) (volume.restrict Ω) := by
-      exact
-        superExactShiftPow_comp_aemeasurable
-          (Ω := Ω) (u := u) (ε := ε) (a := -(p / 2)) hε hu
-    exact ((hgrad_aemeas.pow aemeasurable_const).mul (hpow_aemeas.pow aemeasurable_const))
-  have hlhs_int :
-      Integrable
-        (fun x => ‖fderiv ℝ η x‖ ^ 2 * (superExactShiftPow ε (-(p / 2)) (u x)) ^ 2)
-        (volume.restrict Ω) := by
-    refine Integrable.mono' (hpow_int.const_mul (Cη ^ 2)) hlhs_aemeas.aestronglyMeasurable ?_
-    filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
-    have hux : 0 < u x := hu_pos x hx
-    have hle :=
-      superExactInv_termB_pointwise
-        (u := u) (η := η) (ε := ε) (p := p) (Cη := Cη) (x := x)
-        hε hCη_nonneg hη_grad_bound hux
-    have hlhs_nonneg :
-        0 ≤ ‖fderiv ℝ η x‖ ^ 2 * (superExactShiftPow ε (-(p / 2)) (u x)) ^ 2 := by
-      positivity
-    have hrhs_nonneg :
-        0 ≤ Cη ^ 2 * superExactShiftPow ε (-p) (u x) := by
-      exact mul_nonneg (sq_nonneg _) (superExactShiftPow_nonneg (ε := ε) (a := -p) hε)
-    simpa [Real.norm_eq_abs, abs_of_nonneg hlhs_nonneg, abs_of_nonneg hrhs_nonneg] using hle
-  have hmono :
-      ∫ x, ‖fderiv ℝ η x‖ ^ 2 * (superExactShiftPow ε (-(p / 2)) (u x)) ^ 2 ∂(volume.restrict Ω) ≤
-        ∫ x, Cη ^ 2 * superExactShiftPow ε (-p) (u x) ∂(volume.restrict Ω) := by
-    refine integral_mono_ae hlhs_int (hpow_int.const_mul (Cη ^ 2)) ?_
-    filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
-    exact
-      superExactInv_termB_pointwise
-        (u := u) (η := η) (ε := ε) (p := p) (Cη := Cη) (x := x)
-        hε hCη_nonneg hη_grad_bound (hu_pos x hx)
-  calc
-    ∫ x in Ω, ‖fderiv ℝ η x‖ ^ 2 * (superExactShiftPow ε (-(p / 2)) (u x)) ^ 2 ∂volume
-        = ∫ x, ‖fderiv ℝ η x‖ ^ 2 * (superExactShiftPow ε (-(p / 2)) (u x)) ^ 2
-            ∂(volume.restrict Ω) := by
-            rfl
-    _ ≤ ∫ x, Cη ^ 2 * superExactShiftPow ε (-p) (u x) ∂(volume.restrict Ω) := hmono
-    _ = Cη ^ 2 * ∫ x in Ω, superExactShiftPow ε (-p) (u x) ∂volume := by
-          simp [Ω, integral_const_mul]
+  rw [← integral_const_mul]
+  have hi := superExactInv_shiftPow_integrableOn_ball hε hp.le hs hu
+  refine integral_mono_of_nonneg ?_ (hi.const_mul _) ?_
+  · exact ae_of_all _ fun x => mul_nonneg (sq_nonneg _) (sq_nonneg _)
+  · filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
+    exact superExactInv_termB_pointwise hε hCη_nonneg hη_grad_bound (hu_pos x hx)
 
 omit [NeZero d] in
 lemma superExactInv_boundTerm_pointwise
@@ -1510,12 +1306,13 @@ lemma superExactInv_boundTerm_pointwise
     (div_nonneg hpow_nonneg (by linarith : 0 ≤ 1 + p))
 
 omit [NeZero d] in
+@[deprecated_arg hη _hη (since := "2026-12-15")]
 theorem superExactInv_boundTerm_bound_on_ball
     {u η : E → ℝ} {ε p s Cη : ℝ}
     (hε : 0 < ε) (hp : 0 < p) (hs : 0 < s)
     (hu_pos : ∀ x ∈ Metric.ball (0 : E) s, 0 < u x)
     (hu : MemW1pWitness 2 u (Metric.ball (0 : E) s))
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (_hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hCη_nonneg : 0 ≤ Cη)
     (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ Cη) :
     ∫ x in Metric.ball (0 : E) s,
@@ -1524,123 +1321,25 @@ theorem superExactInv_boundTerm_bound_on_ball
             (-(deriv (superExactShiftReg ε (-(1 + p))) (u x)))) ∂volume ≤
       (Cη ^ 2 / (1 + p)) * ∫ x in Metric.ball (0 : E) s,
         superExactShiftPow ε (-p) (u x) ∂volume := by
-  let Ω : Set E := Metric.ball (0 : E) s
-  have hpow_int :
-      IntegrableOn (fun x => superExactShiftPow ε (-p) (u x)) Ω volume :=
-    superExactInv_shiftPow_integrableOn_ball (u := u) (ε := ε) (p := p) (s := s)
-      hε (by linarith) hs hu
-  have hlhs_aemeas :
-      AEMeasurable
-        (fun x => ‖fderiv ℝ η x‖ ^ 2 *
-          (|superExactShiftPow ε (-(1 + p)) (u x)| ^ 2 /
-            (-(deriv (superExactShiftReg ε (-(1 + p))) (u x)))))
-        (volume.restrict Ω) := by
-    have hgrad_aemeas :
-        AEMeasurable (fun x => ‖fderiv ℝ η x‖) (volume.restrict Ω) := by
-      exact (hη.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).norm.aemeasurable
-    have hpow_aemeas :
-        AEMeasurable (fun x => superExactShiftPow ε (-(1 + p)) (u x)) (volume.restrict Ω) := by
-      exact
-        superExactShiftPow_comp_aemeasurable
-          (Ω := Ω) (u := u) (ε := ε) (a := -(1 + p)) hε hu
-    have hderiv_aemeas :
-        AEMeasurable
-          (fun x => deriv (superExactShiftReg ε (-(1 + p))) (u x))
-          (volume.restrict Ω) := by
-      have h1 : ContDiff ℝ 1 (superExactShiftReg ε (-(1 + p))) :=
-        (superExactShiftReg_contDiff (ε := ε) (a := -(1 + p)) hε).of_le (by simp)
-      exact
-        h1.continuous_deriv_one.measurable.comp_aemeasurable
-          hu.memLp.aestronglyMeasurable.aemeasurable
-    exact
-      (hgrad_aemeas.pow aemeasurable_const).mul
-        ((hpow_aemeas.norm.pow aemeasurable_const).div (hderiv_aemeas.neg))
-  have hlhs_int :
-      Integrable
-        (fun x => ‖fderiv ℝ η x‖ ^ 2 *
-          (|superExactShiftPow ε (-(1 + p)) (u x)| ^ 2 /
-            (-(deriv (superExactShiftReg ε (-(1 + p))) (u x)))))
-        (volume.restrict Ω) := by
-    refine Integrable.mono' (hpow_int.const_mul (Cη ^ 2 / (1 + p))) hlhs_aemeas.aestronglyMeasurable
-      ?_
-    filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
-    have hux : 0 < u x := hu_pos x hx
-    have hle :=
-      superExactInv_boundTerm_pointwise
-        (u := u) (η := η) (ε := ε) (p := p) (Cη := Cη) (x := x)
-        hε hp hCη_nonneg hη_grad_bound hux
-    have hlhs_nonneg :
-        0 ≤ ‖fderiv ℝ η x‖ ^ 2 *
-          (|superExactShiftPow ε (-(1 + p)) (u x)| ^ 2 /
-            (-(deriv (superExactShiftReg ε (-(1 + p))) (u x)))) := by
-      have hψd_pos :
-          0 < -(deriv (superExactShiftReg ε (-(1 + p))) (u x)) :=
-        superExactInv_test_deriv_neg_pos (ε := ε) (p := p) (t := u x) hε hp hux
-      exact mul_nonneg (sq_nonneg _) (div_nonneg (sq_nonneg _) hψd_pos.le)
-    have hrhs_nonneg :
-        0 ≤ (Cη ^ 2 / (1 + p)) * superExactShiftPow ε (-p) (u x) := by
-      exact mul_nonneg
-        (div_nonneg (sq_nonneg _) (by linarith : 0 ≤ 1 + p))
-        (superExactShiftPow_nonneg (ε := ε) (a := -p) hε)
-    have hle' :
-        ‖fderiv ℝ η x‖ ^ 2 *
-            (|superExactShiftPow ε (-(1 + p)) (u x)| ^ 2 /
-              (-(deriv (superExactShiftReg ε (-(1 + p))) (u x)))) ≤
-          (Cη ^ 2 / (1 + p)) * superExactShiftPow ε (-p) (u x) := by
-      simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hle
-    have hle_norm :
-        ‖‖fderiv ℝ η x‖ ^ 2 *
-            (|superExactShiftPow ε (-(1 + p)) (u x)| ^ 2 /
-              (-(deriv (superExactShiftReg ε (-(1 + p))) (u x))))‖ ≤
-          (Cη ^ 2 / (1 + p)) * superExactShiftPow ε (-p) (u x) := by
-      rw [Real.norm_of_nonneg hlhs_nonneg]
-      exact hle'
-    exact hle_norm
-  have hmono :
-      ∫ x, ‖fderiv ℝ η x‖ ^ 2 *
-          (|superExactShiftPow ε (-(1 + p)) (u x)| ^ 2 /
-            (-(deriv (superExactShiftReg ε (-(1 + p))) (u x))))
-          ∂(volume.restrict Ω) ≤
-        ∫ x, (Cη ^ 2 / (1 + p)) * superExactShiftPow ε (-p) (u x)
-          ∂(volume.restrict Ω) := by
-    refine integral_mono_ae hlhs_int (hpow_int.const_mul (Cη ^ 2 / (1 + p))) ?_
-    filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
-    have hux : 0 < u x := hu_pos x hx
-    have hψd_pos :
-        0 < -(deriv (superExactShiftReg ε (-(1 + p))) (u x)) :=
-      superExactInv_test_deriv_neg_pos (ε := ε) (p := p) (t := u x) hε hp hux
-    have hder_neg : deriv (superExactShiftReg ε (-(1 + p))) (u x) < 0 := by
-      linarith
-    have hpow_nonneg :
-        0 ≤ superExactShiftPow ε (-(1 + p)) (u x) :=
-      superExactShiftPow_nonneg (ε := ε) (a := -(1 + p)) hε
-    simpa [abs_of_nonneg hpow_nonneg, abs_of_neg hder_neg,
-      div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using
-      (superExactInv_boundTerm_pointwise
-        (u := u) (η := η) (ε := ε) (p := p) (Cη := Cη) (x := x)
-        hε hp hCη_nonneg hη_grad_bound hux)
-  calc
-    ∫ x in Ω, ‖fderiv ℝ η x‖ ^ 2 *
-        (|superExactShiftPow ε (-(1 + p)) (u x)| ^ 2 /
-          (-(deriv (superExactShiftReg ε (-(1 + p))) (u x)))) ∂volume
-        = ∫ x, ‖fderiv ℝ η x‖ ^ 2 *
-            (|superExactShiftPow ε (-(1 + p)) (u x)| ^ 2 /
-              (-(deriv (superExactShiftReg ε (-(1 + p))) (u x))))
-            ∂(volume.restrict Ω) := by
-            rfl
-    _ ≤ ∫ x, (Cη ^ 2 / (1 + p)) * superExactShiftPow ε (-p) (u x)
-          ∂(volume.restrict Ω) := hmono
-    _ = (Cη ^ 2 / (1 + p)) * ∫ x in Ω, superExactShiftPow ε (-p) (u x) ∂volume := by
-          simp [Ω, integral_const_mul]
+  rw [← integral_const_mul]
+  have hi := superExactInv_shiftPow_integrableOn_ball hε hp.le hs hu
+  refine integral_mono_of_nonneg ?_ (hi.const_mul _) ?_
+  · filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
+    exact mul_nonneg (sq_nonneg _) (div_nonneg (sq_nonneg _)
+      (superExactInv_test_deriv_neg_pos hε hp (hu_pos x hx)).le)
+  · filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
+    simpa only [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using
+      superExactInv_boundTerm_pointwise hε hp hCη_nonneg hη_grad_bound (hu_pos x hx)
 
 omit [NeZero d] in
+@[deprecated_arg hη _hη (since := "2026-12-15")]
 theorem superExactFwd_boundTerm_bound_on_ball
     {u η : E → ℝ} {ε p s Cη : ℝ}
     (hε : 0 < ε) (hp : 0 < p) (hp1 : p < 1) (hs : 0 < s)
     (hu_pos : ∀ x ∈ Metric.ball (0 : E) s, 0 < u x)
     (hu : MemW1pWitness 2 u (Metric.ball (0 : E) s))
     (hpInt : IntegrableOn (fun x => |u x| ^ p) (Metric.ball (0 : E) s) volume)
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (_hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hCη_nonneg : 0 ≤ Cη)
     (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ Cη) :
     ∫ x in Metric.ball (0 : E) s,
@@ -1649,171 +1348,35 @@ theorem superExactFwd_boundTerm_bound_on_ball
             (-(deriv (superExactShiftReg ε (p - 1)) (u x)))) ∂volume ≤
       (Cη ^ 2 / (1 - p)) * ∫ x in Metric.ball (0 : E) s,
         superExactShiftPow ε p (u x) ∂volume := by
-  let Ω : Set E := Metric.ball (0 : E) s
-  have hpow_int :
-      IntegrableOn (fun x => superExactShiftPow ε p (u x)) Ω volume :=
-    superExactFwd_shiftPow_integrableOn_ball (u := u) (ε := ε) (p := p) (s := s)
-      hε hp hp1 hs hu_pos hu hpInt
-  have hlhs_aemeas :
-      AEMeasurable
-        (fun x => ‖fderiv ℝ η x‖ ^ 2 *
-          (|superExactShiftPow ε (p - 1) (u x)| ^ 2 /
-            (-(deriv (superExactShiftReg ε (p - 1)) (u x)))))
-        (volume.restrict Ω) := by
-    have hgrad_aemeas :
-        AEMeasurable (fun x => ‖fderiv ℝ η x‖) (volume.restrict Ω) := by
-      exact (hη.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).norm.aemeasurable
-    have hpow_aemeas :
-        AEMeasurable (fun x => superExactShiftPow ε (p - 1) (u x)) (volume.restrict Ω) := by
-      exact
-        superExactShiftPow_comp_aemeasurable
-          (Ω := Ω) (u := u) (ε := ε) (a := p - 1) hε hu
-    have hderiv_aemeas :
-        AEMeasurable
-          (fun x => deriv (superExactShiftReg ε (p - 1)) (u x))
-          (volume.restrict Ω) := by
-      have h1 : ContDiff ℝ 1 (superExactShiftReg ε (p - 1)) :=
-        (superExactShiftReg_contDiff (ε := ε) (a := p - 1) hε).of_le (by simp)
-      exact
-        h1.continuous_deriv_one.measurable.comp_aemeasurable
-          hu.memLp.aestronglyMeasurable.aemeasurable
-    exact
-      (hgrad_aemeas.pow aemeasurable_const).mul
-        ((hpow_aemeas.norm.pow aemeasurable_const).div (hderiv_aemeas.neg))
-  have hlhs_int :
-      Integrable
-        (fun x => ‖fderiv ℝ η x‖ ^ 2 *
-          (|superExactShiftPow ε (p - 1) (u x)| ^ 2 /
-            (-(deriv (superExactShiftReg ε (p - 1)) (u x)))))
-        (volume.restrict Ω) := by
-    refine Integrable.mono' (hpow_int.const_mul (Cη ^ 2 / (1 - p))) hlhs_aemeas.aestronglyMeasurable
-      ?_
-    filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
-    have hux : 0 < u x := hu_pos x hx
-    have hle :=
-      superExactFwd_boundTerm_pointwise
-        (u := u) (η := η) (ε := ε) (p := p) (Cη := Cη) (x := x)
-        hε hp hp1 hCη_nonneg hη_grad_bound hux
-    have hlhs_nonneg :
-        0 ≤ ‖fderiv ℝ η x‖ ^ 2 *
-          (|superExactShiftPow ε (p - 1) (u x)| ^ 2 /
-            (-(deriv (superExactShiftReg ε (p - 1)) (u x)))) := by
-      have hψd_pos :
-          0 < -(deriv (superExactShiftReg ε (p - 1)) (u x)) :=
-        superExactFwd_test_deriv_neg_pos (ε := ε) (p := p) hε hp hp1 hux
-      exact mul_nonneg (sq_nonneg _) (div_nonneg (sq_nonneg _) hψd_pos.le)
-    have hrhs_nonneg :
-        0 ≤ (Cη ^ 2 / (1 - p)) * superExactShiftPow ε p (u x) := by
-      exact mul_nonneg
-        (div_nonneg (sq_nonneg _) (by linarith : 0 ≤ 1 - p))
-        (superExactShiftPow_nonneg (ε := ε) (a := p) hε)
-    have hle_norm :
-        ‖‖fderiv ℝ η x‖ ^ 2 *
-            (|superExactShiftPow ε (p - 1) (u x)| ^ 2 /
-              (-(deriv (superExactShiftReg ε (p - 1)) (u x))))‖ ≤
-          (Cη ^ 2 / (1 - p)) * superExactShiftPow ε p (u x) := by
-      rw [Real.norm_of_nonneg hlhs_nonneg]
-      exact hle
-    exact hle_norm
-  have hmono :
-      ∫ x, ‖fderiv ℝ η x‖ ^ 2 *
-          (|superExactShiftPow ε (p - 1) (u x)| ^ 2 /
-            (-(deriv (superExactShiftReg ε (p - 1)) (u x))))
-          ∂(volume.restrict Ω) ≤
-        ∫ x, (Cη ^ 2 / (1 - p)) * superExactShiftPow ε p (u x)
-          ∂(volume.restrict Ω) := by
-    refine integral_mono_ae hlhs_int (hpow_int.const_mul (Cη ^ 2 / (1 - p))) ?_
-    filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
-    have hux : 0 < u x := hu_pos x hx
-    have hψd_pos :
-        0 < -(deriv (superExactShiftReg ε (p - 1)) (u x)) :=
-      superExactFwd_test_deriv_neg_pos (ε := ε) (p := p) hε hp hp1 hux
-    have hpow_nonneg :
-        0 ≤ superExactShiftPow ε (p - 1) (u x) :=
-      superExactShiftPow_nonneg (ε := ε) (a := p - 1) hε
-    simpa [abs_of_nonneg hpow_nonneg, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
-      using
-        (superExactFwd_boundTerm_pointwise
-          (u := u) (η := η) (ε := ε) (p := p) (Cη := Cη) (x := x)
-          hε hp hp1 hCη_nonneg hη_grad_bound hux)
-  calc
-    ∫ x in Ω, ‖fderiv ℝ η x‖ ^ 2 *
-        (|superExactShiftPow ε (p - 1) (u x)| ^ 2 /
-          (-(deriv (superExactShiftReg ε (p - 1)) (u x)))) ∂volume
-        = ∫ x, ‖fderiv ℝ η x‖ ^ 2 *
-            (|superExactShiftPow ε (p - 1) (u x)| ^ 2 /
-              (-(deriv (superExactShiftReg ε (p - 1)) (u x))))
-            ∂(volume.restrict Ω) := by
-            rfl
-    _ ≤ ∫ x, (Cη ^ 2 / (1 - p)) * superExactShiftPow ε p (u x)
-          ∂(volume.restrict Ω) := hmono
-    _ = (Cη ^ 2 / (1 - p)) * ∫ x in Ω, superExactShiftPow ε p (u x) ∂volume := by
-          simp [Ω, integral_const_mul]
+  rw [← integral_const_mul]
+  have hi := superExactFwd_shiftPow_integrableOn_ball hε hp hp1 hs hu_pos hu hpInt
+  refine integral_mono_of_nonneg ?_ (hi.const_mul _) ?_
+  · filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
+    exact mul_nonneg (sq_nonneg _) (div_nonneg (sq_nonneg _)
+      (superExactFwd_test_deriv_neg_pos hε hp hp1 (hu_pos x hx)).le)
+  · filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
+    exact superExactFwd_boundTerm_pointwise hε hp hp1 hCη_nonneg hη_grad_bound (hu_pos x hx)
 
 omit [NeZero d] in
+@[deprecated_arg hη _hη (since := "2026-12-15")]
 theorem superExactFwd_termB_bound_on_ball
     {u η : E → ℝ} {ε p s Cη : ℝ}
     (hε : 0 < ε) (hp : 0 < p) (hp1 : p < 1) (hs : 0 < s)
     (hu_pos : ∀ x ∈ Metric.ball (0 : E) s, 0 < u x)
     (hu : MemW1pWitness 2 u (Metric.ball (0 : E) s))
     (hpInt : IntegrableOn (fun x => |u x| ^ p) (Metric.ball (0 : E) s) volume)
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (_hη : ContDiff ℝ (⊤ : ℕ∞) η)
     (hCη_nonneg : 0 ≤ Cη)
     (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ Cη) :
     ∫ x in Metric.ball (0 : E) s, ‖fderiv ℝ η x‖ ^ 2 *
         (superExactShiftPow ε (p / 2) (u x)) ^ 2 ∂volume ≤
       Cη ^ 2 * ∫ x in Metric.ball (0 : E) s, superExactShiftPow ε p (u x) ∂volume := by
-  let Ω : Set E := Metric.ball (0 : E) s
-  have hpow_int :
-      IntegrableOn (fun x => superExactShiftPow ε p (u x)) Ω volume :=
-    superExactFwd_shiftPow_integrableOn_ball (u := u) (ε := ε) (p := p) (s := s)
-      hε hp hp1 hs hu_pos hu hpInt
-  have hlhs_int :
-      IntegrableOn
-        (fun x => ‖fderiv ℝ η x‖ ^ 2 * (superExactShiftPow ε (p / 2) (u x)) ^ 2)
-        Ω volume := by
-    refine Integrable.mono' (hpow_int.const_mul (Cη ^ 2)) ?_ ?_
-    · exact
-        (((hη.continuous_fderiv (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).norm.aemeasurable.pow
-          aemeasurable_const).mul
-          ((superExactShiftPow_comp_aemeasurable (Ω := Ω) (u := u) (ε := ε)
-            (a := p / 2) hε hu).pow aemeasurable_const)).aestronglyMeasurable
-    · filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
-      have hux : 0 < u x := hu_pos x hx
-      have hlhs_nonneg :
-          0 ≤ ‖fderiv ℝ η x‖ ^ 2 * (superExactShiftPow ε (p / 2) (u x)) ^ 2 := by
-        positivity
-      have hrhs_nonneg :
-          0 ≤ Cη ^ 2 * superExactShiftPow ε p (u x) := by
-        exact mul_nonneg (sq_nonneg _) (superExactShiftPow_nonneg (ε := ε) (a := p) hε)
-      have hle :=
-        superExactFwd_termB_pointwise (u := u) (η := η) (ε := ε) (p := p) (Cη := Cη)
-          (x := x) hε hCη_nonneg hη_grad_bound hux
-      rw [Real.norm_of_nonneg hlhs_nonneg]
-      exact hle
-  have hmono :
-      ∫ x in Ω, ‖fderiv ℝ η x‖ ^ 2 *
-          (superExactShiftPow ε (p / 2) (u x)) ^ 2 ∂volume ≤
-        ∫ x in Ω, Cη ^ 2 * superExactShiftPow ε p (u x) ∂volume := by
-    simpa [Ω] using
-      integral_mono_ae (by simpa [IntegrableOn] using hlhs_int)
-        (hpow_int.const_mul (Cη ^ 2)) (by
-          filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
-          have hux : 0 < u x := hu_pos x hx
-          exact superExactFwd_termB_pointwise
-            (u := u) (η := η) (ε := ε) (p := p) (Cη := Cη) (x := x)
-            hε hCη_nonneg hη_grad_bound hux)
-  have hbound :
-      ∫ x in Ω, ‖fderiv ℝ η x‖ ^ 2 *
-          (superExactShiftPow ε (p / 2) (u x)) ^ 2 ∂volume ≤
-        Cη ^ 2 * ∫ x in Ω, superExactShiftPow ε p (u x) ∂volume := by
-    calc
-      ∫ x in Ω, ‖fderiv ℝ η x‖ ^ 2 *
-          (superExactShiftPow ε (p / 2) (u x)) ^ 2 ∂volume
-          ≤ ∫ x in Ω, Cη ^ 2 * superExactShiftPow ε p (u x) ∂volume := hmono
-      _ = Cη ^ 2 * ∫ x in Ω, superExactShiftPow ε p (u x) ∂volume := by
-          rw [integral_const_mul]
-  simpa [Ω] using hbound
+  rw [← integral_const_mul]
+  have hi := superExactFwd_shiftPow_integrableOn_ball hε hp hp1 hs hu_pos hu hpInt
+  refine integral_mono_of_nonneg ?_ (hi.const_mul _) ?_
+  · exact ae_of_all _ fun x => mul_nonneg (sq_nonneg _) (sq_nonneg _)
+  · filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
+    exact superExactFwd_termB_pointwise hε hCη_nonneg hη_grad_bound (hu_pos x hx)
 
 omit [NeZero d] in
 theorem super_norm_fderiv_eq_norm_partials
@@ -1821,31 +1384,7 @@ theorem super_norm_fderiv_eq_norm_partials
     ‖fderiv ℝ f x‖ =
       ‖WithLp.toLp 2
         (fun i => (fderiv ℝ f x) (EuclideanSpace.single i 1))‖ := by
-  let v : E := (InnerProductSpace.toDual ℝ E).symm (fderiv ℝ f x)
-  have hv :
-      v = WithLp.toLp 2
-        (fun i => (fderiv ℝ f x) (EuclideanSpace.single i 1)) := by
-    have hv_map : (InnerProductSpace.toDual ℝ E) v = fderiv ℝ f x := by
-      simp [v]
-    ext i
-    calc
-      v i = inner ℝ v (EuclideanSpace.single i (1 : ℝ)) := by
-        simpa using
-          (EuclideanSpace.inner_single_right (i := i) (a := (1 : ℝ)) v).symm
-      _ = ((InnerProductSpace.toDual ℝ E) v) (EuclideanSpace.single i (1 : ℝ)) := by
-        rw [InnerProductSpace.toDual_apply_apply]
-      _ = (fderiv ℝ f x) (EuclideanSpace.single i (1 : ℝ)) := by
-        rw [hv_map]
-      _ = (WithLp.toLp 2
-            (fun j => (fderiv ℝ f x) (EuclideanSpace.single j 1))) i := by
-        rfl
-  calc
-    ‖fderiv ℝ f x‖ = ‖v‖ := by
-      change ‖fderiv ℝ f x‖ = ‖(InnerProductSpace.toDual ℝ E).symm (fderiv ℝ f x)‖
-      exact (((InnerProductSpace.toDual ℝ E).symm.norm_map (fderiv ℝ f x))).symm
-    _ = ‖WithLp.toLp 2
-        (fun i => (fderiv ℝ f x) (EuclideanSpace.single i 1))‖ := by
-          rw [hv]
+  rw [← norm_gradient_eq_norm_fderiv, gradient_eq_toLp_fderiv_single]
 
 lemma superExactPowerCutoffWitness_norm_sq_le
     {u η : E → ℝ} {ε a s Cη : ℝ}
@@ -1860,56 +1399,8 @@ lemma superExactPowerCutoffWitness_norm_sq_le
       (s := s) (Cη := Cη) hε ha hu1 hη hη_bound hη_grad_bound hη_sub_ball).weakGrad x‖ ^ 2 ≤
       2 * (η x ^ 2 * (deriv (superExactShiftReg ε a) (u x)) ^ 2 * ‖hu1.weakGrad x‖ ^ 2) +
       2 * (‖fderiv ℝ η x‖ ^ 2 * (superExactShiftPow ε a (u x)) ^ 2) := by
-  have hterm : ∀ i : Fin d,
-      (superExactPowerCutoffWitness (d := d) (u := u) (η := η) (ε := ε) (a := a)
-        (s := s) (Cη := Cη) hε ha hu1 hη hη_bound hη_grad_bound hη_sub_ball).weakGrad x i ^ 2 ≤
-      2 * (η x * deriv (superExactShiftReg ε a) (u x) * hu1.weakGrad x i) ^ 2 +
-      2 * ((fderiv ℝ η x) (EuclideanSpace.single i 1) *
-        superExactShiftPow ε a (u x)) ^ 2 := by
-    intro i
-    rw [superExactPowerCutoffWitness_grad (d := d) (u := u) (η := η) (ε := ε) (a := a)
-      (s := s) (Cη := Cη) hε ha hu1 hη hη_bound hη_grad_bound hη_sub_ball x i]
-    nlinarith [sq_nonneg
-      (η x * deriv (superExactShiftReg ε a) (u x) * hu1.weakGrad x i -
-        (fderiv ℝ η x) (EuclideanSpace.single i 1) * superExactShiftPow ε a (u x))]
-  rw [EuclideanSpace.norm_eq (𝕜 := ℝ),
-    Real.sq_sqrt (Finset.sum_nonneg fun i _ => by positivity)]
-  simp_rw [Real.norm_eq_abs, sq_abs]
-  rw [EuclideanSpace.norm_eq (𝕜 := ℝ) (hu1.weakGrad x),
-    Real.sq_sqrt (Finset.sum_nonneg fun i _ => by positivity)]
-  simp_rw [Real.norm_eq_abs, sq_abs]
-  rw [show ‖fderiv ℝ η x‖ ^ 2 = ∑ i : Fin d,
-      ((fderiv ℝ η x) (EuclideanSpace.single i 1)) ^ 2 by
-    rw [super_norm_fderiv_eq_norm_partials (d := d) (f := η) (x := x),
-      EuclideanSpace.norm_eq (𝕜 := ℝ),
-      Real.sq_sqrt (Finset.sum_nonneg fun i _ => by positivity)]
-    simp_rw [Real.norm_eq_abs, sq_abs]]
-  calc
-    ∑ i,
-        (superExactPowerCutoffWitness (d := d) (u := u) (η := η) (ε := ε) (a := a)
-          (s := s) (Cη := Cη) hε ha hu1 hη hη_bound hη_grad_bound hη_sub_ball).weakGrad x i ^ 2
-        ≤ ∑ i,
-            (2 * (η x * deriv (superExactShiftReg ε a) (u x) * hu1.weakGrad x i) ^ 2 +
-              2 * ((fderiv ℝ η x) (EuclideanSpace.single i 1) *
-                superExactShiftPow ε a (u x)) ^ 2) := by
-            exact Finset.sum_le_sum fun i _ => hterm i
-    _ =
-        2 * (η x ^ 2 * deriv (superExactShiftReg ε a) (u x) ^ 2 *
-          ∑ i, hu1.weakGrad x i ^ 2) +
-        2 * ((∑ i, ((fderiv ℝ η x) (EuclideanSpace.single i 1)) ^ 2) *
-          superExactShiftPow ε a (u x) ^ 2) := by
-          have hring : ∀ i : Fin d,
-              2 * (η x * deriv (superExactShiftReg ε a) (u x) * hu1.weakGrad x i) ^ 2 +
-                2 * ((fderiv ℝ η x) (EuclideanSpace.single i 1) *
-                  superExactShiftPow ε a (u x)) ^ 2 =
-              2 * (η x ^ 2 * deriv (superExactShiftReg ε a) (u x) ^ 2 *
-                (hu1.weakGrad x i ^ 2)) +
-                2 * (((fderiv ℝ η x) (EuclideanSpace.single i 1)) ^ 2 *
-                  superExactShiftPow ε a (u x) ^ 2) := by
-            intro i
-            ring
-          simp_rw [hring, Finset.sum_add_distrib, ← Finset.mul_sum]
-          simp [mul_comm, mul_left_comm, mul_assoc, ← Finset.mul_sum]
+  exact norm_sq_le_of_apply_eq_mul_add_fderiv
+    (superExactPowerCutoffWitness_grad hε ha hu1 hη hη_bound hη_grad_bound hη_sub_ball x)
 
 /-- Squaring a bound of the form `c ≤ a^(1/2) * b^(1/2)` gives `c² ≤ a * b`. -/
 theorem super_sq_le_of_le_rpow_half_mul {a b c : ℝ}

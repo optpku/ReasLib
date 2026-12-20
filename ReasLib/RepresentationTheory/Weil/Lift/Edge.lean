@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.Theta.JointHarmonicExists
 import ReasLib.RepresentationTheory.DiscreteSeries.Theta.LocalThetaCorrespondence
 import ReasLib.RepresentationTheory.Weil.DualPair.FourierCoefficient
@@ -58,7 +63,7 @@ def jointHarmonic {E n n' : Type} [Field E] [NumberField E] [Fintype n] [Fintype
   (epsilon (IsJointHarmonic (.std t s (γ w) (-γ' w)) (l' w) (-l w))).rename (w, ·)
 
 variable {γ γ' l l' Ω} {π π' Φ : _ → _} [Nonempty n] [Nonempty n']
-attribute [local simp] realConv rep_apply_apply realPairWeil pairHomInf realWeil_piTensor mul_assoc
+attribute [local simp] realConv MonoidHom.apply_apply_eq_mul realPairWeil pairHomInf realWeil_piTensor mul_assoc
   ContinuousMultilinearMap.map_smul_univ
 
 omit [WeilData E] in

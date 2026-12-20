@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.TensorContinuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricLowerBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
@@ -36,30 +43,8 @@ theorem tensor0SFamilyContinuousOnSet_of_chartRicciContOn
           (K ×ˢ Kc)) :
     tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 K
       (fun t x => metricRicciAt (I := I) (g t) x) := by
-  choose Kc hKcc hKcn hKcgood hKch using hric
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp (N := Kc) (hN := hKcn)
-  intro x₀ idx
-  have hmap : ContinuousOn (fun q : {t : ℝ // t ∈ K} × M => ((q.1 : ℝ), q.2))
-      {q : {t : ℝ // t ∈ K} × M | q.2 ∈ Kc x₀} :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
-  have hmaps : Set.MapsTo (fun q : {t : ℝ // t ∈ K} × M => ((q.1 : ℝ), q.2))
-      {q : {t : ℝ // t ∈ K} × M | q.2 ∈ Kc x₀}
-      (K ×ˢ Kc x₀) :=
-    fun q hq => ⟨q.1.2, hq⟩
-  refine (((hKch x₀ (idx 0) (idx 1)).comp hmap hmaps)).congr ?_
-  intro q hq
-  have hq' : q.2 ∈ chartLeviCivitaGoodSet (I := I) x₀ := hKcgood x₀ hq
-  have hvec : (fun k : Fin 2 => chartBasisVecFiber (I := I) x₀ (idx k) q.2) =
-      vec2 (chartBasisVecFiber (I := I) x₀ (idx 0) q.2)
-        (chartBasisVecFiber (I := I) x₀ (idx 1) q.2) := by
-    funext k
-    fin_cases k <;> rfl
-  change metricRicciAt (I := I) (g (q.1 : ℝ)) q.2
-      (fun k : Fin 2 => chartBasisVecFiber (I := I) x₀ (idx k) q.2)
-    = chartRicciTensor (I := I) (g (q.1 : ℝ)) x₀ (idx 0) (idx 1)
-        (extChartAt I x₀ q.2)
-  rw [hvec, metricRicciAt_apply_eq_ricciTensor]
-  exact ricciTensor_chartBasisVec_alpha_eq (I := I) (g (q.1 : ℝ)) x₀ (idx 0) (idx 1) hq'
+  choose N _ hN hgood h using hric
+  exact metricRicciAt_continuous_of_chart g N hN hgood h
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem tensor0SFamilyContinuousOnSet_of_chartRiemannContOn
@@ -77,30 +62,8 @@ theorem tensor0SFamilyContinuousOnSet_of_chartRiemannContOn
           (K ×ˢ Kc))) :
     tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 K
       (fun t x => metricRm04At (I := I) (g t) x) := by
-  choose Kc hKcc hKcn hKcgood hKch hKcg using hrm
-  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp (N := Kc) (hN := hKcn)
-  intro x₀ idx
-  have hsum : ContinuousOn
-      (fun q : ℝ × M =>
-        ∑ l : Fin (Module.finrank ℝ E),
-          chartRiemannTensor (I := I) (g q.1) x₀ (idx 2) (idx 0) (idx 1) l
-              (extChartAt I x₀ q.2) *
-            chartGramMatrix (I := I) (g q.1) x₀ q.2 (idx 3) l)
-      (K ×ˢ Kc x₀) := by
-    refine continuousOn_finsetSum _ (fun l _ => ?_)
-    exact (hKch x₀ (idx 2) (idx 0) (idx 1) l).mul (hKcg x₀ (idx 3) l)
-  have hmap : ContinuousOn (fun q : {t : ℝ // t ∈ K} × M => ((q.1 : ℝ), q.2))
-      {q : {t : ℝ // t ∈ K} × M | q.2 ∈ Kc x₀} :=
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
-  have hmaps : Set.MapsTo (fun q : {t : ℝ // t ∈ K} × M => ((q.1 : ℝ), q.2))
-      {q : {t : ℝ // t ∈ K} × M | q.2 ∈ Kc x₀}
-      (K ×ˢ Kc x₀) :=
-    fun q hq => ⟨q.1.2, hq⟩
-  refine ((hsum.comp hmap hmaps)).congr ?_
-  intro q hq
-  have hq' : q.2 ∈ chartLeviCivitaGoodSet (I := I) x₀ := hKcgood x₀ hq
-  simp only [Function.comp_apply]
-  exact rm04_coord_eq (I := I) (g (q.1 : ℝ)) x₀ idx hq'
+  choose N _ hN hgood hR hG using hrm
+  exact metricRm04At_continuous_of_chart g N hN hgood hR hG
 
 end DifferentialGeometry.Geometry.Curvature
 

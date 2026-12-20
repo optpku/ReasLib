@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -686,7 +687,7 @@ private theorem figure17_1_measurableSet_mem_of_le_generatedFiltration
   have hXj_meas : Measurable[generatedFiltrationSpace X n] (X j) := by
     refine Measurable.of_comap_le ?_
     exact le_iSup_of_le j <| le_iSup_of_le hjn le_rfl
-  simpa [Set.preimage, Set.mem_setOf_eq] using hXj_meas MeasurableSet.of_discrete
+  simpa [Set.preimage, Set.mem_ofPred_eq] using hXj_meas MeasurableSet.of_discrete
 
 /-- A countable union of real-null events is again real-null. -/
 private theorem figure17_1_measureReal_iUnion_null
@@ -750,7 +751,7 @@ private theorem figure17_1_transient_of_escapeEvent
     calc
       μ.real A = μ.real (A \ hitEvent) := by
         symm
-        exact measureReal_diff_null' (μ := μ) (s₁ := A) (s₂ := hitEvent) hA_hit_zero
+        exact MeasureTheory.measureReal_sdiff_null' (μ := μ) (s₁ := A) (s₂ := hitEvent) hA_hit_zero
       _ ≤ μ.real hitEventᶜ := by
         refine measureReal_mono ?_
         intro ω hω

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapMixed
 
 
@@ -288,15 +294,6 @@ private lemma exists_wkpNorm_chartCoeff_mul_le (α : M) {K : Set EuclN}
     exact hK₀ hΩ''_open hv_mem
 
 omit [FiniteDimensional ℝ E] [NeZero dimE] in
-lemma euclidPartial_contDiff {v : EuclN → ℝ} (hv : ContDiff ℝ ∞ v)
-    (l : Fin dimE) :
-    ContDiff ℝ ∞ (euclidPartial (E := E) l v) := by
-  have h := contDiff_partial_eta (d := dimE) (by simpa using hv) l
-  change ContDiff ℝ ∞
-    (fun x => fderiv ℝ v x (EuclideanSpace.single l (1 : ℝ)))
-  exact h
-
-omit [FiniteDimensional ℝ E] [NeZero dimE] in
 private lemma euclidPartial_eq_zero_of_notMem_tsupport {v : EuclN → ℝ}
     (l : Fin dimE) {y : EuclN} (hy : y ∉ tsupport v) :
     euclidPartial (E := E) l v y = 0 := by
@@ -437,7 +434,7 @@ private lemma exists_wkpNorm_chartCoeffSum_le (α : M) {K : Set EuclN}
       MemWkp (d := dimE) m 2 (fun y => c a y * v a y) Ω'' :=
     fun a ha => (hKa a ha (hv_smooth a ha) (hv_compact a ha) (hv_K a ha)
       hΩ''_open hΩ''_target).1
-  refine ⟨memWkp_finset_sum (d := dimE) hΩ''_open S _ h_term_mem, ?_⟩
+  refine ⟨MemWkp.finset_sum (d := dimE) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ''_open S _ h_term_mem, ?_⟩
   set D : ℝ≥0∞ := ∑ a ∈ S, iteratedWeakSobolevNorm (d := dimE) m 2 (v a) Ω'' with hD_def
   have h_term_le : ∀ a ∈ S,
       iteratedWeakSobolevNorm (d := dimE) m 2 (fun y => c a y * v a y) Ω'' ≤
@@ -448,7 +445,7 @@ private lemma exists_wkpNorm_chartCoeffSum_le (α : M) {K : Set EuclN}
     refine mul_le_mul_of_nonneg_left ?_ (zero_le)
     exact Finset.single_le_sum
       (f := fun b => iteratedWeakSobolevNorm (d := dimE) m 2 (v b) Ω'') (fun b _ => zero_le) ha
-  refine (wkpNorm_finset_sum_le (d := dimE) hΩ''_open S _ h_term_mem
+  refine (wkpNorm_sum_le_of_bounds (d := dimE) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ''_open S _ h_term_mem
     Ka (fun a ha => hKa_nn a ha) D h_term_le).trans ?_
   rw [hD_def]
 

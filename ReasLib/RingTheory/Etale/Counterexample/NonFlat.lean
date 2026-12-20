@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,8 +10,8 @@ module
 public import Mathlib.RingTheory.HahnSeries.Summable
 public import Mathlib.RingTheory.HahnSeries.Valuation
 public import Mathlib.RingTheory.Valuation.ValuationRing
-public import ReasLib.RingTheory.Ideal.Quotient.FormallyEtale
-public import ReasLib.RingTheory.LocalRing.ResidueField.NonFlat
+public import Mathlib.RingTheory.Etale.Basic
+public import Mathlib.RingTheory.RingHom.Flat
 
 /-!
 # A Hahn series valuation ring for the nonflat étale example

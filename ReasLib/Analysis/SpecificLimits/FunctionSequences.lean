@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -514,7 +515,7 @@ theorem not_continuousAt_zeroSpike :
       have hne : (1 : ℝ) / (Nat.succ n : ℝ) ≠ 0 := by
         exact one_div_ne_zero hne'
       unfold zeroSpike
-      exact if_neg hne
+      exact ite_eq_right hne
     refine (tendsto_congr h_eq).2 ?_
     simp
   have h_eq : zeroSpike 0 = (0 : ℝ) :=

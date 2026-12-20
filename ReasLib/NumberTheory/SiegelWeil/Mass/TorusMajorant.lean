@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Complex.Phase
 import ReasLib.NumberTheory.Adelic.Adeles.OneSidedPoisson
 import ReasLib.RingTheory.LatticeComplement
 import ReasLib.RepresentationTheory.Weil.Construction.FiniteVacuum
@@ -149,6 +155,8 @@ lemma integrable_prod_inv_one_add_log_sq [Fintype ι] :
     (@isAddLeftInvariant_eq_smul _ _ _ _ _ _ _ _ _ _ _ ⟨fun K h ↦ (map_apply c
     h.measurableSet).trans_lt (((h.prod isCompact_univ).image_auto e.uncurry
     (by simp [e, Units.isOpenEmbedding_val.continuous_iff]; fun_prop)).measure_lt_top.trans_le'
-    (measure_mono fun a h ↦ ⟨((‖a.1 ·‖.log), Circle.exp ∘ arg ∘ a), by simpa [e, Complex.exp_log,
-    ofReal_log]⟩))⟩ ⟨fun t ↦ ((c.measurePreserving _).of_semiconj (measurePreserving_mul_left _ (e t
+    (measure_mono fun a h ↦ ⟨((‖a.1 ·‖.log), unitPhase ∘ a), by
+      have ha (i) : a.1 i ≠ 0 := (Pi.isUnit_iff.mp a.isUnit i).ne_zero
+      simpa [e, exp_log_norm_mul_unitPhase (ha _)]⟩))⟩ ⟨fun t ↦ ((c.measurePreserving _).of_semiconj
+      (measurePreserving_mul_left _ (e t
     1)) (by simp_intro _ [funext_iff, e, Real.log_mul]) (by fun_prop)).2⟩).le).comp_measurable c

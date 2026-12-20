@@ -1,8 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceDerivatives
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.DifferenceJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MixedDerivativeBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
-
 
 noncomputable section
 
@@ -56,9 +61,7 @@ private theorem metric_tensor_jet_bound (G g : SmoothRiemannianMetric I M)
     (x : M) (s : ℕ) (B : ℝ) (hj : metricCovDerivNorm s g G x ≤ B) :
     Real.sqrt (normSq0S G x (2 + s)
       (iterCov G 2 (metricTensorField g) s x)) ≤ B := by
-  obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis G x
-  have hi := metricInverseInBasis_identity_of_orthonormal G b hb
-  rw [← metricCovDerivNorm_eq_iterCov g G s b hi]
+  rw [← metricCovDerivNorm_eq_iterCov g G s]
   exact hj
 
 theorem exists_pos_bound_reference_curvature_derivative_of_metric_jets

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/plby/HopfProblem
+-/
+
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Tactic.Linarith

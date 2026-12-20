@@ -2,11 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Flattening.InDimensions
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.FlatOver
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.Fpqc
+public import ReasLib.AlgebraicGeometry.Scheme.Etale.Neighborhood
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.ClosedPoint
+public import ReasLib.Topology.Specialization.Dimension
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberDimension.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Flattening.FreeAtGenericPoints
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension
 public import Mathlib.Topology.LocallyConstant.Basic

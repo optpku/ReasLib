@@ -1,3 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Evaluation
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Retag
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
@@ -6,41 +14,15 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Components.Ricci
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
-open DifferentialGeometry.TensorMetric
-  (covariantTensorInnerPointwise lowerAllUpperIndices lowerAllUpperIndices_apply
-    riemannianFiberNormSq riemannianFiberNormSq_eq_tensorInnerPointwise tensorInnerPointwise
-    tensorInnerPointwise_0s_eq_diag_sum_orthoFrame)
+open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
 set_option autoImplicit false
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter Topology Metric
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
-
-namespace DifferentialGeometry
-namespace Integral
-namespace L2
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def SmoothCcTensor.recast {g g' : SmoothRiemannianMetric I M} {r s : ℕ}
-    (T : SmoothCcTensor g r s) : SmoothCcTensor g' r s where
-  toSection := T.toSection
-  hasCompactSupport := T.hasCompactSupport
-
-@[simp] lemma SmoothCcTensor.recast_toSection
-    {g g' : SmoothRiemannianMetric I M} {r s : ℕ} (T : SmoothCcTensor g r s) :
-    (T.recast (g' := g')).toSection = T.toSection := rfl
-
-end L2
-end Integral
-end DifferentialGeometry
 
 namespace DifferentialGeometry.PDE.RicciFlow
 
@@ -61,71 +43,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lowerAllUpper_zero_unit
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
-    (W : SmoothCcTensor g 0 s) (w : Fin (0 + s) → E) :
-    lowerAllUpperIndices (I := I) (M := M) g 0 s x
-        (TensorRSSpace.toModel
-          (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)) w =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-        (unitZeroSec (I := I) (M := M) x)
-          (fun j : Fin s =>
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              (w (Fin.natAdd 0 j))) := by
-  let W0 : TensorRSSpace 0 s I x := W.toSection x
-  change lowerAllUpperIndices (I := I) (M := M) g 0 s x
-      (TensorRSSpace.toModel W0) w =
-    (TensorRSSpace.toCLM W0) (unitZeroSec (I := I) (M := M) x)
-      (fun j : Fin s =>
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-          (w (Fin.natAdd 0 j)))
-  rw [lowerAllUpperIndices_apply, separableFormAt_zero]
-  rw [show (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) =
-      Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) from rfl]
-  rw [← toModel_tensorRS_apply (I := I) (M := M) 0 s x W0
-    (unitZeroSec (I := I) (M := M) x)]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq0_eq_normSq0S
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M) (W : SmoothCcTensor g 0 s) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 s x (W.toSection x) =
-      normSq0S (I := I) g x s
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-          (unitZeroSec (I := I) (M := M) x)) := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g 0 s x
-    (W.toSection x)]
-  rw [show tensorInnerPointwise (I := I) (M := M) g 0 s x
-        (TensorRSSpace.toModel (W.toSection x)) (TensorRSSpace.toModel (W.toSection x)) =
-      covariantTensorInnerPointwise (I := I) (M := M) (0 + s) g x
-        (lowerAllUpperIndices (I := I) (M := M) g 0 s x
-          (TensorRSSpace.toModel (W.toSection x)))
-        (lowerAllUpperIndices (I := I) (M := M) g 0 s x
-          (TensorRSSpace.toModel (W.toSection x))) from rfl]
-  rw [tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) g x (0 + s)
-    basis hON _ _]
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON) _]
-  symm
-  refine Fintype.sum_equiv
-    (Equiv.arrowCongr (finCongr (Nat.zero_add s).symm) (Equiv.refl _)) _ _ ?_
-  intro slots
-  rw [component0S_apply]
-  rw [lowerAllUpper_zero_unit (I := I) g s x W]
-  rw [sq]
-  congr 1 <;>
-    (congr 1; funext a;
-     simp only [Equiv.arrowCongr_apply, Equiv.coe_refl, Function.comp_apply, id_eq];
-     rw [ContinuousLinearEquiv.symm_apply_apply];
-     congr 1;
-     apply Fin.ext;
-     simp)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem fibreNormSq_cross_le
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
     (hequiv : ∀ (x : M) (v : TangentSpace I x),
@@ -134,9 +51,9 @@ theorem fibreNormSq_cross_le
     (s : ℕ) (x : M) (T : SmoothCcTensor g₀ 0 s) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 s x (T.toSection x) ≤
       Λ ^ s * riemannianFiberNormSq (I := I) (M := M) gBase 0 s x
-        ((T.recast (g' := gBase)).toSection x) := by
-  rw [riemannianFiberNormSq0_eq_normSq0S (I := I) g₀ s x T,
-    riemannianFiberNormSq0_eq_normSq0S (I := I) gBase s x (T.recast (g' := gBase))]
+        ((SmoothCcTensor.retagEquiv _ gBase _ _ T).toSection x) := by
+  rw [TensorMetric.riemannianFiberNormSq_eq_normSq0S_unit,
+    TensorMetric.riemannianFiberNormSq_eq_normSq0S_unit]
   have h := (normSq0S_le_of_metric_equiv (I := I) gBase g₀ x s hΛ (hequiv x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T.toSection x)
       (unitZeroSec (I := I) (M := M) x))).2
@@ -171,7 +88,7 @@ theorem fibreMorrey_uniform
           ‖iteratedCovGrad (I := I) gBase 0 s j W‖ ^ 2)
     (hjet : ∀ (S : SmoothCcTensor g₀ 0 s),
       ∀ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-        ‖iteratedCovGrad (I := I) gBase 0 s j (S.recast (g' := gBase))‖ ≤
+        ‖iteratedCovGrad (I := I) gBase 0 s j (SmoothCcTensor.retagEquiv _ gBase _ _ S)‖ ≤
           Kjet * ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
             ‖iteratedCovGrad (I := I) g₀ 0 s i S‖)
     (T : SmoothCcTensor g₀ 0 s) (x : M) :
@@ -193,16 +110,16 @@ theorem fibreMorrey_uniform
       (f := fun i => ‖iteratedCovGrad (I := I) g₀ 0 s i T‖)
     simpa [hS_def, hQ_def] using h
   have hjet_sq : ∀ j ∈ Finset.range w,
-      ‖iteratedCovGrad (I := I) gBase 0 s j (T.recast (g' := gBase))‖ ^ 2 ≤
+      ‖iteratedCovGrad (I := I) gBase 0 s j (SmoothCcTensor.retagEquiv _ gBase _ _ T)‖ ^ 2 ≤
         Kjet ^ 2 * S ^ 2 := by
     intro j hj
     have h := hjet T j hj
     have h2 := pow_le_pow_left₀ (norm_nonneg _) h 2
-    calc ‖iteratedCovGrad (I := I) gBase 0 s j (T.recast (g' := gBase))‖ ^ 2
+    calc ‖iteratedCovGrad (I := I) gBase 0 s j (SmoothCcTensor.retagEquiv _ gBase _ _ T)‖ ^ 2
         ≤ (Kjet * S) ^ 2 := h2
       _ = Kjet ^ 2 * S ^ 2 := by ring
   have hjet_sum : (∑ j ∈ Finset.range w,
-      ‖iteratedCovGrad (I := I) gBase 0 s j (T.recast (g' := gBase))‖ ^ 2) ≤
+      ‖iteratedCovGrad (I := I) gBase 0 s j (SmoothCcTensor.retagEquiv _ gBase _ _ T)‖ ^ 2) ≤
       (w : ℝ) ^ 2 * Kjet ^ 2 * Q := by
     have hstep := Finset.sum_le_sum hjet_sq
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hstep
@@ -211,22 +128,22 @@ theorem fibreMorrey_uniform
       refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg w)
       exact mul_le_mul_of_nonneg_left hCS (sq_nonneg Kjet)
     calc (∑ j ∈ Finset.range w,
-        ‖iteratedCovGrad (I := I) gBase 0 s j (T.recast (g' := gBase))‖ ^ 2)
+        ‖iteratedCovGrad (I := I) gBase 0 s j (SmoothCcTensor.retagEquiv _ gBase _ _ T)‖ ^ 2)
         ≤ (w : ℝ) * (Kjet ^ 2 * S ^ 2) := hstep
       _ ≤ (w : ℝ) * (Kjet ^ 2 * ((w : ℝ) * Q)) := hmul
       _ = (w : ℝ) ^ 2 * Kjet ^ 2 * Q := by ring
   have hCb_sq_nn : (0 : ℝ) ≤ Cb ^ 2 := sq_nonneg Cb
   have hbase' :
       riemannianFiberNormSq (I := I) (M := M) gBase 0 s x
-          ((T.recast (g' := gBase)).toSection x) ≤
+          ((SmoothCcTensor.retagEquiv _ gBase _ _ T).toSection x) ≤
         Cb ^ 2 * ((w : ℝ) ^ 2 * Kjet ^ 2 * Q) :=
-    le_trans (hbase (T.recast (g' := gBase)) x)
+    le_trans (hbase (SmoothCcTensor.retagEquiv _ gBase _ _ T) x)
       (mul_le_mul_of_nonneg_left hjet_sum hCb_sq_nn)
   have hfib := fibreNormSq_cross_le (I := I) gBase g₀ hΛ hequiv s x T
   have hpow_nn : (0 : ℝ) ≤ Λ ^ s := pow_nonneg hΛ0 s
   calc riemannianFiberNormSq (I := I) (M := M) g₀ 0 s x (T.toSection x)
       ≤ Λ ^ s * riemannianFiberNormSq (I := I) (M := M) gBase 0 s x
-          ((T.recast (g' := gBase)).toSection x) := hfib
+          ((SmoothCcTensor.retagEquiv _ gBase _ _ T).toSection x) := hfib
     _ ≤ Λ ^ s * (Cb ^ 2 * ((w : ℝ) ^ 2 * Kjet ^ 2 * Q)) :=
         mul_le_mul_of_nonneg_left hbase' hpow_nn
     _ = morreyUniformConst Λ Cb Kjet (Module.finrank ℝ E) s ^ 2 * Q := by
@@ -263,7 +180,7 @@ theorem fibreMorrey_uniform_base
     (s : ℕ) {Kjet : ℝ}
     (hjet : ∀ (S : SmoothCcTensor g₀ 0 s),
       ∀ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-        ‖iteratedCovGrad (I := I) gBase 0 s j (S.recast (g' := gBase))‖ ≤
+        ‖iteratedCovGrad (I := I) gBase 0 s j (SmoothCcTensor.retagEquiv _ gBase _ _ S)‖ ≤
           Kjet * ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
             ‖iteratedCovGrad (I := I) g₀ 0 s i S‖)
     (T : SmoothCcTensor g₀ 0 s) (x : M) :

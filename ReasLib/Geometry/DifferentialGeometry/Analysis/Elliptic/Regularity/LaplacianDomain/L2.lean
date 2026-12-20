@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Defs
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
@@ -59,27 +65,26 @@ omit [I.Boundaryless] in
     smoothToLpLin (I := I) (M := M) g f = f.memLp_two.toLp f.toFun := rfl
 
 omit [I.Boundaryless] in
+private theorem smoothToLpLin_inner_eq_integral_mul
+    (g : SmoothRiemannianMetric I M) (f h : SmoothScalar g) :
+    ⟪smoothToLpLin (I := I) (M := M) g f, smoothToLpLin (I := I) (M := M) g h⟫_ℝ =
+      ∫ x, f.toFun x * h.toFun x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+  rw [MeasureTheory.L2.inner_def]
+  apply integral_congr_ae
+  filter_upwards [MemLp.coeFn_toLp (p := (2 : ℝ≥0∞))
+      (μ := riemannianVolumeMeasure (I := I) (M := M) g) f.memLp_two,
+    MemLp.coeFn_toLp (p := (2 : ℝ≥0∞))
+      (μ := riemannianVolumeMeasure (I := I) (M := M) g) h.memLp_two] with x hx₁ hx₂
+  rw [smoothToLpLin_apply, smoothToLpLin_apply, hx₁, hx₂, Real.inner_apply]
+
+omit [I.Boundaryless] in
 lemma SmoothScalar.norm_smoothToLp_sq {g : SmoothRiemannianMetric I M}
     (f : SmoothScalar g) :
     ‖smoothToLpLin (I := I) (M := M) g f‖ ^ 2 =
       ∫ x, f.toFun x * f.toFun x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  have h := real_inner_self_eq_norm_sq (smoothToLpLin (I := I) (M := M) g f)
-  rw [L2.inner_def (𝕜 := ℝ)] at h
-  have hae : (fun a : M =>
-        @inner ℝ _ _
-          ((smoothToLpLin (I := I) (M := M) g f : Lp ℝ 2 _) a)
-          ((smoothToLpLin (I := I) (M := M) g f : Lp ℝ 2 _) a)) =ᵐ[
-        riemannianVolumeMeasure (I := I) (M := M) g]
-      (fun a : M => f.toFun a * f.toFun a) := by
-    have hae_coe : (smoothToLpLin (I := I) (M := M) g f : Lp ℝ 2 _) =ᵐ[
-        riemannianVolumeMeasure (I := I) (M := M) g] f.toFun :=
-      MemLp.coeFn_toLp f.memLp_two
-    filter_upwards [hae_coe] with a hae_a
-    rw [hae_a]
-    rfl
-  rw [integral_congr_ae hae] at h
-  exact h.symm
+  rw [← real_inner_self_eq_norm_sq, smoothToLpLin_inner_eq_integral_mul]
 
 lemma SmoothScalar.norm_sq_eq_inner_self {g : SmoothRiemannianMetric I M}
     (f : SmoothScalar g) :
@@ -125,6 +130,12 @@ noncomputable def smoothToLp (g : SmoothRiemannianMetric I M) :
     smoothToLp (I := I) (M := M) g f =
       f.memLp_two.toLp f.toFun := rfl
 
+theorem smoothToLp_inner_eq_integral_mul
+    (g : SmoothRiemannianMetric I M) (f h : SmoothScalar g) :
+    ⟪smoothToLp g f, smoothToLp g h⟫_ℝ =
+      ∫ x, f.toFun x * h.toFun x ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
+  smoothToLpLin_inner_eq_integral_mul g f h
+
 theorem smoothToLp_injective (g : SmoothRiemannianMetric I M) :
     Function.Injective (smoothToLp (I := I) (M := M) g) := by
   intro f h hfh
@@ -148,22 +159,6 @@ theorem smoothToLp_injective (g : SmoothRiemannianMetric I M) :
     (riemannianVolumeMeasure (I := I) (M := M) g)
     f.smooth.continuous h.smooth.continuous).mp hfun_ae) x
 
-private lemma denseRange_toComplL_smoothScalar (g : SmoothRiemannianMetric I M) :
-    DenseRange (UniformSpace.Completion.toComplL : SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-private lemma isUniformInducing_toComplL_smoothScalar
-    (g : SmoothRiemannianMetric I M) :
-    IsUniformInducing
-      (UniformSpace.Completion.toComplL : SmoothScalar g →L[ℝ] H1Compl g) := by
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.isUniformInducing_coe (SmoothScalar g)
-
 noncomputable def H1ComplToLp (g : SmoothRiemannianMetric I M) :
     H1Compl g →L[ℝ] Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
   ContinuousLinearMap.extend (smoothToLp (I := I) (M := M) g)
@@ -174,11 +169,8 @@ lemma H1ComplToLp_smoothToH1Compl (g : SmoothRiemannianMetric I M)
     H1ComplToLp (I := I) (M := M) g
         (smoothToH1Compl (I := I) (M := M) g f) =
       smoothToLp (I := I) (M := M) g f := by
-  unfold H1ComplToLp
-  exact ContinuousLinearMap.extend_eq (smoothToLp (I := I) (M := M) g)
-    (e := UniformSpace.Completion.toComplL)
-    (denseRange_toComplL_smoothScalar (I := I) (M := M) g)
-    (isUniformInducing_toComplL_smoothScalar (I := I) (M := M) g) f
+  rw [H1ComplToLp, ContinuousLinearMap.extend_completionToComplL]
+  exact (smoothToLp g).fromCompletion_apply_coe f
 
 end Laplacian
 end Analysis

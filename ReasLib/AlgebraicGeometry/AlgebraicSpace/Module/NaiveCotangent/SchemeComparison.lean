@@ -2,15 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Derived.RestrictToScheme.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.NaiveCotangent
+public import Mathlib.RingTheory.FreeRing
+public import Mathlib.CategoryTheory.Sites.Point.Map
+public import ReasLib.Algebra.Category.CommRing.Sheaf.Internal
+public import ReasLib.Algebra.Category.Ring.Sheaf.LocalHom
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.NaiveCotangent
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.NaiveCotangent.Functoriality
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Linearity
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
 
 /-!
 # Naive cotangent comparison for represented algebraic spaces
@@ -22,7 +26,6 @@ complexes. Its localization is an isomorphism in the derived category of module 
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
-open AlgebraicGeometry.AlgebraicSpace.Hom
 open AlgebraicGeometry.AlgebraicSpace.DerivedQCoh
 open CategoryTheory.Sheaf CategoryTheory.Sheaf.InternalCommRing
 open Algebra Algebra.Extension Algebra.Generators Opposite MvPolynomial

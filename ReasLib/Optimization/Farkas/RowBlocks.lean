@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -383,7 +385,7 @@ private lemma weakEq_augmented_feasible_iff
       have hneg : dotProduct (-a i) x ≤ -α i := by
         have hsecond := hx (Fin.natAdd m i)
         rw [Fin.append_right, Fin.append_right] at hsecond
-        simpa only [if_pos hi] using hsecond
+        simpa only [ite_eq_left hi] using hsecond
       exact dotProduct_eq_of_le_of_neg_le a α hle hneg
   · rintro ⟨x, hxI, hxE⟩
     refine ⟨x, ?_⟩

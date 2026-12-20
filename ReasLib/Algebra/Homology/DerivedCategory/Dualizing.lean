@@ -2,15 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Algebra.Homology.DerivedCategory.InjectiveAmplitude
-public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Model.RHom.Closed
-public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Model.RHom.Closed.Bifunctor
+public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Model
+public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Closed
+public import ReasLib.CategoryTheory.Monoidal.Closed.PullbackComparison.Natural
 public import ReasLib.Algebra.Homology.DerivedCategory.InternalHom.Model.RHom.Unit
-public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.RHom
 public import ReasLib.CategoryTheory.Monoidal.Closed.Functoriality
 public import Mathlib.RingTheory.Noetherian.Defs
 

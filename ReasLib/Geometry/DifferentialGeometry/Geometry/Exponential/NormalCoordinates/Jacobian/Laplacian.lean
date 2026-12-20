@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Jacobian.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Smoothness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Hessian.Scalar
@@ -125,9 +131,7 @@ theorem laplacian_normalJacobian_inv_sqrt_centre
       (fun q => (Real.sqrt (normalJacobian g p (normalChartAt g p q)))⁻¹) p =
       (1 / 6 : ℝ) * Curvature.metricScalarAt g p := by
   classical
-  obtain ⟨F, hF, hFf⟩ := exists_contMDiff_eventuallyEq_of_contMDiffOn
-    (normalChart_ball_preimage_isOpen g p) (normalChart_ball_preimage_mem g p)
-    (contMDiffOn_normalJacobian_inv_sqrt g p)
+  obtain ⟨F, hF, hFf⟩ := (contMDiffOn_normalJacobian_inv_sqrt g p).exists_contMDiff_eventuallyEq (normalChart_ball_preimage_isOpen g p) (normalChart_ball_preimage_mem g p)
   have hLap := Operator.laplacian_congr_of_eventuallyEq (LeviCivita g) g
     hF.contMDiffAt (contMDiffAt_normalJacobian_inv_sqrt_centre g p) hFf
   have hHess : abstractHessian g F p = (1 / 6 : ℝ) • Curvature.ricciTensor g p :=

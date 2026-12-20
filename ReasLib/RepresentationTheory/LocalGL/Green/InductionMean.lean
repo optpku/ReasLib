@@ -1,8 +1,15 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.LocalGL.Green.MackeyFormula
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 set_option pp.unicode.fun true
+scoped[Hall] attribute [simp↓ low] finsum_eq_sum_of_fintype
+open scoped Hall
 
 /-! Part of: Green's characters of GL_n(F_q) and the parabolic-induction ring (known result; see
 ReasLib.RepresentationTheory.LocalGL.Green.LabelDegree).

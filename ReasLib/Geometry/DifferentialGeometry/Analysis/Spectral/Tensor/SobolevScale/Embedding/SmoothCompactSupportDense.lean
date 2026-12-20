@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCore
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.SpectralSeriesSecondOrderSobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
@@ -27,22 +34,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
-noncomputable def ccToHsLin
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ) :
-    SmoothCcTensor g 0 s →ₗ[ℝ] TensorHs (I := I) (M := M) g 0 s σ where
-  toFun := ccTensorToHs (I := I) (M := M) g s σ
-  map_add' := ccTensorToHs_add (I := I) (M := M) g s σ
-  map_smul' := ccTensorToHs_smul (I := I) (M := M) g s σ
-
-
-@[simp] theorem ccToHsLin_apply
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
-    (S : SmoothCcTensor g 0 s) :
-    ccToHsLin (I := I) (M := M) g s σ S =
-      ccTensorToHs (I := I) (M := M) g s σ S :=
-  rfl
-
 theorem ccToHsLin_repr
     (g : SmoothRiemannianMetric I M) (s : ℕ) {σ : ℝ} (hσ : 0 ≤ σ)
     (v : TensorHs (I := I) (M := M) g 0 s σ)
@@ -55,35 +46,6 @@ theorem ccToHsLin_repr
   rw [SmoothCcTensor.toL2_apply,
     tensorHsSmoothRepr_toL2 (I := I) (M := M) hσ v hv,
     tensorHsToL2_tensorL2Coeff (I := I) (M := M) hσ]
-
-theorem ccToHs_eigen
-    (g : SmoothRiemannianMetric I M) (s : ℕ) {σ : ℝ} (hσ : 0 ≤ σ)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
-      (I := I) (M := M) g 0 s) :
-    ccTensorToHs (I := I) (M := M) g s σ
-        (eigenvectorSmooth (I := I) (M := M) g 0 s i) =
-      tensorHsBasisVec (I := I) (M := M)
-        (g := g) (r := 0) (s := s) σ i := by
-  classical
-  let v := tensorHsBasisVec (I := I) (M := M)
-    (g := g) (r := 0) (s := s) σ i
-  have hv : (Function.support v.coeff).Finite := by
-    refine Set.finite_singleton i |>.subset ?_
-    intro j hj
-    by_cases hji : j = i
-    · simp [hji]
-    · exact False.elim ((Function.mem_support.mp hj) (by simp [v, hji]))
-  have hfin : hv.toFinset = {i} := by
-    ext j
-    simp only [Set.Finite.mem_toFinset,
-      Function.mem_support, v, tensorHsBasisVec_coeff, ne_eq]
-    by_cases hji : j = i <;> simp [hji]
-  have hre : tensorHsSmoothRepr (I := I) (M := M) v hv =
-      eigenvectorSmooth (I := I) (M := M) g 0 s i := by
-    rw [tensorHsSmoothRepr_eq (I := I) (M := M) v hv, hfin]
-    simp [v]
-  rw [← hre, ← ccToHsLin_apply]
-  exact ccToHsLin_repr (I := I) (M := M) g s hσ v hv
 
 theorem ccToHsLin_dense
     (g : SmoothRiemannianMetric I M) (s : ℕ) {σ : ℝ} (hσ : 0 ≤ σ) :

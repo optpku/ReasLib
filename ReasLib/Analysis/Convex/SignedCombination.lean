@@ -2,6 +2,7 @@
 Copyright (c) 2024 Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Chenyi Li
+Project repository: https://github.com/optpku/ReasLib
 -/
 module
 public import Mathlib.Basic.Real.Basic

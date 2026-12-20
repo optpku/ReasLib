@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Tensor.LinearAlgebra.BlockKernelGraph
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
@@ -79,9 +85,9 @@ theorem exists_smooth_constant_rank_kernel_coordinates
     exact contMDiffAt_const.mul ((hA b a).contMDiffAt (hs.mem_nhds hx))
   have hDsm (x : X) (hx : x ∈ s) :
       ContMDiffAt I 𝓘(ℝ, Fin r → Fin r → ℝ) ∞ (fun y i j => D y i j) x := by
-    apply contMDiffAt_pi_space.2
+    apply contMDiffAt_pi_module_iff.2
     intro i
-    apply contMDiffAt_pi_space.2
+    apply contMDiffAt_pi_module_iff.2
     intro j
     exact hNsm x hx (Sum.inl i) (Sum.inl j)
   have hdet₀ : (D x₀).det ≠ 0 := by
@@ -127,7 +133,7 @@ theorem exists_smooth_constant_rank_kernel_coordinates
     have hBentry (i : Fin r) (j : Fin (d - r)) :
         ContMDiffWithinAt I 𝓘(ℝ, ℝ) ∞ (fun y => B y i j) W x :=
       (hNsm x (hW x hx).1 (Sum.inl i) (Sum.inr j)).contMDiffWithinAt
-    apply contMDiffWithinAt_pi_space.2
+    apply contMDiffWithinAt_pi_module_iff.2
     intro i
     change ContMDiffWithinAt I 𝓘(ℝ, ℝ) ∞
       (fun y => ∑ j, U i j * (blockKernelGraph (D y) (B y) v) (e j)) W x

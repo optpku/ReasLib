@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.NormEquivalence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
@@ -111,10 +117,8 @@ theorem tensorFiberNorm_sq_le_chartCenterComponents
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (T : SmoothCcTensor g r s) (x : M) :
     ‖T.toSection x‖ ^ 2 ≤
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.midxPairCard
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartBasisEnergy
           (E := E) r s *
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartBasisNormConstant
-          (E := E) r s) ^ 2 *
         ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
           ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
             (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponentRaw
@@ -137,7 +141,7 @@ theorem tensorFiberNorm_sq_le_chartCenterComponents
     exact DifferentialGeometry.Analysis.Sobolev.HebeyBlock.triv_eq_toModel_at_chartCenter
       (I := I) r s x (T.toSection x)
   have h_alg :=
-    Analysis.Parabolic.TensorSpectral.tensorRSModel_norm_sq_le_sum_projection_sq
+    Analysis.Parabolic.TensorSpectral.tensorRSModel_norm_sq_le_basisEnergy
       (E := E) r s Tmod
   rw [h_norm_eq]
   refine h_alg.trans_eq ?_

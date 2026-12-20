@@ -2,12 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Pullback
+public import ReasLib.CategoryTheory.Monoidal.Picard
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
 public import ReasLib.RingTheory.Depth
 public import Mathlib.RingTheory.AdicCompletion.LocalRing
 

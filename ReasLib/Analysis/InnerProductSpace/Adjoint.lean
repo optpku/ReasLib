@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -44,24 +45,6 @@ variable {H : Type u} {K : Type v}
 variable [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 variable [NormedAddCommGroup K] [InnerProductSpace ℝ K] [CompleteSpace K]
 
-/-- The operator norm is the square root of the norm of the Gram operator `T†T`. -/
-theorem norm_eq_sqrt_norm_adjoint_comp_self (T : H →L[ℝ] K) :
-    ‖T‖ = Real.sqrt ‖T† ∘L T‖ := by
-  calc
-    ‖T‖ = Real.sqrt (‖T‖ ^ 2) := by rw [Real.sqrt_sq (norm_nonneg _)]
-    _ = Real.sqrt ‖T† ∘L T‖ := by rw [sq, T.norm_adjoint_comp_self]
-
-/-- The closures of the ranges of `TT†` and `T` coincide. -/
-theorem topologicalClosure_range_self_comp_adjoint (T : H →L[ℝ] K) :
-    (T ∘L T†).range.topologicalClosure = T.range.topologicalClosure := by
-  calc
-    (T ∘L T†).range.topologicalClosure = ((T ∘L T†).rangeᗮ)ᗮ := by
-      rw [Submodule.orthogonal_orthogonal_eq_closure]
-    _ = ((T ∘L T†)†.ker)ᗮ := by rw [(T ∘L T†).orthogonal_range]
-    _ = ((T ∘L T†).ker)ᗮ := by rw [adjoint_comp, adjoint_adjoint]
-    _ = (T†.ker)ᗮ := by rw [T.ker_self_comp_adjoint]
-    _ = T.range.topologicalClosure := by
-      rw [T†.orthogonal_ker, adjoint_adjoint]
 
 /-- In the Hilbert direct sum `H ⊕ K`, the orthogonal complement of the graph of `T`
 is the kernel of the canonical graph map `fst + T† ∘ snd`. -/
@@ -104,6 +87,47 @@ section RCLike
 variable {𝕜 : Type w} {H : Type u} {K : Type v} [RCLike 𝕜]
 variable [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 variable [NormedAddCommGroup K] [InnerProductSpace 𝕜 K] [CompleteSpace K]
+
+/-- The operator norm is the square root of the norm of the Gram operator `T†T`. -/
+theorem norm_eq_sqrt_norm_adjoint_comp_self (T : H →L[𝕜] K) :
+    ‖T‖ = Real.sqrt ‖T† ∘L T‖ := by
+  calc
+    ‖T‖ = Real.sqrt (‖T‖ ^ 2) := by rw [Real.sqrt_sq (norm_nonneg _)]
+    _ = Real.sqrt ‖T† ∘L T‖ := by rw [sq, T.norm_adjoint_comp_self]
+
+/-- The closures of the ranges of `TT†` and `T` coincide. -/
+theorem topologicalClosure_range_self_comp_adjoint (T : H →L[𝕜] K) :
+    (T ∘L T†).range.topologicalClosure = T.range.topologicalClosure := by
+  calc
+    (T ∘L T†).range.topologicalClosure = ((T ∘L T†).rangeᗮ)ᗮ := by
+      rw [Submodule.orthogonal_orthogonal_eq_closure]
+    _ = ((T ∘L T†)†.ker)ᗮ := by rw [(T ∘L T†).orthogonal_range]
+    _ = ((T ∘L T†).ker)ᗮ := by rw [adjoint_comp, adjoint_adjoint]
+    _ = (T†.ker)ᗮ := by rw [T.ker_self_comp_adjoint]
+    _ = T.range.topologicalClosure := by
+      rw [T†.orthogonal_ker, adjoint_adjoint]
+/-- A bounded operator has dense range exactly when its adjoint is injective. -/
+theorem denseRange_iff_adjoint_injective (J : H →L[𝕜] K) :
+    DenseRange J ↔ Function.Injective J.adjoint := by
+  change Dense (J.range : Set K) ↔ _
+  rw [Submodule.dense_iff_topologicalClosure_eq_top, Submodule.topologicalClosure_eq_top_iff,
+    orthogonal_range]
+  exact LinearMap.ker_eq_bot
+
+theorem denseRange_adjoint_iff (J : H →L[𝕜] K) :
+    DenseRange J.adjoint ↔ Function.Injective J := by
+  rw [denseRange_iff_adjoint_injective, adjoint_adjoint]
+
+theorem denseRange_self_comp_adjoint_iff (J : H →L[𝕜] K) :
+    DenseRange (J.comp J.adjoint) ↔ DenseRange J := by
+  change Dense ((J.comp J.adjoint).range : Set K) ↔ Dense (J.range : Set K)
+  rw [Submodule.dense_iff_topologicalClosure_eq_top, Submodule.dense_iff_topologicalClosure_eq_top,
+    topologicalClosure_range_self_comp_adjoint]
+
+theorem denseRange_adjoint_comp_self {J : H →L[𝕜] K} (hJ : Function.Injective J) :
+    DenseRange (J.adjoint.comp J) := by
+  simpa only [adjoint_adjoint] using
+    J.adjoint.denseRange_self_comp_adjoint_iff.mpr (J.denseRange_adjoint_iff.mpr hJ)
 
 /-- If `A` is bounded below by the positive modulus `γ`, its adjoint is bounded below by
 the same modulus on the range of `A`. The estimate follows from Cauchy–Schwarz. -/

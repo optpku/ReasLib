@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -158,7 +163,7 @@ private lemma polarIndicatorSubgradient_iff_mem_polar_orthogonal
     have hp : dotProductEquiv ℝ (Fin n) p ∈ polar_cone (K : Set (Fin n → ℝ)) ↔
         p ∈ euclideanPolarCone (K : Set (Fin n → ℝ)) := by
       rw [mem_polar_cone]
-      simp only [euclideanPolarCone, Set.mem_setOf_eq]
+      simp only [euclideanPolarCone, Set.mem_ofPred_eq]
       constructor <;> intro hz z hzk
       · have h := hz z hzk
         change dotProduct p z ≤ 0 at h

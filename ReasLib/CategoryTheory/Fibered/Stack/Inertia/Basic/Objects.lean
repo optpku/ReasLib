@@ -2,16 +2,31 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Maps
-import ReasLib.CategoryTheory.Fibered.Inertia.Cartesian.Stable.Relative.Maps
-public import ReasLib.CategoryTheory.Fibered.Inertia.Projection.Objects.Construction
-public import ReasLib.CategoryTheory.Fibered.Stack.InSetoids
-public import ReasLib.CategoryTheory.Fibered.Stack.Over
-public import ReasLib.CategoryTheory.Fibered.Stack.Prestack
+import ReasLib.CategoryTheory.Fibered.Inertia.Functoriality.Map.Construction
+public import ReasLib.CategoryTheory.Fibered.Inertia.DiagonalComparison.Comparison.Construction.Basic
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Cospan.Basic.Core
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Comparison
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Projection
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.TwoCell
+import ReasLib.CategoryTheory.Fibered.BasedCategory.Pseudofunctor
+public import ReasLib.CategoryTheory.Fibered.Inertia.Based.Construction
+public import Mathlib.CategoryTheory.Sites.Descent.IsStack
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.CategoryTheory.Fibered.InSetoids.Basic
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Bicategory
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Fibers
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Elements
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Over
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.Reindex
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Iso
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

@@ -1,7 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonReduction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
@@ -39,12 +49,12 @@ theorem diskArea_le_of_minimizingSmoothDisk_of_density
     (u : SmoothDisk (I := I) (Q := Q))
     (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = γ theta) →
-        diskArea g u.map ≤ diskArea g v.map)
-    (hdensity : ∀ v : DiskCompetitor g γ.toContinuousLoop,
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map)
+    (hdensity : ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop,
       ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
         (∀ j theta, (w j).map (diskBoundary theta) = γ theta) ∧
-          Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map))) :
-    ∀ v : DiskCompetitor g γ.toContinuousLoop, diskArea g u.map ≤ diskArea g v.1.map := by
+          Tendsto (fun j => Geometry.riemannianDiskArea g (w j).map) atTop (𝓝 (Geometry.riemannianDiskArea g v.1.map))) :
+    ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop, Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.1.map := by
   intro v
   obtain ⟨w, htracew, hlim⟩ := hdensity v
   exact ge_of_tendsto' hlim (fun j => hmin (w j) (htracew j))
@@ -56,18 +66,19 @@ theorem diskArea_eq_leastArea_of_minimizingDiskCompetitor
     (hctr : ContinuousMap.Nullhomotopic γ.toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (σ : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = γ (σ.map theta))
-    (hmin : ∀ v : DiskCompetitor g γ.toContinuousLoop,
-      diskArea g u.map ≤ diskArea g v.1.map) :
-    diskArea g u.map = leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+    (hmin : ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop,
+      Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.1.map) :
+    Geometry.riemannianDiskArea g u.map = Geometry.leastSpanningArea g γ.toContinuousLoop := by
   apply le_antisymm
   · apply le_csInf (competitorAreas_nonempty g γ.toContinuousLoop hctr (γ.isLipschitz g))
-    rintro _ ⟨v, rfl⟩
+    intro a ha
+    obtain ⟨v, rfl⟩ := (Geometry.mem_spanningDiskAreas_iff _ _).mp ha
     exact hmin v
   · obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g
     have htracelip : ∀ theta, ulip.map (diskBoundary theta) = γ (σ.map theta) := by
       simpa only [hulip] using htrace
     obtain ⟨v, hv⟩ := zero_area_trace_annulus g γ hγ σ ulip htracelip
-    have hle := leastArea_le_competitor g γ.toContinuousLoop hctr (γ.isLipschitz g) v
+    have hle := Geometry.DiskCompetitor.leastSpanningArea_le v
     simpa only [hv, hulip] using hle
 
 omit hSigma in
@@ -77,10 +88,10 @@ theorem exists_diskCompetitor_diskArea_eq_leastArea_of_minimizingDiskCompetitor
     (hctr : ContinuousMap.Nullhomotopic γ.toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (σ : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = γ (σ.map theta))
-    (hmin : ∀ v : DiskCompetitor g γ.toContinuousLoop,
-      diskArea g u.map ≤ diskArea g v.1.map) :
-    ∃ w : DiskCompetitor g γ.toContinuousLoop,
-      diskArea g w.1.map = leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) := by
+    (hmin : ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop,
+      Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.1.map) :
+    ∃ w : Geometry.DiskCompetitor g γ.toContinuousLoop,
+      Geometry.riemannianDiskArea g w.1.map = Geometry.leastSpanningArea g γ.toContinuousLoop := by
   have hA := diskArea_eq_leastArea_of_minimizingDiskCompetitor g γ hγ hctr u σ htrace hmin
   obtain ⟨ulip, hulip⟩ := u.exists_lipschitz g
   have htracelip : ∀ theta, ulip.map (diskBoundary theta) = γ (σ.map theta) := by
@@ -97,22 +108,22 @@ theorem diskArea_eq_leastArea_of_minimizingSmoothDisk_of_density
     (htrace : ∀ theta, u.map (diskBoundary theta) = γ (σ.map theta))
     (hmin : ∀ v : SmoothDisk (I := I) (Q := Q),
       (∀ theta, v.map (diskBoundary theta) = γ theta) →
-        diskArea g u.map ≤ diskArea g v.map)
-    (hdensity : ∀ v : DiskCompetitor g γ.toContinuousLoop,
+        Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g v.map)
+    (hdensity : ∀ v : Geometry.DiskCompetitor g γ.toContinuousLoop,
       ∃ w : ℕ → SmoothDisk (I := I) (Q := Q),
         (∀ j theta, (w j).map (diskBoundary theta) = γ theta) ∧
-          Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map))) :
-    diskArea g u.map = leastArea g γ.toContinuousLoop hctr (γ.isLipschitz g) :=
+          Tendsto (fun j => Geometry.riemannianDiskArea g (w j).map) atTop (𝓝 (Geometry.riemannianDiskArea g v.1.map))) :
+    Geometry.riemannianDiskArea g u.map = Geometry.leastSpanningArea g γ.toContinuousLoop :=
   diskArea_eq_leastArea_of_minimizingDiskCompetitor g γ hγ hctr u σ htrace
     (diskArea_le_of_minimizingSmoothDisk_of_density g γ u hmin hdensity)
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
 theorem diskArea_const_le_diskCompetitor (g : SmoothRiemannianMetric I Q) (q : Q)
-    (v : DiskCompetitor g (DifferentialGeometry.Topology.FreeLoop.constants q)) :
-    diskArea g (⇑(SmoothDisk.const (I := I) (Q := Q) q).map) ≤ diskArea g v.1.map := by
-  rw [show (⇑(SmoothDisk.const (I := I) (Q := Q) q).map : Disk → Q) = (fun _ : Disk => q)
-    from rfl, diskArea_const]
-  exact diskArea_nonneg g v.1.map
+    (v : Geometry.DiskCompetitor g (DifferentialGeometry.Topology.FreeLoop.constants q)) :
+    Geometry.riemannianDiskArea g (⇑(SmoothDisk.const (I := I) (Q := Q) q).map) ≤ Geometry.riemannianDiskArea g v.1.map := by
+  rw [show (⇑(SmoothDisk.const (I := I) (Q := Q) q).map : closedDisk → Q) = (fun _ : closedDisk => q)
+    from rfl, Geometry.riemannianDiskArea_const]
+  exact Geometry.riemannianDiskArea_nonneg g v.1.map
 
 variable {D : RealTimeInterval} {a b : ℝ}
 
@@ -126,10 +137,10 @@ theorem transportedArea_at_base_eq_loopFamilyLeastArea_of_minimizingDiskCompetit
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) =
       (gamma t₀).toContinuousLoop (sigma.map theta))
-    (hmin : ∀ v : DiskCompetitor (W.family.metric t₀) (gamma t₀).toContinuousLoop,
-      diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.1.map)
+    (hmin : ∀ v : Geometry.DiskCompetitor (W.family.metric t₀) (gamma t₀).toContinuousLoop,
+      Geometry.riemannianDiskArea (W.family.metric t₀) u.map ≤ Geometry.riemannianDiskArea (W.family.metric t₀) v.1.map)
     (Phi : ℝ → Diffeomorph I I Q Q ∞) (hid : ∀ q, Phi t₀ q = q) :
-    loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀ =
+    leastSpanningAreaAlong W.family.metric (fun v => (gamma v).toContinuousLoop) t₀ =
       u.transportedArea W.family.metric Phi t₀ := by
   have ht₀Icc : t₀ ∈ Icc a b := ⟨ht₀.1, ht₀.2.le⟩
   have hγtsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift (gamma t₀).toContinuousLoop) := by
@@ -141,38 +152,31 @@ theorem transportedArea_at_base_eq_loopFamilyLeastArea_of_minimizingDiskCompetit
   have hatt := diskArea_eq_leastArea_of_minimizingDiskCompetitor
     (g := W.family.metric t₀) (γ := γt) hγtsmooth hctr u sigma htrace hmin
   have htrans : u.transportedArea W.family.metric Phi t₀ =
-      diskArea (W.family.metric t₀) u.map := by
+      Geometry.riemannianDiskArea (W.family.metric t₀) u.map := by
     rw [SmoothDisk.transportedArea]
     congr 1
     funext z
     exact hid (u.map z)
-  rw [htrans, loopFamilyLeastArea_eq (W.family.metric) (fun v => (gamma v).toContinuousLoop) t₀
-    hctr (γt.isLipschitz (W.family.metric t₀))]
+  rw [htrans]
   exact hatt.symm
 
 omit hSigma in
-theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transportedAreaDeriv
+theorem PlateauUpperComparison.of_deriv
     (W : SmoothMetricWindow (I := I) (M := Q) D a b)
     (t₀ : ℝ) (ht₀ : t₀ ∈ Ico a b)
     (gamma : ℝ → RegularLoop I Q)
     (hgamma : (curveOfLoopFamily (fun t => (gamma t).toContinuousLoop)).SmoothOn
       (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (gamma t : Surgery.Topology.Circle → Q))
-    (himm : ∀ t ∈ Icc a b, ∀ x, loopVelocity (I := I) (gamma t).toContinuousLoop x ≠ 0)
     (hctr : ContinuousMap.Nullhomotopic (gamma t₀).toContinuousLoop)
     (u : SmoothDisk (I := I) (Q := Q)) (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = gamma t₀ (sigma.map theta))
-    (hconformal : u.IsConformal (W.family.metric t₀))
-    (hharmonic : u.IsHarmonic (W.family.metric t₀))
-    (hmin : ∀ v : DiskCompetitor (W.family.metric t₀) (gamma t₀).toContinuousLoop,
-      diskArea (W.family.metric t₀) u.map ≤ diskArea (W.family.metric t₀) v.1.map)
+    (hmin : ∀ v : Geometry.DiskCompetitor (W.family.metric t₀) (gamma t₀).toContinuousLoop,
+      Geometry.riemannianDiskArea (W.family.metric t₀) u.map ≤ Geometry.riemannianDiskArea (W.family.metric t₀) v.1.map)
     (Phi : ℝ → Diffeomorph I I Q Q ∞)
-    (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : Q × ℝ => Phi p.2 p.1)
-      (univ ×ˢ Icc a b))
     (hid : ∀ q, Phi t₀ q = q)
     (hboundary : ∀ t ∈ Icc a b, ∀ theta, Phi t (gamma t₀ theta) = gamma t theta)
     (hintDensity : IntegrableOn
-      (diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀))
+      (Geometry.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀))
       (Metric.closedBall (0 : ℂ) 1))
     (hintFlux : IntervalIntegrable
       (u.boundaryFluxDensity (W.family.metric t₀)
@@ -180,43 +184,15 @@ theorem rfs_plateau_upper_comparison_of_minimizingDiskCompetitor_and_transported
     (hderiv : HasDerivWithinAt (u.transportedArea W.family.metric Phi)
       ((1 / 2 : ℝ) *
         (∫ z in Metric.closedBall (0 : ℂ) 1,
-          diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z) -
+          Geometry.diskExtension (u.metricVariationDensity W.family.metric (Icc a b) t₀) z) -
         u.boundaryFlux (W.family.metric t₀) (u.isotopyVelocity Phi (Icc a b) t₀ hid))
       (Icc a b) t₀) :
-    let V := u.isotopyVelocity Phi (Icc a b) t₀ hid
-    let metricTerm := u.metricVariationDensity W.family.metric (Icc a b) t₀
-    let variation := (1 / 2 : ℝ) *
-      (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension metricTerm z) -
-        u.boundaryFlux (W.family.metric t₀) V
-    IntegrableOn (diskExtension metricTerm) (Metric.closedBall (0 : ℂ) 1) ∧
-      IntervalIntegrable (u.boundaryFluxDensity (W.family.metric t₀) V) volume 0 1 ∧
-      (∀ t ∈ Icc a b,
-        loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t ≤
-          u.transportedArea W.family.metric Phi t) ∧
-      loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀ =
-        u.transportedArea W.family.metric Phi t₀ ∧
-      HasDerivWithinAt (u.transportedArea W.family.metric Phi) variation (Icc a b) t₀ ∧
-      ∀ epsilon > 0, ∃ delta > 0, ∀ h ∈ Ioo (0 : ℝ) delta, t₀ + h ≤ b →
-        (loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) (t₀ + h) -
-          loopFamilyLeastArea W.family.metric (fun v => (gamma v).toContinuousLoop) t₀) / h ≤
-            variation + epsilon := by
-  let _ := hemb
-  let _ := himm
-  let _ := hconformal
-  let _ := hharmonic
-  let _ := hPhi
-  dsimp only
-  refine ⟨hintDensity, hintFlux, ?_, ?_, hderiv, ?_⟩
+    PlateauUpperComparison W t₀ gamma u Phi hid := by
+  refine ⟨hintDensity, hintFlux, ?_, ?_, hderiv⟩
   · intro t ht
     exact loopFamilyLeastArea_transportedArea_le W t₀ gamma hgamma u sigma htrace Phi
       (fun t ht theta => hboundary t ht theta) t ht
   · exact transportedArea_at_base_eq_loopFamilyLeastArea_of_minimizingDiskCompetitor W t₀ ht₀
       gamma hgamma hctr u sigma htrace hmin Phi hid
-  · refine slope_le_add_of_derivWithin_of_upper_contact ht₀ hderiv ?_ ?_
-    · intro t ht
-      exact loopFamilyLeastArea_transportedArea_le W t₀ gamma hgamma u sigma htrace Phi
-        (fun t ht theta => hboundary t ht theta) t ht
-    · exact transportedArea_at_base_eq_loopFamilyLeastArea_of_minimizingDiskCompetitor W t₀ ht₀
-        gamma hgamma hctr u sigma htrace hmin Phi hid
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Width

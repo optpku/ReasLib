@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Approximation.InverseCurves
 import ReasLib.Geometry.DifferentialGeometry.Topology.DirectLimit.PartialDiffeomorph
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
@@ -159,7 +165,7 @@ theorem exists_compact_uniform_inverse_curve_bound_of_chain_metric_approximation
     have hsm : ContMDiffAt I I 1 (ι : M n → S.toSeqSystem.Lim) x :=
       (ι.contMDiffOn_toFun.contMDiffAt (ι.open_source.mem_nhds (hsource hx))).of_le (by decide)
     exact hsm.exists_lipschitzOnWith
-  obtain ⟨B, hB⟩ := Topology.IsCompact.exists_uniform_lipschitzOnWith_nhds hcompact hlocal
+  obtain ⟨B, hB⟩ := IsCompact.exists_uniform_lipschitzOnWith_nhds hcompact hlocal
   let K := (ι : M n → S.toSeqSystem.Lim) '' Metric.closedBall (base n) R
   have hK : IsCompact K := hcompact.image_of_continuousOn
     (ι.contMDiffOn_toFun.continuousOn.mono hsource)
@@ -179,7 +185,7 @@ theorem exists_compact_uniform_inverse_curve_bound_of_chain_metric_approximation
     intro s hs
     exact liftTargetOpen_symm_chainComp_of_image U Ψ hU hmap n k hball Dk.source_sub
       ⟨_, htrap hs, hforward s hs⟩
-  have hL := Topology.lipschitzOnWith_comp_of_locally_lipschitzOn
+  have hL := LipschitzOnWith.comp_of_locally_lipschitzOn
     (f := (ι : M n → S.toSeqSystem.Lim)) hlip (fun x hx => by
       obtain ⟨s, hs, rfl⟩ := hx
       exact hB _ (htrap hs))

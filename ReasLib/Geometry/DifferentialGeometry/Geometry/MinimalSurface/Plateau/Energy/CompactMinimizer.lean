@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.EmbeddedLoop
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Normalization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakCompactness
@@ -98,7 +104,7 @@ theorem exists_disk_energy_minimizer_of_compact
     rintro _ ⟨p, rfl⟩
     exact congrArg Φ (hleft p)
   obtain ⟨U, T, C, hU, hKU, _, _, hT, _, hC, hCT, hmap, hfix⟩ :=
-    Analysis.exists_contDiff_retraction_extension_fderiv_bound hK hN hΦN (Φ ∘ r) hR hRmap hRfix
+    hR.exists_retraction_extension hK hN hΦN hRmap hRfix
   obtain ⟨η, hη, hηU⟩ := hK.exists_cthickening_subset_open hU hKU
   have htube (p) (hp : p ∈ range Φ) : Metric.closedBall p η ⊆ U := by
     intro y hy

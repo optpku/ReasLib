@@ -2,13 +2,15 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.SetTheory.Cardinal.ENat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
-public import ReasLib.AlgebraicGeometry.Scheme.Germ.Morphism.EtaleLocal
+public import ReasLib.AlgebraicGeometry.Scheme.Germ
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Etale.Basic
 
 /-!
 # Residue field transcendence degree for scheme germ representatives

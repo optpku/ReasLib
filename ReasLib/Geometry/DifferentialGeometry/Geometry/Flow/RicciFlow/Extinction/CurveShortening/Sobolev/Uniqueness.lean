@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.CurveRepresentation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
@@ -371,6 +377,7 @@ variable (c₀ : SmoothImmersion (I := I) (M := M))
   (hEU : range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
   (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr))
 
+set_option maxHeartbeats 400000 in
 private theorem ambient_rhs_eval_of_curve_state_at :
     let C := ambientCoefficients c₀ g ht₀ he hr hEU hleft β hG
     let g₀ := c₀.pullbackMetric (g 0)
@@ -599,6 +606,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
+set_option maxHeartbeats 400000 in
 private theorem exists_strongPair_of_parametric_curve
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht₀ : 0 ∈ D.regular)
@@ -1048,6 +1056,7 @@ private theorem circle_physical_strongPair_eq
     halip haclose hreaction force₁ force₂ u₁ u₂ field₁ field₂
     htrace hlink₁.symm hlink₂.symm hpde₁ hpde₂ hstate₁ hstate₂ hf₁ hf₂ hcontract).2.2
 
+set_option maxHeartbeats 400000 in
 private theorem circle_continuous_state_eq_on_of_radius
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
@@ -1682,6 +1691,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
+set_option maxHeartbeats 400000 in
 private theorem local_uniqueness_of_parametric_curve_and_observed_pair
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}

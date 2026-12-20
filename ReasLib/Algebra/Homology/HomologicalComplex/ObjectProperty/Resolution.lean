@@ -2,12 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.Algebra.Homology.HomologicalComplex.ObjectProperty
-public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Right.Map
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Left.Map
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Right.Monotonicity
+public import ReasLib.CategoryTheory.ObjectProperty.Localization.Resolution.Left.Monotonicity
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.Tactic.CrossRefAttribute
 

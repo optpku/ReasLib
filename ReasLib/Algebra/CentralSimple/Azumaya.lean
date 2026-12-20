@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -15,6 +22,7 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-! # Central Simple Algebras are Azumaya
 
@@ -44,26 +52,9 @@ variable [Algebra.IsCentral k A] [IsSimpleRing A]
 /-- The left-right multiplication map of a finite-dimensional central simple algebra is bijective. -/
 private theorem mulLeftRight_bijective :
     Function.Bijective (AlgHom.mulLeftRight k A) := by
-  let f : (A ⊗[k] Aᵐᵒᵖ) →ₗ[k] Module.End k A := (AlgHom.mulLeftRight k A).toLinearMap
-  have h_inj : Function.Injective f := by
-    exact @RingHom.injective (A ⊗[k] Aᵐᵒᵖ) (Module.End k A) _
-      (isSimpleRing_tensorProduct_of_finite_central_left_factor (k := k) (A := A) (A' := Aᵐᵒᵖ))
-      _ _ (AlgHom.mulLeftRight k A).toRingHom
-  have h_op : Module.finrank k Aᵐᵒᵖ = Module.finrank k A := by
-    simpa using
-      (LinearEquiv.finrank_eq (MulOpposite.opLinearEquiv k : A ≃ₗ[k] Aᵐᵒᵖ)).symm
-  have h_finrank :
-      Module.finrank k (A ⊗[k] Aᵐᵒᵖ) = Module.finrank k (Module.End k A) := by
-    calc
-      Module.finrank k (A ⊗[k] Aᵐᵒᵖ)
-          = Module.finrank k A * Module.finrank k A := by
-              rw [Module.finrank_tensorProduct, h_op]
-      _ = Module.finrank k (Module.End k A) := by
-            symm
-            simpa using (Module.finrank_linearMap k k A A)
-  have h_surj : Function.Surjective (AlgHom.mulLeftRight k A) := by
-    exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank h_finrank).mp h_inj
-  exact ⟨h_inj, h_surj⟩
+  refine ⟨RingHom.injective _, LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    (f := (AlgHom.mulLeftRight k A).toLinearMap) ?_ |>.mp (RingHom.injective _)⟩
+  simp [Module.finrank_linearMap, MulOpposite.finrank]
 
 /-- Every finite-dimensional central simple algebra is Azumaya over its field. -/
 instance instIsAzumaya : IsAzumaya k A where

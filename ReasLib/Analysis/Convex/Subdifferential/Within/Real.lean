@@ -2,11 +2,12 @@
 Copyright (c) 2023 Wanyi He, Chenyi Li, Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wanyi He, Chenyi Li, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 /- Subdifferential API; see docs/subdifferential.md for representation and topology conventions. -/
 module
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Defs
-public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
+public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 
 /-!
 # Whole-space specialization of the within subdifferential

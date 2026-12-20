@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,7 +13,6 @@ public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import ReasLib.AlgebraicGeometry.Crystalline.Cech.Polynomial
 public import ReasLib.RingTheory.DividedPowers.Envelope.Completion
-public import ReasLib.RingTheory.DividedPowers.Envelope.Universal
 
 /-!
 # Reindexing crystalline Čech envelope data

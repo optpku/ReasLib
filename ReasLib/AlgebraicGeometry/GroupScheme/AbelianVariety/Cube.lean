@@ -2,16 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.TheoremOfCube
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Cohomology
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Underlying
+public import ReasLib.AlgebraicGeometry.Scheme.Module.DescentLocus
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.GlobalSections.Pushforward.Cohomology
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Invertible.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.UniqueFactorization
+public import Mathlib.AlgebraicGeometry.AffineSpace
+public import ReasLib.CategoryTheory.Monoidal.Picard
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Pullback.Monoidal
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Reflexive
 public import ReasLib.CategoryTheory.Monoidal.Closed.Dualizable
 public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
 public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety

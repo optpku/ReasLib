@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.InnerProductSpace.ProjectionInequalities
 import Mathlib.Analysis.Convex.Function
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.Order.LiminfLimsup
@@ -67,11 +74,7 @@ theorem ConvexOn.norm_sub_sq_le_inner_sub_of_isMinOn_add_norm_sq
     ‖p - q‖ ^ 2 ≤ inner ℝ (x - y) (p - q) := by
   have h₁ := (hf.isMinOn_add_norm_sq_iff hε x hp).mp hpx q hq
   have h₂ := (hf.isMinOn_add_norm_sq_iff hε y hq).mp hqy p hp
-  have heq : inner ℝ (x - p) (q - p) + inner ℝ (y - q) (p - q) =
-      ‖p - q‖ ^ 2 - inner ℝ (x - y) (p - q) := by
-    rw [← real_inner_self_eq_norm_sq]
-    simp only [inner_sub_left, inner_sub_right]
-    ring
+  apply InnerProductSpace.norm_sub_sq_le_inner_sub_of_residuals
   linarith
 
 theorem ConvexOn.lipschitzWith_of_isMinOn_add_norm_sq

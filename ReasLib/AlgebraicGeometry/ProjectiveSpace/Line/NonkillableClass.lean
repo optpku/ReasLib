@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -12,12 +13,20 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.Algebra.Category.Grp.ForgetCorepresentable
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line
-public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Line.Curve
+public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Over
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Variety.Curve
+public import ReasLib.AlgebraicGeometry.Scheme.Regular
+public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
-public import ReasLib.AlgebraicGeometry.Scheme.Divisor.EffectiveCartier.IdealSheaf
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.FiniteFreeRetract
+public import ReasLib.CategoryTheory.Monoidal.Flat
+public import ReasLib.CategoryTheory.Monoidal.Invertible.Closed
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Union
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSubobject
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.Boundary
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Cohomology.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Sections
 

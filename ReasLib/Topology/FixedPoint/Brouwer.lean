@@ -2,6 +2,8 @@
 Copyright (c) 2026 harfe. All rights reserved.
 Released under the MIT license as described in LICENSES/FixedPointTheorems.LICENSE.
 Authors: harfe
+Source: https://github.com/harfe/fixed-point-theorems-lean4
+See LICENSES/FixedPointTheorems.LICENSE for the MIT terms.
 -/
 
 module

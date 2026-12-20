@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Matrix.HermitianNormalization
 import ReasLib.RepresentationTheory.Weil.MixedModel.EquivariantCoefficients
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ open Matrix MatMul MeasureTheory Measure Space Pointwise Pi Fintype MulAction Co
   ComplexOrder MatrixOrder Heisenberg.IsVacuum Finset CStarAlgebra Kronecker
 attribute [local simp] neg_eq_iff_eq_neg vecMulVec_mulVec card_subtype_le vecMulVec_apply
   blockDiagonal pairSign sum_prod_type mul_vecMulVec vecMulVec_mul neg_mulVec commute_iff_eq
-  star_mulVec rep_apply_apply mulVec Matrix.single_apply negCount RCLike.mul_conj mul_assoc add_mul
+  star_mulVec MonoidHom.apply_apply_eq_mul mulVec Matrix.single_apply negCount RCLike.mul_conj mul_assoc add_mul
   ite_and vecMul mem_blockDiagAlg_iff_commute pairHomInf pairHom holCoord_eq
 attribute [local simp ←] dotProduct_mulVec replicateCol_mulVec
 
@@ -35,7 +41,7 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
   rw [← gram_at_point_eq_map, ← gram_map_real] at hβ
   set w := atRealPlace x' τ with ← e
   obtain ⟨h, M, hM⟩ := isHermitian_conjTranspose_mul_mul w posProj_mul_self.2.2, (hγ τ).dest
-  obtain ⟨v, -, hv⟩ := herm_represents_one h ⊤ fun _ ↦ hβ (by simpa [eq_comm] using! (
+  obtain ⟨v, -, hv⟩ := Matrix.IsHermitian.exists_eq_one h ⊤ fun _ ↦ hβ (by simpa [eq_comm] using! (
     nonneg_iff_eq_star_mul_self.1 (posSemidef_iff_dotProduct_mulVec.2 ⟨h.neg, by simp_all⟩).nonneg))
   have ⟨u, hu⟩ := witt ⟨.I, by simp⟩ (posProj_mul_self (ε := s)).2.2 IsHermInvolution.isUnit
     (.of_ne_zero (x := w *ᵥ v) (by simp [← mulVec_mulVec, ·] at hv))
@@ -46,10 +52,12 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
     let f := ((u.1.1 * w).vecMulLinear.prod (of fun i (j : {j // t j = -1}) ↦ y (τ, i,
       j)).vecMulLinear).prod (.funLeft ℂ ℂ (@Subtype.val _ (s · ≠ -1)))
     have : Nonempty {k // s k ≠ -1} := ⟨⟨i, by simp [ht']⟩⟩
-    obtain ⟨r, hr, h1⟩ := herm_represents_one isHermitian_one f.ker fun n ↦ have ⟨r, h⟩ :=
-      (f.linearEquivOfInjective (.of_ker f (by simpa [
-        (dotProduct_star_self_nonneg _).ge_iff_eq'] using n)) (by simp_all)).surjective (0, 1)
-      by simpa [f, by simpa using hu] using congr($h.1.1 ⬝ᵥ v - $h.2 ⟨i, by simp [*]⟩)
+    obtain ⟨r, hr, h1⟩ := Matrix.IsHermitian.exists_eq_one isHermitian_one f.ker <| by
+      intro n
+      obtain ⟨r, h⟩ :=
+        (f.linearEquivOfInjective (.of_ker f (by simpa [
+          (dotProduct_star_self_nonneg _).ge_iff_eq'] using n)) (by simp_all)).surjective (0, 1)
+      simpa [f, by simpa using hu] using congr($h.1.1 ⬝ᵥ v - $h.2 ⟨i, by simp [*]⟩)
     simp [f, funext_iff, dotProduct_comm] at hr h1
     let z := .single τ τ 1 ⊗ₖ (vecMulVec (star r) r ⊗ₖ diagonal 1) *ᵥ y
     let F (η : ℂ) : PairFock E t s := η ^ M.succ • realHeisOp (y + (conj η - 1) • z) vacVector
@@ -97,9 +105,9 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
     subset_interior_mul_left ⟨_, B k.2, k, k.2, rfl⟩⟩)).2 congr($(by simp [Set.preimage,
     (measurableEmbedding_mulRight _).map_apply, ← QuotientGroup.preimage_image_mk_eq_mul]) • _)))
     zero_ne_one fun k _ ↦ let T (c : C) := θ _ ∘L pairWeil Z Y ν δ (1, k * (c * U))
-    have e := strongIntegral_apply κ T fun _ ↦ integrable_of_compactSpace (by simp [T]; fun_prop)
+    have e := ContinuousLinearMap.strongIntegral_apply κ T fun _ ↦ integrable_of_compactSpace (by simp [T]; fun_prop)
     by simpa [↓law, e, T, Splitting.thetaTerm] using ext_integrated _ (projOn_empty _ (pairWeil _ _
-      ν δ (1, U⁻¹) _)) fun _ _ _ ↦ DFunLike.congr_fun (K (strongIntegral κ T ∘L (integrated _).flip
+      ν δ (1, U⁻¹) _)) fun _ _ _ ↦ DFunLike.congr_fun (K (ContinuousLinearMap.strongIntegral κ T ∘L (integrated _).flip
       _) fun c _ _ v ↦ let p := U * (mulSingle τ c, 1) * U⁻¹
       by simpa [← pairWeil_integrated_right ν δ, e, T, p] using integral_mul_right_eq_self (T
         · _) ⟨⟨p, matrix_ext_𝔸 (fun w ↦ Matrix.map_mul.trans (show (p.1 w).1.1 * atRealPlace x' w =

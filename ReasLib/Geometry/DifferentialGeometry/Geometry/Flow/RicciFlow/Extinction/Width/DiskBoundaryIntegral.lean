@@ -1,8 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundary
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry
@@ -159,17 +168,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem SmoothDisk.curvature_inequality_standardModel
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q))
-    (hnonconstant : ¬ ∃ q : Q, ∀ z : Disk, u.map z = q)
+    (hnonconstant : ¬ ∃ q : Q, ∀ z : closedDisk, u.map z = q)
     (hconformal : u.IsConformal g) (hharmonic : u.IsHarmonic g)
     (γ : RegularLoop 𝓘(ℝ, E) Q)
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (loopLift γ.toContinuousLoop))
     (himm : ∀ x, loopVelocity (I := 𝓘(ℝ, E)) γ.toContinuousLoop x ≠ 0)
     (sigma : SmoothWeaklyMonotoneCircleMap)
     (htrace : ∀ theta, u.map (diskBoundary theta) = γ (sigma.map theta)) :
-    IntegrableOn (diskExtension (u.sectionalDensity g)) (Metric.closedBall (0 : ℂ) 1) ∧
+    IntegrableOn (Geometry.diskExtension (u.sectionalDensity g)) (Metric.closedBall (0 : ℂ) 1) ∧
       IntervalIntegrable (u.boundaryCurvatureDensity g γ sigma htrace) volume 0 1 ∧
       2 * Real.pi ≤
-        (∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension (u.sectionalDensity g) z) +
+        (∫ z in Metric.closedBall (0 : ℂ) 1, Geometry.diskExtension (u.sectionalDensity g) z) +
         ∫ x in (0 : ℝ)..1, u.boundaryCurvatureDensity g γ sigma htrace x := by
   obtain ⟨U, hU⟩ := SmoothDisk.exists_smoothDiskExtension u
   obtain ⟨N, hN, hDN, hUsm⟩ := hU.2
@@ -200,7 +209,7 @@ theorem SmoothDisk.curvature_inequality_standardModel
   have hBint : IntegrableOn (diskMapSectionalDensity g U) (Metric.closedBall (0 : ℂ) 1) :=
     integrableOn_diskMapSectionalDensity g hN hUsm (isCompact_closedBall 0 1) hDN hconf
   have hint1 : (∫ z in Metric.closedBall (0 : ℂ) 1, diskMapSectionalDensity g U z) =
-      ∫ z in Metric.closedBall (0 : ℂ) 1, diskExtension (u.sectionalDensity g) z :=
+      ∫ z in Metric.closedBall (0 : ℂ) 1, Geometry.diskExtension (u.sectionalDensity g) z :=
     integral_congr_ae (SmoothDisk.sectionalDensity_ae_eq u g U hU)
   have hDcont : ContDiff ℝ ∞ (fun θ : ℝ =>
       diskMapTraceBoundaryDensity g U (fun t : ℝ => γ (t : Surgery.Topology.Circle)) φ θ) :=

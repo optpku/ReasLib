@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartRicciDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.LinearizedChristoffel
@@ -83,7 +89,7 @@ private lemma jetEnvelope_covGrad_one_le (g₀ : SmoothRiemannianMetric I M)
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_perMetric_linearizedRicciFirstOrderFib_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ) :
     ∃ Λ : ℝ, 0 ≤ Λ ∧
@@ -107,7 +113,7 @@ theorem exists_perMetric_linearizedRicciFirstOrderFib_le_of_jetEnvelope
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ (by norm_num)
   obtain ⟨Ckos, hCkos_nn, hKos⟩ :=
     riemannianFiberNormSq_raisedKoszul_le_of_lt_one (I := I) (M := M) g₀ hδ₁_nn hδ₁_lt
-  refine ⟨Ckos ^ 2 * B ^ 2 * ((Module.finrank ℝ E : ℝ) ^ 3 * (1 / (1 - δ₁)) ^ 2),
+  refine ⟨Ckos ^ 2 * B ^ 2 * ((Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₁)) ^ 2),
     by positivity, ?_⟩
   intro g₁ P δ hδ_le hδ htie x henv
   set δ' : ℝ := max δ 0 with hδ'_def
@@ -117,7 +123,7 @@ theorem exists_perMetric_linearizedRicciFirstOrderFib_le_of_jetEnvelope
     exact (max_le_max hδ_le (le_refl 0)).trans (le_of_eq (max_eq_left hδ₁_nn))
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le_δ₁ hδ₁_lt
   have hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ' :=
-    gFibreOpBound_mono_local (I := I) g₀ _ (le_max_left _ _) hδ
+    metricCauchySchwarzBound_mono (I := I) g₀ _ (le_max_left _ _) hδ
   have hcoeff₁ : 0 < 1 - δ₁ := by linarith
   have hcoeff' : 0 < 1 - δ' := by linarith
   have hcomp := riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 3 1 2 x
@@ -147,8 +153,8 @@ theorem exists_perMetric_linearizedRicciFirstOrderFib_le_of_jetEnvelope
     exact hgoal
   have hcometB : riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
       (show TensorRSSpace 3 1 I x from cometricDoubleTraceFib (I := I) g₁ 1 x) ≤
-      (Module.finrank ℝ E : ℝ) ^ 3 * (1 / (1 - δ₁)) ^ 2 := by
-    have hcm := riemannianFiberNormSq_cometricDoubleTraceFib_le (I := I) g₀ g₁
+      (Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₁)) ^ 2 := by
+    have hcm := riemannianFiberNormSq_cometricDoubleTraceFib_le g₀ g₁ 1
       (ccTensorBilinSymm (I := I) g₀ P) htie hδ'_lt hδ'_nn hδ' x
     refine hcm.trans ?_
     have hmono : 1 / (1 - δ') ≤ 1 / (1 - δ₁) :=
@@ -157,7 +163,7 @@ theorem exists_perMetric_linearizedRicciFirstOrderFib_le_of_jetEnvelope
     have hsq_le : (1 / (1 - δ')) ^ 2 ≤ (1 / (1 - δ₁)) ^ 2 := by
       have hinv₁_nn : 0 ≤ 1 / (1 - δ₁) := by positivity
       nlinarith only [hmono, hinv_nn, hinv₁_nn]
-    have hfin_nn : 0 ≤ (Module.finrank ℝ E : ℝ) ^ 3 := by positivity
+    have hfin_nn : 0 ≤ (Module.finrank ℝ E : ℝ) ^ 2 := by positivity
     exact mul_le_mul_of_nonneg_left hsq_le hfin_nn
   have hriemannianFiberNormSq_kos_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
       (raisedKoszulFib (I := I) g₀ g₁ x) :=
@@ -171,13 +177,13 @@ theorem exists_perMetric_linearizedRicciFirstOrderFib_le_of_jetEnvelope
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 1 x
           (show TensorRSSpace 3 1 I x from cometricDoubleTraceFib (I := I) g₁ 1 x)
       ≤ Ckos ^ 2 * B ^ 2 *
-          ((Module.finrank ℝ E : ℝ) ^ 3 * (1 / (1 - δ₁)) ^ 2) :=
+          ((Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₁)) ^ 2) :=
     mul_le_mul hkosB hcometB hriemannianFiberNormSq_com_nn hCkosB_nn
   exact hfinal
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_riemannianFiberNormSq_linearizedRicciFirstOrderFib_metricPerturbationPath_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ) :
     ∃ Λ : ℝ, 0 ≤ Λ ∧
@@ -202,45 +208,15 @@ theorem exists_riemannianFiberNormSq_linearizedRicciFirstOrderFib_metricPerturba
   refine ⟨Λ, hΛ_nn, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' s hs x henv
   set δ₁ : ℝ := max δ₀ 0 with hδ₁_def
-  have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
-  have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
-    abs_convex_smallConstant_lt_one hδ_lt hδ'_lt hs
   set g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s with hg₁
-  have htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w +
-        ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s) y v w := by
-    intro y v w
-    rw [hg₁, metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ' hs_mem y v w]
-  have hδs_raw : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s))
-      (|1 - s| * δ' + |s| * δ) :=
-    convexPerturbation_gFibreOpBound_abs (I := I) g₀ T T' hδ hδ' s
-  obtain ⟨hs0, hs1⟩ := hs
-  have habs_eq : |1 - s| * δ' + |s| * δ = (1 - s) * δ' + s * δ := by
-    rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ 1 - s), abs_of_nonneg hs0]
-  have hsmall_le : (1 - s) * δ' + s * δ ≤ δ₁ := by
-    have h1 : (1 - s) * δ' ≤ (1 - s) * δ₀ :=
-      mul_le_mul_of_nonneg_left hδ'_le (by linarith)
-    have h2 : s * δ ≤ s * δ₀ :=
-      mul_le_mul_of_nonneg_left hδ_le hs0
-    have hδ₀_le : δ₀ ≤ δ₁ := le_max_left _ _
-    nlinarith only [h1, h2, hδ₀_le]
-  have hδs : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s)) δ₁ := by
-    intro y v w
-    refine le_trans (hδs_raw y v w) ?_
-    have hsv : 0 ≤ Real.sqrt (g₀.inner y v v) := Real.sqrt_nonneg _
-    have hsw : 0 ≤ Real.sqrt (g₀.inner y w w) := Real.sqrt_nonneg _
-    have hprod : 0 ≤ Real.sqrt (g₀.inner y v v) * Real.sqrt (g₀.inner y w w) :=
-      mul_nonneg hsv hsw
-    have hle' : |1 - s| * δ' + |s| * δ ≤ δ₁ := by rw [habs_eq]; exact hsmall_le
-    nlinarith only [hle', hprod]
+  obtain ⟨htie, h, hle⟩ :=
+    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_pointwise hδ₀ hδ_le hδ'_le hδ hδ' hs
+  have hδs := metricCauchySchwarzBound_mono g₀ _ (hle.trans (le_max_left δ₀ 0)) h
   exact hΛ g₁ (convexPerturbation (I := I) g₀ T T' s) (le_of_eq hδ₁_def) hδs htie x henv
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_firstOrderKoszul_metricPerturbationPath_pointwise_le_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ) :
     ∃ Λarm1 : ℝ, 0 ≤ Λarm1 ∧
@@ -422,10 +398,9 @@ theorem correctionFieldTameJetBound_nonneg (g₀ : SmoothRiemannianMetric I M)
   next => exact le_refl 0
 
 
-omit [BoundarylessManifold I M] in
-theorem exists_lichnerowicz_cometric_metricPerturbationPath_riemannianFiberNormSq_ballUniform
-    (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    {R : ℝ}
+omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+theorem exists_ricci_hessian_trace_bound_on_metricPerturbationPath
+    (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Λcom : ℝ, 0 ≤ Λcom ∧
       ∀ (T T' : SmoothCcTensor g₀ 0 2)
@@ -433,8 +408,6 @@ theorem exists_lichnerowicz_cometric_metricPerturbationPath_riemannianFiberNormS
         (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
         {δ' : ℝ} (_hδ'_le : δ' ≤ δ₀)
         (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ'),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ≤ R) →
         ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 → ∀ x : M,
           riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
               ((ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀
@@ -446,42 +419,21 @@ theorem exists_lichnerowicz_cometric_metricPerturbationPath_riemannianFiberNormS
   set δ₁ : ℝ := max δ₀ 0 with hδ₁_def
   have hδ₁_nn : 0 ≤ δ₁ := le_max_right _ _
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ one_pos
-  have hcoeff : 0 < 1 - δ₁ := by linarith
-  refine ⟨((Module.finrank ℝ E : ℝ) ^ 3 * (1 / (1 - δ₁))) ^ 2, sq_nonneg _, ?_⟩
-  intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs x
-  have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
-  have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
-    abs_convex_smallConstant_lt_one hδ_lt hδ'_lt hs
+  refine ⟨(Module.finrank ℝ E : ℝ) ^ 3 * (1 / (1 - δ₁)) ^ 2, by positivity, ?_⟩
+  intro T T' δ hδ_le hδ δ' hδ'_le hδ' s hs x
   set g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s with hg₁
   set hpert : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
     fun y => ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s) y with hpert_def
-  have htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + hpert y v w := by
-    intro y v w
-    rw [hg₁, metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ' hs_mem y v w]
-  have hδs_raw : metricCauchySchwarzBound (I := I) (M := M) g₀ hpert (|1 - s| * δ' + |s| * δ) :=
-    convexPerturbation_gFibreOpBound_abs (I := I) g₀ T T' hδ hδ' s
-  obtain ⟨hs0, hs1⟩ := hs
-  have habs_eq : |1 - s| * δ' + |s| * δ = (1 - s) * δ' + s * δ := by
-    rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ 1 - s), abs_of_nonneg hs0]
-  have hsmall_le : (1 - s) * δ' + s * δ ≤ δ₁ := by
-    have h1 : (1 - s) * δ' ≤ (1 - s) * δ₀ :=
-      mul_le_mul_of_nonneg_left hδ'_le (by linarith)
-    have h2 : s * δ ≤ s * δ₀ :=
-      mul_le_mul_of_nonneg_left hδ_le hs0
-    have hδ₀_le : δ₀ ≤ δ₁ := le_max_left _ _
-    nlinarith only [h1, h2, hδ₀_le]
-  have hδs : metricCauchySchwarzBound (I := I) (M := M) g₀ hpert δ₁ := by
-    refine gFibreOpBound_mono_local (I := I) g₀ hpert ?_ hδs_raw
-    rw [habs_eq]; exact hsmall_le
-  have hbP := riemannianFiberNormSq_ricciDeTurckPrincipalCoefficientFiber_le
-    (I := I) g₀ g₁ hpert htie hδ₁_lt hδ₁_nn hδs x
-  have hbH := riemannianFiberNormSq_traceHessianFib_le
-    (I := I) g₀ g₁ hpert htie hδ₁_lt hδ₁_nn hδs x
-  refine ⟨?_, ?_⟩
-  · rw [ricciDeTurckPrincipalCoefficient_toSection]; exact hbP
-  · rw [traceHessianCoeff_toSection]; exact hbH
+  obtain ⟨htie, h, hle⟩ :=
+    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_pointwise hδ₀ hδ_le hδ'_le hδ hδ' hs
+  have hδs := metricCauchySchwarzBound_mono g₀ _ (hle.trans (le_max_left δ₀ 0)) h
+  have hb := riemannianFiberNormSq_cometricDoubleTraceFib_le g₀ g₁ 2 hpert htie hδ₁_lt hδ₁_nn hδs x
+  constructor
+  · rw [ricciDeTurckPrincipalCoefficient_toSection]
+    exact (riemannianFiberNormSq_ricciDeTurckPrincipalCoefficientFiber_le g₀ g₁ x).trans hb
+  · rw [traceHessianCoeff_toSection, traceHessianFib_eq_reindex,
+      riemannianFiberNormSq_reindexCoefficientInputSlotsFiber]
+    exact hb
 
 end TensorSpectral
 end Parabolic

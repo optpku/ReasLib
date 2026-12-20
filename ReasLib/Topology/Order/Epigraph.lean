@@ -2,6 +2,7 @@
 Copyright (c) 2023 Wanyi He, Chenyi Li, Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wanyi He, Chenyi Li, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
 -/
 module
 public import Mathlib.Topology.Instances.Real.Lemmas

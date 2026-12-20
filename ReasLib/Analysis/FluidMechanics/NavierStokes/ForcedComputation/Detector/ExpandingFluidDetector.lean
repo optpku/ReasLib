@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingFluidDetector.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingScalarDetector
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingDriftL2
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.PlaneCylinderSolution
@@ -32,7 +37,7 @@ def WholePlaneDetection (ν : ℝ) (f : Velocity) (I : Alternating.MachineInput)
       ∀ t, 0 ≤ t → ∀ x, v (t,x) = u (t,x) ∧ q (t,x) = 0) ∧
     (∀ t, 0 ≤ t → ∀ x, 0 ≤ u (t,atHeight x 0) 2) ∧
     (∀ t, 0 ≤ t → Integrable (fun x => u (t,atHeight x 0) 2)) ∧
-    (∀ t, 0 ≤ t → (∫ x, u (t,atHeight x 0) 2) = smoothRamp 0 1 t) ∧
+    (∀ t, 0 ≤ t → (∫ x, u (t,atHeight x 0) 2) = Real.smoothStep 0 1 t) ∧
     ((∃ t : ℝ, 0 ≤ t ∧ 1 / 2 < upperCylinderMass u t) ↔
       Alternating.Halts I)
 

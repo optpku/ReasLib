@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,10 +10,11 @@ module
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Topology.Defs.Filter
 public import ReasLib.AlgebraicGeometry.AffineSpace.Scaling
-public import ReasLib.AlgebraicGeometry.MultiplicativeGroup.Algebraic
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Quotient
+public import ReasLib.AlgebraicGeometry.GroupoidScheme.Action
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization
+import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Syntomic
+import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sites.FpqcPrecoverage
 public import ReasLib.AlgebraicGeometry.AlgebraicStack.Dimension
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Points.Topology
 
 /-!
 # Distinguished points for the scaling quotient of the affine line

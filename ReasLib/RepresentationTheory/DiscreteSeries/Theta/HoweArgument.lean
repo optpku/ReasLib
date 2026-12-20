@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.Theta.JointHarmonicUnique
 
 set_option autoImplicit false
@@ -35,5 +40,5 @@ lemma IsJointHarmonic.howe_argument {R C ι} [Fintype R] [Fintype C] [Fintype ι
     fockLaplacian_eq_zero_of_isKHighest ⟨w, t⟩ fun a b k H ↦ fockLaplacian_eq_zero ih hy k
     rfl fun _ ↦ by_cases (fun h ↦ by cases Or.imp (V b (-1)) (V a 1) (by simp; grind [hΦ.1, IsMatch,
     int_unit_val_eq_one_or_neg_one, by simpa using h (-l)]) <;> simp_all [glOp,
-    _root_.pderiv_comm (T.varEquiv _), Finset.sum_eq_zero])
+    MvPolynomial.pderiv_comm (T.varEquiv _), Finset.sum_eq_zero])
     (hc _ _ H), ⟨w, t⟩, D⟩ hΦ.2.isPreJointHarmonic]) _) fun _ ↦ ofNat_le.2 ∘ le_totalDegree

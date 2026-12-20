@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
+import ReasLib.MeasureTheory.Function.LpConvergence
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.Analysis.Normed.Group.Bounded
 
@@ -28,33 +34,19 @@ theorem tendsto_eLpNorm_one_of_two [IsFiniteMeasure μ] {f : ℕ → α → ℝ}
     (fun _ => bot_le) (fun n => eLpNorm_le_eLpNorm_mul_rpow_measure_univ
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) (hf n))
 
-private lemma integral_mul_eq_inner_toLp {u v : α → ℝ}
-    (hu : MemLp u 2 μ) (hv : MemLp v 2 μ) :
-    (∫ x, u x * v x ∂μ) = inner ℝ (hu.toLp u) (hv.toLp v) := by
-  rw [L2.inner_def]
-  apply integral_congr_ae
-  filter_upwards [hu.coeFn_toLp, hv.coeFn_toLp] with x hux hvx
-  rw [hux, hvx]
-  change u x * v x = v x * u x
-  exact mul_comm _ _
-
-
 theorem tendsto_integral_mul_of_eLpNorm_two {f : ℕ → α → ℝ} {u v : α → ℝ}
     (hf : ∀ n, MemLp (f n) 2 μ) (hu : MemLp u 2 μ) (hv : MemLp v 2 μ)
     (hlim : Tendsto (fun n => eLpNorm (fun x => f n x - u x) 2 μ) atTop (𝓝 0)) :
     Tendsto (fun n => ∫ x, f n x * v x ∂μ) atTop (𝓝 (∫ x, u x * v x ∂μ)) := by
-  have hLp := (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' f hf u hu).2 hlim
-  simpa only [← integral_mul_eq_inner_toLp] using
-    hLp.inner (𝕜 := ℝ) (tendsto_const_nhds (x := hv.toLp v))
-
+  have h : TendstoInLp 2 μ f u := tendstoInLp_iff_tendsto_eLpNorm.mpr ⟨hf, hu, hlim⟩
+  exact h.integral_mul (TendstoInLp.const hv)
 
 theorem tendsto_integral_sq_of_eLpNorm_two {f : ℕ → α → ℝ} {u : α → ℝ}
     (hf : ∀ n, MemLp (f n) 2 μ) (hu : MemLp u 2 μ)
     (hlim : Tendsto (fun n => eLpNorm (fun x => f n x - u x) 2 μ) atTop (𝓝 0)) :
     Tendsto (fun n => ∫ x, f n x ^ 2 ∂μ) atTop (𝓝 (∫ x, u x ^ 2 ∂μ)) := by
-  have hLp := (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' f hf u hu).2 hlim
-  simpa only [← integral_mul_eq_inner_toLp, ← pow_two] using hLp.inner (𝕜 := ℝ) hLp
-
+  exact TendstoInLp.integral_sq (u := f) (a := u)
+    (tendstoInLp_iff_tendsto_eLpNorm.mpr ⟨hf, hu, hlim⟩)
 
 theorem tendsto_integral_mul_of_eLpNorm_two_two
     {f g : ℕ → α → ℝ} {u v : α → ℝ}
@@ -63,10 +55,9 @@ theorem tendsto_integral_mul_of_eLpNorm_two_two
     (hflim : Tendsto (fun n => eLpNorm (fun x => f n x - u x) 2 μ) atTop (𝓝 0))
     (hglim : Tendsto (fun n => eLpNorm (fun x => g n x - v x) 2 μ) atTop (𝓝 0)) :
     Tendsto (fun n => ∫ x, f n x * g n x ∂μ) atTop (𝓝 (∫ x, u x * v x ∂μ)) := by
-  have hfLp := (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' f hf u hu).2 hflim
-  have hgLp := (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' g hg v hv).2 hglim
-  simpa only [← integral_mul_eq_inner_toLp] using hfLp.inner (𝕜 := ℝ) hgLp
-
+  have h : TendstoInLp 2 μ f u := tendstoInLp_iff_tendsto_eLpNorm.mpr ⟨hf, hu, hflim⟩
+  have k : TendstoInLp 2 μ g v := tendstoInLp_iff_tendsto_eLpNorm.mpr ⟨hg, hv, hglim⟩
+  exact h.integral_mul k
 
 theorem exists_eLpNorm_bound_of_tendsto_two {f : ℕ → α → ℝ} {u : α → ℝ}
     (hf : ∀ n, MemLp (f n) 2 μ) (hu : MemLp u 2 μ)
@@ -87,27 +78,7 @@ theorem tendsto_integral_weighted_sq_of_eLpNorm_two
     (hlim : Tendsto (fun n => eLpNorm (fun x => f n x - u x) 2 μ) atTop (𝓝 0)) :
     Tendsto (fun n => ∫ x, R x * f n x ^ 2 ∂μ) atTop
       (𝓝 (∫ x, R x * u x ^ 2 ∂μ)) := by
-  have hRlim : Tendsto (fun n => eLpNorm (fun x => R x * f n x - R x * u x) 2 μ)
-      atTop (𝓝 0) := by
-    have hboundlim : Tendsto (fun n => eLpNorm R ⊤ μ *
-        eLpNorm (fun x => f n x - u x) 2 μ) atTop (𝓝 0) := by
-      simpa only [mul_zero] using ENNReal.Tendsto.const_mul hlim (Or.inr hR.eLpNorm_ne_top)
-    apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hboundlim (fun _ => bot_le)
-    intro n
-    have hm : (R • (f n - u) : α → ℝ) = fun x => R x * f n x - R x * u x := by
-      funext x
-      change R x * (f n x - u x) = R x * f n x - R x * u x
-      ring
-    have hd : (f n - u : α → ℝ) = fun x => f n x - u x := rfl
-    have h := eLpNorm_smul_le_eLpNorm_top_mul_eLpNorm (f := f n - u) 2 hR.aestronglyMeasurable
-    rw [hm, hd] at h
-    exact h
-  have hprod := tendsto_integral_mul_of_eLpNorm_two_two hf (fun n => hR.fun_mul (hf n))
-    hu (hR.fun_mul hu) hlim hRlim
-  have heq (v : α → ℝ) : (∫ x, v x * (R x * v x) ∂μ) = ∫ x, R x * v x ^ 2 ∂μ := by
-    congr 1
-    funext x
-    ring
-  simpa only [heq] using hprod
+  have h : TendstoInLp 2 μ f u := tendstoInLp_iff_tendsto_eLpNorm.mpr ⟨hf, hu, hlim⟩
+  simpa only [sq] using (TendstoInLp.const hR).integral_mul (h.mul (r := 1) h)
 
 end DifferentialGeometry.Analysis.Integration

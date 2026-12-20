@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -11,7 +12,7 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.Map
 public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.Stalk
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.TangentSpace.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Product
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Differentials.Transitivity
 
 /-!
 # Tangent spaces of scheme pullbacks

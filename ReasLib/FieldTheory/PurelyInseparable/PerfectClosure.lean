@@ -4,18 +4,32 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/FieldTheory/PurelyInseparable/PerfectClosure.lean
+-/
+
 module
 
-public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
-public import Mathlib.FieldTheory.SeparableClosure
+import Mathlib.FieldTheory.Minpoly.IsConjRoot
 public import Mathlib.FieldTheory.PurelyInseparable.Tower
-public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+public import ReasLib.Algebra.Algebra.Subalgebra.ScalarTower
+import ReasLib.Data.Finset.Singleton
+import ReasLib.Tactic.StacksAttribute
+
+/-! # Perfect closure -/
 
 @[expose] public section
 
-open IntermediateField
+add_to_stacks 030M perfectClosure
+add_to_stacks 09HE "1" perfectClosure
+add_to_stacks 030M "First part of 2" perfectClosure.isPurelyInseparable
+add_to_stacks 030M "First part of 3" separableClosure_inf_perfectClosure
 
-universe u v
+open IntermediateField Polynomial Finset
 
 namespace PerfectClosure
 
@@ -24,204 +38,111 @@ scoped notation:max K "ᵖᵉʳᶠ" => perfectClosure K (AlgebraicClosure K)
 
 end PerfectClosure
 
-namespace FieldExtension
+variable (F E : Type*) [Field F] [Field E] [Algebra F E]
 
-namespace PerfectClosure
-
-universe w
-
-end PerfectClosure
-
-namespace PurelyInseparable
-
-end PurelyInseparable
-
-namespace PerfectClosure
-
-section NormalAlgebraicPart
-
-variable (F : Type u) (E : Type v) [Field F] [Field E] [Algebra F E]
-  [Normal F E]
-
-/-- In a normal algebraic extension, an element lies in the relative perfect closure exactly when
-every `F`-automorphism fixes it. -/
-theorem mem_iff_fixedByAllAut {x : E} :
-    x ∈ perfectClosure F E ↔ ∀ σ : Gal(E/F), σ x = x := by
-  classical
-  let S : Finset E := ((minpoly F x).aroots E).toFinset
-  have hsplits : ((minpoly F x).map (algebraMap F E)).Splits := Normal.splits' x
-  have hx_root : x ∈ (minpoly F x).rootSet E := by
-    exact (minpoly.monic (Algebra.IsIntegral.isIntegral x)).mem_rootSet.2 (minpoly.aeval F x)
-  have hxS : x ∈ S := by
-    simpa [S, Polynomial.rootSet_def] using hx_root
-  constructor
-  · intro hx σ
-    -- The perfect-closure hypothesis forces the minimal polynomial to have a unique distinct root.
-    have hsep : (minpoly F x).natSepDegree = 1 :=
-      (mem_perfectClosure_iff_natSepDegree_eq_one (F := F) (E := E)).1 hx
-    have hS : S.card = 1 := by
-      have hnat := Polynomial.natSepDegree_eq_of_splits (f := minpoly F x) (E := E) hsplits
-      rw [hsep] at hnat
-      exact hnat.symm
-    have hσ_root : Polynomial.aeval (σ x) (minpoly F x) = 0 := by
-      simpa [minpoly.algEquiv_eq σ x] using (minpoly.aeval F (σ x))
-    have hσS : σ x ∈ S := by
-      have hroot : σ x ∈ (minpoly F x).rootSet E := by
-        exact (minpoly.monic (Algebra.IsIntegral.isIntegral x)).mem_rootSet.2 hσ_root
-      simpa [S, Polynomial.rootSet_def] using hroot
-    rcases Finset.card_eq_one.mp hS with ⟨y, hy⟩
-    have hxeq : x = y := by
-      simpa [hy] using hxS
-    have hσeq : σ x = y := by
-      simpa [hy] using hσS
-    exact hσeq.trans hxeq.symm
-  · intro hfix
-    -- If every automorphism fixes `x`, every root of its minimal polynomial must already equal `x`.
-    have hroot_eq : ∀ y, y ∈ S → y = x := by
-      intro y hy
-      have hy_root : y ∈ (minpoly F x).rootSet E := by
-        simpa [S, Polynomial.rootSet_def] using hy
-      have hyaeval : Polynomial.aeval y (minpoly F x) = 0 := by
-        exact (minpoly.monic (Algebra.IsIntegral.isIntegral x)).mem_rootSet.1 hy_root
-      have hymin : minpoly F x = minpoly F y := by
-        exact minpoly.eq_of_irreducible_of_monic
-          (minpoly.irreducible (Algebra.IsIntegral.isIntegral x)) hyaeval
-          (minpoly.monic (Algebra.IsIntegral.isIntegral x))
-      have hyorbit : y ∈ MulAction.orbit Gal(E/F) x :=
-        (Normal.minpoly_eq_iff_mem_orbit (F := F) (E := E)).mp hymin.symm
-      rcases hyorbit with ⟨σ, rfl⟩
-      simpa using hfix σ
-    have hS : S.card = 1 := by
-      refine Finset.card_eq_one.mpr ?_
-      refine ⟨x, Finset.ext fun y ↦ ?_⟩
-      constructor
-      · intro hy
-        simp [hroot_eq y hy]
-      · intro hy
-        rcases Finset.mem_singleton.mp hy with rfl
-        exact hxS
-    -- Counting distinct roots now identifies the separable degree with `1`.
-    have hnat : (minpoly F x).natSepDegree = 1 := by
-      rw [Polynomial.natSepDegree_eq_of_splits (f := minpoly F x) (E := E) hsplits, hS]
-    exact (mem_perfectClosure_iff_natSepDegree_eq_one (F := F) (E := E)).2 hnat
-
-/-- In a normal algebraic extension, the fixed field of the full automorphism group is exactly its
-relative perfect closure. -/
-theorem eq_fixedField_top_of_normal :
-    perfectClosure F E = fixedField (⊤ : Subgroup Gal(E/F)) := by
+/-- Normality identifies the purely inseparable part with the field fixed by all automorphisms. -/
+theorem perfectClosure_eq_fixedField_top_of_normal [Normal F E] :
+    perfectClosure F E = fixedField ⊤ := by
   ext x
-  rw [IntermediateField.mem_fixedField_iff, mem_iff_fixedByAllAut]
-  constructor
-  · intro hx σ _
-    exact hx σ
-  · intro hx σ
-    exact hx σ (Subgroup.mem_top _)
+  have hx : IsIntegral F x := Algebra.IsIntegral.isIntegral x
+  classical
+  rw [mem_fixedField_iff, mem_perfectClosure_iff_natSepDegree_eq_one,
+    natSepDegree_eq_of_splits (E := E) _ (Normal.splits ‹_› _),
+    card_eq_one_iff_of_mem (x := x) (by simp [minpoly.ne_zero hx])]
+  simp_rw [Finset.ext_iff, Multiset.mem_toFinset, ← isConjRoot_iff_mem_minpoly_aroots hx,
+    mem_singleton, IsConjRoot.comm (x := x), isConjRoot_iff_exists_algEquiv,
+    Subgroup.mem_top, true_implies]
+  exact ⟨fun h g ↦ (h _).mp ⟨g, rfl⟩, by aesop⟩
 
-omit [Normal F E] in
-/-- There is no further purely inseparable part above a relative perfect closure. -/
-theorem eq_bot_over :
-    perfectClosure (perfectClosure F E) E = ⊥ := by
+noncomputable instance (priority := high) perfectClosure.algebra
+    (F E K : Type*) [Field F] [Field E] [Field K]
+    [Algebra F E] [Algebra E K] [Algebra F K] [IsScalarTower F E K] :
+    Algebra (perfectClosure F E) (perfectClosure F K) :=
+  Algebra.ofMapLE <| perfectClosure.map_le_of_algHom (Algebra.algHom F E K)
+
+instance perfectClosure.isScalarTower (F E K : Type*) [Field F] [Field E] [Field K]
+    [Algebra F E] [Algebra E K] [Algebra F K] [IsScalarTower F E K] :
+    IsScalarTower (perfectClosure F E) (perfectClosure F K) K :=
+  IsScalarTower.ofMapLE <| perfectClosure.map_le_of_algHom (Algebra.algHom F E K)
+
+instance perfectClosure.isSeparable [Normal F E] : Algebra.IsSeparable (perfectClosure F E) E where
+  isSeparable' x := by
+    -- first reduce to the finite (normal) case
+    let N := normalClosure F F⟮x⟯ E
+    have := adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral (R := F) x)
+    suffices IsSeparable (perfectClosure F N) x from this.tower_top _
+    have hxN : x ∈ N := le_normalClosure _ <| subset_adjoin _ _ (by simp)
+    suffices Algebra.IsSeparable (perfectClosure F N) N from
+      (Algebra.IsSeparable.isSeparable (perfectClosure F N) (⟨x, hxN⟩ : N)).map
+        (Algebra.algHom _ _ E) (RingHom.injective _)
+    -- then use finite Galois theory
+    rw [perfectClosure_eq_fixedField_top_of_normal]
+    exact FixedPoints.isSeparable _ _
+
+/-- **Stacks 030M** (second part of 2).
+For a normal field extension `E/F`, the extension `E` over the perfect closure of `F`
+in `E` is Galois. -/
+@[stacks 030M "Second part of 2"]
+instance perfectClosure.isGalois [Normal F E] : IsGalois (perfectClosure F E) E where
+
+theorem perfectClosure_le {F E : Type*} [Field F] [Field E] [Algebra F E]
+    (L : IntermediateField F E) [Algebra.IsSeparable L E] : perfectClosure F E ≤ L := by
+  rintro x ⟨n, y, hyx⟩
+  have : x ∈ perfectClosure L E := ⟨n, algebraMap F L y, by
+    simp [hyx, ringExpChar.eq L (ringExpChar F)]⟩
+  rw [perfectClosure.eq_bot_of_isSeparable L E] at this
+  simpa [mem_bot]
+
+/-- This theorem requires the assumption `Algebra.IsSeparable (perfectClosure F E) E`, which is
+true if `E/F` is separable, or if `E/F` is normal. It is not true in general. -/
+theorem perfectClosure_le_iff
+    {F E : Type*} [Field F] [Field E] [Algebra F E] [Algebra.IsSeparable (perfectClosure F E) E]
+    (L : IntermediateField F E) :
+    perfectClosure F E ≤ L ↔ Algebra.IsSeparable L E := by
+  refine ⟨fun h ↦ ?_, fun _ ↦ perfectClosure_le _⟩
+  let := (Subalgebra.inclusion h).toAlgebra
+  have : IsScalarTower (perfectClosure F E) L E := .of_algebraMap_eq fun _ ↦ rfl
+  exact Algebra.isSeparable_tower_top_of_isSeparable (perfectClosure F E) _ _
+
+/-- This theorem is the "uniqueness" part of a characterisation of `perfectClosure`. Note that
+the "existence part" might not hold, i.e. in general we do not necessarily have
+`Algebra.IsSeparable (perfectClosure F E) E`. -/
+theorem eq_perfectClosure {F E : Type*} [Field F] [Field E] [Algebra F E]
+    (L : IntermediateField F E) [IsPurelyInseparable F L] [Algebra.IsSeparable L E] :
+    L = perfectClosure F E :=
+  le_antisymm (le_perfectClosure F E L) (perfectClosure_le L)
+
+/-- **Stacks 030M** (second part of 3).
+For a normal field extension `E/F`, the separable closure and the perfect closure of
+`F` in `E` together generate the whole extension `E`. -/
+@[stacks 030M "Second part of 3"]
+theorem separableClosure_sup_perfectClosure [Normal F E] :
+    separableClosure F E ⊔ perfectClosure F E = ⊤ :=
+  eq_top_iff.mpr fun x _ ↦
+  let L := separableClosure F E ⊔ perfectClosure F E
+  have : Algebra.IsSeparable L E := (perfectClosure_le_iff _).mp (by simp [L])
+  have : IsPurelyInseparable L E := (separableClosure_le_iff _ _ _).mp (by simp [L])
+  let ⟨x, hx⟩ := IsPurelyInseparable.surjective_algebraMap_of_isSeparable L E x
+  hx ▸ x.2
+
+/-- In a normal extension the elements of the relative perfect closure are precisely
+those fixed by every automorphism. -/
+theorem mem_perfectClosure_iff_forall_aut [Normal F E] {x : E} :
+    x ∈ perfectClosure F E ↔ ∀ σ : Gal(E/F), σ x = x := by
+  simp [perfectClosure_eq_fixedField_top_of_normal, mem_fixedField_iff]
+
+/-- The relative perfect closure is closed under further purely inseparable adjunctions. -/
+theorem perfectClosure.eq_bot_over : perfectClosure (perfectClosure F E) E = ⊥ := by
   let K := perfectClosure F E
-  apply bot_unique
-  intro x hx
-  -- Any element purely inseparable over `K` is still purely inseparable over `F`, hence already
-  -- lies in `K`.
-  have hle :
-      (perfectClosure K E).restrictScalars F ≤ perfectClosure F E := by
-    -- Local instance justification (proof-local temporary data): transitivity of purely inseparable extensions is applied after restricting the upper perfect closure to `F`.
-    letI : IsPurelyInseparable F ↥((perfectClosure K E).restrictScalars F) := by
-      change IsPurelyInseparable F ↥(perfectClosure K E)
-      exact IsPurelyInseparable.trans (F := F) (E := K) (K := perfectClosure K E)
-    exact le_perfectClosure F E ((perfectClosure K E).restrictScalars F)
-  have hxK : x ∈ perfectClosure F E := hle hx
-  exact IntermediateField.mem_bot.mpr ⟨⟨x, hxK⟩, rfl⟩
+  have : IsPurelyInseparable F ↥((perfectClosure K E).restrictScalars F) :=
+    IsPurelyInseparable.trans (F := F) (E := K) (K := perfectClosure K E)
+  exact bot_unique fun x hx ↦ mem_bot.mpr
+    ⟨⟨x, le_perfectClosure F E ((perfectClosure K E).restrictScalars F) hx⟩, rfl⟩
 
--- Proof sketch: first identify the purely inseparable part with the fixed field of the full
--- automorphism group, then transport the standard fixed-field Galois statement across that
--- equality.
-/-- In a normal algebraic extension, the ambient field is Galois over its relative perfect
-closure. -/
-theorem isGalois_over :
-    IsGalois (perfectClosure F E) E := by
-  let K := perfectClosure F E
-  -- Local instance justification (proof-local temporary data): normality ascends from `F` to the intermediate field `K` for this local Galois argument.
-  have hbot : perfectClosure K E = ⊥ :=
-    eq_bot_over (F := F) (E := E)
-  have hsep : Algebra.IsSeparable K E := by
-    refine ⟨fun x ↦ ?_⟩
-    let L : IntermediateField K E := normalClosure K K⟮x⟯ E
-    have hx_alg : IsAlgebraic K x :=
-      IsAlgebraic.tower_top K (Algebra.IsAlgebraic.isAlgebraic (R := F) x)
-    -- Local instance justification (proof-local temporary data): the simple algebraic extension generated by `x` is finite over `K`.
-    letI : FiniteDimensional K K⟮x⟯ :=
-      IntermediateField.adjoin.finiteDimensional hx_alg.isIntegral
-    -- Local instance justification (proof-local temporary data): the normal closure of that finite simple extension is finite over `K`.
-    letI : FiniteDimensional K L :=
-      normalClosure.is_finiteDimensional K K⟮x⟯ E
-    have hLbot : perfectClosure K L = ⊥ := by
-      apply bot_unique
-      intro y hy
-      have hyE : (y : E) ∈ perfectClosure K E := by
-        exact (map_mem_perfectClosure_iff (F := K) (E := L) (K := E) L.val).2 hy
-      rw [hbot] at hyE
-      obtain ⟨z, hz⟩ := IntermediateField.mem_bot.mp hyE
-      refine IntermediateField.mem_bot.mpr ?_
-      use z
-      apply Subtype.val_injective
-      simpa using hz
-    -- The finite normal closure of `K⟮x⟯` is Galois once its own perfect closure is trivial.
-    have hLfixed : IntermediateField.fixedField (⊤ : Subgroup Gal(L/K)) = ⊥ := by
-      have hperfect :=
-        eq_fixedField_top_of_normal (F := K) (E := L)
-      rw [hLbot] at hperfect
-      simpa using hperfect.symm
-    have hLGal : IsGalois K L :=
-      IsGalois.of_fixedField_eq_bot (F := K) (E := L) hLfixed
-    have hxL : x ∈ L := by
-      change x ∈ normalClosure K K⟮x⟯ E
-      exact IntermediateField.le_normalClosure K⟮x⟯
-        (IntermediateField.mem_adjoin_simple_self K x)
-    exact IntermediateField.isSeparable_of_mem_isSeparable K E hxL
-  exact { to_isSeparable := hsep, to_normal := inferInstance }
-
--- Proof sketch: combine the canonical purely inseparable owner `perfectClosure F E` with the
--- canonical separable owner `separableClosure F E`; linear disjointness comes from the
--- purely-inseparable/separable criterion, and the normal-case Galois theorem over
--- `perfectClosure F E` yields that their compositum is all of `E`. The fixed-field description is
--- then recovered from `eq_fixedField_top_of_normal`.
-/-- For a normal algebraic extension `E/F`, the canonical separable part `separableClosure F E`
-and the canonical purely inseparable part `perfectClosure F E` are linearly disjoint over `F` and
-generate all of `E`; equivalently, `E` is the tensor product of its separable and purely
-inseparable parts over `F`. -/
-theorem separableInseparable_decomposition :
+/-- A normal extension is the compositum of its linearly disjoint separable
+and purely inseparable parts. -/
+theorem separableClosure_linearDisjoint_and_sup_perfectClosure [Normal F E] :
     (separableClosure F E).LinearDisjoint (perfectClosure F E) ∧
-      separableClosure F E ⊔ perfectClosure F E = ⊤ := by
-  let K := perfectClosure F E
-  constructor
-  · -- The separable and purely inseparable parts are linearly disjoint by the standard criterion.
-    exact (separableClosure F E).linearDisjoint_of_isPurelyInseparable_of_isSeparable K
-  · have hGal : IsGalois K E :=
-      isGalois_over (F := F) (E := E)
-    have hsepTop : separableClosure K E = ⊤ :=
-      (separableClosure.eq_top_iff (F := K) (E := E)).2 hGal.to_isSeparable
-    -- Over `K`, adjoining the original separable closure produces all of `E`.
-    have hadjoin : adjoin K (separableClosure F E : Set E) = ⊤ := by
-      rw [separableClosure.adjoin_eq_of_isAlgebraic (F := F) (E := K) (K := E), hsepTop]
-    -- Rewriting the adjoin over `K` as a supremum gives the claimed compositum identity.
-    have hsup :
-        K ⊔ separableClosure F E = ⊤ := by
-      have hsup' :
-          restrictScalars F (adjoin K (separableClosure F E : Set E)) =
-            K ⊔ separableClosure F E := by
-        simpa using
-          (IntermediateField.restrictScalars_adjoin_eq_sup (F := F) (E := E) K
-            (separableClosure F E : Set E))
-      rw [hadjoin] at hsup'
-      simpa using hsup'.symm
-    simpa [K, sup_comm] using hsup
-
-end NormalAlgebraicPart
-
-end PerfectClosure
-
-end FieldExtension
+      separableClosure F E ⊔ perfectClosure F E = ⊤ :=
+  ⟨(separableClosure F E).linearDisjoint_of_isPurelyInseparable_of_isSeparable _,
+    separableClosure_sup_perfectClosure F E⟩

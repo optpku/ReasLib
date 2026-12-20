@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Third
@@ -24,10 +30,10 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApply ccTensorToHs ccTensorToHs_smul
-    covsum_hs_three h3CovsumC h3CovsumC_nonneg norm_ccHs_eq_smoothHs
-    exists_iteratedCovGrad_l2NormSq_le_smoothCcToTensorHs_succ_add_lower
-    iteratedCovGrad_comp_norm oneMinusConnLapSmooth)
+  (operatorFieldApply ccTensorToHs ccTensorToHs_zero
+    covsum_hs_three h3CovsumC h3CovsumC_nonneg
+    cc_dirichlet_gap
+    oneMinusConnLapSmooth)
 open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
 
 variable
@@ -211,8 +217,8 @@ theorem low1_path_h3
   obtain ⟨Kc, hKc, htow⟩ :=
     firstOrderCoefficient_jet_tower_quadratic_background (I := I) (M := M) g gBase
   obtain ⟨Cgap, hCgap, hgap⟩ :=
-    exists_iteratedCovGrad_l2NormSq_le_smoothCcToTensorHs_succ_add_lower
-      (I := I) (M := M) g 3
+    cc_dirichlet_gap
+      (I := I) (M := M) g 2 3
   let Cw : ℝ := Cj ^ 2 + Cgap
   let Ksum : ℝ := ∑ i ∈ Finset.range 4, Kc i
   let Kfirst : ℝ := Ca * Ct ^ 2 * Ksum * (1 + Cw)
@@ -239,11 +245,6 @@ theorem low1_path_h3
   have hy : 0 ≤ y := norm_nonneg _
   have hq : 0 ≤ q := norm_nonneg _
   have hP : 0 ≤ P := by dsimp only [P]; positivity
-  have hzeroHs (sigma : ℝ) :
-      ccTensorToHs (I := I) (M := M) g 2 sigma
-          (0 : SmoothCcTensor g 0 2) = 0 := by
-    have h := ccTensorToHs_smul (I := I) (M := M) g 2 sigma 0 T
-    simpa using h
   have hTsum : ∑ j ∈ Finset.range 4,
       ‖iteratedCovGrad (I := I) g 0 2 j T‖ ≤ Cj * y := by
     simpa only [Cj, y] using
@@ -263,7 +264,7 @@ theorem low1_path_h3
     rw [show 3 + 1 = 4 by norm_num,
       show ((3 : ℕ) : ℝ) + 1 = 4 by norm_num,
       show ((3 : ℕ) : ℝ) = 3 by norm_num] at h
-    simpa only [Nat.cast_ofNat, norm_ccHs_eq_smoothHs, y, q] using h
+    simpa only [Nat.cast_ofNat, y, q] using h
   have hTjet5 : ∑ j ∈ Finset.range 5,
       ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 ≤
         q ^ 2 + Cw * y ^ 2 := by
@@ -279,7 +280,7 @@ theorem low1_path_h3
         apply Finset.sum_congr rfl
         intro j _
         simpa only [W, Nat.reduceAdd, Nat.add_comm] using congrArg (fun z : ℝ => z ^ 2)
-          (iteratedCovGrad_comp_norm (I := I) (M := M) g 2 1 j T)
+          (Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 1 j T)
       _ ≤ ∑ j ∈ Finset.range 5,
           ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
         exact shifted_four_sq_le
@@ -293,7 +294,7 @@ theorem low1_path_h3
         apply Finset.sum_congr rfl
         intro j _
         simpa only [W, Nat.reduceAdd, Nat.add_comm] using congrArg (fun z : ℝ => z ^ 2)
-          (iteratedCovGrad_comp_norm (I := I) (M := M) g 2 1 j T)
+          (Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 2 1 j T)
       _ ≤ ∑ j ∈ Finset.range 4,
           ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 := by
         exact shifted_three_sq_le
@@ -314,8 +315,8 @@ theorem low1_path_h3
       ‖iteratedCovGrad (I := I) g 3 2 j D1‖ ^ 2 ≤
         (B0 1 + B1 1 * y) ^ 2 := by
     have hraw := hcoeff g hEq hjet T 0 hdelta hdeltaZ 1 y
-      zero_le_one hy hT2 (by rw [hzeroHs, norm_zero]; exact zero_le_one)
-      (le_refl y) (by rw [hzeroHs, norm_zero]; exact hy)
+      zero_le_one hy hT2 (by rw [ccTensorToHs_zero, norm_zero]; exact zero_le_one)
+      (le_refl y) (by rw [ccTensorToHs_zero, norm_zero]; exact hy)
     simpa only [D1, y] using hraw
   have hD1pt : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g 3 2 x (D1.toSection x) ≤
@@ -509,8 +510,7 @@ theorem low1_pair_h5_uniform
       C * q + D * P := by
     simpa only [D1, Y, y, q, P, delta_lt] using
       hY T hTsymm hdelta hdeltaZ hT2
-  have hpair := oneMinusConnLapSmooth_pair_h5_h3
-    (I := I) (M := M) g T Y
+  have hpair := DifferentialGeometry.Analysis.Spectral.ccTensorToHs_odd_pair_le g 2 1 T Y
   have hraw : 2 * |tensorL2Inner (I := I) (M := M) g 0 2
       (oneMinusConnLapSmooth (I := I) g 0 2
         (oneMinusConnLapSmooth (I := I) g 0 2
@@ -519,7 +519,7 @@ theorem low1_pair_h5_uniform
         2 * z * (C * q + D * P) := by
     calc
       _ ≤ 2 * (z * ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) Y‖) :=
-        mul_le_mul_of_nonneg_left (by simpa only [z] using hpair) (by norm_num)
+        mul_le_mul_of_nonneg_left hpair (by norm_num)
       _ ≤ 2 * (z * (C * q + D * P)) := by
         exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hYP hz) (by norm_num)
       _ = 2 * z * (C * q + D * P) := by ring

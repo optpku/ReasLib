@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+import ReasLib.Analysis.Distribution.WeakDerivative.Divergence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
 import Mathlib.Analysis.Complex.Conformal
@@ -26,7 +32,7 @@ theorem integral_inner_weakGrad_smoothGradField_eq_zero_of_cauchy_riemann
   have hcomm :
       (∫ x in Ω, hv.weakGrad x 1 * fderiv ℝ φ x (EuclideanSpace.single 0 1)) =
         ∫ x in Ω, hv.weakGrad x 0 * fderiv ℝ φ x (EuclideanSpace.single 1 1) :=
-    DifferentialGeometry.Analysis.Sobolev.integral_weak_deriv_fderiv_comm
+    MeasureTheory.integral_weak_deriv_fderiv_comm
       (μ := volume.restrict Ω) (EuclideanSpace.single 1 1) (EuclideanSpace.single 0 1)
       (hv.isWeakGrad 1) (hv.isWeakGrad 0) hφ.1 hφ.2.1 hφ.2.2
   have hint (i j : Fin 2) :

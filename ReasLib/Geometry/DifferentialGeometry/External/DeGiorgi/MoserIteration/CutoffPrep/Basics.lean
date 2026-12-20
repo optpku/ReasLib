@@ -1,6 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/scottnarmstrong/DeGiorgi
+-/
+
 -- Modified 2026-04-28: updated internal import paths for project namespace
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.MoserIteration.Sequences
 import Mathlib.Topology.MetricSpace.Thickening
+import ReasLib.MeasureTheory.Measure.Haar.Affine
 
 
 /-!
@@ -34,41 +42,27 @@ theorem moserPowerCutoff_tsupport_subset
   exact (tsupport_mul_subset_left
     (f := η) (g := fun x => |max (u x) 0| ^ (p / 2))).trans hη_sub_ball
 
-noncomputable def moserFderivVec
-    (η : E → ℝ) (x : E) : E :=
-  (InnerProductSpace.toDual ℝ E).symm (fderiv ℝ η x)
+noncomputable def moserFderivVec (η : E → ℝ) : E → E := gradient η
 
 omit [NeZero d] in
 lemma moserFderivVec_apply
     {η : E → ℝ} {x : E} (i : Fin d) :
     moserFderivVec η x i = (fderiv ℝ η x) (EuclideanSpace.single i 1) := by
-  calc
-    moserFderivVec η x i = inner ℝ (moserFderivVec η x) (EuclideanSpace.single i (1 : ℝ)) := by
-      simpa using
-        (EuclideanSpace.inner_single_right (i := i) (a := (1 : ℝ)) (moserFderivVec η x)).symm
-    _ = ((InnerProductSpace.toDual ℝ E) (moserFderivVec η x))
-      (EuclideanSpace.single i (1 : ℝ)) := by
-      rw [InnerProductSpace.toDual_apply_apply]
-    _ = (fderiv ℝ η x) (EuclideanSpace.single i 1) := by
-      simp [moserFderivVec]
+  exact gradient_apply_eq_fderiv_single η x i
 
 omit [NeZero d] in
 lemma moser_norm_fderivVec_eq_norm_fderiv
     {η : E → ℝ} {x : E} :
     ‖moserFderivVec η x‖ = ‖fderiv ℝ η x‖ := by
-  dsimp [moserFderivVec]
-  exact ((InnerProductSpace.toDual ℝ E).symm.norm_map (fderiv ℝ η x))
+  exact norm_gradient_eq_norm_fderiv η x
 
+omit [NeZero d] in
+@[deprecated_arg hf _hf (since := "2026-12-16")]
 theorem moser_fderiv_norm_zero_outside_tsupport
-    {f : E → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    {f : E → ℝ} (_hf : ContDiff ℝ (⊤ : ℕ∞) f)
     {x : E} (hx : x ∉ tsupport f) :
     ‖fderiv ℝ f x‖ = 0 := by
-  have hvec_zero : moserFderivVec f x = 0 := by
-    ext i
-    rw [moserFderivVec_apply]
-    exact fderiv_apply_zero_outside_of_tsupport_subset
-      (Ω := tsupport f) (hf := hf) (hsub := subset_rfl) hx i
-  rw [← moser_norm_fderivVec_eq_norm_fderiv (η := f) (x := x), hvec_zero, norm_zero]
+  rw [fderiv_of_notMem_tsupport ℝ hx, norm_zero]
 
 theorem moser_aestronglyMeasurable_matMulE
     {Ω : Set E}
@@ -76,31 +70,7 @@ theorem moser_aestronglyMeasurable_matMulE
     {G : E → E}
     (hG : AEStronglyMeasurable G (volume.restrict Ω)) :
     AEStronglyMeasurable (fun x => matMulE (A.a x) (G x)) (volume.restrict Ω) := by
-  have hG_ofLp_cont : Continuous (fun y : E => (WithLp.ofLp y : Fin d → ℝ)) := by
-    simpa using (PiLp.continuous_ofLp 2 (fun _ : Fin d => ℝ))
-  have hG_ofLp :
-      AEStronglyMeasurable (fun x => (G x).ofLp) (volume.restrict Ω) :=
-    hG_ofLp_cont.comp_aestronglyMeasurable hG
-  have hmulVec :
-      AEMeasurable (fun x => Matrix.mulVec (A.a x) (G x).ofLp) (volume.restrict Ω) := by
-    refine AEMeasurable.of_eval ?_
-    intro i
-    have hmeas_sum :
-        AEMeasurable
-          (∑ j : Fin d, fun x => A.a x i j * (G x).ofLp j)
-          (volume.restrict Ω) := by
-      refine Finset.aemeasurable_sum (s := (Finset.univ : Finset (Fin d)))
-        (f := fun j x => A.a x i j * (G x).ofLp j) ?_
-      intro j _
-      have hGj : AEMeasurable (fun x => (G x).ofLp j) (volume.restrict Ω) := by
-        simpa using
-          (Continuous.comp_aestronglyMeasurable (continuous_apply j) hG_ofLp).aemeasurable
-      exact (A.measurable_apply i j).aemeasurable.mul hGj
-    convert hmeas_sum using 1
-    ext x
-    simp [Matrix.mulVec, dotProduct]
-  exact (PiLp.continuous_toLp 2 (fun _ : Fin d => ℝ)).comp_aestronglyMeasurable
-    hmulVec.aestronglyMeasurable
+  exact A.aestronglyMeasurable_matMulE hG
 
 omit [NeZero d] in
 theorem moser_tendsto_eLpNorm_zero_of_dominated
@@ -111,50 +81,9 @@ theorem moser_tendsto_eLpNorm_zero_of_dominated
     (hdom : ∀ n, ∀ᵐ x ∂μ, |F n x| ≤ H x)
     (hF_ae : ∀ᵐ x ∂μ, Tendsto (fun n => F n x) atTop (nhds 0)) :
     Tendsto (fun n => eLpNorm (F n) 2 μ) atTop (nhds 0) := by
-  have huiH : UnifIntegrable (fun _ : ℕ => H) 2 μ := by
-    simpa using
-      (MeasureTheory.unifIntegrable_const (p := (2 : ENNReal))
-        (by norm_num) (by simp) hH_memLp)
-  have huiF : UnifIntegrable F 2 μ := by
-    refine MeasureTheory.unifIntegrable_iff.mpr ?_
-    intro ε hε
-    obtain ⟨δ, hδ, hδ'⟩ := (MeasureTheory.unifIntegrable_iff.mp huiH) ε hε
-    refine ⟨δ, hδ, fun n s hs => ?_⟩
-    calc
-      eLpNorm (F n) 2 (μ.restrict s) ≤ eLpNorm H 2 (μ.restrict s) := by
-        refine eLpNorm_mono_ae_real ((hF_meas n).restrict) ?_
-        simpa only [Real.norm_eq_abs] using ae_restrict_of_ae (hdom n)
-      _ ≤ ε := hδ' 0 s hs
-  have hutH : UnifTight (fun _ : ℕ => H) 2 μ := by
-    exact MeasureTheory.unifTight_const (p := (2 : ENNReal)) (by simp) hH_memLp
-  have hutF : UnifTight F 2 μ := by
-    intro ε hε
-    obtain ⟨s, hs, hμs, hs'⟩ := hutH.exists_measurableSet_indicator hε.ne'
-    refine ⟨s, hμs.ne, fun n => ?_⟩
-    calc
-      eLpNorm (sᶜ.indicator (F n)) 2 μ ≤ eLpNorm (sᶜ.indicator H) 2 μ := by
-        refine eLpNorm_mono_ae_real ((hF_meas n).indicator hs.compl) ?_
-        filter_upwards [hdom n] with x hx
-        by_cases hxs : x ∈ sᶜ
-        · simpa [Set.indicator_of_mem, hxs] using hx
-        · simp [Set.indicator_of_notMem, hxs]
-      _ ≤ ε := hs' 0
-  have hLpF0 :
-      Tendsto (fun n => eLpNorm (F n - fun _ => (0 : ℝ)) 2 μ) atTop (nhds 0) := by
-    exact
-      MeasureTheory.tendsto_Lp_of_tendsto_ae
-        (μ := μ) (p := (2 : ENNReal)) (hp := by norm_num) (hp' := by simp)
-        (haef := hF_meas) (hg' := MeasureTheory.MemLp.zero' (p := (2 : ENNReal)) (μ := μ))
-        huiF hutF hF_ae
-  have hEq0 :
-      (fun n => eLpNorm (F n - fun _ => (0 : ℝ)) 2 μ) =
-        (fun n => eLpNorm (F n) 2 μ) := by
-    funext n
-    congr 1
-    ext x
-    simp
-  rw [hEq0] at hLpF0
-  exact hLpF0
+  have h := hH_memLp.tendstoInLp_of_dominated (g := fun _ => (0 : ℝ))
+    (by simp) hF_meas (fun n => (hdom n).mono fun x hx => hx.trans (le_abs_self _)) hF_ae
+  simpa using h.tendsto_eLpNorm_self
 
 theorem one_add_rpow_le_two_rpow_mul_one_add_rpow
     {t p : ℝ} (ht : 0 ≤ t) (hp : 1 ≤ p) :
@@ -180,15 +109,14 @@ theorem one_add_rpow_le_two_rpow_mul_one_add_rpow
         gcongr
         linarith
 
-/-- Generic local Sobolev preparation on a ball: zero-extend a `W₀^{1,2}` ball
-witness to the whole space, apply Sobolev, then restrict back. This is the
-Chapter 06 analogue of the private Chapter 05 helper for cutoff functions. -/
+/-- Local Sobolev estimate expressed using a witness with real exponent. -/
+@[deprecated_arg hv_support _hv_support (since := "2026-12-16")]
 theorem sobolev_prepare_on_ball
     {x₀ : E} {s : ℝ} {v : E → ℝ}
     (hd : 2 < (d : ℝ))
     (_hs : 0 < s)
     (hvW01 : MemW01p 2 v (Metric.ball x₀ s))
-    (hv_support : tsupport v ⊆ Metric.ball x₀ s) :
+    (_hv_support : tsupport v ⊆ Metric.ball x₀ s) :
     ∃ hwv_real :
       MemW1pWitness (ENNReal.ofReal (2 : ℝ)) v (Metric.ball x₀ s),
       eLpNorm v
@@ -197,98 +125,9 @@ theorem sobolev_prepare_on_ball
         ENNReal.ofReal (CGns d 2) *
           eLpNorm (fun x => ‖hwv_real.weakGrad x‖) 2
             (volume.restrict (Metric.ball x₀ s)) := by
-  let _ := _hs
-  classical
-  let Ω : Set E := Metric.ball x₀ s
-  let μ : Measure E := volume.restrict Ω
-  have hΩ_open : IsOpen Ω := by
-    simp [Ω]
-  have hΩ_meas : MeasurableSet Ω := measurableSet_ball
-  have : IsFiniteMeasure μ := by
-    dsimp [μ, Ω]
-    rw [isFiniteMeasure_restrict]
-    exact measure_ball_lt_top.ne
-  let hwv : MemW1pWitness 2 v Ω := Classical.choose hvW01.2
-  have hv_indicator_eq : Ω.indicator v = v := by
-    ext x
-    by_cases hx : x ∈ Ω
-    · simp [hx]
-    · have hvx0 : v x = 0 := by
-        exact image_eq_zero_of_notMem_tsupport (fun hxt => hx (hv_support hxt))
-      simp [hx, hvx0]
-  have hvW01_real : MemW01p (ENNReal.ofReal (2 : ℝ)) v Ω := by
-    simpa using hvW01
-  have hwv_real : MemW1pWitness (ENNReal.ofReal (2 : ℝ)) v Ω := by
-    simpa using hwv
-  let hwv_univ_raw :
-      MemW1pWitness (ENNReal.ofReal (2 : ℝ)) (Ω.indicator v) Set.univ :=
-    zeroExtendMemW1pWitnessP (d := d) hΩ_open (p := 2) (by norm_num) hvW01_real hwv_real
-  let hwv_univ : MemW1pWitness (ENNReal.ofReal (2 : ℝ)) v Set.univ :=
-    { memLp := by
-        simpa [hv_indicator_eq] using hwv_univ_raw.memLp
-      weakGrad := hwv_univ_raw.weakGrad
-      weakGrad_component_memLp := hwv_univ_raw.weakGrad_component_memLp
-      isWeakGrad := by
-        simpa [hv_indicator_eq] using hwv_univ_raw.isWeakGrad }
-  have hvW01_univ : MemW01p (ENNReal.ofReal (2 : ℝ)) v Set.univ := by
-    simpa [hv_indicator_eq] using
-      zeroExtend_memW01p_p (d := d) hΩ_open (p := 2) (by norm_num) hvW01_real
-  let qexp := ENNReal.ofReal ((d : ℝ) * 2 / ((d : ℝ) - 2))
-  obtain ⟨hwSob, hSob⟩ :=
-    sobolev_of_memW01p_univ (d := d) (p := 2) (u := v) (by norm_num) hd hvW01_univ
-  have hae_grad :
-      hwSob.weakGrad =ᵐ[volume] hwv_univ.weakGrad := by
-    simpa [Measure.restrict_univ] using
-      MemW1pWitness.ae_eq_p (d := d) isOpen_univ (p := 2) (by norm_num) hwSob hwv_univ
-  have hSob' :
-      eLpNorm v qexp volume ≤
-        ENNReal.ofReal (CGns d 2) *
-          eLpNorm (fun x => ‖hwv_univ.weakGrad x‖) 2 volume := by
-    calc
-      eLpNorm v qexp volume
-          ≤ ENNReal.ofReal (CGns d 2) *
-              eLpNorm (fun x => ‖hwSob.weakGrad x‖) 2 volume := by
-                simpa [qexp] using hSob
-      _ = ENNReal.ofReal (CGns d 2) *
-            eLpNorm (fun x => ‖hwv_univ.weakGrad x‖) 2 volume := by
-          congr 1
-          exact eLpNorm_congr_ae (hae_grad.fun_comp (‖·‖))
-  have hgrad_ext_vec :
-      hwv_univ.weakGrad = Ω.indicator hwv_real.weakGrad := by
-    ext x i
-    by_cases hx : x ∈ Ω
-    · simp [hwv_univ, hwv_univ_raw, zeroExtendMemW1pWitnessP, hx]
-    · simp [hwv_univ, hwv_univ_raw, zeroExtendMemW1pWitnessP, hx]
-  have hgrad_ext :
-      (fun x => ‖hwv_univ.weakGrad x‖) = Ω.indicator (fun x => ‖hwv_real.weakGrad x‖) := by
-    ext x
-    by_cases hx : x ∈ Ω
-    · simp [hgrad_ext_vec, hx]
-    · simp [hgrad_ext_vec, hx]
-  have hgrad_restrict :
-      eLpNorm (fun x => ‖hwv_univ.weakGrad x‖) 2 volume =
-        eLpNorm (fun x => ‖hwv_real.weakGrad x‖) 2 μ := by
-    rw [hgrad_ext, MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict hΩ_meas.nullMeasurableSet]
-  have hv_support_fun : Function.support v ⊆ Ω := by
-    intro x hx
-    exact hv_support (subset_tsupport _ hx)
-  have hv_restrict :
-      eLpNorm v qexp μ = eLpNorm v qexp volume := by
-    have hv_meas : AEStronglyMeasurable v volume := by
-      simpa [Measure.restrict_univ] using hwv_univ.memLp.aestronglyMeasurable
-    simpa [μ] using
-      (MeasureTheory.eLpNorm_restrict_eq_of_support_subset
-        (μ := volume) (p := qexp) hv_meas hv_support_fun)
-  have hSob'' :
-      eLpNorm v qexp μ ≤
-        ENNReal.ofReal (CGns d 2) * eLpNorm (fun x => ‖hwv_real.weakGrad x‖) 2 μ := by
-    calc
-      eLpNorm v qexp μ = eLpNorm v qexp volume := hv_restrict
-      _ ≤ ENNReal.ofReal (CGns d 2) *
-            eLpNorm (fun x => ‖hwv_univ.weakGrad x‖) 2 volume := hSob'
-      _ = ENNReal.ofReal (CGns d 2) * eLpNorm (fun x => ‖hwv_real.weakGrad x‖) 2 μ := by
-            rw [hgrad_restrict]
-  exact ⟨hwv_real, hSob''⟩
+  let w := hvW01.memW1p.someWitness
+  refine ⟨w.castExponent (by simp), ?_⟩
+  exact hvW01.sobolev_two Metric.isOpen_ball hd w
 
 alias isSubsolution_restrict_ball := _root_.DeGiorgi.IsSubsolution.restrict_ball
 
@@ -299,12 +138,7 @@ lemma affine_map_volume
     {x₀ : E} {R : ℝ} (hR : 0 < R) :
     Measure.map (fun z : E => x₀ + R • z) (volume : Measure E) =
       ENNReal.ofReal (|R ^ Module.finrank ℝ E|⁻¹) • (volume : Measure E) := by
-  rw [show (fun z : E => x₀ + R • z) = (fun z : E => x₀ + z) ∘ (fun z : E => R • z) from rfl]
-  rw [← Measure.map_map (measurable_const_add x₀) (measurable_const_smul R)]
-  rw [Measure.map_addHaar_smul volume hR.ne']
-  have hmeas_add : AEMeasurable (fun x : E => x₀ + x) volume :=
-    (measurable_const_add x₀).aemeasurable
-  rw [Measure.map_smul _ hmeas_add, (measurePreserving_add_left volume x₀).map_eq, abs_inv]
+  simpa only [abs_inv] using Measure.map_add_smul_addHaar volume x₀ hR.ne'
 
 omit [NeZero d] in
 lemma affine_map_restrict_ball_radius
@@ -312,32 +146,14 @@ lemma affine_map_restrict_ball_radius
     Measure.map (fun z : E => x₀ + R • z) (volume.restrict (Metric.ball (0 : E) ρ)) =
       ENNReal.ofReal (|R ^ Module.finrank ℝ E|⁻¹) •
         (volume.restrict (Metric.ball x₀ (R * ρ))) := by
-  have hmeas : Measurable (fun z : E => x₀ + R • z) :=
-    (measurable_const_add x₀).comp (measurable_const_smul R)
-  calc
-    Measure.map (fun z : E => x₀ + R • z) (volume.restrict (Metric.ball (0 : E) ρ))
-        = Measure.map (fun z : E => x₀ + R • z)
-            (volume.restrict ((fun z : E => x₀ + R • z) ⁻¹' Metric.ball x₀ (R * ρ))) := by
-              rw [affine_preimage_ball_radius (d := d) (x₀ := x₀) (R := R) (ρ := ρ) hR]
-    _ = (Measure.map (fun z : E => x₀ + R • z) volume).restrict (Metric.ball x₀ (R * ρ)) := by
-          rw [Measure.restrict_map hmeas measurableSet_ball]
-    _ = (ENNReal.ofReal (|R ^ Module.finrank ℝ E|⁻¹) • (volume : Measure E)).restrict
-          (Metric.ball x₀ (R * ρ)) := by
-            rw [affine_map_volume (d := d) (x₀ := x₀) hR]
-    _ = ENNReal.ofReal (|R ^ Module.finrank ℝ E|⁻¹) •
-          (volume.restrict (Metric.ball x₀ (R * ρ))) := by
-            rw [Measure.restrict_smul]
+  exact Measure.map_add_smul_restrict_ball volume x₀ hR ρ
 
 omit [NeZero d] in
 lemma affine_scale_measure_ne_zero
     {R : ℝ} (hR : 0 < R) :
     ENNReal.ofReal (|R ^ Module.finrank ℝ E|⁻¹) ≠ 0 := by
   rw [ENNReal.ofReal_ne_zero_iff]
-  have hpow_ne : R ^ Module.finrank ℝ E ≠ 0 := by
-    exact pow_ne_zero _ hR.ne'
-  have habs_pos : 0 < |R ^ Module.finrank ℝ E| := by
-    exact abs_pos.mpr hpow_ne
-  exact inv_pos.mpr habs_pos
+  exact inv_pos.mpr (abs_pos.mpr (pow_ne_zero _ hR.ne'))
 
 theorem local_ae_bound_on_halfBall_of_subsolution
     (hd : 2 < (d : ℝ))
@@ -561,124 +377,29 @@ theorem moser_comp_abs_le_linear
   change |Φ t| ≤ M * |t| at ht
   exact ht
 
-/-- Smooth bounded-derivative composition helper for Chapter 06.
-
-This keeps the nonlinear Moser work inside Chapter 06 from having to rebuild
-the generic chain-rule packaging every time we introduce a regularized power or
-test function. -/
+/-- Smooth composition with a bounded derivative, specialized to H¹. -/
 noncomputable def MemW1pWitness.compSmoothBounded
     {Ω : Set E} (hΩ : IsOpen Ω)
     {u : E → ℝ} (hu : MemW1pWitness 2 u Ω)
     (Φ : ℝ → ℝ) (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ) (hΦ0 : Φ 0 = 0)
     (hΦ'_bdd : ∃ M, ∀ t, |deriv Φ t| ≤ M) :
     MemW1pWitness 2 (fun x => Φ (u x)) Ω := by
-  classical
-  let M : ℝ := Classical.choose hΦ'_bdd
-  have hM : ∀ t, |deriv Φ t| ≤ M := Classical.choose_spec hΦ'_bdd
-  have hM_nonneg : 0 ≤ M := le_trans (abs_nonneg _) (hM 0)
-  have hΦ_lip : LipschitzWith (⟨M, hM_nonneg⟩ : NNReal) Φ :=
-    lipschitzWith_of_nnnorm_deriv_le (hΦ.differentiable (by simp)) (fun t => by
-      change ‖deriv Φ t‖ ≤ M
-      simpa only [Real.norm_eq_abs] using hM t)
-  have hΦ_abs_le : ∀ t, |Φ t| ≤ M * |t| := by
-    intro t
-    have ht := hΦ_lip.dist_le_mul t 0
-    simp only [Real.dist_eq, hΦ0, sub_zero] at ht
-    change |Φ t| ≤ M * |t| at ht
-    exact ht
-  have hcomp_memLp :
-      MemLp (fun x => Φ (u x)) 2 (volume.restrict Ω) := by
-    refine MemLp.of_le_mul (g := u) (c := M) hu.memLp ?_ ?_
-    · exact hΦ.continuous.comp_aestronglyMeasurable hu.memLp.aestronglyMeasurable
-    · exact Filter.Eventually.of_forall fun x => by
-        rw [Real.norm_eq_abs]
-        simpa [Real.norm_eq_abs, abs_mul, abs_of_nonneg hM_nonneg] using hΦ_abs_le (u x)
-  exact
-    { memLp := hcomp_memLp
-      weakGrad := fun x => WithLp.toLp 2 fun i => deriv Φ (u x) * hu.weakGrad x i
-      weakGrad_component_memLp := by
-        intro i
-        refine MemLp.of_le_mul (g := fun x => hu.weakGrad x i) (c := M)
-          (hu.weakGrad_component_memLp i) ?_ ?_
-        · exact
-            (((hΦ.continuous_deriv (by simp)).comp_aestronglyMeasurable
-              hu.memLp.aestronglyMeasurable).mul
-              (hu.weakGrad_component_memLp i).aestronglyMeasurable)
-        · exact Filter.Eventually.of_forall fun x => by
-            calc
-              ‖deriv Φ (u x) * hu.weakGrad x i‖
-                  = |deriv Φ (u x)| * ‖hu.weakGrad x i‖ := by
-                      rw [norm_mul, Real.norm_eq_abs]
-              _ ≤ M * ‖hu.weakGrad x i‖ := by
-                    gcongr
-                    exact hM (u x)
-      isWeakGrad := by
-        intro i
-        simpa [HasWeakPartialDeriv, HasWeakPartialDeriv'] using
-          (sobolev_chain_rule (d := d) hΩ
-            (hwd := hu.isWeakGrad i) (hu := hu.memW1p)
-            (hg_Lp := hu.weakGrad_component_memLp i)
-            (Φ := Φ) hΦ hΦ0 hΦ'_bdd) }
+  let w := hu.comp hΩ (by norm_num) (hΦ.of_le (by simp)) hΦ'_bdd.choose_spec hΦ0
+  exact { w with weakGrad := fun x => deriv Φ (u x) • hu.weakGrad x }
 
 theorem moser_shiftApprox_on_ball_of_unitBall
     {u : E → ℝ} {s θ : ℝ}
     (_hs : 0 < s) (hs1 : s ≤ 1)
     (hu1 : MemW1pWitness 2 u (Metric.ball (0 : E) 1)) :
-    ∃ ψ : ℕ → E → ℝ,
-      (∀ n, ContDiff ℝ 1 (ψ n)) ∧
-      (∀ n, HasCompactSupport (ψ n)) ∧
-      Filter.Tendsto
-        (fun n =>
-          eLpNorm (fun x => ψ n x - (u x - θ)) 2
-            (volume.restrict (Metric.ball (0 : E) s)))
-        Filter.atTop (nhds 0) ∧
-      (∀ i : Fin d,
-        Filter.Tendsto
-          (fun n =>
-            eLpNorm
-              (fun x =>
-                (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) -
-                  (hu1.restrict Metric.isOpen_ball (Metric.ball_subset_ball hs1)).weakGrad x i)
-              2 (volume.restrict (Metric.ball (0 : E) s)))
-          Filter.atTop (nhds 0)) := by
-  let _ := _hs
-  have : IsFiniteMeasure (volume.restrict (Metric.ball (0 : E) 1)) := by
-    rw [isFiniteMeasure_restrict]
-    exact measure_ball_lt_top.ne
-  let huShift : MemW1pWitness 2 (fun x => u x - θ) (Metric.ball (0 : E) 1) :=
-    hu1.subConst Metric.isOpen_ball θ
-  rcases exists_smooth_W12_approx_on_unitBall (d := d) huShift with
-    ⟨ψ, hψ_smooth, hψ_compact, hψ_fun, hψ_grad⟩
-  refine ⟨ψ, ?_, hψ_compact, ?_, ?_⟩
-  · intro n
-    exact (hψ_smooth n).of_le (by norm_num)
-  · refine ENNReal.tendsto_nhds_zero.2 ?_
-    intro ε hε
-    filter_upwards [ENNReal.tendsto_nhds_zero.1 hψ_fun ε hε] with m hm
-    exact le_trans
-      (eLpNorm_mono_measure (fun x => ψ m x - (u x - θ))
-        (Measure.restrict_mono_set volume (Metric.ball_subset_ball hs1)))
-      hm
-  · intro i
-    refine ENNReal.tendsto_nhds_zero.2 ?_
-    intro ε hε
-    filter_upwards [ENNReal.tendsto_nhds_zero.1 (hψ_grad i) ε hε] with m hm
-    have hmono :
-        eLpNorm
-          (fun x =>
-            (fderiv ℝ (ψ m) x) (EuclideanSpace.single i 1) -
-              (hu1.restrict Metric.isOpen_ball (Metric.ball_subset_ball hs1)).weakGrad x i)
-          2 (volume.restrict (Metric.ball (0 : E) s)) ≤
-          eLpNorm
-            (fun x =>
-              (fderiv ℝ (ψ m) x) (EuclideanSpace.single i 1) - hu1.weakGrad x i)
-            2 (volume.restrict (Metric.ball (0 : E) 1)) := by
-      simpa [MemW1pWitness.restrict] using
-        (eLpNorm_mono_measure
-          (fun x =>
-            (fderiv ℝ (ψ m) x) (EuclideanSpace.single i 1) - hu1.weakGrad x i)
-          (Measure.restrict_mono_set volume (Metric.ball_subset_ball hs1)))
-    exact le_trans hmono hm
+    HasW1pApproximation (Metric.ball (0 : E) s) (fun x => u x - θ)
+      (hu1.restrict Metric.isOpen_ball (Metric.ball_subset_ball hs1)).weakGrad 2 := by
+  have : IsFiniteMeasure (volume.restrict (Metric.ball (0 : E) s)) :=
+    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
+  let w := hu1.restrict Metric.isOpen_ball (Metric.ball_subset_ball hs1)
+  obtain ⟨φ, hs, hc, h, hg⟩ := (w.subConst Metric.isOpen_ball θ).exists_smooth_approx_of_convex
+    (by simp) Metric.isOpen_ball Metric.isBounded_ball (convex_ball _ _)
+  refine ⟨φ, fun n => (hs n).of_le (by simp), hc, h.tendsto_eLpNorm, fun i => ?_⟩
+  simpa only [Pi.sub_apply, gradient_apply_eq_fderiv_single] using! (hg.eval_piLp i).tendsto_eLpNorm
 
 omit [NeZero d] in
 theorem positivePartSub_sub_positivePartSub_eq_min_posPart
@@ -686,73 +407,20 @@ theorem positivePartSub_sub_positivePartSub_eq_min_posPart
     (fun x => positivePartSub u 0 x - positivePartSub u N x) =
       fun x => min (max (u x) 0) N := by
   funext x
-  by_cases hx0 : u x ≤ 0
-  · have hsub0 : positivePartSub u 0 x = 0 := by
-      simp [positivePartSub, hx0]
-    have hsubN : positivePartSub u N x = 0 := by
-      have hxN : u x - N ≤ 0 := by linarith
-      simp [positivePartSub, hxN]
-    have hmin : min (max (u x) 0) N = 0 := by
-      simp [hx0, hN]
-    simp [hsub0, hsubN, hmin]
-  · have hx0' : 0 < u x := lt_of_not_ge hx0
-    by_cases hxN : u x ≤ N
-    · have hsub0 : positivePartSub u 0 x = u x := by
-        simp [positivePartSub, hx0'.le]
-      have hsubN : positivePartSub u N x = 0 := by
-        have hxN' : u x - N ≤ 0 := by linarith
-        simp [positivePartSub, hxN']
-      have hmin : min (max (u x) 0) N = u x := by
-        rw [show max (u x) 0 = u x by simp [hx0'.le]]
-        exact min_eq_left hxN
-      linarith
-    · have hxN' : N < u x := lt_of_not_ge hxN
-      have hsub0 : positivePartSub u 0 x = u x := by
-        simp [positivePartSub, hx0'.le]
-      have hsubN : positivePartSub u N x = u x - N := by
-        have hxN0 : 0 ≤ u x - N := by linarith
-        simp [positivePartSub, hxN0]
-      have hmin : min (max (u x) 0) N = N := by
-        rw [show max (u x) 0 = u x by simp [hx0'.le]]
-        exact min_eq_right hxN'.le
-      linarith
+  simp only [positivePartSub, sub_zero, max_def, min_def]
+  split_ifs <;> linarith
 
+@[deprecated_arg hs _hs (since := "2026-12-16"), deprecated_arg hN _hN (since := "2026-12-16")]
 noncomputable def moserClippedPosPartWitness
     {u : E → ℝ} {s N : ℝ}
-    (hs : 0 < s) (hs1 : s ≤ 1) (hN : 0 ≤ N)
+    (_hs : 0 < s) (hs1 : s ≤ 1) (_hN : 0 ≤ N)
     (hu1 : MemW1pWitness 2 u (Metric.ball (0 : E) 1)) :
     MemW1pWitness 2 (fun x => min (max (u x) 0) N) (Metric.ball (0 : E) s) := by
   let huS : MemW1pWitness 2 u (Metric.ball (0 : E) s) :=
     hu1.restrict Metric.isOpen_ball (Metric.ball_subset_ball hs1)
-  have happrox0 :=
-    moser_shiftApprox_on_ball_of_unitBall (d := d) (u := u) (s := s) (θ := 0) hs hs1 hu1
-  have happroxN :=
-    moser_shiftApprox_on_ball_of_unitBall (d := d) (u := u) (s := s) (θ := N) hs hs1 hu1
-  let hw0 : MemW1pWitness 2 (positivePartSub u 0) (Metric.ball (0 : E) s) :=
-    positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := s)
-      hs huS 0 happrox0
-  let hwN : MemW1pWitness 2 (positivePartSub u N) (Metric.ball (0 : E) s) :=
-    positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := s)
-      hs huS N happroxN
-  let hwClip :
-      MemW1pWitness 2
-        (fun x => positivePartSub u 0 x + ((-1 : ℝ) * positivePartSub u N x))
-        (Metric.ball (0 : E) s) :=
-    hw0.add (hwN.smul (-1))
-  have hEq :
-      (fun x => min (max (u x) 0) N) =
-        (fun x => positivePartSub u 0 x + ((-1 : ℝ) * positivePartSub u N x)) := by
-    simpa [sub_eq_add_neg] using
-      (positivePartSub_sub_positivePartSub_eq_min_posPart (u := u) hN).symm
-  refine
-    { memLp := by
-        rw [hEq]
-        simpa using hwClip.memLp
-      weakGrad := hwClip.weakGrad
-      weakGrad_component_memLp := hwClip.weakGrad_component_memLp
-      isWeakGrad := by
-        rw [hEq]
-        simpa using hwClip.isWeakGrad }
+  haveI : IsFiniteMeasure (volume.restrict (Metric.ball (0 : E) s)) :=
+    isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
+  exact huS.clip Metric.isOpen_ball (by norm_num) 0 N
 
 lemma positivePartSub_grad_eq_on_superlevel
     {Ω : Set E}
@@ -762,31 +430,8 @@ lemma positivePartSub_grad_eq_on_superlevel
     (hu : MemW1pWitness 2 u Ω)
     (hw_trunc : MemW1pWitness 2 (positivePartSub u k) Ω) :
     ∀ᵐ x ∂(volume.restrict Ω), k < u x → hu.weakGrad x = hw_trunc.weakGrad x := by
-  let w : E → ℝ := positivePartSub u k
-  let hw_shift : MemW1pWitness 2 (fun x => u x - k) Ω := hu.subConst hΩ k
-  let hw_diff :
-      MemW1pWitness 2 (fun x => u x - k + (-1 : ℝ) * w x) Ω :=
-    hw_shift.add (hw_trunc.smul (-1))
-  have hcomp :
-      ∀ i : Fin d, ∀ᵐ x ∂(volume.restrict Ω), k < u x → hu.weakGrad x i = hw_trunc.weakGrad x
-        i := by
-    intro i
-    have hz := hw_diff.weakGrad_ae_eq_zero_on_zeroSet hΩ i
-    filter_upwards [hz] with x hx hku
-    have hfun : (u x - k + (-1 : ℝ) * w x) = 0 := by
-      have huxk : 0 ≤ u x - k := le_of_lt (sub_pos.mpr hku)
-      simp [w, positivePartSub, max_eq_left huxk]
-    have hgrad0 : hw_diff.weakGrad x i = 0 := hx hfun
-    simp only [hw_diff, hw_shift, w, MemW1pWitness.add, MemW1pWitness.smul,
-      MemW1pWitness.subConst, WithLp.ofLp_add, WithLp.ofLp_smul,
-      Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hgrad0
-    have hcomponent :
-        (hu.weakGrad x).ofLp i = (hw_trunc.weakGrad x).ofLp i := by
-      linarith only [hgrad0]
-    exact hcomponent
-  filter_upwards [ae_all_iff.2 hcomp] with x hx hku
-  ext i
-  exact hx i hku
+  filter_upwards [hu.weakGrad_ae_eq_posPartSub hΩ (by norm_num) hw_trunc] with x hx hu
+  simpa [hu] using hx.symm
 
 lemma positivePartSub_grad_zero_on_sublevel
     {Ω : Set E}
@@ -794,19 +439,18 @@ lemma positivePartSub_grad_zero_on_sublevel
     {u : E → ℝ} {k : ℝ}
     (hw_trunc : MemW1pWitness 2 (positivePartSub u k) Ω) :
     ∀ᵐ x ∂(volume.restrict Ω), u x ≤ k → hw_trunc.weakGrad x = 0 := by
-  let w : E → ℝ := positivePartSub u k
-  have hcomp :
-      ∀ i : Fin d, ∀ᵐ x ∂(volume.restrict Ω), u x ≤ k → hw_trunc.weakGrad x i = 0 := by
-    intro i
-    have hz := hw_trunc.weakGrad_ae_eq_zero_on_zeroSet hΩ i
-    filter_upwards [hz] with x hx huk
-    have hwx : w x = 0 := by
-      have huxk : u x - k ≤ 0 := by linarith
-      simp [w, positivePartSub, max_eq_right huxk]
-    exact hx hwx
-  filter_upwards [ae_all_iff.2 hcomp] with x hx huk
-  ext i
-  exact hx i huk
+  filter_upwards [hw_trunc.weakGrad_zero_on_zeroSet hΩ (by norm_num)] with x hx hu
+  exact hx (max_eq_right (sub_nonpos.mpr hu))
+
+/-- At the two clipping endpoints the chosen gradient is exactly zero. -/
+@[simp] lemma moserClippedPosPartWitness_weakGrad
+    {u : E → ℝ} {s N : ℝ}
+    (hs : 0 < s) (hs1 : s ≤ 1) (hN : 0 ≤ N)
+    (hu1 : MemW1pWitness 2 u (Metric.ball (0 : E) 1)) :
+    (moserClippedPosPartWitness hs hs1 hN hu1).weakGrad =
+      fun x => if 0 < u x ∧ u x < N then hu1.weakGrad x else 0 := by
+  simp only [moserClippedPosPartWitness, MemW1pWitness.clip_weakGrad]
+  rfl
 
 lemma moserClippedPosPartWitness_grad_eq_on_midrange
     {u : E → ℝ} {s N : ℝ}
@@ -816,32 +460,8 @@ lemma moserClippedPosPartWitness_grad_eq_on_midrange
       0 < u x → u x < N →
         (moserClippedPosPartWitness (d := d) (u := u) (s := s) (N := N) hs hs1 hN hu1).weakGrad x =
           (hu1.restrict Metric.isOpen_ball (Metric.ball_subset_ball hs1)).weakGrad x := by
-  let Ω := Metric.ball (0 : E) s
-  let : IsFiniteMeasure (volume.restrict Ω) := by
-    dsimp [Ω]
-    rw [isFiniteMeasure_restrict]
-    exact measure_ball_lt_top.ne
-  let huS : MemW1pWitness 2 u Ω :=
-    hu1.restrict Metric.isOpen_ball (Metric.ball_subset_ball hs1)
-  let hw0 : MemW1pWitness 2 (positivePartSub u 0) Ω :=
-    positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := s)
-      hs huS 0 (moser_shiftApprox_on_ball_of_unitBall (d := d) (u := u) (s := s) (θ := 0) hs hs1
-        hu1)
-  let hwN : MemW1pWitness 2 (positivePartSub u N) Ω :=
-    positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := s)
-      hs huS N (moser_shiftApprox_on_ball_of_unitBall (d := d) (u := u) (s := s) (θ := N) hs hs1
-        hu1)
-  have h0_eq := positivePartSub_grad_eq_on_superlevel (d := d) Metric.isOpen_ball huS hw0
-  have hN_zero := positivePartSub_grad_zero_on_sublevel (d := d) Metric.isOpen_ball hwN
-  filter_upwards [h0_eq, hN_zero] with x hx0 hxN hu_pos hu_ltN
-  have hxN_le : u x ≤ N := hu_ltN.le
-  ext i
-  have h0i : huS.weakGrad x i = hw0.weakGrad x i := by
-    exact congrArg (fun ξ : E => ξ i) (hx0 hu_pos)
-  have hNi : hwN.weakGrad x i = 0 := by
-    exact congrArg (fun ξ : E => ξ i) (hxN hxN_le)
-  simp [moserClippedPosPartWitness, huS, hw0, hwN, MemW1pWitness.add,
-    MemW1pWitness.smul, h0i, hNi]
+  exact Eventually.of_forall fun x h h' => by
+    simp [h, h', MemW1pWitness.restrict]
 
 lemma moserClippedPosPartWitness_grad_zero_on_nonpos
     {u : E → ℝ} {s N : ℝ}
@@ -851,28 +471,7 @@ lemma moserClippedPosPartWitness_grad_zero_on_nonpos
       u x ≤ 0 →
         (moserClippedPosPartWitness (d := d) (u := u) (s := s) (N := N) hs hs1 hN hu1).weakGrad x =
           0 := by
-  let Ω := Metric.ball (0 : E) s
-  let huS : MemW1pWitness 2 u Ω :=
-    hu1.restrict Metric.isOpen_ball (Metric.ball_subset_ball hs1)
-  let hw0 : MemW1pWitness 2 (positivePartSub u 0) Ω :=
-    positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := s)
-      hs huS 0 (moser_shiftApprox_on_ball_of_unitBall (d := d) (u := u) (s := s) (θ := 0) hs hs1
-        hu1)
-  let hwN : MemW1pWitness 2 (positivePartSub u N) Ω :=
-    positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := s)
-      hs huS N (moser_shiftApprox_on_ball_of_unitBall (d := d) (u := u) (s := s) (θ := N) hs hs1
-        hu1)
-  have h0_zero := positivePartSub_grad_zero_on_sublevel (d := d) Metric.isOpen_ball hw0
-  have hN_zero := positivePartSub_grad_zero_on_sublevel (d := d) Metric.isOpen_ball hwN
-  filter_upwards [h0_zero, hN_zero] with x hx0 hxN hu_nonpos
-  have hN_le : u x ≤ N := by linarith
-  ext i
-  have h0i : hw0.weakGrad x i = 0 := by
-    exact congrArg (fun ξ : E => ξ i) (hx0 hu_nonpos)
-  have hNi : hwN.weakGrad x i = 0 := by
-    exact congrArg (fun ξ : E => ξ i) (hxN hN_le)
-  simp [moserClippedPosPartWitness, huS, hw0, hwN, MemW1pWitness.add,
-    MemW1pWitness.smul, h0i, hNi]
+  exact Eventually.of_forall fun x h => by simp [h.not_gt]
 
 lemma moserClippedPosPartWitness_grad_zero_on_toplevel
     {u : E → ℝ} {s N : ℝ}
@@ -882,70 +481,115 @@ lemma moserClippedPosPartWitness_grad_zero_on_toplevel
       N ≤ u x →
         (moserClippedPosPartWitness (d := d) (u := u) (s := s) (N := N) hs hs1 hN hu1).weakGrad x =
           0 := by
-  let Ω := Metric.ball (0 : E) s
-  let : IsFiniteMeasure (volume.restrict Ω) := by
-    dsimp [Ω]
-    rw [isFiniteMeasure_restrict]
-    exact measure_ball_lt_top.ne
-  let huS : MemW1pWitness 2 u Ω :=
-    hu1.restrict Metric.isOpen_ball (Metric.ball_subset_ball hs1)
-  let huSN : MemW1pWitness 2 (fun x => u x - N) Ω := huS.subConst Metric.isOpen_ball N
-  let hw0 : MemW1pWitness 2 (positivePartSub u 0) Ω :=
-    positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := s)
-      hs huS 0 (moser_shiftApprox_on_ball_of_unitBall (d := d) (u := u) (s := s) (θ := 0) hs hs1
-        hu1)
-  let hwN : MemW1pWitness 2 (positivePartSub u N) Ω :=
-    positivePartSubMemW1pWitnessOnBall (d := d) (x₀ := (0 : E)) (s := s)
-      hs huS N (moser_shiftApprox_on_ball_of_unitBall (d := d) (u := u) (s := s) (θ := N) hs hs1
-        hu1)
-  have h0_eq := positivePartSub_grad_eq_on_superlevel (d := d) Metric.isOpen_ball huS hw0
-  have h0_zero := positivePartSub_grad_zero_on_sublevel (d := d) Metric.isOpen_ball hw0
-  have hN_eq := positivePartSub_grad_eq_on_superlevel (d := d) Metric.isOpen_ball huS hwN
-  have hN_zero := positivePartSub_grad_zero_on_sublevel (d := d) Metric.isOpen_ball hwN
-  have hzN := huSN.weakGrad_ae_eq_zero_on_zeroSet Metric.isOpen_ball
-  filter_upwards [h0_eq, h0_zero, hN_eq, hN_zero, ae_all_iff.2 hzN] with x hx0eq hx0zero hxNeq
-    hxNzero hz hNu
-  by_cases hlt : N < u x
-  · have hu_pos : 0 < u x := by linarith
-    ext i
-    have h0i : huS.weakGrad x i = hw0.weakGrad x i := by
-      exact congrArg (fun ξ : E => ξ i) (hx0eq hu_pos)
-    have hNi : huS.weakGrad x i = hwN.weakGrad x i := by
-      exact congrArg (fun ξ : E => ξ i) (hxNeq hlt)
-    calc
-      ((moserClippedPosPartWitness (d := d) (u := u) (s := s) (N := N) hs hs1 hN hu1).weakGrad x) i
-          = hw0.weakGrad x i + (-1 : ℝ) * hwN.weakGrad x i := by
-              simp [moserClippedPosPartWitness, huS, hw0, hwN, MemW1pWitness.add,
-                MemW1pWitness.smul]
-      _ = huS.weakGrad x i + (-1 : ℝ) * huS.weakGrad x i := by rw [← h0i, ← hNi]
-      _ = 0 := by ring
-  · have heq : u x = N := le_antisymm (not_lt.mp hlt) hNu
-    ext i
-    have huSi_zero : huS.weakGrad x i = 0 := by
-      have hshift_zero : huSN.weakGrad x i = 0 := by
-        exact hz i (by linarith [heq])
-      simpa [huSN, MemW1pWitness.subConst] using hshift_zero
-    have hNi : hwN.weakGrad x i = 0 := by
-      have hxNarg : u x ≤ N := by
-        rw [heq]
-      exact congrArg (fun ξ : E => ξ i) (hxNzero hxNarg)
-    have h0i : hw0.weakGrad x i = 0 := by
-      by_cases hN0 : N = 0
-      · subst hN0
-        have hu_nonpos : u x ≤ 0 := by simpa using heq.le
-        exact congrArg (fun ξ : E => ξ i) (hx0zero hu_nonpos)
-      · have hN_pos : 0 < N := lt_of_le_of_ne hN (by simpa [eq_comm] using hN0)
-        have hu_pos : 0 < u x := by linarith [heq, hN_pos]
-        have h0eqi : huS.weakGrad x i = hw0.weakGrad x i := by
-          exact congrArg (fun ξ : E => ξ i) (hx0eq hu_pos)
-        linarith
-    calc
-      ((moserClippedPosPartWitness (d := d) (u := u) (s := s) (N := N) hs hs1 hN hu1).weakGrad x) i
-          = hw0.weakGrad x i + (-1 : ℝ) * hwN.weakGrad x i := by
-              simp [moserClippedPosPartWitness, huS, hw0, hwN, MemW1pWitness.add,
-                MemW1pWitness.smul]
-      _ = 0 + (-1 : ℝ) * 0 := by rw [h0i, hNi]
-      _ = 0 := by ring
+  exact Eventually.of_forall fun x h => by simp [h.not_gt]
 
+/-- Sobolev gain for a power agreeing on a measurable subset with a zero-trace
+Sobolev function. Integrability of the improved power is part of the conclusion. -/
+theorem MemW01p.moser_integral_le
+    {Ω B : Set E} (hd : 2 < (d : ℝ)) (hΩ : IsOpen Ω) (hB : MeasurableSet B)
+    (hsub : B ⊆ Ω) {f v : E → ℝ} {p : ℝ}
+    (hv : MemW01p 2 v Ω) (w : MemW1pWitness 2 v Ω)
+    (he : ∀ x ∈ B, v x = |f x| ^ (p / 2)) :
+    IntegrableOn (fun x => |f x| ^ (moserChi d * p)) B ∧
+      (∫ x in B, |f x| ^ (moserChi d * p)) ^ (1 / moserChi d) ≤
+        (CGns d 2) ^ 2 * ∫ x in Ω, ‖w.weakGrad x‖ ^ 2 := by
+  let μ := volume.restrict Ω
+  let qexp := (d : ℝ) * 2 / ((d : ℝ) - 2)
+  let q := ENNReal.ofReal qexp
+  have hχ := moserChi_pos (d := d) hd
+  have hq : qexp = moserChi d * 2 := by unfold qexp moserChi; ring
+  have hq_pos : 0 < qexp := hq.symm ▸ mul_pos hχ zero_lt_two
+  have hg := w.weakGrad_memLp
+  have hSob := hv.sobolev_two hΩ hd w
+  rw [eLpNorm_norm _ hg.aestronglyMeasurable] at hSob
+  have htop := ENNReal.mul_ne_top (ENNReal.ofReal_ne_top (r := CGns d 2)) hg.eLpNorm_ne_top
+  have hv_memLp_q : MemLp v q μ := hSob.trans_lt (lt_top_iff_ne_top.mpr htop)
+  have hreal := ENNReal.toReal_mono htop hSob
+  rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (C_gns_nonneg d 2),
+    MeasureTheory.toReal_eLpNorm] at hreal
+  have hq_ne_zero : q ≠ 0 := by
+    dsimp [q]; rw [ENNReal.ofReal_eq_zero]; linarith
+  have hv_lp_eq :
+      MeasureTheory.lpNorm v q μ =
+        (∫ x in Ω, |v x| ^ qexp ∂volume) ^ (1 / qexp) := by
+    rw [MeasureTheory.lpNorm_eq_integral_norm_rpow_toReal (μ := μ) (f := v)]
+    · simp [μ, q, qexp, ENNReal.toReal_ofReal hq_pos.le, Real.norm_eq_abs]
+    · exact hq_ne_zero
+    · exact ENNReal.ofReal_ne_top
+    · exact hv_memLp_q.aestronglyMeasurable
+  have hv_int : IntegrableOn (fun x => |v x| ^ qexp) Ω volume := by
+    change Integrable (fun x => |v x| ^ qexp) (volume.restrict Ω)
+    simpa [μ, q, qexp, ENNReal.toReal_ofReal hq_pos.le, Real.norm_eq_abs] using
+      hv_memLp_q.integrable_norm_rpow hq_ne_zero ENNReal.ofReal_ne_top
+  have hpow : Set.EqOn (fun x => |v x| ^ qexp) (fun x => |f x| ^ (moserChi d * p)) B := by
+    intro x hx
+    dsimp
+    rw [he x hx, abs_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _),
+      ← Real.rpow_mul (abs_nonneg _), hq]
+    ring_nf
+  refine ⟨(hv_int.mono_set hsub).congr_fun hpow hB, ?_⟩
+  rw [← setIntegral_congr_fun hB hpow]
+  calc
+    _ ≤ (∫ x in Ω, |v x| ^ qexp) ^ (1 / moserChi d) :=
+      Real.rpow_le_rpow (integral_nonneg fun x => by positivity)
+        (setIntegral_mono_set hv_int (ae_of_all _ fun x => by positivity) (ae_of_all _ hsub))
+        (by positivity)
+    _ = (MeasureTheory.lpNorm v q μ) ^ 2 := by
+      rw [hv_lp_eq, ← Real.rpow_mul_natCast (by exact integral_nonneg fun x => by positivity)]
+      congr 1
+      rw [hq]
+      push_cast
+      ring
+    _ ≤ _ := by
+      rw [hg.integral_norm_sq_eq_eLpNorm_toReal_sq, ← mul_pow]
+      exact pow_le_pow_left₀ MeasureTheory.lpNorm_nonneg hreal _
+
+/-- Turn a family of localized energy estimates into one reverse Hölder step.
+The factor D can be taken to be twice the square of the Sobolev constant.
+The same implication works for a positive part, a supersolution or its reciprocal. -/
+theorem reverseHolder_of_cutoff_energy
+    {z : E} {f : E → ℝ} {p r s K D : ℝ}
+    (hd : 2 < (d : ℝ)) (hp : 0 < p) (hr : 0 < r) (hrs : r < s)
+    (hD : 2 * (CGns d 2) ^ 2 ≤ D) (hK : 0 ≤ K)
+    (h : ∀ η : E → ℝ, ∀ C : ℝ, ContDiff ℝ (⊤ : ℕ∞) η → (∀ x, 0 ≤ η x) →
+      (∀ x, |η x| ≤ 1) → (∀ x, ‖fderiv ℝ η x‖ ≤ C) → tsupport η ⊆ Metric.ball z s →
+      ∃ w : MemW1pWitness 2 (fun x => η x * |f x| ^ (p / 2)) (Metric.ball z s),
+        MemW01p 2 (fun x => η x * |f x| ^ (p / 2)) (Metric.ball z s) ∧
+        ∫ x in Metric.ball z s, ‖w.weakGrad x‖ ^ 2 ≤
+          2 * C ^ 2 * K * ∫ x in Metric.ball z s, |f x| ^ p) :
+    IntegrableOn (fun x => |f x| ^ (moserChi d * p)) (Metric.ball z r) ∧
+      (∫ x in Metric.ball z r, |f x| ^ (moserChi d * p)) ^ (1 / (moserChi d * p)) ≤
+        ((D / (s - r) ^ 2) * K) ^ (1 / p) *
+          (∫ x in Metric.ball z s, |f x| ^ p) ^ (1 / p) := by
+  let I := ∫ x in Metric.ball z s, |f x| ^ p
+  let J := ∫ x in Metric.ball z r, |f x| ^ (moserChi d * p)
+  have hI : 0 ≤ I := integral_nonneg fun _ => by positivity
+  have hJ : 0 ≤ J := integral_nonneg fun _ => by positivity
+  have hD' : 0 ≤ D := le_trans (by positivity) hD
+  let g := fun C : ℝ => D * C ^ 2 * K * I
+  have hstep : IntegrableOn (fun x => |f x| ^ (moserChi d * p)) (Metric.ball z r) ∧
+      J ^ (1 / moserChi d) ≤ g (s - r)⁻¹ := by
+    refine SmoothCutoff.and_le_of_forall_contDiff_on_concentric_balls z hr hrs
+      (by unfold g; fun_prop) ?_
+    intro η C hs hn h1 hb _ hdη ht
+    obtain ⟨w, hw, hwg⟩ := h η C hs hn hb hdη ht
+    obtain ⟨hi, hle⟩ := hw.moser_integral_le hd Metric.isOpen_ball measurableSet_ball
+      (Metric.ball_subset_ball hrs.le) (p := p) (f := f) w
+      (fun x hx => by rw [h1 x hx, one_mul])
+    refine ⟨hi, hle.trans ((mul_le_mul_of_nonneg_left hwg (sq_nonneg _)).trans ?_)⟩
+    change _ * (2 * C ^ 2 * K * I) ≤ D * C ^ 2 * K * I
+    rw [← mul_assoc, ← mul_assoc, ← mul_assoc, mul_comm _ (2 : ℝ)]
+    gcongr
+  refine ⟨hstep.1, ?_⟩
+  change J ^ _ ≤ _ * I ^ _
+  rw [show 1 / (moserChi d * p) = (1 / moserChi d) * (1 / p) by ring,
+    Real.rpow_mul hJ, ← Real.mul_rpow (by positivity) hI]
+  apply Real.rpow_le_rpow (by positivity) _ (by positivity)
+  simpa only [g, inv_pow, div_eq_mul_inv] using hstep.2
+
+theorem moser_energy_anchor_le : 2 * (CGns d 2) ^ 2 ≤ CMoserAnchor d := by
+  refine le_trans ?_ (cutoff_sobolev_anchor_le_C_MoserAnchor (d := d))
+  gcongr
+  norm_num [Mst]
 
 end DeGiorgi

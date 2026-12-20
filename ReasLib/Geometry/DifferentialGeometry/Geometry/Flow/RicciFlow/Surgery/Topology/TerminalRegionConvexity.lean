@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonLocalLength
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegreeFrontierReduction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Restriction.Completeness
@@ -81,28 +87,28 @@ theorem puncturedRealLine_isEmpty_path :
   exact (γ c).2 hcv
 
 theorem not_openEDistDomination_puncturedRealLine :
-    ¬ OpenEDistDomination (Geometry.standardEuclideanMetric ℝ) puncturedRealLineOpen ⊤ := by
+    ¬ OpenEDistDomination (DifferentialGeometry.euclideanMetric (E := ℝ)) puncturedRealLineOpen ⊤ := by
   intro h
   have htop : riemannianEDistOf
-      ((Geometry.standardEuclideanMetric ℝ).restrictOpen puncturedRealLineOpen)
+      ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen puncturedRealLineOpen)
       puncturedRealLineNeg puncturedRealLinePos = ⊤ := by
     rw [edistOf_iInf]
     exact le_antisymm le_top
       (le_iInf fun γ => (puncturedRealLine_isEmpty_path.false γ).elim)
   have hbase : riemannianEDistOf
-      ((Geometry.standardEuclideanMetric ℝ).restrictOpen (⊤ : TopologicalSpace.Opens ℝ))
+      ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen (⊤ : TopologicalSpace.Opens ℝ))
       (⟨(-1 : ℝ), trivial⟩ : ↥(⊤ : TopologicalSpace.Opens ℝ))
       ⟨(1 : ℝ), trivial⟩ = ENNReal.ofReal 2 := by
     rw [DifferentialGeometry.riemannianEDistOf_restrictOpen_of_isClosed _ _
       (show IsClosed (↑(⊤ : TopologicalSpace.Opens ℝ) : Set ℝ) from isClosed_univ)]
-    rw [Geometry.riemannianEDistOf_standardEuclideanMetric, edist_dist, Real.dist_eq]
+    rw [DifferentialGeometry.riemannianEDistOf_euclideanMetric, edist_dist, Real.dist_eq]
     norm_num
   have hle := h (-1) 1 puncturedRealLineNeg.2 puncturedRealLinePos.2 trivial trivial
   change riemannianEDistOf
-      ((Geometry.standardEuclideanMetric ℝ).restrictOpen puncturedRealLineOpen)
+      ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen puncturedRealLineOpen)
       puncturedRealLineNeg puncturedRealLinePos ≤
     riemannianEDistOf
-      ((Geometry.standardEuclideanMetric ℝ).restrictOpen (⊤ : TopologicalSpace.Opens ℝ))
+      ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen (⊤ : TopologicalSpace.Opens ℝ))
       (⟨(-1 : ℝ), trivial⟩ : ↥(⊤ : TopologicalSpace.Opens ℝ))
       ⟨(1 : ℝ), trivial⟩ at hle
   rw [htop, hbase] at hle
@@ -110,10 +116,10 @@ theorem not_openEDistDomination_puncturedRealLine :
 
 theorem puncturedRealLine_quadBound_and_not_openEDistDomination :
     (∀ x : ↥puncturedRealLineOpen, ∀ v : TangentSpace (𝓘(ℝ, ℝ)) x,
-      ((Geometry.standardEuclideanMetric ℝ).restrictOpen puncturedRealLineOpen).inner x v v ≤
+      ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen puncturedRealLineOpen).inner x v v ≤
         (1 : ℝ) ^ 2 *
-          ((Geometry.standardEuclideanMetric ℝ).restrictOpen puncturedRealLineOpen).inner x v v) ∧
-      ¬ OpenEDistDomination (Geometry.standardEuclideanMetric ℝ) puncturedRealLineOpen ⊤ :=
+          ((DifferentialGeometry.euclideanMetric (E := ℝ)).restrictOpen puncturedRealLineOpen).inner x v v) ∧
+      ¬ OpenEDistDomination (DifferentialGeometry.euclideanMetric (E := ℝ)) puncturedRealLineOpen ⊤ :=
   ⟨fun _ _ => by rw [one_pow, one_mul], not_openEDistDomination_puncturedRealLine⟩
 
 theorem openEDistDomination_top (g : SmoothRiemannianMetric I M)
@@ -121,7 +127,7 @@ theorem openEDistDomination_top (g : SmoothRiemannianMetric I M)
   openEDistDomination_of_subset g le_top
 
 theorem openEDistDomination_puncturedRealLine_top :
-    OpenEDistDomination (Geometry.standardEuclideanMetric ℝ) ⊤ puncturedRealLineOpen :=
+    OpenEDistDomination (DifferentialGeometry.euclideanMetric (E := ℝ)) ⊤ puncturedRealLineOpen :=
   openEDistDomination_top _ _
 
 end DifferentialGeometry.Geometry.Metric

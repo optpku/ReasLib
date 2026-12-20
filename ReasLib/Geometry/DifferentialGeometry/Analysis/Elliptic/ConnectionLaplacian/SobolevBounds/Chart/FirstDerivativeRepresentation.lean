@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.CovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Components.SecondDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartRepresentationBounds.Operator.Representation
@@ -45,30 +52,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 local notation "EuclN" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
-    {α : Type*} {_ : MeasurableSpace α} (f : α → ℝ) (μ : Measure α)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-  classical
-  have h_rpow : eLpNorm f 2 μ = (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ≥0∞).toReal ∂μ) ^
-      (1 / (2 : ℝ≥0∞).toReal) :=
-    eLpNorm_eq_lintegral_rpow_enorm_toReal (μ := μ) (f := f)
-      (by norm_num) (by norm_num) hf
-  have h_two_toReal : ((2 : ℝ≥0∞)).toReal = (2 : ℝ) := by norm_num
-  rw [h_rpow, h_two_toReal]
-  set I : ℝ≥0∞ := ∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂μ with hI_def
-  have hI_eq : I = ∫⁻ x, ‖f x‖ₑ ^ 2 ∂μ := by
-    refine lintegral_congr ?_
-    intro x
-    rw [show ‖f x‖ₑ ^ (2 : ℝ) = ‖f x‖ₑ ^ ((2 : ℕ) : ℝ) from by norm_num,
-      ENNReal.rpow_natCast]
-  have h_step1 : (I ^ ((1 : ℝ) / 2)) ^ 2 = (I ^ ((1 : ℝ) / 2)) ^ ((2 : ℕ) : ℝ) := by
-    rw [ENNReal.rpow_natCast]
-  rw [h_step1]
-  rw [← ENNReal.rpow_mul]
-  have h_eq : ((1 : ℝ) / 2) * ((2 : ℕ) : ℝ) = 1 := by norm_num
-  rw [h_eq, ENNReal.rpow_one, hI_eq]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma tensorChartComp_tsupport_subset_chartTargetEuclid
@@ -133,17 +116,6 @@ lemma tensorChartComp_tsupport_subset_chartTargetEuclid
       exact DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
         (I := I) (M := M) α f hy_target
   refine (closure_minimal h_support_K hK_closed).trans hK_subset_target
-
-private lemma sq_eLpNorm_two_eq_lintegral_ofReal_sq
-    {α : Type*} {_ : MeasurableSpace α} (f : α → ℝ) (μ : Measure α)
-    (hf : AEStronglyMeasurable f μ) :
-    (eLpNorm f 2 μ) ^ 2 = ∫⁻ x, ENNReal.ofReal ((f x) ^ 2) ∂μ := by
-  classical
-  rw [sq_eLpNorm_two_eq_lintegral_enorm_sq f μ hf]
-  refine lintegral_congr ?_
-  intro x
-  rw [show ((f x) ^ 2 : ℝ) = ‖f x‖ ^ 2 from by rw [Real.norm_eq_abs, sq_abs],
-    ENNReal.ofReal_pow (norm_nonneg _) 2, ofReal_norm]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -812,11 +784,9 @@ private lemma chartTarget_fderiv_sq_lintegral_le_wkpNorm
           ENNReal.ofReal
             (‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) y‖ ^ 2)
           ∂(volume : Measure EuclN) := by
-    exact sq_eLpNorm_two_eq_lintegral_ofReal_sq
-      (fun y : EuclN =>
-        ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) y‖)
-      ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α))
+    exact eLpNorm_two_pow_two_real (f := (fun y : EuclN =>
+        ‖fderiv ℝ (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) y‖)) (μ := ((volume : Measure EuclN).restrict
+        (chartTargetEuclid (I := I) (M := M) α)))
       ((tensorChartComp_contDiff (I := I) (M := M) g r s T α Idx Jdx).continuous_fderiv
         (by simp) |>.norm.measurable.aestronglyMeasurable)
   rw [← h_lp_sq]
@@ -869,12 +839,10 @@ private lemma chartTarget_raw_sq_lintegral_eq_eLpNorm
       ((volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α)) :=
     (h_raw_sym_cont.aemeasurable h_chartTarget_meas).aestronglyMeasurable
-  exact (sq_eLpNorm_two_eq_lintegral_ofReal_sq
-    (fun y : EuclN =>
+  exact (eLpNorm_two_pow_two_real (f := (fun y : EuclN =>
       tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-    ((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α))
+        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))) (μ := ((volume : Measure EuclN).restrict
+      (chartTargetEuclid (I := I) (M := M) α)))
     h_raw_sym_aestronglyMeasurable).symm
 
 omit [BoundarylessManifold I M] in

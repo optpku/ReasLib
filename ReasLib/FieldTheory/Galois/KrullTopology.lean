@@ -4,29 +4,85 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/FieldTheory/KrullTopology.lean
+-/
+
 module
 
-public import Mathlib.FieldTheory.Galois.Profinite
 public import Mathlib.FieldTheory.KrullTopology
-public import Mathlib.Tactic.CrossRefAttribute
+public import Mathlib.FieldTheory.Galois.Profinite
+import ReasLib.FieldTheory.Galois.Restriction
+import ReasLib.FieldTheory.IntermediateField.PrimitiveElement
 
-/-!
-# Continuity for the Krull topology
-
-The Galois group of an integral field extension acts continuously on the
-extension field with its discrete topology. A map into a Galois group with
-the Krull topology is continuous if its evaluation at each field element is
-continuous. Agreement on a finite basis gives agreement on the corresponding
-finite intermediate field, which controls the Krull neighborhoods.
-
-In particular, continuity of the joint action on the parameter space times
-the discrete field implies continuity of the map into the Galois group.
--/
+/-! # Krull topology on Galois groups -/
 
 @[expose] public section
 
-open scoped Topology
-open AlgEquiv Filter
+open IntermediateField Filter Topology
+
+/-- **Stacks 0BMJ** (action is continuous).
+For `x : L` and `y : L` algebraic over `K`, the set of `σ ∈ Gal(L/K)` sending `x` to `y` is
+open in the Krull topology. -/
+@[stacks 0BMJ "continuous"]
+theorem isOpen_krullTopology_apply_eq (K : Type*) {L : Type*} [Field K] [Field L] [Algebra K L]
+    (x : L) {y : L} (hy : IsAlgebraic K y) : IsOpen {σ : Gal(L/K) | σ x = y} := by
+  obtain h | h := Set.eq_empty_or_nonempty {σ : Gal(L/K) | σ x = y}
+  · simp [h]
+  obtain ⟨σ₀, hσ₀xy : _ = _⟩ := h
+  rw [← (Homeomorph.divLeft σ₀).symm.isOpen_preimage]
+  have : FiniteDimensional K K⟮y⟯ := adjoin.finiteDimensional hy.isIntegral
+  convert K⟮y⟯.fixingSubgroup_isOpen using 1
+  ext σ
+  simp [hσ₀xy, eq_comm, AlgEquiv.eq_symm_apply]
+
+/-- **Stacks 0BMJ** (action is continuous, algebraic extension).
+For an algebraic extension `L/K` and any `x y : L`, the set of `σ ∈ Gal(L/K)` sending `x`
+to `y` is open in the Krull topology. -/
+@[stacks 0BMJ "continuous"]
+theorem isOpen_krullTopology_apply_eq_of_isAlgebraic (K : Type*) {L : Type*} [Field K] [Field L] [Algebra K L]
+    [Algebra.IsAlgebraic K L] (x y : L) : IsOpen {σ : Gal(L/K) | σ x = y} :=
+  isOpen_krullTopology_apply_eq K x <| Algebra.IsAlgebraic.isAlgebraic y
+
+/-- A neighborhood of `σ` in the Krull topology contains `σ * τ` for all `τ` fixing some
+finite-dimensional intermediate field. -/
+private theorem exists_finiteDimensional_of_mem_nhds_krullTopology {K L : Type*} [Field K]
+    [Field L] [Algebra K L] {σ : Gal(L/K)} {u : Set Gal(L/K)} (hu : u ∈ 𝓝 σ) :
+    ∃ E : IntermediateField K L, FiniteDimensional K E ∧ ∀ τ ∈ E.fixingSubgroup, σ * τ ∈ u :=
+  (krullTopology_mem_nhds_one_iff K L _).mp
+    ((continuous_id.const_mul σ).tendsto' 1 σ (mul_one σ) hu)
+
+/-- For a separable extension `L/K`, the sets `{τ ∈ Gal(L/K) | τ x = σ x}` indexed by
+`x : L` form a neighborhood basis of `σ` in the Krull topology. -/
+theorem hasBasis_nhds_krullTopology {K L : Type*} [Field K] [Field L] [Algebra K L]
+    [Algebra.IsSeparable K L] {σ : Gal(L/K)} :
+    (𝓝 σ).HasBasis (fun _ ↦ True) fun x : L ↦ {τ | τ x = σ x} := by
+  refine ⟨fun u ↦ ⟨fun hu ↦ ?_, ?_⟩⟩
+  · obtain ⟨E, _, hE⟩ := exists_finiteDimensional_of_mem_nhds_krullTopology hu
+    obtain ⟨x, -, rfl⟩ := E.exists_primitive_element
+    refine ⟨x, trivial, fun τ (hτx : _ = _) ↦ ?_⟩
+    simpa using hE (σ⁻¹ * τ) <| by simp [hτx]
+  · rintro ⟨x, -, hx⟩
+    exact mem_of_superset (isOpen_krullTopology_apply_eq K _ (Algebra.IsAlgebraic.isAlgebraic _)
+      |>.mem_nhds rfl) hx
+
+/-- **Stacks 0BMJ** (universal property of the Krull topology).
+A map `f : X → Gal(L/K)` from a topological space `X` is continuous whenever the induced
+action `X × L → L` is continuous, expressed here as: for every `x : L` and `y : L`,
+the set `{i ∈ X | f i x = y}` is open. -/
+@[stacks 0BMJ "universal property"]
+theorem continuous_krullTopology {K L X : Type*} [Field K] [Field L] [Algebra K L]
+    [TopologicalSpace X] {f : X → Gal(L/K)} (hf : ∀ x y, IsOpen {i | f i x = y}) : Continuous f :=
+  continuous_iff_continuousAt.mpr fun x u hx ↦ by
+    obtain ⟨E, _, hE⟩ := exists_finiteDimensional_of_mem_nhds_krullTopology hx
+    obtain ⟨s, rfl⟩ := (essFiniteType_iff (K := E)).mp inferInstance
+    refine mem_map.mpr <| mem_of_superset
+      ((isOpen_biInter_finset (s := s) fun i _ ↦ hf i (f x i)).mem_nhds (x := x) (by simp))
+      fun i hi ↦ ?_
+    simpa using hE ((f x)⁻¹ * f i) <| by simpa [AlgEquiv.symm_apply_eq] using hi
 
 universe u v w
 
@@ -57,50 +113,9 @@ Krull-topological Galois group. -/
 theorem continuousOfContinuousGaloisEval
     (g : X → Gal(E/F))
     (hg_eval : ∀ y : E, Continuous fun x ↦ g x • y) :
-    Continuous g := by
-  rw [continuous_iff_continuousAt]
-  intro x₀
-  let δ : X → Gal(E/F) := fun x ↦ (g x₀)⁻¹ * g x
-  have hmul : Tendsto δ (𝓝 x₀) (𝓝 (1 : Gal(E/F))) := by
-    rw [tendsto_def]
-    intro U hU
-    rcases (krullTopology_mem_nhds_one_iff F E U).1 hU with ⟨L, hLfin, hL⟩
-    -- Local instance justification (proof-local temporary data): use a basis for the finite intermediate field defining the Krull neighborhood.
-    letI : FiniteDimensional F L := hLfin
-    let b := Module.Basis.ofVectorSpace F L
-    have hbasis : (⋂ i, {x : X | g x • (b i : E) = g x₀ • (b i : E)}) ∈ 𝓝 x₀ := by
-      rw [iInter_mem]
-      intro i
-      let V : Set X := {x : X | g x • (b i : E) = g x₀ • (b i : E)}
-      have hV : IsOpen V := by
-        change IsOpen ((fun x : X ↦ g x • (b i : E)) ⁻¹' {g x₀ • (b i : E)})
-        exact (isOpen_discrete _).preimage (hg_eval (b i : E))
-      exact hV.mem_nhds rfl
-    refine mem_of_superset hbasis ?_
-    intro x hx
-    apply hL
-    change δ x ∈ L.fixingSubgroup
-    rw [IntermediateField.mem_fixingSubgroup_iff]
-    intro y hy
-    have hfix : ∀ i, δ x (b i : E) = (b i : E) := by
-      intro i
-      have hi : g x • (b i : E) = g x₀ • (b i : E) := Set.mem_iInter.mp hx i
-      calc
-        δ x (b i : E) = (g x₀)⁻¹ • (g x • (b i : E)) := rfl
-        _ = (g x₀)⁻¹ • (g x₀ • (b i : E)) := by rw [hi]
-        _ = (b i : E) := by simp
-    let incl : L →ₗ[F] E := (IsScalarTower.toAlgHom F L E).toLinearMap
-    let φ : L →ₗ[F] E := (δ x).toLinearMap.comp incl
-    have hlin : φ = incl := by
-      apply b.ext
-      intro i
-      exact hfix i
-    let yL : L := ⟨y, hy⟩
-    have hy_fix : δ x y = y := by
-      have h := congrArg (fun f : L →ₗ[F] E ↦ f yL) hlin
-      simpa [φ, incl] using h
-    exact hy_fix
-  simpa [ContinuousAt, mul_assoc, δ] using hmul.const_mul (g x₀)
+    Continuous g :=
+  continuous_krullTopology fun x y ↦
+    (isOpen_discrete ({y} : Set E)).preimage (hg_eval x)
 
 /-- Continuity of the action map
 `(x, y) ↦ g x • y` on a discrete field implies continuity of `g` into its Krull-topological
@@ -108,8 +123,8 @@ Galois group. -/
 theorem continuousOfContinuousGaloisAction
     (g : X → Gal(E/F))
     (hact : Continuous fun p : X × E ↦ g p.1 • p.2) :
-    Continuous g := by
-  exact continuousOfContinuousGaloisEval g <| continuous_prod_of_discrete_right.mp hact
+    Continuous g :=
+  continuousOfContinuousGaloisEval g <| continuous_prod_of_discrete_right.mp hact
 
 end
 

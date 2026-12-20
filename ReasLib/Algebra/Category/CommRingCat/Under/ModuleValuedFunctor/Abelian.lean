@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.CategoryTheory.Abelian.Injective.Ext
-public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor.Category
+public import ReasLib.Algebra.Category.CommRingCat.Under.ModuleValuedFunctor
 
 /-!
 # Componentwise equality of module-valued functor morphisms

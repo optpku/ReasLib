@@ -2,14 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Over
+public import ReasLib.CategoryTheory.Fibered.InheritedTopology
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
-public import ReasLib.CategoryTheory.Fibered.InheritedTopology.Morphism
+public import ReasLib.CategoryTheory.Sites.Precoverage.CoverLifting
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
 
 /-!

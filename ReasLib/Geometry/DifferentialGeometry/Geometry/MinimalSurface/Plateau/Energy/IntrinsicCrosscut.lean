@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.PolarAnnulus.Centered
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.CircleArc
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -26,7 +32,7 @@ private def maskedCircleDirectionalEnergy
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (u : ℂ → M) (Ω : Set ℂ) (c : ℂ)
     (ρ : ℝ) : ℝ :=
   ∫ θ in Icc (-Real.pi) Real.pi, ρ⁻¹ *
-    Ω.indicator (diskMapDirectionalEnergyDensity g u (fun z => (z - c) * Complex.I))
+    Ω.indicator (directionalEnergyDensity g u (fun z => (z - c) * Complex.I))
       (circleMap c ρ θ)
 
 private theorem integrableOn_maskedCircleDirectionalEnergy_and_integral_le
@@ -39,13 +45,13 @@ private theorem integrableOn_maskedCircleDirectionalEnergy_and_integral_le
         2 * ∫ z in {z : ℂ | dist z c ∈ Icc r R} ∩ Ω, diskMapEnergyDensity g u z := by
   classical
   let Q := Ω.indicator
-    (diskMapDirectionalEnergyDensity g u (fun z => (z - c) * Complex.I))
+    (directionalEnergyDensity g u (fun z => (z - c) * Complex.I))
   let H := Ω.indicator (diskMapEnergyDensity g u)
   let A : ℝ × ℝ → ℝ := fun p => p.1⁻¹ * Q (circleMap c p.1 p.2)
   let D : ℝ × ℝ → ℝ := fun p => 2 * p.1 * H (circleMap c p.1 p.2)
   have huc := continuous_of_riemannian_lipschitz g hu
   have hQm : Measurable Q :=
-    (measurable_diskMapDirectionalEnergyDensity g huc (by fun_prop)).indicator hΩ
+    (measurable_directionalEnergyDensity g huc (by fun_prop)).indicator hΩ
   have hHm : Measurable H := (measurable_diskMapEnergyDensity g huc).indicator hΩ
   have hcm : Measurable (fun p : ℝ × ℝ => circleMap c p.1 p.2) := by
     unfold circleMap
@@ -61,7 +67,7 @@ private theorem integrableOn_maskedCircleDirectionalEnergy_and_integral_le
   have hQnonneg (z : ℂ) : 0 ≤ Q z := by
     by_cases hz : z ∈ Ω
     · simpa only [Q, indicator_of_mem hz] using
-        diskMapDirectionalEnergyDensity_nonneg g u (fun z => (z - c) * Complex.I) z
+        directionalEnergyDensity_nonneg g u (fun z => (z - c) * Complex.I) z
     · simp only [Q, indicator_of_notMem hz, le_refl]
   have hHbound (z : ℂ) : H z ≤ (K : ℝ) ^ 2 := by
     by_cases hz : z ∈ Ω
@@ -74,7 +80,7 @@ private theorem integrableOn_maskedCircleDirectionalEnergy_and_integral_le
       have hvnorm : ‖(circleMap c p.1 p.2 - c) * Complex.I‖ ^ 2 = p.1 ^ 2 := by
         simp [circleMap, abs_of_pos hp]
       rw [hvnorm] at hq
-      change diskMapDirectionalEnergyDensity g u (fun z => (z - c) * Complex.I)
+      change directionalEnergyDensity g u (fun z => (z - c) * Complex.I)
         (circleMap c p.1 p.2) ≤ _ at hq
       dsimp only [A, D, Q, H]
       rw [indicator_of_mem hz, indicator_of_mem hz]
@@ -147,22 +153,22 @@ private theorem integral_normalized_arc_speed_sq_le
         (b - a) * ρ * maskedCircleDirectionalEnergy g u Ω c ρ := by
   classical
   let Q := Ω.indicator
-    (diskMapDirectionalEnergyDensity g u (fun z => (z - c) * Complex.I))
+    (directionalEnergyDensity g u (fun z => (z - c) * Complex.I))
   let q : ℝ → ℝ := fun θ => Q (circleMap c ρ θ)
   have hqm : Measurable q :=
-    ((measurable_diskMapDirectionalEnergyDensity g (continuous_of_riemannian_lipschitz g hu)
+    ((measurable_directionalEnergyDensity g (continuous_of_riemannian_lipschitz g hu)
       (by fun_prop)).indicator hΩ).comp (continuous_circleMap c ρ).measurable
   have hq0 (θ : ℝ) : 0 ≤ q θ := by
     by_cases hz : circleMap c ρ θ ∈ Ω
     · simpa only [q, Q, indicator_of_mem hz] using
-        diskMapDirectionalEnergyDensity_nonneg g u (fun z => (z - c) * Complex.I) _
+        directionalEnergyDensity_nonneg g u (fun z => (z - c) * Complex.I) _
     · simp only [q, Q, indicator_of_notMem hz, le_refl]
   have hqbound (θ : ℝ) : q θ ≤ ((K : ℝ) * ρ) ^ 2 := by
     by_cases hz : circleMap c ρ θ ∈ Ω
-    · have h := diskMapDirectionalEnergyDensity_le_of_lipschitz g hu
+    · have h := directionalEnergyDensity_le_of_lipschitz g hu
         (fun z => (z - c) * Complex.I) (circleMap c ρ θ)
       simpa only [q, Q, indicator_of_mem hz] using (show
-        diskMapDirectionalEnergyDensity g u (fun z => (z - c) * Complex.I)
+        directionalEnergyDensity g u (fun z => (z - c) * Complex.I)
           (circleMap c ρ θ) ≤ ((K : ℝ) * ρ) ^ 2 by
         simpa [circleMap, norm_mul, abs_of_pos hρ] using h)
     · simpa only [q, Q, indicator_of_notMem hz] using sq_nonneg ((K : ℝ) * ρ)
@@ -204,7 +210,7 @@ private theorem integral_normalized_arc_speed_sq_le
     change (riemannianCurveSpeed g (u ∘ fun s => circleMap c ρ (l s)) t) ^ 2 = _
     rw [hsp, Real.sq_sqrt (metric_inner_self_nonneg g _ _)]
     simp only [q, Q, indicator_of_mem (harc (hlmap htI)),
-      diskMapDirectionalEnergyDensity, hvel]
+      directionalEnergyDensity, hvel]
     let L : ℂ →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) u (circleMap c ρ (l t))
     let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner (u (circleMap c ρ (l t)))
     let v : ℂ := circleMap 0 ρ (l t) * Complex.I
@@ -286,7 +292,7 @@ theorem exists_radius_normalized_crosscut_riemannian_energy_le
     apply mul_nonneg (inv_nonneg.mpr hρ0.le)
     apply indicator_nonneg
     intro z hz
-    exact diskMapDirectionalEnergyDensity_nonneg g u _ z
+    exact directionalEnergyDensity_nonneg g u _ z
   calc
     _ ≤ (2 * a) * ρ * maskedCircleDirectionalEnergy g u (closedBall (0 : ℂ) 1) (-1) ρ := hle
     _ ≤ Real.pi * (ρ * maskedCircleDirectionalEnergy g u (closedBall (0 : ℂ) 1) (-1) ρ) := by

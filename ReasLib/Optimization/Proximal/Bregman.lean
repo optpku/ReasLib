@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -48,7 +49,7 @@ lemma bregmanProx_isMinOn {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   let Φ : E → ℝ := fun x => g (x - z) + bregmanDivergence d z x
   change IsMinOn Φ Q
     (((if h : ∃ x : Q, IsMinOn Φ Q x then Classical.choose h else z) : Q) : E)
-  rw [dif_pos hmin]
+  rw [dite_eq_left hmin]
   exact Classical.choose_spec hmin
 
 end Optimization

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartPartial.L2Approximation
@@ -286,10 +292,10 @@ lemma eigenvectorPouApprox_component_tsupport_subset
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (n : ℕ) :
     tsupport (tensorComponentEuclid (I := I) (M := M) g r s
         (eigenvectorPouApprox (I := I) (M := M) g r s i α n) α P₀) ⊆
-      chartPouKernel (I := I) (M := M) α := by
+      chartCutoffSupport (I := I) (M := M) α := by
   rw [eigenvectorPouApprox,
     ← tensorChartComponent_eq_tensorComponentEuclid_pouSmul]
-  exact tensorChartComponent_tsupport_subset_chartPouKernel (I := I) (M := M)
+  exact tensorChartComponent_tsupport_subset_chartCutoffSupport (I := I) (M := M)
     g r s _ α P₀.1 P₀.2
 
 omit [CompleteSpace E] in
@@ -338,14 +344,14 @@ private lemma euclidPartial_eigenvectorPouApprox_component_hasCompactSupport
           g r s i α n) α P₀)) := by
   classical
   refine HasCompactSupport.of_support_subset_isCompact
-    (K := chartPouKernel (I := I) (M := M) α)
-    (chartPouKernel_isCompact (I := I) (M := M) α) ?_
+    (K := chartCutoffSupport (I := I) (M := M) α)
+    (chartCutoffSupport_isCompact (I := I) (M := M) α) ?_
   intro y hy
   rw [Function.mem_support] at hy
   by_contra hyK
   refine hy ?_
-  have hopen_c : IsOpen (chartPouKernel (I := I) (M := M) α)ᶜ :=
-    (chartPouKernel_isCompact (I := I) (M := M) α).isClosed.isOpen_compl
+  have hopen_c : IsOpen (chartCutoffSupport (I := I) (M := M) α)ᶜ :=
+    (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed.isOpen_compl
   have hu_evt : (tensorComponentEuclid (I := I) (M := M) g r s
       (eigenvectorPouApprox (I := I) (M := M) g r s i α n) α P₀)
       =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
@@ -497,8 +503,8 @@ private lemma principalIntegrand_eigenvectorPouApprox_eqOn
     {ψ : EuclN → ℝ} (n : ℕ) :
     Set.EqOn
       ((tensorPrincipalForm (I := I) (M := M) g α
-          (chartPouKernel_isCompact (I := I) (M := M) α)
-          (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).principalIntegrand
+          (chartCutoffSupport_isCompact (I := I) (M := M) α)
+          (chartCutoffSupport_subset_target (I := I) (M := M) α)).principalIntegrand
         (tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀) ψ)
@@ -514,10 +520,10 @@ private lemma principalIntegrand_eigenvectorPouApprox_eqOn
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   intro y hy
-  by_cases hyK : y ∈ chartPouKernel (I := I) (M := M) α
+  by_cases hyK : y ∈ chartCutoffSupport (I := I) (M := M) α
   · have hPI := weightedInvGram_principalIntegrand_eq (I := I) (M := M) g α
-      (chartPouKernel_isCompact (I := I) (M := M) α)
-      (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
+      (chartCutoffSupport_isCompact (I := I) (M := M) α)
+      (chartCutoffSupport_subset_target (I := I) (M := M) α)
       (tensorComponentEuclid (I := I) (M := M) g r s
         (eigenvectorPouApprox (I := I) (M := M)
           g r s i α n) α P₀) ψ hyK
@@ -538,8 +544,8 @@ private lemma principalIntegrand_eigenvectorPouApprox_eqOn
               g r s i α n) α P₀)
           y = 0 := by
       intro k
-      have hopen_c : IsOpen (chartPouKernel (I := I) (M := M) α)ᶜ :=
-        (chartPouKernel_isCompact (I := I) (M := M) α).isClosed.isOpen_compl
+      have hopen_c : IsOpen (chartCutoffSupport (I := I) (M := M) α)ᶜ :=
+        (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed.isOpen_compl
       have hu_evt : (tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀)
@@ -552,8 +558,8 @@ private lemma principalIntegrand_eigenvectorPouApprox_eqOn
         fderiv_const_apply, zero_apply]
     have hLHS_zero :
         (tensorPrincipalForm (I := I) (M := M) g α
-            (chartPouKernel_isCompact (I := I) (M := M) α)
-            (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).principalIntegrand
+            (chartCutoffSupport_isCompact (I := I) (M := M) α)
+            (chartCutoffSupport_subset_target (I := I) (M := M) α)).principalIntegrand
           (tensorComponentEuclid (I := I) (M := M) g r s
             (eigenvectorPouApprox (I := I) (M := M)
               g r s i α n) α P₀)
@@ -586,8 +592,8 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ ∞ ψ) (_hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) (n : ℕ) :
     (tensorPrincipalForm (I := I) (M := M) g α
-        (chartPouKernel_isCompact (I := I) (M := M) α)
-        (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).bilin
+        (chartCutoffSupport_isCompact (I := I) (M := M) α)
+        (chartCutoffSupport_subset_target (I := I) (M := M) α)).bilin
       (tensorComponentEuclid (I := I) (M := M) g r s
         (eigenvectorPouApprox (I := I) (M := M)
           g r s i α n) α P₀) ψ =
@@ -603,8 +609,8 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
     (eigenvectorPouApprox (I := I) (M := M) g r s i α n) α P₀
     with huₙ_def
   set Bform := tensorPrincipalForm (I := I) (M := M) g α
-    (chartPouKernel_isCompact (I := I) (M := M) α)
-    (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α) with hBform_def
+    (chartCutoffSupport_isCompact (I := I) (M := M) α)
+    (chartCutoffSupport_subset_target (I := I) (M := M) α) with hBform_def
   have hcTE_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
       (I := I) (M := M) α
@@ -633,7 +639,7 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
       y ∉ tsupport uₙ → euclidPartial (E := E) k uₙ y = 0 :=
     fun k y hy => euclidPartial_zero_off_tsupport (E := E) k hy
   have huₙ_tsupport_compact : IsCompact (tsupport uₙ) :=
-    IsCompact.of_isClosed_subset (chartPouKernel_isCompact (I := I) (M := M) α)
+    IsCompact.of_isClosed_subset (chartCutoffSupport_isCompact (I := I) (M := M) α)
       (isClosed_tsupport _)
       (eigenvectorPouApprox_component_tsupport_subset (I := I) (M := M)
         g r s i α P₀ n)
@@ -657,8 +663,8 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
     change Bform.principalIntegrand uₙ ψ y + Bform.c y * uₙ y * ψ y =
       Bform.principalIntegrand uₙ ψ y
     rw [hBform_def, tensorPrincipalForm_c_apply (I := I) (M := M) g α
-      (chartPouKernel_isCompact (I := I) (M := M) α)
-      (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α) y]
+      (chartCutoffSupport_isCompact (I := I) (M := M) α)
+      (chartCutoffSupport_subset_target (I := I) (M := M) α) y]
     ring
   have hPI_zero : ∀ y, y ∉ chartTargetEuclid (I := I) (M := M) α →
       Bform.principalIntegrand uₙ ψ y = 0 := by
@@ -743,14 +749,14 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
           chartTargetEuclid (I := I) (M := M) α := by
       intro k
       refine (closure_minimal ?_
-        (chartPouKernel_isCompact (I := I) (M := M) α).isClosed).trans
-        (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
+        (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed).trans
+        (chartCutoffSupport_subset_target (I := I) (M := M) α)
       intro y hy
       rw [Function.mem_support] at hy
       by_contra hyK
       refine hy ?_
-      have hopen_c : IsOpen (chartPouKernel (I := I) (M := M) α)ᶜ :=
-        (chartPouKernel_isCompact (I := I) (M := M) α).isClosed.isOpen_compl
+      have hopen_c : IsOpen (chartCutoffSupport (I := I) (M := M) α)ᶜ :=
+        (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed.isOpen_compl
       have hu_evt : uₙ =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
         Filter.eventually_of_mem (hopen_c.mem_nhds hyK)
           (fun z hz => image_eq_zero_of_notMem_tsupport
@@ -864,8 +870,8 @@ lemma bilin_eigenvectorPouApprox_tendsto
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
     Filter.Tendsto
       (fun n => (tensorPrincipalForm (I := I) (M := M) g α
-          (chartPouKernel_isCompact (I := I) (M := M) α)
-          (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).bilin
+          (chartCutoffSupport_isCompact (I := I) (M := M) α)
+          (chartCutoffSupport_subset_target (I := I) (M := M) α)).bilin
         (tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀) ψ)
@@ -922,8 +928,8 @@ lemma bilin_eigenvectorPouApprox_tendsto
     rw [hy_m, hy_g]
   have h_bilin_n : ∀ n : ℕ,
       (tensorPrincipalForm (I := I) (M := M) g α
-          (chartPouKernel_isCompact (I := I) (M := M) α)
-          (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).bilin
+          (chartCutoffSupport_isCompact (I := I) (M := M) α)
+          (chartCutoffSupport_subset_target (I := I) (M := M) α)).bilin
         (tensorComponentEuclid (I := I) (M := M) g r s
           (eigenvectorPouApprox (I := I) (M := M)
             g r s i α n) α P₀) ψ =
@@ -1075,8 +1081,8 @@ lemma bilin_eigenvectorPouApprox_tendsto
     rw [← MeasureTheory.integral_finsetSum _
       (fun i' _ => h_inner_integrable i')]
   rw [show (fun n => (tensorPrincipalForm (I := I) (M := M) g α
-        (chartPouKernel_isCompact (I := I) (M := M) α)
-        (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)).bilin
+        (chartCutoffSupport_isCompact (I := I) (M := M) α)
+        (chartCutoffSupport_subset_target (I := I) (M := M) α)).bilin
       (tensorComponentEuclid (I := I) (M := M) g r s
         (eigenvectorPouApprox (I := I) (M := M)
           g r s i α n) α P₀) ψ) =

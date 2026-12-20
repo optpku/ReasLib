@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,11 +10,10 @@ module
 public import Mathlib.Algebra.Homology.Linear
 public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Preadditive.Opposite
-public import ReasLib.CategoryTheory.Linear.Opposite
 public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.Algebra.Category.DifferentialGraded.Endomorphism
 public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Composition
-public import ReasLib.Algebra.Category.DifferentialGraded.Functor.Homotopy
+public import ReasLib.Algebra.Category.DifferentialGraded.Homotopy
 
 /-!
 # Enriched Hom-complex functoriality

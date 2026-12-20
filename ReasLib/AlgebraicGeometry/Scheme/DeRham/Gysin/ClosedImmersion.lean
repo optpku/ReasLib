@@ -2,19 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.DeRham.Gysin
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.ExteriorPower.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.LocalCohomology.FundamentalClass
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Conormal
-public import ReasLib.AlgebraicGeometry.Scheme.Differentials.Quasicoherent
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.Pullback
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Sequence
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.DegreeZero
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ExteriorPower.Properties
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.LocalCohomology.FundamentalClass.Presentation
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials.InverseImage
+public import ReasLib.AlgebraicGeometry.Scheme.Differentials.OpenSubset
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Derivation.Affine
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.LeftTensor
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.LocallyFree.Dualizable
 
 /-!
@@ -32,8 +31,7 @@ closed immersions.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
   Opposite RingedSpace RingedSpace.Hom Scheme.Hom SheafOfModules.RingedSite
-open SheafOfModules.RingedSite.ExteriorAlgebra
-  SheafOfModules.RingedSite.ExteriorPower
+open
   Scheme.Hom.LocalCohomology
   Scheme.Hom.LocalCohomology.EquationPresentation
 open scoped AlgebraicGeometry MonoidalCategory

@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Picard.Norm.FiniteLocallyFree
-public import ReasLib.RingTheory.Norm.PolynomialLaw
+public import ReasLib.RingTheory.Norm.Projective
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Free.FiniteEvaluation
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 

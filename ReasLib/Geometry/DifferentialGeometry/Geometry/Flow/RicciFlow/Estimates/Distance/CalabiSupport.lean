@@ -1,12 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.HeatEquation
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Estimate.QuadraticForm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.LengthVariation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-open DifferentialGeometry.PDE.RicciFlow
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Operator
 
 set_option autoImplicit false
 
@@ -18,8 +21,17 @@ namespace DifferentialGeometry.PDE.RicciFlow
 
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Curvature
+  (RealTimeInterval metricRicciAt ricciTensor vec2)
+open DifferentialGeometry.Geometry.Curvature
+  (heatOperatorWithDrift_zero_drift heatOperator_eq_laplacianAt laplacianAt
+    laplacianAt_eq)
+open DifferentialGeometry.Geometry.Connection (LeviCivita)
+open DifferentialGeometry.Geometry.Operator
+  (gradientFun gradientFun_const_smul laplacian laplacian_smul_at)
 open scoped Manifold ContDiff Topology Bundle
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -27,13 +39,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [NeZero (Module.finrank Real E)]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-  [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
-  [SigmaCompactSpace M] [T2Space M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 section
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
@@ -89,10 +100,14 @@ theorem abs_deriv_arcLength_le_of_abs_ricciTensor_le
   rw [hderiv.deriv, Variation.arcLength, ← intervalIntegral.integral_const_mul]
   simpa only [Real.norm_eq_abs, Q, Ric, G, v] using hbound
 
-
 end
 
-omit [IsManifold I 2 M] in
+section
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M]
+  [SigmaCompactSpace M] [T2Space M]
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem intrinsicGeo_velocity_ne
@@ -122,7 +137,9 @@ private theorem intrinsicGeo_velocity_ne
     simpa only [map_zero] using h
   exact hv.ne' (hspeed.symm.trans hinner0)
 
-private structure ScaledDistanceSupport
+namespace DistanceBarrier
+
+structure ScaledDistanceSupport
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (O : M) (T t : Real) (x : M) (d Λ r : Real) where
@@ -156,7 +173,41 @@ private structure ScaledDistanceSupport
         (I := I) (flowG (I := I) S) T
         (fun _ y => (0 : TangentSpace I y)) rho t x
 
-omit [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
+  [SigmaCompactSpace M] [T2Space M] in
+theorem ScaledDistanceSupport.exists_support_function
+    {D : RealTimeInterval}
+    {S : SolutionOn (I := I) (M := M) D}
+    {O x : M} {T t d Λ r : Real}
+    (h : ScaledDistanceSupport (I := I) S O T t x d Λ r) :
+    ∃ ρ : Real → M → Real,
+      ρ t x = Real.exp (Λ * t) * r ∧
+      (∀ᶠ p in 𝓝[spacetimeSlab (M := M) T] (t, x),
+        Real.exp (Λ * p.1) *
+            (riemannianEDistOf (I := I)
+              (S.base.metric p.1) O p.2).toReal ≤
+          ρ p.1 p.2) ∧
+      DifferentiableWithinAt Real
+        (fun s => ρ s x) (Set.Icc 0 T) t ∧
+      (∀ᶠ y in 𝓝 x,
+        MDifferentiableAt I 𝓘(Real, Real) (ρ t) y) ∧
+      MDifferentiableAt I (I.prod 𝓘(Real, E))
+        (T% fun y : M =>
+          gradientFun (I := I) (S.base.metric t) (ρ t) y) x ∧
+      (S.base.metric t).inner x
+          (gradientFun (I := I) (S.base.metric t) (ρ t) x)
+          (gradientFun (I := I) (S.base.metric t) (ρ t) x) ≤
+        Real.exp (2 * Λ * t) ∧
+      -Real.exp (Λ * t) *
+          (2 * (d - 1) / r + Real.sqrt ((d - 1) * Λ)) ≤
+        parabolicOperatorWithDrift
+          (I := I) (flowG (I := I) S) T
+          (fun _ y => (0 : TangentSpace I y)) ρ t x := by
+  exact
+    ⟨h.rho, h.eq_at, h.upper_nhds, h.time_diff, h.space_diff_nhds,
+      h.grad_diff, h.grad_sq, h.par_lower⟩
+
+omit [SigmaCompactSpace M] in
 private theorem exists_calabi_coeff
     (g : SmoothRiemannianMetric I M)
     {Λ : Real}
@@ -248,23 +299,20 @@ private theorem exists_calabi_coeff
       nlinarith
   exact ⟨q, hq, hRicLower, hnq⟩
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private theorem ricci_quad_of_curv
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem ricci_quad_of_curv
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     {T K : Real}
     (hK : 0 ≤ K)
     (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
       nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K) :
-    let d : Real := Module.finrank Real E
-    let Λ : Real := d ^ 2 * Real.sqrt K
-    0 ≤ Λ ∧
+    0 ≤ (Module.finrank Real E : Real) ^ 2 * Real.sqrt K ∧
     (∀ s ∈ Set.Icc 0 T, ∀ y : M,
       ∀ v : TangentSpace I y,
         |ricciTensor (I := I) (S.base.metric s) y v v| ≤
-          Λ * (S.base.metric s).inner y v v) := by
-  dsimp only
+          ((Module.finrank Real E : Real) ^ 2 * Real.sqrt K) *
+            (S.base.metric s).inner y v v) := by
   let dNat : Nat := Module.finrank Real E
   let d : Real := (dNat : Real)
   let Λ : Real := d ^ 2 * Real.sqrt K
@@ -290,7 +338,7 @@ private theorem ricci_quad_of_curv
     simpa only [Λ, d, dNat] using
       (ricci_quadratic_form_bound_of_solution_curvature_bound
         (I := I) S y v (hcurv0 s hs y))
-  exact ⟨hΛ, hricQuad⟩
+  simpa only [Λ, d, dNat] using And.intro hΛ hricQuad
 
 private structure CalabiFlowCore
     {D : RealTimeInterval}
@@ -326,10 +374,9 @@ private structure CalabiFlowCore
         (S.base.metric t) rho0 x ≤
       2 * n / r + n * q
 
-omit [IsManifold I 2 M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem calabi_core_of_solution
+private theorem calabi_core_of_tail
     [RiemannianBundle (fun y : M => TangentSpace I y)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E
@@ -338,36 +385,44 @@ private theorem calabi_core_of_solution
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
     (O : M)
-    {T Λ t r n q : Real}
+    {T Λ t r n q R : Real}
     (hreg : Set.Ioc 0 T ⊆ D.regular)
-    (hricQuad : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
+    (hricBall : ∀ y ∈ Metric.eball O (ENNReal.ofReal R),
       ∀ v : TangentSpace I y,
-        |ricciTensor (I := I) (S.base.metric s) y v v| ≤
-          Λ * (S.base.metric s).inner y v v)
+        |ricciTensor (I := I) (S.base.metric t) y v v| ≤
+          Λ * (S.base.metric t).inner y v v)
     (ht : t ∈ Set.Icc 0 T)
     (htpos : 0 < t)
     (x : M)
-    (hfinite : Manifold.riemannianEDist I O x ≠ (⊤ : ENNReal))
-    (hOx : O ≠ x)
     (hEnorm : IsMetricNorm (I := I) (M := M) (S.base.metric t))
+    (tail : CalabiTail
+      (I := I) (S.base.metric t) hEnorm O x r)
+    (hreach : tail.initialLength + tail.terminalLength * tail.conjugateScale < R)
     (hq : 0 ≤ q)
-    (hRicLower :
-      Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
-        (I := I) (S.base.metric t) (-(n * q ^ 2)))
-    (hr : r = (Manifold.riemannianEDist I O x).toReal)
+    (hRicTail : 0 < Module.finrank Real E - 1 →
+      let γ : Real → M :=
+        intrinsicGeodesic
+          (I := I) (S.base.metric t) hEnorm tail.splitPoint tail.endpointVector
+      ∀ u ∈ Set.Ioo (0 : Real) tail.conjugateScale,
+        -(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2) *
+              (S.base.metric t).inner (γ u)
+                (Geometry.Riemannian.Variation.curveVelocity
+                  (I := I) γ u)
+                (Geometry.Riemannian.Variation.curveVelocity
+                  (I := I) γ u) ≤
+          ricciTensor (I := I) (S.base.metric t) (γ u)
+            (Geometry.Riemannian.Variation.curveVelocity
+              (I := I) γ u)
+            (Geometry.Riemannian.Variation.curveVelocity
+              (I := I) γ u))
     (hn :
       n = ((Module.finrank Real E - 1 : Nat) : Real)) :
     Nonempty (CalabiFlowCore (I := I) S O T t x Λ r n q) := by
   classical
-  have hRicLower' :
-      Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
-        (I := I) (S.base.metric t)
-          (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2)) := by
-    simpa only [← hn] using hRicLower
-  obtain ⟨tail, _, hrho0_x, _, hrho0_ev,
+  obtain ⟨_, hrho0_x, _, hrho0_ev,
       hgrad0, hgrad0_norm, hlap0⟩ :=
-    exists_calabiData
-      (I := I) (S.base.metric t) hEnorm q hq hRicLower' hOx hfinite
+    calabi_support_of_tail
+      (I := I) (S.base.metric t) hEnorm q hq tail hRicTail
   let rho0 : M → Real := fun y =>
     tail.initialLength +
       branchRadius (I := I) (S.base.metric t) tail.branch y
@@ -514,6 +569,12 @@ private theorem calabi_core_of_solution
       convert! tail.exp_eq using 1
     rw [hexp] at hleft
     exact hleft
+  have hu_round :
+      (tangentSpaceModelContinuousLinearEquiv (I := I) tail.splitPoint).symm
+        (tail.endpointVector : E) = tail.endpointVector := by
+    with_unfolding_all
+      exact (tangentSpaceModelContinuousLinearEquiv (I := I) tail.splitPoint).symm_apply_apply
+        tail.endpointVector
   have hu_pos :
       0 < (S.base.metric t).inner tail.splitPoint tail.endpointVector tail.endpointVector := by
     apply Real.sqrt_pos.mp
@@ -526,12 +587,6 @@ private theorem calabi_core_of_solution
         ((tangentSpaceModelContinuousLinearEquiv (I := I) tail.splitPoint).symm
           (tail.branch.inv x)) := by
     rw [hinv_x]
-    have hu_round :
-        (tangentSpaceModelContinuousLinearEquiv (I := I) tail.splitPoint).symm
-          (tail.endpointVector : E) = tail.endpointVector := by
-      with_unfolding_all
-        exact (tangentSpaceModelContinuousLinearEquiv (I := I) tail.splitPoint).symm_apply_apply
-          tail.endpointVector
     rw [hu_round]
     exact hu_pos
   have hδx_velocity : ∀ u ∈ Set.Icc (0 : Real) 1,
@@ -543,6 +598,41 @@ private theorem calabi_core_of_solution
           ((tangentSpaceModelContinuousLinearEquiv (I := I) tail.splitPoint).symm
             (tail.branch.inv x))
           hinv_pos u
+  have hδ_ball : ∀ u ∈ Set.Icc (0 : Real) 1,
+      δ x u ∈ Metric.eball O (ENNReal.ofReal R) := by
+    intro u hu
+    have hu' : u ∈ Set.Icc (0 : Real) tail.conjugateScale :=
+      ⟨hu.1, hu.2.trans tail.one_lt_conjugateScale.le⟩
+    simpa only [δ, hinv_x, hu_round] using tail.mem_eball hreach hu'
+  have hbpos : 0 < tail.conjugateScale := zero_lt_one.trans tail.one_lt_conjugateScale
+  have htailpos : 0 < tail.terminalLength * tail.conjugateScale :=
+    mul_pos tail.terminalLength_pos hbpos
+  have hleftR : tail.initialLength < R := by
+    linarith
+  have hR : 0 < R := tail.initialLength_pos.trans hleftR
+  have hγ_ball : ∀ u ∈ Set.Icc (0 : Real) 1,
+      γ u ∈ Metric.eball O (ENNReal.ofReal R) := by
+    intro u hu
+    have hseg :=
+      intrinsicGeodesic_riemannianEDist_le
+        (I := I) (S.base.metric t) hEnorm O vLeft
+          (s := (0 : Real)) (t := u) hu.1
+    have hseg' :
+        Manifold.riemannianEDist I O (γ u) ≤
+          ENNReal.ofReal (tail.initialLength * u) := by
+      with_unfolding_all
+        simpa only [γ, intrinsicGeodesic_zero, hvLeft_norm', sub_zero]
+          using hseg
+    have hmul : tail.initialLength * u < R := by
+      calc
+        tail.initialLength * u ≤ tail.initialLength * 1 :=
+          mul_le_mul_of_nonneg_left hu.2 tail.initialLength_nonneg
+        _ = tail.initialLength := mul_one _
+        _ < R := hleftR
+    rw [Metric.mem_eball,
+      IsRiemannianManifold.out (I := I) (γ u) O]
+    rw [Manifold.riemannianEDist_comm]
+    exact hseg'.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).2 hmul)
   have hL₁_deriv :=
     pathLength_timeDeriv_of_ricciFlow
       (I := I) S hS zero_le_one htreg γ hγ_smooth hγ_velocity
@@ -558,7 +648,7 @@ private theorem calabi_core_of_solution
     simpa only [L₁] using
       pathLength_deriv_ge
         (I := I) S hS (A := Λ) zero_le_one htreg γ hγ_smooth hγ_velocity
-          (fun u _hu => hricQuad t ht (γ u)
+          (fun u hu => hricBall (γ u) (hγ_ball u hu)
             (mfderiv 𝓘(Real, Real) I γ u (1 : Real)))
   have hL₂_lower :
       -Λ * L₂ t x ≤ deriv (fun s => L₂ s x) t := by
@@ -566,7 +656,7 @@ private theorem calabi_core_of_solution
       pathLength_deriv_ge
         (I := I) S hS (A := Λ) zero_le_one htreg (δ x)
           (hδ_smooth x) hδx_velocity
-          (fun u _hu => hricQuad t ht (δ x u)
+          (fun u hu => hricBall (δ x u) (hδ_ball u hu)
             (mfderiv 𝓘(Real, Real) I (δ x) u (1 : Real)))
   have hv_diffAt :
       DifferentiableAt Real (fun s => vSupport s x) t := by
@@ -601,7 +691,7 @@ private theorem calabi_core_of_solution
           (I := I) (LeviCivita (I := I) (S.base.metric t))
           (S.base.metric t) rho0 x ≤
         2 * n / r + n * q := by
-    rw [hr, hn]
+    rw [hn]
     simpa only [rho0] using hlap0
   refine ⟨{
     rho0 := rho0
@@ -618,9 +708,78 @@ private theorem calabi_core_of_solution
   }⟩
   · funext y
     exact hvSupport_t y
-  · exact hrho0_x.trans hr.symm
+  · exact hrho0_x
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I 2 M]
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+private theorem calabi_core_of_solution
+    [RiemannianBundle (fun y : M => TangentSpace I y)]
+    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E
+      (fun y : M => TangentSpace I y)]
+    {D : RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (hS : IsSolutionOn (I := I) S)
+    (O : M)
+    {T Λ t r n q : Real}
+    (hreg : Set.Ioc 0 T ⊆ D.regular)
+    (hricQuad : ∀ y : M, ∀ v : TangentSpace I y,
+      |ricciTensor (I := I) (S.base.metric t) y v v| ≤
+        Λ * (S.base.metric t).inner y v v)
+    (ht : t ∈ Set.Icc 0 T)
+    (htpos : 0 < t)
+    (x : M)
+    (hfinite : Manifold.riemannianEDist I O x ≠ (⊤ : ENNReal))
+    (hOx : O ≠ x)
+    (hEnorm : IsMetricNorm (I := I) (M := M) (S.base.metric t))
+    (hq : 0 ≤ q)
+    (hRicLower :
+      Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+        (I := I) (S.base.metric t) (-(n * q ^ 2)))
+    (hr : r = (Manifold.riemannianEDist I O x).toReal)
+    (hn :
+      n = ((Module.finrank Real E - 1 : Nat) : Real)) :
+    Nonempty (CalabiFlowCore (I := I) S O T t x Λ r n q) := by
+  classical
+  have hRicLower' :
+      Geometry.Riemannian.BonnetMyers.RicciBoundedBelow
+        (I := I) (S.base.metric t)
+          (-(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2)) := by
+    simpa only [← hn] using hRicLower
+  obtain ⟨tail, _⟩ :=
+    exists_calabiData
+      (I := I) (S.base.metric t) hEnorm q hq hRicLower' hOx hfinite
+  let R : Real := tail.initialLength + tail.terminalLength * tail.conjugateScale + 1
+  have hreach : tail.initialLength + tail.terminalLength * tail.conjugateScale < R := by
+    dsimp only [R]
+    linarith
+  have hRicTail : 0 < Module.finrank Real E - 1 →
+      let γ : Real → M :=
+        intrinsicGeodesic
+          (I := I) (S.base.metric t) hEnorm tail.splitPoint tail.endpointVector
+      ∀ u ∈ Set.Ioo (0 : Real) tail.conjugateScale,
+        -(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2) *
+              (S.base.metric t).inner (γ u)
+                (Geometry.Riemannian.Variation.curveVelocity
+                  (I := I) γ u)
+                (Geometry.Riemannian.Variation.curveVelocity
+                  (I := I) γ u) ≤
+          ricciTensor (I := I) (S.base.metric t) (γ u)
+            (Geometry.Riemannian.Variation.curveVelocity
+              (I := I) γ u)
+            (Geometry.Riemannian.Variation.curveVelocity
+              (I := I) γ u) := by
+    intro _
+    dsimp only
+    intro u _
+    exact hRicLower' _ _
+  subst r
+  exact calabi_core_of_tail
+    (I := I) S hS O hreg
+      (fun y _hy v => hricQuad y v) ht htpos x hEnorm
+      tail hreach hq hRicTail hn
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [T2Space M] in
 private theorem CalabiFlowCore.scale
     [VectorBundle Real E (TangentSpace I : M → Type _)]
@@ -785,10 +944,88 @@ private theorem CalabiFlowCore.scale
   rw [hcoef]
   exact hpar
 
-omit [IsManifold I 2 M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem exists_scaled_distance_support_of_ricci_bound
+theorem exists_scaled_distance_support_of_calabi_tail
+    [RiemannianBundle (fun y : M => TangentSpace I y)]
+    [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+    [IsContinuousRiemannianBundle E
+      (fun y : M => TangentSpace I y)]
+    {D : RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (hS : IsSolutionOn (I := I) S)
+    (O : M)
+    {T t d Λ r q R : Real}
+    (hT : 0 < T)
+    (hreg : Set.Ioc 0 T ⊆ D.regular)
+    (ht : t ∈ Set.Icc 0 T)
+    (htpos : 0 < t)
+    (x : M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) (S.base.metric t))
+    (tail : CalabiTail
+      (I := I) (S.base.metric t) hEnorm O x r)
+    (hreach : tail.initialLength + tail.terminalLength * tail.conjugateScale < R)
+    (hq : 0 ≤ q)
+    (hRicTail : 0 < Module.finrank Real E - 1 →
+      let γ : Real → M :=
+        intrinsicGeodesic
+          (I := I) (S.base.metric t) hEnorm tail.splitPoint tail.endpointVector
+      ∀ u ∈ Set.Ioo (0 : Real) tail.conjugateScale,
+        -(((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2) *
+              (S.base.metric t).inner (γ u)
+                (Geometry.Riemannian.Variation.curveVelocity
+                  (I := I) γ u)
+                (Geometry.Riemannian.Variation.curveVelocity
+                  (I := I) γ u) ≤
+          ricciTensor (I := I) (S.base.metric t) (γ u)
+            (Geometry.Riemannian.Variation.curveVelocity
+              (I := I) γ u)
+            (Geometry.Riemannian.Variation.curveVelocity
+              (I := I) γ u))
+    (hricBall : ∀ y ∈ Metric.eball O (ENNReal.ofReal R),
+      ∀ v : TangentSpace I y,
+        |ricciTensor (I := I) (S.base.metric t) y v v| ≤
+          Λ * (S.base.metric t).inner y v v)
+    (hcoef :
+      2 * (d - 1) / r + Real.sqrt ((d - 1) * Λ) =
+        2 * ((Module.finrank Real E - 1 : Nat) : Real) / r +
+          ((Module.finrank Real E - 1 : Nat) : Real) * q) :
+    Nonempty (ScaledDistanceSupport (I := I) S O T t x d Λ r) := by
+  let n : Real := ((Module.finrank Real E - 1 : Nat) : Real)
+  obtain ⟨core⟩ :=
+    calabi_core_of_tail
+      (I := I) (Λ := Λ) (n := n) S hS O hreg hricBall ht htpos x
+        hEnorm tail hreach hq hRicTail rfl
+  obtain ⟨h⟩ := core.scale (d := d) hT ht (by
+    simpa only [n] using hcoef)
+  exact ⟨h⟩
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+private opaque completeInst
+    (g : SmoothRiemannianMetric I M)
+    (h : RiemannianMetricComplete (I := I) g) :
+    letI : IsManifold I 1 M :=
+      IsManifold.of_le
+        (I := I) (M := M) (n := ∞)
+        (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+    letI : TopologicalSpace.MetrizableSpace M :=
+      Manifold.metrizableSpace I M
+    letI : T3Space M := inferInstance
+    letI : RiemannianBundle (fun y : M => TangentSpace I y) :=
+      ⟨g.toRiemannianMetric⟩
+    letI : IsContinuousRiemannianBundle E
+        (fun y : M => TangentSpace I y) :=
+      ⟨⟨g.inner, g.contMDiff.continuous, by intro y v w; rfl⟩⟩
+    letI : EMetricSpace M :=
+      EMetricSpace.ofRiemannianMetric I M
+    CompleteSpace M := by
+  exact h.complete
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+/-- The barrier at time t only needs the Ricci bound on that time slice. -/
+theorem exists_scaled_distance_support_at_time
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
@@ -797,10 +1034,9 @@ private theorem exists_scaled_distance_support_of_ricci_bound
     (hT : 0 < T)
     (hreg : Set.Ioc 0 T ⊆ D.regular)
     (hΛ : 0 ≤ Λ)
-    (hricQuad : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-      ∀ v : TangentSpace I y,
-        |ricciTensor (I := I) (S.base.metric s) y v v| ≤
-          Λ * (S.base.metric s).inner y v v)
+    (hricQuad : ∀ y : M, ∀ v : TangentSpace I y,
+      |ricciTensor (I := I) (S.base.metric t) y v v| ≤
+        Λ * (S.base.metric t).inner y v v)
     (hcomplete_t :
       RiemannianMetricComplete (I := I) (S.base.metric t))
     (ht : t ∈ Set.Icc 0 T)
@@ -809,12 +1045,12 @@ private theorem exists_scaled_distance_support_of_ricci_bound
     (hfinite :
       riemannianEDistOf (I := I) (S.base.metric t) O x ≠ ⊤)
     (hOx : O ≠ x) :
-    let d : Real := Module.finrank Real E
-    let r : Real :=
-      (riemannianEDistOf (I := I) (S.base.metric t) O x).toReal
-    Nonempty (ScaledDistanceSupport (I := I) S O T t x d Λ r) := by
+    Nonempty
+      (ScaledDistanceSupport (I := I) S O T t x
+        (Module.finrank Real E : Real) Λ
+        (riemannianEDistOf
+          (I := I) (S.base.metric t) O x).toReal) := by
   classical
-  dsimp only
   let dNat : Nat := Module.finrank Real E
   let d : Real := (dNat : Real)
   let nNat : Nat := dNat - 1
@@ -828,6 +1064,10 @@ private theorem exists_scaled_distance_support_of_ricci_bound
     dsimp only [d, n, nNat]
     rw [Nat.cast_sub hdNat_one]
     norm_num
+  let : IsManifold I 1 M :=
+    IsManifold.of_le
+      (I := I) (M := M) (n := ∞)
+      (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   let : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let : T3Space M := inferInstance
   let : RiemannianBundle (fun y : M => TangentSpace I y) :=
@@ -837,13 +1077,11 @@ private theorem exists_scaled_distance_support_of_ricci_bound
     ⟨⟨(S.base.metric t).inner,
       (S.base.metric t).contMDiff.continuous,
       by intro y v w; rfl⟩⟩
-  let : PseudoEMetricSpace M :=
-    PseudoEMetricSpace.ofRiemannianMetric I M
-  let : CompleteSpace M := hcomplete_t.complete
-  have hEnorm : ∀ (y : M) (w : TangentSpace I y),
-      ‖w‖ₑ =
-        ENNReal.ofReal
-          (Real.sqrt ((S.base.metric t).inner y w w)) := by
+  let : EMetricSpace M :=
+    EMetricSpace.ofRiemannianMetric I M
+  let : CompleteSpace M :=
+    completeInst (I := I) (g := S.base.metric t) hcomplete_t
+  have hEnorm : IsMetricNorm (I := I) (M := M) (S.base.metric t) := by
     intro y w
     rw [← ofReal_norm, norm_eq_sqrt_real_inner]
     congr 2
@@ -852,7 +1090,7 @@ private theorem exists_scaled_distance_support_of_ricci_bound
     simpa only [riemannianEDistOf] using hfinite
   obtain ⟨q, hq, hRicLower, hnq⟩ :=
     exists_calabi_coeff
-      (I := I) (S.base.metric t) hΛ (hricQuad t ht)
+      (I := I) (S.base.metric t) hΛ hricQuad
   have hr : r = (Manifold.riemannianEDist I O x).toReal := by
     simp only [r, riemannianEDistOf]
   have hnDim :
@@ -871,48 +1109,18 @@ private theorem exists_scaled_distance_support_of_ricci_bound
       _ = 2 * n / r + n * q := by rw [hnq]
   exact core.scale hT ht hcoef
 
+end DistanceBarrier
+
+end
+
+open DistanceBarrier
+
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M]
+  [SigmaCompactSpace M] [T2Space M]
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem scaledDist_support
-    {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (O : M)
-    {T K t : Real}
-    (hT : 0 < T)
-    (hslab : Set.Icc 0 T ⊆ D.carrier)
-    (hreg : Set.Ioc 0 T ⊆ D.regular)
-    (hcomplete :
-      RiemannianMetricComplete (I := I) (S.base.metric 0))
-    (hK : 0 ≤ K)
-    (hcurv : ∀ s ∈ Set.Icc 0 T, ∀ y : M,
-      nablaKRm04NormSqIntrinsic (I := I) S 0 s y ≤ K)
-    (ht : t ∈ Set.Icc 0 T)
-    (htpos : 0 < t)
-    (x : M)
-    (hfinite :
-      riemannianEDistOf (I := I) (S.base.metric t) O x ≠ ⊤)
-    (hOx : O ≠ x) :
-    let d : Real := Module.finrank Real E
-    let Λ : Real := d ^ 2 * Real.sqrt K
-    let r : Real :=
-      (riemannianEDistOf (I := I) (S.base.metric t) O x).toReal
-    Nonempty (ScaledDistanceSupport (I := I) S O T t x d Λ r) := by
-  classical
-  dsimp only
-  obtain ⟨hΛ, hricQuad⟩ :=
-    ricci_quad_of_curv (I := I) S hK hcurv
-  have hcomplete_t :
-      RiemannianMetricComplete (I := I) (S.base.metric t) :=
-    complete_of_ricBound
-      (I := I) (D := D) (a := 0) (b := T)
-        (K := (Module.finrank Real E : Real) ^ 2 * Real.sqrt K)
-        (s := t) S hS hslab hreg hΛ hricQuad hcomplete ht
-  exact exists_scaled_distance_support_of_ricci_bound
-    (I := I) (D := D) (T := T) (t := t)
-      (Λ := (Module.finrank Real E : Real) ^ 2 * Real.sqrt K)
-      S hS O hT hreg hΛ hricQuad hcomplete_t ht htpos x hfinite hOx
-
 theorem exists_scaled_distance_calabi_upper_support_of_solution
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -961,13 +1169,19 @@ theorem exists_scaled_distance_calabi_upper_support_of_solution
           (I := I) (flowG (I := I) S) T
           (fun _ y => (0 : TangentSpace I y)) ρ t x := by
   dsimp only
-  obtain ⟨h⟩ :=
-    scaledDist_support
-      (I := I) S hS O hT hslab hreg hcomplete hK hcurv
-        ht htpos x hfinite hOx
-  exact
-    ⟨h.rho, h.eq_at, h.upper_nhds, h.time_diff, h.space_diff_nhds,
-      h.grad_diff, h.grad_sq, h.par_lower⟩
+  obtain ⟨hΛ, hricQuad⟩ :=
+    ricci_quad_of_curv (I := I) S hK hcurv
+  have hcomplete_t :
+      RiemannianMetricComplete (I := I) (S.base.metric t) :=
+    complete_of_ricBound
+      (I := I) (D := D) (a := 0) (b := T)
+        (K := (Module.finrank Real E : Real) ^ 2 * Real.sqrt K)
+        (s := t) S hS hslab hreg hΛ hricQuad hcomplete ht
+  obtain ⟨h⟩ := exists_scaled_distance_support_at_time
+    (I := I) (D := D) (T := T) (t := t)
+      (Λ := (Module.finrank Real E : Real) ^ 2 * Real.sqrt K)
+      S hS O hT hreg hΛ (hricQuad t ht) hcomplete_t ht htpos x hfinite hOx
+  exact h.exists_support_function
 
 end DifferentialGeometry.PDE.RicciFlow
 

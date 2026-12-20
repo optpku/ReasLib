@@ -2,13 +2,14 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.GroupScheme
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Group
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization.Tensor
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization
 
 /-! # Realization of group schemes as group algebraic spaces -/
 

@@ -2,13 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Connection.DeRham
 public import ReasLib.CategoryTheory.Sites.Derived.GlobalSectionsRestriction
-public import ReasLib.AlgebraicGeometry.Crystalline.DeRham
+public import ReasLib.AlgebraicGeometry.Crystalline.Connection
 public import Mathlib.Algebra.Homology.Embedding.CochainComplex
 public import Mathlib.Algebra.Category.Grp.Ulift
 public import ReasLib.Algebra.Homology.Embedding.Functor

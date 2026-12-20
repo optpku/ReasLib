@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.ExponentialIntegrals
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.AlongGeodesic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.RicciIntegral
@@ -382,66 +389,15 @@ private theorem integral_two_mul_mul_exp_neg_two (a b : Real) :
     (∫ t in a..b, 2 * t * Real.exp (-2 * t)) =
       -(b + 1 / 2) * Real.exp (-2 * b) -
         (-(a + 1 / 2) * Real.exp (-2 * a)) := by
-  exact intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (f := fun s => -(s + 1 / 2) * Real.exp (-2 * s))
-    (fun t _ => by
-      have hlin : HasDerivAt (fun s : Real => -(s + 1 / 2)) (-1) t := by
-        have hraw := ((hasDerivAt_id t).add_const (1 / 2)).neg
-        refine (hraw.congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun s => ?_)).congr_deriv ?_
-        · rfl
-        · norm_num
-      have hexp : HasDerivAt (fun s : Real => Real.exp (-2 * s))
-          (-2 * Real.exp (-2 * t)) t := by
-        have hraw := ((hasDerivAt_id t).const_mul (-2)).exp
-        refine (hraw.congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun s => ?_)).congr_deriv ?_
-        · simp only [id_eq]
-        · simp only [id_eq]
-          ring
-      have hraw := hlin.mul hexp
-      refine (hraw.congr_of_eventuallyEq
-        (Filter.Eventually.of_forall fun s => ?_)).congr_deriv ?_
-      · rfl
-      · ring)
-    ((by fun_prop : Continuous
-      (fun t : Real => 2 * t * Real.exp (-2 * t))).intervalIntegrable a b)
+  exact intervalIntegral.integral_mul_mul_exp_neg_mul (by norm_num : (2 : ℝ) ≠ 0) a b
 
 private theorem integral_two_mul_reverse_mul_exp_neg_two (L a b : Real) :
     (∫ t in a..b, 2 * (L - t) * Real.exp (-2 * (L - t))) =
       (L - b + 1 / 2) * Real.exp (-2 * (L - b)) -
         (L - a + 1 / 2) * Real.exp (-2 * (L - a)) := by
-  exact intervalIntegral.integral_eq_sub_of_hasDerivAt
-    (f := fun s => (L - s + 1 / 2) * Real.exp (-2 * (L - s)))
-    (fun t _ => by
-      have hlin : HasDerivAt (fun s : Real => L - s + 1 / 2) (-1) t := by
-        have hraw :=
-          ((hasDerivAt_const t L).sub (hasDerivAt_id t)).add_const (1 / 2)
-        refine (hraw.congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun s => ?_)).congr_deriv ?_
-        · simp only [Pi.sub_apply, id_eq]
-        · norm_num
-      have hinner : HasDerivAt (fun s : Real => -2 * (L - s)) 2 t := by
-        have hraw := ((hasDerivAt_const t L).sub (hasDerivAt_id t)).const_mul
-          (-2)
-        refine (hraw.congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun s => ?_)).congr_deriv ?_
-        · simp only [Pi.sub_apply, id_eq]
-        · norm_num
-      have hexp : HasDerivAt (fun s : Real => Real.exp (-2 * (L - s)))
-          (2 * Real.exp (-2 * (L - t))) t := by
-        have hraw := hinner.exp
-        refine (hraw.congr_of_eventuallyEq
-          (Filter.Eventually.of_forall fun _s => rfl)).congr_deriv ?_
-        ring
-      have hraw := hlin.mul hexp
-      refine (hraw.congr_of_eventuallyEq
-        (Filter.Eventually.of_forall fun s => ?_)).congr_deriv ?_
-      · rfl
-      · ring)
-    ((by fun_prop : Continuous
-      (fun t : Real => 2 * (L - t) *
-        Real.exp (-2 * (L - t)))).intervalIntegrable a b)
+  rw [intervalIntegral.integral_comp_sub_left
+    (fun t => 2 * t * Real.exp (-2 * t)) L, integral_two_mul_mul_exp_neg_two]
+  ring
 
 private theorem endpointExponentialWeight_second_deriv_integral_le
     {L : Real} (hL : 0 ≤ L) (u : Real → Real)

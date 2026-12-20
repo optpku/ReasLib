@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.AdjointBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
@@ -20,7 +26,6 @@ open scoped BigOperators Manifold ContDiff RealInnerProductSpace InnerProductSpa
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
-
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
@@ -62,8 +67,8 @@ private lemma ric_symm_eq (g : SmoothRiemannianMetric I M)
         unitModel (I := I) (M := M) g 2 S x ![u, w] =
           unitModel (I := I) (M := M) g 2 S x ![w, u] := by
       intro u w
-      rw [unitModel_eq_ccTensorBilin_local (I := I) (M := M) g S x u w,
-        unitModel_eq_ccTensorBilin_local (I := I) (M := M) g S x w u]
+      rw [unitModel_eq_ccTensorBilin (I := I) (M := M) g S x u w,
+        unitModel_eq_ccTensorBilin (I := I) (M := M) g S x w u]
       exact hsymm x u w
     have hveta : (fun i => v ((Equiv.swap (0 : Fin 2) 1) i)) = ![v 1, v 0] := by
       funext i
@@ -93,7 +98,7 @@ private lemma ric_app_le (g : SmoothRiemannianMetric I M)
   exact riemannianFiberNormSq_compRS_le_mul
     (I := I) (M := M) g 0 r s x (Phi.toSection x) (W.toSection x)
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma ric_extend2_one (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 5 x
@@ -247,8 +252,7 @@ theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
       (covGrad (I := I) (M := M) g 0 2 W)
   have hWfix : ccTensor02Symm (I := I) (M := M) g W = W :=
     ric_symm_eq (I := I) (M := M) g W hWsymm
-  have hW0raw := symmC0_riemannianFiberNormSq_le
-    (I := I) (M := M) g W hdelta0 hWbound x
+  have hW0raw := riemannianFiberNormSq_tensorSymmetrization_le_finrank_sq_mul_sq g W hWbound x
   rw [hWfix] at hW0raw
   have hW0 : W0 ≤ d ^ 2 * delta ^ 2 := by
     simpa only [W0, d] using hW0raw
@@ -350,8 +354,7 @@ theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
       _ = d ^ 4 * D0 * delta ^ 2 * W1 := by ring
   have hV : riemannianFiberNormSq (I := I) (M := M) g 0 5 x
       (V.toSection x) ≤ d ^ 4 * F * delta ^ 2 * W1 := by
-    refine (riemannianFiberNormSq_comp_slotExtend_le
-      (I := I) (M := M) g 2 4 Phi
+    refine (riemannianFiberNormSq_comp_slotExtendIter_le g 0 2 4 1 Phi
       (covGrad (I := I) (M := M) g 0 2 W) x).trans ?_
     rw [hPhi0]
     calc
@@ -523,7 +526,7 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
         s ∈ Set.Icc (0 : Real) 1 →
         (-2 : Real) *
             (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
-              (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g
+              (ricciCovariantDerivativeConnectionDifferenceTerm g
                 (metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s)) W⟫_ℝ : Real) ≤
           (1 / 8 : Real) *
               ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2 +
@@ -580,7 +583,7 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
     hdeltaCap.trans hdelta0half.le
   have hdeltaLt : delta < 1 :=
     lt_of_le_of_lt hdeltaHalf (by norm_num)
-  have hsSmall : s ∈ metricPerturbationPathDomain (δ := delta) (δ' := 0) :=
+  have hsSmall : s ∈ metricPerturbationPathDomain delta 0 :=
     Icc_subset_metricPerturbationPathDomain hdeltaLt (by norm_num) hs
   have htie : ∀ (y : M) (u v : TangentSpace I y),
       gm.inner y u v = g.inner y u v +
@@ -705,11 +708,11 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
       _ = Cb * ‖D‖ := by ring
   have hgreen :
       (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
-          (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm) W⟫_ℝ : Real) =
+          (ricciCovariantDerivativeConnectionDifferenceTerm g gm) W⟫_ℝ : Real) =
         -⟪Adj, Base⟫_ℝ := by
     change tensorL2Inner (I := I) (M := M) g 0 2 W.toFun
         (operatorFieldApply (I := I) (M := M) g 2 2
-          (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm) W).toFun =
+          (ricciCovariantDerivativeConnectionDifferenceTerm g gm) W).toFun =
       -tensorL2Inner (I := I) (M := M) g 0 3 Adj.toFun Base.toFun
     simpa only [Adj, S, R, Base, ricciCovariantDerivativeConnectionDifferenceAdjoint] using
       ricciCovariantDerivativeConnectionDifference_green_identity (I := I) (M := M) g gm W hWsymm
@@ -725,13 +728,13 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
   have hpair :
       (-2 : Real) *
           (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
-            (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm) W⟫_ℝ : Real) ≤
+            (ricciCovariantDerivativeConnectionDifferenceTerm g gm) W⟫_ℝ : Real) ≤
         G * delta * ‖W‖ * ‖D‖ +
           Hc * delta * ‖D‖ ^ 2 := by
     calc
       (-2 : Real) *
           (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
-            (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g gm) W⟫_ℝ : Real) =
+            (ricciCovariantDerivativeConnectionDifferenceTerm g gm) W⟫_ℝ : Real) =
         2 * ⟪Adj, Base⟫_ℝ := by rw [hgreen]; ring
       _ ≤ 2 * |⟪Adj, Base⟫_ℝ| :=
         mul_le_mul_of_nonneg_left (le_abs_self _) (by norm_num)
@@ -783,7 +786,7 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
   calc
     (-2 : Real) *
         (⟪W, operatorFieldApply (I := I) (M := M) g 2 2
-          (ricciCovariantDerivativeConnectionDifferenceTerm (I := I) (M := M) g
+          (ricciCovariantDerivativeConnectionDifferenceTerm g
             (metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s)) W⟫_ℝ : Real) ≤
       G * delta * ‖W‖ *
           ‖iteratedCovGrad (I := I) g 0 2 1 W‖ +

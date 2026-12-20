@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorLocalized
@@ -46,7 +52,7 @@ theorem cutoff_hamilton_ivey_inequality_of_compact_support
     (hr : ContinuousOn (fun p : ℝ × M => LinearMap.trace ℝ (V p.2) (A p.1 p.2).toLinearMap)
       (Icc 0 T ×ˢ K))
     (hQ : ContinuousOn (fun p : ℝ × M =>
-      max (-(⨅ w : {w : V p.2 // w ≠ 0}, (A p.1 p.2).rayleighQuotient w)) 0)
+      max (-(A p.1 p.2).rayleighInf) 0)
       (Icc 0 T ×ˢ K))
     (hχrange : ∀ t ∈ Icc 0 T, ∀ x, 0 ≤ χ t x ∧ χ t x ≤ 1)
     (hχsupport : ∀ t ∈ Icc 0 T, ∀ x, x ∉ K → χ t x = 0)
@@ -63,23 +69,21 @@ theorem cutoff_hamilton_ivey_inequality_of_compact_support
       (G.metric t).inner x (gradientAt (I := I) G t (φ t) x)
         (gradientAt (I := I) G t (φ t) x) ≤ ε * φ t x) :
     ∀ t ∈ Icc 0 T, ∀ x,
-      (t * χ t x * max (-(⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w)) 0) *
-        (Real.log (t * χ t x * max (-(⨅ w : {w : V x // w ≠ 0},
-          (A t x).rayleighQuotient w)) 0) - 3) ≤
+      (t * χ t x * max (-(A t x).rayleighInf) 0) *
+        (Real.log (t * χ t x * max (-(A t x).rayleighInf) 0) - 3) ≤
       t * χ t x * LinearMap.trace ℝ (V x) (A t x).toLinearMap := by
   let r : ℝ → M → ℝ := fun s y => LinearMap.trace ℝ (V y) (A s y).toLinearMap
-  let Q : ℝ → M → ℝ := fun s y => max (-(⨅ w : {w : V y // w ≠ 0},
-    (A s y).rayleighQuotient w)) 0
+  let Q : ℝ → M → ℝ := fun s y => max (-(A s y).rayleighInf) 0
   let z : ℝ → M → ℝ := fun s y => s * χ s y * Q s y
   have hznonneg (s : ℝ) (hs : s ∈ Icc 0 T) (y : M) : 0 ≤ z s y :=
     mul_nonneg (mul_nonneg hs.1 (hχrange s hs y).1) (le_max_right _ _)
   have heigen (s : ℝ) (y : M) : -3 * Q s y ≤ r s y := by
     let : FiniteDimensional ℝ (V y) := VectorBundle.finiteDimensional ℝ F V y
-    have h := (A s y).finrank_mul_iInf_rayleighQuotient_le_re_trace
+    have h := (A s y).finrank_mul_rayleighInf_le_re_trace
     rw [hdim y] at h
     simp only [Nat.cast_ofNat, RCLike.re_to_real] at h
     dsimp only [Q, r]
-    nlinarith [le_max_left (-(⨅ w : {w : V y // w ≠ 0}, (A s y).rayleighQuotient w)) 0]
+    nlinarith [le_max_left (-(A s y).rayleighInf) 0]
   have hscaled (s : ℝ) (hs : s ∈ Icc 0 T) (y : M) : -3 * z s y ≤ s * χ s y * r s y := by
     have h := mul_le_mul_of_nonneg_left (heigen s y) (mul_nonneg hs.1 (hχrange s hs y).1)
     dsimp only [z]
@@ -138,12 +142,12 @@ theorem cutoff_hamilton_ivey_inequality_of_compact_support
       have hz0 : z s y = 0 := by dsimp only [z]; rw [le_antisymm hn (le_max_right _ _)]; ring
       rw [hz0] at hz1
       norm_num at hz1
-    have hneg : (⨅ w : {w : V y // w ≠ 0}, (A s y).rayleighQuotient w) < 0 := by
+    have hneg : (A s y).rayleighInf < 0 := by
       by_contra! hn
       have heq : Q s y = 0 := max_eq_right (neg_nonpos.mpr hn)
       rw [heq] at hQpos
       exact (lt_irrefl _ hQpos).elim
-    have hQeq : Q s y = -(⨅ w : {w : V y // w ≠ 0}, (A s y).rayleighQuotient w) :=
+    have hQeq : Q s y = -(A s y).rayleighInf :=
       max_eq_left (neg_nonneg.mpr hneg.le)
     have hcontact : s * χ s y * r s y = z s y * (Real.log (z s y) - 3 - η) := by
       dsimp only [f] at hfzero
@@ -184,14 +188,12 @@ theorem cutoff_hamilton_ivey_inequality_of_compact_support
     have hlogsplit : Real.log (z s y) = Real.log s + Real.log (χ s y * Q s y) := by
       rw [show z s y = s * (χ s y * Q s y) by dsimp only [z]; ring,
         Real.log_mul hs.1.ne' (mul_pos hχpos hQpos).ne']
-    have hslope : 0 < Real.log (χ s y * (-(⨅ w : {w : V y // w ≠ 0},
-        (A s y).rayleighQuotient w))) + c s + 1 := by
+    have hslope : 0 < Real.log (χ s y * (-(A s y).rayleighInf)) + c s + 1 := by
       rw [← hQeq]
       dsimp only [c]
       linarith [hslopeCore.2]
-    have hbd : r s y = (-(⨅ w : {w : V y // w ≠ 0}, (A s y).rayleighQuotient w)) *
-        (Real.log (χ s y * (-(⨅ w : {w : V y // w ≠ 0},
-          (A s y).rayleighQuotient w))) + c s) := by
+    have hbd : r s y = (-(A s y).rayleighInf) *
+        (Real.log (χ s y * (-(A s y).rayleighInf)) + c s) := by
       rw [← hQeq]
       dsimp only [θ] at hθzero
       have h : χ s y * (r s y - Q s y * (Real.log (χ s y * Q s y) + c s)) = 0 := by
@@ -255,7 +257,7 @@ theorem hamilton_ivey_inequality_of_compactly_supported_cutoff
     (hr : ContinuousOn (fun p : ℝ × M => LinearMap.trace ℝ (V p.2) (A p.1 p.2).toLinearMap)
       (Icc 0 T ×ˢ K))
     (hQ : ContinuousOn (fun p : ℝ × M =>
-      max (-(⨅ w : {w : V p.2 // w ≠ 0}, (A p.1 p.2).rayleighQuotient w)) 0)
+      max (-(A p.1 p.2).rayleighInf) 0)
       (Icc 0 T ×ˢ K))
     (hχrange : ∀ t ∈ Icc 0 T, ∀ x, 0 ≤ χ t x ∧ χ t x ≤ 1)
     (hχsupport : ∀ t ∈ Icc 0 T, ∀ x, x ∉ K → χ t x = 0)
@@ -272,17 +274,16 @@ theorem hamilton_ivey_inequality_of_compactly_supported_cutoff
       (G.metric t).inner x (gradientAt (I := I) G t (φ t) x)
         (gradientAt (I := I) G t (φ t) x) ≤ ε * φ t x)
     {t : ℝ} (ht : t ∈ Ioc 0 T) (x : M) (hχone : χ t x = 1)
-    (hneg : (⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w) < 0) :
-    (-(⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w)) *
-        (Real.log (t * (-(⨅ w : {w : V x // w ≠ 0},
-          (A t x).rayleighQuotient w))) - 3) ≤
+    (hneg : (A t x).rayleighInf < 0) :
+    (-(A t x).rayleighInf) *
+        (Real.log (t * (-(A t x).rayleighInf)) - 3) ≤
       LinearMap.trace ℝ (V x) (A t x).toLinearMap := by
   have h := cutoff_hamilton_ivey_inequality_of_compact_support G cov hcov A X hGconn hdim
     hPDE hA χ hK hχ hr hQ hχrange hχsupport hscalar hδ hε herror hcutoff
     t ⟨ht.1.le, ht.2⟩ x
   rw [hχone, mul_one, max_eq_left (neg_nonneg.mpr hneg.le)] at h
-  have hscaled : t * ((-(⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w)) *
-      (Real.log (t * (-(⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w))) - 3)) ≤
+  have hscaled : t * ((-(A t x).rayleighInf) *
+      (Real.log (t * (-(A t x).rayleighInf)) - 3)) ≤
       t * LinearMap.trace ℝ (V x) (A t x).toLinearMap := by
     simpa only [mul_assoc] using h
   exact (mul_le_mul_iff_right₀ ht.1).mp hscaled

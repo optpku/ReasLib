@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -33,15 +40,11 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 /-- The `n`th brutal stage in mathlib's `stupidTrunc` model. -/
 @[stacks 0D8Z]
 noncomputable abbrev obj (K : CochainComplex A ℤ) (n : ℕ) : CochainComplex A ℤ :=
-  K.stupidTrunc (embeddingUpIntGE (Tower.index n))
+  K.stupidTrunc (embeddingUpIntGE (-(n : ℤ)))
 
 /-- A cochain map induces the termwise map between its `stupidTrunc` stages. -/
 noncomputable abbrev mapApp {K L : CochainComplex A ℤ} (f : K ⟶ L) (n : ℕ) :
     obj K n ⟶ obj L n :=
-  HomologicalComplex.stupidTruncMap f (embeddingUpIntGE (Tower.index n))
-
-namespace ToConst
-
-end ToConst
+  HomologicalComplex.stupidTruncMap f (embeddingUpIntGE (-(n : ℤ)))
 
 end CategoryTheory.CochainComplex.Brutal.Trunc

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -15,7 +16,8 @@ public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.PointsOver
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Closure
 public import ReasLib.AlgebraicGeometry.Scheme.OverField.Local
-public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.LocallyNoetherian
+public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Normalization.GenericPoints
 
 /-!
 # Geometric reducedness from normalization fibers

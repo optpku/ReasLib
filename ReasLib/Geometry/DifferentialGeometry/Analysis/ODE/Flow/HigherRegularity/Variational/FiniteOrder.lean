@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.FDeriv.Prod
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.FiniteOrder
 
 
@@ -34,45 +41,13 @@ lemma partial_fderiv_eq_comp_inr_on_univ
     (hf : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E))) :
     ∀ p : ℝ × E, fderiv ℝ (f p.1) p.2
       = (fderiv ℝ (uncurry f) p).comp (ContinuousLinearMap.inr ℝ ℝ E) := by
-  intro p
-  have hdiff_joint : DifferentiableAt ℝ (uncurry f) p := by
-    have hp_open : (Set.univ : Set (ℝ × E)) ∈ 𝓝 p := isOpen_univ.mem_nhds (mem_univ _)
-    exact (hf.contDiffAt hp_open).differentiableAt one_ne_zero
-  exact fderiv_eq_comp_inr hdiff_joint
+  exact fun p => ((hf.contDiffAt univ_mem).differentiableAt one_ne_zero).fderiv_prodMk_right
 
 omit [CompleteSpace E] in
 theorem contDiffOn_partial_fderiv_of_succ
     {k : ℕ∞} (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) (Set.univ : Set (ℝ × E))) :
     ContDiffOn ℝ k (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) (Set.univ : Set (ℝ × E)) := by
-  have hfderiv_Ck : ContDiffOn ℝ k (fderiv ℝ (uncurry f)) (Set.univ : Set (ℝ × E)) := by
-    have h : ContDiffOn ℝ k (fderiv ℝ (uncurry f)) (Set.univ : Set (ℝ × E)) :=
-      hf_succ.fderiv_of_isOpen isOpen_univ le_rfl
-    exact h
-  set postL : ((ℝ × E) →L[ℝ] E) →L[ℝ] (E →L[ℝ] E) :=
-    (ContinuousLinearMap.compL ℝ E (ℝ × E) E).flip
-      (ContinuousLinearMap.inr ℝ ℝ E) with hpostL_def
-  have hpostL_apply : ∀ R : (ℝ × E) →L[ℝ] E,
-      postL R = R.comp (ContinuousLinearMap.inr ℝ ℝ E) := by
-    intro R
-    rfl
-  have hcomp_Ck : ContDiffOn ℝ k
-      (fun p : ℝ × E => postL (fderiv ℝ (uncurry f) p)) (Set.univ : Set (ℝ × E)) :=
-    hfderiv_Ck.continuousLinearMap_comp postL
-  have heq : ∀ p ∈ (Set.univ : Set (ℝ × E)),
-      fderiv ℝ (f p.1) p.2 = postL (fderiv ℝ (uncurry f) p) := by
-    intro p _
-    have hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)) := by
-      have h1 : (1 : ℕ∞) ≤ k + 1 := by
-        calc (1 : ℕ∞) = 0 + 1 := by simp
-          _ ≤ k + 1 := by gcongr; exact bot_le
-      have h1' : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((k + 1 : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast h1
-      have := hf_succ.of_le h1'
-      simpa using this
-    have h := partial_fderiv_eq_comp_inr_on_univ hf_C1 p
-    rw [hpostL_apply]
-    exact h
-  exact hcomp_Ck.congr heq
-
+  exact hf_succ.fderiv_prodMk_right isOpen_univ le_rfl
 
 omit [CompleteSpace E] in
 lemma partial_fderiv_eq_comp_inr_on_open
@@ -80,43 +55,15 @@ lemma partial_fderiv_eq_comp_inr_on_open
     (hf : ContDiffOn ℝ 1 (uncurry f) Ω) :
     ∀ p ∈ Ω, fderiv ℝ (f p.1) p.2
       = (fderiv ℝ (uncurry f) p).comp (ContinuousLinearMap.inr ℝ ℝ E) := by
-  intro p hp
-  have hp_open : Ω ∈ 𝓝 p := hΩ.mem_nhds hp
-  have hdiff_joint : DifferentiableAt ℝ (uncurry f) p :=
-    ((hf.contDiffAt hp_open).differentiableAt one_ne_zero)
-  exact fderiv_eq_comp_inr hdiff_joint
+  exact fun p hp => ((hf.contDiffAt (hΩ.mem_nhds hp)).differentiableAt
+    one_ne_zero).fderiv_prodMk_right
 
 omit [CompleteSpace E] in
 theorem contDiffOn_partial_fderiv_of_succ_local
     {k : ℕ∞} {Ω : Set (ℝ × E)} (hΩ : IsOpen Ω)
     (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) Ω) :
     ContDiffOn ℝ k (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) Ω := by
-  have hfderiv_Ck : ContDiffOn ℝ k (fderiv ℝ (uncurry f)) Ω :=
-    hf_succ.fderiv_of_isOpen hΩ le_rfl
-  set postL : ((ℝ × E) →L[ℝ] E) →L[ℝ] (E →L[ℝ] E) :=
-    (ContinuousLinearMap.compL ℝ E (ℝ × E) E).flip
-      (ContinuousLinearMap.inr ℝ ℝ E) with hpostL_def
-  have hpostL_apply : ∀ R : (ℝ × E) →L[ℝ] E,
-      postL R = R.comp (ContinuousLinearMap.inr ℝ ℝ E) := by
-    intro R
-    rfl
-  have hcomp_Ck : ContDiffOn ℝ k
-      (fun p : ℝ × E => postL (fderiv ℝ (uncurry f) p)) Ω :=
-    hfderiv_Ck.continuousLinearMap_comp postL
-  have heq : ∀ p ∈ Ω,
-      fderiv ℝ (f p.1) p.2 = postL (fderiv ℝ (uncurry f) p) := by
-    intro p hp
-    have hf_C1 : ContDiffOn ℝ 1 (uncurry f) Ω := by
-      have h1 : (1 : ℕ∞) ≤ k + 1 := by
-        calc (1 : ℕ∞) = 0 + 1 := by simp
-          _ ≤ k + 1 := by gcongr; exact bot_le
-      have h1' : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((k + 1 : ℕ∞) : WithTop ℕ∞) := by
-        exact_mod_cast h1
-      exact hf_succ.of_le h1'
-    have h := partial_fderiv_eq_comp_inr_on_open hΩ hf_C1 p hp
-    rw [hpostL_apply]
-    exact h
-  exact hcomp_Ck.congr heq
+  exact hf_succ.fderiv_prodMk_right hΩ le_rfl
 
 end PartialFDerivSmoothness
 
@@ -129,73 +76,14 @@ theorem augmentedVectorField_uncurry_contDiff
     {k : ℕ∞} (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) (Set.univ : Set (ℝ × E))) :
     ContDiffOn ℝ k (uncurry (augmentedVectorField f))
       (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by
-  set proj1 : ℝ × (E × (E →L[ℝ] E)) → ℝ × E := fun q => (q.1, q.2.1) with hproj1_def
-  have hproj1_Ck : ContDiffOn ℝ k proj1 (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by
-    refine ContDiffOn.prodMk ?_ ?_
-    · exact contDiff_fst.contDiffOn
-    · exact (contDiff_fst.comp contDiff_snd).contDiffOn
-  have hmaps1 : MapsTo proj1 (Set.univ : Set (ℝ × (E × (E →L[ℝ] E))))
-      (Set.univ : Set (ℝ × E)) := fun _ _ => mem_univ _
-  have hf_Ck : ContDiffOn ℝ k (uncurry f) (Set.univ : Set (ℝ × E)) := by
-    have h_le : ((k : ℕ∞) : WithTop ℕ∞) ≤ ((k + 1 : ℕ∞) : WithTop ℕ∞) := by
-      have hk_le : (k : ℕ∞) ≤ k + 1 := le_self_add
-      exact_mod_cast hk_le
-    exact hf_succ.of_le h_le
-  have hcomp1 : ContDiffOn ℝ k (uncurry f ∘ proj1)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := hf_Ck.comp hproj1_Ck hmaps1
-  have heq1 : (fun q : ℝ × (E × (E →L[ℝ] E)) => f q.1 q.2.1) = uncurry f ∘ proj1 := by
-    funext q; rfl
-  have hC1 : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) => f q.1 q.2.1)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by rw [heq1]; exact hcomp1
-  have hpartial_Ck := contDiffOn_partial_fderiv_of_succ hf_succ
-  have hA_Ck : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      fderiv ℝ (f q.1) q.2.1) (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by
-    have hcomp := hpartial_Ck.comp hproj1_Ck hmaps1
-    have heq : (fun p : ℝ × E => fderiv ℝ (f p.1) p.2) ∘ proj1
-        = (fun q : ℝ × (E × (E →L[ℝ] E)) => fderiv ℝ (f q.1) q.2.1) := by
-      funext q; rfl
-    rw [← heq]; exact hcomp
-  have hZ_Ck : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) => q.2.2)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) :=
-    (contDiff_snd.comp contDiff_snd).contDiffOn
-  have hpair_Ck : ContDiffOn ℝ k
-      (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-        ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E)))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := hA_Ck.prodMk hZ_Ck
-  have hbilin_smooth : ContDiff ℝ (k : ℕ∞)
-      (fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2) :=
-    (isBoundedBilinearMap_comp (𝕜 := ℝ) (E := E) (F := E) (G := E)).contDiff
-  have hbilin_Ck : ContDiffOn ℝ k
-      (fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2)
-      (Set.univ : Set ((E →L[ℝ] E) × (E →L[ℝ] E))) := hbilin_smooth.contDiffOn
-  have hmaps_pair : MapsTo (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E)))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E))))
-      (Set.univ : Set ((E →L[ℝ] E) × (E →L[ℝ] E))) := fun _ _ => mem_univ _
-  have hC2_pre : ContDiffOn ℝ k
-      ((fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2) ∘
-       (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-        ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E))))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) :=
-    hbilin_Ck.comp hpair_Ck hmaps_pair
-  have heq2 : ((fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.comp p.2) ∘
-        (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-         ((fderiv ℝ (f q.1) q.2.1, q.2.2) : (E →L[ℝ] E) × (E →L[ℝ] E))))
-      = (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-          (fderiv ℝ (f q.1) q.2.1).comp q.2.2) := by
-    funext q; rfl
-  have hC2 : ContDiffOn ℝ k (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      (fderiv ℝ (f q.1) q.2.1).comp q.2.2)
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by rw [heq2] at hC2_pre; exact hC2_pre
-  have hpair_final : ContDiffOn ℝ k
-      (fun q : ℝ × (E × (E →L[ℝ] E)) => (f q.1 q.2.1, (fderiv ℝ (f q.1) q.2.1).comp q.2.2))
-      (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := hC1.prodMk hC2
-  have heq_final : (fun q : ℝ × (E × (E →L[ℝ] E)) =>
-      (f q.1 q.2.1, (fderiv ℝ (f q.1) q.2.1).comp q.2.2))
-      = uncurry (augmentedVectorField f) := by
-    funext q; rfl
-  rw [heq_final] at hpair_final
-  exact hpair_final
+  let P := fun q : ℝ × (E × (E →L[ℝ] E)) => (q.1, q.2.1)
+  have hP : ContDiffOn ℝ k P univ :=
+    contDiffOn_fst.prodMk (contDiff_fst.comp contDiff_snd).contDiffOn
+  have hf : ContDiffOn ℝ k (uncurry f) univ := hf_succ.of_le (le_add_of_nonneg_right zero_le_one)
+  have hd := hf_succ.fderiv_prodMk_right (k := k) isOpen_univ le_rfl
+  have hm : MapsTo P univ univ := fun _ _ => mem_univ _
+  exact (hf.comp hP hm).prodMk ((hd.comp hP hm).clm_comp
+    (contDiff_snd.comp contDiff_snd).contDiffOn)
 
 omit [CompleteSpace E] in
 theorem augmentedVectorField_uncurry_continuousOn_of_C1
@@ -220,42 +108,23 @@ theorem continuousOn_fderiv_along_flow_joint
     {ρ : ℝ} (hρ : ρ ≤ (r : ℝ)) :
     ContinuousOn (fun p : E × ℝ => fderiv ℝ (f p.2) (Φ p))
       ((closedBall x₀ ρ) ×ˢ (Icc tmin tmax)) := by
-  have hpartial : ContinuousOn (fun p : ℝ × E => fderiv ℝ (f p.1) p.2)
-      (Set.univ : Set (ℝ × E)) := by
-    have h := continuousOn_partialFDeriv_uncurry (f := f)
-      (s := (Set.univ : Set ℝ)) (u := (Set.univ : Set E))
-      (by rwa [Set.univ_prod_univ]) isOpen_univ isOpen_univ
-    rwa [Set.univ_prod_univ] at h
-  have hΦcont : ContinuousOn Φ ((closedBall x₀ ρ) ×ˢ Icc tmin tmax) :=
-    hΦ.continuousOn.mono (Set.prod_mono (closedBall_subset_closedBall hρ) (le_refl _))
-  have hmap : ContinuousOn (fun p : E × ℝ => (p.2, Φ p))
-      ((closedBall x₀ ρ) ×ˢ Icc tmin tmax) :=
-    (continuousOn_snd).prodMk hΦcont
-  have hmaps : MapsTo (fun p : E × ℝ => (p.2, Φ p))
-      ((closedBall x₀ ρ) ×ˢ Icc tmin tmax) (Set.univ : Set (ℝ × E)) := fun _ _ => mem_univ _
-  exact hpartial.comp hmap hmaps
+  exact hΦ.continuousOn_spatialCoeff
+    (Set.prod_mono (closedBall_subset_closedBall hρ) (le_refl _)) isOpen_univ hf
+    (fun _ _ => mem_univ _)
 
 variable [FiniteDimensional ℝ E]
 
 omit [CompleteSpace E] in
+@[deprecated_arg hρ_nonneg _hρ_nonneg (since := "2026-12-15")]
 theorem exists_norm_fderiv_le_along_flow_joint
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)))
-    {ρ : ℝ} (hρ_nonneg : 0 ≤ ρ) (hρ : ρ ≤ (r : ℝ)) :
+    {ρ : ℝ} (_hρ_nonneg : 0 ≤ ρ) (hρ : ρ ≤ (r : ℝ)) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ x ∈ closedBall x₀ ρ, ∀ τ ∈ Icc tmin tmax,
       ‖fderiv ℝ (f τ) (Φ ⟨x, τ⟩)‖ ≤ M := by
-  have hcont := continuousOn_fderiv_along_flow_joint hΦ hf hρ
-  have hcontN : ContinuousOn (fun p : E × ℝ => ‖fderiv ℝ (f p.2) (Φ p)‖)
-      ((closedBall x₀ ρ) ×ˢ (Icc tmin tmax)) := continuous_norm.comp_continuousOn hcont
-  have hcompact : IsCompact ((closedBall x₀ ρ) ×ˢ (Icc tmin tmax)) :=
-    (isCompact_closedBall x₀ ρ).prod isCompact_Icc
-  have hne : ((closedBall x₀ ρ) ×ˢ (Icc tmin tmax)).Nonempty :=
-    ⟨(x₀, t₀), ⟨mem_closedBall_self hρ_nonneg, hΦ.t₀_mem_Icc⟩⟩
-  obtain ⟨p, hp, hp_max⟩ := hcompact.exists_isMaxOn hne hcontN
-  use ‖fderiv ℝ (f p.2) (Φ p)‖, norm_nonneg _
-  intro x hx τ hτ
-  have hmem : ((x, τ) : E × ℝ) ∈ (closedBall x₀ ρ) ×ˢ (Icc tmin tmax) := ⟨hx, hτ⟩
-  exact hp_max hmem
+  let := FiniteDimensional.proper ℝ E
+  exact hΦ.exists_bound_spatialCoeff (isCompact_closedBall x₀ ρ) isCompact_Icc
+    (closedBall_subset_closedBall hρ) (le_refl _) isOpen_univ hf (fun _ _ => mem_univ _)
 
 omit [CompleteSpace E] in
 theorem exists_lipschitzOnWith_closedBall_of_C1
@@ -483,52 +352,58 @@ omit [CompleteSpace E] in
 lemma spatialPieceFn_apply (Φ : E × ℝ → E) (q : E × ℝ) :
     spatialPieceFn Φ q = (fderiv ℝ Φ q).comp (ContinuousLinearMap.inl ℝ E ℝ) := rfl
 
+/-- The spatial part of the full derivative is a variational projection on
+the original spatial ball, for any symmetric open time interval in the flow. -/
+theorem IsLocalFlow.variationalProjection (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
+    {T : ℝ} (hT : 0 < T) (hi : Ioo (t₀ - T) (t₀ + T) ⊆ Icc tmin tmax)
+    (n : ℕ) (hf : ContDiffOn ℝ ((n : ℕ∞) + 1) (uncurry f) univ) :
+    IsVariationalFlowProjection hΦ T r (spatialPieceFn Φ) n := by
+  have ht : t₀ ∈ Ioo (t₀ - T) (t₀ + T) := ⟨by linarith, by linarith⟩
+  have hc := hΦ.contDiffOn_nat_of_mapsTo isOpen_ball ball_subset_closedBall ht hi isOpen_univ
+    (n + 1) (by simpa using hf) (fun _ _ => mem_univ _)
+  refine ⟨(hc.fderiv_of_isOpen (isOpen_ball.prod isOpen_Ioo)
+    (m := (n : ℕ∞)) (by norm_cast)).clm_comp contDiffOn_const, ?_⟩
+  rintro ⟨x, t⟩ ⟨hx, ht'⟩
+  have hd := hΦ.hasFDerivAt_of_mapsTo isOpen_ball ball_subset_closedBall ht hi isOpen_univ
+    (hf.of_le (by simp)) (fun _ _ => mem_univ _) hx ht'
+  rw [spatialPieceFn_apply, hd.fderiv, ContinuousLinearMap.coprod_comp_inl]
+  rfl
+
+theorem IsLocalFlow.exists_variationalProjection (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
+    (ht : t₀ ∈ Ioo tmin tmax) (hr : 0 < (r : ℝ))
+    (n : ℕ) (hf : ContDiffOn ℝ ((n : ℕ∞) + 1) (uncurry f) univ) :
+    ∃ (T : ℝ) (ρ : ℝ≥0) (_hT : 0 < T) (_hρ : 0 < (ρ : ℝ))
+      (Y : E × ℝ → (E →L[ℝ] E)), IsVariationalFlowProjection hΦ T ρ Y n := by
+  let T := min (t₀ - tmin) (tmax - t₀)
+  have hT : 0 < T := lt_min (sub_pos.mpr ht.1) (sub_pos.mpr ht.2)
+  have hi : Ioo (t₀ - T) (t₀ + T) ⊆ Icc tmin tmax :=
+    Ioo_subset_Icc_self.trans (Icc_subset_Icc
+      (by have := min_le_left (t₀ - tmin) (tmax - t₀); unfold T; linarith)
+      (by have := min_le_right (t₀ - tmin) (tmax - t₀); unfold T; linarith))
+  exact ⟨T, r, hT, hr, _, hΦ.variationalProjection hT hi n hf⟩
+
+@[deprecated_arg hM _hM (since := "2026-12-15"),
+  deprecated_arg hMT_mid _hMT_mid (since := "2026-12-15"),
+  deprecated_arg hρ_mid_lt_out _hρ_mid_lt_out (since := "2026-12-15"),
+  deprecated_arg hA_bd _hA_bd (since := "2026-12-15")]
 theorem fderiv_flow_eq_coprod_spatialPiece
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)))
     {T_out T_mid T M : ℝ} (hT : 0 < T) (hT_lt_mid : T < T_mid) (hT_mid_lt_out : T_mid < T_out)
-    (hM : 0 ≤ M) (hMT_mid : M * T_mid < 1)
+    (_hM : 0 ≤ M) (_hMT_mid : M * T_mid < 1)
     (hsub : Icc (t₀ - T_out) (t₀ + T_out) ⊆ Icc tmin tmax)
     {ρ_out ρ_mid ρ : ℝ≥0} {r' : ℝ≥0} (hr' : 0 < r')
-    (hρ_lt_mid : (ρ : ℝ) < (ρ_mid : ℝ)) (hρ_mid_lt_out : (ρ_mid : ℝ) < (ρ_out : ℝ))
+    (hρ_lt_mid : (ρ : ℝ) < (ρ_mid : ℝ)) (_hρ_mid_lt_out : (ρ_mid : ℝ) < (ρ_out : ℝ))
     (hρρ' : (ρ_mid : ℝ) + (r' : ℝ) ≤ (r : ℝ))
-    (hA_bd : ∀ x ∈ closedBall x₀ (ρ_out : ℝ), ∀ τ ∈ Icc (t₀ - T_out) (t₀ + T_out),
+    (_hA_bd : ∀ x ∈ closedBall x₀ (ρ_out : ℝ), ∀ τ ∈ Icc (t₀ - T_out) (t₀ + T_out),
       ‖fderiv ℝ (f τ) (Φ ⟨x, τ⟩)‖ ≤ M) :
     ∀ q ∈ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)),
       fderiv ℝ Φ q = (spatialPieceFn Φ q).coprod (timePieceFn f Φ q) := by
-  have hT_mid_pos : 0 < T_mid := lt_trans hT hT_lt_mid
-  have hρ_mid_pos : 0 < (ρ_mid : ℝ) := lt_of_le_of_lt (ρ.coe_nonneg) hρ_lt_mid
-  have hsub_mid_out : Icc (t₀ - T_mid) (t₀ + T_mid) ⊆ Icc (t₀ - T_out) (t₀ + T_out) :=
-    Icc_subset_Icc (by linarith) (by linarith)
-  have hsub_mid : Icc (t₀ - T_mid) (t₀ + T_mid) ⊆ Icc tmin tmax := hsub_mid_out.trans hsub
-  have hA_bd_mid : ∀ x ∈ closedBall x₀ (ρ_mid : ℝ), ∀ τ ∈ Icc (t₀ - T_mid) (t₀ + T_mid),
-      ‖fderiv ℝ (f τ) (Φ ⟨x, τ⟩)‖ ≤ M := fun x hx τ hτ =>
-    hA_bd x (closedBall_subset_closedBall (le_of_lt hρ_mid_lt_out) hx) τ (hsub_mid_out hτ)
-  intro q hq
-  rcases hq with ⟨hq_x, hq_t⟩
-  rw [mem_ball] at hq_x
-  obtain ⟨x, t⟩ := q
-  have hx_cb_mid : x ∈ closedBall x₀ (ρ_mid : ℝ) :=
-    mem_closedBall.mpr (le_of_lt (lt_trans hq_x hρ_lt_mid))
-  have hq_t_mid : t ∈ Ioo (t₀ - T_mid) (t₀ + T_mid) :=
-    ⟨by linarith [hq_t.1], by linarith [hq_t.2]⟩
-  have hfd_at := hasFDerivAt_flow_jointly_at hΦ hf_C1 hT_mid_pos hM hMT_mid hsub_mid hr' hρρ'
-    hA_bd_mid hx_cb_mid hq_t_mid
-  have hfd_eq := hfd_at.fderiv
-  set Lsp : E →L[ℝ] E :=
-    variationalLinearMapAt (f := f) (α := fun s => Φ ⟨x, s⟩) (t₀ := t₀)
-      hT_mid_pos hM hMT_mid
-      (((hΦ.restrict_center_of_norm_le (x₁ := x) (r' := r') (by
-          rw [mem_closedBall] at hx_cb_mid; linarith)).continuousOn_fderiv_along_orbit hf_C1 x
-        (Metric.mem_closedBall_self (by exact_mod_cast (le_of_lt hr')))).mono hsub_mid)
-      (fun τ hτ => hA_bd_mid x hx_cb_mid τ hτ) (Ioo_subset_Icc_self hq_t_mid) with hLsp_def
-  set Lti : ℝ →L[ℝ] E :=
-    (ContinuousLinearMap.id ℝ ℝ).smulRight (f t (Φ ⟨x, t⟩)) with hLti_def
-  have hti_eq : timePieceFn f Φ (x, t) = Lti := rfl
-  have hsp_eq : spatialPieceFn Φ (x, t) = Lsp := by
-    rw [spatialPieceFn_apply, hfd_eq]
-    exact ContinuousLinearMap.coprod_comp_inl Lsp Lti
-  rw [hsp_eq, hti_eq, hfd_eq]
+  have hi : Ioo (t₀ - T) (t₀ + T) ⊆ Icc tmin tmax :=
+    Ioo_subset_Icc_self.trans ((Icc_subset_Icc (by linarith) (by linarith)).trans hsub)
+  have hr : (ρ : ℝ) ≤ (r : ℝ) := by linarith [show 0 < (r' : ℝ) by exact_mod_cast hr']
+  have hY := hΦ.variationalProjection hT hi 0 (by simpa using hf_C1)
+  exact fun p hp => hY.fderiv_eq p ⟨ball_subset_ball hr hp.1, hp.2⟩
 
 end FderivCoprodIdentity
 
@@ -604,37 +479,8 @@ theorem contDiffOn_fromAugmentedFlow
     (haΦ : ContDiffOn ℝ k aΦ Ω)
     (hmap : MapsTo (fun q : E × ℝ => ((q.1, ContinuousLinearMap.id ℝ E), q.2)) U Ω) :
     ContDiffOn ℝ k (fromAugmentedFlow aΦ) U := by
-  have h_embed_smooth : ContDiff ℝ (k : ℕ∞)
-      (fun q : E × ℝ => ((q.1, ContinuousLinearMap.id ℝ E), q.2) :
-        E × ℝ → (E × (E →L[ℝ] E)) × ℝ) := by
-    refine ContDiff.prodMk ?_ contDiff_snd
-    refine ContDiff.prodMk contDiff_fst ?_
-    exact contDiff_const
-  have h_embed_Ck : ContDiffOn ℝ k
-      (fun q : E × ℝ => ((q.1, ContinuousLinearMap.id ℝ E), q.2) :
-        E × ℝ → (E × (E →L[ℝ] E)) × ℝ) U :=
-    h_embed_smooth.contDiffOn
-  have hcomp : ContDiffOn ℝ k (aΦ ∘ (fun q : E × ℝ =>
-      ((q.1, ContinuousLinearMap.id ℝ E), q.2))) U :=
-    haΦ.comp h_embed_Ck hmap
-  have hsnd_smooth : ContDiff ℝ (k : ℕ∞)
-      (fun p : E × (E →L[ℝ] E) => p.2) := contDiff_snd
-  have hsnd_Ck : ContDiffOn ℝ k (fun p : E × (E →L[ℝ] E) => p.2)
-      (Set.univ : Set (E × (E →L[ℝ] E))) := hsnd_smooth.contDiffOn
-  have hmaps : MapsTo (aΦ ∘ (fun q : E × ℝ =>
-      ((q.1, ContinuousLinearMap.id ℝ E), q.2))) U
-      (Set.univ : Set (E × (E →L[ℝ] E))) := fun _ _ => mem_univ _
-  have hfinal : ContDiffOn ℝ k
-      ((fun p : E × (E →L[ℝ] E) => p.2) ∘ (aΦ ∘ (fun q : E × ℝ =>
-        ((q.1, ContinuousLinearMap.id ℝ E), q.2)))) U :=
-    hsnd_Ck.comp hcomp hmaps
-  have heq : ((fun p : E × (E →L[ℝ] E) => p.2) ∘ (aΦ ∘ (fun q : E × ℝ =>
-        ((q.1, ContinuousLinearMap.id ℝ E), q.2))))
-      = fromAugmentedFlow aΦ := by
-    funext q
-    rfl
-  rw [heq] at hfinal
-  exact hfinal
+  exact contDiff_snd.comp_contDiffOn (haΦ.comp
+    ((contDiffOn_fst.prodMk contDiffOn_const).prodMk contDiffOn_snd) hmap)
 
 end AugmentedFlowProjection
 
@@ -719,20 +565,7 @@ omit [CompleteSpace E] in
 lemma hasDerivWithinAt_apply {Z Z' : ℝ → (E →L[ℝ] E)} {s : Set ℝ} {t : ℝ} {δ : E}
     (hZ : HasDerivWithinAt Z (Z' t) s t) :
     HasDerivWithinAt (fun τ => Z τ δ) ((Z' t) δ) s t := by
-  set applyδ : (E →L[ℝ] E) →L[ℝ] E := ContinuousLinearMap.apply ℝ E δ
-  have happ : HasFDerivAt applyδ applyδ (Z t) := applyδ.hasFDerivAt
-  have hZ_fd : HasFDerivWithinAt Z
-      (ContinuousLinearMap.toSpanSingleton ℝ (Z' t)) s t := hZ.hasFDerivWithinAt
-  have happ_fd := happ.comp_hasFDerivWithinAt t hZ_fd
-  have heq : applyδ.comp (ContinuousLinearMap.toSpanSingleton ℝ (Z' t))
-      = ContinuousLinearMap.toSpanSingleton ℝ ((Z' t) δ) := by
-    apply ContinuousLinearMap.ext
-    intro r
-    simp [applyδ, ContinuousLinearMap.toSpanSingleton_apply,
-      ContinuousLinearMap.apply_apply, ContinuousLinearMap.comp_apply]
-  rw [heq] at happ_fd
-  rw [hasDerivWithinAt_iff_hasFDerivWithinAt]
-  exact happ_fd
+  exact hZ.map_clm (ContinuousLinearMap.apply ℝ E δ)
 
 omit [CompleteSpace E] in
 theorem isVariationalSolutionOn_apply
@@ -929,6 +762,18 @@ theorem orbit_unique_Ioo
     hinit
 
 omit [CompleteSpace E] in
+/-- Project an augmented trajectory onto the original equation, including
+endpoints where the time derivative is one-sided. -/
+theorem IsLocalFlow.integralCurveOn_fst_augmented
+    {aΦ : (E × (E →L[ℝ] E)) × ℝ → E × (E →L[ℝ] E)}
+    {R : ℝ≥0} {p₀ p : E × (E →L[ℝ] E)}
+    (haΦ : IsLocalFlow (augmentedVectorField f) t₀ p₀ R tmin tmax aΦ)
+    (hp : p ∈ closedBall p₀ (R : ℝ)) :
+    IsIntegralCurveOn (fun s => (aΦ (p, s)).1) f (Icc tmin tmax) :=
+  fun t ht => (haΦ.hasDerivWithinAt p hp t ht).map_clm
+    (ContinuousLinearMap.fst ℝ E (E →L[ℝ] E))
+
+omit [CompleteSpace E] in
 theorem augmentedFlow_fst_eq_flow
     {aΦ : (E × (E →L[ℝ] E)) × ℝ → E × (E →L[ℝ] E)}
     {R : ℝ≥0} {tmin' tmax' : ℝ} {p₀ : E × (E →L[ℝ] E)}
@@ -942,45 +787,13 @@ theorem augmentedFlow_fst_eq_flow
     (hy₁_mem : ∀ t ∈ Ioo a b, (aΦ ⟨(x, ContinuousLinearMap.id ℝ E), t⟩).1 ∈ closedBall c ρ_b)
     (hy₂_mem : ∀ t ∈ Ioo a b, Φ ⟨x, t⟩ ∈ closedBall c ρ_b) :
     ∀ t ∈ Ioo a b, (aΦ ⟨(x, ContinuousLinearMap.id ℝ E), t⟩).1 = Φ ⟨x, t⟩ := by
-  set p : E × (E →L[ℝ] E) := (x, ContinuousLinearMap.id ℝ E) with hp_def
-  set y₁ : ℝ → E := fun s => (aΦ ⟨p, s⟩).1 with hy₁_def
-  set y₂ : ℝ → E := fun s => Φ ⟨x, s⟩ with hy₂_def
-  have hy₁_deriv : ∀ t ∈ Ioo a b, HasDerivAt y₁ (f t (y₁ t)) t := by
-    intro t ht
-    have h_orbit := haΦ.hasDerivWithinAt p hxp t (ha_sub' ht)
-    set fstCLM : (E × (E →L[ℝ] E)) →L[ℝ] E := ContinuousLinearMap.fst ℝ E (E →L[ℝ] E)
-    have h_fd := h_orbit.hasFDerivWithinAt
-    have h_fst_at := (fstCLM.hasFDerivAt).comp_hasFDerivWithinAt t h_fd
-    have heq : fstCLM.comp
-        (ContinuousLinearMap.toSpanSingleton ℝ (augmentedVectorField f t (aΦ ⟨p, t⟩)))
-        = ContinuousLinearMap.toSpanSingleton ℝ ((augmentedVectorField f t (aΦ ⟨p, t⟩)).1) := by
-      apply ContinuousLinearMap.ext
-      intro s
-      change fstCLM (s • augmentedVectorField f t (aΦ ⟨p, t⟩)) = s •
-        (augmentedVectorField f t (aΦ ⟨p, t⟩)).1
-      change (s • augmentedVectorField f t (aΦ ⟨p, t⟩)).1 = s •
-        (augmentedVectorField f t (aΦ ⟨p, t⟩)).1
-      rfl
-    rw [heq] at h_fst_at
-    have h_aug_fst : (augmentedVectorField f t (aΦ ⟨p, t⟩)).1 = f t (y₁ t) := rfl
-    rw [h_aug_fst] at h_fst_at
-    have h_within : HasDerivWithinAt y₁ (f t (y₁ t)) (Icc tmin' tmax') t := by
-      rw [hasDerivWithinAt_iff_hasFDerivWithinAt]
-      exact h_fst_at
-    exact (h_within.mono ha_sub').hasDerivAt (isOpen_Ioo.mem_nhds ht)
-  have hy₂_deriv : ∀ t ∈ Ioo a b, HasDerivAt y₂ (f t (y₂ t)) t := by
-    intro t ht
-    have h_within := hΦ.hasDerivWithinAt x hx t (ha_sub ht)
-    exact (h_within.mono ha_sub).hasDerivAt (isOpen_Ioo.mem_nhds ht)
-  have hinit : y₁ t₀ = y₂ t₀ := by
-    have h1 : y₁ t₀ = x := by
-      change (aΦ ⟨p, t₀⟩).1 = x
-      rw [haΦ.apply_initial p hxp]
-    have h2 : y₂ t₀ = x := by
-      change Φ ⟨x, t₀⟩ = x
-      exact hΦ.apply_initial x hx
-    rw [h1, h2]
-  exact orbit_unique_Ioo ht₀ hLip hy₁_deriv hy₂_deriv hy₁_mem hy₂_mem hinit
+  have h₁ := (haΦ.integralCurveOn_fst_augmented hxp).mono ha_sub'
+  have h₂ : IsIntegralCurveOn (fun s => Φ (x, s)) f (Ioo a b) :=
+    fun s hs => (hΦ.hasDerivWithinAt x hx s (ha_sub hs)).mono ha_sub
+  refine fun t ht => orbit_unique_Ioo ht₀ hLip
+    (fun s hs => (h₁ s hs).hasDerivAt (isOpen_Ioo.mem_nhds hs))
+    (fun s hs => (h₂ s hs).hasDerivAt (isOpen_Ioo.mem_nhds hs)) hy₁_mem hy₂_mem ?_ ht
+  rw [haΦ.apply_initial _ hxp, hΦ.apply_initial _ hx]
 
 end OrbitUniqueness
 
@@ -1236,16 +1049,15 @@ section C1
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
-theorem exists_contDiffOn_flow_C1 [FiniteDimensional ℝ E]
+theorem exists_contDiffOn_flow_C1
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)))
     (ht₀ : t₀ ∈ Ioo tmin tmax) (hr_pos : 0 < (r : ℝ)) :
     ∃ U : Set (E × ℝ), IsOpen U ∧ (x₀, t₀) ∈ U ∧ ContDiffOn ℝ 1 Φ U := by
-  obtain ⟨T_out, T_mid, T, M, ρ_out, ρ_mid, ρ, r',
-    hT, hT_lt_mid, hT_mid_lt_out, hM, hMT_mid, hr', hρ_pos, hρ_lt_mid, hρ_mid_lt_out,
-    hρρ', hρ_out_le_r, hsub, hA_bd⟩ := exists_flow_nesting_parameters hΦ hf ht₀ hr_pos
-  exact exists_contDiffOn_flow_of_contDiff hΦ (le_refl 1) hf hT hT_lt_mid hT_mid_lt_out hM hMT_mid
-    hsub hr' hρ_pos hρ_lt_mid hρ_mid_lt_out hρρ' hρ_out_le_r hA_bd
+  refine ⟨ball x₀ (r : ℝ) ×ˢ Ioo tmin tmax, isOpen_ball.prod isOpen_Ioo,
+    ⟨mem_ball_self hr_pos, ht₀⟩, ?_⟩
+  simpa using hΦ.contDiffOn_nat_of_mapsTo isOpen_ball ball_subset_closedBall ht₀
+    Ioo_subset_Icc_self isOpen_univ 1 (by simpa using hf) (fun _ _ => mem_univ _)
 
 end C1
 
@@ -1390,198 +1202,20 @@ theorem continuousOn_augmentedFlow_fst
 
 end NeighbourhoodReconciliation
 
-section CkDriver
-
-variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
-variable [FiniteDimensional ℝ E]
-
-private theorem exists_contDiffOn_flow_succ_driver
-    {aΦ : (E × (E →L[ℝ] E)) × ℝ → E × (E →L[ℝ] E)}
-    {R : ℝ≥0} {tmin' tmax' : ℝ} {Ω : Set ((E × (E →L[ℝ] E)) × ℝ)}
-    (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
-    (haΦ : IsLocalFlow (augmentedVectorField f) t₀ (x₀, ContinuousLinearMap.id ℝ E) R tmin' tmax'
-      aΦ)
-    (ht₀' : t₀ ∈ Ioo tmin' tmax') (hR_pos : 0 < (R : ℝ))
-    {k : ℕ∞} (haΦ_Ck : ContDiffOn ℝ k aΦ Ω)
-    (hΩ_open : IsOpen Ω) (hΩ_mem : ((x₀, ContinuousLinearMap.id ℝ E), t₀) ∈ Ω)
-    (hf_succ : ContDiffOn ℝ (k + 1) (uncurry f) (Set.univ : Set (ℝ × E)))
-    (ht₀ : t₀ ∈ Ioo tmin tmax) (hr_pos : 0 < (r : ℝ))
-    (hΦ_prev : ∃ U : Set (E × ℝ), IsOpen U ∧ (x₀, t₀) ∈ U ∧ ContDiffOn ℝ k Φ U) :
-    ∃ U : Set (E × ℝ), IsOpen U ∧ (x₀, t₀) ∈ U ∧ ContDiffOn ℝ (k + 1) Φ U := by
-  have hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)) := by
-    have h_le : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((k + 1 : ℕ∞) : WithTop ℕ∞) := by
-      have : (1 : ℕ∞) ≤ k + 1 := by
-        calc (1 : ℕ∞) = 0 + 1 := by simp
-          _ ≤ k + 1 := by gcongr; exact bot_le
-      exact_mod_cast this
-    simpa using hf_succ.of_le h_le
-  obtain ⟨U, hU_open, hU_mem, hU_Ck⟩ := hΦ_prev
-  obtain ⟨ρ_p, hρ_p_pos, T_p, hT_p_pos, hbox_p⟩ :=
-    exists_ball_prod_Ioo_subset_of_mem_open hU_open hU_mem
-  obtain ⟨ρ_a, hρ_a_pos, T_a, hT_a_pos, hembed⟩ :=
-    exists_ball_prod_Ioo_mapsTo_insert_id_of_mem_open hΩ_open hΩ_mem
-  have hΦ_cont_box : ContinuousOn Φ (closedBall x₀ (r : ℝ) ×ˢ Icc tmin tmax) := hΦ.continuousOn
-  have hΦ_initial : ∀ x ∈ closedBall x₀ (r : ℝ), Φ (x, t₀) = x := hΦ.apply_initial
-  obtain ⟨ρ_c2, hρ_c2_pos, T_c2, hT_c2_pos, hρ_c2_le, hsub_c2, hcontain_Φ⟩ :=
-    exists_uniform_time_containment (x₀ := x₀) (ρ₀ := (r : ℝ)) (ρ_b := (r : ℝ)) Φ
-      hΦ_cont_box hΦ_initial ht₀ hr_pos hr_pos
-  set Ψaug : E × ℝ → E := fun q => (aΦ ⟨(q.1, ContinuousLinearMap.id ℝ E), q.2⟩).1 with hΨaug_def
-  have hΨaug_cont : ContinuousOn Ψaug (closedBall x₀ (R : ℝ) ×ˢ Icc tmin' tmax') :=
-    continuousOn_augmentedFlow_fst haΦ (le_refl _)
-  have hΨaug_initial : ∀ x ∈ closedBall x₀ (R : ℝ), Ψaug (x, t₀) = x := by
-    intro x hx
-    have hxp : (x, ContinuousLinearMap.id ℝ E) ∈
-        closedBall (x₀, ContinuousLinearMap.id ℝ E) (R : ℝ) := by
-      rw [mem_closedBall, Prod.dist_eq]
-      simp only [dist_self, max_eq_left (dist_nonneg)]
-      exact mem_closedBall.mp hx
-    change (aΦ ⟨(x, ContinuousLinearMap.id ℝ E), t₀⟩).1 = x
-    rw [haΦ.apply_initial _ hxp]
-  obtain ⟨ρ_c1, hρ_c1_pos, T_c1, hT_c1_pos, hρ_c1_le, hsub_c1, hcontain_aug⟩ :=
-    exists_uniform_time_containment (x₀ := x₀) (ρ₀ := (R : ℝ)) (ρ_b := (r : ℝ)) Ψaug
-      hΨaug_cont hΨaug_initial ht₀' hR_pos hr_pos
-  set ρcap : ℝ := min (min ρ_a ρ_p) (min ρ_c1 ρ_c2) with hρcap_def
-  have hρcap_pos : 0 < ρcap := lt_min (lt_min hρ_a_pos hρ_p_pos) (lt_min hρ_c1_pos hρ_c2_pos)
-  set Tcap : ℝ := min (min T_a T_p) (min T_c1 T_c2) with hTcap_def
-  have hTcap_pos : 0 < Tcap := lt_min (lt_min hT_a_pos hT_p_pos) (lt_min hT_c1_pos hT_c2_pos)
-  obtain ⟨T_out, T_mid, T, M, ρ_out, ρ_mid, ρ, r', hT, hT_lt_mid, hT_mid_lt_out, hM, hMT_mid,
-    hr', hρ_pos, hρ_lt_mid, hρ_mid_lt_out, hρρ', hρ_out_le_r, hρ_out_le_cap, hT_out_le_cap,
-    hsub_out, hA_bd⟩ := exists_capped_flow_nesting_parameters hΦ hf_C1 ht₀ hr_pos hρcap_pos hTcap_pos
-  have hρcap_le_ρa : ρcap ≤ ρ_a := le_trans (min_le_left _ _) (min_le_left _ _)
-  have hρcap_le_ρp : ρcap ≤ ρ_p := le_trans (min_le_left _ _) (min_le_right _ _)
-  have hρcap_le_ρc1 : ρcap ≤ ρ_c1 := le_trans (min_le_right _ _) (min_le_left _ _)
-  have hρcap_le_ρc2 : ρcap ≤ ρ_c2 := le_trans (min_le_right _ _) (min_le_right _ _)
-  have hTcap_le_Ta : Tcap ≤ T_a := le_trans (min_le_left _ _) (min_le_left _ _)
-  have hTcap_le_Tp : Tcap ≤ T_p := le_trans (min_le_left _ _) (min_le_right _ _)
-  have hTcap_le_Tc1 : Tcap ≤ T_c1 := le_trans (min_le_right _ _) (min_le_left _ _)
-  have hTcap_le_Tc2 : Tcap ≤ T_c2 := le_trans (min_le_right _ _) (min_le_right _ _)
-  have hρ_lt_out : (ρ : ℝ) < (ρ_out : ℝ) := lt_trans hρ_lt_mid hρ_mid_lt_out
-  have hρ_le_cap : (ρ : ℝ) ≤ ρcap := le_trans (le_of_lt hρ_lt_out) hρ_out_le_cap
-  have hT_lt_out : T < T_out := lt_trans hT_lt_mid hT_mid_lt_out
-  have hT_le_cap : T ≤ Tcap := le_trans (le_of_lt hT_lt_out) hT_out_le_cap
-  have hTmid_le_cap : T_mid ≤ Tcap := le_trans (le_of_lt hT_mid_lt_out) hT_out_le_cap
-  have hρR : (ρ : ℝ) ≤ (R : ℝ) := le_trans (le_trans hρ_le_cap hρcap_le_ρc1) hρ_c1_le
-  have hT_le_Tc1 : T ≤ T_c1 := le_trans hT_le_cap hTcap_le_Tc1
-  have hsub' : Icc (t₀ - T) (t₀ + T) ⊆ Icc tmin' tmax' :=
-    (Icc_subset_Icc (by linarith) (by linarith)).trans hsub_c1
-  have hTmid_le_Tc1 : T_mid ≤ T_c1 := le_trans hTmid_le_cap hTcap_le_Tc1
-  have hsubO' : Ioo (t₀ - T_mid) (t₀ + T_mid) ⊆ Icc tmin' tmax' := by
-    intro s hs
-    exact hsub_c1 (Icc_subset_Icc (by linarith) (by linarith) (Ioo_subset_Icc_self hs))
-  obtain ⟨K, hK⟩ := exists_lipschitzOnWith_closedBall_of_C1 hf_C1 x₀ (r : ℝ)
-    (t₀ - T_out) (t₀ + T_out) (by linarith)
-  have hLip : ∀ t ∈ Ioo (t₀ - T_mid) (t₀ + T_mid),
-      LipschitzOnWith K (f t) (closedBall x₀ (r : ℝ)) := by
-    intro t ht
-    exact hK t ⟨by linarith [ht.1, hT_mid_lt_out], by linarith [ht.2, hT_mid_lt_out]⟩
-  have hmap : MapsTo (fun q : E × ℝ => ((q.1, ContinuousLinearMap.id ℝ E), q.2))
-      ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) Ω := by
-    apply hembed (ρ : ℝ) T
-    · exact le_trans hρ_le_cap hρcap_le_ρa
-    · exact le_trans hT_le_cap hTcap_le_Ta
-  have hcontain₁ : ∀ x ∈ closedBall x₀ (ρ : ℝ), ∀ s ∈ Ioo (t₀ - T_mid) (t₀ + T_mid),
-      (aΦ ⟨(x, ContinuousLinearMap.id ℝ E), s⟩).1 ∈ closedBall x₀ (r : ℝ) := by
-    intro x hx s hs
-    have hx' : x ∈ closedBall x₀ ρ_c1 :=
-      closedBall_subset_closedBall (le_trans hρ_le_cap hρcap_le_ρc1) hx
-    have hs' : s ∈ Ioo (t₀ - T_c1) (t₀ + T_c1) :=
-      ⟨by linarith [hs.1, hTmid_le_Tc1], by linarith [hs.2, hTmid_le_Tc1]⟩
-    exact hcontain_aug x hx' s hs'
-  have hcontain₂ : ∀ x ∈ closedBall x₀ (ρ : ℝ), ∀ s ∈ Ioo (t₀ - T_mid) (t₀ + T_mid),
-      Φ ⟨x, s⟩ ∈ closedBall x₀ (r : ℝ) := by
-    intro x hx s hs
-    have hx' : x ∈ closedBall x₀ ρ_c2 :=
-      closedBall_subset_closedBall (le_trans hρ_le_cap hρcap_le_ρc2) hx
-    have hTmid_le_Tc2 : T_mid ≤ T_c2 := le_trans hTmid_le_cap hTcap_le_Tc2
-    have hs' : s ∈ Ioo (t₀ - T_c2) (t₀ + T_c2) :=
-      ⟨by linarith [hs.1, hTmid_le_Tc2], by linarith [hs.2, hTmid_le_Tc2]⟩
-    exact hcontain_Φ x hx' s hs'
-  have hbox_sub : (ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T) ⊆ U := by
-    refine subset_trans ?_ hbox_p
-    apply Set.prod_mono
-    · exact ball_subset_ball (le_trans hρ_le_cap hρcap_le_ρp)
-    · exact Ioo_subset_Ioo (by linarith [hT_le_cap, hTcap_le_Tp])
-        (by linarith [hT_le_cap, hTcap_le_Tp])
-  have hΦ_Ck : ContDiffOn ℝ k Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) :=
-    hU_Ck.mono hbox_sub
-  have hfinal : ContDiffOn ℝ (k + 1) Φ ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) :=
-    contDiffOn_flow_succ_of_augmented_flow hΦ haΦ haΦ_Ck hf_succ hT hT_lt_mid hT_mid_lt_out hM hMT_mid
-      hT_lt_mid (le_of_lt hT_mid_lt_out) hsub_out hsub' hsubO' hLip hr' hρ_lt_mid hρ_mid_lt_out
-      hρρ' hρ_out_le_r hρR hmap hcontain₁ hcontain₂ hA_bd hΦ_Ck
-  refine ⟨(ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T), isOpen_ball.prod isOpen_Ioo, ?_, hfinal⟩
-  exact ⟨mem_ball_self hρ_pos, by constructor <;> linarith⟩
-
-end CkDriver
-
-section CkInduction
-
-universe u
-
-private def flowCkPred (n : ℕ) : Prop :=
-  ∀ {E' : Type u} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteSpace E']
-    [FiniteDimensional ℝ E'] {g : ℝ → E' → E'} {t₀ : ℝ} {x₀ : E'} {r : ℝ≥0}
-    {tmin tmax : ℝ} {Ψ : E' × ℝ → E'},
-    IsLocalFlow g t₀ x₀ r tmin tmax Ψ →
-    ContDiffOn ℝ (n : ℕ∞) (uncurry g) (Set.univ : Set (ℝ × E')) →
-    t₀ ∈ Ioo tmin tmax → 0 < (r : ℝ) →
-    ∃ U : Set (E' × ℝ), IsOpen U ∧ (x₀, t₀) ∈ U ∧ ContDiffOn ℝ (n : ℕ∞) Ψ U
-
-private theorem flowCkPred_base : flowCkPred.{u} 1 := by
-  intro E' _ _ _ _ g t₀ x₀ r tmin tmax Ψ hΨ hg ht₀ hr
-  have hg1 : ContDiffOn ℝ 1 (uncurry g) (Set.univ : Set (ℝ × E')) := by simpa using hg
-  exact exists_contDiffOn_flow_C1 hΨ hg1 ht₀ hr
-
-private theorem flowCkPred_step {n : ℕ} (hn : 1 ≤ n) (IH : flowCkPred.{u} n) :
-    flowCkPred.{u} (n + 1) := by
-  intro E' _ _ _ _ g t₀ x₀ r tmin tmax Ψ hΨ hg ht₀ hr
-  have horder : ((((n + 1 : ℕ) : ℕ∞) : WithTop ℕ∞)) =
-      (((n : ℕ∞) : WithTop ℕ∞) + 1) := by norm_num
-  have hg_succ : ContDiffOn ℝ ((n : ℕ∞) + 1) (uncurry g) (Set.univ : Set (ℝ × E')) := by
-    rw [← horder]
-    exact hg
-  have h_augmentedVectorField_Cn : ContDiffOn ℝ (n : ℕ∞) (uncurry (augmentedVectorField g))
-      (Set.univ : Set (ℝ × (E' × (E' →L[ℝ] E')))) :=
-    augmentedVectorField_uncurry_contDiff (k := (n : ℕ∞)) hg_succ
-  have h_augmentedVectorField_C1 : ContDiffOn ℝ 1 (uncurry (augmentedVectorField g))
-      (Set.univ : Set (ℝ × (E' × (E' →L[ℝ] E')))) := by
-    have h_le : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((n : ℕ∞) : WithTop ℕ∞) := by
-      have : (1 : ℕ∞) ≤ (n : ℕ∞) := by exact_mod_cast hn
-      exact_mod_cast this
-    simpa using h_augmentedVectorField_Cn.of_le h_le
-  obtain ⟨R, ε, hR_pos, hε_pos, aΨ, haΨ⟩ :=
-    exists_isLocalFlow_of_contDiffOn_univ (augmentedVectorField g) h_augmentedVectorField_C1 t₀
-      (x₀, ContinuousLinearMap.id ℝ E')
-  have ht₀_aug : t₀ ∈ Ioo (t₀ - ε) (t₀ + ε) := ⟨by linarith, by linarith⟩
-  obtain ⟨Ω, hΩ_open, hΩ_mem, haΨ_Cn⟩ := IH haΨ h_augmentedVectorField_Cn ht₀_aug hR_pos
-  have hg_Cn : ContDiffOn ℝ (n : ℕ∞) (uncurry g) (Set.univ : Set (ℝ × E')) := by
-    have h_le : ((n : ℕ∞) : WithTop ℕ∞) ≤ (((n + 1 : ℕ) : ℕ∞) : WithTop ℕ∞) := by
-      have : (n : ℕ∞) ≤ ((n + 1 : ℕ) : ℕ∞) := by exact_mod_cast Nat.le_succ n
-      exact_mod_cast this
-    exact hg.of_le h_le
-  have hΨ_prev := IH hΨ hg_Cn ht₀ hr
-  obtain ⟨U, hU_open, hU_mem, hU_C⟩ := exists_contDiffOn_flow_succ_driver hΨ haΨ ht₀_aug hR_pos
-    haΨ_Cn hΩ_open hΩ_mem hg_succ ht₀ hr hΨ_prev
-  refine ⟨U, hU_open, hU_mem, ?_⟩
-  rw [horder]
-  exact hU_C
-
-private theorem flowCkPred_all (n : ℕ) (hn : 1 ≤ n) : flowCkPred.{u} n := by
-  induction n, hn using Nat.le_induction with
-  | base => exact flowCkPred_base
-  | succ m hm IH => exact flowCkPred_step hm IH
-
 section Headline
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-  [FiniteDimensional ℝ E]
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
+@[deprecated_arg hn _hn (since := "2026-12-15")]
 theorem exists_contDiffOn_flow_Cnat
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
-    {n : ℕ} (hn : 1 ≤ n) (hf : ContDiffOn ℝ (n : ℕ∞) (uncurry f) (Set.univ : Set (ℝ × E)))
+    {n : ℕ} (_hn : 1 ≤ n) (hf : ContDiffOn ℝ (n : ℕ∞) (uncurry f) (Set.univ : Set (ℝ × E)))
     (ht₀ : t₀ ∈ Ioo tmin tmax) (hr : 0 < (r : ℝ)) :
-    ∃ U : Set (E × ℝ), IsOpen U ∧ (x₀, t₀) ∈ U ∧ ContDiffOn ℝ (n : ℕ∞) Φ U :=
-  flowCkPred_all n hn hΦ hf ht₀ hr
+    ∃ U : Set (E × ℝ), IsOpen U ∧ (x₀, t₀) ∈ U ∧ ContDiffOn ℝ (n : ℕ∞) Φ U := by
+  exact ⟨ball x₀ (r : ℝ) ×ˢ Ioo tmin tmax, isOpen_ball.prod isOpen_Ioo,
+    ⟨mem_ball_self hr, ht₀⟩, hΦ.contDiffOn_nat_of_mapsTo isOpen_ball ball_subset_closedBall
+      ht₀ Ioo_subset_Icc_self isOpen_univ n hf (fun _ _ => mem_univ _)⟩
 
 theorem exists_contDiffOn_flow_C2
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
@@ -1592,7 +1226,6 @@ theorem exists_contDiffOn_flow_C2
     exists_contDiffOn_flow_Cnat hΦ (n := 2) (by norm_num) (by exact_mod_cast hf) ht₀ hr
   exact ⟨U, hU1, hU2, by exact_mod_cast hU3⟩
 
-omit [FiniteDimensional ℝ E] in
 theorem contDiffOn_flow_infty_of_spatial_smooth_all
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     {T_out T_mid T M : ℝ} (hT : 0 < T) (hT_lt_mid : T < T_mid) (hT_mid_lt_out : T_mid < T_out)
@@ -1625,40 +1258,21 @@ theorem contDiffOn_flow_infty_of_spatial_smooth_all
     hρ_lt_mid hρ_mid_lt_out hρρ' hρ_out_le_r hA_bd k hf_Ck (fun _ => spatialPieceFn Φ)
     (fun j _ => hLsp_smooth j) (fun _ _ => hLsp_eq)
 
+@[deprecated_arg hLsp _hLsp (since := "2026-12-15")]
 theorem exists_contDiffOn_flow_smooth
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf : ContDiffOn ℝ ∞ (uncurry f) (Set.univ : Set (ℝ × E)))
     (ht₀ : t₀ ∈ Ioo tmin tmax) (hr : 0 < (r : ℝ))
-    (hLsp : ∀ ⦃ρ : ℝ≥0⦄ ⦃T : ℝ⦄, 0 < T →
+    (_hLsp : ∀ ⦃ρ : ℝ≥0⦄ ⦃T : ℝ⦄, 0 < T →
       ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T) ⊆ closedBall x₀ (r : ℝ) ×ˢ Icc tmin tmax) →
       ∀ j : ℕ, ContDiffOn ℝ (j : ℕ∞) (spatialPieceFn Φ)
         ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T))) :
     ∃ U : Set (E × ℝ), IsOpen U ∧ (x₀, t₀) ∈ U ∧ ContDiffOn ℝ ∞ Φ U := by
-  have hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)) := by
-    have h_le : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ∞ := by exact_mod_cast (le_top : (1 : ℕ∞) ≤ (⊤ : ℕ∞))
-    simpa using hf.of_le h_le
-  obtain ⟨T_out, T_mid, T, M, ρ_out, ρ_mid, ρ, r',
-    hT, hT_lt_mid, hT_mid_lt_out, hM, hMT_mid, hr', hρ_pos, hρ_lt_mid, hρ_mid_lt_out,
-    hρρ', hρ_out_le_r, hsub, hA_bd⟩ := exists_flow_nesting_parameters hΦ hf_C1 ht₀ hr
-  have h_ρ_r : (ρ : ℝ) ≤ (r : ℝ) :=
-    le_trans (le_of_lt hρ_lt_mid) (le_trans (le_of_lt hρ_mid_lt_out) hρ_out_le_r)
-  have h_T_out : Icc (t₀ - T) (t₀ + T) ⊆ Icc (t₀ - T_out) (t₀ + T_out) :=
-    Icc_subset_Icc (by linarith) (by linarith)
-  have hbox_sub : (ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)
-      ⊆ closedBall x₀ (r : ℝ) ×ˢ Icc tmin tmax := by
-    intro q hq
-    refine ⟨?_, ?_⟩
-    · exact closedBall_subset_closedBall h_ρ_r
-        (mem_closedBall.mpr (le_of_lt (mem_ball.mp hq.1)))
-    · exact hsub (h_T_out (Ioo_subset_Icc_self hq.2))
-  refine ⟨(ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T), isOpen_ball.prod isOpen_Ioo,
-    ⟨mem_ball_self hρ_pos, ⟨by linarith, by linarith⟩⟩, ?_⟩
-  exact contDiffOn_flow_infty_of_spatial_smooth_all hΦ hT hT_lt_mid hT_mid_lt_out hM hMT_mid hsub
-    hr' hρ_lt_mid hρ_mid_lt_out hρρ' hρ_out_le_r hA_bd hf (hLsp hT hbox_sub)
+  exact ⟨ball x₀ (r : ℝ) ×ˢ Ioo tmin tmax, isOpen_ball.prod isOpen_Ioo,
+    ⟨mem_ball_self hr, ht₀⟩, hΦ.contDiffOn_infty_of_mapsTo isOpen_ball ball_subset_closedBall
+      ht₀ Ioo_subset_Icc_self isOpen_univ hf (fun _ _ => mem_univ _)⟩
 
 end Headline
-
-end CkInduction
 
 end Flow
 end ODE

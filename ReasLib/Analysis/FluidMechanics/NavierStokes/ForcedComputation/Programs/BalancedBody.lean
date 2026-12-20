@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/BalancedBody.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.BalancedStretch
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.BalancedPlanarProgram
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.CompactTimeSupport
@@ -13,13 +18,13 @@ namespace ForcedComputation.BalancedBody
 open ShearFlows Set PlanarHamiltonian Recorder.Planar
 open scoped ContDiff
 
-def verticalCutoff : ℝ → ℝ := closedCutoff (-2) (-1) 1 2
+def verticalCutoff : ℝ → ℝ := Real.smoothWindow (-2) (-1) 1 2
 
 theorem verticalCutoff_smooth : ContDiff ℝ ∞ verticalCutoff :=
-  closedCutoff_smooth _ _ _ _
+  Real.smoothWindow.contDiff _ _ _ _
 
 theorem verticalCutoff_zero : verticalCutoff 0 = 1 :=
-  closedCutoff_plateau (by norm_num) (by norm_num) (by constructor <;> norm_num)
+  Real.smoothWindow.eq_one (by norm_num) (by norm_num) (by constructor <;> norm_num)
 
 def raw (M : Alternating.Machine) (hM : M.WellFormed) : Velocity :=
   CompactLift.velocity verticalCutoff (BalancedPlanar.bodyVelocity M hM)
@@ -61,7 +66,7 @@ theorem raw_support (M : Alternating.Machine) (hM : M.WellFormed) (t : ℝ) :
     (normalizedPulse_inUnit (BalancedPlanar.referenceInput M) (BalancedPlanar.referenceValid hM))
     (compactVelocity_support (BalancedPlanar.referenceInput M) (BalancedPlanar.referenceValid hM)
       t (subset_tsupport _ hV))
-  have hz := closedCutoff_support (by norm_num : (-2 : ℝ) < -1)
+  have hz := Real.smoothWindow.support_subset (by norm_num : (-2 : ℝ) < -1)
     (by norm_num : (1 : ℝ) < 2) hχ
   constructor <;> intro j <;> fin_cases j
   · exact (hp 0).1.le

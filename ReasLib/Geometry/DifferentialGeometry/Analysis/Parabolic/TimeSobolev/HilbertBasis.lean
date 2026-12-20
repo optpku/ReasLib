@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
-import Mathlib.Analysis.InnerProductSpace.l2Space
+import ReasLib.Analysis.InnerProductSpace.HilbertBasis
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
 noncomputable section
@@ -24,26 +30,6 @@ theorem hilbertBasisTimeCoeff_coeFn (b : HilbertBasis ι ℝ X)
     hilbertBasisTimeCoeff b f i =ᵐ[timeMeasure T]
       fun t => inner ℝ (b i) (f t) :=
   (innerSL ℝ (b i)).coeFn_compLpL f
-
-omit [CompleteSpace X] [Countable ι] in
-private theorem summable_inner_sq (b : HilbertBasis ι ℝ X) (x : X) :
-    Summable fun i => (inner ℝ (b i) x) ^ 2 := by
-  refine (b.summable_inner_mul_inner x x).congr fun i => ?_
-  rw [real_inner_comm x (b i)]
-  ring
-
-omit [CompleteSpace X] [Countable ι] in
-private theorem norm_sq_eq_tsum_inner_sq (b : HilbertBasis ι ℝ X) (x : X) :
-    ‖x‖ ^ 2 = ∑' i, (inner ℝ (b i) x) ^ 2 := by
-  calc
-    ‖x‖ ^ 2 = inner ℝ x x := real_inner_self_eq_norm_sq x |>.symm
-    _ = ∑' i, inner ℝ x (b i) * inner ℝ (b i) x :=
-      (b.tsum_inner_mul_inner x x).symm
-    _ = ∑' i, (inner ℝ (b i) x) ^ 2 := by
-      apply tsum_congr
-      intro i
-      rw [real_inner_comm x (b i)]
-      ring
 
 private def hilbertBasisTimeIntegrand (b : HilbertBasis ι ℝ X)
     (f : timeL2 X T) (i : ι) (t : ℝ) : ℝ≥0∞ :=
@@ -95,9 +81,9 @@ private theorem ennreal_tsum_norm_hilbertBasisTimeCoeff_sq_ne_top
       ENNReal.ofReal (‖f t‖ ^ 2) =
         ∑' i, hilbertBasisTimeIntegrand b f i t := by
     intro t
-    rw [norm_sq_eq_tsum_inner_sq b (f t),
+    rw [← (b.hasSum_inner_sq (f t)).tsum_eq,
       ENNReal.ofReal_tsum_of_nonneg (fun i => sq_nonneg _)
-        (summable_inner_sq b (f t))]
+        (b.hasSum_inner_sq (f t)).summable]
     rfl
   have hlintegral_eq :
       ∫⁻ t, ENNReal.ofReal (‖f t‖ ^ 2) ∂(timeMeasure T) =
@@ -131,9 +117,9 @@ theorem norm_sq_eq_tsum_norm_hilbertBasisTimeCoeff
       ENNReal.ofReal (‖f t‖ ^ 2) =
         ∑' i, hilbertBasisTimeIntegrand b f i t := by
     intro t
-    rw [norm_sq_eq_tsum_inner_sq b (f t),
+    rw [← (b.hasSum_inner_sq (f t)).tsum_eq,
       ENNReal.ofReal_tsum_of_nonneg (fun i => sq_nonneg _)
-        (summable_inner_sq b (f t))]
+        (b.hasSum_inner_sq (f t)).summable]
     rfl
   have hlintegral_eq :
       ∫⁻ t, ENNReal.ofReal (‖f t‖ ^ 2) ∂(timeMeasure T) =

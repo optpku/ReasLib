@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransitionTransport
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBound
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.Pushforward
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.HigherOrderBound
 open DifferentialGeometry.Geometry.Curvature
@@ -20,7 +26,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open Analysis.Laplacian.SmoothFChartResidualBilinearBound
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -62,33 +67,6 @@ private lemma memWkp_finsetSum
       rw [h_eq]
       exact h_add
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma tsupport_chartPushedRaw_subset_chartImage
-    (α : M) {u : M → ℝ}
-    (hu_support : tsupport u ⊆ (chartAt H α).source) :
-    tsupport (chartPushedRaw (I := I) (M := M) α u) ⊆
-      (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' (tsupport u) := by
-  classical
-  have h_image_compact :
-      IsCompact ((fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) ''
-        (tsupport u)) :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α
-      (isClosed_tsupport u).isCompact hu_support
-  refine closure_minimal ?_ h_image_compact.isClosed
-  intro y hy
-  rw [Function.mem_support] at hy
-  by_contra hy_off
-  have hy_off' : y ∉ (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport u)) := by
-    intro hy_in
-    apply hy_off
-    obtain ⟨z, ⟨x, hx_support, hxz⟩, hzy⟩ := hy_in
-    exact ⟨x, hx_support, by rw [← hzy, ← hxz]⟩
-  by_cases hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · exact hy (chartPushedRaw_eq_zero_off_image_tsupport
-      (I := I) (M := M) (u := u) α hy_target hy_off')
-  · exact hy (chartPushedRaw_apply_of_notMem (I := I) (M := M) α u hy_target)
-
 omit [CompleteSpace E] in
 private lemma chartTransitionTransportCLM_memWkp
     (r s : ℕ) (β α : M)
@@ -122,11 +100,11 @@ private lemma chartTransitionTransportCLM_memWkp
   have hKc_in_α : Kc ⊆ (chartAt H α).source := hcM_support_α
   have hKc_in_β : Kc ⊆ (chartAt H β).source := hcM_support_β
   have hcE_smooth : ContDiff ℝ ∞ cE :=
-    Analysis.Laplacian.SmoothFChartResidualBilinearBound.chartPushedRaw_contDiff
+    DifferentialGeometry.Analysis.Sobolev.Chart.contDiff_chartPushedRaw
       (I := I) (M := M) hcM_smooth hcM_support_α
   have hcE_smooth' : ContDiff ℝ (⊤ : ℕ∞) cE := hcE_smooth
   have hcE_compact : HasCompactSupport cE :=
-    chartPushedRaw_smooth_hasCompactSupport_local
+    DifferentialGeometry.Analysis.Sobolev.Chart.hasCompactSupport_chartPushedRaw
       (I := I) (M := M) hcM_support_α
   obtain ⟨Ccoeff, _hCcoeff_nn, hCcoeff_bound⟩ :=
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
@@ -196,11 +174,9 @@ private lemma chartTransitionTransportCLM_memWkp
       simp only [hw_def, h0, zero_mul]
     exact Function.mem_support.mpr hcE_ne
   have hw_support_Ωαβ : tsupport w ⊆ Ωαβ := hw_support_cE.trans hcE_tsupp_Ωαβ
-  have hw_compact : HasCompactSupport w :=
-    hcE_compact.of_isClosed_subset (isClosed_tsupport w) hw_support_cE
   have hw_memWkp_Tα : MemWkp (d := d) k 2 w Tα :=
     MemWkp.extend_zero (d := d) (by norm_num)
-      hΩαβ_open hTα_open hΩαβ_subset_target hw_memWkp_Ωαβ hw_support_Ωαβ hw_compact
+      hΩαβ_open hTα_open hΩαβ_subset_target hw_memWkp_Ωαβ hw_support_Ωαβ
   have h_coeFn : (fun y => ((chartTransitionTransportCLM
         (I := I) (M := M) r s β α P₀ Q f :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)

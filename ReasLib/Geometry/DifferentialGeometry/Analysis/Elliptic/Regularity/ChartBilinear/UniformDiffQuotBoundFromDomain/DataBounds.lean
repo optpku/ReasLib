@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 
 
@@ -26,53 +33,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-private lemma sq_eLpNorm_two_eq_ofReal_integral_sq
-    {α : Type*} [MeasurableSpace α] {μ : Measure α} {v : α → ℝ}
-    (hv : MemLp v 2 μ) :
-    (eLpNorm v 2 μ) ^ 2 = ENNReal.ofReal (∫ x, v x ^ 2 ∂μ) := by
-  classical
-  have h_sq_lintegral :
-      (eLpNorm v 2 μ) ^ 2 = ∫⁻ x, (‖v x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal
-      (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞))
-      hv.aestronglyMeasurable]
-    have h2 : (2 : ℝ≥0∞).toReal = 2 := by show ENNReal.toReal 2 = 2; rfl
-    rw [h2]
-    have h_inner_eq : ∫⁻ x, (‖v x‖ₑ : ℝ≥0∞) ^ (2 : ℝ) ∂μ =
-        ∫⁻ x, (‖v x‖ₑ : ℝ≥0∞) ^ 2 ∂μ := by
-      refine lintegral_congr_ae ?_
-      filter_upwards with x
-      rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) from by norm_num, ENNReal.rpow_natCast]
-    rw [h_inner_eq, ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-    norm_num
-  rw [h_sq_lintegral]
-  have h_pt : ∀ x : α, (‖v x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal (v x ^ 2) := by
-    intro x
-    rw [← Real.enorm_eq_ofReal (sq_nonneg _)]
-    rw [show v x ^ 2 = v x * v x from by ring, enorm_mul]
-    rw [show (‖v x‖ₑ : ℝ≥0∞) ^ 2 = ‖v x‖ₑ * ‖v x‖ₑ from by ring]
-  rw [lintegral_congr (fun x => h_pt x)]
-  have h_sq_int : Integrable (fun x => v x ^ 2) μ := by
-    have := hv.integrable_sq
-    simpa [pow_two] using this
-  have h_sq_nn : 0 ≤ᵐ[μ] fun x => v x ^ 2 :=
-    Filter.Eventually.of_forall (fun x => sq_nonneg _)
-  exact (ofReal_integral_eq_lintegral_ofReal h_sq_int h_sq_nn).symm
-
-private lemma integral_sq_eq_eLpNorm_two_toReal_sq
-    {α : Type*} [MeasurableSpace α] {μ : Measure α} {v : α → ℝ}
-    (hv : MemLp v 2 μ) :
-    ∫ x, v x ^ 2 ∂μ = (eLpNorm v 2 μ).toReal ^ 2 := by
-  have h_sq := sq_eLpNorm_two_eq_ofReal_integral_sq (μ := μ) hv
-  have h_int_nn : 0 ≤ ∫ x, v x ^ 2 ∂μ :=
-    integral_nonneg (fun x => sq_nonneg _)
-  have h_toReal :
-      ((eLpNorm v 2 μ) ^ 2).toReal = (eLpNorm v 2 μ).toReal ^ 2 :=
-    ENNReal.toReal_pow _ 2
-  rw [h_sq] at h_toReal
-  rw [ENNReal.toReal_ofReal h_int_nn] at h_toReal
-  exact h_toReal
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma sq_cutoffPartial_le
@@ -196,16 +156,16 @@ theorem cutoff_energy_le_data_eLpNorm_sq
   have hu_int_closure :
       ∫ x in closure Ω', (D.uChart x) ^ 2 ∂(volume : Measure EuclN) = Su := by
     rw [hSu_def]
-    exact integral_sq_eq_eLpNorm_two_toReal_sq hu_l2
+    exact MemLp.integral_sq_eq_eLpNorm_toReal_sq hu_l2
   have hf_int_closure :
       ∫ x in closure Ω', (fSource x) ^ 2 ∂(volume : Measure EuclN) = Sf := by
     rw [hSf_def]
-    exact integral_sq_eq_eLpNorm_two_toReal_sq hf_l2
+    exact MemLp.integral_sq_eq_eLpNorm_toReal_sq hf_l2
   have hwp_int_closure : ∀ l : Fin (Module.finrank ℝ E),
       ∫ x in closure Ω', (D.weakPartial l x) ^ 2 ∂(volume : Measure EuclN) =
         (eLpNorm (D.weakPartial l) 2
           ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2 := fun l =>
-    integral_sq_eq_eLpNorm_two_toReal_sq (hwp_l2 l)
+    MemLp.integral_sq_eq_eLpNorm_toReal_sq (hwp_l2 l)
   have hug_l2 : MemLp (fun x => χ x * D.uChart x) 2
       ((volume : Measure EuclN).restrict (closure Ω')) :=
     memLp_cutoff_mul hM_χ_nn hM_χ_bd hχ_aesm hu_l2

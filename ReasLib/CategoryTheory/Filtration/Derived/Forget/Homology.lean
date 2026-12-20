@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -26,7 +33,7 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived.Forget.Homology
+namespace CategoryTheory.FilteredObject.FiniteDerived.Forget.Homology
 
 variable (C : Type u) [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
@@ -38,4 +45,4 @@ noncomputable def factorIso (n : ℤ) :
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (DerivedCategory.homologyFunctorFactorsh C n)
 
-end CategoryTheory.DecreasingFilteredObject.FiniteDerived.Forget.Homology
+end CategoryTheory.FilteredObject.FiniteDerived.Forget.Homology

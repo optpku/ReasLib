@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieCoefficientApplication
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.GradientSlot
@@ -42,8 +48,7 @@ theorem metricPrincipalDefect_symm_zero
         unitModel (I := I) (M := M) g₀ 4 W x ![u₁, u₀, u₂, u₃]) :
     operatorFieldApply (I := I) (M := M) g₀ 4 2
         (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g
-          - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricDoubleTraceCoefficient
-              (I := I) (M := M) g₀ g) W = 0 := by
+          - pureTrace g₀ g 2) W = 0 := by
   classical
   apply smoothCcTensor_ext_of_unitModel
   intro x
@@ -182,8 +187,7 @@ noncomputable def metricPrincipalDefectCurvCoeff
     (g₀ g : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 2 2 :=
   (1 / 2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
     (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g
-      - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricDoubleTraceCoefficient
-          (I := I) (M := M) g₀ g)
+      - pureTrace g₀ g 2)
     (gradSwapCurvCoeff (I := I) g₀)
 
 omit [SigmaCompactSpace M] in
@@ -193,16 +197,14 @@ theorem metricPrincipalDefect_curvature_contraction
     (g₀ g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2) :
     operatorFieldApply (I := I) (M := M) g₀ 4 2
         (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g
-          - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricDoubleTraceCoefficient
-              (I := I) (M := M) g₀ g)
+          - pureTrace g₀ g 2)
         (iteratedCovGrad (I := I) g₀ 0 2 2 S) =
       operatorFieldApply (I := I) (M := M) g₀ 2 2 (metricPrincipalDefectCurvCoeff (I := I) g₀ g)
         (iteratedCovGrad (I := I) g₀ 0 2 0 S) := by
   classical
   set Φd : SmoothCcTensor g₀ 4 2 :=
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g
-      - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.cometricDoubleTraceCoefficient
-          (I := I) (M := M) g₀ g with hΦd_def
+      - pureTrace g₀ g 2 with hΦd_def
   set W : SmoothCcTensor g₀ 0 4 := iteratedCovGrad (I := I) g₀ 0 2 2 S with hW_def
   set Wsw : SmoothCcTensor g₀ 0 4 :=
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongrSection (I := I) g₀
@@ -254,7 +256,7 @@ theorem metricPrincipalDefect_curvature_contraction
     _ = (1 / 2 : ℝ) • operatorFieldApply (I := I) (M := M) g₀ 2 2
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 Φd
           (gradSwapCurvCoeff (I := I) g₀)) S := by
-      rw [operatorFieldComposition_zero_eq_operatorFieldApply, operatorFieldApply_assoc]
+      rw [operatorFieldComposition_zero_eq_operatorFieldApply, operatorFieldApplication_assoc]
     _ = operatorFieldApply (I := I) (M := M) g₀ 2 2
         ((1 / 2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 Φd
           (gradSwapCurvCoeff (I := I) g₀)) S := by

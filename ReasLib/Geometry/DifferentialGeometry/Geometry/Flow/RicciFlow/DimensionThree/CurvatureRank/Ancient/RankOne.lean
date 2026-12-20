@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.UniversalCover
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.Splitting.CylinderPreservation
@@ -54,7 +60,7 @@ private theorem rank_le_one_on_closed_past [SimplyConnectedSpace M]
   have hdim3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by
     rw [Module.finrank_prod]; simp
   have hcomp (r : ℝ) (hr : r ≤ T) : RiemannianMetricComplete (V.base.metric r) :=
-    riemannianMetricComplete_pullbackMetricCross (hcomplete r hr) Phi
+    DifferentialGeometry.RiemannianMetricComplete.pullbackCross _ Phi (hcomplete r hr)
   have hRic (r : ℝ) (hr : r ≤ T) (x : N × ℝ) (v : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) x) :
       0 ≤ ricciTensor (V.base.metric r) x v v :=
     ricciTensor_nonnegative_of_curvatureOperator_nonnegative _ x

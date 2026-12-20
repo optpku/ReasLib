@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
@@ -222,7 +228,7 @@ private lemma contMDiffOn_into_tensor0SModel_of_eval_basis_local
     ContMDiffOn I 𝓘(ℝ, Tensor0SModel n ℝ E) ∞ Φ U := by
   have hpi : ContMDiffOn I 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ) ∞
       (fun b : M => evalAtBasisCLELocal (E := E) n (Φ b)) U := by
-    rw [contMDiffOn_pi_space]
+    rw [contMDiffOn_pi_module_iff]
     intro φ
     exact h φ
   have hsymm_smooth :
@@ -248,31 +254,6 @@ private lemma loweredCompose_at_basis_tuple_local
           DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
             (I := I) (M := M) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ i))) := by
   rw [loweredCompose_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma chartGramMatrixInv_entry_contMDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ i j)
-      (trivializationAt E (TangentSpace I) α).baseSet := by
-  classical
-  have hexp :
-      (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b)⁻¹ i j)
-        = (fun b : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b).det⁻¹ *
-              (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b).adjugate i j) := by
-    funext b
-    rw [Matrix.inv_def]
-    simp [Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul]
-  rw [hexp]
-  intro b hb
-  have hdet := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_contMDiffOn (I := I) g α b hb
-  have hadj := chartGramMatrix_adjugate_entry_contMDiffOn (I := I) g α i j b hb
-  have hpos : 0 < (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b).det :=
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) g α hb
-  have hpos_ne : (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b).det ≠ 0 := ne_of_gt hpos
-  exact (ContMDiffWithinAt.inv₀ hdet hpos_ne).mul hadj
 
 private noncomputable def separableFormBundleSectionLocal
     (g : SmoothRiemannianMetric I M) (r : ℕ) (α : M)
@@ -535,7 +516,7 @@ private lemma chartTensorCovDerivPointwiseInner_continuousOn
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun j _ => ?_)
   refine ContinuousOn.mul ?_ ?_
-  · exact (chartGramMatrixInv_entry_contMDiffOn (I := I) (M := M) g α i j).continuousOn
+  · exact (DifferentialGeometry.Geometry.Operator.chartInvGramMatrix_entry_contMDiffOn (I := I) (M := M) g α i j).continuousOn
   · exact continuousOn_tensorInnerPointwise_chartCov (I := I) (M := M) g r s S T α i j
 
 omit [CompactSpace M] in

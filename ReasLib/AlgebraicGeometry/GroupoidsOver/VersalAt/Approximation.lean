@@ -2,17 +2,19 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Versal
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.ResiduePredeformation
+public import ReasLib.AlgebraicGeometry.FormalDeformation.CompleteLocal.Residue
+public import ReasLib.CategoryTheory.Functor.IsomorphismClasses
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Completion
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Effective
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.LimitPreservingOnObjects
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Base
+public import ReasLib.CategoryTheory.Category.ULift
 public import ReasLib.RingTheory.Regular.GRing
 
 /-! # Finite-type versal approximations of formal objects -/

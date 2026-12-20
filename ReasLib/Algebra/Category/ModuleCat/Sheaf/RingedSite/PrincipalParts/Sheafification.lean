@@ -2,13 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationAdjunction
-public import ReasLib.Algebra.Category.ModuleCat.Presheaf.PrincipalParts.BaseChange
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DifferentialOperator.Sheafification
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationBaseChange
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.PrincipalParts.Construction
 
 /-!

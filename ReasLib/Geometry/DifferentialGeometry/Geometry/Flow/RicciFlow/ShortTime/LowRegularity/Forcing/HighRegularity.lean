@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.CrossScaleCompatibility
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.Affine
 
@@ -19,7 +25,7 @@ open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic (lowerState zero_mem_lowerState)
 open DifferentialGeometry.Analysis.Spectral
-  (ccTensorToHs ccToHsLin deTurckSmoothN smoothCcToTensorHs)
+  (ccTensorToHs ccToHsLin deTurckSmoothN )
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -32,7 +38,7 @@ theorem force_hi_smooth
     (g₀ g_bg : SmoothRiemannianMetric I M) {R δ T : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ P : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2
         (((1 : ℕ) : ℝ) + 1) P‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ P) δ)
@@ -52,12 +58,12 @@ theorem force_hi_smooth
         (show ((1 : ℕ) : ℝ) ≤ (2 : ℝ) by norm_num) (fHi t) = fLo t)
     (F : ℝ → SmoothCcTensor g₀ 0 2)
     (hpin : ∀ᵐ t ∂timeMeasure T,
-      smoothCcToTensorHs (I := I) (M := M) g₀
+      ccTensorToHs (I := I) (M := M) g₀ 2
         (((1 : ℕ) : ℝ) + 2) (F t) = field t)
     (hball : ∀ t : ℝ,
       ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by linarith)
-        (smoothCcToTensorHs (I := I) (M := M) g₀
+        (ccTensorToHs (I := I) (M := M) g₀ 2
           (((1 : ℕ) : ℝ) + 2) (F t))‖ ≤ R) :
     (fun t => fHi t) =ᵐ[timeMeasure T]
       fun t => deTurckSmoothN (I := I) (M := M) g₀ g_bg 2
@@ -234,7 +240,7 @@ theorem deTurck_remainder_lower_scale_eq_included_higher_order_forcing
     (hR : 0 < R) (hρ : 0 < ρ) (hRρ : R ≤ ρ)
     (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hreal' : ∀ S : SmoothCcTensor g₀ 0 2,
@@ -299,7 +305,7 @@ theorem force_hi_id
     (hR : 0 < R) (hρ : 0 < ρ) (hRρ : R ≤ ρ)
     (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
     (hreal' : ∀ S : SmoothCcTensor g₀ 0 2,

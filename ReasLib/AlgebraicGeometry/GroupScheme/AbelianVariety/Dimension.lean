@@ -2,12 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.GroupScheme.AbelianVariety
-public import ReasLib.AlgebraicGeometry.GroupScheme.Dimension
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Dimension.LocallyAlgebraic
 
 /-!
 # Dimensions of abelian varieties

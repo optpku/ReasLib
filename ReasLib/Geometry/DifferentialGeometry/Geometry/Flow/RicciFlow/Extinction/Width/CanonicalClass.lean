@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Comparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FreeLoopClass
 
@@ -24,7 +30,6 @@ theorem canonicalWidth_nonneg (g : SmoothRiemannianMetric ThreeModel M)
     (o : TangentOrientationSection M) : 0 ≤ canonicalWidth g o :=
   classWidth_nonneg g (positiveFreeContractibleClass o)
 
-
 theorem canonical_regularRepresentative_nonempty (o : TangentOrientationSection M) :
     Nonempty (RegularRepresentative (I := ThreeModel) (positiveFreeContractibleClass o)) :=
   regularRepresentative_nonempty (I := ThreeModel) (positiveFreeContractibleClass o)
@@ -36,7 +41,6 @@ theorem canonicalWidth_smooth_near_minimizer (g : SmoothRiemannianMetric ThreeMo
       familyMaximum g Γ.1 < canonicalWidth g o + η ∧
         HasContinuousSmoothLoopJets e Γ.1 :=
   rfs_width_finiteness g (positiveFreeContractibleClass o) e hη
-
 
 theorem canonical_regularRepresentative_not_null
     (o : TangentOrientationSection M)
@@ -52,7 +56,7 @@ theorem rfs_canonical_short_loop_fillings (g : SmoothRiemannianMetric ThreeModel
     (o : TangentOrientationSection M) :
     ∃ σ K₀ : ℝ, 0 < σ ∧ 0 ≤ K₀ ∧
       (∀ (γ : DifferentialGeometry.Topology.freeLoop M), IsLipschitzLoop g γ → loopLength g γ < σ →
-        ∃ u : DiskCompetitor g γ, diskArea g u.1.map ≤ K₀ * loopLength g γ ^ 2) ∧
+        ∃ u : Geometry.DiskCompetitor g γ, Geometry.riemannianDiskArea g u.1.map ≤ K₀ * loopLength g γ ^ 2) ∧
       (∀ (K : Type uK) [TopologicalSpace K] [CompactSpace K]
         (Γ : RegularFamily (I := ThreeModel) (Q := M) K),
         (∀ k, loopLength g (Γ k).1.toContinuousLoop < σ) →

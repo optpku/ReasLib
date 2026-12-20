@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Lipschitz.Local
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Distance.Basic
 import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
@@ -113,7 +119,7 @@ theorem ae_mul_norm_deriv_symm_comp_sq_le
     ∀ᵐ t ∂volume.restrict s,
       m * ‖deriv ((ψ.symm : M → V) ∘ γ) t‖ ^ 2 ≤ (riemannianCurveSpeed g γ t) ^ 2 := by
   filter_upwards [ae_restrict_mem hs,
-    ae_restrict_of_ae (s := s) (ae_mdifferentiableAt_riemannian_curve g hγ)] with t ht hdt
+    ae_restrict_of_ae (s := s) (ae_mdifferentiableAt_of_metric_lipschitz (μ := volume) g hγ)] with t ht hdt
   obtain ⟨y, hy, hyt⟩ := himage ht
   have htarget : γ t ∈ ψ.target := hyt ▸ ψ.map_source (hS hy)
   apply mul_norm_deriv_symm_comp_sq_le g ψ hψ hψsymm hdt htarget

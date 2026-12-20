@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Sobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 
@@ -54,7 +60,6 @@ private theorem graph_slope_inclusion
   simp only [tensorHsInclusion_coeff_apply, hc]
   rfl
 
-
 private theorem graph_coefficient_eval_eq_slope
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ v : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))
@@ -110,7 +115,6 @@ private theorem graph_coefficient_eval_eq_slope
   simp only [hcast, hαeval, map_add]
   rfl
 
-
 private theorem graph_coefficient_eq_principal
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (a : TensorHs g 0 0 1) (p : AddCircle (1 : ℝ) → EuclideanSpace ℝ ι)
@@ -131,7 +135,7 @@ private theorem graph_coefficient_eq_principal
     rfl
   exact hc _ _
 
-
+set_option maxHeartbeats 600000 in
 theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)))

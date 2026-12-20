@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
@@ -23,6 +29,33 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
+
+/-- Evaluate a continuous family along a path of base points and tangent vectors.
+All three maps need only be continuous on the chosen parameter set. -/
+theorem tensor0SFamilyContinuousOnSet.eval_continuousOn
+    {s : ℕ} {K : Set ℝ} {A : (t : ℝ) → (x : M) → Tensor0SSpace s I x}
+    (hA : tensor0SFamilyContinuousOnSet (I := I) s K A)
+    {P : Type*} [TopologicalSpace P] {U : Set P} {τ : P → ℝ} {b : P → M}
+    (hτ : ContinuousOn τ U) (hK : Set.MapsTo τ U K) (hb : ContinuousOn b U)
+    {v : Fin s → (p : P) → TangentSpace I (b p)}
+    (hv : ∀ i, ContinuousOn (fun p => TotalSpace.mk' E (E := TangentSpace I)
+      (b p) (v i p)) U) :
+    ContinuousOn (fun p => A (τ p) (b p) (fun i => v i p)) U := by
+  rw [continuousOn_iff_continuous_domRestrict]
+  exact hA.eval_continuous (P := U) (v := fun i p => v i p) hτ.domRestrict
+    (fun p => hK p.2) hb.domRestrict (fun i => (hv i).domRestrict)
+
+theorem tensor0SFamilyContinuousOnSet.eval₂_continuousOn
+    {K : Set ℝ} {A : (t : ℝ) → (x : M) → Tensor0SSpace 2 I x}
+    (hA : tensor0SFamilyContinuousOnSet (I := I) 2 K A)
+    {P : Type*} [TopologicalSpace P] {U : Set P} {τ : P → ℝ} {b : P → M}
+    (hτ : ContinuousOn τ U) (hK : Set.MapsTo τ U K) (hb : ContinuousOn b U)
+    {v w : (p : P) → TangentSpace I (b p)}
+    (hv : ContinuousOn (fun p => TotalSpace.mk' E (E := TangentSpace I) (b p) (v p)) U)
+    (hw : ContinuousOn (fun p => TotalSpace.mk' E (E := TangentSpace I) (b p) (w p)) U) :
+    ContinuousOn (fun p => A (τ p) (b p) ![v p, w p]) U :=
+  hA.eval_continuousOn hτ hK hb (v := fun i p => ![v p, w p] i)
+    (fun i => Fin.cases hv (fun j => Fin.cases hw (fun k => Fin.elim0 k) j) i)
 
 theorem tensor0SFamilyContinuousOnSet.of_locally
     {s : Nat} {K : Set ℝ}
@@ -180,6 +213,33 @@ theorem metricTensorCont_of_chartGram
   rw [heq]
   exact hgram x₀ (idx 0) (idx 1)
 
+/-- A coordinate test with the parameter kept in the ambient space. -/
+theorem tensor0SFamilyContinuousOnSet_of_chartBasisComp_on
+    {s : ℕ} {K : Set ℝ} (A : (t : ℝ) → (x : M) → Tensor0SSpace s I x)
+    (N : M → Set M) (hN : ∀ x₀, N x₀ ∈ nhds x₀)
+    (hcomp : ∀ (a : M) (idx : Fin s → Fin (Module.finrank ℝ E)),
+      ContinuousOn (fun q : ℝ × M => A q.1 q.2 (fun k => chartBasisVecFiber (I := I) a (idx k) q.2))
+        (K ×ˢ N a)) :
+    tensor0SFamilyContinuousOnSet (I := I) s K A := by
+  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp A N hN
+  intro a idx
+  exact (hcomp a idx).comp
+    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
+    fun q hq => ⟨q.1.2, hq⟩
+
+theorem metricTensorCont_of_chartGram_on
+    {K : Set ℝ} (g : ℝ → SmoothRiemannianMetric I M)
+    (h : ∀ (a : M) (i j : Fin (Module.finrank ℝ E)),
+      ContinuousOn (fun p : ℝ × M => chartGramMatrix (g p.1) a p.2 i j)
+        (K ×ˢ (trivializationAt E (TangentSpace I) a).baseSet)) :
+    tensor0SFamilyContinuousOnSet (I := I) 2 K (fun t x => metricTensorField (g t) x) := by
+  apply tensor0SFamilyContinuousOnSet_of_chartBasisComp_on _
+    (fun a => (trivializationAt E (TangentSpace I) a).baseSet)
+    (fun a => (Trivialization.open_baseSet _).mem_nhds
+      (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) a))
+  intro a idx
+  exact h a (idx 0) (idx 1)
+
 section MetricCLMSection
 
 variable [NeZero (Module.finrank ℝ E)]
@@ -289,6 +349,24 @@ theorem metricCLMSection_jointContMDiffOn_of_chartGram_on
 namespace MetricFamilySmoothOn
 
 omit [NeZero (Module.finrank ℝ E)] in
+theorem chartGramMatrix_contMDiffOn {D : RealTimeInterval}
+    {g : ℝ → SmoothRiemannianMetric I M} (hG : MetricFamilySmoothOn (I := I) D g)
+    {J : Set ℝ} (hJ : J ⊆ D.regular) (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
+      (fun p : ℝ × M => chartGramMatrix (g p.1) x₀ p.2 i j)
+      (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
+  let e := trivializationAt E (TangentSpace I) x₀
+  let b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  have hframe : IsLocalFrameOn I E (∞ : ℕ∞ω) (e.localFrame b) e.baseSet :=
+    e.isLocalFrameOn_localFrame_baseSet I (∞ : ℕ∞ω) b
+  have hsm := (hG.frameCompSmooth (e.localFrame b) hframe i j).mono
+    (Set.prod_mono hJ (subset_refl _))
+  refine hsm.congr ?_
+  rintro ⟨t, y⟩ ⟨ht, hy⟩
+  simp only [e, b, localFrame_eq_chartBasisVec x₀ hy]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem metricCLMSection_contMDiffOn {D : RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
@@ -298,21 +376,7 @@ theorem metricCLMSection_contMDiffOn {D : RealTimeInterval}
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (J ×ˢ (Set.univ : Set M)) := by
-  refine metricCLMSection_jointContMDiffOn_of_chartGram_on (I := I) g J ?_
-  intro x₀ i j
-  let e := trivializationAt E (TangentSpace I) x₀
-  let b := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
-  have hframe : IsLocalFrameOn I E (∞ : ℕ∞ω) (e.localFrame b) e.baseSet :=
-    e.isLocalFrameOn_localFrame_baseSet I (∞ : ℕ∞ω) b
-  have hsm := (hG.frameCompSmooth (e.localFrame b) hframe i j).mono
-    (Set.prod_mono hJ (subset_refl _))
-  refine hsm.congr ?_
-  rintro ⟨t, y⟩ ⟨ht, hy⟩
-  rw [e.localFrame_apply_of_mem_baseSet b hy, e.localFrame_apply_of_mem_baseSet b hy]
-  simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix, Matrix.of_apply,
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber, Trivialization.basisAt,
-    Module.Basis.map_apply, e, b, Trivialization.linearEquivAt_symm_apply]
-  rw [Trivialization.symmL_apply _ hy, Trivialization.symmL_apply _ hy]
+  exact metricCLMSection_jointContMDiffOn_of_chartGram_on g J (hG.chartGramMatrix_contMDiffOn hJ)
 
 end MetricFamilySmoothOn
 
@@ -330,51 +394,7 @@ theorem metricCLMSection_jointContMDiffOn_of_chartGram
         (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) q.2
         ((g_DT q.1).inner q.2)))
       (Set.Ioo (0 : ℝ) T ×ˢ Set.univ) := by
-  classical
-  open MetricCLMSectionCoordinates in
-  intro q₀ hq₀
-  refine (?_ : ContMDiffAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-    (fun q : ℝ × M => (TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
-      (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) q.2
-      ((g_DT q.1).inner q.2))) q₀).contMDiffWithinAt
-  set α : M := q₀.2 with hα
-  have hbase0 : α ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [hα]; exact FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) α
-  rw [contMDiffAt_hom_bundle]
-  refine ⟨contMDiffAt_snd, ?_⟩
-  apply contMDiffAt_clm_of_pointwise (IB := 𝓘(ℝ, ℝ).prod I) (X := ℝ × M)
-  intro v
-  apply contMDiffAt_clm_of_pointwise (IB := 𝓘(ℝ, ℝ).prod I) (X := ℝ × M)
-  intro w
-  have hgram_sum : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-        (fun p : ℝ × M =>
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α p.2 i j) q₀ := by
-    intro i j
-    have hmem : q₀ ∈ Set.Ioo (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) α).baseSet := by
-      refine ⟨hq₀.1, ?_⟩
-      rw [hα]; exact FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) α
-    have hopen : IsOpen (Set.Ioo (0 : ℝ) T ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
-      isOpen_Ioo.prod (trivializationAt E (TangentSpace I) α).open_baseSet
-    exact ((hgram_DT α i j) q₀ hmem).contMDiffAt (hopen.mem_nhds hmem)
-  have hscalar : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
-      (fun p : ℝ × M => ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) j *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT p.1) α p.2 i j) q₀ := by
-    refine ContMDiffAt.sum (fun i _ => ?_)
-    refine ContMDiffAt.sum (fun j _ => ?_)
-    exact (contMDiffAt_const (c := ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v i *
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w j : ℝ))).mul (hgram_sum i j)
-  refine hscalar.congr_of_eventuallyEq ?_
-  have hnhds : (trivializationAt E (TangentSpace I) α).baseSet ∈ nhds q₀.2 :=
-    (trivializationAt E (TangentSpace I) α).open_baseSet.mem_nhds hbase0
-  have hpre : (fun q : ℝ × M => q.2) ⁻¹' (trivializationAt E (TangentSpace I) α).baseSet ∈ nhds
-    q₀ :=
-    (continuous_snd.continuousAt (x := q₀)).preimage_mem_nhds hnhds
-  filter_upwards [hpre] with p hp
-  change ((ContinuousLinearMap.inCoordinates E (TangentSpace I) (E →L[ℝ] ℝ)
-      (fun y : M => TangentSpace I y →L[ℝ] ℝ) α p.2 α p.2 ((g_DT p.1).inner p.2)) v) w = _
-  exact inCoordinates_metric_eq_chartGram_sum (I := I) (g_DT p.1) α hp v w
+  exact metricCLMSection_jointContMDiffOn_of_chartGram_on g_DT _ hgram_DT
 
 end MetricCLMSection
 
@@ -518,29 +538,37 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+open DifferentialGeometry.Tensor0SBundle in
+theorem tensor0SFamilyContinuousOnSet.continuousOn_chartGram
+    {g : ℝ → SmoothRiemannianMetric I M} {J : Set ℝ}
+    (hg : tensor0SFamilyContinuousOnSet 2 J (fun t x => metricTensorField (g t) x))
+    (α : M) (i j : Fin (Module.finrank ℝ E)) :
+    ContinuousOn
+      (fun q : ℝ × M => chartGramMatrix (g q.1) α q.2 i j)
+      (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
+  let Q := ↥(J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet)
+  have hframe (l : Fin 2) : Continuous (fun q : Q =>
+      TotalSpace.mk' E q.1.2
+        (chartBasisVecFiber (I := I) α (![i, j] l) q.1.2)) :=
+    (chartBasisVec_contMDiffOn (I := I) α (![i, j] l)).continuousOn.comp_continuous
+      (continuous_snd.comp continuous_subtype_val) (fun q : Q => q.2.2)
+  have heval := hg.eval_continuous (P := Q)
+    (τ := fun q : Q => q.1.1) (b := fun q : Q => q.1.2)
+    (v := fun l (q : Q) => chartBasisVecFiber (I := I) α (![i, j] l) q.1.2)
+    (continuous_fst.comp continuous_subtype_val) (fun q : Q => q.2.1)
+    (continuous_snd.comp continuous_subtype_val) hframe
+  rw [continuousOn_iff_continuous_domRestrict]
+  exact heval.congr (fun q => by
+    simp only [metricTensorField_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+      chartGramMatrix_apply]
+    rfl)
+
 theorem MetricFamilySmoothOn.chartGramMatrix_continuousOn_carrier
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn D g) (α : M) (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn (fun p : ℝ × M => chartGramMatrix (g p.1) α p.2 i j)
       (D.carrier ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
-  rw [continuousOn_iff_continuous_domRestrict]
-  let Q := D.carrier ×ˢ (trivializationAt E (TangentSpace I) α).baseSet
-  change Continuous (fun p : Q =>
-    (g p.val.1).inner p.val.2 (chartBasisVecFiber (I := I) α i p.val.2)
-      (chartBasisVecFiber (I := I) α j p.val.2))
-  have hb : Continuous (fun p : Q => p.1.2) := continuous_snd.comp continuous_subtype_val
-  have hv (k : Fin (Module.finrank ℝ E)) :
-      Continuous (fun p : Q =>
-        TotalSpace.mk' E (p.1.2) (chartBasisVecFiber (I := I) α k p.1.2)) :=
-    (chartBasisVec_contMDiffOn α k).continuousOn.comp_continuous hb (fun p => p.property.2)
-  have heval := hg.metricTensor_cont.eval_continuous
-    (continuous_fst.comp continuous_subtype_val : Continuous (fun p : Q => p.1.1))
-    (fun p : Q => p.property.1) hb
-    (v := fun k p => ![chartBasisVecFiber (I := I) α i p.1.2,
-      chartBasisVecFiber (I := I) α j p.1.2] k)
-    (fun k => Fin.cases (hv i) (fun k => Fin.cases (hv j) (fun k => Fin.elim0 k) k) k)
-  simpa only [DifferentialGeometry.Tensor0SBundle.metricTensorField_apply, chartGramMatrix_apply,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Function.comp_apply, Set.domRestrict_apply, Q] using heval
+  exact hg.metricTensor_cont.continuousOn_chartGram α i j
 
 theorem metricCLMSection_continuousOn_of_chartGram
     {P : Type*} [TopologicalSpace P]

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Extended
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
@@ -163,13 +169,7 @@ private theorem metricDerivNorm_eq_tensor_norm
     (g h R : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
     metricDerivNorm j g h R x = Real.sqrt (normSq0S R x (2 + j)
       (iterCov R 2 (metricTensorField g - metricTensorField h) j x)) := by
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis R x
-  have hinv : MetricInverseInBasis R x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have hb := metricInverseInBasis_of_orthonormal R basis hON
-    intro i l
-    simpa [identityInvMetric, diagonalInvMetric] using hb i l
-  exact metricDerivNorm_eq_iterCov g h R j basis hinv
+  exact metricDerivNorm_eq_iterCov g h R j
 
 theorem exists_metricDerivENormSupOn_reference_comparison
     (R₀ R₁ : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) (k : ℕ) :

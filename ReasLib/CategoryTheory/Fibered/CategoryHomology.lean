@@ -2,15 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Fibered.Presheaf
-public import ReasLib.CategoryTheory.Fibered.Presheaf.FiberwiseColimit.LowerShriek
+public import ReasLib.CategoryTheory.Fibered.Presheaf.FiberwiseColimit.Adjunction
+public import ReasLib.CategoryTheory.Sites.Precoverage.CoverLifting
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
 public import ReasLib.CategoryTheory.Fibered.InheritedTopology
 public import ReasLib.CategoryTheory.Sites.CategoryHomology.Bar
-public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Additive
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 public import Mathlib.CategoryTheory.Sites.Abelian
 import Mathlib.Tactic.CrossRefAttribute
 

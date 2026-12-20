@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Changyu Zou, Chenyi Li, Guangxuan Pan, Pengfei Hao, Qiming Dai, Shu Miao, Siyuan Shao, Suwu Wu, Wanli Ma, Weiran Shi, Xinyi Guo, Xuran Sun, Yifan Bai, Yijie Wang, Yunfei Zhang, Yunxi Duan, Yuhao Jiang, Zebo Liu, Zhiyan Wang, Zichen Wang, xdedlhqhw
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -284,7 +285,7 @@ theorem finsuppMargin_of_finiteMargin {n : ℕ} {I : Type*}
         simpa [lam] using Finsupp.embDomain_apply_self ⟨idx, hidx⟩ wF j
       simpa [hlam_apply] using hwF_nonneg
     · have hlam_zero : lam i = 0 := by
-        simpa [lam] using Finsupp.embDomain_notin_range ⟨idx, hidx⟩ wF i hi
+        simpa [lam] using Finsupp.embDomain_of_notMem_range ⟨idx, hidx⟩ wF i hi
       simpa [hlam_zero]
   · intro x hxC
     -- transport the weighted sum through `embDomain`, then expand
@@ -411,7 +412,7 @@ theorem boundedFinsuppMargin_of_sparseFiniteMargin
         simpa [lam] using Finsupp.embDomain_apply_self ⟨idx, hidx⟩ wF j
       simpa [hlam_apply] using hwF_nonneg
     · have hlam_zero : lam i = 0 := by
-        simpa [lam] using Finsupp.embDomain_notin_range ⟨idx, hidx⟩ wF i hi
+        simpa [lam] using Finsupp.embDomain_of_notMem_range ⟨idx, hidx⟩ wF i hi
       simpa [hlam_zero]
   · have hsupport :
         lam.support = Finset.map ⟨idx, hidx⟩ wF.support := by

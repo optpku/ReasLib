@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarPeriodicProperties.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.Calculus.DivergenceTheorem.Periodic
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarCompactBridge
 
 namespace OAI
@@ -14,49 +19,17 @@ open scoped BigOperators ContDiff Topology
 def PlanePeriodic {E : Type*} (f : Plane → E) : Prop :=
   ∀ (x : Plane) (n : Fin 2 → ℤ), f (x + fun j => (n j : ℝ)) = f x
 
-theorem plane_opposite_faces (j : Fin 2) (x : Fin 1 → ℝ) :
-    j.insertNth 1 x = j.insertNth 0 x + fun k => ((Pi.single j 1 : Fin 2 → ℤ) k : ℝ) := by
-  ext k
-  rcases Fin.eq_self_or_eq_succAbove j k with rfl | ⟨k, rfl⟩
-  · simp
-  · simp [Fin.succAbove_ne]
+theorem PlanePeriodic.periodic {E : Type*} {g : Plane → E} (hp : PlanePeriodic g) (j : Fin 2) :
+    Function.Periodic g (Pi.single j 1) :=
+  Function.Periodic.of_lattice (l := fun _ => 1)
+    (fun x k => by simpa only [one_mul] using hp x k) j
 
-theorem integral_planar_periodic_derivative {g : Plane → ℝ}
-    (hg : ContDiff ℝ ∞ g) (hp : PlanePeriodic g) (j : Fin 2) :
+theorem PlanePeriodic.integral_fderiv_eq_zero {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {g : Plane → E} (hp : PlanePeriodic g) (hg : ContDiff ℝ 1 g) (j : Fin 2) :
     (∫ x in Icc (0 : Plane) (fun _ => 1), fderiv ℝ g x (PlanarHamiltonian.basis j)) = 0 := by
-  let F : Fin 2 → Plane → ℝ := fun k => if k = j then g else fun _ => 0
-  let F' : Fin 2 → Plane → Plane →L[ℝ] ℝ := fun k x => if k = j then fderiv ℝ g x else 0
-  have he (x : Plane) : (∑ k, F' k x (Pi.single k 1)) =
-      fderiv ℝ g x (PlanarHamiltonian.basis j) := by
-    simp [F', PlanarHamiltonian.basis, apply_ite, ite_apply]
-  have hc : ∀ k, ContinuousOn (F k) (Icc (0 : Plane) (fun _ => 1)) := by
-    intro k
-    by_cases hk : k = j <;> simp only [F, hk, ite_true, ite_false]
-    · exact hg.continuous.continuousOn
-    · exact continuousOn_const
-  have hd : ∀ x : Plane, ∀ k, HasFDerivAt (F k) (F' k x) x := by
-    intro x k
-    by_cases hk : k = j <;> simp only [F, F', hk, ite_true, ite_false]
-    · exact (hg.differentiable (by simp) x).hasFDerivAt
-    · exact hasFDerivAt_const _ _
-  have hi : IntegrableOn (fun x => ∑ k, F' k x (Pi.single k 1))
-      (Icc (0 : Plane) (fun _ => 1)) := by
-    simp_rw [he]
-    exact ((hg.continuous_fderiv (by simp)).clm_apply continuous_const).integrableOn_Icc
-  have ht := integral_divergence_of_hasFDerivAt_off_countable'
-    (0 : Plane) (fun _ => 1) (fun _ => by norm_num) F F' ∅ countable_empty hc
-    (fun x _ k => hd x k) hi
-  simp only [he] at ht
-  rw [ht]
-  apply Finset.sum_eq_zero
-  intro k _
-  have hf (x : Fin 1 → ℝ) : F k (k.insertNth 1 x) = F k (k.insertNth 0 x) := by
-    by_cases hk : k = j
-    · simp only [F, hk, ite_true]
-      rw [plane_opposite_faces]
-      exact hp _ _
-    · simp [F, hk]
-  simp only [Pi.zero_apply, hf, sub_self]
+  apply integral_fderiv_single_eq_zero_of_periodic
+    (a := (0 : Plane)) (b := fun _ => 1) (fun _ => zero_le_one) hg j
+  simpa only [Pi.zero_apply, sub_zero] using hp.periodic j
 
 theorem planar_field_mean_zero {H : Plane → ℝ}
     (hH : ContDiff ℝ ∞ H) (hp : PlanePeriodic H) :
@@ -73,7 +46,7 @@ theorem planar_field_mean_zero {H : Plane → ℝ}
       simp [field]
     change (∫ x in Icc (0 : Plane) (fun _ => 1), field H x 0) = 0
     rw [he]
-    exact integral_planar_periodic_derivative hH hp 1
+    exact hp.integral_fderiv_eq_zero (hH.of_le (by simp)) 1
   · have he : (fun x => field H x 1) = fun x => -spatialD 0 H x := by
       funext x
       simp [field]
@@ -81,7 +54,7 @@ theorem planar_field_mean_zero {H : Plane → ℝ}
     rw [he]
     rw [integral_neg]
     change -(∫ x in Icc (0 : Plane) (fun _ => 1), fderiv ℝ H x (PlanarHamiltonian.basis 0)) = 0
-    rw [integral_planar_periodic_derivative hH hp 0, neg_zero]
+    rw [hp.integral_fderiv_eq_zero (hH.of_le (by simp)) 0, neg_zero]
 
 theorem planar_field_periodic {H : Plane → ℝ}
     (hH : ContDiff ℝ ∞ H) (hp : PlanePeriodic H) : PlanePeriodic (field H) := by

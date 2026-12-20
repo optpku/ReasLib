@@ -2,11 +2,18 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
-public import ReasLib.CategoryTheory.Filtration.Object
+public import ReasLib.CategoryTheory.Filtration.Basic
 
 @[expose] public section
 
@@ -32,22 +39,22 @@ structure BifilteredObject where
   /-- The common underlying object. -/
   obj : C
   /-- The first decreasing filtration. -/
-  firstFiltration : DecreasingFiltration obj
+  firstFiltration : Filtration obj ℤᵒᵖ
   /-- The second decreasing filtration. -/
-  secondFiltration : DecreasingFiltration obj
+  secondFiltration : Filtration obj ℤᵒᵖ
 
 namespace BifilteredObject
 
 variable {C}
 
 /-- The filtered object obtained by retaining the first filtration. -/
-def firstObj (X : BifilteredObject C) : DecreasingFilteredObject C where
-  obj := X.obj
+def firstObj (X : BifilteredObject C) : FilteredObject C ℤᵒᵖ where
+  X := X.obj
   filtration := X.firstFiltration
 
 /-- The filtered object obtained by retaining the second filtration. -/
-def secondObj (X : BifilteredObject C) : DecreasingFilteredObject C where
-  obj := X.obj
+def secondObj (X : BifilteredObject C) : FilteredObject C ℤᵒᵖ where
+  X := X.obj
   filtration := X.secondFiltration
 
 /-- Exchange the two filtrations of a bifiltered object. -/

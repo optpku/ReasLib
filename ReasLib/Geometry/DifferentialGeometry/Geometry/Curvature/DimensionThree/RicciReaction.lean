@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorNormalization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
@@ -562,18 +569,12 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Dim3Reaction
 open scoped RealInnerProductSpace
 
-private theorem trace_reaction_matrix (A : Matrix (Fin 3) (Fin 3) ℝ) :
-    (curvatureOperatorReaction3 A).trace = (A.trace ^ 2 + (A * A).trace) / 2 := by
-  rw [curvatureOperatorReaction3, Matrix.trace_add, Matrix.adjugate_fin_three]
-  simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_three]
-  ring
-
 private theorem trace_normalized_reaction_matrix
     (R : Fin 3 → Fin 3 → ℝ) (hR : ∀ i j, R i j = R j i) :
     (curvatureOperatorReaction3
       (traceNormalizedCurvatureOperatorMatrix3 (curvatureOperatorMatrixOfRicci R))).trace =
         2 * normSq R := by
-  rw [trace_reaction_matrix]
+  rw [trace_curvatureOperatorReaction3]
   simp [traceNormalizedCurvatureOperatorMatrix3, curvatureOperatorMatrixOfRicci,
     Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_three,
     bivectorIndex3, rm, kd, sc, normSq, hR 1 0, hR 2 0, hR 2 1]

@@ -1,9 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Diffeomorph.QuadraticCapProjection
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.NormalForm.SaddleGraphNeighborhood
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.NormalForm.SaddleCapDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Inverse.RadialProjection
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.SmoothTransition
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import Mathlib.Topology.MetricSpace.Thickening
 
 open Set Metric Filter Topology
@@ -11,6 +17,20 @@ open scoped ContDiff Manifold
 open DifferentialGeometry.Analysis.ODE (saddleBandCurve saddleBandCurve_zero)
 
 namespace DifferentialGeometry.Topology.Morse
+
+private theorem saddle_taper_properties {τ : ℝ} (hτ : 0 < τ) :
+    let A : ℝ → ℝ := fun t =>
+      (1 - Real.smoothTransition ((t - τ / 4) / (τ / 4))) * (τ - t)
+    ContDiff ℝ ∞ A ∧ (∀ t, deriv A t ≤ 0) ∧ (∀ t, deriv A t = 0 → A t = 0) := by
+  intro A
+  have hab : τ / 4 < τ / 2 := by linarith
+  have hbc : τ / 2 ≤ τ := by linarith
+  have he : A = Real.smoothTaper (τ / 4) (τ / 2) τ := by
+    funext t
+    simp only [A, Real.smoothTaper, Real.smoothStep, show τ / 2 - τ / 4 = τ / 4 by ring]
+  rw [he]
+  exact ⟨Real.smoothTaper.contDiff _ _ _, Real.smoothTaper.deriv_nonpos hab hbc,
+    fun _ => Real.smoothTaper.eq_zero_of_deriv_eq_zero hab hbc⟩
 
 private theorem fderiv_saddle_band_height_comp_neg
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -93,25 +113,7 @@ theorem exists_injOn_exp_smul_saddle_band_cutoff
     ((contDiff_const.sub (B.symm.contDiff.fst.pow 2)).mul
       ((B.symm.contDiff.snd.pow 2).add contDiff_const)).div_const 2
   have hf : ContDiff ℝ 1 f := ((hQ.comp G.contDiff).sub contDiff_const |>.sub contDiff_const).of_le (by simp)
-  have hA : ContDiff ℝ 1 A := by
-    have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using (Real.smoothTransition.contDiff_one_sub_mul_sub
-      (τ / 4) (τ / 2) τ).of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
-  have hAn (t : ℝ) : deriv A t ≤ 0 := by
-    have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_nonpos
-      (show τ / 4 < τ / 2 by linarith) (show τ / 2 ≤ τ by linarith) t
-  have hAz (t : ℝ) (ht : deriv A t = 0) : A t = 0 := by
-    have htlarge : τ / 2 ≤ t := by
-      by_contra hn
-      have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-      have hneg : deriv A t < 0 := by
-        simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_neg
-          (show τ / 4 < τ / 2 by linarith) (show τ / 2 ≤ τ by linarith) (lt_of_not_ge hn)
-      exact (ne_of_lt hneg) ht
-    have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using Real.smoothTransition.one_sub_mul_sub_eq_zero
-      (c := τ) (show τ / 4 < τ / 2 by linarith) htlarge
+  obtain ⟨hA, hAn, hAz⟩ := saddle_taper_properties hτ
   let κG : F → ℝ := fun x => κ (B.symm (G x)).1
   have hκG : ContDiff ℝ 1 κG := hκ.comp ((B.symm.contDiff.comp G.contDiff).fst.of_le (by simp))
   have hinner : C '' Y ⊆ interior (C '' X) := by
@@ -119,7 +121,7 @@ theorem exists_injOn_exp_smul_saddle_band_cutoff
     rw [← C.toHomeomorph.image_interior]
     exact image_mono hYX
   obtain ⟨δ, hδ, hinj⟩ := DifferentialGeometry.Analysis.exists_injOn_exp_smul_add_mul_zero_set
-    hf hκG hA (fun x => hκnonneg _) (hX.image C.continuous) (hY.image C.continuous) hinner
+    hf hκG (hA.of_le (by simp)) (fun x => hκnonneg _) (hX.image C.continuous) (hY.image C.continuous) hinner
     (fun t _ => hAn t) (fun t _ => hAz t) (a := a) (b := b) (fderiv_saddle_band_height_comp_neg B G hs hτ hσ hk hr hv₀ hv₀τ
       hcurve hV hκV hside hwidth hbottom)
   refine ⟨δ, hδ, fun μ hμ p hp q hq heq => ?_⟩
@@ -594,25 +596,7 @@ theorem exists_contDiffOn_exp_smul_saddle_band_cutoff_graph
     ((contDiff_const.sub (B.symm.contDiff.fst.pow 2)).mul
       ((B.symm.contDiff.snd.pow 2).add contDiff_const)).div_const 2
   have hf : ContDiff ℝ ∞ f := (hQ.comp G.contDiff).sub contDiff_const |>.sub contDiff_const
-  have hA : ContDiff ℝ ∞ A := by
-    have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using (Real.smoothTransition.contDiff_one_sub_mul_sub
-      (τ / 4) (τ / 2) τ)
-  have hAn (t : ℝ) : deriv A t ≤ 0 := by
-    have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_nonpos
-      (show τ / 4 < τ / 2 by linarith) (show τ / 2 ≤ τ by linarith) t
-  have hAz (t : ℝ) (ht : deriv A t = 0) : A t = 0 := by
-    have htlarge : τ / 2 ≤ t := by
-      by_contra hn
-      have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-      have hneg : deriv A t < 0 := by
-        simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_neg
-          (show τ / 4 < τ / 2 by linarith) (show τ / 2 ≤ τ by linarith) (lt_of_not_ge hn)
-      exact (ne_of_lt hneg) ht
-    have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using Real.smoothTransition.one_sub_mul_sub_eq_zero
-      (c := τ) (show τ / 4 < τ / 2 by linarith) htlarge
+  obtain ⟨hA, hAn, hAz⟩ := saddle_taper_properties hτ
   let κG : F → ℝ := fun x => κ (B.symm (G x)).1
   have hκG : ContDiff ℝ ∞ κG := hκ.comp (B.symm.contDiff.comp G.contDiff).fst
   have hinner : C '' Y ⊆ interior (C '' X) := by
@@ -1156,25 +1140,7 @@ theorem exists_pos_on_exp_smul_saddle_cutoff_trace_of_isCompact
     ((contDiff_const.sub (B.symm.contDiff.fst.pow 2)).mul
       ((B.symm.contDiff.snd.pow 2).add contDiff_const)).div_const 2
   have hf : ContDiff ℝ ∞ f := (hQ.comp G.contDiff).sub contDiff_const |>.sub contDiff_const
-  have hA : ContDiff ℝ ∞ A := by
-    have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using (Real.smoothTransition.contDiff_one_sub_mul_sub
-      (τ / 4) (τ / 2) τ)
-  have hAn (t : ℝ) : deriv A t ≤ 0 := by
-    have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_nonpos
-      (show τ / 4 < τ / 2 by linarith) (show τ / 2 ≤ τ by linarith) t
-  have hAz (t : ℝ) (ht : deriv A t = 0) : A t = 0 := by
-    have htlarge : τ / 2 ≤ t := by
-      by_contra hn
-      have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-      have hneg : deriv A t < 0 := by
-        simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_neg
-          (show τ / 4 < τ / 2 by linarith) (show τ / 2 ≤ τ by linarith) (lt_of_not_ge hn)
-      exact (ne_of_lt hneg) ht
-    have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using Real.smoothTransition.one_sub_mul_sub_eq_zero
-      (c := τ) (show τ / 4 < τ / 2 by linarith) htlarge
+  obtain ⟨hA, hAn, hAz⟩ := saddle_taper_properties hτ
   let κG : F → ℝ := fun x => κ (B.symm (G x)).1
   have hκG : ContDiff ℝ ∞ κG := hκ.comp (B.symm.contDiff.comp G.contDiff).fst
   have hinner : C '' Y ⊆ interior (C '' X) := by

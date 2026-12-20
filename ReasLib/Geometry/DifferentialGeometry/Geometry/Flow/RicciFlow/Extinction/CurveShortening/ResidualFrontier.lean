@@ -1,9 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolutionReduction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.GenericCurvesFrontier
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ContinuationReduction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometryFrontier
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology
@@ -89,7 +97,7 @@ theorem rfs_csf_embedded_area_iff_window (B : RicciBackground (I := I) (M := M) 
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem loopFamilyWindowComparison_of_leastArea_eq_zero
     (B : RicciBackground (I := I) (M := M) D a b) (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
-    (hzero : ∀ t ∈ Icc a b, loopFamilyLeastArea B.family.metric γ t = 0)
+    (hzero : ∀ t ∈ Icc a b, leastSpanningAreaAlong B.family.metric γ t = 0)
     (hF : ∀ v ∈ Icc a b, 0 ≤ -2 * Real.pi +
       (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) :
     LoopFamilyWindowComparison (I := I) (M := M) B γ := by
@@ -103,21 +111,21 @@ theorem loopFamilyWindowComparison_of_leastArea_eq_zero
 omit hBoundary hCompact hNonempty [SigmaCompactSpace M] in
 theorem rfs_csf_immersed_area_of_leastArea_eq_zero
     (B : RicciBackground (I := I) (M := M) D a b) (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
-    (hzero : ∀ t ∈ Icc a b, loopFamilyLeastArea B.family.metric γ t = 0)
+    (hzero : ∀ t ∈ Icc a b, leastSpanningAreaAlong B.family.metric γ t = 0)
     (hF : ∀ v ∈ Icc a b, 0 ≤ -2 * Real.pi +
       (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) :
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
+    ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) ∧
       (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
-        areaIntegratingFactor B.family s t * loopFamilyLeastArea B.family.metric γ t ≤
-          loopFamilyLeastArea B.family.metric γ s +
+        areaIntegratingFactor B.family s t * leastSpanningAreaAlong B.family.metric γ t ≤
+          leastSpanningAreaAlong B.family.metric γ s +
             ∫ v in s..t, areaIntegratingFactor B.family s v *
               (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) ∧
       (∀ t ∈ Ico a b, ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-        (loopFamilyLeastArea B.family.metric γ (t + h) -
-            loopFamilyLeastArea B.family.metric γ t) / h ≤
-          -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
+        (leastSpanningAreaAlong B.family.metric γ (t + h) -
+            leastSpanningAreaAlong B.family.metric γ t) / h ≤
+          -2 * Real.pi - scalarMinimum B.family t * leastSpanningAreaAlong B.family.metric γ t / 2 +
             (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) := by
-  have hcont : ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) :=
+  have hcont : ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) :=
     continuousOn_const.congr fun t ht => hzero t ht
   refine ⟨hcont, loopFamilyWindowComparison_of_leastArea_eq_zero B γ hzero hF, ?_⟩
   intro t ht ε hε

@@ -1,7 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.LeastArea
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
-
-
 
 noncomputable section
 
@@ -15,22 +19,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [PreconnectedSpace M] [Nonempty M]
 
-
-
 theorem leastSpanningArea_le_add_annulus (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ₀ γ₁ : lipschitzContractibleLoop g) {K : ℝ≥0}
     (hH : ∀ p q, riemannianEDistOf g
       (geodesicAnnulus g γ₀.val.val γ₁.val.val p) (geodesicAnnulus g γ₀.val.val γ₁.val.val q) ≤
         (K : ℝ≥0∞) * edist p q) :
     leastSpanningArea g γ₁ ≤ leastSpanningArea g γ₀ + geodesicAnnulusArea g γ₀.val.val γ₁.val.val := by
-  apply le_of_forall_pos_le_add
-  intro ε hε
-  obtain ⟨u, hu, huarea⟩ := exists_spanningDisk_area_lt g γ₀ hε
-  obtain ⟨v, hv, hvarea⟩ := exists_competitor_attach_geodesicAnnulus g hH hu
-  have hle := leastSpanningArea_le_competitor g γ₁ hv
-  linarith
-
-
+  rw [← one_mul (leastSpanningArea g γ₀)]
+  apply le_mul_leastSpanningArea_add (spanningDiskAreas_nonempty g γ₀) zero_le_one
+  intro u
+  obtain ⟨v, hv, hvarea⟩ := exists_competitor_attach_geodesicAnnulus g hH u.mem
+  rw [one_mul]
+  exact (leastSpanningArea_le_competitor g γ₁ hv).trans_eq hvarea
 
 theorem exists_leastSpanningArea_annulus_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) :
     ∃ ρ C : ℝ≥0, 0 < ρ ∧ 0 < C ∧ ∀ γ₀ γ₁ : lipschitzContractibleLoop g,

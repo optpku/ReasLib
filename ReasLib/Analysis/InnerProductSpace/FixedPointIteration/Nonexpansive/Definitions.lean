@@ -2,6 +2,7 @@
 Copyright (c) 2025 Yifan Bai. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, fixed-point-iterations-in-lean, Yifan Bai
+Source: https://github.com/TTony2019/fixed-point-iterations-in-lean
 -/
 import Mathlib.Topology.EMetricSpace.Lipschitz
 import Mathlib.Topology.MetricSpace.Lipschitz

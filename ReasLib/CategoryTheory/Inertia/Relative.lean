@@ -4,23 +4,28 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/CategoryTheory/Inertia.lean
+-/
+
 module
 
-import Mathlib.CategoryTheory.InducedCategory
 public import Mathlib.CategoryTheory.Equivalence
+public import Mathlib.CategoryTheory.InducedCategory
 public import ReasLib.CategoryTheory.Inertia.Category
 import Mathlib.Tactic.CrossRefAttribute
 
-@[expose] public section
+/-! # Relative inertia
 
-/-!
-# Relative inertia
-
-For a functor `F : S ⥤ S'`, `RelativeInertia F` is the subcategory of `Inertia S`
-whose chosen automorphism maps to the identity under `F`.
+For `F : S ⥤ S'`, the relative inertia is the full subcategory of `Inertia S` on the objects
+whose chosen automorphism maps to the identity. In particular, setting `F` equal to a projection
+to the base gives inertia over that base.
 -/
 
-open CategoryTheory
+@[expose] public section
 
 universe uC vC uS vS uS' vS'
 
@@ -30,37 +35,9 @@ variable {C : Type uC} [Category.{vC} C]
 variable {S : Type uS} [Category.{vS} S]
 variable {S' : Type uS'} [Category.{vS'} S']
 
-/- Axiom audit: `#print axioms` on `RelativeInertia.toInertiaFunctor`,
-`RelativeInertia.identitySection.obj`, `RelativeInertia.identitySection.map`, and
-`RelativeInertia.map` reports `sorryAx` only through Prop-valued intertwining, category, functor,
-and kernel laws; no non-Prop witness is supplied by `sorry`. -/
-
-/- `RelativeInertia F` is the full subcategory of `Inertia S` cut out by the kernel condition
-`F.mapAut X.obj X.aut = 1`. The kernel subtype has named projections `.obj` and `.aut`,
-while its category is induced from the generic inertia category below;
-there is no second implementation of intertwiners or category laws.
-
-The later `BasedCategory.PseudoPullback` constructions are semantic models in `Cat/C`, not the
-definition of relative inertia. Source, target, and base categories therefore retain independent
-object and morphism universes until those explicit pseudo-pullback specializations.
-
-The defining square for a morphism is
-
-```
-             φ
-  x ─────────────────▶ y
-  │                     │
- α│                     │β
-  ▼                     ▼
-  x ─────────────────▶ y
-             φ
-```
-
-with equation `α.hom ≫ φ = φ ≫ β.hom`. -/
-
 /-- An object of the relative inertia of `F : S ⥤ S'` is an inertia object whose automorphism
 maps to the neutral automorphism under `F`. -/
-@[stacks 034I "abstract relative inertia category"]
+@[stacks 034I]
 def RelativeInertia (F : S ⥤ S') :=
   { X : Inertia S // F.mapAut X.obj X.aut = 1 }
 
@@ -86,14 +63,23 @@ theorem RelativeInertia.mapAut_eq_one {F : S ⥤ S'} (X : RelativeInertia F) :
 attribute [stacks 034I "relative inertia underlying inertia field"] RelativeInertia.toInertia
 attribute [stacks 034I "relative inertia kernel field"] RelativeInertia.mapAut_eq_one
 
-/- Proof strategy: apply congruence to the `Iso.hom` projection of `X.mapAut_eq_one`, then unfold
-`Functor.mapAut` and the neutral element of `Aut`. -/
+namespace RelativeInertia
+
+variable {F : S ⥤ S'}
+
+/-- The chosen automorphism maps to the identity. -/
+@[simp] theorem mapAut_hom (X : RelativeInertia F) :
+    F.map X.aut.asIso.hom = 𝟙 (F.obj X.obj) :=
+  congrArg (fun a : Aut (F.obj X.obj) => a.asIso.hom) X.mapAut_eq_one
+
+/-- The inverse of the chosen automorphism also maps to the identity. -/
+@[simp] theorem mapAut_inv (X : RelativeInertia F) :
+    F.map X.aut.asIso.inv = 𝟙 (F.obj X.obj) :=
+  congrArg (fun a : Aut (F.obj X.obj) => a.asIso.inv) X.mapAut_eq_one
+
+end RelativeInertia
 
 variable (F : S ⥤ S')
-section
-
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-- The relative-inertia category is the full category induced from `Inertia S` by forgetting the
 kernel proof. -/
@@ -141,43 +127,27 @@ def RelativeInertia.forget : RelativeInertia F ⥤ S :=
 def RelativeInertia.projection (p : S ⥤ C) : RelativeInertia F ⥤ C :=
   RelativeInertia.forget F ⋙ p
 
-/- Proof strategy: use the monoid-homomorphism law `map_one`. -/
+namespace RelativeInertia
 
-/- Proof strategy: apply `RelativeInertia.hom_ext`; both underlying arrows are identities. -/
+variable {F : S ⥤ S'} {X Y Z : RelativeInertia F}
 
-/- Proof strategy: apply `RelativeInertia.hom_ext`; the underlying arrows agree definitionally. -/
+/-- The underlying arrow intertwines the two automorphisms. -/
+@[reassoc] theorem hom.naturality (f : X ⟶ Y) :
+    X.aut.asIso.hom ≫ hom f = hom f ≫ Y.aut.asIso.hom :=
+  Inertia.hom.naturality f.hom
 
-/- Proof strategy: apply functor extensionality; both object and morphism maps are identities. -/
+@[ext] theorem hom_ext {f g : X ⟶ Y} (h : hom f = hom g) : f = g :=
+  InducedCategory.hom_ext (Inertia.hom_ext _ _ h)
 
-/- Proof strategy: unfold `RelativeInertia.identitySection`. -/
+@[simp] theorem hom_id (X : RelativeInertia F) : hom (𝟙 X) = 𝟙 X.obj := rfl
 
-namespace RelativeInertia.forget
+@[simp] theorem hom_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
+    hom (f ≫ g) = hom f ≫ hom g := rfl
 
-/- Proof strategy: use `RelativeInertia.identitySection F` as a quasi-inverse. Faithfulness of
-`F` identifies every selected kernel automorphism with the identity, giving the remaining
-objectwise isomorphism. -/
+@[simp] theorem forget_obj (X : RelativeInertia F) : (forget F).obj X = X.obj := rfl
 
-end RelativeInertia.forget
+@[simp] theorem forget_map (f : X ⟶ Y) : (forget F).map f = hom f := rfl
 
-/- Proof strategy: apply `Aut.ext`, use naturality of `τ` on `X.aut.asIso.hom`, and finish with the
-hom-level bridge `X.mapAut_hom`. -/
-
-/- Proof strategy: apply `RelativeInertia.hom_ext` and use `G.map_id`. -/
-
-/- Proof strategy: apply `RelativeInertia.hom_ext` and use `G.map_comp`. -/
-
-end
-
-/- Proof strategy: unfold the object component of `RelativeInertia.map`. -/
-
-/- Proof strategy: unfold the object component of `RelativeInertia.map`. -/
-
-/- Proof strategy: unfold the morphism component of `RelativeInertia.map`. -/
-
-variable (p : S ⥤ C)
-variable {p}
-variable (p' : S' ⥤ C)
-
-/- Proof strategy: apply `p'.map` to `X.mapAut_hom` and transport across `comm`. -/
+end RelativeInertia
 
 end CategoryTheory

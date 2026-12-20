@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Grid
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Residual.Window
@@ -386,58 +392,6 @@ theorem ricciOrderZeroBaseCoeff_perOrder_l2_topOrderSeparated
           (by have := hcbg_nn i; have := hKcCr_nn i; have := hKcCu_nn i; linarith)
           (hKI_nn i)
       nlinarith
-
-section TopOrderSeparatedKoszulExport
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise_le
-    (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
-    (htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w)
-    (i : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i) x
-        ((iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁)).toSection x) ≤
-      10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T).toSection x) :=
-  riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise (I := I) (M := M) g₀ g₁ T htie i x
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem koszul_l2_succ
-    (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
-    (n : ℕ) :
-    ‖iteratedCovGrad (I := I) g₀ 0 3 n (koszulCovecCc (I := I) g₀ T)‖ ^ 2 ≤
-      10 * ‖iteratedCovGrad (I := I) g₀ 0 2 (n + 1) T‖ ^ 2 := by
-  have hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
-          ((iteratedCovGrad (I := I) g₀ 0 3 n
-            (koszulCovecCc (I := I) g₀ T)).toSection x) ≤
-        10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (n + 1)) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (n + 1) T).toSection x) := by
-    intro x
-    exact riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_pointwise
-      (I := I) (M := M) g₀ T n x
-  have hF_int : MeasureTheory.Integrable
-      (fun x => 10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (n + 1)) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (n + 1) T).toSection x))
-      (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
-    (integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g₀ 0 (2 + (n + 1))
-      (iteratedCovGrad (I := I) g₀ 0 2 (n + 1) T)).const_mul _
-  have key := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-    (I := I) (M := M) g₀ 0 (3 + n)
-    (iteratedCovGrad (I := I) g₀ 0 3 n (koszulCovecCc (I := I) g₀ T))
-    (fun x => 10 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (n + 1)) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 (n + 1) T).toSection x))
-    hF_int hpt
-  refine key.trans ?_
-  rw [MeasureTheory.integral_const_mul]
-  rw [← tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-    (I := I) (M := M) g₀ 0 (2 + (n + 1))
-    (iteratedCovGrad (I := I) g₀ 0 2 (n + 1) T)]
-  rw [← SmoothCcTensor.norm_def]
-
-end TopOrderSeparatedKoszulExport
 
 end TopOrderSeparatedResidualIntegrator
 

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Normed.ContinuousMultilinearMap
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
@@ -42,7 +49,7 @@ def ipTracePerm : Equiv.Perm (Fin 3) := Equiv.swap 1 2
 noncomputable def ipLowCoeff (g : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 3 1 :=
   reindexCoefficientInputSlots (I := I) (M := M) g 3 1
-    (cometricDoubleTraceField (I := I) g 1) ipTracePerm
+    (pureTrace g g 1) ipTracePerm
 
 noncomputable def ipLowCc (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g 0 1) :
     SmoothCcTensor g 2 1 :=
@@ -191,7 +198,7 @@ private lemma ipjb_slotExt2_toModel (g : SmoothRiemannianMetric I M)
         (slotExtend (I := I) (M := M) g 1 2
           (slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A) ![u0, u1, u2] =
       Tensor0SSpace.toModel
-        (slotExtendFib (I := I) (M := M) 1 2 x
+        (DifferentialGeometry.Analysis.Spectral.slotExtendPointwise (I := I) (M := M) 1 2 x
           (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
             (slotExtend (I := I) (M := M) g 0 1 om).toSection x) A)
         (Fin.cons u0 ![u1, u2]) := rfl
@@ -205,7 +212,7 @@ private lemma ipjb_slotExt2_toModel (g : SmoothRiemannianMetric I M)
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x A
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm u0))) ![u1, u2] =
       Tensor0SSpace.toModel
-        (slotExtendFib (I := I) (M := M) 0 1 x
+        (DifferentialGeometry.Analysis.Spectral.slotExtendPointwise (I := I) (M := M) 0 1 x
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from om.toSection x)
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x A
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm u0)))
@@ -230,39 +237,6 @@ private lemma ipjb_slotExt2_toModel (g : SmoothRiemannianMetric I M)
   rw [hc, ContinuousLinearMap.map_smul, Tensor0SSpace.toModel_smul,
     smul_apply, smul_eq_mul]
   rw [unitModel]
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma ipjb_cons_sum_smul {n : ℕ}
-    (Zm : Tensor0SModel (n + 1) ℝ E) (d : ℕ) (t : Fin d → ℝ)
-    (u : Fin d → E) (rest : Fin n → E) :
-    Zm (Fin.cons (∑ c, t c • u c) rest) =
-      ∑ c, t c * Zm (Fin.cons (u c) rest) := by
-  classical
-  have h1 : ∀ v : E, (Fin.cons v rest : Fin (n + 1) → E) =
-      Function.update (Fin.cons (0 : E) rest) 0 v := by
-    intro v
-    rw [Fin.update_cons_zero]
-  have hgen : ∀ ss : Finset (Fin d),
-      Zm (Function.update (Fin.cons (0 : E) rest) 0 (∑ c ∈ ss, t c • u c)) =
-        ∑ c ∈ ss, t c * Zm (Function.update (Fin.cons (0 : E) rest) 0 (u c)) := by
-    intro ss
-    induction ss using Finset.induction_on with
-    | empty =>
-        rw [Finset.sum_empty, Finset.sum_empty]
-        rw [show (0 : E) = ((0 : ℝ) • (0 : E)) from (zero_smul ℝ (0 : E)).symm]
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [zero_smul]
-    | @insert a ss ha ih =>
-        rw [Finset.sum_insert ha, Finset.sum_insert ha]
-        rw [ContinuousMultilinearMap.map_update_add]
-        rw [ih]
-        congr 1
-        rw [ContinuousMultilinearMap.map_update_smul]
-        rw [smul_eq_mul]
-  have h2 := hgen Finset.univ
-  rw [h1, h2]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [← h1 (u c)]
 
 end Eval
 
@@ -299,7 +273,7 @@ theorem ipLowCc_toSec_ip (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g
       (ipLowCc (I := I) (M := M) g om).toSection x) A) =
       reindexCoefficientInputSlotsFiber (I := I) 3 1 ipTracePerm x
         (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (cometricDoubleTraceField (I := I) g 1).toSection x)
+          (pureTrace g g 1).toSection x)
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 3 I x from
           (slotExtend (I := I) (M := M) g 1 2
             (slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A) from rfl]
@@ -309,9 +283,9 @@ theorem ipLowCc_toSec_ip (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g
         (slotExtend (I := I) (M := M) g 0 1 om)).toSection x) A with hS_def
   rw [reindexCoefficientInputSlotsFiber_apply (I := I) 3 1 ipTracePerm x
     (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x from
-      (cometricDoubleTraceField (I := I) g 1).toSection x) S]
+      (pureTrace g g 1).toSection x) S]
   rw [show ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x from
-      (cometricDoubleTraceField (I := I) g 1).toSection x)
+      (pureTrace g g 1).toSection x)
         (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
           (ContinuousMultilinearMap.domDomCongr ipTracePerm
             (Tensor0SSpace.toModel S)))) =
@@ -319,7 +293,7 @@ theorem ipLowCc_toSec_ip (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g
         (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
           (ContinuousMultilinearMap.domDomCongr ipTracePerm
             (Tensor0SSpace.toModel S))) from by
-    rw [cometricDoubleTraceField_toSection]]
+    rw [pureTrace_toSection]]
   rw [ipjb_trace_center (I := I) (M := M) g x _ m]
   have hterm : ∀ c : Fin (Module.finrank ℝ E),
       Tensor0SSpace.toModel
@@ -397,8 +371,7 @@ theorem ipLowCc_toSec_ip (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g
             tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g x c x))
           (fun k => m k)) from by rw [← hVexp]]
-  exact (ipjb_cons_sum_smul (Tensor0SSpace.toModel A)
-    (Module.finrank ℝ E)
+  exact ((Tensor0SSpace.toModel A).map_cons_sum_smul Finset.univ
     (fun c => g.inner x V (smoothOrthoFrame (I := I) g x c x))
     (fun c => tangentSpaceModelContinuousLinearEquiv (I := I) x
       (smoothOrthoFrame (I := I) g x c x))
@@ -418,12 +391,12 @@ omit [SigmaCompactSpace M] in
 private lemma ipjb_riemannianFiberNormSq_trace_succ (g : SmoothRiemannianMetric I M) (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 3 (1 + (i + 1)) x
         ((iteratedCovGrad (I := I) g 3 1 (i + 1)
-          (cometricDoubleTraceField (I := I) g 1)).toSection x) = 0 := by
+          (pureTrace g g 1)).toSection x) = 0 := by
   rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g 3 1 i
-    (cometricDoubleTraceField (I := I) g 1) x]
-  rw [show covGrad (I := I) (M := M) g 3 1 (cometricDoubleTraceField (I := I) g 1) =
+    (pureTrace g g 1) x]
+  rw [show covGrad (I := I) (M := M) g 3 1 (pureTrace g g 1) =
       (0 : SmoothCcTensor g 3 2) from
-    cometricDoubleTraceField_covGrad_eq_zero (I := I) g 1]
+    pureTrace_self_covGrad_eq_zero g 1]
   rw [ipjb_iteratedCovGrad_zero (I := I) (M := M) g 3 2 i]
   rw [show ((0 : SmoothCcTensor g 3 (2 + i)).toSection x) =
       (0 : TensorRSSpace 3 (2 + i) I x) from rfl]
@@ -440,30 +413,30 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ipLow_le (g : SmoothRiemannianMetr
               ((iteratedCovGrad (I := I) g 0 1 m om).toSection x) := by
   classical
   obtain ⟨NC, hNC_nn, hNC⟩ := exists_bound_riemannianFiberNormSq_smoothCcTensor
-    (I := I) (M := M) g 3 1 (cometricDoubleTraceField (I := I) g 1)
+    (I := I) (M := M) g 3 1 (pureTrace g g 1)
   set n : ℝ := (Module.finrank ℝ E : ℝ) with hn_def
   have hn_nn : 0 ≤ n := by rw [hn_def]; positivity
-  refine ⟨fun l => operatorFieldApplicationGdiag (E := E) l * NC * (n * n), fun l =>
-    mul_nonneg (mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) l) hNC_nn)
+  refine ⟨fun l => diagonalGridGrowthFactor (E := E) l * NC * (n * n), fun l =>
+    mul_nonneg (mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) l) hNC_nn)
       (mul_nonneg hn_nn hn_nn), ?_⟩
   intro om l x
   set Carm : SmoothCcTensor g 3 1 :=
     reindexCoefficientInputSlots (I := I) (M := M) g 3 1
-      (cometricDoubleTraceField (I := I) g 1) ipTracePerm with hCarm_def
+      (pureTrace g g 1) ipTracePerm with hCarm_def
   set P : SmoothCcTensor g 2 3 :=
     slotExtend (I := I) (M := M) g 1 2 (slotExtend (I := I) (M := M) g 0 1 om) with hP_def
-  have hgrid := riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
+  have hgrid := riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
     (I := I) (M := M) g l 2 3 1 Carm P x
   have hCarm_jets : ∀ i : ℕ,
       riemannianFiberNormSq (I := I) (M := M) g 3 (1 + i) x
           ((iteratedCovGrad (I := I) g 3 1 i Carm).toSection x) =
         riemannianFiberNormSq (I := I) (M := M) g 3 (1 + i) x
           ((iteratedCovGrad (I := I) g 3 1 i
-            (cometricDoubleTraceField (I := I) g 1)).toSection x) := by
+            (pureTrace g g 1)).toSection x) := by
     intro i
     rw [hCarm_def]
     exact riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g 3 1
-      (cometricDoubleTraceField (I := I) g 1) ipTracePerm i x
+      (pureTrace g g 1) ipTracePerm i x
   have hP_jets : ∀ m : ℕ,
       riemannianFiberNormSq (I := I) (M := M) g 2 (3 + m) x
           ((iteratedCovGrad (I := I) g 2 3 m P).toSection x) ≤
@@ -492,7 +465,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ipLow_le (g : SmoothRiemannianMetr
     · rw [hCarm_jets 0]
       have h0 : riemannianFiberNormSq (I := I) (M := M) g 3 (1 + 0) x
           ((iteratedCovGrad (I := I) g 3 1 0
-            (cometricDoubleTraceField (I := I) g 1)).toSection x) ≤ NC := hNC x
+            (pureTrace g g 1)).toSection x) ≤ NC := hNC x
       have hsum_nn : 0 ≤ ∑ m ∈ Finset.range (l + 1 - 0), Pj m :=
         Finset.sum_nonneg (fun m _ => hPj_nn m)
       refine le_trans (mul_le_mul_of_nonneg_right h0 hsum_nn) ?_
@@ -511,16 +484,16 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ipLow_le (g : SmoothRiemannianMetr
   calc riemannianFiberNormSq (I := I) (M := M) g 2 (1 + l) x
         ((iteratedCovGrad (I := I) g 2 1 l
           (ipLowCc (I := I) (M := M) g om)).toSection x)
-      ≤ operatorFieldApplicationGdiag (E := E) l * ∑ i ∈ Finset.range (l + 1),
+      ≤ diagonalGridGrowthFactor (E := E) l * ∑ i ∈ Finset.range (l + 1),
           riemannianFiberNormSq (I := I) (M := M) g 3 (1 + i) x
               ((iteratedCovGrad (I := I) g 3 1 i Carm).toSection x) *
             ∑ m ∈ Finset.range (l + 1 - i), Pj m := hgrid
-    _ ≤ operatorFieldApplicationGdiag (E := E) l * (NC * ∑ m ∈ Finset.range (l + 1), Pj m) :=
-        mul_le_mul_of_nonneg_left hsingle (operatorFieldApplicationGdiag_nonneg (E := E) l)
-    _ ≤ operatorFieldApplicationGdiag (E := E) l * (NC * ((n * n) * ∑ m ∈ Finset.range (l + 1), Wj m)) := by
-        refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) l)
+    _ ≤ diagonalGridGrowthFactor (E := E) l * (NC * ∑ m ∈ Finset.range (l + 1), Pj m) :=
+        mul_le_mul_of_nonneg_left hsingle (diagonalGridGrowthFactor_nonneg (E := E) l)
+    _ ≤ diagonalGridGrowthFactor (E := E) l * (NC * ((n * n) * ∑ m ∈ Finset.range (l + 1), Wj m)) := by
+        refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) l)
         exact mul_le_mul_of_nonneg_left hPsum hNC_nn
-    _ = operatorFieldApplicationGdiag (E := E) l * NC * (n * n) * ∑ m ∈ Finset.range (l + 1), Wj m := by
+    _ = diagonalGridGrowthFactor (E := E) l * NC * (n * n) * ∑ m ∈ Finset.range (l + 1), Wj m := by
         ring
 
 theorem norm_iteratedCovGrad_ipLow_le (g : SmoothRiemannianMetric I M) :

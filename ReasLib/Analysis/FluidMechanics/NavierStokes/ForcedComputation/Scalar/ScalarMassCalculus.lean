@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Scalar/ScalarMassCalculus.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.TorusScalarInput
 
@@ -24,7 +28,8 @@ theorem scalarLaplacian_integral_zero {g : Plane → ℝ} (hg : ContDiff ℝ ∞
   rw [integral_finsetSum]
   · apply Finset.sum_eq_zero
     intro j _
-    exact integral_planar_periodic_derivative (spatialD_smooth j hg) (spatialD_periodic hg hp j) j
+    exact (spatialD_periodic hg hp j).integral_fderiv_eq_zero
+      ((spatialD_smooth j hg).of_le (by simp)) j
   · intro j _
     exact (spatialD_smooth j (spatialD_smooth j hg)).continuous.integrableOn_Icc
 
@@ -60,8 +65,9 @@ theorem divergence_periodic_integral_zero {a : Plane → Plane}
   rw [integral_finsetSum]
   · apply Finset.sum_eq_zero
     intro j _
-    exact integral_planar_periodic_derivative ((contDiff_apply ℝ (fun _ => ℝ) j).comp ha)
-      (fun x n => congrFun (hp x n) j) j
+    exact PlanePeriodic.integral_fderiv_eq_zero (g := fun x => a x j)
+      (fun x n => congrFun (hp x n) j)
+      (((contDiff_apply ℝ (fun _ => ℝ) j).comp ha).of_le (by simp)) j
   · intro j _
     exact (spatialD_smooth j ((contDiff_apply ℝ (fun _ => ℝ) j).comp ha)).continuous.integrableOn_Icc
 

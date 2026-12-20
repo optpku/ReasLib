@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import Mathlib.MeasureTheory.Integral.Bochner.Set
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 import Mathlib.MeasureTheory.Function.Jacobian
@@ -504,18 +511,20 @@ lemma extChartAt_image_isOpen_of_open_subset_source_of_boundaryless
   exact I.toHomeomorph.isOpenMap _ hchart_image
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
+lemma extChartAt_image_measurableSet_of_subset_source (x₀ : M)
+    {U : Set M} (hU : MeasurableSet U) (hs : U ⊆ (chartAt H x₀).source) :
+    MeasurableSet ((extChartAt I x₀) '' U) := by
+  have hs' : U ⊆ (extChartAt I x₀).source := by
+    rwa [extChartAt_source_eq_chartAt_source]
+  rw [(extChartAt I x₀).image_eq_target_inter_inv_preimage hs', ← Subtype.image_preimage_coe]
+  exact (measurableSet_extChartAt_target (I := I) x₀).subtype_image
+    ((continuousOn_extChartAt_symm (I := I) x₀).domRestrict.measurable hU)
+
+omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 lemma extChartAt_image_measurableSet_of_open_subset_source (x₀ : M)
     {U : Set M} (hUopen : IsOpen U) (hUsub : U ⊆ (chartAt H x₀).source) :
     MeasurableSet ((extChartAt I x₀) '' U) := by
-  have hchart_image : IsOpen ((chartAt H x₀) '' U) :=
-    (chartAt H x₀).isOpen_image_of_subset_source hUopen hUsub
-  have himg_eq : (extChartAt I x₀) '' U = I '' ((chartAt H x₀) '' U) := by
-    rw [extChartAt]
-    simp only [OpenPartialHomeomorph.extend_coe]
-    rw [image_comp]
-  rw [himg_eq]
-  exact I.isClosedEmbedding.measurableEmbedding.measurableSet_image.mpr
-    hchart_image.measurableSet
+  exact extChartAt_image_measurableSet_of_subset_source x₀ hUopen.measurableSet hUsub
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 lemma extChartAt_image_measurableSet_of_overlap (x₀ x₁ : M) :
@@ -589,6 +598,26 @@ lemma extChartAt_transition_hasFDerivWithinAt_on_overlap_image
   exact hfull.mono himage_sub
 
 omit [IsManifold I ∞ M] in
+lemma setLIntegral_target_eq_setLIntegral_image_of_measurableSet
+    (x₀ : M)
+    {U : Set M} (hU : MeasurableSet U) (hUsub : U ⊆ (chartAt H x₀).source)
+    (h : E → ℝ≥0∞) :
+    ∫⁻ y in (extChartAt I x₀).target,
+        (U.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I x₀).symm y)) * h y
+            ∂(modelHaar (E := E)) =
+      ∫⁻ y in (extChartAt I x₀) '' U, h y ∂(modelHaar (E := E)) := by
+  have hs : U ⊆ (extChartAt I x₀).source := by rwa [extChartAt_source_eq_chartAt_source]
+  have hi := (extChartAt I x₀).image_eq_target_inter_inv_preimage hs
+  have hm := extChartAt_image_measurableSet_of_subset_source (I := I) x₀ hU hUsub
+  have hsub : (extChartAt I x₀) '' U ⊆ (extChartAt I x₀).target := by
+    rw [hi]
+    exact inter_subset_left
+  rw [← Set.inter_eq_self_of_subset_left hsub, ← setLIntegral_indicator hm]
+  refine setLIntegral_congr_fun (measurableSet_extChartAt_target (I := I) x₀) fun y hy => ?_
+  by_cases hmem : (extChartAt I x₀).symm y ∈ U <;>
+    simp only [hi, indicator, mem_inter_iff, mem_preimage, hy, true_and, hmem, ↓reduceIte, one_mul, zero_mul]
+
+omit [IsManifold I ∞ M] in
 lemma setLIntegral_target_eq_setLIntegral_image
     (x₀ : M)
     {U : Set M} (hUopen : IsOpen U) (hUsub : U ⊆ (chartAt H x₀).source)
@@ -597,61 +626,42 @@ lemma setLIntegral_target_eq_setLIntegral_image
         (U.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I x₀).symm y)) * h y
             ∂(modelHaar (E := E)) =
       ∫⁻ y in (extChartAt I x₀) '' U, h y ∂(modelHaar (E := E)) := by
-  have hUsub' : U ⊆ (extChartAt I x₀).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hUsub
-  have himg :
-      (extChartAt I x₀) '' U =
-        (extChartAt I x₀).target ∩ (extChartAt I x₀).symm ⁻¹' U :=
-    (extChartAt I x₀).image_eq_target_inter_inv_preimage hUsub'
-  have hptwise : ∀ y ∈ (extChartAt I x₀).target,
-      U.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I x₀).symm y) * h y =
-        ((extChartAt I x₀) '' U).indicator h y := by
-    intro y hy
-    by_cases hy' : (extChartAt I x₀).symm y ∈ U
-    · have hy_image : y ∈ (extChartAt I x₀) '' U := by
-        rw [himg]; exact ⟨hy, hy'⟩
-      rw [Set.indicator_of_mem hy', Set.indicator_of_mem hy_image, one_mul]
-    · have hy_nimg : y ∉ (extChartAt I x₀) '' U := by
-        rw [himg]; exact fun h => hy' h.2
-      rw [Set.indicator_of_notMem hy', Set.indicator_of_notMem hy_nimg, zero_mul]
-  have htarget_meas : MeasurableSet (extChartAt I x₀).target :=
-    measurableSet_extChartAt_target (I := I) x₀
-  rw [MeasureTheory.setLIntegral_congr_fun htarget_meas hptwise]
-  have hV_meas : MeasurableSet ((extChartAt I x₀) '' U) :=
-    extChartAt_image_measurableSet_of_open_subset_source (I := I) x₀
-      hUopen hUsub
-  rw [MeasureTheory.setLIntegral_indicator hV_meas]
-  rw [show ((extChartAt I x₀) '' U) ∩ (extChartAt I x₀).target =
-        (extChartAt I x₀) '' U from by
-    rw [himg]; ext y; constructor
-    · rintro ⟨⟨hy_t, hy_u⟩, _⟩; exact ⟨hy_t, hy_u⟩
-    · rintro ⟨hy_t, hy_u⟩; exact ⟨⟨hy_t, hy_u⟩, hy_t⟩]
+  exact setLIntegral_target_eq_setLIntegral_image_of_measurableSet x₀ hUopen.measurableSet hUsub h
 
-lemma chartLocalMeasure_lintegral_U_eq_setLIntegral_image
+lemma chartLocalMeasure_lintegral_U_eq_setLIntegral_image_of_measurableSet
     (g : SmoothRiemannianMetric I M) (x₀ : M)
-    {U : Set M} (hUopen : IsOpen U) (hUsub : U ⊆ (chartAt H x₀).source)
+    {U : Set M} (hUsub : U ⊆ (chartAt H x₀).source)
     {F : M → ℝ≥0∞} (hF : Measurable F)
     (hUmeas : MeasurableSet U) :
     ∫⁻ x in U, F x ∂(chartLocalMeasure (I := I) g x₀) =
       ∫⁻ y in (extChartAt I x₀) '' U,
         ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y)) *
           F ((extChartAt I x₀).symm y) ∂ (modelHaar (E := E)) := by
-  rw [chartLocalMeasure_setLintegral_indicator (I := I) g x₀ hUmeas hF]
-  have hpt : ∀ y : E,
-      ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y)) *
-          U.indicator F ((extChartAt I x₀).symm y) =
-        (U.indicator (fun _ => (1 : ℝ≥0∞)) ((extChartAt I x₀).symm y)) *
-          (ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y)) *
-            F ((extChartAt I x₀).symm y)) := by
-    intro y
-    by_cases hy : (extChartAt I x₀).symm y ∈ U
-    · rw [Set.indicator_of_mem hy, Set.indicator_of_mem hy, one_mul]
-    · rw [Set.indicator_of_notMem hy, Set.indicator_of_notMem hy,
-        mul_zero, zero_mul]
-  conv_lhs => rw [MeasureTheory.setLIntegral_congr_fun
-    (measurableSet_extChartAt_target (I := I) x₀)
-    (fun y _ => hpt y)]
-  exact setLIntegral_target_eq_setLIntegral_image (I := I) (E := E) x₀ hUopen hUsub _
+  rw [chartLocalMeasure_setLintegral_indicator g x₀ hUmeas hF,
+    ← setLIntegral_target_eq_setLIntegral_image_of_measurableSet x₀ hUmeas hUsub]
+  refine lintegral_congr fun y => ?_
+  by_cases hmem : (extChartAt I x₀).symm y ∈ U <;> simp only [indicator, hmem, ↓reduceIte, one_mul, mul_zero, zero_mul]
+
+@[deprecated_arg hUopen _hUopen (since := "2026-12-15")]
+theorem chartLocalMeasure_lintegral_U_eq_setLIntegral_image
+    (g : SmoothRiemannianMetric I M) (x₀ : M)
+    {U : Set M} (_hUopen : IsOpen U) (hUsub : U ⊆ (chartAt H x₀).source)
+    {F : M → ℝ≥0∞} (hF : Measurable F)
+    (hUmeas : MeasurableSet U) :
+    ∫⁻ x in U, F x ∂(chartLocalMeasure (I := I) g x₀) =
+      ∫⁻ y in (extChartAt I x₀) '' U,
+        ENNReal.ofReal (chartDensity g x₀ ((extChartAt I x₀).symm y)) *
+          F ((extChartAt I x₀).symm y) ∂ (modelHaar (E := E)) := by
+  exact chartLocalMeasure_lintegral_U_eq_setLIntegral_image_of_measurableSet g x₀ hUsub hF hUmeas
+
+theorem chartLocalMeasure_apply_of_subset_source
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {U : Set M} (hU : MeasurableSet U) (hs : U ⊆ (chartAt H α).source) :
+    chartLocalMeasure g α U = ∫⁻ y in (extChartAt I α) '' U,
+      ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y)) ∂modelHaar (E := E) := by
+  simpa only [setLIntegral_const, one_mul, mul_one] using
+    chartLocalMeasure_lintegral_U_eq_setLIntegral_image_of_measurableSet g α hs
+      (F := fun _ => 1) measurable_const hU
 
 theorem chartLocalMeasure_lintegral_U_eq_of_overlap
     (g : SmoothRiemannianMetric I M) (x₀ x₁ : M)
@@ -750,6 +760,52 @@ theorem chartLocalMeasure_restrict_overlap_eq
         ((chartAt H x₀).source ∩ (chartAt H x₁).source) := by
   refine MeasureTheory.Measure.ext_of_lintegral _ (fun F hF => ?_)
   exact chartLocalMeasure_lintegral_U_eq_of_overlap (I := I) g x₀ x₁ hF
+
+/-- Local volume and model Haar measure have the same null sets in coordinates. -/
+theorem ae_extChartAt_symm_of_chartLocalMeasure
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {P : M → Prop} (hlocal : ∀ᵐ x ∂chartLocalMeasure g α, P x) :
+    ∀ᵐ y ∂(modelHaar (E := E)).restrict (extChartAt I α).target, P ((extChartAt I α).symm y) := by
+  have hdensity := aemeasurable_chartDensity_symm_pullback g α
+  have hsymm := (aemeasurable_extChartAt_symm_restrict_target (I := I) α).mono_ac
+    (withDensity_absolutelyContinuous _
+      (fun y : E => ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y))))
+  have hpull := Measure.tendsto_ae_map hsymm hlocal
+  have hcancel := (ae_withDensity_iff' hdensity).mp hpull
+  filter_upwards [hcancel, ae_restrict_mem (measurableSet_extChartAt_target (I := I) α)] with y hy hyt
+  apply hy
+  exact ne_of_gt (ENNReal.ofReal_pos.mpr
+    (chartDensity_pos g α (by
+      simpa only [trivializationAt_baseSet_eq_chartAt_source,
+        extChartAt_source_eq_chartAt_source] using (extChartAt I α).map_target hyt)))
+
+theorem chartLocalMeasure_apply_eq_zero_iff
+    (g : SmoothRiemannianMetric I M) (α : M) {S : Set M} (hS : MeasurableSet S) :
+    chartLocalMeasure g α S = 0 ↔
+      modelHaar (E := E) ((extChartAt I α).symm ⁻¹' S ∩ (extChartAt I α).target) = 0 := by
+  rw [← Measure.restrict_apply' (measurableSet_extChartAt_target (I := I) α)]
+  constructor
+  · intro h
+    exact measure_eq_zero_iff_ae_notMem.mpr (ae_extChartAt_symm_of_chartLocalMeasure g α
+      (measure_eq_zero_iff_ae_notMem.mp h))
+  · intro h
+    have hac := withDensity_absolutelyContinuous
+      ((modelHaar (E := E)).restrict (extChartAt I α).target)
+      (fun y : E => ENNReal.ofReal (chartDensity g α ((extChartAt I α).symm y)))
+    unfold chartLocalMeasure
+    rw [Measure.map_apply_of_aemeasurable
+      ((aemeasurable_extChartAt_symm_restrict_target (I := I) α).mono_ac hac) hS]
+    exact hac h
+
+/-- A section supported in an overlap has the same integral in either chart. -/
+theorem integral_chartLocalMeasure_eq_of_support_in_overlap
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (g : SmoothRiemannianMetric I M) (α β : M) {f : M → F}
+    (hs : ∀ x, x ∉ (chartAt H α).source ∩ (chartAt H β).source → f x = 0) :
+    ∫ x, f x ∂chartLocalMeasure g α = ∫ x, f x ∂chartLocalMeasure g β := by
+  rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hs,
+    ← setIntegral_eq_integral_of_forall_compl_eq_zero (μ := chartLocalMeasure g β) hs,
+    chartLocalMeasure_restrict_overlap_eq g α β]
 
 lemma chartLocalMeasure_lintegral_eq_of_support_in_overlap
     (g : SmoothRiemannianMetric I M) (x₀ x₁ : M)
@@ -917,6 +973,105 @@ lemma ofReal_pou_mul_expand_on_subtype
     linarith
   rw [h_inner, h_full, tsum_ofReal_pou_eq_one (I := I) ρ' x, mul_one]
 
+theorem ae_chartLocalMeasure_mem_source
+    (g : SmoothRiemannianMetric I M) (α : M) :
+    ∀ᵐ x ∂chartLocalMeasure g α, x ∈ (chartAt H α).source := by
+  have hnull := chartLocalMeasure_apply_of_disjoint_source g α
+    (chartAt H α).open_source.measurableSet.compl
+    (show Disjoint ((chartAt H α).source)ᶜ (chartAt H α).source from disjoint_compl_left)
+  simpa only [mem_compl_iff, not_not] using measure_eq_zero_iff_ae_notMem.mp hnull
+
+omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
+/-- Only the terms meeting the support of the integrand need to form a countable family.
+This covers both a compactly supported integrand and a σ-compact manifold. -/
+lemma lintegral_eq_tsum_pou (ρ : SmoothPartitionOfUnity M I M univ)
+    (μ : MeasureTheory.Measure M) {F : M → ℝ≥0∞} (hF : Measurable F)
+    (hc : Set.Countable {β : M | (Function.support (ρ β) ∩ tsupport F).Nonempty}) :
+    ∫⁻ x, F x ∂μ = ∑' β, ∫⁻ x, ENNReal.ofReal (ρ β x) * F x ∂μ := by
+  let S : Set M := {β | (Function.support (ρ β) ∩ tsupport F).Nonempty}
+  have : Countable S := hc.to_subtype
+  have hzero (β : M) (hβ : β ∉ S) (x : M) : ENNReal.ofReal (ρ β x) * F x = 0 := by
+    by_cases hx : F x = 0
+    · rw [hx, mul_zero]
+    have hz : ρ β x = 0 := by
+      by_contra hne
+      exact hβ ⟨x, hne, subset_tsupport F hx⟩
+    rw [hz, ENNReal.ofReal_zero, zero_mul]
+  have hsup : Function.support (fun β ↦ ∫⁻ x, ENNReal.ofReal (ρ β x) * F x ∂μ) ⊆ S := by
+    intro β hβ
+    by_contra hn
+    exact hβ (by simp [hzero β hn])
+  rw [tsum_subtype_eq_of_support_subset hsup]
+  rw [← lintegral_tsum (f := fun β : S ↦ fun x ↦ ENNReal.ofReal (ρ β.val x) * F x)
+    (fun β ↦ ((measurable_ofReal_pou_weight ρ β.val).mul hF).aemeasurable)]
+  apply lintegral_congr
+  intro x
+  have hs : Function.support (fun β ↦ ENNReal.ofReal (ρ β x) * F x) ⊆ S := by
+    intro β hβ
+    by_contra hn
+    exact hβ (hzero β hn x)
+  rw [← tsum_subtype_eq_of_support_subset hs, ENNReal.tsum_mul_right,
+    tsum_ofReal_pou_eq_one ρ x, one_mul]
+
+omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
+lemma countable_pou_inter_tsupport [SigmaCompactSpace M]
+    (ρ : SmoothPartitionOfUnity M I M univ) (F : M → ℝ≥0∞) :
+    Set.Countable {β : M | (Function.support (ρ β) ∩ tsupport F).Nonempty} :=
+  (countable_nonempty_support_of_pou ρ).mono fun _ h ↦ h.mono (inter_subset_left)
+
+/-- All summands of a locally supported integral can be computed in the same chart. -/
+theorem riemannianMeasure_lintegral_eq_chartLocalMeasure_of_countable
+    (g : SmoothRiemannianMetric I M) (ρ : SmoothPartitionOfUnity M I M univ)
+    (hρ : ρ.IsSubordinate (fun α : M => (chartAt H α).source)) (α : M)
+    {F : M → ℝ≥0∞} (hF : Measurable F)
+    (hc : Set.Countable {β : M | (Function.support (ρ β) ∩ tsupport F).Nonempty})
+    (hs : ∀ x, x ∉ (chartAt H α).source → F x = 0) :
+    ∫⁻ x, F x ∂riemannianMeasure g ρ = ∫⁻ x, F x ∂chartLocalMeasure g α := by
+  rw [riemannianMeasure_lintegral_eq g ρ hF,
+    lintegral_eq_tsum_pou ρ (chartLocalMeasure g α) hF hc]
+  refine tsum_congr fun β ↦ chartLocalMeasure_lintegral_eq_of_support_in_overlap g β α
+    ((measurable_ofReal_pou_weight ρ β).mul hF) ?_
+  intro x hx
+  by_cases hxβ : x ∈ (chartAt H β).source
+  · rw [hs x (fun hxα ↦ hx ⟨hxβ, hxα⟩), mul_zero]
+  · rw [image_eq_zero_of_notMem_tsupport (fun hxs ↦ hxβ (hρ β hxs)),
+      ENNReal.ofReal_zero, zero_mul]
+
+/-- The global volume is exactly the chart measure on the source of each chart. -/
+theorem riemannianVolumeMeasure_restrict_chartSource [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M) (α : M) :
+    (riemannianVolumeMeasure I M g).restrict (chartAt H α).source = chartLocalMeasure g α := by
+  refine MeasureTheory.Measure.ext_of_lintegral _ fun F hF ↦ ?_
+  have hs := (chartAt H α).open_source.measurableSet
+  rw [← lintegral_indicator hs]
+  refine (riemannianMeasure_lintegral_eq_chartLocalMeasure_of_countable g (chartAtlasPOU I M)
+    (chartAtlasPOU_isSubordinate I M) α (hF.indicator hs) (countable_pou_inter_tsupport _ _)
+    (fun x hx ↦ Set.indicator_of_notMem hx _)).trans ?_
+  rw [lintegral_indicator hs, Measure.restrict_eq_self_of_ae_mem (ae_chartLocalMeasure_mem_source g α)]
+
+theorem chartLocalMeasure_le_riemannianVolumeMeasure [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M) (α : M) :
+    chartLocalMeasure g α ≤ riemannianVolumeMeasure I M g :=
+  (riemannianVolumeMeasure_restrict_chartSource g α).symm.le.trans Measure.restrict_le_self
+
+/-- Integrals supported in one chart can be evaluated against that chart's measure. -/
+theorem integral_riemannianVolumeMeasure_eq_chartLocalMeasure_of_support
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M) (α : M) {f : M → F}
+    (hs : ∀ x, x ∉ (chartAt H α).source → f x = 0) :
+    ∫ x, f x ∂riemannianVolumeMeasure I M g = ∫ x, f x ∂chartLocalMeasure g α := by
+  rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hs,
+    riemannianVolumeMeasure_restrict_chartSource g α]
+
+theorem integrable_riemannianVolumeMeasure_iff_of_support
+    {F : Type*} [NormedAddCommGroup F] [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M) (α : M) {f : M → F}
+    (hs : ∀ x, x ∉ (chartAt H α).source → f x = 0) :
+    Integrable f (riemannianVolumeMeasure I M g) ↔ Integrable f (chartLocalMeasure g α) := by
+  rw [← riemannianVolumeMeasure_restrict_chartSource g α]
+  exact ⟨fun hf ↦ hf.integrableOn,
+    fun hf ↦ IntegrableOn.integrable_of_forall_notMem_eq_zero hf hs⟩
+
 theorem riemannianMeasure_eq_of_pou_independent
     [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -924,88 +1079,16 @@ theorem riemannianMeasure_eq_of_pou_independent
     (hρ : ρ.IsSubordinate (fun α : M => (chartAt H α).source))
     (hρ' : ρ'.IsSubordinate (fun α : M => (chartAt H α).source)) :
     riemannianMeasure (I := I) g ρ = riemannianMeasure (I := I) g ρ' := by
-  classical
-  refine MeasureTheory.Measure.ext_of_lintegral _ (fun F hF => ?_)
-  rw [riemannianMeasure_lintegral_eq (I := I) g ρ hF]
-  rw [riemannianMeasure_lintegral_eq (I := I) g ρ' hF]
-  set Tρ : Set M := {α : M | (Function.support (ρ α)).Nonempty}
-  set Tρ' : Set M := {β : M | (Function.support (ρ' β)).Nonempty}
-  have hCρ : Countable Tρ :=
-    (countable_nonempty_support_of_pou (I := I) ρ).to_subtype
-  have hCρ' : Countable Tρ' :=
-    (countable_nonempty_support_of_pou (I := I) ρ').to_subtype
-  rw [tsum_integral_pou_eq_subtype (I := I) ρ (chartLocalMeasure (I := I) g) F]
-  rw [tsum_integral_pou_eq_subtype (I := I) ρ' (chartLocalMeasure (I := I) g) F]
-  have hLHS :
-      (∑' α : Tρ, ∫⁻ x, ENNReal.ofReal (ρ α.val x) * F x
-          ∂(chartLocalMeasure (I := I) g α.val)) =
-        ∑' α : Tρ, ∑' β : Tρ', ∫⁻ x,
-          ENNReal.ofReal (ρ α.val x) * ENNReal.ofReal (ρ' β.val x) * F x
-            ∂(chartLocalMeasure (I := I) g α.val) := by
-    refine tsum_congr (fun α => ?_)
-    have hpt : (fun x : M => ENNReal.ofReal (ρ α.val x) * F x)
-        = fun x => ∑' β : Tρ',
-            ENNReal.ofReal (ρ α.val x) * ENNReal.ofReal (ρ' β.val x) * F x := by
-      funext x
-      exact ofReal_pou_mul_expand_on_subtype (I := I) ρ ρ' α.val F x
-    rw [hpt]
-    refine MeasureTheory.lintegral_tsum (fun β => ?_)
-    refine (((ENNReal.measurable_ofReal.comp
-      (ρ α.val).contMDiff.continuous.measurable).mul
-      (ENNReal.measurable_ofReal.comp
-        (ρ' β.val).contMDiff.continuous.measurable)).mul hF).aemeasurable
-  have hRHS :
-      (∑' β : Tρ', ∫⁻ x, ENNReal.ofReal (ρ' β.val x) * F x
-          ∂(chartLocalMeasure (I := I) g β.val)) =
-        ∑' β : Tρ', ∑' α : Tρ, ∫⁻ x,
-          ENNReal.ofReal (ρ α.val x) * ENNReal.ofReal (ρ' β.val x) * F x
-            ∂(chartLocalMeasure (I := I) g β.val) := by
-    refine tsum_congr (fun β => ?_)
-    have hpt : (fun x : M => ENNReal.ofReal (ρ' β.val x) * F x)
-        = fun x => ∑' α : Tρ,
-            ENNReal.ofReal (ρ α.val x) * ENNReal.ofReal (ρ' β.val x) * F x := by
-      funext x
-      have := ofReal_pou_mul_expand_on_subtype (I := I) ρ' ρ β.val
-        (fun x => F x) x
-      have h_inner :
-          (∑' α : Tρ,
-              ENNReal.ofReal (ρ α.val x) * ENNReal.ofReal (ρ' β.val x) * F x) =
-            (∑' α : Tρ, ENNReal.ofReal (ρ α.val x)) *
-              ENNReal.ofReal (ρ' β.val x) * F x := by
-        rw [ENNReal.tsum_mul_right, ENNReal.tsum_mul_right]
-      have h_full :
-          (∑' α : Tρ, ENNReal.ofReal (ρ α.val x)) =
-            ∑' α : M, ENNReal.ofReal (ρ α x) := by
-        symm
-        refine tsum_subtype_eq_of_support_subset (s := Tρ)
-          (f := fun α => ENNReal.ofReal (ρ α x)) ?_
-        intro α hα
-        simp only [Function.mem_support, ne_eq, ENNReal.ofReal_eq_zero, not_le] at hα
-        refine Set.nonempty_iff_ne_empty.mpr ?_
-        intro h_empty
-        have : ρ α x = 0 := by
-          by_contra hne
-          have : x ∈ Function.support (ρ α) := hne
-          rw [h_empty] at this
-          exact (Set.notMem_empty _) this
-        linarith
-      rw [h_inner, h_full, tsum_ofReal_pou_eq_one (I := I) ρ x, one_mul]
-    rw [hpt]
-    refine MeasureTheory.lintegral_tsum (fun α => ?_)
-    refine (((ENNReal.measurable_ofReal.comp
-      (ρ α.val).contMDiff.continuous.measurable).mul
-      (ENNReal.measurable_ofReal.comp
-        (ρ' β.val).contMDiff.continuous.measurable)).mul hF).aemeasurable
-  rw [hLHS, hRHS]
-  rw [ENNReal.tsum_comm]
-  refine tsum_congr (fun β => ?_)
-  refine tsum_congr (fun α => ?_)
-  apply chartLocalMeasure_lintegral_eq_of_support_in_overlap (I := I) g α.val β.val
-  · refine (((ENNReal.measurable_ofReal.comp
-      (ρ α.val).contMDiff.continuous.measurable).mul
-      (ENNReal.measurable_ofReal.comp
-        (ρ' β.val).contMDiff.continuous.measurable)).mul hF)
-  · exact pou_product_support_subset_overlap (I := I) ρ ρ' hρ hρ' α.val β.val F
+  refine MeasureTheory.Measure.ext_of_lintegral _ fun F hF ↦ ?_
+  rw [riemannianMeasure_lintegral_eq g ρ hF,
+    lintegral_eq_tsum_pou ρ (riemannianMeasure g ρ') hF (countable_pou_inter_tsupport _ _)]
+  refine tsum_congr fun α ↦ Eq.symm ?_
+  apply riemannianMeasure_lintegral_eq_chartLocalMeasure_of_countable g ρ' hρ' α
+    ((measurable_ofReal_pou_weight ρ α).mul hF) (countable_pou_inter_tsupport _ _)
+  intro x hx
+  simp only [Pi.mul_apply]
+  rw [image_eq_zero_of_notMem_tsupport (fun hxs ↦ hx (hρ α hxs)),
+    ENNReal.ofReal_zero, zero_mul]
 
 theorem riemannianMeasure_independent_of_atlas
     [SigmaCompactSpace M]

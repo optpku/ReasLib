@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,7 +15,8 @@ public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.CategoryTheory.ObjectProperty.Kernels
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent.Closure
+import ReasLib.CategoryTheory.ObjectProperty.Representatives
+import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
 import Mathlib.CategoryTheory.Abelian.FunctorCategory
 
 /-!

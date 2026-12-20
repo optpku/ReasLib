@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -17,7 +18,8 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Group.Matrix
 public import Mathlib.Topology.Algebra.IntermediateField
 public import ReasLib.AlgebraicGeometry.Scheme.FundamentalGroup.Frobenius
-public import ReasLib.NumberTheory.Automorphic.UnramifiedHecke
+public import ReasLib.NumberTheory.Automorphic.Eigenform
+public import ReasLib.NumberTheory.Automorphic.Hecke
 public import ReasLib.RepresentationTheory.Matrix
 
 /-!

@@ -2,6 +2,13 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
@@ -128,12 +135,15 @@ private noncomputable def inseparableKaehlerMap :
   Derivation.liftKaehlerDifferential
     ((inseparableDerivation A B δ p lam).compAlgebraMap B)
 
+-- Completion here uses restriction of scalars along the coefficient extension.
+attribute [scoped instance 100] exteriorPower.form.moduleOfScalarTower
+
 /-- Target forms have the completed extension ring in degree zero and completed exterior
 powers of the quotient one-forms in positive degrees. -/
 @[expose]
 noncomputable def inseparableForm : ℕ → Type u
   | 0 => DividedPowers.Inseparable.completion p lam
-  | degree + 1 => AdicCompletion (principalIdealB B p)
+  | degree + 1 => AdicCompletion (AdicCompletion.principalIdeal B p)
       (exteriorPower.form (DividedPowers.Inseparable.completion p lam)
         (inseparableOneForm A B δ p lam) (degree + 1))
 
@@ -142,7 +152,7 @@ noncomputable instance inseparableFormAddCommGroup (degree : ℕ) :
     AddCommGroup (inseparableForm A B δ p lam degree) :=
   match degree with
   | 0 => inferInstanceAs (AddCommGroup (DividedPowers.Inseparable.completion p lam))
-  | degree + 1 => inferInstanceAs (AddCommGroup (AdicCompletion (principalIdealB B p)
+  | degree + 1 => inferInstanceAs (AddCommGroup (AdicCompletion (AdicCompletion.principalIdeal B p)
       (exteriorPower.form (DividedPowers.Inseparable.completion p lam)
         (inseparableOneForm A B δ p lam) (degree + 1))))
 
@@ -153,30 +163,9 @@ noncomputable instance inseparableFormModule (degree : ℕ) :
   | 0 => inferInstanceAs (Module (completedRingB B p)
       (DividedPowers.Inseparable.completion p lam))
   | degree + 1 => inferInstanceAs (Module (completedRingB B p)
-      (AdicCompletion (principalIdealB B p)
+      (AdicCompletion (AdicCompletion.principalIdeal B p)
         (exteriorPower.form (DividedPowers.Inseparable.completion p lam)
           (inseparableOneForm A B δ p lam) (degree + 1))))
-
-/-- Exterior powers of quotient one-forms have the native extension-ring action. -/
-noncomputable instance inseparableAlgebraicFormExtensionModule (degree : ℕ) :
-    Module (DividedPowers.Inseparable.completion p lam)
-      (exteriorPower.form (DividedPowers.Inseparable.completion p lam)
-        (inseparableOneForm A B δ p lam) degree) :=
-  exteriorPower.form.module degree
-
-/-- Base scalars act on the target exterior powers through the coefficient extension. -/
-noncomputable instance inseparableAlgebraicFormBaseModule (degree : ℕ) :
-    Module B (exteriorPower.form (DividedPowers.Inseparable.completion p lam)
-      (inseparableOneForm A B δ p lam) degree) :=
-  exteriorPower.form.moduleOfScalarTower degree
-
-/-- The two extension-ring actions on its exterior forms commute. -/
-instance inseparableAlgebraicFormSMulComm (degree : ℕ) :
-    SMulCommClass (DividedPowers.Inseparable.completion p lam)
-      (DividedPowers.Inseparable.completion p lam)
-      (exteriorPower.form (DividedPowers.Inseparable.completion p lam)
-        (inseparableOneForm A B δ p lam) degree) :=
-  ⟨fun r s form ↦ by rw [smul_smul, smul_smul, mul_comm]⟩
 
 /-- Evaluation of formal additive basic forms in the target exterior powers. -/
 private noncomputable def inseparableBasicEvaluation (degree : ℕ) :
@@ -218,6 +207,6 @@ including completed coefficient extension in degree zero. -/
 @[expose]
 noncomputable def inseparableTerm (degree : ℕ) : AddCommGrpCat :=
   AddCommGrpCat.of
-    (completedTensorB (completedRingB B p) p M (inseparableForm A B δ p lam degree))
+    (completedTensor (completedRingB B p) p M (inseparableForm A B δ p lam degree))
 
 end Connection.Adic

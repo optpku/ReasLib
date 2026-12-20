@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -55,7 +56,7 @@ theorem measurable_stoppedValue_of_countable [PartialOrder I] [Countable I] [Non
   have hpreimage : stoppedValue X τ ⁻¹' A =
       ⋃ i : WithTop I, {ω | τ ω = i} ∩ X i.untopA ⁻¹' A := by
     ext ω
-    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_setOf_eq,
+    simp only [Set.mem_preimage, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_ofPred_eq,
       stoppedValue]
     exact ⟨fun hω ↦ ⟨τ ω, rfl, hω⟩, fun ⟨_, hi, hω⟩ ↦ hi.symm ▸ hω⟩
   rw [hpreimage]

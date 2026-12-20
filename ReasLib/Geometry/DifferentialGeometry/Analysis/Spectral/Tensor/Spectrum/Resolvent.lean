@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Defs
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.InnerProductSpace.Positive
 
 
 noncomputable section
@@ -45,18 +51,23 @@ omit [NeZero (Module.finrank ℝ E)] in
 
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma inner_tensorResolventL2_eq_inner_tensorResolvent
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (f h : TensorL2 r s g) :
-    ⟪tensorResolventL2 (I := I) (M := M) g r s f, h⟫_ℝ =
-      ⟪tensorResolvent (I := I) (M := M) g r s f,
-        tensorResolvent (I := I) (M := M) g r s h⟫_ℝ := by
-  rw [tensorResolventL2_apply]
-  have hvar := tensorResolvent_inner_eq_lpFunctional (I := I) (M := M) g r s h
-    (tensorResolvent (I := I) (M := M) g r s f)
-  rw [← hvar]
-  exact real_inner_comm _ _
+theorem adjoint_tensorResolvent (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+    (tensorResolvent g r s).adjoint = TensorH1ComplToTensorL2 g r s := by
+  symm
+  refine (ContinuousLinearMap.eq_adjoint_iff _ _).mpr fun v f => ?_
+  rw [← tensorResolvent_inner_eq_lpFunctional, real_inner_comm]
 
+omit [NeZero (Module.finrank ℝ E)] in
+theorem tensorResolventL2_eq_adjoint_comp (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+    tensorResolventL2 g r s = (tensorResolvent g r s).adjoint.comp (tensorResolvent g r s) := by
+  rw [adjoint_tensorResolvent]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem tensorResolventL2_isPositive (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+    (tensorResolventL2 g r s).IsPositive := by
+  rw [tensorResolventL2_eq_adjoint_comp]
+  exact ContinuousLinearMap.isPositive_adjoint_comp_self _
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolventL2_symm
@@ -64,20 +75,13 @@ theorem tensorResolventL2_symm
     (f h : TensorL2 r s g) :
     ⟪tensorResolventL2 (I := I) (M := M) g r s f, h⟫_ℝ =
       ⟪f, tensorResolventL2 (I := I) (M := M) g r s h⟫_ℝ := by
-  rw [inner_tensorResolventL2_eq_inner_tensorResolvent (I := I) (M := M) g r s f h]
-  rw [show ⟪f, tensorResolventL2 (I := I) (M := M) g r s h⟫_ℝ =
-      ⟪tensorResolventL2 (I := I) (M := M) g r s h, f⟫_ℝ from real_inner_comm _ _]
-  rw [inner_tensorResolventL2_eq_inner_tensorResolvent (I := I) (M := M) g r s h f]
-  exact real_inner_comm _ _
-
+  exact (tensorResolventL2_isPositive g r s).isSymmetric f h
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolventL2_isSelfAdjoint
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     IsSelfAdjoint (tensorResolventL2 (I := I) (M := M) g r s) := by
-  rw [ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric]
-  intro f h
-  exact tensorResolventL2_symm (I := I) (M := M) g r s f h
+  exact (tensorResolventL2_isPositive g r s).isSelfAdjoint
 
 end TensorSpectral
 end Parabolic

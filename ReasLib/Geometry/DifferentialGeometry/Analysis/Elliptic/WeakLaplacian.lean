@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.CompactSupport
@@ -83,27 +89,6 @@ private theorem integrable_mul_test
   exact (integrableOn_iff_integrable_of_support_subset
     ((support_mul_subset_right f (φ : M → Real)).trans
       (subset_tsupport (φ : M → Real)))).mp hmul_on
-
-omit [SigmaCompactSpace M] in
-private theorem tsupport_laplacian_subset
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; Real⟯) :
-    tsupport (ΔG (I := I) g φ) ⊆ tsupport (φ : M → Real) := by
-  refine closure_minimal ?_ (isClosed_tsupport _)
-  intro x hx
-  by_contra hx_not
-  have heq : (φ : M → Real) =ᶠ[nhds x] (fun _ : M ↦ (0 : Real)) :=
-    (notMem_tsupport_iff_eventuallyEq.mp hx_not)
-  have hφ_eta :
-      (⟨(φ : M → Real), φ.contMDiff⟩ : C^∞⟮I, M; Real⟯) = φ := by
-    apply ContMDiffMap.ext
-    intro y
-    rfl
-  have hlap := Δ_g_congr_of_eventuallyEq (I := I) g φ.contMDiff
-    (contMDiff_const : ContMDiff I 𝓘(Real, Real) ∞ (fun _ : M ↦ (0 : Real))) heq
-  have hzero : ΔG (I := I) g φ x = 0 := by
-    rw [← hφ_eta, hlap]
-    exact Δ_g_const (I := I) g 0 x
-  exact hx hzero
 
 omit [SigmaCompactSpace M] in
 private theorem hasCompactSupport_laplacian

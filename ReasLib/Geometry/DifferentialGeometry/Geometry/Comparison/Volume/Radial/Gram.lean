@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Jacobi.Gram
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
@@ -75,18 +81,14 @@ private lemma gram_basis_change
     (e B : Module.Basis κ ℝ U) :
     basisGram β (fun i => L (B i)) =
       (e.toMatrix B).transpose * basisGram β (fun i => L (e i)) * e.toMatrix B := by
-  classical
-  ext i j
-  change β (L (B i)) (L (B j)) = _
-  rw [show B i = ∑ k, (e.repr (B i)) k • e k from (e.sum_repr (B i)).symm]
-  rw [show B j = ∑ l, (e.repr (B j)) l • e l from (e.sum_repr (B j)).symm]
-  simp only [basisGram, Matrix.of_apply, Matrix.mul_apply, Matrix.transpose_apply,
-    Module.Basis.toMatrix_apply, map_sum, map_smul,
-    sum_apply, smul_apply, smul_eq_mul]
-  simp only [Finset.mul_sum, Finset.sum_mul]
-  apply Finset.sum_congr rfl
-  intro l _
-  ring_nf
+  have h : ∀ i, L (B i) = ∑ k, e.toMatrix B k i • L (e k) := by
+    intro i
+    simpa only [Module.Basis.toMatrix_apply, map_sum, map_smul] using
+      congrArg L (e.sum_repr (B i)).symm
+  unfold basisGram
+  simp_rw [h]
+  exact Matrix.of_bilinear_sum_smul β.toLinearMap₁₂
+    (fun i => L (e i)) (fun i => L (e i)) (e.toMatrix B) (e.toMatrix B)
 
 private lemma gram_det_change
     {U V κ : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
@@ -513,52 +515,16 @@ private lemma endpoint_det_split
       rw [bilin_smul_left] at hsRaw
       exact hsRaw
     exact (mul_eq_zero.mp hs').resolve_left hr.ne'
-  let e : Option ι ≃ ι ⊕ PUnit.{1} :=
-    Equiv.optionEquivSumPUnit.{0} ι
-  let D : Matrix PUnit.{1} PUnit.{1} ℝ :=
-    Matrix.of fun _ _ => g.inner p u u
-  have hblock :
-      Matrix.reindex e e (endpointGram (I := I) g p (r • u) B) =
-        Matrix.fromBlocks (transverseEndGram (I := I) g p u r B)
-          0 0 D := by
-    ext a b
-    rcases a with i | a
-    · rcases b with j | b
-      · simp only [e, Matrix.reindex_apply, Matrix.submatrix_apply,
-          endpointGram, Matrix.of_apply, Matrix.fromBlocks_apply₁₁,
-          transverseEndGram, radialCurve]
-        rfl
-      · cases b
-        simp only [e, Matrix.reindex_apply, Matrix.submatrix_apply,
-          Equiv.optionEquivSumPUnit_symm_inl,
-          Equiv.optionEquivSumPUnit_symm_inr, endpointGram, Matrix.of_apply,
-          Matrix.fromBlocks_apply₁₂, hfield, hBu]
-        rw [g.symm]
-        exact hcross i
-    · cases a
-      rcases b with j | b
-      · simp only [e, Matrix.reindex_apply, Matrix.submatrix_apply,
-          Equiv.optionEquivSumPUnit_symm_inr,
-          Equiv.optionEquivSumPUnit_symm_inl, endpointGram, Matrix.of_apply,
-          Matrix.fromBlocks_apply₂₁, hfield, hBu]
-        exact hcross j
-      · cases b
-        simp only [e, Matrix.reindex_apply, Matrix.submatrix_apply,
-          Equiv.optionEquivSumPUnit_symm_inr, endpointGram, Matrix.of_apply,
-          Matrix.fromBlocks_apply₂₂, D, hfield, hBu]
-        exact hdiag
-  have hreindexDet :
-      (Matrix.reindex e e (endpointGram (I := I) g p (r • u) B)).det =
-        (endpointGram (I := I) g p (r • u) B).det :=
-    Matrix.det_reindex_self e _
-  have hDdet : D.det = g.inner p u u := by
-    rw [Matrix.det_unique]
-    rfl
-  have hdet : (endpointGram (I := I) g p (r • u) B).det =
-      (transverseEndGram (I := I) g p u r B).det * D.det := by
-    rw [← hreindexDet, hblock, Matrix.det_fromBlocks_zero₂₁]
-  rw [hDdet] at hdet
-  simpa only [mul_comm] using hdet
+  let G := endpointGram (I := I) g p (r • u) B
+  have hrow : ∀ i, G none (some i) = 0 := by
+    intro i
+    simp only [G, endpointGram, Matrix.of_apply, hfield, hBu]
+    exact hcross i
+  have h00 : G none none = g.inner p u u := by
+    simp only [G, endpointGram, Matrix.of_apply, hfield, hBu]
+    exact hdiag
+  rw [Matrix.det_option_of_none G hrow, h00]
+  rfl
 
 omit [Fintype ι] [DecidableEq ι] in
 omit [T2Space M]
@@ -789,42 +755,15 @@ theorem normalChartDensity_zero_of_perpOrthonormal
         (basisGram (g.inner p) (modelBasisFor B)).det := by
     rw [hparam0, Matrix.det_reindex_self]
   have hGramB : (basisGram (g.inner p) B).det = g.inner p u u := by
-    let e : Option ι ≃ ι ⊕ PUnit.{1} := Equiv.optionEquivSumPUnit.{0} ι
-    let D : Matrix PUnit.{1} PUnit.{1} ℝ := Matrix.of fun _ _ => g.inner p u u
-    have hblock :
-        Matrix.reindex e e (basisGram (g.inner p) B) =
-          Matrix.fromBlocks (1 : Matrix ι ι ℝ) 0 0 D := by
-      ext a b
-      rcases a with i | a
-      · rcases b with j | b
-        · simp only [e, Matrix.reindex_apply, Matrix.submatrix_apply,
-            basisGram, Matrix.of_apply, Matrix.fromBlocks_apply₁₁]
-          exact hON i j
-        · cases b
-          simp only [e, Matrix.reindex_apply, Matrix.submatrix_apply,
-            Equiv.optionEquivSumPUnit_symm_inl, Equiv.optionEquivSumPUnit_symm_inr,
-            basisGram, Matrix.of_apply, Matrix.fromBlocks_apply₁₂, hBu, D]
-          rw [g.symm p (B (some i)) u]
-          exact hperp i
-      · cases a
-        rcases b with j | b
-        · simp only [e, Matrix.reindex_apply, Matrix.submatrix_apply,
-            Equiv.optionEquivSumPUnit_symm_inr, Equiv.optionEquivSumPUnit_symm_inl,
-            basisGram, Matrix.of_apply, Matrix.fromBlocks_apply₂₁, hBu]
-          exact hperp j
-        · cases b
-          rw [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.fromBlocks_apply₂₂]
-          change g.inner p (B none) (B none) = D PUnit.unit PUnit.unit
-          rw [hBu]
-          rfl
-    have hreindexDet : (Matrix.reindex e e (basisGram (g.inner p) B)).det =
-        (basisGram (g.inner p) B).det := Matrix.det_reindex_self e _
-    have hDdet : D.det = g.inner p u u := by
-      rw [Matrix.det_unique]
-      rfl
-    rw [← hreindexDet, hblock, Matrix.det_fromBlocks_zero₂₁]
-    simp
-    rfl
+    let G := basisGram (g.inner p) B
+    have hrow : ∀ i, G none (some i) = 0 := by
+      intro i
+      simpa only [G, basisGram, Matrix.of_apply, hBu] using hperp i
+    have hsub : G.submatrix some some = 1 := by
+      ext i j
+      exact hON i j
+    rw [Matrix.det_option_of_none G hrow, hsub, Matrix.det_one, mul_one]
+    simp only [G, basisGram, Matrix.of_apply, hBu]
   have hdetrel : (basisGram (g.inner p) B).det =
       ((modelBasisFor B).det B) ^ 2 * (basisGram (g.inner p) (modelBasisFor B)).det := by
     have h := gram_det_change (β := g.inner p) (L := ContinuousLinearMap.id ℝ E)

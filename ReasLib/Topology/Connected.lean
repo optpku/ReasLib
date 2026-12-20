@@ -2,11 +2,13 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Tactic.Push
 
 /-!
@@ -158,3 +160,27 @@ theorem not_isConnected_iff_exists_open_separation {X : Type*} [TopologicalSpace
     exact hconn.mpr hpre
 
 end
+
+open Set Filter Topology in
+/-- Equality of two continuous maps propagates from one point of a preconnected
+set if every coincidence extends to a relative neighborhood. -/
+public theorem IsPreconnected.eqOn_of_eventuallyEq {X Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y] {S : Set X}
+    {f g : X → Y} {x : X} (hS : IsPreconnected S)
+    (hf : ContinuousOn f S) (hg : ContinuousOn g S)
+    (hx : x ∈ S) (he : f x = g x)
+    (hl : ∀ y ∈ S, f y = g y → f =ᶠ[𝓝[S] y] g) :
+    EqOn f g S := by
+  let B := {y : S | f y = g y}
+  let hpre : PreconnectedSpace S := Subtype.preconnectedSpace hS
+  have hc : IsClosed B :=
+    isClosed_eq (continuousOn_iff_continuous_domRestrict.mp hf)
+      (continuousOn_iff_continuous_domRestrict.mp hg)
+  have ho : IsOpen B := by
+    apply isOpen_iff_mem_nhds.mpr
+    intro y hy
+    have h := hl y y.property hy
+    rw [← map_nhds_subtype_val] at h
+    exact h
+  have hb := IsClopen.eq_univ (s := B) ⟨hc, ho⟩ ⟨⟨x, hx⟩, he⟩
+  exact fun y hy => show (⟨y, hy⟩ : S) ∈ B from hb.symm ▸ Set.mem_univ _

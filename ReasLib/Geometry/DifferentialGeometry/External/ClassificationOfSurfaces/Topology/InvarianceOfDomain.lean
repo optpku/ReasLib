@@ -2,6 +2,9 @@
 Copyright (c) 2025 Steven Sivek and 2026 Kai Lam. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Steven Sivek, Kai Lam
+Source: https://github.com/qinz1yang/differential-geometry
+Upstream project: https://github.com/leanprover-community/mathlib4
+Upstream project: https://github.com/mccorvie/classification-of-surfaces
 -/
 
 import Mathlib.Analysis.Complex.Tietze

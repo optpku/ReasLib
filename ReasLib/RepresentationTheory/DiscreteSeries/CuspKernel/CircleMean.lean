@@ -1,4 +1,12 @@
-import ReasLib.Analysis.Normed.ZpowSum
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Power
+import ReasLib.MeasureTheory.Integral.Prod
+import ReasLib.Analysis.Complex.CircleMean
+import ReasLib.LinearAlgebra.Matrix.ClassicalInstances
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -49,17 +57,9 @@ lemma IsBoundedMeasurable.integrable_mul_comp {F : Z → ℂ} (h : IsBoundedMeas
 are almost everywhere measurable and h² ≤ fg pointwise, then (∫h)² ≤ ∫f · ∫g. -/
 lemma sq_lintegral_le {f g h} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ)
     (e : ∀ x, h x ^ 2 ≤ f x * g x) : lintegral μ h ^ 2 ≤ lintegral μ f * lintegral μ g := by
-  simp_all [-rpow_ofNat, ← rpow_two, ← le_rpow_inv_iff, mul_rpow_of_nonneg]
-  grw [e, lintegral_mul_norm_pow_le] <;> bound
+  exact sq_lintegral_le_mul hf hg (Filter.Eventually.of_forall e)
 
 variable [SFinite μ] [SFinite ν] {G} [Group G] [TopologicalSpace G] [MeasureSpace G] {e : G → ℂ}
-
-/-- Fubini's theorem along a map T carrying ν × μ (both s-finite) to ρ: for ρ-integrable f, f∘T
-is integrable and ∫∫ f(T(k, g)) dμ(g) dν(k) = ∫ f dρ. -/
-lemma MeasureTheory.MeasurePreserving.fubini {Y} [MeasurableSpace Y] [NormedSpace ℝ X] {ρ T f}
-    (m : MeasurePreserving T (ν.prod μ) ρ) (h : Integrable f ρ) :
-    Integrable (f ∘ T) (ν.prod μ) ∧ ∫ k, ∫ g, f (T (k, g) : Y) ∂μ ∂ν = (integral ρ f : X) := by
-    simp [← m.hasLaw.integral_comp, ↓integral_prod, m.integrable_comp, h, h.1]
 
 /-- Let μ, ν be s-finite, T jointly measurable with each T_k preserving μ, and f integrable for
 ν × μ. Then g ↦ ∫ f(k, T_k g) dν(k) is μ-integrable, and its integral is ∫∫ f(k, g) dμ(g)
@@ -68,8 +68,7 @@ lemma integral_skew_product [NormedSpace ℝ X] {T : W → _} (h : ∀ k, μ.map
   Integrable f
   (ν.prod μ)) (t : Measurable T.uncurry := by fun_prop) : zeta% let A g : X := ∫ k, f (k, T k g) ∂ν
   Integrable A μ ∧ integral μ A = ∫ k, ∫ g, f (k, g) ∂μ ∂ν :=
-  integral_prod _ hf ▸ ((((MeasurePreserving.id ν).skew_product t (by aesop)).comp
-    μ.measurePreserving_swap).fubini hf).imp_left (·.integral_prod_left)
+  integral_comp_skewProduct t (Filter.Eventually.of_forall h) hf
 
 /-- For μ left invariant on a group, j measurable, k and α integrable, F bounded and strongly
 measurable: ∫k(x)∫α(g)F(j(x)g) dμ dν equals the integral in the opposite order, and equals
@@ -157,16 +156,17 @@ dμ = ∫ g dμ. -/
 lemma integral_eq_of_circle_mean {μ} [SFinite μ] {f g : W → ℂ} {T : UnitAddCircle → _}
     (hT : ∀ θ, μ.map (T θ) = μ) (hi : Integrable f μ) (h : ∀ x, ∫ θ, f (T θ x) = g x)
     (c : Measurable T.uncurry := by apply Continuous.measurable; fun_prop) : μ[f] = μ[g] := by
-  simp [← h, integral_skew_product hT (hi.comp_snd _), Measure.real]
+  let : IsProbabilityMeasure (volume : Measure UnitAddCircle) := ⟨UnitAddCircle.measure_univ⟩
+  exact hi.integral_eq_of_average c (Filter.Eventually.of_forall hT) (Filter.Eventually.of_forall h)
 
 /-- Mean value property: if f is complex differentiable on the closed unit disc, then the
 integral of f over the unit circle, parametrised by ℝ/ℤ with Haar probability measure,
 equals f(0). -/
 lemma integral_toCircle {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (Metric.closedBall 0 |1|)) : ∫ θ :
     UnitAddCircle, f θ.toCircle = f 0 := by
-  simpa [Real.circleAverage, circleMap, AddCircle.toCircle, -Circle.coe_exp,
-    ← AddCircle.intervalIntegral_preimage 1 0, intervalIntegral.integral_comp_mul_left
-      (f <| Circle.exp ·)] using! (hf.diffContOnCl_ball .rfl).circleAverage
+  have h := Real.circleAverage_eq_integral_toCircle f 0 1
+  simp only [norm_one, mul_one, zero_add] at h
+  exact h.symm.trans (hf.diffContOnCl_ball .rfl).circleAverage
 
 /-- Maximum principle: let f be a real function bounded above and c ≥ 0. If for every upper
 bound M ≥ 0 of f each value is ≤ M/2 or ≤ c, then f ≤ c. -/

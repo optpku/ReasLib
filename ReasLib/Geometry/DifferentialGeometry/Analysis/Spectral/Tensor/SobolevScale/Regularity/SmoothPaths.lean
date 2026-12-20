@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TimeDependentApplication
 open DifferentialGeometry.Analysis.Sobolev
@@ -77,52 +83,29 @@ private theorem operatorFieldApplication_one (g : SmoothRiemannianMetric I M) (c
   intro A
   rw [ContinuousLinearMap.comp_apply, oneCc_apply (I := I) (M := M)]
 
-theorem ccHs_eq_smoothHs (g : SmoothRiemannianMetric I M) (sigma : ℝ)
-    (Phi : SmoothCcTensor g 0 2) :
-    ccTensorToHs (I := I) (M := M) g 2 sigma Phi =
-      smoothCcToTensorHs (I := I) (M := M) g sigma Phi := by
-  refine TensorHs.ext ?_
-  funext i
-  rfl
-
 theorem smoothHs_path_cd
     (g : SmoothRiemannianMetric I M) (n : ℕ)
     (Phi : ℝ → SmoothCcTensor g 0 2) {S : Set ℝ} (hS : IsOpen S)
-    (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1
-        ((Phi p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hPhi : JointlySmoothCcTensorFamily g 0 2 S Phi) :
     ContDiffOn ℝ ∞
-      (fun t => smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (Phi t)) S := by
+      (fun t => ccTensorToHs (I := I) (M := M) g 2 (n : ℝ) (Phi t)) S := by
   let U : TensorHs (I := I) (M := M) g 0 0 (n : ℝ) :=
     ccTensorToHs (I := I) (M := M) g 0 (n : ℝ)
       (oneCc (I := I) (M := M) g)
   have h := appHs_path_cd (I := I) (M := M) g 0 2 n Phi hS hPhi U
   have hpath :
       (fun t => appHs g 0 2 n (Phi t) U) =
-        fun t => smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (Phi t) := by
+        fun t => ccTensorToHs (I := I) (M := M) g 2 (n : ℝ) (Phi t) := by
     funext t
-    rw [appHs_apply_ccTensorToHs, operatorFieldApplication_one (I := I) (M := M), ccHs_eq_smoothHs]
+    rw [appHs_apply_ccTensorToHs, operatorFieldApplication_one (I := I) (M := M)]
   rwa [hpath] at h
 
 theorem smoothHs_deriv
     (g : SmoothRiemannianMetric I M)
     (Phi : ℝ → SmoothCcTensor g 0 2) {S : Set ℝ} (hS : IsOpen S)
-    (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1
-        ((Phi p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hPhi : JointlySmoothCcTensorFamily g 0 2 S Phi) :
     ∃ dPhi : ℝ → SmoothCcTensor g 0 2,
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-        (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-          (E := fun x : M => TensorRSSpace 0 2 I x) p.1
-          ((dPhi p.2).toSection p.1))
-        ((Set.univ : Set M) ×ˢ S) ∧
+      JointlySmoothCcTensorFamily g 0 2 S dPhi ∧
       (∀ t ∈ S, ∀ x : M, ∀ A : Tensor0SSpace 0 I x,
         ∀ slots : Fin 2 → E,
           HasDerivAt
@@ -130,8 +113,8 @@ theorem smoothHs_deriv
             (Tensor0SSpace.toModel (((dPhi t).toSection x) A) slots) t) ∧
       ∀ n : ℕ, ∀ t ∈ S,
         HasDerivAt
-          (fun tau => smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (Phi tau))
-          (smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (dPhi t)) t := by
+          (fun tau => ccTensorToHs (I := I) (M := M) g 2 (n : ℝ) (Phi tau))
+          (ccTensorToHs (I := I) (M := M) g 2 (n : ℝ) (dPhi t)) t := by
   obtain ⟨dPhi, hdPhi, hcomp, hderiv⟩ :=
     exists_timeDerivative_appHs (I := I) (M := M) g 0 2 Phi hS hPhi
   refine ⟨dPhi, hdPhi, hcomp, ?_⟩
@@ -142,12 +125,12 @@ theorem smoothHs_deriv
   have happ := hderiv n t ht U
   have hpath :
       (fun tau => appHs g 0 2 n (Phi tau) U) =
-        fun tau => smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (Phi tau) := by
+        fun tau => ccTensorToHs (I := I) (M := M) g 2 (n : ℝ) (Phi tau) := by
     funext tau
-    rw [appHs_apply_ccTensorToHs, operatorFieldApplication_one (I := I) (M := M), ccHs_eq_smoothHs]
+    rw [appHs_apply_ccTensorToHs, operatorFieldApplication_one (I := I) (M := M)]
   have hdval : appHs g 0 2 n (dPhi t) U =
-      smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (dPhi t) := by
-    rw [appHs_apply_ccTensorToHs, operatorFieldApplication_one (I := I) (M := M), ccHs_eq_smoothHs]
+      ccTensorToHs (I := I) (M := M) g 2 (n : ℝ) (dPhi t) := by
+    rw [appHs_apply_ccTensorToHs, operatorFieldApplication_one (I := I) (M := M)]
   rwa [hpath, hdval] at happ
 
 end DifferentialGeometry.Analysis.Spectral

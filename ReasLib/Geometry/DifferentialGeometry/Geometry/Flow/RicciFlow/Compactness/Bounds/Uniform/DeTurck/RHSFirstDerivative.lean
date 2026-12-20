@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.FirstJet
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHS
@@ -154,19 +160,12 @@ private theorem trace31_norm_le
       (∞ : WithTop ℕ∞) e
       (iterCov (I := I) g 3 A k)) x)
   rw [Tensor0SField.domDomCongr_apply] at htrace
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric
-        (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have h' := DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON
-    intro i j
-    simpa [identityInvMetric, diagonalInvMetric] using h' i j
   have hperm :
       normSq0S (I := I) g x ((1 + k) + 2)
           ((iterCov (I := I) g 3 A k x).domDomCongr e) =
         normSq0S (I := I) g x (3 + k)
           (iterCov (I := I) g 3 A k x) :=
-    normSq0S_domDomCongr (I := I) g x basis hinv e
+    normSq0S_domDomCongr (I := I) g x e
       (iterCov (I := I) g 3 A k x)
   rw [metricTraceFirstTwoField_apply]
   exact htrace.trans_eq
@@ -202,11 +201,7 @@ private theorem reverseJetThree
     g₀ gBase 2 (metricUniformEquivalentOn_symm (I := I) hEq)
       hrev1' hfwd1' hjet2 hjet3
   intro x _
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₀ x
-  have hinv : MetricInverseInBasis (I := I) g₀ x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) :=
-    DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₀ basis hON
-  rw [metricCovDerivNorm_eq_iterCov (I := I) gBase g₀ 3 basis hinv]
+  rw [metricCovDerivNorm_eq_iterCov (I := I) gBase g₀ 3]
   have hcomp := sqrt_normSq0S_comp (I := I) hEq (Set.mem_univ x) 5
     (iterCov (I := I) g₀ 2 (metricTensorField (I := I) gBase) 3 x)
   have hthree := hD (metricTensorField (I := I) gBase) x (Set.mem_univ x)
@@ -324,7 +319,8 @@ private theorem connLowOne_eval
           PDE.DeTurck.connectionDifference (I := I) gBase g₀ p (Y p) (Z p)
       rw [PDE.DeTurck.connectionDifference_eq_difference_leviCivita]
     simp only [covDerivConnectionDifference_eq, covDerivDiff, covApply, hA,
-      ← PDE.DeTurck.connectionDifference_eq_difference_leviCivita] <;> rfl
+      ← PDE.DeTurck.connectionDifference_eq_difference_leviCivita]
+    rfl
   rw [hvalue]
   simp only [map_sub, sub_apply]
   ring
@@ -948,7 +944,7 @@ private theorem connLow_self_zero
     funext i
     rw [ContinuousLinearEquiv.apply_symm_apply]
   rw [hm]
-  rw [connectionDifferenceLoweredCc_unitModel_apply]
+  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceLoweredCc_unitModel_apply_tangent]
   rw [PDE.DeTurck.connectionDifference_self]
   simp
 
@@ -958,17 +954,8 @@ private theorem wXi_base_eq
     (gBase g₀ : SmoothRiemannianMetric I M) :
     metricLoweredConnectionDifference (I := I) (M := M) g₀ g₀ gBase =
       -metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase := by
-  unfold metricLoweredConnectionDifference
+  simp only [metricLoweredConnectionDifference_eq_sub]
   rw [connLow_self_zero (I := I) g₀, zero_sub]
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem cometricCast_self
-    (g : SmoothRiemannianMetric I M) :
-    cometricCastG0 (I := I) g g =
-      cometricDoubleTraceField (I := I) g 1 := by
-  apply SmoothCcTensor.ext
-  rfl
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -977,10 +964,10 @@ private theorem wOmega_base_eq
     (gBase g₀ : SmoothRiemannianMetric I M) :
     deTurckVectorFieldCovector (I := I) (M := M) g₀ g₀ gBase =
       operatorFieldApply (I := I) (M := M) g₀ 3 1
-        (cometricDoubleTraceField (I := I) g₀ 1)
+        (pureTrace g₀ g₀ 1)
         (-metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase) := by
-  unfold deTurckVectorFieldCovector
-  rw [wXi_base_eq (I := I) gBase g₀, cometricCast_self (I := I) g₀]
+  simp only [deTurckVectorFieldCovector_eq_apply]
+  rw [wXi_base_eq (I := I) gBase g₀]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem wOmega_trace
@@ -994,7 +981,7 @@ private theorem wOmega_trace
   rw [wOmega_base_eq (I := I) gBase g₀]
   rw [ccUnitField_apply, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
     metricTraceFirstTwoField_apply, ccUnitField_apply,
-    cometricDoubleTraceField_toSection]
+    pureTrace_toSection]
   exact cometricTrace_eq (I := I) g₀ 1 x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
       (-metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase).toSection x)
@@ -1019,7 +1006,7 @@ private theorem wAlphaA_shift
         ((iteratedCovGrad (I := I) g₀ 0 2 i
           (covGrad (I := I) (M := M) g₀ 0 1
             (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg))).toSection x) := by
-          rw [deTurckVectorFieldCovariantDerivativeLoweredBase]
+          rw [deTurckVectorFieldCovariantDerivativeLoweredBase_eq_swap]
           exact riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
             (I := I) (M := M) g₀ (Equiv.swap (0 : Fin 2) 1)
             (covGrad (I := I) (M := M) g₀ 0 1
@@ -1427,7 +1414,7 @@ private theorem rhs_split
     DifferentialGeometry.PDE.RicciFlow.Pullback.cartan_formula_for_lie_deriv_metric]
   simp only [ContinuousLinearEquiv.symm_apply_apply]
   rw [g.symm x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))]
-  unfold deTurckVectorFieldSection
+  unfold deTurckVectorFieldSection PDE.RicciFlow.deTurckVFRaw
   ring
 
 omit [SigmaCompactSpace M] in

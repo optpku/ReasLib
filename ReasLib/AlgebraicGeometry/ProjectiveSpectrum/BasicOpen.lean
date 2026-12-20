@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 import Mathlib.RingTheory.GradedAlgebra.Radical
 public import ReasLib.Algebra.Module.LocalizedModule.Away.Map
-public import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Module
+public import ReasLib.RingTheory.GradedAlgebra.HomogeneousLocalization.Away.Module
 public import ReasLib.AlgebraicGeometry.ProjectiveSpectrum.StandardOpenCover
 
 /-!

@@ -2,6 +2,8 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -343,7 +345,7 @@ private theorem exists_lagrangian_neg_one_lt (lam a : ℝ) :
 theorem isLocalMinOn_origin_pos_one :
     IsLocalMinOn (objective 1) (problem 1).toMinimizationProblem.feasibleSet 0 := by
   refine
-    (show IsMinOn (objective 1) (problem 1).toMinimizationProblem.feasibleSet 0 from ?_).localize
+    (show IsMinOn (objective 1) (problem 1).toMinimizationProblem.feasibleSet 0 from ?_).isLocalMinOn
   rw [isMinOn_iff]
   intro x hx
   have hx0 : 0 ≤ x 0 := (mem_feasibleSet_iff 1 x).mp hx
@@ -368,7 +370,7 @@ theorem isKKTPoint_origin_pos_one :
 nonnegative half-line. -/
 theorem isLocalMaxOn_dual_pos_one :
     IsLocalMaxOn (dualValue 1) (Set.Ici (0 : ℝ)) 1 := by
-  refine (show IsMaxOn (dualValue 1) (Set.Ici (0 : ℝ)) 1 from ?_).localize
+  refine (show IsMaxOn (dualValue 1) (Set.Ici (0 : ℝ)) 1 from ?_).isLocalMaxOn
   rw [isMaxOn_iff]
   intro μ _
   rw [dualValue_pos_one, dualValue_pos_one]
@@ -467,7 +469,7 @@ bottom dual value. -/
 theorem isLocalMaxOn_dual_neg_one
     {lam : ℝ} (_hlam : lam ∈ Set.Ici (0 : ℝ)) :
     IsLocalMaxOn (dualValue (-1)) (Set.Ici (0 : ℝ)) lam := by
-  refine (show IsMaxOn (dualValue (-1)) (Set.Ici (0 : ℝ)) lam from ?_).localize
+  refine (show IsMaxOn (dualValue (-1)) (Set.Ici (0 : ℝ)) lam from ?_).isLocalMaxOn
   rw [isMaxOn_iff]
   intro μ _
   simp [dualValue_neg_one]

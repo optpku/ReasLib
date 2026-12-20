@@ -1,11 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.LeastArea
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
-
-
-
-
-
-
 
 noncomputable section
 
@@ -15,75 +15,59 @@ open scoped Topology ContDiff Manifold ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F]
-  {M N : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-  [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]
-  [T3Space M] [T3Space N]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem continuous_of_riemannian_map_lipschitz
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
+theorem continuous_of_riemannian_map_lipschitz [T3Space M] [T3Space N]
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     {f : M → N} {L : ℝ≥0}
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y) :
     Continuous f := by
   let cg := g.toContinuousRiemannianMetric
-  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type _) := ⟨cg.toRiemannianMetric⟩
-  let : PseudoEMetricSpace M := .ofRiemannianMetric 𝓘(ℝ, E) M
+  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨cg.toRiemannianMetric⟩
+  let : PseudoEMetricSpace M := .ofRiemannianMetric I M
   exact continuous_of_riemannian_lipschitz h hf
 
-variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [CompactSpace M]
+def LipschitzDisk.postcompose (g : SmoothRiemannianMetric I M)
+    (h : SmoothRiemannianMetric J N) (f : C(M, N)) (L : ℝ≥0)
+    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
+      (L : ℝ≥0∞) * riemannianEDistOf g x y)
+    (u : LipschitzDisk g) : LipschitzDisk h where
+  map := f.comp u.map
+  isLipschitz := by
+    obtain ⟨V, hV⟩ := u.isLipschitz
+    exact ⟨L * V, riemannian_lipschitz_comp g h hV hf⟩
 
+def DiskCompetitor.postcompose (g : SmoothRiemannianMetric I M)
+    (h : SmoothRiemannianMetric J N) (f : C(M, N)) (L : ℝ≥0)
+    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤
+      (L : ℝ≥0∞) * riemannianEDistOf g x y)
+    (γ : DifferentialGeometry.Topology.freeLoop M) (u : DiskCompetitor g γ) :
+    DiskCompetitor h (f.comp γ) := by
+  refine ⟨u.1.postcompose g h f L hf, fun θ => ?_⟩
+  exact congrArg f (u.2 θ)
 
-def postcomposeLipschitzContractibleLoop
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
-    (f : M → N) {L : ℝ≥0}
-    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y)
-    (γ : lipschitzContractibleLoop g) : lipschitzContractibleLoop h := by
-  refine ⟨ContractibleLoop.postcompose ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩ γ.val, ?_⟩
-  obtain ⟨C, hγ⟩ := γ.property
-  exact ⟨L * C, riemannian_lipschitz_comp g h hγ hf⟩
-
-
-
-omit [CompactSpace M] in
-theorem postcompose_spanningDisk_competitor
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
-    (f : M → N) {L : ℝ≥0}
-    (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y)
-    {γ : freeLoop M} {u : C(closedDisk, M)} (hu : u ∈ spanningDiskCompetitors g γ) :
-    let fc : C(M, N) := ⟨f, continuous_of_riemannian_map_lipschitz g h hf⟩;
-    fc.comp u ∈ spanningDiskCompetitors h (fc.comp γ) ∧
-      riemannianDiskArea h (fc.comp u) ≤ (L : ℝ) ^ 2 * riemannianDiskArea g u := by
-  obtain ⟨ht, C, hC⟩ := hu
-  refine ⟨⟨?_, L * C, riemannian_lipschitz_comp g h hC hf⟩,
-    riemannianDiskArea_comp_le g h hC hf⟩
-  ext θ
-  exact congrArg f (congrArg (fun δ : freeLoop M => δ θ) ht)
-
-variable [Nonempty M] [PreconnectedSpace M]
-
-
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [T3Space M]
+  [J.Boundaryless] [T3Space N]
 
 theorem leastSpanningArea_postcompose_le
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (h : SmoothRiemannianMetric 𝓘(ℝ, F) N)
-    (f : M → N) {L : ℝ≥0}
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (f : C(M, N)) {L : ℝ≥0}
     (hf : ∀ x y, riemannianEDistOf h (f x) (f y) ≤ (L : ℝ≥0∞) * riemannianEDistOf g x y)
-    (γ : lipschitzContractibleLoop g) :
-    leastSpanningArea h (postcomposeLipschitzContractibleLoop g h f hf γ) ≤
-      (L : ℝ) ^ 2 * leastSpanningArea g γ := by
-  apply le_of_forall_pos_le_add
-  intro ε hε
-  have hden : 0 < (L : ℝ) ^ 2 + 1 := by positivity
-  obtain ⟨u, hu, ha⟩ := exists_spanningDisk_area_lt g γ (div_pos hε hden)
-  obtain ⟨hv, hvarea⟩ := postcompose_spanningDisk_competitor g h f hf hu
-  have hle := leastSpanningArea_le_competitor h (postcomposeLipschitzContractibleLoop g h f hf γ) hv
-  have hb := mul_le_mul_of_nonneg_left ha.le (sq_nonneg (L : ℝ))
-  have hc : (L : ℝ) ^ 2 * (ε / ((L : ℝ) ^ 2 + 1)) ≤ ε := by
-    calc
-      _ ≤ ((L : ℝ) ^ 2 + 1) * (ε / ((L : ℝ) ^ 2 + 1)) := by gcongr; linarith
-      _ = ε := mul_div_cancel₀ ε hden.ne'
-  linarith [hle.trans hvarea]
+    {γ : freeLoop M} (hne : (spanningDiskAreas g γ).Nonempty) :
+    leastSpanningArea h (f.comp γ) ≤ (L : ℝ) ^ 2 * leastSpanningArea g γ := by
+  rw [← add_zero ((L : ℝ) ^ 2 * leastSpanningArea g γ)]
+  apply le_mul_leastSpanningArea_add hne (sq_nonneg _)
+  intro u
+  rw [add_zero]
+  obtain ⟨C, hC⟩ := u.1.isLipschitz
+  exact (DiskCompetitor.postcompose g h f L hf γ u).leastSpanningArea_le.trans
+    (riemannianDiskArea_comp_le g h hC hf)
 
 end DifferentialGeometry.Geometry

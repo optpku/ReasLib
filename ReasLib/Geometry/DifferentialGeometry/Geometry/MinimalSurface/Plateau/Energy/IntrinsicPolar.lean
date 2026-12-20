@@ -1,11 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
 import Mathlib.MeasureTheory.Integral.CircleIntegral
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.DirectionalEnergy
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DirectionalEnergy
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Polar.Complex
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.PolarAnnulus
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacherSource
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldLipschitz
 import Mathlib.MeasureTheory.Integral.Average
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
 
@@ -125,8 +131,8 @@ theorem integrableOn_and_integral_circle_speed_sq_le_disk_energy
   have hv : Continuous v := by unfold v; fun_prop
   have humeas := measurable_diskMapEnergyDensity g (continuous_of_riemannian_lipschitz g hu)
   have hQmeas : Measurable Q :=
-    (measurable_metric_mfderiv_apply g (continuous_of_riemannian_lipschitz g hu)).comp
-      (hc.measurable.prodMk hv.measurable)
+    (measurable_inner_mfderiv g (continuous_of_riemannian_lipschitz g hu)).comp
+      (hc.measurable.prodMk (hv.measurable.prodMk hv.measurable))
   have hBmeas : Measurable B :=
     (measurable_const.mul measurable_fst).mul (humeas.comp hc.measurable)
   have hEnonneg (z : ℂ) : 0 ≤ diskMapEnergyDensity g u z :=

@@ -2,11 +2,13 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import ReasLib.Analysis.InnerProductSpace.Gram
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import ReasLib.Analysis.Seminorm.ExtendedDual
@@ -70,12 +72,10 @@ theorem gramDualSeminorm_apply (A : ι → M) (g : EuclideanSpace ℝ ι) :
 /-- The Gram seminorm is the square root of the quadratic form of the Gram matrix. -/
 theorem gramSeminorm_eq_sqrt_gram (A : ι → M) (h : EuclideanSpace ℝ ι) :
     gramSeminorm A h = Real.sqrt (dotProduct h ((Matrix.gram ℝ A).mulVec h)) := by
-  have hgram :
-      dotProduct h ((Matrix.gram ℝ A).mulVec h) =
-        inner ℝ (∑ i, h i • A i) (∑ i, h i • A i) := by
-    simpa using (Matrix.star_dotProduct_gram_mulVec (𝕜 := ℝ) A h h)
-  rw [gramSeminorm_apply, hgram, real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs,
-    abs_of_nonneg (norm_nonneg _)]
+  have hgram := Matrix.star_dotProduct_gram_mulVec_self (𝕜 := ℝ) A h
+  rw [star_trivial] at hgram
+  rw [gramSeminorm_apply, hgram]
+  exact (Real.sqrt_sq (norm_nonneg _)).symm
 
 /-- An injective coefficient map makes the Gram seminorm a genuine norm. -/
 theorem gramSeminorm_isNorm (A : ι → M) (hA : Function.Injective (familyCombination A)) :

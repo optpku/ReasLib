@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
 
 set_option autoImplicit false
@@ -6,7 +12,6 @@ noncomputable section
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle
-
 
 open scoped Manifold ContDiff BigOperators
 open Bundle
@@ -36,6 +41,16 @@ def frontExtendEquiv {s s' : ℕ} (e : Fin s ≃ Fin s') : Fin (s + 1) ≃ Fin (
   rcases Fin.eq_zero_or_eq_succ i with h | ⟨j, h⟩
   · subst h; rw [frontExtendEquiv_zero, Fin.cons_zero, Fin.cons_zero]
   · subst h; rw [frontExtendEquiv_succ, Fin.cons_succ, Fin.cons_succ, Function.comp_apply]
+
+/-- Extend an index equivalence past the first `m` covariant derivative slots. -/
+def frontExtendIter {s s' : ℕ} (e : Fin s ≃ Fin s') : (m : ℕ) → Fin (s + m) ≃ Fin (s' + m)
+  | 0 => e
+  | (m + 1) => frontExtendEquiv (frontExtendIter e m)
+
+/-- Move the first derivative slot into the base rank, preserving every slot index. -/
+def shiftEquiv (r : ℕ) : (m : ℕ) → Fin ((r + 1) + m) ≃ Fin (r + (m + 1))
+  | 0 => Equiv.refl _
+  | (m + 1) => frontExtendEquiv (shiftEquiv r m)
 
 omit [CompleteSpace E] in
 theorem nabla0SFun_domDomCongr [T2Space M] [IsManifold I 1 M] [IsManifold I 2 M]

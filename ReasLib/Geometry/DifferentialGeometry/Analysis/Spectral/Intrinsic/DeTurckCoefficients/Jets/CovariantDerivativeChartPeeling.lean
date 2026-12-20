@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.SmoothTensorAllOrderCompleteness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
@@ -131,7 +137,7 @@ lemma norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJet
       ∀ (X : SmoothCcTensor g r s) (p l : ℕ), l + p ≤ P →
         ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
           (Jdx : Fin (s + p) → Fin (Module.finrank ℝ E)),
-          ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+          ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
             ‖iteratedFDeriv ℝ l
                 (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
                   (iteratedCovGrad (I := I) g r s p X) α Idx Jdx) y‖ ≤
@@ -154,7 +160,7 @@ lemma norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJet
   have hmain : ∀ p l : ℕ, l + p ≤ P →
       ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
         (Jdx : Fin (s + p) → Fin (Module.finrank ℝ E)),
-        ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+        ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
               (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
                 (iteratedCovGrad (I := I) g r s p X) α Idx Jdx) y‖ ≤
@@ -177,7 +183,7 @@ lemma norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJet
     | succ p ih =>
         intro l hlP Idx Jdx y hy
         have hy_mem : y ∈ chartTargetEuclid (I := I) (M := M) α :=
-          chartImagePOUTsupport_subset_target (I := I) (M := M) α hy
+          chartCutoffSupport_subset_target (I := I) (M := M) α hy
         set Z : SmoothCcTensor g r (s + p) :=
           iteratedCovGrad (I := I) g r s p X with hZ_def
         set m0 : Fin (Module.finrank ℝ E) := Jdx 0 with hm0_def
@@ -409,7 +415,7 @@ lemma norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJet
       ∀ (p l : ℕ), l + p ≤ P →
         ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
           (Jdx : Fin (s + p) → Fin (Module.finrank ℝ E)),
-          ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
+          ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
             ‖iteratedFDeriv ℝ l
                 (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
                   (iteratedCovGrad (I := I) g r s p X) α Idx Jdx) y‖ ≤
@@ -425,7 +431,7 @@ theorem euclideanChartComponentJetNormSum_le_fiberNormSum_uniform
     (α : M) (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (D : SmoothCcTensor g r s) {y : EuclN},
-        y ∈ chartPouKernel (I := I) (M := M) α →
+        y ∈ chartCutoffSupport (I := I) (M := M) α →
         euclideanChartComponentJetNormSum (I := I) (M := M) g r s D α N y ≤
           C * ∑ i ∈ Finset.range (N + 1),
             Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r (s + i)
@@ -437,7 +443,7 @@ theorem euclideanChartComponentJetNormSum_le_fiberNormSum_uniform
     iteratedFDeriv_rawPullR_le_zeroContent_sum (I := I) (M := M) g r s α N N (le_refl N)
   have h_fib : ∀ i : ℕ, ∃ Ci : ℝ, 0 ≤ Ci ∧
       ∀ (D : SmoothCcTensor g r s) {z : EuclN},
-        z ∈ chartPouKernel (I := I) (M := M) α →
+        z ∈ chartCutoffSupport (I := I) (M := M) α →
         tensorComponentAbsSum (I := I) (M := M) g r (s + i)
           (iteratedCovGrad (I := I) g r s i D) α z ≤
           Ci * Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r (s + i)
@@ -476,7 +482,7 @@ theorem euclideanChartComponentJetNormSum_le_fiberNormSum_uniform
   have hFib_nn : ∀ i, 0 ≤ Fib i := fun i => Real.sqrt_nonneg _
   set FibSum : ℝ := ∑ i ∈ Finset.range (N + 1), Fib i with hFibSum_def
   have hFibSum_nn : 0 ≤ FibSum := Finset.sum_nonneg fun i _ => hFib_nn i
-  have hyK' : y ∈ chartImagePOUTsupport (I := I) (M := M) α := hyK
+  have hyK' : y ∈ chartCutoffSupport (I := I) (M := M) α := hyK
   have h_zc : ∀ i ∈ Finset.range (N + 1),
       tensorComponentAbsSum (I := I) (M := M) g r (s + i)
         (iteratedCovGrad (I := I) g r s i D) α y ≤ Cfibmax * Fib i := by
@@ -551,7 +557,7 @@ lemma bareChartJetContent_le_sqrt_fiberNormSq_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (D : SmoothCcTensor g r s) (α : M) (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ {y : EuclN}, y ∈ chartPouKernel (I := I) (M := M) α →
+      ∀ {y : EuclN}, y ∈ chartCutoffSupport (I := I) (M := M) α →
         euclideanChartComponentJetNormSum (I := I) (M := M) g r s D α N y ≤
           C * ∑ i ∈ Finset.range (N + 1),
             Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g r (s + i)

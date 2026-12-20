@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ParametricSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.CoefficientIntegral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -80,12 +87,7 @@ omit [CompactSpace M] in
 private theorem modelPath_diff
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ)
     (x : M) (t : ℝ) (ht : t ∈ S) :
     DifferentiableAt ℝ
       (fun τ => TensorRSSpace.toModel ((Φ τ).toSection x)) t := by
@@ -153,12 +155,7 @@ omit [CompactSpace M] in
 private theorem coord_deriv_eq
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ)
     (x₀ : M)
     (p : M × ℝ) (hp : p ∈ (Set.univ : Set M) ×ˢ S)
     (hpe : p.1 ∈ (trivializationAt (TensorRSModel b c ℝ E)
@@ -240,12 +237,7 @@ omit [CompactSpace M] in
 private theorem timeDeriv_joint
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
       (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
@@ -281,19 +273,9 @@ private theorem timeDeriv_joint
 theorem exists_timeDerivCc
     (g : SmoothRiemannianMetric I M) (b c : ℕ)
     (Φ : ℝ → SmoothCcTensor g b c) {S : Set ℝ} (hS : IsOpen S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hjoint : JointlySmoothCcTensorFamily g b c S Φ) :
     ∃ dΦ : ℝ → SmoothCcTensor g b c,
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-        (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-          (E := fun x : M => TensorRSSpace b c I x) p.1
-          ((dΦ p.2).toSection p.1))
-        ((Set.univ : Set M) ×ˢ S) ∧
+      JointlySmoothCcTensorFamily g b c S dΦ ∧
       ∀ t ∈ S, ∀ x : M, ∀ W : Tensor0SSpace b I x,
         ∀ slots : Fin c → E,
           HasDerivAt
@@ -325,12 +307,7 @@ theorem exists_timeDerivCc
         hasCompactSupport := HasCompactSupport.of_compactSpace _ }
   let dΦ : ℝ → SmoothCcTensor g b c := fun t =>
     if ht : t ∈ S then dSlice t ht else 0
-  have hdjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun x : M => TensorRSSpace b c I x) p.1
-        ((dΦ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S) := by
+  have hdjoint : JointlySmoothCcTensorFamily g b c S dΦ := by
     refine hraw.congr ?_
     intro p hp
     simp only [dΦ, dite_eq_left hp.2, dSlice]

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -100,7 +101,7 @@ theorem fenchelConjugate_sSup_norm_sub_points_eq_sInf {n m : ℕ} (a : Fin m →
           refine Finset.sum_congr rfl ?_
           intro i hi
           have hballi : l1Norm (xStar_i i) ≤ (1 : ℝ) := hball i
-          rw [hconj, if_pos hballi, zero_add]
+          rw [hconj, ite_eq_left hballi, zero_add]
   have hsubset2 : S0 ⊆ insert ⊤ S := by
     intro r hr
     rcases hr with ⟨lam, xStar_i, hlam, hsum, hsumx, rfl⟩
@@ -121,7 +122,7 @@ theorem fenchelConjugate_sSup_norm_sub_points_eq_sInf {n m : ℕ} (a : Fin m →
       have htop :
           ((if l1Norm (xStar_i i0) ≤ (1 : ℝ) then (0 : EReal) else (⊤ : EReal)) +
             ((dotProduct (a i0) (xStar_i i0) : ℝ) : EReal)) = ⊤ := by
-        rw [if_neg hball0, EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
+        rw [ite_eq_right hball0, EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
       have hterm_top : term i0 = ⊤ := by
         calc
           term i0 =
@@ -136,9 +137,9 @@ theorem fenchelConjugate_sSup_norm_sub_points_eq_sInf {n m : ℕ} (a : Fin m →
             (if l1Norm (xStar_i j) ≤ (1 : ℝ) then (0 : EReal) else (⊤ : EReal)) +
               ((dotProduct (a j) (xStar_i j) : ℝ) : EReal) ≠ (⊥ : EReal) := by
           by_cases hball : l1Norm (xStar_i j) ≤ (1 : ℝ)
-          · rw [if_pos hball, zero_add]
+          · rw [ite_eq_left hball, zero_add]
             exact EReal.coe_ne_bot _
-          · rw [if_neg hball, EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
+          · rw [ite_eq_right hball, EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
             exact top_ne_bot
         have htermj_ne_bot :
             ((lam j : ℝ) : EReal) *
@@ -208,7 +209,7 @@ theorem fenchelConjugate_sSup_norm_sub_points_eq_sInf {n m : ℕ} (a : Fin m →
             cases hgood i with
             | inl h => exact (hzero h).elim
             | inr h => exact h
-          rw [hconj, if_pos hball, zero_add]
+          rw [hconj, ite_eq_left hball, zero_add]
           simp [xStar_i', hball]
       have hsumr'' :
           ((∑ i, lam i * (dotProduct (a i) (xStar_i' i) : ℝ) : ℝ) : EReal) =

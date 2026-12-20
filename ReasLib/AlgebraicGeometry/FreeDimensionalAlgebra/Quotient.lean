@@ -2,13 +2,30 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.AlgebraicGeometry.GeneralLinear.UnitFixing
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Action
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Quotient.Algebraic
+public import ReasLib.CategoryTheory.Bicategory.Limits.PseudoPullback.Diagonal
+public import ReasLib.CategoryTheory.Bicategory.CostructuredArrow.Basic
+public import ReasLib.CategoryTheory.Bicategory.Limits.Cospan.Diagram
+public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.Naturality.Evaluation.At.Basic
+public import ReasLib.CategoryTheory.Category.ULift
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Smooth
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.FunctorPoints
+public import ReasLib.CategoryTheory.Fibered.CoGrothendieck.Presheaf
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Precomposition
+public import ReasLib.CategoryTheory.Sites.Sheafification.Map
+public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.Precomposition
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Stackification.HomSize
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.PreRelation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Saturation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Groupoid.LocallyOfFinitePresentation
 public import ReasLib.AlgebraicGeometry.Scheme.UniversalFiniteFree.Points
 public import ReasLib.RingTheory.Algebra.FreeDimensional.Action
 

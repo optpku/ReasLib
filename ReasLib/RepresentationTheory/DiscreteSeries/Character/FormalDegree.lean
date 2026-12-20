@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.DiscreteSeries.Character.SectorBound
 
 set_option autoImplicit false
@@ -98,7 +103,7 @@ lemma Orbital.exists_laurent_orbital_integral [Nonempty n] (hg :
     erw [← bv k, norm_mul, hd]; simp [D, ψ, pow_mul,
       torusEval_rootProd_noncompact hg.neg.1, -norm_prod]
     grw [show _ * _ = g.1.1 by simp [g, u, mul_assoc], norm_dsCoeff_le_pow hg (c := #(oppositePairs
-      ε) * N), (le_div_iff₀' (by simp)).2 (?_ : ‖principalMinor (φ _) (ε · = 1)‖ ≥
+      ε) * N), (le_div_iff₀' (by simp)).2 (?_ : ‖principalMinor (𝕜 := ℂ) (φ _) (ε · = 1)‖ ≥
       (‖u.1.1‖ / 2) ^ 2 * ‖_‖), norm_principalMinor_le_pow, Fintype.card_subtype, p {i | ε i ≠ 1}]
     · simp [div_pow, field, oppositePairs, u, norm_mem_unitary_mul, Unitary.mem_iff, star,
         ← maxCompactU.coe_inv, conjTranspose_nonsing_inv]; ring; rfl
@@ -142,7 +147,7 @@ open Complex ComplexOrder Filter
 
 attribute [local simp] prod_eq_zero_iff Finsupp.sum IsHermInvolution.det_ne_zero
   IsAccretive.det_ne_zero integral_div mul_zpow
-  zpow_add₀ _root_.zpow_mul zpow_sub₀ zpow_sum_of_ne_zero
+  zpow_add₀ _root_.zpow_mul zpow_sub₀ Finset.zpow_sum₀
 
 variable {n : Type} [Fintype n] {ε : n → _} {l : HCParam ε} {h : ℕ}
 

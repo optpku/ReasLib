@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Frame
@@ -124,6 +130,11 @@ theorem metricUniformEquivalentOn_of_le
         (hEq.2 x hx v).1
     · exact le_trans (hEq.2 x hx v).2
         (mul_le_mul_of_nonneg_right hCC' hgin_nonneg)
+
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
+theorem MetricUniformEquivalentOn.refl (K : Set M) (g : SmoothRiemannianMetric I M)
+    {C : ℝ} (hC : 1 ≤ C) : MetricUniformEquivalentOn K g g C :=
+  metricUniformEquivalentOn_of_le ⟨le_rfl, by simp⟩ hC
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 theorem MetricUniformEquivalentOn.trans_one_add

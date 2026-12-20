@@ -1,7 +1,14 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/SheetFlows/Circuits.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.RationalFormula
-import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.Computing
+import ReasLib.Computability.RatBall
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.JetCalculus
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -12,35 +19,6 @@ open Set Filter Encodable Denumerable
 open scoped BigOperators Topology Polynomial
 namespace Solenoidal
 
-noncomputable def flatMono (n : ℕ) : ℝ → ℝ := flatJet (Polynomial.X^n)
-
-theorem flatJet_sub (p q : ℚ[X]) : flatJet (p-q) = flatJet p - flatJet q := by
-  funext x
-  simp [flatJet,sub_mul]
-
-theorem flatJet_C_mul (a : ℚ) (p : ℚ[X]) :
-    flatJet (Polynomial.C a*p) = fun x => (a:ℝ)*flatJet p x := by
-  funext x
-  simp [flatJet,mul_assoc]
-
-theorem flatMono_deriv (n : ℕ) (x : ℝ) :
-    HasDerivAt (flatMono n) (flatMono (n+2) x - (n:ℝ)*flatMono (n+1) x) x := by
-  have hp : flatNext (Polynomial.X^n) =
-      Polynomial.X^(n+2) - Polynomial.C (n:ℚ)*Polynomial.X^(n+1) := by
-    cases n with
-    | zero => simp [flatNext]
-    | succ n =>
-      rw [flatNext, Polynomial.derivative_X_pow]
-      simp only [Nat.add_sub_cancel, pow_succ]
-      ring
-  have h := flatJet_hasDerivAt (Polynomial.X^n) x
-  rw [hp,flatJet_sub,flatJet_C_mul] at h
-  simpa [flatMono] using h
-
-theorem flatMono_bound (n : ℕ) (x : ℝ) : |flatMono n x| ≤ (n.factorial:ℝ) := by
-  have h : flatBound (Polynomial.X^n) = (n.factorial:ℚ) := by simp [flatBound, Polynomial.support_X_pow]
-  simpa only [flatMono, h, Rat.cast_natCast] using flatJet_bound (Polynomial.X^n) x
-
 abbrev Atom := Fin 4 × ℚ × ℚ × ℕ
 
 namespace Atom
@@ -48,27 +26,27 @@ namespace Atom
 def argument (a : Atom) (q : Fin 4 → ℚ) : ℚ := a.2.1*q a.1+a.2.2.1
 
 noncomputable def profile (k : ℕ) : ℝ → ℝ :=
-  if k=0 then id else if k=1 then transitionReciprocal else flatMono (k-2)
+  if k=0 then id else if k=1 then expNegInvGlue.denom⁻¹ else expNegInvGlue.invPowMul (k-2)
 
 noncomputable def eval (a : Atom) (z : SpaceTime) : ℝ :=
   profile a.2.2.2 ((a.2.1:ℝ)*coordinateLinear a.1 z+a.2.2.1)
 
-def approx (a : Atom) (q : Fin 4 → ℚ) (n : ℕ) : QBall :=
-  if a.2.2.2=0 then QBall.point (argument a q)
-  else if a.2.2.2=1 then QBall.reciprocalApprox (argument a q) n
-  else QBall.flatApprox (a.2.2.2-2) (argument a q) n
+def approx (a : Atom) (q : Fin 4 → ℚ) (n : ℕ) : RatBall :=
+  if a.2.2.2=0 then RatBall.point (argument a q)
+  else if a.2.2.2=1 then RatBall.invDenom (argument a q) n
+  else RatBall.invPowMul (a.2.2.2-2) (argument a q) n
 
 def bound (a : Atom) (R : ℚ) : ℚ :=
   if a.2.2.2=0 then |a.2.1| * |R| + |a.2.2.1|
-  else if a.2.2.2=1 then 16 else ((a.2.2.2-2).factorial:ℚ)
+  else if a.2.2.2=1 then 9 else ((a.2.2.2-2).factorial:ℚ)
 
 theorem profile_smooth (k : ℕ) : ContDiff ℝ (⊤:ℕ∞) (profile k) := by
   unfold profile
   split
   · exact contDiff_id
   · split
-    · exact transitionReciprocal_smooth
-    · exact flatJet_smooth _
+    · exact expNegInvGlue.contDiff_inv_denom
+    · exact expNegInvGlue.contDiff_invPowMul _
 
 theorem smooth (a : Atom) : ContDiff ℝ (⊤:ℕ∞) a.eval :=
   (profile_smooth _).comp
@@ -90,8 +68,8 @@ theorem bound_correct (a : Atom) (R : ℚ) (z : SpaceTime)
     rw [abs_mul]
     exact add_le_add (mul_le_mul_of_nonneg_left (hz a.1) (abs_nonneg _)) le_rfl
   · split
-    · exact transitionReciprocal_bound _
-    · simpa using flatMono_bound _ _
+    · exact expNegInvGlue.abs_inv_denom_le _
+    · simpa using expNegInvGlue.abs_invPowMul_le _ _
 
 end Atom
 
@@ -118,12 +96,12 @@ noncomputable def eval : Circuit → SpaceTime → ℝ
   | .prec a _ => Atom.eval (data a) 
   | .rfind' a => fun _ => (data a : ℚ)
 
-def approx : Circuit → (Fin 4 → ℚ) → ℕ → QBall
-  | .zero | .succ | .left | .right => fun _ _ => QBall.point 0
-  | .pair f g => fun q n => QBall.add (approx f q n) (approx g q n)
-  | .comp f g => fun q n => QBall.mul (approx f q n) (approx g q n)
+def approx : Circuit → (Fin 4 → ℚ) → ℕ → RatBall
+  | .zero | .succ | .left | .right => fun _ _ => RatBall.point 0
+  | .pair f g => fun q n => RatBall.add (approx f q n) (approx g q n)
+  | .comp f g => fun q n => RatBall.mul (approx f q n) (approx g q n)
   | .prec a _ => Atom.approx (data a)
-  | .rfind' a => fun _ _ => QBall.point (data a : ℚ)
+  | .rfind' a => fun _ _ => RatBall.point (data a : ℚ)
 
 def bound : Circuit → ℚ → ℚ
   | .zero | .succ | .left | .right => fun _ => 0
@@ -182,26 +160,26 @@ def ofRational (q : Fin 4 → ℚ) : SpaceTime :=
     flatten (ofRational q) j = (q j:ℝ) := by fin_cases j <;> rfl
 
 theorem atom_approximates (a : Atom) (q : Fin 4 → ℚ) :
-    QBall.Approximates (a.approx q) (a.eval (ofRational q)) := by
+    RatBall.Approximates (a.approx q) (a.eval (ofRational q)) := by
   unfold Atom.approx
   split
   · rename_i h
-    simpa [Atom.eval,Atom.profile,Atom.argument, coordinate_ofRational,h] using QBall.approximates_point (a.argument q)
+    simpa [Atom.eval,Atom.profile,Atom.argument, coordinate_ofRational,h] using RatBall.approximates_point (a.argument q)
   · split
     · rename_i h h1
-      simpa [Atom.eval,Atom.profile,Atom.argument, coordinate_ofRational,h,h1] using QBall.reciprocalApprox_approximates (a.argument q)
+      simpa [Atom.eval,Atom.profile,Atom.argument, coordinate_ofRational,h,h1] using RatBall.invDenom_approximates (a.argument q)
     · rename_i h h1
-      simpa [Atom.eval,Atom.profile,Atom.argument, coordinate_ofRational,flatMono,h,h1] using
-        QBall.flatApprox_approximates (a.2.2.2-2) (a.argument q)
+      simpa [Atom.eval,Atom.profile,Atom.argument, coordinate_ofRational,h,h1] using
+        RatBall.invPowMul_approximates (a.2.2.2-2) (a.argument q)
 
 theorem approximates (e : Circuit) (q : Fin 4 → ℚ) :
-    QBall.Approximates (e.approx q) ((eval e) (ofRational q)) := by
+    RatBall.Approximates (e.approx q) ((eval e) (ofRational q)) := by
   induction e with
-  | zero | succ | left | right => simpa [approx,eval] using QBall.approximates_point 0
+  | zero | succ | left | right => simpa [approx,eval] using RatBall.approximates_point 0
   | pair a b ha hb => exact ha.add hb
   | comp a b ha hb => exact ha.mul hb
   | prec a b ha hb => exact atom_approximates _ _
-  | rfind' a ha => exact QBall.approximates_point _
+  | rfind' a ha => exact RatBall.approximates_point _
 
 end Circuit
 end Solenoidal
@@ -214,8 +192,8 @@ namespace Atom
 
 noncomputable def profileDerivative (k : ℕ) (x : ℝ) : ℝ :=
   if k=0 then 1 else if k=1 then
-    -(transitionReciprocal x * transitionReciprocal x) * (flatMono 2 x-flatMono 2 (1-x))
-  else flatMono (k-2+2) x - (k-2:ℕ)*flatMono (k-2+1) x
+    -((expNegInvGlue.denom x)⁻¹ * (expNegInvGlue.denom x)⁻¹) * (expNegInvGlue.invPowMul 2 x-expNegInvGlue.invPowMul 2 (1-x))
+  else expNegInvGlue.invPowMul (k-2+2) x - (k-2:ℕ)*expNegInvGlue.invPowMul (k-2+1) x
 
 theorem profile_deriv (k : ℕ) (x : ℝ) :
     HasDerivAt (profile k) (profileDerivative k x) x := by
@@ -223,8 +201,8 @@ theorem profile_deriv (k : ℕ) (x : ℝ) :
   split
   · exact hasDerivAt_id x
   · split
-    · exact transitionReciprocal_hasDerivAt x
-    · exact flatMono_deriv _ x
+    · simpa only [pow_two] using expNegInvGlue.hasDerivAt_inv_denom x
+    · exact expNegInvGlue.hasDerivAt_invPowMul _ x
 
 def withKind (a : Atom) (k : ℕ) : Atom := (a.1,a.2.1,a.2.2.1,k)
 def reflect (a : Atom) : Atom := (a.1,-a.2.1,1-a.2.2.1,a.2.2.2)
@@ -351,9 +329,8 @@ theorem eval_polynomial (p : ℚ[X]) (j : Fin 4) (a b : ℚ) (z : SpaceTime) :
     eval (polynomial p j a b) z = flatJet p ((a:ℝ)*coordinateLinear j z+b) := by
   simp only [polynomial,eval_suml,List.map_map,Function.comp_def,eval_mul,eval_const,eval_atom]
   simp only [Atom.eval,Atom.profile, show ∀ n : ℕ, n+2 ≠ 0 by omega,
-    show ∀ n : ℕ, n+2 ≠ 1 by omega,ite_false,Nat.add_sub_cancel,flatMono,flatJet]
-  simp only [Polynomial.map_pow,Polynomial.map_X,Polynomial.eval_pow,Polynomial.eval_X,
-    ← mul_assoc]
+    show ∀ n : ℕ, n+2 ≠ 1 by omega,ite_false,Nat.add_sub_cancel,expNegInvGlue.invPowMul,flatJet]
+  simp only [← mul_assoc]
   simp only [Finset.sum_map_toList, ← Finset.sum_mul]
   congr 1
   rw [Polynomial.eval_map,Polynomial.eval₂_eq_sum]

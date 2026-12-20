@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.GradientEnergyBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cross.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.LowerOrder.CoefficientLimits
@@ -34,43 +40,21 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 open DifferentialGeometry.Analysis.Spectral in
-private lemma eigenvalue_pos
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    0 < i.fst.val :=
-  (tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-    (tensorResolventEigenbasisVec_mem (I := I) (M := M)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M)
-        g r s) i)
-    (by
-      intro h_zero
-      have h_norm :
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                g r s) i‖ = 1 :=
-        (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
-          (g := g) (r := r) (s := s)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M)
-            g r s)).norm_eq_one i
-      rw [h_zero, norm_zero] at h_norm
-      exact one_ne_zero h_norm.symm)).1
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-  [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma eLpNorm_lpClass_eq_ofReal_norm
-    (α : M) (w : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    eLpNorm ((w : EuclN → ℝ)) 2
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α))
-      = ENNReal.ofReal ‖w‖ := by
-  have h_eq : eLpNorm ((w : EuclN → ℝ)) 2
-      ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) =
-      eLpNorm ((w : EuclN → ℝ)) 2 (chartLebesgueMeasure (I := I) (M := M) α) := rfl
-  rw [h_eq, Lp.norm_def, ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top w)]
+theorem eLpNorm_clm_eigenvectorResolvent_le
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
+    (T : TensorH1Compl g r s →L[ℝ] Lp ℝ 2 (chartLebesgueMeasure (I := I) α)) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ i : TensorEigenIdx (I := I) g r s,
+      eLpNorm (T (eigenvectorResolvent g r s i)) 2 (chartLebesgueMeasure (I := I) α) ≤
+        ENNReal.ofReal (C * Real.sqrt i.fst.val) *
+          ENNReal.ofReal ‖tensorResolventEigenbasisVec
+            (tensorResolventL2_isCompactOperator g r s) i‖ := by
+  refine ⟨‖T‖, norm_nonneg _, fun i => ?_⟩
+  rw [← Lp.enorm_def, ← ofReal_norm,
+    ← ENNReal.ofReal_mul (mul_nonneg (norm_nonneg _) (Real.sqrt_nonneg _))]
+  exact ENNReal.ofReal_le_ofReal (norm_clm_eigenvectorResolvent_le g r s T i)
 
 open DifferentialGeometry.Analysis.Spectral in
-private lemma partialLpLimit_eq_clm
+lemma partialLpLimit_eq_clm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P : TensorCompIdx (E := E) r s)
@@ -78,22 +62,7 @@ private lemma partialLpLimit_eq_clm
     partialLpLimit (I := I) (M := M) g r s i α P k =
       eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k
         (eigenvectorResolvent (I := I) (M := M) g r s i) := by
-  rw [partialLpLimit, eigenvectorChartPartialLp,
-    smul_smul,
-    mul_inv_cancel₀ (eigenvalue_pos (I := I) (M := M) g r s i).ne',
-    one_smul]
-
-open DifferentialGeometry.Analysis.Spectral in
-private lemma partialLpLimit_norm_le
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r s)
-    (k : Fin (Module.finrank ℝ E)) :
-    ‖partialLpLimit (I := I) (M := M) g r s i α P k‖ ≤
-      ‖eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k‖ *
-        ‖eigenvectorResolvent (I := I) (M := M) g r s i‖ := by
-  rw [partialLpLimit_eq_clm (I := I) (M := M) g r s i α P k]
-  exact (eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k).le_opNorm _
+  rw [partialLpLimit, eigenvectorChartPartialLp, smul_smul, mul_inv_cancel₀ i.fst.val_ne_zero, one_smul]
 
 open DifferentialGeometry.Analysis.Spectral in
 theorem partialLpLimit_eLpNorm_le
@@ -112,50 +81,11 @@ theorem partialLpLimit_eLpNorm_le
             ‖tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖ := by
-  classical
-  refine ⟨‖eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k‖,
-    norm_nonneg (eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k),
-    fun i => ?_⟩
-  rw [eLpNorm_lpClass_eq_ofReal_norm (I := I) (M := M) α
-    (partialLpLimit (I := I) (M := M) g r s i α P k)]
-  have h_bound :
-      ‖partialLpLimit (I := I) (M := M) g r s i α P k‖ ≤
-        ‖eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k‖ *
-            Real.sqrt (i.fst.val) *
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M)
-              g r s) i‖ := by
-    calc ‖partialLpLimit (I := I) (M := M) g r s i α P k‖
-        ≤ ‖eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k‖ *
-            ‖eigenvectorResolvent (I := I) (M := M) g r s i‖ :=
-          partialLpLimit_norm_le (I := I) (M := M) g r s i α P k
-      _ ≤ ‖eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k‖ *
-            (Real.sqrt (i.fst.val) *
-              ‖tensorResolventEigenbasisVec (I := I) (M := M)
-                (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                  g r s) i‖) :=
-          mul_le_mul_of_nonneg_left
-            (eigenvectorResolvent_h1Norm_le (I := I) (M := M)
-              g r s i)
-            (norm_nonneg (eigenvectorChartPartialCLM (I := I) (M := M)
-              g r s α P k))
-      _ = ‖eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k‖ *
-            Real.sqrt (i.fst.val) *
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M)
-              g r s) i‖ := by
-          ring
-  have h_factor_nn :
-      0 ≤ ‖eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k‖ *
-        Real.sqrt (i.fst.val) :=
-    mul_nonneg
-      (norm_nonneg (eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k))
-      (Real.sqrt_nonneg _)
-  rw [← ENNReal.ofReal_mul h_factor_nn]
-  exact ENNReal.ofReal_le_ofReal h_bound
+  simp only [partialLpLimit_eq_clm]
+  exact eLpNorm_clm_eigenvectorResolvent_le g r s α (eigenvectorChartPartialCLM g r s α P k)
 
 open DifferentialGeometry.Analysis.Spectral in
-private lemma cutoffPartialLpLimit_eq_clm
+lemma cutoffPartialLpLimit_eq_clm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P : TensorCompIdx (E := E) r s)
@@ -163,23 +93,7 @@ private lemma cutoffPartialLpLimit_eq_clm
     cutoffPartialLpLimit (I := I) (M := M) g r s i α P k =
       eigenvectorCutoffChartPartialCLM (I := I) (M := M) g r s α P k
         (eigenvectorResolvent (I := I) (M := M) g r s i) := by
-  rw [cutoffPartialLpLimit,
-    eigenvectorCutoffChartPartialLp, smul_smul,
-    mul_inv_cancel₀ (eigenvalue_pos (I := I) (M := M) g r s i).ne',
-    one_smul]
-
-open DifferentialGeometry.Analysis.Spectral in
-private lemma cutoffPartialLpLimit_norm_le
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r s)
-    (k : Fin (Module.finrank ℝ E)) :
-    ‖cutoffPartialLpLimit (I := I) (M := M) g r s i α P k‖ ≤
-      ‖eigenvectorCutoffChartPartialCLM (I := I) (M := M) g r s α P k‖ *
-        ‖eigenvectorResolvent (I := I) (M := M) g r s i‖ := by
-  rw [cutoffPartialLpLimit_eq_clm (I := I) (M := M) g r s i α P k]
-  exact (eigenvectorCutoffChartPartialCLM (I := I) (M := M)
-    g r s α P k).le_opNorm _
+  rw [cutoffPartialLpLimit, eigenvectorCutoffChartPartialLp, smul_smul, mul_inv_cancel₀ i.fst.val_ne_zero, one_smul]
 
 open DifferentialGeometry.Analysis.Spectral in
 theorem cutoffPartialLpLimit_eLpNorm_le
@@ -198,53 +112,8 @@ theorem cutoffPartialLpLimit_eLpNorm_le
             ‖tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖ := by
-  classical
-  refine ⟨‖eigenvectorCutoffChartPartialCLM (I := I) (M := M) g r s α P k‖,
-    norm_nonneg (eigenvectorCutoffChartPartialCLM (I := I) (M := M)
-      g r s α P k),
-    fun i => ?_⟩
-  rw [eLpNorm_lpClass_eq_ofReal_norm (I := I) (M := M) α
-    (cutoffPartialLpLimit (I := I) (M := M) g r s i α P k)]
-  have h_bound :
-      ‖cutoffPartialLpLimit (I := I) (M := M) g r s i α P k‖ ≤
-        ‖eigenvectorCutoffChartPartialCLM (I := I) (M := M) g r s α P k‖ *
-            Real.sqrt (i.fst.val) *
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M)
-              g r s) i‖ := by
-    calc ‖cutoffPartialLpLimit (I := I) (M := M) g r s i α P k‖
-        ≤ ‖eigenvectorCutoffChartPartialCLM (I := I) (M := M)
-              g r s α P k‖ *
-            ‖eigenvectorResolvent (I := I) (M := M) g r s i‖ :=
-          cutoffPartialLpLimit_norm_le (I := I) (M := M)
-            g r s i α P k
-      _ ≤ ‖eigenvectorCutoffChartPartialCLM (I := I) (M := M)
-              g r s α P k‖ *
-            (Real.sqrt (i.fst.val) *
-              ‖tensorResolventEigenbasisVec (I := I) (M := M)
-                (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                  g r s) i‖) :=
-          mul_le_mul_of_nonneg_left
-            (eigenvectorResolvent_h1Norm_le (I := I) (M := M)
-              g r s i)
-            (norm_nonneg (eigenvectorCutoffChartPartialCLM (I := I) (M := M)
-              g r s α P k))
-      _ = ‖eigenvectorCutoffChartPartialCLM (I := I) (M := M)
-              g r s α P k‖ *
-            Real.sqrt (i.fst.val) *
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M)
-              g r s) i‖ := by
-          ring
-  have h_factor_nn :
-      0 ≤ ‖eigenvectorCutoffChartPartialCLM (I := I) (M := M)
-          g r s α P k‖ * Real.sqrt (i.fst.val) :=
-    mul_nonneg
-      (norm_nonneg (eigenvectorCutoffChartPartialCLM (I := I) (M := M)
-        g r s α P k))
-      (Real.sqrt_nonneg _)
-  rw [← ENNReal.ofReal_mul h_factor_nn]
-  exact ENNReal.ofReal_le_ofReal h_bound
+  simp only [cutoffPartialLpLimit_eq_clm]
+  exact eLpNorm_clm_eigenvectorResolvent_le g r s α (eigenvectorCutoffChartPartialCLM g r s α P k)
 
 end TensorSpectral
 end Parabolic

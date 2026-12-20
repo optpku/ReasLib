@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.Seesaw.FramesForY
 import ReasLib.NumberTheory.Automorphic.CuspForms.Exchange.GridParameters
 import ReasLib.NumberTheory.Automorphic.Hecke.Columns.ColumnDefs

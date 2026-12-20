@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import Mathlib.CategoryTheory.Action
 public import Mathlib.LinearAlgebra.BilinearMap
 public import ReasLib.RingTheory.Algebra.FreeDimensional.UnitFixing
-public import ReasLib.AlgebraicGeometry.FreeDimensionalAlgebra
+public import Mathlib.AlgebraicGeometry.Scheme
 
 /-!
 # Action groupoid of unit-fixing automorphisms on free algebras

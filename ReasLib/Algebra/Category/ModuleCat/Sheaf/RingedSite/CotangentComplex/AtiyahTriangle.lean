@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -17,23 +18,20 @@ public import Mathlib.CategoryTheory.Localization.Predicate
 public import Mathlib.CategoryTheory.Shift.Localization
 public import Mathlib.CategoryTheory.Triangulated.Functor
 public import Mathlib.CategoryTheory.Triangulated.Pretriangulated
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Exact
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationBaseChange
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Pullback.Monoidal
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Zero
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Adjunction
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.ChangeOfRings
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.ChangeOfRings.Triangulated
-public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.Localization
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalLeftDerived
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Bifunctor
 public import ReasLib.AlgebraicTopology.SimplicialObject.Augmentation
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentComplex.AtiyahExtension
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentComplex
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.PrincipalParts.FirstOrder
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.SimplicialAugmentation
 
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.CotangentComplex.AtiyahSequence
+import ReasLib.CategoryTheory.Endofunctor.ComonadResolution.ExtraDegeneracy
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Simplicial.Assembly
 public import ReasLib.CategoryTheory.Localization.FormalIso
 
 /-!

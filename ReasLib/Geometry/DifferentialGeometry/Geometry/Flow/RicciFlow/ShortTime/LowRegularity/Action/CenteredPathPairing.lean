@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Parametric.CoefficientFieldPairing
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.LowerScalePathDecomposition
 
@@ -34,12 +41,7 @@ private theorem inner_oneMinusConnLap_pathIntegral_data
     (g : SmoothRiemannianMetric I M)
     (V : SmoothCcTensor g 0 2) (Φ : ℝ → SmoothCcTensor g 0 2)
     (S : Set ℝ) (hS : IsOpen S) (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hΦ : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hΦ : JointlySmoothCcTensorFamily g 0 2 S Φ) :
     let P := pathIntegralCoeffField (I := I) (M := M) g 0 2 Φ S hS hSI hΦ
     (Inner.inner ℝ V (oneMinusConnLapSmooth (I := I) g 0 2 P) =
         ∫ t in (0 : ℝ)..1,
@@ -90,26 +92,10 @@ private theorem inner_centered_pathIntegral_data
     (g : SmoothRiemannianMetric I M) (V : SmoothCcTensor g 0 2)
     (A B C D : ℝ → SmoothCcTensor g 0 2)
     (S : Set ℝ) (hS : IsOpen S) (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
-    (hA : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1 ((A p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
-    (hB : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1 ((B p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
-    (hC : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1 ((C p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
-    (hD : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1 ((D p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
+    (hA : JointlySmoothCcTensorFamily g 0 2 S A)
+    (hB : JointlySmoothCcTensorFamily g 0 2 S B)
+    (hC : JointlySmoothCcTensorFamily g 0 2 S C)
+    (hD : JointlySmoothCcTensorFamily g 0 2 S D) :
     let PA := pathIntegralCoeffField (I := I) (M := M) g 0 2 A S hS hSI hA
     let PB := pathIntegralCoeffField (I := I) (M := M) g 0 2 B S hS hSI hB
     let PC := pathIntegralCoeffField (I := I) (M := M) g 0 2 C S hS hSI hC
@@ -211,7 +197,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
         Inner.inner ℝ V (Js s + Crosss s)) volume 0 1 := by
   classical
   dsimp only
-  let S : Set ℝ := metricPerturbationPathDomain (δ := delta) (δ' := delta)
+  let S : Set ℝ := metricPerturbationPathDomain delta delta
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆ S := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hdelta_lt hdelta_lt
@@ -237,38 +223,31 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
     operatorFieldApply (I := I) (M := M) g 4 2 (Φ s - Φ0) HT
   let CHLT : ℝ → SmoothCcTensor g 0 2 := fun s =>
     operatorFieldApply (I := I) (M := M) g 4 2 (Φ s - Φ0) HLT
-  have hR : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2 R
-      (δ := delta) (δ' := delta) := by
+  have hR : JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain delta delta) R := by
     simpa only [R] using rhsDecomposition0_joint (I := I) (M := M)
       g g_bg T hdelta hdeltaZ
-  have hRK : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2
-      (fun s => R s + K0) (δ := delta) (δ' := delta) :=
-    covariantJetJoint_add (I := I) (M := M) g R (fun _ => K0) hR
-      (covariantJetJoint_const (I := I) (M := M) g K0)
-  have hA0 := operatorFieldApplication_fixed_jointContMDiffOn (I := I) (M := M)
-    g (fun s => R s + K0) T S hRK
-  have hQ : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2 Q
-      (δ := delta) (δ' := delta) := by
-    rw [linearizedRicciCovariantJetJointSmoothness]
+  have hRK : JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain delta delta) (fun s => R s + K0) :=
+    JointlySmoothCcTensorFamily.add g hR
+      (JointlySmoothCcTensorFamily.const g K0)
+  have hA0 := JointlySmoothCcTensorFamily.comp g hRK (JointlySmoothCcTensorFamily.const g T)
+  have hQ : JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain delta delta) Q := by
+    rw [JointlySmoothCcTensorFamily]
     simpa only [Q] using ricciDeTurckTopOrderPairingCoefficient_joint_contDiff (I := I) (M := M)
       g T T hdelta hdeltaZ ricciDecompositionQA ricciDecompositionQB lieDecompositionQ lieDecompositionEps
-  have hZ0 := operatorFieldApplication_fixed_jointContMDiffOn (I := I) (M := M) g Q T S hQ
-  have hC : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 4
-      (fun s => Φ s - Φ0) (δ := delta) (δ' := delta) := by
+  have hZ0 := JointlySmoothCcTensorFamily.comp g hQ (JointlySmoothCcTensorFamily.const g T)
+  have hC : JointlySmoothCcTensorFamily g 4 2 (metricPerturbationPathDomain delta delta) (fun s => Φ s - Φ0) := by
     simpa only [Φ, Φ0] using phi_dev_joint (I := I) (M := M)
       g T (0 : SmoothCcTensor g 0 2) hdelta hdeltaZ
-  have hCHT := operatorFieldApplication_fixed_jointContMDiffOn (I := I) (M := M)
-    g (fun s => Φ s - Φ0) HT S hC
-  have hCHLT := operatorFieldApplication_fixed_jointContMDiffOn (I := I) (M := M)
-    g (fun s => Φ s - Φ0) HLT S hC
+  have hCHT := JointlySmoothCcTensorFamily.comp g hC (JointlySmoothCcTensorFamily.const g HT)
+  have hCHLT := JointlySmoothCcTensorFamily.comp g hC (JointlySmoothCcTensorFamily.const g HLT)
   have hRKInt : rhsDecomposition0Int (I := I) (M := M) g g_bg T
         hdelta_lt hdelta hdeltaZ + K0 =
       pathIntegralCoeffField (I := I) (M := M) g 2 2
         (fun s => R s + K0) S metricPerturbationPathDomain_isOpen hSI hRK := by
     change pathIntegralCoeffField (I := I) (M := M) g 2 2 R S
         metricPerturbationPathDomain_isOpen hSI hR + K0 = _
-    simpa only [K0] using pathIntegralCoeffField_add_const
-      (I := I) (M := M) g R K0 S metricPerturbationPathDomain_isOpen hSI hR hRK
+    simpa only [K0] using pathIntegralCoeffField_translate
+      (I := I) (M := M) g R K0 S metricPerturbationPathDomain_isOpen hSI hR
   have hA0Int : operatorFieldApply (I := I) (M := M) g 2 2
         (rhsDecomposition0Int (I := I) (M := M) g g_bg T
           hdelta_lt hdelta hdeltaZ + K0) T =
@@ -277,7 +256,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
           simpa only [A0, operatorFieldComposition_zero_eq_operatorFieldApply] using hA0) := by
     rw [hRKInt]
     simpa only [A0, operatorFieldComposition_zero_eq_operatorFieldApply] using
-      operatorFieldApplication_pathIntegralCoeffField (I := I) (M := M) g
+      pathIntegralCoeffField_comp_right g
         (fun s => R s + K0) T S metricPerturbationPathDomain_isOpen hSI hRK
   have hZ0Int : operatorFieldApply (I := I) (M := M) g 2 2
         (ricciDeTurckTopOrderPathIntegralCoefficient (I := I) (M := M) g T T hdelta_lt hdelta hdeltaZ
@@ -294,17 +273,17 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
         (fun s => Φ s - Φ0) S metricPerturbationPathDomain_isOpen hSI hC := by
     have hΦlin := rhs_top_path_joint (I := I) (M := M)
       g T (0 : SmoothCcTensor g 0 2) hdelta hdeltaZ
-    have hΦneg := covariantJetJoint_add (I := I) (M := M) g Φ (fun _ => -Φ0)
+    have hΦneg := JointlySmoothCcTensorFamily.add g
       (by simpa only [Φ] using hΦlin)
-      (covariantJetJoint_const (I := I) (M := M) g (-Φ0))
+      (JointlySmoothCcTensorFamily.const g (-Φ0))
     have hΦ := hΦlin
     have hΦneg' := hΦneg
-    rw [linearizedRicciCovariantJetJointSmoothness] at hΦ hΦneg'
+    rw [JointlySmoothCcTensorFamily] at hΦ hΦneg'
     unfold rhsTopPathIntegral
     simpa only [Φ, Φ0, S, sub_eq_add_neg] using
-      pathIntegralCoeffField_add_const (I := I) (M := M)
+      pathIntegralCoeffField_translate (I := I) (M := M)
         g Φ (-Φ0) S metricPerturbationPathDomain_isOpen hSI
-          (by simpa only [Φ, S] using hΦ) (by simpa only [Φ, Φ0, S] using hΦneg')
+          (by simpa only [Φ, S] using hΦ)
   have hCHTInt : operatorFieldApply (I := I) (M := M) g 4 2
         (rhsTopPathIntegral (I := I) (M := M) g T 0
           hdelta_lt hdelta hdelta_lt hdeltaZ - Φ0) HT =
@@ -313,7 +292,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
           simpa only [CHT, operatorFieldComposition_zero_eq_operatorFieldApply] using hCHT) := by
     rw [hCInt]
     simpa only [CHT, operatorFieldComposition_zero_eq_operatorFieldApply] using
-      operatorFieldApplication_pathIntegralCoeffField (I := I) (M := M) g
+      pathIntegralCoeffField_comp_right g
         (fun s => Φ s - Φ0) HT S metricPerturbationPathDomain_isOpen hSI hC
   have hCHLTInt : operatorFieldApply (I := I) (M := M) g 4 2
         (rhsTopPathIntegral (I := I) (M := M) g T 0
@@ -323,7 +302,7 @@ theorem centeredPathPairing_eq_intervalIntegral_and_intervalIntegrable
           simpa only [CHLT, operatorFieldComposition_zero_eq_operatorFieldApply] using hCHLT) := by
     rw [hCInt]
     simpa only [CHLT, operatorFieldComposition_zero_eq_operatorFieldApply] using
-      operatorFieldApplication_pathIntegralCoeffField (I := I) (M := M) g
+      pathIntegralCoeffField_comp_right g
         (fun s => Φ s - Φ0) HLT S metricPerturbationPathDomain_isOpen hSI hC
   have hpath := inner_centered_pathIntegral_data (I := I) (M := M)
     g V A0 Z0 CHT CHLT S metricPerturbationPathDomain_isOpen hSI

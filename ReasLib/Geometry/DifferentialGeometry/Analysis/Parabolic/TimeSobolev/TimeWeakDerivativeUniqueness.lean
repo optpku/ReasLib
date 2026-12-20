@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WeakDerivativeUniqueness
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Distribution.WeakDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
 
 noncomputable section
@@ -40,7 +46,7 @@ theorem lp_eq_of_weak_time_deriv_integral
         ∂((timeMeasure T).restrict (Icc a b)).prod (ν.restrict Ω)) =
       -∫ x, R' x * φ x ∂((timeMeasure T).restrict (Icc a b)).prod (ν.restrict Ω)) :
     R = R' :=
-  DifferentialGeometry.Analysis.Sobolev.lp_eq_of_weak_deriv_integral
+  MeasureTheory.lp_eq_of_weak_deriv_integral
     (isOpen_Ioo.prod hΩ) (ae_mem_interior_time_prod hΩ.measurableSet) hp (1, 0) hR hR'
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev

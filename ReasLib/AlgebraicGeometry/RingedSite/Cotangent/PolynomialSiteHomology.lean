@@ -2,13 +2,12 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Abelian.FunctorCategory
-public import ReasLib.RingTheory.CotangentComplex.PolynomialSite
-public import ReasLib.RingTheory.CotangentComplex.NaiveComparison.IsIso
 public import ReasLib.AlgebraicGeometry.RingedSite.Cotangent.PolynomialSiteVanishing
 public import ReasLib.RingTheory.CotangentComplex.Comparison
 public import ReasLib.RingTheory.CotangentComplex.NaiveComparison
@@ -29,7 +28,6 @@ open CategoryTheory
 open CategoryTheory.Limits
 open Algebra
 open Algebra.PolynomialSite
-open Algebra.CotangentComplex
 open CommAlgCat.Over.Polynomial
 open CommAlgCat.Over.Polynomial.Site
 open scoped CategoryTheory

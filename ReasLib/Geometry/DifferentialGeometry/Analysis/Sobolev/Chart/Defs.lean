@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolev
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.CompactSupport
@@ -32,6 +38,10 @@ def chartLebesgueMeasure (α : M) :
     Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
   (volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
     (chartTargetEuclid (I := I) (M := M) α)
+
+instance (α : M) : IsLocallyFiniteMeasure (chartLebesgueMeasure (I := I) α) := by
+  unfold chartLebesgueMeasure
+  infer_instance
 
 def MemWkpChart [T2Space M] [SigmaCompactSpace M]
     (k : ℕ) (p : ℝ≥0∞) (u : M → ℝ) : Prop :=
@@ -346,6 +356,56 @@ theorem wkpNormChart_const_smul
     (d := Module.finrank ℝ E) hp
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (hu α) c
+
+section Seminorm
+
+variable [T2Space M] [SigmaCompactSpace M] {k j : ℕ} {p : ℝ≥0∞} {u v : M → ℝ}
+
+theorem wkpNormChart_mono_order (h : j ≤ k) (p : ℝ≥0∞) (u : M → ℝ) :
+    wkpNormChart (I := I) j p u ≤ wkpNormChart (I := I) k p u :=
+  ENNReal.tsum_le_tsum fun _ => Sobolev.Euclidean.wkpNorm_mono_order h _ _
+
+variable [I.Boundaryless]
+
+theorem wkpNormChart_neg (hp : 1 ≤ p) (hu : MemWkpChart (I := I) k p u) :
+    wkpNormChart (I := I) k p (-u) = wkpNormChart (I := I) k p u := by
+  simpa only [neg_one_mul, enorm_neg, enorm_one, one_mul, Pi.neg_def] using
+    wkpNormChart_const_smul hp (-1) hu
+
+theorem wkpNormChart_sub_le (hp : 1 ≤ p) (hu : MemWkpChart (I := I) k p u)
+    (hv : MemWkpChart (I := I) k p v) :
+    wkpNormChart (I := I) k p (u - v) ≤
+      wkpNormChart (I := I) k p u + wkpNormChart (I := I) k p v := by
+  rw [sub_eq_add_neg, ← wkpNormChart_neg hp hv]
+  exact wkpNormChart_add_le hp hu (MemWkpChart_neg hp hv)
+
+theorem wkpNormChart_sub_comm (hp : 1 ≤ p) (hu : MemWkpChart (I := I) k p u)
+    (hv : MemWkpChart (I := I) k p v) :
+    wkpNormChart (I := I) k p (u - v) = wkpNormChart (I := I) k p (v - u) := by
+  have hd : MemWkpChart (I := I) k p (v - u) := MemWkpChart_sub hp hv hu
+  rw [← wkpNormChart_neg hp hd, neg_sub]
+
+/-- A sequence approximating one chart Sobolev function is Cauchy in every
+lower order, with the two indices tending independently to infinity. -/
+theorem tendsto_wkpNormChart_sub_prod {f : ℕ → M → ℝ} (hp : 1 ≤ p)
+    (hu : MemWkpChart (I := I) k p u) (hf : ∀ i, MemWkpChart (I := I) k p (f i))
+    (ht : Tendsto (fun i => wkpNormChart (I := I) k p (u - f i)) atTop (𝓝 0))
+    (h : j ≤ k) :
+    Tendsto (fun n : ℕ × ℕ => wkpNormChart (I := I) j p (f n.1 - f n.2)) atTop (𝓝 0) := by
+  have hfst : Tendsto (@Prod.fst ℕ ℕ) atTop atTop := by
+    rw [← prod_atTop_atTop_eq]; exact tendsto_fst
+  have hsnd : Tendsto (@Prod.snd ℕ ℕ) atTop atTop := by
+    rw [← prod_atTop_atTop_eq]; exact tendsto_snd
+  have hlim := (ht.comp hfst).add (ht.comp hsnd)
+  rw [add_zero] at hlim
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim
+    (fun _ => zero_le) fun n => ?_
+  refine (wkpNormChart_mono_order h _ _).trans ?_
+  rw [show f n.1 - f n.2 = (u - f n.2) - (u - f n.1) from by abel]
+  exact (wkpNormChart_sub_le hp (MemWkpChart_sub hp hu (hf n.2))
+    (MemWkpChart_sub hp hu (hf n.1))).trans_eq (add_comm _ _)
+
+end Seminorm
 
 theorem wkpNormChart_lt_top_of_memWkpChart
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]

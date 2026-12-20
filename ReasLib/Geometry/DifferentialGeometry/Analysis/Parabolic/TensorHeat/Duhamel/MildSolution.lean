@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.TimeRegularity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
@@ -64,14 +70,14 @@ theorem tensorHeatMildSolutionHs_eq_abstractSpectralDuhamel
         (fun i => tensor_lambda_nonneg (I := I) (M := M) i) T₀ F t := by
   rw [tensorHeatMildSolutionHs_apply]
   unfold abstractSpectralDuhamel duhamel
-  rw [tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
+  rw [tensorHeatSemigroupHsExt_eq_heatSemigroup
     (I := I) (M := M) ht]
   congr 1
   apply intervalIntegral.integral_congr
   intro τ hτ
   rw [Set.uIcc_of_le ht] at hτ
   exact congrArg (fun A => A (F τ))
-    (tensorHeatSemigroupHsExt_eq_abstractSpectralSemigroup
+    (tensorHeatSemigroupHsExt_eq_heatSemigroup
       (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ)
       (sub_nonneg.mpr hτ.2))
 

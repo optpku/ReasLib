@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -24,7 +25,7 @@ public import Mathlib.Algebra.Category.Ring.Colimits
 public import Mathlib.Algebra.Category.ModuleCat.Stalk
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
 public import ReasLib.Topology.Sheaves.Basis.Comparison
-public import ReasLib.Topology.Sheaves.Basis.Algebraic.Restriction
+public import ReasLib.Topology.Sheaves.Basis.Algebraic.Basic
 public import ReasLib.Algebra.Category.Ring.Sheaf
 
 /-!

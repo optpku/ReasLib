@@ -1,11 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Width.Metric
-
-
-
-
-
-
-
 
 noncomputable section
 
@@ -18,8 +17,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [CompactSpace M] [T3Space M] [Nonempty M] [PreconnectedSpace M] {n : ℕ}
-
-
 
 theorem regularFamilyMaximum_scale (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (c : ℝ) (hc : 0 < c)
@@ -34,11 +31,9 @@ theorem regularFamilyMaximum_scale (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   obtain ⟨j, hj⟩ := regularFamilyMaximum_attained g e he hemb hi Γ
   have hu := mul_le_mul_of_nonneg_left (regularLeastArea_le_familyMaximum g e he hemb hi Γ k) hc.le
   have hl := regularLeastArea_le_familyMaximum (scaleMetric c hc g) e he hemb hi Γ j
-  rw [regularLeastArea_scale] at hk hl
+  simp only [regularLeastArea, leastSpanningArea_scale] at hk hl hj hu
   rw [hj] at hl
   exact le_antisymm (hk ▸ hu) hl
-
-
 
 theorem exists_initial_regularFamily_bound (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (e : M → EuclideanSpace ℝ (Fin n))

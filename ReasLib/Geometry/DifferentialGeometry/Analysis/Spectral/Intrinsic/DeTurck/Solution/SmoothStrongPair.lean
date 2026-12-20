@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Regularity.SmoothPaths
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.MixedLipschitzUniqueness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Existence.Quasilinear
@@ -40,26 +46,21 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 theorem smoothHs_zero (g : SmoothRiemannianMetric I M) (sigma : ℝ) :
-    smoothCcToTensorHs (I := I) (M := M) g sigma
+    ccTensorToHs (I := I) (M := M) g 2 sigma
         (0 : SmoothCcTensor g 0 2) = 0 :=
-  _root_.DifferentialGeometry.Analysis.Spectral.smoothCcToTensorHs_zero g sigma
+  _root_.DifferentialGeometry.Analysis.Spectral.ccTensorToHs_zero g 2 sigma
 
 theorem exists_pathBall
     (g : SmoothRiemannianMetric I M) (n : ℕ)
     (Phi : ℝ → SmoothCcTensor g 0 2) {S : Set ℝ}
     (hS : IsOpen S) (h0S : (0 : ℝ) ∈ S)
-    (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1
-        ((Phi p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hPhi : JointlySmoothCcTensorFamily g 0 2 S Phi)
     (hPhi0 : Phi 0 = 0) {R : ℝ} (hR : 0 < R) :
     ∃ T : ℝ, 0 < T ∧ Icc (0 : ℝ) T ⊆ S ∧
       ∀ t ∈ Icc (0 : ℝ) T,
-        ‖smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (Phi t)‖ ≤ R := by
+        ‖ccTensorToHs (I := I) (M := M) g 2 (n : ℝ) (Phi t)‖ ≤ R := by
   let F : ℝ → TensorHs (I := I) (M := M) g 0 2 (n : ℝ) := fun t =>
-    smoothCcToTensorHs (I := I) (M := M) g (n : ℝ) (Phi t)
+    ccTensorToHs (I := I) (M := M) g 2 (n : ℝ) (Phi t)
   have hFcont : ContinuousAt F 0 :=
     (smoothHs_path_cd (I := I) (M := M) g n Phi hS hPhi).continuousOn.continuousAt
       (hS.mem_nhds h0S)
@@ -278,14 +279,14 @@ theorem smoothLap_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2)
     (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2) :
-    (smoothCcToTensorHs (I := I) (M := M) g₀ σ
+    (ccTensorToHs (I := I) (M := M) g₀ 2 σ
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 T)).coeff i =
       -(DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
         (I := I) (M := M) i) *
-        (smoothCcToTensorHs (I := I) (M := M) g₀ σ T).coeff i := by
+        (ccTensorToHs (I := I) (M := M) g₀ 2 σ T).coeff i := by
   classical
-  have hdiag := tensorL2Coeff_ofCompact_oneMinusConnLapSmoothIter
-    (I := I) (M := M) g₀
+  have hdiag := oneMinusIter_coeff
+    (I := I) (M := M) g₀ 2
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2) T i 1
   have hiter1 : oneMinusConnLapSmoothIter (I := I) g₀ 0 2 1 T =
       oneMinusConnLapSmooth (I := I) g₀ 0 2 T := by
@@ -299,15 +300,15 @@ theorem smoothLap_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
   rw [hiter1, hsub] at hdiag
   rw [tensorL2Coeff_eq_inner, inner_sub_right, ← tensorL2Coeff_eq_inner,
     ← tensorL2Coeff_eq_inner] at hdiag
-  rw [smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff]
+  rw [ccTensorToHs_coeff, ccTensorToHs_coeff]
   rw [pow_one] at hdiag
   linear_combination -hdiag
 
 theorem smoothLap_eq_scale (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2) :
     tensorScaleLaplacian (I := I) (M := M) σ
-        (smoothCcToTensorHs (I := I) (M := M) g₀ (σ + 2) T) =
-      smoothCcToTensorHs (I := I) (M := M) g₀ σ
+        (ccTensorToHs (I := I) (M := M) g₀ 2 (σ + 2) T) =
+      ccTensorToHs (I := I) (M := M) g₀ 2 σ
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 T) := by
   refine TensorHs.ext ?_
   funext i
@@ -318,7 +319,7 @@ theorem smoothRem_eq_N (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
+    ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ)
         (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ) =
       deTurckSmoothRemainderTensorHs (I := I) (M := M) g₀ g_bg a T hδ_lt hδ := by
   refine TensorHs.ext ?_
@@ -332,12 +333,7 @@ theorem smoothGeom_strong
       (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a))
     {T : ℝ} (Phi : ℝ → SmoothCcTensor g₀ 0 2) {S : Set ℝ}
     (hS : IsOpen S) (hIcc : Icc (0 : ℝ) T ⊆ S)
-    (hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1
-        ((Phi p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hPhi : JointlySmoothCcTensorFamily g₀ 0 2 S Phi)
     (hPhi0 : Phi 0 = 0) {δ : ℝ} (hδ_lt : δ < 1)
     (hsmall : ∀ t ∈ Icc (0 : ℝ) T,
       metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -347,7 +343,7 @@ theorem smoothGeom_strong
         smoothCcTensorBilinForm (I := I) g₀ (Phi t) x v w =
           smoothCcTensorBilinForm (I := I) g₀ (Phi t) x w v)
     (hball : ∀ t ∈ Icc (0 : ℝ) T,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Phi t)‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (Phi t)‖ ≤
         (Classical.choose
           (exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical (I := I) (M := M) g₀ a ha_super)).1)
     (hPDE : ∀ (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T), ∀ x : M,
@@ -370,16 +366,16 @@ theorem smoothGeom_strong
             timeScaleLaplacian (I := I) (M := M) (a : ℝ) field + force ∧
           force = nemytskii (I := I) (M := M) hLip field ∧
           (field : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
-            =ᵐ[timeMeasure T] (fun t => smoothCcToTensorHs (I := I) (M := M)
-              g₀ ((a : ℝ) + 2) (Phi t)) ∧
+            =ᵐ[timeMeasure T] (fun t => ccTensorToHs (I := I) (M := M)
+              g₀ 2 ((a : ℝ) + 2) (Phi t)) ∧
           (force : ℝ → TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ))
             =ᵐ[timeMeasure T] (fun t =>
               deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-                (smoothCcToTensorHs (I := I) (M := M) g₀
+                (ccTensorToHs (I := I) (M := M) g₀ 2
                   ((a : ℝ) + 2) (Phi t))) ∧
           ∀ t ∈ Icc (0 : ℝ) T,
-            u.toFun t = smoothCcToTensorHs (I := I) (M := M)
-              g₀ (a : ℝ) (Phi t) := by
+            u.toFun t = ccTensorToHs (I := I) (M := M)
+              g₀ 2 (a : ℝ) (Phi t) := by
   obtain ⟨dPhi, hdPhi, hcomp, hHs⟩ :=
     smoothHs_deriv (I := I) (M := M) g₀ Phi hS hPhi
   have hdPhi_eq : ∀ (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T),
@@ -396,80 +392,80 @@ theorem smoothGeom_strong
     exact (hcomp t (hIcc ht) x (unitTensor (I := I) (M := M) x) slots).unique
       (hPDE t ht x slots)
   have hhi : ContinuousOn
-      (fun t => smoothCcToTensorHs (I := I) (M := M) g₀
+      (fun t => ccTensorToHs (I := I) (M := M) g₀ 2
         ((a : ℝ) + 2) (Phi t)) (Icc (0 : ℝ) T) := by
     have hcd := smoothHs_path_cd (I := I) (M := M) g₀ (a + 2) Phi hS hPhi
     have hcast : ((a + 2 : ℕ) : ℝ) = (a : ℝ) + 2 := by push_cast; ring
     rw [hcast] at hcd
     exact hcd.continuousOn.mono hIcc
   have hD : ContinuousOn
-      (fun t => smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (dPhi t))
+      (fun t => ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (dPhi t))
       (Icc (0 : ℝ) T) :=
     (smoothHs_path_cd (I := I) (M := M) g₀ a dPhi hS hdPhi).continuousOn.mono hIcc
   have hincl : ∀ t ∈ Icc (0 : ℝ) T,
       tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
           (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith)
-          (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Phi t)) =
-        smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Phi t) := by
+          (ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (Phi t)) =
+        ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (Phi t) := by
     intro t _
-    exact tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀
+    exact tensorHsInclusion_ccTensorToHs (I := I) (M := M) g₀ 2
       (show (a : ℝ) ≤ (a : ℝ) + 2 by linarith) (Phi t)
   have hderiv : ∀ t ∈ Icc (0 : ℝ) T,
       HasDerivAt
-        (fun tau => smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Phi tau))
-        (smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (dPhi t)) t := by
+        (fun tau => ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (Phi tau))
+        (ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (dPhi t)) t := by
     intro t ht
     exact hHs a t (hIcc ht)
-  have hzero : smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Phi 0) = 0 := by
+  have hzero : ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (Phi 0) = 0 := by
     rw [hPhi0]
     refine TensorHs.ext ?_
     funext i
-    rw [smoothCcToTensorHs_coeff,
+    rw [ccTensorToHs_coeff,
       show SmoothCcTensor.toL2 (0 : SmoothCcTensor g₀ 0 2) = 0 from map_zero _,
       tensorL2Coeff_eq_inner, inner_zero_right, TensorHs.zero_coeff]
   have hpde : ∀ t ∈ Icc (0 : ℝ) T,
-      smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (dPhi t) =
+      ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (dPhi t) =
         tensorScaleLaplacian (I := I) (M := M) (a : ℝ)
-            (smoothCcToTensorHs (I := I) (M := M) g₀
+            (ccTensorToHs (I := I) (M := M) g₀ 2
               ((a : ℝ) + 2) (Phi t)) +
           deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-            (smoothCcToTensorHs (I := I) (M := M) g₀
+            (ccTensorToHs (I := I) (M := M) g₀ 2
               ((a : ℝ) + 2) (Phi t)) := by
     intro t ht
     have hN := deTurckSobolevNHa2Symm_eq_smoothN_of_symm
       (I := I) (M := M) g₀ g_bg a ha_super (Phi t) hδ_lt (hsmall t ht)
         (hsymm t ht) (hball t ht)
     calc
-      smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (dPhi t) =
-          smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
+      ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (dPhi t) =
+          ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ)
             (deTurckRHSBase (I := I) (M := M) g₀ g_bg (Phi t)
               hδ_lt (hsmall t ht)) := by rw [hdPhi_eq t ht]
-      _ = smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
+      _ = ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ)
             (rawTensorConnLapSmooth (I := I) g₀ 0 2 (Phi t) +
               deTurckSmoothRemainder (I := I) g₀ g_bg (Phi t)
                 hδ_lt (hsmall t ht)) := by rw [rhsBase_eq_lap_rem]
-      _ = smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
+      _ = ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ)
             (rawTensorConnLapSmooth (I := I) g₀ 0 2 (Phi t)) +
-          smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ)
+          ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ)
             (deTurckSmoothRemainder (I := I) g₀ g_bg (Phi t)
               hδ_lt (hsmall t ht)) :=
-        smoothCcToTensorHs_add (I := I) (M := M) g₀ (a : ℝ) _ _
+        ccTensorToHs_add (I := I) (M := M) g₀ 2 (a : ℝ) _ _
       _ = tensorScaleLaplacian (I := I) (M := M) (a : ℝ)
-            (smoothCcToTensorHs (I := I) (M := M) g₀
+            (ccTensorToHs (I := I) (M := M) g₀ 2
               ((a : ℝ) + 2) (Phi t)) +
           deTurckSmoothRemainderTensorHs (I := I) (M := M) g₀ g_bg a (Phi t)
             hδ_lt (hsmall t ht) := by
         rw [← smoothLap_eq_scale, smoothRem_eq_N]
       _ = tensorScaleLaplacian (I := I) (M := M) (a : ℝ)
-            (smoothCcToTensorHs (I := I) (M := M) g₀
+            (ccTensorToHs (I := I) (M := M) g₀ 2
               ((a : ℝ) + 2) (Phi t)) +
           deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-            (smoothCcToTensorHs (I := I) (M := M) g₀
+            (ccTensorToHs (I := I) (M := M) g₀ 2
               ((a : ℝ) + 2) (Phi t)) := by rw [hN]
   exact smoothPath_strong (I := I) (M := M) g₀ (a : ℝ) hLip
-    (fun t => smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Phi t))
-    (fun t => smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Phi t))
-    (fun t => smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (dPhi t))
+    (fun t => ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (Phi t))
+    (fun t => ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (Phi t))
+    (fun t => ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ) (dPhi t))
     hhi hD hincl hderiv hzero hpde
 
 omit [NeZero (Module.finrank ℝ E)]
@@ -604,18 +600,8 @@ theorem smoothGeom_unique
           (C₂ : ℝ) * (2 * Real.sqrt T) < 1)
     (Phi₁ Phi₂ : ℝ → SmoothCcTensor g₀ 0 2) {S : Set ℝ}
     (hS : IsOpen S) (hIcc : Icc (0 : ℝ) T ⊆ S)
-    (hPhi₁ : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1
-        ((Phi₁ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
-    (hPhi₂ : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
-        (E := fun x : M => TensorRSSpace 0 2 I x) p.1
-        ((Phi₂ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S))
+    (hPhi₁ : JointlySmoothCcTensorFamily g₀ 0 2 S Phi₁)
+    (hPhi₂ : JointlySmoothCcTensorFamily g₀ 0 2 S Phi₂)
     (hPhi₁0 : Phi₁ 0 = 0) (hPhi₂0 : Phi₂ 0 = 0)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hsmall₁ : ∀ t ∈ Icc (0 : ℝ) T,
@@ -633,11 +619,11 @@ theorem smoothGeom_unique
         smoothCcTensorBilinForm (I := I) g₀ (Phi₂ t) x v w =
           smoothCcTensorBilinForm (I := I) g₀ (Phi₂ t) x w v)
     (hball₁ : ∀ t ∈ Icc (0 : ℝ) T,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Phi₁ t)‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (Phi₁ t)‖ ≤
         (Classical.choose
           (exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical (I := I) (M := M) g₀ a ha_super)).1)
     (hball₂ : ∀ t ∈ Icc (0 : ℝ) T,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) (Phi₂ t)‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (Phi₂ t)‖ ≤
         (Classical.choose
           (exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical (I := I) (M := M) g₀ a ha_super)).1)
     (hPDE₁ : ∀ (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T), ∀ x : M,
@@ -656,11 +642,11 @@ theorem smoothGeom_unique
               (hsmall₂ t ht)) x slots) t)
     (hNbound₁ : ∀ t ∈ Icc (0 : ℝ) T,
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (smoothCcToTensorHs (I := I) (M := M) g₀
+        (ccTensorToHs (I := I) (M := M) g₀ 2
           ((a : ℝ) + 2) (Phi₁ t))‖ ≤ B)
     (hNbound₂ : ∀ t ∈ Icc (0 : ℝ) T,
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (smoothCcToTensorHs (I := I) (M := M) g₀
+        (ccTensorToHs (I := I) (M := M) g₀ 2
           ((a : ℝ) + 2) (Phi₂ t))‖ ≤ B) :
     ∀ t ∈ Icc (0 : ℝ) T, Phi₁ t = Phi₂ t := by
   rcases smoothGeom_strong (I := I) (M := M) g₀ g_bg a ha_super hLip
@@ -694,7 +680,7 @@ theorem smoothGeom_unique
   change u₁.toFun t = u₂.toFun t at hu
   rw [hpath₁ t ht, hpath₂ t ht] at hu
   apply ccToHs_injective (I := I) (M := M) g₀ 2 (a : ℝ)
-  simpa only [ccHs_eq_smoothHs] using hu
+  exact hu
 
 theorem metricRD_unique
     {D : RealTimeInterval}
@@ -739,13 +725,13 @@ theorem metricRD_unique
           (metricDifferenceCcTensor (I := I) (M := M) q
             (G₂ (c + t)))) δ)
     (hball₁ : ∀ t ∈ Icc (0 : ℝ) T,
-      ‖smoothCcToTensorHs (I := I) (M := M) q ((a : ℝ) + 2)
+      ‖ccTensorToHs (I := I) (M := M) q 2 ((a : ℝ) + 2)
         (metricDifferenceCcTensor (I := I) (M := M) q
           (G₁ (c + t)))‖ ≤
         (Classical.choose
           (exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical (I := I) (M := M) q a ha_super)).1)
     (hball₂ : ∀ t ∈ Icc (0 : ℝ) T,
-      ‖smoothCcToTensorHs (I := I) (M := M) q ((a : ℝ) + 2)
+      ‖ccTensorToHs (I := I) (M := M) q 2 ((a : ℝ) + 2)
         (metricDifferenceCcTensor (I := I) (M := M) q
           (G₂ (c + t)))‖ ≤
         (Classical.choose
@@ -760,12 +746,12 @@ theorem metricRD_unique
           (deTurckRicciRHS (I := I) g_bg (G₂ (c + t)) x v w) t)
     (hNbound₁ : ∀ t ∈ Icc (0 : ℝ) T,
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) q g_bg a
-        (smoothCcToTensorHs (I := I) (M := M) q ((a : ℝ) + 2)
+        (ccTensorToHs (I := I) (M := M) q 2 ((a : ℝ) + 2)
           (metricDifferenceCcTensor (I := I) (M := M) q
             (G₁ (c + t))))‖ ≤ B)
     (hNbound₂ : ∀ t ∈ Icc (0 : ℝ) T,
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) q g_bg a
-        (smoothCcToTensorHs (I := I) (M := M) q ((a : ℝ) + 2)
+        (ccTensorToHs (I := I) (M := M) q 2 ((a : ℝ) + 2)
           (metricDifferenceCcTensor (I := I) (M := M) q
             (G₂ (c + t))))‖ ≤ B) :
     ∀ t ∈ Icc (0 : ℝ) T, G₁ (c + t) = G₂ (c + t) := by
@@ -863,7 +849,7 @@ theorem metricRD_local
   have hIccpre : Icc (0 : ℝ) Tpre ⊆ S := fun _ ht => hIcc₁ (hsub₁ ht)
   have hcast : ((a + 2 : ℕ) : ℝ) = (a : ℝ) + 2 := by push_cast; ring
   have hball₁pre : ∀ t ∈ Icc (0 : ℝ) Tpre,
-      ‖smoothCcToTensorHs (I := I) (M := M) q ((a : ℝ) + 2) (Phi₁ t)‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) q 2 ((a : ℝ) + 2) (Phi₁ t)‖ ≤
         (Classical.choose
           (exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical (I := I) (M := M) q a ha)).1 := by
     intro t ht
@@ -871,7 +857,7 @@ theorem metricRD_local
     rw [hcast] at h
     simpa only [R₀, hex] using h
   have hball₂pre : ∀ t ∈ Icc (0 : ℝ) Tpre,
-      ‖smoothCcToTensorHs (I := I) (M := M) q ((a : ℝ) + 2) (Phi₂ t)‖ ≤
+      ‖ccTensorToHs (I := I) (M := M) q 2 ((a : ℝ) + 2) (Phi₂ t)‖ ≤
         (Classical.choose
           (exists_deTurckSobolev_fiber_bound_on_ball_of_supercritical (I := I) (M := M) q a ha)).1 := by
     intro t ht
@@ -895,13 +881,13 @@ theorem metricRD_local
     deTurckSobolevNHa2Symm_lipschitzWith_lipConst
       (I := I) (M := M) (g₀ := q) (g_bg := g_bg) a ha
   have hcont₁ : ContinuousOn
-      (fun t => smoothCcToTensorHs (I := I) (M := M) q
+      (fun t => ccTensorToHs (I := I) (M := M) q 2
         ((a : ℝ) + 2) (Phi₁ t)) (Icc (0 : ℝ) Tpre) := by
     have h := (smoothHs_path_cd (I := I) (M := M) q (a + 2)
       Phi₁ hS hPhi₁).continuousOn.mono hIccpre
     rwa [hcast] at h
   have hcont₂ : ContinuousOn
-      (fun t => smoothCcToTensorHs (I := I) (M := M) q
+      (fun t => ccTensorToHs (I := I) (M := M) q 2
         ((a : ℝ) + 2) (Phi₂ t)) (Icc (0 : ℝ) Tpre) := by
     have h := (smoothHs_path_cd (I := I) (M := M) q (a + 2)
       Phi₂ hS hPhi₂).continuousOn.mono hIccpre
@@ -914,13 +900,13 @@ theorem metricRD_local
   have hB : 0 ≤ B := le_trans hB₁ (by rw [hBdef]; exact le_max_left _ _)
   have hN₁B : ∀ t ∈ Icc (0 : ℝ) Tpre,
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) q g_bg a
-        (smoothCcToTensorHs (I := I) (M := M) q
+        (ccTensorToHs (I := I) (M := M) q 2
           ((a : ℝ) + 2) (Phi₁ t))‖ ≤ B := by
     intro t ht
     exact le_trans (hN₁ t ht) (by rw [hBdef]; exact le_max_left _ _)
   have hN₂B : ∀ t ∈ Icc (0 : ℝ) Tpre,
       ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) q g_bg a
-        (smoothCcToTensorHs (I := I) (M := M) q
+        (ccTensorToHs (I := I) (M := M) q 2
           ((a : ℝ) + 2) (Phi₂ t))‖ ≤ B := by
     intro t ht
     exact le_trans (hN₂ t ht) (by rw [hBdef]; exact le_max_right _ _)

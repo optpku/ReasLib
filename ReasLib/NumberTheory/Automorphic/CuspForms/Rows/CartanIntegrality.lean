@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Automorphic.CuspForms.Rows.MemberOrthogonality
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ lemma norm_schur_inv_cols_le_weylGauge (L : DividedLattice O) {κ h v g S} {f : 
   let ⟨k, _⟩ := reductionK₀_surjective.exists.1 hS
   obtain ⟨h, rfl⟩ := mul_right_surjective k⁻¹.1 h; rw [weylGauge_mul h (Kf_le_localLevel k⁻¹.2)]
   simp_all [weylGauge, weylRep, ← Matrix.mul_assoc, mul_inclMatrix, submatrix_mul (e₂ := id)]
-  grw [← norm_mulVec_le (M := schur κ fun _ ↦ diagonal (S.piecewise M⁻¹ 1)), ←
+  grw [← Matrix.norm_mulVec_le_of_isUltrametricDist (M := schur κ fun _ ↦ diagonal (S.piecewise M⁻¹ 1)), ←
     norm_schur_mulVec_le hl.1 fun τ i j ↦ norm_adeleExtension_le_one (weightEmbedding ιₚ τ)
     (reduction_levelModulus_eq_zero_iff.1 (?_ : (O.levelModulus 1 false).reduction ((∑ c,
     ⟨_, L.integral i (f c)⟩ * ⟨_, k.2.isIntMatrix c j⟩) * ite (j ∈ S) ↑M 1) = 0))]
@@ -62,7 +67,7 @@ lemma weylGauge_cartanProduct_le {s L} (H : V.IsGlued s L) h y η :
   V.loss * (weylGauge _ 0 h.1 y * weylGauge (ι := ⟨ιₚ.comp conj⟩) _ 0 h.2 (star η)) := by
   unfold loss weylGauge; grw (transparency := default) [sum_add_distrib, pow_add, mul_mul_mul_comm,
     map_cartanProduct, (by aesop : ιₚ ∘ η = ιₚ.comp conj ∘ star η), weylRep_cartanProduct,
-    @norm_mulVec_le, one_mul]
+    @Matrix.norm_mulVec_le_of_isUltrametricDist, one_mul]
   apply norm_mul_le_of_le <;> apply (pi_norm_comp_le (_ *ᵥ _) _).trans
   apply V.norm_schur_inv_cols_le_weylGauge hM L _ H.exists_cols_eq_zero
   any_goals

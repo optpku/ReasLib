@@ -1,4 +1,8 @@
 /-
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -8,6 +12,7 @@ Authors: Yifan Bai, Zichen Wang, Zaiwen Wen, ReasLib, lean-stat-learning-theory,
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+public import Mathlib.Analysis.InnerProductSpace.Trace
 
 /-!
 # Rayleigh quotients and the self-adjoint operator norm
@@ -44,19 +49,21 @@ nonzero vectors. -/
 @[expose] noncomputable def rayleighInf (T : E →L[𝕜] E) : ℝ :=
   ⨅ x : {x : E // x ≠ 0}, T.rayleighQuotient x
 
+theorem rayleighInf_le_rayleighQuotient (T : E →L[𝕜] E) {x : E} (hx : x ≠ 0) :
+    T.rayleighInf ≤ T.rayleighQuotient x := by
+  refine ciInf_le ?_ (⟨x, hx⟩ : {y : E // y ≠ 0})
+  refine ⟨-‖T‖, ?_⟩
+  rintro _ ⟨y, rfl⟩
+  exact (abs_le.mp (T.rayleighQuotient_le_norm y)).1
+
 /-- The Rayleigh infimum of `T` times the squared norm of any vector `x` is at most the
 real part of the quadratic form of `T` at `x`. -/
 theorem rayleighInf_mul_norm_sq_le_reApplyInnerSelf (T : E →L[𝕜] E) (x : E) :
     T.rayleighInf * ‖x‖ ^ 2 ≤ T.reApplyInnerSelf x := by
   by_cases hx : x = 0
   · simp [hx, reApplyInnerSelf_apply]
-  · have hBdd : BddBelow (Set.range fun y : {y : E // y ≠ 0} ↦ T.rayleighQuotient y) := by
-      refine ⟨-‖T‖, ?_⟩
-      rintro _ ⟨y, rfl⟩
-      exact (abs_le.mp (T.rayleighQuotient_le_norm y)).1
-    have hle : T.rayleighInf ≤ T.rayleighQuotient x :=
-      ciInf_le hBdd (⟨x, hx⟩ : {y : E // y ≠ 0})
-    exact (le_div_iff₀ (sq_pos_of_pos (norm_pos_iff.mpr hx))).mp hle
+  · exact (le_div_iff₀ (sq_pos_of_pos (norm_pos_iff.mpr hx))).mp
+      (T.rayleighInf_le_rayleighQuotient hx)
 
 /-- On a nontrivial space, `μ` lies below the Rayleigh infimum of `T` exactly when
 `μ * ‖x‖ ^ 2` lies below the real part of its quadratic form for every vector `x`. -/
@@ -72,6 +79,112 @@ theorem le_rayleighInf_iff [Nontrivial E] (T : E →L[𝕜] E) (μ : ℝ) :
     refine le_csInf ⟨T.rayleighQuotient x₀, ⟨⟨x₀, hx₀⟩, rfl⟩⟩ ?_
     rintro _ ⟨x, rfl⟩
     exact (le_div_iff₀ (sq_pos_of_pos (norm_pos_iff.mpr x.property))).mpr (h x)
+
+
+/-- Normalizing the test vectors gives the same optimal lower bound. -/
+theorem rayleighInf_eq_sInf_sphere (T : E →L[𝕜] E) :
+    T.rayleighInf = sInf (T.reApplyInnerSelf '' Metric.sphere 0 1) := by
+  rw [rayleighInf, T.iInf_rayleigh_eq_iInf_rayleigh_sphere one_pos,
+    ← sInf_image']
+  congr 1
+  apply Set.image_congr
+  intro x hx
+  rw [Metric.mem_sphere, dist_zero_right] at hx
+  simp [rayleighQuotient, hx]
+
+
+theorem exists_mem_sphere_eq_rayleighInf [FiniteDimensional 𝕜 E] [Nontrivial E]
+    (T : E →L[𝕜] E) :
+    ∃ v ∈ Metric.sphere (0 : E) 1, T.reApplyInnerSelf v = T.rayleighInf := by
+  have := FiniteDimensional.proper_rclike 𝕜 E
+  rw [rayleighInf_eq_sInf_sphere]
+  exact ((isCompact_sphere (0 : E) 1).image T.reApplyInnerSelf_continuous).sInf_mem
+    ((Set.nonempty_coe_sort.mp
+      (NormedSpace.sphere_nonempty_rclike (𝕜 := 𝕜) (E := E) zero_le_one)).image _)
+
+/-- The average diagonal entry is bounded below by the numerical minimum.
+The inequality holds without symmetry and also in dimension zero. -/
+theorem finrank_mul_rayleighInf_le_re_trace [FiniteDimensional 𝕜 E] (T : E →L[𝕜] E) :
+    (Module.finrank 𝕜 E : ℝ) * T.rayleighInf ≤
+      RCLike.re (LinearMap.trace 𝕜 E T.toLinearMap) := by
+  let b := stdOrthonormalBasis 𝕜 E
+  rw [LinearMap.trace_eq_sum_inner T.toLinearMap b, map_sum]
+  calc
+    _ = ∑ _ : Fin (Module.finrank 𝕜 E), T.rayleighInf := by simp
+    _ ≤ _ := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      rw [inner_re_symm]
+      simpa only [reApplyInnerSelf_apply, b.orthonormal.norm_eq_one i, one_pow, mul_one,
+        ContinuousLinearMap.coe_coe] using T.rayleighInf_mul_norm_sq_le_reApplyInnerSelf (b i)
+
+/-- An isometric change of coordinates preserves the lower numerical bound. -/
+theorem rayleighInf_eq_of_intertwines {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace 𝕜 F] (e : E ≃ₗᵢ[𝕜] F) {T : E →L[𝕜] E} {S : F →L[𝕜] F}
+    (h : ∀ x, S (e x) = e (T x)) :
+    S.rayleighInf = T.rayleighInf := by
+  rw [rayleighInf_eq_sInf_sphere, rayleighInf_eq_sInf_sphere]
+  have he : e '' Metric.sphere 0 1 = Metric.sphere 0 1 := by
+    ext y
+    obtain ⟨x, rfl⟩ := e.surjective y
+    simp
+  conv_lhs => rw [← he, Set.image_image]
+  simp only [reApplyInnerSelf_apply, h, e.inner_map_map]
+  rfl
+
+@[simp] theorem rayleighInf_zero : (0 : E →L[𝕜] E).rayleighInf = 0 := by
+  by_cases h : Nonempty {v : E // v ≠ 0}
+  · simp [rayleighInf]
+  · let := not_nonempty_iff.mp h
+    simp [rayleighInf, Real.sInf_empty]
+
+section Bounds
+
+/-- Rayleigh infima are stable under perturbations of arbitrary bounded operators.
+Self-adjointness is only needed to identify an extremum with an eigenvalue. -/
+theorem rayleighInf_sub_norm_le (T S : E →L[𝕜] E) :
+    T.rayleighInf - ‖T - S‖ ≤ S.rayleighInf := by
+  rcases subsingleton_or_nontrivial E with h | h
+  · rw [Subsingleton.elim T S, sub_self, norm_zero, sub_zero]
+  rw [le_rayleighInf_iff]
+  intro x
+  have hb : (T - S).reApplyInnerSelf x ≤ ‖T - S‖ * ‖x‖ ^ 2 := by
+    rw [reApplyInnerSelf_apply]
+    grw [RCLike.re_le_norm, norm_inner_le_norm, le_opNorm]
+    rw [sq, mul_assoc]
+  rw [reApplyInnerSelf_apply, sub_apply, inner_sub_left, map_sub] at hb
+  have ht := T.rayleighInf_mul_norm_sq_le_reApplyInnerSelf x
+  rw [reApplyInnerSelf_apply] at ht
+  rw [sub_mul, reApplyInnerSelf_apply]
+  linarith
+
+theorem lipschitzWith_rayleighInf :
+    LipschitzWith 1 (fun T : E →L[𝕜] E => T.rayleighInf) := by
+  refine LipschitzWith.of_dist_le_mul fun T S => ?_
+  rw [NNReal.coe_one, one_mul, Real.dist_eq, dist_eq_norm, abs_le]
+  have h := S.rayleighInf_sub_norm_le T
+  rw [norm_sub_rev] at h
+  constructor <;> linarith [T.rayleighInf_sub_norm_le S]
+
+theorem concaveOn_rayleighInf [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] :
+    ConcaveOn ℝ Set.univ (fun T : E →L[𝕜] E => T.rayleighInf) := by
+  rcases subsingleton_or_nontrivial E with h | h
+  · have he : (fun T : E →L[𝕜] E => T.rayleighInf) = (fun _ => 0) :=
+      funext fun T => (congrArg rayleighInf (Subsingleton.elim T 0)).trans rayleighInf_zero
+    rw [he]
+    exact concaveOn_const _ convex_univ
+  refine ⟨convex_univ, fun T _ S _ a b ha hb _ => (le_rayleighInf_iff _ _).mpr ?_⟩
+  intro x
+  have h := add_le_add (mul_le_mul_of_nonneg_left
+    (T.rayleighInf_mul_norm_sq_le_reApplyInnerSelf x) ha)
+    (mul_le_mul_of_nonneg_left (S.rayleighInf_mul_norm_sq_le_reApplyInnerSelf x) hb)
+  simpa only [reApplyInnerSelf_apply, add_apply, smul_apply, inner_add_left,
+    RCLike.real_smul_eq_coe_smul (K := 𝕜), inner_smul_real_left, RCLike.re_ofReal_mul,
+    map_add, smul_eq_mul, add_mul, mul_assoc] using h
+
+end Bounds
+
+theorem continuous_rayleighInf : Continuous (fun T : E →L[𝕜] E => T.rayleighInf) :=
+  lipschitzWith_rayleighInf.continuous
 
 end ContinuousLinearMap
 

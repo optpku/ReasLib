@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -10,7 +12,7 @@ import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import ReasLib.RingTheory.DiscreteValuationRing.Extension.Ramification
 public import ReasLib.RingTheory.ReesAlgebra.BlowupChart.Lift
-public import ReasLib.RingTheory.ReesAlgebra.BlowupChart.Regular
+public import ReasLib.RingTheory.ReesAlgebra.BlowupChart.Localization
 public import ReasLib.RingTheory.Smooth.DVRFactorization
 
 /-!

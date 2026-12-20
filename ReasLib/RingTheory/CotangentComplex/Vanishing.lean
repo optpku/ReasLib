@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,7 +15,7 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Localization.Defs
 public import ReasLib.RingTheory.Henselian.Henselization
 public import ReasLib.RingTheory.Henselian.StrictHenselization
-public import ReasLib.RingTheory.RingHom.IndEtale.WeaklyEtale
+public import ReasLib.RingTheory.Etale.Weakly.Colimit
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence
 public import ReasLib.RingTheory.Algebra.TensorProduct.Multiplication
 

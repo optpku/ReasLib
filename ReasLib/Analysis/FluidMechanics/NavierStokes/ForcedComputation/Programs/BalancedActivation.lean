@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/BalancedActivation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.BalancedBody
 
 namespace OAI
@@ -46,7 +51,7 @@ def bodyLength (M : Alternating.Machine) (hM : M.WellFormed) : ℕ :=
   (actions (freshMachine M) (freshInput_valid (BalancedPlanar.referenceValid hM)).1).length
 
 def activation (M : Alternating.Machine) (hM : M.WellFormed) : ℝ → ℝ :=
-  smoothRamp (activationStart (bodyLength M hM)) (activationFinish (bodyLength M hM))
+  Real.smoothStep (activationStart (bodyLength M hM)) (activationFinish (bodyLength M hM))
 
 def activated (M : Alternating.Machine) (hM : M.WellFormed) : Velocity :=
   fun y => activation M hM y.1 • velocity M hM y
@@ -71,7 +76,7 @@ theorem raw_late_zero (M : Alternating.Machine) (hM : M.WellFormed) {t : ℝ}
       exact (Rat.cast_le.mpr (finish_le_activationStart i)).trans ht.1
     have hab := (normalizedPulse_valid (BalancedPlanar.referenceInput M)
       (BalancedPlanar.referenceValid hM) i).2
-    rw [Pulse.velocity, smoothPulse_after (by exact_mod_cast hab) hfi, zero_smul]
+    rw [Pulse.velocity, Real.smoothPulse.eq_zero_of_ge (by exact_mod_cast hab) hfi, zero_smul]
   simp only [raw, CompactLift.velocity, CompactLift.spatial, VelocityDetector.triangularLift,
     VelocityDetector.horizontalLinear_eq, hp, map_zero, zero_smul, add_zero, smul_zero]
 
@@ -84,13 +89,13 @@ theorem velocity_late_zero (M : Alternating.Machine) (hM : M.WellFormed) {t : �
 theorem activated_before (M : Alternating.Machine) (hM : M.WellFormed) {t : ℝ}
     (ht : t ≤ 1) (x : Space) : activated M hM (t, x) = 0 := by
   by_cases ha : t ≤ (activationStart (bodyLength M hM) : ℝ)
-  · rw [activated, activation, smoothRamp_before
+  · rw [activated, activation, Real.smoothStep.eq_zero
       (by exact_mod_cast (activation_intervals (bodyLength M hM)).2.1) ha, zero_smul]
   · rw [activated, velocity_late_zero M hM ⟨(lt_of_not_ge ha).le, ht⟩, smul_zero]
 
 theorem activated_tail (M : Alternating.Machine) (hM : M.WellFormed) {t : ℝ}
     (ht : 1 ≤ t) (x : Space) : activated M hM (t, x) = velocity M hM (t, x) := by
-  rw [activated, activation, smoothRamp_after
+  rw [activated, activation, Real.smoothStep.eq_one
     (by exact_mod_cast (activation_intervals (bodyLength M hM)).2.1), one_smul]
   have hfinish : (activationFinish (bodyLength M hM) : ℝ) ≤ 1 := by
     exact_mod_cast (activation_intervals (bodyLength M hM)).2.2.le
@@ -98,7 +103,7 @@ theorem activated_tail (M : Alternating.Machine) (hM : M.WellFormed) {t : ℝ}
 
 theorem activated_smooth (M : Alternating.Machine) (hM : M.WellFormed) :
     ContDiff ℝ ∞ (activated M hM) :=
-  ((smoothRamp_smooth _ _).comp contDiff_fst).smul (velocity_smooth M hM)
+  ((Real.smoothStep.contDiff _ _).comp contDiff_fst).smul (velocity_smooth M hM)
 
 theorem activated_support (M : Alternating.Machine) (hM : M.WellFormed) (t : ℝ) :
     tsupport (fun x => activated M hM (t, x)) ⊆ support :=

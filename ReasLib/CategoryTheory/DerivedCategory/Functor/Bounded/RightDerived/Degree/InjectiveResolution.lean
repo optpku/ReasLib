@@ -2,17 +2,24 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.Bounded.SingleFunctor
 public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Definition
-public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived
+public import ReasLib.CategoryTheory.Abelian.Injective.Resolution
+public import ReasLib.Algebra.Homology.HomologicalComplex.PreservesHomology
+public import Mathlib.Algebra.Homology.Embedding.RestrictionHomology
+public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.Homology.Below
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Canonical
-public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.KInjective.Bounded
-public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Total
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Comparison.Preadditive
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.FixedBound
+public import ReasLib.Algebra.Homology.CochainComplex.InjectiveResolution.Horseshoe
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.FullyFaithful
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value.Explicit
 public import Mathlib.CategoryTheory.Abelian.Injective.Ext
 import Mathlib.Tactic.CrossRefAttribute
 

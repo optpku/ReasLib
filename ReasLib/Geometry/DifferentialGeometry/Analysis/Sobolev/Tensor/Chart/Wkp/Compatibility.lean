@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.HigherOrderBounds
 open DifferentialGeometry.Geometry.Curvature
 
@@ -101,7 +107,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem repCoeffEq
     (r s : ℕ) (β α : M)
     (P Q : TensorCompIdx (E := E) r s) {v : EuclN → ℝ}
-    (hv : tsupport v ⊆ chartImagePOUTsupport (I := I) (M := M) β)
+    (hv : tsupport v ⊆ chartCutoffSupport (I := I) (M := M) β)
     {x : M} (hxβ : x ∈ (chartAt H β).source) :
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
         (transitionCoeff (E := E) (I := I) (M := M) r s β α P Q x *
@@ -121,7 +127,7 @@ theorem repCoeffEq
       M → ℝ) x = 1 :=
     chartKernelCutoff_eqOn_one (I := I) (M := M) α hxα_support
   have hy_support := hv (subset_tsupport _ hvx)
-  unfold chartImagePOUTsupport at hy_support
+  unfold chartCutoffSupport at hy_support
   obtain ⟨z, hz, hzy⟩ := hy_support
   obtain ⟨w, hw_support, hwz⟩ := hz
   have hwβ : w ∈ (chartAt H β).source :=

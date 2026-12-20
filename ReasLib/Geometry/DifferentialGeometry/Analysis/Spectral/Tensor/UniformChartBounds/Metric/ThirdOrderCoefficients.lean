@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.UniformFamily
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.FirstDerivativeUniform
@@ -145,39 +151,9 @@ theorem exists_low_regularity_coeff {ι : Type*}
       MetricCovDerivOrderBoundOn (I := I) Set.univ q (gSeq k) gBase B) :
     ∃ D : LowRegularityCoefficientBounds, HasLowRegularityCoefficientBounds (I := I) gBase gSeq D := by
   classical
-  obtain ⟨B₀, hB₀⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 0 gBase gBase
-  obtain ⟨B₁, hB₁⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 1 gBase gBase
-  obtain ⟨B₂, hB₂⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 2 gBase gBase
-  obtain ⟨B₃, hB₃⟩ :=
-    metricCovDerivNorm_bddOn (I := I) isCompact_univ 3 gBase gBase
-  let BBase : ℝ := max (max B₀ B₁) (max B₂ B₃)
-  have hbase : ∀ q : ℕ, q ≤ 3 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ q gBase gBase BBase := by
-    intro q hq x hx
-    interval_cases q
-    · exact (hB₀ x hx).trans
-        ((le_max_left B₀ B₁).trans (le_max_left (max B₀ B₁) (max B₂ B₃)))
-    · exact (hB₁ x hx).trans
-        ((le_max_right B₀ B₁).trans (le_max_left (max B₀ B₁) (max B₂ B₃)))
-    · exact (hB₂ x hx).trans
-        ((le_max_left B₂ B₃).trans (le_max_right (max B₀ B₁) (max B₂ B₃)))
-    · exact (hB₃ x hx).trans
-        ((le_max_right B₂ B₃).trans (le_max_right (max B₀ B₁) (max B₂ B₃)))
-  let BAll : ℝ := max B BBase
   let gAll : Option ι → SmoothRiemannianMetric I M := fun k => k.elim gBase gSeq
-  have hAllBdd : ∀ k : Option ι, ∀ q : ℕ, q ≤ 3 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ q (gAll k) gBase BAll := by
-    intro k q hq
-    cases k with
-    | none =>
-        intro x hx
-        exact (hbase q hq x hx).trans (le_max_right B BBase)
-    | some k =>
-        intro x hx
-        exact (hbdd k q hq x hx).trans (le_max_left B BBase)
+  obtain ⟨BAll, hAllBdd⟩ :=
+    exists_metricCovDerivOrderBoundOn_with_reference isCompact_univ gBase gSeq hbdd
   obtain ⟨Q₀, hQ₀_nn, hQ₀⟩ :=
     chartGram_pou_bnd (I := I) gBase gAll BAll
       (fun k => hAllBdd k 0 (by omega))

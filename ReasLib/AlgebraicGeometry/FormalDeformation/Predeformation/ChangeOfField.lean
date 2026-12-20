@@ -2,14 +2,21 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Fibered.BasedCategory.Equivalence.Basic
-public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.ResidueChange.Cofibered
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.RimSchlessinger
-public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.Bundled
+public import Mathlib.CategoryTheory.FiberedCategory.Cocartesian
+public import ReasLib.CategoryTheory.Fibered.CategoricalPullback.Fiber.Reverse
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.Basic
+public import ReasLib.CategoryTheory.Limits.CategoricalPullback.Map.CospanTransform
+public import ReasLib.AlgebraicGeometry.Scheme.Artinian.Local
+public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Coherence
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiniteType
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
+public import ReasLib.CategoryTheory.Cofibered.InGroupoids
 public import ReasLib.AlgebraicGeometry.FormalDeformation.Predeformation.ResidueExtension
 
 /-!

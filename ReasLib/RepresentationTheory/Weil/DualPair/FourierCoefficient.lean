@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.SiegelWeil.SingularForms.AdaptedHom
 import ReasLib.RepresentationTheory.Weil.DualPair.KernelDecay
 
@@ -94,7 +99,7 @@ point of T (`Space.Splitting.thetaTerm`). Then T_{γx}(γh) = T_x(h) for every r
 embedded in the adelic group, and every adelic h. -/
 lemma thetaTerm_ratEmbed_mul : (delta% D.thetaTerm T a b f g (γ.1.1 * x)
   (T.ratEmbed γ * h)) = delta% D.thetaTerm T a b f g x h :=
-  by erw [← one_mul g, ← Prod.mk_mul_mk, ← rep_apply_apply, ← div_mul_cancel a, ← D.levi.map_one,
+  by erw [← one_mul g, ← Prod.mk_mul_mk, ← MonoidHom.apply_apply_eq_mul, ← div_mul_cancel a, ← D.levi.map_one,
   sourceTerm_levi, ← map_inv, map_smul, ratMap_mul_toAdele, pairWeil_of_mem_Gamma] <;> simp [Γ]
 
 /-- For split S and fixed g, there are C ≥ 0 and B such that Σ_x |θ((ω_{a,b}(g,h)f)[x_T⁻¹x])| ≤
@@ -157,7 +162,7 @@ lemma centreCoeff_integral_eq_tsum β (hy : Continuous y := by fun_prop) :
     ← integral_const_mul, ← tsum_mul_left, isDualFamily_ratMatrices.2]
   congr with z; rw [(hasSum_integral_of_lintegral (by
     simp_all [← ofReal_norm])).tsum_eq]; congr! 4 with _ h
-  erw [← one_mul h, ← Prod.mk_mul_mk, ← rep_apply_apply, sourceTerm_radicalElt,
+  erw [← one_mul h, ← Prod.mk_mul_mk, ← MonoidHom.apply_apply_eq_mul, sourceTerm_radicalElt,
     gram_at_point_eq_map]
   simp [trace_mul_comm z, ← mul_assoc, ← map_mul, ↓map_smul', field, mul_comm _ H.j]
 

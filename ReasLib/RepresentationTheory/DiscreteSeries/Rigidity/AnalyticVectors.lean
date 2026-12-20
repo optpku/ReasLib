@@ -1,4 +1,10 @@
-import ReasLib.Analysis.Matrix.ExpSurjective
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.Analysis.Normed.Operator.Representation
+import ReasLib.RepresentationTheory.DiscreteSeries.Haar.PolarDecomposition
 import ReasLib.RepresentationTheory.DiscreteSeries.Rigidity.CasimirGrowth
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ lemma HCParam.IsKHighest.coeffMap_eq_zero [InnerProductSpace ℂ H] {ρ ν} {x :
 include hd in lemma IsDerivedAction.isCoeffMap [NormedSpace ℂ H] (φ : X →L[ℂ] H) :
   ρ.IsCoeffMap fun g ↦ (φ ∘L ϖ g).1 ∘ₗ ι := by
   intro _ _ _ t; convert! ((sub_self t ▸ hd ..).comp_sub_const ..).map_clm (φ ∘L _)
-  simp [rep_apply_apply, mul_assoc, -map_mul]; rcongr
+  simp [MonoidHom.apply_apply_eq_mul, mul_assoc, -map_mul]; rcongr
   simp [← exp_add_of_commute, ← add_smul, commute_iff_eq, smul_comm t]
 
 include hp
@@ -56,7 +62,7 @@ lemma IsUnitaryRep.exists_innerProductSpace : ∃ (H : type_of% X) (_ : NormedAd
   (congr(√$(hp.2 · · _).re))⟩ <;> simp [inner] <;> grind [IsUnitaryRep, Complex.zero_re]
 
 lemma IsUnitaryRep.form_apply_eq_form_inv_apply g x y : B x (ϖ g y) =
-  B (ϖ g⁻¹ x) y := by simp [← hp.2 g⁻¹ x, rep_apply_apply]
+  B (ϖ g⁻¹ x) y := by simp [← hp.2 g⁻¹ x, MonoidHom.apply_apply_eq_mul]
 
 include hd
 

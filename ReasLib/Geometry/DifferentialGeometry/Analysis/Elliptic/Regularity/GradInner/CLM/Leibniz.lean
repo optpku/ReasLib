@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.H1Completion
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.MulLp
@@ -238,7 +244,7 @@ theorem gradInner_leibniz_H1Compl
   rw [leibnizLhsCLM_apply, leibnizRhsCLM_apply] at h
   exact h
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma chartPushedRawLpFromLp_coeFn_sub
     (g : SmoothRiemannianMetric I M) (α : M)
     (F G : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
@@ -253,53 +259,11 @@ lemma chartPushedRawLpFromLp_coeFn_sub
         ((chartPushedRawLpFromLp (I := I) (M := M) g α G :
           Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
           (chartTargetEuclid (I := I) (M := M) α))) : EuclN → ℝ) y) := by
-  classical
-  have h_FG_coeFn := chartPushedRawLpFromLp_coeFn (I := I) (M := M) g α (F - G)
-  have h_F_coeFn := chartPushedRawLpFromLp_coeFn (I := I) (M := M) g α F
-  have h_G_coeFn := chartPushedRawLpFromLp_coeFn (I := I) (M := M) g α G
-  set diffFun : M → ℝ := fun x =>
-    ((F : Lp ℝ 2 _) : M → ℝ) x - ((G : Lp ℝ 2 _) : M → ℝ) x with hdiffFun_def
-  have h_sub_coe : ((F - G : Lp ℝ 2 _) : M → ℝ) =ᵐ[
-      riemannianVolumeMeasure (I := I) (M := M) g] diffFun :=
-    MeasureTheory.Lp.coeFn_sub F G
-  have h_FG_meas : Measurable ((F - G : Lp ℝ 2 _) : M → ℝ) :=
-    (Lp.stronglyMeasurable (F - G)).measurable
-  have hF_meas : Measurable ((F : Lp ℝ 2 _) : M → ℝ) :=
-    (Lp.stronglyMeasurable F).measurable
-  have hG_meas : Measurable ((G : Lp ℝ 2 _) : M → ℝ) :=
-    (Lp.stronglyMeasurable G).measurable
-  have hdiff_meas : Measurable diffFun := hF_meas.sub hG_meas
-  have h_chartPushedRaw_FG :
-      chartPushedRaw (I := I) α ((F - G : Lp ℝ 2 _) : M → ℝ) =ᵐ[
-        (chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
-      chartPushedRaw (I := I) α diffFun :=
-    chartPushedRaw_aeEq_of_aeEq (I := I) (M := M) g α
-      h_FG_meas hdiff_meas h_sub_coe
-  have h_chartPushedRaw_diff_pointwise :
-      ∀ y : EuclN,
-        chartPushedRaw (I := I) α diffFun y =
-          chartPushedRaw (I := I) α ((F : Lp ℝ 2 _) : M → ℝ) y -
-            chartPushedRaw (I := I) α ((G : Lp ℝ 2 _) : M → ℝ) y := by
-    intro y
-    by_cases hy : y ∈ chartTargetEuclid (I := I) (M := M) α
-    · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) (α := α) diffFun hy,
-        chartPushedRaw_apply_of_mem (I := I) (M := M) (α := α)
-          ((F : Lp ℝ 2 _) : M → ℝ) hy,
-        chartPushedRaw_apply_of_mem (I := I) (M := M) (α := α)
-          ((G : Lp ℝ 2 _) : M → ℝ) hy]
-    · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) (α := α) diffFun hy,
-        chartPushedRaw_apply_of_notMem (I := I) (M := M) (α := α)
-          ((F : Lp ℝ 2 _) : M → ℝ) hy,
-        chartPushedRaw_apply_of_notMem (I := I) (M := M) (α := α)
-          ((G : Lp ℝ 2 _) : M → ℝ) hy]
-      ring
-  filter_upwards [h_FG_coeFn, h_F_coeFn, h_G_coeFn, h_chartPushedRaw_FG]
-    with y hy_FG hy_F hy_G hy_chart
-  rw [hy_FG, hy_chart, h_chartPushedRaw_diff_pointwise y]
-  rw [← hy_F, ← hy_G]
+  unfold chartPushedRawLpFromLp
+  rw [map_sub]
+  exact Lp.coeFn_sub _ _
 
-omit [NeZero (Module.finrank ℝ E)] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma chartPushedRawLpFromLp_smoothMulLp_coeFn
     (g : SmoothRiemannianMetric I M) (_h : NeZero (Module.finrank ℝ E))
     (α : M) (φ : C^∞⟮I, M; ℝ⟯)

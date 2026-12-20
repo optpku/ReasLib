@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -138,7 +143,7 @@ private lemma outputIndex_mem_uniformRange
       simpa only [s] using hk
     have hpZero : p k = 0 := by
       simp only [p, StochasticRun.UniformOutput.indexLaw,
-        PMF.uniformOnFinset_apply, if_neg hk']
+        PMF.uniformOnFinset_apply, ite_eq_right hk']
     have hsingleton : p.toMeasure {k} = p k :=
       PMF.toMeasure_apply_singleton p k (MeasurableSet.singleton k)
     exact hkMeasure (hsingleton.trans hpZero)
@@ -188,9 +193,9 @@ private lemma measurableRestrictedTrajectoryResidualSq
       induction s using Finset.induction with
       | empty =>
           simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true,
-            Set.setOf_true, MeasurableSet.univ]
+            Set.ofPred_true, MeasurableSet.univ]
       | insert a s ha hs =>
-          simpa only [Finset.forall_mem_insert, Set.setOf_and] using
+          simpa only [Finset.forall_mem_insert, Set.ofPred_and] using
             (hcoordinate a).inter hs
     exact hfinite (Finset.Icc 1 K)
   -- Variable-index evaluation is measurable because the selector is countable.
@@ -256,7 +261,7 @@ private lemma restrictedTrajectoryResidualSq_actual
               (ℕ → EuclideanSpace ℝ (Fin m))) |
             output.1 ∈ Finset.Icc 1 (K - 1) ∧
               ∀ j ∈ Finset.Icc 1 K, output.2.1 j ∈ X} := by
-      simpa only [Set.mem_setOf_eq, pointMultiplierObservable] using ⟨hindex, hall⟩
+      simpa only [Set.mem_ofPred_eq, pointMultiplierObservable] using ⟨hindex, hall⟩
     have hextension :
         KKT.residualExtension h
             ((restart.attempt i).point (restart.outputIndex i omega + 1) omega,
@@ -281,7 +286,7 @@ private lemma restrictedTrajectoryResidualSq_actual
       intro hall
       apply homega
       apply hsuccess.mp
-      simpa only [Set.mem_setOf_eq, pointMultiplierObservable] using hall.2
+      simpa only [Set.mem_ofPred_eq, pointMultiplierObservable] using hall.2
     unfold restrictedTrajectoryResidualSq
     rw [Set.indicator_of_notMem hpair, Set.indicator_of_notMem homega]
 
@@ -322,7 +327,7 @@ private lemma restrictedTrajectoryResidualSq_reference
     by_contra hk
     have hpZero : p k = 0 := by
       simp only [p, StochasticRun.UniformOutput.indexLaw,
-        PMF.uniformOnFinset_apply, if_neg hk]
+        PMF.uniformOnFinset_apply, ite_eq_right hk]
     have hsingleton : p.toMeasure {k} = p k :=
       PMF.toMeasure_apply_singleton p k (MeasurableSet.singleton k)
     exact hkMeasure (hsingleton.trans hpZero)
@@ -353,7 +358,7 @@ private lemma restrictedTrajectoryResidualSq_reference
               (ℕ → EuclideanSpace ℝ (Fin m))) |
             z.1 ∈ Finset.Icc 1 (K - 1) ∧
               ∀ j ∈ Finset.Icc 1 K, z.2.1 j ∈ X} := by
-      simpa only [Set.mem_setOf_eq] using ⟨hindex, hall⟩
+      simpa only [Set.mem_ofPred_eq] using ⟨hindex, hall⟩
     have hproduct :
         output ∈ Set.univ ×ˢ StochasticRun.Localization.survivalEvent run X K :=
       ⟨Set.mem_univ _, homega⟩
@@ -577,9 +582,9 @@ private lemma measurableTrajectorySuccessWeight
     induction Finset.Icc 1 K using Finset.induction with
     | empty =>
         simp only [Finset.notMem_empty, IsEmpty.forall_iff, implies_true,
-          Set.setOf_true, MeasurableSet.univ]
+          Set.ofPred_true, MeasurableSet.univ]
     | insert a s ha hs =>
-        simpa only [Finset.forall_mem_insert, Set.setOf_and] using
+        simpa only [Finset.forall_mem_insert, Set.ofPred_and] using
           (hcoordinate a).inter hs
   unfold trajectorySuccessWeight
   exact measurable_const.indicator hsuccess
@@ -606,7 +611,7 @@ private lemma trajectorySuccessWeight_actual
             ((ℕ → EuclideanSpace ℝ (Fin n)) ×
               (ℕ → EuclideanSpace ℝ (Fin m))) |
             ∀ j ∈ Finset.Icc 1 K, z.2.1 j ∈ X} := by
-      simpa only [Set.mem_setOf_eq, pointMultiplierObservable] using
+      simpa only [Set.mem_ofPred_eq, pointMultiplierObservable] using
         hsuccess.mpr homega
     unfold trajectorySuccessWeight
     rw [Set.indicator_of_mem htrajectory, Set.indicator_of_mem homega]
@@ -619,7 +624,7 @@ private lemma trajectorySuccessWeight_actual
       intro hall
       apply homega
       apply hsuccess.mp
-      simpa only [Set.mem_setOf_eq, pointMultiplierObservable] using hall
+      simpa only [Set.mem_ofPred_eq, pointMultiplierObservable] using hall
     unfold trajectorySuccessWeight
     rw [Set.indicator_of_notMem htrajectory, Set.indicator_of_notMem homega]
 
@@ -710,7 +715,7 @@ private lemma firstAcceptedFiber_eq
       priorFailureEvent restart i ∩ restart.successEvent i := by
   -- Rewrite the public hitting-time characterization as a finite intersection.
   ext omega
-  rw [Set.mem_setOf_eq, restart.firstAccepted_eq_coe_iff]
+  rw [Set.mem_ofPred_eq, restart.firstAccepted_eq_coe_iff]
   simp only [priorFailureEvent, Set.mem_inter_iff, Set.mem_iInter,
     Set.mem_compl_iff, Finset.mem_range]
   tauto
@@ -731,7 +736,7 @@ private lemma measurableAllFirstCoordinatesZeroWeight
     measurable_fst.comp (measurable_pi_apply j)
   unfold allFirstCoordinatesZeroWeight
   apply measurable_const.indicator
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   exact MeasurableSet.iInter fun j ↦
     (measurableSet_singleton (0 : ℝ≥0∞)).preimage (hcoordinate j)
 
@@ -1069,7 +1074,7 @@ private lemma residualMeanSquare_le_of_successRestricted
     rw [Set.disjoint_left]
     intro omega hi hj
     apply hij
-    apply ENat.coe_inj.mp
+    apply ENat.natCast_inj.mp
     exact hi.symm.trans hj
   have haedisjoint : Pairwise fun i j : ℕ ↦
       AEDisjoint ℙ {omega | restart.firstAccepted omega = (i : ℕ∞)}
@@ -1097,7 +1102,7 @@ private lemma residualMeanSquare_le_of_successRestricted
       ℙ (⋃ i : ℕ,
           {omega | restart.firstAccepted omega = (i : ℕ∞)}) =
           ℙ Set.univ :=
-        measure_congr (Filter.eventuallyEq_univ.mpr hunionAE)
+        measure_congr (Filter.eventuallyEqSet_univ.mpr hunionAE)
       _ = 1 := measure_univ
   -- Decompose the residual integral over the conull disjoint union.
   calc

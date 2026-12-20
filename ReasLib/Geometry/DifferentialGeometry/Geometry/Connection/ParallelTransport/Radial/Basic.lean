@@ -1,7 +1,14 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Analysis.ODE.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.CovariantDerivative.Variation.ChainRule
@@ -1002,36 +1009,6 @@ section SecondOrderFlatness
 
 variable [T2Space M]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [CompleteSpace E] [T2Space M] [T2Space (TangentBundle I M)] in
-private lemma trivToE_self_eq (x : M) (v : TangentSpace I x) :
-    trivToE (I := I) x x v = (v : E) := by
-  rw [trivToE]
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
-    (𝕜 := ℝ) (I := I) (b₀ := x) (b := x) (mem_chart_source H x)]
-  exact (tangentBundleCore I M).coordChange_self (achart H x) x (mem_chart_source H x) v
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-  [T2Space M] [T2Space (TangentBundle I M)] in
-private lemma chartBasisVecFiber_trivToE (p : M) (a : Fin (Module.finrank ℝ E)) {y : M}
-    (hy : y ∈ (trivializationAt E (TangentSpace I) p).baseSet) :
-    trivToE (I := I) p y (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p a y) = DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a := by
-  classical
-  rw [trivToE]
-  change ((trivializationAt E (TangentSpace I) p).linearMapAt ℝ y)
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p a y) = DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a
-  rw [Trivialization.coe_linearMapAt_of_mem
-    (e := trivializationAt E (TangentSpace I) p) (R := ℝ) (b := y) hy]
-  exact DifferentialGeometry.Tensor.Coordinates.trivializationAt_chartBasisVec_snd (I := I) p a hy
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-  [T2Space M] [T2Space (TangentBundle I M)] in
-private lemma chartBasisVecFiber_self_coe (p : M) (a : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p a p : E) = DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a := by
-  rw [← trivToE_self_eq p (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p a p)]
-  exact chartBasisVecFiber_trivToE (I := I) p a
-    (by rw [TangentBundle.trivializationAt_baseSet]; exact mem_chart_source H p)
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] in
 theorem radialTransportSection_covDerivAlong_center_zero (g : SmoothRiemannianMetric I M)
@@ -1130,7 +1107,7 @@ private lemma radialCurve_chartCurve_deriv_zero (g : SmoothRiemannianMetric I M)
   rw [← hchart]
   rw [hvel]
   rw [hγ0]
-  exact trivToE_self_eq (I := I) p X
+  exact trivToE_center (I := I) p X
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] in
@@ -2049,16 +2026,16 @@ theorem radialTransportSection_nabla2_center_zero
         (chartCurve (I := I) p γ t) with hN_def
   have hwE : (w : E) = v₀ := by
     rw [hv₀, tangentCoord]
-    exact (trivToE_self_eq (I := I) p w).symm
+    exact (trivToE_center (I := I) p w).symm
   have hc_pos : 0 < c := by
     unfold c
     exact div_pos (radialRadius_pos (I := I) g p) (by positivity)
   have hc_ne : c ≠ 0 := ne_of_gt hc_pos
   have hXE : (X : E) = c • v₀ := by
-    rw [← trivToE_self_eq (I := I) p X]
+    rw [← trivToE_center (I := I) p X]
     rw [hX_def]
     rw [map_smul]
-    rw [trivToE_self_eq (I := I) p w]
+    rw [trivToE_center (I := I) p w]
     rw [hwE]
   have hX_norm : ‖(X : E)‖ < radialRadius (I := I) g p := by
     rw [hX_def]

@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -14,8 +15,8 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.RingTheory.RingHom.Flat
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction.FlatCompatibility
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.BaseChange
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.OpenImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RelativeDimension.Operations
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.Flat
 public import ReasLib.Topology.Specialization.Dimension
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FiberCycleFamily
 

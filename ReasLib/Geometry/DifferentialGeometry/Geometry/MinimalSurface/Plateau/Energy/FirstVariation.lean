@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
 import ReasLib.Geometry.DifferentialGeometry.Geometry.HarmonicMap.Variation
@@ -96,8 +103,7 @@ theorem integral_pullback_metric_energy_variation_eq_zero_of_disk_energy_minimiz
     rintro y ⟨p, rfl⟩
     exact congrArg Φ (hleft p)
   obtain ⟨Ut, T, L, hUt, hKUt, hUtU, hTeq, hT, _, _, hTL, _, _⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_retraction_extension_fderiv_bound
-      hK hU hΦU (Φ ∘ r) hret hretK hretfix
+    hret.exists_retraction_extension hK hU hΦU hretK hretfix
   obtain ⟨P₀, hP₀⟩ := hφ.continuous.bounded_above_of_compact_support hφs
   let P : ℝ := max P₀ 0
   have hP : 0 ≤ P := le_max_right _ _

@@ -1,7 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonComposition
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessClosedBallJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PullbackTowerBounds
-
 
 set_option autoImplicit false
 noncomputable section
@@ -17,17 +22,14 @@ open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
-
 def backgroundJetBudget (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ) :
     ℝ :=
   Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) *
       (1 + metricCovariantDerivativeComparisonConstant (E := E') 2 order * (order : ℝ)) + 2
 
-
 def backgroundJetSmallness (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ) :
     ℝ :=
   min (1 / 4) (backgroundJetBudget E' order)⁻¹
-
 
 def backgroundJetConstant (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ) :
     ℝ :=
@@ -37,7 +39,6 @@ def backgroundJetConstant (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ 
 section Constants
 
 variable (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ)
-
 
 theorem two_le_backgroundJetBudget : (2 : ℝ) ≤ backgroundJetBudget E' order := by
   have hCc : (0 : ℝ) ≤ metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
@@ -66,7 +67,6 @@ theorem backgroundJetSmallness_le_inv :
 theorem backgroundJetSmallness_pos : 0 < backgroundJetSmallness E' order :=
   lt_min (by norm_num) (inv_pos.mpr (backgroundJetBudget_pos E' order))
 
-
 theorem two_le_backgroundJetConstant : (2 : ℝ) ≤ backgroundJetConstant E' order := by
   have hCc : (0 : ℝ) ≤ metricCovariantDerivativeComparisonConstant (E := E') 2 order :=
     metric_covariant_derivative_comparison_constant_nonneg (E := E') 2 order
@@ -88,7 +88,6 @@ theorem backgroundJetConstant_pos : 0 < backgroundJetConstant E' order :=
 
 end Constants
 
-
 section BackgroundChange
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -101,16 +100,6 @@ private local instance backgroundJetC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance backgroundJetC2 : IsManifold J 2 N :=
   IsManifold.of_le (n := ∞) (by decide)
-
-omit [SigmaCompactSpace N] in
-theorem tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov (g : SmoothRiemannianMetric J N)
-    (A : Tensor0SField (I := J) (M := N) (n := ∞) 2) (a : ℕ) (y : N) :
-    tensor02CovDerivNormWith (I := J) a A g g y
-      = Real.sqrt (normSq0S (I := J) g y (2 + a) (iterCov (I := J) g 2 A a y)) := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := J) g y
-  exact t02Norm_eq_iterCov (I := J) A g a (x := y) basis
-    (metricInverseInBasis_of_orthonormal (I := J) g basis hON)
 
 omit [SigmaCompactSpace N] in
 theorem iterCov_metricTensorField_succ_eq_diff (h g₁ : SmoothRiemannianMetric J N) (j : ℕ) :
@@ -175,7 +164,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
   have hΔnorm : ∀ x ∈ U, ∀ k, k ≤ order →
       Real.sqrt (normSq0S (I := J) h x (2 + k) (iterCov (I := J) h 2 Δ k x)) ≤ α := by
     intro x hx k hk
-    rw [← tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov]
+    rw [← tensor02CovDerivNormWith_eq_iterCov]
     exact hjets k hk x hx
   have hequivA : ∀ x ∈ U, ∀ v : TangentSpace J x,
       (1 + 2 * α)⁻¹ * h.inner x v v ≤ g₁.inner x v v ∧
@@ -298,7 +287,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
     hU h g₁ T order ε₂ hε₂0.le hε₂1 hequivB hgKB
   have hN0 : ∀ k : ℕ, (0 : ℝ) ≤ tensor02CovDerivNormWith (I := J) k T g₁ g₁ y := by
     intro k
-    rw [tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov]
+    rw [tensor02CovDerivNormWith_eq_iterCov]
     exact Real.sqrt_nonneg _
   have hKeq : backgroundJetConstant E' order =
       Real.sqrt ((2 : ℝ) ^ (2 + order)) *
@@ -329,7 +318,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
       nlinarith [mul_nonneg (mul_nonneg (Real.sqrt_nonneg ((2 : ℝ) ^ (2 + order))) hCc0) hs0]
     linarith
   · have hmain := hstepB y hy a hapos ha
-    rw [tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov]
+    rw [tensor02CovDerivNormWith_eq_iterCov]
     refine le_trans hmain ?_
     have hfac : Real.sqrt ((1 + ε₂) ^ (2 + a)) ≤ Real.sqrt ((2 : ℝ) ^ (2 + order)) := by
       refine Real.sqrt_le_sqrt ?_
@@ -340,7 +329,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
     have hconv : ∀ k : ℕ,
         Real.sqrt (normSq0S (I := J) g₁ y (2 + k) (iterCov (I := J) g₁ 2 T k y))
           = tensor02CovDerivNormWith (I := J) k T g₁ g₁ y :=
-      fun k => (tensor02CovDerivNormWith_eq_sqrt_normSq0S_iterCov g₁ T k y).symm
+      fun k => (tensor02CovDerivNormWith_eq_iterCov T g₁ k (x := y)).symm
     simp only [hconv]
     have hsplit : ∑ k ∈ Finset.range (a + 1),
           tensor02CovDerivNormWith (I := J) k T g₁ g₁ y
@@ -389,7 +378,6 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
 
 end BackgroundChange
 
-
 section Discharge
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -426,7 +414,6 @@ theorem jet_zero_eq_metric_difference {h : ℝ → SmoothRiemannianMetric J N}
   simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SBundle.Tensor0SSpace.sub_apply,
     Tensor0SBundle.metricTensorField_apply]
   rw [hjet, hpull, hcross]
-
 
 def TransportedErrorTower.ofPullbackCrossOfClose
     {k : ℝ → SmoothRiemannianMetric I3 P} {g : ℝ → SmoothRiemannianMetric I3 M} {F : P → M}
@@ -535,14 +522,12 @@ def TransportedErrorTower.ofPullbackCrossOfClose
 
 end Discharge
 
-
 section NeckTransport
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M]
   {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold I3 ∞ P]
   [T2Space P] [SigmaCompactSpace P]
-
 
 def StrongNeck.transportOfComparisons {Dm : RealTimeInterval}
     {Sm : SolutionOn (I := I3) (M := P) Dm} {p : P} {D : RealTimeInterval}
@@ -591,7 +576,6 @@ def StrongNeck.transportOfComparisons {Dm : RealTimeInterval}
       (nk.map : Cylinder → P) (fun y => (hPhi y).symm)
       (nk.comparison.mono hsub horder2 le_rfl) hUopen hV horder heps ha halpha' hdiff)
     hsmall hKeps hbase hcore hVsource htime hjet
-
 
 def SpatialNeck.transportOfComparisons {gm : SmoothRiemannianMetric I3 P} {p : P}
     {g : SmoothRiemannianMetric I3 M} {x : M} {alpha eps : ℝ} {V : Set P} {order' : ℕ}

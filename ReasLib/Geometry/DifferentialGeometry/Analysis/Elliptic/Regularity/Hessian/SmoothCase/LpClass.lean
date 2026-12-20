@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.ChristoffelCorrection
 
 noncomputable section
@@ -115,136 +121,6 @@ theorem perChartAeTransferable_smoothCase
     rw [hρ_zero]
     ring
 
-def perChartAeTransferableSmoothCase
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    Prop :=
-  ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-    hessPairingMChartContribution (I := I) (M := M) g φ α
-        (u_h := smoothToH1Compl (I := I) (M := M) g v)
-      =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
-      (fun x : M => (chartAtlasPOU I M α : M → ℝ) x *
-        smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
-          ((toEuclidean (E := E)) (extChartAt I α x)))
-
-omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma perChartAeTransferableSmoothCase_def
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    perChartAeTransferableSmoothCase (I := I) (M := M) g φ v ↔
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        hessPairingMChartContribution (I := I) (M := M) g φ α
-        (u_h := smoothToH1Compl (I := I) (M := M) g v)
-          =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
-          (fun x : M => (chartAtlasPOU I M α : M → ℝ) x *
-            smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
-              ((toEuclidean (E := E)) (extChartAt I α x))) := Iff.rfl
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem perChartAeTransferableSmoothCase_holds
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
-    perChartAeTransferableSmoothCase (I := I) (M := M) g φ v := by
-  intro α _hα
-  exact perChartAeTransferable_smoothCase (I := I) (M := M) g φ v α
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem hessPairingMOnLapDom_aeEq_pou_weighted_euclid_pairing_smoothCase_of_transferable
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_transfer : perChartAeTransferableSmoothCase (I := I) (M := M) g φ v) :
-    hessPairingMOnLapDom (I := I) (M := M) g φ
-        (u_h := smoothToH1Compl (I := I) (M := M) g v)
-      =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
-      (fun x : M => ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        (chartAtlasPOU I M α : M → ℝ) x *
-          smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
-            ((toEuclidean (E := E)) (extChartAt I α x))) := by
-  classical
-  have h_union_null :
-      (riemannianVolumeMeasure (I := I) (M := M) g)
-        (⋃ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-          {x : M |
-            hessPairingMChartContribution (I := I) (M := M) g φ α
-        (u_h := smoothToH1Compl (I := I) (M := M) g v) x ≠
-              (chartAtlasPOU I M α : M → ℝ) x *
-                smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
-                  ((toEuclidean (E := E)) (extChartAt I α x))}) = 0 := by
-    have h_count : (chartAtlasPOUFinset (I := I) (M := M) : Set M).Countable :=
-      (chartAtlasPOUFinset (I := I) (M := M)).countable_toSet
-    refine (MeasureTheory.measure_biUnion_null_iff h_count).mpr ?_
-    intro α hα
-    have h_ae := h_transfer α hα
-    rw [Filter.EventuallyEq, MeasureTheory.ae_iff] at h_ae
-    exact h_ae
-  have h_all_ae : ∀ᵐ x ∂(riemannianVolumeMeasure (I := I) (M := M) g),
-      ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        hessPairingMChartContribution (I := I) (M := M) g φ α
-        (u_h := smoothToH1Compl (I := I) (M := M) g v) x =
-          (chartAtlasPOU I M α : M → ℝ) x *
-            smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
-              ((toEuclidean (E := E)) (extChartAt I α x)) := by
-    rw [MeasureTheory.ae_iff]
-    refine MeasureTheory.measure_mono_null ?_ h_union_null
-    intro x hx
-    simp only [Set.mem_ofPred_eq, not_forall] at hx
-    obtain ⟨α, hα_in_finset, hα_ne⟩ := hx
-    simp only [Set.mem_iUnion]
-    exact ⟨α, hα_in_finset, hα_ne⟩
-  filter_upwards [h_all_ae] with x h_x_per_chart
-  rw [hessPairingMOnLapDom_def
-    (I := I) (M := M) g φ
-    (u_h := smoothToH1Compl (I := I) (M := M) g v) x]
-  apply Finset.sum_congr rfl
-  intro α hα
-  exact h_x_per_chart α hα
-
-theorem hessPairingMOnLapDom_aeEq_hessPairingChart_smoothCase_of_both
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_transfer : perChartAeTransferableSmoothCase (I := I) (M := M) g φ v)
-    (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v) :
-    hessPairingMOnLapDom (I := I) (M := M) g φ
-        (u_h := smoothToH1Compl (I := I) (M := M) g v)
-      =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
-      hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) := by
-  classical
-  have h_step1 := hessPairingMOnLapDom_aeEq_pou_weighted_euclid_pairing_smoothCase_of_transferable
-    (I := I) (M := M) g φ v h_transfer
-  have h_pointwise : ∀ x : M,
-      (∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        (chartAtlasPOU I M α : M → ℝ) x *
-          smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
-            ((toEuclidean (E := E)) (extChartAt I α x))) =
-      hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) x :=
-    pou_weighted_euclid_pairing_eq_hessPairingChart_pointwise_of_discharge
-      (I := I) (M := M) g φ v h_discharge
-  filter_upwards [h_step1] with x hx_eq1
-  rw [hx_eq1]
-  exact h_pointwise x
-
-theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_of_both
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_transfer : perChartAeTransferableSmoothCase (I := I) (M := M) g φ v)
-    (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v) :
-    hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
-      hessPairingSmoothLp (I := I) (M := M) g φ v :=
-  hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis
-    (I := I) (M := M) g φ v
-    (hessPairingMOnLapDom_aeEq_hessPairingChart_smoothCase_of_both
-      (I := I) (M := M) g φ v h_transfer h_discharge)
-
-theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_connector
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_transfer : perChartAeTransferableSmoothCase (I := I) (M := M) g φ v)
-    (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v) :
-    hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_succ_subset_laplacianDomain
-          (I := I) (M := M) g 1
-          (Analysis.Laplacian.GradInnerLpIdentity.smoothToH1Compl_mem_laplacianDomainPow_two
-            (I := I) (M := M) g v)) =
-      hessPairingSmoothLp (I := I) (M := M) g φ v :=
-  hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_of_both
-    (I := I) (M := M) g φ v h_transfer h_discharge
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hessPairingMOnLapDom_aeEq_pou_weighted_euclid_pairing_smoothCase
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
@@ -255,9 +131,7 @@ theorem hessPairingMOnLapDom_aeEq_pou_weighted_euclid_pairing_smoothCase
         (chartAtlasPOU I M α : M → ℝ) x *
           smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x))) :=
-  hessPairingMOnLapDom_aeEq_pou_weighted_euclid_pairing_smoothCase_of_transferable
-    (I := I) (M := M) g φ v
-    (perChartAeTransferableSmoothCase_holds (I := I) (M := M) g φ v)
+  hessPairingMOnLapDom_aeEq_sum g φ _ (fun α _ => perChartAeTransferable_smoothCase g φ v α)
 
 theorem hessPairingMOnLapDom_aeEq_hessPairingChart_smoothCase_of_discharge
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
@@ -266,10 +140,10 @@ theorem hessPairingMOnLapDom_aeEq_hessPairingChart_smoothCase_of_discharge
         (u_h := smoothToH1Compl (I := I) (M := M) g v)
       =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) :=
-  hessPairingMOnLapDom_aeEq_hessPairingChart_smoothCase_of_both
-    (I := I) (M := M) g φ v
-    (perChartAeTransferableSmoothCase_holds (I := I) (M := M) g φ v) h_discharge
+        (smoothScalarToContMDiffMap (I := I) (g := g) v) := by
+  exact (hessPairingMOnLapDom_aeEq_pou_weighted_euclid_pairing_smoothCase g φ v).trans
+    (Eventually.of_forall (pou_weighted_euclid_pairing_eq_hessPairingChart_pointwise_of_discharge
+      g φ v h_discharge))
 
 theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_of_discharge
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
@@ -277,22 +151,8 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_of_discharge
     hessPairingLpOnLapDom (I := I) (M := M) g φ
         (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
       hessPairingSmoothLp (I := I) (M := M) g φ v :=
-  hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_of_both
-    (I := I) (M := M) g φ v
-    (perChartAeTransferableSmoothCase_holds (I := I) (M := M) g φ v) h_discharge
-
-theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_connector_of_discharge
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
-    (h_discharge : christoffelDischargeSmoothCase (I := I) (M := M) g φ v) :
-    hessPairingLpOnLapDom (I := I) (M := M) g φ
-        (DifferentialGeometry.Analysis.Laplacian.laplacianDomainPow_succ_subset_laplacianDomain
-          (I := I) (M := M) g 1
-          (Analysis.Laplacian.GradInnerLpIdentity.smoothToH1Compl_mem_laplacianDomainPow_two
-            (I := I) (M := M) g v)) =
-      hessPairingSmoothLp (I := I) (M := M) g φ v :=
-  hessPairingLpOnLapDom_eq_hessPairingSmoothLp_smoothCase_connector
-    (I := I) (M := M) g φ v
-    (perChartAeTransferableSmoothCase_holds (I := I) (M := M) g φ v) h_discharge
+  hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis g φ v
+    (hessPairingMOnLapDom_aeEq_hessPairingChart_smoothCase_of_discharge g φ v h_discharge)
 
 end HessianBridgeSmoothLp
 end Laplacian

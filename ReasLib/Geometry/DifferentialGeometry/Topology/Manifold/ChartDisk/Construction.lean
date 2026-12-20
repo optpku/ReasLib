@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Strip.Defs
 import ReasLib.Geometry.DifferentialGeometry.Topology.ClosedBall.UnitDisk
 import Mathlib.Geometry.Manifold.Instances.Real
@@ -7,9 +13,8 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import ReasLib.Analysis.SpecialFunctions.SmoothTransitionBounds
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.SymmetricCutoff
 
 namespace DifferentialGeometry.Topology
 
@@ -134,56 +139,6 @@ theorem isChartDisk.nonempty_homeomorph_image_diskSphere [T2Space M] {e : Disk n
   ⟨(he.isClosedEmbedding.isEmbedding.homeomorphImage (diskSphere n)).symm.trans
     (diskSphereHomeomorph n)⟩
 
-theorem smoothTransition_hasDerivAt (x : ℝ) :
-    HasDerivAt Real.smoothTransition
-      ((expNegInvGlue x * expNegInvGlue (1 - x) * (x⁻¹ ^ 2 + (1 - x)⁻¹ ^ 2)) /
-        (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2) x := by
-  have hE : ∀ y : ℝ, HasDerivAt expNegInvGlue (expNegInvGlue y * y⁻¹ ^ 2) y := by
-    intro y
-    have h := expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul (p := (1 : Polynomial ℝ)) y
-    simpa [pow_two, Polynomial.derivative_one, mul_comm, mul_left_comm, mul_assoc] using h
-  have h2 : HasDerivAt (fun y : ℝ => expNegInvGlue (1 - y))
-      (-(expNegInvGlue (1 - x) * (1 - x)⁻¹ ^ 2)) x := by
-    have h3 := hE (1 - x)
-    have hneg : HasDerivAt (fun y : ℝ => 1 - y) (-1 : ℝ) x := (hasDerivAt_id x).const_sub 1
-    have := h3.comp x hneg
-    simpa [Function.comp_def] using this
-  have hden : HasDerivAt (fun y : ℝ => expNegInvGlue y + expNegInvGlue (1 - y))
-      (expNegInvGlue x * x⁻¹ ^ 2 + -(expNegInvGlue (1 - x) * (1 - x)⁻¹ ^ 2)) x :=
-    (hE x).add h2
-  have hden_ne : expNegInvGlue x + expNegInvGlue (1 - x) ≠ 0 :=
-    (Real.smoothTransition.pos_denom x).ne'
-  have hτ := (hE x).div hden hden_ne
-  have hτ' : HasDerivAt Real.smoothTransition
-      (((expNegInvGlue x * x⁻¹ ^ 2) * (expNegInvGlue x + expNegInvGlue (1 - x)) -
-        expNegInvGlue x * (expNegInvGlue x * x⁻¹ ^ 2 + -(expNegInvGlue (1 - x) * (1 - x)⁻¹ ^ 2))) /
-        (expNegInvGlue x + expNegInvGlue (1 - x)) ^ 2) x :=
-    hτ.congr_of_eventuallyEq (Filter.Eventually.of_forall fun y => rfl)
-  convert hτ' using 1
-  ring
-
-theorem smoothTransition_deriv_pos {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
-    0 < deriv Real.smoothTransition x := by
-  rw [(smoothTransition_hasDerivAt x).deriv]
-  have hE1 : 0 < expNegInvGlue x := expNegInvGlue.pos_of_pos hx0
-  have hE2 : 0 < expNegInvGlue (1 - x) := expNegInvGlue.pos_of_pos (by linarith)
-  have hx2 : 0 < x⁻¹ ^ 2 := by positivity
-  have hx3 : 0 < (1 - x)⁻¹ ^ 2 := by
-    have : 0 < 1 - x := by linarith
-    positivity
-  positivity
-
-theorem smoothTransition_strictMonoOn : StrictMonoOn Real.smoothTransition (Icc 0 1) :=
-  DifferentialGeometry.Analysis.smoothTransition_strictMonoOn
-
-theorem smoothTransition_half : Real.smoothTransition (1 / 2) = 1 / 2 := by
-  unfold Real.smoothTransition
-  have : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
-  rw [this]
-  have h := expNegInvGlue.pos_of_pos (show (0 : ℝ) < 1 / 2 by norm_num)
-  field_simp
-  ring
-
 noncomputable def diskProfile (R t : ℝ) : ℝ := Real.smoothTransition ((3 / 2 * R - t) / R)
 
 theorem diskProfile_contDiff (R : ℝ) : ContDiff ℝ ∞ (diskProfile R) :=
@@ -203,56 +158,20 @@ theorem diskProfile_eq_zero {R t : ℝ} (hR : 0 < R) (ht : 3 / 2 * R ≤ t) : di
   exact div_nonpos_of_nonpos_of_nonneg (by linarith) hR.le
 
 theorem diskProfile_lt_half_iff {R t : ℝ} (hR : 0 < R) : diskProfile R t < 1 / 2 ↔ R < t := by
-  by_cases h1 : t ≤ R / 2
-  · rw [diskProfile_eq_one hR h1]
-    constructor
-    · intro h; norm_num at h
-    · intro h; linarith
-  by_cases h2 : 3 / 2 * R ≤ t
-  · rw [diskProfile_eq_zero hR h2]
-    constructor
-    · intro _; linarith
-    · intro _; norm_num
-  rw [not_le] at h1 h2
-  have hu0 : 0 ≤ (3 / 2 * R - t) / R := div_nonneg (by linarith) hR.le
-  have hu1 : (3 / 2 * R - t) / R ≤ 1 := by rw [div_le_iff₀ hR]; linarith
-  have key : diskProfile R t < 1 / 2 ↔ (3 / 2 * R - t) / R < 1 / 2 := by
-    conv_lhs => rw [← smoothTransition_half]
-    exact smoothTransition_strictMonoOn.lt_iff_lt ⟨hu0, hu1⟩ (by norm_num)
-  rw [key, div_lt_iff₀ hR]
+  unfold diskProfile
+  conv_lhs => rw [one_div, ← Real.smoothTransition.half]
+  rw [Real.smoothTransition.lt_iff_lt_of_mem_Ioo_right (by norm_num), div_lt_iff₀ hR]
   constructor <;> intro h <;> linarith
 
 theorem half_lt_diskProfile_iff {R t : ℝ} (hR : 0 < R) : 1 / 2 < diskProfile R t ↔ t < R := by
-  by_cases h1 : t ≤ R / 2
-  · rw [diskProfile_eq_one hR h1]
-    constructor
-    · intro _; linarith
-    · intro _; norm_num
-  by_cases h2 : 3 / 2 * R ≤ t
-  · rw [diskProfile_eq_zero hR h2]
-    constructor
-    · intro h; norm_num at h
-    · intro h; linarith
-  rw [not_le] at h1 h2
-  have hu0 : 0 ≤ (3 / 2 * R - t) / R := div_nonneg (by linarith) hR.le
-  have hu1 : (3 / 2 * R - t) / R ≤ 1 := by rw [div_le_iff₀ hR]; linarith
-  have key : 1 / 2 < diskProfile R t ↔ 1 / 2 < (3 / 2 * R - t) / R := by
-    conv_lhs => rw [← smoothTransition_half]
-    exact smoothTransition_strictMonoOn.lt_iff_lt (by norm_num) ⟨hu0, hu1⟩
-  rw [key, lt_div_iff₀ hR]
+  unfold diskProfile
+  conv_lhs => rw [one_div, ← Real.smoothTransition.half]
+  rw [Real.smoothTransition.lt_iff_lt_of_mem_Ioo_left (by norm_num), lt_div_iff₀ hR]
   constructor <;> intro h <;> linarith
 
 theorem diskProfile_eq_half_iff {R t : ℝ} (hR : 0 < R) : diskProfile R t = 1 / 2 ↔ t = R := by
-  constructor
-  · intro h
-    have h1 : ¬ R < t := by rw [← diskProfile_lt_half_iff hR, h]; exact lt_irrefl _
-    have h2 : ¬ t < R := by rw [← half_lt_diskProfile_iff hR, h]; exact lt_irrefl _
-    exact le_antisymm (not_lt.1 h1) (not_lt.1 h2)
-  · intro h
-    have h1 : ¬ diskProfile R t < 1 / 2 := by rw [diskProfile_lt_half_iff hR, h]; exact lt_irrefl _
-    have h2 : ¬ 1 / 2 < diskProfile R t := by
-      rw [half_lt_diskProfile_iff hR, h]; exact lt_irrefl _
-    exact le_antisymm (not_lt.1 h2) (not_lt.1 h1)
+  rw [diskProfile, one_div, Real.smoothTransition.eq_half_iff, div_eq_iff hR.ne']
+  constructor <;> intro h <;> linarith
 
 theorem half_le_diskProfile_iff {R t : ℝ} (hR : 0 < R) : 1 / 2 ≤ diskProfile R t ↔ t ≤ R := by
   rw [← not_lt, diskProfile_lt_half_iff hR, not_lt]
@@ -260,26 +179,15 @@ theorem half_le_diskProfile_iff {R t : ℝ} (hR : 0 < R) : 1 / 2 ≤ diskProfile
 theorem diskProfile_le_half_iff {R t : ℝ} (hR : 0 < R) : diskProfile R t ≤ 1 / 2 ↔ R ≤ t := by
   rw [← not_lt, half_lt_diskProfile_iff hR, not_lt]
 
-theorem diskProfile_hasDerivAt_neg {R : ℝ} (hR : 0 < R) :
-    ∃ d : ℝ, d < 0 ∧ HasDerivAt (diskProfile R) d R := by
+theorem diskProfile_hasDerivAt {R : ℝ} (hR : 0 < R) :
+    HasDerivAt (diskProfile R) (-2 / R) R := by
   have hlin : HasDerivAt (fun t : ℝ => (3 / 2 * R - t) / R) ((-1) / R) R :=
     ((hasDerivAt_id R).const_sub (3 / 2 * R)).div_const R
-  have hpt : (3 / 2 * R - R) / R = 1 / 2 := by field_simp; ring
-  have hD := smoothTransition_hasDerivAt (1 / 2 : ℝ)
-  have hDpos : 0 < deriv Real.smoothTransition (1 / 2) :=
-    smoothTransition_deriv_pos (by norm_num) (by norm_num)
-  rw [hD.deriv] at hDpos
-  have hD' : HasDerivAt Real.smoothTransition
-      ((expNegInvGlue (1 / 2) * expNegInvGlue (1 - 1 / 2) *
-        ((1 / 2 : ℝ)⁻¹ ^ 2 + (1 - 1 / 2)⁻¹ ^ 2)) /
-        (expNegInvGlue (1 / 2) + expNegInvGlue (1 - 1 / 2)) ^ 2)
-      ((fun t : ℝ => (3 / 2 * R - t) / R) R) := by
-    simp only [hpt]
-    exact hD
-  refine ⟨_, ?_, HasDerivAt.comp (h := fun t : ℝ => (3 / 2 * R - t) / R) R hD' hlin⟩
-  have : (-1 : ℝ) / R < 0 := by
-    rw [div_neg_iff]; right; exact ⟨by norm_num, hR⟩
-  exact mul_neg_of_pos_of_neg hDpos this
+  have hD : HasDerivAt Real.smoothTransition 2 ((3 / 2 * R - R) / R) := by
+    rw [show (3 / 2 * R - R) / R = (2 : ℝ)⁻¹ by field_simp; ring]
+    exact Real.smoothTransition.hasDerivAt_half
+  exact (HasDerivAt.comp (h := fun t : ℝ => (3 / 2 * R - t) / R) R hD hlin).congr_deriv
+    (by ring)
 
 noncomputable def radialBump (c : EuclideanSpace ℝ (Fin n)) (R : ℝ)
     (y : EuclideanSpace ℝ (Fin n)) : ℝ :=
@@ -424,12 +332,11 @@ theorem twoBump_not_hasFDerivAt_zero {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R
     rw [twoBump, h1, zero_sub, radialBump, hn0]
   have hcomp' : HasDerivAt (fun s : ℝ => -diskProfile R (R + s)) 0 0 :=
     hcomp.congr_of_eventuallyEq hev
-  obtain ⟨d, hd, hDd⟩ := diskProfile_hasDerivAt_neg hR
-  have hDd' : HasDerivAt (diskProfile R) d ((fun s : ℝ => R + s) 0) := by simpa using hDd
-  have hother : HasDerivAt (fun s : ℝ => -diskProfile R (R + s)) (-(d * 1)) 0 := by
-    have := (hDd'.comp 0 ((hasDerivAt_id (0 : ℝ)).const_add R)).neg
-    exact this
-  have := hcomp'.unique hother
+  have hDd : HasDerivAt (diskProfile R) (-2 / R) (R + 0) := by
+    simpa only [add_zero] using diskProfile_hasDerivAt hR
+  have hother := (hDd.comp 0 ((hasDerivAt_id (0 : ℝ)).const_add R)).neg
+  have hzero := hcomp'.unique hother
+  have hneg : -2 / R < 0 := div_neg_of_neg_of_pos (by norm_num) hR
   linarith
 
 section NoChartedSpace

@@ -1,7 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import ReasLib.Analysis.SpecialFunctions.Gaussian.Normalization
 
 set_option autoImplicit false
 noncomputable section
@@ -84,16 +90,8 @@ theorem isGaussianGradientRicciSoliton_lintegral_exp_neg_of_hamiltonNormalized
     congr 2
     ring
   rw [hfun]
-  have hi : Integrable (fun x : E => Real.exp (-(1 / 4 : ℝ) * ‖x‖ ^ 2)) := by
-    have hc := GaussianFourier.integrable_cexp_neg_mul_sq_norm_add
-      (V := E) (b := (1 / 4 : ℂ)) (by norm_num) 0 (0 : E)
-    refine hc.norm.congr (Filter.Eventually.of_forall fun x => ?_)
-    norm_num [Complex.norm_exp, ← Complex.ofReal_pow, Complex.mul_re]
-  rw [← ofReal_integral_eq_lintegral_ofReal hi
-    (Filter.Eventually.of_forall fun x => (Real.exp_pos _).le),
-    GaussianFourier.integral_rexp_neg_mul_sq_norm (by norm_num : (0 : ℝ) < 1 / 4)]
-  congr 2
-  ring
+  rw [(IsGaussianVolume.norm_sq E).lintegral_exp_eq (by norm_num : (0 : ℝ) < 1 / 4),
+    show Real.pi / (1 / 4 : ℝ) = 4 * Real.pi by ring]
 
 theorem normalizedGradientRicciSoliton_lintegral_exp_neg_of_scalar_eq_zero
     [ConnectedSpace M] [NeZero (Module.finrank ℝ E)]

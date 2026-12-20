@@ -2,12 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.Algebra.Homology.CochainComplex.DifferentialRescale.Homology
-public import ReasLib.CategoryTheory.Homology.DoubleComplex.Filtration.GradedPieces
+public import Mathlib.CategoryTheory.Center.Linear
+public import ReasLib.Algebra.Homology.HomologicalComplex.DifferentialRescale.Homology
+public import ReasLib.CategoryTheory.Filtration.Complex.GradedPieceColumn
+public import ReasLib.CategoryTheory.Filtration.GradedPiece.Comparison
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Filtration
+public import ReasLib.CategoryTheory.Homology.DoubleComplex.Total.Projection
 
 /-!
 # Homology of the Standard Filtration Graded Pieces

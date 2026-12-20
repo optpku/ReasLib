@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -9,7 +11,7 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.Topology.Category.TopCat.Opens
 public import ReasLib.AlgebraicTopology.SimplicialSet.OpenHypercovering.Definition
-public import ReasLib.AlgebraicTopology.SimplicialSet.OpenHypercovering.ULift
+public import Mathlib.Topology.Category.TopCat.ULift
 
 /-!
 # Simplicial topological spaces from simplicial families of opens

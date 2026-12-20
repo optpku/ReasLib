@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Weiran Shi, Yunxi Duan, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -35,7 +36,7 @@ theorem coordinate_polar_convexHull_iUnion {n : ℕ} {ι : Sort _}
     {xStar : Fin n → ℝ | ∀ x ∈ convexHull ℝ (⋃ i, C i), (dotProduct x xStar : ℝ) ≤ 1} =
       ⋂ i, {xStar : Fin n → ℝ | ∀ x ∈ C i, (dotProduct x xStar : ℝ) ≤ 1} := by
   ext p
-  simp only [Set.mem_setOf_eq, Set.mem_iInter]
+  simp only [Set.mem_ofPred_eq, Set.mem_iInter]
   constructor
   · intro hp i x hx
     exact hp x (subset_convexHull ℝ _ (Set.mem_iUnion.mpr ⟨i, hx⟩))

@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.SpacetimeDirectionalDistribution
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+import ReasLib.Analysis.Calculus.ContDiff.Support
 
 noncomputable section
 
@@ -75,14 +81,8 @@ theorem exists_locallyIntegrableOn_sum_directional_second_derivative_prod_of_con
     let ψ : κ → ℝ × E → ℝ := fun k p => a k p * φ p
     have hψ : ∀ k, ContDiff ℝ 2 (ψ k) := by
       intro k
-      obtain ⟨aExt, haExt, _, heq⟩ := exists_contDiff_compactSupport_extension_on_isCompact
-        hφsupp.isCompact (hS.prod hU) hφSU (ha k)
-      have hproduct : (fun p => aExt p * φ p) = ψ k := by
-        funext p
-        by_cases hp : p ∈ tsupport φ
-        · exact congrArg (fun z => z * φ p) (heq.self_of_nhdsSet hp)
-        · simp only [ψ, image_eq_zero_of_notMem_tsupport hp, mul_zero]
-      exact hproduct ▸ haExt.mul hφ
+      exact ((ha k).mul hφ.contDiffOn).contDiff_of_tsupport_subset (hS.prod hU)
+        (tsupport_mul_subset_right.trans hφSU)
     have hψsupp : ∀ k, HasCompactSupport (ψ k) := fun _ => hφsupp.mul_left
     have hψSU : ∀ k, tsupport (ψ k) ⊆ S ×ˢ U := fun _ =>
       tsupport_mul_subset_right.trans hφSU

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
 
@@ -424,11 +430,8 @@ theorem reaction_kernel_annihilation_of_isPositive_on_open_interval
   have hrig := kernel_rigidity_on_open_interval g cov hcovsmooth hcov A hJopen hJ hA q hrange
     hApos X reaction hreactionNull hevolution
   intro t ht x v hv
-  apply continuousLinearMap_kernel_annihilation_of_isPositive
-    (A := A t x) (B := reaction t x (A t x)) (hreactionPos t ht x)
-  · intro w hw
-    exact hrig.2.2.1 t ht x w (LinearMap.mem_ker.mp hw)
-  · exact LinearMap.mem_ker.mpr hv
+  exact (hreactionPos t ht x).toLinearMap.re_inner_map_self_eq_zero_iff.mp
+    (hrig.2.2.1 t ht x v hv)
 
 theorem reaction_kernel_annihilation_of_commuting_on_open_interval
     {J : Set ℝ}
@@ -469,12 +472,10 @@ theorem reaction_kernel_annihilation_of_commuting_on_open_interval
   have hrig := kernel_rigidity_on_open_interval g cov hcovsmooth hcov A hJopen hJ hA q hrange
     hApos X reaction hreactionNull hevolution
   intro t ht x v hv
-  apply linearMap_kernel_annihilation_of_commuting
-    (A := (A t x : V x →L[ℝ] V x).toLinearMap)
-    (B := (reaction t x (A t x) : V x →L[ℝ] V x).toLinearMap)
-    (hreactionSymm t ht x) (hreactionComm t ht x)
-  · intro w hw
-    exact hrig.2.2.1 t ht x w (LinearMap.mem_ker.mp hw)
-  · exact LinearMap.mem_ker.mpr hv
+  refine (hreactionSymm t ht x).apply_eq_zero_of_mem_of_inner_eq_zero
+    (K := (A t x).ker) (LinearMap.mem_ker.mpr hv) ?_ ?_
+  · have h := LinearMap.congr_fun (hreactionComm t ht x) v
+    simpa only [LinearMap.mem_ker, LinearMap.comp_apply, ContinuousLinearMap.coe_coe, hv, map_zero] using h.symm
+  · exact fun w hw => hrig.2.2.1 t ht x w (LinearMap.mem_ker.mp hw)
 
 end PositiveSystem

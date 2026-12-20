@@ -2,21 +2,22 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.RingTheory.Etale.Locus
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
-public import ReasLib.CategoryTheory.Fibered.Groupoids.Base
 public import ReasLib.RingTheory.Henselian.Henselization
 public import ReasLib.RingTheory.MvPolynomial.Solution
 public import ReasLib.RingTheory.Regular.GRing
 public import ReasLib.RingTheory.RingHom.Fiber.ResidueField
-public import ReasLib.RingTheory.Smooth.AtPrime.Lifting
+public import ReasLib.RingTheory.AlgHom.Lifting
+public import ReasLib.RingTheory.RingHom.SmallExtension
+public import ReasLib.RingTheory.RingHom.SquareZero.Local
+public import ReasLib.RingTheory.Smooth.AtPrime
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.LimitPreservingOnObjects
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Effective
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.FormalObject.Versal
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt.Approximation
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.VersalAt.GRingNecessity.Basic
 

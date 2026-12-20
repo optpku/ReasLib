@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,7 @@ module
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Tor.Independence
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
-public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Intersection
+public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Lattice
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Smooth.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 public import ReasLib.AlgebraicGeometry.Scheme.Regular

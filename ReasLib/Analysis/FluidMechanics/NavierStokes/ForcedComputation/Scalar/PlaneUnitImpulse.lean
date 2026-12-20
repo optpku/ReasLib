@@ -1,4 +1,9 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Scalar/PlaneUnitImpulse.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.PlaneScalarInput
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Profiles
 import Mathlib.MeasureTheory.Integral.Pi
@@ -12,41 +17,28 @@ namespace ForcedComputation.ExpandingDetector
 open ShearFlows Set MeasureTheory
 open scoped ContDiff BigOperators
 
-theorem smoothPulse_total_integral {a b : ℝ} (hab : a < b) :
-    (∫ x, smoothPulse a b x) = 1 := by
-  have hz : ∀ x, x ∉ Icc a b → smoothPulse a b x = 0 := by
-    intro x hx
-    by_cases hxa : x < a
-    · exact smoothPulse_before hab hxa.le
-    · have hax : a ≤ x := le_of_not_gt hxa
-      have hbx : b < x := lt_of_not_ge (fun hxb => hx ⟨hax, hxb⟩)
-      exact smoothPulse_after hab hbx.le
-  rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hz,
-    integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hab.le]
-  exact smoothPulse_integral hab
-
-def impulseProfile (c x : ℝ) : ℝ := smoothPulse 0 1 (x - c + 1 / 2)
+def impulseProfile (c x : ℝ) : ℝ := Real.smoothPulse 0 1 (x - c + 1 / 2)
 
 theorem impulseProfile_smooth (c : ℝ) : ContDiff ℝ ∞ (impulseProfile c) :=
-  (smoothPulse_smooth 0 1).comp ((contDiff_id.sub contDiff_const).add contDiff_const)
+  (Real.smoothPulse.contDiff 0 1).comp ((contDiff_id.sub contDiff_const).add contDiff_const)
 
 theorem impulseProfile_nonneg (c x : ℝ) : 0 ≤ impulseProfile c x :=
-  smoothPulse_nonneg (by norm_num) _
+  Real.smoothPulse.nonneg (by norm_num) _
 
 theorem impulseProfile_zero {c x : ℝ} (hx : x < c - 1 / 2 ∨ c + 1 / 2 < x) :
     impulseProfile c x = 0 := by
   rcases hx with hx | hx
-  · exact smoothPulse_before (by norm_num) (by linarith)
-  · exact smoothPulse_after (by norm_num) (by linarith)
+  · exact Real.smoothPulse.eq_zero_of_le (by norm_num) (by linarith)
+  · exact Real.smoothPulse.eq_zero_of_ge (by norm_num) (by linarith)
 
 theorem impulseProfile_integral (c : ℝ) : (∫ x, impulseProfile c x) = 1 := by
-  have he : impulseProfile c = fun x => smoothPulse 0 1 (x + (-c + 1 / 2)) := by
+  have he : impulseProfile c = fun x => Real.smoothPulse 0 1 (x + (-c + 1 / 2)) := by
     funext x
-    change smoothPulse 0 1 (x - c + 1 / 2) = smoothPulse 0 1 (x + (-c + 1 / 2))
+    change Real.smoothPulse 0 1 (x - c + 1 / 2) = Real.smoothPulse 0 1 (x + (-c + 1 / 2))
     congr 1
     ring
   rw [he, integral_add_right_eq_self]
-  exact smoothPulse_total_integral (by norm_num)
+  exact Real.smoothPulse.integral_univ (by norm_num)
 
 def spatialImpulse (p x : Plane) : ℝ := ∏ j : Fin 2, impulseProfile (p j) (x j)
 
@@ -82,17 +74,17 @@ theorem spatialImpulse_compactSupport (p : Plane) : HasCompactSupport (spatialIm
   exact hx (spatialImpulse_support p hn)
 
 def unitImpulse (p : Plane) (t : ℝ) (x : Plane) : ℝ :=
-  smoothPulse 0 1 t * spatialImpulse p x
+  Real.smoothPulse 0 1 t * spatialImpulse p x
 
 theorem unitImpulse_smooth (p : Plane) : ContDiff ℝ ∞ (Function.uncurry (unitImpulse p)) :=
-  ((smoothPulse_smooth 0 1).comp contDiff_fst).mul
+  ((Real.smoothPulse.contDiff 0 1).comp contDiff_fst).mul
     ((spatialImpulse_smooth p).comp contDiff_snd)
 
 theorem unitImpulse_nonneg (p : Plane) (t : ℝ) (x : Plane) : 0 ≤ unitImpulse p t x :=
-  mul_nonneg (smoothPulse_nonneg (by norm_num) t) (spatialImpulse_nonneg p x)
+  mul_nonneg (Real.smoothPulse.nonneg (by norm_num) t) (spatialImpulse_nonneg p x)
 
-theorem unitImpulse_mass (p : Plane) (t : ℝ) : (∫ x, unitImpulse p t x) = smoothPulse 0 1 t := by
-  change (∫ x, smoothPulse 0 1 t * spatialImpulse p x) = smoothPulse 0 1 t
+theorem unitImpulse_mass (p : Plane) (t : ℝ) : (∫ x, unitImpulse p t x) = Real.smoothPulse 0 1 t := by
+  change (∫ x, Real.smoothPulse 0 1 t * spatialImpulse p x) = Real.smoothPulse 0 1 t
   rw [integral_const_mul, spatialImpulse_integral, mul_one]
 
 end ForcedComputation.ExpandingDetector

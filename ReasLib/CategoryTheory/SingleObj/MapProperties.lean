@@ -4,36 +4,32 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/CategoryTheory/Basic.lean
+-/
+
 module
 
 public import Mathlib.CategoryTheory.SingleObj
-public import Mathlib.Algebra.Category.Grp.EpiMono
-import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
-/-!
-# Categorical properties of one-object functors
-
-This module reads faithfulness, fullness, full faithfulness, and equivalence of the functor
-induced by a monoid homomorphism directly from the corresponding function-theoretic property.
--/
+/-! # Fullness and faithfulness for one-object categories -/
 
 @[expose] public section
 
 open CategoryTheory
 
-universe v u
+@[stacks 001F]
+lemma CategoryTheory.SingleObj.faithful_mapHom_iff {M N : Type*} [Monoid M] [Monoid N]
+    {f : M →* N} : f.toFunctor.Faithful ↔ Function.Injective f :=
+  ⟨fun h ↦ h.map_injective (X := star M) (Y := star M),
+  fun h ↦ ⟨fun {_ _} ↦ h⟩⟩
 
-namespace MonoidHom
-
-variable {M : Type u} {N : Type v} [Monoid M] [Monoid N]
-
-namespace toFunctor
-
-section Groups
-
-variable {G H : Type u} [Group G] [Group H]
-
-end Groups
-
-end toFunctor
-end MonoidHom
+@[stacks 001F]
+lemma CategoryTheory.SingleObj.full_mapHom_iff {M N : Type*} [Monoid M] [Monoid N]
+    {f : M →* N} : f.toFunctor.Full ↔ Function.Surjective f :=
+  ⟨fun h ↦ h.map_surjective (X := star M) (Y := star M),
+  fun h ↦ ⟨fun {_ _} ↦ h⟩⟩

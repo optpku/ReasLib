@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.RicciPalatini
@@ -14,7 +20,6 @@ namespace DifferentialGeometry
 namespace PDE
 namespace DeTurck
 
-
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
@@ -23,23 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] in
-theorem connectionDifference_cocycle (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
-    (w v : TangentSpace I x) :
-    connectionDifference (I := I) g₁ g₂ x w v =
-      connectionDifference (I := I) g₁ g₀ x w v + connectionDifference (I := I) g₀ g₂ x w v := by
-  classical
-  obtain ⟨σ, hσx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := E) (V := (TangentSpace I : M → Type _)) x w
-  have hσ : MDiffAt (T% fun y => σ y) x := σ.mdifferentiableAt
-  have h12 := connectionDifference_apply (I := I) g₁ g₂ hσ v
-  have h10 := connectionDifference_apply (I := I) g₁ g₀ hσ v
-  have h02 := connectionDifference_apply (I := I) g₀ g₂ hσ v
-  rw [hσx] at h12 h10 h02
-  rw [h12, h10, h02]
-  abel
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

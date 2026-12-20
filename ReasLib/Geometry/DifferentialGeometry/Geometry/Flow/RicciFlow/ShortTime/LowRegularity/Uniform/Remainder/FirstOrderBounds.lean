@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.ForcingFirstOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Path.TopFirstOrderBounds
@@ -36,7 +42,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-
 theorem rem_h1_uniform
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -62,8 +67,8 @@ theorem rem_h1_uniform
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R →
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T'‖ ≤ R →
           ‖ccTensorToHs (I := I) (M := M) g 2 ((1 : ℕ) : ℝ)
-            ((deTurckRHSTermG0 (I := I) g gBase T hδ₀_lt hδ -
-                deTurckRHSTermG0 (I := I) g gBase T' hδ₀_lt hδ') -
+            ((deTurckRHSAtMetricPerturbation (I := I) g gBase T hδ₀_lt hδ -
+                deTurckRHSAtMetricPerturbation (I := I) g gBase T' hδ₀_lt hδ') -
               DifferentialGeometry.Analysis.Elliptic.rawTensorConnLapSmooth
                 (I := I) g 0 2 (T - T'))‖ ≤
             Ctop * R *

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
@@ -12,9 +18,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Top
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Ricci.PointwiseLowerBound
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBallRatio
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MetricCutCapScalarLower
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizerInwardPoint
 
 noncomputable section
 

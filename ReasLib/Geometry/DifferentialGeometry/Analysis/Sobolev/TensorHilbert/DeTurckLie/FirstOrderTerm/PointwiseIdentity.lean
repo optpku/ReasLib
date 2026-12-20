@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.L2JetMoser
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieHigherOrderCoefficientField
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.LieFirstOrderEvaluation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
@@ -10,9 +16,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
     ContinuousLinearMap
@@ -40,463 +44,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma interior_product_toModel_eval (s : ℕ) (x : M) (v : TangentSpace I x)
-    (D : Tensor0SBundle.Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
-    Tensor0SBundle.Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) w =
-      Tensor0SBundle.Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
-          w) := by
-  have h1 : Tensor0SBundle.Tensor0SSpace.toModel
-      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) =
-      Tensor0SBundle.modelInteriorProduct (𝕜 := ℝ) (E := E) s
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x v)
-        (Tensor0SBundle.Tensor0SSpace.toModel D) := rfl
-  rw [h1]
-  rfl
-
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma connectionDifferenceFib_toModel_eval (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
-    (om : Tensor0SBundle.Tensor0SSpace 1 I x) (w : Fin 2 → E) :
-    Tensor0SBundle.Tensor0SSpace.toModel
-        ((show Tensor0SBundle.Tensor0SSpace 1 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-          connectionDifferenceFib (I := I) g₁ g₀ x) om) w =
-      Tensor0SBundle.Tensor0SSpace.toModel om
-        (fun _ : Fin 1 => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1)))) := rfl
-
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma deTurckLiePairTraceFib_toModel_eval (g₁ gA gB : SmoothRiemannianMetric I M)
-    (σ : Equiv.Perm (Fin 6)) (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x)
-    (w : Fin 2 → E) :
-    Tensor0SBundle.Tensor0SSpace.toModel
-        (deTurckLiePairTraceFib (I := I) g₁ σ x
-          (metricConnectionDifferenceLoweredFib (I := I) g₁ gA gB x) D) w =
-      ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        ContinuousMultilinearMap.domDomCongr σ
-          (Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) 3 3
-            (Tensor0SBundle.Tensor0SSpace.toModel D)
-            (Tensor0SBundle.Tensor0SSpace.toModel
-              (metricConnectionDifferenceLoweredFib (I := I) g₁ gA gB x)))
-          (Fin.cons (cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis l)))
-            (Fin.cons ((Module.finBasis ℝ E) l)
-              (Fin.cons (cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k)))
-                (Fin.cons ((Module.finBasis ℝ E) k) w)))) := by
-  rw [deTurckLiePairTraceFib, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.comp_apply, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap_apply, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply,
-    Tensor0SSpace.toModel_ofModel, cometricDoubleTraceFib_toModel,
-    cometricDoubleTraceFib_toModel, Tensor0SSpace.toModel_ofModel]
-  simp only [modelDoubleTrace_apply]
-
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma deTurckLieKoszulTraceFib_toModel_eval (g₀ g₁ : SmoothRiemannianMetric I M)
-    (σ : Equiv.Perm (Fin 3)) (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x)
-    (w : Fin 2 → E) :
-    Tensor0SBundle.Tensor0SSpace.toModel
-        (deTurckLieKoszulTraceFib (I := I) g₀ g₁ σ x D) w =
-      ∑ k : Fin (Module.finrank ℝ E),
-        ContinuousMultilinearMap.domDomCongr σ (Tensor0SBundle.Tensor0SSpace.toModel D)
-          ![cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)),
-            (Module.finBasis ℝ E) k,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1)))] := by
-  rw [deTurckLieKoszulTraceFib, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
-    connectionDifferenceFib_toModel_eval, cometricDoubleTraceFib_toModel, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply,
-    Tensor0SSpace.toModel_ofModel, modelDoubleTrace_apply]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  refine congrArg _ ?_
-  funext i
-  fin_cases i <;> rfl
-
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma deTurckLieFirstOrderCoreFib_toModel_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
-    (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (a b : E) :
-    Tensor0SBundle.Tensor0SSpace.toModel
-        (deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x D) ![a, b] =
-      (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.toModel D
-              ![a,
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis l)),
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k))] *
-            g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm b)
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((Module.finBasis ℝ E) l)))
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((Module.finBasis ℝ E) k)))
-      - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.toModel D
-              ![a,
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis l)),
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k))] *
-            g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((Module.finBasis ℝ E) l))
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((Module.finBasis ℝ E) k)))
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm b))
-      - Tensor0SBundle.Tensor0SSpace.toModel D
-          ![a, b,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)]
-      - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.toModel D
-              ![cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis l)),
-                b,
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k))] *
-            g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((Module.finBasis ℝ E) k)))
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((Module.finBasis ℝ E) l)))
-      - (∑ k : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.toModel D
-            ![cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k)),
-              tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                  ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
-                  ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm b)),
-              (Module.finBasis ℝ E) k])
-      - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.toModel D
-              ![cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis l)),
-                b,
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k))] *
-            g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((Module.finBasis ℝ E) l)))
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((Module.finBasis ℝ E) k))) := by
-  have hS2 : Tensor0SBundle.Tensor0SSpace.toModel
-      (deTurckLiePairTraceFib (I := I) g₁ deTurckLieFirstOrderPairPermInnerTwo x
-        (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x) D) ![a, b] =
-      ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.toModel D
-            ![a,
-              cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis l)),
-              cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k))] *
-          g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm b)
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((Module.finBasis ℝ E) l)))
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              ((Module.finBasis ℝ E) k)) := by
-    rw [deTurckLiePairTraceFib_toModel_eval]
-    refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
-    rw [ContinuousMultilinearMap.domDomCongr_apply,
-      Bundle.continuousMultilinearMap.modelProduct_apply]
-    congr 1
-    · exact congrArg (fun t : Fin 3 → E => Tensor0SBundle.Tensor0SSpace.toModel D t)
-        (by funext i; fin_cases i <;> rfl)
-  have hB : Tensor0SBundle.Tensor0SSpace.toModel
-      (deTurckLiePairTraceFib (I := I) g₁ deTurckLieFirstOrderPairPermCorrection x
-        (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x) D) ![a, b] =
-      ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.toModel D
-            ![a,
-              cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis l)),
-              cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k))] *
-          g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((Module.finBasis ℝ E) l))
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((Module.finBasis ℝ E) k)))
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm b) := by
-    rw [deTurckLiePairTraceFib_toModel_eval]
-    refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
-    rw [ContinuousMultilinearMap.domDomCongr_apply,
-      Bundle.continuousMultilinearMap.modelProduct_apply]
-    congr 1
-    · exact congrArg (fun t : Fin 3 → E => Tensor0SBundle.Tensor0SSpace.toModel D t)
-        (by funext i; fin_cases i <;> rfl)
-  have hT2 : Tensor0SBundle.Tensor0SSpace.toModel
-      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x
-        ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)
-        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 3 deTurckLieFirstOrderVecSlotPerm x D)) ![a, b] =
-      Tensor0SBundle.Tensor0SSpace.toModel D
-        ![a, b,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x
-            ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)] := by
-    rw [interior_product_toModel_eval, DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply,
-      Tensor0SSpace.toModel_ofModel, ContinuousMultilinearMap.domDomCongr_apply]
-    exact congrArg (fun t : Fin 3 → E => Tensor0SBundle.Tensor0SSpace.toModel D t)
-      (by funext i; fin_cases i <;> rfl)
-  have hT3 : Tensor0SBundle.Tensor0SSpace.toModel
-      (deTurckLiePairTraceFib (I := I) g₁ deTurckLieFirstOrderPairPermOuterZero x
-        (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x) D) ![a, b] =
-      ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.toModel D
-            ![cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis l)),
-              b,
-              cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k))] *
-          g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((Module.finBasis ℝ E) k)))
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              ((Module.finBasis ℝ E) l)) := by
-    rw [deTurckLiePairTraceFib_toModel_eval]
-    refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
-    rw [ContinuousMultilinearMap.domDomCongr_apply,
-      Bundle.continuousMultilinearMap.modelProduct_apply]
-    congr 1
-    · exact congrArg (fun t : Fin 3 → E => Tensor0SBundle.Tensor0SSpace.toModel D t)
-        (by funext i; fin_cases i <;> rfl)
-  have hT4 : Tensor0SBundle.Tensor0SSpace.toModel
-      (deTurckLieKoszulTraceFib (I := I) g₀ g₁ deTurckLieFirstOrderKoszulMidPerm x D) ![a, b] =
-      ∑ k : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.toModel D
-          ![cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)),
-            tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm b)),
-            (Module.finBasis ℝ E) k] := by
-    rw [deTurckLieKoszulTraceFib_toModel_eval]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    exact congrArg (fun t : Fin 3 → E => Tensor0SBundle.Tensor0SSpace.toModel D t)
-      (by funext i; fin_cases i <;> rfl)
-  have hT5 : Tensor0SBundle.Tensor0SSpace.toModel
-      (deTurckLiePairTraceFib (I := I) g₁ deTurckLieFirstOrderPairPermOuterTwo x
-        (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ x) D) ![a, b] =
-      ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.toModel D
-            ![cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis l)),
-              b,
-              cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k))] *
-          g₁.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm a)
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((Module.finBasis ℝ E) l)))
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              ((Module.finBasis ℝ E) k)) := by
-    rw [deTurckLiePairTraceFib_toModel_eval]
-    refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
-    rw [ContinuousMultilinearMap.domDomCongr_apply,
-      Bundle.continuousMultilinearMap.modelProduct_apply]
-    congr 1
-    · exact congrArg (fun t : Fin 3 → E => Tensor0SBundle.Tensor0SSpace.toModel D t)
-        (by funext i; fin_cases i <;> rfl)
-  rw [deTurckLieFirstOrderCoreFib]
-  simp only [sub_apply, ContinuousLinearMap.comp_apply,
-    Tensor0SSpace.toModel_sub]
-  rw [hS2, hB, hT2, hT3, hT4, hT5]
-
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma deTurckLieFirstOrderCoreFib_toModel_eval' (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
-    (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (w : Fin 2 → E) :
-    Tensor0SBundle.Tensor0SSpace.toModel
-        (deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x D) w =
-      (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.toModel D
-              ![w 0,
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis l)),
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k))] *
-            g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((Module.finBasis ℝ E) l)))
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((Module.finBasis ℝ E) k)))
-      - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.toModel D
-              ![w 0,
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis l)),
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k))] *
-            g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((Module.finBasis ℝ E) l))
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((Module.finBasis ℝ E) k)))
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1)))
-      - Tensor0SBundle.Tensor0SSpace.toModel D
-          ![w 0, w 1,
-            tangentSpaceModelContinuousLinearEquiv (I := I) x
-              ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x)]
-      - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.toModel D
-              ![cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis l)),
-                w 1,
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k))] *
-            g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((Module.finBasis ℝ E) k)))
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((Module.finBasis ℝ E) l)))
-      - (∑ k : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.toModel D
-            ![cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k)),
-              tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                  ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
-                  ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))),
-              (Module.finBasis ℝ E) k])
-      - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.toModel D
-              ![cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis l)),
-                w 1,
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k))] *
-            g₁.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((Module.finBasis ℝ E) l)))
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((Module.finBasis ℝ E) k))) := by
-  have hw : w = ![w 0, w 1] := by funext i; fin_cases i <;> rfl
-  conv_lhs => rw [hw]
-  exact deTurckLieFirstOrderCoreFib_toModel_eval (I := I) g₀ g₁ g_bg x D (w 0) (w 1)
-
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma deTurckLieFirstOrder_swapCore_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
-    (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (v : Fin 2 → E) :
-    Tensor0SBundle.Tensor0SSpace.toModel
-        (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap (I := I) 2 (Equiv.swap (0 : Fin 2) 1) x
-          (deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x D)) v =
-      Tensor0SBundle.Tensor0SSpace.toModel
-        (deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x D) ![v 1, v 0] := by
-  rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply, Tensor0SSpace.toModel_ofModel,
-    ContinuousMultilinearMap.domDomCongr_apply]
-  exact congrArg (fun t : Fin 2 → E => Tensor0SBundle.Tensor0SSpace.toModel
-    (deTurckLieFirstOrderCoreFib (I := I) g₀ g₁ g_bg x D) t)
-    (by funext i; fin_cases i <;> rfl)
-
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma deTurckLieFirstOrder_interiorProduct_eval (g₁ g_bg : SmoothRiemannianMetric I M)
-    (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (v : Fin 2 → E) :
-    Tensor0SBundle.Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x
-          ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x) D) v =
-      Tensor0SBundle.Tensor0SSpace.toModel D
-        ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-            ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x),
-          v 0, v 1] := by
-  rw [interior_product_toModel_eval]
-  exact congrArg (fun t : Fin 3 → E => Tensor0SBundle.Tensor0SSpace.toModel D t)
-    (by funext i; fin_cases i <;> rfl)
-
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma deTurckLieFirstOrder_koszulZero_eval (g₀ g₁ : SmoothRiemannianMetric I M)
-    (x : M) (D : Tensor0SBundle.Tensor0SSpace 3 I x) (v : Fin 2 → E) :
-    Tensor0SBundle.Tensor0SSpace.toModel
-        (deTurckLieKoszulTraceFib (I := I) g₀ g₁ deTurckLieFirstOrderKoszulZeroPerm x D) v =
-      ∑ k : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.toModel D
-          ![tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))),
-            cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)),
-            (Module.finBasis ℝ E) k] := by
-  rw [deTurckLieKoszulTraceFib_toModel_eval]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
-  exact congrArg (fun t : Fin 3 → E => Tensor0SBundle.Tensor0SSpace.toModel D t)
-    (by funext i; fin_cases i <;> rfl)
 
 open DifferentialGeometry.Geometry.Operator (chartInvGramMatrix)
 
@@ -556,7 +103,7 @@ private lemma lieFirstOrder_backgroundCoefficient_apply (g₀ g₁ g_bg : Smooth
         (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 2 x u Xfib)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (YZ j)) := by
     rw [Tensor0SSpace.toModel_apply_tangent, Tensor0SSpace.eval_eq]
-  rw [happ, interior_product_toModel_eval]
+  rw [happ, Tensor0SBundle.toModel_interiorProduct_apply]
   have hXmodel : Tensor0SSpace.toModel Xfib =
       unitModel (I := I) (M := M) g₀ 3
         (domDomCongrSection (I := I) g₀ lieFirstOrderRhoSlot0
@@ -608,7 +155,7 @@ private lemma deTurckLieFirstOrderBackgroundCoefficientKernel_inner_neg (g₁ g_
   rw [g₁.symm x v (PDE.DeTurck.connectionDifference (I := I) g_bg g₁ x w u)]
   rw [show PDE.DeTurck.connectionDifference (I := I) g_bg g₁ x w u =
       -PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x w u from
-    lieFirstOrder_connectionDifference_antisymm (I := I) (M := M) g_bg g₁ x w u]
+    PDE.DeTurck.connectionDifference_antisymm (I := I) (M := M) g_bg g₁ x w u]
   rw [map_neg (g₁.inner x) (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x w u)]
   rw [neg_apply]
 
@@ -877,7 +424,7 @@ private lemma lieFirstOrder_deTurckVF_cometric_trace (g₁ gB : SmoothRiemannian
     rw [map_sum, sum_apply]
     refine Finset.sum_congr rfl (fun l _ => ?_)
     rw [map_smul, smul_apply]
-    rw [chartBasisVecFiber_self (I := I) x k, chartBasisVecFiber_self (I := I) x l]
+    rw [DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x k, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) x l]
     refine congrArg (fun r : ℝ =>
       chartInvGramMatrix (I := I) g₁ x x k l • r) ?_
     rw [g₁.symm x _ u]
@@ -1831,156 +1378,11 @@ theorem lieFirstOrder_coeff_pieces_pointwise (g₀ g₁ g_bg : SmoothRiemannianM
                 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D)
         (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) := by
   classical
-  have hL : Tensor0SSpace.toModel
-      ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀ g₁ g_bg).toSection x) D)
-      (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
-      Tensor0SSpace.toModel D
-          ![(show E from
-              ((PDE.DeTurck.deTurckVF (I := I) g₁ g_bg : Π y : M, TangentSpace I y) x)),
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)), (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1))]
-        + ((∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-              Tensor0SSpace.toModel D
-                  ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)),
-                    cometricLmodel (I := I) g₁ x
-                      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                        ((Module.finBasis ℝ E).cDualBasis l)),
-                    cometricLmodel (I := I) g₁ x
-                      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                        ((Module.finBasis ℝ E).cDualBasis k))] *
-                g₁.inner x
-                  (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) l))
-                  ((Module.finBasis ℝ E) k))
-            - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-                Tensor0SSpace.toModel D
-                    ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)),
-                      cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis l)),
-                      cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis k))] *
-                  g₁.inner x
-                    (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) l)
-                      ((Module.finBasis ℝ E) k)) (m 1))
-            - Tensor0SSpace.toModel D
-                ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)), (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)),
-                  (show E from
-                    ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x))]
-            - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-                Tensor0SSpace.toModel D
-                    ![cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis l)),
-                      (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)),
-                      cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis k))] *
-                  g₁.inner x
-                    (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) k))
-                    ((Module.finBasis ℝ E) l))
-            - (∑ k : Fin (Module.finrank ℝ E),
-                Tensor0SSpace.toModel D
-                  ![cometricLmodel (I := I) g₁ x
-                      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                        ((Module.finBasis ℝ E).cDualBasis k)),
-                    (show E from
-                      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1) :
-                        TangentSpace I x)),
-                    ((Module.finBasis ℝ E) k)])
-            - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-                Tensor0SSpace.toModel D
-                    ![cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis l)),
-                      (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)),
-                      cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis k))] *
-                  g₁.inner x
-                    (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) l))
-                    ((Module.finBasis ℝ E) k)))
-        + ((∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-              Tensor0SSpace.toModel D
-                  ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)),
-                    cometricLmodel (I := I) g₁ x
-                      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                        ((Module.finBasis ℝ E).cDualBasis l)),
-                    cometricLmodel (I := I) g₁ x
-                      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                        ((Module.finBasis ℝ E).cDualBasis k))] *
-                g₁.inner x
-                  (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) ((Module.finBasis ℝ E) l))
-                  ((Module.finBasis ℝ E) k))
-            - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-                Tensor0SSpace.toModel D
-                    ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)),
-                      cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis l)),
-                      cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis k))] *
-                  g₁.inner x
-                    (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x ((Module.finBasis ℝ E) l)
-                      ((Module.finBasis ℝ E) k)) (m 0))
-            - Tensor0SSpace.toModel D
-                ![(tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)), (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)),
-                  (show E from
-                    ((PDE.DeTurck.deTurckVF (I := I) g₁ g₀ : Π y : M, TangentSpace I y) x))]
-            - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-                Tensor0SSpace.toModel D
-                    ![cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis l)),
-                      (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)),
-                      cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis k))] *
-                  g₁.inner x
-                    (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) k))
-                    ((Module.finBasis ℝ E) l))
-            - (∑ k : Fin (Module.finrank ℝ E),
-                Tensor0SSpace.toModel D
-                  ![cometricLmodel (I := I) g₁ x
-                      (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                        ((Module.finBasis ℝ E).cDualBasis k)),
-                    (show E from
-                      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) (m 0) :
-                        TangentSpace I x)),
-                    ((Module.finBasis ℝ E) k)])
-            - (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-                Tensor0SSpace.toModel D
-                    ![cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis l)),
-                      (tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0)),
-                      cometricLmodel (I := I) g₁ x
-                        (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                          ((Module.finBasis ℝ E).cDualBasis k))] *
-                  g₁.inner x
-                    (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 1) ((Module.finBasis ℝ E) l))
-                    ((Module.finBasis ℝ E) k)))
-        + ∑ k : Fin (Module.finrank ℝ E),
-            Tensor0SSpace.toModel D
-              ![(show E from
-                  (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1) : TangentSpace I x)),
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k)),
-                ((Module.finBasis ℝ E) k)] := by
-    rw [show (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀ g₁ g_bg).toSection x) D =
-      deTurckLieFirstOrderFib (I := I) g₀ g₁ g_bg x D from rfl]
-    rw [deTurckLieFirstOrderFib]
-    simp only [add_apply, ContinuousLinearMap.comp_apply,
-      Tensor0SSpace.toModel_add]
-    rw [deTurckLieFirstOrder_interiorProduct_eval, deTurckLieFirstOrderCoreFib_toModel_eval',
-      deTurckLieFirstOrder_swapCore_eval, deTurckLieFirstOrderCoreFib_toModel_eval,
-      deTurckLieFirstOrder_koszulZero_eval]
-    simp_rw [tangentSpaceModelContinuousLinearEquiv_symm_apply]
-    simp only [tangentSpaceModelContinuousLinearEquiv_apply]
-  rw [hL]
+  rw [show (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
+      (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀ g₁ g_bg).toSection x) D =
+    deTurckLieFirstOrderFib (I := I) g₀ g₁ g_bg x D from rfl]
+  rw [deTurckLieFirstOrderFib_toModel_eval]
+  conv_lhs => unfold deTurckLieFirstOrderCoreModel
   have hR : Tensor0SSpace.toModel
       ((show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
         (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
@@ -2114,6 +1516,8 @@ theorem lieFirstOrder_coeff_pieces_pointwise (g₀ g₁ g_bg : SmoothRiemannianM
     lieFirstOrder_match_p12 (I := I) (M := M) g₀ g₁ x D m,
     lieFirstOrder_match_p13 (I := I) (M := M) g₀ g₁ x D m,
     lieFirstOrder_match_p14 (I := I) (M := M) g₀ g₁ x D m]
+  simp_rw [tangentSpaceModelContinuousLinearEquiv_symm_apply]
+  simp only [tangentSpaceModelContinuousLinearEquiv_apply]
   ring
 
 end DifferentialGeometry.Analysis.Sobolev

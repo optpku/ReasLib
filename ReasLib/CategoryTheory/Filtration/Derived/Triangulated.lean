@@ -2,20 +2,27 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Filtration.Derived.Quotient
 public import ReasLib.CategoryTheory.Filtration.Derived.AssociatedGraded
-public import ReasLib.CategoryTheory.Filtration.Complex.FiniteAcyclic
+public import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
+public import Mathlib.Tactic.CrossRefAttribute
 public import ReasLib.CategoryTheory.Filtration.Complex.FiniteHomology
 public import ReasLib.CategoryTheory.MorphismProperty.SaturatedMultiplicativeSystem
 public import ReasLib.CategoryTheory.Pretriangulated.Functor.Localization.Lift
 public import Mathlib.Algebra.Homology.HomotopyCategory.Triangulated
 public import Mathlib.CategoryTheory.Localization.Triangulated
 public import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
-public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Triangulated Finite Filtered Derived Categories
@@ -35,47 +42,9 @@ noncomputable section
 
 universe v u
 
-namespace CategoryTheory.DecreasingFilteredObject.FiniteDerived
+namespace CategoryTheory.FilteredObject.FiniteDerived
 
 variable (C : Type u) [_root_.CategoryTheory.Category.{v} C] [Abelian C]
-
-namespace Acyclic
-
-end Acyclic
-
-namespace QuasiIso
-
-end QuasiIso
-
-namespace Quotient
-
-namespace Category
-
-end Category
-
-namespace Functor
-
-end Functor
-
-end Quotient
-
-namespace AssociatedGraded
-
-variable [HasDerivedCategory (GradedObject ℤ C)]
-
-namespace Homotopy
-
-end Homotopy
-
-namespace Lift
-
-end Lift
-
-namespace FacIso
-
-end FacIso
-
-end AssociatedGraded
 
 namespace GradedPiece
 
@@ -97,14 +66,6 @@ noncomputable instance compIsoCommShift (p : ℤ) :
 
 end Homotopy
 
-namespace Lift
-
-end Lift
-
-namespace FacIso
-
-end FacIso
-
 end GradedPiece
 
-end CategoryTheory.DecreasingFilteredObject.FiniteDerived
+end CategoryTheory.FilteredObject.FiniteDerived

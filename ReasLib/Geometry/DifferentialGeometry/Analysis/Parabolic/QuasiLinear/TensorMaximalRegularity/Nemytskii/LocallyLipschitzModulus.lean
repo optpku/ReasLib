@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.LocallyLipschitzTruncation
 open DifferentialGeometry.Geometry.Curvature
 
@@ -95,7 +101,7 @@ theorem timeModeCoeff_homog_sub_const_coeFn
   have hmode : ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) =ᵐ[timeMeasure T]
       fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
         u₀.coeff i :=
-    TimeSobolev.coeFn_ofContinuousOn _
+    Parabolic.MaximalRegularity.heatMode_ae T i.lambda (u₀.coeff i)
   have hconst := TimeSobolev.coeFn_const (X := ℝ) (T := T) (u₀.coeff i)
   have hadd := Lp.coeFn_add (homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i)
     (-TimeSobolev.const T (u₀.coeff i))

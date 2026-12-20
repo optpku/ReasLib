@@ -1,6 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricCongr
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Algebraic.Projection
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 
@@ -48,76 +55,8 @@ private theorem inner0S_four_orthonormalBasis_sq
     inner0S (I := I) g x 4 A B =
       ∑ I0 : Fin 4 → Fin 3,
         A (fun a => basis (I0 a)) * B (fun a => basis (I0 a)) := by
-  classical
-  let gInv : Fin 3 → Fin 3 → ℝ := fun i j => if i = j then 1 else 0
-  have hinv : MetricInverseInBasis (I := I) g x basis gInv := by
-    intro i j
-    constructor
-    · calc
-        (∑ k : Fin 3, gInv i k * g.inner x (basis k) (basis j))
-            = g.inner x (basis i) (basis j) := by
-              rw [Finset.sum_eq_single i]
-              · simp [gInv]
-              · intro k _ hk
-                have hik : i ≠ k := Ne.symm hk
-                simp [gInv, hik]
-              · intro hi
-                exact False.elim (hi (Finset.mem_univ i))
-        _ = if i = j then 1 else 0 := by
-              simpa [delta3] using horth i j
-    · calc
-        (∑ k : Fin 3, g.inner x (basis i) (basis k) * gInv k j)
-            = g.inner x (basis i) (basis j) := by
-              rw [Finset.sum_eq_single j]
-              · simp [gInv]
-              · intro k _ hk
-                have hkj : k ≠ j := Ne.symm (Ne.symm hk)
-                simp [gInv, hkj]
-              · intro hj
-                exact False.elim (hj (Finset.mem_univ j))
-        _ = if i = j then 1 else 0 := by
-              simpa [delta3] using horth i j
-  have hdelta : ∀ I0 J0 : Fin 4 → Fin 3,
-      (∏ a : Fin 4, gInv (I0 a) (J0 a)) = if I0 = J0 then 1 else 0 := by
-    intro I0 J0
-    by_cases hIJ : I0 = J0
-    · subst J0
-      simp [gInv]
-    · have hne : ∃ a : Fin 4, I0 a ≠ J0 a := by
-        by_contra h
-        apply hIJ
-        funext a
-        by_contra hne'
-        exact h ⟨a, hne'⟩
-      rcases hne with ⟨a, hne⟩
-      have hzero : gInv (I0 a) (J0 a) = 0 := by
-        simp [gInv, hne]
-      rw [Finset.prod_eq_zero (Finset.mem_univ a) hzero]
-      rw [ite_eq_right hIJ]
-  calc
-    inner0S (I := I) g x 4 A B
-        = coordInner0S (I := I) (x := x) 4 gInv A B basis := by
-            exact inner0S_eq_coord (I := I) g x 4 basis gInv hinv A B
-    _ = ∑ I0 : Fin 4 → Fin 3, ∑ J0 : Fin 4 → Fin 3,
-          (∏ a : Fin 4, gInv (I0 a) (J0 a)) * A (fun a => basis (I0 a)) *
-            B (fun a => basis (J0 a)) := by
-          unfold coordInner0S
-          apply Finset.sum_congr rfl
-          intro I0 _
-          apply Finset.sum_congr rfl
-          intro J0 _
-          simp
-    _ = ∑ I0 : Fin 4 → Fin 3, A (fun a => basis (I0 a)) * B (fun a => basis (I0 a)) := by
-          apply Finset.sum_congr rfl
-          intro I0 _
-          simp_rw [hdelta I0]
-          rw [Finset.sum_eq_single I0]
-          · simp
-          · intro J0 _ hJ0
-            rw [ite_eq_right (Ne.symm hJ0)]
-            ring
-          · intro hJ0
-            exact False.elim (hJ0 (Finset.mem_univ I0))
+  exact inner0S_identity_eq_sum (I := I) g x 4 basis
+    (orthonormal_invBasis3 (I := I) g basis horth) A B
 
 section RadialTransportLinear
 
@@ -728,39 +667,20 @@ theorem radialTransportLinearMapAt_surjective
     exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
       (K := ℝ) (V := E) (V₂ := E) rfl).mp hT
 
+/-- The linear equivalence induced by radial parallel transport. -/
+noncomputable def radialTransportLinearEquivAt
+    (g : SmoothRiemannianMetric I M) (p y : M)
+    (hy : y ∈ radialTransportSectionDomain (I := I) g p) :
+    TangentSpace I p ≃ₗ[ℝ] TangentSpace I y :=
+  LinearEquiv.ofBijective (radialTransportLinearMapAt g p y)
+    ⟨fun _ _ h => radialTransportSection_injective g p y hy h,
+      radialTransportLinearMapAt_surjective g p y hy⟩
+
 noncomputable def radialTransportInverseAt
     (g : SmoothRiemannianMetric I M) (p y : M)
     (hy : y ∈ radialTransportSectionDomain (I := I) g p) :
     TangentSpace I y →L[ℝ] TangentSpace I p :=
-  let T : TangentSpace I p →ₗ[ℝ] TangentSpace I y := radialTransportLinearMapAt g p y
-  let hT : Function.Injective T := by
-    intro a b hab
-    change radialTransportSection (I := I) g p a y =
-      radialTransportSection (I := I) g p b y at hab
-    exact radialTransportSection_injective (I := I) g p y hy hab
-  let hsurj : Function.Surjective T :=
-    radialTransportLinearMapAt_surjective (I := I) g p y hy
-  let e : TangentSpace I p ≃ₗ[ℝ] TangentSpace I y := LinearEquiv.ofBijective T ⟨hT, hsurj⟩
-  (e.symm.toContinuousLinearEquiv).toContinuousLinearMap
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem radialTransportInverseAt_apply
-    (g : SmoothRiemannianMetric I M) (p y : M)
-    (hy : y ∈ radialTransportSectionDomain (I := I) g p) (v : TangentSpace I y) :
-    let _ := manifoldOne
-    let _ := boundaryless
-    radialTransportInverseAt g p y hy v =
-      (LinearEquiv.ofBijective (radialTransportLinearMapAt g p y)
-        (by
-          have hT : Function.Injective (radialTransportLinearMapAt g p y) := by
-            intro a b hab
-            exact radialTransportSection_injective (I := I) g p y hy hab
-          have hsurj : Function.Surjective (radialTransportLinearMapAt g p y) :=
-            radialTransportLinearMapAt_surjective (I := I) g p y hy
-          exact ⟨hT, hsurj⟩)).symm v := by
-  dsimp only
-  rfl
+  (radialTransportLinearEquivAt g p y hy).symm.toContinuousLinearMap
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
@@ -768,14 +688,18 @@ theorem radialTransportInverseAt_left_inverse
     (g : SmoothRiemannianMetric I M) (p y : M)
     (hy : y ∈ radialTransportSectionDomain (I := I) g p) (v : TangentSpace I p) :
     radialTransportInverseAt g p y hy (radialTransportLinearMapAt g p y v) = v := by
-  rw [radialTransportInverseAt_apply]
-  exact (LinearEquiv.ofBijective (radialTransportLinearMapAt g p y) (by
-    have hT : Function.Injective (radialTransportLinearMapAt g p y) := by
-      intro a b hab
-      exact radialTransportSection_injective (I := I) g p y hy hab
-    have hsurj : Function.Surjective (radialTransportLinearMapAt g p y) :=
-      radialTransportLinearMapAt_surjective (I := I) g p y hy
-    exact ⟨hT, hsurj⟩)).symm_apply_apply v
+  exact (radialTransportLinearEquivAt g p y hy).symm_apply_apply v
+
+omit [NeZero (Module.finrank ℝ E)] in
+omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
+theorem orthonormalBasisAt_map_radialTransport
+    (g : SmoothRiemannianMetric I M) (p y : M)
+    (hy : y ∈ radialTransportSectionDomain (I := I) g p)
+    (basis : Module.Basis (Fin 3) ℝ (TangentSpace I p))
+    (horth : OrthonormalBasisAt (I := I) g p basis) :
+    OrthonormalBasisAt (I := I) g y (basis.map (radialTransportLinearEquivAt g p y hy)) := by
+  intro a b
+  exact (radialTransportSection_inner_eq g p (basis a) (basis b) y hy).trans (horth a b)
 
 noncomputable def radialTransportSectionTensor
     (g : SmoothRiemannianMetric I M) (p : M)
@@ -954,30 +878,9 @@ private theorem radialTransportSectionTensor_apply_eq_sum
           ∏ a : Fin 4, g.inner y
             (radialTransportSection (I := I) g p (basis (J a)) y) (v a) := by
   classical
-  let T : TangentSpace I p ≃ₗ[ℝ] TangentSpace I y :=
-    LinearEquiv.ofBijective (radialTransportLinearMapAt g p y) (by
-    have hT : Function.Injective (radialTransportLinearMapAt g p y) := by
-      intro a b hab
-      exact radialTransportSection_injective (I := I) g p y hy hab
-    have hsurj : Function.Surjective (radialTransportLinearMapAt g p y) :=
-      radialTransportLinearMapAt_surjective (I := I) g p y hy
-    exact ⟨hT, hsurj⟩)
-  let basisY : Module.Basis (Fin 3) ℝ (TangentSpace I y) := basis.map T
-  have horthY : OrthonormalBasisAt (I := I) g y basisY := by
-    intro a b
-    have hinner := radialTransportSection_inner_eq (I := I) g p (basis a) (basis b) y hy
-    have hTa : (basisY a : TangentSpace I y) =
-        radialTransportSection (I := I) g p (basis a) y := by
-      dsimp [basisY]
-      change (T (basis a) : TangentSpace I y) = _
-      rfl
-    have hTb : (basisY b : TangentSpace I y) =
-        radialTransportSection (I := I) g p (basis b) y := by
-      dsimp [basisY]
-      change (T (basis b) : TangentSpace I y) = _
-      rfl
-    rw [hTa, hTb]
-    simpa [horth a b] using hinner
+  let basisY := basis.map (radialTransportLinearEquivAt g p y hy)
+  have horthY : OrthonormalBasisAt (I := I) g y basisY :=
+    orthonormalBasisAt_map_radialTransport g p y hy basis horth
   rw [tensor0S_apply_eq_sum (I := I) basisY (radialTransportSectionTensor g p η₀ y) v]
   apply Finset.sum_congr rfl
   intro J _
@@ -1008,31 +911,6 @@ private theorem radialTransportSectionTensor_apply_eq_sum
   · intro ha
     exact absurd (Finset.mem_univ (J a)) ha
 
-private def fin4SlotsEquiv : (Fin 4 → Fin 3) ≃ (((Fin 3 × Fin 3) × Fin 3) × Fin 3) where
-  toFun f := (((f 0, f 1), f 2), f 3)
-  invFun p := slots4 p.1.1.1 p.1.1.2 p.1.2 p.2
-  left_inv f := by
-    funext a
-    fin_cases a <;> simp [slots4]
-  right_inv p := by
-    rcases p with ⟨⟨⟨i, j⟩, k⟩, l⟩
-    simp [slots4]
-
-private lemma sum_fin_four_fun {α : Type*} [AddCommMonoid α]
-    (F : (Fin 4 → Fin 3) → α) :
-    (∑ I0 : Fin 4 → Fin 3, F I0) =
-      ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
-        F (slots4 i j k l) := by
-  classical
-  rw [Fintype.sum_equiv fin4SlotsEquiv F
-    (fun p : (((Fin 3 × Fin 3) × Fin 3) × Fin 3) =>
-      F (slots4 p.1.1.1 p.1.1.2 p.1.2 p.2))]
-  · repeat rw [Fintype.sum_prod_type]
-  · intro I0
-    congr
-    funext a
-    fin_cases a <;> simp [fin4SlotsEquiv, slots4]
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 theorem radialTransportTensorExtension_eq_smul
@@ -1058,7 +936,7 @@ theorem radialTransportTensorExtension_eq_smul
     have hyTsupport : y ∈ tsupport (χ : M → ℝ) := subset_closure hySupport
     have hy : y ∈ radialTransportSectionDomain (I := I) g p := hsupport hyTsupport
     rw [radialTransportSectionTensor_apply_eq_sum g p basis horth η₀ y hy v]
-    rw [sum_fin_four_fun]
+    rw [sum_slots4]
     simp_rw [hW, map_smul (g.inner y), smul_apply, smul_eq_mul,
       Fin.prod_univ_four]
     simp only [Finset.mul_sum]
@@ -1116,60 +994,13 @@ theorem radialTransportSectionTensor_inner_eq
         (radialTransportSectionTensor g p B y) =
       inner0S (I := I) g p 4 A B := by
   classical
-  let basis₀ : Module.Basis (Fin 3) Real (TangentSpace I p) :=
-    Classical.choose (exists_orthonormalBasisAt (I := I) g p hdim)
-  have horth₀ : OrthonormalBasisAt (I := I) g p basis₀ :=
-    Classical.choose_spec (exists_orthonormalBasisAt (I := I) g p hdim)
-  let T : TangentSpace I p ≃ₗ[ℝ] TangentSpace I y :=
-    LinearEquiv.ofBijective (radialTransportLinearMapAt g p y) (by
-    have hT : Function.Injective (radialTransportLinearMapAt g p y) := by
-      intro a b hab
-      exact radialTransportSection_injective (I := I) g p y hy hab
-    have hsurj : Function.Surjective (radialTransportLinearMapAt g p y) :=
-      radialTransportLinearMapAt_surjective (I := I) g p y hy
-    exact ⟨hT, hsurj⟩)
-  let basisY : Module.Basis (Fin 3) Real (TangentSpace I y) := basis₀.map T
-  have horthY : OrthonormalBasisAt (I := I) g y basisY := by
-    intro a b
-    have hinner := radialTransportSection_inner_eq (I := I) g p (basis₀ a) (basis₀ b) y hy
-    have hTa : (basisY a : TangentSpace I y) = radialTransportSection g p (basis₀ a) y := by
-      dsimp [basisY]
-      change (T (basis₀ a) : TangentSpace I y) = radialTransportSection g p (basis₀ a) y
-      dsimp [T]
-      rfl
-    have hTb : (basisY b : TangentSpace I y) = radialTransportSection g p (basis₀ b) y := by
-      dsimp [basisY]
-      change (T (basis₀ b) : TangentSpace I y) = radialTransportSection g p (basis₀ b) y
-      dsimp [T]
-      rfl
-    rw [hTa, hTb]
-    simpa [horth₀ a b] using hinner
-  have hcomponent : ∀ C : Tensor04At (I := I) (M := M) p, ∀ J : Fin 4 → Fin 3,
-      (radialTransportSectionTensor g p C y) (fun a => basisY (J a)) =
-        C (fun a => basis₀ (J a)) := by
-    intro C J
-    rw [radialTransportSectionTensor]
-    rw [dite_eq_left hy]
-    have hTval : ∀ a : Fin 4,
-        (basisY (J a) : TangentSpace I y) =
-          radialTransportLinearMapAt g p y (basis₀ (J a)) := by
-      intro a
-      dsimp [basisY]
-      change T (basis₀ (J a)) = radialTransportLinearMapAt g p y (basis₀ (J a))
-      dsimp [T]
-      with_unfolding_all rfl
-    change C (fun a => radialTransportInverseAt g p y hy (basisY (J a))) =
-      C (fun a => basis₀ (J a))
-    congr 1
-    funext a
-    rw [hTval a]
-    exact radialTransportInverseAt_left_inverse (I := I) g p y hy (basis₀ (J a))
-  rw [inner0S_four_orthonormalBasis_sq (I := I) g y basisY horthY
-    (radialTransportSectionTensor g p A y) (radialTransportSectionTensor g p B y)]
-  rw [inner0S_four_orthonormalBasis_sq (I := I) g p basis₀ horth₀ A B]
-  apply Finset.sum_congr rfl
-  intro J _
-  rw [hcomponent A J, hcomponent B J]
+  obtain ⟨b, hb⟩ := exists_orthonormalBasisAt (I := I) g p hdim
+  let c := b.map (radialTransportLinearEquivAt g p y hy)
+  have hc := orthonormalBasisAt_map_radialTransport g p y hy b hb
+  rw [radialTransportSectionTensor, radialTransportSectionTensor, dite_eq_left hy, dite_eq_left hy]
+  exact inner0S_compContinuousLinearMap_of_orthonormal g g b c hb hc
+    (radialTransportInverseAt g p y hy)
+    (fun i => (radialTransportInverseAt_left_inverse g p y hy (b i)).symm) A B
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
@@ -1197,100 +1028,15 @@ theorem algebraicCurvatureTensorProjection_radialTransport_commute
       radialTransportSectionTensor g p
         (algebraicCurvatureTensorProjection (I := I) g p A : Tensor04At (I := I) (M := M) p) y := by
   classical
-  let Tlin : TangentSpace I p →ₗ[ℝ] TangentSpace I y := radialTransportLinearMapAt g p y
-  have hTbij : Function.Bijective Tlin := by
-    have hTinj : Function.Injective Tlin := by
-      intro a b hab
-      exact radialTransportSection_injective (I := I) g p y hy hab
-    have hTsurj : Function.Surjective Tlin :=
-      radialTransportLinearMapAt_surjective (I := I) g p y hy
-    exact ⟨hTinj, hTsurj⟩
-  let e : TangentSpace I p ≃ₗ[ℝ] TangentSpace I y := LinearEquiv.ofBijective Tlin hTbij
-  let T : TangentSpace I p →L[ℝ] TangentSpace I y :=
-    e.toContinuousLinearEquiv.toContinuousLinearMap
-  let Tinv : TangentSpace I y →L[ℝ] TangentSpace I p := radialTransportInverseAt g p y hy
-  have hTinvT : ∀ v : TangentSpace I p, Tinv (T v) = v := by
-    intro v
-    change radialTransportInverseAt g p y hy (radialTransportLinearMapAt g p y v) = v
-    exact radialTransportInverseAt_left_inverse (I := I) g p y hy v
-  have hTTinv : ∀ v : TangentSpace I y, T (Tinv v) = v := by
-    intro v
-    obtain ⟨w, rfl⟩ := hTbij.2 v
-    change T (Tinv (T w)) = T w
-    rw [hTinvT]
-  let pY : algebraicCurvatureTensorSubmodule (I := I) (M := M) y :=
-    algebraicCurvatureTensorProjection (I := I) g y (radialTransportSectionTensor g p A y)
-  let p0 : algebraicCurvatureTensorSubmodule (I := I) (M := M) p :=
-    algebraicCurvatureTensorProjection (I := I) g p A
-  have hp0transport : radialTransportSectionTensor g p
-        (p0 : Tensor04At (I := I) (M := M) p) y ∈
-      algebraicCurvatureTensorSubmodule (I := I) (M := M) y := by
-    rw [radialTransportSectionTensor, dite_eq_left hy]
-    exact compContinuousLinearMap_mem_algebraicCurvatureTensorSubmodule (I := I) Tinv p0
-  let uY : algebraicCurvatureTensorSubmodule (I := I) (M := M) y :=
-    ⟨radialTransportSectionTensor g p
-      (p0 : Tensor04At (I := I) (M := M) p) y, hp0transport⟩
-  have hchar : ∀ q : algebraicCurvatureTensorSubmodule (I := I) (M := M) y,
-      inner0S (I := I) g y 4 (pY : Tensor04At (I := I) (M := M) y) q =
-        inner0S (I := I) g y 4 (uY : Tensor04At (I := I) (M := M) y) q := by
-    intro q
-    let q0 : algebraicCurvatureTensorSubmodule (I := I) (M := M) p := ⟨
-      (q : Tensor04At (I := I) (M := M) y).compContinuousLinearMap
-        (fun _ : Fin 4 => T),
-      compContinuousLinearMap_mem_algebraicCurvatureTensorSubmodule (I := I) T q⟩
-    have hqtransport : radialTransportSectionTensor g p
-        (q0 : Tensor04At (I := I) (M := M) p) y =
-        (q : Tensor04At (I := I) (M := M) y) := by
-      rw [radialTransportSectionTensor, dite_eq_left hy]
-      apply tensor0SSpace_ext 4 y
-      intro v
-      change (q : Tensor04At (I := I) (M := M) y)
-        (fun i => T (Tinv (v i))) = (q : Tensor04At (I := I) (M := M) y) v
-      congr 1
-      funext i
-      exact hTTinv (v i)
-    calc
-      inner0S (I := I) g y 4 (pY : Tensor04At (I := I) (M := M) y) q
-          = inner0S (I := I) g y 4 (radialTransportSectionTensor g p A y)
-              (q : Tensor04At (I := I) (M := M) y) := by
-                exact algebraicCurvatureTensorProjection_inner (I := I) g y
-                  (radialTransportSectionTensor g p A y) q
-      _ = inner0S (I := I) g y 4 (radialTransportSectionTensor g p A y)
-              (radialTransportSectionTensor g p
-                (q0 : Tensor04At (I := I) (M := M) p) y) := by rw [hqtransport]
-      _ = inner0S (I := I) g p 4 A (q0 : Tensor04At (I := I) (M := M) p) :=
-            radialTransportSectionTensor_inner_eq (I := I) g p hdim A q0 y hy
-      _ = inner0S (I := I) g p 4 (p0 : Tensor04At (I := I) (M := M) p) q0 := by
-            exact (algebraicCurvatureTensorProjection_inner (I := I) g p A q0).symm
-      _ = inner0S (I := I) g y 4
-              (radialTransportSectionTensor g p
-                (p0 : Tensor04At (I := I) (M := M) p) y)
-              (radialTransportSectionTensor g p
-                (q0 : Tensor04At (I := I) (M := M) p) y) :=
-            (radialTransportSectionTensor_inner_eq (I := I) g p hdim p0 q0 y hy).symm
-      _ = inner0S (I := I) g y 4 (uY : Tensor04At (I := I) (M := M) y) q := by
-            rw [hqtransport]
-  have hdiff : ∀ q : algebraicCurvatureTensorSubmodule (I := I) (M := M) y,
-      inner0S (I := I) g y 4
-        ((pY - uY : algebraicCurvatureTensorSubmodule (I := I) (M := M) y) :
-          Tensor04At (I := I) (M := M) y) q = 0 := by
-    intro q
-    rw [show ((pY - uY : algebraicCurvatureTensorSubmodule (I := I) (M := M) y) :
-        Tensor04At (I := I) (M := M) y) =
-      (pY : Tensor04At (I := I) (M := M) y) -
-        (uY : Tensor04At (I := I) (M := M) y) by rfl]
-    rw [inner0S_sub_left (I := I) g y 4]
-    exact sub_eq_zero.mpr (hchar q)
-  have hself := hdiff (pY - uY)
-  have hzero : ((pY - uY : algebraicCurvatureTensorSubmodule (I := I) (M := M) y) :
-      Tensor04At (I := I) (M := M) y) = 0 := by
-    exact ((tensor0SMetricData (I := I) g y 4).inner_self_eq_zero_iff
-      (((pY - uY : algebraicCurvatureTensorSubmodule (I := I) (M := M) y) :
-        Tensor04At (I := I) (M := M) y))).mp hself
-  have hpu : pY = uY := by
-    apply Subtype.ext
-    exact sub_eq_zero.mp hzero
-  exact congrArg Subtype.val hpu
+  let T := radialTransportLinearEquivAt g p y hy
+  rw [radialTransportSectionTensor, radialTransportSectionTensor, dite_eq_left hy, dite_eq_left hy]
+  refine algebraicCurvatureTensorProjection_comp_of_inner_eq g g (x := p) (y := y)
+    (radialTransportInverseAt g p y hy) T.toContinuousLinearMap T.apply_symm_apply ?_ A
+  intro B C
+  have h := radialTransportSectionTensor_inner_eq g p hdim B C y hy
+  rw [radialTransportSectionTensor, radialTransportSectionTensor, dite_eq_left hy,
+    dite_eq_left hy] at h
+  exact h
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in

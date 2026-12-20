@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
 import Mathlib.Analysis.InnerProductSpace.Trace
 import Mathlib.Analysis.InnerProductSpace.Positive
 
@@ -231,16 +237,16 @@ theorem lowerKyFanSum_finrank {A : E →ₗ[ℝ] E} (hA : A.IsSymmetric) :
   have h := hA.trace_eq_sum_eigenvalues rfl
   simpa only [RCLike.ofReal_real_eq_id, id_eq] using h.symm
 
-theorem lowerKyFanSum_one_eq_iInf_rayleighQuotient
+theorem lowerKyFanSum_one_eq_rayleighInf
     {A : E →L[ℝ] E} (hA : A.toLinearMap.IsSymmetric) :
-    hA.lowerKyFanSum 1 = ⨅ v : {v : E // v ≠ 0}, A.rayleighQuotient v := by
+    hA.lowerKyFanSum 1 = A.rayleighInf := by
   by_cases hn : Module.finrank ℝ E = 0
   · let : Subsingleton E := Module.finrank_zero_iff.mp hn
     let : IsEmpty {v : E // v ≠ 0} := ⟨fun v => v.2 (Subsingleton.elim _ _)⟩
     rw [lowerKyFanSum]
     have hi : IsEmpty (Fin (Module.finrank ℝ E)) := by rw [hn]; infer_instance
     simp only [Finset.univ_eq_empty, Finset.filter_empty, Finset.sum_empty]
-    rw [iInf, Set.range_eq_empty, Real.sInf_empty]
+    rw [ContinuousLinearMap.rayleighInf, iInf, Set.range_eq_empty, Real.sInf_empty]
   · obtain ⟨n, hn'⟩ := Nat.exists_eq_succ_of_ne_zero hn
     have hlast : (Finset.univ.filter fun i : Fin (Module.finrank ℝ E) =>
         Module.finrank ℝ E - 1 ≤ i.1) = {⟨n, by omega⟩} := by
@@ -250,7 +256,7 @@ theorem lowerKyFanSum_one_eq_iInf_rayleighQuotient
       · intro hi; apply Fin.ext; dsimp; omega
       · rintro rfl; dsimp; omega
     rw [lowerKyFanSum, hlast, Finset.sum_singleton]
-    have hm := hA.iInf_rayleighQuotient_eq_eigenvalues_last hn'
+    have hm := hA.rayleighInf_eq_last hn'
     rw [hm]
     have htransport (m : ℕ) (hm : Module.finrank ℝ E = m)
         (i : Fin (Module.finrank ℝ E)) :

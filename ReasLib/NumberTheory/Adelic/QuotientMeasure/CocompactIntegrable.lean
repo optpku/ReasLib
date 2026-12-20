@@ -1,3 +1,9 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Integral.Countable
 import ReasLib.NumberTheory.Adelic.QuotientMeasure.IwasawaIntegration
 
 set_option autoImplicit false
@@ -94,9 +100,7 @@ omit [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace 
 finite, the integrals ∫ k_y dν are summable with sum ∫ Σ_y k_y dν. -/
 lemma hasSum_integral_of_lintegral {ν : Measure G} (h : ∫⁻ x, tsum (‖k · x‖ₑ) ∂ν < ∞) (hm : ∀ y,
     AEStronglyMeasurable (k y) ν := by fun_prop) : HasSum (ν[k ·]) (∫ x, tsum (k · x) ∂ν) := by
-  rw [lintegral_tsum (by fun_prop)] at h
-  rw [integral_tsum hm h.ne, (Summable.of_enorm (h.trans_le' _).ne).hasSum_iff]
-  grw [enorm_integral_le_lintegral_enorm]
+  exact (integrable_tsum_and_hasSum_integral hm h).2
 
 section
 

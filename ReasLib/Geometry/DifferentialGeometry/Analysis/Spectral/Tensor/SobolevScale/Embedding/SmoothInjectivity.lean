@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCompactSupportDense
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
@@ -26,13 +32,9 @@ theorem ccToHs_injective (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ) :
     Function.Injective (ccTensorToHs (I := I) (M := M) g s σ) := by
   intro S T hST
   apply SmoothCcTensor.smoothCcTensor_eq_of_toL2_eq S T
-  let hcompact := tensorResolventL2_isCompactOperator
-    (I := I) (M := M) g 0 s
-  apply (tensorResolventHilbertEigenbasisSigma
-    (I := I) (M := M) hcompact).repr.injective
-  ext i
-  have hi := congrArg (fun u => u.coeff i) hST
-  simpa only [ccTensorToHs_coeff, tensorL2Coeff] using hi
+  refine tensorL2_ext_of_tensorL2Coeff
+    (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 s) fun i => ?_
+  simpa only [ccTensorToHs_coeff] using congrArg (fun u => u.coeff i) hST
 
 end DifferentialGeometry.Analysis.Spectral
 

@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -1165,7 +1166,7 @@ private lemma shorePushforward_sum_preimage (S : Finset V) (x : G.edgeSet → �
   intro e he
   by_cases hpre : ∃ f ∈ A, Sym2.map (shoreProjection S) e.1 = f.1
   · obtain ⟨f, hfA, hmap⟩ := hpre
-    rw [if_pos ⟨f, hfA, hmap⟩]
+    rw [ite_eq_left ⟨f, hfA, hmap⟩]
     refine (Finset.sum_eq_single f ?_ ?_).trans ?_
     · intro g hgA hgf
       have hval_ne : f.1 ≠ g.1 := by
@@ -1174,7 +1175,7 @@ private lemma shorePushforward_sum_preimage (S : Finset V) (x : G.edgeSet → �
       simp [hmap, hval_ne]
     · exact fun h => (h hfA).elim
     · simp [hmap]
-  · rw [if_neg hpre]
+  · rw [ite_eq_right hpre]
     refine Finset.sum_eq_zero ?_
     intro f hfA
     have hmap_ne : Sym2.map (shoreProjection S) e.1 ≠ f.1 := by
@@ -2216,10 +2217,10 @@ private lemma degreeMapInjectiveOfNoProperTightOddShore
         else Set.univ) := by
     refine isOpen_iInter_of_finite fun S ↦ ?_
     by_cases hProper : Odd S.card ∧ 1 < S.card ∧ 1 < (Finset.univ \ S).card
-    · rw [if_pos hProper]
+    · rw [ite_eq_left hProper]
       exact isOpen_lt continuous_const <|
         continuous_finsetSum ((G.cutEdgeFinset (S : Set V))) fun e _ ↦ continuous_apply e
-    · rw [if_neg hProper]
+    · rw [ite_eq_right hProper]
       exact isOpen_univ
   have hOpen : IsOpen strictFeasible := by
     exact hOpenCoordinates.inter hOpenCuts
@@ -2230,11 +2231,11 @@ private lemma degreeMapInjectiveOfNoProperTightOddShore
     · rw [Set.mem_iInter]
       intro S
       by_cases hProper : Odd S.card ∧ 1 < S.card ∧ 1 < (Finset.univ \ S).card
-      · rw [if_pos hProper]
+      · rw [ite_eq_left hProper]
         have hLower : 1 ≤ (G.cutEdgeFinset (S : Set V)).sum x := by
           exact hxCut (S : Set V) (by simpa using hProper.1)
         exact lt_of_le_of_ne hLower (hNoTight S hProper.1 hProper.2.1 hProper.2.2).symm
-      · rw [if_neg hProper]
+      · rw [ite_eq_right hProper]
         exact Set.mem_univ x
   have hCurve : Continuous (fun t : ℝ ↦ x + t • d) := by
     fun_prop
@@ -2304,7 +2305,7 @@ private lemma degreeMapInjectiveOfNoProperTightOddShore
           have hStrict := Set.mem_iInter.mp htCuts S
           have hProper : Odd S.card ∧ 1 < S.card ∧ 1 < (Finset.univ \ S).card := by
             simpa [hScard, hScomplCard] using ⟨hUOdd, hUProper, hUComplProper⟩
-          rw [if_pos hProper] at hStrict
+          rw [ite_eq_left hProper] at hStrict
           change (1 : ℝ) < (G.cutEdgeFinset (S : Set V)).sum (x + t • d) at hStrict
           simpa only [hScoe] using (le_of_lt hStrict)
         · have hUComplCard : Uᶜ.ncard = 1 := by
@@ -2442,7 +2443,7 @@ private lemma isMatching_deleteVerts_toEdge
   have hu_mem :
       u ∈ H.verts ∧
         u ∉ ((((hH.toEdge v : H.edgeSet) : Sym2 V) : Set V)) := by
-    simpa [Subgraph.deleteVerts_verts, Set.mem_diff] using hu
+    simpa [Subgraph.deleteVerts_verts, Set.mem_sdiff] using hu
   obtain ⟨w, huw, huniqw⟩ := hH hu_mem.1
   have hw_not_mem :
       w ∉ ((((hH.toEdge v : H.edgeSet) : Sym2 V) : Set V)) := by
@@ -3454,15 +3455,15 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                 intro j hj
                 by_cases hEq : boundaryRight j =
                     projectedCutEdge (G := G) (Finset.univ \ S) e heR
-                · simp only [compatRight, dif_pos heR, hEq, if_true, if_false]
-                · simp only [compatRight, dif_pos heR, hEq, if_true, if_false]
+                · simp only [compatRight, dite_eq_left heR, hEq, ite_true, ite_false]
+                · simp only [compatRight, dite_eq_left heR, hEq, ite_true, ite_false]
         _ = 1 := hfiber
         _ = if e ∈ (G.cutEdgeFinset (S : Set V)) then 1 else 0 := by simp [he]
     · have heR :
           e ∉ (G.cutEdgeFinset (((Finset.univ \ S : Finset V) : Set V))) := by
         rw [show ((Finset.univ \ S : Finset V) : Set V) = (S : Set V)ᶜ by ext v; simp, cutEdgeFinset_compl]
         exact he
-      simp only [compatRight, dif_neg heR, if_neg he, Finset.sum_const_zero]
+      simp only [compatRight, dite_eq_right heR, ite_eq_right he, Finset.sum_const_zero]
   have hcompatLeftTotal : ∀ i, ∑ e : G.edgeSet, x e * compatLeft i e = wL i := by
     intro i
     have hpush :
@@ -3490,10 +3491,10 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                 intro e he
                 by_cases heCut : e ∈ (G.cutEdgeFinset (S : Set V))
                 · by_cases hEq : projectedCutEdge (G := G) S e heCut = boundaryLeft i
-                  · simp only [compatLeft, dif_pos heCut, if_pos hEq, if_pos hEq.symm]
+                  · simp only [compatLeft, dite_eq_left heCut, ite_eq_left hEq, ite_eq_left hEq.symm]
                     ring
-                  · simp only [compatLeft, dif_pos heCut, if_neg hEq, if_neg (Ne.symm hEq), mul_zero]
-                · simp only [compatLeft, dif_neg heCut, mul_zero]
+                  · simp only [compatLeft, dite_eq_left heCut, ite_eq_right hEq, ite_eq_right (Ne.symm hEq), mul_zero]
+                · simp only [compatLeft, dite_eq_right heCut, mul_zero]
       _ = (wL i / shorePushforward G S x (boundaryLeft i)) *
             shorePushforward G S x (boundaryLeft i) := by
               rw [hpush]
@@ -3533,10 +3534,10 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                 by_cases heCut : e ∈ (G.cutEdgeFinset (((Finset.univ \ S : Finset V) : Set V)))
                 · by_cases hEq :
                     projectedCutEdge (G := G) (Finset.univ \ S) e heCut = boundaryRight j
-                  · simp only [compatRight, dif_pos heCut, if_pos hEq, if_pos hEq.symm]
+                  · simp only [compatRight, dite_eq_left heCut, ite_eq_left hEq, ite_eq_left hEq.symm]
                     ring
-                  · simp only [compatRight, dif_pos heCut, if_neg hEq, if_neg (Ne.symm hEq), mul_zero]
-                · simp only [compatRight, dif_neg heCut, mul_zero]
+                  · simp only [compatRight, dite_eq_left heCut, ite_eq_right hEq, ite_eq_right (Ne.symm hEq), mul_zero]
+                · simp only [compatRight, dite_eq_right heCut, mul_zero]
       _ = (wR j / shorePushforward G (Finset.univ \ S) x (boundaryRight j)) *
             shorePushforward G (Finset.univ \ S) x (boundaryRight j) := by
               rw [hpush]
@@ -3573,9 +3574,9 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                   (projectedCutEdge_val (G := G) (S := Finset.univ \ S) (e := e)
                     (hcutCompl he)).symm)
           have hleft_nonneg : 0 ≤ compatLeft i e := by
-            simpa only [compatLeft, dif_pos he, if_pos hLi] using div_nonneg (hwL_nonneg i) hposL.le
+            simpa only [compatLeft, dite_eq_left he, ite_eq_left hLi] using div_nonneg (hwL_nonneg i) hposL.le
           have hright_nonneg : 0 ≤ compatRight j e := by
-            simpa only [compatRight, dif_pos (hcutCompl he), if_pos hRj] using div_nonneg (hwR_nonneg j) hposR.le
+            simpa only [compatRight, dite_eq_left (hcutCompl he), ite_eq_left hRj] using div_nonneg (hwR_nonneg j) hposR.le
           exact mul_nonneg (mul_nonneg hleft_nonneg (le_of_lt (hx_pos e))) hright_nonneg
         · simp [μ, compatLeft, compatRight, he, hLi, hRj]
       · simp [μ, compatLeft, compatRight, he, hLi]
@@ -3645,9 +3646,9 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                 exact gluedShoreMatching_incidenceCut (G := G) (hML := hMLPerfect i)
                   (hMR := hMRPerfect j) hgCut
               simp [z, he, hLi, hRj, μ, hglue, -Subgraph.edgeIncidenceVector_apply]
-            · simp only [μ, compatRight, dif_pos (hcutCompl he), if_neg hRj, mul_zero, zero_mul, ite_self]
-          · simp only [μ, compatLeft, dif_pos he, if_neg hLi, zero_mul, mul_zero, ite_self]
-        · simp only [μ, compatLeft, dif_neg he, zero_mul, mul_zero, ite_self]
+            · simp only [μ, compatRight, dite_eq_left (hcutCompl he), ite_eq_right hRj, mul_zero, zero_mul, ite_self]
+          · simp only [μ, compatLeft, dite_eq_left he, ite_eq_right hLi, zero_mul, mul_zero, ite_self]
+        · simp only [μ, compatLeft, dite_eq_right he, zero_mul, mul_zero, ite_self]
       -- On a cut edge, only the slice indexed by that same original cut edge survives.
       calc
         ∑ a : G.edgeSet × ιL × ιR, μ a * z a g =
@@ -3668,7 +3669,7 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                 intro e he
                 by_cases hge : g = e
                 · subst e
-                  simpa only [if_true, mul_one, mul_assoc] using hsumμ g
+                  simpa only [ite_true, mul_one, mul_assoc] using hsumμ g
                 · simp [hge]
         _ = x g * (∑ i : ιL, compatLeft i g) * (∑ j : ιR, compatRight j g) := by
               simp
@@ -3699,9 +3700,9 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                       simpa [fg] using
                         (projectedInducedEdge_val (G := G) (S := S) (e := g) hgLeft).symm)
                 simp [z, he, hLi, hRj, μ, hglue, -Subgraph.edgeIncidenceVector_apply]
-              · simp only [μ, compatRight, dif_pos (hcutCompl he), if_neg hRj, mul_zero, zero_mul, ite_self]
-            · simp only [μ, compatLeft, dif_pos he, if_neg hLi, zero_mul, mul_zero, ite_self]
-          · simp only [μ, compatLeft, dif_neg he, zero_mul, mul_zero, ite_self]
+              · simp only [μ, compatRight, dite_eq_left (hcutCompl he), ite_eq_right hRj, mul_zero, zero_mul, ite_self]
+            · simp only [μ, compatLeft, dite_eq_left he, ite_eq_right hLi, zero_mul, mul_zero, ite_self]
+          · simp only [μ, compatLeft, dite_eq_right he, zero_mul, mul_zero, ite_self]
         have hfg :
             shorePushforward G S x fg = x g := by
           exact shorePushforward_apply_of_mem_inducedEdgeFinset (G := G) (x := x) hgLeft
@@ -3797,9 +3798,9 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                         (projectedInducedEdge_val (G := G) (S := Finset.univ \ S) (e := g)
                           hgRight).symm)
                 simp [z, he, hLi, hRj, μ, hglue, -Subgraph.edgeIncidenceVector_apply]
-              · simp only [μ, compatRight, dif_pos (hcutCompl he), if_neg hRj, mul_zero, zero_mul, ite_self]
-            · simp only [μ, compatLeft, dif_pos he, if_neg hLi, zero_mul, mul_zero, ite_self]
-          · simp only [μ, compatLeft, dif_neg he, zero_mul, mul_zero, ite_self]
+              · simp only [μ, compatRight, dite_eq_left (hcutCompl he), ite_eq_right hRj, mul_zero, zero_mul, ite_self]
+            · simp only [μ, compatLeft, dite_eq_left he, ite_eq_right hLi, zero_mul, mul_zero, ite_self]
+          · simp only [μ, compatLeft, dite_eq_right he, zero_mul, mul_zero, ite_self]
         have hfg :
             shorePushforward G (Finset.univ \ S) x fg = x g := by
           exact shorePushforward_apply_of_mem_inducedEdgeFinset (G := G) (x := x) hgRight
@@ -3848,7 +3849,7 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                       e ∉ (G.cutEdgeFinset (((Finset.univ \ S : Finset V) : Set V))) := by
                         rw [show ((Finset.univ \ S : Finset V) : Set V) = (S : Set V)ᶜ by ext v; simp, cutEdgeFinset_compl]
                         exact heCut
-                    simp only [compatRight, dif_neg heCutR, zero_mul, hcompatLeftFiber, heCut, if_false, mul_zero]
+                    simp only [compatRight, dite_eq_right heCutR, zero_mul, hcompatLeftFiber, heCut, ite_false, mul_zero]
           _ = ∑ j : ιR, ∑ e : G.edgeSet,
                 compatRight j e * x e *
                   (MR j).edgeIncidenceVector ℝ fg := by

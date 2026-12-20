@@ -2,24 +2,26 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-public import ReasLib.AlgebraicGeometry.GroupScheme.Reduction
+public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced
+public import ReasLib.AlgebraicGeometry.Scheme.Reduction.Over
 public import ReasLib.AlgebraicGeometry.GroupScheme.Subgroup.Factorization
 public import ReasLib.AlgebraicGeometry.GroupScheme.Topology
 public import ReasLib.AlgebraicGeometry.Scheme.Immersion
 public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
-public import ReasLib.AlgebraicGeometry.Scheme.Geometrically.Reduced.Product
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.Factorization
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ClosedImmersion
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Immersion.SchemeTheoreticImage
+public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Product
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.SchemeTheoreticImage.Reduced
 public import ReasLib.AlgebraicGeometry.Scheme.Pullback.Subset
-public import ReasLib.AlgebraicGeometry.Scheme.Reduction.UniversalHomeomorphism
+public import Mathlib.AlgebraicGeometry.Morphisms.Integral
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
 
 /-!
 # Immersions of group schemes over fields

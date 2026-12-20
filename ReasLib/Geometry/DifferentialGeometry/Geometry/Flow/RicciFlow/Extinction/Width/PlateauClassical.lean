@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.HarmonicMap.Closure
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.ClosedDiskExtension
@@ -11,6 +17,9 @@ import Mathlib.Topology.Connected.LocallyConnected
 import Mathlib.Analysis.Normed.Module.Connected
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary)
+
 open Bundle Manifold Set MeasureTheory
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
@@ -20,7 +29,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-
 
 def closedCube (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
   {y | ∀ i, |y i| ≤ 1}
@@ -59,19 +67,19 @@ structure HomogeneousCoordinates (g : SmoothRiemannianMetric I Q) (n : ℕ) wher
           (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) y‖ ≤ C
 
 structure InteriorSmoothDisk where
-  map : C(Width.Disk, Q)
-  smooth : ∀ z : Width.Disk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
+  map : C(closedDisk, Q)
+  smooth : ∀ z : closedDisk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
     Nonempty (Width.DiskLocalExtension (I := I) map z)
 
 def InteriorSmoothDisk.differential (u : InteriorSmoothDisk (I := I) (Q := Q))
-    (z : Width.Disk) (v : ℂ) : TangentSpace I (u.map z) := by
-  simpa only [Width.diskExtension_coe] using
-    mfderivWithin 𝓘(ℝ, ℂ) I (Width.diskExtension u.map)
+    (z : closedDisk) (v : ℂ) : TangentSpace I (u.map z) := by
+  simpa only [Geometry.diskExtension_coe] using
+    mfderivWithin 𝓘(ℝ, ℂ) I (Geometry.diskExtension u.map)
       (Metric.closedBall (0 : ℂ) 1) (z : ℂ) v
 
 def InteriorSmoothDisk.IsConformal (u : InteriorSmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) : Prop :=
-  ∀ z : Width.Disk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
+  ∀ z : closedDisk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
     g.inner (u.map z) (u.differential z 1) (u.differential z Complex.I) = 0 ∧
     g.inner (u.map z) (u.differential z 1) (u.differential z 1) =
       g.inner (u.map z) (u.differential z Complex.I) (u.differential z Complex.I)
@@ -80,7 +88,7 @@ variable [FiniteDimensional ℝ E] [CompleteSpace E]
 
 def InteriorSmoothDisk.IsHarmonic (u : InteriorSmoothDisk (I := I) (Q := Q))
     (g : SmoothRiemannianMetric I Q) : Prop :=
-  ∀ z : Width.Disk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
+  ∀ z : closedDisk, (z : ℂ) ∈ Metric.ball (0 : ℂ) 1 →
     ∀ F : Width.DiskLocalExtension (I := I) u.map z,
       Width.diskLocalTension g F.map (z : ℂ) = 0
 
@@ -246,14 +254,13 @@ theorem compact_homogeneous_regularity
       rw [hiter]
       exact hCb (Φ p) i j y (hcube hy)
 
-
 omit [CompleteSpace E] in
 theorem finite_lipschitz_spanning_disk [I.Boundaryless] [T2Space Q] [CompactSpace Q]
     (g : SmoothRiemannianMetric I Q) (gamma : Width.RegularLoop I Q)
     (hctr : ContinuousMap.Nullhomotopic gamma.toContinuousLoop) :
-    ∃ v : Width.LipschitzDisk g,
-      (∀ theta, v.map (Width.diskBoundary theta) = gamma theta) ∧
-      IntegrableOn (Width.diskJacobian g v.map) (Metric.closedBall (0 : ℂ) 1) := by
+    ∃ v : Geometry.LipschitzDisk g,
+      (∀ theta, v.map (diskBoundary theta) = gamma theta) ∧
+      IntegrableOn (Geometry.riemannianDiskAreaDensity g v.map) (Metric.closedBall (0 : ℂ) 1) := by
   obtain ⟨v⟩ := Width.rfs_disk_competitor_exists g gamma.toContinuousLoop hctr
     (Width.RegularLoop.isLipschitz (I := I) g gamma)
   exact ⟨v.1, v.2, v.1.integrable_jacobian g⟩
@@ -268,24 +275,24 @@ theorem classical_plateau_boundary_regularity
     (u : InteriorSmoothDisk (I := I) (Q := Q))
     (hconf : u.IsConformal g) (hharm : u.IsHarmonic g)
     (htrace : Width.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop)
-    (hfinite : IntegrableOn (Width.diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1))
+    (hfinite : IntegrableOn (Geometry.riemannianDiskAreaDensity g u.map) (Metric.closedBall (0 : ℂ) 1))
     (hmin : ∀ w : Width.SmoothDisk (I := I) (Q := Q),
-      (∀ theta, w.map (Width.diskBoundary theta) = gamma theta) →
-      Width.diskArea g u.map ≤ Width.diskArea g w.map) :
+      (∀ theta, w.map (diskBoundary theta) = gamma theta) →
+      Geometry.riemannianDiskArea g u.map ≤ Geometry.riemannianDiskArea g w.map) :
     ∃ w : Width.SmoothDisk (I := I) (Q := Q),
       w.map = u.map ∧ w.IsConformal g ∧ w.IsHarmonic g := by
   suffices ∃ w : SmoothDisk (I := I) (Q := Q),
       w.map = u.map ∧ w.IsConformal g ∧ w.IsHarmonic g ∧
-      IntegrableOn (diskJacobian g w.map) (Metric.closedBall (0 : ℂ) 1) ∧
+      IntegrableOn (Geometry.riemannianDiskAreaDensity g w.map) (Metric.closedBall (0 : ℂ) 1) ∧
       (∀ v : SmoothDisk (I := I) (Q := Q),
         (∀ theta, v.map (diskBoundary theta) = gamma theta) →
-        diskArea g w.map ≤ diskArea g v.map) by
+        Geometry.riemannianDiskArea g w.map ≤ Geometry.riemannianDiskArea g v.map) by
     obtain ⟨w, heq, hc, hh, _, _⟩ := this
     exact ⟨w, heq, hc, hh⟩
-  let U := diskExtension u.map
+  let U := Geometry.diskExtension u.map
   have hUc : ContinuousOn U (Metric.closedBall (0 : ℂ) 1) := by
     apply continuousOn_iff_continuous_domRestrict.mpr
-    exact u.map.continuous.congr (fun z => (diskExtension_coe u.map z).symm)
+    exact u.map.continuous.congr (fun z => (Geometry.diskExtension_coe u.map z).symm)
   have hgerm {z : ℂ} (hz : z ∈ Metric.ball (0 : ℂ) 1)
       (F : DiskLocalExtension (I := I) u.map ⟨z, Metric.ball_subset_closedBall hz⟩) :
       F.map =ᶠ[𝓝 z] U := by
@@ -311,7 +318,7 @@ theorem classical_plateau_boundary_regularity
       g.inner (U z) (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ)) =
         g.inner (U z) (mfderiv 𝓘(ℝ, ℂ) I U z Complex.I) (mfderiv 𝓘(ℝ, ℂ) I U z Complex.I) := by
     have h := hconf ⟨z, Metric.ball_subset_closedBall hz⟩ hz
-    have he : U z = u.map ⟨z, Metric.ball_subset_closedBall hz⟩ := diskExtension_coe u.map ⟨z, Metric.ball_subset_closedBall hz⟩
+    have he : U z = u.map ⟨z, Metric.ball_subset_closedBall hz⟩ := Geometry.diskExtension_coe u.map ⟨z, Metric.ball_subset_closedBall hz⟩
     let G : Q → E →L[ℝ] E →L[ℝ] ℝ := fun q => g.inner q
     change G (U z) (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I U z Complex.I) = 0 ∧
       G (U z) (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I U z (1 : ℂ)) =
@@ -330,8 +337,8 @@ theorem classical_plateau_boundary_regularity
       rw [ht, ← AddCircle.homeomorphCircle_apply one_ne_zero, hθ]
     refine ⟨(φ t : Surgery.Topology.Circle), ?_⟩
     rw [← hb]
-    change gamma (φ t : Surgery.Topology.Circle) = diskExtension u.map (diskBoundary (t : Surgery.Topology.Circle))
-    rw [diskExtension_coe]
+    change gamma (φ t : Surgery.Topology.Circle) = Geometry.diskExtension u.map (diskBoundary (t : Surgery.Topology.Circle))
+    rw [Geometry.diskExtension_coe]
     exact (hφ t).symm
   let : FiniteDimensional ℝ E := .of_finrank_pos (by rw [hdim]; norm_num)
   have hreg := Geometry.contMDiffOn_closedDisk_of_embedded_loop g (by norm_num : (0 : ℝ) < 1)
@@ -371,7 +378,7 @@ theorem classical_plateau_boundary_regularity
       (s := Metric.ball (0 : ℂ) 1) (by simpa only [closure_ball (0 : ℂ) (by norm_num : (1 : ℝ) ≠ 0)] using hq)
       ((hV.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 1)).contMDiffAt (hN.mem_nhds (hKN hq)))
       (fun r hr => (hCV r hr).1) (fun r hr => (hCV r hr).2)
-  have hwd (q : Disk) (v : ℂ) : (w.differential q v : E) = mfderiv 𝓘(ℝ, ℂ) I V q v := by
+  have hwd (q : closedDisk) (v : ℂ) : (w.differential q v : E) = mfderiv 𝓘(ℝ, ℂ) I V q v := by
     have hcongr : EqOn U V (Metric.closedBall (0 : ℂ) 1) := hVU.symm
     have h1 := mfderivWithin_congr_of_mem (I := 𝓘(ℝ, ℂ)) (I' := I) hcongr q.property
     have hmd := (hV.contMDiffAt (hN.mem_nhds (hKN q.property))).mdifferentiableAt (by simp)
@@ -380,7 +387,7 @@ theorem classical_plateau_boundary_regularity
     exact congrArg (fun D : ℂ →L[ℝ] E => D v) (h1.trans h2)
   refine ⟨w, rfl, ?_, ?_, ?_, ?_⟩
   · intro q
-    have hp : V q = u.map q := (hVU q.property).trans (diskExtension_coe _ q)
+    have hp : V q = u.map q := (hVU q.property).trans (Geometry.diskExtension_coe _ q)
     change G (u.map q) (w.differential q (1 : ℂ)) (w.differential q Complex.I) = 0 ∧
       G (u.map q) (w.differential q (1 : ℂ)) (w.differential q (1 : ℂ)) =
       G (u.map q) (w.differential q Complex.I) (w.differential q Complex.I)
@@ -416,14 +423,13 @@ private theorem image_in_component {A Q : Type*} [TopologicalSpace A]
   exact (isPreconnected_range f.continuous).subset_connectedComponent
     (mem_range_self a) (mem_range_self x)
 
-
 private theorem component_topology {Q : Type*} [TopologicalSpace Q]
     [LocallyConnectedSpace Q] [CompactSpace Q]
     (gamma : DifferentialGeometry.Topology.freeLoop Q) (hctr : ContinuousMap.Nullhomotopic gamma) :
     ∃ U : TopologicalSpace.Opens Q,
       (U : Set Q) = connectedComponent (gamma (0 : Surgery.Topology.Circle)) ∧
       IsClosed (U : Set Q) ∧ IsCompact (U : Set Q) ∧ IsConnected (U : Set Q) ∧
-      (∀ u : C(Disk, Q),
+      (∀ u : C(closedDisk, Q),
         ((∀ theta, u (diskBoundary theta) = gamma theta) ∨
           IsSignedWeaklyMonotoneTrace u gamma) → ∀ z, u z ∈ U) ∧
       ∃ gamma0 : C(Surgery.Topology.Circle, U),
@@ -434,7 +440,7 @@ private theorem component_topology {Q : Type*} [TopologicalSpace Q]
   refine ⟨U, rfl, isClosed_connectedComponent, isClosed_connectedComponent.isCompact,
     isConnected_connectedComponent, ?_, ?_⟩
   · intro u hu
-    let : ConnectedSpace Disk := isConnected_iff_connectedSpace.mp
+    let : ConnectedSpace closedDisk := isConnected_iff_connectedSpace.mp
       ⟨⟨(0 : ℂ), by norm_num⟩, (convex_closedBall (0 : ℂ) 1).isPreconnected⟩
     have hboundary : u (diskBoundary (0 : Surgery.Topology.Circle)) ∈ U := by
       rcases hu with hexact | hsigned
@@ -487,8 +493,8 @@ theorem plateau_component_topology
     ∃ U : TopologicalSpace.Opens Q,
       (U : Set Q) = connectedComponent (gamma (0 : Surgery.Topology.Circle)) ∧
       IsClosed (U : Set Q) ∧ IsCompact (U : Set Q) ∧ IsConnected (U : Set Q) ∧
-      (∀ u : C(Width.Disk, Q),
-        ((∀ theta, u (Width.diskBoundary theta) = gamma theta) ∨
+      (∀ u : C(closedDisk, Q),
+        ((∀ theta, u (diskBoundary theta) = gamma theta) ∨
           Width.IsSignedWeaklyMonotoneTrace u gamma.toContinuousLoop) →
         ∀ z, u z ∈ U) ∧
       ∃ gamma0 : C(Surgery.Topology.Circle, U),
@@ -503,11 +509,11 @@ theorem plateau_component_disk_geometry
     (g : SmoothRiemannianMetric I Q) (U : TopologicalSpace.Opens Q)
     (hclosed : IsClosed (U : Set Q)) (hconnected : IsConnected (U : Set Q)) :
     letI : IsManifold I ∞ U := { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
-    (∀ v : C(Width.Disk, U),
+    (∀ v : C(closedDisk, U),
       ((∃ u : Width.SmoothDisk (I := I) (Q := U), u.map = v) ↔
         ∃ u : Width.SmoothDisk (I := I) (Q := Q), ∀ z, u.map z = (v z : Q))) ∧
-    (∀ v : C(Width.Disk, U), Width.diskArea (g.restrictOpen U) v =
-      Width.diskArea g (fun z => (v z : Q))) ∧
+    (∀ v : C(closedDisk, U), Geometry.riemannianDiskArea (g.restrictOpen U) v =
+      Geometry.riemannianDiskArea g (fun z => (v z : Q))) ∧
     ∀ (v : Width.SmoothDisk (I := I) (Q := U))
       (u : Width.SmoothDisk (I := I) (Q := Q)),
       (∀ z, u.map z = (v.map z : Q)) →
@@ -522,7 +528,7 @@ theorem plateau_component_disk_geometry
   · intro v
     exact Width.smoothDisk_subtypeVal_iff U v
   · intro v
-    exact Width.diskArea_subtypeVal g U v
+    exact Geometry.riemannianDiskArea_restrictOpen g U v
   · intro v u hmap
     exact ⟨Width.differential_subtypeVal U v u hmap,
       Width.conformal_subtypeVal g U v u hmap, Width.harmonic_subtypeVal g U v u hmap⟩

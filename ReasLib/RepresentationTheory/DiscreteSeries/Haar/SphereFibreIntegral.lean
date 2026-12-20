@@ -1,3 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Measure.Haar.Complex
+import ReasLib.Analysis.SpecialFunctions.Gaussian.Mellin
 import ReasLib.RepresentationTheory.DiscreteSeries.Haar.HaarColumnChart
 
 set_option autoImplicit false
@@ -21,8 +28,8 @@ lemma lintegral_cayleyDensity_skewColumnEquiv {n} [Fintype n] (k₀ : n) η {a} 
   choose x e using (canLift.1 (star _) <| neg_eq_zero.2 <|
     IsHermitian.im_star_dotProduct_mulVec_self (skewAdjoint.negISMul ⟨_,
     conjTranspose_skewOfReal η⟩).2 ·)
-  erw [lintegral_prod_symm, lintegral_eq_det_mul (ofReal 2 • _) (by simpa), lintegral_congr fun w ↦
-    ?e, lintegral_mul_const, lintegral_inv_add_rpow one_pos,
+  erw [lintegral_prod_symm, MeasureTheory.Measure.lintegral_eq_det_mul_comp_mulVec (ι := {i // i ≠ k₀}) volume (ofReal 2 • _) (by simpa), lintegral_congr fun w ↦
+    ?e, lintegral_mul_const, IsGaussianVolume.complexSq.pi.lintegral_inv_add_rpow one_pos,
     ← @doublingGamma_eq_Gamma (2 * k.succ - 1)]
   case' e => rw [lintegral_congr fun _ ↦ ?p, lintegral_mul_const (.ofReal
     (rpow ‖-I / 2 * (cayleyDenom 1 η).det‖ _ / _)), lintegral_norm_add_rpow ⟨-x w, (_ + _) * 2⟩,

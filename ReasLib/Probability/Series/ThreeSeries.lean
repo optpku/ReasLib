@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -221,7 +222,7 @@ private lemma tailProbSummable_of_ae_tendsto_sum_range
     have hEventually_notMem :
         ∀ᶠ n in atTop, ¬ ω ∈ E n := by
       filter_upwards [hEventually_lt] with n hn
-      simpa [E, Set.mem_setOf_eq] using not_lt_of_ge hn.le
+      simpa [E, Set.mem_ofPred_eq] using not_lt_of_ge hn.le
     simpa [Filter.mem_limsup_iff_frequently_mem] using
       (Filter.not_frequently.2 hEventually_notMem)
   have hFalse : ∀ᵐ ω ∂P, False := by

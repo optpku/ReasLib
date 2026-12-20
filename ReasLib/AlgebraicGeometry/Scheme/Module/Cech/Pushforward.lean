@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -9,7 +10,6 @@ module
 public import Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
-public import ReasLib.Algebra.Homology.CochainComplex.Bounded.ExtendNat
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Grothendieck
 public import ReasLib.Topology.Sheaves.Abelian.Sheafification
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives

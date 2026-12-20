@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -10,14 +11,13 @@ public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.CategoryTheory.Limits.Types.Filtered
 public import Mathlib.CategoryTheory.Sites.Whiskering
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale.Openness
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.OpenSubspace
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces.AffineCover
+public import Mathlib.CategoryTheory.Subterminal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Stalk.Spaces
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.EtaleNeighborhood.Cofiltered
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GeometricPoint.Lift
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Construction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Factorization
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.InverseImage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Monomorphism
 

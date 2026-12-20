@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.NormalSection
 
 noncomputable section
@@ -30,20 +36,20 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
 private theorem exists_unit_minimum_eigenvector {W : Type*}
     [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
     (A : W →L[ℝ] W) (hA : A.toLinearMap.IsSymmetric)
-    (hneg : (⨅ v : {v : W // v ≠ 0}, A.rayleighQuotient v) < 0) :
+    (hneg : A.rayleighInf < 0) :
     ∃ v : W, ‖v‖ = 1 ∧
-      A v = (⨅ w : {w : W // w ≠ 0}, A.rayleighQuotient w) • v := by
+      A v = A.rayleighInf • v := by
   have : Nontrivial (W) := by
     rcases subsingleton_or_nontrivial (W) with h | h
     · let : IsEmpty {v : W // v ≠ 0} := ⟨fun v => v.property (Subsingleton.elim _ _)⟩
-      simp only [iInf, Set.range_eq_empty, Real.sInf_empty] at hneg
+      simp only [ContinuousLinearMap.rayleighInf, iInf, Set.range_eq_empty, Real.sInf_empty] at hneg
       exact (lt_irrefl 0 hneg).elim
     · exact h
   have hdim := Module.finrank_pos (R := ℝ) (M := W)
   obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hdim)
   let v := hA.eigenvectorBasis hn (Fin.last n)
   refine ⟨v, (hA.eigenvectorBasis hn).orthonormal.norm_eq_one _, ?_⟩
-  rw [hA.iInf_rayleighQuotient_eq_eigenvalues_last hn]
+  rw [hA.rayleighInf_eq_last hn]
   exact hA.apply_eigenvectorBasis hn (Fin.last n)
 
 
@@ -59,7 +65,7 @@ theorem exists_cutoff_negative_minimum_eigenvalue_lower_support
     (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
     (hAt : DifferentiableWithinAt ℝ (fun q => A q x) (Icc 0 T) t)
     (hA : (A t x).toLinearMap.IsSymmetric)
-    (hneg : (⨅ v : {v : V x // v ≠ 0}, (A t x).rayleighQuotient v) < 0)
+    (hneg : (A t x).rayleighInf < 0)
     (χ φ : ℝ → M → ℝ)
     (hφχ : ∀ᶠ p in 𝓝[Icc 0 T ×ˢ (Set.univ : Set M)] (t, x),
       0 ≤ φ p.1 p.2 ∧ φ p.1 p.2 ≤ χ p.1 p.2)
@@ -68,7 +74,7 @@ theorem exists_cutoff_negative_minimum_eigenvalue_lower_support
     (hφspace : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (φ t) y)
     (hφgrad : MDiffAt (T% fun y : M => gradientFun (I := I) (G.metric t) (φ t) y) x) :
     ∃ v : Cₛ^∞⟮I; F, V⟯,
-      let ν := ⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w
+      let ν := (A t x).rayleighInf
       let q : ℝ → M → ℝ := fun s y => inner ℝ (A s y (v y)) (v y)
       let ψ : ℝ → M → ℝ := fun s y => -(φ s y * q s y)
       cov v x = 0 ∧
@@ -76,8 +82,7 @@ theorem exists_cutoff_negative_minimum_eigenvalue_lower_support
       A t x (v x) = ν • v x ∧
       ψ t x = χ t x * max (-ν) 0 ∧
       (∀ᶠ p in 𝓝[Icc 0 T ×ˢ (Set.univ : Set M)] (t, x),
-        ψ p.1 p.2 ≤ χ p.1 p.2 * max (-(⨅ w : {w : V p.2 // w ≠ 0},
-          (A p.1 p.2).rayleighQuotient w)) 0) ∧
+        ψ p.1 p.2 ≤ χ p.1 p.2 * max (-(A p.1 p.2).rayleighInf) 0) ∧
       DifferentiableWithinAt ℝ (fun s => ψ s x) (Icc 0 T) t ∧
       (∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (ψ t) y) ∧
       MDiffAt (T% fun y : M => gradientFun (I := I) (G.metric t) (ψ t) y) x ∧
@@ -100,7 +105,7 @@ theorem exists_cutoff_negative_minimum_eigenvalue_lower_support
   obtain ⟨U, hU, hxU, vs, hvs, hvsx, hvscov⟩ :=
     exists_orthonormal_normal_sections cov hcov x (fun _ : Fin 1 => v₀) horth
   let v := vs 0
-  let ν := ⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w
+  let ν := (A t x).rayleighInf
   let q : ℝ → M → ℝ := fun s y => inner ℝ (A s y (v y)) (v y)
   let ψ : ℝ → M → ℝ := fun s y => -(φ s y * q s y)
   have hunit : ∀ᶠ y in 𝓝 x, ‖v y‖ = 1 := by
@@ -147,20 +152,18 @@ theorem exists_cutoff_negative_minimum_eigenvalue_lower_support
         hunit).filter_mono inf_le_left
     filter_upwards [hunit', hφχ] with p hp hφp
     have hvne : v p.2 ≠ 0 := norm_ne_zero_iff.mp (hp.trans_ne one_ne_zero)
-    have hray := (A p.1 p.2).iInf_rayleighQuotient_le hvne
+    have hray := (A p.1 p.2).rayleighInf_le_rayleighQuotient hvne
     have hquot : (A p.1 p.2).rayleighQuotient (v p.2) = q p.1 p.2 := by
       simp only [ContinuousLinearMap.rayleighQuotient,
         ContinuousLinearMap.reApplyInnerSelf_apply, hp, one_pow, div_one,
         RCLike.re_to_real, q]
     rw [hquot] at hray
-    have hmax : -(q p.1 p.2) ≤ max (-(⨅ w : {w : V p.2 // w ≠ 0},
-        (A p.1 p.2).rayleighQuotient w)) 0 :=
+    have hmax : -(q p.1 p.2) ≤ max (-(A p.1 p.2).rayleighInf) 0 :=
       (neg_le_neg hray).trans (le_max_left _ _)
     change -(φ p.1 p.2 * q p.1 p.2) ≤ _
     calc
       _ = φ p.1 p.2 * (-q p.1 p.2) := by ring
-      _ ≤ φ p.1 p.2 * max (-(⨅ w : {w : V p.2 // w ≠ 0},
-          (A p.1 p.2).rayleighQuotient w)) 0 := mul_le_mul_of_nonneg_left hmax hφp.1
+      _ ≤ φ p.1 p.2 * max (-(A p.1 p.2).rayleighInf) 0 := mul_le_mul_of_nonneg_left hmax hφp.1
       _ ≤ _ := mul_le_mul_of_nonneg_right hφp.2 (le_max_right _ _)
   · exact (hφtime.mul hqtime).neg
   · filter_upwards [hφspace] with y hy
@@ -209,7 +212,7 @@ theorem exists_cutoff_negative_minimum_eigenvalue_parabolic_inequality_at_spacet
     (hGconn : G.connection t = LeviCivita (I := I) (G.metric t))
     (hAt : DifferentiableWithinAt ℝ (fun q => A q x) (Icc 0 t) t)
     (hA : (A t x).toLinearMap.IsSymmetric)
-    (hneg : (⨅ v : {v : V x // v ≠ 0}, (A t x).rayleighQuotient v) < 0)
+    (hneg : (A t x).rayleighInf < 0)
     (χ φ : ℝ → M → ℝ)
     (hφχ : ∀ᶠ p in 𝓝[Icc 0 t ×ˢ (Set.univ : Set M)] (t, x),
       0 ≤ φ p.1 p.2 ∧ φ p.1 p.2 ≤ χ p.1 p.2)
@@ -218,10 +221,10 @@ theorem exists_cutoff_negative_minimum_eigenvalue_parabolic_inequality_at_spacet
     (hφspace : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) (φ t) y)
     (hφgrad : MDiffAt (T% fun y : M => gradientFun (I := I) (G.metric t) (φ t) y) x)
     (hmax : IsLocalMaxOn (fun p : ℝ × M => χ p.1 p.2 *
-      max (-(⨅ w : {w : V p.2 // w ≠ 0}, (A p.1 p.2).rayleighQuotient w)) 0)
+      max (-(A p.1 p.2).rayleighInf) 0)
       (Icc 0 t ×ˢ (Set.univ : Set M)) (t, x)) :
     ∃ v : Cₛ^∞⟮I; F, V⟯,
-      let ν := ⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w
+      let ν := (A t x).rayleighInf
       cov v x = 0 ∧
       (∀ᶠ y in 𝓝 x, ‖v y‖ = 1) ∧
       A t x (v x) = ν • v x ∧
@@ -237,7 +240,7 @@ theorem exists_cutoff_negative_minimum_eigenvalue_parabolic_inequality_at_spacet
     exists_cutoff_negative_minimum_eigenvalue_lower_support
       (I := I) G cov hcov ht ⟨ht.le, le_rfl⟩ A x hx X hGconn hAt hA hneg
       χ φ hφχ hφeq hφtime hφspace hφgrad
-  let ν := ⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w
+  let ν := (A t x).rayleighInf
   let q : ℝ → M → ℝ := fun s y => inner ℝ (A s y (v y)) (v y)
   let ψ : ℝ → M → ℝ := fun s y => -(φ s y * q s y)
   have hψmax : IsLocalMaxOn (fun p : ℝ × M => ψ p.1 p.2)
@@ -336,7 +339,7 @@ theorem exists_cutoff_logarithmic_minimum_eigenvalue_upper_support
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯)
     (x : M) (hAt : ContinuousWithinAt (fun s => A s x) J t)
     (hA : (A t x).toLinearMap.IsSymmetric)
-    (hneg : (⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w) < 0)
+    (hneg : (A t x).rayleighInf < 0)
     (r χ φ : ℝ → M → ℝ) (c : ℝ → ℝ)
     (hrtime : ContinuousWithinAt (fun s => r s x) J t)
     (hrspace : ContinuousAt (r t) x)
@@ -346,16 +349,14 @@ theorem exists_cutoff_logarithmic_minimum_eigenvalue_upper_support
     (hφχ : ∀ᶠ p in 𝓝[J ×ˢ (Set.univ : Set M)] (t, x),
       φ p.1 p.2 ≤ χ p.1 p.2)
     (hφeq : φ t x = χ t x) (hχpos : 0 < χ t x)
-    (hslope : 0 < Real.log (χ t x * (-(⨅ w : {w : V x // w ≠ 0},
-      (A t x).rayleighQuotient w))) + c t + 1)
-    (hboundary : r t x = (-(⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w)) *
-      (Real.log (χ t x * (-(⨅ w : {w : V x // w ≠ 0},
-        (A t x).rayleighQuotient w))) + c t)) :
+    (hslope : 0 < Real.log (χ t x * (-(A t x).rayleighInf)) + c t + 1)
+    (hboundary : r t x = (-(A t x).rayleighInf) *
+      (Real.log (χ t x * (-(A t x).rayleighInf)) + c t)) :
     ∃ v : Cₛ^∞⟮I; F, V⟯,
-      let ν := ⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w
+      let ν := (A t x).rayleighInf
       let q : ℝ → M → ℝ := fun s y => -inner ℝ (A s y (v y)) (v y)
       let Q : ℝ → M → ℝ := fun s y =>
-        max (-(⨅ w : {w : V y // w ≠ 0}, (A s y).rayleighQuotient w)) 0
+        max (-(A s y).rayleighInf) 0
       let ψ : ℝ → M → ℝ := fun s y => φ s y * r s y -
         (φ s y * q s y) * (Real.log (φ s y * q s y) + c s)
       let θ : ℝ → M → ℝ := fun s y => χ s y * r s y -
@@ -374,10 +375,10 @@ theorem exists_cutoff_logarithmic_minimum_eigenvalue_upper_support
   obtain ⟨U, hU, hxU, vs, hvs, hvsx, hvscov⟩ :=
     exists_orthonormal_normal_sections cov hcov x (fun _ : Fin 1 => v₀) horth
   let v := vs 0
-  let ν := ⨅ w : {w : V x // w ≠ 0}, (A t x).rayleighQuotient w
+  let ν := (A t x).rayleighInf
   let q : ℝ → M → ℝ := fun s y => -inner ℝ (A s y (v y)) (v y)
   let Q : ℝ → M → ℝ := fun s y =>
-    max (-(⨅ w : {w : V y // w ≠ 0}, (A s y).rayleighQuotient w)) 0
+    max (-(A s y).rayleighInf) 0
   have hunit : ∀ᶠ y in 𝓝 x, ‖v y‖ = 1 := by
     filter_upwards [hU.mem_nhds hxU] with y hy
     exact (hvs y hy).norm_eq_one 0
@@ -396,7 +397,7 @@ theorem exists_cutoff_logarithmic_minimum_eigenvalue_upper_support
   have hqbound : ∀ᶠ y in 𝓝 x, ∀ s, q s y ≤ Q s y := by
     filter_upwards [hunit] with y hy s
     have hvne : v y ≠ 0 := norm_ne_zero_iff.mp (hy.trans_ne one_ne_zero)
-    have hray := (A s y).iInf_rayleighQuotient_le hvne
+    have hray := (A s y).rayleighInf_le_rayleighQuotient hvne
     have hquot : (A s y).rayleighQuotient (v y) = -q s y := by
       simp only [ContinuousLinearMap.rayleighQuotient,
         ContinuousLinearMap.reApplyInnerSelf_apply, hy, one_pow, div_one,

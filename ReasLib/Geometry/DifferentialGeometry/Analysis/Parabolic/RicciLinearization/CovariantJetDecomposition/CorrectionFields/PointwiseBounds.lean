@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.CurvatureJetBounds
@@ -5,18 +11,18 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Co
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ConvexPerturbationC2
 
+open DifferentialGeometry.TensorMetric (riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.TensorMetric (coframeS coframeS_apply
-  exists_tangent_orthonormalBasis_with_norm_sum fiberNormSqComponent riemannianFiberNormSq)
+  exists_tangent_orthonormalBasisRS_with_norm_sum fiberNormSqComponent riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -136,7 +142,7 @@ theorem riemannianFiberNormSq_gInvDiffQuadResidualField_le_of_lt_one
   refine ⟨((Module.finrank ℝ E : ℝ) ^ 4 * C₀ ^ 2) ^ 2, by positivity, ?_⟩
   intro g₁ P h δ hδ hδ0 hbound x
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum_riemannianFiberNormSq⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   set G : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x :
       Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hG_def
@@ -145,7 +151,7 @@ theorem riemannianFiberNormSq_gInvDiffQuadResidualField_le_of_lt_one
       g₀.inner x (smoothOrthoFrame (I := I) g₀ x aa x) (smoothOrthoFrame (I := I) g₀ x aa x) =
         1 := by
     intro aa; rw [smoothOrthoFrame_orthonormal_at_center]; simp
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 2 2 x
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 2 2 x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM
       (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x))
     e bse hnE hbse horth]
@@ -301,32 +307,9 @@ theorem exists_gInvDiffQuadResidualField_metricPerturbationPath_riemannianFiberN
     fun y => tensorRSRiemannianNormedAddCommGroup (I := I) 0 3 (h := instTens) y
   set m : ℝ := max δ₀ 0 with hm_def
   have hm0 : 0 ≤ m := le_max_right _ _
-  have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
-  have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
-    abs_convex_smallConstant_lt_one hδ_lt hδ'_lt hs
-  have htie : ∀ (y : M) (v w : TangentSpace I y),
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
-        g₀.inner y v w +
-          ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s) y v w :=
-    fun y v w => metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ' hs_mem y v w
-  have hδs_raw := convexPerturbation_gFibreOpBound_abs (I := I) g₀ T T' hδ hδ' s
-  obtain ⟨hs0, hs1⟩ := hs
-  have habs_eq : |1 - s| * δ' + |s| * δ = (1 - s) * δ' + s * δ := by
-    rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ 1 - s), abs_of_nonneg hs0]
-  have hsmall_le : (1 - s) * δ' + s * δ ≤ m := by
-    have h1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le (by linarith)
-    have h2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have hδ₀_le : δ₀ ≤ m := le_max_left _ _
-    nlinarith [h1, h2, hδ₀_le]
-  have hδs : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s)) m := by
-    intro y v w
-    refine le_trans (hδs_raw y v w) ?_
-    have hprod : 0 ≤ Real.sqrt (g₀.inner y v v) * Real.sqrt (g₀.inner y w w) :=
-      mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-    have hle' : |1 - s| * δ' + |s| * δ ≤ m := by rw [habs_eq]; exact hsmall_le
-    nlinarith [hle', hprod]
+  obtain ⟨htie, h, hle⟩ :=
+    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_pointwise hδ₀ hδ_le hδ'_le hδ hδ' hs
+  have hδs := metricCauchySchwarzBound_mono g₀ _ (hle.trans (le_max_left δ₀ 0)) h
   have hmain := hbnd (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
     (convexPerturbation (I := I) g₀ T T' s) htie (le_of_eq hm_def.symm) hm0 hδs x
   rw [show (gInvDiffQuadResidualFieldMetricPerturbationPath (I := I) g₀ T T' hδ hδ' s).toSection x =
@@ -338,7 +321,7 @@ theorem exists_gInvDiffQuadResidualField_metricPerturbationPath_riemannianFiberN
   have hG_le : ‖((iteratedCovGrad (I := I) g₀ 0 2 1
         (convexPerturbation (I := I) g₀ T T' s)).toSection x :
         Tensor0SBundle.TensorRSSpace 0 3 I x)‖ ≤ Csob * R := by
-    have hCsob_sum := hCsob T T' hR hTball hT'ball s ⟨hs0, hs1⟩ x
+    have hCsob_sum := hCsob T T' hR hTball hT'ball s hs x
     have hterms : ∀ k ∈ Finset.range 3, 0 ≤
         (letI instTensK : Bundle.RiemannianBundle
             (fun b : M => Tensor0SBundle.TensorRSSpace 0 (2 + k) I b) :=
@@ -815,7 +798,7 @@ theorem riemannianFiberNormSq_backgroundRiemannBiContrFib_le
     by positivity, ?_⟩
   intro g₁ P h δ hδ hδ0 hbound x
   obtain ⟨n, e, bse, hn, hbse, horth, hpars, hrepr_v, hsum_riemannianFiberNormSq⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n = Module.finrank ℝ E := by rw [hn]; rfl
   have h1mδ : 0 < 1 - δ := by linarith
   have hframe_le : ∀ c : Fin (Module.finrank ℝ E),
@@ -842,7 +825,7 @@ theorem riemannianFiberNormSq_backgroundRiemannBiContrFib_le
         mul_le_mul_of_nonneg_right (by linarith) hff_nn
       nlinarith [hmono, hkey]
     rw [le_div_iff₀ h1mδ₀]; exact hkey₀
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 2 2 x
+  rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 2 2 x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM
       (backgroundRiemannBiContrFib (I := I) g₀ g₁ x))
     e bse hnE hbse horth]
@@ -944,32 +927,9 @@ theorem
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs x
   set m : ℝ := max δ₀ 0 with hm_def
   have hm0 : 0 ≤ m := le_max_right _ _
-  have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
-  have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
-    abs_convex_smallConstant_lt_one hδ_lt hδ'_lt hs
-  have htie : ∀ (y : M) (v w : TangentSpace I y),
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
-        g₀.inner y v w +
-          ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s) y v w :=
-    fun y v w => metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ' hs_mem y v w
-  have hδs_raw := convexPerturbation_gFibreOpBound_abs (I := I) g₀ T T' hδ hδ' s
-  obtain ⟨hs0, hs1⟩ := hs
-  have habs_eq : |1 - s| * δ' + |s| * δ = (1 - s) * δ' + s * δ := by
-    rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ 1 - s), abs_of_nonneg hs0]
-  have hsmall_le : (1 - s) * δ' + s * δ ≤ m := by
-    have h1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le (by linarith)
-    have h2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have hδ₀_le : δ₀ ≤ m := le_max_left _ _
-    nlinarith [h1, h2, hδ₀_le]
-  have hδs : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s)) m := by
-    intro y v w
-    refine le_trans (hδs_raw y v w) ?_
-    have hprod : 0 ≤ Real.sqrt (g₀.inner y v v) * Real.sqrt (g₀.inner y w w) :=
-      mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-    have hle' : |1 - s| * δ' + |s| * δ ≤ m := by rw [habs_eq]; exact hsmall_le
-    nlinarith [hle', hprod]
+  obtain ⟨htie, h, hle⟩ :=
+    DifferentialGeometry.PDE.DeTurck.RicciLinearization.metricPerturbationPath_pointwise hδ₀ hδ_le hδ'_le hδ hδ' hs
+  have hδs := metricCauchySchwarzBound_mono g₀ _ (hle.trans (le_max_left δ₀ 0)) h
   have hmain := hbnd (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
     (convexPerturbation (I := I) g₀ T T' s) htie (le_of_eq hm_def.symm) hm0 hδs x
   rw [ricciOrderZeroBackgroundCurvatureCoeffField_toSection]

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Retag
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SecondGradient
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.PointwiseBounds
@@ -19,7 +26,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
@@ -60,8 +66,8 @@ omit [I.Boundaryless] in
 private theorem palatiniMonoDecomposition_operatorFieldApplication_eq_pairTrace_operatorFieldApply (g₀ g₁ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (G : SmoothCcTensor g₀ 0 4) (σ : Equiv.Perm (Fin 4)) :
     operatorFieldApply (I := I) (M := M) g₀ 2 2
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient g₀ g₁)
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
               (domDomCongrSection (I := I) g₀
                 (σ.trans (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3)) G)))) S =
@@ -80,11 +86,11 @@ private theorem palatiniMonoDecomposition_operatorFieldApplication_eq_pairTrace_
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro v
-  rw [tensor0S_zero_rank_eq_smul_unitTensor (I := I) (M := M) x t]
+  rw [DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.tensor0S_zero_rank_decomp (I := I) (M := M) x t]
   simp only [map_smul, Tensor0SSpace.toModel_smul, smul_apply,
     smul_eq_mul]
   congr 1
-  rw [palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀ g₁
+  rw [cometricDoublePairTraceCoefficient_apply g₀ g₁
     (domDomCongrSection (I := I) g₀
       (σ.trans (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3)) G) x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from S.toSection x)
@@ -156,7 +162,7 @@ private lemma linearizedDecompositionMetricPerturbationPath_zero (g₀ : SmoothR
     metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0 = g₀ := by
   by_cases h : |1 - (0 : ℝ)| * δ + |(0 : ℝ)| * δ < 1
   · refine riemannianMetric_eq_of_inner _ _ (fun b v w => ?_)
-    have hmem : (0 : ℝ) ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) := h
+    have hmem : (0 : ℝ) ∈ metricPerturbationPathDomain δ δ := h
     rw [metricPerturbationPath_inner_of_mem (I := I) g₀ T 0 hδ hδZ hmem b v w,
       convexPerturbation_zero]
     have hz : ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2) b v w = 0 := by
@@ -189,9 +195,9 @@ private lemma lrConnectionDifference_linearization (g₀ : SmoothRiemannianMetri
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x
         (linearizedKoszulCovec (I := I) g₀ T x u ζ) := by
   classical
-  have h0_mem : (0 : ℝ) ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
+  have h0_mem : (0 : ℝ) ∈ metricPerturbationPathDomain δ δ :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt ⟨le_refl (0 : ℝ), zero_le_one⟩
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
+  have hs_mem : s ∈ metricPerturbationPathDomain δ δ :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
   have hzero := linearizedDecompositionMetricPerturbationPath_zero (I := I) (M := M) g₀ T hδ hδZ
   have hkey := connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T 0 hδ_lt hδ hδ_lt hδZ
@@ -199,7 +205,7 @@ private lemma lrConnectionDifference_linearization (g₀ : SmoothRiemannianMetri
   rw [sub_zero] at hkey
   have hvel : HEq (realizedVelocityCc (I := I) g₀ T 0 hδ hδZ 0) T := by
     rw [show realizedVelocityCc (I := I) g₀ T 0 hδ hδZ 0 =
-        ccTensorRetagMetric (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0)
+        SmoothCcTensor.retagEquiv g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0) 0 2
           (ccTensor02Symm (I := I) (M := M) g₀ (T - 0)) from rfl]
     rw [sub_zero, ccTensor02Symm_eq_self (I := I) (M := M) g₀ T hTsymm]
     rw [hzero]
@@ -251,7 +257,7 @@ private lemma lrKT_unitModel (g₀ : SmoothRiemannianMetric I M)
           tangentSpaceModelContinuousLinearEquiv (I := I) x u,
           tangentSpaceModelContinuousLinearEquiv (I := I) x ζ] =
       linearizedKoszulCovec (I := I) g₀ T x u ζ z := by
-  rw [linearizedKoszulTensor, palatiniUnitModel_smul, palatiniUnitModel_sub, palatiniUnitModel_add]
+  rw [linearizedKoszulTensor, unitModel_smul, unitModel_sub, unitModel_add]
   simp only [smul_apply, sub_apply, add_apply, smul_eq_mul]
   rw [domDomCongrSection_unitModel, domDomCongrSection_unitModel,
     domDomCongrSection_unitModel]
@@ -369,7 +375,7 @@ private lemma lrCovDerivConnectionDifference_self_zero (g₀ : SmoothRiemannianM
     change PDE.DeTurck.connectionDifference (I := I) g₀ g₀ b
         (smoothExtensionTangent (I := I) x p b)
         (smoothExtensionTangent (I := I) x q b) = 0
-    exact palatiniConnectionDifference_self_apply (I := I) (M := M) g₀ b _ _
+    simp
   rw [hdz]
   have hσX : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b
@@ -378,8 +384,6 @@ private lemma lrCovDerivConnectionDifference_self_zero (g₀ : SmoothRiemannianM
   have hsmul := (LeviCivita (I := I) g₀).isCovariantDerivativeOnUniv.smul_const
     (σ := smoothExtensionTangent (I := I) x v0) (x := x) (0 : ℝ) hσX (Set.mem_univ x)
   rw [hsmul, smul_apply]
-  rw [palatiniConnectionDifference_self_apply (I := I) (M := M) g₀ x, palatiniConnectionDifference_self_apply (I := I) (M := M) g₀ x,
-    zero_smul]
   simp
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -417,11 +421,10 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
     have hker0 : connectionDifferenceCovDerivOp (I := I) g₀ g₀ x v0 p q = 0 := by
       rw [DifferentialGeometry.Analysis.Sobolev.deTurckLieConnectionDifferenceDerivativeCovKernel_backgroundSplit (I := I)
         (M := M) g₀ g₀ g₀ x v0 p q]
-      simp only [palatiniConnectionDifference_self_apply (I := I) (M := M) g₀ x, sub_self, add_zero]
+      simp
     rw [hker0]
-    simp only [palatiniConnectionDifference_self_apply (I := I) (M := M) g₀ x, map_zero,
-      zero_apply, zero_mul, sub_self]
-  · have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
+    simp
+  · have hs_mem : s ∈ metricPerturbationPathDomain δ δ :=
       Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
     rw [DifferentialGeometry.Analysis.Sobolev.deTurckLieConnectionDifferenceDerivativeCovKernel_backgroundSplit (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x v0 p q]
@@ -812,7 +815,7 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
 
 def connectionDifferenceMetricLoweredTensor (g₀ gm : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 3 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 3
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 (metricComparisonEndomorphismField (I := I) (M := M) gm g₀))
+    (slotInsertEndoCc (I := I) (M := M) g₀ 2 (metricComparisonEndomorphismField (I := I) (M := M) gm g₀))
     (domDomCongrSection (I := I) g₀ (finRotate 3) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gm))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -1083,7 +1086,7 @@ private lemma lrQuadF_unitModel_apply (g₀ gm : SmoothRiemannianMetric I M)
       funext i
       fin_cases i <;> rfl]
   rw [connectionDifferenceQuadraticCurvatureTerm]
-  rw [palatiniUnitModel_add, palatiniUnitModel_add, palatiniUnitModel_add, palatiniUnitModel_add, palatiniUnitModel_add]
+  rw [unitModel_add, unitModel_add, unitModel_add, unitModel_add, unitModel_add]
   simp only [add_apply]
   rw [domDomCongrSection_unitModel, domDomCongrSection_unitModel,
     domDomCongrSection_unitModel, domDomCongrSection_unitModel,
@@ -1133,13 +1136,13 @@ private def lrSigmaW2 : Equiv.Perm (Fin 6) :=
    by decide, by decide⟩
 
 def riemannLoweredContractionA (g₀ : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 2 4 :=
-  ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
+  ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4 (pureTrace g₀ g₀ 4)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 lrSigmaW1
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)))
 
 def riemannLoweredContractionB (g₀ : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 2 4 :=
-  ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
+  ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4 (pureTrace g₀ g₀ 4)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 lrSigmaW2
       (slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)))
@@ -1185,7 +1188,7 @@ private lemma lrRiemW1_toModel (g₀ : SmoothRiemannianMetric I M) (x : M)
       ((slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)).toSection x) D]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [palatiniSlotExtendIter_two_toModel (I := I) (M := M) g₀
+    rw [DifferentialGeometry.Analysis.Spectral.slotExtendIter_zero_eval g₀ 2 4
       (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x D
       (fun i => w (lrSigmaW1 i))]
     refine congrArg₂ (· * ·) ?_ ?_
@@ -1281,7 +1284,7 @@ private lemma lrRiemW2_toModel (g₀ : SmoothRiemannianMetric I M) (x : M)
       ((slotExtendIter (I := I) (M := M) g₀ 0 4 2
         (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)).toSection x) D]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [palatiniSlotExtendIter_two_toModel (I := I) (M := M) g₀
+    rw [DifferentialGeometry.Analysis.Spectral.slotExtendIter_zero_eval g₀ 2 4
       (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x D
       (fun i => w (lrSigmaW2 i))]
     refine congrArg₂ (· * ·) ?_ ?_
@@ -1364,7 +1367,7 @@ private lemma lrCurvF_unitModel_apply (g₀ : SmoothRiemannianMetric I M)
     (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)) from by
       funext i
       fin_cases i <;> rfl]
-  rw [riemannCurvatureCoefficientField, palatiniUnitModel_add]
+  rw [riemannCurvatureCoefficientField, unitModel_add]
   simp only [add_apply]
   have hTu : ∀ (a b : TangentSpace I x),
       Tensor0SSpace.toModel
@@ -1378,7 +1381,7 @@ private lemma lrCurvF_unitModel_apply (g₀ : SmoothRiemannianMetric I M)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from T.toSection x)
           (unitTensor (I := I) (M := M) x)) =
       unitModel (I := I) (M := M) g₀ 2 T x from rfl]
-    have hab := unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀ T x a b
+    have hab := unitModel_eq_ccTensorBilin (I := I) (M := M) g₀ T x a b
     change unitModel (I := I) (M := M) g₀ 2 T x
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x a,
           tangentSpaceModelContinuousLinearEquiv (I := I) x b] =
@@ -1405,7 +1408,7 @@ private lemma lrCurvF_unitModel_apply (g₀ : SmoothRiemannianMetric I M)
         ∑ e : Fin (Module.finrank ℝ E),
           g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x (m 0) (m 1) (m 2))
             (smoothOrthoFrame (I := I) g₀ x e x) • smoothOrthoFrame (I := I) g₀ x e x := by
-      have hrep := palatiniOrthoFrame_center_repr (I := I) (M := M) g₀ x
+      have hrep := smoothOrthoFrame_sum_inner g₀ x
         (riemannOp (LeviCivita (I := I) g₀) x (m 0) (m 1) (m 2))
       conv_lhs => rw [hrep]
       refine Finset.sum_congr rfl fun e _ => ?_
@@ -1449,7 +1452,7 @@ private lemma lrCurvF_unitModel_apply (g₀ : SmoothRiemannianMetric I M)
         ∑ e : Fin (Module.finrank ℝ E),
           g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x (m 0) (m 1) (m 3))
             (smoothOrthoFrame (I := I) g₀ x e x) • smoothOrthoFrame (I := I) g₀ x e x := by
-      have hrep := palatiniOrthoFrame_center_repr (I := I) (M := M) g₀ x
+      have hrep := smoothOrthoFrame_sum_inner g₀ x
         (riemannOp (LeviCivita (I := I) g₀) x (m 0) (m 1) (m 3))
       conv_lhs => rw [hrep]
       refine Finset.sum_congr rfl fun e _ => ?_
@@ -1692,7 +1695,7 @@ private lemma lrRIC (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀
     rw [hAP_def]
     change unitModel (I := I) (M := M) g₀ 2 T x
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)) = _
-    have h := unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀ T x (m 0) (m 1)
+    have h := unitModel_eq_ccTensorBilin (I := I) (M := M) g₀ T x (m 0) (m 1)
     change unitModel (I := I) (M := M) g₀ 2 T x
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x (m 0),
           tangentSpaceModelContinuousLinearEquiv (I := I) x (m 1)] = _ at h
@@ -1795,8 +1798,8 @@ private lemma lrTsec_rel (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor
       funext fun i => by fin_cases i <;> rfl
     rw [hveta2]
     conv_lhs => rw [hveta]
-    rw [unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀ T y (v 0) (v 1),
-      unitModel_eq_ccTensorBilin_local (I := I) (M := M) g₀ T y (v 1) (v 0)]
+    rw [unitModel_eq_ccTensorBilin (I := I) (M := M) g₀ T y (v 0) (v 1),
+      unitModel_eq_ccTensorBilin (I := I) (M := M) g₀ T y (v 1) (v 0)]
     exact hTsymm y (v 0) (v 1)
   rw [unitModel] at h
   exact h
@@ -2016,9 +2019,9 @@ private lemma lrCovGradKT_unitModel (g₀ : SmoothRiemannianMetric I M)
     fun v => rfl
   rw [hUM, hUM, hUM]
   rw [linearizedKoszulTensor, covGrad_smul, covGrad_sub, covGrad_add]
-  rw [palatiniUnitModel_smul]
+  rw [unitModel_smul]
   rw [smul_apply, smul_eq_mul]
-  rw [palatiniUnitModel_sub, sub_apply, palatiniUnitModel_add, add_apply]
+  rw [unitModel_sub, sub_apply, unitModel_add, add_apply]
   rw [show (![tangentSpaceModelContinuousLinearEquiv (I := I) x w0,
       tangentSpaceModelContinuousLinearEquiv (I := I) x w1,
       tangentSpaceModelContinuousLinearEquiv (I := I) x w2,
@@ -2170,7 +2173,7 @@ private theorem lrSummand (g₀ : SmoothRiemannianMetric I M)
               tangentSpaceModelContinuousLinearEquiv (I := I) x v1,
               tangentSpaceModelContinuousLinearEquiv (I := I) x pf,
               tangentSpaceModelContinuousLinearEquiv (I := I) x qf] := by
-    rw [deTurckLieCovariantDerivativeRemainderTensor, palatiniUnitModel_sub, sub_apply, palatiniUnitModel_smul,
+    rw [deTurckLieCovariantDerivativeRemainderTensor, unitModel_sub, sub_apply, unitModel_smul,
       smul_apply, smul_eq_mul]
   have hquad := lrQuadF_unitModel_apply (I := I) (M := M) g₀
     (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x ![v0, v1, pf, qf]
@@ -2236,8 +2239,8 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
           Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
         ![(-1 : ℝ), -1, 1] s =
       (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))) := by
   classical
@@ -2340,16 +2343,16 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
       ![(-1 : ℝ), -1, 1] s =
       s • ((-1 : ℝ) • ((1 / 2 : ℝ) •
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
                     (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
             + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     (((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
@@ -2358,8 +2361,8 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
                     (iteratedCovGrad (I := I) g₀ 0 2 2 T))))))
         + (-1 : ℝ) • ((1 / 2 : ℝ) •
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     ((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
@@ -2367,8 +2370,8 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
                     (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
             + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     (((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
@@ -2378,16 +2381,16 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
                     (iteratedCovGrad (I := I) g₀ 0 2 2 T))))))
         + (1 : ℝ) • ((1 / 2 : ℝ) •
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
                     (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
             + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+              (cometricDoublePairTraceCoefficient g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
+              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (domDomCongrSection (I := I) g₀
                     (((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
@@ -2399,27 +2402,27 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
   rw [hfield]
   simp only [hsub_desc, hsmul_desc, hadd_desc]
   rw [hARM]
-  rw [palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
+  rw [cometricDoublePairTraceCoefficient_apply g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
       (domDomCongrSection (I := I) g₀
         ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
         (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v,
-    palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
+    cometricDoublePairTraceCoefficient_apply g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
       (domDomCongrSection (I := I) g₀
         (((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
             (Equiv.swap (0 : Fin 4) 1)).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
         (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v,
-    palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
+    cometricDoublePairTraceCoefficient_apply g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
       (domDomCongrSection (I := I) g₀
         ((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
             Equiv.swap (0 : Fin 4) 1).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
         (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v,
-    palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
+    cometricDoublePairTraceCoefficient_apply g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
       (domDomCongrSection (I := I) g₀
         (((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
@@ -2427,20 +2430,20 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
             (Equiv.swap (0 : Fin 4) 1)).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
         (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v,
-    palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
+    cometricDoublePairTraceCoefficient_apply g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
       (domDomCongrSection (I := I) g₀
         ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
         (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v,
-    palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
+    cometricDoublePairTraceCoefficient_apply g₀
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
       (domDomCongrSection (I := I) g₀
         (((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
             (Equiv.swap (0 : Fin 4) 1)).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
         (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v]
-  rw [palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
+  rw [cometricDoublePairTraceCoefficient_apply g₀
     (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
     (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s) x D v]
   rw [show (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
@@ -2787,12 +2790,12 @@ theorem lieCov_residual (g₀ : SmoothRiemannianMetric I M)
             Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
           ![(-1 : ℝ), -1, 1] s =
       (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
+        (cometricDoublePairTraceCoefficient g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))) := by
-  simpa only [cometricDoublePairTraceCoefficient, deTurckLieCovariantDerivativePairTracePermutation, deTurckLieCovariantDerivativeRemainderTensor] using
+  simpa only [cometricDoublePairTraceCoefficient, pairTracePermutation, deTurckLieCovariantDerivativeRemainderTensor] using
     lrTerm_sub_family_eq_pairTrace (I := I) (M := M)
       g₀ T hδ_lt hδ hδZ hTsymm hs
 

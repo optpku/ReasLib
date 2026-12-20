@@ -1,6 +1,15 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
 
 noncomputable section
+
+open DifferentialGeometry.Geometry (leastSpanningAreaAlong)
+
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Curvature
@@ -167,7 +176,7 @@ theorem continuousOn_loopFamilyLeastArea_of_smoothOn
     (B : RicciBackground (I := I) (M := M) D a b) (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hctr : ∀ t ∈ Icc a b, ContinuousMap.Nullhomotopic (γ t)) :
-    ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) := by
+    ContinuousOn (leastSpanningAreaAlong B.family.metric γ) (Icc a b) := by
   obtain ⟨Γ, hΓ, hagree⟩ :=
     exists_continuousOn_contractibleRegularLoop_family_of_smoothOn γ hγ hctr
   exact continuousOn_loopFamilyLeastArea_of_continuousRegularFamily B γ Γ hΓ hagree

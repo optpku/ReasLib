@@ -2,6 +2,8 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -13,15 +15,16 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import ReasLib.Algebra.Category.ModuleCat.SymmetricPower
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Tensor.Sections
 public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower
 public import ReasLib.CategoryTheory.Iso.Explicit
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.ExteriorPower
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.AlgebraSheaf.SymmetricPower
-public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TensorPower
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
+public import ReasLib.CategoryTheory.Monoidal.Invertible
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.TopSections
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Monoidal
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.Adjunction
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Point
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Restriction
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!

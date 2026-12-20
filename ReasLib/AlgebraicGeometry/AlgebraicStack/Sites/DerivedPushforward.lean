@@ -2,13 +2,31 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
 
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived.Pushforward
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Derived.CocontinuousPushforward
-public import ReasLib.AlgebraicGeometry.AlgebraicStack.Sites.DerivedComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicStack.Sites.Inclusion
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.CategoryTheory.Sites.Pushforward.SmallSectionsRing
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.LowerShriek
+public import ReasLib.CategoryTheory.Functor.Derived.Exact
+public import ReasLib.CategoryTheory.Functor.Derived.ComputesAt.Value.Explicit
+public import ReasLib.CategoryTheory.Adjunction.BaseChange
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Square
+public import Mathlib.CategoryTheory.Adjunction.Additive
+public import Mathlib.CategoryTheory.Sites.GlobalSections
 
 /-!
 # Right Kan extensions for pushforward on algebraic stack sites
@@ -33,10 +51,6 @@ universe u z
 
 namespace AlgebraicGeometry.AlgebraicStack
 
-/-- A bound on the successor universe also bounds the original universe. -/
-private instance coefficientUniverseBound [UnivLE.{u + 1, z}] : UnivLE.{u, z} :=
-  UnivLE.trans.{u, u + 1, z}
-
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
 
 variable [UnivLE.{u + 1, z}]
@@ -46,6 +60,7 @@ presheaves of universe `z`. -/
 instance toFunctor.op_hasPointwiseRightKanExtension_addCommGrpCat (φ : X ⟶ Y)
     (P : X.totalᵒᵖ ⥤ AddCommGrpCat.{z}) :
     (toFunctor φ).op.HasPointwiseRightKanExtension P :=
+  have : UnivLE.{u, z} := UnivLE.trans.{u, u + 1, z}
   fun y ↦
     ((hasLimitsOfSizeOfUnivLE.{z, z, u, u + 1} AddCommGrpCat.{z}).has_limits_of_shape
       _).has_limit (StructuredArrow.proj y _ ⋙ P)

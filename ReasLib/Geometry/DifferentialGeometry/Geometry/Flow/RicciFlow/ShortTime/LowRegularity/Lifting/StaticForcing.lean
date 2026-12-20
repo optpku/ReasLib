@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.SecondOrder
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Lifting.SmallTimeBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.ZeroOrderBounds
@@ -79,7 +85,7 @@ theorem timeL2Inclusion_const {g : SmoothRiemannianMetric I M} {τ σ : ℝ}
 
 def staticForce (g₀ g_bg : SmoothRiemannianMetric I M) (σ : ℝ) :
     TensorHs (I := I) (M := M) g₀ 0 2 σ :=
-  smoothCcToTensorHs (I := I) (M := M) g₀ σ
+  ccTensorToHs (I := I) (M := M) g₀ 2 σ
     (deTurckRHSSection (I := I) g_bg g₀)
 
 theorem staticForce_incl (g₀ g_bg : SmoothRiemannianMetric I M) {τ σ : ℝ}
@@ -87,7 +93,7 @@ theorem staticForce_incl (g₀ g_bg : SmoothRiemannianMetric I M) {τ σ : ℝ}
     tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hτσ
         (staticForce (I := I) (M := M) g₀ g_bg σ) =
       staticForce (I := I) (M := M) g₀ g_bg τ :=
-  tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀ hτσ _
+  tensorHsInclusion_ccTensorToHs (I := I) (M := M) g₀ 2 hτσ _
 
 theorem staticForce_congr (g₀ g_bg : SmoothRiemannianMetric I M) {a b : ℝ}
     (hab : a = b) :
@@ -116,7 +122,7 @@ theorem lowerScaleForce_eq_static (g : SmoothRiemannianMetric I M) :
 theorem deTurckRemainderOnLowerState_zero_eq_staticForce (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ hreal)) :
@@ -128,7 +134,7 @@ theorem deTurckRemainderOnLowerState_zero_eq_staticForce (g₀ g_bg : SmoothRiem
 theorem deTurckRemainderOnLowerState_zero_h1_eq_staticForce (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ T : SmoothCcTensor g₀ 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g₀ 2 (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ hreal)) :

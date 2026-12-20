@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/Solenoidal.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.MeanBounds
 
@@ -66,7 +70,7 @@ theorem pressureSource_contDiff (d : Input) :
 theorem pressureSource_periodic (d : Input) (t : ℝ) :
     Function.Periodic (pressureSource d t) 1 :=
   ((bdy_periodic d t).mul (bdy_periodic d t)).sub
-    ((b_periodic d t).mul (periodic_deriv (bdy_periodic d t)))
+    ((b_periodic d t).mul (bdy_periodic d t).deriv)
 
 theorem pressureSource_rapid (d : Input) (hd : d.WellFormed) : Rapid2 (pressureSource d) :=
   (((b_rapid2 d hd).biD false).mul ((b_rapid2 d hd).biD false)).sub

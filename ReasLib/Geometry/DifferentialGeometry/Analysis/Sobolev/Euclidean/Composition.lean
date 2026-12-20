@@ -1,10 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Composition
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Compact
+import ReasLib.MeasureTheory.Function.LpSeminorm.Compact
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
 import Mathlib.Analysis.Calculus.MeanValue
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+import ReasLib.Analysis.Calculus.ContDiff.Extension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 import Mathlib.Topology.Algebra.Support
 
@@ -198,10 +204,8 @@ theorem exists_memW1pWitnesses_comp_contDiffOn_on_ball
   have hKU : K ⊆ U := by
     rintro y ⟨x, hx, rfl⟩
     exact hmaps hx
-  obtain ⟨T, hT, hTc, hTeq⟩ :=
-    DifferentialGeometry.Analysis.exists_contDiff_compactSupport_extension_on_isCompact hK hU hKU hR
-  obtain ⟨C, hC⟩ := (hT.continuous_fderiv (by simp)).bounded_above_of_compact_support
-    (hTc.fderiv (𝕜 := ℝ))
+  obtain ⟨T, hT, _, hTeq, C, _, hC⟩ :=
+    hR.exists_extension_fderiv_le hK hU hKU (by simp)
   obtain ⟨ht, htgrad⟩ := exists_memW1pWitnesses_comp_contDiff_on_ball hΩ hf T
     (hT.of_le (by simp)) hC hball
   have hEq (x : E) (hx : x ∈ Metric.ball x₀ ρ) : T =ᶠ[𝓝 (f x)] R :=

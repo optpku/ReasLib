@@ -1,4 +1,10 @@
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Forcing.GalerkinTerms
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.ForcingTerms
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Lifting.LowerScaleSecondOrderAffineBounds
 
 set_option autoImplicit false
@@ -46,7 +52,7 @@ theorem exists_uniform_galerkin_action_all_order_affine_bound
         (hjet : ∀ a : ℕ, a ≤ 3 →
           MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ)
         (hreal : ∀ T : SmoothCcTensor g 0 2,
-          ‖smoothCcToTensorHs (I := I) (M := M) g
+          ‖ccTensorToHs (I := I) (M := M) g 2
               (((1 : ℕ) : ℝ) + 1) T‖ ≤ R →
             gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g T) δ),
@@ -60,7 +66,7 @@ theorem exists_uniform_galerkin_action_all_order_affine_bound
             ∀ m : ℕ,
               Real.sqrt (∑ i ∈ F,
                 tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-                  ((galerkinActionVectorBackground (I := I) (M := M) g gBase hR0
+                  ((galerkinActionVector (I := I) (M := M) g gBase hR0
                     (lt_of_le_of_lt hδ_le (by norm_num))
                     hreal F c).coeff i) ^ 2) ≤
                 K * (δ / (1 - δ) ^ 2 + R) *
@@ -79,7 +85,7 @@ theorem exists_uniform_galerkin_action_all_order_affine_bound
   refine ⟨ρ, K, hρ, hK, ?_⟩
   intro δ hδ_le hδ0 R hR0 hRρ g hEq hjet hreal
   obtain ⟨Ca2, hCa2, ha2g⟩ := ha2 hδ_le hδ0 hR0 hRρ g hEq hjet
-  obtain ⟨Ca1, hCa1, ha1g⟩ := firstOrderAction_ladder_quadratic_background (I := I) (M := M) hDim g gBase
+  obtain ⟨Ca1, hCa1, ha1g⟩ := firstOrderAction_ladder_quadratic (I := I) (M := M) hDim g gBase
   refine ⟨Ca2, Ca1, hCa2, hCa1, ?_⟩
   intro F c R4 hE4 m
   let T : SmoothCcTensor g 0 2 :=
@@ -97,19 +103,18 @@ theorem exists_uniform_galerkin_action_all_order_affine_bound
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ :=
     zeroMetricPerturbation_fibre_bound (I := I) (M := M) g hR0 hreal
   have hT2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ R := by
-    rw [norm_ccHs_eq_smoothHs]
     calc
-      ‖smoothCcToTensorHs (I := I) (M := M) g 2 T‖ =
-          ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2 2 T‖ =
+          ‖ccTensorToHs (I := I) (M := M) g 2
             (((1 : ℕ) : ℝ) + 1) T‖ :=
-        smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g (by norm_num) T
+        ccTensorToHs_norm_order_congr (I := I) (M := M) g (by norm_num) T
       _ ≤ R := by
         simpa only [T] using symm_h2_of_state (I := I) (M := M) g
           (galerkinCoreRep (I := I) (M := M) g R F c)
           (galerkinCoreRep_ball (I := I) (M := M) g hR0 F c)
-  have hT4 : ‖smoothCcToTensorHs (I := I) (M := M) g (4 : ℝ) T‖ ≤ R4 := by
+  have hT4 : ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖ ≤ R4 := by
     exact (galerkinRepHs_le (I := I) (M := M) g 4 hR0 F c).trans hE4
-  have hT5 : ‖smoothCcToTensorHs (I := I) (M := M) g (5 : ℝ) T‖ ≤
+  have hT5 : ‖ccTensorToHs (I := I) (M := M) g 2 (5 : ℝ) T‖ ≤
       Real.sqrt (∑ i ∈ F,
         tensorSobolevWeight (I := I) (M := M) i 5 * (c i) ^ 2) :=
     galerkinRepHs_le (I := I) (M := M) g 5 hR0 F c
@@ -119,7 +124,7 @@ theorem exists_uniform_galerkin_action_all_order_affine_bound
   have hmid := galerkinRepHs_le (I := I) (M := M) g ((m : ℝ) + 1) hR0 F c
   let A := lowerScaleActionCoefficients (I := I) (M := M) g gBase T
     (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ
-  have harms : ‖smoothCcToTensorHs (I := I) (M := M) g (m : ℝ)
+  have harms : ‖ccTensorToHs (I := I) (M := M) g 2 (m : ℝ)
       (A.secondOrderAction (I := I) (M := M) T + A.firstOrderAction (I := I) (M := M) T)‖ ≤
       K * (δ / (1 - δ) ^ 2 + R) *
           Real.sqrt (∑ i ∈ F,
@@ -131,11 +136,11 @@ theorem exists_uniform_galerkin_action_all_order_affine_bound
             tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + 1) *
               (c i) ^ 2) := by
     have htri := norm_add_le
-      (smoothCcToTensorHs (I := I) (M := M) g (m : ℝ)
+      (ccTensorToHs (I := I) (M := M) g 2 (m : ℝ)
         (A.secondOrderAction (I := I) (M := M) T))
-      (smoothCcToTensorHs (I := I) (M := M) g (m : ℝ)
+      (ccTensorToHs (I := I) (M := M) g 2 (m : ℝ)
         (A.firstOrderAction (I := I) (M := M) T))
-    rw [← smoothCcToTensorHs_add] at htri
+    rw [← ccTensorToHs_add] at htri
     dsimp only [A] at htri h2 h1
     have h2' := h2.trans (add_le_add
       (mul_le_mul_of_nonneg_left htop
@@ -143,7 +148,7 @@ theorem exists_uniform_galerkin_action_all_order_affine_bound
       (mul_le_mul_of_nonneg_left hmid
         (mul_nonneg (hCa2 m) (by positivity))))
     have h1' := h1.trans (mul_le_mul_of_nonneg_left hmid (hCa1 R4 m))
-    have h5mul : Ca2 m * (1 + ‖smoothCcToTensorHs (I := I) (M := M) g 5 T‖) ≤
+    have h5mul : Ca2 m * (1 + ‖ccTensorToHs (I := I) (M := M) g 2 5 T‖) ≤
         Ca2 m * (1 + Real.sqrt (∑ i ∈ F,
           tensorSobolevWeight (I := I) (M := M) i 5 * (c i) ^ 2)) :=
       mul_le_mul_of_nonneg_left (add_le_add le_rfl hT5) (hCa2 m)
@@ -151,7 +156,7 @@ theorem exists_uniform_galerkin_action_all_order_affine_bound
       (Real.sqrt_nonneg (∑ i ∈ F,
         tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + 1) * (c i) ^ 2))
     have hlower :
-        Ca2 m * (1 + ‖smoothCcToTensorHs (I := I) (M := M) g 5 T‖) *
+        Ca2 m * (1 + ‖ccTensorToHs (I := I) (M := M) g 2 5 T‖) *
             Real.sqrt (∑ i ∈ F,
               tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + 1) * (c i) ^ 2) +
           Ca1 R4 m * Real.sqrt (∑ i ∈ F,
@@ -176,21 +181,21 @@ theorem exists_uniform_galerkin_action_all_order_affine_bound
     (A.secondOrderAction (I := I) (M := M) T + A.firstOrderAction (I := I) (M := M) T) F
   have hpartial :
       Real.sqrt (∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          ((smoothCcToTensorHs (I := I) (M := M) g (m : ℝ)
+          ((ccTensorToHs (I := I) (M := M) g 2 (m : ℝ)
             (A.secondOrderAction (I := I) (M := M) T +
               A.firstOrderAction (I := I) (M := M) T)).coeff i) ^ 2) ≤
-        ‖smoothCcToTensorHs (I := I) (M := M) g (m : ℝ)
+        ‖ccTensorToHs (I := I) (M := M) g 2 (m : ℝ)
           (A.secondOrderAction (I := I) (M := M) T +
             A.firstOrderAction (I := I) (M := M) T)‖ := by
     exact (Real.sqrt_le_sqrt hmass).trans
       (le_of_eq (Real.sqrt_sq (norm_nonneg _)))
   have hgal (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
-      (galerkinActionVectorBackground (I := I) (M := M) g gBase hR0
+      (galerkinActionVector (I := I) (M := M) g gBase hR0
           (lt_of_le_of_lt hδ_le (by norm_num)) hreal F c).coeff i =
-        (smoothCcToTensorHs (I := I) (M := M) g (m : ℝ)
+        (ccTensorToHs (I := I) (M := M) g 2 (m : ℝ)
           (A.secondOrderAction (I := I) (M := M) T +
             A.firstOrderAction (I := I) (M := M) T)).coeff i := by
-    simp only [galerkinActionVectorBackground, smoothCcToTensorHs_coeff, A, T]
+    simp only [galerkinActionVector, ccTensorToHs_coeff, A, T]
   simp_rw [hgal]
   exact hpartial.trans harms
 

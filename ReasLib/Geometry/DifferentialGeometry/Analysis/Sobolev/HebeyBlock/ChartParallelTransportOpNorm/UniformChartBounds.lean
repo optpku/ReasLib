@@ -1,5 +1,11 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.ChartFrameNorm
-import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.Multilinear.HilbertSchmidt
+import ReasLib.Analysis.InnerProductSpace.Multilinear
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
 
@@ -228,9 +234,10 @@ private lemma opNorm_sq_le_basis_sum_sq
   have hB_sq_le : ‖B‖ ^ 2 ≤
       ∑ idx : Fin j → Fin (Module.finrank ℝ E),
         |B (fun k => EuclideanSpace.basisFun
-          (Fin (Module.finrank ℝ E)) ℝ (idx k))| ^ 2 :=
-    ContinuousMultilinearMap.opNorm_sq_le_sum_sq_basisEval
-      (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ) B
+          (Fin (Module.finrank ℝ E)) ℝ (idx k))| ^ 2 := by
+    simpa only [Real.norm_eq_abs] using
+      B.opNorm_sq_le_sum_norm_sq_basis (ι := fun _ => Fin (Module.finrank ℝ E))
+        (fun _ => EuclideanSpace.basisFun _ ℝ)
   have hLpow2_nonneg :
       0 ≤ (‖(Leq : E →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))‖ ^ (2 * j)) :=
     pow_nonneg hLnonneg _

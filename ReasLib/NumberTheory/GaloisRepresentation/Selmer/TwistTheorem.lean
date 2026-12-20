@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.Cyclotomic.RootsOfUnityPoints
 import ReasLib.NumberTheory.GaloisRepresentation.WeightCongruence.WeightCongruence
 import ReasLib.NumberTheory.GaloisRepresentation.Selmer.TiltingLemma

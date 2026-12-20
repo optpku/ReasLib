@@ -2,12 +2,17 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
 
 public import Mathlib.CategoryTheory.Sites.Pretopology
-public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Cover.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.StandardZariskiCover.AffineFamily
+public import ReasLib.AlgebraicGeometry.Scheme.StandardZariskiCover.AffineOpen
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Basic.Big
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Affine.Basic.Small
 
 /-!
 # Standard covers on the small affine Zariski site

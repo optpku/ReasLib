@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.Calculus.FDeriv.Quadratic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Taylor
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.Asymptotics
@@ -115,7 +122,7 @@ private theorem integral_hessian_mul_quadratic
     (∫ z, fderiv ℝ (fderiv ℝ κ) z v w * (c + p z + (1 / 2 : ℝ) * B z z) ∂μ) =
       B v w * ∫ z, κ z ∂μ := by
   let P : E → ℝ := fun z => c + p z + (1 / 2 : ℝ) * B z z
-  obtain ⟨hP, hP0, hd⟩ := DifferentialGeometry.Analysis.second_order_polynomial_derivatives
+  obtain ⟨hP, hP0, hd⟩ := ContinuousLinearMap.second_order_polynomial_derivatives
     (0 : E) c p B hB
   simp only [sub_zero, smul_eq_mul] at hP hd
   change ContDiff ℝ (⊤ : ℕ∞) P at hP

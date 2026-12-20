@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/JetNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.RecursiveBounds
 
@@ -8,7 +12,7 @@ section JetNamesDevelopment
 open scoped BigOperators Topology ContDiff
 open Filter
 namespace AlternatingNS.Effective
-attribute [local instance] Arithmetic.rationalCoding
+open scoped Rat.ReducedPair
 
 noncomputable def direction (i : Fin 4) : ℝ × Space :=
   ![(1,0), (0,e 0), (0,e 1), (0,e 2)] i
@@ -30,7 +34,7 @@ lemma shift_computable : Computable (fun z : Fin 4 × ℚ × RationalPoint => sh
   have hh : Computable (fun z : Fin 4 × ℚ × RationalPoint => z.2.1) := Computable.fst.comp Computable.snd
   have hi (i : Fin 4) : Computable (fun z : Fin 4 × ℚ × RationalPoint => decide (z.1 = i)) :=
     Primrec.eq.decide.to_comp.comp Computable.fst (Computable.const i)
-  have hadd := Arithmetic.rat_add.to_comp
+  have hadd := Primrec.rat_add.to_comp
   exact (Computable.cond (hi 0) ((hadd.comp h0 hh).pair (h1.pair (h2.pair h3)))
     (Computable.cond (hi 1) (h0.pair ((hadd.comp h1 hh).pair (h2.pair h3)))
       (Computable.cond (hi 2) (h0.pair (h1.pair ((hadd.comp h2 hh).pair h3)))

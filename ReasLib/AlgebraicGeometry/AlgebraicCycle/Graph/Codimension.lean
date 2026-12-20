@@ -2,14 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Graph
+public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Fundamental
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Graph
 public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Support
-public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Proper
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Projective.Basic
 public import ReasLib.Topology.KrullDimension.Equidimensional
 public import ReasLib.Topology.KrullDimension.PureCodimension
 

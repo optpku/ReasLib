@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.SecondOrderSmallPerturbationBounds
 
@@ -197,16 +203,15 @@ theorem radialSecondOrderActionBackground_pairing_bound
   let A : LowerScaleActionCoefficients g :=
     lowCoreActionCoefficientsBackground (I := I) (M := M) g gB hr0 hδ0 hδ_le
       (fun P hP => hreal P (hP.trans (hr_le.trans (min_le_left _ _)))) T
-  obtain ⟨hpoint, hjet⟩ :=
+  obtain ⟨_, hjet⟩ :=
     hc₂ S
       (lowRadial_symm (I := I) (M := M) g r T)
       hδ_le hδ0 hSδ hZδ hr0 (hr_le.trans (min_le_right _ _)) hSr
   have hB : 0 ≤ C₂ * r := mul_nonneg hC₂ hr0
-  obtain ⟨hHi, hLo, -, -, hcompat⟩ :=
+  obtain ⟨hHi, hLo⟩ :=
     hpair A (C₂ * r) hB (by
-      simpa only [A, lowCoreActionCoefficientsBackground, S] using hpoint) (by
       simpa only [A, lowCoreActionCoefficientsBackground, S] using hjet)
-  exact ⟨hHi.trans_eq (by ring), hLo.trans_eq (by ring), hcompat⟩
+  exact ⟨hHi.trans_eq (by ring), hLo.trans_eq (by ring), secondOrderAction_sobolev_extensions_commute g A⟩
 
 
 theorem lowerScaleSecondOrderActionBackground_small

@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Connected.LocallyPathConnected
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Topology.Connected.Punctured
 import Mathlib.Topology.Piecewise
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Topology.Separation.Basic
@@ -11,73 +14,6 @@ set_option autoImplicit false
 noncomputable section
 
 open Filter Set
-open scoped Topology
-
-theorem isPreconnected_compl_singleton_of_punctured_neighborhood
-    {X : Type*} [TopologicalSpace X] [T1Space X] [PreconnectedSpace X]
-    (p : X) {U : Set X} (hU : U ∈ 𝓝 p)
-    (hc : IsConnected (U \ {p})) : IsPreconnected ({p}ᶜ : Set X) := by
-  classical
-  apply isPreconnected_of_forall_constant
-  intro f hf x hx y hy
-  obtain ⟨q, hq⟩ := hc.nonempty
-  let g := Function.update f p (f q)
-  have hfg (z : X) (hz : z ≠ p) : g z = f z := Function.update_of_ne hz _ _
-  have hgU : ∀ z ∈ U, g z = f q := by
-    intro z hz
-    by_cases hzp : z = p
-    · subst z
-      simp [g]
-    · rw [hfg z hzp]
-      exact hc.isPreconnected.constant (hf.mono (by
-        intro w hw
-        exact hw.2)) ⟨hz, hzp⟩ hq
-  have hg : Continuous g := by
-    rw [continuous_iff_continuousAt]
-    intro z
-    by_cases hzp : z = p
-    · subst z
-      apply continuousAt_const.congr
-      exact Filter.eventuallyEq_of_mem hU fun z hz => (hgU z hz).symm
-    · apply (continuousAt_update_of_ne hzp).mpr
-      exact (hf z hzp).continuousAt (isOpen_compl_singleton.mem_nhds hzp)
-  have hxy : g x = g y := IsPreconnected.constant isPreconnected_univ hg.continuousOn
-    (mem_univ x) (mem_univ y)
-  rwa [hfg x hx, hfg y hy] at hxy
-
-theorem isPathConnected_compl_singleton_of_punctured_neighborhood
-    {X : Type*} [TopologicalSpace X] [T1Space X] [PreconnectedSpace X]
-    [LocallyPathConnectedSpace X] (p : X) {U : Set X} (hU : U ∈ 𝓝 p)
-    (hc : IsConnected (U \ {p})) :
-    IsPathConnected ({p}ᶜ : Set X) := by
-  apply isOpen_compl_singleton.isConnected_iff_isPathConnected.mp
-  obtain ⟨z, hz⟩ := hc.nonempty
-  exact ⟨⟨z, hz.2⟩, isPreconnected_compl_singleton_of_punctured_neighborhood p hU hc⟩
-
-
-theorem Metric.isPathConnected_ball_sdiff_singleton
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (h : 1 < Module.rank ℝ E) (x : E) {r : ℝ} (hr : 0 < r) :
-    IsPathConnected (Metric.ball x r \ {x}) := by
-  let e : OpenPartialHomeomorph E E := OpenPartialHomeomorph.univBall x r
-  have heinj : Function.Injective e := by
-    intro y z hyz
-    exact e.injOn (by simp [e]) (by simp [e]) hyz
-  have herange : Set.range e = Metric.ball x r := by
-    simpa only [e, OpenPartialHomeomorph.univBall_source,
-      OpenPartialHomeomorph.univBall_target x hr, Set.image_univ] using
-      e.image_source_eq_target
-  have heimage : e '' ({0}ᶜ : Set E) = Metric.ball x r \ {x} := by
-    rw [Set.image_compl_eq_range_sdiff_image heinj, herange, Set.image_singleton]
-    simp only [e, OpenPartialHomeomorph.univBall_apply_zero]
-  rw [← heimage]
-  exact (isPathConnected_compl_singleton_of_one_lt_rank h 0).image
-    (OpenPartialHomeomorph.continuous_univBall x r)
-
-
-noncomputable section
-
-open Set
 open scoped Topology
 
 namespace DifferentialGeometry.Topology
@@ -145,29 +81,9 @@ theorem isPathConnected_compl_image_ball (e : OpenPartialHomeomorph E M)
   have h0src : (0 : E) ∈ e.source := hball (Metric.mem_closedBall.mpr (by simp))
   set p : M := e 0 with hp
   have hpB : p ∈ B := ⟨0, h0ball, rfl⟩
-  have hneigh : B ∈ 𝓝 p := hBopen.mem_nhds hpB
-  have hdiff : B \ {p} = e '' (Metric.ball 0 1 \ {0}) := by
-    rw [hB]
-    refine Subset.antisymm ?_ ?_
-    · rintro y ⟨⟨w, hw, rfl⟩, hy⟩
-      refine ⟨w, ⟨hw, ?_⟩, rfl⟩
-      rintro rfl
-      exact hy (by simp [hp])
-    · rintro y ⟨w, hw, rfl⟩
-      refine ⟨⟨w, hw.1, rfl⟩, ?_⟩
-      intro hy
-      have hwsrc : w ∈ e.source :=
-        hball (Metric.mem_closedBall.mpr (le_of_lt (Metric.mem_ball.mp hw.1)))
-      have hwe : e w = e 0 := by rw [Set.mem_singleton_iff.mp hy, hp]
-      exact hw.2 (e.toPartialEquiv.injOn hwsrc h0src hwe)
-  have hcon : IsConnected (B \ {p}) := by
-    rw [hdiff]
-    refine ((Metric.isPathConnected_ball_sdiff_singleton hrank 0 zero_lt_one).image' ?_).isConnected
-    refine e.continuousOn_toFun.mono ?_
-    intro w hw
-    exact hball (Metric.mem_closedBall.mpr (le_of_lt (Metric.mem_ball.mp hw.1)))
-  have hcomp : IsPathConnected ({p}ᶜ : Set M) :=
-    isPathConnected_compl_singleton_of_punctured_neighborhood p hneigh hcon
+  have hcomp : IsPathConnected ({p}ᶜ : Set M) := by
+    simpa [Set.sdiff_eq] using isOpen_univ.isPathConnected_sdiff_singleton_of_chart
+      isPreconnected_univ (mem_univ p) hrank e.symm (e.map_source h0src)
   have hnontriv : Nontrivial E := (rank_pos_iff_nontrivial (R := ℝ)).1 (zero_lt_one.trans hrank)
   obtain ⟨v, hv⟩ : ∃ v : E, v ≠ 0 := by
     obtain ⟨a, b, hab⟩ := hnontriv.exists_pair_ne

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Regularity.AllOrders
 
 noncomputable section
@@ -21,8 +27,8 @@ open DifferentialGeometry.Analysis.Spectral
     deTurckSmoothN_path_coeff_finiteOrder_jetSpectralMass deTurckSmoothRemainder
     exists_smoothCcPath_realizing_coeff gFibreOpBound_ccTensor02Symm
     perModeConvolution_allOrder_timeDeriv_spectralMass_le
-    perModeConvolution_finiteOrder_timeJet_spectralMass_gain smoothCcToTensorHs
-    smoothCcToTensorHs_coeff smoothCcToTensorHs_smul smoothCcToTensorHs_zero symmCoeffPath
+    perModeConvolution_finiteOrder_timeJet_spectralMass_gain ccTensorToHs
+    ccTensorToHs_coeff ccTensorToHs_smul ccTensorToHs_zero symmCoeffPath
     symmCoeffPath_contDiff symmCoeffPath_realizes symmCoeffPath_spectralMass
     tensorResolventL2_isCompactOperator)
 
@@ -39,7 +45,7 @@ private theorem force_step_one
     (g g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
@@ -94,13 +100,13 @@ private theorem force_step_one
     simp only [hF_def, ht, ite_eq_left]
     exact hF₀_coeff t ht i
   have hF_hs2 : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ i,
-      (smoothCcToTensorHs (I := I) (M := M) g
+      (ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) (F t)).coeff i = φ i t := by
     intro t ht i
-    rw [smoothCcToTensorHs_coeff]
+    rw [ccTensorToHs_coeff]
     exact hF_coeff t ht i
   have hfield_cont : ContinuousOn
-      (fun t => smoothCcToTensorHs (I := I) (M := M) g
+      (fun t => ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) (F t))
       (Set.Icc (0 : ℝ) T) := by
     obtain ⟨Cmaj, hCmaj_sum, hCmaj_le⟩ := hmass0
@@ -111,7 +117,7 @@ private theorem force_step_one
       (σ' := (((1 : ℕ) : ℝ) + 1) +
         (((weylSobolevExp (E := E) : ℕ) : ℝ) + 1)) ?_
       (s := Set.Icc (0 : ℝ) T)
-      (fun t => smoothCcToTensorHs (I := I) (M := M) g
+      (fun t => ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) (F t)) φ
       hF_hs2 (fun i => (hφ_smooth i).continuous.continuousOn) hCmaj_sum
       (fun i t ht => hCmaj_le i t ht)
@@ -122,13 +128,13 @@ private theorem force_step_one
     rw [hring]
     linarith
   have hball_ae : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) T)),
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) (F t)‖ ≤ R := by
     have hall : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) T)),
         ∀ i, (field t).coeff i = φ i t := (MeasureTheory.ae_all_iff).2 hfield
     filter_upwards [hstate, hall, MeasureTheory.ae_restrict_mem
       (measurableSet_Icc (a := (0 : ℝ)) (b := T))] with t hst htall htmem
-    have heq : smoothCcToTensorHs (I := I) (M := M) g
+    have heq : ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) (F t) =
         tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
           (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by norm_num)
@@ -139,21 +145,21 @@ private theorem force_step_one
     change field t ∈ lowerState (I := I) (M := M) g 1 R
     exact hst
   have hball_pt : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) (F t)‖ ≤ R := by
     have hcont_norm : ContinuousOn
-        (fun t => ‖smoothCcToTensorHs (I := I) (M := M) g
+        (fun t => ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) (F t)‖)
         (Set.Icc (0 : ℝ) T) := continuous_norm.comp_continuousOn hfield_cont
     have hg_cont : ContinuousOn
-        (fun t => ‖smoothCcToTensorHs (I := I) (M := M) g
+        (fun t => ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) (F t)‖ ⊓ R)
         (Set.Icc (0 : ℝ) T) := hcont_norm.inf continuousOn_const
-    have hfg : (fun t => ‖smoothCcToTensorHs (I := I) (M := M) g
+    have hfg : (fun t => ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) (F t)‖)
         =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict
           (Set.Icc (0 : ℝ) T)]
-        (fun t => ‖smoothCcToTensorHs (I := I) (M := M) g
+        (fun t => ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) (F t)‖ ⊓ R) := by
       filter_upwards [hball_ae] with t ht
       exact (min_eq_left ht).symm
@@ -161,39 +167,39 @@ private theorem force_step_one
       (MeasureTheory.volume : MeasureTheory.Measure ℝ) (ne_of_lt hT) hfg
       hcont_norm hg_cont
     intro t ht
-    have hmin : ‖smoothCcToTensorHs (I := I) (M := M) g
+    have hmin : ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) (F t)‖ =
-        ‖smoothCcToTensorHs (I := I) (M := M) g
+        ‖ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1) (F t)‖ ⊓ R := heq ht
     rw [hmin]
     exact inf_le_right
   have hball_all : ∀ t : ℝ,
       ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
       (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by norm_num)
-        (smoothCcToTensorHs (I := I) (M := M) g
+        (ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 2) (F t))‖ ≤ R := by
     intro t
     have heq : tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by norm_num)
-        (smoothCcToTensorHs (I := I) (M := M) g
+        (ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 2) (F t)) =
-          smoothCcToTensorHs (I := I) (M := M) g
+          ccTensorToHs (I := I) (M := M) g 2
             (((1 : ℕ) : ℝ) + 1) (F t) := by
       refine TensorHs.ext (funext fun i => ?_)
-      rw [tensorHsInclusion_coeff_apply, smoothCcToTensorHs_coeff,
-        smoothCcToTensorHs_coeff]
+      rw [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff,
+        ccTensorToHs_coeff]
     rw [heq]
     by_cases ht : t ∈ Set.Icc (0 : ℝ) T
     · exact hball_pt t ht
     · have hF0 : F t = (0 : SmoothCcTensor g 0 2) := by
         simp only [hF_def, ht, ite_eq_right, not_false_iff]
       rw [hF0]
-      have hz : smoothCcToTensorHs (I := I) (M := M) g
+      have hz : ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 1)
           (0 : SmoothCcTensor g 0 2) = 0 := by
         have h0 : (0 : SmoothCcTensor g 0 2) =
             (0 : ℝ) • (0 : SmoothCcTensor g 0 2) := (zero_smul ℝ _).symm
-        rw [h0, smoothCcToTensorHs_smul, zero_smul]
+        rw [h0, ccTensorToHs_smul, zero_smul]
       rw [hz, norm_zero]
       exact hR.le
   have hδF : ∀ t : ℝ, gFibreOpBound (I := I) (M := M) g
@@ -202,13 +208,13 @@ private theorem force_step_one
     exact hreal (F t) (by
       rw [← show tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by norm_num)
-        (smoothCcToTensorHs (I := I) (M := M) g
+        (ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 2) (F t)) =
-            smoothCcToTensorHs (I := I) (M := M) g
+            ccTensorToHs (I := I) (M := M) g 2
               (((1 : ℕ) : ℝ) + 1) (F t) from by
           refine TensorHs.ext (funext fun i => ?_)
-          rw [tensorHsInclusion_coeff_apply, smoothCcToTensorHs_coeff,
-            smoothCcToTensorHs_coeff]]
+          rw [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff,
+            ccTensorToHs_coeff]]
       exact hball_all t)
   have hδS : ∀ t : ℝ, gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (ccTensor02Symm (I := I) (M := M) g (F t))) δ :=
@@ -238,14 +244,14 @@ private theorem force_step_one
       g g_bg 1 hT k (fun t => ccTensor02Symm (I := I) (M := M) g (F t)) hδ hδS
       (symmCoeffPath (I := I) (M := M) g φ) hφ'_smooth hcoeff' hφ'_mass
   have hpinF : ∀ᵐ t ∂timeMeasure T,
-      smoothCcToTensorHs (I := I) (M := M) g
+      ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 2) (F t) = field t := by
     have hall : ∀ᵐ t ∂(MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) T)),
         ∀ i, (field t).coeff i = φ i t := (MeasureTheory.ae_all_iff).2 hfield
     filter_upwards [hall, MeasureTheory.ae_restrict_mem
       (measurableSet_Icc (a := (0 : ℝ)) (b := T))] with t htall htmem
     refine TensorHs.ext (funext fun i => ?_)
-    rw [smoothCcToTensorHs_coeff, hF_coeff t htmem i, ← htall i]
+    rw [ccTensorToHs_coeff, hF_coeff t htmem i, ← htall i]
   have hsmooth := deTurck_remainder_forcing_eq_smooth_remainder_ae (I := I) (M := M) g g_bg hR hδ hreal hcore
     field fLo hstate hforce F hpinF hball_all
   refine ⟨ψ, hψ_smooth, hψ_mass, fun i => ?_⟩
@@ -258,7 +264,7 @@ private theorem force_driver_one
     (g g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
@@ -416,7 +422,7 @@ private theorem force_jet_of_mass
     (g g_bg : SmoothRiemannianMetric I M) {R δ T : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
@@ -749,7 +755,7 @@ private theorem direct_force_coeff
     (g g_bg : SmoothRiemannianMetric I M) {R δ T : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
@@ -807,18 +813,18 @@ private theorem direct_force_coeff
     maximalRegularityDuhamelSolutionField (I := I) (M := M) ((1 : ℕ) : ℝ) hT
       (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2)) fLo
   have hF2 : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) (F t) =
+      ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) (F t) =
         tensorHsCongr (I := I) (M := M) g 0 2
           (show (2 : ℝ) = ((1 : ℕ) : ℝ) + 1 by norm_num)
           (timeH1.toFun uHi t) := by
     intro t ht
     refine TensorHs.ext (funext fun i => ?_)
-    rw [smoothCcToTensorHs_coeff, tensorHsCongr_coeff, hpin t ht,
+    rw [ccTensorToHs_coeff, tensorHsCongr_coeff, hpin t ht,
       tensorHsToL2_tensorL2Coeff]
   set Fcut : ℝ → SmoothCcTensor g 0 2 :=
     fun t => if t ∈ Set.Icc (0 : ℝ) T then F t else 0 with hFcut_def
   have hball2 : ∀ t : ℝ,
-      ‖smoothCcToTensorHs (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) (Fcut t)‖ ≤ R := by
     intro t
     by_cases ht : t ∈ Set.Icc (0 : ℝ) T
@@ -826,29 +832,29 @@ private theorem direct_force_coeff
       rw [norm_tensorHsCongr]
       exact hstate t ht
     · rw [show Fcut t = (0 : SmoothCcTensor g 0 2) by
-        simp only [hFcut_def, ht, ite_false], smoothCcToTensorHs_zero, norm_zero]
+        simp only [hFcut_def, ht, ite_false], ccTensorToHs_zero, norm_zero]
       exact hR.le
   have hball_all : ∀ t : ℝ,
       ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by norm_num)
-        (smoothCcToTensorHs (I := I) (M := M) g
+        (ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 2) (Fcut t))‖ ≤ R := by
     intro t
     rw [show tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2)
         (show ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2 by norm_num)
-        (smoothCcToTensorHs (I := I) (M := M) g
+        (ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 2) (Fcut t)) =
-          smoothCcToTensorHs (I := I) (M := M) g
+          ccTensorToHs (I := I) (M := M) g 2
             (((1 : ℕ) : ℝ) + 1) (Fcut t) by
       refine TensorHs.ext (funext fun i => ?_)
-      rw [tensorHsInclusion_coeff_apply, smoothCcToTensorHs_coeff,
-        smoothCcToTensorHs_coeff]]
+      rw [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff,
+        ccTensorToHs_coeff]]
     exact hball2 t
   have hδcut : ∀ t : ℝ, gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g (Fcut t)) δ := fun t => hreal (Fcut t) (by
     exact hball2 t)
   have hfield_pin : ∀ᵐ t ∂timeMeasure T,
-      smoothCcToTensorHs (I := I) (M := M) g
+      ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 2) (Fcut t) = field t := by
     have hrepr := duhamelRepr_field_ae (I := I) (M := M)
       g 0 2 ((1 : ℕ) : ℝ) hT
@@ -857,7 +863,7 @@ private theorem direct_force_coeff
       (measurableSet_Icc (a := (0 : ℝ)) (b := T))] with t hrepr_t ht
     refine TensorHs.ext (funext fun i => ?_)
     have hi := congrArg (fun x => x.coeff i) (hF2 t ht)
-    change (smoothCcToTensorHs (I := I) (M := M) g
+    change (ccTensorToHs (I := I) (M := M) g 2
         (((1 : ℕ) : ℝ) + 1) (F t)).coeff i =
       (tensorHsCongr (I := I) (M := M) g 0 2
         (show (2 : ℝ) = ((1 : ℕ) : ℝ) + 1 by norm_num)
@@ -873,12 +879,12 @@ private theorem direct_force_coeff
     rw [tensorHsCongr_coeff] at hm
     have hr := congrArg (fun x => x.coeff i) hrepr_t
     calc
-      (smoothCcToTensorHs (I := I) (M := M) g
+      (ccTensorToHs (I := I) (M := M) g 2
           (((1 : ℕ) : ℝ) + 2) (Fcut t)).coeff i =
-          (smoothCcToTensorHs (I := I) (M := M) g
+          (ccTensorToHs (I := I) (M := M) g 2
             (((1 : ℕ) : ℝ) + 1) (F t)).coeff i := by
               rw [show Fcut t = F t by simp only [hFcut_def, ht, ite_eq_left],
-                smoothCcToTensorHs_coeff, smoothCcToTensorHs_coeff]
+                ccTensorToHs_coeff, ccTensorToHs_coeff]
       _ = (timeH1.toFun uHi t).coeff i := hi
       _ = ((duhamelCross (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g 0 2 (((1 : ℕ) : ℝ) + 2))
@@ -948,7 +954,7 @@ private theorem direct_force_coeff
         deTurckSmoothN (I := I) (M := M) g g_bg 1
           (ccTensor02Symm (I := I) (M := M) g (F t)) hδ'_lt
           (gFibreOpBound_ccTensor02Symm (I := I) (M := M) g (F t) (hδ' t)) := by
-      apply deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M)
+      apply deTurckSmoothRemainderTensorHs_eq_of_ccTensorToHs_eq (I := I) (M := M)
       rw [hcut]
     calc fc i t = (fLo t).coeff i := (hpin_t).symm
       _ = (deTurckSmoothN (I := I) (M := M) g g_bg 1
@@ -991,7 +997,7 @@ private theorem direct_radius
             tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
               (show (0 : ℝ) ≤ (2 : ℝ) by norm_num) (timeH1.toFun uHi t) →
-          ‖smoothCcToTensorHs (I := I) (M := M) g ((2 : ℝ) + 2) S‖ ≤ R₀ := by
+          ‖ccTensorToHs (I := I) (M := M) g 2 ((2 : ℝ) + 2) S‖ ≤ R₀ := by
   classical
   obtain ⟨Cmaj, hCmaj_sum, hCmaj_le⟩ :=
     perModeConvolution_allOrder_timeDeriv_spectralMass_le (I := I) (M := M)
@@ -1005,29 +1011,29 @@ private theorem direct_radius
     by linarith only [Real.sqrt_nonneg (∑' i, Cmaj i)], ?_⟩
   intro t ht S hS
   have hcoeff : ∀ i,
-      (smoothCcToTensorHs (I := I) (M := M) g ((2 : ℝ) + 2) S).coeff i =
+      (ccTensorToHs (I := I) (M := M) g 2 ((2 : ℝ) + 2) S).coeff i =
         perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i) (fc i) t := by
     intro i
-    rw [smoothCcToTensorHs_coeff, hS]
+    rw [ccTensorToHs_coeff, hS]
     exact hf_id t ht i
   have hptwise : ∀ i,
       tensorSobolevWeight (I := I) (M := M) i ((2 : ℝ) + 2) *
-          ((smoothCcToTensorHs (I := I) (M := M) g ((2 : ℝ) + 2) S).coeff i) ^ 2 ≤
+          ((ccTensorToHs (I := I) (M := M) g 2 ((2 : ℝ) + 2) S).coeff i) ^ 2 ≤
         Cmaj i := by
     intro i
     rw [hcoeff i]
     have h := hCmaj_le i t ht
     rwa [iteratedDeriv_zero] at h
-  have hsq_le : ‖smoothCcToTensorHs (I := I) (M := M) g
+  have hsq_le : ‖ccTensorToHs (I := I) (M := M) g 2
         ((2 : ℝ) + 2) S‖ ^ 2 ≤ ∑' i, Cmaj i := by
     rw [TensorHs.norm_sq_eq_tsum (I := I) (M := M)]
     exact Summable.tsum_le_tsum hptwise
-      ((smoothCcToTensorHs (I := I) (M := M) g
+      ((ccTensorToHs (I := I) (M := M) g 2
         ((2 : ℝ) + 2) S).weighted_summable) hCmaj_sum
-  have hnorm_le : ‖smoothCcToTensorHs (I := I) (M := M) g
+  have hnorm_le : ‖ccTensorToHs (I := I) (M := M) g 2
       ((2 : ℝ) + 2) S‖ ≤ Real.sqrt (∑' i, Cmaj i) := by
-    rw [show ‖smoothCcToTensorHs (I := I) (M := M) g ((2 : ℝ) + 2) S‖ =
-      Real.sqrt (‖smoothCcToTensorHs (I := I) (M := M) g
+    rw [show ‖ccTensorToHs (I := I) (M := M) g 2 ((2 : ℝ) + 2) S‖ =
+      Real.sqrt (‖ccTensorToHs (I := I) (M := M) g 2
         ((2 : ℝ) + 2) S‖ ^ 2) from (Real.sqrt_sq (norm_nonneg _)).symm]
     exact Real.sqrt_le_sqrt hsq_le
   linarith only [hnorm_le]
@@ -1037,7 +1043,7 @@ theorem direct_jet_of_mass
     (g g_bg : SmoothRiemannianMetric I M) {R δ T : ℝ}
     (hR : 0 < R) (hδ : δ < 1)
     (hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ)
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g g_bg hδ hreal))
@@ -1087,7 +1093,7 @@ theorem direct_jet_of_mass
             tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
               (show (0 : ℝ) ≤ (2 : ℝ) by norm_num) (timeH1.toFun u t) →
-          ‖smoothCcToTensorHs (I := I) (M := M) g ((2 : ℝ) + 2) S‖ ≤ R₀) ∧
+          ‖ccTensorToHs (I := I) (M := M) g 2 ((2 : ℝ) + 2) S‖ ≤ R₀) ∧
       (∀ (F : ℝ → SmoothCcTensor g 0 2) {δ' : ℝ} (hδ'_lt : δ' < 1)
           (hδ' : ∀ t : ℝ, gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g (F t)) δ'),
@@ -1190,7 +1196,7 @@ theorem exists_second_order_solution_with_all_order_spectral_jet_control
             tensorHsToL2 (I := I) (M := M) (g := g) (r := 0) (s := 2)
               (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
               (show (0 : ℝ) ≤ (2 : ℝ) by norm_num) (timeH1.toFun u t) →
-          ‖smoothCcToTensorHs (I := I) (M := M) g ((2 : ℝ) + 2) S‖ ≤ R₀) ∧
+          ‖ccTensorToHs (I := I) (M := M) g 2 ((2 : ℝ) + 2) S‖ ≤ R₀) ∧
       (∀ (F : ℝ → SmoothCcTensor g 0 2) {δ' : ℝ} (hδ'_lt : δ' < 1)
           (hδ' : ∀ t : ℝ, gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g (F t)) δ'),
@@ -1209,7 +1215,7 @@ theorem exists_second_order_solution_with_all_order_spectral_jet_control
   let R := lowRegularityStateRadius Ctop B1 ρ P
   have hR : 0 < R := lowRegularityStateRadius_pos hs.top_nonneg hs.slope_nonneg hs.outer_pos hs.realize_pos
   let hreal : ∀ S : SmoothCcTensor g 0 2,
-      ‖smoothCcToTensorHs (I := I) (M := M) g (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
+      ‖ccTensorToHs (I := I) (M := M) g 2 (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g S) δ :=
     lowRegularityMetricRealization (I := I) (M := M) g (Ctop := Ctop) (B1 := B1) (ρ := ρ)

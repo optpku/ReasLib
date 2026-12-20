@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.TerminalFromJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TimeDerivatives.TerminalMixedDerivatives
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetPolynomials
@@ -39,10 +45,9 @@ theorem exists_mixedCurvatureNorm_bound_on_curvature_cylinder
           ENNReal.ofReal (R / (2 * Real.sqrt K)) →
         mixedCurvatureNorm S p q (a + tau) y ≤ C := by
   classical
-  obtain ⟨P, hP⟩ := exists_mixed_curvature_jet_polynomials.{u, uE, uH} n p q
   let B : ℕ → ℝ := fun j => shiLocalUniformBound n j (K * tau) R * K /
     Real.sqrt tau ^ j
-  refine ⟨1 + curvatureJetPolynomialNormBound P B,
+  refine ⟨1 + curvatureJetPolynomialNormBound (mixedJetPolynomial n p q) B,
     add_pos_of_pos_of_nonneg zero_lt_one (Real.sqrt_nonneg _), ?_⟩
   intro E _ _ _ H _ I _ M _ _ _ _ _ D S hS hdim a hregular x hball hcurv y hy
   let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
@@ -51,11 +56,6 @@ theorem exists_mixedCurvatureNorm_bound_on_curvature_cylinder
   have hcarrier : Set.Icc a (a + tau) ⊆ D.carrier :=
     hregular.trans D.regular_subset
   have hb : a + tau ∈ D.regular := hregular ⟨hab.le, le_rfl⟩
-  have hdim_y : Module.finrank ℝ (TangentSpace I y) = n := hdim
-  have hbasis := exists_orthonormal_basis (I := I) (S.base.metric (a + tau)) y
-  rw [hdim_y] at hbasis
-  obtain ⟨basis, horth⟩ := hbasis
-  have hpoly := (hP S hS (a + tau) hb y basis).2
   have hspatial : ∀ j ≤ p + 2 * q,
       curvDerivNorm (I := I) j (S.base.metric (a + tau)) y ≤ B j := by
     intro j _
@@ -64,8 +64,8 @@ theorem exists_mixedCurvatureNorm_bound_on_curvature_cylinder
       (fun t ht => hregular ⟨ht.1, ht.2.le⟩) x hball hcurv
       j (a + tau) ⟨hab, le_rfl⟩ y hy
     simpa only [hdim, add_sub_cancel_left, B] using h
-  have hbound := norm_le_curvatureJetPolynomialNormBound S (a + tau) basis horth P
-    (mixedCurvatureTensor S p q (a + tau) y) hpoly B hspatial
+  have hbound := (mixedCurvatureNorm_le_of_curvDerivNorm S hS hdim (Or.inl hb)
+    p q y B hspatial).2
   exact hbound.trans (le_add_of_nonneg_left zero_le_one)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

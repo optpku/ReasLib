@@ -1,9 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Integral.IntervalIntegral.StrongAverage
+import ReasLib.MeasureTheory.Function.LpSpace.Integral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Bilinear
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.Function.AEEqOfIntegral
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
@@ -66,128 +70,48 @@ def steklovAverage (h : ℝ) (u : Lp X 2 (volume : Measure ℝ)) : Lp X 2 (volum
 
 theorem norm_steklovAverage_le (h : ℝ) (u : Lp X 2 (volume : Measure ℝ)) :
     ‖steklovAverage h u‖ ≤ ‖u‖ := by
-  by_cases hh : h = 0
-  · simp [steklovAverage, hh]
-  have hhabs : |h| ≠ 0 := abs_ne_zero.mpr hh
-  calc
-    ‖steklovAverage h u‖ = |h|⁻¹ * ‖∫ r in (0 : ℝ)..h, translate r u‖ := by
-      rw [steklovAverage, norm_smul, Real.norm_eq_abs, abs_inv]
-    _ ≤ |h|⁻¹ * (‖u‖ * |h|) := by
-      gcongr
-      simpa only [sub_zero] using intervalIntegral.norm_integral_le_of_norm_le_const (a := 0) (b := h)
-        (fun r _ => (norm_translate r u).le)
-    _ = ‖u‖ := by field_simp
+  exact intervalIntegral.norm_inv_smul_integral_le h (norm_nonneg u)
+    (fun r _ => (norm_translate r u).le)
+
+/-- The time translation as a bounded operator. -/
+def translateCLM (r : ℝ) :
+    Lp X 2 (volume : Measure ℝ) →L[ℝ] Lp X 2 (volume : Measure ℝ) :=
+  (compMeasurePreservingₗᵢ ℝ _ (measurePreserving_add_right volume r)).toContinuousLinearMap
+
+/-- Time averaging on L² as a strong integral of translations. -/
+def steklovAverageCLM (h : ℝ) :
+    Lp X 2 (volume : Measure ℝ) →L[ℝ] Lp X 2 (volume : Measure ℝ) :=
+  ContinuousLinearMap.strongIntervalAverage translateCLM h
 
 variable [CompleteSpace X]
 
+@[simp] theorem steklovAverageCLM_apply (h : ℝ) (u : Lp X 2 (volume : Measure ℝ)) :
+    steklovAverageCLM h u = steklovAverage h u := by
+  have hc : ∀ y, Continuous (fun r => translateCLM (X := X) r y) := fun y =>
+    continuous_translate y
+  unfold steklovAverageCLM
+  rw [ContinuousLinearMap.strongIntervalAverage_apply _ _ (fun y => (hc y).intervalIntegrable _ _)]
+  rfl
+
 theorem tendsto_steklovAverage (u : Lp X 2 (volume : Measure ℝ)) :
     Tendsto (fun h => steklovAverage h u) (𝓝[≠] 0) (𝓝 u) := by
-  have hc := continuous_translate u
-  have hd := intervalIntegral.integral_hasDerivAt_right
-    (hc.intervalIntegrable 0 0) hc.aestronglyMeasurable.stronglyMeasurableAtFilter hc.continuousAt
-  simpa only [translate_zero, steklovAverage, zero_add, intervalIntegral.integral_same,
-    sub_zero] using hd.tendsto_slope_zero
-
-end MeasureTheory.Lp
-
-namespace MeasureTheory.Lp
-
-variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
-
-private def setIntegralContinuousLinearMap (S : Set ℝ) (hS : MeasurableSet S)
-    (hvol : volume S ≠ ∞) : Lp X 2 (volume : Measure ℝ) →L[ℝ] X :=
-  (ContinuousLinearMap.lsmul ℝ ℝ).lpPairing volume 2 2 (indicatorConstLp 2 hS hvol (1 : ℝ))
-
-private theorem setIntegralContinuousLinearMap_apply (S : Set ℝ) (hS : MeasurableSet S)
-    (hvol : volume S ≠ ∞) (u : Lp X 2 (volume : Measure ℝ)) :
-    setIntegralContinuousLinearMap S hS hvol u = ∫ t in S, u t := by
-  rw [setIntegralContinuousLinearMap, ContinuousLinearMap.lpPairing_eq_integral]
-  rw [← integral_indicator hS]
-  apply integral_congr_ae
-  filter_upwards [indicatorConstLp_coeFn (p := 2) (hs := hS) (hμs := hvol) (c := (1 : ℝ))] with t ht
-  rw [ContinuousLinearMap.lsmul_apply, ht]
-  by_cases htS : t ∈ S
-  · simp only [indicator_of_mem htS, one_smul]
-  · simp only [indicator_of_notMem htS, zero_smul]
-
-omit [NormedSpace ℝ X] [CompleteSpace X] in
-private theorem setIntegral_norm_le_mul_norm (S : Set ℝ) (hS : MeasurableSet S)
-    (hvol : volume S ≠ ∞) (u : Lp X 2 (volume : Measure ℝ)) :
-    (∫ t in S, ‖u t‖) ≤ ‖setIntegralContinuousLinearMap (X := ℝ) S hS hvol‖ * ‖u‖ := by
-  let v : Lp ℝ 2 (volume : Measure ℝ) := (Lp.memLp u).norm.toLp (fun t => ‖u t‖)
-  have hnorm : ‖v‖ = ‖u‖ := by
-    rw [show v = (Lp.memLp u).norm.toLp (fun t => ‖u t‖) from rfl, Lp.norm_toLp,
-      eLpNorm_norm _ (Lp.memLp u).aestronglyMeasurable]
-    rfl
-  have heq : (∫ t in S, ‖u t‖) = setIntegralContinuousLinearMap S hS hvol v := by
-    rw [setIntegralContinuousLinearMap_apply]
-    exact integral_congr_ae (ae_restrict_of_ae (MemLp.coeFn_toLp (Lp.memLp u).norm).symm)
-  rw [heq]
-  calc
-    _ ≤ ‖setIntegralContinuousLinearMap S hS hvol v‖ := le_abs_self _
-    _ ≤ ‖setIntegralContinuousLinearMap S hS hvol‖ * ‖v‖ := ContinuousLinearMap.le_opNorm _ _
-    _ = _ := by rw [hnorm]
-
-omit [NormedSpace ℝ X] [CompleteSpace X] in
-private theorem integrable_translate_prod (u : Lp X 2 (volume : Measure ℝ))
-    (a b : ℝ) {S : Set ℝ} (hS : MeasurableSet S) (hvol : volume S < ∞) :
-    Integrable (fun q : ℝ × ℝ => u (q.2 + q.1))
-      ((volume.restrict (Ioc a b)).prod (volume.restrict S)) := by
-  let : IsFiniteMeasure (volume.restrict S) := ⟨by simpa using hvol⟩
-  have hmeas : StronglyMeasurable (fun q : ℝ × ℝ => u (q.2 + q.1)) :=
-    (Lp.stronglyMeasurable u).comp_measurable (measurable_snd.add measurable_fst)
-  apply (integrable_prod_iff hmeas.aestronglyMeasurable).mpr
-  constructor
-  · exact Eventually.of_forall fun r =>
-      (((Lp.memLp u).comp_measurePreserving (measurePreserving_add_right volume r)).restrict S).integrable (by norm_num)
-  · apply Integrable.mono' (integrable_const (‖setIntegralContinuousLinearMap (X := ℝ) S hS hvol.ne‖ * ‖u‖))
-      hmeas.norm.aestronglyMeasurable.integral_prod_right'
-    refine Eventually.of_forall fun r => ?_
-    rw [Real.norm_of_nonneg (integral_nonneg fun t => norm_nonneg (u (t + r)))]
-    have heq : (∫ t in S, ‖u (t + r)‖) = ∫ t in S, ‖translate r u t‖ :=
-      integral_congr_ae (ae_restrict_of_ae ((coeFn_translate r u).fun_comp norm).symm)
-    rw [heq]
-    exact (setIntegral_norm_le_mul_norm S hS hvol.ne (translate r u)).trans_eq
-      (by rw [norm_translate])
-
-private theorem coeFn_setIntegral_translate (u : Lp X 2 (volume : Measure ℝ))
-    (a b : ℝ) :
-    ((∫ r in Ioc a b, translate r u : Lp X 2 volume) : ℝ → X) =ᵐ[volume]
-      fun t => ∫ r in Ioc a b, u (t + r) := by
-  apply ae_eq_of_forall_setIntegral_eq_of_sigmaFinite
-  · intro S hS hvol
-    let : IsFiniteMeasure (volume.restrict S) := ⟨by simpa using hvol⟩
-    exact ((Lp.memLp _).restrict S).integrable (by norm_num)
-  · intro S hS hvol
-    exact (integrable_translate_prod u a b hS hvol).integral_prod_right
-  · intro S hS hvol
-    have htranslate : IntegrableOn (fun r => translate r u) (Ioc a b) :=
-      (continuous_translate u).integrableOn_Icc.mono_set Ioc_subset_Icc_self
-    rw [← setIntegralContinuousLinearMap_apply S hS hvol.ne]
-    rw [← ContinuousLinearMap.integral_comp_comm _ htranslate]
-    calc
-      _ = ∫ r in Ioc a b, ∫ t in S, u (t + r) := by
-        apply integral_congr_ae
-        refine Eventually.of_forall fun r => ?_
-        dsimp only
-        rw [setIntegralContinuousLinearMap_apply]
-        exact integral_congr_ae (ae_restrict_of_ae (coeFn_translate r u))
-      _ = _ := integral_integral_swap (integrable_translate_prod u a b hS hvol)
-
-private theorem coeFn_intervalIntegral_translate (u : Lp X 2 (volume : Measure ℝ))
-    (a b : ℝ) :
-    ((∫ r in a..b, translate r u : Lp X 2 volume) : ℝ → X) =ᵐ[volume]
-      fun t => ∫ r in a..b, u (t + r) := by
-  simp only [intervalIntegral]
-  exact (coeFn_sub _ _).trans
-    ((coeFn_setIntegral_translate u a b).sub (coeFn_setIntegral_translate u b a))
+  have hc : ∀ y, Continuous (fun r => translateCLM (X := X) r y) := fun y =>
+    continuous_translate y
+  have ht : Tendsto (fun h => steklovAverageCLM h u) (𝓝[≠] 0) (𝓝 (translate 0 u)) :=
+    ContinuousLinearMap.tendsto_strongIntervalAverage_apply (translateCLM (X := X)) hc u
+  simpa only [steklovAverageCLM_apply, translate_zero] using ht
 
 theorem coeFn_steklovAverage (h : ℝ) (u : Lp X 2 (volume : Measure ℝ)) :
     steklovAverage h u =ᵐ[volume]
       fun t => DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage h u t := by
+  have heq := coeFn_intervalIntegral (g := fun r t => u (t + r))
+    ((continuous_translate u).intervalIntegrable 0 h)
+    ((Lp.stronglyMeasurable u).comp_measurable
+      (measurable_snd.add measurable_fst)).aestronglyMeasurable
+    (Eventually.of_forall fun r => coeFn_translate r u)
   rw [steklovAverage]
   filter_upwards [coeFn_smul (h⁻¹) (∫ r in (0 : ℝ)..h, translate r u),
-    coeFn_intervalIntegral_translate u 0 h] with t hsmul hint
+    heq] with t hsmul hint
   rw [hsmul, Pi.smul_apply, hint]
   congr 1
   simpa only [add_zero] using intervalIntegral.integral_comp_add_left (a := (0 : ℝ)) (b := h) (⇑u) t

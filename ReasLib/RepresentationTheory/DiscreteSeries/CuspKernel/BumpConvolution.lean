@@ -1,3 +1,10 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
+import ReasLib.MeasureTheory.Function.LocallyIntegrable
+import ReasLib.Topology.Compactness.Image
 import ReasLib.RepresentationTheory.DiscreteSeries.Haar.RegularRepL2
 
 set_option autoImplicit false

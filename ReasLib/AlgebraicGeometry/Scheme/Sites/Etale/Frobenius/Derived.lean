@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,7 +14,14 @@ public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Identity
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Cochain.ExactFirst
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Module.DerivedSections
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Frobenius
+public import ReasLib.FieldTheory.Finite.ArithmeticFrobenius
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Over
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Cohomology.Geometric
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.UniversalHomeomorphism
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Radicial
+public import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
+public import ReasLib.AlgebraicGeometry.Scheme.Frobenius.FiniteField
 
 /-! # Geometric Frobenius on derived étale module sections -/
 

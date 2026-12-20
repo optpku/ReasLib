@@ -2,6 +2,7 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -13,7 +14,6 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import ReasLib.Algebra.Module.Graded.HomogeneousMap
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
-public import ReasLib.RingTheory.MvPolynomial.Finite
 import Mathlib.Tactic.FinCases
 
 /-!

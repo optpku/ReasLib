@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.HarmonicMap.HopfDifferential
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressCoordinates
@@ -133,8 +139,8 @@ theorem integrableOn_hopfDifferentialCoefficient_of_differentiableOn
 
 theorem radial_energy_difference_eq_re_hopf
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M) (z : ℂ) :
-    (diskMapDirectionalEnergyDensity g U (fun z => radialDirection z) z -
-      diskMapDirectionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2 =
+    (directionalEnergyDensity g U (fun z => radialDirection z) z -
+      directionalEnergyDensity g U (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2 =
       2 * (hopfDifferentialCoefficient g U z * (radialDirection z : ℂ) ^ 2).re := by
   let Q : ℂ →L[ℝ] ℂ →L[ℝ] ℝ := (g.inner (U z)).bilinearComp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)
     (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)
@@ -157,18 +163,13 @@ theorem radialDiskEnergyFirstVariation_eq_re_hopf_integral
   unfold radialDiskEnergyFirstVariation
   rw [← restrict_ball_eq_restrict_closedBall_complex (1 : ℝ), ← integral_const_mul]
   apply integral_congr_ae
-  filter_upwards [ae_restrict_of_ae (Measure.ae_ne volume (0 : ℂ))] with z hz
-  have he : (radialDirection z : ℂ) = Complex.exp ((Complex.arg z : ℂ) * Complex.I) := by
-    have h := radialDirection_reconstruct z
-    rw [Complex.real_smul] at h
-    have hn : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.mpr hz
-    exact mul_left_cancel₀ hn (h.trans (Complex.norm_mul_exp_arg_mul_I z).symm)
+  filter_upwards with z
   have h := radial_energy_difference_eq_re_hopf g (diskExtension u) z
-  rw [he] at h
+  rw [radialDirection_eq_exp_arg] at h
   calc
     _ = deriv ψ (Complex.arg z / (2 * Real.pi)) *
-        ((diskMapDirectionalEnergyDensity g (diskExtension u) (fun z => radialDirection z) z -
-          diskMapDirectionalEnergyDensity g (diskExtension u)
+        ((directionalEnergyDensity g (diskExtension u) (fun z => radialDirection z) z -
+          directionalEnergyDensity g (diskExtension u)
             (fun z => Complex.I * (radialDirection z : ℂ)) z) / 2) := by ring
     _ = _ := by rw [h]; ring
 

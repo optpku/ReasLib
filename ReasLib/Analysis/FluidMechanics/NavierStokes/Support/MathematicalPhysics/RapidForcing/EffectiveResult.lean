@@ -1,7 +1,13 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/EffectiveResult.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.AnalyticResult
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.BoundsPrograms
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.EvaluatorPrograms
+
+open scoped Rat.ReducedPair
 
 namespace OAI
 
@@ -33,7 +39,7 @@ attribute [local irreducible] forceJetBound velocityJetBound RawMachine.scaleDat
     · exact RawMachine.computable_scaleData.comp (Computable.fst.comp Computable.fst)
     · fun_prop
   have hw : Computable (fun p : BoundParameters × BoundQuery => (2:ℚ)^p.2.1) := by fun_prop
-  exact (computable_rat_natCeil.comp (computable_rat_mul.comp (hw.pair hf))).of_eq (fun _ => rfl)
+  exact (Primrec.rat_natCeil.to_comp.comp (Primrec.rat_mul_pair.to_comp.comp (hw.pair hf))).of_eq (fun _ => rfl)
 
 noncomputable def boundsProgram (p : BoundParameters) : Program :=
   (typedCode (fun p => Part.some (boundTable p)) computable_boundTable.partrec).curry (encode p)

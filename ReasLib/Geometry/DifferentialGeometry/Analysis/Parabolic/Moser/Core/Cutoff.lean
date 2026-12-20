@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
@@ -216,17 +223,17 @@ theorem moserTimeLevel_lt {a τ : ℝ} (haτ : a < τ) (k : ℕ) :
 
 theorem timeCutoffDeriv_moserTimeLevel_le
     {a τ : ℝ} (haτ : a < τ) (k : ℕ) (t : ℝ) :
-    DifferentialGeometry.Analysis.Parabolic.Energy.timeCutoffDeriv
+    Real.smoothPulse
         (moserTimeLevel a τ k) (moserTimeLevel a τ (k + 1)) t ≤
       DifferentialGeometry.Analysis.Parabolic.Energy.timeCutoffDerivConstant /
         moserTimeWidth a τ k := by
-  have h := DifferentialGeometry.Analysis.Parabolic.Energy.timeCutoffDeriv_le
+  have h := Real.smoothPulse.le_two_div
     (moserTimeLevel_lt_succ haτ k) t
   rwa [moserTimeLevel_succ_sub] at h
 
 theorem timeCutoffDeriv_moserTimeLevel_le_mul_pow
     {a τ : ℝ} (haτ : a < τ) (k : ℕ) (t : ℝ) :
-    DifferentialGeometry.Analysis.Parabolic.Energy.timeCutoffDeriv
+    Real.smoothPulse
         (moserTimeLevel a τ k) (moserTimeLevel a τ (k + 1)) t ≤
       (2 * DifferentialGeometry.Analysis.Parabolic.Energy.timeCutoffDerivConstant /
           (τ - a)) * 2 ^ k := by

@@ -2,16 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Derived.Support
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.Acyclicity
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.PrincipalOpen.Functoriality
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Cech.Ordered.Functoriality
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.ClosedSubset
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.RingedSpace
+public import ReasLib.Algebra.Homology.CochainComplex.Nat.Derived
 
 /-!
 # Closed zero loci for principal-open Čech complexes

@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.Pushforward
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound.CutoffChartComponentMemWkp
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.SobolevComposition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
@@ -20,7 +27,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
-open Analysis.Laplacian.SmoothFChartResidualBilinearBound
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
@@ -34,33 +40,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma tsupport_chartPushedRaw_subset_chartImage
-    (α : M) {u : M → ℝ}
-    (hu_support : tsupport u ⊆ (chartAt H α).source) :
-    tsupport (chartPushedRaw (I := I) (M := M) α u) ⊆
-      (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' (tsupport u) := by
-  classical
-  have h_image_compact :
-      IsCompact ((fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) ''
-        (tsupport u)) :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α
-      (isClosed_tsupport u).isCompact hu_support
-  refine closure_minimal ?_ h_image_compact.isClosed
-  intro y hy
-  rw [Function.mem_support] at hy
-  by_contra hy_off
-  have hy_off' : y ∉ (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport u)) := by
-    intro hy_in
-    apply hy_off
-    obtain ⟨z, ⟨x, hx_support, hxz⟩, hzy⟩ := hy_in
-    exact ⟨x, hx_support, by rw [← hzy, ← hxz]⟩
-  by_cases hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · exact hy (chartPushedRaw_eq_zero_off_image_tsupport
-      (I := I) (M := M) (u := u) α hy_target hy_off')
-  · exact hy (chartPushedRaw_apply_of_notMem (I := I) (M := M) α u hy_target)
 
 private lemma wkpCompositionConstant_pos
     {d : ℕ} {kmax : ℕ} {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
@@ -148,11 +127,11 @@ private lemma wkpNorm_chartTransitionTransportCLM_le
   have hKc_in_α : Kc ⊆ (chartAt H α).source := hcM_support_α
   have hKc_in_β : Kc ⊆ (chartAt H β).source := hcM_support_β
   have hcE_smooth : ContDiff ℝ ∞ cE :=
-    Analysis.Laplacian.SmoothFChartResidualBilinearBound.chartPushedRaw_contDiff
+    DifferentialGeometry.Analysis.Sobolev.Chart.contDiff_chartPushedRaw
       (I := I) (M := M) hcM_smooth hcM_support_α
   have hcE_smooth' : ContDiff ℝ (⊤ : ℕ∞) cE := hcE_smooth
   have hcE_compact : HasCompactSupport cE :=
-    chartPushedRaw_smooth_hasCompactSupport_local
+    DifferentialGeometry.Analysis.Sobolev.Chart.hasCompactSupport_chartPushedRaw
       (I := I) (M := M) hcM_support_α
   obtain ⟨Ccoeff, hCcoeff_nn, hCcoeff_bound⟩ :=
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport
@@ -237,8 +216,6 @@ private lemma wkpNorm_chartTransitionTransportCLM_le
       simp only [hw_def, h0, zero_mul]
     exact Function.mem_support.mpr hcE_ne
   have hw_support_Ωαβ : tsupport w ⊆ Ωαβ := hw_support_cE.trans hcE_tsupp_Ωαβ
-  have hw_compact : HasCompactSupport w :=
-    hcE_compact.of_isClosed_subset (isClosed_tsupport w) hw_support_cE
   have h_coeFn : (fun y => ((chartTransitionTransportCLM
         (I := I) (M := M) r s β α P₀ Q f :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
@@ -273,14 +250,14 @@ private lemma wkpNorm_chartTransitionTransportCLM_le
     rw [h_pointwise]
   have hw_memWkp_Tα : MemWkp (d := d) k 2 w Tα :=
     MemWkp.extend_zero (d := d) (by norm_num)
-      hΩαβ_open hTα_open hΩαβ_subset_target hw_memWkp_Ωαβ hw_support_Ωαβ hw_compact
+      hΩαβ_open hTα_open hΩαβ_subset_target hw_memWkp_Ωαβ hw_support_Ωαβ
   refine ⟨(MemWkp_congr_ae (d := d) (by norm_num) hTα_open h_ae).mpr hw_memWkp_Tα,
     ?_⟩
   rw [wkpNorm_congr_ae (d := d) (by norm_num) hTα_open h_ae]
   have h_w_norm_extend :
       iteratedWeakSobolevNorm (d := d) k 2 w Tα = iteratedWeakSobolevNorm (d := d) k 2 w Ωαβ :=
-    wkpNorm_extend_zero (d := d) (by norm_num)
-      hΩαβ_open hTα_open hΩαβ_subset_target hw_memWkp_Ωαβ hw_support_Ωαβ hw_compact
+    MemWkp.norm_extend_zero (d := d) (by norm_num)
+      hΩαβ_open hTα_open hΩαβ_subset_target hw_memWkp_Ωαβ hw_support_Ωαβ
   rw [h_w_norm_extend]
   have h_w_le_v_comp :
       iteratedWeakSobolevNorm (d := d) k 2 w Ωαβ ≤
@@ -299,8 +276,8 @@ private lemma wkpNorm_chartTransitionTransportCLM_le
       hv_memWkp_Ωβα hv_compact hv_support_Ωβα
   have h_v_norm_extend :
       iteratedWeakSobolevNorm (d := d) k 2 v Tβ = iteratedWeakSobolevNorm (d := d) k 2 v Ωβα :=
-    wkpNorm_extend_zero (d := d) (by norm_num)
-      hΩβα_open hTβ_open hΩβα_subset_target hv_memWkp_Ωβα hv_support_Ωβα hv_compact
+    MemWkp.norm_extend_zero (d := d) (by norm_num)
+      hΩβα_open hTβ_open hΩβα_subset_target hv_memWkp_Ωβα hv_support_Ωβα
   have h_v_le_f :
       iteratedWeakSobolevNorm (d := d) k 2 v Tβ ≤
         ENNReal.ofReal Kχ *
@@ -330,33 +307,6 @@ private lemma wkpNorm_chartTransitionTransportCLM_le
           ENNReal.ofReal_mul hKcomp_nn]
         ring
 
-private lemma memWkp_finsetSum
-    {d k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
-    {ι : Type*} (T : Finset ι)
-    (F : ι → EuclideanSpace ℝ (Fin d) → ℝ)
-    (hF : ∀ i ∈ T, MemWkp (d := d) k p (F i) Ω) :
-    MemWkp (d := d) k p (fun y => ∑ i ∈ T, F i y) Ω := by
-  classical
-  induction T using Finset.induction with
-  | empty =>
-      simpa using MemWkp_zero_fun (d := d) (k := k) (p := p) hp hΩ
-  | insert a s ha ih =>
-      have hF_a : MemWkp (d := d) k p (F a) Ω :=
-        hF a (Finset.mem_insert_self a s)
-      have hF_s : ∀ i ∈ s, MemWkp (d := d) k p (F i) Ω :=
-        fun i hi => hF i (Finset.mem_insert_of_mem hi)
-      have h_sum_s : MemWkp (d := d) k p (fun y => ∑ i ∈ s, F i y) Ω := ih hF_s
-      have h_add : MemWkp (d := d) k p
-          (fun y => F a y + ∑ i ∈ s, F i y) Ω :=
-        MemWkp.add (d := d) hp hΩ hF_a h_sum_s
-      have h_eq : (fun y => ∑ i ∈ insert a s, F i y) =
-          fun y => F a y + ∑ i ∈ s, F i y := by
-        funext y
-        rw [Finset.sum_insert ha]
-      rw [h_eq]
-      exact h_add
-
 private lemma wkpNorm_double_sum_le
     {d : ℕ} {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
@@ -370,7 +320,7 @@ private lemma wkpNorm_double_sum_le
   have h_inner_mem : ∀ i ∈ S,
       MemWkp (d := d) k p (fun y => ∑ j : κ, F i j y) Ω := by
     intro i hi
-    exact memWkp_finsetSum (d := d) hp hΩ (Finset.univ : Finset κ)
+    exact MemWkp.finset_sum (d := d) hp hΩ (Finset.univ : Finset κ)
       (fun j => F i j) (fun j _ => hF i hi j)
   have h_outer := wkpNorm_sum_le (d := d) hp hΩ S
     (fun i y => ∑ j : κ, F i j y) h_inner_mem
@@ -379,143 +329,6 @@ private lemma wkpNorm_double_sum_le
   intro i hi
   exact wkpNorm_sum_le (d := d) hp hΩ (Finset.univ : Finset κ)
     (fun j => F i j) (fun j _ => hF i hi j)
-
-omit [CompleteSpace E] in
-theorem wkpNorm_tensorL2ChartComponentCutoff_le_of_pou
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (u : TensorL2 r s g) (α : M)
-    (P₀ : TensorCompIdx (E := E) r s) (k : ℕ)
-    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
-      MemWkp (d := Module.finrank ℝ E) k 2
-        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s u β Q :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-        (chartTargetEuclid (I := I) (M := M) β)) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k 2
-          (fun y => ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P₀ :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-          (chartTargetEuclid (I := I) (M := M) α)
-        ≤ ENNReal.ofReal C *
-          (∑ β ∈ transportChartCenters (I := I) (M := M) α,
-            ∑ Q : TensorCompIdx (E := E) r s,
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k 2
-                (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s u β Q :
-                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-                (chartTargetEuclid (I := I) (M := M) β)) := by
-  classical
-  set d : ℕ := Module.finrank ℝ E with hd_def
-  set Tα : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hTα_def
-  have hTα_open : IsOpen Tα := chartTargetEuclid_isOpen (I := I) (M := M) α
-  set F : M → TensorCompIdx (E := E) r s → EuclN → ℝ :=
-    fun β Q y =>
-      ((chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-          (tensorL2ChartComponent (I := I) (M := M) g r s u β Q) :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y
-    with hF_def
-  have h_per : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
-      ∃ C : ℝ, 0 ≤ C ∧
-        MemWkp (d := d) k 2 (F β Q) Tα ∧
-        iteratedWeakSobolevNorm (d := d) k 2 (F β Q) Tα ≤
-          ENNReal.ofReal C *
-            iteratedWeakSobolevNorm (d := d) k 2
-              (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s u β Q :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) β) := by
-    intro β Q
-    obtain ⟨C, hC_nn, hC_bound⟩ :=
-      wkpNorm_chartTransitionTransportCLM_le (I := I) (M := M) r s β α P₀ Q k
-    obtain ⟨h_mem, h_bound⟩ := hC_bound
-      (tensorL2ChartComponent (I := I) (M := M) g r s u β Q) (h_pou β Q)
-    exact ⟨C, hC_nn, h_mem, h_bound⟩
-  have hF_mem : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
-      MemWkp (d := d) k 2 (F β Q) Tα :=
-    fun β Q => (h_per β Q).choose_spec.2.1
-  set S : Finset M := transportChartCenters (I := I) (M := M) α with hS_def
-  set Cfun : M → TensorCompIdx (E := E) r s → ℝ :=
-    fun β Q => (h_per β Q).choose with hCfun_def
-  have hCfun_nn : ∀ β Q, 0 ≤ Cfun β Q := fun β Q => (h_per β Q).choose_spec.1
-  have hCfun_bound : ∀ β Q,
-      iteratedWeakSobolevNorm (d := d) k 2 (F β Q) Tα ≤
-        ENNReal.ofReal (Cfun β Q) *
-          iteratedWeakSobolevNorm (d := d) k 2
-            (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s u β Q :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) β) :=
-    fun β Q => (h_per β Q).choose_spec.2.2
-  set C : ℝ := 1 + ∑ β ∈ S, ∑ Q : TensorCompIdx (E := E) r s, Cfun β Q
-    with hC_def
-  have hC_nn : 0 ≤ C := by
-    rw [hC_def]
-    have h_sum_nn : 0 ≤ ∑ β ∈ S, ∑ Q : TensorCompIdx (E := E) r s, Cfun β Q :=
-      Finset.sum_nonneg (fun β _ =>
-        Finset.sum_nonneg (fun Q _ => hCfun_nn β Q))
-    linarith
-  have hCfun_le_C : ∀ β ∈ S, ∀ Q : TensorCompIdx (E := E) r s,
-      Cfun β Q ≤ C := by
-    intro β hβ Q
-    rw [hC_def]
-    have h_le_double :
-        Cfun β Q ≤ ∑ β' ∈ S, ∑ Q' : TensorCompIdx (E := E) r s, Cfun β' Q' := by
-      have h_inner :
-          Cfun β Q ≤ ∑ Q' : TensorCompIdx (E := E) r s, Cfun β Q' :=
-        Finset.single_le_sum
-          (f := fun Q' => Cfun β Q')
-          (fun Q' _ => hCfun_nn β Q') (Finset.mem_univ Q)
-      have h_outer :
-          (∑ Q' : TensorCompIdx (E := E) r s, Cfun β Q') ≤
-            ∑ β' ∈ S, ∑ Q' : TensorCompIdx (E := E) r s, Cfun β' Q' :=
-        Finset.single_le_sum
-          (f := fun β' => ∑ Q' : TensorCompIdx (E := E) r s, Cfun β' Q')
-          (fun β' _ => Finset.sum_nonneg (fun Q' _ => hCfun_nn β' Q')) hβ
-      exact h_inner.trans h_outer
-    linarith
-  refine ⟨C, hC_nn, ?_⟩
-  have h_decomp : (fun y => ((tensorL2ChartComponentCutoff
-        (I := I) (M := M) g r s u α P₀ :
-        Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
-      =ᵐ[(volume : Measure EuclN).restrict Tα]
-      (fun y => ∑ β ∈ S, ∑ Q : TensorCompIdx (E := E) r s, F β Q y) :=
-    tensorL2ChartComponentCutoff_ae_eq_pou_transport_sum
-      (I := I) (M := M) g r s u α P₀
-  rw [wkpNorm_congr_ae (d := d) (by norm_num) hTα_open h_decomp]
-  have h_double_le :
-      iteratedWeakSobolevNorm (d := d) k 2
-          (fun y => ∑ β ∈ S, ∑ Q : TensorCompIdx (E := E) r s, F β Q y) Tα ≤
-        ∑ β ∈ S, ∑ Q : TensorCompIdx (E := E) r s,
-          iteratedWeakSobolevNorm (d := d) k 2 (F β Q) Tα :=
-    wkpNorm_double_sum_le (d := d) (by norm_num) hTα_open S F
-      (fun β _ Q => hF_mem β Q)
-  refine h_double_le.trans ?_
-  have h_each_le : ∀ β ∈ S, ∀ Q : TensorCompIdx (E := E) r s,
-      iteratedWeakSobolevNorm (d := d) k 2 (F β Q) Tα ≤
-        ENNReal.ofReal C *
-          iteratedWeakSobolevNorm (d := d) k 2
-            (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s u β Q :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) β) := by
-    intro β hβ Q
-    refine (hCfun_bound β Q).trans ?_
-    refine mul_le_mul_of_nonneg_right ?_ (zero_le)
-    exact ENNReal.ofReal_le_ofReal (hCfun_le_C β hβ Q)
-  refine (Finset.sum_le_sum (fun β hβ =>
-    Finset.sum_le_sum (fun Q _ => h_each_le β hβ Q))).trans ?_
-  refine le_of_eq ?_
-  have h_inner_factor : ∀ β ∈ S,
-      (∑ Q : TensorCompIdx (E := E) r s,
-        ENNReal.ofReal C *
-          iteratedWeakSobolevNorm (d := d) k 2
-            (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s u β Q :
-              Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-            (chartTargetEuclid (I := I) (M := M) β)) =
-        ENNReal.ofReal C *
-          ∑ Q : TensorCompIdx (E := E) r s,
-            iteratedWeakSobolevNorm (d := d) k 2
-              (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s u β Q :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
-              (chartTargetEuclid (I := I) (M := M) β) := by
-    intro β _
-    rw [Finset.mul_sum]
-  rw [Finset.sum_congr rfl h_inner_factor, ← Finset.mul_sum]
 
 omit [CompleteSpace E] in
 theorem wkpNorm_tensorL2ChartComponentCutoff_le_of_pou_uniform
@@ -658,6 +471,32 @@ theorem wkpNorm_tensorL2ChartComponentCutoff_le_of_pou_uniform
     intro β _
     rw [Finset.mul_sum]
   rw [Finset.sum_congr rfl h_inner_factor, ← Finset.mul_sum]
+
+omit [CompleteSpace E] in
+theorem wkpNorm_tensorL2ChartComponentCutoff_le_of_pou
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (u : TensorL2 r s g) (α : M)
+    (P₀ : TensorCompIdx (E := E) r s) (k : ℕ)
+    (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
+      MemWkp (d := Module.finrank ℝ E) k 2
+        (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s u β Q :
+          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
+        (chartTargetEuclid (I := I) (M := M) β)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k 2
+          (fun y => ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P₀ :
+            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
+          (chartTargetEuclid (I := I) (M := M) α)
+        ≤ ENNReal.ofReal C *
+          (∑ β ∈ transportChartCenters (I := I) (M := M) α,
+            ∑ Q : TensorCompIdx (E := E) r s,
+              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k 2
+                (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s u β Q :
+                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
+                (chartTargetEuclid (I := I) (M := M) β)) := by
+  obtain ⟨C, hC, h⟩ :=
+    wkpNorm_tensorL2ChartComponentCutoff_le_of_pou_uniform (I := I) g r s α P₀ k
+  exact ⟨C, hC, h u h_pou⟩
 
 end TensorSpectral
 end Parabolic

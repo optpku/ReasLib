@@ -1,8 +1,16 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDensityBridge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 
 noncomputable section
+
+open DifferentialGeometry.Topology (closedDisk diskBoundary diskBoundary_coe)
 
 open Bundle Manifold Set MeasureTheory Filter
 open scoped Manifold ContDiff Topology ENNReal NNReal
@@ -35,19 +43,19 @@ theorem SmoothDisk.contMDiff_trace (u : SmoothDisk (I := I) (Q := Q)) :
   have h := (u.contMDiffOn_extension).comp_contMDiff contMDiff_diskBoundary_coe
     (fun t => (diskBoundary (t : Surgery.Topology.Circle)).property)
   exact h.congr fun t =>
-    (diskExtension_coe u.map (diskBoundary (t : Surgery.Topology.Circle))).symm
+    (Geometry.diskExtension_coe u.map (diskBoundary (t : Surgery.Topology.Circle))).symm
 
 omit [FiniteDimensional ℝ E] in
 theorem contMDiff_loopLift_of_plateauDiskDensity
     (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.freeLoop Q)
-    (v : DiskCompetitor g γ) (h : PlateauDiskDensity (I := I) (Q := Q) g γ) :
+    (v : Geometry.DiskCompetitor g γ) (h : PlateauDiskDensity (I := I) (Q := Q) g γ) :
     ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ) := by
   obtain ⟨w, hw, _⟩ := h v
   exact (SmoothDisk.contMDiff_trace (w 0)).congr fun t =>
     (hw 0 (t : Surgery.Topology.Circle)).symm
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-theorem DiskSmoothExtension.contMDiff_trace {u : C(Disk, Q)} {U : ℂ → Q}
+theorem DiskSmoothExtension.contMDiff_trace {u : C(closedDisk, Q)} {U : ℂ → Q}
     (h : DiskSmoothExtension I u U) :
     ContMDiff 𝓘(ℝ, ℝ) I ∞
       (fun t : ℝ => u (diskBoundary (t : Surgery.Topology.Circle))) := by
@@ -60,7 +68,7 @@ theorem DiskSmoothExtension.contMDiff_trace {u : C(Disk, Q)} {U : ℂ → Q}
 omit [FiniteDimensional ℝ E] in
 theorem not_hasDiskSmoothExtensionDensity_of_not_contMDiff
     (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.freeLoop Q)
-    (v : DiskCompetitor g γ) (hγ : ¬ ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ)) :
+    (v : Geometry.DiskCompetitor g γ) (hγ : ¬ ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ)) :
     ¬ HasDiskSmoothExtensionDensity (I := I) (Q := Q) g γ := by
   intro h
   obtain ⟨vj, Uj, hdata, _⟩ := h v
@@ -70,7 +78,7 @@ theorem not_hasDiskSmoothExtensionDensity_of_not_contMDiff
 omit [FiniteDimensional ℝ E] in
 theorem not_plateauDiskDensity_of_not_contMDiff
     (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.freeLoop Q)
-    (v : DiskCompetitor g γ) (hγ : ¬ ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ)) :
+    (v : Geometry.DiskCompetitor g γ) (hγ : ¬ ContMDiff 𝓘(ℝ, ℝ) I ∞ (loopLift γ)) :
     ¬ PlateauDiskDensity (I := I) (Q := Q) g γ :=
   fun h => hγ (contMDiff_loopLift_of_plateauDiskDensity g γ v h)
 
@@ -94,16 +102,16 @@ theorem hasDiskSmoothExtensionDensity_of_subsingleton [Subsingleton Q] [Nonempty
     HasDiskSmoothExtensionDensity (I := I) (Q := Q) g γ := by
   intro v
   let q : Q := Classical.arbitrary Q
-  refine ⟨fun _ => ContinuousMap.const Disk q, fun _ => fun _ => q, ?_, ?_⟩
+  refine ⟨fun _ => ContinuousMap.const closedDisk q, fun _ => fun _ => q, ?_, ?_⟩
   · intro j
     exact ⟨⟨fun z => Subsingleton.elim _ _, Set.univ, isOpen_univ, subset_univ _,
       contMDiffOn_const⟩, fun θ => Subsingleton.elim _ _⟩
-  · have hv : diskArea g v.1.map = 0 := by
-      have hmap : ⇑v.1.map = fun _ : Disk => q := funext fun z => Subsingleton.elim _ _
-      rw [hmap, diskArea_const]
-    have hw : diskArea g (⇑(ContinuousMap.const Disk q)) = 0 := by
-      have hmap : ⇑(ContinuousMap.const Disk q) = fun _ : Disk => q := rfl
-      rw [hmap, diskArea_const]
+  · have hv : Geometry.riemannianDiskArea g v.1.map = 0 := by
+      have hmap : ⇑v.1.map = fun _ : closedDisk => q := funext fun z => Subsingleton.elim _ _
+      rw [hmap, Geometry.riemannianDiskArea_const]
+    have hw : Geometry.riemannianDiskArea g (⇑(ContinuousMap.const closedDisk q)) = 0 := by
+      have hmap : ⇑(ContinuousMap.const closedDisk q) = fun _ : closedDisk => q := rfl
+      rw [hmap, Geometry.riemannianDiskArea_const]
     simpa only [hw, hv] using
       (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0))
 
@@ -234,16 +242,16 @@ def chordLengthLoop : DifferentialGeometry.Topology.freeLoop ℝ :=
     continuous_norm.comp
       ((continuous_subtype_val.comp AddCircle.continuous_toCircle).sub continuous_const)⟩
 
-def chordLengthDiskMap : C(Disk, ℝ) :=
-  ⟨fun z : Disk => ‖(z : ℂ) - 1‖,
+def chordLengthDiskMap : C(closedDisk, ℝ) :=
+  ⟨fun z : closedDisk => ‖(z : ℂ) - 1‖,
     continuous_norm.comp (continuous_subtype_val.sub continuous_const)⟩
 
 theorem chordLengthDiskMap_lipschitz :
-    ∃ L : ℝ≥0, ∀ z w : Disk,
-      riemannianEDistOf (Geometry.standardEuclideanMetric ℝ) (chordLengthDiskMap z)
+    ∃ L : ℝ≥0, ∀ z w : closedDisk,
+      riemannianEDistOf (DifferentialGeometry.euclideanMetric (E := ℝ)) (chordLengthDiskMap z)
         (chordLengthDiskMap w) ≤ (L : ℝ≥0∞) * edist z w := by
   refine ⟨1, fun z w => ?_⟩
-  rw [Geometry.riemannianEDistOf_standardEuclideanMetric, ENNReal.coe_one, one_mul, edist_dist,
+  rw [DifferentialGeometry.riemannianEDistOf_euclideanMetric, ENNReal.coe_one, one_mul, edist_dist,
     edist_dist, Real.dist_eq, Subtype.dist_eq, dist_eq_norm]
   refine ENNReal.ofReal_le_ofReal ?_
   calc |‖(z : ℂ) - 1‖ - ‖(w : ℂ) - 1‖| ≤ ‖((z : ℂ) - 1) - ((w : ℂ) - 1)‖ :=
@@ -251,7 +259,7 @@ theorem chordLengthDiskMap_lipschitz :
     _ = ‖(z : ℂ) - (w : ℂ)‖ := by ring_nf
 
 def chordLengthDiskCompetitor :
-    DiskCompetitor (Geometry.standardEuclideanMetric ℝ) chordLengthLoop :=
+    Geometry.DiskCompetitor (DifferentialGeometry.euclideanMetric (E := ℝ)) chordLengthLoop :=
   ⟨⟨chordLengthDiskMap, chordLengthDiskMap_lipschitz⟩, fun _ => rfl⟩
 
 private theorem loopLift_chordLengthLoop :
@@ -278,14 +286,14 @@ theorem not_contMDiff_loopLift_chordLengthLoop :
 
 theorem not_hasDiskSmoothExtensionDensity_chordLengthLoop :
     ¬ HasDiskSmoothExtensionDensity (I := 𝓘(ℝ, ℝ)) (Q := ℝ)
-      (Geometry.standardEuclideanMetric ℝ) chordLengthLoop :=
-  not_hasDiskSmoothExtensionDensity_of_not_contMDiff (Geometry.standardEuclideanMetric ℝ)
+      (DifferentialGeometry.euclideanMetric (E := ℝ)) chordLengthLoop :=
+  not_hasDiskSmoothExtensionDensity_of_not_contMDiff (DifferentialGeometry.euclideanMetric (E := ℝ))
     chordLengthLoop chordLengthDiskCompetitor not_contMDiff_loopLift_chordLengthLoop
 
 theorem not_plateauDiskDensity_chordLengthLoop :
     ¬ PlateauDiskDensity (I := 𝓘(ℝ, ℝ)) (Q := ℝ)
-      (Geometry.standardEuclideanMetric ℝ) chordLengthLoop :=
-  not_plateauDiskDensity_of_not_contMDiff (Geometry.standardEuclideanMetric ℝ) chordLengthLoop
+      (DifferentialGeometry.euclideanMetric (E := ℝ)) chordLengthLoop :=
+  not_plateauDiskDensity_of_not_contMDiff (DifferentialGeometry.euclideanMetric (E := ℝ)) chordLengthLoop
     chordLengthDiskCompetitor not_contMDiff_loopLift_chordLengthLoop
 
 end EuclideanLine

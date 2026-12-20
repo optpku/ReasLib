@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.RepresentationTheory.Weil.DualPair.PairSplitting
 
 set_option autoImplicit false
@@ -143,7 +148,7 @@ lemma Space.theta_vacElem_eq_prod_lineTheta {g} (h : ∀ γ ∈ (signedSpace E s
   using! (V.mem_ratVectors_iff.1 <| h _ <| exists_mapsTo_ratVectors.choose_spec _ ⟨Pi.single · 1,
   rfl⟩)))).elim fun γ ↦ by erw [← theta_omega_ratEmbed γ⁻¹, theta_eq_rawTheta, rawTheta,
   dite_eq_left exists_mapsTo_ratVectors, ← exists_isThetaFunctional_signedSpace.choose_spec.2,
-  ContinuousLinearMap.comp_apply, rep_apply_apply, rep_apply_apply]; aesop
+  ContinuousLinearMap.comp_apply, MonoidHom.apply_apply_eq_mul, MonoidHom.apply_apply_eq_mul]; aesop
 
 lemma Space.vacElem_apply_eq_prod_lineTheta (h : ∀ y, V.vecAtPoint y =
   (signedSpace E s).vecAtPoint y) x : V.vacElem x = ∏ i,

@@ -1,3 +1,7 @@
+/-
+Source: https://github.com/openai/math
+-/
+
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/ClockedFieldBalls.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.ClockedExpressions
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.LogarithmName
@@ -12,15 +16,6 @@ noncomputable section
 namespace ForcedComputation
 open ShearFlows Filter
 open scoped Topology
-
-theorem QBall.converges_of_contains {b : ℕ → QBall} {x : ℝ}
-    (hb : ∀ n, (b n).Contains x)
-    (hr : Tendsto (fun n => ((b n).radius : ℝ)) atTop (𝓝 0)) : QBall.Converges b x := by
-  refine ⟨?_, hr⟩
-  apply tendsto_iff_dist_tendsto_zero.mpr
-  apply squeeze_zero (fun n => dist_nonneg)
-    (fun n => ?_) hr
-  simpa only [QBall.Contains, Real.dist_eq, abs_sub_comm] using hb n
 
 namespace ClockedExpr
 
@@ -40,7 +35,7 @@ theorem dyadic_tendsto : Tendsto (fun n => (dyadic n : ℝ)) atTop (𝓝 0) := b
   simpa only [dyadic_cast] using errorTolerance_tendsto
 
 def fieldBall (q : ProfileExpr) (e : FieldExpr) (he : e.Valid)
-    (y : RationalSpaceTime) (n : ℕ) : QBall :=
+    (y : RationalSpaceTime) (n : ℕ) : RatBall :=
   let b := q.enclose y.1 n
   let c := fieldVector e
   let v := c.evaluateRational (fieldVector_valid he) [] (b.center, y.2) (dyadic n) (dyadic_pos n)
@@ -57,14 +52,14 @@ theorem fieldBall_contains (q : ProfileExpr) {e : FieldExpr} (he : e.Valid)
   have heval : |e.val (rationalPoint z) - (v 0 : ℝ)| ≤ (dyadic n : ℝ) := by
     exact (norm_le_pi_norm
       (mixedDerivative c.val [] (rationalPoint z) - rationalVector v) 0).trans houter
-  have hclock := q.enclose_contains y.1 n
+  have hclock := (q.enclose_approximates y.1).contains n
   have hdist : ‖clockedPoint q (rationalPoint y) - rationalPoint z‖ ≤ (b.radius : ℝ) := by
     apply norm_prod_le_iff.mpr
     constructor
     · exact hclock
     · change ‖(fun j => (y.2 j : ℝ)) - (fun j => (y.2 j : ℝ))‖ ≤ (b.radius : ℝ)
       rw [sub_self, norm_zero]
-      exact_mod_cast QBall.radius_nonneg hclock
+      exact_mod_cast RatBall.Contains.radius_nonneg hclock
   have hspace := c.lipschitz_bound (fieldVector_valid he) []
     (clockedPoint q (rationalPoint y)) (rationalPoint z)
   have hval : |e.val (clockedPoint q (rationalPoint y)) - e.val (rationalPoint z)| ≤
@@ -83,11 +78,11 @@ theorem fieldBall_contains (q : ProfileExpr) {e : FieldExpr} (he : e.Valid)
       push_cast
       ring
 
-theorem fieldBall_converges (q : ProfileExpr) {e : FieldExpr} (he : e.Valid)
+theorem fieldBall_approximates (q : ProfileExpr) {e : FieldExpr} (he : e.Valid)
     (y : RationalSpaceTime) :
-    QBall.Converges (fieldBall q e he y) (e.val (clockedPoint q (rationalPoint y))) := by
-  apply QBall.converges_of_contains (fieldBall_contains q he y)
-  have hr := (q.enclose_converges y.1).2
+    RatBall.Approximates (fieldBall q e he y) (e.val (clockedPoint q (rationalPoint y))) := by
+  refine ⟨fieldBall_contains q he y, ?_⟩
+  have hr := (q.enclose_approximates y.1).radius
   have h := dyadic_tendsto.add (hr.const_mul ((fieldVector e).modulusBound [] : ℝ))
   simpa only [fieldBall, Rat.cast_add, Rat.cast_mul, Rat.cast_natCast, mul_zero, add_zero] using h
 

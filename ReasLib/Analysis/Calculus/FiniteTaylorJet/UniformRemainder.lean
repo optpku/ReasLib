@@ -1,4 +1,9 @@
 /-
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -81,14 +86,9 @@ lemma compactContDiffAtTube {m : ℕ} {g : Y × X → Z} {x : X} {K : Set Y}
     ∃ δ > 0, ∀ y ∈ K, ∀ h : X, ‖h‖ < δ → ContDiffAt ℝ m g (y, x + h) := by
   exact hK.exists_pos_forall_contDiffAt hg
 
-omit [NormedSpace ℝ Y] [NormedSpace ℝ X] [NormedSpace ℝ Z] in
-/-- A function continuous along a compact fiber varies uniformly little in
-the second coordinate on one common norm ball. -/
-lemma compactValueOscillation {g : Y × X → Z} {x : X} {K : Set Y}
-    (hK : IsCompact K) (hg : ∀ y ∈ K, ContinuousAt g (y, x))
-    {c : ℝ} (hc : 0 < c) :
-    ∃ δ > 0, ∀ y ∈ K, ∀ h : X, ‖h‖ < δ → ‖g (y, x + h) - g (y, x)‖ < c := by
-  exact hK.exists_pos_forall_norm_sub_lt hg hc
+/-- A continuous family on a compact parameter set admits one common radius
+for the prescribed oscillation in the increment variable. -/
+alias compactValueOscillation := IsCompact.exists_pos_forall_norm_sub_lt
 
 /-- On a compact fiber, the top iterated derivative has one common radius on
 which its variation in the second coordinate is uniformly small. -/

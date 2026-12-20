@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
@@ -11,42 +17,20 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-theorem contDiff_det {𝕜 R : Type*} [NontriviallyNormedField 𝕜]
-    [NormedCommRing R] [NormedAlgebra 𝕜 R] {n : ℕ∞ω} :
-    ContDiff 𝕜 n (det : Matrix ι ι R → R) := by
-  change ContDiff 𝕜 n (fun A : Matrix ι ι R => A.det)
-  simp_rw [det_apply']
-  refine ContDiff.sum fun σ _ => ?_
-  exact contDiff_const.mul (contDiff_prod fun i _ =>
-    contDiff_pi.mp (contDiff_pi.mp contDiff_id (σ i)) i)
-
 theorem fderiv_det_apply (A B : Matrix ι ι ℝ) :
     fderiv ℝ det A B = trace (adjugate A * B) := by
-  have hline : HasDerivAt (fun t : ℝ => A + t • B) B 0 := by
-    exact (((hasDerivAt_id (0 : ℝ)).smul_const B).const_add A).congr_deriv (one_smul ℝ B)
-  have hchain := (contDiff_det (𝕜 := ℝ) (n := 1)).differentiable (by simp) A
-    |>.hasFDerivAt.comp_hasDerivAt_of_eq 0 hline (by simp)
-  have hdet := DifferentialGeometry.Integral.Measure.hasDerivAt_det_eq_trace_adjugate_mul
-    (fun t : ℝ => A + t • B) B 0
-    (fun i j => hasDerivAt_pi.mp (hasDerivAt_pi.mp hline i) j)
-  exact (hchain.unique hdet).trans
-    (congrArg (fun C : Matrix ι ι ℝ => trace (adjugate C * B))
-      (show A + (0 : ℝ) • B = A by simp))
+  exact fderiv_det_apply_eq_trace ℝ A B
 
 theorem fderiv_sqrt_det_apply (A B : Matrix ι ι ℝ) (hpos : 0 < A.det) :
     fderiv ℝ (fun C : Matrix ι ι ℝ => Real.sqrt C.det) A B =
       (1 / 2) * trace (A⁻¹ * B) * Real.sqrt A.det := by
-  have hline : HasDerivAt (fun t : ℝ => A + t • B) B 0 := by
-    exact (((hasDerivAt_id (0 : ℝ)).smul_const B).const_add A).congr_deriv (one_smul ℝ B)
-  have houter := (contDiff_det (𝕜 := ℝ) (n := 1)).contDiffAt.sqrt hpos.ne'
-  have hchain := houter.differentiableAt (by simp)
-    |>.hasFDerivAt.comp_hasDerivAt_of_eq 0 hline (by simp)
-  have hdet := DifferentialGeometry.Integral.Measure.hasDerivAt_sqrt_det_eq_half_trace_inv_mul
-    (fun t : ℝ => A + t • B) B 0
-    (fun i j => hasDerivAt_pi.mp (hasDerivAt_pi.mp hline i) j) (by simpa using hpos)
-  exact (hchain.unique hdet).trans
-    (congrArg (fun C : Matrix ι ι ℝ => (1 / 2) * trace (C⁻¹ * B) * Real.sqrt C.det)
-      (show A + (0 : ℝ) • B = A by simp))
+  have hd := (contDiff_det (𝕜 := ℝ) (n := 1)).differentiable (by simp) A
+  refine (congrArg (fun L : Matrix ι ι ℝ →L[ℝ] ℝ => L B) (hd.hasFDerivAt.sqrt hpos.ne').fderiv).trans ?_
+  change 1 / (2 * Real.sqrt A.det) * fderiv ℝ det A B = _
+  rw [fderiv_det_apply, adjugate_eq_det_smul_inv hpos.ne'.isUnit, smul_mul, trace_smul, smul_eq_mul]
+  have hne := Real.sqrt_ne_zero'.mpr hpos
+  field_simp
+  rw [Real.sq_sqrt hpos.le]
 
 theorem iteratedDeriv_two_sqrt_det_of_deriv_eq_zero
     {G : ℝ → Matrix ι ι ℝ} {t : ℝ} (hG : ContDiffAt ℝ 2 G t)

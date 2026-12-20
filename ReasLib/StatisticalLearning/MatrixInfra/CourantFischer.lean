@@ -2,9 +2,12 @@
 Copyright (c) 2026 Yuanhe Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
+Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
-import ReasLib.StatisticalLearning.MatrixInfra.Basic
-import ReasLib.Analysis.InnerProductSpace.Rayleigh
+import ReasLib.Analysis.Matrix.SingularValues
+import ReasLib.Analysis.Matrix.Spectrum
+import ReasLib.Analysis.InnerProductSpace.OrthogonalProjection
+import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
 import ReasLib.LinearAlgebra.FiniteDimensional.Submodule
 
 /-!
@@ -827,32 +830,7 @@ theorem eigenvalues_last_eq_iInf_rayleighQuotient {n : ℕ} [Nontrivial E]
     (hT : T.IsSymmetric) (hn : Module.finrank 𝕜 E = n + 1) :
     hT.eigenvalues hn (Fin.last n) =
       ⨅ x : { x : E // x ≠ 0 }, LinearMap.rayleighQuotient T x := by
-  have hle_left :
-      hT.eigenvalues hn (Fin.last n) ≤
-        ⨅ x : { x : E // x ≠ 0 }, LinearMap.rayleighQuotient T x := by
-    have hinf :
-        Module.End.HasEigenvalue T
-          (⨅ x : { x : E // x ≠ 0 }, LinearMap.rayleighQuotient T x : ℝ) := by
-      simpa [LinearMap.rayleighQuotient] using hT.hasEigenvalue_iInf_of_finiteDimensional
-    obtain ⟨i, hi⟩ := hT.exists_eigenvalues_eq hn hinf
-    have hiℝ :
-        hT.eigenvalues hn i =
-          (⨅ x : { x : E // x ≠ 0 }, LinearMap.rayleighQuotient T x) :=
-      RCLike.ofReal_injective hi
-    exact (hT.eigenvalues_antitone hn (Fin.le_last i)).trans_eq hiℝ
-  have hle_right :
-      (⨅ x : { x : E // x ≠ 0 }, LinearMap.rayleighQuotient T x) ≤
-        hT.eigenvalues hn (Fin.last n) := by
-    calc
-      (⨅ x : { x : E // x ≠ 0 }, LinearMap.rayleighQuotient T x) ≤
-          LinearMap.rayleighQuotient T (hT.eigenvectorBasis hn (Fin.last n)) := by
-        have hx : hT.eigenvectorBasis hn (Fin.last n) ≠ 0 := by
-          simpa using (hT.eigenvectorBasis hn).toBasis.ne_zero (Fin.last n)
-        exact ciInf_le (bddBelow_range_rayleighQuotient T)
-          ⟨hT.eigenvectorBasis hn (Fin.last n), hx⟩
-      _ = hT.eigenvalues hn (Fin.last n) := by
-        rw [hT.rayleighQuotient_eigenvectorBasis hn (Fin.last n)]
-  exact le_antisymm hle_left hle_right
+  exact (hT.rayleighInf_eq_last (T := T.toContinuousLinearMap) hn).symm
 
 /-- The largest eigenvalue is the Rayleigh min–max value over full-dimensional subspaces. -/
 theorem eigenvalues_zero_eq_courantFischerMinMax_finrank {n : ℕ} [Nontrivial E]

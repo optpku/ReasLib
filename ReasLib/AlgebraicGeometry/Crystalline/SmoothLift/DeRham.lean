@@ -2,13 +2,20 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 -/
 
 module
-public import ReasLib.AlgebraicGeometry.Crystalline.SmoothLift.Object
+public import ReasLib.AlgebraicGeometry.Crystalline.SmoothLift.DividedPowers
 public import ReasLib.AlgebraicGeometry.Scheme.Module.DeRham.Terms
 public import ReasLib.AlgebraicGeometry.Scheme.Module.AffineSections
-public import ReasLib.AlgebraicGeometry.Crystalline.SmoothLift.Differentials
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Differentials.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Sheaf.AffineBasis
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import ReasLib.AlgebraicGeometry.Crystalline.Connection.Affine
@@ -68,7 +75,7 @@ end AlgebraicGeometry.Scheme.Crystalline.SmoothLift.Affine
 @[expose] public section
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry.Scheme.Crystalline
-open CrystallineModuleSheaf CrystallineCoefficients
+open CrystallineModuleSheaf
 namespace AlgebraicGeometry.Scheme.Crystalline.SmoothLift
 
 variable {p : ℕ} [Fact p.Prime] {A : Type u} [CommRing A]

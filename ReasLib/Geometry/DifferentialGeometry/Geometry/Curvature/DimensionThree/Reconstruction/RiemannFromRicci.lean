@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Components.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Components.Lowering
@@ -27,7 +33,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {x : M}
 
-
 def OrthonormalBasisAt
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x)) : Prop :=
@@ -39,54 +44,10 @@ def standardRmCompAt
     (i j k l : Fin 3) : Real :=
   rm04CompAt (I := I) basis Rm04 i j k l
 
-
 def RicciSymAt
     (Ric : Tensor02At (I := I) (M := M) x) : Prop :=
   forall X Y : TangentSpace I x,
     Ric (vec2 X Y) = Ric (vec2 Y X)
-
-private theorem sum_fin_two_fun {Idx : Type*} [Fintype Idx]
-    {α : Type*} [AddCommMonoid α]
-    (F : (Fin 2 -> Idx) -> α) :
-    (∑ I0 : Fin 2 -> Idx, F I0) =
-      ∑ i : Idx, ∑ j : Idx, F (fun a : Fin 2 => if a = 0 then i else j) := by
-  classical
-  rw [Fintype.sum_equiv (finTwoArrowEquiv Idx) F
-    (fun p : Idx × Idx => F (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
-  · rw [Fintype.sum_prod_type]
-  · intro I0
-    congr
-    funext a
-    fin_cases a <;> simp [finTwoArrowEquiv]
-
-private def fin4SlotsEquiv :
-    (Fin 4 -> Fin 3) ≃ (((Fin 3 × Fin 3) × Fin 3) × Fin 3) where
-  toFun f := (((f 0, f 1), f 2), f 3)
-  invFun p := slots4 p.1.1.1 p.1.1.2 p.1.2 p.2
-  left_inv f := by
-    funext a
-    fin_cases a <;> simp [slots4]
-  right_inv p := by
-    rcases p with ⟨⟨⟨i, j⟩, k⟩, l⟩
-    simp [slots4]
-
-private theorem sum_fin_four_fun {α : Type*} [AddCommMonoid α]
-    (F : (Fin 4 -> Fin 3) -> α) :
-    (∑ I0 : Fin 4 -> Fin 3, F I0) =
-      ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
-        F (slots4 i j k l) := by
-  classical
-  rw [Fintype.sum_equiv fin4SlotsEquiv F
-    (fun p : (((Fin 3 × Fin 3) × Fin 3) × Fin 3) =>
-      F (slots4 p.1.1.1 p.1.1.2 p.1.2 p.2))]
-  · repeat rw [Fintype.sum_prod_type]
-  · intro I0
-    have hslot :
-        slots4 (fin4SlotsEquiv I0).1.1.1 (fin4SlotsEquiv I0).1.1.2
-            (fin4SlotsEquiv I0).1.2 (fin4SlotsEquiv I0).2 = I0 := by
-      change fin4SlotsEquiv.symm (fin4SlotsEquiv I0) = I0
-      exact fin4SlotsEquiv.left_inv I0
-    rw [hslot]
 
 omit [FiniteDimensional ℝ E] in
 theorem inner_eq_sum_repr3
@@ -96,59 +57,7 @@ theorem inner_eq_sum_repr3
     (X Y : TangentSpace I x) :
     g.inner x X Y =
       ∑ i : Fin 3, basis.repr X i * basis.repr Y i := by
-  calc
-    g.inner x X Y =
-        tangentFlatLinear (I := I) g x
-          (∑ i : Fin 3, basis.repr X i • basis i) Y := by
-          rw [basis.sum_repr X]
-          rfl
-    _ = ∑ i : Fin 3, ∑ j : Fin 3,
-        basis.repr X i * basis.repr Y j * g.inner x (basis i) (basis j) := by
-          rw [map_sum]
-          simp only [LinearMap.coe_sum, Finset.sum_apply]
-          apply Finset.sum_congr rfl
-          intro i _hi
-          rw [map_smul]
-          change (basis.repr X i) *
-              g.inner x (basis i) Y =
-            ∑ j : Fin 3,
-              basis.repr X i * basis.repr Y j *
-                g.inner x (basis i) (basis j)
-          rw [show Y = ∑ j : Fin 3, basis.repr Y j • basis j by
-            rw [basis.sum_repr Y]]
-          rw [map_sum]
-          rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro j _hj
-          simp [map_smul, smul_eq_mul, mul_assoc]
-    _ = ∑ i : Fin 3, basis.repr X i * basis.repr Y i := by
-          have h00 := horth 0 0
-          have h01 := horth 0 1
-          have h02 := horth 0 2
-          have h10 := horth 1 0
-          have h11 := horth 1 1
-          have h12 := horth 1 2
-          have h20 := horth 2 0
-          have h21 := horth 2 1
-          have h22 := horth 2 2
-          simp [Fin.sum_univ_three, delta3, h00, h01, h02, h10, h11, h12, h20, h21, h22]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem vec2_update_zero {x : M}
-    (X Y X' : TangentSpace I x) :
-    Function.update (vec2 (I := I) X Y) (0 : Fin 2) X' =
-      vec2 (I := I) X' Y := by
-  funext a
-  fin_cases a <;> simp [DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem vec2_update_one {x : M}
-    (X Y Y' : TangentSpace I x) :
-    Function.update (vec2 (I := I) X Y) (1 : Fin 2) Y' =
-      vec2 (I := I) X Y' := by
-  funext a
-  fin_cases a <;> simp [DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
-
+  exact metric_inner_eq_sum_repr_of_orthonormal g basis horth X Y
 
 omit [FiniteDimensional ℝ E] in
 theorem ricciSym_of_basis
@@ -163,156 +72,16 @@ theorem ricciSym_of_basis
   classical
   let : Fintype Idx := Fintype.ofFinite Idx
   intro X Y
-  let cx : Idx -> Real := fun i => basis.repr X i
-  let cy : Idx -> Real := fun i => basis.repr Y i
-  have hX : X = ∑ i : Idx, cx i • basis i := by
-    simp [cx]
-  have hY : Y = ∑ i : Idx, cy i • basis i := by
-    simp [cy]
-  have hXY :
-      Ric (vec2 (I := I) X Y) =
-        ∑ r : Fin 2 -> Idx,
-          Ric (fun a : Fin 2 =>
-            (if a = 0 then cx (r a) else cy (r a)) • basis (r a)) := by
-    rw [hX, hY]
-    have hsum :
-        Ric (fun a : Fin 2 =>
-            ∑ j : Idx,
-              (if a = 0 then cx j else cy j) • basis j) =
-          ∑ r : Fin 2 -> Idx,
-            Ric (fun a : Fin 2 =>
-              (if a = 0 then cx (r a) else cy (r a)) • basis (r a)) := by
-      change (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Ric)
-          (fun a : Fin 2 => ∑ j : Idx,
-            (if a = 0 then cx j else cy j) • basis j) =
-        ∑ r : Fin 2 → Idx, (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Ric)
-          (fun a : Fin 2 =>
-            (if a = 0 then cx (r a) else cy (r a)) • basis (r a))
-      exact ContinuousMultilinearMap.map_sum
-        (f := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Ric)
-        (g := fun a j => (if a = 0 then cx j else cy j) • basis j)
-    change Ric (fun a : Fin 2 =>
-      if a = 0 then ∑ i : Idx, cx i • basis i else ∑ i : Idx, cy i • basis i) = _
-    have hfun :
-        (fun a : Fin 2 => ∑ j : Idx,
-          (if a = 0 then cx j else cy j) • basis j) =
-        (fun a : Fin 2 =>
-          if a = 0 then ∑ i : Idx, cx i • basis i else ∑ i : Idx, cy i • basis i) := by
-      funext a
-      fin_cases a <;> simp
-    rw [← hfun]
-    exact hsum
-  have hYX :
-      Ric (vec2 (I := I) Y X) =
-        ∑ r : Fin 2 -> Idx,
-          Ric (fun a : Fin 2 =>
-            (if a = 0 then cy (r a) else cx (r a)) • basis (r a)) := by
-    rw [hX, hY]
-    have hsum :
-        Ric (fun a : Fin 2 =>
-            ∑ j : Idx,
-              (if a = 0 then cy j else cx j) • basis j) =
-          ∑ r : Fin 2 -> Idx,
-            Ric (fun a : Fin 2 =>
-              (if a = 0 then cy (r a) else cx (r a)) • basis (r a)) := by
-      change (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Ric)
-          (fun a : Fin 2 => ∑ j : Idx,
-            (if a = 0 then cy j else cx j) • basis j) =
-        ∑ r : Fin 2 → Idx, (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Ric)
-          (fun a : Fin 2 =>
-            (if a = 0 then cy (r a) else cx (r a)) • basis (r a))
-      exact ContinuousMultilinearMap.map_sum
-        (f := tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x Ric)
-        (g := fun a j => (if a = 0 then cy j else cx j) • basis j)
-    change Ric (fun a : Fin 2 =>
-      if a = 0 then ∑ i : Idx, cy i • basis i else ∑ i : Idx, cx i • basis i) = _
-    have hfun :
-        (fun a : Fin 2 => ∑ j : Idx,
-          (if a = 0 then cy j else cx j) • basis j) =
-        (fun a : Fin 2 =>
-          if a = 0 then ∑ i : Idx, cy i • basis i else ∑ i : Idx, cx i • basis i) := by
-      funext a
-      fin_cases a <;> simp
-    rw [← hfun]
-    exact hsum
-  rw [hXY, hYX]
-  rw [sum_fin_two_fun, sum_fin_two_fun]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  refine Finset.sum_congr rfl fun j _ => ?_
-  have hleft :
-      (fun a : Fin 2 =>
-        (if a = 0
-          then cx ((fun a : Fin 2 => if a = 0 then j else i) a)
-          else cy ((fun a : Fin 2 => if a = 0 then j else i) a)) •
-            basis ((fun a : Fin 2 => if a = 0 then j else i) a)) =
-        vec2 (I := I) (cx j • basis j) (cy i • basis i) := by
-    funext a
-    fin_cases a <;> simp [vec2, DifferentialGeometry.Geometry.Curvature.vec2]
-  have hright :
-      (fun a : Fin 2 =>
-        (if a = 0
-          then cy ((fun a : Fin 2 => if a = 0 then i else j) a)
-          else cx ((fun a : Fin 2 => if a = 0 then i else j) a)) •
-            basis ((fun a : Fin 2 => if a = 0 then i else j) a)) =
-        vec2 (I := I) (cy i • basis i) (cx j • basis j) := by
-    funext a
-    fin_cases a <;> simp [vec2, DifferentialGeometry.Geometry.Curvature.vec2]
-  rw [hleft, hright]
-  have hL :
-      Ric (vec2 (I := I) (cx j • basis j) (cy i • basis i)) =
-        (cx j) * (cy i) *
-          Ric (vec2 (I := I) (basis j) (basis i)) := by
-    have h0 := Ric.map_update_smul
-      (vec2 (I := I) (basis j) (cy i • basis i))
-      (0 : Fin 2) (cx j) (basis j)
-    have h1 := Ric.map_update_smul
-      (vec2 (I := I) (basis j) (basis i))
-      (1 : Fin 2) (cy i) (basis i)
-    calc
-      Ric (vec2 (I := I) (cx j • basis j) (cy i • basis i))
-          = (cx j) *
-              Ric (vec2 (I := I) (basis j) (cy i • basis i)) := by
-              simpa only [vec2, DifferentialGeometry.Geometry.Curvature.vec2, vec2_update_zero,
-                smul_eq_mul] using h0
-      _ = (cx j) * ((cy i) *
-              Ric (vec2 (I := I) (basis j) (basis i))) := by
-              congr 1
-              simpa only [vec2, DifferentialGeometry.Geometry.Curvature.vec2, vec2_update_one,
-                smul_eq_mul] using h1
-      _ = (cx j) * (cy i) *
-              Ric (vec2 (I := I) (basis j) (basis i)) := by ring
-  have hR :
-      Ric (vec2 (I := I) (cy i • basis i) (cx j • basis j)) =
-        (cy i) * (cx j) *
-          Ric (vec2 (I := I) (basis i) (basis j)) := by
-    have h0 := Ric.map_update_smul
-      (vec2 (I := I) (basis i) (cx j • basis j))
-      (0 : Fin 2) (cy i) (basis i)
-    have h1 := Ric.map_update_smul
-      (vec2 (I := I) (basis i) (basis j))
-      (1 : Fin 2) (cx j) (basis j)
-    calc
-      Ric (vec2 (I := I) (cy i • basis i) (cx j • basis j))
-          = (cy i) *
-              Ric (vec2 (I := I) (basis i) (cx j • basis j)) := by
-              simpa only [vec2, DifferentialGeometry.Geometry.Curvature.vec2, vec2_update_zero,
-                smul_eq_mul] using h0
-      _ = (cy i) * ((cx j) *
-              Ric (vec2 (I := I) (basis i) (basis j))) := by
-              congr 1
-              simpa only [vec2, DifferentialGeometry.Geometry.Curvature.vec2, vec2_update_one,
-                smul_eq_mul] using h1
-      _ = (cy i) * (cx j) *
-              Ric (vec2 (I := I) (basis i) (basis j)) := by ring
-  rw [hL, hR, hsym j i]
+  let : FiniteDimensional ℝ E := Module.Finite.of_basis basis
+  rw [tensor02_apply_eq_coordinate_sum (I := I) basis Ric X Y,
+    tensor02_apply_eq_coordinate_sum (I := I) basis Ric Y X, Finset.sum_comm]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [hsym]
   ring
-
 
 def RicciNonnegAt
     (Ric : Tensor02At (I := I) (M := M) x) : Prop :=
   forall X : TangentSpace I x, 0 <= Ric (vec2 X X)
-
 
 def ricciCovAt
     (Ric : Tensor02At (I := I) (M := M) x)
@@ -389,7 +158,6 @@ private theorem ricciCovAt_smul
     funext i
     fin_cases i <;> simp [m, DifferentialGeometry.Geometry.Curvature.vec2, Function.update]
   simpa [ricciCovAt, hleft, hX] using hmap
-
 
 def ricciEndAt
     (g : SmoothRiemannianMetric I M)
@@ -731,7 +499,7 @@ theorem rm04_einstein3_at
   have hYY := inner_eq_sum_repr3 (I := I) h.orthonormal Y Y
   have hXY := inner_eq_sum_repr3 (I := I) h.orthonormal X Y
   rw [tensor0S_apply_eq_sum (I := I) basis Rm04 (vec4 (I := I) X Y Y X)]
-  rw [sum_fin_four_fun]
+  rw [sum_slots4]
   rw [hXX, hYY, hXY]
   simp_rw [hcompSlots]
   simp [slots4, DifferentialGeometry.Geometry.Curvature.vec4, delta3, Fin.sum_univ_three,
@@ -775,7 +543,6 @@ theorem rm04_firstTrace_einstein3_at
   rw [hRm]
   ring
 
-
 theorem rm04Standard_ein3_at
     {g : SmoothRiemannianMetric I M}
     {Ric : Tensor02At (I := I) (M := M) x}
@@ -795,7 +562,6 @@ theorem rm04Standard_ein3_at
         (g.inner x X X * g.inner x Y Y -
           g.inner x X Y * g.inner x X Y) :=
   rm04_firstTrace_einstein3_at (I := I) horth hcurv hRic hScalar hEin X Y
-
 
 theorem rm04Comp_displayedRiemannFromRicci3D_frame
     {g : SmoothRiemannianMetric I M}
@@ -854,11 +620,10 @@ theorem rm04_kn_gform
         ∑ a : Fin 3, ∑ c : Fin 3,
           ricciCompAt (I := I) basis Ric a c * (basis.repr P a * basis.repr Q c) := by
     intro P Q
-    rw [tensor0S_apply_eq_sum (I := I) basis Ric (vec2 (I := I) P Q), sum_fin_two_fun]
-    refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun c _ => ?_
-    simp [ricciCompAt, slots2, DifferentialGeometry.Geometry.Curvature.vec2,
-      Fin.prod_univ_two, Module.Basis.coord_apply, mul_comm, mul_assoc]
-  rw [tensor0S_apply_eq_sum (I := I) basis Rm04 (vec4 (I := I) X Y Z W), sum_fin_four_fun]
+    rw [tensor02_apply_eq_coordinate_sum (I := I) basis Ric P Q]
+    simp only [ricciCompAt, slots2, component0S_apply, apply_ite, mul_assoc]
+    rfl
+  rw [tensor0S_apply_eq_sum (I := I) basis Rm04 (vec4 (I := I) X Y Z W), sum_slots4]
   simp_rw [hcomp, hg, hric]
   simp [DifferentialGeometry.Geometry.Curvature.vec4, slots4, Fin.prod_univ_four,
     Module.Basis.coord_apply, delta3, Fin.sum_univ_three]

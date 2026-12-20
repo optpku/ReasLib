@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.KernelRadiusFreeBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.SelfLowCap
@@ -8,7 +14,6 @@ open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -279,7 +284,7 @@ private theorem ricciGoodCap (g₀ : SmoothRiemannianMetric I M)
       nlinarith [h1, h2], ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hP0 hP1
   have hLow : HasCapWin (I := I) (M := M) g₀ P
-      (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g₀ g₁ +
+      (ricciConnectionDifferenceQuadraticTerm g₀ g₁ +
         ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g₀ g₁ P) KL :=
     capAdd (I := I) (M := M) g₀ P (hAA g₁ P htie hδ_le hδ0 hδ hP0 hP1)
       (hDA g₁ P htie hδ_le hδ0 hδ hP0 hP1)
@@ -287,7 +292,7 @@ private theorem ricciGoodCap (g₀ : SmoothRiemannianMetric I M)
       (ccSlotSwapField (I := I) (M := M) g₀) SSw :=
     capOfBnd (I := I) (M := M) g₀ P _ hSSw_nn (fun i x => hSSw i x)
   have happ := capApp (I := I) (M := M) g₀ P
-    (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g₀ g₁ + ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g₀ g₁ P)
+    (ricciConnectionDifferenceQuadraticTerm g₀ g₁ + ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g₀ g₁ P)
     (ccSlotSwapField (I := I) (M := M) g₀) hKL_nn hSSw_nn hLow hSw
   exact capSmul (I := I) (M := M) g₀ P (1 / 2 : ℝ)
     (capAdd (I := I) (M := M) g₀ P hLow happ)
@@ -307,7 +312,7 @@ theorem selfLow_jet
         (hδZ : gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ),
-        ‖smoothCcToTensorHs (I := I) (M := M) g ((a : ℝ) + 2) T‖ ≤ R₀ →
+        ‖ccTensorToHs (I := I) (M := M) g 2 ((a : ℝ) + 2) T‖ ≤ R₀ →
         ∀ (i : ℕ) (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
         covariantJetNormSq (I := I) (M := M) g i
             (pathIntegrand (I := I) (M := M) g g T hδg hδZ s) ≤
@@ -372,7 +377,7 @@ theorem selfLow_jet
         ((iteratedCovGrad (I := I) g 0 2 1 P).toSection x) =
         s ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 (2 + 1) x
           ((iteratedCovGrad (I := I) g 0 2 1 T).toSection x) := by
-      rw [hPeq, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
+      rw [hPeq, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul
         (I := I) (M := M) g 0 2 1 s T,
         SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
         DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g 0 (2 + 1) x s _]
@@ -466,7 +471,7 @@ private theorem ricciGoodMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} 
       nlinarith [h1, h2], ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hP0
   have hLow : HasMarkedGridWindow (I := I) (M := M) g₀ P
-      (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g₀ g₁ +
+      (ricciConnectionDifferenceQuadraticTerm g₀ g₁ +
         ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g₀ g₁ P) 2 KL :=
     hasMarkedGridWindow_add (I := I) (M := M) g₀ P (hAA g₁ P htie hδ_le hδ0 hδ)
       (hDA g₁ P htie hδ_le hδ0 hδ hP0)
@@ -474,7 +479,7 @@ private theorem ricciGoodMark (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} 
       (ccSlotSwapField (I := I) (M := M) g₀) 0 SSw :=
     hasMarkedGridWindow_of_pointwise_bound (I := I) (M := M) g₀ P _ hSSw_nn (fun i x => hSSw i x)
   have happ := hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P
-    (ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g₀ g₁ + ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g₀ g₁ P)
+    (ricciConnectionDifferenceQuadraticTerm g₀ g₁ + ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g₀ g₁ P)
     (ccSlotSwapField (I := I) (M := M) g₀) hKL_nn hSSw_nn hLow hSw
   exact hasMarkedGridWindow_smul (I := I) (M := M) g₀ P (1 / 2 : ℝ)
     (hasMarkedGridWindow_add (I := I) (M := M) g₀ P hLow happ)
@@ -611,34 +616,11 @@ theorem lieBackgroundJet
   set P : SmoothCcTensor g 0 2 := convexPerturbation (I := I) g T 0 s with hP_def
   have hPeq : P = s • T := by
     rw [hP_def, convexPerturbation, smul_zero, zero_add]
-  have hs0 : (0 : ℝ) ≤ s := hs.1
-  have hs1 : s ≤ 1 := hs.2
-  have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
-    Icc_subset_metricPerturbationPathDomain (lt_of_le_of_lt hδ_le hδ₀)
-      (lt_of_le_of_lt hδ_le hδ₀) hs
-  have htie : ∀ (y : M) (v w : TangentSpace I y),
-      gm.inner y v w = g.inner y v w + ccTensorBilinSymm (I := I) g P y v w := by
-    intro y v w
-    rw [hgm_def, hP_def]
-    exact metricPerturbationPath_inner_of_mem (I := I) g T 0 hδg hδZ hsmem y v w
-  have hδP : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g P) δ := by
-    intro y v w
-    have hraw := convexPerturbation_gFibreOpBound_abs
-      (I := I) g T 0 hδg hδZ s y v w
-    have heq : |1 - s| * δ + |s| * δ = δ := by
-      rw [abs_of_nonneg (by linarith : 0 ≤ 1 - s), abs_of_nonneg hs0]
-      ring
-    rw [hP_def]
-    rwa [heq] at hraw
-  have hPk : ∀ k : ℕ, ‖iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
-      ‖iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2 := by
-    intro k
-    rw [hPeq, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
-      (I := I) (M := M) g 0 2 k s T, norm_smul,
-      Real.norm_eq_abs, mul_pow, sq_abs]
-    have hsq : s ^ 2 ≤ 1 := by nlinarith
-    nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 k T‖, hsq]
+  obtain ⟨htie, hδP⟩ :=
+    MetricPathCoefficient.radial_metric g T (lt_of_le_of_lt hδ_le hδ₀) hδg hδZ hs
+  rw [← hPeq] at htie hδP
+  have hPk := MetricPathCoefficient.radial_iteratedCovGrad_le T hs
+  rw [← hPeq] at hPk
   have hP0' : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 2 x
       (P.toSection x) ≤ (1 : ℝ) ^ 2 := by
     intro x
@@ -788,34 +770,11 @@ theorem insBackgroundJet
     convexPerturbation (I := I) g T 0 s with hP_def
   have hPeq : P = s • T := by
     rw [hP_def, convexPerturbation, smul_zero, zero_add]
-  have hs0 : (0 : ℝ) ≤ s := hs.1
-  have hs1 : s ≤ 1 := hs.2
-  have hsmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
-    Icc_subset_metricPerturbationPathDomain (lt_of_le_of_lt hδ_le hδ₀)
-      (lt_of_le_of_lt hδ_le hδ₀) hs
-  have htie : ∀ (y : M) (v w : TangentSpace I y),
-      gm.inner y v w = g.inner y v w + ccTensorBilinSymm (I := I) g P y v w := by
-    intro y v w
-    rw [hgm_def, hP_def]
-    exact metricPerturbationPath_inner_of_mem (I := I) g T 0 hδg hδZ hsmem y v w
-  have hδP : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g P) δ := by
-    intro y v w
-    have hraw := convexPerturbation_gFibreOpBound_abs
-      (I := I) g T 0 hδg hδZ s y v w
-    have heq : |1 - s| * δ + |s| * δ = δ := by
-      rw [abs_of_nonneg (by linarith : 0 ≤ 1 - s), abs_of_nonneg hs0]
-      ring
-    rw [hP_def]
-    rwa [heq] at hraw
-  have hPk : ∀ k : ℕ, ‖iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
-      ‖iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2 := by
-    intro k
-    rw [hPeq, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
-      (I := I) (M := M) g 0 2 k s T,
-      norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
-    have hsq : s ^ 2 ≤ 1 := by nlinarith
-    nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 k T‖, hsq]
+  obtain ⟨htie, hδP⟩ :=
+    MetricPathCoefficient.radial_metric g T (lt_of_le_of_lt hδ_le hδ₀) hδg hδZ hs
+  rw [← hPeq] at htie hδP
+  have hPk := MetricPathCoefficient.radial_iteratedCovGrad_le T hs
+  rw [← hPeq] at hPk
   have hP0' : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 2 x
       (P.toSection x) ≤ (1 : ℝ) ^ 2 := by
     intro x
@@ -948,8 +907,6 @@ theorem selfLowJetQBackground
       linarith, ?_⟩
   intro T hT δ hδ0 hδ_le hδg hδZ i s hs
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le h31
-  have hs0 : (0 : ℝ) ≤ s := hs.1
-  have hs1 : s ≤ 1 := hs.2
   have hTsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g 0 2 x
       (T.toSection x) ≤ ((Module.finrank ℝ E : ℝ) * (1 / 3)) ^ 2 := by
     intro x
@@ -972,14 +929,8 @@ theorem selfLowJetQBackground
     intro x
     have h := hPsup x
     rwa [hone] at h
-  have hPk : ∀ k : ℕ, ‖iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤
-      ‖iteratedCovGrad (I := I) g 0 2 k T‖ ^ 2 := by
-    intro k
-    rw [hPeq, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
-      (I := I) (M := M) g 0 2 k s T, norm_smul,
-      Real.norm_eq_abs, mul_pow, sq_abs]
-    have hsq : s ^ 2 ≤ 1 := by nlinarith
-    nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 k T‖, hsq]
+  have hPk := MetricPathCoefficient.radial_iteratedCovGrad_le T hs
+  rw [← hPeq] at hPk
   set H3 : ℝ := ∑ j ∈ Finset.range 3,
     ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2 with hH3_def
   set JS : ℝ := 1 + ∑ j ∈ Finset.range (i + 2),
@@ -1135,26 +1086,20 @@ theorem firstOrderCoefficient_jet_tower_quadratic_background
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le (by norm_num)
   set Λ : ℝ := Kk i * (1 + ∑ j ∈ Finset.range (i + 2),
     ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hΛdef
-  have hsum : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
-      ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 :=
-    Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have hΛ : 0 ≤ Λ := mul_nonneg (hKk_nn i) (by linarith only [hsum])
-  have hsΛ : Real.sqrt Λ ^ 2 = Λ := Real.sq_sqrt hΛ
-  have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
+  have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain δ δ := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
-  have hpath := path_jetL2_le (I := I) (M := M) g 3 2 i
+  have hpath := pathIntegralCoeffField_jetL2_le g 3 2 (Finset.range (i + 1))
     (fun s => ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g g_bg T
       (0 : SmoothCcTensor g 0 2) hδg hδZ s)
-    (metricPerturbationPathDomain (δ := δ) (δ' := δ))
+    (metricPerturbationPathDomain δ δ)
     metricPerturbationPathDomain_isOpen hSI
     (ricciDeTurckRemainderFirstOrderCoefficient_path_joint (I := I) (M := M) g g_bg T
       (0 : SmoothCcTensor g 0 2) hδg hδZ)
-    (fun s hs => by
-      rw [hsΛ, hΛdef]
+    (B := Λ) (fun s hs => by
+      rw [hΛdef]
       simpa only [covariantJetNormSq] using
         hker T hT hδ0 hδ_le hδg hδZ i s hs)
-  rw [hsΛ] at hpath
   have hjet : covariantJetNormSq (I := I) (M := M) g i
       (lowerScaleActionCoefficients (I := I) (M := M) g g_bg T hδ_lt hδg hδZ).firstOrderCoefficient ≤ Λ := by
     rw [firstOrderCoefficient_eq (I := I) (M := M) g g_bg T hδ_lt hδg hδZ]
@@ -1201,7 +1146,7 @@ theorem firstOrderCoefficient_jet_tower_background
         (hδZ : gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ),
-        ‖smoothCcToTensorHs (I := I) (M := M) g ((a : ℝ) + 2) T‖ ≤ R₀ →
+        ‖ccTensorToHs (I := I) (M := M) g 2 ((a : ℝ) + 2) T‖ ≤ R₀ →
         ∀ i : ℕ,
           ‖iteratedCovGrad (I := I) g 3 2 i
               (lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
@@ -1226,7 +1171,7 @@ theorem firstOrderCoefficient_jet_tower
         (hδZ : gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ),
-        ‖smoothCcToTensorHs (I := I) (M := M) g ((a : ℝ) + 2) T‖ ≤ R₀ →
+        ‖ccTensorToHs (I := I) (M := M) g 2 ((a : ℝ) + 2) T‖ ≤ R₀ →
         ∀ i : ℕ,
           ‖iteratedCovGrad (I := I) g 3 2 i
               (lowerScaleActionCoefficients (I := I) (M := M) g g T
@@ -1250,7 +1195,7 @@ theorem zeroOrderCoefficient_jet_tower
         (hδZ : gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ),
-        ‖smoothCcToTensorHs (I := I) (M := M) g ((a : ℝ) + 2) T‖ ≤ R₀ →
+        ‖ccTensorToHs (I := I) (M := M) g 2 ((a : ℝ) + 2) T‖ ≤ R₀ →
         ∀ i : ℕ,
           ‖iteratedCovGrad (I := I) g 2 2 i
               (lowerScaleActionCoefficients (I := I) (M := M) g g T
@@ -1273,21 +1218,18 @@ theorem zeroOrderCoefficient_jet_tower
   have hsum : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
       ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 :=
     Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have hΛ : 0 ≤ Λ := mul_nonneg (hKk_nn i) (by linarith only [hsum])
-  have hsΛ : Real.sqrt Λ ^ 2 = Λ := Real.sq_sqrt hΛ
-  have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
+  have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain δ δ := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
-  have hpath := path_jetL2_le (I := I) (M := M) g 2 2 i
+  have hpath := pathIntegralCoeffField_jetL2_le g 2 2 (Finset.range (i + 1))
     (pathIntegrand (I := I) (M := M) g g T hδg hδZ)
-    (metricPerturbationPathDomain (δ := δ) (δ' := δ))
+    (metricPerturbationPathDomain δ δ)
     metricPerturbationPathDomain_isOpen hSI
     (selfLow_joint (I := I) (M := M) g g T hδg hδZ)
-    (fun s hs => by
-      rw [hsΛ, hΛdef]
+    (B := Λ) (fun s hs => by
+      rw [hΛdef]
       simpa only [covariantJetNormSq] using
         hker T hT hδ0 hδ_le hδg hδZ hball i s hs)
-  rw [hsΛ] at hpath
   have hint : covariantJetNormSq (I := I) (M := M) g i
       (selfLowInt (I := I) (M := M) g g T hδ_lt hδg hδZ) ≤ Λ := by
     simpa only [selfLowInt, covariantJetNormSq] using hpath
@@ -1368,24 +1310,18 @@ theorem zeroOrderCoefficient_jet_tower_quadratic_background
       ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) *
     (1 + ∑ j ∈ Finset.range (i + 2),
       ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hΛdef
-  have hΛ : 0 ≤ Λ := by
-    rw [hΛdef]
-    exact mul_nonneg (add_nonneg (hKk0_nn i) (mul_nonneg (hKk2_nn i) hH3))
-      (by linarith)
-  have hsΛ : Real.sqrt Λ ^ 2 = Λ := Real.sq_sqrt hΛ
-  have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
+  have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain δ δ := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
-  have hpath := path_jetL2_le (I := I) (M := M) g 2 2 i
+  have hpath := pathIntegralCoeffField_jetL2_le g 2 2 (Finset.range (i + 1))
     (pathIntegrand (I := I) (M := M) g g_bg T hδg hδZ)
-    (metricPerturbationPathDomain (δ := δ) (δ' := δ))
+    (metricPerturbationPathDomain δ δ)
     metricPerturbationPathDomain_isOpen hSI
     (selfLow_joint (I := I) (M := M) g g_bg T hδg hδZ)
-    (fun s hs => by
-      rw [hsΛ, hΛdef]
+    (B := Λ) (fun s hs => by
+      rw [hΛdef]
       simpa only [covariantJetNormSq] using
         hker T hT hδ0 hδ_le hδg hδZ i s hs)
-  rw [hsΛ] at hpath
   have hint : covariantJetNormSq (I := I) (M := M) g i
       (selfLowInt (I := I) (M := M) g g_bg T hδ_lt hδg hδZ) ≤ Λ := by
     simpa only [selfLowInt, covariantJetNormSq] using hpath
@@ -1440,7 +1376,7 @@ theorem zeroOrderCoefficient_jet_tower_background
         (hδZ : gFibreOpBound (I := I) (M := M) g
           (ccTensorBilinSymm (I := I) g
             (0 : SmoothCcTensor g 0 2)) δ),
-        ‖smoothCcToTensorHs (I := I) (M := M) g ((a : ℝ) + 2) T‖ ≤ R₀ →
+        ‖ccTensorToHs (I := I) (M := M) g 2 ((a : ℝ) + 2) T‖ ≤ R₀ →
         ∀ i : ℕ,
           ‖iteratedCovGrad (I := I) g 2 2 i
               (lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
@@ -1451,17 +1387,17 @@ theorem zeroOrderCoefficient_jet_tower_background
   obtain ⟨K0, K2, hK0_nn, hK2_nn, hQ⟩ :=
     zeroOrderCoefficient_jet_tower_quadratic_background (I := I) (M := M) hDim g g_bg
   obtain ⟨C, hC_nn, hC⟩ :=
-    exists_iteratedCovGrad_sum_le_smoothCcToTensorHs
-      (I := I) (M := M) g (a + 2)
+    hsJet_le
+      (I := I) (M := M) g 2 (a + 2)
   refine ⟨fun i => K0 i + K2 i * (3 * (C * R₀) ^ 2),
     fun i => add_nonneg (hK0_nn i)
       (mul_nonneg (hK2_nn i) (mul_nonneg (by norm_num) (sq_nonneg _))), ?_⟩
   intro T hT δ hδ0 hδ_le hδg hδZ hball i
   have hsum := hC T
   have hcast :
-      ‖smoothCcToTensorHs (I := I) (M := M) g ((a + 2 : ℕ) : ℝ) T‖ =
-        ‖smoothCcToTensorHs (I := I) (M := M) g ((a : ℝ) + 2) T‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g
+      ‖ccTensorToHs (I := I) (M := M) g 2 ((a + 2 : ℕ) : ℝ) T‖ =
+        ‖ccTensorToHs (I := I) (M := M) g 2 ((a : ℝ) + 2) T‖ :=
+    ccTensorToHs_norm_order_congr (I := I) (M := M) g
       (by push_cast; ring) T
   rw [hcast] at hsum
   have hsumB : ∑ l ∈ Finset.range (a + 2 + 1),

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureFlowBridge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TimeDerivatives.TerminalMixedDerivatives
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MixedCurvatureTimeDerivative
@@ -8,33 +14,6 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped Topology
-
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
-open scoped _root_.DifferentialGeometry.Manifold ContDiff
-
-section TensorSucc
-
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-  [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
-  {D : RealTimeInterval}
-
-omit [SigmaCompactSpace M] in
-theorem mixedCurvatureTensor_succ_apply (S : SolutionOn (I := I3) (M := M) D)
-    (a b : ℕ) (t : ℝ) (x : M) (v : Fin (4 + a) → TangentSpace I3 x) :
-    mixedCurvatureTensor S a (b + 1) t x v =
-      derivWithin (fun s : ℝ => mixedCurvatureTensor S a b s x) D.carrier t v +
-        ∑ j : Fin (4 + a), mixedCurvatureTensor S a b t x
-          (Function.update v j (ricciSharp (I := I3) (S.base.metric t) x (v j))) := by
-  simp only [mixedCurvatureTensor, iteratedMetricTimeDerivWithin_succ, metricTimeDerivWithin,
-    Tensor0SSpace.add_apply, covariantEndomorphismAction0S_apply]
-
-end TensorSucc
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 
 namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -63,8 +42,8 @@ theorem mixedCurvatureJet_norm_eq_of_regular (S : SolutionOn (I := I3) (M := M) 
     (hS : IsSolutionOn S) (J J' : MixedCurvatureJet S) (a b : ℕ) (x : M) {t : ℝ}
     (ht : t ∈ D.regular) :
     J.norm a b t x = J'.norm a b t x :=
-  (mixedCurvatureJet_norm_eq_mixedCurvatureNorm_of_regular S hS J a b x ht).trans
-    (mixedCurvatureJet_norm_eq_mixedCurvatureNorm_of_regular S hS J' a b x ht).symm
+  (mixedCurvatureJet_norm_eq_of_mem S hS J a b x (Or.inl ht)).trans
+    (mixedCurvatureJet_norm_eq_of_mem S hS J' a b x (Or.inl ht)).symm
 
 omit [SigmaCompactSpace M] in
 theorem mixedCurvatureJet_value_succ_leftEndpoint {T : ℝ} (hT : 0 < T)

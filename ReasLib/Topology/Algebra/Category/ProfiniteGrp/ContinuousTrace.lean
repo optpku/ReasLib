@@ -2,13 +2,16 @@
 Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
-public import ReasLib.RepresentationTheory.Continuous.ResidualHomologyLeft
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteCompactInput
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.DerivedInvariants
-public import ReasLib.Algebra.Homology.DerivedCategory.Perfect.Trace
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import ReasLib.Algebra.Homology.CochainComplex.FiniteProjective.Trace
+public import ReasLib.Algebra.Homology.DerivedCategory.Perfect
 public import ReasLib.Topology.Algebra.Category.ProfiniteGrp.DegreeExtension
 
 /-!

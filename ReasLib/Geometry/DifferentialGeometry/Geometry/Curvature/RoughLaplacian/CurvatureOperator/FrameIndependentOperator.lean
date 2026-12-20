@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.CurvatureOperator.FrozenOperator
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -309,7 +315,7 @@ private lemma pureRGenuineEndoFib_local
 
 omit [SigmaCompactSpace M] in
 private theorem pureRGenuineDiffOp_isOrderZeroCurvFactor (g : SmoothRiemannianMetric I M) :
-    IsPointwiseLinearLocalOperator (I := I) (M := M) g
+    DifferentialGeometry.Integral.Connection.IsPointwiseLinearLocalOperator (I := I) (M := M) g
       (pureRGenuineDiffOp (I := I) (M := M) g) where
   linear := by
     intro r c₁ c₂ W₁ W₂ x

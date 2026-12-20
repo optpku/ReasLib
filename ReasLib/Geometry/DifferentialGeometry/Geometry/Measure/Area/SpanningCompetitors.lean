@@ -1,16 +1,13 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.Annulus.Attachment
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ManifoldApproximation
-
-
-
-
-
-
-
-
-
 
 noncomputable section
 
@@ -20,16 +17,53 @@ open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-  [CompactSpace M] [T3Space M]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+theorem diskTrace_eq_iff (u : C(closedDisk, M)) (γ : freeLoop M) :
+    diskTrace u = γ ↔ ∀ θ, u (diskBoundary θ) = γ θ :=
+  ⟨fun h θ ↦ congrArg (fun f : freeLoop M ↦ f θ) h, fun h ↦ ContinuousMap.ext h⟩
 
-
-def spanningDiskCompetitors (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (γ : freeLoop M) :
+def spanningDiskCompetitors (g : SmoothRiemannianMetric I M) (γ : freeLoop M) :
     Set C(closedDisk, M) :=
   {u | diskTrace u = γ ∧ ∃ L : ℝ≥0, ∀ z w : closedDisk,
     riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w}
+
+theorem mem_spanningDiskCompetitors_iff (g : SmoothRiemannianMetric I M)
+    (γ : freeLoop M) (u : C(closedDisk, M)) :
+    u ∈ spanningDiskCompetitors g γ ↔
+      (∀ θ, u (diskBoundary θ) = γ θ) ∧
+        ∃ L : ℝ≥0, ∀ z w : closedDisk,
+          riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w := by
+  rw [spanningDiskCompetitors, Set.mem_ofPred_eq, diskTrace_eq_iff]
+
+/-- A continuous disk with a finite Lipschitz constant for the explicit metric. -/
+structure LipschitzDisk (g : SmoothRiemannianMetric I M) where
+  map : C(closedDisk, M)
+  isLipschitz : ∃ L : ℝ≥0, ∀ z w : closedDisk,
+    riemannianEDistOf g (map z) (map w) ≤ (L : ℝ≥0∞) * edist z w
+
+/-- A bundled disk with the prescribed parametrized trace. -/
+abbrev DiskCompetitor (g : SmoothRiemannianMetric I M) (γ : freeLoop M) :=
+  {u : LipschitzDisk g // ∀ θ, u.map (diskBoundary θ) = γ θ}
+
+theorem DiskCompetitor.mem {g : SmoothRiemannianMetric I M} {γ : freeLoop M}
+    (u : DiskCompetitor g γ) : u.1.map ∈ spanningDiskCompetitors g γ :=
+  (mem_spanningDiskCompetitors_iff _ _ _).2 ⟨u.2, u.1.isLipschitz⟩
+
+def diskCompetitorOfMem {g : SmoothRiemannianMetric I M} {γ : freeLoop M}
+    {u : C(closedDisk, M)} (h : u ∈ spanningDiskCompetitors g γ) : DiskCompetitor g γ :=
+  ⟨⟨u, h.2⟩, (diskTrace_eq_iff _ _).mp h.1⟩
+
+theorem LipschitzDisk.integrable_jacobian [FiniteDimensional ℝ E] [I.Boundaryless] [T3Space M]
+    (g : SmoothRiemannianMetric I M) (u : LipschitzDisk g) :
+    IntegrableOn (riemannianDiskAreaDensity g u.map) (Metric.closedBall 0 1) := by
+  obtain ⟨_, h⟩ := u.isLipschitz
+  exact integrable_riemannianDiskAreaDensity g h
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
+  [FiniteDimensional ℝ E] [CompactSpace M] [T3Space M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

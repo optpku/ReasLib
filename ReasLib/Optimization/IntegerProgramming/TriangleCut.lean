@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -492,7 +493,7 @@ both `-2 * r 1` and `r 0 + r 1`. -/
 theorem mem_facetCone0_iff (r : Fin 2 → ℝ) :
     r ∈ facetCone0 ↔
       (-2 : ℝ) * r 0 ≥ (-2 : ℝ) * r 1 ∧ (-2 : ℝ) * r 0 ≥ r 0 + r 1 := by
-  simp only [facetCone0, Set.mem_setOf_eq, facetNormals_zero_dot,
+  simp only [facetCone0, Set.mem_ofPred_eq, facetNormals_zero_dot,
     facetNormals_one_dot, facetNormals_two_dot]
 
 /-- The closed dominance cone on which the second linear piece `-2 * r 1` is at
@@ -507,7 +508,7 @@ both `-2 * r 0` and `r 0 + r 1`. -/
 theorem mem_facetCone1_iff (r : Fin 2 → ℝ) :
     r ∈ facetCone1 ↔
       (-2 : ℝ) * r 1 ≥ (-2 : ℝ) * r 0 ∧ (-2 : ℝ) * r 1 ≥ r 0 + r 1 := by
-  simp only [facetCone1, Set.mem_setOf_eq, facetNormals_zero_dot,
+  simp only [facetCone1, Set.mem_ofPred_eq, facetNormals_zero_dot,
     facetNormals_one_dot, facetNormals_two_dot]
 
 /-- The closed dominance cone on which the diagonal linear piece `r 0 + r 1` is at
@@ -522,7 +523,7 @@ both `-2 * r 0` and `-2 * r 1`. -/
 theorem mem_facetCone2_iff (r : Fin 2 → ℝ) :
     r ∈ facetCone2 ↔
       r 0 + r 1 ≥ (-2 : ℝ) * r 0 ∧ r 0 + r 1 ≥ (-2 : ℝ) * r 1 := by
-  simp only [facetCone2, Set.mem_setOf_eq, facetNormals_zero_dot,
+  simp only [facetCone2, Set.mem_ofPred_eq, facetNormals_zero_dot,
     facetNormals_one_dot, facetNormals_two_dot]
 
 /-- Every displacement in the real plane belongs to at least one of the three facet cones. -/

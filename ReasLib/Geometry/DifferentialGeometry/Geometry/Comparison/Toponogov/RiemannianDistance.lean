@@ -2,6 +2,7 @@
 Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
+Source: https://github.com/qinz1yang/differential-geometry
 -/
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle

@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.ApplicationJetWindow
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.DifferenceEnergy
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Symmetry
@@ -20,7 +26,6 @@ open scoped Manifold ContDiff RealInnerProductSpace
 namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
-
 
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -130,7 +135,7 @@ theorem principalCoefficientAction_decomposition
           (metricPrincipalDefectCurvCoeff (I := I) g g1) W := by
   have hlap : rawTensorConnLapSmooth (I := I) g 0 2 W =
       operatorFieldApply (I := I) (M := M) g 4 2
-        (cometricDoubleTraceCoefficient (I := I) (M := M) g g)
+        (pureTrace g g 2)
         (iteratedCovGrad (I := I) g 0 2 2 W) := by
     apply smoothCcTensor_ext_of_unitModel
     intro x
@@ -139,9 +144,9 @@ theorem principalCoefficientAction_decomposition
     exact rawTensorConnLapSmooth_eq_operatorFieldApplication_cometricDoubleTrace
       (I := I) (M := M) g W x v
   rw [show deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g1 =
-      cometricDoubleTraceCoefficient (I := I) (M := M) g g1 +
+      pureTrace g g1 2 +
         (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g1 -
-          cometricDoubleTraceCoefficient (I := I) (M := M) g g1) by abel]
+          pureTrace g g1 2) by abel]
   rw [operatorFieldApplication_add_left,
     metricPrincipalDefect_curvature_contraction (I := I) (M := M) g g1 W,
     iteratedCovGrad_zero, deTurckPrincipalCometricTerm,
@@ -190,7 +195,7 @@ theorem ricciDeTurckRhsSlope_decomposition
   let gs : SmoothRiemannianMetric I M :=
     metricPerturbationPathFromZero (I := I) (M := M) g W hδ s
   let R0 : SmoothCcTensor g 2 2 :=
-    DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M)
+    DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient (I := I) (M := M)
       g g_bg W 0 hδ (zero_metricPerturbation_bound (I := I) (M := M) g) s
   let R1 : SmoothCcTensor g 3 2 :=
     DeTurckCoefficients.ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M)
@@ -198,7 +203,7 @@ theorem ricciDeTurckRhsSlope_decomposition
   have hlow0 : R0 + metricPrincipalDefectCurvCoeff (I := I) g gs =
       backgroundZeroOrderCoefficient (I := I) (M := M) g g_bg +
         metricDependentZeroOrderCoefficient (I := I) (M := M) g gs g_bg := by
-    simp only [R0, gs, metricPerturbationPathFromZero, DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient,
+    simp only [R0, gs, metricPerturbationPathFromZero, DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.ricciDeTurckRemainderZeroOrderCoefficient,
       linearizedRicciConnectionDifferenceOrder0Coeff, backgroundZeroOrderCoefficient, metricDependentZeroOrderCoefficient]
     abel
   have hlow1 : R1 =

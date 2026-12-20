@@ -1,3 +1,8 @@
+/-
+Source: https://github.com/lsernau/grh-lean
+GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
+-/
+
 import ReasLib.NumberTheory.SiegelWeil.Formula.SiegelSets
 import ReasLib.RepresentationTheory.Weil.MixedModel.EquivariantCoefficients
 
@@ -33,9 +38,9 @@ lemma siegel_weil {E n m p} [Field E] [CMType E]
   have i f : Integrable _ T.quotMeasure := ⟨by fun_prop, (lintegral_mono
     (normalisedTorus_zero T P ▸ B · 0 f)).trans_lt (lintegral_mul_const _ mN ▸ by finiteness)⟩
   have sm f : Summable (‖Lagrangian.zeroTerm T · f‖) := (hs.of_norm.mapL (.apply ℂ _ f)).norm
-  refine let ℓ : _ →L[ℂ] ℂ := T.quotMeasure.real univ • _ - strongIntegral ..
+  refine let ℓ : _ →L[ℂ] ℂ := T.quotMeasure.real univ • _ - ContinuousLinearMap.strongIntegral ..
     have hℓ f : ℓ f = _ - integral .. := congrArg₂ (_ * · - ·) (ContinuousLinearMap.map_tsum
-      (.apply ℂ _ f) hs.of_norm) (strongIntegral_apply _ (θ _ ∘L splitWeil S T ⟨1, ·⟩) i f)
+      (.apply ℂ _ f) hs.of_norm) (ContinuousLinearMap.strongIntegral_apply _ (θ _ ∘L splitWeil S T ⟨1, ·⟩) i f)
     ⟨hs, (⟨i ·, ?_⟩)⟩
   cases isEmpty_or_nonempty n
   simp [Lagrangian.zeroTerm, mixedValue, Splitting.zeroTerm_apply, pairWeil, eq_one (G.onHom _),
@@ -106,8 +111,8 @@ lemma siegel_weil {E n m p} [Field E] [CMType E]
     ((hB.2 _ ⟨_, mul_mem_mul ⟨x, fun _ j ↦ h ?_, rfl⟩ k, rfl⟩).trans (by simp [tsum_nonneg]))) ?_)
   grw [← hB.1.le, ← (sm _).le_tsum (σ P.lagrangian) (by simp)]
   simpa [o, zeroTerm_isometrySplitting, normalisedTorus,
-    norm_zeroTerm_parabolic_mul (levi_mul_kAdelic ..), rep_apply_apply, field,
+    norm_zeroTerm_parabolic_mul (levi_mul_kAdelic ..), MonoidHom.apply_apply_eq_mul, field,
     div_le_iff₀ (norm_zeroTerm_vacElem_pos ..), mul_assoc] using j ⟨x, _, κ, k, rfl⟩ rfl
   rw [hℓ, ← (σ.trans (.subtypeUnivEquiv (by simp [isometrySplitting, colSpan]))).tsum_eq]
-  simp [hℓ, o, zeroTerm_isometrySplitting, rep_apply_apply, mul_assoc, splitWeil,
+  simp [hℓ, o, zeroTerm_isometrySplitting, MonoidHom.apply_apply_eq_mul, mul_assoc, splitWeil,
     (pairThetaKer ..).theta_rat_mul _ ⟨γ, rfl⟩]

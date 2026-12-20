@@ -1,11 +1,17 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.Algebra.BigOperators.Bilinear
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Matrix.Trace
+import ReasLib.Analysis.Matrix.OrderedSpectrum
 
 
 set_option autoImplicit false
@@ -27,6 +33,24 @@ variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompac
 
 def bivectorIndex3 (i : Fin 3) : Fin 3 × Fin 3 :=
   if i = 0 then (0, 1) else if i = 1 then (0, 2) else (1, 2)
+
+/-- Split the off-diagonal of a three-dimensional array into its three unordered pairs. -/
+theorem sum_eq_bivectorSum {F : Fin 3 → Fin 3 → Real} (h : ∀ i, F i i = 0) :
+    ∑ i, ∑ j, F i j = ∑ k, (F (bivectorIndex3 k).1 (bivectorIndex3 k).2 +
+      F (bivectorIndex3 k).2 (bivectorIndex3 k).1) := by
+  simp [Fin.sum_univ_three, bivectorIndex3, h]
+  ring
+
+/-- Restricting both alternating factors to the ordered pairs counts each product twice. -/
+theorem sum_skew_mul_skew {F G : Fin 3 → Fin 3 → Real}
+    (hF : ∀ i j, F i j = -F j i) (hG : ∀ i j, G i j = -G j i) :
+    ∑ i, ∑ j, F i j * G i j = 2 * ∑ k,
+      F (bivectorIndex3 k).1 (bivectorIndex3 k).2 *
+      G (bivectorIndex3 k).1 (bivectorIndex3 k).2 := by
+  rw [sum_eq_bivectorSum (F := fun i j => F i j * G i j)
+    (fun i => by rw [show F i i = 0 by linarith [hF i i], zero_mul]), Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [hF (bivectorIndex3 k).2, hG (bivectorIndex3 k).2, neg_mul_neg, two_mul]
 
 noncomputable def curvatureOperatorMatrixAt
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
@@ -112,23 +136,7 @@ theorem curvatureOperatorMatrixAt_trace_eq_sum_orderedSectionalCurvaturesAt
     (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) :
     (curvatureOperatorMatrixAt (I := I) x basis A).trace =
       ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i := by
-  have htrace := curvatureOperatorMatrixAt_eigenvalues_trace_eq_sectionalSum
-    (I := I) x basis A
-  have hperm :
-      ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i =
-        ∑ i : Fin 3,
-          (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).eigenvalues i := by
-    unfold orderedSectionalCurvaturesAt Matrix.IsHermitian.eigenvalues
-    let e : Fin 3 ≃ Fin 3 := Fintype.equivOfCardEq (Fintype.card_fin 3)
-    exact (e.symm.sum_comp
-      (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).eigenvalues₀).symm
-  calc
-    (curvatureOperatorMatrixAt (I := I) x basis A).trace =
-        ∑ i : Fin 3,
-          (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).eigenvalues i := by
-      exact Matrix.IsHermitian.trace_eq_sum_eigenvalues
-        (hA := curvatureOperatorMatrixAt_isHermitian (I := I) x basis A)
-    _ = ∑ i : Fin 3, orderedSectionalCurvaturesAt (I := I) x basis A i := hperm.symm
+  exact (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).trace_eq_sum_eigenvalues₀
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
@@ -195,315 +203,7 @@ theorem algebraicCurvatureIdentityQuadraticEval_bivectorBasis
         (fun i => basis (bivectorIndex3 i).2) =
       ∑ i : Fin 3, c i ^ 2 := by
   unfold algebraicCurvatureIdentityQuadraticEval
-  have hdelta : ∀ i j : Fin 3,
-      g.inner x (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 j).1) *
-          g.inner x (basis (bivectorIndex3 i).2) (basis (bivectorIndex3 j).2) -
-        g.inner x (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 j).2) *
-          g.inner x (basis (bivectorIndex3 i).2) (basis (bivectorIndex3 j).1) =
-        if i = j then (1 : Real) else 0 :=
-    bivectorBasisPairing_eq_delta (I := I) g x basis horth
-  simp_rw [hdelta]
-  rw [Fin.sum_univ_three, Fin.sum_univ_three]
-  simp only [Fin.isValue, ↓reduceIte, mul_one, zero_ne_one, mul_zero, add_zero, Fin.reduceEq,
-    mul_ite, Finset.sum_ite_eq, Finset.mem_univ]
-  rw [Fin.sum_univ_three]
-  ring
-
-private theorem identityQuad_firstExpansion
-    {n : Nat} (c : Fin n → Real) (r t : Fin n → Fin 3 → Real) :
-    (∑ i : Fin n, ∑ j : Fin n, c i * c j *
-      ((∑ p : Fin 3, r i p * r j p) * (∑ q : Fin 3, t i q * t j q))) =
-      ∑ p : Fin 3, ∑ q : Fin 3,
-        (∑ i : Fin n, c i * r i p * t i q) * (∑ j : Fin n, c j * r j p * t j q) := by
-  have hexp : ∀ i j : Fin n, c i * c j *
-      ((∑ p : Fin 3, r i p * r j p) * (∑ q : Fin 3, t i q * t j q)) =
-      ∑ p : Fin 3, ∑ q : Fin 3, c i * c j * r i p * r j p * t i q * t j q := by
-    intro i j
-    rw [show (∑ p : Fin 3, r i p * r j p) * (∑ q : Fin 3, t i q * t j q) =
-        ∑ p : Fin 3, (r i p * r j p) * (∑ q : Fin 3, t i q * t j q) from
-      Finset.sum_mul Finset.univ (fun p => r i p * r j p) (∑ q : Fin 3, t i q * t j q)]
-    simp_rw [show ∀ a : Real, a * (∑ q : Fin 3, t i q * t j q) =
-        ∑ q : Fin 3, a * t i q * t j q from
-      fun a => by
-        rw [Finset.mul_sum Finset.univ (fun q => t i q * t j q) a]
-        apply Finset.sum_congr rfl
-        intro q _
-        ring]
-    rw [show c i * c j * (∑ p : Fin 3, ∑ q : Fin 3, r i p * r j p * t i q * t j q) =
-        ∑ p : Fin 3, c i * c j * (∑ q : Fin 3, r i p * r j p * t i q * t j q) from
-      Finset.mul_sum Finset.univ (fun p => ∑ q : Fin 3, r i p * r j p * t i q * t j q) (c i * c j)]
-    simp_rw [show ∀ (p : Fin 3) (a : Real), a * (∑ q : Fin 3, r i p * r j p * t i q * t j q) =
-        ∑ q : Fin 3, a * r i p * r j p * t i q * t j q from
-      fun p a => by
-        rw [Finset.mul_sum Finset.univ (fun q => r i p * r j p * t i q * t j q) a]
-        apply Finset.sum_congr rfl
-        intro q _
-        ring]
-  simp_rw [hexp]
-  have h1 : (∑ i : Fin n, ∑ j : Fin n, ∑ p : Fin 3, ∑ q : Fin 3,
-      c i * c j * r i p * r j p * t i q * t j q) =
-      ∑ j : Fin n, ∑ i : Fin n, ∑ p : Fin 3, ∑ q : Fin 3,
-        c i * c j * r i p * r j p * t i q * t j q := by
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin n)))
-      (f := fun i j => ∑ p : Fin 3, ∑ q : Fin 3, c i * c j * r i p * r j p * t i q * t j q))
-  have h2 : (∑ j : Fin n, ∑ i : Fin n, ∑ p : Fin 3, ∑ q : Fin 3,
-      c i * c j * r i p * r j p * t i q * t j q) =
-      ∑ j : Fin n, ∑ p : Fin 3, ∑ i : Fin n, ∑ q : Fin 3,
-        c i * c j * r i p * r j p * t i q * t j q := by
-    apply Finset.sum_congr rfl
-    intro j _
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-      (f := fun i p => ∑ q : Fin 3, c i * c j * r i p * r j p * t i q * t j q))
-  have h3 : (∑ j : Fin n, ∑ p : Fin 3, ∑ i : Fin n, ∑ q : Fin 3,
-      c i * c j * r i p * r j p * t i q * t j q) =
-      ∑ j : Fin n, ∑ p : Fin 3, ∑ q : Fin 3, ∑ i : Fin n,
-        c i * c j * r i p * r j p * t i q * t j q := by
-    apply Finset.sum_congr rfl
-    intro j _
-    apply Finset.sum_congr rfl
-    intro p _
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-      (f := fun i q => c i * c j * r i p * r j p * t i q * t j q))
-  have h4 : (∑ j : Fin n, ∑ p : Fin 3, ∑ q : Fin 3, ∑ i : Fin n,
-      c i * c j * r i p * r j p * t i q * t j q) =
-      ∑ p : Fin 3, ∑ j : Fin n, ∑ q : Fin 3, ∑ i : Fin n,
-        c i * c j * r i p * r j p * t i q * t j q := by
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-      (f := fun j p => ∑ q : Fin 3, ∑ i : Fin n, c i * c j * r i p * r j p * t i q * t j q))
-  have h5 : (∑ p : Fin 3, ∑ j : Fin n, ∑ q : Fin 3, ∑ i : Fin n,
-      c i * c j * r i p * r j p * t i q * t j q) =
-      ∑ p : Fin 3, ∑ q : Fin 3, ∑ j : Fin n, ∑ i : Fin n,
-        c i * c j * r i p * r j p * t i q * t j q := by
-    apply Finset.sum_congr rfl
-    intro p _
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-      (f := fun j q => ∑ i : Fin n, c i * c j * r i p * r j p * t i q * t j q))
-  have h6 : (∑ p : Fin 3, ∑ q : Fin 3, ∑ j : Fin n, ∑ i : Fin n,
-      c i * c j * r i p * r j p * t i q * t j q) =
-      ∑ p : Fin 3, ∑ q : Fin 3, ∑ i : Fin n, ∑ j : Fin n,
-        c i * c j * r i p * r j p * t i q * t j q := by
-    apply Finset.sum_congr rfl
-    intro p _
-    apply Finset.sum_congr rfl
-    intro q _
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin n)))
-      (f := fun j i => c i * c j * r i p * r j p * t i q * t j q))
-  rw [h1, h2, h3, h4, h5, h6]
-  apply Finset.sum_congr rfl
-  intro p _
-  apply Finset.sum_congr rfl
-  intro q _
-  rw [Finset.sum_mul_sum (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin n)))
-    (f := fun i => c i * r i p * t i q) (g := fun j => c j * r j p * t j q)]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
-  ring
-
-private theorem identityQuad_secondExpansion
-    {n : Nat} (c : Fin n → Real) (r t : Fin n → Fin 3 → Real) :
-    (∑ i : Fin n, ∑ j : Fin n, c i * c j *
-      ((∑ p : Fin 3, r i p * t j p) * (∑ q : Fin 3, t i q * r j q))) =
-      ∑ p : Fin 3, ∑ q : Fin 3,
-        (∑ i : Fin n, c i * r i p * t i q) * (∑ j : Fin n, c j * r j q * t j p) := by
-  have hexp : ∀ i j : Fin n, c i * c j *
-      ((∑ p : Fin 3, r i p * t j p) * (∑ q : Fin 3, t i q * r j q)) =
-      ∑ p : Fin 3, ∑ q : Fin 3, c i * c j * r i p * t j p * t i q * r j q := by
-    intro i j
-    rw [show (∑ p : Fin 3, r i p * t j p) * (∑ q : Fin 3, t i q * r j q) =
-        ∑ p : Fin 3, (r i p * t j p) * (∑ q : Fin 3, t i q * r j q) from
-      Finset.sum_mul Finset.univ (fun p => r i p * t j p) (∑ q : Fin 3, t i q * r j q)]
-    simp_rw [show ∀ a : Real, a * (∑ q : Fin 3, t i q * r j q) =
-        ∑ q : Fin 3, a * t i q * r j q from
-      fun a => by
-        rw [Finset.mul_sum Finset.univ (fun q => t i q * r j q) a]
-        apply Finset.sum_congr rfl
-        intro q _
-        ring]
-    rw [show c i * c j * (∑ p : Fin 3, ∑ q : Fin 3, r i p * t j p * t i q * r j q) =
-        ∑ p : Fin 3, c i * c j * (∑ q : Fin 3, r i p * t j p * t i q * r j q) from
-      Finset.mul_sum Finset.univ (fun p => ∑ q : Fin 3, r i p * t j p * t i q * r j q) (c i * c j)]
-    simp_rw [show ∀ (p : Fin 3) (a : Real), a * (∑ q : Fin 3, r i p * t j p * t i q * r j q) =
-        ∑ q : Fin 3, a * r i p * t j p * t i q * r j q from
-      fun p a => by
-        rw [Finset.mul_sum Finset.univ (fun q => r i p * t j p * t i q * r j q) a]
-        apply Finset.sum_congr rfl
-        intro q _
-        ring]
-  simp_rw [hexp]
-  have h1 : (∑ i : Fin n, ∑ j : Fin n, ∑ p : Fin 3, ∑ q : Fin 3,
-      c i * c j * r i p * t j p * t i q * r j q) =
-      ∑ j : Fin n, ∑ i : Fin n, ∑ p : Fin 3, ∑ q : Fin 3,
-        c i * c j * r i p * t j p * t i q * r j q := by
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin n)))
-      (f := fun i j => ∑ p : Fin 3, ∑ q : Fin 3, c i * c j * r i p * t j p * t i q * r j q))
-  have h2 : (∑ j : Fin n, ∑ i : Fin n, ∑ p : Fin 3, ∑ q : Fin 3,
-      c i * c j * r i p * t j p * t i q * r j q) =
-      ∑ j : Fin n, ∑ p : Fin 3, ∑ i : Fin n, ∑ q : Fin 3,
-        c i * c j * r i p * t j p * t i q * r j q := by
-    apply Finset.sum_congr rfl
-    intro j _
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-      (f := fun i p => ∑ q : Fin 3, c i * c j * r i p * t j p * t i q * r j q))
-  have h3 : (∑ j : Fin n, ∑ p : Fin 3, ∑ i : Fin n, ∑ q : Fin 3,
-      c i * c j * r i p * t j p * t i q * r j q) =
-      ∑ j : Fin n, ∑ p : Fin 3, ∑ q : Fin 3, ∑ i : Fin n,
-        c i * c j * r i p * t j p * t i q * r j q := by
-    apply Finset.sum_congr rfl
-    intro j _
-    apply Finset.sum_congr rfl
-    intro p _
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-      (f := fun i q => c i * c j * r i p * t j p * t i q * r j q))
-  have h4 : (∑ j : Fin n, ∑ p : Fin 3, ∑ q : Fin 3, ∑ i : Fin n,
-      c i * c j * r i p * t j p * t i q * r j q) =
-      ∑ p : Fin 3, ∑ j : Fin n, ∑ q : Fin 3, ∑ i : Fin n,
-        c i * c j * r i p * t j p * t i q * r j q := by
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-      (f := fun j p => ∑ q : Fin 3, ∑ i : Fin n, c i * c j * r i p * t j p * t i q * r j q))
-  have h5 : (∑ p : Fin 3, ∑ j : Fin n, ∑ q : Fin 3, ∑ i : Fin n,
-      c i * c j * r i p * t j p * t i q * r j q) =
-      ∑ p : Fin 3, ∑ q : Fin 3, ∑ j : Fin n, ∑ i : Fin n,
-        c i * c j * r i p * t j p * t i q * r j q := by
-    apply Finset.sum_congr rfl
-    intro p _
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-      (f := fun j q => ∑ i : Fin n, c i * c j * r i p * t j p * t i q * r j q))
-  have h6 : (∑ p : Fin 3, ∑ q : Fin 3, ∑ j : Fin n, ∑ i : Fin n,
-      c i * c j * r i p * t j p * t i q * r j q) =
-      ∑ p : Fin 3, ∑ q : Fin 3, ∑ i : Fin n, ∑ j : Fin n,
-        c i * c j * r i p * t j p * t i q * r j q := by
-    apply Finset.sum_congr rfl
-    intro p _
-    apply Finset.sum_congr rfl
-    intro q _
-    simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin n)))
-      (f := fun j i => c i * c j * r i p * t j p * t i q * r j q))
-  rw [h1, h2, h3, h4, h5, h6]
-  apply Finset.sum_congr rfl
-  intro p _
-  apply Finset.sum_congr rfl
-  intro q _
-  rw [Finset.sum_mul_sum (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin n)))
-    (f := fun i => c i * r i p * t i q) (g := fun j => c j * r j q * t j p)]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
-  ring
-
-private theorem identityQuad_squareIdentity
-    {n : Nat} (c : Fin n → Real) (r t : Fin n → Fin 3 → Real) :
-    (∑ i : Fin n, ∑ j : Fin n, c i * c j *
-      ((∑ p : Fin 3, r i p * r j p) * (∑ q : Fin 3, t i q * t j q) -
-        (∑ p : Fin 3, r i p * t j p) * (∑ q : Fin 3, t i q * r j q))) =
-      (1 / 2 : Real) * ∑ p : Fin 3, ∑ q : Fin 3,
-        (∑ i : Fin n, c i * (r i p * t i q - r i q * t i p)) ^ 2 := by
-  let A : Fin 3 → Fin 3 → Real := fun p q => ∑ i : Fin n, c i * r i p * t i q
-  have hA_sub : ∀ p q : Fin 3,
-      ∑ i : Fin n, c i * (r i p * t i q - r i q * t i p) = A p q - A q p := by
-    intro p q
-    dsimp [A]
-    rw [← Finset.sum_sub_distrib]
-    apply Finset.sum_congr rfl
-    intro i _
-    ring
-  calc
-    (∑ i : Fin n, ∑ j : Fin n, c i * c j *
-      ((∑ p : Fin 3, r i p * r j p) * (∑ q : Fin 3, t i q * t j q) -
-        (∑ p : Fin 3, r i p * t j p) * (∑ q : Fin 3, t i q * r j q))) =
-        (∑ i : Fin n, ∑ j : Fin n, c i * c j *
-          ((∑ p : Fin 3, r i p * r j p) * (∑ q : Fin 3, t i q * t j q))) -
-        (∑ i : Fin n, ∑ j : Fin n, c i * c j *
-          ((∑ p : Fin 3, r i p * t j p) * (∑ q : Fin 3, t i q * r j q))) := by
-      have hsplit : (∑ i : Fin n, ∑ j : Fin n, c i * c j *
-            ((∑ p : Fin 3, r i p * r j p) * (∑ q : Fin 3, t i q * t j q))) -
-          (∑ i : Fin n, ∑ j : Fin n, c i * c j *
-            ((∑ p : Fin 3, r i p * t j p) * (∑ q : Fin 3, t i q * r j q))) =
-          ∑ i : Fin n, ∑ j : Fin n, (c i * c j *
-            ((∑ p : Fin 3, r i p * r j p) * (∑ q : Fin 3, t i q * t j q)) - c i * c j *
-            ((∑ p : Fin 3, r i p * t j p) * (∑ q : Fin 3, t i q * r j q))) := by
-        calc
-          (∑ i : Fin n, ∑ j : Fin n, c i * c j *
-              ((∑ p : Fin 3, r i p * r j p) * (∑ q : Fin 3, t i q * t j q))) -
-            (∑ i : Fin n, ∑ j : Fin n, c i * c j *
-              ((∑ p : Fin 3, r i p * t j p) * (∑ q : Fin 3, t i q * r j q)))
-              = ∑ i : Fin n, ((∑ j : Fin n, c i * c j *
-                  ((∑ p : Fin 3, r i p * r j p) * (∑ q : Fin 3, t i q * t j q))) -
-                ∑ j : Fin n, c i * c j *
-                  ((∑ p : Fin 3, r i p * t j p) * (∑ q : Fin 3, t i q * r j q))) := by
-                simp
-          _ = ∑ i : Fin n, ∑ j : Fin n, (c i * c j *
-              ((∑ p : Fin 3, r i p * r j p) * (∑ q : Fin 3, t i q * t j q)) - c i * c j *
-              ((∑ p : Fin 3, r i p * t j p) * (∑ q : Fin 3, t i q * r j q))) := by
-            apply Finset.sum_congr rfl
-            intro i _
-            simp
-      rw [hsplit]
-      apply Finset.sum_congr rfl
-      intro i _
-      apply Finset.sum_congr rfl
-      intro j _
-      ring
-    _ = (∑ p : Fin 3, ∑ q : Fin 3,
-          (∑ i : Fin n, c i * r i p * t i q) * (∑ j : Fin n, c j * r j p * t j q)) -
-        (∑ p : Fin 3, ∑ q : Fin 3,
-          (∑ i : Fin n, c i * r i p * t i q) * (∑ j : Fin n, c j * r j q * t j p)) := by
-      rw [identityQuad_firstExpansion c r t, identityQuad_secondExpansion c r t]
-    _ = (1 / 2 : Real) * ∑ p : Fin 3, ∑ q : Fin 3, (A p q - A q p) ^ 2 := by
-      dsimp [A]
-      have hswap_sq :
-          (∑ p : Fin 3, ∑ q : Fin 3, A q p * A q p) = ∑ p : Fin 3, ∑ q : Fin 3, A p q * A p q := by
-        simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin 3))) (t := (Finset.univ : Finset (Fin 3)))
-          (f := fun q p => A q p * A q p)).symm
-      have hswap_mixed :
-          (∑ p : Fin 3, ∑ q : Fin 3, (A q p) * (A p q)) =
-            ∑ p : Fin 3, ∑ q : Fin 3, (A p q) * (A q p) := by
-        simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin 3))) (t := (Finset.univ : Finset (Fin 3)))
-          (f := fun q p => (A q p) * (A p q))).symm
-      calc
-        (∑ p : Fin 3, ∑ q : Fin 3, A p q * A p q) - ∑ p : Fin 3, ∑ q : Fin 3, A p q * A q p =
-            (1 / 2 : Real) * ((∑ p : Fin 3, ∑ q : Fin 3, A p q * A p q) +
-                (∑ p : Fin 3, ∑ q : Fin 3, A p q * A p q) -
-                2 * ∑ p : Fin 3, ∑ q : Fin 3, A p q * A q p) := by
-          ring
-        _ = (1 / 2 : Real) * ((∑ p : Fin 3, ∑ q : Fin 3, A p q * A p q) +
-              (∑ p : Fin 3, ∑ q : Fin 3, A q p * A q p) -
-              2 * ∑ p : Fin 3, ∑ q : Fin 3, A p q * A q p) := by
-          rw [hswap_sq]
-        _ = (1 / 2 : Real) * ((∑ p : Fin 3, ∑ q : Fin 3, A p q * A p q) +
-              (∑ p : Fin 3, ∑ q : Fin 3, A q p * A q p) -
-              (∑ p : Fin 3, ∑ q : Fin 3, A p q * A q p) -
-              (∑ p : Fin 3, ∑ q : Fin 3, A q p * A p q)) := by
-          rw [hswap_mixed]
-          ring
-        _ = (1 / 2 : Real) * ∑ p : Fin 3, ∑ q : Fin 3, (A p q - A q p) ^ 2 := by
-          congr 1
-          have hbracket :
-              (∑ p : Fin 3, ∑ q : Fin 3, A p q * A p q) +
-                  (∑ p : Fin 3, ∑ q : Fin 3, A q p * A q p) -
-                  (∑ p : Fin 3, ∑ q : Fin 3, A p q * A q p) -
-                  (∑ p : Fin 3, ∑ q : Fin 3, A q p * A p q) =
-                ∑ p : Fin 3, ∑ q : Fin 3,
-                  (A p q * A p q + A q p * A q p - A p q * A q p - A q p * A p q) := by
-            rw [← Finset.sum_add_distrib]
-            rw [← Finset.sum_sub_distrib]
-            rw [← Finset.sum_sub_distrib]
-            apply Finset.sum_congr rfl
-            intro p _
-            rw [← Finset.sum_add_distrib]
-            rw [← Finset.sum_sub_distrib]
-            rw [← Finset.sum_sub_distrib]
-          rw [hbracket]
-          apply Finset.sum_congr rfl
-          intro p _
-          apply Finset.sum_congr rfl
-          intro q _
-          ring
-    _ = (1 / 2 : Real) * ∑ p : Fin 3, ∑ q : Fin 3,
-        (∑ i : Fin n, c i * (r i p * t i q - r i q * t i p)) ^ 2 := by
-      simp_rw [hA_sub]
+  simp [bivectorBasisPairing_eq_delta (I := I) g x basis horth, mul_ite, sq]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
@@ -519,8 +219,9 @@ theorem algebraicCurvatureIdentityQuadraticEval_eq_sumSq
             basis.repr (v i) q * basis.repr (w i) p)) ^ 2 := by
   unfold algebraicCurvatureIdentityQuadraticEval
   simp_rw [inner_eq_sum_repr3 (I := I) horth]
-  exact identityQuad_squareIdentity c (fun i p => basis.repr (v i) p)
-    (fun i q => basis.repr (w i) q)
+  rw [← Fintype.two_mul_sum_mul_gram_sub c (fun i p => basis.repr (v i) p)
+    (fun i p => basis.repr (w i) p)]
+  ring
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
@@ -531,12 +232,8 @@ theorem algebraicCurvatureIdentityQuadraticEval_nonneg
     (horth : OrthonormalBasisAt (I := I) g x basis) :
     0 ≤ algebraicCurvatureIdentityQuadraticEval (I := I) g c v w := by
   rw [algebraicCurvatureIdentityQuadraticEval_eq_sumSq (I := I) g x c v w basis horth]
-  exact mul_nonneg (by norm_num : (0 : Real) ≤ 1 / 2)
-    (Finset.sum_nonneg (by
-      intro p _
-      exact Finset.sum_nonneg (by
-        intro q _
-        exact sq_nonneg _)))
+  exact mul_nonneg (by norm_num)
+    (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
@@ -547,96 +244,10 @@ theorem curvatureOperatorMatrixAt_rayleigh_lower
     orderedSectionalCurvaturesAt (I := I) x basis A 2 * (∑ i : Fin 3, c i ^ 2) ≤
       ∑ i : Fin 3, ∑ j : Fin 3, c i * c j *
         curvatureOperatorMatrixAt (I := I) x basis A i j := by
-  let M : Matrix (Fin 3) (Fin 3) Real := curvatureOperatorMatrixAt (I := I) x basis A
-  let hM : M.IsHermitian := curvatureOperatorMatrixAt_isHermitian (I := I) x basis A
-  let T : EuclideanSpace Real (Fin 3) →ₗ[Real] EuclideanSpace Real (Fin 3) := M.toEuclideanLin
-  let hT : T.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hM
-  let hn : Module.finrank Real (EuclideanSpace Real (Fin 3)) = 3 := finrank_euclideanSpace
-  let b : OrthonormalBasis (Fin 3) Real (EuclideanSpace Real (Fin 3)) :=
-    hT.eigenvectorBasis hn
-  let xES : EuclideanSpace Real (Fin 3) := (EuclideanSpace.equiv (Fin 3) Real).symm c
-  have hquad :
-      ∑ i : Fin 3, ∑ j : Fin 3, c i * c j * curvatureOperatorMatrixAt (I := I) x basis A i j =
-        inner Real (T xES) xES := by
-    have hdot :
-        ∑ i : Fin 3, c i * (∑ j : Fin 3, curvatureOperatorMatrixAt (I := I) x basis A i j * c j) =
-          inner Real (T xES) xES := by
-      dsimp [M, T, xES]
-      simpa [WithLp.ofLp_toLp, dotProduct_comm, dotProduct, Matrix.mulVec] using
-        (EuclideanSpace.inner_eq_star_dotProduct (𝕜 := Real)
-          (x := WithLp.toLp 2 ((curvatureOperatorMatrixAt (I := I) x basis A).mulVec c))
-          (y := WithLp.toLp 2 c)).symm
-    rw [← hdot]
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [Finset.mul_sum Finset.univ (fun j => curvatureOperatorMatrixAt (I := I) x basis A i j * c j) (c i)]
-    apply Finset.sum_congr rfl
-    intro j _
-    ring
-  have hdiag :
-      inner Real (T xES) xES =
-        ∑ i : Fin 3, hT.eigenvalues hn i * (b.repr xES i) ^ 2 := by
-    have happly : ∀ i : Fin 3, T (b i : EuclideanSpace Real (Fin 3)) =
-        hT.eigenvalues hn i • (b i : EuclideanSpace Real (Fin 3)) :=
-      hT.apply_eigenvectorBasis hn
-    have hx : xES = ∑ i : Fin 3, (b.repr xES i) • (b i : EuclideanSpace Real (Fin 3)) :=
-      (b.sum_repr xES).symm
-    conv_lhs => rw [hx]
-    rw [map_sum T]
-    simp_rw [map_smul T]
-    simp_rw [happly]
-    simp_rw [smul_smul]
-    have hortho : Orthonormal Real (fun i : Fin 3 => (b i : EuclideanSpace Real (Fin 3))) :=
-      b.orthonormal
-    simpa [mul_assoc, mul_comm, mul_left_comm, pow_two] using
-      (hortho.inner_sum (fun i => (b.repr xES i) * hT.eigenvalues hn i) (fun i => b.repr xES i)
-        Finset.univ)
-  have hmin : ∀ i : Fin 3, hT.eigenvalues hn 2 ≤ hT.eigenvalues hn i := by
-    intro i
-    exact (hT.eigenvalues_antitone hn) (show i ≤ (2 : Fin 3) from Nat.le_of_lt_succ i.2)
-  have hsum : ∑ i : Fin 3, hT.eigenvalues hn i * (b.repr xES i) ^ 2 ≥
-      hT.eigenvalues hn 2 * ∑ i : Fin 3, (b.repr xES i) ^ 2 := by
-    have hle : ∀ i : Fin 3, hT.eigenvalues hn 2 * (b.repr xES i) ^ 2 ≤
-        hT.eigenvalues hn i * (b.repr xES i) ^ 2 := by
-      intro i
-      exact mul_le_mul_of_nonneg_right (hmin i) (sq_nonneg _)
-    calc
-      hT.eigenvalues hn 2 * ∑ i : Fin 3, (b.repr xES i) ^ 2
-          = ∑ i : Fin 3, hT.eigenvalues hn 2 * (b.repr xES i) ^ 2 := by
-            rw [Finset.mul_sum Finset.univ (fun i => (b.repr xES i) ^ 2) (hT.eigenvalues hn 2)]
-      _ ≤ ∑ i : Fin 3, hT.eigenvalues hn i * (b.repr xES i) ^ 2 :=
-            Finset.sum_le_sum (fun i _ => hle i)
-  have hnorm : ∑ i : Fin 3, (b.repr xES i) ^ 2 = ∑ i : Fin 3, c i ^ 2 := by
-    have hrepr : ∀ i : Fin 3, b.repr xES i = inner Real (b i : EuclideanSpace Real (Fin 3)) xES :=
-      b.repr_apply_apply xES
-    have hparseval :
-        ∑ i : Fin 3, inner Real xES (b i : EuclideanSpace Real (Fin 3)) *
-          inner Real (b i : EuclideanSpace Real (Fin 3)) xES = inner Real xES xES :=
-      b.sum_inner_mul_inner xES xES
-    have hparseval' : ∑ i : Fin 3, (b.repr xES i) ^ 2 = inner Real xES xES := by
-      rw [← hparseval]
-      apply Finset.sum_congr rfl
-      intro i _
-      rw [hrepr i, real_inner_comm, sq]
-    rw [hparseval', real_inner_self_eq_norm_sq]
-    rw [EuclideanSpace.norm_eq]
-    simp only [Real.norm_eq_abs, sq_abs]
-    rw [Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg (xES.ofLp i)))]
-    apply Finset.sum_congr rfl
-    intro i _
-    have hxES := (EuclideanSpace.equiv (Fin 3) Real).apply_symm_apply c
-    exact congrArg (fun z : Real => z ^ 2) (congrFun hxES i)
-  have hbridge :
-      hT.eigenvalues hn 2 * ∑ i : Fin 3, c i ^ 2 ≤
-        ∑ i : Fin 3, ∑ j : Fin 3, c i * c j * curvatureOperatorMatrixAt (I := I) x basis A i j := by
-    rw [hquad, hdiag]
-    rw [hnorm] at hsum
-    exact hsum
-  have hord : orderedSectionalCurvaturesAt (I := I) x basis A 2 = hT.eigenvalues hn 2 := by
-    dsimp [orderedSectionalCurvaturesAt, M]
-    rfl
-  rw [hord]
-  exact hbridge
+  refine (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).mul_sum_sq_le_quad
+    (fun i => ?_) c
+  exact orderedSectionalCurvaturesAt_antitone (I := I) x basis A
+    (show i ≤ (2 : Fin 3) from Fin.le_last _)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
@@ -645,13 +256,10 @@ private theorem sum_antisym_pair_eq_bivectorSum {F : Fin 3 → Fin 3 → Real}
     ∑ p : Fin 3, ∑ q : Fin 3, x p * y q * F p q =
       ∑ i : Fin 3, (x (bivectorIndex3 i).1 * y (bivectorIndex3 i).2 -
         x (bivectorIndex3 i).2 * y (bivectorIndex3 i).1) * F (bivectorIndex3 i).1 (bivectorIndex3 i).2 := by
-  have hdiag : ∀ p : Fin 3, F p p = 0 := by
-    intro p
-    have h := hanti p p
-    linarith
-  simp only [Fin.sum_univ_three]
-  simp [bivectorIndex3, hdiag, hanti 0 1, hanti 0 2, hanti 1 2]
-  ring
+  rw [sum_eq_bivectorSum (F := fun i j => x i * y j * F i j)
+    (fun i => by rw [show F i i = 0 by linarith [hanti i i], mul_zero])]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [hanti (bivectorIndex3 i).1 (bivectorIndex3 i).2, mul_neg, sub_mul, sub_eq_add_neg]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
@@ -690,155 +298,24 @@ private theorem tensor04StandardAt_expand_second {x : M}
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
-private theorem tensor04StandardAt_expand_third {x : M}
-    {A : Tensor04At (I := I) (M := M) x}
-    (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (v w : TangentSpace I x) (r : Fin 3 → Real) (q : TangentSpace I x) :
-    tensor04StandardAt (I := I) (M := M) A v w (∑ p : Fin 3, r p • basis p) q =
-      ∑ p : Fin 3, r p * tensor04StandardAt (I := I) (M := M) A v w (basis p) q := by
-  have hForm := mem_algebraicCurvatureTensorSubmodule.mp hA
-  rw [show tensor04StandardAt (I := I) (M := M) A v w (∑ p : Fin 3, r p • basis p) q =
-      tensor04StandardAt (I := I) (M := M) A (∑ p : Fin 3, r p • basis p) q v w from
-    hForm.pair_swap v w (∑ p : Fin 3, r p • basis p) q]
-  rw [tensor04StandardAt_expand_first hA basis r q v w]
-  apply Finset.sum_congr rfl
-  intro p _
-  rw [show tensor04StandardAt (I := I) (M := M) A v w (basis p) q =
-      tensor04StandardAt (I := I) (M := M) A (basis p) q v w from
-    hForm.pair_swap v w (basis p) q]
-
-omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
-private theorem tensor04StandardAt_expand_fourth {x : M}
-    {A : Tensor04At (I := I) (M := M) x}
-    (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (v w z : TangentSpace I x) (r : Fin 3 → Real) :
-    tensor04StandardAt (I := I) (M := M) A v w z (∑ p : Fin 3, r p • basis p) =
-      ∑ p : Fin 3, r p * tensor04StandardAt (I := I) (M := M) A v w z (basis p) := by
-  have hForm := mem_algebraicCurvatureTensorSubmodule.mp hA
-  rw [show tensor04StandardAt (I := I) (M := M) A v w z (∑ p : Fin 3, r p • basis p) =
-      tensor04StandardAt (I := I) (M := M) A z (∑ p : Fin 3, r p • basis p) v w from
-    hForm.pair_swap v w z (∑ p : Fin 3, r p • basis p)]
-  rw [tensor04StandardAt_expand_second hA basis z r v w]
-  apply Finset.sum_congr rfl
-  intro p _
-  rw [show tensor04StandardAt (I := I) (M := M) A v w z (basis p) =
-      tensor04StandardAt (I := I) (M := M) A z (basis p) v w from
-    hForm.pair_swap v w z (basis p)]
-
-omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
-private theorem tensor04StandardAt_expand_repr {x : M}
+private theorem tensor04StandardAt_expand_pair {x : M}
     {A : Tensor04At (I := I) (M := M) x}
     (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
     (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
     (v w z q : TangentSpace I x) :
     tensor04StandardAt (I := I) (M := M) A v w z q =
-      ∑ p : Fin 3, ∑ r : Fin 3, ∑ s : Fin 3, ∑ t : Fin 3,
-        basis.repr v p * basis.repr w r * basis.repr z s * basis.repr q t *
-          tensor04StandardAt (I := I) (M := M) A (basis p) (basis r) (basis s) (basis t) := by
-  conv_lhs => rw [← basis.sum_repr v]
-  rw [tensor04StandardAt_expand_first hA basis (basis.repr v) w z q]
-  apply Finset.sum_congr rfl
-  intro p _
-  conv_lhs => rw [← basis.sum_repr w]
-  rw [tensor04StandardAt_expand_second hA basis (basis p) (basis.repr w) z q]
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro r _
-  conv_lhs => rw [← basis.sum_repr z]
-  rw [tensor04StandardAt_expand_third hA basis (basis p) (basis r) (basis.repr z) q]
-  rw [Finset.mul_sum]
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro s _
-  conv_lhs => rw [← basis.sum_repr q]
-  rw [tensor04StandardAt_expand_fourth hA basis (basis p) (basis r) (basis s) (basis.repr q)]
-  rw [Finset.mul_sum]
-  rw [Finset.mul_sum]
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro t _
-  ring
-
-omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-  [SigmaCompactSpace M] [T2Space M] in
-private theorem tensor04StandardAt_bivectorQuad_expand {x : M}
-    {A : Tensor04At (I := I) (M := M) x}
-    (hA : A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x)
-    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (v w z q : TangentSpace I x) :
-    tensor04StandardAt (I := I) (M := M) A v w z q =
-      ∑ i : Fin 3, ∑ j : Fin 3,
-        (basis.repr v (bivectorIndex3 i).1 * basis.repr w (bivectorIndex3 i).2 -
-          basis.repr v (bivectorIndex3 i).2 * basis.repr w (bivectorIndex3 i).1) *
-        (basis.repr z (bivectorIndex3 j).1 * basis.repr q (bivectorIndex3 j).2 -
-          basis.repr z (bivectorIndex3 j).2 * basis.repr q (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2) := by
-  have hForm := mem_algebraicCurvatureTensorSubmodule.mp hA
-  rw [tensor04StandardAt_expand_repr hA basis v w z q]
-  have hleft : (∑ p : Fin 3, ∑ r : Fin 3, ∑ s : Fin 3, ∑ t : Fin 3,
-      basis.repr v p * basis.repr w r * basis.repr z s * basis.repr q t *
-        tensor04StandardAt (I := I) (M := M) A (basis p) (basis r) (basis s) (basis t)) =
-      ∑ p : Fin 3, ∑ r : Fin 3, (basis.repr v p * basis.repr w r) *
-        ∑ s : Fin 3, ∑ t : Fin 3, basis.repr z s * basis.repr q t *
-          tensor04StandardAt (I := I) (M := M) A (basis p) (basis r) (basis s) (basis t) := by
-    apply Finset.sum_congr rfl
-    intro p _
-    apply Finset.sum_congr rfl
-    intro r _
-    calc
-      (∑ s : Fin 3, ∑ t : Fin 3, basis.repr v p * basis.repr w r *
-          basis.repr z s * basis.repr q t *
-          tensor04StandardAt (I := I) (M := M) A (basis p) (basis r) (basis s) (basis t)) =
-          ∑ s : Fin 3, ∑ t : Fin 3, (basis.repr v p * basis.repr w r) *
-            (basis.repr z s * basis.repr q t *
-              tensor04StandardAt (I := I) (M := M) A (basis p) (basis r) (basis s) (basis t)) := by
-            apply Finset.sum_congr rfl
-            intro s _
-            apply Finset.sum_congr rfl
-            intro t _
-            ring
-      _ = (basis.repr v p * basis.repr w r) * ∑ s : Fin 3, ∑ t : Fin 3,
-          basis.repr z s * basis.repr q t *
-            tensor04StandardAt (I := I) (M := M) A (basis p) (basis r) (basis s) (basis t) := by
-            rw [Finset.mul_sum]
-            apply Finset.sum_congr rfl
-            intro s _
-            rw [Finset.mul_sum]
-  rw [hleft]
-  rw [sum_antisym_pair_eq_bivectorSum (F := fun p r => ∑ s : Fin 3, ∑ t : Fin 3,
-    basis.repr z s * basis.repr q t *
-      tensor04StandardAt (I := I) (M := M) A (basis p) (basis r) (basis s) (basis t))
-    (hanti := fun p r => by
-      rw [← Finset.sum_neg_distrib]
-      apply Finset.sum_congr rfl
-      intro s _
-      rw [← Finset.sum_neg_distrib]
-      apply Finset.sum_congr rfl
-      intro t _
-      rw [show tensor04StandardAt (I := I) (M := M) A (basis r) (basis p) (basis s) (basis t) =
-          -tensor04StandardAt (I := I) (M := M) A (basis p) (basis r) (basis s) (basis t) from
-        hForm.anti_first (basis r) (basis p) (basis s) (basis t)]
-      ring)
-    (basis.repr v) (basis.repr w)]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [sum_antisym_pair_eq_bivectorSum (F := fun s t =>
-    tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-      (basis s) (basis t))
-    (hanti := fun s t => by
-      rw [hForm.anti_last (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-        (basis s) (basis t)]
-      ring)
-    (basis.repr z) (basis.repr q)]
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro j _
-  ring
+      ∑ i : Fin 3, (basis.repr v (bivectorIndex3 i).1 * basis.repr w (bivectorIndex3 i).2 -
+        basis.repr v (bivectorIndex3 i).2 * basis.repr w (bivectorIndex3 i).1) *
+        tensor04StandardAt (I := I) (M := M) A
+          (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2) z q := by
+  let T := tensor04StandardAt (I := I) (M := M) A
+  have h := mem_algebraicCurvatureTensorSubmodule.mp hA
+  rw [← sum_antisym_pair_eq_bivectorSum (F := fun p r => T (basis p) (basis r) z q)
+    (fun p r => h.anti_first (basis r) (basis p) z q) (basis.repr v) (basis.repr w)]
+  conv_lhs => rw [← basis.sum_repr v, tensor04StandardAt_expand_first hA basis]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  conv_lhs => rw [← basis.sum_repr w, tensor04StandardAt_expand_second hA basis]
+  simp only [T, Finset.mul_sum, mul_assoc]
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
@@ -855,204 +332,27 @@ theorem algebraicCurvatureOperatorQuadraticEval_eq_bivectorQuad
           basis.repr (w k) (bivectorIndex3 j).2 -
           basis.repr (v k) (bivectorIndex3 j).2 * basis.repr (w k) (bivectorIndex3 j).1)) *
         curvatureOperatorMatrixAt (I := I) x basis A i j := by
+  let T := tensor04StandardAt (I := I) (M := M) A.1
+  have h := mem_algebraicCurvatureTensorSubmodule.mp A.2
+  have swap (u v z q) : T u v q z = T z q v u := by
+    calc
+      T u v q z = T q z u v := h.pair_swap ..
+      _ = -T z q u v := h.anti_first ..
+      _ = T z q v u := (h.anti_last ..).symm
+  let b (k : Fin n) (i : Fin 3) :=
+    basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
+    basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1
+  refine Eq.trans ?_ (Fintype.sum_mul_sum_bilinear c c b b
+    (curvatureOperatorMatrixAt (I := I) x basis A))
   unfold algebraicCurvatureOperatorQuadraticEval
-  have hexp : ∀ k l : Fin n, c k * c l *
-      tensor04StandardAt (I := I) (M := M) (A : Tensor04At (I := I) (M := M) x) (v k) (w k) (w l) (v l) =
-      ∑ i : Fin 3, ∑ j : Fin 3, c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2) := by
-    intro k l
-    rw [tensor04StandardAt_bivectorQuad_expand A.2 basis (v k) (w k) (w l) (v l)]
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro j _
-    ring
-  simp_rw [hexp]
-  have hswap : (∑ k : Fin n, ∑ l : Fin n, ∑ i : Fin 3, ∑ j : Fin 3,
-      c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) =
-      ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin n, ∑ l : Fin n,
-        c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (v l) (bivectorIndex3 j).1 * basis.repr (w l) (bivectorIndex3 j).2 -
-            basis.repr (v l) (bivectorIndex3 j).2 * basis.repr (w l) (bivectorIndex3 j).1) *
-          curvatureOperatorMatrixAt (I := I) x basis A i j := by
-    have h1 : (∑ k : Fin n, ∑ l : Fin n, ∑ i : Fin 3, ∑ j : Fin 3, (fun k l i j => c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j) =
-        ∑ k : Fin n, ∑ i : Fin 3, ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j := by
-      apply Finset.sum_congr rfl
-      intro k _
-      simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-        (f := fun l i => ∑ j : Fin 3, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j))
-    have h2 : (∑ k : Fin n, ∑ i : Fin 3, ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j) =
-        ∑ i : Fin 3, ∑ k : Fin n, ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j := by
-      simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-        (f := fun k i => ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j))
-    have h3 : (∑ i : Fin 3, ∑ k : Fin n, ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j) =
-        ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin n, ∑ l : Fin n, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j := by
-      apply Finset.sum_congr rfl
-      intro i _
-      have h3a : (∑ k : Fin n, ∑ l : Fin n, ∑ j : Fin 3, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j) =
-          ∑ k : Fin n, ∑ j : Fin 3, ∑ l : Fin n, (fun k l i j => c k * c l *
-            (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-              basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-            (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-              basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-            tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-              (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j := by
-        apply Finset.sum_congr rfl
-        intro k _
-        simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-          (f := fun l j => (fun k l i j => c k * c l *
-            (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-              basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-            (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-              basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-            tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-              (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j))
-      have h3b : (∑ k : Fin n, ∑ j : Fin 3, ∑ l : Fin n, (fun k l i j => c k * c l *
-          (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-            basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-          (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-            basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-          tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-            (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j) =
-          ∑ j : Fin 3, ∑ k : Fin n, ∑ l : Fin n, (fun k l i j => c k * c l *
-            (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-              basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-            (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-              basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-            tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-              (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j := by
-        simpa using (Finset.sum_comm (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin 3)))
-          (f := fun k j => ∑ l : Fin n, (fun k l i j => c k * c l *
-            (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-              basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-            (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-              basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-            tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-              (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)) k l i j))
-      rw [h3a, h3b]
-    rw [h1, h2, h3]
-    apply Finset.sum_congr rfl
-    intro i _
-    apply Finset.sum_congr rfl
-    intro j _
-    apply Finset.sum_congr rfl
-    intro k _
-    apply Finset.sum_congr rfl
-    intro l _
-    change c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-          basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) *
-        tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2) =
-      c k * c l *
-        (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-          basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1) *
-        (basis.repr (v l) (bivectorIndex3 j).1 * basis.repr (w l) (bivectorIndex3 j).2 -
-          basis.repr (v l) (bivectorIndex3 j).2 * basis.repr (w l) (bivectorIndex3 j).1) *
-        curvatureOperatorMatrixAt (I := I) x basis A i j
-    rw [show tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-        (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2) =
-        -tensor04StandardAt (I := I) (M := M) A (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-          (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1) from
-      (mem_algebraicCurvatureTensorSubmodule.mp A.2).anti_last
-        (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
-        (basis (bivectorIndex3 j).1) (basis (bivectorIndex3 j).2)]
-    rw [show (basis.repr (w l) (bivectorIndex3 j).1 * basis.repr (v l) (bivectorIndex3 j).2 -
-        basis.repr (w l) (bivectorIndex3 j).2 * basis.repr (v l) (bivectorIndex3 j).1) =
-        -(basis.repr (v l) (bivectorIndex3 j).1 * basis.repr (w l) (bivectorIndex3 j).2 -
-          basis.repr (v l) (bivectorIndex3 j).2 * basis.repr (w l) (bivectorIndex3 j).1) by
-      ring]
-    dsimp [curvatureOperatorMatrixAt]
-    ring
-  rw [hswap]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [Finset.sum_mul_sum (s := (Finset.univ : Finset (Fin n))) (t := (Finset.univ : Finset (Fin n)))
-    (f := fun k => c k * (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
-      basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1))
-    (g := fun l => c l * (basis.repr (v l) (bivectorIndex3 j).1 * basis.repr (w l) (bivectorIndex3 j).2 -
-      basis.repr (v l) (bivectorIndex3 j).2 * basis.repr (w l) (bivectorIndex3 j).1))]
-  rw [Finset.sum_mul]
-  apply Finset.sum_congr rfl
-  intro k _
-  rw [Finset.sum_mul]
-  apply Finset.sum_congr rfl
-  intro l _
-  ring
-
+  refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => congrArg (c k * c l * ·) ?_
+  rw [tensor04StandardAt_expand_pair A.2 basis]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  unfold T at swap
+  rw [swap, tensor04StandardAt_expand_pair A.2 basis, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [swap, ← mul_assoc]
+  rfl
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
@@ -1060,13 +360,8 @@ private theorem sum_antisym_sq_eq_two_bivectorSum {f : Fin 3 → Fin 3 → Real}
     (hanti : ∀ p q : Fin 3, f q p = -f p q) :
     ∑ p : Fin 3, ∑ q : Fin 3, (f p q) ^ 2 =
       2 * ∑ i : Fin 3, (f (bivectorIndex3 i).1 (bivectorIndex3 i).2) ^ 2 := by
-  have hdiag : ∀ p : Fin 3, f p p = 0 := by
-    intro p
-    have h := hanti p p
-    linarith
-  simp only [Fin.sum_univ_three]
-  simp [bivectorIndex3, hdiag, hanti 0 1, hanti 0 2, hanti 1 2]
-  ring
+  simpa only [sq] using sum_skew_mul_skew (F := f) (G := f)
+    (fun i j => hanti j i) (fun i j => hanti j i)
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
@@ -1130,23 +425,28 @@ theorem curvatureOperatorMatrixAt_quad_eq_inner
         ((curvatureOperatorMatrixAt (I := I) x basis A).toEuclideanLin
           ((EuclideanSpace.equiv (Fin 3) Real).symm c))
         ((EuclideanSpace.equiv (Fin 3) Real).symm c) := by
-  have hdot :
-      ∑ i : Fin 3, c i * (∑ j : Fin 3, curvatureOperatorMatrixAt (I := I) x basis A i j * c j) =
-        inner Real
-          ((curvatureOperatorMatrixAt (I := I) x basis A).toEuclideanLin
-            ((EuclideanSpace.equiv (Fin 3) Real).symm c))
-          ((EuclideanSpace.equiv (Fin 3) Real).symm c) := by
-    simpa [WithLp.ofLp_toLp, dotProduct_comm, dotProduct, Matrix.mulVec] using
-      (EuclideanSpace.inner_eq_star_dotProduct (𝕜 := Real)
-        (x := WithLp.toLp 2 ((curvatureOperatorMatrixAt (I := I) x basis A).mulVec c))
-        (y := WithLp.toLp 2 c)).symm
-  rw [← hdot]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [Finset.mul_sum Finset.univ (fun j => curvatureOperatorMatrixAt (I := I) x basis A i j * c j) (c i)]
-  apply Finset.sum_congr rfl
-  intro j _
-  ring
+  exact Matrix.real_quad_eq_inner _ _
+
+omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
+  [SigmaCompactSpace M] [T2Space M] in
+theorem exists_orderedSectionalCurvaturesAt_rayleigh
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (basis : Module.Basis (Fin 3) Real (TangentSpace I x))
+    (horth : OrthonormalBasisAt (I := I) g x basis)
+    (A : algebraicCurvatureTensorSubmodule (I := I) (M := M) x) (i : Fin 3) :
+    ∃ c : Fin 3 → Real,
+      algebraicCurvatureIdentityQuadraticEval (I := I) g c
+          (fun i => basis (bivectorIndex3 i).1)
+          (fun i => basis (bivectorIndex3 i).2) = 1 ∧
+        algebraicCurvatureOperatorQuadraticEval (I := I) (M := M) A c
+          (fun i => basis (bivectorIndex3 i).1)
+          (fun i => basis (bivectorIndex3 i).2) =
+            orderedSectionalCurvaturesAt (I := I) x basis A i := by
+  obtain ⟨c, hc, hq⟩ :=
+    (curvatureOperatorMatrixAt_isHermitian (I := I) x basis A).exists_sum_sq_eq_one_quad_eq i
+  exact ⟨c, (algebraicCurvatureIdentityQuadraticEval_bivectorBasis
+    (I := I) g x basis horth c).trans hc,
+    (algebraicCurvatureOperatorQuadraticEval_eq_matrixQuad (I := I) x basis A c).trans hq⟩
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
@@ -1159,61 +459,11 @@ theorem curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
       -orderedSectionalCurvaturesAt (I := I) x basis A 2 ≤ K := by
   constructor
   · intro hK
-    let M : Matrix (Fin 3) (Fin 3) Real := curvatureOperatorMatrixAt (I := I) x basis A
-    let hM : M.IsHermitian := curvatureOperatorMatrixAt_isHermitian (I := I) x basis A
-    let T : EuclideanSpace Real (Fin 3) →ₗ[Real] EuclideanSpace Real (Fin 3) := M.toEuclideanLin
-    let hT : T.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hM
-    let hn : Module.finrank Real (EuclideanSpace Real (Fin 3)) = 3 := finrank_euclideanSpace
-    let b : OrthonormalBasis (Fin 3) Real (EuclideanSpace Real (Fin 3)) :=
-      hT.eigenvectorBasis hn
-    let bvec : EuclideanSpace Real (Fin 3) := b 2
-    let c : Fin 3 → Real := fun i => (bvec : EuclideanSpace Real (Fin 3)).ofLp i
-    let v : Fin 3 → TangentSpace I x := fun i => basis (bivectorIndex3 i).1
-    let w : Fin 3 → TangentSpace I x := fun i => basis (bivectorIndex3 i).2
-    have hwit := hK 3 c v w
-    have hquad : algebraicCurvatureOperatorQuadraticEval (I := I) A c v w =
-        hT.eigenvalues hn 2 := by
-      rw [algebraicCurvatureOperatorQuadraticEval_eq_matrixQuad (I := I) x basis A c]
-      rw [curvatureOperatorMatrixAt_quad_eq_inner (I := I) x basis A c]
-      have hx : (EuclideanSpace.equiv (Fin 3) Real).symm c = bvec := by
-        have hc : c = (EuclideanSpace.equiv (Fin 3) Real) bvec := by
-          funext i
-          rfl
-        rw [hc]
-        exact (EuclideanSpace.equiv (Fin 3) Real).symm_apply_apply bvec
-      rw [hx]
-      rw [real_inner_comm]
-      have heig := hT.apply_eigenvectorBasis hn 2
-      have hnorm : ‖bvec‖ = 1 := by
-        dsimp [bvec]
-        exact b.orthonormal.1 2
-      simpa [hnorm] using (inner_product_apply_eigenvector (T := T) (v := bvec) heig)
-    have hid : algebraicCurvatureIdentityQuadraticEval (I := I) g c v w = 1 := by
-      unfold algebraicCurvatureIdentityQuadraticEval
-      have hdelta : ∀ i j : Fin 3, (g.inner x (v i) (v j)) * (g.inner x (w i) (w j)) -
-          (g.inner x (v i) (w j)) * (g.inner x (w i) (v j)) = if i = j then (1 : Real) else 0 := by
-        intro i j
-        dsimp [v, w]
-        exact bivectorBasisPairing_eq_delta (I := I) g x basis horth i j
-      simp_rw [hdelta]
-      rw [Fin.sum_univ_three, Fin.sum_univ_three]
-      simp only [Fin.isValue, ↓reduceIte, mul_one, zero_ne_one, mul_zero, add_zero, Fin.reduceEq,
-        mul_ite, Finset.sum_ite_eq, Finset.mem_univ]
-      have hnormsum : ∑ i : Fin 3, c i ^ 2 = 1 := by
-        have hb : ‖(b 2 : EuclideanSpace Real (Fin 3))‖ = 1 := b.orthonormal.1 2
-        have hsq : ‖(b 2 : EuclideanSpace Real (Fin 3))‖ ^ 2 = 1 ^ 2 :=
-          congrArg (fun t : Real => t ^ 2) hb
-        rw [EuclideanSpace.real_norm_sq_eq (b 2)] at hsq
-        simpa [c, bvec] using hsq
-      convert hnormsum using 1
-      rw [Fin.sum_univ_three]
-      ring
-    rw [hquad, hid] at hwit
-    have hord : orderedSectionalCurvaturesAt (I := I) x basis A 2 = hT.eigenvalues hn 2 := by
-      dsimp [orderedSectionalCurvaturesAt, M]
-      rfl
-    rw [← hord] at hwit
-    linarith
+    obtain ⟨c, hc, hq⟩ := exists_orderedSectionalCurvaturesAt_rayleigh
+      (I := I) g x basis horth A 2
+    have hb := hK 3 c (fun i => basis (bivectorIndex3 i).1) (fun i => basis (bivectorIndex3 i).2)
+    rw [hc, hq, mul_one] at hb
+    exact neg_le_iff_add_nonneg'.mpr hb
   · intro hK n c v w
     have hray := algebraicCurvatureOperatorQuadraticEval_rayleighLower
       (I := I) g x basis horth A c v w
@@ -1390,53 +640,8 @@ theorem exists_leastCurvatureOperatorEigenvalueAt_rayleigh_minimizer
           (fun i => basis (bivectorIndex3 i).1)
           (fun i => basis (bivectorIndex3 i).2) =
             leastCurvatureOperatorEigenvalueAt (I := I) g x A := by
-  let N : Matrix (Fin 3) (Fin 3) Real := curvatureOperatorMatrixAt (I := I) x basis A
-  let hN : N.IsHermitian := curvatureOperatorMatrixAt_isHermitian (I := I) x basis A
-  let T : EuclideanSpace Real (Fin 3) →ₗ[Real] EuclideanSpace Real (Fin 3) := N.toEuclideanLin
-  let hT : T.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hN
-  let hn : Module.finrank Real (EuclideanSpace Real (Fin 3)) = 3 := finrank_euclideanSpace
-  let b : OrthonormalBasis (Fin 3) Real (EuclideanSpace Real (Fin 3)) :=
-    hT.eigenvectorBasis hn
-  let bvec : EuclideanSpace Real (Fin 3) := b 2
-  let c : Fin 3 → Real := fun i => (bvec : EuclideanSpace Real (Fin 3)).ofLp i
-  let v : Fin 3 → TangentSpace I x := fun i => basis (bivectorIndex3 i).1
-  let w : Fin 3 → TangentSpace I x := fun i => basis (bivectorIndex3 i).2
-  have hquad : algebraicCurvatureOperatorQuadraticEval (I := I) A c v w =
-      hT.eigenvalues hn 2 := by
-    rw [algebraicCurvatureOperatorQuadraticEval_eq_matrixQuad (I := I) x basis A c]
-    rw [curvatureOperatorMatrixAt_quad_eq_inner (I := I) x basis A c]
-    have hx : (EuclideanSpace.equiv (Fin 3) Real).symm c = bvec := by
-      have hc : c = (EuclideanSpace.equiv (Fin 3) Real) bvec := by
-        funext i
-        rfl
-      rw [hc]
-      exact (EuclideanSpace.equiv (Fin 3) Real).symm_apply_apply bvec
-    rw [hx]
-    rw [real_inner_comm]
-    have heig := hT.apply_eigenvectorBasis hn 2
-    have hnorm : ‖bvec‖ = 1 := by
-      dsimp [bvec]
-      exact b.orthonormal.1 2
-    simpa [hnorm] using (inner_product_apply_eigenvector (T := T) (v := bvec) heig)
-  have hid : algebraicCurvatureIdentityQuadraticEval (I := I) g c v w = 1 := by
-    have hnormsum : ∑ i : Fin 3, c i ^ 2 = 1 := by
-      have hb : ‖(b 2 : EuclideanSpace Real (Fin 3))‖ = 1 := b.orthonormal.1 2
-      have hsq : ‖(b 2 : EuclideanSpace Real (Fin 3))‖ ^ 2 = 1 ^ 2 :=
-        congrArg (fun t : Real => t ^ 2) hb
-      rw [EuclideanSpace.real_norm_sq_eq (b 2)] at hsq
-      simpa [c, bvec] using hsq
-    rw [algebraicCurvatureIdentityQuadraticEval_bivectorBasis
-      (I := I) g x basis horth c]
-    exact hnormsum
-  refine ⟨c, hid, ?_⟩
-  calc
-    algebraicCurvatureOperatorQuadraticEval (I := I) A c v w =
-        hT.eigenvalues hn 2 := hquad
-    _ = orderedSectionalCurvaturesAt (I := I) x basis A 2 := by
-      rfl
-    _ = leastCurvatureOperatorEigenvalueAt (I := I) g x A :=
-      (leastCurvatureOperatorEigenvalueAt_eq_sectionalMin
-        (I := I) g x basis horth A).symm
+  rw [leastCurvatureOperatorEigenvalueAt_eq_sectionalMin (I := I) g x basis horth A]
+  exact exists_orderedSectionalCurvaturesAt_rayleigh (I := I) g x basis horth A 2
 
 omit [SigmaCompactSpace M] in
 theorem exists_pos_curvatureOperatorLowerBound

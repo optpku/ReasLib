@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -430,7 +431,7 @@ private lemma encard_le_productBudget_of_subset
     U.encard ≤ (S ×ˢ T).encard := Set.encard_mono hU
     _ = S.encard * T.encard := Set.encard_prod
     _ ≤ (a : ℕ∞) * (b : ℕ∞) := mul_le_mul hS hT (by simp) (by simp)
-    _ = ((a * b : ℕ) : ℕ∞) := by rw [ENat.coe_mul]
+    _ = ((a * b : ℕ) : ℕ∞) := by rw [ENat.natCast_mul]
 
 /-- In ambient dimension `n + p ≥ 3`, there is a uniform upper bound for the number of
 facets of the convex hull of two split branches of a polyhedron. It depends only on the exposed

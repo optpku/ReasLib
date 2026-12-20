@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Xuanzhi Ren
+Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
@@ -975,12 +976,12 @@ private theorem liftedGain_norm_sub_one_eq_indicator (n : ℕ) :
     have hvalue : liftedGain n ω - 1 = 0 := by
       simp [liftedGain, gain, hω]
     rw [hvalue]
-    simp [Set.indicator, Set.mem_setOf_eq, hnot]
+    simp [Set.indicator, Set.mem_ofPred_eq, hnot]
   · have hle : n ≤ ULift.down ω := Nat.not_lt.mp hω
     have hvalue : liftedGain n ω - 1 = -((2 : ℝ) ^ n) := by
       simp [liftedGain, gain, hω]
     rw [hvalue]
-    simp [Set.indicator, Set.mem_setOf_eq, hle]
+    simp [Set.indicator, Set.mem_ofPred_eq, hle]
 
 /-- The `L¹` norm of `Xₙ - 1` is exactly `1`. -/
 private theorem liftedGain_sub_one_eLpNorm_one (n : ℕ) :
@@ -1049,7 +1050,7 @@ private theorem liftedGain_sub_one_sq_eq_indicator (n : ℕ) :
     have hvalue : liftedGain n ω - 1 = 0 := by
       simp [liftedGain, gain, hω]
     rw [hvalue]
-    simp [Set.indicator, Set.mem_setOf_eq, hnot]
+    simp [Set.indicator, Set.mem_ofPred_eq, hnot]
   · have hle : n ≤ ULift.down ω := Nat.not_lt.mp hω
     have hvalue : liftedGain n ω - 1 = -((2 : ℝ) ^ n) := by
       simp [liftedGain, gain, hω]
@@ -1060,7 +1061,7 @@ private theorem liftedGain_sub_one_sq_eq_indicator (n : ℕ) :
         _ = (4 : ℝ) ^ n := by
           rw [← pow_mul, Nat.mul_comm, pow_mul]
           norm_num
-    simpa [Set.indicator, Set.mem_setOf_eq, hle] using hsquare
+    simpa [Set.indicator, Set.mem_ofPred_eq, hle] using hsquare
 
 /-- The squared `L²` distance from `Xₙ` to `1` is exactly `2^n`. -/
 private theorem liftedGain_sub_one_secondMoment (n : ℕ) :

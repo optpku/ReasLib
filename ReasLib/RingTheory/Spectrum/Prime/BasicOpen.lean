@@ -4,22 +4,21 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Zaiwen Wen
 -/
 
+/-
+Adapted from AxiomMath/Stacks, revision c496df0d9beea9deaeabcea8492605f9a0a2313b.
+Source: https://github.com/AxiomMath/Stacks
+Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
+  StacksCore/RingTheory/Spectrum/Prime/Topology.lean
+-/
+
 module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
-public import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 @[expose] public section
 
-/-!
-# Principal basic opens
-
-This leaf records reusable set-level and bundled-open facts relating principal
-basic opens to zero loci and units.  It uses the canonical `PrimeSpectrum`
-vocabulary, so downstream files do not need chapter-local `D` and `V`
-notation.
-@stack 00E0
-@stack 04MG
+/-! # Principal basic opens, units and zero loci
 -/
 
 universe u v
@@ -31,7 +30,7 @@ variable {R : Type u} [CommSemiring R]
 /-- A point outside a zero locus lies in a principal basic open defined by an
 element of the defining set, and that basic open is disjoint from the zero
 locus. -/
-@[stacks 00E0 "basic open disjoint from a zero locus"]
+@[stacks 00E0 "14"]
 theorem exists_basicOpen_disjoint_zeroLocus_of_not_mem
     (T : Set R) (p : PrimeSpectrum R) (hp : p ∉ zeroLocus T) :
     ∃ f ∈ T, p ∈ basicOpen f ∧
@@ -44,7 +43,7 @@ theorem exists_basicOpen_disjoint_zeroLocus_of_not_mem
 
 /-- The union of the principal basic opens defined by a family is the
 complement of the zero locus of its range. -/
-@[stacks 00E0 "union of principal basic opens"]
+@[stacks 00E0 "16"]
 theorem iUnion_basicOpen_eq_compl_zeroLocus_range
     {ι : Sort v} (f : ι → R) :
     (⋃ i, (basicOpen (f i) : Set (PrimeSpectrum R))) =
@@ -55,22 +54,18 @@ theorem iUnion_basicOpen_eq_compl_zeroLocus_range
 
 /-- A principal basic open is the whole prime spectrum exactly when its
 defining element is a unit. -/
-@[stacks 00E0 "principal basic open is top"]
+@[stacks 00E0 "17"]
 theorem basicOpen_eq_top_iff (f : R) :
     basicOpen f = ⊤ ↔ IsUnit f := by
-  classical
-  simpa using
-    (PrimeSpectrum.iSup_basicOpen_eq_top_iff (R := R) (f := fun _ : Unit => f))
+  rw [← Ideal.span_singleton_eq_top, ← zeroLocus_empty_iff_eq_top, zeroLocus_span,
+    ← TopologicalSpace.Opens.coe_eq_univ, basicOpen_eq_zeroLocus_compl, Set.compl_univ_iff]
 
 /-- Multiplying the defining element by a unit does not change its principal
 basic open. -/
-@[stacks 00E0 "unit multiple of a principal basic open"]
-theorem basicOpen_unit_mul (u : Rˣ) (f : R) :
-    basicOpen ((u : R) * f) = basicOpen f := by
-  rw [basicOpen_mul]
-  have hu : basicOpen (u : R) = ⊤ :=
-    (basicOpen_eq_top_iff (u : R)).2 u.isUnit
-  simp [hu]
+@[stacks 00E0 "13", ega "I 1.1.9" "last clause"]
+theorem basicOpen_mul_of_isUnit {u : R} (hu : IsUnit u) (f : R) :
+    basicOpen (u * f) = basicOpen f := by
+  rw [basicOpen_mul, (basicOpen_eq_top_iff u).mpr hu, top_inf_eq]
 
 /-- If every principal basic open is closed, then every compact open subset of the prime
 spectrum is closed.  This is the spectrum-specific bridge from the basic-open basis to the

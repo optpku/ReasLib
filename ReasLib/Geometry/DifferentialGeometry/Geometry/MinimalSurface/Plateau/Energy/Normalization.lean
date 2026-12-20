@@ -1,6 +1,12 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Topology.LoopSpace.DiskAutomorphism
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ConformalReparametrization
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+import ReasLib.Analysis.Complex.Disc.Automorphism
 import ReasLib.Geometry.DifferentialGeometry.Topology.Circle.WeaklyMonotone.Composition
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Boundary.Orientation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.MinimizingSequence

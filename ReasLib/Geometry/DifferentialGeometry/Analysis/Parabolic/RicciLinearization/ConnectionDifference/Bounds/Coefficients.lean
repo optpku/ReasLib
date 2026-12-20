@@ -1,3 +1,9 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Coefficients
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CorrectionFields.ChristoffelCoefficients
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
@@ -11,8 +17,10 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearizati
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds.JointSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds.FibrePointwise
 
+open DifferentialGeometry.TensorMetric (riemannianFiberNormSq_eq_sum_component_sq_of_basis)
+
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
-open DifferentialGeometry.TensorMetric (coframeS exists_tangent_orthonormalBasis_with_norm_sum
+open DifferentialGeometry.TensorMetric (coframeS exists_tangent_orthonormalBasisRS_with_norm_sum
   fiberNormSqComponent riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -121,6 +129,7 @@ attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency true in
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnectionDifferenceFib_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ) (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -178,7 +187,7 @@ private theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnect
           mul_le_mul_of_nonneg_right hδc_le hnnw
       _ = δm * Real.sqrt (g₀.inner y v v) * Real.sqrt (g₀.inner y w' w') := by ring
   obtain ⟨n', e, bse, hn, hbse, horth, hpars, hrepr_v, hlastw⟩ :=
-    exists_tangent_orthonormalBasis_with_norm_sum (I := I) (M := M) g₀ x
+    exists_tangent_orthonormalBasisRS_with_norm_sum (I := I) (M := M) g₀ 0 2 x
   have hnE : n' = Module.finrank ℝ E := by rw [hn]; rfl
   subst hnE
   set G : ℝ :=
@@ -323,7 +332,7 @@ private theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnect
       (show Tensor0SBundle.TensorRSSpace 3 2 I x from
         linearizedRicciConnectionDifferenceOrder1CometricTracedCLM (I := I) g₀ g₁ x) ≤ nn ^ 3 * nn ^ 2 * Mc1 ^
           2 := by
-    rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 3 2 x
+    rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 3 2 x
       (show Tensor0SBundle.TensorRSSpace 3 2 I x from
         linearizedRicciConnectionDifferenceOrder1CometricTracedCLM (I := I) g₀ g₁ x) e bse rfl hbse horth]
     have hcompb : ∀ (K : Fin 3 → Fin (Module.finrank ℝ E))
@@ -384,7 +393,7 @@ private theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnect
       (show Tensor0SBundle.TensorRSSpace 2 2 I x from
         linearizedRicciConnectionDifferenceOrder0CometricTracedCLM (I := I) g₀ g₁ x) ≤ nn ^ 2 * nn ^ 2 * Mc0 ^
           2 := by
-    rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 2 2 x
+    rw [riemannianFiberNormSq_eq_sum_component_sq_of_basis g₀ 2 2 x
       (show Tensor0SBundle.TensorRSSpace 2 2 I x from
         linearizedRicciConnectionDifferenceOrder0CometricTracedCLM (I := I) g₀ g₁ x) e bse rfl hbse horth]
     have hcompb : ∀ (K : Fin 2 → Fin (Module.finrank ℝ E))
@@ -479,7 +488,7 @@ theorem exists_uniformBound_sqrt_riemannianFiberNormSq_linRicciConnectionDiffere
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs x
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
-  have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
+  have hs_mem : s ∈ metricPerturbationPathDomain δ δ' :=
     abs_convex_smallConstant_lt_one hδ_lt hδ'_lt hs
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
@@ -520,6 +529,7 @@ attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency true in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem ricci_coeff_riemannianFiberNormSq_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ) (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧

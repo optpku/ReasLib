@@ -1,3 +1,10 @@
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+import ReasLib.MeasureTheory.Function.LpSeminorm.Restriction
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Convolution.Approximation
@@ -30,25 +37,6 @@ private theorem tsupport_normed_convolution_subset_cthickening
   apply Metric.mem_cthickening_of_dist_le (a + b) a ψ.rOut (tsupport f)
     (subset_tsupport f ha)
   simpa only [dist_eq_norm, add_sub_cancel_left] using hb'
-
-private theorem eLpNorm_restrict_eq_of_ae_zero_on_sdiff
-    {F : Type*} [NormedAddCommGroup F] {Ω S : Set E}
-    (hΩ : MeasurableSet Ω) (hS : MeasurableSet S) (hSΩ : S ⊆ Ω)
-    {f : E → F} {p : ℝ≥0∞}
-    (hf : f =ᵐ[volume.restrict (Ω \ S)] (fun _ => 0)) :
-    eLpNorm f p (volume.restrict Ω) = eLpNorm f p (volume.restrict S) := by
-  classical
-  have hz : ∀ᵐ x ∂volume, x ∈ Ω \ S → f x = 0 :=
-    (ae_restrict_iff' (hΩ.diff hS)).mp hf
-  have heq : f =ᵐ[volume.restrict Ω] S.indicator f := by
-    apply (ae_restrict_iff' hΩ).mpr
-    filter_upwards [hz] with x hx hxΩ
-    by_cases hxS : x ∈ S
-    · rw [Set.indicator_of_mem hxS]
-    · rw [Set.indicator_of_notMem hxS]
-      exact hx ⟨hxΩ, hxS⟩
-  rw [eLpNorm_congr_ae heq, eLpNorm_indicator_eq_eLpNorm_restrict hS.nullMeasurableSet,
-    Measure.restrict_restrict_of_subset hSΩ]
 
 private theorem weakGrad_columns_ae_zero_on_sdiff
     {ι : Type*} [Finite ι] {Ω S : Set E}
@@ -132,7 +120,7 @@ theorem exists_contDiff_compactSupport_tendstoUniformly_weakGrad
         WithLp.toLp 2 (fun i => (hφw i).weakGrad x j)) 2 (volume.restrict Ω) =
       eLpNorm (fun x => fderiv ℝ (φn n) x (EuclideanSpace.single j 1) -
         WithLp.toLp 2 (fun i => (hφw i).weakGrad x j)) 2 (volume.restrict S) := by
-    apply eLpNorm_restrict_eq_of_ae_zero_on_sdiff hΩ.measurableSet hS.measurableSet hSΩ
+    apply eLpNorm_restrict_eq_of_ae_zero_on_diff hΩ.measurableSet hS.measurableSet hSΩ
     filter_upwards [hzero, ae_restrict_mem (hΩ.measurableSet.diff hS.measurableSet)] with x hx hxS
     have hxn : x ∉ tsupport (φn n) := fun h => hxS.2 (hsupp n h)
     rw [fderiv_of_notMem_tsupport ℝ hxn, zero_apply, hx j, sub_self]
