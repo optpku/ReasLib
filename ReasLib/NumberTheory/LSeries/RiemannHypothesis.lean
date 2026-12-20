@@ -16,8 +16,10 @@ theorem LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf := f
   set ε := (ρ.re ⊓ 1 - 2⁻¹) / 51
   -- pass to the modulus `N₀ = 18480 q` and the class `N₀ / 2 - 1`, whose square is `1`
   have induced : entireL (χ.changeLevel (dvd_mul_left q 18480)) ρ = 0 := by
+    have hz := (χ.LFunction_changeLevel_eq_zero_iff (dvd_mul_left q 18480)
+      (by grind) pole).mpr zero
     rw [entireL]
-    grind [LFunction_changeLevel, changeLevel_eq_one_iff]
+    grind [changeLevel_eq_one_iff]
   refine entireL_ne_zero_of_primeError_le (β := 8 * ε + 2⁻¹) (by grind)
     (.of_mul_eq_one (9240 * q - 1) (by grind [natCast_self (18480 * q)]) :
     IsUnit (9240 * q - 1 : ZMod (_ * q))) (fun d h ↦ ?_) ρ (by grind) _ induced
